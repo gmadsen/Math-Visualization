@@ -11,7 +11,7 @@
         "expectation-moments",
         "random-variables"
       ],
-      "blurb": "The expected surprise $H(X)=\\sum p_i\\log\\frac1{p_i}$ of a random variable, in bits. It is $0$ if one value is certain, and at most $\\log n$ for $n$ values.",
+      "blurb": "For a discrete random variable $X$ with pmf $p$, $H(X)=-\\sum_i p_i\\log p_i$ measures average uncertainty in bits (log base $2$) or nats (log base $e$); it is concave in $p$, vanishes on point masses, and is maximised at $\\log n$ by the uniform law on $n$ symbols.",
       "tags": [
         "foundation"
       ]
@@ -24,7 +24,7 @@
         "it-shannon-entropy",
         "conditional-bayes"
       ],
-      "blurb": "$I(X;Y)=H(Y)-H(Y\\mid X)$ says how many bits one variable tells about another. It is symmetric, never negative, and $0$ exactly for independent variables.",
+      "blurb": "$I(X;Y)=H(X)-H(X\\mid Y)=H(X)+H(Y)-H(X,Y)$ measures the bits about $X$ revealed by observing $Y$; equivalently $I(X;Y)=D(p_{XY}\\,\\|\\,p_X p_Y)$, the KL distance from the joint to the product of marginals.",
       "tags": [
         "duality"
       ]
@@ -37,7 +37,7 @@
         "it-shannon-entropy",
         "ld-sanov-theorem"
       ],
-      "blurb": "$D(p\\parallel q)=\\sum p_i\\log\\frac{p_i}{q_i}$ is the average number of additional bits if letters from $p$ are written with a code made for $q$. It is $\\ge0$, and $0$ only for $p=q$. It is not symmetric.",
+      "blurb": "$D(p\\,\\|\\,q)=\\sum_i p_i\\log(p_i/q_i)$ measures the inefficiency of coding $p$-distributed data with a $q$-tuned codebook; Gibbs' inequality gives $D(p\\,\\|\\,q)\\ge 0$ with equality iff $p=q$, and $D$ is the canonical rate function of Sanov's theorem.",
       "tags": [
         "foundation"
       ]
@@ -49,7 +49,7 @@
       "prereqs": [
         "it-shannon-entropy"
       ],
-      "blurb": "No prefix code has an average length below the entropy $H(X)$, and some code needs less than $H(X)+1$ bits. With long blocks of letters we come as close to $H(X)$ bits per letter as we like.",
+      "blurb": "Shannon's source-coding theorem: $H(X)$ is the asymptotic minimum bits-per-symbol for lossless compression. Huffman coding achieves prefix-free codes with average length within one bit of $H(X)$; the asymptotic equipartition property (AEP) explains why typical sequences fill a set of size $\\approx 2^{nH(X)}$.",
       "tags": [
         "duality"
       ]
@@ -61,7 +61,7 @@
       "prereqs": [
         "it-mutual-information"
       ],
-      "blurb": "The capacity $C=\\max I(X;Y)$ of a noisy channel is the limit for sending without errors. Below it there are codes whose error probability tends to $0$, above it there are none.",
+      "blurb": "The capacity of a discrete memoryless channel is $C=\\max_{p_X}I(X;Y)$. Shannon's noisy-channel theorem: any rate $R\\lt C$ admits codes with vanishing error as block length grows, and any $R>C$ has error bounded away from $0$ — capacity is the sharp threshold.",
       "tags": [
         "duality"
       ]
@@ -74,7 +74,7 @@
         "it-mutual-information",
         "it-source-coding"
       ],
-      "blurb": "$R(D)$ is the smallest number of bits per letter if an average error of $D$ is allowed. For a normal distribution with variance $\\sigma^2$ and the squared error it is $\\frac12\\log\\frac{\\sigma^2}D$ for $D\\le\\sigma^2$.",
+      "blurb": "For lossy compression with distortion measure $d$ and tolerance $D$, the rate–distortion function is $R(D)=\\min\\{I(X;\\hat X):\\mathbb{E}[d(X,\\hat X)]\\le D\\}$ — the minimum bits per symbol that still keep expected distortion under $D$. For a Gaussian source with squared-error distortion, $R(D)=\\tfrac{1}{2}\\log(\\sigma^2/D)$ on $[0,\\sigma^2]$.",
       "tags": [
         "duality"
       ]
@@ -88,7 +88,7 @@
         "law-of-large-numbers",
         "convergence-rv"
       ],
-      "blurb": "A long sequence of independent letters almost surely has a probability near $2^{-nH(X)}$, and there are about $2^{nH(X)}$ such typical sequences. This is the law of large numbers for $\\log\\frac1{p(X_i)}$.",
+      "blurb": "For i.i.d.\\ $X_1,\\ldots,X_n\\sim p$, the law of large numbers applied to $-\\log p(X_i)$ gives $-\\tfrac{1}{n}\\log p(X_1,\\ldots,X_n)\\to H(X)$ in probability. The typical set $A_\\varepsilon^{(n)}=\\{x^n:|{-\\tfrac{1}{n}\\log p(x^n)}-H(X)|<\\varepsilon\\}$ has size $\\le 2^{n(H+\\varepsilon)}$ and probability $\\to 1$ — the operational backbone of source coding and jointly-typical decoding.",
       "tags": [
         "compactness"
       ]
@@ -102,7 +102,7 @@
         "ms-mle",
         "ms-cramer-rao"
       ],
-      "blurb": "The Fisher information measures how fast a distribution changes with its parameter. Under regularity conditions the variance of an unbiased estimate from $n$ observations is at least $\\frac1{nI(\\theta)}$.",
+      "blurb": "Fisher information $I(\\theta)=-\\mathbb{E}_\\theta[\\partial_\\theta^2\\log p_\\theta(X)]=\\mathbb{E}_\\theta[(\\partial_\\theta\\log p_\\theta)^2]$ measures the curvature of the log-likelihood at $\\theta$. The Cramér–Rao bound: any unbiased estimator $\\hat\\theta$ of $\\theta$ from one sample obeys $\\mathrm{Var}_\\theta(\\hat\\theta)\\ge 1/I(\\theta)$, and de Bruijn's identity ties Fisher to differential entropy under Gaussian smoothing.",
       "tags": [
         "duality"
       ]

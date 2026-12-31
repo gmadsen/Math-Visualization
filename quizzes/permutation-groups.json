@@ -1,0 +1,334 @@
+{
+  "topic": "permutation-groups",
+  "quizzes": {
+    "pg-actions": {
+      "title": "Groups given by moves, and their actions",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A group with $24$ elements acts transitively on $6$ points. How many elements leave a given point in place?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$24/6=4$.",
+          "hint": "Number of points $=|G|/|G_x|$."
+        },
+        {
+          "type": "mcq",
+          "q": "A puzzle has only moves that are cycles of length $3$ or $5$. Can one exchange two tiles and leave the rest in place?",
+          "choices": [
+            "Yes, if there are enough tiles.",
+            "Only if the moves commute.",
+            "No, all moves are even."
+          ],
+          "answer": 2,
+          "explain": "A product of even permutations is even, and one exchange is odd.",
+          "hint": "Count exchanges modulo $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "$A_5$ acts transitively on $15$ things. What can they be?",
+          "choices": [
+            "the cosets of a subgroup with $15$ elements",
+            "the cosets of a subgroup with $4$ elements",
+            "the elements of order $3$"
+          ],
+          "answer": 1,
+          "explain": "$60/15=4$. On the icosahedron they are the $15$ pairs of opposite edges.",
+          "hint": "Which order must the stabiliser have?"
+        }
+      ]
+    },
+    "pg-blocks": {
+      "title": "Blocks and primitive actions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A group acts transitively on $11$ points. What follows?",
+          "choices": [
+            "It has blocks of size $2$.",
+            "It is $2$-transitive.",
+            "It is primitive."
+          ],
+          "answer": 2,
+          "explain": "The size of a block divides $11$. The cyclic group with $11$ elements shows that it need not be $2$-transitive.",
+          "hint": "Which sizes can a block have?"
+        },
+        {
+          "type": "mcq",
+          "q": "The rotations of a cube act on its $8$ corners. Which set is a block?",
+          "choices": [
+            "two neighbouring corners",
+            "two opposite corners",
+            "the four corners of a face"
+          ],
+          "answer": 1,
+          "explain": "Opposite corners stay opposite. A face and its neighbour share two corners, but are not equal.",
+          "hint": "Which relation does each rotation keep?"
+        },
+        {
+          "type": "numeric",
+          "q": "A primitive group on $10$ points has a normal subgroup $N$ that moves something. How many points are in the orbit of a point under $N$?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "The orbits of $N$ are blocks, and they are not single points. So there is only one orbit.",
+          "hint": "Orbits of a normal subgroup are blocks."
+        }
+      ]
+    },
+    "pg-multiply": {
+      "title": "Multiply transitive groups",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many symmetries of the Fano plane leave the points $1$ and $2$ in place?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$168/(7\\cdot6)=4$. The point $4$ can go to four places.",
+          "hint": "Divide by the number of pairs."
+        },
+        {
+          "type": "mcq",
+          "q": "A group is $3$-transitive on $6$ points. What do we know about its order?",
+          "choices": [
+            "It is a multiple of $120$.",
+            "It is at most $120$.",
+            "It is $720$."
+          ],
+          "answer": 0,
+          "explain": "There are $6\\cdot5\\cdot4=120$ lists of three different points, and all are reached.",
+          "hint": "Count the lists of three different points."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are the symmetries of a square not $2$-transitive on its corners?",
+          "choices": [
+            "There are only $4$ corners.",
+            "Neighbouring corners never become opposite ones.",
+            "They are not transitive."
+          ],
+          "answer": 1,
+          "explain": "The distance of two corners is kept.",
+          "hint": "What does every symmetry keep?"
+        }
+      ]
+    },
+    "pg-large": {
+      "title": "Jordan’s theorem on primitive groups",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A transitive group on $7$ points contains an exchange of two points. What is it?",
+          "choices": [
+            "$A_7$",
+            "It cannot be decided.",
+            "$S_7$"
+          ],
+          "answer": 2,
+          "explain": "$7$ is a prime, so the group is primitive, and Jordan’s theorem applies.",
+          "hint": "Is the group primitive?"
+        },
+        {
+          "type": "mcq",
+          "q": "The symmetries of a square contain the exchange of two opposite corners. Why are they not all of $S_4$?",
+          "choices": [
+            "They are not primitive.",
+            "They are not transitive.",
+            "The exchange is odd."
+          ],
+          "answer": 0,
+          "explain": "Opposite corners form a block.",
+          "hint": "Which condition of the theorem fails?"
+        },
+        {
+          "type": "numeric",
+          "q": "Compute $g\\,(1\\,2)\\,g^{-1}$ for a $g$ with $g(1)=3$ and $g(2)=5$. It exchanges $3$ and which point?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "It exchanges $g(1)$ and $g(2)$.",
+          "hint": "Follow the point $3$ through $g^{-1}$, the exchange and $g$."
+        }
+      ]
+    },
+    "pg-chain": {
+      "title": "Bases and stabiliser chains",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A group has a base of three points, and the orbits in the chain have $12$, $11$ and $5$ points. How many elements does the group have?",
+          "answer": 660,
+          "tol": 1e-06,
+          "explain": "$12\\cdot11\\cdot5=660$.",
+          "hint": "Multiply the sizes of the orbits."
+        },
+        {
+          "type": "numeric",
+          "q": "How many rotations does a regular dodecahedron have? It has $20$ corners, and three faces meet in each.",
+          "answer": 60,
+          "tol": 1e-06,
+          "explain": "$20\\cdot3=60$.",
+          "hint": "Send one corner anywhere, then turn around it."
+        },
+        {
+          "type": "mcq",
+          "q": "What does it mean that $x_1,\\dots,x_m$ is a base?",
+          "choices": [
+            "Every move changes all these points.",
+            "Only the identity leaves all these points in place.",
+            "These points generate the group."
+          ],
+          "answer": 1,
+          "explain": "So each element is known if one knows where it sends the points of the base.",
+          "hint": "What must be left at the end of the chain?"
+        }
+      ]
+    },
+    "pg-wreath": {
+      "title": "Wreath products",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many elements does $C_2\\wr C_3$ have?",
+          "answer": 24,
+          "tol": 1e-06,
+          "explain": "$2^3\\cdot3=24$.",
+          "hint": "Use $|H|^m\\cdot|K|$ with $m=3$."
+        },
+        {
+          "type": "numeric",
+          "q": "A tree with two branches at each node has $16$ leaves. How many arrangements can the swaps reach? Give the exponent $k$ of $2^k$.",
+          "answer": 15,
+          "tol": 1e-06,
+          "explain": "There are $8+4+2+1=15$ nodes, and each can be swapped or not.",
+          "hint": "Count the nodes."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these does every move of $H\\wr K$ keep?",
+          "choices": [
+            "the order of the copies",
+            "the division of the points into copies",
+            "at least one point"
+          ],
+          "answer": 1,
+          "explain": "The copies are blocks.",
+          "hint": "What are the blocks here?"
+        }
+      ]
+    },
+    "pg-transfer": {
+      "title": "The transfer and normal complements",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A group has $30$ elements. What do we know?",
+          "choices": [
+            "It has a normal subgroup with $15$ elements.",
+            "It is simple.",
+            "It is abelian."
+          ],
+          "answer": 0,
+          "explain": "$30=2\\cdot15$ with an odd number $15$. The even permutations form this subgroup.",
+          "hint": "Write the order as $2m$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these numbers can be the order of a simple group?",
+          "choices": [
+            "$315$",
+            "$200$",
+            "$168$"
+          ],
+          "answer": 2,
+          "explain": "$315$ is odd and not a prime, and $200=2^3\\cdot5^2$ has only two primes. $168=2^3\\cdot3\\cdot7$ is the order of $GL_3(2)$.",
+          "hint": "Use the theorems of Burnside and of Feit and Thompson."
+        },
+        {
+          "type": "mcq",
+          "q": "$|N|=9$ and $|G/N|=4$. What does the theorem of Schur and Zassenhaus give?",
+          "choices": [
+            "$G$ is the direct product of two groups.",
+            "$G$ has a subgroup with $4$ elements that meets $N$ only in $1$.",
+            "$G$ is abelian."
+          ],
+          "answer": 1,
+          "explain": "$9$ and $4$ have no common factor. The product is semidirect, and it need not be direct.",
+          "hint": "What does the theorem say about subgroups?"
+        }
+      ]
+    },
+    "pg-simple": {
+      "title": "The classification of finite simple groups",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the smallest order of a simple group that is not abelian?",
+          "answer": 60,
+          "tol": 1e-06,
+          "explain": "It is the order of $A_5$.",
+          "hint": "Look at the table."
+        },
+        {
+          "type": "mcq",
+          "q": "How many sporadic groups are there?",
+          "choices": [
+            "$168$",
+            "infinitely many",
+            "$26$"
+          ],
+          "answer": 2,
+          "explain": "The other families are infinite.",
+          "hint": "They are the single ones."
+        },
+        {
+          "type": "mcq",
+          "q": "Which simple group is the symmetry group of the Fano plane?",
+          "choices": [
+            "$PSL_2(7)$",
+            "$A_7$",
+            "$M_{11}$"
+          ],
+          "answer": 0,
+          "explain": "It has $168$ elements and is also $GL_3(2)$.",
+          "hint": "Compare the orders."
+        }
+      ]
+    },
+    "pg-uses": {
+      "title": "Consequences of the classification",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which groups are $6$-transitive?",
+          "choices": [
+            "also $M_{24}$",
+            "also $PSL_n(q)$ for large $n$",
+            "only symmetric and alternating groups"
+          ],
+          "answer": 2,
+          "explain": "$M_{12}$ and $M_{24}$ are only $5$-transitive.",
+          "hint": "How far do the Mathieu groups go?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements of $M_{24}$ leave five given points in place?",
+          "answer": 48,
+          "tol": 1e-06,
+          "explain": "$M_{24}$ is $5$-transitive, so one divides by $24\\cdot23\\cdot22\\cdot21\\cdot20$.",
+          "hint": "Look at the product for the order."
+        },
+        {
+          "type": "mcq",
+          "q": "How many elements generate a finite simple group, at most?",
+          "choices": [
+            "as many as its order has prime factors",
+            "two are enough",
+            "three"
+          ],
+          "answer": 1,
+          "explain": "This is known only through the classification.",
+          "hint": "It is one of the consequences in the list."
+        }
+      ]
+    }
+  }
+}

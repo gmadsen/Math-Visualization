@@ -1,28 +1,22 @@
 {
   "topic": "upper-half-plane-hyperbolic",
   "title": "The upper half-plane and hyperbolic geometry",
-  "hero": "<section class=\"hero\">\n  <h1>The upper half-plane and hyperbolic geometry</h1>\n  <p class=\"sub\">Take the half of the complex plane above the real axis, and measure lengths with a ruler that shrinks towards the axis. In this geometry a line has many parallels through a point, the angles of a triangle add up to less than $180^\\circ$, and the symmetries are matrices. Modular forms live here.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The upper half-plane and hyperbolic geometry</h1>\n  <p class=\"sub\">A single slice of $\\mathbb{C}$, equipped with a new metric, becomes the world's cleanest model of negative curvature. Geodesics are semicircles, triangles have angle sum less than $\\pi$, and $\\mathrm{SL}_2(\\mathbb{R})$ is the isometry group. This is the home of modular forms.</p>\n</section>",
   "sections": [
     {
       "id": "H",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"H\">\n<h2>1. A plane with many parallels</h2>\n<p>In the usual plane there is exactly one line through a point $P$ that does not meet a given line $L$. For two thousand years people tried to prove this from the other axioms. It cannot be proved, because there is a plane in which it is false.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>upper half-plane</strong> is $\\mathbb H=\\{x+iy\\in\\mathbb C: y\\gt0\\}$. Its <strong>lines</strong> are the vertical half-lines and the semicircles with their centre on the real axis.</div>\n<p>The points of the real axis do not belong to $\\mathbb H$. The lines only end there. For now this is just a rule for the word \"line\". In section 3 we see that these lines are the shortest paths.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"H\">\n<h2>1. $\\mathbb{H}$, the upper half-plane</h2>\n<p>Let</p>\n<p style=\"text-align:center\">$\\mathbb{H} \\;=\\; \\{\\, z = x + iy \\in \\mathbb{C} \\,:\\, y > 0 \\,\\}.$</p>\n<p>As a subset of $\\mathbb{C}$ this is nothing new — just the open upper half-plane, diffeomorphic to $\\mathbb{R}^2$. The interesting move is to equip it with a <em>different</em> Riemannian metric, one in which distances near the real axis blow up and the axis itself is pushed off to infinity. What looks flat suddenly has constant curvature $-1$.</p>\n<p>The model goes back to Beltrami, Klein, and Poincaré: it is one of the standard incarnations of <em>hyperbolic geometry</em> — Lobachevsky's non-Euclidean plane, the geometry in which Euclid's parallel postulate fails and through a point not on a line there are infinitely many lines that don't meet it.</p>\n<div class=\"note\"><strong>Preview.</strong> The modular group $\\mathrm{SL}_2(\\mathbb{Z})$ acts on $\\mathbb{H}$ by Möbius transformations; holomorphic functions on $\\mathbb{H}$ that transform nicely under this action are called <strong>modular forms</strong>. Everything on this page is the geometric substrate for that theory.</div>\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "slug": "uhp-parallel-postulate",
           "params": {
             "widgetId": "w-uhp-parallel",
-            "title": "Lines through a point",
-            "hint": "move the centre of the yellow line; the last position is the vertical line",
-            "figure": "parallel",
-            "controls": "<div class=\"row\"><label for=\"pa-c\">centre</label><input id=\"pa-c\" type=\"range\" min=\"-8\" max=\"9\" step=\"1\" value=\"0\" aria-label=\"The centre of the yellow line, in halves, and at the end the vertical line\"><span id=\"pa-c-v\" class=\"small\"></span></div>"
+            "title": "The parallel postulate fails in $\\mathbb{H}$",
+            "hint": "rotate the line through P; every line in the pink wedge misses ℓ"
           }
         },
         {
@@ -30,21 +24,12 @@
           "html": "\n"
         },
         {
-          "type": "raw",
-          "html": "<p>Two different points still lie on exactly one line. If $z$ and $w$ have different real parts, the centre $c$ of the semicircle must have the same usual distance to both, so $c$ lies on the perpendicular bisector of $z$ and $w$, and this meets the real axis in exactly one point.</p>\n<p>So many axioms hold as before. But there are infinitely many lines through $P$ that do not meet $L$. This geometry is called <strong>hyperbolic</strong>.</p>"
+          "type": "widget-script",
+          "ref": "w-uhp-parallel"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "upper-half-plane-model",
-          "html": "<div class=\"quiz\" data-concept=\"upper-half-plane-model\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "raw",
@@ -60,11 +45,16 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n\n\n\n\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "upper-half-plane-model",
+          "html": "<div class=\"quiz\" data-concept=\"upper-half-plane-model\"></div>"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n<!-- ============================================================== -->\n"
         }
       ]
     },
@@ -73,30 +63,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"metric\">\n<h2>2. A ruler that depends on the height</h2>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>hyperbolic length</strong> of a path $z(t)=x(t)+iy(t)$ in $\\mathbb H$, $a\\le t\\le b$, is\n<p style=\"text-align:center\">$\\displaystyle \\int_a^b\\frac{\\sqrt{x'(t)^2+y'(t)^2}}{y(t)}\\,dt.$</p>\nThe <strong>distance</strong> $d(z,w)$ is the infimum of the lengths of all paths from $z$ to $w$.</div>\n<p>We also write $ds^2=\\frac{dx^2+dy^2}{y^2}$. A short step at the height $y$ has its usual length divided by $y$. Angles are the usual angles, because the factor is the same in all directions.</p>\n<p><strong>Examples.</strong> A horizontal segment of the usual length $L$ at the height $y$ has the length $\\frac Ly$. A vertical segment from the height $a$ to the height $b\\gt a$ has the length $\\int_a^b\\frac{dy}y=\\ln\\frac ba$.</p>\n<p>We want to go from $-2+i$ to $2+i$. The direct way at the height $1$ has the length $4$. Is there a shorter one?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"metric\">\n<h2>2. The hyperbolic metric</h2>\n<p>We give $\\mathbb{H}$ the Riemannian metric</p>\n<p style=\"text-align:center\">$ds^2 \\;=\\; \\dfrac{dx^2 + dy^2}{y^2}.$</p>\n<p>At height $y$, one Euclidean unit of length counts as $1/y$ hyperbolic units. So as $y \\to \\infty$ a Euclidean step contributes <em>less</em> hyperbolic length: the space feels \"compressed\" near the top of the plane. Concretely: a horizontal Euclidean segment from $(0,y)$ to $(L,y)$ has hyperbolic length $L/y$. Moving up, the <em>same hyperbolic step</em> requires an ever-larger Euclidean step. Near $y=0$, conversely, one hyperbolic unit is a tiny Euclidean sliver.</p>\n<p>The real axis $\\{y=0\\}$ is at infinite hyperbolic distance from every interior point: integrating $\\int_{\\epsilon}^{1} dy/y = -\\log\\epsilon$ diverges as $\\epsilon \\to 0^+$. The axis is the <strong>boundary at infinity</strong>, written $\\partial\\mathbb{H} = \\mathbb{R}\\cup\\{\\infty\\}$.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-uhp-ruler",
-            "title": "Up, across and down",
-            "hint": "choose the height $h$",
-            "figure": "ruler",
-            "controls": "<div class=\"row\"><label for=\"ru-h\">$h$</label><input id=\"ru-h\" type=\"range\" min=\"2\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The height of the path, in halves\"><span id=\"ru-h-v\" class=\"small\"></span></div>"
+            "widgetId": "w-metric",
+            "title": "W1 · Hyperbolic ruler",
+            "hint": "hover to see the $1/y$ scaling",
+            "svgId": "m-svg",
+            "viewBox": "0 0 620 360",
+            "readoutId": "m-out",
+            "bodyScript": "  const svg = $('#m-svg'), out = $('#m-out');\n  const W=620, H=360, padL=60, padR=40, padT=20, padB=40;\n  // viewport: x in [-3,3], y in [0.1, 5]\n  const xMin=-3, xMax=3, yMin=0.1, yMax=5;\n  function X(xx){ return padL + (xx-xMin)/(xMax-xMin) * (W-padL-padR); }\n  function Y(yy){ // y=0 at bottom\n    const plotH = H-padT-padB;\n    return padT + plotH - (yy-yMin)/(yMax-yMin) * plotH;\n  }\n  function InvY(py){\n    const plotH = H-padT-padB;\n    return yMin + (padT+plotH-py)/plotH * (yMax-yMin);\n  }\n  function InvX(px){ return xMin + (px-padL)/(W-padL-padR) * (xMax-xMin); }\n\n  function draw(cx, cy){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // background\n    svg.appendChild(SVG('rect',{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:'var(--bg)',stroke:'var(--line)'}));\n    // axes\n    const ax = SVG('line',{x1:padL,x2:W-padR,y1:Y(yMin),y2:Y(yMin),stroke:'var(--pink)','stroke-width':2});\n    svg.appendChild(ax);\n    const rl = SVG('text',{x:W-padR-4,y:Y(yMin)+16,'text-anchor':'end','font-size':12,fill:'var(--pink)'});\n    rl.textContent = 'real axis — boundary at infinity';\n    svg.appendChild(rl);\n    // horizontal reference lines at y=1,2,3,4\n    for(let yy=1; yy<=4; yy++){\n      svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(yy),y2:Y(yy),\n        stroke:'var(--line)','stroke-dasharray':'3 4'}));\n      const t = SVG('text',{x:padL-6,y:Y(yy)+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent = 'y='+yy;\n      svg.appendChild(t);\n    }\n    // vertical \"unit hyperbolic bar\" stacks at several x's\n    const xs = [-2,-1,0,1,2];\n    for(const xx of xs){\n      // draw bars that represent one hyperbolic unit of vertical length\n      // ds = dy/y, so a \"unit\" bar from y_0 upward goes to y_0 * e\n      let y0 = 0.2;\n      for(let k=0;k<4;k++){\n        const y1 = y0 * Math.E;\n        if(y1 > yMax) break;\n        svg.appendChild(SVG('line',{\n          x1:X(xx), x2:X(xx), y1:Y(y0), y2:Y(y1),\n          stroke: k%2===0 ? 'var(--blue)' : 'var(--cyan)',\n          'stroke-width':3, 'stroke-linecap':'round'\n        }));\n        y0 = y1;\n      }\n      const lab = SVG('text',{x:X(xx)+6,y:Y(0.25),'font-size':10,fill:'var(--mute)'});\n      lab.textContent = 'x='+xx;\n      svg.appendChild(lab);\n    }\n    // hover bar: Euclidean length 40 px, horizontal, centered at cursor\n    if(cx!==null){\n      const yy = InvY(cy);\n      if(yy > yMin && yy < yMax){\n        const barHalf = 20;\n        svg.appendChild(SVG('line',{\n          x1:cx-barHalf, x2:cx+barHalf, y1:cy, y2:cy,\n          stroke:'var(--yellow)','stroke-width':3,'stroke-linecap':'round'\n        }));\n        // vertical tick\n        svg.appendChild(SVG('circle',{cx, cy, r:4, fill:'var(--yellow)'}));\n        const xx = InvX(cx);\n        const dxCoord = 40 / (W-padL-padR) * (xMax-xMin);\n        const hypLen = dxCoord / yy;\n        out.textContent =\n          `cursor at z = ${xx.toFixed(2)} + ${yy.toFixed(2)} i\\n` +\n          `a Euclidean bar of 40 px ≈ ${dxCoord.toFixed(3)} coord units\\n` +\n          `its hyperbolic length ds = Δx / y = ${hypLen.toFixed(3)}\\n` +\n          `(near the real axis this blows up; far from it, it shrinks)`;\n      }\n    }\n  }\n\n  svg.addEventListener('mousemove', e=>{\n    const r = svg.getBoundingClientRect();\n    const sx = (e.clientX-r.left) * W/r.width;\n    const sy = (e.clientY-r.top)  * H/r.height;\n    draw(sx, sy);\n  });\n  svg.addEventListener('mouseleave', ()=>{ draw(null,null); out.textContent='hover inside the shaded region…'; });\n  draw(null,null);",
+            "layout": [
+              {
+                "kind": "svg",
+                "id": "m-svg",
+                "viewBox": "0 0 620 360",
+                "width": 620,
+                "height": 360
+              },
+              {
+                "kind": "readout",
+                "id": "m-out",
+                "content": "hover inside the shaded region…"
+              },
+              {
+                "kind": "raw",
+                "html": "<div class=\"small\">The bar drawn at the cursor has Euclidean length 40 px; its hyperbolic length is $40/y$ (in the units where one pixel of the $y$-axis is one coordinate unit).</div>"
+              }
+            ]
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>From the height $1$ down to the height $\\varepsilon$ the length is $\\ln\\frac1\\varepsilon$. This goes to $\\infty$ for $\\varepsilon\\to0$. So a traveller in $\\mathbb H$ never reaches the real axis. The real axis together with $\\infty$ is called the <strong>boundary at infinity</strong>.</p>\n<p>Areas are measured in the same way: a small piece at the height $y$ has its usual area divided by $y^2$. In the language of <a href=\"./riemannian-geometry.html\">Riemannian geometry</a> $\\mathbb H$ is a surface with the constant curvature $-1$.</p>"
         },
         {
           "type": "raw",
@@ -117,11 +115,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-metric"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n\n<!-- ============================================================== -->\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -130,29 +136,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"geod\">\n<h2>3. The shortest paths</h2>\n<div class=\"ok\"><strong>Theorem.</strong> Between two points $z,w\\in\\mathbb H$ there is exactly one shortest path. It is the part of the line through $z$ and $w$ between them. Its length is\n<p style=\"text-align:center\">$\\displaystyle d(z,w)=\\operatorname{arcosh}\\Bigl(1+\\frac{|z-w|^2}{2\\,\\operatorname{Im}z\\,\\operatorname{Im}w}\\Bigr).$</p></div>\n<p><strong>Proof for vertical lines.</strong> Let $z=x_0+ia$ and $w=x_0+ib$ with $a\\lt b$. Each path from $z$ to $w$ has the length</p>\n<p style=\"text-align:center\">$\\displaystyle \\int\\frac{\\sqrt{x'^2+y'^2}}y\\,dt\\ge\\int\\frac{y'}y\\,dt=\\ln\\frac ba.$</p>\n<p>Equality holds only if $x'=0$ and $y'\\ge0$ everywhere, so only for the vertical segment. The formula of the theorem gives the same: $\\cosh(\\ln\\frac ba)=\\frac12(\\frac ba+\\frac ab)=1+\\frac{(b-a)^2}{2ab}$. $\\square$</p>\n<p>In the next section we move every other pair of points to a vertical line.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"geod\">\n<h2>3. Geodesics</h2>\n<p>To minimize arc length $\\int \\sqrt{\\dot x^2+\\dot y^2}/y \\, dt$ is a clean calculus-of-variations problem whose answer is strikingly simple:</p>\n<div class=\"ok\"><strong>Theorem.</strong> The geodesics of $(\\mathbb{H}, ds^2 = (dx^2+dy^2)/y^2)$ are exactly:<br>\n(a) vertical half-lines $\\{x=c,\\, y>0\\}$, and<br>\n(b) Euclidean semicircles $\\{(x-c)^2 + y^2 = r^2,\\, y>0\\}$ whose centers lie on the real axis.</div>\n<p>Both cases meet the real axis at right angles, which is the hyperbolic-geometry statement that geodesics \"run off to infinity orthogonally to $\\partial\\mathbb{H}$\".</p>\n<p>Given two points $z,w \\in \\mathbb{H}$, the unique geodesic joining them is either a vertical line (if $\\mathrm{Re}\\,z = \\mathrm{Re}\\,w$) or the unique semicircle through $z$ and $w$ with center on $\\mathbb{R}$. The <strong>hyperbolic distance</strong> is</p>\n<p style=\"text-align:center\">$d(z,w) \\;=\\; \\operatorname{arcosh}\\!\\left( 1 + \\dfrac{|z-w|^2}{2\\,\\mathrm{Im}(z)\\,\\mathrm{Im}(w)} \\right).$</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-uhp-geodesic",
-            "title": "Two points and their line",
-            "hint": "drag $P$ and $Q$",
-            "figure": "geodesic"
+            "widgetId": "w-geod",
+            "title": "W2 · Geodesic drawer",
+            "hint": "drag the two points · unique hyperbolic geodesic",
+            "svgId": "g-svg",
+            "viewBox": "0 0 620 360",
+            "readoutId": "g-out",
+            "bodyScript": "  const svg=$('#g-svg'), out=$('#g-out');\n  const W=620, H=360, padL=60, padR=40, padT=20, padB=40;\n  const xMin=-3, xMax=3, yMin=0, yMax=5;\n  const plotH = H-padT-padB, plotW = W-padL-padR;\n  function X(xx){ return padL + (xx-xMin)/(xMax-xMin) * plotW; }\n  function Y(yy){ return padT + plotH - (yy-yMin)/(yMax-yMin) * plotH; }\n  function InvX(px){ return xMin + (px-padL)/plotW*(xMax-xMin); }\n  function InvY(py){ return yMin + (padT+plotH-py)/plotH*(yMax-yMin); }\n\n  let zA={x:-1.2, y:2.0}, zB={x:1.4, y:1.3};\n  let drag=null;\n\n  function drawBg(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:padL,y:padT,width:plotW,height:plotH,\n      fill:'var(--bg)',stroke:'var(--line)'}));\n    // real axis\n    svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(0),y2:Y(0),stroke:'var(--pink)','stroke-width':2}));\n    // grid\n    for(let gx=-3; gx<=3; gx++){\n      svg.appendChild(SVG('line',{x1:X(gx),x2:X(gx),y1:padT,y2:Y(0),\n        stroke:'var(--line)','stroke-dasharray':'2 5'}));\n    }\n    for(let gy=1; gy<=5; gy++){\n      svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(gy),y2:Y(gy),\n        stroke:'var(--line)','stroke-dasharray':'2 5'}));\n    }\n  }\n\n  function geodesic(za, zb){\n    // returns either {kind:'vert', x} or {kind:'semi', c, r}\n    if(Math.abs(za.x - zb.x) < 1e-6){\n      return {kind:'vert', x: za.x};\n    }\n    // center c on real axis: |za-c| = |zb-c| with za=x1+iy1, zb=x2+iy2\n    // (x1-c)^2 + y1^2 = (x2-c)^2 + y2^2\n    // c = ((x2^2+y2^2) - (x1^2+y1^2)) / (2(x2-x1))\n    const c = ((zb.x*zb.x + zb.y*zb.y) - (za.x*za.x + za.y*za.y)) / (2*(zb.x - za.x));\n    const r = Math.hypot(za.x - c, za.y);\n    return {kind:'semi', c, r};\n  }\n  function hypDist(za, zb){\n    const dx = za.x-zb.x, dy=za.y-zb.y;\n    const arg = 1 + (dx*dx + dy*dy)/(2*za.y*zb.y);\n    return Math.acosh(arg);\n  }\n\n  function draw(){\n    drawBg();\n    const g = geodesic(zA, zB);\n    if(g.kind === 'vert'){\n      svg.appendChild(SVG('line',{x1:X(g.x),x2:X(g.x),y1:Y(0),y2:padT,\n        stroke:'var(--yellow)','stroke-width':2.2}));\n    } else {\n      // full semicircle from (c-r,0) to (c+r,0) in upper half plane\n      const x1 = g.c - g.r, x2 = g.c + g.r;\n      // sweep-flag 0 for upper semicircle (since y axis is flipped in svg, need 1)\n      const d = `M ${X(x1)} ${Y(0)} A ${g.r/(xMax-xMin)*plotW} ${g.r/(yMax-yMin)*plotH} 0 0 1 ${X(x2)} ${Y(0)}`;\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)', 'stroke-width':2.2}));\n      // show center on real axis\n      svg.appendChild(SVG('circle',{cx:X(g.c),cy:Y(0),r:3,fill:'var(--pink)'}));\n    }\n    // points\n    for(const [p,name,col] of [[zA,'z',\n      'var(--blue)'],[zB,'w','var(--green)']]){\n      svg.appendChild(SVG('circle',{cx:X(p.x), cy:Y(p.y), r:7, fill:col, stroke:'var(--ink)','stroke-width':1.5,style:'cursor:grab'}));\n      const t = SVG('text',{x:X(p.x)+10, y:Y(p.y)-8, fill:col, 'font-size':13, 'font-weight':600});\n      t.textContent = name;\n      svg.appendChild(t);\n    }\n    const d = hypDist(zA, zB);\n    out.textContent =\n      `z = ${zA.x.toFixed(2)} + ${zA.y.toFixed(2)} i\\n` +\n      `w = ${zB.x.toFixed(2)} + ${zB.y.toFixed(2)} i\\n` +\n      `geodesic: ${g.kind==='vert'\n        ? 'vertical line x = '+g.x.toFixed(2)\n        : 'semicircle center '+g.c.toFixed(2)+', radius '+g.r.toFixed(2)}\\n`+\n      `hyperbolic distance d(z,w) = ${d.toFixed(4)}`;\n  }\n\n  function pointAt(e){\n    const r = svg.getBoundingClientRect();\n    return {\n      px:(e.clientX-r.left)*W/r.width,\n      py:(e.clientY-r.top )*H/r.height\n    };\n  }\n  function nearest(pt){\n    const dA = Math.hypot(pt.px-X(zA.x), pt.py-Y(zA.y));\n    const dB = Math.hypot(pt.px-X(zB.x), pt.py-Y(zB.y));\n    if(Math.min(dA,dB)>20) return null;\n    return dA<dB ? 'A':'B';\n  }\n  dragSurface(svg);\n  svg.addEventListener('pointerdown', e=>{ drag = nearest(pointAt(e)); });\n  window.addEventListener('pointermove', e=>{\n    if(!drag) return;\n    const p = pointAt(e);\n    const xx = Math.max(xMin+0.05, Math.min(xMax-0.05, InvX(p.px)));\n    const yy = Math.max(0.15, Math.min(yMax-0.05, InvY(p.py)));\n    if(drag==='A'){ zA={x:xx,y:yy}; } else { zB={x:xx,y:yy}; }\n    draw();\n  });\n  window.addEventListener('pointerup', ()=>{ drag=null; });\n  window.addEventListener('pointercancel', ()=>{ drag=null; });\n  draw();",
+            "layout": [
+              {
+                "kind": "svg",
+                "id": "g-svg",
+                "viewBox": "0 0 620 360",
+                "width": 620,
+                "height": 360
+              },
+              {
+                "kind": "readout",
+                "id": "g-out"
+              }
+            ]
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>On a curved surface, a path whose short pieces are all shortest paths is called a <strong>geodesic</strong>. In $\\mathbb H$ the long pieces are shortest paths too. The geodesics of $\\mathbb H$ meet the real axis at right angles, but they need an infinite length to get there.</p>"
         },
         {
           "type": "raw",
@@ -173,11 +183,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-geod"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n\n<!-- ============================================================== -->\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -186,37 +204,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sl2r\">\n<h2>4. Matrices move the plane</h2>\n<p>Which maps of $\\mathbb H$ keep all distances? The shift $z\\mapsto z+b$ does, because it does not change heights. The stretching $z\\mapsto az$ with $a\\gt0$ does too: it multiplies usual lengths and heights by the same number. The map $z\\mapsto-\\frac1z$ is less obvious.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"sl2r\">\n<h2>4. $\\mathrm{SL}_2(\\mathbb{R})$ acts on $\\mathbb{H}$</h2>\n<p>Let $g = \\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} \\in \\mathrm{SL}_2(\\mathbb{R})$ (so $ad-bc=1$). Its Möbius action is</p>\n<p style=\"text-align:center\">$g \\cdot z \\;=\\; \\dfrac{az+b}{cz+d}.$</p>\n<p>A two-line calculation verifies this preserves $\\mathbb{H}$:</p>\n<p style=\"text-align:center\">$\\mathrm{Im}(g\\cdot z) \\;=\\; \\dfrac{\\mathrm{Im}(z)}{|cz+d|^2}.$</p>\n<p>Since $|cz+d|^2 > 0$ whenever $\\mathrm{Im}(z)>0$, the image stays in $\\mathbb{H}$. A slightly longer computation shows this is an <em>isometry</em> for the hyperbolic metric: the scale factor $1/|cz+d|^2$ on Euclidean lengths exactly cancels the change in $1/y$.</p>\n<p>The action is <strong>transitive</strong>: any two points of $\\mathbb{H}$ can be swapped by some $g$. The <strong>stabilizer</strong> of $i$ is</p>\n<p style=\"text-align:center\">$\\mathrm{Stab}(i) \\;=\\; \\left\\{ \\begin{pmatrix}\\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta\\end{pmatrix} \\right\\} \\;=\\; \\mathrm{SO}(2),$</p>\n<p>so we get the homogeneous-space identification</p>\n<p style=\"text-align:center\">$\\mathbb{H} \\;\\cong\\; \\mathrm{SL}_2(\\mathbb{R})/\\mathrm{SO}(2).$</p>\n<p>The kernel of the action is $\\pm I$, so the effective isometry group is $\\mathrm{PSL}_2(\\mathbb{R}) = \\mathrm{SL}_2(\\mathbb{R})/\\{\\pm I\\}$; this is the full group of orientation-preserving hyperbolic isometries.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-uhp-inversion",
-            "title": "Two distances under $-\\frac1z$",
-            "hint": "drag $P$ and $Q$",
-            "figure": "inversion"
+            "widgetId": "w-sl2r",
+            "title": "W3 · $g \\cdot z$ action",
+            "hint": "tweak $a,b,c,d$ (constrained to $\\det=1$) · drag $z$",
+            "svgId": "s-svg",
+            "viewBox": "0 0 620 360",
+            "readoutId": "s-out",
+            "bodyScript": "  const svg=$('#s-svg'), out=$('#s-out');\n  const W=620,H=360,padL=60,padR=40,padT=20,padB=40;\n  const xMin=-3,xMax=3,yMin=0,yMax=5;\n  const plotH=H-padT-padB, plotW=W-padL-padR;\n  function X(xx){return padL+(xx-xMin)/(xMax-xMin)*plotW;}\n  function Y(yy){return padT+plotH-(yy-yMin)/(yMax-yMin)*plotH;}\n  function InvX(px){return xMin+(px-padL)/plotW*(xMax-xMin);}\n  function InvY(py){return yMin+(padT+plotH-py)/plotH*(yMax-yMin);}\n  const ia=$('#p-a'), ib=$('#p-b'), ic=$('#p-c');\n  const sa=$('#sa'), sb=$('#sb'), sc=$('#sc'), sd=$('#sd');\n  let z={x:-0.5, y:1.5}, drag=false;\n\n  function apply(a,b,c,d,zz){\n    // Möbius (az+b)/(cz+d), zz = x+iy\n    const re = zz.x, im = zz.y;\n    const nr = a*re + b, ni = a*im;\n    const dr = c*re + d, di = c*im;\n    const den = dr*dr + di*di;\n    return {\n      x:(nr*dr + ni*di)/den,\n      y:(ni*dr - nr*di)/den\n    };\n  }\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:padL,y:padT,width:plotW,height:plotH,\n      fill:'var(--bg)',stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(0),y2:Y(0),\n      stroke:'var(--pink)','stroke-width':2}));\n    for(let gx=-3;gx<=3;gx++) svg.appendChild(SVG('line',{x1:X(gx),x2:X(gx),y1:padT,y2:Y(0),\n      stroke:'var(--line)','stroke-dasharray':'2 5'}));\n    for(let gy=1;gy<=5;gy++) svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(gy),y2:Y(gy),\n      stroke:'var(--line)','stroke-dasharray':'2 5'}));\n\n    const a=parseFloat(ia.value), b=parseFloat(ib.value), c=parseFloat(ic.value);\n    // Solve for d so that a*d - b*c = 1 => d = (1 + b*c)/a (if a!=0) else require ...\n    let d;\n    if(Math.abs(a) > 1e-6) d = (1 + b*c)/a;\n    else d = null;\n    sa.textContent = a.toFixed(2);\n    sb.textContent = b.toFixed(2);\n    sc.textContent = c.toFixed(2);\n    sd.textContent = d===null ? '(a≈0, skip)' : d.toFixed(2);\n    if(d===null){ out.textContent='pick a ≠ 0 so d is well-defined'; return; }\n\n    // grid of sample points + their images\n    const samples = [];\n    for(let gx=-2; gx<=2; gx+=1){\n      for(let gy=0.5; gy<=3; gy+=0.75){\n        samples.push({x:gx, y:gy});\n      }\n    }\n    for(const s of samples){\n      const t = apply(a,b,c,d,s);\n      if(t.y <= 0 || t.y > yMax || t.x < xMin || t.x > xMax) continue;\n      svg.appendChild(SVG('circle',{cx:X(s.x),cy:Y(s.y),r:2,fill:'var(--mute)'}));\n      svg.appendChild(SVG('circle',{cx:X(t.x),cy:Y(t.y),r:3,fill:'var(--cyan)'}));\n    }\n    // the draggable point z\n    svg.appendChild(SVG('circle',{cx:X(z.x),cy:Y(z.y),r:7,fill:'var(--blue)',stroke:'var(--ink)','stroke-width':1.5,style:'cursor:grab'}));\n    const tz = apply(a,b,c,d,z);\n    if(tz.y > 0){\n      svg.appendChild(SVG('circle',{cx:X(tz.x),cy:Y(tz.y),r:7,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.5}));\n      const tl = SVG('text',{x:X(tz.x)+10,y:Y(tz.y)-8,fill:'var(--yellow)','font-size':13,'font-weight':600});\n      tl.textContent='g·z'; svg.appendChild(tl);\n    }\n    const lz = SVG('text',{x:X(z.x)+10,y:Y(z.y)-8,fill:'var(--blue)','font-size':13,'font-weight':600});\n    lz.textContent='z'; svg.appendChild(lz);\n\n    const det = a*d - b*c;\n    out.textContent =\n      `g = [[${a.toFixed(2)}, ${b.toFixed(2)}], [${c.toFixed(2)}, ${d.toFixed(2)}]]\\n` +\n      `det g = ${det.toFixed(3)}  (forced to 1)\\n` +\n      `z      = ${z.x.toFixed(3)} + ${z.y.toFixed(3)} i\\n` +\n      `g · z  = ${tz.x.toFixed(3)} + ${tz.y.toFixed(3)} i\\n` +\n      `Im(g·z) = ${tz.y.toFixed(3)} = Im(z)/|cz+d|² = ${(z.y/((c*z.x+d)**2 + (c*z.y)**2)).toFixed(3)}`;\n  }\n  [ia,ib,ic].forEach(el=>el.addEventListener('input',draw));\n  function pt(e){\n    const r=svg.getBoundingClientRect();\n    return {px:(e.clientX-r.left)*W/r.width, py:(e.clientY-r.top)*H/r.height};\n  }\n  dragSurface(svg);\n  svg.addEventListener('pointerdown',e=>{\n    const p=pt(e);\n    if(Math.hypot(p.px-X(z.x),p.py-Y(z.y))<18) drag=true;\n  });\n  window.addEventListener('pointermove',e=>{\n    if(!drag) return;\n    const p=pt(e);\n    z.x = Math.max(xMin+0.05, Math.min(xMax-0.05, InvX(p.px)));\n    z.y = Math.max(0.1, Math.min(yMax-0.05, InvY(p.py)));\n    draw();\n  });\n  window.addEventListener('pointerup',()=>drag=false);\n  window.addEventListener('pointercancel', ()=>drag=false);\n  draw();",
+            "layout": [
+              {
+                "kind": "raw",
+                "html": "<div class=\"row\">\n    <label for=\"p-a\">$a$</label><input type=\"range\" id=\"p-a\" min=\"-3\" max=\"3\" step=\"0.01\" value=\"1.2\">\n    <span id=\"sa\" class=\"small\"></span>\n    <label for=\"p-b\">$b$</label><input type=\"range\" id=\"p-b\" min=\"-3\" max=\"3\" step=\"0.01\" value=\"0.5\">\n    <span id=\"sb\" class=\"small\"></span>\n  </div>"
+              },
+              {
+                "kind": "raw",
+                "html": "<div class=\"row\">\n    <label for=\"p-c\">$c$</label><input type=\"range\" id=\"p-c\" min=\"-3\" max=\"3\" step=\"0.01\" value=\"0.3\">\n    <span id=\"sc\" class=\"small\"></span>\n    <label>$d$ (forced)</label>\n    <span id=\"sd\" class=\"small\" style=\"color:var(--yellow)\"></span>\n    <span class=\"small\">(adjusted so $ad-bc=1$)</span>\n  </div>"
+              },
+              {
+                "kind": "svg",
+                "id": "s-svg",
+                "viewBox": "0 0 620 360",
+                "width": 620,
+                "height": 360
+              },
+              {
+                "kind": "readout",
+                "id": "s-out"
+              }
+            ]
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-sl2r"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $g=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ be a real matrix with $ad-bc=1$. Then\n<p style=\"text-align:center\">$\\displaystyle g\\cdot z=\\frac{az+b}{cz+d}$</p>\nmaps $\\mathbb H$ to $\\mathbb H$, keeps all hyperbolic distances, and maps lines to lines.</div>\n<p><strong>Proof.</strong> A computation with $ad-bc=1$ gives</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Im}(g\\cdot z)=\\frac{\\operatorname{Im}z}{|cz+d|^2},\\qquad\\frac d{dz}(g\\cdot z)=\\frac1{(cz+d)^2}.$</p>\n<p>So the image has a positive height. A short step at $z$ is multiplied by $\\frac1{|cz+d|^2}$, and the height is divided by the same number. The quotient stays the same, and so does the length of each path. Möbius transformations map circles and straight lines to circles and straight lines and keep angles. The real axis is mapped to itself, so curves that meet it at right angles are mapped to curves of the same kind. $\\square$</p>\n<p>These matrices form the group $\\operatorname{SL}_2(\\mathbb R)$, and the product of matrices belongs to the composition of the maps. More on such maps is in the chapter on <a href=\"./mobius-transformations.html\">Möbius transformations</a>.</p>\n<p><strong>End of the proof in section 3.</strong> Let $L$ be a semicircle from $p$ to $q$ with $p\\lt q$. The map $z\\mapsto\\frac{z-q}{z-p}$ has <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> $q-p\\gt0$, and we can divide the matrix by $\\sqrt{q-p}$. It maps $q$ to $0$ and $p$ to $\\infty$, so it maps $L$ to the vertical line over $0$. There we know the shortest paths. The number $\\frac{|z-w|^2}{\\operatorname{Im}z\\operatorname{Im}w}$ does not change under $g$, because $|g\\cdot z-g\\cdot w|=\\frac{|z-w|}{|cz+d|\\,|cw+d|}$. So the formula for the distance holds everywhere. $\\square$</p>\n<p>The point $i$ can be moved to every point $x+iy$, by $z\\mapsto yz+x$. The matrices that keep $i$ fixed are the rotations $\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$, which form the group $\\operatorname{SO}(2)$. So $\\mathbb H$ is the quotient $\\operatorname{SL}_2(\\mathbb R)/\\operatorname{SO}(2)$.</p>"
+          "html": "\n\n<!-- ============================================================== -->\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -225,30 +263,41 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"iso\">\n<h2>5. Three kinds of symmetries</h2>\n<p>We now repeat one map again and again. The figure uses the matrices $\\begin{pmatrix}t&-1\\\\1&0\\end{pmatrix}$, so $z\\mapsto t-\\frac1z$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"iso\">\n<h2>5. Three isometry types</h2>\n<p>Conjugacy classes in $\\mathrm{PSL}_2(\\mathbb{R})$ are controlled by one invariant: $|\\tr\\,g| = |a+d|$. The trichotomy exactly parallels the classification of conic sections and of Möbius transformations of the sphere.</p>\n\n<table class=\"plain\">\n<thead><tr><th>type</th><th>trace</th><th>fixed points</th><th>geometry</th></tr></thead>\n<tbody>\n<tr><td><strong>elliptic</strong></td><td>$|\\tr\\,g| < 2$</td><td>one fixed point in $\\mathbb{H}$, one in lower half-plane</td><td>rotation about the fixed point (pure angular action)</td></tr>\n<tr><td><strong>parabolic</strong></td><td>$|\\tr\\,g| = 2$, $g\\ne\\pm I$</td><td>one fixed point on $\\partial\\mathbb{H}$ (real axis or $\\infty$)</td><td>horocycle flow — translations, e.g. $z\\mapsto z+1$</td></tr>\n<tr><td><strong>hyperbolic</strong></td><td>$|\\tr\\,g| > 2$</td><td>two fixed points on $\\partial\\mathbb{H}$</td><td>translation along the geodesic through the two fixed points</td></tr>\n</tbody>\n</table>\n\n<div class=\"note\"><strong>Why the trace?</strong> The fixed points of $z \\mapsto (az+b)/(cz+d)$ solve $cz^2 + (d-a)z - b = 0$; its discriminant is $(d-a)^2 + 4bc = (a+d)^2 - 4(ad-bc) = \\tr^2 - 4$. Sign of the discriminant = location of fixed points.</div>\n\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-uhp-types",
-            "title": "The same map twelve times",
-            "hint": "choose $t$",
-            "figure": "types",
-            "controls": "<div class=\"row\"><label for=\"ty-t\">$t$</label><input id=\"ty-t\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"6\" aria-label=\"The trace t, in halves\"><span id=\"ty-t-v\" class=\"small\"></span></div>"
+            "widgetId": "w-iso",
+            "title": "W4 · Isometry classifier",
+            "hint": "pick a type · watch the orbit of a point",
+            "svgId": "i-svg",
+            "viewBox": "0 0 620 340",
+            "readoutId": "i-out",
+            "bodyScript": "  const svg=$('#i-svg'), out=$('#i-out');\n  const par=$('#i-par'), lab=$('#i-lab');\n  const btns = $$('#w-iso button[data-t]');\n  let mode = 'e';\n  const W=620,H=340,padL=60,padR=40,padT=20,padB=40;\n  const xMin=-4,xMax=4,yMin=0,yMax=4.5;\n  const plotH=H-padT-padB, plotW=W-padL-padR;\n  function X(xx){return padL+(xx-xMin)/(xMax-xMin)*plotW;}\n  function Y(yy){return padT+plotH-(yy-yMin)/(yMax-yMin)*plotH;}\n\n  function apply(a,b,c,d,zz){\n    const re=zz.x, im=zz.y;\n    const nr=a*re+b, ni=a*im;\n    const dr=c*re+d, di=c*im;\n    const den=dr*dr+di*di;\n    return {x:(nr*dr+ni*di)/den, y:(ni*dr-nr*di)/den};\n  }\n\n  function matrixFor(t, u){\n    // return one-parameter subgroup elements\n    if(t==='e'){\n      // rotation about i by angle u*pi, preserving i\n      const th = u*Math.PI;\n      const c=Math.cos(th), s=Math.sin(th);\n      return {a:c,b:-s,c:s,d:c, trace:2*c, desc:`rotation about i, θ=${(th).toFixed(2)}, tr=${(2*c).toFixed(2)}`};\n    }\n    if(t==='p'){\n      // parabolic: z -> z + u ; matrix [[1,u],[0,1]]\n      return {a:1,b:u,c:0,d:1, trace:2, desc:`translation z↦z+${u.toFixed(2)}, tr=2 (parabolic)`};\n    }\n    // hyperbolic: diag(e^u, e^-u) -> z -> e^{2u} z, translates along imaginary axis geodesic\n    const e = Math.exp(u);\n    return {a:e,b:0,c:0,d:1/e, trace:e+1/e, desc:`dilation z↦${(e*e).toFixed(2)} z, tr=${(e+1/e).toFixed(2)}`};\n  }\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:padL,y:padT,width:plotW,height:plotH,\n      fill:'var(--bg)',stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(0),y2:Y(0),stroke:'var(--pink)','stroke-width':2}));\n\n    const u = parseFloat(par.value);\n    const M = matrixFor(mode, u);\n    lab.textContent = (mode==='e'? 'θ/π':'shift') + ' = ' + u.toFixed(2);\n\n    // fixed points\n    if(mode==='e'){\n      svg.appendChild(SVG('circle',{cx:X(0),cy:Y(1),r:6,fill:'var(--green)'}));\n      const t=SVG('text',{x:X(0)+9,y:Y(1)+4,fill:'var(--green)','font-size':12});\n      t.textContent='fixed i'; svg.appendChild(t);\n    } else if(mode==='p'){\n      // fixed point at infinity; draw arrow upward\n      const t=SVG('text',{x:W/2,y:padT+14,'text-anchor':'middle',fill:'var(--green)','font-size':12});\n      t.textContent='fixed point: ∞'; svg.appendChild(t);\n    } else {\n      svg.appendChild(SVG('circle',{cx:X(0),cy:Y(0),r:5,fill:'var(--green)'}));\n      const t=SVG('text',{x:X(0)+7,y:Y(0)-4,fill:'var(--green)','font-size':12});\n      t.textContent='fixed 0'; svg.appendChild(t);\n      const t2=SVG('text',{x:W/2,y:padT+14,'text-anchor':'middle',fill:'var(--green)','font-size':12});\n      t2.textContent='fixed points: 0 and ∞ (geodesic: imaginary axis)'; svg.appendChild(t2);\n      svg.appendChild(SVG('line',{x1:X(0),x2:X(0),y1:Y(0),y2:padT,stroke:'var(--cyan)','stroke-dasharray':'4 4','stroke-width':1.5}));\n    }\n\n    // orbit of a seed point\n    let seed = {x:0.8, y:1.2};\n    let z = {...seed};\n    const orbit=[{...z}];\n    for(let k=1;k<=8;k++){\n      z = apply(M.a,M.b,M.c,M.d, z);\n      if(z.y<=0 || z.y>yMax || z.x<xMin || z.x>xMax) break;\n      orbit.push({...z});\n    }\n    // backwards orbit\n    // inverse of [[a,b],[c,d]] with det=1 is [[d,-b],[-c,a]]\n    z = {...seed};\n    for(let k=1;k<=8;k++){\n      z = apply(M.d,-M.b,-M.c,M.a, z);\n      if(z.y<=0 || z.y>yMax || z.x<xMin || z.x>xMax) break;\n      orbit.unshift({...z});\n    }\n    for(let i=0;i<orbit.length;i++){\n      const p=orbit[i];\n      const isSeed = Math.abs(p.x-seed.x)<1e-6 && Math.abs(p.y-seed.y)<1e-6;\n      svg.appendChild(SVG('circle',{cx:X(p.x),cy:Y(p.y),\n        r: isSeed?6:4, fill: isSeed?'var(--yellow)':'var(--blue)',\n        stroke: isSeed?'var(--ink)':'none','stroke-width':1}));\n      if(i>0){\n        svg.appendChild(SVG('line',{x1:X(orbit[i-1].x),y1:Y(orbit[i-1].y),\n          x2:X(p.x),y2:Y(p.y),stroke:'var(--blue)','stroke-width':1,\n          'stroke-dasharray':'2 4','opacity':0.6}));\n      }\n    }\n\n    out.textContent =\n      `type: ${mode==='e'?'elliptic':mode==='p'?'parabolic':'hyperbolic'}\\n` +\n      `${M.desc}\\n` +\n      `orbit of yellow seed shown (forward & backward 8 steps each)`;\n  }\n\n  btns.forEach(b=>b.addEventListener('click',()=>{\n    btns.forEach(x=>x.classList.remove('active'));\n    b.classList.add('active');\n    mode = b.getAttribute('data-t');\n    // reset parameter sensible defaults\n    if(mode==='e'){ par.min=0.05; par.max=1.5; par.value=0.33; }\n    if(mode==='p'){ par.min=-2; par.max=2; par.value=0.7; }\n    if(mode==='h'){ par.min=-1.5; par.max=1.5; par.value=0.4; }\n    draw();\n  }));\n  par.addEventListener('input',draw);\n  draw();",
+            "layout": [
+              {
+                "kind": "raw",
+                "html": "<div class=\"row\">\n    <button data-t=\"e\" class=\"active\">elliptic (rotation)</button>\n    <button data-t=\"p\">parabolic (translation)</button>\n    <button data-t=\"h\">hyperbolic (axis translation)</button>\n  </div>"
+              },
+              {
+                "kind": "raw",
+                "html": "<div class=\"row\">\n    <label for=\"i-par\">parameter <span id=\"i-lab\"></span></label>\n    <input type=\"range\" id=\"i-par\" min=\"0.05\" max=\"1.5\" step=\"0.01\" value=\"0.5\">\n  </div>"
+              },
+              {
+                "kind": "svg",
+                "id": "i-svg",
+                "viewBox": "0 0 620 340",
+                "width": 620,
+                "height": 340
+              },
+              {
+                "kind": "readout",
+                "id": "i-out"
+              }
+            ]
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>A fixed point of $z\\mapsto\\frac{az+b}{cz+d}$ solves $cz^2+(d-a)z-b=0$. If $c\\ne0$, this is a quadratic equation with real coefficients and the discriminant</p>\n<p style=\"text-align:center\">$\\displaystyle (d-a)^2+4bc=(a+d)^2-4.$</p>\n<p>So the <strong>trace</strong> $\\operatorname{tr}g=a+d$ decides. If $c=0$, one fixed point is $\\infty$. The table contains this case too. It is about matrices $g\\ne\\pm I$.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th></th><th>trace</th><th>fixed points</th><th>example</th></tr></thead>\n<tbody>\n<tr><th>elliptic</th><td>$|\\operatorname{tr}g|\\lt2$</td><td>one in $\\mathbb H$</td><td>$-\\frac1z$, a half turn round $i$</td></tr>\n<tr><th>parabolic</th><td>$|\\operatorname{tr}g|=2$</td><td>one on the boundary</td><td>$z+1$</td></tr>\n<tr><th>hyperbolic</th><td>$|\\operatorname{tr}g|\\gt2$</td><td>two on the boundary</td><td>$4z$</td></tr>\n</tbody></table>\n<p>An elliptic map is a rotation round its fixed point. A hyperbolic map moves the line between its two fixed points along itself. The map $z\\mapsto4z$ moves each point $iy$ by the distance $\\ln4$. A parabolic map has no point that it moves least: $z\\mapsto z+1$ moves points at a great height only a little, but no point stays.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The maps that keep hyperbolic distances and the orientation are exactly the maps $z\\mapsto g\\cdot z$ with $g\\in\\operatorname{SL}_2(\\mathbb R)$. Two matrices give the same map exactly if they are equal up to the sign. So this group is $\\operatorname{PSL}_2(\\mathbb R)=\\operatorname{SL}_2(\\mathbb R)/\\{\\pm I\\}$.</div>\n<p><strong>Idea of the proof.</strong> Let $f$ keep distances and the orientation. We can move $f(i)$ back to $i$ and then rotate, so that $f$ also fixes the point $2i$. A point $z$ is determined by its distances to $i$ and to $2i$, up to the reflection $z\\mapsto-\\bar z$. So $f$ maps each $z$ to $z$ or to $-\\bar z$. Because $f$ is continuous, the choice is the same everywhere, and $f$ is the identity or this reflection. But the reflection changes the orientation. $\\square$</p>"
         },
         {
           "type": "raw",
@@ -261,11 +310,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-iso"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n\n<!-- ============================================================== -->\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -274,37 +331,49 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tri\">\n<h2>6. Triangles</h2>\n<p>Three points that do not lie on one line are the corners of a triangle. Its sides are parts of lines of $\\mathbb H$. We measure the angles between the tangents at the corners.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"tri\">\n<h2>6. Hyperbolic triangles</h2>\n<p>Take three points in $\\mathbb{H}$ and connect them with geodesic arcs. Because the geometry has curvature $-1$, the <a href=\"./differential-geometry.html#gaussbonnet\" data-auto-inline-link=\"1\" data-concept-id=\"gauss-bonnet\" data-blurb=\"Total Gaussian curvature of a closed oriented surface is 2πχ(S): curvature is pinned to topology, with a local version tying K, geodesic curvature, and exterior angles to 2π.\">Gauss–Bonnet theorem</a> specializes to the following gem.</p>\n<div class=\"ok\"><strong>Theorem (Gauss–Bonnet in $\\mathbb{H}$).</strong> Let $\\Delta$ be a geodesic triangle with angles $\\alpha,\\beta,\\gamma$. Then<br>\n$\\operatorname{area}(\\Delta) \\;=\\; \\pi - (\\alpha + \\beta + \\gamma).$</div>\n<p>Three things to notice:</p>\n<ul>\n  <li>The angle sum is <em>always less than $\\pi$</em> — the hallmark of negative curvature.</li>\n  <li>Area is bounded: no hyperbolic triangle has area more than $\\pi$ (the limit is the <em>ideal triangle</em> with all three vertices on $\\partial\\mathbb{H}$, angles all $0$, area exactly $\\pi$).</li>\n  <li>Scaling is impossible: a hyperbolic triangle with prescribed angles has a unique size. You cannot shrink it and keep the angles.</li>\n</ul>\n\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-uhp-triangle",
-            "title": "Angles and area",
-            "hint": "drag the corners",
-            "figure": "triangle"
+            "widgetId": "w-tri",
+            "title": "W5 · Hyperbolic triangle",
+            "hint": "drag the three vertices",
+            "svgId": "t-svg",
+            "viewBox": "0 0 620 380",
+            "readoutId": "t-out",
+            "bodyScript": "  const svg=$('#t-svg'), out=$('#t-out');\n  const W=620,H=380,padL=60,padR=40,padT=20,padB=40;\n  const xMin=-3,xMax=3,yMin=0,yMax=4.5;\n  const plotH=H-padT-padB, plotW=W-padL-padR;\n  function X(xx){return padL+(xx-xMin)/(xMax-xMin)*plotW;}\n  function Y(yy){return padT+plotH-(yy-yMin)/(yMax-yMin)*plotH;}\n  function InvX(px){return xMin+(px-padL)/plotW*(xMax-xMin);}\n  function InvY(py){return yMin+(padT+plotH-py)/plotH*(yMax-yMin);}\n\n  let V = [{x:-1.5, y:0.8}, {x:1.2, y:0.9}, {x:-0.2, y:2.5}];\n  let drag=null;\n\n  function geodesic(za, zb){\n    if(Math.abs(za.x-zb.x)<1e-4) return {kind:'vert', x:za.x};\n    const c = ((zb.x*zb.x+zb.y*zb.y) - (za.x*za.x+za.y*za.y)) / (2*(zb.x-za.x));\n    const r = Math.hypot(za.x-c, za.y);\n    return {kind:'semi', c, r};\n  }\n\n  // tangent vector to a geodesic at point z, pointing toward w\n  function tangent(z, w, g){\n    if(g.kind==='vert'){\n      // along +y if w above, -y if below\n      return {x:0, y: (w.y>z.y?1:-1)};\n    }\n    // at z=(x,y) on circle (X-c)^2+Y^2=r^2, tangent direction rotate radial by 90°\n    const rx = z.x - g.c, ry = z.y;\n    // tangent perpendicular to radial. Two choices; pick one whose forward direction approaches w along the arc\n    let tx = -ry, ty = rx;\n    // dot with (w-z); if negative flip\n    if( (tx*(w.x-z.x) + ty*(w.y-z.y)) < 0 ){ tx = -tx; ty = -ty; }\n    const L = Math.hypot(tx,ty) || 1;\n    return {x:tx/L, y:ty/L};\n  }\n  function angleAt(vertex, other1, other2){\n    const g1 = geodesic(vertex, other1);\n    const g2 = geodesic(vertex, other2);\n    const t1 = tangent(vertex, other1, g1);\n    const t2 = tangent(vertex, other2, g2);\n    const cosA = t1.x*t2.x + t1.y*t2.y;\n    return Math.acos(Math.max(-1, Math.min(1, cosA)));\n  }\n\n  function drawArc(g){\n    if(g.kind==='vert'){\n      const el=SVG('line',{x1:X(g.x),x2:X(g.x),y1:padT,y2:Y(0),\n        stroke:'var(--blue)','stroke-width':1,'stroke-dasharray':'1 3','opacity':0.5});\n      svg.appendChild(el);\n    } else {\n      const x1=g.c-g.r, x2=g.c+g.r;\n      const el=SVG('path',{d:`M ${X(x1)} ${Y(0)} A ${g.r/(xMax-xMin)*plotW} ${g.r/(yMax-yMin)*plotH} 0 0 1 ${X(x2)} ${Y(0)}`,\n        fill:'none',stroke:'var(--blue)','stroke-width':1,'stroke-dasharray':'1 3','opacity':0.5});\n      svg.appendChild(el);\n    }\n  }\n  function drawSide(za, zb){\n    const g = geodesic(za,zb);\n    if(g.kind==='vert'){\n      svg.appendChild(SVG('line',{x1:X(za.x),y1:Y(za.y),x2:X(zb.x),y2:Y(zb.y),\n        stroke:'var(--yellow)','stroke-width':2.2}));\n      return;\n    }\n    // arc from za to zb along the circle of center c radius r, upper half\n    // parameterize angles\n    const a1 = Math.atan2(za.y, za.x-g.c);\n    const a2 = Math.atan2(zb.y, zb.x-g.c);\n    // sweep along angle from a1 to a2 in upper half (both in (0,pi))\n    // use large-arc-flag based on which way we go\n    const cx = X(g.c), cy = Y(0);\n    const rx = g.r/(xMax-xMin)*plotW;\n    const ry = g.r/(yMax-yMin)*plotH;\n    // figure out sweep\n    const sweep = a1 > a2 ? 1 : 0;\n    const d = `M ${X(za.x)} ${Y(za.y)} A ${rx} ${ry} 0 0 ${sweep} ${X(zb.x)} ${Y(zb.y)}`;\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)','stroke-width':2.2}));\n  }\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:padL,y:padT,width:plotW,height:plotH,\n      fill:'var(--bg)',stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(0),y2:Y(0),stroke:'var(--pink)','stroke-width':2}));\n\n    // complete geodesics (dashed)\n    for(let i=0;i<3;i++){\n      const j=(i+1)%3;\n      drawArc(geodesic(V[i], V[j]));\n    }\n    // triangle sides\n    for(let i=0;i<3;i++){\n      const j=(i+1)%3;\n      drawSide(V[i], V[j]);\n    }\n    // vertices\n    const names=['A','B','C'];\n    const cols=['var(--blue)','var(--green)','var(--cyan)'];\n    for(let i=0;i<3;i++){\n      svg.appendChild(SVG('circle',{cx:X(V[i].x),cy:Y(V[i].y),r:7,fill:cols[i],stroke:'var(--ink)','stroke-width':1.5,style:'cursor:grab'}));\n      const t=SVG('text',{x:X(V[i].x)+10,y:Y(V[i].y)-8,fill:cols[i],'font-size':13,'font-weight':600});\n      t.textContent = names[i]; svg.appendChild(t);\n    }\n\n    // angles\n    const a = angleAt(V[0], V[1], V[2]);\n    const b = angleAt(V[1], V[0], V[2]);\n    const c = angleAt(V[2], V[0], V[1]);\n    const sum = a+b+c;\n    const area = Math.PI - sum;\n\n    out.textContent =\n      `angle α @ A = ${(a*180/Math.PI).toFixed(1)}°\\n`+\n      `angle β @ B = ${(b*180/Math.PI).toFixed(1)}°\\n`+\n      `angle γ @ C = ${(c*180/Math.PI).toFixed(1)}°\\n`+\n      `sum         = ${(sum*180/Math.PI).toFixed(1)}°  (always < 180°)\\n`+\n      `area  = π − (α+β+γ) = ${area.toFixed(4)}`;\n  }\n\n  function pt(e){\n    const r=svg.getBoundingClientRect();\n    return {px:(e.clientX-r.left)*W/r.width, py:(e.clientY-r.top)*H/r.height};\n  }\n  dragSurface(svg);\n  svg.addEventListener('pointerdown',e=>{\n    const p=pt(e);\n    let best=-1, bd=20;\n    for(let i=0;i<3;i++){\n      const d=Math.hypot(p.px-X(V[i].x), p.py-Y(V[i].y));\n      if(d<bd){ bd=d; best=i; }\n    }\n    if(best>=0) drag=best;\n  });\n  window.addEventListener('pointermove',e=>{\n    if(drag===null) return;\n    const p=pt(e);\n    const xx=Math.max(xMin+0.05,Math.min(xMax-0.05,InvX(p.px)));\n    const yy=Math.max(0.15,Math.min(yMax-0.05,InvY(p.py)));\n    V[drag] = {x:xx, y:yy};\n    draw();\n  });\n  window.addEventListener('pointerup',()=>drag=null);\n  window.addEventListener('pointercancel', ()=>drag=null);\n  draw();",
+            "layout": [
+              {
+                "kind": "svg",
+                "id": "t-svg",
+                "viewBox": "0 0 620 380",
+                "width": 620,
+                "height": 380
+              },
+              {
+                "kind": "readout",
+                "id": "t-out"
+              }
+            ]
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-tri"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> A triangle with the angles $\\alpha,\\beta,\\gamma$, measured in radians, has the area $\\pi-(\\alpha+\\beta+\\gamma)$.</div>\n<p><strong>Proof.</strong> First let the third corner be $\\infty$: two sides are vertical, and their distance on the picture is finite. By a stretching and a shift the third side lies on the unit circle. Let the vertical sides be at $x=\\cos(\\pi-\\alpha)$ and $x=\\cos\\beta$. Then $\\alpha$ and $\\beta$ are the angles at the two corners, and the area is</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_{\\cos(\\pi-\\alpha)}^{\\cos\\beta}\\int_{\\sqrt{1-x^2}}^\\infty\\frac{dy}{y^2}\\,dx=\\int_{\\cos(\\pi-\\alpha)}^{\\cos\\beta}\\frac{dx}{\\sqrt{1-x^2}}=\\pi-\\alpha-\\beta.$</p>\n<p>Now let the corners $A,B,C$ all lie in $\\mathbb H$. We move the plane so that the side $AB$ becomes vertical, with $B$ above $A$. The triangle $ABC$ is the triangle $A,C,\\infty$ without the triangle $B,C,\\infty$. Let $\\delta$ be the angle at $C$ in the second one. The first one has the angles $\\alpha$ and $\\gamma+\\delta$, the second one has $\\pi-\\beta$ and $\\delta$. The difference of the areas is</p>\n<p style=\"text-align:center\">$\\displaystyle (\\pi-\\alpha-\\gamma-\\delta)-(\\pi-(\\pi-\\beta)-\\delta)=\\pi-\\alpha-\\beta-\\gamma.\\qquad\\square$</p>\n<p>What follows from this?</p>\n<ul>\n<li>The angle sum is always less than $\\pi$, so less than $180^\\circ$.</li>\n<li>No triangle has an area larger than $\\pi$. The area is equal to $\\pi$ if all three corners lie on the boundary.</li>\n<li>The angles determine the size. Two triangles with the same angles have the same area, and one can be mapped to the other by a map that keeps distances. There are no enlarged copies.</li>\n</ul>\n<p>This is a special case of the theorem of Gauss and Bonnet, in which the area is multiplied by the curvature. On a sphere of radius $1$ the angle sum is $\\pi$ plus the area.</p>"
+          "html": "\n\n<!-- ============================================================== -->\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -313,37 +382,54 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"disk\">\n<h2>7. The same plane as a disk</h2>\n<p>In the half-plane the boundary point $\\infty$ looks different from the others. The map</p>\n<p style=\"text-align:center\">$\\displaystyle w=\\frac{z-i}{z+i}$</p>\n<p>gives a picture without this defect. It maps $\\mathbb H$ to the disk $\\mathbb D=\\{w\\in\\mathbb C:|w|\\lt1\\}$, and $i$ to the centre.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"disk\">\n<h2>7. The Poincaré disk</h2>\n<p>The upper half-plane has a cousin: the <strong>Poincaré disk</strong></p>\n<p style=\"text-align:center\">$\\mathbb{D} \\;=\\; \\{ z \\in \\mathbb{C} : |z| < 1 \\}, \\qquad ds^2 \\;=\\; \\dfrac{4\\,|dz|^2}{(1-|z|^2)^2}.$</p>\n<p>The <strong>Cayley transform</strong></p>\n<p style=\"text-align:center\">$\\Phi(z) \\;=\\; \\dfrac{z - i}{z + i} \\;:\\; \\mathbb{H} \\xrightarrow{\\ \\sim\\ } \\mathbb{D}$</p>\n<p>is a biholomorphic isometry. It sends $i \\mapsto 0$, the real axis $\\mathbb{R}\\cup\\{\\infty\\}$ to the unit circle, and maps vertical half-lines / semicircles perpendicular to $\\mathbb{R}$ to arcs of circles meeting the unit circle at right angles.</p>\n<p>The disk model is visually democratic: the action of rotations about the origin is obvious, and the whole infinite plane is compressed into a bounded picture. It is the model Escher used for his <em>Circle Limit</em> woodcuts — the fish at the \"edge\" are the same hyperbolic size as those at the center; the Euclidean shrinking by the factor $(1-|z|^2)/2$ exactly compensates.</p>\n<p>Both models sit inside a common family called the <em>Klein/projective</em> and <em>hyperboloid</em> models; all are isometric, and for different questions different models are most convenient.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-uhp-disk",
-            "title": "Two pictures of one plane",
-            "hint": "drag $P$",
-            "figure": "disk"
+            "widgetId": "w-disk",
+            "title": "W6 · Half-plane ↔ Disk",
+            "hint": "slide the Cayley interpolation",
+            "svgId": "d-svg",
+            "viewBox": "0 0 620 360",
+            "readoutId": "d-out",
+            "bodyScript": "  const svg=$('#d-svg'), out=$('#d-out');\n  const tS=$('#d-t'), tL=$('#d-tlab');\n  const W=620,H=360;\n  // Left panel: H model; Right panel: D model. At t=0 show H only; at t=1 show D only; between, interpolate overlay morph.\n  // Simpler: show both side by side always, but apply Cayley morph by t to the same set of geodesics.\n  // We'll morph each geodesic from its H-representation to its D-representation.\n\n  // Viewport maps: entire svg is one canvas, center\n  const cx=W/2, cy=180, R=140; // disk radius\n  // half-plane viewport: x in [-3,3], y in [0,3]\n  function Hmap(z){ // z = x+iy -> canvas\n    const xm=-3,xM=3,ym=0,yM=3;\n    return {\n      X: cx + (z.x - 0)/(xM-xm) * (R*2),  // wider\n      Y: cy + (yM - z.y)/(yM-ym) * (R*1.2) - R*0.6\n    };\n  }\n  // Cayley transform z -> (z-i)/(z+i)\n  function cayley(z){\n    // (x + (y-1)i) / (x + (y+1)i)\n    const nr=z.x, ni=z.y-1;\n    const dr=z.x, di=z.y+1;\n    const den=dr*dr+di*di;\n    return {x:(nr*dr+ni*di)/den, y:(ni*dr-nr*di)/den};\n  }\n  // Disk model canvas coords: unit disk mapped to circle of radius R centered at (cx,cy)\n  function Dmap(z){\n    return { X: cx + z.x*R, Y: cy - z.y*R };\n  }\n  function lerp(a,b,t){return a+(b-a)*t;}\n  function mapZ(z, t){\n    // t=0: H position; t=1: D position; linear interp of screen coords\n    const pH = Hmap(z);\n    const zd = cayley(z);\n    const pD = Dmap(zd);\n    return { X: lerp(pH.X, pD.X, t), Y: lerp(pH.Y, pD.Y, t) };\n  }\n\n  // Build several sample geodesics as lists of sample points in H, then draw by lerping through cayley\n  function buildGeodesics(){\n    const list=[];\n    // vertical lines at x = -1, 0, 1\n    for(const x0 of [-1.5,-0.5,0,0.5,1.5]){\n      const pts=[];\n      for(let y=0.03; y<=3; y+=0.05) pts.push({x:x0, y});\n      list.push({pts, color:'var(--blue)'});\n    }\n    // semicircles with varying centers and radii\n    for(const [c0,r0] of [[0,1],[0,2],[-1,0.8],[1,0.8],[0.5,1.5],[-0.5,1.5]]){\n      const pts=[];\n      for(let th=Math.PI*0.02; th<=Math.PI*0.98; th+=Math.PI*0.02){\n        pts.push({x: c0 + r0*Math.cos(th), y: r0*Math.sin(th)});\n      }\n      list.push({pts, color:'var(--cyan)'});\n    }\n    return list;\n  }\n  const GEOS = buildGeodesics();\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = parseFloat(tS.value);\n    tL.textContent = 't = '+t.toFixed(2);\n\n    // background: real axis / disk boundary morph\n    // H: real axis is horizontal at cy+R*0.6 from Hmap(x,0)\n    // D: boundary is circle of radius R\n    // Interpolate: draw a curve that morphs from segment to circle. Do it by sampling.\n    const bd=[]; // points on boundary\n    const N=96;\n    for(let i=0;i<=N;i++){\n      const u=i/N; // 0..1\n      // in H: points (x, 0) for x in [-3,3], i.e. along real axis boundary\n      // map to unit circle via t=infinity of cayley? Problem: cayley of real axis is unit circle but sending ∞ to 1.\n      // Let's just draw boundary by interpolation in screen space between the two configurations independently.\n      // H boundary: horizontal line from Hmap({-3,0}) to Hmap({3,0})\n      const hx = lerp(Hmap({x:-3,y:0}).X, Hmap({x:3,y:0}).X, u);\n      const hy = Hmap({x:0,y:0}).Y;\n      // D boundary: circle\n      const th = Math.PI - u*2*Math.PI; // sweep\n      const dxp = cx + R*Math.cos(th), dyp = cy - R*Math.sin(th);\n      bd.push({ x: lerp(hx, dxp, t), y: lerp(hy, dyp, t) });\n    }\n    let pathD='M '+bd[0].x+' '+bd[0].y;\n    for(let i=1;i<bd.length;i++) pathD += ` L ${bd[i].x} ${bd[i].y}`;\n    svg.appendChild(SVG('path',{d:pathD, fill:'none', stroke:'var(--pink)', 'stroke-width':2}));\n\n    // geodesics\n    for(const g of GEOS){\n      let d='';\n      for(let i=0;i<g.pts.length;i++){\n        const p = mapZ(g.pts[i], t);\n        d += (i===0?'M ':' L ') + p.X + ' ' + p.Y;\n      }\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:g.color, 'stroke-width':1.6, opacity:0.85}));\n    }\n\n    // mark i (center of disk model)\n    const pi = mapZ({x:0,y:1}, t);\n    svg.appendChild(SVG('circle',{cx:pi.X, cy:pi.Y, r:5, fill:'var(--yellow)'}));\n    const lbl = SVG('text',{x:pi.X+8, y:pi.Y-6, fill:'var(--yellow)','font-size':12});\n    lbl.textContent = (t<0.5? 'i' : '0 (=Φ(i))');\n    svg.appendChild(lbl);\n  }\n  tS.addEventListener('input', draw);\n  draw();",
+            "layout": [
+              {
+                "kind": "raw",
+                "html": "<div class=\"row\">\n    <label for=\"d-t\">t (0 = $\\mathbb{H}$, 1 = $\\mathbb{D}$)</label>\n    <input type=\"range\" id=\"d-t\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0\">\n    <span id=\"d-tlab\" class=\"small\"></span>\n  </div>"
+              },
+              {
+                "kind": "svg",
+                "id": "d-svg",
+                "viewBox": "0 0 620 360",
+                "width": 620,
+                "height": 360
+              },
+              {
+                "kind": "readout",
+                "id": "d-out",
+                "content": "The same set of geodesics shown in both models. Vertical lines become diameters; semicircles become arcs perpendicular to the unit circle."
+              }
+            ]
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-disk"
         },
         {
           "type": "raw",
-          "html": "<p>We take over the distances from $\\mathbb H$. Then a short step at $w$ has its usual length multiplied by $\\frac2{1-|w|^2}$. The lines of $\\mathbb H$ become the diameters and the arcs of circles that meet the edge at right angles. The distance from the centre to $w$ is $\\ln\\frac{1+|w|}{1-|w|}$.</p>\n<p>The disk shows the rotations round $i$ as usual rotations round the centre. The artist Escher used it for his pictures \"Circle Limit\": all fish have the same hyperbolic size, although they look smaller and smaller near the edge. The map is also an example for the theorem of Riemann in <a href=\"./complex-analysis.html\">complex analysis</a>: a disk and a half-plane are the same for <a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">holomorphic functions</a>.</p>"
+          "html": "\n\n<!-- ============================================================== -->\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -352,43 +438,87 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sl2z\">\n<h2>8. Whole numbers and a tile</h2>\n<p>Now take only the matrices with whole numbers and determinant $1$. They form the <strong>modular group</strong> $\\operatorname{SL}_2(\\mathbb Z)$. Two of its maps are</p>\n<p style=\"text-align:center\">$\\displaystyle T:\\ z\\mapsto z+1,\\qquad S:\\ z\\mapsto-\\frac1z.$</p>\n<p>How far can we move a point with them?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"sl2z\">\n<h2>8. Preview: the modular group $\\mathrm{SL}_2(\\mathbb{Z})$</h2>\n<p>Inside $\\mathrm{SL}_2(\\mathbb{R})$ sits the subgroup</p>\n<p style=\"text-align:center\">$\\mathrm{SL}_2(\\mathbb{Z}) \\;=\\; \\left\\{\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} : a,b,c,d\\in\\mathbb{Z},\\ ad-bc=1\\right\\}.$</p>\n<p>This is the <strong>modular group</strong>. Because it is discrete, its action on $\\mathbb{H}$ is <em>properly discontinuous</em>: every point has a neighborhood only finitely many of whose translates meet it. The quotient $\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}$ is therefore a reasonable space (it is a non-compact orbifold of finite hyperbolic area $\\pi/3$).</p>\n<p>$\\mathrm{SL}_2(\\mathbb{Z})$ is generated by</p>\n<p style=\"text-align:center\">$T \\;=\\; \\begin{pmatrix}1&1\\\\0&1\\end{pmatrix} : z \\mapsto z+1, \\qquad S \\;=\\; \\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix} : z \\mapsto -1/z.$</p>\n<p>A <strong>fundamental domain</strong> for the action is the \"ice-cream cone\"</p>\n<p style=\"text-align:center\">$F \\;=\\; \\left\\{ z \\in \\mathbb{H} : |\\mathrm{Re}\\,z| \\le \\tfrac{1}{2},\\ |z| \\ge 1 \\right\\}.$</p>\n<p>Every $\\mathrm{SL}_2(\\mathbb{Z})$-orbit meets $F$, and meets its interior exactly once (identifications on the boundary identify $z \\sim z+1$ along the vertical walls, and $z \\sim -1/z$ along the lower arc). Tiling $\\mathbb{H}$ with translates of $F$ gives the famous modular tessellation.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "hyperbolic-planes",
+          "id": "w-tile",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-uhp-tile",
-            "title": "Into the tile",
-            "hint": "use the buttons to move the yellow point",
-            "figure": "tile",
-            "controls": "<div class=\"row\" id=\"ti-m\" role=\"group\" aria-label=\"Move the point\"><button type=\"button\" data-v=\"T\">$z+1$</button><button type=\"button\" data-v=\"U\">$z-1$</button><button type=\"button\" data-v=\"S\">$-\\frac1z$</button><button type=\"button\" data-v=\"R\">start again</button></div>"
+            "widgetId": "w-tile",
+            "title": "W7 · $\\mathrm{SL}_2(\\mathbb{Z})$ fundamental domain",
+            "hint": "toggle translates under $T$ and $S$",
+            "svgId": "tl-svg",
+            "viewBox": "0 0 680 380",
+            "readoutId": "tl-out",
+            "buttons": [
+              {
+                "label": "show F",
+                "id": "tl-show",
+                "className": "active"
+              },
+              {
+                "label": "add $T$-translates",
+                "id": "tl-T"
+              },
+              {
+                "label": "add $S$-translates",
+                "id": "tl-S"
+              },
+              {
+                "label": "add deeper tiles",
+                "id": "tl-deeper"
+              },
+              {
+                "label": "reset",
+                "id": "tl-reset"
+              }
+            ],
+            "layout": [
+              {
+                "kind": "row",
+                "buttons": [
+                  {
+                    "label": "show F",
+                    "id": "tl-show",
+                    "className": "active"
+                  },
+                  {
+                    "label": "add $T$-translates",
+                    "id": "tl-T"
+                  },
+                  {
+                    "label": "add $S$-translates",
+                    "id": "tl-S"
+                  },
+                  {
+                    "label": "add deeper tiles",
+                    "id": "tl-deeper"
+                  },
+                  {
+                    "label": "reset",
+                    "id": "tl-reset"
+                  }
+                ]
+              },
+              {
+                "kind": "svg",
+                "id": "tl-svg",
+                "viewBox": "0 0 680 380",
+                "width": 680,
+                "height": 380
+              },
+              {
+                "kind": "readout",
+                "id": "tl-out"
+              }
+            ],
+            "bodyScript": "  const svg=$('#tl-svg'), out=$('#tl-out');\n  const btnShow=$('#tl-show'), btnT=$('#tl-T'), btnS=$('#tl-S'), btnDeep=$('#tl-deeper'), btnR=$('#tl-reset');\n  const W=680,H=380,padL=40,padR=40,padT=20,padB=40;\n  const xMin=-2.5,xMax=2.5,yMin=0,yMax=3;\n  const plotH=H-padT-padB, plotW=W-padL-padR;\n  function X(xx){return padL+(xx-xMin)/(xMax-xMin)*plotW;}\n  function Y(yy){return padT+plotH-(yy-yMin)/(yMax-yMin)*plotH;}\n\n  // tiles as arrays of matrices applied to F: each is a \"word\" [{op:'T',k} or {op:'S'}]\n  // We just store the 2x2 matrices.\n  function mul(A,B){\n    return [\n      [A[0][0]*B[0][0]+A[0][1]*B[1][0], A[0][0]*B[0][1]+A[0][1]*B[1][1]],\n      [A[1][0]*B[0][0]+A[1][1]*B[1][0], A[1][0]*B[0][1]+A[1][1]*B[1][1]],\n    ];\n  }\n  function applyM(M, z){\n    const a=M[0][0], b=M[0][1], c=M[1][0], d=M[1][1];\n    const nr=a*z.x+b, ni=a*z.y;\n    const dr=c*z.x+d, di=c*z.y;\n    const den=dr*dr+di*di;\n    return {x:(nr*dr+ni*di)/den, y:(ni*dr-nr*di)/den};\n  }\n  const I = [[1,0],[0,1]];\n  const T = [[1,1],[0,1]];\n  const Ti = [[1,-1],[0,1]];\n  const Sm = [[0,-1],[1,0]];\n\n  let tiles = [I];\n\n  function boundaryOfF(){\n    // F boundary as list of z's: vertical line at x=-1/2 from y=sqrt(3)/2 up to yMax, then top line x in [-1/2,1/2] at yMax,\n    // then vertical at x=1/2 down to sqrt(3)/2, then arc of unit circle from (1/2, sqrt(3)/2) to (-1/2, sqrt(3)/2).\n    const pts=[];\n    const y0 = Math.sqrt(3)/2;\n    // left wall: (-0.5, y0) -> (-0.5, yMax)\n    pts.push({x:-0.5, y:y0});\n    for(let y=y0; y<=yMax; y+=0.05) pts.push({x:-0.5, y});\n    // top: left to right at yMax\n    for(let x=-0.5; x<=0.5; x+=0.05) pts.push({x, y:yMax});\n    // right wall down\n    for(let y=yMax; y>=y0; y-=0.05) pts.push({x:0.5, y});\n    // arc from (0.5,y0) to (-0.5,y0) along unit circle upper half\n    const N=40;\n    for(let i=0;i<=N;i++){\n      const th = Math.PI/3 + i*(Math.PI - 2*Math.PI/3)/N; // from pi/3 to 2pi/3\n      pts.push({x:Math.cos(th), y:Math.sin(th)});\n    }\n    return pts;\n  }\n  const FPTS = boundaryOfF();\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:padL,y:padT,width:plotW,height:plotH,\n      fill:'var(--bg)',stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,x2:W-padR,y1:Y(0),y2:Y(0),stroke:'var(--pink)','stroke-width':2}));\n    // unit circle (reference)\n    const N=100;\n    let du='';\n    for(let i=0;i<=N;i++){\n      const th=Math.PI*i/N;\n      const xx=Math.cos(th), yy=Math.sin(th);\n      du += (i===0?'M ':' L ') + X(xx) + ' ' + Y(yy);\n    }\n    svg.appendChild(SVG('path',{d:du, fill:'none', stroke:'var(--line)','stroke-dasharray':'3 4','stroke-width':1}));\n\n    // draw each tile\n    for(let k=0;k<tiles.length;k++){\n      const M = tiles[k];\n      let d='';\n      let start=true;\n      for(const z of FPTS){\n        const w = applyM(M, z);\n        if(w.y <= 0 || w.y > yMax*1.02) { start=true; continue; }\n        d += (start ? 'M ':' L ') + X(w.x) + ' ' + Y(w.y);\n        start=false;\n      }\n      const isId = M[0][0]===1 && M[0][1]===0 && M[1][0]===0 && M[1][1]===1;\n      svg.appendChild(SVG('path',{d, fill: isId?'color-mix(in srgb, var(--yellow) 18%, transparent)':'color-mix(in srgb, var(--blue) 10%, transparent)',\n        stroke: isId?'var(--yellow)':'var(--cyan)', 'stroke-width': isId?2:1.3}));\n    }\n\n    out.textContent = `tiles rendered: ${tiles.length}\\n`+\n      `F (yellow): |Re z| ≤ 1/2, |z| ≥ 1  — fundamental domain for SL₂(ℤ).\\n`+\n      `generators: T (z↦z+1) shifts horizontally; S (z↦−1/z) inverts through unit circle.`;\n  }\n\n  btnShow.addEventListener('click',()=>{ tiles=[I]; draw(); });\n  btnT.addEventListener('click',()=>{\n    const seen = new Set(tiles.map(m=>JSON.stringify(m)));\n    const add = [mul(T,I), mul(Ti,I), mul(mul(T,T),I), mul(mul(Ti,Ti),I)];\n    for(const m of add) if(!seen.has(JSON.stringify(m))) tiles.push(m);\n    draw();\n  });\n  btnS.addEventListener('click',()=>{\n    const base = [...tiles];\n    const seen = new Set(tiles.map(m=>JSON.stringify(m)));\n    for(const m of base){\n      const nm = mul(Sm, m);\n      if(!seen.has(JSON.stringify(nm))) { tiles.push(nm); seen.add(JSON.stringify(nm)); }\n    }\n    draw();\n  });\n  btnDeep.addEventListener('click',()=>{\n    // add a few more: TS, STS, ST, TST, etc.\n    const base=[...tiles];\n    const seen = new Set(tiles.map(m=>JSON.stringify(m)));\n    const gens=[T,Ti,Sm];\n    for(const m of base){\n      for(const g of gens){\n        const nm = mul(g, m);\n        if(!seen.has(JSON.stringify(nm))){ tiles.push(nm); seen.add(JSON.stringify(nm)); }\n      }\n    }\n    draw();\n  });\n  btnR.addEventListener('click',()=>{ tiles=[I]; draw(); });\n  draw();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $D=\\{z\\in\\mathbb H:|\\operatorname{Re}z|\\le\\frac12,\\ |z|\\ge1\\}$. <ul>\n<li>Every point of $\\mathbb H$ can be moved into $D$ by a map from $\\operatorname{SL}_2(\\mathbb Z)$.</li>\n<li>Two different points of $D$ can be moved to each other only if they lie on the edge of $D$.</li>\n<li>$S$ and $T$ generate $\\operatorname{SL}_2(\\mathbb Z)$.</li></ul></div>\n<p><strong>Proof of the first part.</strong> The images of $z$ have the heights $\\frac{\\operatorname{Im}z}{|cz+d|^2}$. There are only finitely many pairs of whole numbers $(c,d)$ with $|cz+d|\\le1$. So among all images there is one with the largest height. Shift it by powers of $T$ until $|\\operatorname{Re}z|\\le\\frac12$. If now $|z|\\lt1$, then $S$ would give a larger height, which is not possible. So $z\\in D$. $\\square$</p>\n<p>The set $D$ is called a <strong>fundamental domain</strong>. Its images fill the plane like tiles. On the edge the points $z$ and $z+1$ of the two vertical sides belong together, and $z$ and $-\\frac1z$ on the arc.</p>\n<p>$D$ is a triangle with one corner at $\\infty$. Its angles are $\\frac\\pi3$, $\\frac\\pi3$ and $0$. So by section 6 it has the finite area $\\pi-\\frac{2\\pi}3=\\frac\\pi3$, although it is infinitely high.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "sl2r-action-on-H",
-          "html": "<div class=\"quiz\" data-concept=\"sl2r-action-on-H\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n<p><a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">Holomorphic functions</a> on $\\mathbb{H}$ that transform under $\\mathrm{SL}_2(\\mathbb{Z})$ by<br>\n$f\\!\\left(\\tfrac{az+b}{cz+d}\\right) = (cz+d)^k f(z)$<br>\nare called <strong>modular forms of weight $k$</strong>. They descend to sections of a line bundle on $F$ (with corners). The full theory picks up in <code>modular-forms.html</code>.</p>\n"
         },
         {
           "type": "raw",
@@ -404,11 +534,28 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n\n\n\n\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sl2r-action-on-H",
+          "html": "<div class=\"quiz\" data-concept=\"sl2r-action-on-H\"></div>"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-tile"
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<!-- ============================================================== -->\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -417,15 +564,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"why\">\n<h2>9. Where this is used</h2>\n<ul>\n<li><a href=\"./modular-forms.html\">Modular forms</a> are holomorphic functions on $\\mathbb H$ with $f\\bigl(\\frac{az+b}{cz+d}\\bigr)=(cz+d)^kf(z)$ for all matrices of $\\operatorname{SL}_2(\\mathbb Z)$, and with a condition at $\\infty$. Their values on $D$ determine them.</li>\n<li>Each $\\tau\\in\\mathbb H$ gives the lattice $\\mathbb Z+\\mathbb Z\\tau$ and an <a href=\"./elliptic-curves.html\">elliptic curve</a> $\\mathbb C/(\\mathbb Z+\\mathbb Z\\tau)$. Two values of $\\tau$ give isomorphic curves exactly if $\\operatorname{SL}_2(\\mathbb Z)$ moves one to the other. So the points of the tile, glued at the edge, are the elliptic curves over $\\mathbb C$ up to isomorphism. This is the first example of a <a href=\"./moduli-spaces.html\">moduli space</a>.</li>\n<li>Each compact <a href=\"./riemann-surfaces.html\">Riemann surface</a> of genus at least $2$ is a quotient of $\\mathbb H$ by a discrete group of maps from $\\operatorname{PSL}_2(\\mathbb R)$ without fixed points in $\\mathbb H$.</li>\n<li>$\\operatorname{SL}_2(\\mathbb R)$ is a basic example of a <a href=\"./lie-groups.html\">Lie group</a> that is not compact.</li>\n<li>In dimension $3$ and higher the shape of a compact hyperbolic space is determined by its fundamental group. This is <a href=\"./mostow-rigidity.html\">Mostow rigidity</a>. For surfaces it is false, and <a href=\"./teichmueller-theory.html\">Teichmüller theory</a> studies the different shapes.</li>\n</ul>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "<section id=\"why\">\n<h2>9. Why this page exists</h2>\n<p>Hyperbolic geometry on $\\mathbb{H}$ is not a self-contained curiosity; it is the geometric floor on which several subjects in this notebook rest.</p>\n<ul>\n  <li><strong>Moduli of elliptic curves.</strong> Every elliptic curve over $\\mathbb{C}$ is isomorphic to $\\mathbb{C}/\\Lambda$ for some lattice $\\Lambda$; rescaling, $\\Lambda = \\mathbb{Z} + \\mathbb{Z}\\tau$ for $\\tau\\in\\mathbb{H}$. Two $\\tau$'s give the same curve iff they differ by $\\mathrm{SL}_2(\\mathbb{Z})$. Hence\n  $\\mathcal{M}_{1,1} \\;=\\; \\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}.$\n  The fundamental domain from §8 <em>is</em> the moduli space. See <a href=\"./elliptic-curves.html\">elliptic curves</a> and <a href=\"./moduli-spaces.html\">moduli spaces</a>.</li>\n  <li><strong>Modular forms.</strong> Holomorphic sections of the weight-$k$ line bundle on $\\mathcal{M}_{1,1}$. This leads to the Eisenstein series $E_k$, the discriminant $\\Delta$, the $j$-invariant, and the whole of the theory of automorphic forms. <em>Forward pointer: <code>modular-forms.html</code>.</em></li>\n  <li><strong>Uniformization.</strong> Every compact Riemann surface of genus $\\ge 2$ is a quotient $\\Gamma\\backslash\\mathbb{H}$ for a torsion-free discrete $\\Gamma \\subset \\mathrm{PSL}_2(\\mathbb{R})$ — a <em>Fuchsian group</em>. Hyperbolic geometry <em>is</em> the intrinsic geometry of higher-genus surfaces. See <a href=\"./riemann-surfaces.html\">Riemann surfaces</a>.</li>\n  <li><strong>Complex analysis.</strong> The Cayley transform links this geometry to the unit disk's automorphism group $\\mathrm{PSU}(1,1)$. See <a href=\"./complex-analysis.html\">complex analysis</a> §Möbius.</li>\n  <li><strong>Riemannian geometry.</strong> $\\mathbb{H}$ is the canonical 2-dimensional model of constant negative curvature, dual to the sphere; it is a symmetric space of the form $G/K$ with $G = \\mathrm{SL}_2(\\mathbb{R}), K = \\mathrm{SO}(2)$. See <a href=\"./riemannian-geometry.html\">Riemannian geometry</a>.</li>\n  <li><strong>Lie groups.</strong> $\\mathrm{PSL}_2(\\mathbb{R})$ is the smallest non-compact simple Lie group; its representation theory (Bargmann's discrete, principal, and complementary series) was the template for the whole unitary-representation program. See <a href=\"./lie-groups.html\">Lie groups</a>.</li>\n</ul>\n\n<p class=\"small\">Related pages: <code>quadratic-reciprocity.html</code>, <code>additive-number-theory.html</code>, <code>projective-plane.html</code>, <code>p-adic-numbers.html</code>. This page is the direct prerequisite for the upcoming <code>modular-forms.html</code>.</p>\n</section>\n"
         }
       ]
     }
