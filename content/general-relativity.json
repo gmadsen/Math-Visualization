@@ -1,45 +1,41 @@
 {
   "topic": "general-relativity",
   "title": "General relativity",
-  "hero": "<section class=\"hero\">\n  <h1>General relativity</h1>\n  <p class=\"sub\">Spacetime is geometry. Curvature is gravity. The Einstein equations couple the two — and from them fall black holes, an expanding universe, and gravitational waves.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>General relativity</h1>\n  <p class=\"sub\">In a laboratory that falls, gravity disappears, but only at one place. What is left is the tide, and Einstein understood it as the curvature of space and time. From one equation follow black holes, a universe that grows, and waves that stretch space.</p>\n</section>",
   "sections": [
     {
       "id": "spacetime",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spacetime\">\n<h2>1. Spacetime as a Lorentzian manifold</h2>\n\n<p>A <em>spacetime</em> is a smooth 4-manifold $M$ together with a non-degenerate metric $g$ of <strong>Lorentzian signature</strong> $(-,+,+,+)$. Locally we can pick coordinates so the line element looks like Minkowski:</p>\n\n$$ds^2 \\;=\\; -\\,dt^2 + dx^2 + dy^2 + dz^2.$$\n\n<p>The minus sign in front of $dt^2$ does all the physics. At each point $p\\in M$ the quadratic form $g_p$ partitions tangent vectors into three classes:</p>\n\n<ul>\n  <li><strong>Timelike</strong> ($g(v,v)<0$) — possible 4-velocity of a massive observer.</li>\n  <li><strong>Lightlike / null</strong> ($g(v,v)=0$) — direction of a photon's worldline.</li>\n  <li><strong>Spacelike</strong> ($g(v,v)>0$) — directions inside a single instant of simultaneity.</li>\n</ul>\n\n<p>The set of null vectors forms a double cone — the <em>light cone</em> — which encodes causal structure: information can only flow along causal (timelike or null) curves inside the future cone.</p>\n\n"
+          "html": "<section id=\"spacetime\">\n<h2>1. What falling hides</h2>\n<p>In a space station the people float. Is there no gravity? There is: at that height the pull of the earth is still about nine tenths of its value on the ground. But the station falls, and everything in it falls in the same way. So in the station nobody feels the pull.</p>\n<p>All bodies fall equally fast, if there is no air. Einstein saw in 1907 what this means: a laboratory that falls is as good as a laboratory far away from all masses. But is gravity then only a mistake of the observer? In the figure two balls start at rest and fall to a heavy body. It lies far below the picture, at $(0,-10)$. We can look at them from a laboratory that stands, or from one that falls with a ball.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "general-relativity-light-cones",
+          "slug": "falling-planes",
           "params": {
-            "widgetId": "w-lc",
-            "title": "Light cones & vector classes",
-            "hint": "drag the vector head; classification is live",
-            "bodyMarkup": "  <svg id=\"lc-svg\" viewBox=\"-160 -160 320 320\" width=\"100%\" height=\"340\" style=\"touch-action:none\"><title>Light cones &amp; vector classes</title></svg>\n  <div class=\"readout\" id=\"lc-out\">drag the orange tip…</div>",
-            "bodyScript": "  const svg = document.getElementById('lc-svg');\n  const out = document.getElementById('lc-out');\n  const W = 160;\n  // axes (t up = -y, x right)\n  function build(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // light-cone region (|x| <= |t|)\n    const cone = SVG('path',{\n      d:`M0,0 L-${W},-${W} L${W},-${W} Z M0,0 L-${W},${W} L${W},${W} Z`,\n      fill:'color-mix(in srgb, var(--yellow) 10%, transparent)', stroke:'var(--yellow)', 'stroke-width':1\n    });\n    svg.appendChild(cone);\n    // null lines\n    svg.appendChild(SVG('line',{x1:-W,y1:-W,x2:W,y2:W,stroke:'var(--yellow)','stroke-dasharray':'4 3','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:-W,y1:W,x2:W,y2:-W,stroke:'var(--yellow)','stroke-dasharray':'4 3','stroke-width':1}));\n    // axes\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-W,x2:0,y2:W,stroke:'var(--line)','stroke-width':1}));\n    const tx = SVG('text',{x:6,y:-W+12,'font-size':12,fill:'var(--mute)'}); tx.textContent='t (future)'; svg.appendChild(tx);\n    const xx = SVG('text',{x:W-12,y:-6,'font-size':12,fill:'var(--mute)','text-anchor':'end'}); xx.textContent='x'; svg.appendChild(xx);\n  }\n  let vx = 40, vt = -100;  // (x, t) with t up means y = -t\n  function draw(){\n    build();\n    const x2 = vx, y2 = -vt;\n    const inner = vx*vx - vt*vt; // = g(v,v) with c=1\n    let kind, color;\n    if(Math.abs(inner) < 30){ kind='lightlike (null)'; color='var(--yellow)'; }\n    else if(inner < 0){ kind = (vt>0 ? 'timelike (future)' : 'timelike (past)'); color='var(--cyan)'; }\n    else { kind='spacelike'; color='var(--pink)'; }\n    // vector\n    ensureArrow(svg,'lc-arr',color);\n    svg.appendChild(SVG('line',{x1:0,y1:0,x2,y2,stroke:color,'stroke-width':2.4,'marker-end':'url(#lc-arr)'}));\n    // draggable head\n    const h = SVG('circle',{cx:x2,cy:y2,r:8,fill:color,stroke:'var(--ink)','stroke-width':1.2,style:'cursor:grab'});\n    svg.appendChild(h);\n    h.addEventListener('pointerdown', e => {\n      e.preventDefault();\n      h.style.cursor = 'grabbing';\n      // Listen on document, not h — draw() rebuilds the SVG and orphans\n      // any handler attached to h, killing the drag mid-gesture.\n      const r = svg.getBoundingClientRect();\n      function move(ev){\n        const sx = (ev.clientX - r.left)/r.width * 320 - 160;\n        const sy = (ev.clientY - r.top)/r.height * 320 - 160;\n        vx = Math.max(-W+8, Math.min(W-8, sx));\n        vt = -Math.max(-W+8, Math.min(W-8, sy));\n        draw();\n      }\n      function up(){\n        document.removeEventListener('pointermove', move);\n        document.removeEventListener('pointerup', up);\n        document.removeEventListener('pointercancel', up);\n        window.removeEventListener('blur', up);\n        // h was rebuilt inside draw(), so don't try to re-style it; the\n        // newly-rendered handle uses the default cursor:grab from its inline style.\n      }\n      document.addEventListener('pointermove', move);\n      document.addEventListener('pointerup', up, {once:true});\n      document.addEventListener('pointercancel', up, {once:true});\n      window.addEventListener('blur', up, {once:true});\n    });\n    out.textContent = `v = (Δt=${vt.toFixed(0)}, Δx=${vx.toFixed(0)})    g(v,v) = Δx² − Δt² = ${inner.toFixed(0)}    ⇒  ${kind}`;\n  }\n  draw();"
+            "widgetId": "w-gr-fall",
+            "title": "Two balls that fall",
+            "hint": "choose a laboratory and a time, and drag the green ball",
+            "figure": "fall",
+            "controls": "<div class=\"row\" id=\"fa-k\" role=\"group\" aria-label=\"The laboratory\"><span class=\"small\">laboratory</span><button type=\"button\" data-v=\"stand\">stands</button><button type=\"button\" data-v=\"A\">falls with yellow</button><button type=\"button\" data-v=\"B\">falls with green</button></div><div class=\"row\"><label for=\"fa-t\">time</label><input id=\"fa-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"8\" aria-label=\"The time, in quarters\"><span id=\"fa-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The light cone is more than a picture — it is the only part of geometry that is invariant under boosts. A Lorentz transformation tilts time and space axes but maps null lines to null lines. <strong>Causality</strong> (which events can influence which) is the diffeomorphism-invariant content of a Lorentzian metric.</p>\n\n"
+          "html": "<p>A laboratory can hide the pull at one place. It cannot hide that the pull is different at another place. This difference is the <strong>tide</strong>, and it is what is real about gravity. On the earth the tide of the moon moves the sea.</p>\n<p>In <a href=\"./special-relativity.html#minkowski\">special relativity</a> a clock that moves from one event to a near one shows the time $d\\tau$ with $d\\tau^2=dt^2-dx^2-dy^2-dz^2$. Einstein kept this only for small laboratories that fall. If we use other coordinates, or if we look at a larger region, we have\n<p style=\"text-align:center\">$\\displaystyle d\\tau^2=-\\sum_{i,j}g_{ij}(x)\\,dx^i\\,dx^j.$</p>\nThe numbers $g_{ij}=g_{ji}$ depend on the place and the time. They are the <strong>metric</strong> $g$. The minus sign is a common choice: with it $g$ is a usual <a href=\"./riemannian-geometry.html#metric\">Riemannian metric</a> in the directions of space. A <strong>spacetime</strong> is a <a href=\"./smooth-manifolds.html#intro\">smooth manifold</a> of dimension $4$ with such a metric, which has one direction of time and three of space at each point. A body that falls freely follows a <a href=\"./riemannian-geometry.html#geodesics\">geodesic</a> of this metric. So the pull is not a force any more. It is in the numbers $\\Gamma^i_{jk}$ in the equation $\\ddot x^i=-\\sum\\Gamma^i_{jk}\\,\\dot x^j\\dot x^k$, which are made from the first derivatives of $g$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (what falling hides)<strong>.</strong> For each event there are coordinates in which all $\\Gamma^i_{jk}$ are $0$ at this event. In general they are not $0$ at the events near it.</div>\n<p><strong>Proof.</strong> Let the event be at $x=0$. We take the new coordinates $y^i=x^i+\\frac12\\sum\\Gamma^i_{jk}(0)\\,x^jx^k$. For a geodesic through $0$ we get there $\\ddot y^i=\\ddot x^i+\\sum\\Gamma^i_{jk}(0)\\,\\dot x^j\\dot x^k=0$, for every velocity. So the new numbers $\\Gamma$ are $0$ at this event. If they were $0$ in a whole region, all geodesics there would be straight lines in the new coordinates. Then the distances of balls that start at rest to each other would stay the same. The figure shows that they do not. $\\square$</p>\n<p>The measure for the tide is the <a href=\"./riemannian-geometry.html#curvature\">curvature</a>. One can count this. At one event $g$ has $10\\cdot10=100$ second derivatives, and a change of coordinates has $4\\cdot20=80$ free third derivatives. So at least $20$ numbers cannot be made $0$. These are the $20$ independent numbers of the curvature.</p>\n<p>Why does an apple fall, if its path is the straightest one? In a weak field with the potential $\\phi$, clocks at different heights run differently: a clock at rest shows about $d\\tau=(1+\\phi)\\,dt$. For a slow body $d\\tau\\approx\\bigl(1+\\phi-\\frac12v^2\\bigr)dt$. Between two near events, the free path is the one with the <em>longest</em> own time. This means that $\\int\\bigl(\\frac12v^2-\\phi\\bigr)dt$ is as small as possible, and this is the rule of <a href=\"./hamiltonians-classical-mechanics.html\">classical mechanics</a> that gives $\\ddot x=-\\operatorname{grad}\\phi$. So the apple falls because clocks run slower near the ground!</p>\n<p>This difference is small, but we use it. The clocks of the GPS satellites gain about $45$ microseconds a day because they are higher, and lose about $7$ because they move. Without a correction the places on our maps would be wrong by kilometres after one day.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemannian-geometry.html#metric\">Riemannian metrics</a></li>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./general-relativity.html#einstein-eq\">General relativity</a> · Einstein field equations</div>\n    <div><a href=\"./string-theory.html#worldsheet-action\">String theory</a> · The world-sheet action</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -48,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemannian-geometry.html#metric\">Riemannian metrics</a></li>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./general-relativity.html#einstein-eq\">General relativity</a> · The equation of Einstein</div>\n    <div><a href=\"./string-theory.html#worldsheet-action\">String theory</a> · The world-sheet action</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,38 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"einstein-eq\">\n<h2>2. Einstein field equations</h2>\n\n<p>On a Riemannian or Lorentzian manifold the Levi-Civita connection produces the Riemann curvature tensor $R^\\rho{}_{\\sigma\\mu\\nu}$, its Ricci trace $R_{\\mu\\nu}=R^\\rho{}_{\\mu\\rho\\nu}$, and the scalar curvature $R=g^{\\mu\\nu}R_{\\mu\\nu}$. Einstein's <strong>field equations</strong> couple these geometric objects to the matter stress-energy tensor $T_{\\mu\\nu}$:</p>\n\n$$\\boxed{\\; R_{\\mu\\nu} \\;-\\; \\tfrac12\\,g_{\\mu\\nu}\\,R \\;+\\; \\Lambda\\,g_{\\mu\\nu} \\;=\\; 8\\pi G\\, T_{\\mu\\nu} \\;}$$\n\n<p>The left-hand side $G_{\\mu\\nu}=R_{\\mu\\nu}-\\tfrac12 g_{\\mu\\nu}R$ is the Einstein tensor; the contracted Bianchi identity $\\nabla^\\mu G_{\\mu\\nu}=0$ is automatic, which forces conservation $\\nabla^\\mu T_{\\mu\\nu}=0$ on the matter side. As John Wheeler put it: <em>spacetime tells matter how to move; matter tells spacetime how to curve.</em></p>\n\n"
+          "html": "<section id=\"einstein-eq\">\n<h2>2. How matter curves</h2>\n<p>Which metric does a mass make? We need an equation, and the tide shows the way. We look at a small cloud of balls that rest to each other at the start. Its half axes are $1$. After a short time $t$ each of them is about $1+\\frac12a\\,t^2$, with a different number $a$ in each direction. These numbers are the strengths of the tide. What does the <em>sum</em> of the three tell us? The volume is about $1+\\frac12(a_x+a_y+a_z)\\,t^2$.</p>\n<p>For Newton the pull is $-\\operatorname{grad}\\phi$. So $a_x=-\\frac{\\partial^2\\phi}{\\partial x^2}$, and the sum is $-\\Delta\\phi=-4\\pi G\\rho$, where $\\rho$ is the density of the matter and $G$ is the constant of Newton. Einstein's equation says nearly the same:</p>\n<div class=\"ok\"><strong>The equation of Einstein, in words.</strong> A small cloud of balls falls freely, and the balls rest to each other at the start. Then for its volume $V$ at this moment\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\ddot V}V=-4\\pi G\\,(\\rho+p_x+p_y+p_z).$</p>\nHere $\\rho$ is the density of the energy and $p_x,p_y,p_z$ are the pressures in the three directions, seen from the cloud. This holds for every such cloud, at every event and with every velocity.</div>\n<p>In matter without a special direction the three pressures are equal, and the bracket is $\\rho+3p$. In empty space the volume does not change at first. Only its form does. In the figure $\\frac12t^2=0.1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "general-relativity-einstein",
+          "slug": "falling-planes",
           "params": {
-            "widgetId": "w-ee",
-            "title": "Curvature ↔ matter dial",
-            "hint": "scrub the matter density and the Ricci sketch responds",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>energy density $\\rho$ <input type=\"range\" id=\"ee-rho\" min=\"-1\" max=\"1\" step=\"0.02\" value=\"0.4\"></label>\n    <label>$\\Lambda$ <input type=\"range\" id=\"ee-lam\" min=\"-0.4\" max=\"0.4\" step=\"0.02\" value=\"0\"></label>\n  </div>\n  <svg id=\"ee-svg\" viewBox=\"-180 -120 360 240\" width=\"100%\" height=\"240\"><title>Curvature ↔ matter dial</title></svg>\n  <div class=\"readout\" id=\"ee-out\">…</div>",
-            "bodyScript": "  const svg=document.getElementById('ee-svg');\n  const out=document.getElementById('ee-out');\n  const rho=document.getElementById('ee-rho');\n  const lam=document.getElementById('ee-lam');\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const r = parseFloat(rho.value);\n    const L = parseFloat(lam.value);\n    // model: average sectional curvature ~ ρ + Λ/3\n    const K = r + L/3;\n    // draw a grid distorted by K\n    const N = 9;\n    for(let i=-N;i<=N;i++){\n      let d='';\n      for(let j=-N;j<=N;j++){\n        const x = j*16;\n        const y = i*16;\n        // bend by K\n        const bend = K*0.05*(x*x+y*y)/40;\n        const yy = y - bend;\n        if(j===-N) d += `M${x} ${yy}`; else d += ` L${x} ${yy}`;\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:K>0?'var(--cyan)':(K<0?'var(--pink)':'var(--mute)'),'stroke-width':0.8,opacity:0.7}));\n    }\n    for(let j=-N;j<=N;j++){\n      let d='';\n      for(let i=-N;i<=N;i++){\n        const x=j*16,y=i*16;\n        const bend=K*0.05*(x*x+y*y)/40;\n        const yy=y-bend;\n        if(i===-N) d+=`M${x} ${yy}`; else d+=` L${x} ${yy}`;\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:K>0?'var(--cyan)':(K<0?'var(--pink)':'var(--mute)'),'stroke-width':0.8,opacity:0.7}));\n    }\n    out.textContent = `ρ = ${r.toFixed(2)}    Λ = ${L.toFixed(2)}    sketch K ≈ ρ + Λ/3 = ${K.toFixed(2)}    ${K>0.05?'positive (closing geodesics)':K<-0.05?'negative (diverging geodesics)':'flat'}`;\n  }\n  rho.addEventListener('input',draw);\n  lam.addEventListener('input',draw);\n  draw();"
+            "widgetId": "w-gr-cloud",
+            "title": "A small cloud that falls",
+            "hint": "choose the three strengths of the tide",
+            "figure": "cloud",
+            "controls": "<div class=\"row\"><label for=\"cl-x\">width</label><input id=\"cl-x\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The strength in the direction x\"><span id=\"cl-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cl-y\">depth</label><input id=\"cl-y\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The strength in the direction y\"><span id=\"cl-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cl-z\">height</label><input id=\"cl-z\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The strength in the direction z\"><span id=\"cl-z-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ee"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Tracing the equation gives $-R+4\\Lambda = 8\\pi G\\,T$, so vacuum with $\\Lambda=0$ collapses to <strong>Ricci-flat</strong>: $R_{\\mu\\nu}=0$. That is a quasilinear hyperbolic system in 10 unknowns $g_{\\mu\\nu}$; diffeomorphism gauge subtracts 4 and the 4 ADM constraints (Hamiltonian + 3 momentum) subtract another 4, leaving $10-4-4=2$ propagating degrees of freedom — exactly the two transverse-traceless polarizations $h_+,h_\\times$ that appear as gravitational waves in §6.</p>\n\n"
+          "html": "<p>The usual form of the equation uses the <a href=\"./riemannian-geometry.html#ricci\">Ricci curvature</a> $R_{ij}$ and its trace, the scalar curvature $R$. The energy, the momentum and the pressures of the matter stand together in a symmetric table $T_{ij}$.</p>\n<div class=\"ok\"><strong>The equation of Einstein</strong> (November 1915)<strong>.</strong>\n<p style=\"text-align:center\">$\\displaystyle R_{ij}-\\tfrac12R\\,g_{ij}=8\\pi G\\,T_{ij}.$</p></div>\n<p><strong>Why do the words say the same?</strong> For balls at rest to each other the equation of the <a href=\"./riemannian-geometry.html#jacobi\">geodesic deviation</a> says that the distances have second derivatives given by the curvature. The sum over the three directions is a trace, and it gives $\\frac{\\ddot V}V=-R_{uu}$, where $u$ is the direction of time of the cloud. Now we take the trace of the equation of Einstein. Because $\\sum g^{ij}g_{ij}=4$, this is $R-2R=8\\pi G\\,T$, where $T$ is the trace of $T_{ij}$. So $R=-8\\pi GT$ and\n<p style=\"text-align:center\">$\\displaystyle R_{ij}=8\\pi G\\,\\bigl(T_{ij}-\\tfrac12T\\,g_{ij}\\bigr).$</p>\nIn the direction $u$ we have $T_{uu}=\\rho$, $g_{uu}=-1$ and $T=-\\rho+p_x+p_y+p_z$. This gives $R_{uu}=4\\pi G(\\rho+p_x+p_y+p_z)$. In the other direction: if we know $R_{uu}$ for all velocities $u$, we know the whole symmetric table $R_{ij}$. $\\square$</p>\n<p>Why is there the term $-\\frac12R\\,g_{ij}$? Einstein first tried $R_{ij}=8\\pi G\\,T_{ij}$. But energy and momentum are conserved, so the divergence of $T_{ij}$ is $0$. For $R_{ij}$ this is false in general, and for $R_{ij}-\\frac12R\\,g_{ij}$ it is always true. This is an identity of Bianchi.</p>\n<p>In empty space the equation is simply $R_{ij}=0$. It does not say that space is flat: ten numbers must be $0$, but the curvature has twenty.</p>\n<p>These are ten <a href=\"./partial-differential-equations.html#classification\">partial differential equations</a> for the ten functions $g_{ij}$, and they are not linear. So two solutions cannot be added. In 1952 Choquet-Bruhat proved that the state of space at one time determines the solution near it.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n    <li><a href=\"./riemannian-geometry.html#ricci\">Ricci curvature and Einstein manifolds</a></li>\n    <li><a href=\"./riemannian-geometry.html#geodesics\">Levi-Civita connection and geodesics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./general-relativity.html#cosmology\">General relativity</a> · FLRW cosmology</div>\n    <div><a href=\"./general-relativity.html#gw\">General relativity</a> · Linearised gravity and gravitational waves</div>\n    <div><a href=\"./general-relativity.html#schwarzschild\">General relativity</a> · Schwarzschild solution and event horizons</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -97,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n    <li><a href=\"./riemannian-geometry.html#ricci\">Ricci curvature and Einstein manifolds</a></li>\n    <li><a href=\"./riemannian-geometry.html#geodesics\">Levi-Civita connection and geodesics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./general-relativity.html#gw\">General relativity</a> · Gravitational waves</div>\n    <div><a href=\"./general-relativity.html#schwarzschild\">General relativity</a> · The horizon of a black hole</div>\n    <div><a href=\"./general-relativity.html#cosmology\">General relativity</a> · The universe grows</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -106,84 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"schwarzschild\">\n<h2>3. Schwarzschild &amp; event horizons</h2>\n\n\n<p><strong>Worked example: the Schwarzschild solution.</strong></p><p>The first nontrivial vacuum solution Schwarzschild found in 1916 — months after Einstein wrote down the field equations — is also the unique static spherically symmetric solution (Birkhoff's theorem):</p>\n\n$$ds^2 \\;=\\; -\\Big(1-\\tfrac{2M}{r}\\Big)dt^2 \\;+\\; \\Big(1-\\tfrac{2M}{r}\\Big)^{-1}\\!dr^2 \\;+\\; r^2\\bigl(d\\theta^2+\\sin^2\\!\\theta\\,d\\varphi^2\\bigr).$$\n\n<p class=\"note\"><strong>Units.</strong> This page uses <em>geometrized units</em> $G=c=1$, the standard convention in relativity. Lengths, times, and masses share one unit; restore SI by replacing $M \\mapsto GM/c^2$ (so $2M$ becomes the Schwarzschild radius $r_s = 2GM/c^2$) and $8\\pi G \\mapsto 8\\pi G/c^4$ in the field equations. For the Sun, $GM_\\odot/c^2 \\approx 1.48$ km, so $r_s \\approx 2.95$ km.</p>\n\n<p>The metric component $g_{tt}=-(1-2M/r)$ vanishes at $r=2M$ — the <strong>event horizon</strong>. This is a coordinate singularity (the Kretschmann scalar $R_{\\mu\\nu\\rho\\sigma}R^{\\mu\\nu\\rho\\sigma}=48 M^2/r^6$ is finite there), but a <em>causal</em> singularity: light cones tip over and inside $r<2M$ all future-directed worldlines hit $r=0$, where curvature genuinely diverges.</p>\n\n"
+          "html": "<section id=\"schwarzschild\">\n<h2>3. A point of no return</h2>\n<p>What does the space around one round mass look like? In 1916, a few weeks after the equation, Schwarzschild sent the answer from the front of the war. For the mass $M$, and with $G=1$, the metric outside is\n<p style=\"text-align:center\">$\\displaystyle d\\tau^2=\\Bigl(1-\\frac{2M}r\\Bigr)dt^2-\\frac{dr^2}{1-\\frac{2M}r}-r^2\\,d\\Omega^2.$</p>\nHere $r^2d\\Omega^2$ is the usual metric of a sphere of the radius $r$. For large $r$ this is the spacetime without gravity. A clock at rest runs slower by the factor $\\sqrt{1-\\frac{2M}r}$.</p>\n<p>In these units a mass is a length. The sun has $2M\\approx3$ km and the earth has $2M\\approx9$ mm. Usually this is deep inside the body, where the formula does not hold. But what if all the mass is inside of $r=2M$? Then we have a <strong>black hole</strong>, and the formula seems to break down at $r=2M$. For a long time people thought that something terrible happens there.</p>\n<p>But only the coordinate $t$ is bad. Like a map of the earth that breaks at the pole, it can be replaced. We take $v=t+r+2M\\ln\\bigl|\\frac r{2M}-1\\bigr|$. Then $dt=dv-\\frac{dr}{1-2M/r}$, and\n<p style=\"text-align:center\">$\\displaystyle d\\tau^2=dv\\,\\Bigl(\\Bigl(1-\\frac{2M}r\\Bigr)dv-2\\,dr\\Bigr)-r^2\\,d\\Omega^2.$</p>\nAt $r=2M$ nothing is wrong any more. Light has $d\\tau=0$. So for light that moves towards the centre or away from it, there are two cases: $dv=0$, or $2\\,dr=\\bigl(1-\\frac{2M}r\\bigr)dv$. The figure uses the time $s=v-r$. In it the light to the centre always has the slope $\\frac{dr}{ds}=-1$, and the other ray has the slope $\\frac{r-2M}{r+2M}$. A ship is always between the two. The number “steering” says where: at $0\\%$ it moves with the light to the centre, at $100\\%$ with the other ray.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "general-relativity-schwarzschild",
+          "slug": "falling-planes",
           "params": {
-            "widgetId": "w-sch",
-            "title": "Tipping light cones",
-            "hint": "drag the slider for radius; cones flip past r = 2M",
-            "bodyMarkup": "  <div class=\"row\"><label>r/M <input type=\"range\" id=\"sch-r\" min=\"0.6\" max=\"6\" step=\"0.05\" value=\"3\"></label></div>\n  <svg id=\"sch-svg\" viewBox=\"-220 -120 440 240\" width=\"100%\" height=\"260\"><title>Tipping light cones</title></svg>\n  <div class=\"readout\" id=\"sch-out\">…</div>",
-            "bodyScript": "  const svg=document.getElementById('sch-svg');\n  const out=document.getElementById('sch-out');\n  const sl=document.getElementById('sch-r');\n  function build(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // r-axis\n    svg.appendChild(SVG('line',{x1:-200,y1:90,x2:200,y2:90,stroke:'var(--line)'}));\n    // horizon at r = 2M (mapped to x = -100)\n    svg.appendChild(SVG('line',{x1:-100,y1:-110,x2:-100,y2:90,stroke:'var(--pink)','stroke-dasharray':'3 3','stroke-width':1.2}));\n    const t = SVG('text',{x:-100,y:-95,'text-anchor':'middle','font-size':12,fill:'var(--pink)'}); t.textContent='r = 2M (horizon)'; svg.appendChild(t);\n    const t2 = SVG('text',{x:200,y:106,'text-anchor':'end','font-size':12,fill:'var(--mute)'}); t2.textContent='r →'; svg.appendChild(t2);\n    // place 5 sample cones\n    const samples=[0.8,1.4,2.0,3.0,5.0];\n    samples.forEach(rm => {\n      const x = -100 + (rm-2)*60;\n      drawCone(x, 30, rm, 0.5);\n    });\n    // active cone\n    const rm = parseFloat(sl.value);\n    const x = -100 + (rm-2)*60;\n    drawCone(x, 30, rm, 1.0);\n    out.textContent = formatOut(rm);\n  }\n  function drawCone(cx, cy, rm, alpha){\n    // Schwarzschild (t,r) null condition: dt/dr = ±1/f with f = 1 - 2M/r.\n    // Outside horizon (f>0): cones close up as f→0, since dr/dt = ±f → 0 there.\n    // Inside horizon (f<0): t becomes spacelike and r timelike; future = decreasing r.\n    const f = 1 - 2/rm;\n    const h = 28;                       // cone half-height in the timelike direction\n    const fmin = 0.06;                  // floor so the active cone stays a visible sliver at the horizon\n    let color;\n    if(rm < 2) color='var(--pink)';\n    else if(Math.abs(rm-2)<0.05) color='var(--yellow)';\n    else color='var(--cyan)';\n    if(rm < 2){\n      // Inside horizon: cone opens in -r direction (future = toward singularity).\n      // Width in t-direction is h * |f| / (1+|f|) -> small near horizon, grows toward r=0.\n      const af = Math.abs(f);\n      const tw = h * Math.max(fmin, af / (1 + af));\n      svg.appendChild(SVG('path',{\n        d:`M${cx} ${cy} L${cx-h} ${cy-tw} L${cx-h} ${cy+tw} Z`,\n        fill:`color-mix(in srgb, ${color} 18%, transparent)`,stroke:color,'stroke-width':1.4,opacity:alpha\n      }));\n    } else {\n      // Outside horizon: future opens upward; r-spread = h * f closes to 0 at the horizon.\n      const rw = h * Math.max(fmin, f);\n      svg.appendChild(SVG('path',{\n        d:`M${cx} ${cy} L${cx-rw} ${cy-h} L${cx+rw} ${cy-h} Z`,\n        fill:`color-mix(in srgb, ${color} 18%, transparent)`,stroke:color,'stroke-width':1.4,opacity:alpha\n      }));\n    }\n    // worldline tick\n    svg.appendChild(SVG('circle',{cx,cy,r:2.5,fill:color,opacity:alpha}));\n  }\n  function formatOut(rm){\n    const f = 1 - 2/rm;\n    if(rm < 2) return `r/M = ${rm.toFixed(2)} < 2  ⇒  inside horizon. g_tt = ${(-f).toFixed(2)} (sign flip!), future cones point toward r = 0.`;\n    if(Math.abs(rm-2) < 0.05) return `r/M ≈ 2  ⇒  on the event horizon. f → 0, dt/dr → ∞: cones close up to a vertical sliver in (t, r).`;\n    return `r/M = ${rm.toFixed(2)}  ⇒  outside horizon. f = ${f.toFixed(2)}, null slope dt/dr = ±${(1/f).toFixed(2)}; cones narrow as r → 2M.`;\n  }\n  sl.addEventListener('input',build);\n  build();"
+            "widgetId": "w-gr-hole",
+            "title": "A ship near a black hole",
+            "hint": "choose the start and the steering",
+            "figure": "hole",
+            "controls": "<div class=\"row\"><label for=\"ho-r\">$r$</label><input id=\"ho-r\" type=\"range\" min=\"1\" max=\"20\" step=\"1\" value=\"12\" aria-label=\"The start r, in quarters\"><span id=\"ho-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-p\">steering</label><input id=\"ho-p\" type=\"range\" min=\"0\" max=\"100\" step=\"1\" value=\"50\" aria-label=\"The steering in percent\"><span id=\"ho-p-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sch"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Outside the horizon Schwarzschild geodesics reproduce the precession of Mercury's perihelion and the bending of starlight — the two classical tests Einstein cited in 1915.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (the horizon)<strong>.</strong> A body or a light ray that is at $r\\le2M$ never comes to a larger $r$. Inside, for $r\\lt2M$, the distance $r$ always gets smaller.</div>\n<p><strong>Proof.</strong> Along the path $d\\tau^2\\ge0$, so $dv\\,\\bigl((1-\\frac{2M}r)dv-2\\,dr\\bigr)\\ge r^2d\\Omega^2\\ge0$. The future is where $v$ grows. If $dv\\gt0$, then $2\\,dr\\le\\bigl(1-\\frac{2M}r\\bigr)dv$. For $r\\le2M$ the right side is not positive, and for $r\\lt2M$ it is negative. If $dv=0$, then $d\\Omega=0$, and this is the light ray to the centre. $\\square$</p>\n<p>The sphere $r=2M$ is called the <strong>event horizon</strong>. Nothing marks it for somebody who falls through it. The tide there is $\\frac{2M}{r^3}=\\frac1{4M^2}$ in the direction of $r$ and $-\\frac M{r^3}$ in the other two. The sum is $0$, as in section 2. For a large hole this is small. But at $r=0$ the tide is infinite, and every path that is inside gets there. For a body, its own time after the horizon is never more than $\\pi M$. For a hole with the mass of the sun these are $15$ microseconds.</p>\n<p>Outside, the paths of planets are nearly ellipses, but they turn slowly. For Mercury this gives $43$ seconds of arc in a century. This was known before and nobody could explain it. Einstein found this number in November 1915. The light of a star that passes near the sun is bent by $1.75$ seconds. Eddington and others measured this in 1919, during an eclipse, and Einstein became famous. In 2019 the first picture of the light round a black hole appeared, in the galaxy M87.</p>"
         },
         {
           "type": "raw",
-          "html": "<p>The Schwarzschild geometry around a spherical mass can be pictured by an <strong>embedding diagram</strong>: Flamm’s paraboloid, the curved 2-surface whose intrinsic geometry matches an equatorial slice of space. Drag to rotate the funnel; the throat is the horizon at $r=2M$.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "surface-3d",
-          "params": {
-            "widgetId": "w-flamm-3d",
-            "svgId": "fl-svg",
-            "outputId": "fl-out",
-            "title": "Flamm’s paraboloid (Schwarzschild embedding)",
-            "hint": "rotate · vary the mass",
-            "viewBox": "0 0 600 380",
-            "svgWidth": 600,
-            "svgHeight": 380,
-            "svgTitle": "Flamm paraboloid embedding diagram of the Schwarzschild slice",
-            "uRange": [
-              0,
-              1
-            ],
-            "vRange": [
-              0,
-              6.2832
-            ],
-            "nu": 22,
-            "nv": 40,
-            "initialYaw": 0.6,
-            "initialPitch": 0.7,
-            "sliders": [
-              {
-                "id": "fl-m",
-                "label": "mass $M$",
-                "min": 0.3,
-                "max": 1.2,
-                "step": 0.05,
-                "init": 0.7
-              }
-            ],
-            "bodyScript": "\n  function surf(u,v){ const M=+$('#fl-m').value, rs=2*M; const r=rs+5*u; const z=2*Math.sqrt(Math.max(0,rs*(r-rs))); return [r*Math.cos(v), r*Math.sin(v), -z]; }\n  function readoutText(){ const M=+$('#fl-m').value; return 'Flamm’s paraboloid — the embedding diagram of a Schwarzschild spatial slice.\\nSchwarzschild radius  r_s = 2M = '+(2*M).toFixed(2)+' (mass M = '+M.toFixed(2)+').\\nThe throat at r = r_s is the horizon; the deeper the funnel, the stronger the curvature of space around the mass.'; }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-flamm-3d"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemannian-geometry.html#geodesics\">Levi-Civita connection and geodesics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./general-relativity.html#kerr\">General relativity</a> · Kerr metric and rotating black holes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -192,7 +174,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemannian-geometry.html#geodesics\">Levi-Civita connection and geodesics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./general-relativity.html#kerr\">General relativity</a> · A black hole that turns</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -201,30 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kerr\">\n<h2>4. Kerr metric &amp; the ergosphere</h2>\n\n\n<p><strong>Worked example: rotating black holes (Kerr).</strong></p><p>Real astrophysical black holes spin. The unique stationary axisymmetric vacuum solution is Roy Kerr's 1963 metric, parametrised by mass $M$ and angular momentum $J=Ma$. In Boyer–Lindquist coordinates two surfaces emerge:</p>\n\n<ul>\n  <li>The <strong>event horizon</strong> at $r_+ = M + \\sqrt{M^2 - a^2}$.</li>\n  <li>The <strong>outer stationary-limit surface</strong> at $r_{\\mathrm{SL}}(\\theta) = M + \\sqrt{M^2 - a^2\\cos^2\\theta}$, where $g_{tt}=0$.</li>\n</ul>\n\n<p>Between them sits the <strong>ergosphere</strong>: $\\partial_t$ is spacelike there, so no observer can sit at fixed $(r,\\theta,\\varphi)$ — frame dragging compels co-rotation with the hole. The Penrose process exploits this to extract rotational energy.</p>\n\n"
+          "html": "<section id=\"kerr\">\n<h2>4. A hole that turns</h2>\n<p>Stars rotate, so the holes that are left of them rotate too. In 1963 Kerr found the metric. On the plane of the equator, with $M=1$ and the <strong>spin</strong> $a$, it is\n<p style=\"text-align:center\">$\\displaystyle d\\tau^2=\\Bigl(1-\\frac2r\\Bigr)dt^2+\\frac{4a}r\\,dt\\,d\\varphi-\\Bigl(r^2+a^2+\\frac{2a^2}r\\Bigr)d\\varphi^2-\\frac{r^2}{r^2-2r+a^2}\\,dr^2.$</p>\nFor $a=0$ this is the metric of Schwarzschild. The new term is the one with $dt\\,d\\varphi$. It treats turning to the left and to the right differently. The horizon is where $r^2-2r+a^2=0$, so at $r_+=1+\\sqrt{1-a^2}$. This needs $a\\le1$.</p>\n<p>A ship stays at the fixed distance $r$ and turns with the angular speed $\\omega=\\frac{d\\varphi}{dt}$. Its own clock must show a real time, so $d\\tau^2\\gt0$. For which $\\omega$ is this true?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "general-relativity-kerr",
+          "slug": "falling-planes",
           "params": {
-            "widgetId": "w-kerr",
-            "title": "Kerr horizons",
-            "hint": "slide the spin a/M from 0 (Schwarzschild) to 1 (extremal)",
-            "bodyMarkup": "  <div class=\"row\"><label>spin a/M <input type=\"range\" id=\"kerr-a\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.7\"></label></div>\n  <svg id=\"kerr-svg\" viewBox=\"-160 -160 320 320\" width=\"100%\" height=\"340\"><title>Kerr horizons</title></svg>\n  <div class=\"readout\" id=\"kerr-out\">…</div>",
-            "bodyScript": "  const svg=document.getElementById('kerr-svg');\n  const out=document.getElementById('kerr-out');\n  const sl=document.getElementById('kerr-a');\n  function build(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const a = parseFloat(sl.value);\n    const M = 1, scale = 50;\n    // singularity ring at r=0, θ=π/2: x^2 + y^2 = a^2 in equator\n    // we render in (x = r sinθ, y = r cosθ) meridional plane\n    // event horizon radius (constant in r)\n    const rPlus = M + Math.sqrt(Math.max(0, M*M - a*a));\n    const rMinus = M - Math.sqrt(Math.max(0, M*M - a*a));\n    // stationary limit: r_SL(θ) = M + √(M² - a² cos²θ)\n    // ergosphere is between rPlus and rSL\n    // spin axis (vertical)\n    svg.appendChild(SVG('line',{x1:0,y1:-150,x2:0,y2:150,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    // ergosphere region\n    let ergoPath = '';\n    const steps = 120;\n    for(let i=0;i<=steps;i++){\n      const th = i/steps * Math.PI;\n      const rSL = M + Math.sqrt(Math.max(0, M*M - a*a*Math.cos(th)*Math.cos(th)));\n      const x = rSL * Math.sin(th) * scale;\n      const y = rSL * Math.cos(th) * scale;\n      ergoPath += (i===0?'M':'L') + x + ' ' + y;\n    }\n    for(let i=steps;i>=0;i--){\n      const th = i/steps * Math.PI;\n      const x = -(M + Math.sqrt(Math.max(0, M*M - a*a*Math.cos(th)*Math.cos(th)))) * Math.sin(th) * scale;\n      const y = (M + Math.sqrt(Math.max(0, M*M - a*a*Math.cos(th)*Math.cos(th)))) * Math.cos(th) * scale;\n      ergoPath += 'L' + x + ' ' + y;\n    }\n    ergoPath += 'Z';\n    svg.appendChild(SVG('path',{d:ergoPath,fill:'color-mix(in srgb, var(--pink) 18%, transparent)',stroke:'var(--pink)','stroke-width':1.2}));\n    // outer horizon (sphere of radius rPlus, both sides)\n    svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:rPlus*scale,ry:rPlus*scale,fill:'rgba(0,0,0,0.55)',stroke:'var(--yellow)','stroke-width':1.5}));\n    // inner horizon\n    if(rMinus > 0){\n      svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:rMinus*scale,ry:rMinus*scale,fill:'none',stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    }\n    // ring singularity (equatorial line through origin extending to ±a)\n    svg.appendChild(SVG('line',{x1:-a*scale,y1:0,x2:a*scale,y2:0,stroke:'var(--violet)','stroke-width':2.5}));\n    // labels\n    const t1 = SVG('text',{x:0,y:-rPlus*scale-8,'text-anchor':'middle','font-size':12,fill:'var(--yellow)'}); t1.textContent=`r₊ = ${rPlus.toFixed(2)} M`; svg.appendChild(t1);\n    const t2 = SVG('text',{x:130,y:140,'text-anchor':'end','font-size':12,fill:'var(--pink)'}); t2.textContent='ergosphere'; svg.appendChild(t2);\n    const t3 = SVG('text',{x:130,y:-130,'text-anchor':'end','font-size':12,fill:'var(--mute)'}); t3.textContent='spin axis ↑'; svg.appendChild(t3);\n    if(a >= 0.999) out.textContent = `a/M = ${a.toFixed(2)}  ⇒  EXTREMAL Kerr. r₊ = r− = M; horizons merge. Beyond a/M = 1 the singularity becomes naked.`;\n    else if(a < 0.01) out.textContent = `a/M ≈ 0  ⇒  Schwarzschild limit: r₊ = 2M, ergosphere collapses to the horizon.`;\n    else out.textContent = `a/M = ${a.toFixed(2)}    r₊ = ${rPlus.toFixed(2)} M    r− = ${rMinus.toFixed(2)} M    ergosphere thickness on equator: ${(M+Math.sqrt(M*M-a*a*0)-rPlus).toFixed(2)} M`;\n  }\n  sl.addEventListener('input',build);\n  build();"
+            "widgetId": "w-gr-spin",
+            "title": "Which angular speeds are possible?",
+            "hint": "choose the spin of the hole, the place and the angular speed",
+            "figure": "spin",
+            "controls": "<div class=\"row\"><label for=\"sp-a\">$a$</label><input id=\"sp-a\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"9\" aria-label=\"The spin, in tenths\"><span id=\"sp-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sp-r\">$r$</label><input id=\"sp-r\" type=\"range\" min=\"0\" max=\"32\" step=\"1\" value=\"14\" aria-label=\"The distance r, in eighths from 1 on\"><span id=\"sp-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sp-w\">$\\omega$</label><input id=\"sp-w\" type=\"range\" min=\"-7\" max=\"20\" step=\"1\" value=\"0\" aria-label=\"The angular speed, in fiftieths\"><span id=\"sp-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-kerr"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Inside the ergosphere a particle can carry <em>negative</em> Killing energy as measured at infinity. Drop a fragment with negative energy into the hole and the surviving piece exits with more energy than the original — at the cost of the hole's spin. This is Penrose's mining scheme.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> On the equator of a hole with the spin $a\\gt0$, nobody can rest between the horizon and $r=2$. Everything that keeps its distance there turns in the direction of the hole.</div>\n<p><strong>Proof.</strong> For $dr=0$ and $d\\varphi=\\omega\\,dt$ we need $h(\\omega)=1-\\frac2r+\\frac{4a}r\\omega-\\bigl(r^2+a^2+\\frac{2a^2}r\\bigr)\\omega^2\\gt0$. For $r\\lt2$ the number $h(0)=1-\\frac2r$ is negative. If $\\omega\\lt0$, all the other terms are negative too. So $\\omega\\gt0$. $\\square$</p>\n<p>The region between the horizon and this limit is the <strong>ergosphere</strong>. Away from the equator the limit is $1+\\sqrt{1-a^2\\cos^2\\theta}$, where $\\theta$ is the angle from the axis. At the poles it touches the horizon. One can still leave the ergosphere!</p>\n<p>In 1969 Penrose noticed that one can even take energy out of it. Far away, the energy of a body is a conserved number, and it is positive. In the ergosphere the same number can be negative. A ship goes in and throws something away so that this part has negative energy and falls into the hole. Then the ship comes out with more energy than before. The hole loses mass and spin. In this way at most $1-\\frac1{\\sqrt2}$ of its mass, about $29$ percent, can be won, if $a=1$ at the start.</p>\n<p>The rotation of the earth drags space too, but only a little. The satellite Gravity Probe B carried spinning balls as compasses. In 2011 its team reported a turn of about $37$ thousandths of a second of arc in a year, with an error of $7$. The theory gives $39$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -233,7 +239,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -242,30 +252,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cosmology\">\n<h2>5. FLRW cosmology &amp; dark energy</h2>\n\n\n<p><strong>Worked example: FLRW cosmology.</strong></p><p>If we postulate that the universe is spatially homogeneous and isotropic on the largest scales, the metric must take the <strong>Friedmann–Lemaître–Robertson–Walker</strong> form:</p>\n\n$$ds^2 \\;=\\; -dt^2 \\;+\\; a(t)^2\\!\\left[\\frac{dr^2}{1-kr^2} + r^2\\!\\left(d\\theta^2 + \\sin^2\\!\\theta\\,d\\varphi^2\\right)\\right],$$\n\n<p>with a single scale factor $a(t)$ and a discrete spatial-curvature parameter $k\\in\\{-1,0,+1\\}$. Plugging into the Einstein equations with a perfect-fluid stress-energy $T_{\\mu\\nu} = (\\rho+p)u_\\mu u_\\nu + p\\,g_{\\mu\\nu}$ gives the <strong>Friedmann equations</strong>:</p>\n\n$$\\left(\\frac{\\dot a}{a}\\right)^2 = \\frac{8\\pi G}{3}\\rho - \\frac{k}{a^2} + \\frac{\\Lambda}{3}, \\qquad \\frac{\\ddot a}{a} = -\\frac{4\\pi G}{3}(\\rho + 3p) + \\frac{\\Lambda}{3}.$$\n\n<p>Different fluids drive different expansion histories: matter ($p=0$) gives $a\\propto t^{2/3}$, radiation ($p=\\rho/3$) gives $a\\propto t^{1/2}$, and a cosmological constant ($p=-\\rho$) gives <em>exponential</em> expansion $a\\propto e^{Ht}$ — the late-time accelerating universe.</p>\n\n"
+          "html": "<section id=\"cosmology\">\n<h2>5. The whole universe</h2>\n<p>On a very large scale the universe looks the same at all places and in all directions. Then everything about its size is in one function: the <strong>scale factor</strong> $a(t)$. The distance of two galaxies far from each other is $a(t)$ times a fixed number. Today $a=1$. Does $a$ change? The equation of section 2 answers this. A cloud of galaxies has the volume $V=a^3$ times a constant. The galaxies move apart, but we can compare them with balls that start at rest.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Friedmann 1922)<strong>.</strong> With the density $\\rho$ and the pressure $p$ of all that is in the universe\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\ddot a}a=-\\frac{4\\pi G}3(\\rho+3p),\\qquad\\dot a^2=\\frac{8\\pi G}3\\rho\\,a^2-k$</p>\nwith a constant $k$. For $k=0$ space is flat. For $k\\gt0$ it is curved like a sphere, for $k\\lt0$ like a saddle.</div>\n<p><strong>Proof</strong> of the formulas. The distance of two near galaxies is $\\ell=a\\,\\ell_0$. In a small laboratory that falls the tide depends only on the place, not on the speed, if the speeds are small. So $\\frac{\\ddot\\ell}\\ell=\\frac{\\ddot a}a$ is the strength of the tide, the same in all three directions. The sum of the three is $-4\\pi G(\\rho+3p)$, and this is the first formula. For the second one we need the energy in a piece of space with the volume $a^3$. If it grows, the pressure does work, so $\\frac d{dt}(\\rho a^3)=-p\\,\\frac d{dt}(a^3)$. This gives $\\dot\\rho=-3\\frac{\\dot a}a(\\rho+p)$. Then\n<p style=\"text-align:center\">$\\displaystyle \\frac d{dt}\\Bigl(\\dot a^2-\\frac{8\\pi G}3\\rho a^2\\Bigr)=2a\\dot a\\Bigl(\\frac{\\ddot a}a+\\frac{4\\pi G}3(\\rho+3p)\\Bigr)=0.$</p>\nSo the bracket is a constant, and we call it $-k$. That $k$ is the curvature of space follows from the full equation. $\\square$</p>\n<p>If $\\rho+3p\\gt0$, then $\\ddot a\\lt0$. So the universe cannot rest! Einstein did not like this. In 1917 he added a term $\\Lambda g_{ij}$ on the left side of his equation. It acts like a substance with a constant density $\\rho_\\Lambda=\\frac\\Lambda{8\\pi G}$ and the pressure $p=-\\rho_\\Lambda$. Then $\\rho+3p=-2\\rho_\\Lambda$ is negative, and it pushes everything apart.</p>\n<p>Let $H$ be the value of $\\frac{\\dot a}a$ today. We write $\\Omega_m$ and $\\Omega_\\Lambda$ for the densities today of matter without pressure and of this substance, divided by $\\frac{3H^2}{8\\pi G}$. Matter gets thinner like $\\frac1{a^3}$. In the unit of time $\\frac1H$ the formula of Friedmann is\n<p style=\"text-align:center\">$\\displaystyle \\dot a^2=\\frac{\\Omega_m}a+\\Omega_\\Lambda a^2+1-\\Omega_m-\\Omega_\\Lambda.$</p>\nThe last three terms are $-k$. The dashed line in the figure is a universe that has always grown at the speed of today.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "general-relativity-cosmology",
+          "slug": "falling-planes",
           "params": {
-            "widgetId": "w-frw",
-            "title": "Scale factor a(t)",
-            "hint": "scrub the dark-energy fraction Ω<sub>Λ</sub>; matter fills the rest",
-            "bodyMarkup": "  <div class=\"row\"><label>Ω<sub>Λ</sub> <input type=\"range\" id=\"frw-l\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.7\"></label></div>\n  <svg id=\"frw-svg\" viewBox=\"-20 -160 360 200\" width=\"100%\" height=\"260\"><title>Scale factor a(t)</title></svg>\n  <div class=\"readout\" id=\"frw-out\">…</div>",
-            "bodyScript": "  const svg=document.getElementById('frw-svg');\n  const out=document.getElementById('frw-out');\n  const sl=document.getElementById('frw-l');\n  function build(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const OL = parseFloat(sl.value);\n    const Om = 1 - OL;\n    // axes\n    svg.appendChild(SVG('line',{x1:0,y1:0,x2:340,y2:0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-150,x2:0,y2:0,stroke:'var(--line)'}));\n    const xt = SVG('text',{x:325,y:14,'font-size':12,fill:'var(--mute)','text-anchor':'end'}); xt.textContent='t/H₀⁻¹'; svg.appendChild(xt);\n    const yt = SVG('text',{x:6,y:-145,'font-size':12,fill:'var(--mute)'}); yt.textContent='a(t)/a₀'; svg.appendChild(yt);\n    // gridlines\n    for(let i=1;i<=4;i++){\n      svg.appendChild(SVG('line',{x1:0,y1:-i*30,x2:340,y2:-i*30,stroke:'var(--line)','stroke-width':0.5,opacity:0.5}));\n    }\n    // integrate Friedmann: (a'/a)² = Ωm/a³ + ΩΛ , flat case\n    // dt = da / [a · √(Ωm/a³ + ΩΛ)]\n    const pts = [];\n    let a = 0.01;\n    let t = 0;\n    const da = 0.005;\n    while(a < 5 && t < 4){\n      const Hsq = Om/(a*a*a) + OL;\n      const dt = da / (a * Math.sqrt(Hsq));\n      t += dt;\n      a += da;\n      pts.push([t, a]);\n    }\n    // also rewind\n    let a2 = 0.01, t2 = 0;\n    const back=[];\n    while(a2 > 0.001 && t2 > -2){\n      const Hsq = Om/(a2*a2*a2) + OL;\n      const dt = da / (a2 * Math.sqrt(Hsq));\n      t2 -= dt;\n      a2 -= da;\n      back.unshift([t2, a2]);\n    }\n    const all = back.concat(pts);\n    // shift so that a=1 at t=0 (today)\n    let tNow = 0;\n    for(const p of all) if(Math.abs(p[1]-1) < 0.05) { tNow = p[0]; break; }\n    let d='';\n    all.forEach((p,i)=>{\n      const X = (p[0] - tNow + 1) * 70;\n      const Y = -p[1] * 50;\n      if(X<0 || X>340 || Y<-155) return;\n      d += (d===''?'M':' L') + X.toFixed(1) + ' ' + Y.toFixed(1);\n    });\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // mark \"now\"\n    svg.appendChild(SVG('line',{x1:70,y1:-50,x2:70,y2:0,stroke:'var(--yellow)','stroke-dasharray':'3 3'}));\n    const tn = SVG('text',{x:70,y:14,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'}); tn.textContent='now (a=1)'; svg.appendChild(tn);\n    // verdict\n    let verdict;\n    if(OL > 0.6) verdict = 'accelerating (Λ-dominated)';\n    else if(OL > 0.3) verdict = 'transitioning to acceleration';\n    else verdict = 'decelerating (matter-dominated)';\n    out.textContent = `Ω_m = ${Om.toFixed(2)}    Ω_Λ = ${OL.toFixed(2)}    expansion ${verdict}`;\n  }\n  sl.addEventListener('input',build);\n  build();"
+            "widgetId": "w-gr-cosmos",
+            "title": "The size of the universe",
+            "hint": "choose $\\Omega_m$ and $\\Omega_\\Lambda$",
+            "figure": "cosmos",
+            "controls": "<div class=\"row\"><label for=\"co-m\">$\\Omega_m$</label><input id=\"co-m\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"10\" aria-label=\"The matter, in tenths\"><span id=\"co-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"co-l\">$\\Omega_\\Lambda$</label><input id=\"co-l\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"0\" aria-label=\"The dark energy, in tenths\"><span id=\"co-l-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-frw"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The current cosmological-constant best fit is $\\Omega_\\Lambda \\approx 0.7$, $\\Omega_m \\approx 0.3$ — so we live in the moment when matter and dark energy contribute comparably, and the expansion has just transitioned from decelerating to accelerating.</p>\n\n"
+          "html": "<p>Light that was sent when the size was $a$ comes to us with waves that are longer by the factor $\\frac1a$. So we can see how much the universe has grown. In 1929 Hubble found that far galaxies move away from us, and faster if they are farther away. In 1998 two groups measured the light of far supernovas. The expansion does not get slower, it gets faster!</p>\n<p>The measurements today fit $\\Omega_m\\approx0.3$, $\\Omega_\\Lambda\\approx0.7$ and a flat space, with $\\frac1H$ about $14$ billion years. Most of the matter in $\\Omega_m$ is not made of atoms. We do not know what this <em>dark matter</em> is, and we do not know why $\\Lambda$ has this value, or whether the dark energy is really constant.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -274,7 +288,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -283,34 +301,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gw\">\n<h2>6. Gravitational waves</h2>\n\n<p>Linearise Einstein's equations around Minkowski: write $g_{\\mu\\nu} = \\eta_{\\mu\\nu} + h_{\\mu\\nu}$ with $|h|\\ll 1$, and let $\\bar h_{\\mu\\nu} = h_{\\mu\\nu} - \\tfrac12 \\eta_{\\mu\\nu} h$ be the trace-reversed perturbation. In Lorenz gauge $\\partial^\\mu \\bar h_{\\mu\\nu}=0$ the field equations collapse to a wave equation:</p>\n\n$$\\Box\\,\\bar h_{\\mu\\nu} \\;=\\; -16\\pi G\\, T_{\\mu\\nu}.$$\n\n<p>Using the residual gauge freedom we land in <strong>transverse-traceless gauge</strong>, where only two physical polarisations survive: the \"plus\" mode $h_+$ and the \"cross\" mode $h_\\times$. A passing wave alternately stretches one transverse direction while squeezing the other.</p>\n\n"
+          "html": "<section id=\"gw\">\n<h2>6. Waves of the tide</h2>\n<p>If the sun vanished, would the earth know it at once? For Newton it would. For Einstein nothing is faster than light, not even news about gravity. So changes of gravity must travel. How does such a wave look?</p>\n<p>We take a metric that is nearly flat: $g_{ij}=\\eta_{ij}+h_{ij}$, where $\\eta$ is the metric without gravity and the numbers $h_{ij}$ are small. We leave out all products of the $h_{ij}$. With good coordinates the equation of Einstein in empty space becomes the <a href=\"./partial-differential-equations.html#wave\">wave equation</a> $\\partial_t^2h_{ij}=\\Delta h_{ij}$ for each of the ten functions. So the waves run with the speed of light. But most of the ten functions are only changes of the coordinates. What is left?</p>\n<div class=\"ok\"><strong>Theorem.</strong> A weak wave in empty space that runs in the direction $z$ changes only distances at a right angle to $z$. It is described by two functions $h_+$ and $h_\\times$ of $t-z$. Balls that float at rest at $(x,y)$ before the wave are then at\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(x+\\frac{h_+x+h_\\times y}2,\\;y+\\frac{h_\\times x-h_+y}2\\Bigr).$</p>\nHere we use a small laboratory that falls with the ball in the middle.</div>\n<p><strong>Why two?</strong> We only give the count. From the ten functions four can be made $0$ because the <a href=\"./riemannian-geometry.html#ricci\">identity of Bianchi</a> ties them together, and four more with the free choice of the four coordinates. Two are left. We can also see this with the tide. It is a symmetric table of the numbers $\\frac12\\ddot h_{ij}$. For a wave in the direction $z$ only $x$ and $y$ take part, so three numbers are left. In empty space the sum of the strengths is $0$, by section 2. So the table is\n<p style=\"text-align:center\">$\\displaystyle \\frac12\\begin{pmatrix}\\ddot h_+&\\ddot h_\\times\\\\\\ddot h_\\times&-\\ddot h_+\\end{pmatrix}.$</p>\nWe integrate twice and get the formula of the theorem.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "general-relativity-gw",
+          "slug": "falling-planes",
           "params": {
-            "widgetId": "w-gw",
-            "title": "Plus & cross polarisations",
-            "hint": "choose mode and play; ring of test masses deforms",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"gw-plus\" class=\"active\">+ plus</button>\n    <button id=\"gw-cross\">× cross</button>\n    <button id=\"gw-play\">▶ play</button>\n    <label>amplitude h <input type=\"range\" id=\"gw-h\" min=\"0\" max=\"0.6\" step=\"0.01\" value=\"0.3\"></label>\n  </div>\n  <svg id=\"gw-svg\" viewBox=\"-120 -120 240 240\" width=\"100%\" height=\"320\"><title>Plus &amp; cross polarisations</title></svg>\n  <div class=\"readout\" id=\"gw-out\">…</div>",
-            "bodyScript": "  const svg=document.getElementById('gw-svg');\n  const out=document.getElementById('gw-out');\n  const plus=document.getElementById('gw-plus');\n  const cross=document.getElementById('gw-cross');\n  const play=document.getElementById('gw-play');\n  const hsl=document.getElementById('gw-h');\n  let mode='plus';\n  let playing=false;\n  let phase=0;\n  let raf=null;\n  plus.addEventListener('click',()=>{mode='plus';plus.classList.add('active');cross.classList.remove('active');draw();});\n  cross.addEventListener('click',()=>{mode='cross';cross.classList.add('active');plus.classList.remove('active');draw();});\n  play.addEventListener('click',()=>{\n    playing=!playing;\n    play.textContent = playing?'⏸ pause':'▶ play';\n    if(playing) loop();\n    else if(raf){ cancelAnimationFrame(raf); raf=null; }\n  });\n  hsl.addEventListener('input',()=>{ if(!playing) draw(); });\n  function loop(){\n    phase += 0.04;\n    draw();\n    raf = requestAnimationFrame(loop);\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const h = parseFloat(hsl.value) * Math.cos(phase);\n    // axes\n    svg.appendChild(SVG('line',{x1:-100,y1:0,x2:100,y2:0,stroke:'var(--line)','stroke-dasharray':'2 3'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-100,x2:0,y2:100,stroke:'var(--line)','stroke-dasharray':'2 3'}));\n    // unperturbed circle\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:80,fill:'none',stroke:'var(--mute)','stroke-dasharray':'3 3','stroke-width':0.8,opacity:0.5}));\n    // 12 test masses\n    const N=12;\n    const r0=80;\n    for(let i=0;i<N;i++){\n      const th = i*2*Math.PI/N;\n      let x = r0*Math.cos(th);\n      let y = r0*Math.sin(th);\n      if(mode==='plus'){\n        x *= (1 + h*0.5);\n        y *= (1 - h*0.5);\n      } else {\n        // cross mode = plus mode rotated 45° → mixes x and y\n        const cx = (x+y)*0.5*(1+h*0.5) + (x-y)*0.5*(1-h*0.5);\n        const cy = (x+y)*0.5*(1+h*0.5) - (x-y)*0.5*(1-h*0.5);\n        x = cx; y = cy;\n      }\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:5,fill:mode==='plus'?'var(--cyan)':'var(--violet)','stroke':'var(--ink)','stroke-width':0.8}));\n    }\n    // arrows showing direction of stretch\n    if(mode==='plus'){\n      svg.appendChild(SVG('text',{x:108,y:5,'font-size':11,fill:'var(--cyan)'})).textContent = h>0?'→ stretch':'← squeeze';\n      svg.appendChild(SVG('text',{x:0,y:-108,'text-anchor':'middle','font-size':11,fill:'var(--cyan)'})).textContent = h>0?'↓ squeeze':'↑ stretch';\n    }\n    out.textContent = `mode: ${mode}    h(t) = ${h.toFixed(3)}    LIGO-scale strain h ≈ 10⁻²¹ over 4 km arms displaces mirrors by ~ 10⁻¹⁸ m.`;\n  }\n  draw();"
+            "widgetId": "w-gr-wave",
+            "title": "A ring in a wave",
+            "hint": "choose $h_+$ and $h_\\times$; real values are extremely small",
+            "figure": "wave",
+            "controls": "<div class=\"row\"><label for=\"wv-p\">$h_+$</label><input id=\"wv-p\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"4\" aria-label=\"The number h plus, in tenths\"><span id=\"wv-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wv-c\">$h_\\times$</label><input id=\"wv-c\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The number h cross, in tenths\"><span id=\"wv-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gw"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>On 14 September 2015 LIGO recorded a 0.2-second chirp of strain $h\\sim 10^{-21}$ — the inspiral and merger of two black holes of $\\sim 30 M_\\odot$ at $\\sim 1.3$ Gly. Direct detection of gravitational waves, a century after Einstein's prediction.</p>\n\n"
+          "html": "<p>How large is this in reality? Two heavy stars that circle round each other make such waves. They lose energy, so they come closer and turn faster. Hulse and Taylor found a pair of this kind in 1974. Its period gets shorter exactly as the theory says. This was the first proof that the waves exist.</p>\n<p>On 14 September 2015 the two LIGO detectors in the USA saw a wave directly, for about $0.2$ seconds. Two black holes with about $36$ and $29$ times the mass of the sun had become one, more than a billion light years away. Energy of about three suns went away as a wave. When it came to us, it had $h\\approx10^{-21}$. A detector has two arms of $4$ km, at a right angle. Their lengths changed by about $\\frac12\\cdot10^{-21}\\cdot4\\text{ km}$, a small part of the size of a proton. In 2017 a wave and a flash of light from two neutron stars arrived within two seconds, after $130$ million years. So both have the same speed.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#wave\">Wave equation and d'Alembert</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -319,7 +337,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#wave\">Wave equation and d'Alembert</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -328,7 +358,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>GR is the home of nearly every open problem at the boundary of geometry, analysis, and physics. Black-hole stability, cosmic censorship, the well-posedness of the Cauchy problem in the large, quantum gravity, and the dark-sector content of cosmology are all live research fronts. Beneath each: a Lorentzian PDE whose nonlinearity refuses to be tamed.</p>\n\n<ul>\n<li><a href=\"./riemannian-geometry.html#ricci\">Riemannian geometry — Ricci curvature</a> — vacuum Einstein is exactly the Ricci-flat condition; Lorentzian signature is the only twist.</li>\n<li><a href=\"./partial-differential-equations.html#wave\">PDEs — wave equation</a> — linearised gravity is a tensor wave equation; Cauchy stability of GR is its nonlinear analogue.</li>\n<li><a href=\"./differential-geometry.html#first\">Differential geometry — fundamental forms</a> — induced metrics on Cauchy hypersurfaces and their second fundamental form give the ADM initial-value formulation.</li>\n<li><a href=\"./ricci-flow.html#equation\">Ricci flow</a> — sister flow $\\partial_t g = -2 R_{\\mu\\nu}$ uses curvature as a heat operator; Perelman's solution of geometrisation borrows GR techniques.</li>\n<li><a href=\"./symplectic-manifolds.html\">Symplectic manifolds</a> — phase-space formulation of GR (the constraint algebra) sits at the gateway to canonical quantum gravity.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li>The geometry behind the metric, the curvature and the geodesics: <a href=\"./riemannian-geometry.html\">Riemannian geometry</a>.</li>\n<li>Einstein's theory without gravity: <a href=\"./special-relativity.html\">special relativity</a>.</li>\n<li>An equation that uses the Ricci curvature to make a space rounder: <a href=\"./ricci-flow.html\">the Ricci flow</a>.</li>\n<li>The other forces of nature, also described by a curvature: <a href=\"./gauge-theory.html\">gauge theory</a>.</li>\n<li>An attempt to join gravity and quantum mechanics: <a href=\"./string-theory.html\">string theory</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

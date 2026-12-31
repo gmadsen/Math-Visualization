@@ -5,13 +5,13 @@
   "concepts": [
     {
       "id": "gr-spacetime",
-      "title": "Spacetime as a Lorentzian manifold",
+      "title": "What falling hides, and the tide",
       "anchor": "spacetime",
       "prereqs": [
         "riemannian-metrics",
         "smooth-manifold-definition"
       ],
-      "blurb": "Spacetime is a smooth 4-manifold $(M,g)$ with a non-degenerate metric of signature $(-,+,+,+)$. The light cone $g(v,v)=0$ separates timelike, lightlike, and spacelike vectors at each point and pins down the local causal structure: only timelike worldlines can carry massive observers and only causal curves can transmit information.",
+      "blurb": "In a laboratory that falls, gravity vanishes at one place: the numbers $\\Gamma^i_{jk}$ can be made $0$ at one event. The difference of the pull at two places cannot be hidden. It is the curvature of the metric.",
       "tags": [
         "foundation",
         "classification"
@@ -19,7 +19,7 @@
     },
     {
       "id": "gr-einstein-equations",
-      "title": "Einstein field equations",
+      "title": "The equation of Einstein",
       "anchor": "einstein-eq",
       "prereqs": [
         "gr-spacetime",
@@ -27,7 +27,7 @@
         "pde-classification",
         "levi-civita-connection"
       ],
-      "blurb": "$R_{\\mu\\nu}-\\tfrac12 g_{\\mu\\nu}R+\\Lambda g_{\\mu\\nu}=8\\pi G\\,T_{\\mu\\nu}$ couples the Ricci-trace curvature of spacetime to the stress-energy tensor of matter. Geometry on the left, matter on the right; in vacuum with $\\Lambda=0$ the equation reduces to $R_{\\mu\\nu}=0$, a quasi-linear hyperbolic PDE for the metric whose nonlinearity is the source of nearly every interesting GR phenomenon.",
+      "blurb": "$R_{ij}-\\frac12Rg_{ij}=8\\pi GT_{ij}$. In words: the volume of a small cloud of balls that fall changes by $\\frac{\\ddot V}V=-4\\pi G(\\rho+p_x+p_y+p_z)$. In empty space only its form changes.",
       "tags": [
         "classification",
         "universal-property"
@@ -35,25 +35,25 @@
     },
     {
       "id": "gr-schwarzschild",
-      "title": "Schwarzschild solution and event horizons",
+      "title": "The horizon of a black hole",
       "anchor": "schwarzschild",
       "prereqs": [
         "gr-einstein-equations",
         "levi-civita-connection"
       ],
-      "blurb": "The unique static spherically-symmetric vacuum solution is $ds^2=-(1-2M/r)\\,dt^2+(1-2M/r)^{-1}dr^2+r^2 d\\Omega^2$. The coordinate singularity at $r=2M$ is the event horizon — a one-way membrane no causal curve can cross outward — while $r=0$ is a genuine curvature singularity where $R_{\\mu\\nu\\rho\\sigma}R^{\\mu\\nu\\rho\\sigma}\\sim M^2/r^6$.",
+      "blurb": "The metric round one round mass has a horizon at $r=2M$. Inside of it both light rays go to smaller $r$, so nothing comes out. The tide there is finite.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "gr-kerr-rotating",
-      "title": "Kerr metric and rotating black holes",
+      "title": "A black hole that turns",
       "anchor": "kerr",
       "prereqs": [
         "gr-schwarzschild"
       ],
-      "blurb": "A spinning black hole of mass $M$ and angular momentum $J=Ma$ is described by the Kerr metric in Boyer–Lindquist coordinates. Two surfaces appear: the event horizon at $r_+=M+\\sqrt{M^2-a^2}$ and an outer stationary-limit surface bounding an ergosphere where no observer can stay at rest — frame-dragging forces co-rotation, enabling the Penrose process for energy extraction.",
+      "blurb": "The metric of Kerr describes a hole with spin. Between the horizon and the limit of the ergosphere nobody can rest. Everything turns with the hole, but one can still leave.",
       "tags": [
         "classification",
         "group-action"
@@ -61,25 +61,25 @@
     },
     {
       "id": "gr-cosmology-flrw",
-      "title": "FLRW cosmology",
+      "title": "The universe grows",
       "anchor": "cosmology",
       "prereqs": [
         "gr-einstein-equations"
       ],
-      "blurb": "The Friedmann–Lemaître–Robertson–Walker metric $ds^2=-dt^2+a(t)^2[dr^2/(1-kr^2)+r^2 d\\Omega^2]$ encodes a homogeneous isotropic universe. Einstein's equations reduce to the Friedmann equations for the scale factor $a(t)$; the redshift $1+z=a(t_0)/a(t_e)$ tracks expansion, and a positive $\\Lambda$ drives accelerating expansion as observed for dark energy.",
+      "blurb": "For a universe that is the same everywhere, the equation of Einstein becomes the two formulas of Friedmann for the size $a(t)$. Usual matter makes the expansion slower, and dark energy makes it faster.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "gr-gravitational-waves",
-      "title": "Linearised gravity and gravitational waves",
+      "title": "Gravitational waves",
       "anchor": "gw",
       "prereqs": [
         "gr-einstein-equations",
         "pde-wave-equation"
       ],
-      "blurb": "Write $g_{\\mu\\nu}=\\eta_{\\mu\\nu}+h_{\\mu\\nu}$ with $|h|\\ll1$ on a Minkowski background. In Lorenz gauge the Einstein equations linearise to $\\Box \\bar h_{\\mu\\nu}=-16\\pi G\\,T_{\\mu\\nu}$ — a wave equation for two transverse-traceless polarisation modes propagating at $c$. Binary black hole inspirals radiate $\\sim 10^{-21}$ strain detected by LIGO via interferometric arms.",
+      "blurb": "Weak changes of the metric run with the speed of light. They change only distances at a right angle to their direction, in two independent ways $h_+$ and $h_\\times$. LIGO saw them first in 2015.",
       "tags": [
         "classification",
         "duality"
