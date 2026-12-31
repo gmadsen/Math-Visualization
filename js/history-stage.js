@@ -14,10 +14,13 @@
   const plain = s => s.replace(/\$/g, '');
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /** Who made it, each name a link to their card in who's who. */
+  const peopleHTML = ev => ev.people.map(p => `<a class="hx-who" href="./whos-who.html#who-${esc(p.id)}">${esc(p.name.replace(/ \(.*\)$/, ''))}</a>`).join(' and ');
+
   /** The title, place, summary and page link of a breakthrough, as HTML. */
   function eventHTML(ev, { heading = 'h2', dated = true, chapter } = {}){
     return `<${heading} class="hx-ev-title">${esc(ev.title)}</${heading}>` +
-      `<p class="hx-ev-place">${esc([ev.names, ev.city, dated && (ev.display || year(ev.year))].filter(Boolean).join(', '))}</p>` +
+      `<p class="hx-ev-place">${[peopleHTML(ev), esc(ev.city || ''), dated && esc(ev.display || year(ev.year))].filter(Boolean).join(', ')}</p>` +
       `<p class="hx-ev-text">${esc(ev.summary)}</p>` +
       (ev.topicAnchor || chapter ? `<p class="hx-ev-more">${chapter ? `<a class="hx-chapter-link" href="#${chapter.id}">Chapter: ${esc(chapter.label)}</a>` : ''}` +
         `${ev.topicAnchor ? `<a href="${esc(ev.topicAnchor)}">${chapter ? 'Topic: ' : ''}${esc(ev.topicTitle)}</a>` : ''}</p>` : '');
@@ -232,6 +235,29 @@
     at = events.findIndex(ev => ev.year === 820);
     resize(); go(at, 0); drawNote();
     if (data.initialQuery){ search.value = data.initialQuery; find(data.initialQuery); }
+    if (data.initialEvent >= 0) go(data.initialEvent, 0);
+
+    // A name leads to who's who. This entry of the history keeps the breakthrough, the search and the link,
+    // so that Back returns to them.
+    card.addEventListener('click', e => {
+      const a = e.target.closest('.hx-who');
+      if (!a) return;
+      const url = new URL(location.href);
+      url.searchParams.delete('capstone');
+      url.searchParams.set('event', events[at].id);
+      if (query) url.searchParams.set('q', query); else url.searchParams.delete('q');
+      history.replaceState({ who: a.getAttribute('href') }, '', url);
+    });
+    const left = history.state && history.state.who;
+    const link = left && [...card.querySelectorAll('.hx-who')].find(a => a.getAttribute('href') === left);
+    if (link) link.focus({ preventScroll: true });
+    else if (data.initialEvent >= 0 && (performance.getEntriesByType('navigation')[0] || {}).type === 'navigate'){
+      // Arriving at a breakthrough: its text takes the focus, on the screen (a phone has the globe above it).
+      const title = card.querySelector('.hx-ev-title');
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      if (card.getBoundingClientRect().bottom > innerHeight) card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
   }
 
   window.MVHistoryStage = { init, eventHTML, year };

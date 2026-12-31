@@ -1845,6 +1845,32 @@ const META_PAGES = [
         .catch(() => { throw new AssertionFailure('searching for Princeton counted no matches'); });
       await current('.hx-globe').filter({ hasText: 'Princeton' }).waitFor({ timeout: 5000 })
         .catch(() => { throw new AssertionFailure('searching for Princeton did not turn the globe there'); });
+      // Without its accents a name finds the same people here and in who's who; an event there leads here, a name
+      // here to its card there, and Back restores the search and the link that was followed.
+      await page.locator('.hx-search').fill('Godel');
+      await shows('incompleteness', 'Vienna');
+      const base = page.url().replace(/[?#].*$/, '');
+      await load(page, base.replace('history.html', 'whos-who.html'));
+      await page.locator('#who-search').fill('GODEL');
+      const names = () => page.locator('.who-card:visible .wc-name').allTextContents();
+      const found = (await names()).join();
+      assert(/Kurt Gödel/.test(found), `who's who finds "${found}" for GODEL`);
+      const entry = page.locator('#who-godel a.ev');
+      await entry.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/history\.html\?event=godels-incompleteness-theorems/);
+      await shows('incompleteness', 'Vienna');
+      await page.locator('.hx-now a.hx-who').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/whos-who\.html#who-godel/);
+      await page.waitForFunction(() => document.activeElement.id === 'who-godel', null, { timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the name did not lead to its card'); });
+      await page.goBack();
+      await page.goBack();
+      await page.waitForFunction(() => document.activeElement.matches('#who-godel a.ev'), null, { timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('Back did not return to the link that was followed'); });
+      assert((await names()).join() === found, `Back shows "${(await names()).join()}", was "${found}"`);
+      await load(page, base);
       // A chapter opens, its small figures draw, and the globe beside it follows the page.
       const chapter = page.locator('#enlightenment details.era');
       await page.locator('.sidetoc a[href="#enlightenment"]').click();
