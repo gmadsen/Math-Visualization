@@ -363,7 +363,6 @@ const BOOT_ONLY = [
   'ramsey-two-coloring',
   'bayes-mass-updater',
   'belief-grid-localization',
-  'best-response-explorer-2d',
   'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
