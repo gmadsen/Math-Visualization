@@ -31,9 +31,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as ORDER from '../js/figures/order-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'order-planes': ORDER.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -212,6 +213,28 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('order theory: divisors, joins, the distributive law, chains that cover, subsets, Möbius values, fixed points', () => {
+  const { POSETS, SETS, antichain, chain, climb, fixed, join, loose, meet, moebius, monotone, needless, order, size, sums, through, uppers } = ORDER;
+  const subsets = (n) => Array.from({ length: 2 ** n }, (_, m) => Array.from({ length: n }, (__, i) => i).filter((i) => (m >> i) & 1)), L = Object.fromEntries(Object.entries(POSETS).map(([k, p]) => [k, order(p.names.length, p.up)]));
+  // The order of the divisors is divisibility, meets are gcd and joins lcm, and the pictures have no needless line and always go up.
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a); for (const k of ['sixty', 'thirty', 'twelve']) { const v = POSETS[k].names.map(Number); v.forEach((a, i) => v.forEach((b, j) => { assert.equal(L[k][i][j], b % a === 0); assert.equal(v[meet(L[k], i, j)], gcd(a, b)); assert.equal(v[join(L[k], i, j)], (a * b) / gcd(a, b)); })); } for (const p of Object.values(POSETS)) { assert.deepEqual(needless(p.names.length, p.up), []); for (const [i, j] of p.up) assert.ok(p.at[i][1] < p.at[j][1]); }
+  const S = subsets(12); assert.equal(Math.max(...S.filter((s) => chain(L.sixty, s)).map((s) => s.length)), 5); assert.equal(Math.max(...S.filter((s) => antichain(L.sixty, s)).map((s) => s.length)), 4); assert.equal(S.filter((s) => s.length === 4 && antichain(L.sixty, s)).length, 1);
+  // Six points in four rows: all sets of lines.
+  const level = [0, 1, 1, 2, 2, 3], lines = level.flatMap((a, i) => level.flatMap((b, j) => (a < b ? [[i, j]] : []))), full = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 5], [4, 5]], pairs = level.flatMap((_, i) => level.map((__, j) => [i, j])); assert.equal(lines.length, 13);
+  const lattice = (T) => pairs.every(([i, j]) => join(T, i, j) >= 0 && meet(T, i, j) >= 0); assert.equal(full.filter((e) => lattice(order(6, full.filter((f) => f !== e)))).length, 4); assert.ok(!lattice(order(6, full)));
+  for (const s of subsets(13)) { const T = order(6, s.map((i) => lines[i])), two = uppers(T, 1, 2).length > 1; if (two) assert.ok(s.length >= 4); if (T.every((r) => r[5]) && pairs.every(([i, j]) => meet(T, i, j) >= 0)) assert.ok(lattice(T)); }
+  // The distributive law.
+  for (const [k, n] of [['thirty', 0], ['diamond', 6], ['pentagon', 2]]) { const T = L[k], I = T.map((_, i) => i); assert.equal(I.flatMap((x) => I.flatMap((y) => I.filter((z) => meet(T, x, join(T, y, z)) !== join(T, meet(T, x, y), meet(T, x, z))))).length, n); }
+  // Eight elements: three chains and four antichains are enough, and the longest chain is a bad beginning.
+  const least = (good, all) => { const parts = subsets(8).filter((s) => s.length && good(L.rows, s)); const go = (rest) => { if (!rest.length) return 0; let b = 9; for (const p of parts) if (p.includes(rest[0]) && p.every((x) => rest.includes(x))) b = Math.min(b, 1 + go(rest.filter((x) => !p.includes(x)))); return b; }; return go(all); }, eight = [0, 1, 2, 3, 4, 5, 6, 7];
+  assert.equal(least(chain, eight), 3); assert.equal(least(antichain, eight), 4); const long = subsets(8).filter((s) => s.length === 4 && chain(L.rows, s)); assert.deepEqual(long, [[0, 1, 4, 5]]); assert.equal(least(chain, eight.filter((i) => !long[0].includes(i))), 3); assert.ok(antichain(L.rows, [0, 3, 6]));
+  // Families of subsets of a set with four elements: every antichain.
+  let most = 0, mixed = 0; const grow = (F, k) => { if (F.length) { most = Math.max(most, F.length); const t = F.reduce((s, m) => s + through(m), 0); assert.ok(t <= 24); if (new Set(F.map(size)).size > 1) { mixed = Math.max(mixed, F.length); if (F.length === 4) assert.equal(t, 18); } } for (let i = k; i < 16; i++) if (loose([...F, SETS[i]])) grow([...F, SETS[i]], i + 1); }; grow([], 0); assert.deepEqual([most, mixed], [6, 4]); assert.deepEqual([0, 1, 3, 7, 15].map(through), [24, 6, 4, 6, 24]);
+  assert.deepEqual(moebius(L.twelve).map((x) => x + 0), [1, -1, -1, 0, 1, 0]); assert.deepEqual(moebius(L.diamond), [1, -1, -1, -1, 2]); for (const k of ['twelve', 'diamond', 'thirty', 'sixty']) assert.ok(sums(L[k], moebius(L[k])).every((x, i) => x === (i ? 0 : 1)));
+  // All maps on six numbers.
+  for (let m = 0; m < 6 ** 6; m++) { const f = Array.from({ length: 6 }, (_, i) => Math.floor(m / 6 ** i) % 6); if (monotone(f)) { const F = fixed(f), l = climb(f); assert.ok(F.length > 0); assert.equal(l[l.length - 1], F[0]); } }
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

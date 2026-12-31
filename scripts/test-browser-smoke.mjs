@@ -1162,6 +1162,20 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Order theory. Plane figures of js/figures/order-planes.mjs: elements, cells and points to tap, buttons.
+    page: 'order-theory-and-lattices.html',
+    interact: [
+      { widget: 'w-or-chains', click: '#w-or-chains-board [data-key="v0"]' },
+      { widget: 'w-or-build', click: '#w-or-build-board [data-key="v1"]' },
+      { widget: 'w-or-law', click: '#dl-l [data-v="diamond"]' },
+      { widget: 'w-or-cover', click: '#w-or-cover-board [data-key="v0"]' },
+      { widget: 'w-or-sperner', click: '#w-or-sperner-board [data-key="v5"]' },
+      { widget: 'w-or-moebius', click: '#w-or-moebius-board [data-key="v1"]' },
+      { widget: 'w-or-fixed', click: '#w-or-fixed-board [data-key="c00"]' },
+    ],
+    quiz: 'ot-posets',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
