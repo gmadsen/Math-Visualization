@@ -30,9 +30,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as COUNTING from '../js/figures/counting-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'counting-planes': COUNTING.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -191,6 +192,23 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('enumerative combinatorics: stars and bars, regions, inverse series, swaps, mirror images, triangulations and paths', () => {
+  const { SERIES, TERMS, counted, cycles, descents, flip, heights, inversions, mirror, parts, product, toDiagonals, toPath, touch, triangles, turn, turns } = COUNTING, bits = (m, n) => Array.from({ length: n }, (_, i) => !!((m >> i) & 1));
+  const rows = Array.from({ length: 64 }, (_, m) => parts(bits(m, 6))); assert.equal(new Set(rows.map(String)).size, 64); assert.equal(rows.filter((p) => p.length === 3).length, 15); assert.equal(rows.filter((p) => p.length === 4).length, 20); for (const p of rows) assert.equal(p.reduce((a, b) => a + b, 0) + p.length - 1, 6);
+  // The only sums of terms that count each region once, or only the outer region of A.
+  const pow = (n, k, f) => { for (let q = 0; q < k ** n; q++) f(Array.from({ length: n }, (_, i) => Math.floor(q / k ** i) % k)); }, once = [], outer = []; pow(7, 3, (t) => { const k = t.map((x) => x - 1), r = counted(k); if (r.every((x) => x === 1)) once.push(k); if (r.every((x, i) => x === (i ? 0 : 1))) outer.push(k); }); assert.deepEqual(once, [[1, 1, 1, -1, -1, -1, 1]]); assert.deepEqual(outer, [[1, 0, 0, -1, -1, 0, 1]]); assert.equal(TERMS.length, 7);
+  const good = { one: [], fib: [], late: [] }; pow(4, 5, (t) => { const b = t.map((x) => x - 2); for (const a in good) if (product(SERIES[a], b).every((x, i) => x === (i ? 0 : 1))) good[a].push(b.join()); }); assert.deepEqual(good, { one: ['1,-1,0,0'], fib: ['1,-1,-1,0'], late: [] });
+  // The product formulas for inversions and cycles, the Eulerian numbers, and what a swap changes.
+  const perms = (a) => (a.length < 2 ? [a] : a.flatMap((x, i) => perms(a.filter((_, k) => k !== i)).map((p) => [x, ...p]))), S4 = perms([1, 2, 3, 4]), tally = (f, n) => Array.from({ length: n }, (_, k) => S4.filter((p) => f(p) === k).length); assert.deepEqual(tally(inversions, 7), [1, 3, 5, 6, 5, 3, 1]); assert.deepEqual(tally((p) => cycles(p).length, 5), [0, 6, 11, 6, 1]); assert.deepEqual(tally(descents, 4), [1, 11, 11, 1]);
+  for (const p of S4) for (let i = 0; i < 3; i++) { const q = p.map((x, k) => (k === i ? p[i + 1] : k === i + 1 ? p[i] : x)); assert.equal(Math.abs(inversions(q) - inversions(p)), 1); assert.equal(Math.abs(cycles(q).length - cycles(p).length), 1); }
+  // Partitions in the box of 5 × 5: a tap keeps the shape, the mirror image twice leads back.
+  const seen = new Set(['']), todo = [[]]; while (todo.length) { const l = todo.pop(); assert.deepEqual(mirror(mirror(l)), l); assert.ok(l.every((x, i) => !i || l[i - 1] >= x)); for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const m = touch(l, r, c); assert.equal((m[r] ?? 0) > c, !((l[r] ?? 0) > c)); if (!seen.has(m.join())) { seen.add(m.join()); todo.push(m); } } } assert.equal(seen.size, 252);
+  // Both round trips, for all 14 triangulations and paths, and a change on either side stays inside.
+  const words = Array.from({ length: 256 }, (_, m) => bits(m, 8).map((b) => (b ? 'U' : 'D')).join('')).filter((w) => heights(w).every((h) => h >= 0) && heights(w)[8] === 0); assert.equal(words.length, 14); const all = words.map((w) => toDiagonals(w)); assert.equal(new Set(all.map((D) => [...D].sort().join())).size, 14);
+  words.forEach((w, i) => { const D = all[i], inner = new Set(D.join('')).size === 3, zeros = heights(w).slice(1, 8).filter((h) => !h).length; assert.equal(D.length, 3); assert.equal(toPath(D), w); assert.equal(triangles(D).length, 4); assert.ok(!(inner && zeros === 3)); assert.equal(D.filter((d) => d.includes('5')).length, zeros); if (zeros === 3) assert.ok(D.every((d) => d.includes('5'))); if (w.startsWith('UUUU')) assert.ok(D.every((d) => d.includes('0'))); for (const d of D) { const E = flip(D, d); assert.ok(words.includes(toPath(E))); assert.equal(toPath(flip(E, E.find((x) => !D.includes(x)))), w); } for (let k = 1; k < 8; k++) if (turns(w, k)) assert.ok(words.includes(turn(w, k))); });
+  assert.equal(all.filter((D) => new Set(D.join('')).size === 3).length, 2);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
