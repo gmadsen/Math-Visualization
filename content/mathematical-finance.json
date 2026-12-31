@@ -1,100 +1,64 @@
 {
   "topic": "mathematical-finance",
   "title": "Mathematical finance & stochastic control",
-  "helpers": "// standard-normal helpers (used by Brownian/Monte Carlo widgets)\nfunction randn(){\n  let u=0,v=0;\n  while(u===0) u=Math.random();\n  while(v===0) v=Math.random();\n  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);\n}\n// standard normal CDF (Abramowitz & Stegun 7.1.26 approx, ~7-digit accuracy)\nfunction normCdf(x){\n  const a1=0.254829592, a2=-0.284496736, a3=1.421413741, a4=-1.453152027, a5=1.061405429, p=0.3275911;\n  const sign=x<0?-1:1; x=Math.abs(x)/Math.SQRT2;\n  const t=1/(1+p*x);\n  const y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);\n  return 0.5*(1+sign*y);\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Mathematical finance &amp; stochastic control</h1>\n  <p class=\"sub\">From Itô's lemma to Black–Scholes to Merton's portfolio problem: how the SDE skeleton built in <a href=\"./stochastic-calculus.html\">stochastic calculus</a> prices contingent claims by no-arbitrage replication, and how dynamic-programming over a controlled diffusion solves the optimal-investment problem via the Hamilton–Jacobi–Bellman equation.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Mathematical finance</h1>\n  <p class=\"sub\">What is a fair price for a bet on a share? Surprisingly, one does not need to know whether the share will rise. It is enough to copy the bet with the share and cash. This idea leads from a small puzzle with two numbers to an equation, and it also shows where the equation fails.</p>\n</section>",
   "sections": [
     {
       "id": "black-scholes-model",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"black-scholes-model\">\n<h2>1. The Black–Scholes model</h2>\n\n<p>The 1973 model of Black, Scholes, and Merton was the first arbitrage-free pricing theory rigorous enough to be calibrated against quoted market prices. It rests on three structural choices: (i) the asset $S_t$ follows <strong>geometric Brownian motion</strong> with constant drift $\\mu$ and volatility $\\sigma$, (ii) trading is frictionless and continuous in time, (iii) there is a riskless bond earning rate $r$, and (iv) the asset pays no dividends — with a continuous dividend yield $q$ the formula becomes $C = Se^{-qT}\\Phi(d_1) - Ke^{-rT}\\Phi(d_2)$ with $r$ replaced by $r-q$ in $d_{1,2}$.</p>\n\n<p>The driving SDE is\n$$dS_t \\;=\\; \\mu\\,S_t\\,dt + \\sigma\\,S_t\\,dB_t, \\qquad S_0=s.$$\nApplying Itô to $\\log S_t$ (see <a href=\"./stochastic-calculus.html#ito-formula\">§Itô's formula</a>) gives the closed form\n$$S_t = s\\exp\\!\\bigl((\\mu-\\tfrac{1}{2}\\sigma^2)t+\\sigma B_t\\bigr),$$\nso $\\log S_t$ is Gaussian, $S_t$ stays positive almost surely, and the mean grows like $s e^{\\mu t}$ while the median grows like $s e^{(\\mu-\\sigma^2/2)t}$ — the lognormal mean–median gap is the &quot;volatility drag.&quot;</p>\n\n<p><strong>No-arbitrage pricing of a European call.</strong> A European call on $S$ with strike $K$ and maturity $T$ pays $(S_T-K)^+$. The Black–Scholes formula prices it at time $t&lt;T$ as\n$$C(S,t) \\;=\\; S\\,\\Phi(d_1) \\;-\\; Ke^{-r(T-t)}\\Phi(d_2),$$\nwith\n$$d_1 \\;=\\; \\frac{\\log(S/K)+(r+\\sigma^2/2)(T-t)}{\\sigma\\sqrt{T-t}}, \\qquad d_2 \\;=\\; d_1 - \\sigma\\sqrt{T-t},$$\nand $\\Phi$ the standard-normal CDF. <strong>The formula does not depend on $\\mu$</strong> — the empirically untestable real-world drift drops out, because the price equals the cost of a self-financing hedging portfolio, which only uses $r$ and $\\sigma$.</p>\n\n<div class=\"note\"><strong>The thumb rule.</strong> For at-the-money ($S=K$) and zero rate, $d_1=\\sigma\\sqrt{T}/2$, $d_2=-d_1$, so $C\\approx S\\cdot 2\\Phi'(0)\\cdot d_1 \\approx 0.4\\,S\\,\\sigma\\sqrt{T}$. A 1-year ATM option on a 20%-vol stock is worth roughly 8% of the underlying — useful for sanity-checking quotes in your head.</div>\n\n"
+          "html": "<section id=\"black-scholes-model\">\n<h2>1. A price from a copy</h2>\n<p>A share costs $100$ today. A <strong>call</strong> is a contract that gives you the right, but not the duty, to buy one share at a later time for a fixed price $K$, the <strong>strike</strong>. If the share stands at $S$ then, the call pays $S-K$ if this is positive, and otherwise nothing. A <strong>put</strong> is the right to sell. It pays $K-S$ or nothing. What is a fair price for such a contract today?</p>\n<p>One would think that this depends on how likely it is that the share goes up. But try something else first: make a copy. In the figure the share has only two possible prices at the end, $80$ and $120$, or three. The strike is $100$, and there is no interest. You buy some shares and hold some cash, so that you get exactly what the contract pays. Fewer than $0$ shares means that you have borrowed shares and sold them. Less than $0$ cash is a debt.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "finance-planes",
           "params": {
-            "widgetId": "w-gbm-paths",
-            "title": "Geometric Brownian motion",
-            "hint": "drift $\\mu$ · vol $\\sigma$ · paths fan out around the mean",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "gbm-mu",
-                "label": "$\\mu$",
-                "min": -0.2,
-                "max": 0.3,
-                "value": 0.08,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "gbm-muv",
-                "text": "μ = 0.08"
-              },
-              {
-                "type": "slider",
-                "id": "gbm-sig",
-                "label": "$\\sigma$",
-                "min": 0.05,
-                "max": 0.6,
-                "value": "0.20",
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "gbm-sigv",
-                "text": "σ = 0.20"
-              },
-              {
-                "type": "slider",
-                "id": "gbm-K",
-                "label": "paths",
-                "min": 3,
-                "max": 40,
-                "value": 16,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "gbm-Kv",
-                "text": "K = 16"
-              },
-              {
-                "type": "button",
-                "id": "gbm-new",
-                "text": "new sample"
-              }
-            ],
-            "svg": {
-              "id": "gbm-svg",
-              "viewBox": "0 0 760 320",
-              "width": 760,
-              "height": 320,
-              "title": "Sample geometric Brownian motion paths around the mean and median curves"
-            },
-            "readout": {
-              "id": "gbm-out"
-            },
-            "bodyScript": "<script>\n/* §1 — Geometric Brownian motion ensemble */\n(function(){\n  const svg=$('#gbm-svg'), out=$('#gbm-out');\n  const muIn=$('#gbm-mu'), sigIn=$('#gbm-sig'), KIn=$('#gbm-K');\n  const muV=$('#gbm-muv'), sigV=$('#gbm-sigv'), KV=$('#gbm-Kv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  const T=2.0, N=400, s0=1.0;\n  let seeds=null;\n  function genSeeds(K){\n    const arr=[];\n    for(let k=0;k<K;k++){\n      const z=new Float64Array(N);\n      for(let i=0;i<N;i++) z[i]=randn();\n      arr.push(z);\n    }\n    return arr;\n  }\n  function path(z, mu, sig){\n    const dt=T/N; const Xp=new Float64Array(N+1); Xp[0]=s0;\n    for(let i=1;i<=N;i++){\n      Xp[i] = Xp[i-1]*Math.exp((mu-0.5*sig*sig)*dt + sig*Math.sqrt(dt)*z[i-1]);\n    }\n    return Xp;\n  }\n  function draw(){\n    const mu=+muIn.value, sig=+sigIn.value, K=+KIn.value;\n    muV.textContent='μ = '+mu.toFixed(2);\n    sigV.textContent='σ = '+sig.toFixed(2);\n    KV.textContent='K = '+K;\n    if(!seeds || seeds.length<K) seeds=genSeeds(Math.max(K,40));\n    const paths=[];\n    for(let k=0;k<K;k++) paths.push(path(seeds[k], mu, sig));\n    svg.innerHTML='';\n    let mn=Infinity, mx=-Infinity;\n    for(const p of paths) for(const v of p){ if(v<mn)mn=v; if(v>mx)mx=v; }\n    mn=Math.max(0, mn-0.08*(mx-mn));\n    mx=mx+0.10*(mx-mn);\n    const X=i=>x0 + (i/N)*(x1-x0);\n    const Y=v=>y1 - (v-mn)/(mx-mn)*(y1-y0);\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    for(let k=0;k<K;k++){\n      let d='';\n      for(let i=0;i<=N;i++){ d += (i===0?'M':'L')+X(i)+','+Y(paths[k][i])+' '; }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--violet)','stroke-width':0.7,'stroke-opacity':0.5}));\n    }\n    let dm='';\n    for(let i=0;i<=N;i++){ const t=i/N*T; dm+=(i===0?'M':'L')+X(i)+','+Y(s0*Math.exp(mu*t))+' '; }\n    svg.appendChild(SVG('path',{d:dm,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    let dmd='';\n    for(let i=0;i<=N;i++){ const t=i/N*T; dmd+=(i===0?'M':'L')+X(i)+','+Y(s0*Math.exp((mu-0.5*sig*sig)*t))+' '; }\n    svg.appendChild(SVG('path',{d:dmd,fill:'none',stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    const lg=SVG('g',{transform:'translate(80,40)'});\n    function le(yy,col,dash,lab){\n      const ln=SVG('line',{x1:0,y1:yy,x2:18,y2:yy,stroke:col,'stroke-width':2});\n      if(dash) ln.setAttribute('stroke-dasharray',dash);\n      lg.appendChild(ln);\n      const t=SVG('text',{x:24,y:yy+4,'font-size':12,fill:col}); t.textContent=lab; lg.appendChild(t);\n    }\n    le(0,'var(--violet)',null,'sample paths');\n    le(16,'var(--pink)',null,'mean  𝔼[Sₜ] = S₀ exp(μt)');\n    le(32,'var(--cyan)','4 3','median');\n    svg.appendChild(lg);\n    for(let k=0;k<=4;k++){\n      const xp=X(k*N/4);\n      svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=(k/4*T).toFixed(1); svg.appendChild(t);\n    }\n    let s=0, ss=0;\n    for(let k=0;k<K;k++){ const v=paths[k][N]; s+=v; ss+=v*v; }\n    const m=s/K, va=ss/K - m*m;\n    const meanTh=s0*Math.exp(mu*T);\n    const medTh=s0*Math.exp((mu-0.5*sig*sig)*T);\n    out.textContent =\n      `dSₜ = μ Sₜ dt + σ Sₜ dBₜ,  S₀ = ${s0},  T = ${T}\\n`+\n      `closed form:  Sₜ = S₀ exp((μ−σ²/2) t + σ Bₜ)\\n\\n`+\n      `at t = T:   theory mean = ${meanTh.toFixed(3)},  theory median = ${medTh.toFixed(3)}\\n`+\n      `              volatility drag (mean − median) = ${(meanTh-medTh).toFixed(3)}\\n`+\n      `   empirical mean (K=${K}) = ${m.toFixed(3)},  empirical var = ${va.toFixed(3)}`;\n  }\n  muIn.addEventListener('input', draw);\n  sigIn.addEventListener('input', draw);\n  KIn.addEventListener('input', draw);\n  $('#gbm-new').addEventListener('click',()=>{seeds=null; draw();});\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-mf-copy",
+            "title": "Copy the contract",
+            "hint": "choose the contract, the number of shares and the cash",
+            "figure": "copy",
+            "controls": "<div class=\"row\" id=\"cp-k\" role=\"group\" aria-label=\"The contract\"><button type=\"button\" data-v=\"call\">call</button><button type=\"button\" data-v=\"put\">put</button></div><div class=\"row\" id=\"cp-n\" role=\"group\" aria-label=\"The possible prices at the end\"><span class=\"small\">possible prices:</span><button type=\"button\" data-v=\"two\">two</button><button type=\"button\" data-v=\"three\">three</button></div><div class=\"row\"><label for=\"cp-s\">shares</label><input id=\"cp-s\" type=\"range\" min=\"-10\" max=\"10\" step=\"1\" value=\"0\" aria-label=\"The number of shares, in tenths\"><span id=\"cp-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cp-c\">cash</label><input id=\"cp-c\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The cash, in tens\"><span id=\"cp-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#brownian\">Brownian motion</a></li>\n    <li><a href=\"./stochastic-calculus.html#sde\">Stochastic differential equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let the share cost $S_0$ now and either $uS_0$ or $dS_0$ at the end, with $d\\lt u$. Without interest each contract that pays $V_u$ or $V_d$ has exactly one copy. It holds $\\Delta=\\frac{V_u-V_d}{(u-d)S_0}$ shares. If nobody can make a sure gain, the contract costs as much as its copy.</div>\n<p><strong>Proof.</strong> The two equations $\\Delta uS_0+B=V_u$ and $\\Delta dS_0+B=V_d$ have exactly one solution $(\\Delta,B)$. If the contract were dearer than the copy, one would sell the contract, buy the copy and keep the difference. At the end the two cancel. If it were cheaper, one would do the opposite. $\\square$</p>\n<p>A trade without own money that can never lose and gains in at least one case is called an <strong>arbitrage</strong>. A sure gain is the clearest example. That there is none is the only assumption about the market. The chances of going up or down do not appear at all!</p>\n<h3>Many small steps</h3>\n<p>Now the share moves in many small steps, up or down. The usual model is: in a short time $dt$ the price changes by <p style=\"text-align:center\">$\\displaystyle dS=\\mu S\\,dt+\\sigma S\\,dB.$</p> Here $B$ is a <a href=\"./stochastic-processes-and-martingales.html#continuous-martingales\">path of Brown</a>: its changes over separate times are independent and normal, with the mean $0$ and a variance equal to the time. The <strong>drift</strong> $\\mu$ says how fast the share grows on average. The <strong>volatility</strong> $\\sigma$ says how much it shakes. The solution is <p style=\"text-align:center\">$\\displaystyle S_t=S_0\\,e^{(\\mu-\\sigma^2/2)t+\\sigma B_t}.$</p> The term $-\\frac{\\sigma^2}2$ comes from section 6. We follow the copy through all small steps, and in the limit we get the formula of Black, Scholes and Merton (1973). Without interest it says for a call with the strike $K$ and the time $T$ to the end <p style=\"text-align:center\">$\\displaystyle C=S\\,\\Phi(d_1)-K\\,\\Phi(d_2),\\qquad d_1=\\frac{\\ln\\frac SK}{\\sigma\\sqrt T}+\\frac{\\sigma\\sqrt T}2,\\qquad d_2=d_1-\\sigma\\sqrt T.$</p> $\\Phi(x)$ is the chance that a normal number with mean $0$ and variance $1$ is below $x$. The copy holds $\\Phi(d_1)$ shares. With the interest $r$ one writes $Ke^{-rT}$ in place of $K$ in both places.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#merton-portfolio\">Mathematical finance &amp; stochastic control</a> · Optimal portfolio selection (Merton)</div>\n    <div><a href=\"./mathematical-finance.html#risk-neutral\">Mathematical finance &amp; stochastic control</a> · Risk-neutral pricing and martingale measures</div>\n    <div><a href=\"./mathematical-finance.html#bs-pde\">Mathematical finance &amp; stochastic control</a> · The Black–Scholes PDE</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "finance-planes",
+          "params": {
+            "widgetId": "w-mf-price",
+            "title": "The price of a call",
+            "hint": "choose the price of the share, the volatility and the time",
+            "figure": "price",
+            "controls": "<div class=\"row\"><label for=\"pr-s\">share</label><input id=\"pr-s\" type=\"range\" min=\"50\" max=\"150\" step=\"5\" value=\"100\" aria-label=\"The price of the share now\"><span id=\"pr-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pr-v\">$\\sigma$</label><input id=\"pr-v\" type=\"range\" min=\"5\" max=\"50\" step=\"5\" value=\"20\" aria-label=\"The volatility in percent\"><span id=\"pr-v-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pr-t\">time</label><input id=\"pr-t\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The time in quarters of a year\"><span id=\"pr-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a share that stands at the strike, $C\\approx\\frac1{\\sqrt{2\\pi}}S\\sigma\\sqrt T\\approx0.4\\,S\\sigma\\sqrt T$. With $\\sigma=20\\,\\%$ and one year this is $8\\,\\%$ of the share.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -103,15 +67,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gbm-paths"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#brownian\">Brownian motion</a></li>\n    <li><a href=\"./stochastic-calculus.html#sde\">Stochastic differential equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#merton-portfolio\">Mathematical finance &amp; stochastic control</a> · Optimal portfolio selection (Merton)</div>\n    <div><a href=\"./mathematical-finance.html#risk-neutral\">Mathematical finance &amp; stochastic control</a> · Risk-neutral pricing and martingale measures</div>\n    <div><a href=\"./mathematical-finance.html#bs-pde\">Mathematical finance &amp; stochastic control</a> · The Black–Scholes PDE</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -120,102 +96,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bs-pde\">\n<h2>2. The Black–Scholes PDE</h2>\n\n<p>Where does the formula come from? Two parallel derivations meet at the same equation. The first is <strong>delta-hedging</strong>. Hold one call $V(S,t)$ and short $\\Delta_t=\\partial_S V$ shares; the portfolio value $\\Pi_t = V_t - \\Delta_t S_t$ has differential (Itô):\n$$d\\Pi_t \\;=\\; \\Bigl(\\partial_t V + \\tfrac{1}{2}\\sigma^2 S^2\\,\\partial_{SS}V\\Bigr)dt + \\bigl(\\partial_S V - \\Delta_t\\bigr)dS_t.$$\nChoosing $\\Delta_t=\\partial_S V$ <em>kills the stochastic term</em>. The remaining $d\\Pi_t$ is deterministic, so by no-arbitrage it must grow at the risk-free rate: $d\\Pi_t = r\\Pi_t\\,dt$. Equating coefficients,\n$$\\boxed{\\;\\partial_t V + \\tfrac{1}{2}\\sigma^2 S^2\\,\\partial_{SS}V + rS\\,\\partial_S V - rV \\;=\\; 0\\;}$$\nwith terminal condition $V(T,S)=(S-K)^+$ for a call. The second derivation is via <a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac</a> applied to the risk-neutral SDE $dS_t=rS_t\\,dt+\\sigma S_t\\,d\\tilde B_t$: the same PDE pops out as the generator equation for $V(t,S)=e^{-r(T-t)}\\mathbb{E}^{\\mathbb{Q}}[g(S_T)\\mid S_t=S]$. The two pictures — hedging and expectation under the right measure — are different aspects of the same operator.</p>\n\n<p><strong>Reduction to the heat equation.</strong> Substituting $S=Ke^x$, $\\tau = \\tfrac{1}{2}\\sigma^2(T-t)$, $V=Ke^{-r(T-t)}e^{\\alpha x+\\beta\\tau}u(x,\\tau)$ for appropriate $\\alpha,\\beta$ collapses the PDE to $\\partial_\\tau u = \\partial_{xx}u$. Black–Scholes is therefore the heat equation in disguise — and the closed form is the Gaussian convolution of the payoff.</p>\n\n"
+          "html": "<section id=\"bs-pde\">\n<h2>2. The equation of the price</h2>\n<p>Someone sells you a call for $7.97$ and copies it by the rule of section 1: the seller holds $\\Phi(d_1)$ shares and changes this number from time to time. How good is the copy if one trades only $4$ times? And what if the share rises much more on average? The figure follows $40$ possible paths of the share, always with $\\sigma=20\\,\\%$, $S_0=K=100$ and one year. It shows what the seller has left after paying the call.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "finance-planes",
           "params": {
-            "widgetId": "w-bs-surface",
-            "title": "Black–Scholes call price as a function of $(S,t)$",
-            "hint": "slider varies $\\sigma$ and time-to-maturity · cyan dashed = payoff $\\max(S-K,0)$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "bss-K",
-                "label": "strike $K$",
-                "min": 60,
-                "max": 160,
-                "value": 100,
-                "format": "separate",
-                "step": 2
-              },
-              {
-                "type": "span",
-                "id": "bss-Kv",
-                "text": "K = 100"
-              },
-              {
-                "type": "slider",
-                "id": "bss-sig",
-                "label": "$\\sigma$",
-                "min": 0.05,
-                "max": 0.8,
-                "value": 0.25,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "bss-sigv",
-                "text": "σ = 0.25"
-              },
-              {
-                "type": "slider",
-                "id": "bss-r",
-                "label": "$r$",
-                "min": -0.02,
-                "max": "0.10",
-                "value": 0.03,
-                "format": "separate",
-                "step": 0.005
-              },
-              {
-                "type": "span",
-                "id": "bss-rv",
-                "text": "r = 0.030"
-              },
-              {
-                "type": "slider",
-                "id": "bss-tau",
-                "label": "$T-t$",
-                "min": "0.0",
-                "max": "2.0",
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "span",
-                "id": "bss-tauv",
-                "text": "T−t = 1.00"
-              }
-            ],
-            "svg": {
-              "id": "bss-svg",
-              "viewBox": "0 0 760 320",
-              "width": 760,
-              "height": 320,
-              "title": "Black–Scholes call price as a function of spot, with kink-rounding into a smooth curve as maturity recedes"
-            },
-            "readout": {
-              "id": "bss-out"
-            },
-            "bodyScript": "<script>\n/* §2 — Black–Scholes call price as function of spot */\n(function(){\n  const svg=$('#bss-svg'), out=$('#bss-out');\n  const KIn=$('#bss-K'), sigIn=$('#bss-sig'), rIn=$('#bss-r'), tauIn=$('#bss-tau');\n  const KV=$('#bss-Kv'), sigV=$('#bss-sigv'), rV=$('#bss-rv'), tauV=$('#bss-tauv');\n  const W=760, H=320, xL=60, xR=W-30, yT=30, yB=H-40;\n  function bsCall(S,K,r,sig,tau){\n    if(tau<=1e-9) return Math.max(S-K,0);\n    const sst=sig*Math.sqrt(tau);\n    const d1=(Math.log(S/K)+(r+sig*sig/2)*tau)/sst;\n    const d2=d1-sst;\n    return S*normCdf(d1)-K*Math.exp(-r*tau)*normCdf(d2);\n  }\n  function draw(){\n    const K=+KIn.value, sig=+sigIn.value, r=+rIn.value, tau=+tauIn.value;\n    KV.textContent='K = '+K;\n    sigV.textContent='σ = '+sig.toFixed(2);\n    rV.textContent='r = '+r.toFixed(3);\n    tauV.textContent='T−t = '+tau.toFixed(2);\n    svg.innerHTML='';\n    const Smin=Math.max(1, K*0.4), Smax=K*1.8;\n    const X=s=>xL + (s-Smin)/(Smax-Smin)*(xR-xL);\n    let Cmax=0;\n    for(let i=0;i<=200;i++){\n      const s=Smin+(i/200)*(Smax-Smin);\n      const c=bsCall(s,K,r,sig,tau);\n      if(c>Cmax) Cmax=c;\n    }\n    const Cax=Math.max(Cmax, K*0.5)*1.1;\n    const Y=c=>yB - (c/Cax)*(yB-yT);\n    svg.appendChild(SVG('line',{x1:xL,y1:yB,x2:xR,y2:yB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:xL,y1:yT,x2:xL,y2:yB,stroke:'var(--line)'}));\n    // strike line\n    svg.appendChild(SVG('line',{x1:X(K),y1:yT,x2:X(K),y2:yB,stroke:'var(--yellow)','stroke-dasharray':'3 4','stroke-width':1}));\n    const tk=SVG('text',{x:X(K),y:yT-6,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n    tk.textContent='K='+K; svg.appendChild(tk);\n    // payoff curve\n    let dp='';\n    for(let i=0;i<=200;i++){\n      const s=Smin+(i/200)*(Smax-Smin);\n      const c=Math.max(s-K,0);\n      dp += (i===0?'M':'L')+X(s)+','+Y(c)+' ';\n    }\n    svg.appendChild(SVG('path',{d:dp,fill:'none',stroke:'var(--cyan)','stroke-width':1.3,'stroke-dasharray':'4 3'}));\n    // BS price curve\n    let db='';\n    for(let i=0;i<=200;i++){\n      const s=Smin+(i/200)*(Smax-Smin);\n      const c=bsCall(s,K,r,sig,tau);\n      db += (i===0?'M':'L')+X(s)+','+Y(c)+' ';\n    }\n    svg.appendChild(SVG('path',{d:db,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    // x-axis ticks: S\n    for(let i=0;i<=4;i++){\n      const s=Smin+(i/4)*(Smax-Smin);\n      const xp=X(s);\n      svg.appendChild(SVG('line',{x1:xp,y1:yB,x2:xp,y2:yB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:yB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=s.toFixed(0); svg.appendChild(t);\n    }\n    // y-axis label\n    const xl=SVG('text',{x:(xL+xR)/2,y:H-4,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xl.textContent='spot S'; svg.appendChild(xl);\n    const yl=SVG('text',{x:14,y:yT+(yB-yT)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${yT+(yB-yT)/2})`});\n    yl.textContent='call value V(S,t)'; svg.appendChild(yl);\n    // legend (viewport coords)\n    const lg=SVG('g',{transform:'translate(90,40)'});\n    function le(yy,col,dash,lab){\n      const ln=SVG('line',{x1:0,y1:yy,x2:18,y2:yy,stroke:col,'stroke-width':2});\n      if(dash) ln.setAttribute('stroke-dasharray',dash);\n      lg.appendChild(ln);\n      const t=SVG('text',{x:24,y:yy+4,'font-size':12,fill:col}); t.textContent=lab; lg.appendChild(t);\n    }\n    le(0,'var(--pink)',null,'Black–Scholes V(S,t)');\n    le(16,'var(--cyan)','4 3','payoff max(S−K,0)');\n    svg.appendChild(lg);\n    // readout: ATM price\n    const atm = bsCall(K, K, r, sig, tau);\n    const thumb = 0.4*K*sig*Math.sqrt(Math.max(tau,1e-9));\n    out.textContent =\n      `parameters:  K = ${K},  σ = ${sig.toFixed(2)},  r = ${r.toFixed(3)},  T−t = ${tau.toFixed(2)}\\n`+\n      `ATM call price  C(K,t) = ${atm.toFixed(3)}\\n`+\n      `thumb rule  0.4 · K · σ · √(T−t) = ${thumb.toFixed(3)}\\n\\n`+\n      `As T−t → 0 the smooth pink curve collapses onto the cyan kinked payoff — the BS PDE's terminal condition.`;\n  }\n  KIn.addEventListener('input', draw);\n  sigIn.addEventListener('input', draw);\n  rIn.addEventListener('input', draw);\n  tauIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-mf-hedge",
+            "title": "The seller of the call",
+            "hint": "choose the drift of the share and the number of trades",
+            "figure": "hedge",
+            "controls": "<div class=\"row\" id=\"he-m\" role=\"group\" aria-label=\"The drift of the share\"><span class=\"small\">drift:</span><button type=\"button\" data-v=\"-20\">$-20\\,\\%$</button><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"20\">$+20\\,\\%$</button></div><div class=\"row\"><label for=\"he-n\">trades</label><input id=\"he-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number of trades\"><span id=\"he-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n    <li><a href=\"./stochastic-calculus.html#ito-formula\">Itô's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Why does this work? Let $V(t,S)$ be the price of a contract if the share stands at $S$ at the time $t$, and let $r$ be the interest. We write $V_t$, $V_S$ and $V_{SS}$ for its derivatives.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If the contract can be copied by trading without a break, then <p style=\"text-align:center\">$\\displaystyle V_t+\\tfrac12\\sigma^2S^2\\,V_{SS}+rS\\,V_S-rV=0,$</p> and at the end $V(T,S)$ is what the contract pays. The copy holds $V_S$ shares.</div>\n<p><strong>Proof.</strong> In a short time the value changes by $dV=V_t\\,dt+V_S\\,dS+\\frac12V_{SS}(dS)^2$. For a smooth path the last term would be too small to matter. But here $(dB)^2=dt$, as section 6 shows, so $(dS)^2=\\sigma^2S^2\\,dt$. The copy holds $\\Delta$ shares and the cash $V-\\Delta S$, so it changes by $\\Delta\\,dS+r(V-\\Delta S)\\,dt$. Both must be equal. The terms with chance agree only if $\\Delta=V_S$. Then the rest is the equation. $\\square$</p>\n<p>The drift $\\mu$ has dropped out together with $dS$. That is what the figure shows. The equation is the <a href=\"./partial-differential-equations.html\">equation of heat</a> in other clothes: put $x=\\ln S+(r-\\frac{\\sigma^2}2)(T-t)$, $\\tau=\\frac{\\sigma^2}2(T-t)$ and $V=e^{-r(T-t)}u(\\tau,x)$. Then $u_\\tau=u_{xx}$. So the payment at the end spreads backwards in time like heat, and this gives the formula of section 1.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#beyond-bs\">Mathematical finance &amp; stochastic control</a> · Beyond Black–Scholes</div>\n    <div><a href=\"./mathematical-finance.html#ito-finance\">Mathematical finance &amp; stochastic control</a> · Itô diffusions in finance</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -224,15 +132,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bs-surface"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n    <li><a href=\"./stochastic-calculus.html#ito-formula\">Itô's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#beyond-bs\">Mathematical finance &amp; stochastic control</a> · Beyond Black–Scholes</div>\n    <div><a href=\"./mathematical-finance.html#ito-finance\">Mathematical finance &amp; stochastic control</a> · Itô diffusions in finance</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -241,97 +161,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"risk-neutral\">\n<h2>3. Risk-neutral pricing and martingale measures</h2>\n\n<p>Girsanov's theorem provides a more conceptual restatement: drifts are a feature of the <em>measure</em>, not of the process. Under the historical measure $\\mathbb{P}$ the asset has the real-world drift $\\mu$, but a <strong>change of measure</strong>\n$$\\frac{d\\mathbb{Q}}{d\\mathbb{P}} \\;=\\; \\exp\\!\\Bigl(-\\theta B_T - \\tfrac{1}{2}\\theta^2 T\\Bigr), \\qquad \\theta \\;=\\; \\frac{\\mu-r}{\\sigma}\\quad\\text{(market price of risk)}$$\nturns $\\tilde B_t = B_t + \\theta t$ into a $\\mathbb{Q}$-Brownian motion. Under $\\mathbb{Q}$,\n$$dS_t \\;=\\; r S_t\\,dt + \\sigma S_t\\,d\\tilde B_t,$$\nso the discounted price $\\tilde S_t = e^{-rt}S_t$ is a $\\mathbb{Q}$-martingale. <strong>Risk-neutral pricing:</strong>\n$$V_0 \\;=\\; e^{-rT}\\,\\mathbb{E}^{\\mathbb{Q}}\\bigl[g(S_T)\\bigr]$$\nfor any (suitably integrable) payoff $g$. The discount accounts for time-value; the change of measure encodes no-arbitrage.</p>\n\n<p>This is the operating principle behind almost every modern derivatives desk: build a model in which the discounted underlying is a $\\mathbb{Q}$-martingale, then price the derivative as a (discounted) $\\mathbb{Q}$-expectation, computed by Monte Carlo or by solving the corresponding PDE.</p>\n\n<div class=\"note\"><strong>Fundamental theorems of asset pricing.</strong> <em>FTAP I</em>: no arbitrage $\\iff$ there exists an equivalent martingale measure (EMM) under which discounted prices are martingales. <em>FTAP II</em>: the market is complete (every payoff is replicable) $\\iff$ the EMM is unique. In Black–Scholes, $\\mathbb{Q}$ is unique and the market is complete. As soon as we add a second source of randomness — stochastic volatility, jumps, multi-factor rates — uniqueness fails and pricing acquires a degree of freedom that must be fixed by calibration.</div>\n\n"
+          "html": "<section id=\"risk-neutral\">\n<h2>3. Chances that make the game fair</h2>\n<p>In the example with two prices the call costs $10$. This is the mean of its payments $20$ and $0$ if both chances are $\\frac12$. And with these chances the share has the mean $100$, its price of today. So we can compute the price as a mean, but with chances that make the share a fair game. They need not be the true chances. They are called <strong>risk-neutral</strong>.</p>\n<p>With three possible prices there are many such chances. The figure takes $80$, $100$ and $125$, without interest. The slider changes the chance $q$ of $125$, and the others follow, so that the mean of the share stays at $100$. The third contract pays $S-100$, which can also be negative.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "finance-planes",
           "params": {
-            "widgetId": "w-mc-pricer",
-            "title": "Monte Carlo European call vs. Black–Scholes",
-            "hint": "simulate $S_T$ under $\\mathbb{Q}$ · compare to closed form · $N$ paths",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "mc-S",
-                "label": "$S_0$",
-                "inputHtml": "<input id=\"mc-S\" type=\"number\" value=\"100\" step=\"1\" style=\"width:5em\">",
-                "format": "separate"
-              },
-              {
-                "type": "numinput",
-                "id": "mc-K",
-                "label": "$K$",
-                "inputHtml": "<input id=\"mc-K\" type=\"number\" value=\"100\" step=\"1\" style=\"width:5em\">",
-                "format": "separate"
-              },
-              {
-                "type": "numinput",
-                "id": "mc-r",
-                "label": "$r$",
-                "inputHtml": "<input id=\"mc-r\" type=\"number\" value=\"0.03\" step=\"0.005\" style=\"width:5em\">",
-                "format": "separate"
-              },
-              {
-                "type": "numinput",
-                "id": "mc-sig",
-                "label": "$\\sigma$",
-                "inputHtml": "<input id=\"mc-sig\" type=\"number\" value=\"0.20\" step=\"0.01\" style=\"width:5em\">",
-                "format": "separate"
-              },
-              {
-                "type": "numinput",
-                "id": "mc-T",
-                "label": "$T$",
-                "inputHtml": "<input id=\"mc-T\" type=\"number\" value=\"1.0\" step=\"0.1\" style=\"width:5em\">",
-                "format": "separate"
-              },
-              {
-                "type": "slider",
-                "id": "mc-N",
-                "label": "$N$ paths",
-                "min": 500,
-                "max": 50000,
-                "value": 10000,
-                "format": "separate",
-                "step": 500
-              },
-              {
-                "type": "span",
-                "id": "mc-Nv",
-                "text": "N = 10000"
-              },
-              {
-                "type": "button",
-                "id": "mc-run",
-                "text": "run Monte Carlo"
-              }
-            ],
-            "svg": {
-              "id": "mc-svg",
-              "viewBox": "0 0 760 280",
-              "width": 760,
-              "height": 280,
-              "title": "Histogram of simulated terminal asset prices with the strike line"
-            },
-            "readout": {
-              "id": "mc-out"
-            },
-            "bodyScript": "<script>\n/* §3 — Monte Carlo European call pricer */\n(function(){\n  const svg=$('#mc-svg'), out=$('#mc-out');\n  const SIn=$('#mc-S'), KIn=$('#mc-K'), rIn=$('#mc-r'), sigIn=$('#mc-sig'), TIn=$('#mc-T'), NIn=$('#mc-N');\n  const NV=$('#mc-Nv');\n  const W=760, H=280, xL=60, xR=W-30, yT=30, yB=H-40;\n  function normCdfLocal(x){\n    const a1=0.254829592, a2=-0.284496736, a3=1.421413741, a4=-1.453152027, a5=1.061405429, p=0.3275911;\n    const sign=x<0?-1:1; x=Math.abs(x)/Math.SQRT2;\n    const t=1/(1+p*x);\n    const y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);\n    return 0.5*(1+sign*y);\n  }\n  function bsCall(S,K,r,sig,T){\n    if(T<=1e-9) return Math.max(S-K,0);\n    const sst=sig*Math.sqrt(T);\n    const d1=(Math.log(S/K)+(r+sig*sig/2)*T)/sst;\n    const d2=d1-sst;\n    return S*normCdfLocal(d1)-K*Math.exp(-r*T)*normCdfLocal(d2);\n  }\n  function run(){\n    const S0=+SIn.value, K=+KIn.value, r=+rIn.value, sig=+sigIn.value, T=+TIn.value, N=+NIn.value;\n    NV.textContent='N = '+N;\n    const drift=(r-0.5*sig*sig)*T, vol=sig*Math.sqrt(T);\n    const ST=new Float64Array(N);\n    let pay=0, paysq=0;\n    for(let i=0;i<N;i++){\n      const z=randn();\n      const s=S0*Math.exp(drift+vol*z);\n      ST[i]=s;\n      const p=Math.max(s-K,0);\n      pay+=p; paysq+=p*p;\n    }\n    const meanPay=pay/N;\n    const mc=Math.exp(-r*T)*meanPay;\n    const varPay=paysq/N - meanPay*meanPay;\n    const se=Math.exp(-r*T)*Math.sqrt(varPay/N);\n    const bs=bsCall(S0,K,r,sig,T);\n    // histogram\n    svg.innerHTML='';\n    let mn=Infinity, mx=-Infinity;\n    for(let i=0;i<N;i++){ if(ST[i]<mn)mn=ST[i]; if(ST[i]>mx)mx=ST[i]; }\n    const nb=40;\n    const bins=new Int32Array(nb);\n    for(let i=0;i<N;i++){\n      const b=Math.min(nb-1, Math.floor((ST[i]-mn)/(mx-mn)*nb));\n      bins[b]++;\n    }\n    let maxB=0; for(const v of bins) if(v>maxB) maxB=v;\n    const X=s=>xL+(s-mn)/(mx-mn)*(xR-xL);\n    const Y=c=>yB-(c/maxB)*(yB-yT);\n    svg.appendChild(SVG('line',{x1:xL,y1:yB,x2:xR,y2:yB,stroke:'var(--line)'}));\n    for(let b=0;b<nb;b++){\n      const sLo=mn+(b/nb)*(mx-mn);\n      const sHi=mn+((b+1)/nb)*(mx-mn);\n      const x1=X(sLo), x2=X(sHi);\n      svg.appendChild(SVG('rect',{x:x1,y:Y(bins[b]),width:Math.max(0,x2-x1-1),height:yB-Y(bins[b]),fill:'var(--violet)',opacity:0.55}));\n    }\n    // strike line\n    if(K>=mn && K<=mx){\n      const xk=X(K);\n      svg.appendChild(SVG('line',{x1:xk,y1:yT,x2:xk,y2:yB,stroke:'var(--yellow)','stroke-dasharray':'3 4','stroke-width':1.2}));\n      const t=SVG('text',{x:xk,y:yT-6,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n      t.textContent='K='+K; svg.appendChild(t);\n    }\n    for(let i=0;i<=4;i++){\n      const s=mn+(i/4)*(mx-mn);\n      const xp=X(s);\n      svg.appendChild(SVG('line',{x1:xp,y1:yB,x2:xp,y2:yB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:yB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=s.toFixed(0); svg.appendChild(t);\n    }\n    const xl=SVG('text',{x:(xL+xR)/2,y:H-4,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xl.textContent='terminal asset price S_T'; svg.appendChild(xl);\n    out.textContent =\n      `parameters:  S₀=${S0}, K=${K}, r=${r}, σ=${sig.toFixed(2)}, T=${T.toFixed(2)},  N=${N} paths\\n`+\n      `Monte Carlo price  e^{−rT}·𝔼̂[max(Sₜ−K,0)]  =  ${mc.toFixed(4)}\\n`+\n      `standard error                              =  ${se.toFixed(4)}\\n`+\n      `Black–Scholes closed form                   =  ${bs.toFixed(4)}\\n`+\n      `relative error                              =  ${(Math.abs(mc-bs)/bs*100).toFixed(2)} %\\n\\n`+\n      `Histogram: simulated S_T under 𝐐 (lognormal). The portion of mass right of K=${K} contributes to the call payoff.`;\n  }\n  NIn.addEventListener('input',()=>{NV.textContent='N = '+NIn.value;});\n  $('#mc-run').addEventListener('click', run);\n  run();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-mf-fair",
+            "title": "Fair chances",
+            "hint": "choose a contract and the chance of 125",
+            "figure": "fair",
+            "controls": "<div class=\"row\" id=\"fa-k\" role=\"group\" aria-label=\"The contract\"><button type=\"button\" data-v=\"call\">call</button><button type=\"button\" data-v=\"put\">put</button><button type=\"button\" data-v=\"fwd\">$S-100$</button></div><div class=\"row\"><label for=\"fa-q\">$q$</label><input id=\"fa-q\" type=\"range\" min=\"1\" max=\"19\" step=\"1\" value=\"4\" aria-label=\"The chance of the price 125, in steps of 1/45\"><span id=\"fa-q-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#girsanov\">Girsanov's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (for finitely many outcomes and one step)<strong>.</strong> There is no arbitrage exactly if there are chances, all positive, for which each share has the mean $(1+r)$ times its price of today. Then a contract has a copy exactly if its mean is the same for all such chances.</div>\n<p><strong>Proof.</strong> We take $r=0$. The possible gains by trading, one number for each outcome, form a vector space $G$. No arbitrage means: except $0$, no vector in $G$ has only entries $\\ge0$. If fair chances $q\\gt0$ exist, then $q\\cdot g=0$ for all $g$ in $G$, and so no such $g$ exists. For the other direction let $K$ be the set of all vectors with entries $\\ge0$ and the sum $1$. It is compact and convex and does not meet $G$. So a plane separates them: there is a $q$ with $q\\cdot k\\gt0$ for all $k$ in $K$ and $q\\cdot g=0$ for all $g$ in $G$. Taking for $k$ the unit vectors we see that all entries of $q$ are positive. We divide by their sum.</p>\n<p>Now the second part. A contract with a copy is a number plus a vector of $G$, so its mean is that number for all $q$. If a contract $v$ has no copy, there is a vector $w$ that is perpendicular to $G$ and to $(1,\\dots,1)$, but not to $v$. Then $q+\\varepsilon w$ for small $\\varepsilon$ are also fair chances, and the mean of $v$ is different. $\\square$</p>\n<p>These are the two <strong>fundamental theorems of asset pricing</strong>. A market in which each contract has a copy is called <strong>complete</strong>. With time and paths of Brown the statement needs more care, but the idea is the same. The theorem of <a href=\"./stochastic-calculus.html#girsanov\">Girsanov</a> says how the fair chances look for our model: under them the share moves with $\\mu$ replaced by $r$, and with the same $\\sigma$. The price is <p style=\"text-align:center\">$\\displaystyle V_0=e^{-rT}\\,E^{Q}\\bigl[\\text{payment}\\bigr],$</p> where $E^Q$ is the mean with these chances. For the call one inserts $S_T=S_0e^{(r-\\sigma^2/2)T+\\sigma\\sqrt T\\,Z}$ with a normal number $Z$ and gets the formula of section 1 by an integral.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#beyond-bs\">Mathematical finance &amp; stochastic control</a> · Beyond Black–Scholes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -340,15 +197,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mc-pricer"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#girsanov\">Girsanov's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#beyond-bs\">Mathematical finance &amp; stochastic control</a> · Beyond Black–Scholes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -357,102 +226,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"merton-portfolio\">\n<h2>4. Optimal portfolio selection (Merton)</h2>\n\n<p>Pricing solves &quot;what is this payoff worth?&quot; The complementary question is &quot;how should I invest in the first place?&quot; Merton (1969) framed it as a dynamic optimization. Let $W_t$ denote wealth, and let an investor allocate fraction $\\pi_t$ of wealth to the risky asset $S_t$ and the rest to the bond, consuming at rate $c_t\\ge 0$. Wealth evolves as\n$$dW_t \\;=\\; \\bigl[(r + \\pi_t(\\mu - r))W_t - c_t\\bigr]dt \\;+\\; \\pi_t \\sigma W_t\\,dB_t.$$\nThe investor seeks to maximize\n$$\\mathbb{E}\\!\\int_0^T e^{-\\rho t}\\,u(c_t)\\,dt \\;+\\; e^{-\\rho T}\\,U(W_T)$$\nover admissible feedback controls $(c_t,\\pi_t)$, for a utility $u$ — usually <strong>constant relative risk aversion</strong>: $u(c)=c^{1-\\gamma}/(1-\\gamma)$, with $\\gamma&gt;0$, $\\gamma\\ne 1$.</p>\n\n<p><strong>The closed form.</strong> Because CRRA utility is homogeneous of degree $1-\\gamma$, the value function separates: $V(t,w) = \\phi(t)\\,w^{1-\\gamma}/(1-\\gamma)$ for some deterministic $\\phi$. Plugging into the HJB equation (next section), the optimal portfolio fraction is\n$$\\boxed{\\;\\pi^* \\;=\\; \\frac{\\mu - r}{\\gamma\\,\\sigma^2}\\;}$$\n— the <strong>Merton fraction</strong>. It's the Sharpe ratio $(\\mu-r)/\\sigma$ divided by $\\gamma\\sigma$, equivalently the excess return divided by risk-aversion-weighted variance. <strong>Crucially, $\\pi^*$ does not depend on wealth $w$ or on the horizon $T$.</strong> Higher Sharpe ratios mean larger positions; higher risk aversion ($\\gamma\\uparrow$) or higher volatility ($\\sigma\\uparrow$) shrink the position toward zero (and can flip its sign when $\\mu&lt;r$).</p>\n\n"
+          "html": "<section id=\"merton-portfolio\">\n<h2>4. How much should one invest?</h2>\n<p>A price does not depend on the drift. But the question how much money one should put into shares does. Suppose that cash brings $2\\,\\%$ a year, and the share has $\\mu=8\\,\\%$ and $\\sigma=20\\,\\%$. An investor always keeps the part $\\pi$ of the money in shares and the rest in cash. $\\pi\\gt1$ means that the investor borrows.</p>\n<p>People do not like risk. We describe this by a number $\\gamma\\gt0$: money $w$ at the end has the <strong>use</strong> $\\frac{w^{1-\\gamma}}{1-\\gamma}$, and for $\\gamma=1$ it is $\\ln w$. The usual word for this is <strong>utility</strong>. The larger $\\gamma$ is, the more a loss hurts. For each $\\pi$ we ask which fixed interest without any risk would be worth the same to the investor. This is the curve in the figure.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "finance-planes",
           "params": {
-            "widgetId": "w-merton",
-            "title": "Merton fraction explorer",
-            "hint": "$\\pi^*$ vs. risk aversion $\\gamma$ · vertical bar marks current $\\gamma$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "mer-mu",
-                "label": "$\\mu$",
-                "min": -0.05,
-                "max": "0.20",
-                "value": 0.08,
-                "format": "separate",
-                "step": 0.005
-              },
-              {
-                "type": "span",
-                "id": "mer-muv",
-                "text": "μ = 0.080"
-              },
-              {
-                "type": "slider",
-                "id": "mer-r",
-                "label": "$r$",
-                "min": -0.02,
-                "max": 0.08,
-                "value": 0.02,
-                "format": "separate",
-                "step": 0.005
-              },
-              {
-                "type": "span",
-                "id": "mer-rv",
-                "text": "r = 0.020"
-              },
-              {
-                "type": "slider",
-                "id": "mer-sig",
-                "label": "$\\sigma$",
-                "min": 0.05,
-                "max": "0.50",
-                "value": "0.20",
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "mer-sigv",
-                "text": "σ = 0.20"
-              },
-              {
-                "type": "slider",
-                "id": "mer-gam",
-                "label": "$\\gamma$ (risk aversion)",
-                "min": 0.5,
-                "max": "6.0",
-                "value": "2.0",
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "mer-gamv",
-                "text": "γ = 2.0"
-              }
-            ],
-            "svg": {
-              "id": "mer-svg",
-              "viewBox": "0 0 760 320",
-              "width": 760,
-              "height": 320,
-              "title": "Merton portfolio fraction as a function of risk aversion gamma, with current parameter point highlighted"
-            },
-            "readout": {
-              "id": "mer-out"
-            },
-            "bodyScript": "<script>\n/* §4 — Merton fraction sweep */\n(function(){\n  const svg=$('#mer-svg'), out=$('#mer-out');\n  const muIn=$('#mer-mu'), rIn=$('#mer-r'), sigIn=$('#mer-sig'), gamIn=$('#mer-gam');\n  const muV=$('#mer-muv'), rV=$('#mer-rv'), sigV=$('#mer-sigv'), gamV=$('#mer-gamv');\n  const W=760, H=320, xL=60, xR=W-30, yT=30, yB=H-40;\n  function draw(){\n    const mu=+muIn.value, r=+rIn.value, sig=+sigIn.value, gam=+gamIn.value;\n    muV.textContent='μ = '+mu.toFixed(3);\n    rV.textContent='r = '+r.toFixed(3);\n    sigV.textContent='σ = '+sig.toFixed(2);\n    gamV.textContent='γ = '+gam.toFixed(1);\n    svg.innerHTML='';\n    // sweep gamma from 0.5 to 6 with fixed mu, r, sig\n    const gMin=0.5, gMax=6.0;\n    const X=g=>xL+(g-gMin)/(gMax-gMin)*(xR-xL);\n    // find pi-range to scale\n    const excess=mu-r;\n    const piAt=g=>excess/(g*sig*sig);\n    let piMax=Math.max(piAt(gMin), piAt(gMax), 0)*1.1;\n    let piMin=Math.min(piAt(gMin), piAt(gMax), 0)*1.1;\n    if(piMax-piMin<0.4){ const c=(piMax+piMin)/2; piMax=c+0.2; piMin=c-0.2; }\n    const Y=p=>yB-(p-piMin)/(piMax-piMin)*(yB-yT);\n    // axes\n    svg.appendChild(SVG('line',{x1:xL,y1:yB,x2:xR,y2:yB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:xL,y1:yT,x2:xL,y2:yB,stroke:'var(--line)'}));\n    // zero line + π=1 reference\n    if(piMin<0 && piMax>0){\n      const y0=Y(0);\n      svg.appendChild(SVG('line',{x1:xL,y1:y0,x2:xR,y2:y0,stroke:'var(--mute)','stroke-dasharray':'2 4'}));\n    }\n    if(piMin<1 && piMax>1){\n      const y1ref=Y(1);\n      svg.appendChild(SVG('line',{x1:xL,y1:y1ref,x2:xR,y2:y1ref,stroke:'var(--mute)','stroke-dasharray':'1 3'}));\n      // Inside the plot's right end: past xR it ran off the frame.\n      const t=SVG('text',{x:xR-4,y:y1ref-4,'font-size':11,fill:'var(--mute)','text-anchor':'end'}); t.textContent='π = 1 (fully invested)'; svg.appendChild(t);\n    }\n    // curve\n    let d='';\n    for(let i=0;i<=200;i++){\n      const g=gMin+(i/200)*(gMax-gMin);\n      const p=piAt(g);\n      d += (i===0?'M':'L')+X(g)+','+Y(p)+' ';\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    // current gamma marker\n    const xc=X(gam), yc=Y(piAt(gam));\n    svg.appendChild(SVG('line',{x1:xc,y1:yT,x2:xc,y2:yB,stroke:'var(--yellow)','stroke-dasharray':'3 4','stroke-width':1}));\n    svg.appendChild(SVG('circle',{cx:xc,cy:yc,r:5,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n    // x ticks\n    for(let i=0;i<=5;i++){\n      const g=gMin+(i/5)*(gMax-gMin);\n      const xp=X(g);\n      svg.appendChild(SVG('line',{x1:xp,y1:yB,x2:xp,y2:yB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:yB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=g.toFixed(1); svg.appendChild(t);\n    }\n    // y ticks\n    const ny=5;\n    for(let i=0;i<=ny;i++){\n      const pv=piMin+(i/ny)*(piMax-piMin);\n      const yp=Y(pv);\n      svg.appendChild(SVG('line',{x1:xL-4,y1:yp,x2:xL,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xL-8,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=pv.toFixed(2); svg.appendChild(t);\n    }\n    const xl=SVG('text',{x:(xL+xR)/2,y:H-4,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xl.textContent='risk aversion γ'; svg.appendChild(xl);\n    const yl=SVG('text',{x:14,y:yT+(yB-yT)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${yT+(yB-yT)/2})`});\n    yl.textContent='π* = (μ−r)/(γσ²)'; svg.appendChild(yl);\n    // readout\n    const piStar=piAt(gam);\n    const sharpe=excess/sig;\n    out.textContent =\n      `parameters:  μ=${mu.toFixed(3)}, r=${r.toFixed(3)}, σ=${sig.toFixed(2)}, γ=${gam.toFixed(1)}\\n`+\n      `excess return  μ−r = ${excess.toFixed(3)}    Sharpe ratio (μ−r)/σ = ${sharpe.toFixed(3)}\\n`+\n      `Merton fraction  π* = ${piStar.toFixed(3)}    (allocate ${(piStar*100).toFixed(1)}% to risky, ${((1-piStar)*100).toFixed(1)}% to bond)\\n`+\n      (piStar>1 ? '   π*>1 means borrow at r and lever up.\\n' : '')+\n      (piStar<0 ? '   π*<0 means short the risky asset.\\n' : '')+\n      '\\nclosed form independent of wealth W: a CRRA-utility hallmark.';\n  }\n  for(const sl of [muIn,rIn,sigIn,gamIn]) sl.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-mf-share",
+            "title": "Shares or cash?",
+            "hint": "choose the part in shares and $\\gamma$",
+            "figure": "share",
+            "controls": "<div class=\"row\"><label for=\"sh-p\">$\\pi$</label><input id=\"sh-p\" type=\"range\" min=\"0\" max=\"32\" step=\"1\" value=\"4\" aria-label=\"The part in shares, in eighths\"><span id=\"sh-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sh-g\">$\\gamma$</label><input id=\"sh-g\" type=\"range\" min=\"2\" max=\"16\" step=\"1\" value=\"6\" aria-label=\"The number gamma, in halves\"><span id=\"sh-g-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#ito-formula\">Itô's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Merton 1969)<strong>.</strong> With the part $\\pi$ in shares the money is worth as much as the fixed interest $r+\\pi(\\mu-r)-\\frac\\gamma2\\pi^2\\sigma^2$. The best part is <p style=\"text-align:center\">$\\displaystyle \\pi^*=\\frac{\\mu-r}{\\gamma\\sigma^2}.$</p></div>\n<p><strong>Proof.</strong> The money $W$ satisfies $dW=(r+\\pi(\\mu-r))W\\,dt+\\pi\\sigma W\\,dB$. So with $m=r+\\pi(\\mu-r)$ we have $W_T=W_0e^{(m-\\pi^2\\sigma^2/2)T+\\pi\\sigma B_T}$. For a normal number $X$ with mean $0$ and variance $v$ the mean of $e^{aX}$ is $e^{a^2v/2}$. So <p style=\"text-align:center\">$\\displaystyle E\\bigl[W_T^{1-\\gamma}\\bigr]=W_0^{1-\\gamma}\\exp\\Bigl((1-\\gamma)\\bigl(m-\\tfrac{\\pi^2\\sigma^2}2+(1-\\gamma)\\tfrac{\\pi^2\\sigma^2}2\\bigr)T\\Bigr)=\\Bigl(W_0\\,e^{(m-\\frac\\gamma2\\pi^2\\sigma^2)T}\\Bigr)^{1-\\gamma}.$</p> This is what the fixed interest in the theorem gives. For $\\gamma=1$ one takes the mean of $\\ln W_T$ directly. The curve is a parabola in $\\pi$ with its top at $\\pi^*$. $\\square$</p>\n<p>We have compared only fixed parts $\\pi$. Merton showed that no other way of trading is better, also if $\\pi$ may change with the time and with the money. The next section says how. Note what does not appear in $\\pi^*$: neither the time $T$ nor the wealth. In reality one does not know $\\mu$ well, and the result is very sensitive to it.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#hjb\">Mathematical finance &amp; stochastic control</a> · The Hamilton–Jacobi–Bellman equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -461,15 +262,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-merton"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#ito-formula\">Itô's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#hjb\">Mathematical finance &amp; stochastic control</a> · The Hamilton–Jacobi–Bellman equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -478,63 +291,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hjb\">\n<h2>5. The Hamilton–Jacobi–Bellman equation</h2>\n\n<p>The Merton result generalizes. Let $X_t\\in\\mathbb{R}^d$ be a controlled diffusion\n$$dX_t \\;=\\; b(t,X_t,u_t)\\,dt \\;+\\; \\sigma(t,X_t,u_t)\\,dB_t,$$\nwhere the control $u_t\\in U\\subset\\mathbb{R}^k$ is chosen by an agent observing $X_t$. Given a running reward $f(t,x,u)$ and a terminal reward $g(x)$, the <em>value function</em> is\n$$V(t,x) \\;=\\; \\sup_{u}\\,\\mathbb{E}_{t,x}\\!\\left[\\int_t^T f(s,X_s,u_s)\\,ds \\;+\\; g(X_T)\\right].$$\n<a href=\"./optimal-control-and-dynamic-programming.html#dp\" data-auto-inline-link=\"1\" data-concept-id=\"oc-dp\" data-blurb=\"$V_n(x)=\\min_u\\bigl(c(x,u)+V_{n+1}(f(x,u))\\bigr)$, computed from the last step to the first. The rest of a best way is a best way, so there is no need to try all ways.\">Dynamic programming</a> gives the <strong>Hamilton–Jacobi–Bellman equation</strong>:\n$$\\partial_t V \\;+\\; \\sup_{u\\in U}\\!\\Bigl\\{\\mathcal{L}^u V(t,x) + f(t,x,u)\\Bigr\\} \\;=\\; 0, \\qquad V(T,x)=g(x),$$\nwith $\\mathcal{L}^u V = b\\cdot\\nabla V + \\tfrac{1}{2}\\tr\\bigl(\\sigma\\sigma^\\top \\nabla^2 V\\bigr)$ the generator of $X$ under control $u$.</p>\n\n<p>The supremum makes HJB <em>nonlinear</em>, in contrast to <a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac</a> which is linear (the controlled process is fixed, only the expectation is computed). The argmax inside is an <strong>optimal feedback control</strong> $u^*(t,x)$. A <em>verification theorem</em> establishes that any smooth solution $V$ of the HJB equation satisfying suitable growth/terminal conditions equals the value function and the candidate $u^*$ is optimal — sufficient conditions for what dynamic programming derives heuristically.</p>\n\n<p><strong>Merton revisited.</strong> For Merton's problem with CRRA utility and no consumption, take state $X_t=W_t$, control $\\pi$, $b = (r+\\pi(\\mu-r))w$, $\\sigma = \\pi\\sigma w$. Substituting the ansatz $V(t,w)=\\phi(t)w^{1-\\gamma}/(1-\\gamma)$ and computing $\\sup_\\pi$ analytically reproduces $\\pi^*=(\\mu-r)/(\\gamma\\sigma^2)$, with $\\phi$ an ODE in $t$. The closed-form Merton result is the canonical example of a solvable HJB.</p>\n\n"
+          "html": "<section id=\"hjb\">\n<h2>5. Decide from the end</h2>\n<p>Some contracts leave a decision to the owner. An <strong>American</strong> put may be used at any time and not only at the end. When should one do it? We look at a small example. The share starts at $4$ and is doubled or halved in each step. The strike is $5$, and the interest is $\\frac14$ per step. The fair chances are $\\frac12$ and $\\frac12$, because $\\frac12(8+2)=\\frac54\\cdot4$. A plan says for each point: stop and take $5-S$, or go on.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "finance-planes",
           "params": {
-            "widgetId": "w-hjb-tree",
-            "title": "HJB on a binomial state tree",
-            "hint": "discrete-time DP unfolding · step through Bellman recursion",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "hjb-rho",
-                "label": "discount $\\beta$",
-                "min": 0.85,
-                "max": "1.00",
-                "value": 0.97,
-                "format": "separate",
-                "step": 0.005
-              },
-              {
-                "type": "span",
-                "id": "hjb-rhov",
-                "text": "β = 0.970"
-              },
-              {
-                "type": "button",
-                "id": "hjb-step",
-                "text": "step Bellman ▶"
-              },
-              {
-                "type": "button",
-                "id": "hjb-reset",
-                "text": "reset"
-              }
-            ],
-            "svg": {
-              "id": "hjb-svg",
-              "viewBox": "0 0 760 360",
-              "width": 760,
-              "height": 360,
-              "title": "Recombining binomial state tree showing Bellman-recursion values filling in backward from leaves"
-            },
-            "readout": {
-              "id": "hjb-out"
-            },
-            "bodyScript": "<script>\n/* §5 — discrete-time HJB on a binomial tree */\n(function(){\n  const svg=$('#hjb-svg'), out=$('#hjb-out');\n  const rhoIn=$('#hjb-rho'), rhoV=$('#hjb-rhov');\n  const W=760, H=360, xL=60, xR=W-30, yT=40, yB=H-40;\n  const N=5; // depth\n  // states: at time i, nodes 0..i, i+1 total\n  // payoff at terminal: g(i, j) = j - i/2 (signed deviation, optimization is over up/down moves with values v[i][j]; here we just maximize a CRRA-like reward)\n  // We'll do a *value-iteration* visualization: at each step, fill backward from leaves.\n  let stepIdx=N+1; // start: only leaves shown\n  function reset(){ stepIdx=N+1; render(); }\n  function step(){ if(stepIdx>0) stepIdx--; render(); }\n  function nodeXY(i,j){\n    const x=xL + (i/N)*(xR-xL);\n    const y=yT + ((j+0.5)/(i+1))*(yB-yT);\n    return {x,y};\n  }\n  // value function: terminal g(j) = sqrt(j+1) (concave utility-like)\n  // backward: V(i,j) = max_action ( beta * (V(i+1,j) + V(i+1,j+1))/2 ) — here action is implicit, the max over up/down has been absorbed since they're equivalent in this toy.\n  // To make the \"max\" visible we compute two candidate actions:\n  //   action A: take the up move only -> V(i+1,j+1)\n  //   action B: take the down move only -> V(i+1,j)\n  //   action C: mix 50/50 -> (V(i+1,j)+V(i+1,j+1))/2\n  // Then V(i,j) = beta * max(A,B,C).  For monotone g, C is rarely optimal — but we keep all three so the user sees the sup_u operator at work.\n  function recompute(){\n    const beta=+rhoIn.value;\n    const V=[];\n    for(let i=0;i<=N;i++){ V.push(new Array(i+1).fill(NaN)); }\n    // leaves\n    for(let j=0;j<=N;j++) V[N][j]=Math.sqrt(j+1);\n    // fill backward only up to stepIdx\n    for(let i=N-1;i>=stepIdx;i--){\n      for(let j=0;j<=i;j++){\n        const a=V[i+1][j+1];\n        const b=V[i+1][j];\n        const c=0.5*(a+b);\n        V[i][j]=beta*Math.max(a,b,c);\n      }\n    }\n    return {V, beta};\n  }\n  function render(){\n    const {V, beta}=recompute();\n    rhoV.textContent='β = '+beta.toFixed(3);\n    svg.innerHTML='';\n    // edges\n    for(let i=0;i<N;i++){\n      for(let j=0;j<=i;j++){\n        const p=nodeXY(i,j), pu=nodeXY(i+1,j+1), pd=nodeXY(i+1,j);\n        svg.appendChild(SVG('line',{x1:p.x,y1:p.y,x2:pu.x,y2:pu.y,stroke:'var(--mute)','stroke-width':0.8,opacity:0.5}));\n        svg.appendChild(SVG('line',{x1:p.x,y1:p.y,x2:pd.x,y2:pd.y,stroke:'var(--mute)','stroke-width':0.8,opacity:0.5}));\n      }\n    }\n    // nodes\n    for(let i=0;i<=N;i++){\n      for(let j=0;j<=i;j++){\n        const p=nodeXY(i,j);\n        const v=V[i][j];\n        const filled = !isNaN(v);\n        const isLeaf = i===N;\n        const fill = filled ? (isLeaf?'var(--cyan)':'var(--pink)') : 'var(--panel2)';\n        const stroke = filled ? 'var(--ink)' : 'var(--mute)';\n        svg.appendChild(SVG('circle',{cx:p.x,cy:p.y,r:14,fill,stroke,'stroke-width':1.0,opacity:0.85}));\n        if(filled){\n          const t=SVG('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':600});\n          t.textContent=v.toFixed(2); svg.appendChild(t);\n        } else {\n          const t=SVG('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n          t.textContent='?'; svg.appendChild(t);\n        }\n      }\n    }\n    // x-axis labels: time\n    for(let i=0;i<=N;i++){\n      const p=nodeXY(i,0);\n      const t=SVG('text',{x:p.x,y:yB+20,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent='t='+i; svg.appendChild(t);\n    }\n    // status\n    let status;\n    if(stepIdx>N) status='terminal leaves V(N,j)=√(j+1).  click \"step Bellman\" to fill backward.';\n    else if(stepIdx===0) status='fully solved.  the root value V(0,0) is the optimal expected utility.';\n    else status='filled rows '+stepIdx+'..'+N+'.  next step computes V('+(stepIdx-1)+',·) = β · max( upper, lower, mix ).';\n    const root = V[0][0];\n    const display = isNaN(root) ? '— (compute backward to reach root)' : root.toFixed(3);\n    out.textContent =\n      'binomial tree, depth N='+N+', discount β='+beta.toFixed(3)+'\\n'+\n      'terminal utility g(j) = √(j+1)   (concave, mimics CRRA)\\n\\n'+\n      'Bellman recursion:\\n'+\n      '   V(i,j) = β · sup_u 𝔼[ V(i+1, j+a(u)) ]   with three candidate actions u: always-up, always-down, mix.\\n\\n'+\n      status+'\\n\\nroot value V(0,0) = '+display;\n  }\n  rhoIn.addEventListener('input', render);\n  $('#hjb-step').addEventListener('click', step);\n  $('#hjb-reset').addEventListener('click', reset);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-mf-tree",
+            "title": "Stop or go on?",
+            "hint": "press the points at which the plan says stop",
+            "figure": "tree"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So one begins at the end. At each point one compares what one gets by stopping with the mean of the two values behind it, divided by $\\frac54$. This is <a href=\"./optimal-control-and-dynamic-programming.html\">dynamic programming</a>.</p>\n<p>With continuous time this becomes an equation. Let the state move by $dX=b(X,a)\\,dt+s(X,a)\\,dB$, where one chooses the action $a$ at each moment. One wants the largest mean of a reward $g(X_T)$ at the end. Let $V(t,x)$ be the best mean from the state $x$ at the time $t$. Then <p style=\"text-align:center\">$\\displaystyle V_t+\\max_a\\Bigl(b(x,a)\\,V_x+\\tfrac12s(x,a)^2\\,V_{xx}\\Bigr)=0,\\qquad V(T,x)=g(x).$</p> This is the equation of <strong>Hamilton, Jacobi and Bellman</strong>.</p>\n<div class=\"ok\"><strong>Theorem</strong> (verification)<strong>.</strong> Let $V$ be a smooth solution of this equation, and let its derivative not grow too fast, so that the means below exist. Then no way of choosing $a$ gives a larger mean than $V(0,x)$. If one always takes an action at which the maximum is reached, the mean is exactly $V(0,x)$.</div>\n<p><strong>Proof.</strong> Along each path $dV=\\bigl(V_t+bV_x+\\frac12s^2V_{xx}\\bigr)dt+sV_x\\,dB$. By the equation the bracket is $\\le0$, for each action. The term with $dB$ has the mean $0$. So $E[V(T,X_T)]\\le V(0,x)$, and $V(T,X_T)=g(X_T)$. With the best action the bracket is $0$, and the two sides are equal. $\\square$</p>\n<p>For the investor of section 4 the state is the money $w$, and the action is $\\pi$. We try $V=e^{c(T-t)}\\frac{w^{1-\\gamma}}{1-\\gamma}$ and divide the bracket by $e^{c(T-t)}w^{1-\\gamma}$. Then we must find the maximum of $r+\\pi(\\mu-r)-\\frac\\gamma2\\pi^2\\sigma^2$. It is at $\\pi^*$, and the equation holds with $c=(1-\\gamma)$ times this maximum. For $\\gamma=1$ one takes $V=\\ln w+c(T-t)$, where $c$ is this maximum. So by the theorem no way of trading is better.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -543,15 +326,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hjb-tree"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -560,65 +347,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ito-finance\">\n<h2>6. Itô diffusions in finance</h2>\n\n<p>Three Itô-calculus facts do most of the work in derivatives pricing:</p>\n\n<ul>\n  <li><strong>Quadratic variation.</strong> For an Itô process $dX_t = b\\,dt+\\sigma\\,dB_t$, $d\\langle X\\rangle_t = \\sigma^2\\,dt$. Hedging error variance is a quadratic-variation integral of the mis-hedged piece.</li>\n  <li><strong>Itô's formula.</strong> $df(X_t) = f'(X_t)\\,dX_t + \\tfrac{1}{2}f''(X_t)\\,d\\langle X\\rangle_t$. The second term is the source of the $\\partial_{SS}$ in the Black–Scholes PDE.</li>\n  <li><strong>Itô isometry.</strong> $\\mathbb{E}\\bigl[\\bigl(\\int_0^T\\theta_t\\,dB_t\\bigr)^2\\bigr] = \\mathbb{E}\\int_0^T\\theta_t^2\\,dt$. Quantifies hedging-error variance as a single $L^2$ integral.</li>\n</ul>\n\n<p><strong>Delta-hedging derivation, scrubbed.</strong> Below is the canonical 5-step derivation of the BS PDE from a self-financing portfolio. Step through it line by line; each step adds one Itô move.</p>\n\n"
+          "html": "<section id=\"ito-finance\">\n<h2>6. Why squares count</h2>\n<p>All sections used one strange rule: $(dB)^2=dt$. Where does it come from? Walk along a path in steps of equal time and look at the changes from step to step. Add up their lengths, and add up their squares.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "finance-planes",
           "params": {
-            "widgetId": "w-bs-derivation",
-            "title": "Delta-hedging proof of the BS PDE",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "bsd-svg",
-                "viewBox": "0 0 760 280",
-                "width": 760,
-                "height": 280,
-                "titleText": "Step-by-step delta-hedging derivation of the Black–Scholes PDE"
-              },
-              {
-                "kind": "row",
-                "children": [
-                  {
-                    "kind": "button",
-                    "id": "bsd-prev",
-                    "label": "◀ prev"
-                  },
-                  {
-                    "kind": "span",
-                    "attrs": " id=\"bsd-stepv\" class=\"small\"",
-                    "content": "step 1 / 5"
-                  },
-                  {
-                    "kind": "button",
-                    "id": "bsd-next",
-                    "label": "next ▶"
-                  },
-                  {
-                    "kind": "button",
-                    "id": "bsd-reset",
-                    "label": "reset"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "bsd-out"
-              }
-            ],
-            "hint": "prev / next steps through the argument",
-            "bodyScript": "  const svg=$('#bsd-svg'), out=$('#bsd-out');\n  const stepV=$('#bsd-stepv');\n  const W=760, H=280;\n  // Each step has a short title + body lines. We render as SVG text.\n  const steps = [\n    {\n      ttl: 'Step 1.  Setup',\n      body: [\n        'Hold one option V(S,t) and short Δ_t shares of S.',\n        'Portfolio value:  Π_t = V_t − Δ_t · S_t',\n        '',\n        'Goal: choose Δ_t so dΠ_t has no dB term.'\n      ]\n    },\n    {\n      ttl: 'Step 2.  Itô on V',\n      body: [\n        'Apply Itô to V(S_t, t) with S following dS = μS dt + σS dB:',\n        '',\n        'dV = (∂_t V + μS ∂_S V + ½σ²S² ∂_SS V) dt + σS ∂_S V · dB'\n      ]\n    },\n    {\n      ttl: 'Step 3.  Subtract Δ · dS',\n      body: [\n        'dS = μS dt + σS dB.   Compute dΠ = dV − Δ_t dS:',\n        '',\n        'dΠ = (∂_t V + ½σ²S² ∂_SS V + μS(∂_S V − Δ_t)) dt',\n        '     + σS (∂_S V − Δ_t) dB'\n      ]\n    },\n    {\n      ttl: 'Step 4.  Choose Δ_t = ∂_S V',\n      body: [\n        'Setting Δ_t = ∂_S V cancels both the σS · dB term AND the μS-drift contribution:',\n        '',\n        'dΠ = (∂_t V + ½σ²S² ∂_SS V) dt          (no randomness!)'\n      ]\n    },\n    {\n      ttl: 'Step 5.  No-arbitrage closes the loop',\n      body: [\n        'A riskless portfolio must earn r:   dΠ = r Π dt = r(V − S∂_S V) dt.',\n        '',\n        'Equate:  ∂_t V + ½σ²S² ∂_SS V = rV − rS ∂_S V',\n        '',\n        '⇒   ∂_t V + ½σ²S² ∂_SS V + rS ∂_S V − rV = 0    ◾'\n      ]\n    }\n  ];\n  let idx=0;\n  function render(){\n    svg.innerHTML='';\n    stepV.textContent='step '+(idx+1)+' / '+steps.length;\n    // progress dots\n    for(let i=0;i<steps.length;i++){\n      const cx=60+i*22, cy=20;\n      svg.appendChild(SVG('circle',{cx,cy,r:6,fill: i<=idx ? 'var(--yellow)' : 'var(--panel2)', stroke:'var(--line)','stroke-width':1}));\n    }\n    const st=steps[idx];\n    // title\n    const t=SVG('text',{x:60,y:60,'font-size':16,fill:'var(--yellow)','font-weight':600});\n    t.textContent=st.ttl;\n    svg.appendChild(t);\n    // body\n    for(let i=0;i<st.body.length;i++){\n      const line=SVG('text',{x:60,y:95+i*26,'font-size':14,fill:'var(--ink)','font-family':'ui-monospace,monospace'});\n      line.textContent=st.body[i];\n      svg.appendChild(line);\n    }\n    out.textContent = 'showing step '+(idx+1)+' of '+steps.length+'.  the derivation uses only Itô + no-arbitrage; no measure change needed.';\n  }\n  $('#bsd-prev').addEventListener('click',()=>{ if(idx>0) idx--; render(); });\n  $('#bsd-next').addEventListener('click',()=>{ if(idx<steps.length-1) idx++; render(); });\n  $('#bsd-reset').addEventListener('click',()=>{ idx=0; render(); });\n  render();",
-            "sectionComment": "§6 — Delta-hedging proof scrubber"
+            "widgetId": "w-mf-rough",
+            "title": "Steps along a path",
+            "hint": "choose the path and the number of steps",
+            "figure": "rough",
+            "controls": "<div class=\"row\" id=\"ro-k\" role=\"group\" aria-label=\"The path\"><button type=\"button\" data-v=\"rough\">path of Brown</button><button type=\"button\" data-v=\"smooth\">smooth path</button></div><div class=\"row\"><label for=\"ro-n\">steps</label><input id=\"ro-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number of steps\"><span id=\"ro-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Self-financing portfolios.</strong> A portfolio holding $\\Delta_t$ shares and $\\beta_t$ in the riskless bond, with total wealth $W_t=\\Delta_t S_t+\\beta_t e^{rt}$, is <em>self-financing</em> if no external cash is added or removed: $dW_t = \\Delta_t\\,dS_t + r\\beta_t e^{rt}\\,dt$. The hedging derivation builds a self-financing portfolio that replicates the option payoff at maturity — and by no-arbitrage, its current cost must equal the option price.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#ito-integral\">Itô integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Divide the time $T$ into $n$ equal steps. The sum of the squares of the $n$ changes of $B$ has the mean $T$ and the variance $\\frac{2T^2}n$.</div>\n<p><strong>Proof.</strong> Each change is $\\sqrt{\\frac Tn}\\,Z$ with a normal number $Z$. The square of $Z$ has the mean $1$ and the variance $E[Z^4]-1=3-1=2$. So the square of the change has the mean $\\frac Tn$ and the variance $\\frac{2T^2}{n^2}$. The $n$ changes are independent, so we may add both. $\\square$</p>\n<p>So for small steps the sum is almost certainly very close to $T$. For a function $f(B)$ the second term in the series of Taylor, $\\frac12f''(B)(dB)^2$, therefore does not vanish. It becomes $\\frac12f''(B)\\,dt$. This is the <a href=\"./stochastic-calculus.html#ito-formula\">formula of Itô</a>: <p style=\"text-align:center\">$\\displaystyle df=f'(B)\\,dB+\\tfrac12f''(B)\\,dt.$</p> Take the logarithm of the share: $d\\ln S=\\frac{dS}S-\\frac12\\frac{(dS)^2}{S^2}=(\\mu-\\frac{\\sigma^2}2)\\,dt+\\sigma\\,dB$. This is the term $-\\frac{\\sigma^2}2$ of section 1. A share that loses $20\\,\\%$ and then wins $20\\,\\%$ is not back at its start. It has $96\\,\\%$.</p>\n<h3>What a wrong volatility costs</h3>\n<p>Suppose that the seller of the call believes in $\\sigma$, but the share really shakes with $\\sigma_1$. The seller copies with $\\Delta=V_S$ from the equation with $\\sigma$. As in section 2, but with $(dS)^2=\\sigma_1^2S^2\\,dt$, we find for $r=0$ that the money left at the end is <p style=\"text-align:center\">$\\displaystyle \\int_0^T\\tfrac12\\,(\\sigma^2-\\sigma_1^2)\\,S^2\\,V_{SS}\\,dt.$</p> For a call $V_{SS}\\gt0$. So the seller loses if the share shakes more than expected, on every path, and wins if it shakes less. The trade is a bet on the volatility and not on the direction.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -627,15 +383,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bs-derivation"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#ito-integral\">Itô integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -644,54 +404,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"beyond-bs\">\n<h2>7. Beyond Black–Scholes</h2>\n\n<p>The Black–Scholes formula is calibrated to one parameter per option: implied volatility $\\sigma_{\\mathrm{imp}}$, the $\\sigma$ that makes the formula return the observed price. If Black–Scholes were correct, $\\sigma_{\\mathrm{imp}}(K,T)$ would be flat in $K$. Empirically, it isn't: in equity options the implied surface shows a <strong>volatility smile</strong> (U-shaped in $K$ for short maturities) and a <strong>skew</strong> (lower strikes carry higher vol — out-of-the-money puts price in crash risk). This is the &quot;working empirical object&quot; that any post-Black–Scholes model must fit.</p>\n\n<p>Three families of extensions dominate practice:</p>\n\n<ul>\n  <li><strong>Stochastic volatility (Heston 1993).</strong> Volatility itself follows an SDE:\n    $$dS_t = \\mu S_t\\,dt + \\sqrt{v_t}\\,S_t\\,dB_t^{(1)}, \\qquad dv_t = \\kappa(\\theta-v_t)\\,dt+\\xi\\sqrt{v_t}\\,dB_t^{(2)},$$\n    with $B^{(1)},B^{(2)}$ correlated. Two Brownian drivers, one tradable: the market is incomplete and the volatility-risk premium is a free parameter calibrated to market prices.</li>\n  <li><strong>Jump-diffusion (Merton 1976).</strong> Add a compound Poisson process: $dS_t/S_{t-} = \\mu\\,dt+\\sigma\\,dB_t + (J-1)\\,dN_t$, where $N$ is Poisson with rate $\\lambda$ and $J$ is the random jump multiplier. Captures fat tails and crash risk in a tractable way — the resulting PDE has an integral term but pricing remains closed-form for European options.</li>\n  <li><strong>Local volatility (Dupire 1994).</strong> Take $\\sigma_{\\mathrm{loc}}(t,S)$ as a deterministic function of state, chosen to <em>exactly fit</em> the entire implied surface via the Dupire formula\n    $$\\sigma_{\\mathrm{loc}}^2(K,T) \\;=\\; \\frac{2\\,\\partial_T C(K,T)}{K^2\\,\\partial_{KK}C(K,T)}$$\n    (stated here under $r=q=0$; the general form has $\\partial_T C + (r-q)K\\,\\partial_K C + qC$ in the numerator). No new randomness, but the surface determines the local dynamics — and the model is famously bad at predicting how the surface itself evolves.</li>\n</ul>\n\n"
+          "html": "<section id=\"beyond-bs\">\n<h2>7. Where the formula fails</h2>\n<p>We can turn the formula round, as in section 1: from the price of a call in the market we compute the volatility for which the formula is right. This is the <strong>implied volatility</strong>. If the model were true, all strikes would give the same number. But they do not.</p>\n<p>Here is a simple reason. Suppose that nobody knows how much the share will shake. The volatility is $20\\,\\%$ minus $s$ or $20\\,\\%$ plus $s$, each with the chance $\\frac12$, and it is fixed for the whole year. The price of a call is then the mean of the two prices. (These are fair chances in the sense of section 3.) Which volatility does the formula need for each strike?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "finance-planes",
           "params": {
-            "widgetId": "w-vol-smile",
-            "title": "Implied volatility shapes",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "vs-flat",
-                    "className": "active",
-                    "label": "flat (Black–Scholes)"
-                  },
-                  {
-                    "id": "vs-smile",
-                    "label": "smile (Heston-ish)"
-                  },
-                  {
-                    "id": "vs-skew",
-                    "label": "skew (equity)"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "vs-svg",
-                "viewBox": "0 0 760 320",
-                "width": 760,
-                "height": 320,
-                "titleText": "Implied volatility as a function of moneyness, showing flat / smile / skew shapes"
-              },
-              {
-                "kind": "readout",
-                "id": "vs-out"
-              }
-            ],
-            "hint": "flat under Black–Scholes · smile under Heston · skew in equity markets",
-            "bodyScript": "  const svg=$('#vs-svg'), out=$('#vs-out');\n  const bFlat=$('#vs-flat'), bSmile=$('#vs-smile'), bSkew=$('#vs-skew');\n  const W=760, H=320, xL=60, xR=W-30, yT=30, yB=H-40;\n  let mode='flat';\n  function impVol(m, mode){\n    // m = log-moneyness log(K/F)\n    if(mode==='flat') return 0.22;\n    if(mode==='smile') return 0.22 + 0.18*m*m;\n    if(mode==='skew')  return 0.22 - 0.30*m + 0.16*m*m;\n    return 0.22;\n  }\n  function draw(){\n    svg.innerHTML='';\n    bFlat.classList.toggle('active', mode==='flat');\n    bSmile.classList.toggle('active', mode==='smile');\n    bSkew.classList.toggle('active', mode==='skew');\n    const mMin=-0.5, mMax=0.5;\n    let vMax=0.0;\n    for(let i=0;i<=200;i++){\n      const m=mMin+(i/200)*(mMax-mMin);\n      const v=impVol(m,mode);\n      if(v>vMax) vMax=v;\n    }\n    const vMin=0.05, vMaxA=Math.max(vMax,0.5)*1.1;\n    const X=m=>xL+(m-mMin)/(mMax-mMin)*(xR-xL);\n    const Y=v=>yB-(v-vMin)/(vMaxA-vMin)*(yB-yT);\n    // axes\n    svg.appendChild(SVG('line',{x1:xL,y1:yB,x2:xR,y2:yB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:xL,y1:yT,x2:xL,y2:yB,stroke:'var(--line)'}));\n    // moneyness = 1 line\n    const xAtm=X(0);\n    svg.appendChild(SVG('line',{x1:xAtm,y1:yT,x2:xAtm,y2:yB,stroke:'var(--yellow)','stroke-dasharray':'3 4'}));\n    const t=SVG('text',{x:xAtm,y:yT-6,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n    t.textContent='ATM (K=F)'; svg.appendChild(t);\n    // implied-vol curve\n    let d='';\n    for(let i=0;i<=200;i++){\n      const m=mMin+(i/200)*(mMax-mMin);\n      const v=impVol(m,mode);\n      d += (i===0?'M':'L')+X(m)+','+Y(v)+' ';\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    // x ticks\n    for(let i=0;i<=4;i++){\n      const m=mMin+(i/4)*(mMax-mMin);\n      const xp=X(m);\n      svg.appendChild(SVG('line',{x1:xp,y1:yB,x2:xp,y2:yB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:yB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=m.toFixed(2); svg.appendChild(t);\n    }\n    // y ticks\n    for(let i=0;i<=4;i++){\n      const v=vMin+(i/4)*(vMaxA-vMin);\n      const yp=Y(v);\n      svg.appendChild(SVG('line',{x1:xL-4,y1:yp,x2:xL,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xL-8,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=v.toFixed(2); svg.appendChild(t);\n    }\n    const xl=SVG('text',{x:(xL+xR)/2,y:H-4,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xl.textContent='log-moneyness  log(K/F)'; svg.appendChild(xl);\n    const yl=SVG('text',{x:14,y:yT+(yB-yT)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${yT+(yB-yT)/2})`});\n    yl.textContent='implied volatility σ_imp'; svg.appendChild(yl);\n    // readout\n    const sigATM=impVol(0,mode);\n    const sigUp=impVol(0.2,mode);\n    const sigDn=impVol(-0.2,mode);\n    const labels={flat:'flat (Black–Scholes)', smile:'symmetric smile (Heston-ish)', skew:'skew (equity-index style)'};\n    out.textContent =\n      'mode:  '+labels[mode]+'\\n\\n'+\n      'sample implied vols:\\n'+\n      `   K/F = e^{−0.2} (OTM put):   σ_imp = ${sigDn.toFixed(3)}\\n`+\n      `   K = F   (ATM):              σ_imp = ${sigATM.toFixed(3)}\\n`+\n      `   K/F = e^{+0.2} (OTM call):  σ_imp = ${sigUp.toFixed(3)}\\n\\n`+\n      (mode==='flat' ? 'flat surface = Black–Scholes is the true generator.  empirically false.' :\n       mode==='smile' ? 'smile = symmetric heavy tails.  produced by stochastic-vol models (Heston).' :\n       'skew = OTM puts overpriced relative to BS.  reflects crash-risk premium in equity markets.');\n  }\n  bFlat.addEventListener('click',()=>{ mode='flat'; draw(); });\n  bSmile.addEventListener('click',()=>{ mode='smile'; draw(); });\n  bSkew.addEventListener('click',()=>{ mode='skew'; draw(); });\n  draw();",
-            "sectionComment": "§7 — implied vol surface shapes"
+            "widgetId": "w-mf-smile",
+            "title": "A smile",
+            "hint": "choose the uncertainty and the strike",
+            "figure": "smile",
+            "controls": "<div class=\"row\"><label for=\"sm-s\">$s$</label><input id=\"sm-s\" type=\"range\" min=\"0\" max=\"15\" step=\"5\" value=\"10\" aria-label=\"The uncertainty of the volatility in percent\"><span id=\"sm-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sm-k\">strike</label><input id=\"sm-k\" type=\"range\" min=\"60\" max=\"150\" step=\"5\" value=\"100\" aria-label=\"The strike\"><span id=\"sm-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Such a curve is called a <strong>smile</strong>. It says that large changes are more frequent than for a normal number with a fixed variance. There are three common ways to make the model better.</p>\n<table class=\"plain small\">\n<thead><tr><th>Model</th><th>Idea</th><th>Is there always a copy?</th></tr></thead>\n<tbody>\n<tr><td>volatility with its own chance (Heston 1993)</td><td>$\\sigma^2$ moves like a second random path</td><td>no, not with the share alone</td></tr>\n<tr><td>jumps (Merton 1976)</td><td>the share sometimes falls or rises at once</td><td>no</td></tr>\n<tr><td>local volatility (Dupire 1994)</td><td>$\\sigma$ is a fixed function of the time and the price</td><td>yes</td></tr>\n</tbody></table>\n<p>In the first two models there are many fair chances, as in the figure with three prices. The market chooses among them, and one reads its choice from the prices of calls. Dupire found that the prices $C(K,T)$ of all calls determine the local volatility. Without interest <p style=\"text-align:center\">$\\displaystyle \\sigma(T,K)^2=\\frac{2\\,C_T}{K^2\\,C_{KK}}.$</p></p>\n<p>All these are models. A real market has costs for each trade, gaps at night and people who all want to sell at the same time. The mathematics shows what follows from the assumptions. It does not promise that they are true, and nothing here is advice to buy or sell.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -700,15 +440,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vol-smile"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -717,7 +453,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Connections</h2>\n\n<p>Mathematical finance is the most operational application of stochastic calculus: every line of the derivation has a counterpart on a trader's screen, and conversely every market irregularity tells you something about the modelling assumption that broke. The flow of ideas outward:</p>\n\n<ul>\n  <li><a href=\"./stochastic-calculus.html#ito-formula\">Stochastic calculus — Itô's formula</a> — the technical engine for delta-hedging and PDE derivation; without $(dB)^2 = dt$ no Black–Scholes correction term appears.</li>\n  <li><a href=\"./stochastic-calculus.html#girsanov\">Stochastic calculus — Girsanov's theorem</a> — the change-of-measure that turns the historical asset into a discounted martingale, i.e. the foundation of risk-neutral pricing.</li>\n  <li><a href=\"./partial-differential-equations.html#heat\">Partial differential equations — the heat equation</a> — Black–Scholes is the heat equation in log-price coordinates; numerical PDE solvers (finite difference, finite element) are an industrial-strength alternative to Monte Carlo.</li>\n  <li><a href=\"./stochastic-processes-and-martingales.html\">Stochastic processes and martingales</a> — the martingale framework provides the language (filtrations, stopping times, optional sampling) in which American-option pricing, fundamental theorems of asset pricing, and martingale-representation-driven hedging are all stated.</li>\n  <li><a href=\"./dynamical-systems.html\">Dynamical systems</a> — verification theorems for HJB connect optimal-control PDEs to viscosity solutions, the standard framework when value functions are merely continuous; the same framework appears in front-propagation, image processing, and reinforcement learning.</li>\n</ul>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: rough-volatility models (Bayer–Friz–Gatheral, fractional Brownian drivers with $H&lt;1/2$ — empirically a better fit to the term-structure of implied vol than Heston); machine-learning calibration of model-free option pricing; market-microstructure-aware optimal execution (Almgren–Chriss, Cartea–Jaimungal); equilibrium models that endogenize $\\mu$ rather than treating it as a model input.</p>\n\n</section>\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where to go next</h2>\n<ul>\n<li>The calculus of rough paths: <a href=\"./stochastic-calculus.html\">stochastic calculus</a> and <a href=\"./stochastic-processes-and-martingales.html#continuous-martingales\">the paths of Brown</a>.</li>\n<li>Decisions step by step: <a href=\"./optimal-control-and-dynamic-programming.html\">optimal control</a> and <a href=\"./markov-decision-processes.html\">Markov decision processes</a>.</li>\n<li>The equation of heat: <a href=\"./partial-differential-equations.html\">partial differential equations</a>.</li>\n<li>Separation of convex sets, used in section 3: <a href=\"./convex-optimization.html\">convex optimization</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

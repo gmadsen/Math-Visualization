@@ -8,56 +8,56 @@
       "title": "Qubits and the Bloch sphere",
       "anchor": "qubits",
       "prereqs": ["banach-hilbert-spaces"],
-      "blurb": "A qubit is a unit vector in $\\mathbb{C}^2$, $|\\psi\\rangle=\\alpha|0\\rangle+\\beta|1\\rangle$ with $|\\alpha|^2+|\\beta|^2=1$. Global phase is unphysical, so the state space is the projective line $\\mathbb{CP}^1$, identified with the Bloch sphere: $|\\psi\\rangle=\\cos\\tfrac\\theta2\\,|0\\rangle+e^{i\\varphi}\\sin\\tfrac\\theta2\\,|1\\rangle$ sits at the point $(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)$. The poles are $|0\\rangle,|1\\rangle$; the equator holds the equal-superposition states."
+      "blurb": "A qubit is a unit vector $\\alpha|0\\rangle+\\beta|1\\rangle$ in $\\mathbb C^2$, up to a common factor. Its states are the points of a sphere, and $|\\langle\\chi|\\psi\\rangle|^2=\\frac{1+n\\cdot m}2$ for the points $n$, $m$ of two states."
     },
     {
       "id": "qi-gates",
       "title": "Quantum gates and circuits",
       "anchor": "gates",
       "prereqs": ["qi-qubits", "adjoint-hilbert"],
-      "blurb": "Closed-system evolution is unitary, so quantum gates are unitary matrices: $X,Y,Z$ (Pauli/rotations by $\\pi$), the Hadamard $H=\\tfrac1{\\sqrt2}\\big(\\begin{smallmatrix}1&1\\\\1&-1\\end{smallmatrix}\\big)$ creating superposition, and phase gates $S,T$. On the Bloch sphere each gate is a rotation. Multi-qubit gates like CNOT entangle; a small set ($H$, $T$, CNOT) is universal — any unitary is approximated to arbitrary precision (Solovay–Kitaev)."
+      "blurb": "Gates are unitary matrices. For one qubit they are the turns of the Bloch sphere. With $H$, $T$ and CNOT one comes as close as one likes to each gate for any number of qubits."
     },
     {
       "id": "qi-entanglement",
       "title": "Entanglement and Bell states",
       "anchor": "entanglement",
       "prereqs": ["qi-gates"],
-      "blurb": "A two-qubit state is entangled when it does not factor as $|\\psi\\rangle_A\\otimes|\\phi\\rangle_B$. The Bell state $\\tfrac1{\\sqrt2}(|00\\rangle+|11\\rangle)$ is the canonical example: each qubit alone is maximally mixed ($\\rho_A=\\tfrac12 I$), yet the pair is pure. The entanglement entropy $S(\\rho_A)=-\\operatorname{tr}\\rho_A\\log\\rho_A$ quantifies it; entanglement is the resource behind teleportation, superdense coding, and Bell-inequality violation."
+      "blurb": "A state of two qubits with the amplitudes $a,b,c,d$ is a product exactly if $ad=bc$. If not, it is entangled. In the Bell state $\\frac1{\\sqrt2}(|00\\rangle+|11\\rangle)$ each qubit alone gives both results with the chance $\\frac12$."
     },
     {
       "id": "qi-measurement",
       "title": "Measurement, the Born rule, and no-cloning",
       "anchor": "measurement",
       "prereqs": ["qi-qubits"],
-      "blurb": "Measuring $|\\psi\\rangle$ in an orthonormal basis $\\{|e_k\\rangle\\}$ returns outcome $k$ with probability $|\\langle e_k|\\psi\\rangle|^2$ (the Born rule) and collapses the state to $|e_k\\rangle$. Measurement is irreversible and basis-dependent. Linearity of quantum mechanics forbids a universal copier: the no-cloning theorem says no unitary can map $|\\psi\\rangle|0\\rangle\\mapsto|\\psi\\rangle|\\psi\\rangle$ for all $|\\psi\\rangle$ — the foundation of quantum key distribution."
+      "blurb": "A measurement in the direction $n$ gives $+1$ with the chance $\\frac{1+n\\cdot m}2$ for the state with the point $m$, and it changes the state. A superposition is not the same as a random choice. Unknown qubits cannot be copied."
     },
     {
       "id": "qi-bell-correlations",
       "title": "Bell pairs and no-signalling",
       "anchor": "bell-pairs",
       "prereqs": ["qi-entanglement", "qi-measurement"],
-      "blurb": "Measuring the two qubits of a singlet $\\tfrac1{\\sqrt2}(|01\\rangle-|10\\rangle)$ along Bloch directions $a$ and $b$ gives results $\\pm1$ whose product averages $E(a,b)=-a\\cdot b$. Along equal directions the results are always opposite. Each side alone sees a fair coin whatever the other side measures, so the correlation cannot carry a message."
+      "blurb": "For the singlet $\\frac1{\\sqrt2}(|01\\rangle-|10\\rangle)$ the product of the two results has the mean $-a\\cdot b$. The results of each side alone do not depend on what the other side does, so no message is sent."
     },
     {
       "id": "qi-chsh",
       "title": "The CHSH inequality",
       "anchor": "chsh",
       "prereqs": ["qi-bell-correlations"],
-      "blurb": "If the results $\\pm1$ of two possible measurements on each side are fixed in advance, locally and independently of the choice of measurement, then $S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1)$ satisfies $|S|\\le2$. The singlet reaches $2\\sqrt2$, the largest value quantum mechanics allows (Tsirelson). The bound holds for exact averages; a finite sample can exceed it by chance."
+      "blurb": "If the answers are fixed in advance, locally and independently of the choice of directions, then $|S|\\le2$. The singlet reaches $2\\sqrt2$, and quantum theory allows no more. Experiments find values above $2$."
     },
     {
       "id": "qi-algorithms",
       "title": "Quantum algorithms: interference and Grover",
       "anchor": "algorithms",
       "prereqs": ["qi-gates", "qi-measurement", "cx-p-and-np"],
-      "blurb": "Quantum speedups come from arranging amplitudes to interfere — destructively on wrong answers, constructively on right ones — not from trying all inputs at once. Grover's search amplifies the marked amplitude by repeated reflection, finding a needle among $N$ in $\\Theta(\\sqrt N)$ queries (optimal); the success probability is $\\sin^2((2k+1)\\theta)$ with $\\sin\\theta=1/\\sqrt N$. Shor's algorithm factors in polynomial time via the quantum Fourier transform and period-finding."
+      "blurb": "The search of Grover makes the amplitude of the right one among $N$ boxes large in about $\\frac\\pi4\\sqrt N$ steps. After $k$ steps the chance is $\\sin^2((2k+1)\\theta)$ with $\\sin\\theta=\\frac1{\\sqrt N}$. This is the best possible order."
     },
     {
       "id": "qi-error-correction",
       "title": "Quantum error correction and stabilizers",
       "anchor": "error-correction",
       "prereqs": ["qi-entanglement", "ct-linear"],
-      "blurb": "Errors cannot be cloned or measured directly without collapse, yet quantum information can still be protected: encode one logical qubit into many physical ones and measure error syndromes that reveal the error without revealing the data. The 3-qubit code $\\alpha|000\\rangle+\\beta|111\\rangle$ corrects a single bit flip via the stabilizers $Z_0Z_1,Z_1Z_2$; Shor's 9-qubit code corrects any single-qubit error. Below a threshold error rate, fault-tolerant computation is possible."
+      "blurb": "A qubit is stored in several entangled qubits. Checks that only compare them show where an error is, and say nothing about the stored state. The code $\\alpha|000\\rangle+\\beta|111\\rangle$ repairs one flipped qubit."
     }
   ]
 }

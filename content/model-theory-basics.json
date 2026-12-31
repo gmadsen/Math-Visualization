@@ -1,31 +1,41 @@
 {
   "topic": "model-theory-basics",
   "title": "Model theory",
-  "hero": "<section class=\"hero\">\n  <h1>Model theory</h1>\n  <p class=\"sub\">Where syntax meets the structures it describes. First-order logic gives us a language; model theory studies what that language can — and crucially, cannot — see about groups, orders, fields, and graphs. By the end you'll know why $(\\mathbb{Q},<)$ and $(\\mathbb{R},<)$ look identical to first-order logic, why connectivity isn't first-order, and how compactness gives Ax–Grothendieck for free.</p>\n</section>",
-  "intro": "<p>Logic supplies sentences; <em>structures</em> supply the worlds they describe. Two structures may be very different objects yet satisfy exactly the same first-order sentences — they are <em>elementarily equivalent</em>. Or they may look superficially similar yet be separated by a single sentence of low quantifier rank. Model theory is the systematic study of this gap: what does first-order logic see, what does it miss, and what tools — types, saturation, Ehrenfeucht–Fraïssé games, transfer principles — let us compute the answer.</p>\n\n<div class=\"note\"><strong>Plan.</strong> §1 defines structures and signatures. §2 introduces elementary equivalence — first-order indistinguishability. §3 contrasts it with isomorphism: when do they coincide, when do they part? §4 introduces types and saturation, the local-to-global engine of the subject. §5 gives EF games as a combinatorial test for elementary equivalence. §6 collects three applications to algebra: completeness of ACF, the Lefschetz principle, and Ax–Grothendieck.</p></div>",
+  "hero": "<section class=\"hero\">\n  <h1>Model theory</h1>\n  <p class=\"sub\">Two worlds can be different and still give the same answer to every question that we are able to ask. This depends on the language in which we ask. In this chapter the language is first-order logic. We find out which structures it can tell apart, and we use its weakness as a tool: a theorem about finite sets will become a theorem about the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>.</p>\n</section>",
   "sections": [
     {
       "id": "structures",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"structures\">\n<h2>1. Structures and signatures</h2>\n\n<p>A <strong>signature</strong> (or <em>language</em>) $\\sigma$ is a list of symbols, each labelled with an <em>arity</em>:</p>\n<ul>\n  <li><strong>Constant symbols</strong> $c$ (arity $0$).</li>\n  <li><strong>Function symbols</strong> $f$ of arity $n\\ge 1$.</li>\n  <li><strong>Relation symbols</strong> $R$ of arity $n\\ge 1$.</li>\n</ul>\n\n<p>A <strong>$\\sigma$-structure</strong> $\\mathfrak{A}$ is a non-empty set $A$ (the <em>domain</em>) together with an interpretation of every symbol: each constant $c$ gets an element $c^{\\mathfrak{A}}\\in A$, each $n$-ary function $f$ gets a function $f^{\\mathfrak{A}}\\colon A^n\\to A$, each $n$-ary relation $R$ gets a subset $R^{\\mathfrak{A}}\\subseteq A^n$. The signature is the grammar; the structure is the world the grammar names.</p>\n\n<div class=\"note\"><strong>The standard zoo.</strong>\n<ul style=\"margin:.3rem 0\">\n  <li><em>Group:</em> $\\sigma_{\\mathrm{gp}} = \\{e, \\cdot, ^{-1}\\}$ — constant, binary, unary.</li>\n  <li><em>Order:</em> $\\sigma_{<} = \\{<\\}$ — one binary relation.</li>\n  <li><em>Ring:</em> $\\sigma_{\\mathrm{rg}} = \\{0, 1, +, \\cdot, -\\}$ — two constants, two binary, one unary.</li>\n  <li><em>Graph:</em> $\\sigma_{\\mathrm{gr}} = \\{E\\}$ — one binary relation, usually symmetric and irreflexive.</li>\n</ul>\nThe same domain can host different structures depending on which signature you read it through — $(\\mathbb{Z}, +, \\cdot, 0, 1)$ is a ring, $(\\mathbb{Z}, <)$ is a discrete order, $(\\mathbb{Z}, +)$ is a group.</div>\n\n<p>The widget below shows you a tiny domain $A=\\{1,2,3,4\\}$ and lets you swap signatures. Toggle constants and edit the function tables or relation matrix; the readout previews a few atomic formulas evaluated under the current interpretation.</p>\n\n"
+          "html": "<section id=\"structures\">\n<h2>1. A set and a language</h2>\n<p>In <a href=\"./first-order-logic-and-completeness.html#semantics\">first-order logic</a> we need two things: a language and a structure. The <strong>language</strong> is a list of symbols: constants, functions, and relations. A <strong>structure</strong> is a nonempty set $A$ in which each symbol has a meaning: a constant names an element, a function symbol with $n$ places stands for a function $A^n\\to A$, and a relation symbol with $n$ places for a subset of $A^n$.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>language</th><th>examples of structures</th></tr></thead>\n<tbody>\n<tr><th>$\\lt$ (a relation with two places)</th><td>$\\mathbb N,\\ \\mathbb Z,\\ \\mathbb Q,\\ \\mathbb R$ with their usual order</td></tr>\n<tr><th>$0,+$</th><td>$\\mathbb Z$, the integers modulo $12$, vector spaces</td></tr>\n<tr><th>$0,1,+,-,\\cdot$</th><td>rings and fields</td></tr>\n<tr><th>$E$ (a relation with two places)</th><td>graphs: $E(x,y)$ means that $x$ and $y$ are joined</td></tr>\n</tbody></table>\n<p>The language decides what we see. The set $\\mathbb Z$ with $\\lt$ and the set $\\mathbb Z$ with $+$ are different structures.</p>\n<p>Here is a first effect of this. Let $B$ be a nonempty subset of $A$. It is a <strong>substructure</strong> if it contains all constants, and if each function with values from $B$ gives a value in $B$. We say that $B$ is <strong>closed</strong> under these functions: they do not lead out of $B$. Relations demand nothing. In the figure the set consists of the numbers $0$ to $11$, and we calculate as on a clock: $12$ is $0$ again.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "model-theory-signature-explorer",
+          "slug": "model-planes",
           "params": {
-            "widgetId": "w-struct",
-            "title": "Signature explorer",
-            "hint": "pick a signature; click cells to edit; readout shows atomic-formula truths",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"st-sig\">signature</label>\n    <select id=\"st-sig\">\n      <option value=\"rel\" selected>$\\{R\\}$ — binary relation</option>\n      <option value=\"fn\">$\\{f, c\\}$ — unary fn + constant</option>\n      <option value=\"ord\">$\\{<\\}$ — strict order (graph view)</option>\n    </select>\n    <button id=\"st-rand\">randomize</button>\n    <button id=\"st-empty\">empty</button>\n  </div>\n  <svg id=\"st-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>Signature explorer</title></svg>\n  <div class=\"readout\" id=\"st-out\"></div>",
-            "sectionComment": "=========================== Signature explorer ===========================",
-            "bodyScript": "  const svg=$('#st-svg'), out=$('#st-out'), sigSel=$('#st-sig');\n  const randBtn=$('#st-rand'), emptyBtn=$('#st-empty');\n  const N = 4;                  // domain {1,2,3,4}\n  let sig = 'rel';\n  // {R}: an N×N 0/1 matrix\n  let R = Array.from({length:N},()=>Array(N).fill(0));\n  // {f,c}: f is an array A→A; c is an integer in {0..N-1}\n  let f = [1,2,3,0]; let c = 0;\n  // ord starts as the natural order\n\n  function reshape(){\n    if(sig==='rel'){\n      R = Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=> i!==j && Math.random()<0.45 ? 1 : 0));\n    } else if(sig==='fn'){\n      f = Array.from({length:N},()=>Math.floor(Math.random()*N));\n      c = Math.floor(Math.random()*N);\n    } else {\n      // ord: keep the natural strict order\n      R = Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=> i<j ? 1 : 0));\n    }\n  }\n  function setEmpty(){\n    if(sig==='rel') R = Array.from({length:N},()=>Array(N).fill(0));\n    else if(sig==='fn'){ f = [0,0,0,0]; c = 0; }\n    else R = Array.from({length:N},()=>Array(N).fill(0));\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=240;\n    const pad = 24;\n    if(sig==='rel' || sig==='ord'){\n      // matrix on the left\n      const cell = 28;\n      const X0 = pad+30, Y0 = pad+30;\n      // headers\n      for(let j=0;j<N;j++){\n        const t = SVG('text',{x:X0+j*cell+cell/2,y:Y0-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n        t.textContent = String(j+1); svg.appendChild(t);\n      }\n      for(let i=0;i<N;i++){\n        const t = SVG('text',{x:X0-10,y:Y0+i*cell+cell/2+4,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n        t.textContent = String(i+1); svg.appendChild(t);\n      }\n      for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n        const fill = R[i][j] ? 'var(--cyan)' : 'var(--panel2)';\n        svg.appendChild(SVG('rect',{x:X0+j*cell, y:Y0+i*cell, width:cell-2, height:cell-2,\n          fill, stroke:'var(--line)','stroke-width':1, rx:3,\n          style:'cursor:pointer','data-i':String(i),'data-j':String(j)}));\n      }\n      const lbl = SVG('text',{x:X0+N*cell/2,y:Y0-26,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      lbl.textContent = sig==='ord' ? 'order matrix (cyan = i < j)' : 'relation R (cyan = R(i,j) holds)';\n      svg.appendChild(lbl);\n      // graph view on the right\n      const Gx=400, Gy=120, radius=68;\n      const pos=[];\n      for(let i=0;i<N;i++){\n        const ang = -Math.PI/2 + 2*Math.PI*i/N;\n        pos.push([Gx+radius*Math.cos(ang), Gy+radius*Math.sin(ang)]);\n      }\n      for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n        if(!R[i][j] || i===j) continue;\n        drawArrow(svg,pos[i],pos[j],{color:'var(--violet)',curve:14,markerId:'st-arr',width:1.4,pad1:18,pad2:20});\n      }\n      for(let i=0;i<N;i++) drawNode(svg,pos[i][0],pos[i][1],String(i+1),{r:13,stroke:'var(--cyan)'});\n      const gl = SVG('text',{x:Gx,y:Gy+radius+30,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      gl.textContent = 'graph view';\n      svg.appendChild(gl);\n    } else {\n      // {f,c}: a function-graph with arrows i → f(i)\n      // bullets in a row, arrows above\n      const X0 = 80, Y0 = 130, dx = 90;\n      for(let i=0;i<N;i++){\n        // draw arrows underneath nodes\n        const fi = f[i];\n        const sx = X0+i*dx, tx = X0+fi*dx;\n        const sy = Y0, ty = Y0;\n        if(i===fi){\n          // self-loop\n          svg.appendChild(SVG('path',{d:`M${sx-7} ${sy-12} A 12 16 0 1 1 ${sx+7} ${sy-12}`,\n            fill:'none', stroke:'var(--violet)','stroke-width':1.4,'marker-end':'url(#st-arr-fn)'}));\n          ensureArrow(svg,'st-arr-fn','var(--violet)');\n        } else {\n          drawArrow(svg,[sx,sy-12],[tx,ty-12],{color:'var(--violet)',curve: i<fi? -22 : 22, markerId:'st-arr-fn',width:1.4,pad1:8,pad2:10});\n        }\n      }\n      for(let i=0;i<N;i++){\n        const x = X0+i*dx;\n        const hl = i===c;\n        drawNode(svg,x,Y0,String(i+1),{r:18, stroke: hl?'var(--yellow)':'var(--cyan)', fill: hl?'color-mix(in srgb, var(--yellow) 18%, transparent)':'var(--panel2)'});\n        if(hl){\n          const cl = SVG('text',{x,y:Y0+34,'text-anchor':'middle','font-size':11,fill:'var(--yellow)','font-weight':700});\n          cl.textContent = 'c';\n          svg.appendChild(cl);\n        }\n      }\n      const lbl1 = SVG('text',{x:W/2,y:60,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      lbl1.textContent = 'click a node: cycle f(node) to next; shift-click = move c';\n      svg.appendChild(lbl1);\n      const lbl2 = SVG('text',{x:W/2,y:200,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      lbl2.textContent = 'function graph: violet arrows are i ↦ f(i); yellow ring marks c';\n      svg.appendChild(lbl2);\n    }\n    renderReadout();\n  }\n\n  function renderReadout(){\n    const lines = [];\n    lines.push(`domain  A = {1, 2, 3, 4}`);\n    if(sig==='rel'){\n      let cnt=0; for(let i=0;i<N;i++) for(let j=0;j<N;j++) if(R[i][j]) cnt++;\n      lines.push(`signature σ = {R}    |R| = ${cnt} ordered pairs`);\n      lines.push('');\n      // a few atomic formulas\n      const refl = R.every((row,i)=>row[i]===1);\n      let sym=true; outerSym: for(let i=0;i<N;i++) for(let j=0;j<N;j++) if(R[i][j] && !R[j][i]){ sym=false; break outerSym; }\n      const r12 = R[0][1]?'true':'false';\n      const r34 = R[2][3]?'true':'false';\n      lines.push(`A ⊨ R(1,2)                   : ${r12}`);\n      lines.push(`A ⊨ R(3,4)                   : ${r34}`);\n      lines.push(`A ⊨ ∀x R(x,x)                : ${refl?'true':'false'}`);\n      lines.push(`A ⊨ ∀x∀y(R(x,y)→R(y,x))      : ${sym?'true':'false'}`);\n    } else if(sig==='fn'){\n      lines.push(`signature σ = {f, c}    f: A→A    c ∈ A`);\n      lines.push(`f = [${f.map(x=>x+1).join(', ')}]    c = ${c+1}`);\n      lines.push('');\n      lines.push(`A ⊨ f(c) = c                 : ${f[c]===c ? 'true':'false'}`);\n      lines.push(`A ⊨ f(f(c)) = c              : ${f[f[c]]===c ? 'true':'false'}`);\n      // surjective?\n      const img = new Set(f);\n      lines.push(`A ⊨ ∀y ∃x f(x) = y           : ${img.size===N ? 'true':'false'}  (f surjective)`);\n      // injective?\n      lines.push(`A ⊨ ∀x∀y(f(x)=f(y)→x=y)      : ${img.size===N ? 'true':'false'}  (f injective)`);\n      lines.push(`(on a finite set, surjective = injective.)`);\n    } else {\n      lines.push(`signature σ = {<}`);\n      let strict=true, refl=false; outerS: for(let i=0;i<N;i++){\n        if(R[i][i]){ refl=true; break; }\n      }\n      let trans=true; outerT: for(let i=0;i<N;i++) for(let j=0;j<N;j++) for(let k=0;k<N;k++){\n        if(R[i][j] && R[j][k] && !R[i][k]){ trans=false; break outerT; }\n      }\n      let total=true; outerL: for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n        if(i!==j && !R[i][j] && !R[j][i]){ total=false; break outerL; }\n      }\n      lines.push('');\n      lines.push(`A ⊨ ∀x ¬(x < x)              : ${refl?'false':'true'}   (irreflexive)`);\n      lines.push(`A ⊨ ∀x∀y∀z(x<y∧y<z→x<z)     : ${trans?'true':'false'}   (transitive)`);\n      lines.push(`A ⊨ ∀x∀y(x≠y → x<y ∨ y<x)   : ${total?'true':'false'}   (totality)`);\n      lines.push('');\n      lines.push(`(strict total order ⇐ irreflexive + transitive + totality.)`);\n    }\n    out.textContent = lines.join('\\n');\n  }\n\n  svg.addEventListener('click', e => {\n    if(sig==='rel' || sig==='ord'){\n      const i = e.target?.getAttribute?.('data-i'), j = e.target?.getAttribute?.('data-j');\n      if(i==null || j==null) return;\n      const ii = parseInt(i,10), jj = parseInt(j,10);\n      R[ii][jj] = R[ii][jj] ? 0 : 1;\n      render();\n    } else {\n      // {f,c}: clicking a node — find which one\n      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;\n      const ctm = svg.getScreenCTM(); if(!ctm) return;\n      const inv = ctm.inverse();\n      const p = pt.matrixTransform(inv);\n      const X0=80, Y0=130, dx=90;\n      for(let i=0;i<N;i++){\n        const x = X0+i*dx;\n        if((p.x-x)*(p.x-x) + (p.y-Y0)*(p.y-Y0) < 22*22){\n          if(e.shiftKey){ c = i; }\n          else { f[i] = (f[i]+1) % N; }\n          render(); return;\n        }\n      }\n    }\n  });\n  sigSel.addEventListener('change', ()=>{ sig = sigSel.value; reshape(); render(); });\n  randBtn.addEventListener('click', ()=>{ reshape(); render(); });\n  emptyBtn.addEventListener('click', ()=>{ setEmpty(); render(); });\n  reshape(); render();"
+            "widgetId": "w-mt-closed",
+            "title": "Which subsets are closed?",
+            "hint": "tap a number to choose it; pink numbers are missing",
+            "figure": "closed",
+            "controls": "<div class=\"row\" id=\"su-l\" role=\"group\" aria-label=\"The language\"><span class=\"small\">language</span><button type=\"button\" data-v=\"twice\">twice</button><button type=\"button\" data-v=\"next\">next</button><button type=\"button\" data-v=\"plus\">$0$ and $+$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So the same twelve elements have different substructures in different languages. With only a relation in the language, every nonempty subset is a substructure.</p>\n<p>A second notion compares two structures $\\mathfrak A$ and $\\mathfrak B$ for the same language. An <strong>isomorphism</strong> is a bijection from $A$ to $B$ that respects all symbols. For orders this means: $x\\lt y$ holds exactly if $f(x)\\lt f(y)$. If there is one, we write $\\mathfrak A\\cong\\mathfrak B$. Then $\\mathfrak B$ is only $\\mathfrak A$ with other names for its elements.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -34,7 +44,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#semantics\">Tarski semantics and structures</a></li>\n    <li><a href=\"./first-order-logic-and-completeness.html#syntax\">Syntax: languages, terms, formulas</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -42,19 +60,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-struct"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -63,23 +73,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"elementary-equivalence\">\n<h2>2. Elementary equivalence</h2>\n\n<p>Once we have structures and a logic to talk about them, the natural question is: when are two structures <em>logically the same</em>?</p>\n\n<div class=\"ok\"><strong>Elementary equivalence.</strong> Two $\\sigma$-structures $\\mathfrak{A},\\mathfrak{B}$ are <em>elementarily equivalent</em>, written $\\mathfrak{A}\\equiv\\mathfrak{B}$, iff for every first-order $\\sigma$-sentence $\\varphi$,\n$$\\mathfrak{A}\\models\\varphi \\;\\iff\\; \\mathfrak{B}\\models\\varphi.$$\nEquivalently, $\\mathrm{Th}(\\mathfrak{A}) = \\mathrm{Th}(\\mathfrak{B})$ — the structures have identical complete first-order theories.</div>\n\n<p>This is much coarser than isomorphism. Cardinality is invisible (Löwenheim–Skolem); the standard model of arithmetic $\\mathbb{N}$ and any non-standard model are equivalent by construction; $(\\mathbb{Q},<)$ and $(\\mathbb{R},<)$ are both dense linear orders without endpoints, and that theory is <em>complete</em>, so they too are elementarily equivalent.</p>\n\n<div class=\"note\"><strong>Why a theory being \"complete\" matters.</strong> A theory $T$ is <em>complete</em> when, for every sentence $\\varphi$, $T\\vdash\\varphi$ or $T\\vdash\\neg\\varphi$. Equivalently, all models of $T$ are elementarily equivalent. Many natural theories — DLO (dense linear orders without endpoints), ACF$_p$ (algebraically closed fields of characteristic $p$), the theory of $(\\mathbb{Z},+)$ — are complete. Many others — PA, ZFC, the theory of groups — are not.</div>\n\n<p>The widget below presents a roster of pairs of structures and lets you probe each with a sentence. Sentences come in five quantifier-rank tiers; the tier you can find a separator at gives a quantitative measure of how close the two structures are.</p>\n\n"
+          "html": "<section id=\"elementary-equivalence\">\n<h2>2. The same answers</h2>\n<p>A <strong>sentence</strong> is a formula without free variables. In a given structure it is true or false. For example</p>\n<p style=\"text-align:center\">$\\displaystyle \\exists x\\,\\forall y\\,(x=y\\ \\lor\\ x\\lt y)$</p>\n<p>says that there is a smallest element.</p>\n<div class=\"ok\"><strong>Definition.</strong> Two structures for the same language are <strong>elementarily equivalent</strong>, written $\\mathfrak A\\equiv\\mathfrak B$, if each first-order sentence is true in both or false in both.</div>\n<p>To show that two structures are not equivalent, one sentence is enough. In the figure we compare five orders. The last one consists of the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> from $0$ to $1$. “Next one” means: there is a larger element, and none lies between.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "model-theory-equivalence-prober",
+          "slug": "model-planes",
           "params": {
-            "widgetId": "w-eq",
-            "title": "Equivalence prober",
-            "hint": "pick a pair; pick a sentence; the readout reports who satisfies it",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"eq-pair\">pair</label>\n    <select id=\"eq-pair\">\n      <option value=\"0\" selected>$(\\mathbb{Q},<)$ vs $(\\mathbb{R},<)$</option>\n      <option value=\"1\">$(\\mathbb{N},<)$ vs $(\\mathbb{Z},<)$</option>\n      <option value=\"2\">$(\\mathbb{Z},+)$ vs $(\\mathbb{Q},+)$</option>\n      <option value=\"3\">$(\\{1,2,3\\},<)$ vs $(\\{1,2,3,4\\},<)$</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"eq-sent\">sentence</label>\n    <select id=\"eq-sent\">\n      <option value=\"0\" selected>$\\exists x\\,\\forall y\\,\\neg(y\\lt x)$ — has a minimum</option>\n      <option value=\"1\">$\\forall x\\,\\exists y\\,(x\\lt y)$ — no maximum</option>\n      <option value=\"2\">$\\forall x\\,\\forall y\\,(x\\lt y \\to \\exists z\\,(x\\lt z \\land z\\lt y))$ — densely ordered</option>\n      <option value=\"3\">$\\exists x\\,\\exists y\\,(x \\ne y)$ — at least two elements</option>\n      <option value=\"4\">$\\forall x\\,\\exists y\\,(y+y=x)$ — every element is divisible by 2</option>\n      <option value=\"5\">$\\exists x\\,\\exists y\\,\\exists z\\,\\exists w\\,(x\\ne y \\land x\\ne z \\land x\\ne w \\land y\\ne z \\land y\\ne w \\land z\\ne w)$ — at least 4 elements</option>\n    </select>\n  </div>\n  <svg id=\"eq-svg\" viewBox=\"0 0 620 220\" width=\"620\" height=\"220\"><title>Equivalence prober</title></svg>\n  <div class=\"readout\" id=\"eq-out\"></div>",
-            "sectionComment": "=========================== Equivalence prober ===========================",
-            "bodyScript": "  const svg=$('#eq-svg'), out=$('#eq-out'), pairSel=$('#eq-pair'), sentSel=$('#eq-sent');\n  // Each pair: name, two structures, a \"side\" function (i.e. for each sentence, is it true on side L / R?)\n  // We hard-code truth values rather than deriving them — pedagogical not foundational.\n  const PAIRS = [\n    {nL:'(Q,<)', nR:'(R,<)', name:'(Q,<) vs (R,<)',\n     truth:[false,true,true,true,false,true]},      // min, no max, dense, ≥2, /2 (lang has no +), ≥4\n    {nL:'(N,<)', nR:'(Z,<)', name:'(N,<) vs (Z,<)',\n     truthL:[true,true,false,true,false,true],\n     truthR:[false,true,false,true,false,true]},\n    {nL:'(Z,+)', nR:'(Q,+)', name:'(Z,+) vs (Q,+)',\n     truthL:[true,true,false,true,false,true],     // (Z,+): \"minimum\" is meaningless; tier 0 sentence is in {<}\n     truthR:[true,true,false,true,true,true]},\n    {nL:'({1,2,3},<)', nR:'({1,2,3,4},<)', name:'finite orders',\n     truthL:[true,false,false,true,false,false],\n     truthR:[true,false,false,true,false,true]}\n  ];\n  // Note: sentences 0,1,2,3,5 are in the language {<}; 4 is in {+}.\n  // For pair 0 we use a single truth table since both have same theory.\n  const SENTENCES = [\n    'has a minimum',\n    'no maximum',\n    'densely ordered',\n    'at least 2 elements',\n    'every element divisible by 2',\n    'at least 4 elements'\n  ];\n  const SENT_LANG = ['<','<','<','<','+','<'];\n\n  function lookup(pair, sIdx){\n    if(pair.truth) return [pair.truth[sIdx], pair.truth[sIdx]];\n    return [pair.truthL[sIdx], pair.truthR[sIdx]];\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=220;\n    const p = PAIRS[parseInt(pairSel.value,10)];\n    const s = parseInt(sentSel.value,10);\n    const [tL,tR] = lookup(p,s);\n    const lang = SENT_LANG[s];\n    // structure language compatibility — flag if mismatch\n    const langL = p.nL.includes('+') ? '+' : '<';\n    const langR = p.nR.includes('+') ? '+' : '<';\n    const compatL = (lang==='<' && langL==='<') || (lang==='+' && langL==='+');\n    const compatR = (lang==='<' && langR==='<') || (lang==='+' && langR==='+');\n\n    // box for L\n    const boxW = 220, boxH = 110;\n    const xL = 50, xR = W - 50 - boxW, y = 60;\n    function drawBox(x, name, satisfies, compat){\n      const fill = !compat ? 'var(--panel2)' : (satisfies ? 'color-mix(in srgb, var(--green) 13%, transparent)' : 'color-mix(in srgb, var(--pink) 13%, transparent)');\n      const stroke = !compat ? 'var(--mute)' : (satisfies ? 'var(--green)' : 'var(--pink)');\n      svg.appendChild(SVG('rect',{x,y,width:boxW,height:boxH,rx:10,ry:10,fill,stroke,'stroke-width':1.6}));\n      const t = SVG('text',{x:x+boxW/2,y:y+30,'text-anchor':'middle','font-size':16,\n        fill:!compat?'var(--mute)':(satisfies?'var(--green)':'var(--pink)'),'font-weight':700,\n        'font-family':'ui-monospace,monospace'});\n      t.textContent = name;\n      svg.appendChild(t);\n      const v = SVG('text',{x:x+boxW/2,y:y+62,'text-anchor':'middle','font-size':14,\n        fill:!compat?'var(--mute)':(satisfies?'var(--green)':'var(--pink)')});\n      v.textContent = !compat ? 'language mismatch' : (satisfies ? '⊨ φ' : '⊭ φ');\n      svg.appendChild(v);\n      const c = SVG('text',{x:x+boxW/2,y:y+86,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      c.textContent = !compat ? `(no ${lang} in ${name})` : (satisfies ? 'satisfies' : 'refutes');\n      svg.appendChild(c);\n    }\n    drawBox(xL, p.nL, tL, compatL);\n    drawBox(xR, p.nR, tR, compatR);\n\n    // verdict label\n    const sameVerdict = (compatL===compatR) && (tL===tR) && (compatL && compatR);\n    const eq = compatL && compatR && (tL === tR);\n    const txt = SVG('text',{x:W/2,y:y+boxH/2+5,'text-anchor':'middle','font-size':14,\n      fill: eq ? 'var(--mute)' : 'var(--yellow)','font-weight':eq?500:700});\n    txt.textContent = (compatL && compatR) ? (eq ? 'agree' : '↯ disagree') : 'language n/a';\n    svg.appendChild(txt);\n\n    const sub = SVG('text',{x:W/2,y:H-30,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    sub.textContent = `sentence: \"${SENTENCES[s]}\"  (language: ${lang})`;\n    svg.appendChild(sub);\n    renderReadout(p,s,tL,tR,compatL,compatR);\n  }\n\n  function renderReadout(p, s, tL, tR, compatL, compatR){\n    const lines = [];\n    lines.push(`pair      : ${p.name}`);\n    lines.push(`sentence  : ${SENTENCES[s]}`);\n    lines.push('');\n    if(!compatL || !compatR){\n      lines.push('language note: this sentence uses a symbol absent from one structure.');\n      lines.push('               in model theory we always work in a fixed signature.');\n      lines.push('');\n    }\n    lines.push(`L = ${p.nL}  : ${compatL ? (tL?'satisfies':'refutes') : 'n/a'}`);\n    lines.push(`R = ${p.nR}  : ${compatR ? (tR?'satisfies':'refutes') : 'n/a'}`);\n    lines.push('');\n    if(compatL && compatR){\n      if(tL === tR){\n        lines.push(`verdict   : the two structures agree on this sentence.`);\n        lines.push(`            (so this sentence cannot witness ¬(L ≡ R).)`);\n      } else {\n        lines.push(`verdict   : ↯  the structures disagree.`);\n        lines.push(`            therefore L ≢ R — this sentence is a separator.`);\n      }\n    }\n    if(p.name === '(Q,<) vs (R,<)'){\n      lines.push('');\n      lines.push('fact: DLO (dense linear orders without endpoints) is a complete theory.');\n      lines.push('      every {<}-sentence has the same truth value in (Q,<) and (R,<).');\n      lines.push('      (Q,<) ≡ (R,<) but they are NOT isomorphic — different cardinalities.');\n    }\n    out.textContent = lines.join('\\n');\n  }\n  pairSel.addEventListener('change', render);\n  sentSel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-mt-apart",
+            "title": "Find a sentence that separates them",
+            "hint": "tap two orders and one sentence",
+            "figure": "apart"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>An isomorphism only changes the names of the elements. No sentence mentions these names, so isomorphic structures are elementarily equivalent. The opposite is false: $\\mathbb Q$ is countable and $\\mathbb R$ is not, so they are not isomorphic. But $(\\mathbb Q,\\lt)\\equiv(\\mathbb R,\\lt)$. To prove this we need more than a list of four sentences. We must control all of them.</p>\n<p>A set $T$ of sentences is called a <strong>theory</strong>, and the structures in which all of them are true are its <strong>models</strong>. A theory is <strong>complete</strong> if it has a model and any two of its models are elementarily equivalent. Then it answers each question: for each sentence $\\varphi$ either $\\varphi$ or its negation follows from $T$. The theory of groups is not complete, since some groups are commutative and others are not. The theory of an order that is dense and has no ends is complete, as we will see.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -88,7 +108,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#semantics\">Tarski semantics and structures</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -96,19 +124,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-eq"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -117,23 +137,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"iso-vs-equivalence\">\n<h2>3. Isomorphism vs elementary equivalence</h2>\n\n<p>Isomorphism preserves <em>everything</em>: every relation, every operation, every cardinality fact, every sentence — first-order or higher. Elementary equivalence preserves only first-order sentences. So $\\mathfrak{A}\\cong\\mathfrak{B}$ implies $\\mathfrak{A}\\equiv\\mathfrak{B}$ but not the converse.</p>\n\n<div class=\"ok\"><strong>Coincidence theorem (finite case).</strong> For finite structures over a finite signature, $\\mathfrak{A}\\equiv\\mathfrak{B}$ iff $\\mathfrak{A}\\cong\\mathfrak{B}$. The reason: a finite structure has a complete <em>diagram</em> — a single sentence describing every atomic fact about every element pair — and that sentence is first-order.</div>\n\n<p>For infinite structures the gap opens up. The classical example is Cantor's back-and-forth.</p>\n\n<div class=\"ok\"><strong>Cantor's theorem (1895).</strong> Any two countable dense linear orders without endpoints are isomorphic. So $(\\mathbb{Q},<) \\cong $ any other countable DLO. The theory DLO is therefore <em>$\\aleph_0$-categorical</em>: it has exactly one model up to isomorphism in cardinality $\\aleph_0$.</div>\n\n<p>The proof is the prototype <em>back-and-forth construction</em>. List both domains as $\\{a_0,a_1,\\ldots\\}$ and $\\{b_0,b_1,\\ldots\\}$. Build a partial isomorphism in stages. At even stages, take the smallest unmatched $a_i$ and pick any $b_j$ in $B$ that fits the order pattern (density supplies one). At odd stages, do the reverse from $B$. The union is an isomorphism.</p>\n\n<p>The widget below animates this construction. Watch how at each stage a new element gets added and the partial isomorphism is extended.</p>\n\n"
+          "html": "<section id=\"iso-vs-equivalence\">\n<h2>3. When equivalent means equal</h2>\n<p>For a finite structure the language sees everything. Let $\\mathfrak A$ have $n$ elements, and let the language be finite. Then one sentence describes $\\mathfrak A$ completely: “there are $n$ different elements $x_1,\\dots,x_n$, there are no others, and between them exactly the following relations hold …”. So if $\\mathfrak A$ is finite and $\\mathfrak A\\equiv\\mathfrak B$, then $\\mathfrak A\\cong\\mathfrak B$. This is also true for infinite languages, by a longer argument.</p>\n<p>For infinite structures this fails, as $\\mathbb Q$ and $\\mathbb R$ show. But sometimes the theory and the size together are enough. Cantor found the most famous case. An order is <strong>dense</strong> if between any two elements there is a third one, and it is <strong>without ends</strong> if there is no smallest and no largest element.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Cantor 1895). Any two countable dense orders without ends, with at least one element, are isomorphic.</div>\n<p>In the figure you play a few steps of the proof. The points above are rational numbers. They got their numbers in the order in which they were called.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "model-theory-back-and-forth",
+          "slug": "model-planes",
           "params": {
-            "widgetId": "w-bf",
-            "title": "Cantor's back-and-forth",
-            "hint": "click \"next step\" to extend the partial iso between two countable DLOs",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"bf-prev\">← prev</button>\n    <button id=\"bf-next\">next step →</button>\n    <button id=\"bf-reset\">reset</button>\n    <span class=\"small\" id=\"bf-step\">step 0 of 8</span>\n  </div>\n  <svg id=\"bf-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>Back-and-forth</title></svg>\n  <div class=\"readout\" id=\"bf-out\"></div>",
-            "sectionComment": "=========================== Back-and-forth animation ===========================",
-            "bodyScript": "  const svg=$('#bf-svg'), out=$('#bf-out');\n  const prev=$('#bf-prev'), next=$('#bf-next'), reset=$('#bf-reset'), stepLbl=$('#bf-step');\n  // We pre-script a sequence of 8 moves alternating \"from A\" and \"from B\".\n  // Each step adds a (a_i, b_j) pair to a partial iso, with notes.\n  // A and B are both copies of [0,1] ∩ Q displayed as sorted real numbers.\n  const A_PICKS = [0.5, 0.2, 0.7, 0.1];     // \"from A\" picks\n  const B_PICKS = [0.5, 0.3, 0.8, 0.6];     // \"from B\" picks\n  // The iso pairs in order (A, B):\n  const PAIRS = [\n    [0.5, 0.5, 'A→B', 'pick smallest unmatched a; in B, density supplies a matching value'],\n    [null, 0.3, 'B→A', 'pick smallest unmatched b; need a < (matched 0.5) in A — pick 0.2 say'],\n    [0.7, null, 'A→B', 'pick next unmatched a (0.7); need b > 0.5, pick 0.8'],\n    [null, 0.6, 'B→A', 'pick next unmatched b (0.6); need 0.5 < a < 0.7 in A — pick 0.6 say'],\n  ];\n  // Build a flat list of (label, A→B side, b-pick, a-pick)\n  // We display fixed positions for simplicity: A and B intervals on top/bottom.\n  const seq = [];\n  for(let i=0;i<PAIRS.length;i++){\n    const [a, b, dir, note] = PAIRS[i];\n    seq.push({dir, note,\n      pickedA: a === null ? (i===1 ? 0.2 : 0.6) : a,\n      pickedB: b === null ? (i===2 ? 0.8 : 0.5) : b\n    });\n  }\n  // Resolve the chain: cumulative iso pairs after each step.\n  const pairsByStep = [];\n  let acc = [];\n  for(const m of seq){\n    acc = acc.concat([[m.pickedA, m.pickedB]]);\n    // sort by A\n    acc = acc.slice().sort((p,q)=>p[0]-q[0]);\n    pairsByStep.push(acc.slice());\n  }\n  let step = 0; // 0 = before any pair; 1 = after first; ... 4 = after 4 pairs\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=240;\n    const xL = 60, xR = 560;\n    const yA = 70, yB = 170;\n    // top line A\n    svg.appendChild(SVG('line',{x1:xL,y1:yA,x2:xR,y2:yA, stroke:'var(--line)','stroke-width':1.2}));\n    svg.appendChild(SVG('line',{x1:xL,y1:yB,x2:xR,y2:yB, stroke:'var(--line)','stroke-width':1.2}));\n    const ttA = SVG('text',{x:30,y:yA+5,'font-size':13,fill:'var(--cyan)','font-weight':700});\n    ttA.textContent = 'A'; svg.appendChild(ttA);\n    const ttB = SVG('text',{x:30,y:yB+5,'font-size':13,fill:'var(--yellow)','font-weight':700});\n    ttB.textContent = 'B'; svg.appendChild(ttB);\n    // tick marks 0..1\n    [0,0.25,0.5,0.75,1].forEach(t=>{\n      const x = xL + (xR-xL)*t;\n      [yA,yB].forEach(yc=>{\n        svg.appendChild(SVG('line',{x1:x,y1:yc-3,x2:x,y2:yc+3,stroke:'var(--line)'}));\n      });\n    });\n    // pairs so far\n    const pairs = step===0 ? [] : pairsByStep[step-1];\n    for(let i=0;i<pairs.length;i++){\n      const [a,b] = pairs[i];\n      const ax = xL + (xR-xL)*a;\n      const bx = xL + (xR-xL)*b;\n      // dot on A\n      svg.appendChild(SVG('circle',{cx:ax,cy:yA,r:5,fill:'var(--cyan)'}));\n      const at = SVG('text',{x:ax,y:yA-12,'text-anchor':'middle','font-size':11,fill:'var(--cyan)'});\n      at.textContent = a.toFixed(2); svg.appendChild(at);\n      // dot on B\n      svg.appendChild(SVG('circle',{cx:bx,cy:yB,r:5,fill:'var(--yellow)'}));\n      const bt = SVG('text',{x:bx,y:yB+18,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n      bt.textContent = b.toFixed(2); svg.appendChild(bt);\n      // connection\n      svg.appendChild(SVG('line',{x1:ax,y1:yA+4,x2:bx,y2:yB-4,\n        stroke:'var(--violet)','stroke-width':1.2,'stroke-dasharray':'3 3'}));\n    }\n    // current move highlight\n    if(step >= 1 && step <= seq.length){\n      const m = seq[step-1];\n      const ax = xL + (xR-xL)*m.pickedA;\n      const bx = xL + (xR-xL)*m.pickedB;\n      svg.appendChild(SVG('circle',{cx:ax,cy:yA,r:9,fill:'none',stroke:'var(--green)','stroke-width':1.6}));\n      svg.appendChild(SVG('circle',{cx:bx,cy:yB,r:9,fill:'none',stroke:'var(--green)','stroke-width':1.6}));\n    }\n    // narration\n    const nt = SVG('text',{x:W/2,y:H-12,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    nt.textContent = step===0 ? 'click \"next\" to start' :\n      `step ${step}: ${seq[step-1].dir} — ${seq[step-1].note}`;\n    svg.appendChild(nt);\n\n    stepLbl.textContent = `step ${step} of ${seq.length}`;\n    prev.disabled = step===0;\n    next.disabled = step >= seq.length;\n    prev.style.opacity = prev.disabled ? 0.5 : 1;\n    next.style.opacity = next.disabled ? 0.5 : 1;\n    renderReadout();\n  }\n  function renderReadout(){\n    const lines = [];\n    lines.push(`partial isomorphism after step ${step}:`);\n    if(step===0) lines.push('  (empty)');\n    else for(const [a,b] of pairsByStep[step-1]){\n      lines.push(`  ${a.toFixed(2)}  ↦  ${b.toFixed(2)}`);\n    }\n    lines.push('');\n    if(step < seq.length){\n      lines.push(`next move would be: ${seq[step].dir}`);\n      lines.push(`  ${seq[step].note}`);\n    } else {\n      lines.push('after enumerating all of A and B (countably many steps),');\n      lines.push('the union is an order-preserving bijection A → B.');\n      lines.push('');\n      lines.push('this is Cantor\\'s 1895 theorem: every countable DLO is order-isomorphic to (Q,<).');\n    }\n    out.textContent = lines.join('\\n');\n  }\n  next.addEventListener('click', ()=>{ if(step<seq.length){ step++; render(); } });\n  prev.addEventListener('click', ()=>{ if(step>0){ step--; render(); } });\n  reset.addEventListener('click', ()=>{ step=0; render(); });\n  render();"
+            "widgetId": "w-mt-partners",
+            "title": "Find partners in the same order",
+            "hint": "move the yellow points; lines of partners should not cross",
+            "figure": "partners",
+            "controls": "<div class=\"row\" id=\"pa-o\" role=\"group\" aria-label=\"The order below\"><span class=\"small\">below</span><button type=\"button\" data-v=\"gap\">with a hole</button><button type=\"button\" data-v=\"whole\">whole numbers</button><button type=\"button\" data-v=\"short\">a short line</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Proof.</strong> Let $a_1,a_2,\\dots$ be all elements of the first order, and $b_1,b_2,\\dots$ all elements of the second one. We choose pairs step by step. In an odd step we take the first $a_i$ that has no partner yet. It lies to the left of all chosen points, to the right of all, or between two of them. The second order is dense and has no ends, so there is a free place in the corresponding gap, and we choose a partner there. In an even step we take the first $b_j$ without a partner and look for a partner among the $a$'s, in the same way. In the end each element of both orders has a partner, and the order is kept. $\\square$</p>\n<p>This method is called <strong>back and forth</strong>. Both directions are necessary. If we only went forth, some elements of the second order might never be used.</p>\n<p>From this we get what we wanted. By the <a href=\"./first-order-logic-and-completeness.html#lowenheim-skolem\">theorem of Löwenheim and Skolem</a> each infinite structure for a countable language is elementarily equivalent to a countable one. For $\\mathbb R$ this is a countable dense order without ends, so it is isomorphic to $\\mathbb Q$. Therefore $\\mathbb R\\equiv\\mathbb Q$. In the same way any two dense orders without ends are equivalent.</p>\n<p>A theory in a countable language is called <strong>categorical</strong> for a size if all its models of this size are isomorphic. The same argument shows the test of Łoś and Vaught: if a theory has models, but only infinite ones, and is categorical for some infinite size, then it is complete.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -142,19 +173,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bf"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -163,23 +186,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"types\">\n<h2>4. Types and saturation</h2>\n\n<p>Sentences talk about a structure as a whole. To talk about <em>elements</em> we need formulas with free variables — and to talk about <em>possible</em> elements (in this or any elementary extension) we need <em>types</em>.</p>\n\n<div class=\"ok\"><strong>Type.</strong> Fix a $\\sigma$-structure $\\mathfrak{A}$ and a parameter set $A_0\\subseteq A$. A <em>complete $n$-type over $A_0$</em> is a maximal consistent set $p(\\bar x)$ of $\\sigma$-formulas with parameters from $A_0$ and free variables $\\bar x = (x_1,\\ldots,x_n)$. The set of all complete $n$-types over $A_0$ is the <em>type space</em> $S_n(A_0)$.</div>\n\n<p>An $n$-tuple $\\bar a$ in some elementary extension <em>realises</em> $p$ when $\\mathfrak{A}'\\models\\varphi(\\bar a)$ for every $\\varphi\\in p$. By compactness, every type is realised in some elementary extension. The question is whether it is already realised in $\\mathfrak{A}$ itself.</p>\n\n<div class=\"note\"><strong>Example: a non-realised type.</strong> In $(\\mathbb{Q},<)$ the set\n$$p(x) = \\{x > q : q\\in\\mathbb{Q}\\}$$\nis consistent — every finite subset is satisfied by any rational larger than the listed $q$'s — but no rational is greater than every rational. So $p$ is omitted in $(\\mathbb{Q},<)$. Compactness produces an elementary extension where it is realised — that extension contains a \"point at infinity,\" exactly as in non-standard analysis.</div>\n\n<div class=\"ok\"><strong>Saturation.</strong> A structure $\\mathfrak{A}$ is <em>$\\omega$-saturated</em> if every type over a finite parameter set is already realised in $\\mathfrak{A}$. More generally, $\\mathfrak{A}$ is <em>$\\kappa$-saturated</em> if every type over a parameter set of size $<\\kappa$ is realised. Saturated models are richer than necessary — they contain witnesses to every consistent local description.</div>\n\n<p>Saturation is the model-theoretic analogue of compactness in topology: it ensures that \"type-theoretic limits\" exist. It is the workhorse behind back-and-forth proofs (e.g., Cantor's theorem says <em>every</em> countable DLO is $\\omega$-saturated), and behind transfer principles in §6.</p>\n\n<p>The widget below visualises the type space $S_1(A_0)$ over a small parameter set in $(\\mathbb{Q},<)$. Add parameters; the type space refines into intervals; some types are realised in $\\mathbb{Q}$, others only in extensions.</p>\n\n"
+          "html": "<section id=\"types\">\n<h2>4. What can be said about one element?</h2>\n<p>Until now we asked questions about a whole structure. Now we ask about an element. Fix a set $C$ of elements that we may mention by name. They are called <strong>parameters</strong>. The <strong>type</strong> of an element $x$ over $C$ is the set of all formulas with one free variable and with parameters from $C$ that are true for $x$.</p>\n<p>Two elements have the same type if we cannot tell them apart with the help of $C$. How can we show this? If there is an isomorphism from the structure to itself that leaves all parameters where they are and sends $x$ to $y$, then $x$ and $y$ have the same type. For it keeps the truth of each formula.</p>\n<p>In the figure the structure is $(\\mathbb Q,\\lt)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "model-theory-types-explorer",
+          "slug": "model-planes",
           "params": {
-            "widgetId": "w-types",
-            "title": "Types over a parameter set in $(\\mathbb{Q},<)$",
-            "hint": "click the line to add a parameter; type space splits into n algebraic types + (n+1) open-interval types — all realised in (Q,<)",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ty-clear\">clear parameters</button>\n    <button id=\"ty-demo\">demo: 3 parameters</button>\n  </div>\n  <svg id=\"ty-svg\" viewBox=\"0 0 620 220\" width=\"620\" height=\"220\"><title>Type space</title></svg>\n  <div class=\"readout\" id=\"ty-out\"></div>",
-            "sectionComment": "=========================== Type space widget ===========================",
-            "bodyScript": "  const svg=$('#ty-svg'), out=$('#ty-out');\n  const clearBtn=$('#ty-clear'), demoBtn=$('#ty-demo');\n  let params = []; // sorted rationals in (0,10)\n  const xL=60, xR=560, yLine=120;\n\n  function xToVal(px){ return ((px - xL) / (xR - xL)) * 10; }\n  function valToX(v){ return xL + (v/10) * (xR - xL); }\n\n  function render(){\n    svg.innerHTML='';\n    // Q line\n    svg.appendChild(SVG('line',{x1:xL,y1:yLine,x2:xR,y2:yLine,stroke:'var(--line)','stroke-width':1.4}));\n    const tt = SVG('text',{x:30,y:yLine+5,'font-size':13,fill:'var(--cyan)','font-weight':700});\n    tt.textContent = 'Q'; svg.appendChild(tt);\n    // ticks\n    for(let i=0;i<=10;i++){\n      const x = valToX(i);\n      svg.appendChild(SVG('line',{x1:x,y1:yLine-3,x2:x,y2:yLine+3,stroke:'var(--line)'}));\n      const t = SVG('text',{x,y:yLine+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = String(i); svg.appendChild(t);\n    }\n    // parameters\n    params.forEach((p,i)=>{\n      const x = valToX(p);\n      svg.appendChild(SVG('line',{x1:x,y1:yLine-30,x2:x,y2:yLine+10,stroke:'var(--yellow)','stroke-width':1.6}));\n      svg.appendChild(SVG('circle',{cx:x,cy:yLine,r:6,fill:'var(--yellow)',stroke:'var(--yellow)'}));\n      const lbl = SVG('text',{x,y:yLine-36,'text-anchor':'middle','font-size':12,\n        fill:'var(--yellow)','font-weight':700});\n      lbl.textContent = `a${i+1}`;\n      svg.appendChild(lbl);\n    });\n    // mark intervals between parameters\n    const sorted = params.slice().sort((a,b)=>a-b);\n    const breaks = [-Infinity, ...sorted, Infinity];\n    // 1-types over a finite A_0 in DLO:\n    //   for each parameter a_i: the type \"x = a_i\"            (algebraic over A_0; realised at a_i itself)\n    //   for each gap between consecutive break-points: the open-interval type \"a_i < x < a_{i+1}\"\n    //   plus the two unbounded ends (\"x < min A_0\", \"x > max A_0\")\n    // Total: |A_0| + (|A_0|+1) = 2|A_0| + 1, and (Q,<) being ω-saturated realises ALL of them by density.\n    // Cut types like \"x > q for q < √2 ∧ x < q for q > √2\" only appear over the INFINITE parameter set Q, not over a finite A_0.\n    const bandY = yLine - 60;\n    const bandH = 18;\n    for(let i=0;i<breaks.length-1;i++){\n      const lo = breaks[i], hi = breaks[i+1];\n      const xLo = isFinite(lo) ? valToX(lo)+4 : xL;\n      const xHi = isFinite(hi) ? valToX(hi)-4 : xR;\n      svg.appendChild(SVG('rect',{x:xLo,y:bandY,width:Math.max(2,xHi-xLo),height:bandH,\n        fill:'color-mix(in srgb, var(--cyan) 10%, transparent)',stroke:'var(--cyan)','stroke-dasharray':'3 3','stroke-width':1}));\n    }\n    // legend / counts\n    const nIntervals = breaks.length - 1;\n    const nParams = params.length;\n    // |S_1(A_0)| = 2n + 1 = nParams algebraic + nIntervals open-interval types; all realised in (Q,<).\n    const algebraic = nParams;\n    const intervals = nIntervals;\n    const total = algebraic + intervals;   // = 2*nParams + 1 when nParams ≥ 0\n    // labels\n    const lL = SVG('text',{x:xL,y:bandY-8,'font-size':11,fill:'var(--cyan)'});\n    lL.textContent = 'open-interval types (all realised in Q by density)'; svg.appendChild(lL);\n    // mark each parameter with a ✓ to flag the algebraic type \"x = a_i\" as realised\n    sorted.forEach(v=>{\n      const xx = valToX(v);\n      const yc = yLine + 56;\n      svg.appendChild(SVG('text',{x:xx,y:yc,'text-anchor':'middle','font-size':14,fill:'var(--green)','font-weight':700}))\n        .textContent = '✓';\n    });\n    const ct = SVG('text',{x:W2(),y:yLine+82,'text-anchor':'middle','font-size':11,fill:'var(--green)'});\n    ct.textContent = '✓ = algebraic type \"x = aᵢ\" — realised at the parameter itself';\n    svg.appendChild(ct);\n    renderReadout(total, algebraic, intervals, nParams);\n  }\n  function W2(){ return 620/2; }\n  function renderReadout(total, algebraic, intervals, nP){\n    const lines = [];\n    lines.push(`parameters A₀ ⊆ Q  : ${nP===0?'(empty)':params.map(p=>p.toFixed(2)).join(', ')}`);\n    lines.push('');\n    lines.push(`|S₁(A₀)| in DLO     : ${2*nP + 1}   (= ${algebraic} algebraic + ${intervals} open-interval)`);\n    lines.push(`  realised in (Q,<) : ${total}   (ALL of them — (Q,<) is ω-saturated)`);\n    lines.push(`  omitted in (Q,<)  : 0`);\n    lines.push('');\n    if(nP === 0){\n      lines.push('with no parameters, DLO has exactly one complete 1-type — every element looks the same.');\n    } else {\n      lines.push('(Q,<) is ω-saturated: every type over a FINITE parameter set is realised.');\n      lines.push('Density gives a witness inside each open interval (aᵢ, aᵢ₊₁) and beyond the endpoints.');\n      lines.push('Dedekind-cut types like \"x > q for q < √2 ∧ x < q for q > √2\" only appear in S₁(Q),');\n      lines.push('i.e. over the INFINITE parameter set Q itself — not over any finite A₀ shown here.');\n    }\n    lines.push('');\n    lines.push('click anywhere on the line to add a parameter aᵢ.');\n    out.textContent = lines.join('\\n');\n  }\n  svg.addEventListener('click', e => {\n    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;\n    const ctm = svg.getScreenCTM(); if(!ctm) return;\n    const p = pt.matrixTransform(ctm.inverse());\n    if(Math.abs(p.y - yLine) > 18) return;\n    const v = xToVal(p.x);\n    if(v < 0 || v > 10) return;\n    // snap to 1 decimal place\n    const rounded = Math.round(v * 10) / 10;\n    if(!params.some(q => Math.abs(q-rounded) < 0.05)){\n      params.push(rounded);\n      params.sort((a,b)=>a-b);\n      render();\n    }\n  });\n  clearBtn.addEventListener('click', ()=>{ params=[]; render(); });\n  demoBtn.addEventListener('click', ()=>{ params=[2.5,4.0,7.5]; render(); });\n  render();"
+            "widgetId": "w-mt-types",
+            "title": "Can the parameters tell x from y?",
+            "hint": "move $x$ and $y$; tap a box to use this number as a parameter",
+            "figure": "types"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With $n$ parameters there are exactly $2n+1$ types of elements in $\\mathbb Q$: the $n$ parameters themselves, and the $n+1$ gaps.</p>\n<p>But there can be more types than elements show. Take all rational numbers as parameters, and look at the formulas</p>\n<p style=\"text-align:center\">$\\displaystyle x\\gt q\\qquad\\text{for each }q\\in\\mathbb Q.$</p>\n<p>Any finite number of them can be satisfied together in $\\mathbb Q$. No element of $\\mathbb Q$ satisfies all. By the <a href=\"./first-order-logic-and-completeness.html#compactness\">compactness theorem</a> there is a larger structure, with the same true sentences about the elements of $\\mathbb Q$, in which some element does. So we define a type in general: it is a set of formulas in $x$ of which each finite part can be satisfied, and which decides each formula. If an element has this type, we say that the element <strong>realizes</strong> it.</p>\n<p>A structure is called <strong>$\\omega$-saturated</strong> if it realizes each type over each <em>finite</em> set of parameters. Then nothing that could exist, seen from finitely many elements, is missing.</p>\n<ul>\n<li>$(\\mathbb Q,\\lt)$ is $\\omega$-saturated: in each of the $2n+1$ cases there is an element.</li>\n<li>$(\\mathbb N,\\lt)$ is not. Without any parameter we can say “at least $1$ element lies below $x$”, “at least $2$ elements lie below $x$”, and so on. Each finite part is satisfied by a large number, but all together by none.</li>\n</ul>\n<p>Saturated structures are good for back and forth: there is always a partner.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -188,7 +221,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#compactness\">Compactness and non-standard models</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -196,19 +237,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-types"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -217,23 +250,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ef-games\">\n<h2>5. Ehrenfeucht–Fraïssé games</h2>\n\n<p>Elementary equivalence is a yes/no question: do $\\mathfrak{A},\\mathfrak{B}$ agree on every first-order sentence? <em>Ehrenfeucht–Fraïssé games</em> refine it: how many quantifiers does it take to tell them apart?</p>\n\n<div class=\"ok\"><strong>The $n$-round EF game.</strong> Players are <em>Spoiler</em> and <em>Duplicator</em>, on $\\sigma$-structures $\\mathfrak{A},\\mathfrak{B}$. Each round Spoiler picks an element from one structure; Duplicator must respond with an element from the other. After $n$ rounds Duplicator wins iff the resulting partial map (between the $2n$ chosen elements, paired by round) is a partial isomorphism — i.e. preserves all atomic relations.</div>\n\n<div class=\"ok\"><strong>EF theorem (Fraïssé 1954, Ehrenfeucht 1961).</strong> Duplicator has a winning strategy in the $n$-round EF game on $\\mathfrak{A},\\mathfrak{B}$ iff $\\mathfrak{A}$ and $\\mathfrak{B}$ agree on every first-order sentence of <em>quantifier rank</em> at most $n$. (Quantifier rank = maximum nesting depth of $\\forall, \\exists$.)</div>\n\n<p>The proof is by induction on $n$, mirrored on both sides: a winning strategy <em>is</em> the witness that no rank-$n$ separator exists, and conversely.</p>\n\n<div class=\"note\"><strong>Application: connectivity is not first-order.</strong> For each $k$, take $\\mathfrak{A}=C_{3\\cdot 2^k}$ (one cycle, connected) and $\\mathfrak{B}=C_{3\\cdot 2^k}\\sqcup C_{3\\cdot 2^k}$ (two disjoint copies of the same cycle, disconnected). The cycle length must be <em>exponential</em> in the round count: a rank-$k$ formula can detect any path of length $\\le 2^k-1$, so Duplicator only survives $k$ rounds when the local $2^k$-balls around any chosen point look identical in both structures — and they do, because each ball is just an arc inside one cycle. So no rank-$k$ sentence separates connected from disconnected. Letting $k\\to\\infty$ shows connectivity is not first-order.</div>\n\n<p>The widget below runs a 2-round EF game on two small linear orders. You play Spoiler against a fixed Duplicator strategy; if you can find a move sequence that traps Duplicator, you've discovered a rank-$\\le 2$ sentence separating the two structures.</p>\n\n"
+          "html": "<section id=\"ef-games\">\n<h2>5. A game that measures sentences</h2>\n<p>How long must a sentence be to separate two structures? The right measure is the <strong>quantifier rank</strong>: how deeply the quantifiers $\\forall$ and $\\exists$ are nested. The sentence $\\exists x\\,\\forall y\\,(x=y\\lor x\\lt y)$ has the rank $2$.</p>\n<p>The game of Ehrenfeucht and Fraïssé has two players and $k$ rounds. The structures $\\mathfrak A$ and $\\mathfrak B$ lie on the table. In each round the first player, called <strong>Spoiler</strong>, chooses an element in one of the two. The second one, called <strong>Duplicator</strong>, answers with an element in the other one. Spoiler wants to show a difference, Duplicator wants to hide it. Duplicator wins if after $k$ rounds the chosen elements look the same on both sides: equal elements belong to equal ones, and the relations agree.</p>\n<p>You are Spoiler. The opponent always plays as well as possible.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "model-theory-ef-games",
+          "slug": "model-planes",
           "params": {
-            "widgetId": "w-ef",
-            "title": "EF game: $(\\{1,2,3\\},<)$ vs $(\\{1,2,3,4\\},<)$",
-            "hint": "click an element; Duplicator copies; round-2 may trap her — that's a separator",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ef-reset\">reset game</button>\n    <span class=\"small\" id=\"ef-round\">round 0 of 2</span>\n  </div>\n  <svg id=\"ef-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>EF game</title></svg>\n  <div class=\"readout\" id=\"ef-out\"></div>",
-            "sectionComment": "=========================== EF game widget ===========================",
-            "bodyScript": "  const svg=$('#ef-svg'), out=$('#ef-out');\n  const resetBtn=$('#ef-reset'), roundLbl=$('#ef-round');\n  // A = {1,2,3}, B = {1,2,3,4}\n  const A = [1,2,3], B = [1,2,3,4];\n  // record of moves: array of {side: 'A'|'B', val: number, byPlayer: 'S'|'D'}\n  let moves = [];\n  let verdict = null; // 'duplicator-wins' | 'spoiler-wins' | null\n\n  function partialOK(){\n    // collect S-D pairs\n    const Apicks = []; // index in A\n    const Bpicks = []; // index in B\n    let i = 0;\n    while(i < moves.length){\n      const m1 = moves[i];\n      const m2 = moves[i+1];\n      if(!m2) break;\n      if(m1.side === 'A'){ Apicks.push(m1.val); Bpicks.push(m2.val); }\n      else { Bpicks.push(m1.val); Apicks.push(m2.val); }\n      i += 2;\n    }\n    // check order-preserving\n    for(let p=0;p<Apicks.length;p++) for(let q=0;q<Apicks.length;q++){\n      if(p===q) continue;\n      const ap = Apicks[p], aq = Apicks[q], bp = Bpicks[p], bq = Bpicks[q];\n      if((ap<aq) !== (bp<bq)) return false;\n      if((ap===aq) !== (bp===bq)) return false;\n    }\n    return true;\n  }\n  function duplicatorRespond(side, val){\n    // a simple strategy: try to preserve order with all previously-paired elements\n    // returns a value on the OTHER side, or null if no good response\n    const opp = side==='A' ? 'B' : 'A';\n    const pool = opp==='A' ? A : B;\n    // collect existing pairs\n    const pairs = []; // [{aval, bval}]\n    let i=0;\n    while(i<moves.length){\n      const m1 = moves[i], m2 = moves[i+1];\n      if(!m2) break;\n      const ap = m1.side==='A' ? m1.val : m2.val;\n      const bp = m1.side==='B' ? m1.val : m2.val;\n      pairs.push({ap,bp});\n      i+=2;\n    }\n    // find a pool value with the same order-pattern relative to existing pairs\n    for(const cand of pool){\n      let ok = true;\n      for(const pr of pairs){\n        const aRef = side==='A' ? pr.ap : pr.bp;       // partner on the same side as 'val'\n        const bRef = opp==='A' ? pr.ap : pr.bp;        // partner on opposite side\n        const sameOnVal = (val < aRef) ? '<' : (val > aRef ? '>' : '=');\n        const sameOnCand = (cand < bRef) ? '<' : (cand > bRef ? '>' : '=');\n        if(sameOnVal !== sameOnCand){ ok = false; break; }\n      }\n      // also check: cand must not equal any earlier opp-side pick paired with a different val (but pairs are distinct)\n      if(ok) return cand;\n    }\n    return null;\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=240;\n    const xL=80, xR=560;\n    const yA=70, yB=170;\n    function valToX(v, n){ return xL + (xR-xL)*(v-1)/(n-1); }\n    // lines\n    svg.appendChild(SVG('line',{x1:xL-10,y1:yA,x2:xR+10,y2:yA,stroke:'var(--line)','stroke-width':1.2}));\n    svg.appendChild(SVG('line',{x1:xL-10,y1:yB,x2:xR+10,y2:yB,stroke:'var(--line)','stroke-width':1.2}));\n    const ttA = SVG('text',{x:30,y:yA+5,'font-size':13,fill:'var(--cyan)','font-weight':700});\n    ttA.textContent='A'; svg.appendChild(ttA);\n    const ttB = SVG('text',{x:30,y:yB+5,'font-size':13,fill:'var(--yellow)','font-weight':700});\n    ttB.textContent='B'; svg.appendChild(ttB);\n    // points\n    A.forEach(v=>{\n      const x = valToX(v,A.length);\n      svg.appendChild(SVG('circle',{cx:x,cy:yA,r:8,fill:'var(--panel2)',stroke:'var(--cyan)','stroke-width':1.4,\n        style: verdict?'':'cursor:pointer','data-side':'A','data-val':String(v)}));\n      const t = SVG('text',{x,y:yA-14,'text-anchor':'middle','font-size':11,fill:'var(--cyan)','pointer-events':'none'});\n      t.textContent = String(v); svg.appendChild(t);\n    });\n    B.forEach(v=>{\n      const x = valToX(v,B.length);\n      svg.appendChild(SVG('circle',{cx:x,cy:yB,r:8,fill:'var(--panel2)',stroke:'var(--yellow)','stroke-width':1.4,\n        style: verdict?'':'cursor:pointer','data-side':'B','data-val':String(v)}));\n      const t = SVG('text',{x,y:yB+22,'text-anchor':'middle','font-size':11,fill:'var(--yellow)','pointer-events':'none'});\n      t.textContent = String(v); svg.appendChild(t);\n    });\n    // moves overlaid: pair up consecutive moves\n    let i=0; let r=0;\n    while(i<moves.length){\n      const m1 = moves[i], m2 = moves[i+1];\n      const r1x = m1.side==='A' ? valToX(m1.val,A.length) : valToX(m1.val,B.length);\n      const r1y = m1.side==='A' ? yA : yB;\n      svg.appendChild(SVG('circle',{cx:r1x,cy:r1y,r:11,fill:'none',stroke:'var(--green)','stroke-width':1.6}));\n      if(m2){\n        const r2x = m2.side==='A' ? valToX(m2.val,A.length) : valToX(m2.val,B.length);\n        const r2y = m2.side==='A' ? yA : yB;\n        svg.appendChild(SVG('circle',{cx:r2x,cy:r2y,r:11,fill:'none',stroke:'var(--green)','stroke-width':1.6}));\n        svg.appendChild(SVG('line',{x1:r1x,y1:r1y,x2:r2x,y2:r2y,\n          stroke:'var(--violet)','stroke-width':1.4,'stroke-dasharray':'4 3'}));\n        const lbl = SVG('text',{x:(r1x+r2x)/2, y:(r1y+r2y)/2-2,'text-anchor':'middle','font-size':10,fill:'var(--violet)'});\n        lbl.textContent = `r${r+1}`; svg.appendChild(lbl);\n        r++;\n      }\n      i += 2;\n    }\n    // verdict line\n    if(verdict){\n      const vt = SVG('text',{x:W/2,y:H-20,'text-anchor':'middle','font-size':14,\n        fill: verdict==='spoiler-wins'?'var(--pink)':'var(--green)', 'font-weight':700});\n      vt.textContent = verdict==='spoiler-wins' ?\n        '↯  Spoiler beat the local Duplicator strategy — but a smarter Duplicator wins all 2-round games here' :\n        '✓  Duplicator survives 2 rounds — confirms no rank-2 sentence separates these orders';\n      svg.appendChild(vt);\n    } else {\n      const ht = SVG('text',{x:W/2,y:H-20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      ht.textContent = `Spoiler's turn (round ${moves.length/2 + 1}): click any node`;\n      svg.appendChild(ht);\n    }\n    roundLbl.textContent = `round ${Math.min(2, Math.floor(moves.length/2) + (moves.length%2? 0 : 0))} of 2`;\n    if(moves.length===4 || verdict) roundLbl.textContent = `${moves.length>=4?2:Math.floor(moves.length/2)} of 2 rounds played`;\n    renderReadout();\n  }\n  function renderReadout(){\n    const lines = [];\n    lines.push('moves so far:');\n    if(moves.length===0) lines.push('  (none)');\n    let r=0;\n    for(let i=0;i<moves.length;i+=2){\n      const m1 = moves[i], m2 = moves[i+1];\n      r++;\n      const s = `  round ${r}: Spoiler picks ${m1.val} on ${m1.side}`;\n      const d = m2 ? `, Duplicator responds ${m2.val} on ${m2.side}` : '';\n      lines.push(s + d);\n    }\n    lines.push('');\n    if(verdict==='spoiler-wins'){\n      lines.push('The local greedy Duplicator strategy used here failed to preserve the < pattern.');\n      lines.push('Caveat: this does NOT mean a rank-2 separator exists. Mathematically, A and B agree');\n      lines.push('on every rank-2 sentence — by the EF rule min(|A|,|B|) ≥ 2^k − 1 with min=3, k=2.');\n      lines.push('A smarter Duplicator (matching by \"position from each end\") wins all 2-round games here.');\n      lines.push('Spoiler only starts to genuinely win at round 3, where 2^3 − 1 = 7 > 3.');\n      lines.push('Try \"reset\" and replay: there is always a 2-round winning response, even after this branch.');\n    } else if(verdict==='duplicator-wins'){\n      lines.push('Duplicator survived 2 rounds — consistent with the theorem: A and B share all rank-2 sentences.');\n      lines.push('At round 3 Spoiler wins (e.g. by picking 3 elements in B forming a \"middle element with both');\n      lines.push('a successor and a predecessor that themselves have successors\" — a rank-3 configuration A lacks).');\n    } else {\n      lines.push('after 2 full rounds we will have 4 moves total.');\n      lines.push('then we check: does the order pattern between Spoiler\\'s and Duplicator\\'s picks match?');\n    }\n    out.textContent = lines.join('\\n');\n  }\n  svg.addEventListener('click', e => {\n    if(verdict) return;\n    const side = e.target?.getAttribute?.('data-side');\n    const valS = e.target?.getAttribute?.('data-val');\n    if(!side || !valS) return;\n    const val = parseInt(valS,10);\n    // it must be Spoiler's turn (even-indexed move)\n    if(moves.length % 2 !== 0) return;\n    moves.push({side, val, byPlayer:'S'});\n    // Duplicator responds\n    const resp = duplicatorRespond(side, val);\n    if(resp === null){\n      // No legal response — Spoiler wins immediately\n      verdict = 'spoiler-wins';\n      render(); return;\n    }\n    moves.push({side: side==='A'?'B':'A', val: resp, byPlayer:'D'});\n    if(moves.length >= 4){\n      verdict = partialOK() ? 'duplicator-wins' : 'spoiler-wins';\n    }\n    render();\n  });\n  resetBtn.addEventListener('click', ()=>{ moves=[]; verdict=null; render(); });\n  render();"
+            "widgetId": "w-mt-rounds",
+            "title": "Find the difference in a few rounds",
+            "hint": "tap a point in one of the chains",
+            "figure": "rounds",
+            "controls": "<div class=\"row\" id=\"ef-r\" role=\"group\" aria-label=\"The game\"><button type=\"button\" data-v=\"r\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Fraïssé, Ehrenfeucht). Let the language have finitely many relation symbols, some constants perhaps, and no function symbols. Then Duplicator can always win the game with $k$ rounds exactly if $\\mathfrak A$ and $\\mathfrak B$ agree on all sentences of rank at most $k$.</div>\n<p>The idea is that a round of the game is a quantifier. If $\\exists x\\,\\varphi(x)$ is true in $\\mathfrak A$ and false in $\\mathfrak B$, then Spoiler takes such an $x$ in $\\mathfrak A$. Whatever Duplicator answers, $\\varphi$ is true on one side and false on the other, and $\\varphi$ has a smaller rank. If $\\forall x\\,\\varphi(x)$ is true in $\\mathfrak A$ and false in $\\mathfrak B$, Spoiler takes an element in $\\mathfrak B$ for which $\\varphi$ is false.</p>\n<p>For chains one can say exactly who wins: Duplicator, if both chains have the same number of points, or if both have at least $2^k-1$. So with sentences of rank $k$ one can count only up to $2^k-1$.</p>\n<p>For $\\mathbb Q$ and $\\mathbb R$ Duplicator wins in every number of rounds: in a dense order without ends there is always a place for the answer. This is a second proof of $\\mathbb Q\\equiv\\mathbb R$.</p>\n<h3>What cannot be said at all</h3>\n<p>“This graph is connected” is not a first-order sentence, not even if we only speak about finite graphs. To see this, compare one very long cycle with two separate cycles of the same length. Near each vertex both graphs look the same, like a path. One can show that Duplicator wins $k$ rounds if the cycles are long enough. So no sentence of any rank separates all connected finite graphs from the others.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -242,19 +286,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ef"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -263,27 +299,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications to algebra</h2>\n\n<p>Model theory's most striking consequences come from <em>transfer principles</em>: first-order facts can be moved between models of the same complete theory, even when the models look very different.</p>\n\n<div class=\"ok\"><strong>ACF$_p$ is complete.</strong> The theory of algebraically closed fields of fixed characteristic $p$ (for $p$ prime or $p=0$) is complete. Equivalently, any two algebraically closed fields of the same characteristic are elementarily equivalent. (Indeed, ACF$_p$ admits quantifier elimination — every formula reduces to a Boolean combination of polynomial equations.)</div>\n\n<div class=\"ok\"><strong>Lefschetz principle (model-theoretic version).</strong> A first-order sentence $\\varphi$ in the language of rings holds in $\\mathbb{C}$ iff it holds in $\\overline{\\mathbb{F}_p}$ for all but finitely many primes $p$.</div>\n\n<p>The transfer is engineered by compactness: if $\\varphi$ holds in $\\mathbb{C}$ but fails in $\\overline{\\mathbb{F}_p}$ for infinitely many $p$, then the theory $\\mathrm{ACF} \\cup \\{\\varphi\\} \\cup \\{p \\neq 0 : p\\text{ prime}\\}$ is consistent (each finite subset has a model among $\\overline{\\mathbb{F}_q}$ for $q$ large), so by compactness it has a model — an algebraically closed field of characteristic $0$ where $\\varphi$ fails — contradicting completeness of ACF$_0$.</p>\n\n<h3>Ax–Grothendieck</h3>\n\n<div class=\"ok\"><strong>Ax–Grothendieck theorem (1968).</strong> Every injective polynomial map $f\\colon\\mathbb{C}^n\\to\\mathbb{C}^n$ is surjective.</div>\n\n<p>The model-theoretic proof is two lines once you have the principle:</p>\n<ol>\n  <li>For every fixed degree $d$, \"every injective polynomial map of degree $\\le d$ in $n$ variables is surjective\" is a first-order sentence in the language of rings (you can encode polynomial identities up to that degree).</li>\n  <li>Over $\\overline{\\mathbb{F}_p}$ this holds <em>trivially</em>: $\\overline{\\mathbb{F}_p}$ is a union of finite fields $\\mathbb{F}_{p^k}$, and any injective map between finite sets is surjective.</li>\n</ol>\n<p>Therefore the sentence holds in $\\overline{\\mathbb{F}_p}$ for all $p$. By Lefschetz it holds in $\\mathbb{C}$. Done.</p>\n\n<div class=\"note\"><strong>Why this is a thunderclap.</strong> An algebraic-geometry fact about $\\mathbb{C}$ is reduced to the pigeonhole principle for finite sets, with model theory as the bridge. There is no analytic or topological input. The widget below walks the transfer step by step.</div>\n\n"
+          "html": "<section id=\"applications\">\n<h2>6. A theorem moves to another world</h2>\n<p>Now we use that a language does not see everything. A field is <strong>algebraically closed</strong> if each polynomial with coefficients in it that is not constant has a zero in it. For example, $\\mathbb C$ is. The <strong>characteristic</strong> of a field is the smallest number $p\\ge1$ with $1+1+\\dots+1=0$ ($p$ summands), or $0$ if there is none. If it is not $0$, it is a prime number.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Any two algebraically closed fields with the same characteristic are elementarily equivalent.</div>\n<p>This follows from the test in section 3: such fields are infinite, and Steinitz showed that two of them with the same characteristic and the same uncountable size are isomorphic.</p>\n<p>So a sentence about $\\mathbb C$ is true exactly if it follows from the axioms of an algebraically closed field together with $1+1\\ne0$, $1+1+1\\ne0$, and so on. A proof uses only finitely many of these. So it is also valid if the characteristic is a large prime. If the sentence is false in $\\mathbb C$, we do the same with its negation. This gives</p>\n<div class=\"ok\"><strong>The Lefschetz principle.</strong> A first-order sentence in the language $0,1,+,-,\\cdot$ is true in $\\mathbb C$ exactly if, for all prime numbers $p$ except finitely many, it is true in the algebraically closed fields of characteristic $p$.</div>\n<p>We try it out. A map between sets is <strong>injective</strong> if no value comes twice, and <strong>surjective</strong> if each element is a value. In the figure we calculate modulo $5$, in a field with five elements.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "model-theory-ax-grothendieck",
+          "slug": "model-planes",
           "params": {
-            "widgetId": "w-ax",
-            "title": "Ax–Grothendieck transfer",
-            "hint": "click a step to highlight; readout traces the chain of reductions",
-            "bodyMarkup": "  <svg id=\"ax-svg\" viewBox=\"0 0 620 260\" width=\"620\" height=\"260\"><title>Ax–Grothendieck transfer</title></svg>\n  <div class=\"readout\" id=\"ax-out\"></div>",
-            "sectionComment": "=========================== Ax–Grothendieck transfer ===========================",
-            "bodyScript": "  const svg=$('#ax-svg'), out=$('#ax-out');\n  const STEPS = [\n    {ttl:'finite F_q',\n     desc:'On any finite field F_q, an injective polynomial map F_q^n → F_q^n is surjective.',\n     detail:'This is the pigeonhole principle: an injection between equally-sized finite sets is a bijection.'},\n    {ttl:'∪ ⇒ alg.closure F̄_p',\n     desc:'F̄_p = ⋃_{k≥1} F_{p^k}. Any polynomial map of fixed degree restricts to maps F_{p^k}^n → F_{p^k}^n for k large.',\n     detail:'Therefore on F̄_p, every injective polynomial map is surjective: lift any \"missed\" point to a finite F_{p^k} where pigeonhole bites.'},\n    {ttl:'first-order schema',\n     desc:'For each n, d there is a first-order sentence φ_{n,d}: \"every injective polynomial map of degree ≤d in n vars is surjective.\"',\n     detail:'φ_{n,d} holds in F̄_p for every prime p (above).'},\n    {ttl:'Lefschetz',\n     desc:'ACF_0 and ACF_p (for varying p) form a complete theory at each characteristic. By compactness, anything true in F̄_p for all large p is true in C.',\n     detail:'If φ_{n,d} failed in C, ACF_0 ∪ {¬φ_{n,d}} would be consistent — but every finite slice forces a positive-characteristic counterexample, contradiction.'},\n    {ttl:'C',\n     desc:'Hence φ_{n,d} holds in C for every n, d. ⇒ Ax–Grothendieck.',\n     detail:'Every injective polynomial map C^n → C^n is surjective. ∎'}\n  ];\n  let cur = 0;\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=260;\n    const padX=40;\n    const stepW = (W - 2*padX) / STEPS.length;\n    const cy = 100;\n    for(let i=0;i<STEPS.length-1;i++){\n      const x1 = padX + (i+0.5)*stepW;\n      const x2 = padX + (i+1.5)*stepW;\n      drawArrow(svg,[x1,cy],[x2,cy],{color:'var(--mute)',markerId:'ax-arr',width:1.2,pad1:38,pad2:38});\n    }\n    const labels = ['F_q','F̄_p','φ_{n,d}','Lefschetz','C'];\n    for(let i=0;i<STEPS.length;i++){\n      const x = padX + (i+0.5)*stepW;\n      const isCur = i===cur;\n      const fill = isCur ? 'color-mix(in srgb, var(--yellow) 18%, transparent)' : 'var(--panel2)';\n      const stroke = isCur ? 'var(--yellow)' : 'var(--line)';\n      svg.appendChild(SVG('circle',{cx:x,cy,r:30,fill,stroke,'stroke-width':isCur?2:1.2,\n        style:'cursor:pointer','data-idx':String(i)}));\n      const t = SVG('text',{x,y:cy+5,'text-anchor':'middle','font-size':12,\n        fill: isCur?'var(--yellow)':'var(--ink)','font-weight':700,\n        'font-family':'ui-monospace, monospace','pointer-events':'none'});\n      t.textContent = labels[i];\n      svg.appendChild(t);\n      const lab = SVG('text',{x,y:cy+50,'text-anchor':'middle','font-size':10,\n        fill:isCur?'var(--yellow)':'var(--mute)','pointer-events':'none'});\n      lab.textContent = STEPS[i].ttl;\n      svg.appendChild(lab);\n    }\n    const w = SVG('text',{x:W/2,y:cy+100,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    w.textContent = `step ${cur+1} of ${STEPS.length}`;\n    svg.appendChild(w);\n    renderReadout();\n  }\n  function renderReadout(){\n    const s = STEPS[cur];\n    const lines = [];\n    lines.push(`step ${cur+1}: ${s.ttl}`);\n    lines.push('');\n    lines.push(s.desc);\n    lines.push('');\n    s.detail.split('\\n').forEach(l=>lines.push('  ' + l));\n    out.textContent = lines.join('\\n');\n  }\n  svg.addEventListener('click', e => {\n    const idx = e.target?.getAttribute?.('data-idx');\n    if(idx==null) return;\n    cur = parseInt(idx,10);\n    render();\n  });\n  render();"
+            "widgetId": "w-mt-finite",
+            "title": "No value twice, no value missing",
+            "hint": "choose the coefficients of $ax^3+bx^2+cx$",
+            "figure": "finite",
+            "controls": "<div class=\"row\"><label for=\"ax-a\">$a$</label><input id=\"ax-a\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The coefficient a\"><span id=\"ax-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ax-b\">$b$</label><input id=\"ax-b\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The coefficient b\"><span id=\"ax-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ax-c\">$c$</label><input id=\"ax-c\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The coefficient c\"><span id=\"ax-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For infinite sets this is false: $x\\mapsto2x$ on the integers is injective, but not surjective. And for polynomials on $\\mathbb C$?</p>\n<div class=\"ok\"><strong>Theorem</strong> (Ax 1968, Grothendieck). Let $f:\\mathbb C^n\\to\\mathbb C^n$ be a map whose $n$ components are polynomials. If $f$ is injective, then $f$ is surjective.</div>\n<p><strong>Proof.</strong> Fix $n$ and a bound $m$ for the degrees. “For all coefficients: if the map is injective, then it is surjective” is a first-order sentence, because a polynomial of degree at most $m$ is given by finitely many coefficients. So by the Lefschetz principle we only have to prove it for one algebraically closed field in each characteristic $p$.</p>\n<p>For this we take the field $\\overline{\\mathbb F_p}$ that consists of all zeros of polynomials with coefficients modulo $p$. Any finitely many of its elements lie together in a <em>finite</em> field inside it. Let $f$ be injective, and let $b$ be a point that we want to reach. Let $K$ be a finite field that contains the coefficients of $f$ and the coordinates of $b$. Then $f$ sends the finite set $K^n$ into itself, and it is injective there. So it is surjective there, and $b$ is reached. $\\square$</p>\n<p>The proof contains no analysis and almost no algebra. The theorem about $\\mathbb C$ comes from counting in finite sets, and logic carries it over.</p>\n<p>The rule is only valid for first-order sentences. “Each element is a zero of a polynomial with integer coefficients that is not $0$ in the field” is true in $\\overline{\\mathbb F_p}$ and false in $\\mathbb C$. It speaks about all polynomials of all degrees at once, and that cannot be written as one sentence.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -291,12 +334,37 @@
           "html": "<div class=\"quiz\" data-concept=\"mt-applications-to-algebra\"></div>"
         },
         {
-          "type": "widget-script",
-          "ref": "w-ax"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<p>We learned to see what a language cannot see, and to use it. Some ways to continue:</p>\n<ul>\n<li><a href=\"./forcing-and-independence.html\">Forcing</a> builds models of set theory in which chosen sentences are true or false.</li>\n<li><a href=\"./algebra.html#extensions\">Algebra</a> explains field extensions, which stand behind the last section.</li>\n<li><a href=\"./ramsey-theory.html\">Ramsey theory</a> finds order in large structures. Model theory uses it to build special models.</li>\n<li><a href=\"./computability-and-decidability.html\">Computability</a> asks which theories can be decided by a machine. A complete theory with a list of axioms that a machine can write down is one of them.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

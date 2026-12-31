@@ -8,42 +8,42 @@
       "title": "The POMDP model",
       "anchor": "model",
       "prereqs": ["mdp-formulation"],
-      "blurb": "A POMDP adds an observation set Ω and an observation function Z(o|s',a) to an MDP (S, A, T, R, γ): the agent never sees the state s, only a noisy observation o drawn from Z. The Tiger problem — two hidden states, a noisy 'listen' action — is the canonical example."
+      "blurb": "A Markov decision process in which one does not see the state. After each action one gets an observation $o$ with the chance $Z(o\\mid s',a)$. What one does may depend on all that was seen before."
     },
     {
       "id": "pomdp-belief",
-      "title": "Belief states & the Bayes update",
+      "title": "Belief states and the Bayes update",
       "anchor": "belief",
       "prereqs": ["pomdp-model", "conditional-bayes"],
-      "blurb": "Lacking the state, the agent tracks a belief b ∈ Δ(S), a distribution over states. After action a and observation o the belief updates by Bayes filtering — predict b'(s')=Σ_s T(s'|s,a)b(s), then correct by Z(o|s',a) and renormalize. The belief is a sufficient statistic for the entire history."
+      "blurb": "The belief $b(s)$ is the chance of each state after all that one has seen. It changes by the rule of Bayes with each observation. The future depends on the past only through $b$."
     },
     {
       "id": "pomdp-belief-mdp",
       "title": "The belief MDP",
       "anchor": "belief-mdp",
       "prereqs": ["pomdp-belief", "mdp-bellman-optimality"],
-      "blurb": "Because the belief is a sufficient statistic, a POMDP is equivalent to a fully observable MDP over the continuous belief simplex, with transition given by the belief update and reward ρ(b,a)=Σ_s b(s)R(s,a). All MDP theory — the Bellman equation, optimal value, greedy policies — applies, at the cost of a continuous state space."
+      "blurb": "If one takes the beliefs as states, a POMDP becomes an ordinary Markov decision process with infinitely many states. In it, an observation has a value, because one decides better afterwards."
     },
     {
       "id": "pomdp-value-function",
       "title": "Piecewise-linear convex value",
       "anchor": "value-function",
       "prereqs": ["pomdp-belief-mdp", "co-convex-sets-functions"],
-      "blurb": "The optimal value of the belief MDP is piecewise-linear and convex (PWLC): V*(b)=max_{α∈Γ} α·b over a finite set of α-vectors, each α an |S|-vector encoding the value of a conditional plan. The upper envelope of finitely many linear pieces is exactly a convex, piecewise-linear function."
+      "blurb": "For finitely many steps each plan is a linear function $\\alpha\\cdot b$ of the belief, and the best value is the largest of them. So it is convex and made of flat pieces. Free information never hurts."
     },
     {
       "id": "pomdp-exact",
       "title": "Exact value iteration",
       "anchor": "exact",
       "prereqs": ["pomdp-value-function"],
-      "blurb": "The exact DP backup maps a set of α-vectors to a new set by a cross-sum over observations followed by a max over actions, then prunes α-vectors that are dominated everywhere on the simplex (an LP feasibility check). Finite-horizon POMDPs are PSPACE-complete; the α-vector set can grow doubly exponentially."
+      "blurb": "From the vectors for fewer steps one builds those for one more step, $A\\cdot|\\Gamma|^O$ many. Then one throws away all that are nowhere the best. In general this is still very hard."
     },
     {
       "id": "pomdp-point-based",
       "title": "Point-based methods",
       "anchor": "point-based",
       "prereqs": ["pomdp-value-function", "pomdp-exact"],
-      "blurb": "Point-based value iteration (PBVI, SARSOP) backs up α-vectors only at a sampled, finite set B of belief points, keeping at most |B| α-vectors. The result is a value lower bound that climbs toward V* as B grows — near-optimal in practice while sidestepping the exact backup's blowup."
+      "blurb": "One keeps the best vector only at some chosen beliefs. Then the number of vectors stays small. Each vector is the value of a real policy, so the result is never above the best value."
     }
   ]
 }

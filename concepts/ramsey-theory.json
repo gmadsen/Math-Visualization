@@ -10,7 +10,7 @@
       "prereqs": [
         "gtf-basics"
       ],
-      "blurb": "The pigeonhole principle forces structure: among the $5$ edges at a vertex of a $2$-colored $K_6$, three share a color, and those three endpoints close a monochromatic triangle. So $R(3,3)\\le 6$; the pentagon coloring of $K_5$ (red $C_5$, blue chords) has no monochromatic triangle, so $R(3,3)=6$.",
+      "blurb": "If the lines between six points are red or blue, then some triangle has one colour: at each point three lines agree, and their ends settle the matter. With five points one can avoid it. So $R(3,3)=6$.",
       "tags": [
         "foundation"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "rt-pigeonhole"
       ],
-      "blurb": "For all $s,t$ there is a least $R(s,t)$ such that every $2$-edge-coloring of $K_{R(s,t)}$ has a red $K_s$ or a blue $K_t$. The Erdős–Szekeres recurrence $R(s,t)\\le R(s-1,t)+R(s,t-1)$ proves existence and gives the binomial bound $R(s,t)\\le\\binom{s+t-2}{s-1}$.",
+      "blurb": "For all $s,t$ there is a smallest number $R(s,t)$ of points that forces a red group of $s$ or a blue group of $t$ points. It satisfies $R(s,t)\\le R(s-1,t)+R(s,t-1)$, and so $R(s,t)\\le\\binom{s+t-2}{s-1}$.",
       "tags": [
         "classification"
       ]
@@ -35,7 +35,7 @@
         "rt-finite-ramsey",
         "ramsey-lower-bound"
       ],
-      "blurb": "The diagonal number is pinned only between $2^{s/2}< R(s,s)< 4^s$: the lower bound is Erdős's probabilistic existence argument, the upper bound the binomial recurrence. Closing this exponential gap is a central open problem; exact values are scarce — $R(4,4)=18$ but $R(5,5)$ is only known to lie in $[43,48]$.",
+      "blurb": "Colourings with symmetry show $R(3,4)=9$ and $R(4,4)=18$. Colouring by chance shows that $R(s,s)$ is larger than $2^{s/2}$, and it is at most $4^{s-1}$. The exact growth is not known, and $R(5,5)$ is not known either.",
       "tags": [
         "classification"
       ]
@@ -47,7 +47,7 @@
       "prereqs": [
         "rt-finite-ramsey"
       ],
-      "blurb": "Every $2$-coloring of the pairs $[\\mathbb{N}]^2$ has an infinite monochromatic set: build a nested sequence of vertices, each pinning a majority color among later vertices, then extract a color used infinitely often. A König's-lemma / compactness argument deduces the finite theorem from the infinite one.",
+      "blurb": "If all pairs of natural numbers have finitely many colours, there is an infinite set whose pairs all have the same colour. With Kőnig’s lemma the finite theorem follows from this, but without a bound.",
       "tags": [
         "foundation"
       ]
@@ -59,7 +59,7 @@
       "prereqs": [
         "rt-finite-ramsey"
       ],
-      "blurb": "For every $r,k$ there is $W(r,k)$ so that any $r$-coloring of $\\{1,\\dots,W(r,k)\\}$ contains a monochromatic $k$-term arithmetic progression. Existence is elementary but the bounds are towering: the known upper bounds on $W(r,k)$ grow faster than any primitive-recursive function in the classical proof.",
+      "blurb": "If the numbers $1,\\dots,n$ have $r$ colours and $n$ is at least $W(r,k)$, then $k$ of them in equal steps have the same colour. For example $W(2,3)=9$. The known general bounds are gigantic.",
       "tags": [
         "classification"
       ]
@@ -71,7 +71,7 @@
       "prereqs": [
         "rt-van-der-waerden"
       ],
-      "blurb": "For every alphabet size $t$ and color count $r$ there is a dimension $HJ(t,r)$ so that every $r$-coloring of the cube $[t]^n$ ($n\\ge HJ$) contains a monochromatic combinatorial line. Projecting coordinates to a base-$t$ value turns a line into an arithmetic progression, so Hales–Jewett implies Van der Waerden.",
+      "blurb": "Colour all words of length $n$ over a finite alphabet. If $n$ is large enough, there is a line in one colour: a pattern with stars in which all stars run through the alphabet together. Van der Waerden’s theorem follows.",
       "tags": [
         "classification"
       ]
