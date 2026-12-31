@@ -395,7 +395,6 @@ const BOOT_ONLY = [
   'cup-product-grid',
   'eigenvector-explorer-2d',
   'functional-equation-mirror',
-  'grid-world-mdp',
   'knot-crossing-toggle',
   'osculating-circle-2d',
   'q-learning-grid-world',
