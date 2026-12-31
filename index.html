@@ -339,13 +339,13 @@
   // ---- Continue: next steps from the reader's own mastery ----
   function showContinue(){
     var P = window.MVProgress;
-    if(!P || typeof P.entries !== 'function') return;
-    var any = P.entries().some(function(e){ return e[1] && e[1].v1; });
-    if(!any) return;
+    if(!P || typeof P.masteredSet !== 'function') return;
+    var mastered = P.masteredSet('v1'); // one read of the saved record, for everything below
+    if(!mastered.size) return;
     loadScript('./concepts/bundle.js', function(){
       var data = window.__MVConcepts;
       if(!data || !data.topics) return;
-      var steps = MVHomeCore.nextSteps(data.topics, function(id){ return P.isMastered(id, 'v1'); }, 3);
+      var steps = MVHomeCore.nextSteps(data.topics, function(id){ return mastered.has(id); }, 3);
       if(!steps.length) return;
       var ul = document.querySelector('#continue .steps');
       steps.forEach(function(s){

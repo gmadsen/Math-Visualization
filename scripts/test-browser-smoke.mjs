@@ -149,6 +149,23 @@ const PAGES = [
     ],
   },
   {
+    // Galois theory. Plane figures of js/figures/galois-planes.mjs: tapped tiles, buttons, sliders.
+    page: 'galois.html',
+    interact: [
+      { widget: 'w-permute', click: '#w-permute-board [data-key="i0"]' },
+      { widget: 'w-permute', click: '#pe-r button' },
+      { widget: 'w-gal', click: '#ro-f [data-v="true"]', verify: goalState('met') },
+      { widget: 'w-galois-normsep', click: '#ad-f [data-v="cube"]', verify: goalState('met') },
+      { widget: 'w-galois-primitive', range: '#co-c' },
+      { widget: 'w-solv', click: '#w-solv-board [data-key="st"]', verify: goalState('met') },
+      { widget: 'w-quintic-branching', click: '#se-g [data-v="S4"]', verify: goalState('open') },
+      { widget: 'w-a5', click: '#w-a5-board [data-key="c1"]', verify: goalState('met') },
+      { widget: 'w-quintic-roots', range: '#qu-a' },
+      { widget: 'w-cs', range: '#he-a' },
+      { widget: 'w-ngon', range: '#ng-n' },
+    ],
+  },
+  {
     // Commutative algebra. Plane figures of js/figures/ring-planes.mjs: tapped tiles, buttons, sliders, points to drag.
     page: 'commutative-algebra.html',
     interact: [
@@ -1802,6 +1819,7 @@ const META_PAGES = [
       await page.locator('#results .hit .label.question').first()
         .waitFor({ timeout: 5000 })
         .catch(() => { throw new Error('search for "Yoneda" returned no quiz question'); });
+      await searchEnterCheck(page);
     },
   },
   {
@@ -2172,6 +2190,56 @@ async function phoneBarCheck(page) {
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
 }
 
+// search.html: Enter opens a result of the query in the field, never of the
+// one before it, however soon it follows. Pasting and the keys after it are
+// sent in one task, so they always beat the delay before a typed search.
+// Links are recorded instead of followed. Ends with a search on screen.
+async function searchEnterCheck(page) {
+  await page.evaluate(() => {
+    window.__opened = [];
+    document.getElementById('results').addEventListener('click', (e) => {
+      const a = e.target.closest('a.hit');
+      if (a) { e.preventDefault(); window.__opened.push(a.querySelector('.htitle').textContent); }
+    });
+    localStorage.removeItem('mvnb.search.recent.v1');
+  });
+  const pasteThen = (text, ...keys) => page.evaluate(([t, ks]) => {
+    const q = document.getElementById('q');
+    window.__opened.length = 0;
+    q.value = t;
+    q.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
+    for (const key of ks) q.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    return { opened: [...window.__opened], recent: JSON.parse(localStorage.getItem('mvnb.search.recent.v1') || '[]'),
+      titles: [...document.querySelectorAll('#results .hit .htitle')].map((x) => x.textContent) };
+  }, [text, keys]);
+
+  let got = await pasteThen('Galois', 'Enter');
+  assert(got.opened.length === 1 && /galois/i.test(got.opened[0]), `"Galois" pasted over "Yoneda", then Enter, opened [${got.opened}]`);
+  assert(got.recent[0] === 'Galois' && !got.recent.includes('Yoneda'), `it left the recent searches [${got.recent}]`);
+  got = await pasteThen('zzqxj', 'Enter');
+  assert(got.opened.length === 0, `a query with no results opened "${got.opened}"`);
+  got = await pasteThen('Yoneda', 'ArrowDown', 'ArrowDown', 'Enter');
+  assert(got.titles.length > 1 && got.opened[0] === got.titles[1], `pasting, two ArrowDowns and Enter opened "${got.opened}", not the second result "${got.titles[1]}"`);
+  assert(!got.recent.includes('zzqxj'), 'a query with no results is in the recent searches');
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen(',', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `a query of only a comma opened "${got.opened}"`);
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen('', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `Enter in the cleared field opened "${got.opened}"`);
+
+  // At a reader's pace: the arrow keys choose, and the choice outlasts a pause.
+  await page.locator('#q').fill('Yoneda');
+  await page.locator('#results .hit').first().waitFor({ timeout: 5000 });
+  await page.waitForTimeout(200);
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter');
+  const [opened, second] = await page.evaluate(() => [window.__opened.join(), document.querySelectorAll('#results .hit .htitle')[1].textContent]);
+  assert(opened === second, `three ArrowDowns, an ArrowUp and Enter opened "${opened}", not the second result "${second}"`);
+}
+
 // pathway.html (see its PAGES entry).
 async function pathwayCheck(page) {
   const terminus = page.locator('.pw-terminus .pw-row');
@@ -2225,6 +2293,7 @@ async function pathwayCheck(page) {
   await page.locator('#pw-status [data-act="undo"]').click();
   await page.waitForTimeout(100);
   assert(/^0 of /.test(await progress()), `Undo did not restore the progress: "${await progress()}"`);
+  await pathwayUndoCheck(page);
 
   // A topic heading opens and closes its concepts.
   const head = page.locator('.pw-head').first();
@@ -2301,6 +2370,44 @@ async function pathwayCheck(page) {
   await terminus.click();
   const whys = await page.locator('.pw-terminus .pw-detail li').evaluateAll((ls) => ls.map((l) => !!l.querySelector('.pw-why')));
   assert(whys.length > 0 && whys.every(Boolean), `${whys.filter((w) => !w).length} of the goal's ${whys.length} prerequisites do not say what they are for`);
+}
+
+// "Mark as not mastered", Undo and a reload keep the record a concept had, at
+// each tier; a record another tab has changed in between is left alone. Ends
+// with nothing mastered and the page as it was before.
+async function pathwayUndoCheck(page) {
+  const url = page.url();
+  const id = await page.locator('.pw-terminus .pw-c').getAttribute('data-id');
+  const read = () => page.evaluate((k) => JSON.parse(localStorage.getItem('mvnb.progress.v1') || '{}')[k], id);
+  const write = (rec) => page.evaluate(([k, r]) => localStorage.setItem('mvnb.progress.v1', JSON.stringify(r ? { [k]: r } : {})), [id, rec]);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const unmark = async (rec) => {
+    await write(rec);
+    await load(page, url.replace(/[?#].*$/, '') + `?goal=${encodeURIComponent(id)}&selected=${encodeURIComponent(id)}`);
+    await page.locator('.pw-terminus [data-act="unknow"]').click();
+    assert((await read()) === undefined, `"Mark as not mastered" left ${JSON.stringify(await read())}`);
+  };
+  const undo = async () => {
+    await page.locator('#pw-status [data-act="undo"]').click();
+    return page.locator('#pw-status').innerText();
+  };
+  const at = 1700000000000;
+  for (const rec of [{ v1: true, hard: false, expert: false, at }, { v1: true, hard: true, expert: false, at }, { v1: true, hard: true, expert: true, at }]) {
+    await unmark(rec);
+    const said = await undo();
+    assert(/is as it was/.test(said), `after Undo the page says "${said}"`);
+    await load(page, page.url());
+    assert(same(await read(), rec), `after unmark, Undo and reload the record is ${JSON.stringify(await read())}, was ${JSON.stringify(rec)}`);
+    assert(await page.locator('.pw-terminus [data-act="unknow"]').isVisible(), 'after Undo and a reload the concept is not shown as mastered');
+  }
+  const newer = { v1: true, hard: false, expert: false, at: at + 1 };
+  await unmark({ v1: true, hard: true, expert: true, at });
+  await write(newer);
+  const said = await undo();
+  assert(/has changed since/.test(said), `Undo after another tab's change says "${said}"`);
+  assert(same(await read(), newer), `Undo overwrote another tab's record: ${JSON.stringify(await read())}`);
+  await write(null);
+  await load(page, url);
 }
 
 async function pathwayPhoneCheck(page) {
