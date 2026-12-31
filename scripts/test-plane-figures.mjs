@@ -33,9 +33,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as MODEL from '../js/figures/model-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'model-planes': MODEL.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -214,6 +215,24 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('model theory: closed sets, separating sentences, partners, types, chains in k rounds, polynomials modulo 5', () => {
+  const { ABOVE, BELOW, NEEDS, ORDERS, alike, answer, crossings, lacking, shift, split, values } = MODEL;
+  const subsets = (n) => Array.from({ length: 2 ** n - 1 }, (_, m) => Array.from({ length: n }, (__, i) => i).filter((i) => ((m + 1) >> i) & 1)), closed = (k) => subsets(12).filter((S) => !lacking(k, S).length);
+  assert.deepEqual(closed('next').map((S) => S.length), [12]); assert.deepEqual(closed('plus').map((S) => S.length).sort((a, b) => a - b), [1, 2, 3, 4, 6, 12]); assert.deepEqual(closed('plus').filter((S) => S.includes(6) && S.includes(8)).map((S) => S.length).sort((a, b) => a - b), [6, 12]);
+  assert.deepEqual(closed('twice').filter((S) => S.length === 3).map(String).sort(), ['0,3,6', '0,4,8', '0,6,9', '10,4,8', '2,4,8'].map((s) => s.split(',').map(Number).sort((a, b) => a - b).join()).sort()); assert.deepEqual(NEEDS.twice([7]), [2]);
+  // The orders: only ℤ and [0, 1] differ in all four sentences, ℚ and ℝ in none.
+  const P = ORDERS.flatMap((_, i) => ORDERS.flatMap((__, j) => (i < j ? [[i, j, split(i, j).length]] : []))); assert.deepEqual(P.filter((p) => p[2] === 4), [[1, 4, 4]]); assert.deepEqual(P.filter((p) => !p[2]), [[2, 3, 0]]);
+  // Partners: possible on the two dense grids, never on the whole numbers with 0 and 1 fixed.
+  const places = (o) => Array.from({ length: 13 }, (_, i) => (i - 6) / 2).filter((x) => o.ok(x)), search = (o, b) => (b.length === 5 ? !crossings(ABOVE, b).length : places(o).some((x) => !b.includes(x) && search(o, [...b, x]))); for (const [k, r] of [['gap', true], ['short', true], ['whole', false]]) { assert.equal(search(BELOW[k], BELOW[k].from.slice(0, BELOW[k].fixed)), r); assert.ok(BELOW[k].from.every(BELOW[k].ok)); assert.ok(crossings(ABOVE, BELOW[k].from).length); }
+  // Types: an increasing map exists exactly inside one gap, it keeps the parameters and sends x to y.
+  const L = Array.from({ length: 13 }, (_, i) => (i - 6) / 2); for (const A of [[], [2], [0], [-2, 0], [0, 2], [-2, 0, 2]]) { const seen = []; for (const x of L) { if (!seen.some((y) => shift(A, x, y))) seen.push(x); for (const y of L) { const f = shift(A, x, y), cell = (t) => A.map((a) => Math.sign(t - a)).join(); assert.equal(!!f, cell(x) === cell(y)); if (f) { assert.ok(Math.abs(f(x) - y) < 1e-9); for (const a of A) assert.equal(f(a), a); for (let t = -4; t < 4; t += 0.25) assert.ok(f(t) < f(t + 0.25)); } } } assert.equal(seen.length, 2 * A.length + 1); }
+  // Chains: the rule against a full search of the game, and the answers of the figure.
+  const memo = new Map(), dup = (k, m, n) => { if (!k) return true; const key = [k, m, n].join(); if (!memo.has(key)) { const one = (a, b) => Array.from({ length: a }, (_, p) => p).every((p) => Array.from({ length: b }, (_, q) => q).some((q) => dup(k - 1, p, q) && dup(k - 1, a - 1 - p, b - 1 - q))); memo.set(key, one(m, n) && one(n, m)); } return memo.get(key); }; for (let k = 1; k < 5; k++) for (let m = 0; m < 18; m++) for (let n = 0; n < 18; n++) assert.equal(alike(k, m, n), dup(k, m, n));
+  const wins = (k, m, n, A = [], B = []) => A.length < k && [[A, B, m, n, true], [B, A, n, m, false]].some(([p, q, a, b, up]) => Array.from({ length: a }, (_, x) => x).some((x) => { if (p.includes(x)) return false; const y = answer(p, q, a, b, x, k - A.length - 1); return y === null || (up ? wins(k, m, n, [...A, x], [...B, y]) : wins(k, m, n, [...A, y], [...B, x])); })); for (let k = 1; k < 4; k++) for (let m = 1; m < 6; m++) for (let n = 1; n < 6; n++) assert.equal(wins(k, m, n), !alike(k, m, n));
+  // All polynomials a x³ + b x² + c x modulo 5.
+  let three = 0; for (let m = 0; m < 125; m++) { const v = values([m % 5, Math.floor(m / 5) % 5, Math.floor(m / 25)]), n = new Set(v).size; if (n === 3) three++; assert.equal(n === 5, [0, 1, 2, 3, 4].every((y) => v.includes(y))); } assert.ok(three > 0); assert.equal(new Set(values([1, 0, 0])).size, 5); assert.equal(new Set(values([0, 1, 0])).size, 3);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

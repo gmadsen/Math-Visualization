@@ -6,34 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is the standard signature for the theory of (unital) rings?",
+          "q": "The language has only the relation $\\lt$. Which subsets of $\\mathbb Z$ are substructures?",
           "choices": [
-            "$\\sigma = \\{<\\}$ (one binary relation)",
-            "$\\sigma = \\{0, 1, +, \\cdot, -\\}$ (two constants, two binary operations, one unary operation)",
-            "$\\sigma = \\{e, \\cdot, ^{-1}\\}$ (one constant, one binary, one unary)",
-            "$\\sigma = \\{\\in\\}$ (one binary relation)"
+            "Only $\\mathbb Z$",
+            "Only the finite ones",
+            "All nonempty subsets",
+            "Only the intervals"
           ],
-          "answer": 1,
-          "explain": "Ring axioms quantify over $0$, $1$, addition, multiplication, and additive inverse, so the natural signature is $\\{0,1,+,\\cdot,-\\}$. The third option is the signature of groups; the fourth is the signature of set theory; the first is the signature of orders."
-        },
-        {
-          "type": "numeric",
-          "q": "How many distinct $\\sigma$-structures are there on the two-element domain $\\{0,1\\}$ when $\\sigma = \\{R\\}$ has a single binary relation symbol?",
-          "answer": 16,
-          "tol": 0,
-          "explain": "A binary relation on a $2$-element set is a subset of $\\{0,1\\}^2$, which has $4$ ordered pairs. The number of subsets is $2^4 = 16$."
+          "answer": 2,
+          "explain": "Without constants and functions nothing is demanded."
         },
         {
           "type": "mcq",
-          "q": "Let $\\mathfrak{A} = (\\{1,2,3\\}; <)$ where $<$ is interpreted as the strict ordering $1<2<3$. Which sentence does $\\mathfrak{A}$ satisfy?",
+          "q": "The language has the constant $1$ and the function $+$. What is the smallest substructure of $\\mathbb Z$?",
           "choices": [
-            "$\\forall x\\,\\exists y\\,(x < y)$",
-            "$\\forall x\\,\\forall y\\,(x < y \\to y < x)$",
-            "$\\exists x\\,\\forall y\\,(\\neg (y < x))$",
-            "$\\forall x\\,(x < x)$"
+            "The positive integers",
+            "$\\mathbb Z$",
+            "The even numbers",
+            "$\\{1\\}$"
           ],
-          "answer": 2,
-          "explain": "The sentence $\\exists x\\,\\forall y\\,(\\neg (y < x))$ says 'there is a minimum'; the element $1$ witnesses it (no $y<1$). The sentence $\\forall x\\,\\exists y\\,(x < y)$ fails at $x=3$ (no upper element). The sentence with $x < y \\to y < x$ says $<$ is symmetric, false, and $\\forall x\\,(x < x)$ says $<$ is reflexive, false."
+          "answer": 0,
+          "explain": "It contains $1$, $1+1=2$, $3$, and so on. The positive integers are closed under $+$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a relation symbol with two places mean in a structure with the set $A$?",
+          "choices": [
+            "Two elements of $A$",
+            "An element of $A$",
+            "A function from $A$ to $A$",
+            "A subset of $A\\times A$"
+          ],
+          "answer": 3,
+          "explain": "It is the set of all pairs for which the relation holds."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Calculate as on the clock with the numbers $0$ to $11$, and let the language be $0,+$. How many elements has the smallest substructure that contains $9$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$9$, $18=6$, $15=3$, $12=0$. The set $\\{0,3,6,9\\}$ is closed.",
+          "hint": "Add $9$ again and again."
+        },
+        {
+          "type": "mcq",
+          "q": "Which map is an isomorphism from $(\\mathbb Z,\\lt)$ to the even integers with $\\lt$?",
+          "choices": [
+            "$x\\mapsto x^2$",
+            "$x\\mapsto2x$",
+            "$x\\mapsto-2x$",
+            "There is none, since the sets are different."
+          ],
+          "answer": 1,
+          "explain": "It is a bijection, and $x\\lt y$ holds exactly if $2x\\lt2y$. The map $-2x$ turns the order around.",
+          "hint": "Which map keeps the order and reaches each even number once?"
+        },
+        {
+          "type": "mcq",
+          "q": "$B$ and $C$ are substructures of the same structure, and they have a common element. What about $B\\cap C$?",
+          "choices": [
+            "It is a substructure only if $B\\subseteq C$.",
+            "It is a substructure.",
+            "It is never a substructure.",
+            "It is a substructure only for relations."
+          ],
+          "answer": 1,
+          "explain": "Take elements in both. A value of a function lies in $B$ and in $C$, so it lies in both. The same is true for the constants.",
+          "hint": "Where does the value of a function lie, if all arguments lie in both?"
         }
       ]
     },
@@ -42,40 +83,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Two $\\sigma$-structures $\\mathfrak{A}$ and $\\mathfrak{B}$ are <em>elementarily equivalent</em> ($\\mathfrak{A}\\equiv\\mathfrak{B}$) when:",
+          "q": "Which sentence is true in $(\\mathbb Q,\\lt)$, but false in $(\\mathbb Z,\\lt)$?",
           "choices": [
-            "There is a bijection $A\\to B$ preserving every relation and operation.",
-            "They satisfy exactly the same first-order $\\sigma$-sentences.",
-            "They have the same cardinality.",
-            "Every formula true in $\\mathfrak{A}$ has a witness in $\\mathfrak{B}$."
-          ],
-          "answer": 1,
-          "explain": "By definition, $\\mathfrak{A}\\equiv\\mathfrak{B}$ iff $\\mathrm{Th}(\\mathfrak{A}) = \\mathrm{Th}(\\mathfrak{B})$ — the same first-order sentences are true in both. A bijection preserving every relation and operation is an isomorphism (strictly stronger). Cardinality is invisible to first-order logic."
-        },
-        {
-          "type": "mcq",
-          "q": "Which pair of structures is elementarily equivalent in the language of orders $\\{<\\}$?",
-          "choices": [
-            "$(\\mathbb{N}, <)$ and $(\\mathbb{Z}, <)$",
-            "$(\\mathbb{Q}, <)$ and $(\\mathbb{R}, <)$",
-            "$(\\mathbb{Z}, <)$ and $(\\mathbb{Q}, <)$",
-            "$(\\{0,1\\}, <)$ and $(\\{0,1,2\\}, <)$"
-          ],
-          "answer": 1,
-          "explain": "$(\\mathbb{Q},<)$ and $(\\mathbb{R},<)$ are both dense linear orders without endpoints, and DLO is a complete theory — so they are elementarily equivalent. $\\mathbb{N}$ has a minimum (false in $\\mathbb{Z}$), $\\mathbb{Z}$ is discrete (every element has an immediate successor; false in $\\mathbb{Q}$), and finite structures of different sizes can always be separated by a sentence counting elements."
-        },
-        {
-          "type": "mcq",
-          "q": "Take all nonempty finite linear orders in the language $\\{<\\}$. How many classes do they form under elementary equivalence $\\equiv$?",
-          "choices": [
-            "One",
-            "Two: one for even sizes and one for odd sizes",
-            "Countably infinitely many",
-            "Uncountably many"
+            "There is a smallest element.",
+            "Each element has a larger one.",
+            "Between any two different elements there is a third one.",
+            "Each element has a smaller one."
           ],
           "answer": 2,
-          "explain": "For each $n\\ge 1$ a first-order sentence says 'there are exactly $n$ elements', so orders of different sizes are not elementarily equivalent. Orders of the same finite size are isomorphic, hence elementarily equivalent. So there is one class for each $n\\ge 1$: countably infinitely many.",
-          "hint": "Can a first-order sentence tell a linear order with $3$ elements from one with $4$?"
+          "explain": "Between $0$ and $1$ there is no integer."
+        },
+        {
+          "type": "mcq",
+          "q": "Two structures are isomorphic. What follows?",
+          "choices": [
+            "Nothing about sentences",
+            "They are equal.",
+            "They are finite.",
+            "They are elementarily equivalent."
+          ],
+          "answer": 3,
+          "explain": "A sentence does not mention the names of the elements."
+        },
+        {
+          "type": "mcq",
+          "q": "When is a theory with at least one model complete?",
+          "choices": [
+            "If any two of its models are elementarily equivalent",
+            "If all its models are finite",
+            "If it has infinitely many sentences",
+            "If it has only one model"
+          ],
+          "answer": 0,
+          "explain": "Then each sentence has the same answer in all models."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the theory of groups not complete?",
+          "choices": [
+            "There are infinitely many groups.",
+            "It has no models.",
+            "The sentence $\\forall x\\,\\forall y\\,(xy=yx)$ is true in some groups and false in others.",
+            "It has only three axioms."
+          ],
+          "answer": 2,
+          "explain": "Two models give different answers to one question. The number of axioms or models does not matter.",
+          "hint": "Find one question with two answers."
+        },
+        {
+          "type": "mcq",
+          "q": "Which two orders are elementarily equivalent?",
+          "choices": [
+            "$\\mathbb N$ and $\\mathbb Z$",
+            "$\\mathbb Z$ and $\\mathbb Q$",
+            "$\\mathbb R$ and the interval of all $x$ with $0\\lt x\\lt1$",
+            "$\\mathbb R$ and the interval of all $x$ with $0\\le x\\le1$"
+          ],
+          "answer": 2,
+          "explain": "They are even isomorphic, for example by $x\\mapsto\\frac{e^x}{1+e^x}$. The interval with its ends has a smallest element.",
+          "hint": "Look for an increasing bijection."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\mathfrak A\\equiv\\mathfrak B$, and $\\mathfrak A$ has exactly $7$ elements. What about $\\mathfrak B$?",
+          "choices": [
+            "It has exactly $7$ elements.",
+            "It is infinite.",
+            "It has at least $7$ elements, perhaps more.",
+            "We know nothing about its size."
+          ],
+          "answer": 0,
+          "explain": "“There are exactly $7$ elements” is a first-order sentence.",
+          "hint": "Can one say with a sentence how many elements there are?"
         }
       ]
     },
@@ -84,34 +165,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For two <em>finite</em> $\\sigma$-structures over a finite signature, which implication holds?",
+          "q": "Which order is isomorphic to $(\\mathbb Q,\\lt)$?",
           "choices": [
-            "$\\mathfrak{A}\\equiv\\mathfrak{B} \\iff \\mathfrak{A}\\cong\\mathfrak{B}$",
-            "$\\mathfrak{A}\\cong\\mathfrak{B} \\Rightarrow \\mathfrak{A}\\equiv\\mathfrak{B}$ but not the converse",
-            "$\\mathfrak{A}\\equiv\\mathfrak{B} \\Rightarrow \\mathfrak{A}\\cong\\mathfrak{B}$ but not the converse",
-            "Neither implication holds in general"
+            "The rational numbers without $0$",
+            "$(\\mathbb Z,\\lt)$",
+            "The rational numbers $q$ with $0\\le q\\le1$",
+            "$(\\mathbb R,\\lt)$"
           ],
           "answer": 0,
-          "explain": "For finite structures the two notions coincide. Isomorphism always implies elementary equivalence (any iso preserves truth of every formula). Conversely, on a finite structure the complete first-order theory pins down the isomorphism type — you can write a sentence describing the entire diagram."
+          "explain": "It is countable, dense and has no ends. Taking a point away does not hurt the density."
         },
         {
           "type": "mcq",
-          "q": "Which is a correct example of two infinite structures $\\mathfrak{A}\\equiv\\mathfrak{B}$ that are <em>not</em> isomorphic?",
+          "q": "Why are $\\mathbb Q$ and $\\mathbb R$ not isomorphic as orders?",
           "choices": [
-            "$(\\mathbb{Z}, +, 0)$ and $(\\mathbb{Q}, +, 0)$",
-            "$(\\mathbb{Q}, <)$ and $(\\mathbb{R}, <)$",
-            "$(\\mathbb{N}, +, \\cdot)$ and $(\\mathbb{Z}, +, \\cdot)$",
-            "$(\\mathbb{R}, +, \\cdot)$ and $(\\mathbb{C}, +, \\cdot)$"
+            "$\\mathbb R$ has a largest element.",
+            "There is no bijection between them.",
+            "$\\mathbb Q$ is not dense.",
+            "Some sentence separates them."
           ],
           "answer": 1,
-          "explain": "$(\\mathbb{Q},<)$ and $(\\mathbb{R},<)$ are both models of DLO (a complete theory), so they are elementarily equivalent; but they have different cardinalities, so they are not isomorphic. The other pairs differ in first-order properties (e.g. divisibility, sentence about $-1$, $\\sqrt{-1}$)."
+          "explain": "$\\mathbb Q$ is countable, and $\\mathbb R$ is not. No first-order sentence sees this."
         },
         {
-          "type": "numeric",
-          "q": "By Cantor's back-and-forth theorem, how many isomorphism classes of <em>countable</em> dense linear orders without endpoints exist?",
+          "type": "mcq",
+          "q": "In the proof by back and forth, why do we also take elements of the second order in turn?",
+          "choices": [
+            "So that each element of the second order gets a partner",
+            "So that the proof is finite",
+            "So that the order is kept",
+            "It is not necessary."
+          ],
+          "answer": 0,
+          "explain": "Otherwise the map would be injective and keep the order, but perhaps not reach everything."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\mathfrak A$ is finite and $\\mathfrak A\\equiv\\mathfrak B$. What follows?",
+          "choices": [
+            "$\\mathfrak B$ may be infinite.",
+            "$\\mathfrak A$ and $\\mathfrak B$ have the same size, but may be different.",
+            "$\\mathfrak A=\\mathfrak B$",
+            "$\\mathfrak A\\cong\\mathfrak B$"
+          ],
+          "answer": 3,
+          "explain": "One sentence can describe a finite structure for a finite language completely. The names of the elements may still be different.",
+          "hint": "What can a long sentence say about finitely many elements?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof of Cantor's theorem use that there are no ends?",
+          "choices": [
+            "When the new element lies between two chosen ones",
+            "When the new element lies to the left or to the right of all chosen ones",
+            "When we count the elements",
+            "Nowhere"
+          ],
           "answer": 1,
-          "tol": 0,
-          "explain": "Cantor proved that any two countable dense linear orders without endpoints are isomorphic, via a back-and-forth construction. So there is exactly $1$ isomorphism class. This is the model-theoretic statement that DLO is $\\aleph_0$-categorical."
+          "explain": "Then we need a partner beyond all chosen ones on the other side.",
+          "hint": "There are three cases for the new element."
+        },
+        {
+          "type": "mcq",
+          "q": "A theory in a countable language has only infinite models, has at least one, and all its countable ones are isomorphic. What follows?",
+          "choices": [
+            "All its models are isomorphic.",
+            "It is complete.",
+            "It is not complete.",
+            "It has only countable models."
+          ],
+          "answer": 1,
+          "explain": "Each model is equivalent to a countable one, and those are isomorphic. But a model like $\\mathbb R$ need not be isomorphic to a countable one.",
+          "hint": "Use the test of Łoś and Vaught."
         }
       ]
     },
@@ -119,35 +246,76 @@
       "title": "Types and saturation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A complete $1$-type $p(x)$ over a structure $\\mathfrak{A}$ is:",
-          "choices": [
-            "A formula $\\varphi(x)$ defining a single element of $A$.",
-            "A maximal consistent set of formulas $\\varphi(x)$ with parameters from $A$.",
-            "An automorphism of $\\mathfrak{A}$ fixing $x$.",
-            "An $\\mathfrak{A}$-definable subset of $A$."
-          ],
-          "answer": 1,
-          "explain": "A complete type is the maximal consistent first-order description of (a possible) element. By compactness it is always realised in some elementary extension of $\\mathfrak{A}$ — it may or may not be realised inside $\\mathfrak{A}$ itself."
+          "type": "numeric",
+          "q": "How many types of elements of $(\\mathbb Q,\\lt)$ are there over $4$ parameters?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "$4$ parameters and $5$ gaps."
         },
         {
           "type": "mcq",
-          "q": "In the structure $(\\mathbb{Q},<)$, consider the type 'element greater than every rational $q\\in\\mathbb{Q}$', i.e. $p(x) = \\{x > q : q\\in\\mathbb{Q}\\}$. Which is true?",
+          "q": "Over the parameters $0$ and $1$ in $(\\mathbb Q,\\lt)$: which two elements have the same type?",
           "choices": [
-            "$p(x)$ is inconsistent — so it does not define a type.",
-            "$p(x)$ is realised in $(\\mathbb{Q},<)$.",
-            "$p(x)$ is consistent and omitted in $(\\mathbb{Q},<)$, but realised in some elementary extension by compactness.",
-            "$p(x)$ has no consistent extension to a complete type."
+            "$-1$ and $2$",
+            "$1$ and $5$",
+            "$0$ and $1$",
+            "$\\frac13$ and $\\frac12$"
+          ],
+          "answer": 3,
+          "explain": "Both lie in the gap between $0$ and $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "An isomorphism from a structure to itself keeps the parameters and sends $x$ to $y$. What follows?",
+          "choices": [
+            "$x$ and $y$ have the same type over the parameters.",
+            "$x$ is a parameter.",
+            "$x=y$",
+            "The structure is finite."
+          ],
+          "answer": 0,
+          "explain": "It keeps the truth of each formula with these parameters."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $(\\mathbb N,\\lt)$ not $\\omega$-saturated?",
+          "choices": [
+            "It has a smallest element.",
+            "It is countable.",
+            "No element has at least $n$ elements below it for every $n$, although each finite part of this can be satisfied.",
+            "It is not dense."
           ],
           "answer": 2,
-          "explain": "Every finite subset of $p$ is consistent (witness: any rational larger than the finite list of $q$'s mentioned), so by compactness $p$ is consistent. But no rational is larger than every rational, so $p$ is omitted in $(\\mathbb{Q},<)$. Compactness produces an elementary extension where it is realised — that extension contains a 'point at infinity'."
+          "explain": "These formulas belong to a type, and no natural number realizes it.",
+          "hint": "Think of an “infinitely large” number."
         },
         {
-          "type": "numeric",
-          "q": "A structure $\\mathfrak{A}$ is <em>$\\omega$-saturated</em> if every type over a finite parameter set is realised in $\\mathfrak{A}$. The countable random graph is $\\omega$-saturated; the dense linear order $(\\mathbb{Q},<)$ also is. How many distinct complete $1$-types over the empty parameter set does the theory DLO have?",
-          "answer": 1,
-          "tol": 0,
-          "explain": "DLO is a complete theory, and over the empty set there is exactly one complete $1$-type — every element of a model satisfies the same formulas in $\\{<\\}$ with no parameters. (Once you add even one parameter, the type space splits into 'less than', 'equal to', 'greater than' that parameter.)"
+          "type": "mcq",
+          "q": "$(\\mathbb Q,\\lt)$ does not realize the type with all formulas $x\\gt q$ for rational $q$. Why is it $\\omega$-saturated all the same?",
+          "choices": [
+            "This type is finite.",
+            "This type cannot be satisfied anywhere.",
+            "This type uses infinitely many parameters.",
+            "It is not."
+          ],
+          "answer": 2,
+          "explain": "For $\\omega$-saturated structures only types over finite sets of parameters count.",
+          "hint": "How many parameters does this type use?"
+        },
+        {
+          "type": "mcq",
+          "q": "Take $(\\mathbb Z,\\lt)$ without parameters. How many types do the integers realize?",
+          "choices": [
+            "One",
+            "Two",
+            "Three",
+            "Infinitely many"
+          ],
+          "answer": 0,
+          "explain": "The shift $x\\mapsto x+a$ is an isomorphism to itself, and it sends any integer to any other one, if $a$ is right.",
+          "hint": "Which maps keep the order of $\\mathbb Z$?"
         }
       ]
     },
@@ -156,34 +324,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Ehrenfeucht–Fraïssé theorem states that Duplicator has a winning strategy in the $n$-round EF game on $\\mathfrak{A}$ vs $\\mathfrak{B}$ iff:",
+          "q": "Who chooses first in each round of the game?",
           "choices": [
-            "$\\mathfrak{A}$ and $\\mathfrak{B}$ are isomorphic.",
-            "$\\mathfrak{A}$ and $\\mathfrak{B}$ agree on every first-order sentence of quantifier rank $\\le n$.",
-            "$\\mathfrak{A}$ and $\\mathfrak{B}$ have the same cardinality.",
-            "$\\mathfrak{A}$ embeds into $\\mathfrak{B}$ as an elementary substructure."
+            "Duplicator, who wants to hide the differences",
+            "Spoiler, who wants to show a difference",
+            "Both choose at the same time.",
+            "The players take turns."
           ],
           "answer": 1,
-          "explain": "EF games measure agreement up to <em>quantifier rank</em>: an $n$-round Duplicator strategy exactly captures indistinguishability by rank-$n$ sentences. As $n\\to\\infty$ this approaches full elementary equivalence (for finite signatures)."
+          "explain": "Then Duplicator must answer in the other structure."
         },
         {
           "type": "numeric",
-          "q": "Consider the linear orders $\\mathfrak{A}=(\\{0,1,2\\},<)$ and $\\mathfrak{B}=(\\{0,1,2,3\\},<)$. What is the largest $n$ for which Duplicator wins the $n$-round EF game on $\\mathfrak{A}$ vs $\\mathfrak{B}$? (Hint: for finite linear orders of sizes $m\\lt n$, Duplicator wins the $k$-round game iff $\\min(m,n)\\ge 2^k-1$.)",
-          "answer": 2,
-          "tol": 0,
-          "explain": "Standard fact (Libkin, <em>Elements of Finite Model Theory</em>, Thm 3.6): for finite linear orders Duplicator wins the $k$-round game iff $\\min(m,n)\\ge 2^k-1$. Here $\\min=3$. For $k=2$: $2^2-1=3\\le 3$ ✓ — Duplicator wins by matching each Spoiler pick to the element with the same number of points strictly below and above (any leftover slack absorbed at the larger structure's end). For $k=3$: $2^3-1=7>3$ — Spoiler wins by picking three elements in $\\mathfrak{B}$ whose successor/predecessor configuration cannot be reproduced in $\\mathfrak{A}$. So the largest winning $n$ is $\\boxed{2}$."
+          "q": "What is the quantifier rank of $\\forall x\\,\\exists y\\,\\exists z\\,(x\\lt y\\land y\\lt z)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Three quantifiers are nested."
         },
         {
           "type": "mcq",
-          "q": "Which property of finite graphs is <em>not</em> first-order definable, as proved by an EF-game argument?",
+          "q": "Duplicator can always win the game with $2$ rounds on two structures. What do we know?",
           "choices": [
-            "'Has at least 5 vertices.'",
-            "'Is connected.'",
-            "'Contains a triangle.'",
-            "'Every vertex has degree exactly 2.'"
+            "They are isomorphic.",
+            "They have the same size.",
+            "They are elementarily equivalent.",
+            "They agree on all sentences of rank at most $2$."
+          ],
+          "answer": 3,
+          "explain": "Sentences with more nested quantifiers may still separate them."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Two chains have $6$ and $7$ points. How many rounds does Spoiler need?",
+          "choices": [
+            "$2$",
+            "$3$",
+            "$6$",
+            "$1$"
           ],
           "answer": 1,
-          "explain": "Connectivity is the canonical example of a non-FO-definable property. The proof: for any $k$, the cycle $C_{3\\cdot 2^k}$ (connected) and the two-cycle disjoint union $C_{3\\cdot 2^k}\\sqcup C_{3\\cdot 2^k}$ (disconnected) agree on every sentence of quantifier rank $\\le k$, by an EF-game argument. The cycle length must be <em>exponential</em> in $k$ because a rank-$k$ formula can detect a path of length up to $2^k-1$. The other three are FO-definable: count vertices, count edges in a triangle, count neighbours."
+          "explain": "For $k=2$ both have at least $3$ points, so Duplicator wins. For $k=3$ the number $6$ is less than $2^3-1=7$, and the numbers are different.",
+          "hint": "Compare $6$ and $7$ with $2^k-1$."
+        },
+        {
+          "type": "numeric",
+          "q": "Two chains have different numbers of points. Duplicator can win $4$ rounds. How many points has the shorter chain at least?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "$2^4-1=15$.",
+          "hint": "Use the rule for chains."
+        },
+        {
+          "type": "mcq",
+          "q": "We show for each $k$ that Duplicator wins $k$ rounds on some connected and some not connected graph. What follows?",
+          "choices": [
+            "All graphs are elementarily equivalent.",
+            "Each graph is connected.",
+            "No first-order sentence says “connected”.",
+            "Duplicator wins on any two graphs."
+          ],
+          "answer": 2,
+          "explain": "A sentence that says it would have some rank $k$. But for this $k$ there are two graphs on which it has the same answer.",
+          "hint": "Suppose that there were such a sentence. What is its rank?"
         }
       ]
     },
@@ -192,39 +396,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The theory ACF$_0$ (algebraically closed fields of characteristic $0$) is:",
+          "q": "A map from a finite set to itself is injective. What follows?",
           "choices": [
-            "Incomplete — it has elementarily inequivalent models.",
-            "Complete — all of its models are elementarily equivalent.",
-            "Inconsistent — it has no models.",
-            "Categorical in every cardinality."
+            "It is the identity.",
+            "It is surjective.",
+            "It has a fixed point.",
+            "Nothing"
           ],
           "answer": 1,
-          "explain": "ACF$_0$ is a complete theory: any two algebraically closed fields of characteristic $0$ are elementarily equivalent (this is essentially the Lefschetz principle). It is categorical in <em>uncountable</em> cardinalities (Steinitz: transcendence degree determines isomorphism type) but not in $\\aleph_0$ — countable ACF$_0$'s of different transcendence degrees are not isomorphic."
+          "explain": "Different elements have different values, so there are as many values as elements."
         },
         {
           "type": "mcq",
-          "q": "The Ax–Grothendieck theorem states that every injective polynomial map $f: \\mathbb{C}^n \\to \\mathbb{C}^n$ is surjective. The model-theoretic proof reduces it to:",
+          "q": "Which map is injective, but not surjective?",
           "choices": [
-            "The fundamental theorem of algebra over $\\mathbb{C}$.",
-            "The fact that injective maps on finite sets are surjective, plus a transfer principle from the algebraic closures of finite fields to $\\mathbb{C}$.",
-            "Bezout's theorem in projective space.",
-            "Hilbert's Nullstellensatz."
+            "$x\\mapsto x+1$ on $\\mathbb Z$",
+            "$x\\mapsto x^2$ on $\\mathbb R$",
+            "$x\\mapsto x^3$ on $\\mathbb R$",
+            "$x\\mapsto2x$ on $\\mathbb Z$"
           ],
-          "answer": 1,
-          "explain": "The proof: 'injective $\\Rightarrow$ surjective' is a first-order schema (one sentence per pair of degree bounds). It holds trivially in every algebraic closure $\\overline{\\mathbb{F}_p}$ — those fields are unions of finite fields, where injections of finite sets are bijections. By the Lefschetz principle (ACF$_0$ and ACF$_p$ for large $p$ agree on first-order sentences), it holds in $\\mathbb{C}$. This is the canonical 'compactness + transfer' application."
+          "answer": 3,
+          "explain": "No odd number is reached. The map $x+1$ reaches everything, and $x^2$ is not injective."
         },
         {
           "type": "mcq",
-          "q": "A theory $T$ is <em>model-complete</em> when every embedding between models is an elementary embedding. ACF is model-complete because:",
+          "q": "A first-order sentence about fields is true in $\\mathbb C$. In which algebraically closed fields is it true, too?",
           "choices": [
-            "Every algebraic closure is unique up to isomorphism.",
-            "ACF admits quantifier elimination (so existential formulas pull back along embeddings).",
-            "Algebraically closed fields are categorical in all cardinalities.",
-            "The Galois group of the algebraic closure is trivial."
+            "Only in $\\mathbb C$",
+            "In all of them",
+            "Only in the uncountable ones",
+            "In all with characteristic $0$, and in all with a large enough prime characteristic"
+          ],
+          "answer": 3,
+          "explain": "The first part is the theorem on equivalent fields, the second one is the Lefschetz principle."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is it enough in the proof of Ax's theorem to look at the field $\\overline{\\mathbb F_p}$, and not at all algebraically closed fields of characteristic $p$?",
+          "choices": [
+            "There is only one such field.",
+            "They all agree on first-order sentences.",
+            "It is the largest one.",
+            "It is finite."
           ],
           "answer": 1,
-          "explain": "Model-completeness is equivalent to: every formula is equivalent (modulo $T$) to an $\\exists$-formula whose existential witness, if it exists in any model, exists in any extension. ACF has full quantifier elimination, which implies model-completeness. The other options are true facts about ACF but don't directly give model-completeness."
+          "explain": "All algebraically closed fields of the same characteristic are elementarily equivalent.",
+          "hint": "What does the first theorem of the section say?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that we bound the degree of the polynomials?",
+          "choices": [
+            "One sentence can speak only about finitely many coefficients.",
+            "Polynomials of high degree are not injective.",
+            "$\\mathbb C$ has only polynomials of small degree.",
+            "It is not used."
+          ],
+          "answer": 0,
+          "explain": "For each bound we get another sentence, and each of them is true.",
+          "hint": "How does a sentence speak about “all polynomials”?"
+        },
+        {
+          "type": "mcq",
+          "q": "The opposite statement is: each surjective polynomial map $\\mathbb C\\to\\mathbb C$ is injective. Is it true?",
+          "choices": [
+            "Yes, by the same proof",
+            "Yes, but only for $n=1$",
+            "No: $x\\mapsto x^2$ is surjective, but not injective.",
+            "No: no polynomial map is surjective."
+          ],
+          "answer": 2,
+          "explain": "Each complex number has a square root, and $1$ and $-1$ have the same square. In $\\overline{\\mathbb F_p}$ a point of a finite field $K$ may be reached only from outside of $K$, so the proof does not work in this direction.",
+          "hint": "Try a simple polynomial."
         }
       ]
     }

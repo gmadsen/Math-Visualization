@@ -1189,6 +1189,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Model theory. Plane figures of js/figures/model-planes.mjs: numbers, orders and points to tap, points to move, buttons, sliders.
+    page: 'model-theory-basics.html',
+    interact: [
+      { widget: 'w-mt-closed', click: '#w-mt-closed-board [data-key="n2"]' },
+      { widget: 'w-mt-apart', click: '#w-mt-apart-board [data-key="o1"]' },
+      { widget: 'w-mt-partners', click: '#pa-o [data-v="short"]' },
+      { widget: 'w-mt-types', click: '#w-mt-types-board [data-key="p0"]' },
+      { widget: 'w-mt-rounds', click: '#w-mt-rounds-board [data-key="b2"]' },
+      { widget: 'w-mt-finite', range: '#ax-a' },
+    ],
+    quiz: 'mt-structures',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
