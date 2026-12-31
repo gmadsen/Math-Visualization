@@ -5,42 +5,71 @@
       "title": "Linear programming and the simplex method",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the largest value of $x_1+3x_2$ for $x_1,x_2\\ge0$, $x_1+x_2\\le5$, $x_2\\le2$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "The corners are $(0,0)$, $(5,0)$, $(3,2)$ and $(0,2)$ with the values $0$, $5$, $9$ and $6$."
+        },
+        {
           "type": "mcq",
-          "q": "Where does the optimal value of $\\max c^\\top x$ s.t. $Ax\\le b$, $x\\ge 0$ live, when it is finite?",
+          "q": "The region of a linear program is bounded, and exactly two of its corners are optimal. Which other points are optimal?",
           "choices": [
-            "At the strict interior of the feasible polyhedron",
-            "At a vertex (basic feasible solution) of the polyhedron",
-            "At the centroid of the polyhedron",
-            "Always at the origin $x=0$"
+            "No other point",
+            "All points of the region",
+            "All points on the segment between the two corners",
+            "Only the middle of the segment between them"
           ],
-          "answer": 1,
-          "hint": "A linear objective restricted to a bounded face is itself linear, so its maximum is attained on the boundary.",
-          "explain": "The fundamental theorem of LP: a linear objective over a bounded polyhedron attains its maximum at a vertex. Even on an unbounded polyhedron, when the optimum is finite, some basic feasible solution achieves it."
+          "answer": 2,
+          "explain": "The value is linear, so it is constant on the segment between two points with the same value. The segment is in the region."
+        },
+        {
+          "type": "mcq",
+          "q": "At a corner no edge leads to a larger value. What do we know?",
+          "choices": [
+            "The corner is optimal.",
+            "The corner is better than its neighbours, but a far corner can be better.",
+            "The region is not bounded.",
+            "All corners have the same value."
+          ],
+          "answer": 0,
+          "explain": "If a far point were better, all points on the segment to it would be better too, also those near the corner."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We want the largest value of $c\\cdot x$ for $x_1,x_2\\ge0$ and $x_1-x_2\\le1$. For which $c$ is there an optimal point?",
+          "choices": [
+            "$c=(1,0)$",
+            "$c=(0,1)$",
+            "$c=(1,1)$",
+            "$c=(1,-1)$"
+          ],
+          "answer": 3,
+          "explain": "The points $(1+t,t)$ are allowed for all $t\\ge0$. Their values for the other three directions grow without bound. For $(1,-1)$ the value is at most $1$, and $(1,0)$ reaches it.",
+          "hint": "The region is not bounded. Look at the points $(1+t,t)$."
         },
         {
           "type": "numeric",
-          "q": "Consider $\\max\\ 3x_1 + 2x_2$ s.t. $x_1 + x_2 \\le 4$, $x_1 \\le 3$, $x_1,x_2 \\ge 0$. What is the optimal value?",
-          "answer": 11,
-          "tol": 0.0001,
-          "hint": "Enumerate the vertices of the feasible polygon — they are $(0,0)$, $(3,0)$, $(3,1)$, $(0,4)$.",
-          "explain": "The four vertices are $(0,0)$, $(3,0)$, $(3,1)$, $(0,4)$, with objective values $0, 9, 11, 8$. The optimum is $11$ at $(3,1)$."
+          "q": "How many corners has the region $0\\le x_i\\le1$ for $i=1,\\dots,6$?",
+          "answer": 64,
+          "tol": 0.000001,
+          "explain": "At a corner each coordinate is $0$ or $1$. This gives $2^6$ corners.",
+          "hint": "When is a point of a cube the middle of a segment in the cube?"
         },
         {
-          "type": "multi-select",
-          "q": "Which statements about the simplex method are correct?",
+          "type": "mcq",
+          "q": "In the proof that some corner is optimal, where do we use $x\\ge0$?",
           "choices": [
-            "Each pivot moves to an adjacent vertex with strictly improving objective (modulo degeneracy)",
-            "Simplex has worst-case polynomial pivot count on every input",
-            "Simplex runs empirically fast despite worst-case exponential behavior (Klee–Minty)",
-            "The interior-point method is a competitor that gives the first proven polynomial-time LP algorithm (Khachiyan / Karmarkar)"
+            "The value of $c\\cdot x$ cannot be negative.",
+            "The line through $x$ must leave the region in at least one direction.",
+            "There are only finitely many inequalities.",
+            "The point $0$ is always allowed."
           ],
-          "answer": [
-            0,
-            2,
-            3
-          ],
-          "hint": "Klee–Minty exhibits a perturbed cube on which simplex visits $2^n$ vertices; that rules out one of the options.",
-          "explain": "Simplex pivots between adjacent BFS along improving directions; Klee–Minty cubes force $2^n$ pivots in the worst case. Smoothed analysis (Spielman–Teng) explains the empirical polynomial behavior. Khachiyan's ellipsoid method (1979) gave the first polynomial-time LP algorithm."
+          "answer": 1,
+          "explain": "A line in $\\mathbb R^n$ has points with a negative coordinate. The strip $0\\le x_1\\le1$ in the plane, without the condition $x\\ge0$, contains whole lines and has no corner at all.",
+          "hint": "Think of a strip between two parallel lines."
         }
       ]
     },
@@ -49,53 +78,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "If $x$ is primal-feasible for $\\max c^\\top x$ s.t. $Ax\\le b$, $x\\ge 0$, and $y$ is dual-feasible for $\\min b^\\top y$ s.t. $A^\\top y\\ge c$, $y\\ge 0$, which inequality always holds?",
+          "q": "What is the dual of $\\max 5x_1+4x_2$ with $x_1+2x_2\\le6$, $3x_1+x_2\\le7$, $x\\ge0$?",
           "choices": [
-            "$c^\\top x \\ge b^\\top y$",
-            "$c^\\top x \\le b^\\top y$",
-            "$c^\\top x = b^\\top y$ (always)",
-            "$c^\\top x + b^\\top y \\le 0$"
+            "$\\min 5y_1+4y_2$ with $y_1+2y_2\\ge6$, $3y_1+y_2\\ge7$, $y\\ge0$",
+            "$\\min 6y_1+7y_2$ with $y_1+3y_2\\ge5$, $2y_1+y_2\\ge4$, $y\\ge0$",
+            "$\\min 6y_1+7y_2$ with $y_1+2y_2\\ge5$, $3y_1+y_2\\ge4$, $y\\ge0$",
+            "$\\max 6y_1+7y_2$ with $y_1+3y_2\\le5$, $2y_1+y_2\\le4$, $y\\ge0$"
           ],
           "answer": 1,
-          "hint": "Use $Ax\\le b$ and $A^\\top y\\ge c$ to sandwich $y^\\top A x$ from both sides.",
-          "explain": "Weak duality: $c^\\top x \\le (A^\\top y)^\\top x = y^\\top Ax \\le y^\\top b = b^\\top y$. Equality holds at primal–dual optima (strong duality)."
+          "explain": "Each inequality gets a price. The first product needs $1$ of the first supply and $3$ of the second one, so $y_1+3y_2\\ge5$. The second product gives $2y_1+y_2\\ge4$."
         },
         {
-          "type": "matching",
-          "q": "Match each combinatorial min–max theorem to its primal optimization problem.",
-          "left": [
-            "König–Egerváry",
-            "Ford–Fulkerson",
-            "Menger (edge form)",
-            "von Neumann minimax"
-          ],
-          "right": [
-            "max bipartite matching = min vertex cover",
-            "max $s$–$t$ flow = min $s$–$t$ cut",
-            "max edge-disjoint $s$–$t$ paths = min edge separator",
-            "max row payoff = min column payoff in zero-sum game"
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "hint": "Each theorem is LP duality for a different combinatorial polytope; the primal counts the objects, the dual counts the blockers.",
-          "explain": "Each theorem is LP duality applied to a 0/1 LP whose constraint matrix is TU (or has integrality gap zero by structure)."
-        },
-        {
-          "type": "spot-the-error",
-          "q": "Find the error in the following student reasoning: \"By weak duality, if I find any primal-feasible $x$ with $c^\\top x = 7$ and any dual-feasible $y$ with $b^\\top y = 5$, the LP has optimum $7$.\"",
-          "steps": [
-            "Let $x$ be a primal-feasible point with $c^\\top x = 7$.",
-            "Let $y$ be a dual-feasible point with $b^\\top y = 5$.",
-            "By weak duality, $c^\\top x \\le b^\\top y$, so $7 \\le 5$ — both points are consistent.",
-            "Conclude: the LP optimum is $c^\\top x = 7$."
+          "type": "mcq",
+          "q": "An allowed $x$ has the value $8$, and an allowed $y$ of the dual program has the value $11$. What follows?",
+          "choices": [
+            "One of the two values is wrong.",
+            "The optimal value is $11$.",
+            "The optimal value is between $8$ and $11$.",
+            "The optimal value is $8$."
           ],
           "answer": 2,
-          "hint": "Recall the inequality direction from weak duality.",
-          "explain": "Step 3 is the error: weak duality demands $c^\\top x \\le b^\\top y$ for every feasible pair. If $7 > 5$, then $x$ or $y$ is in fact NOT feasible — the student's two feasibility claims are mutually inconsistent. There is no valid LP for which both can hold."
+          "explain": "The best $x$ is at least as good as this $x$, and $y$ proves that no $x$ has a value above $11$."
+        },
+        {
+          "type": "numeric",
+          "q": "For the optimal $x$ and $y$, the second supply is not used up. What is its price $y_2$?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "In the proof of weak duality the term $y_2(b_2-(Ax)_2)$ must be $0$. One more unit of this supply is worth nothing."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "In the workshop with the optimal prices $(1,1)$ the wood grows from $4$ to $4.5$ planks. What is the best income now?",
+          "answer": 10.5,
+          "tol": 0.000001,
+          "explain": "The price of a plank is $1$, so the income grows by $\\frac12$. The new plan is $x=(1.5,3)$: it uses $4.5$ planks and $6$ hours and brings $4.5+6=10.5$.",
+          "hint": "What is one more plank worth?"
+        },
+        {
+          "type": "mcq",
+          "q": "The values of the first program are not bounded above. What do we know about the dual one?",
+          "choices": [
+            "It has no allowed point.",
+            "Its values are not bounded below.",
+            "It has exactly one allowed point.",
+            "It has an optimal point."
+          ],
+          "answer": 0,
+          "explain": "An allowed $y$ would prove the bound $c\\cdot x\\le b\\cdot y$ for all allowed $x$.",
+          "hint": "What would an allowed $y$ prove?"
+        },
+        {
+          "type": "mcq",
+          "q": "Consider $\\max x_1+x_2$ with $x_1+x_2\\le1$, $x\\ge0$. Which statement is true?",
+          "choices": [
+            "Both programs have exactly one optimal point.",
+            "The first program has many optimal points, and the dual one has exactly one.",
+            "The first program has exactly one optimal point, and the dual one has many.",
+            "The dual program has no optimal point."
+          ],
+          "answer": 1,
+          "explain": "All points on the segment from $(1,0)$ to $(0,1)$ are optimal. The dual program is $\\min y_1$ with $y_1\\ge1$, twice, so only $y_1=1$ is optimal.",
+          "hint": "Write down the dual program. It has one unknown."
         }
       ]
     },
@@ -104,44 +150,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On a directed network $(G, s, t, c)$, after running max-flow to optimality, the reachable set from $s$ in the residual graph $G_f$ is $S$. Why is $(S, V\\setminus S)$ a minimum cut?",
+          "q": "A flow has the value $7$. Which cut proves that it is a largest one?",
           "choices": [
-            "By construction — every edge from $S$ to $V\\setminus S$ has $f(e) = c(e)$, so cut capacity equals flow value, and weak duality gives the min cut",
-            "Because $t \\in S$ at optimum",
-            "Because $|S|$ is minimised among all cuts",
-            "Because every edge from $V\\setminus S$ to $S$ has $f(e) = 0$ only"
+            "A cut with the capacity $6$",
+            "Any cut with exactly $7$ edges",
+            "A cut with the capacity $8$",
+            "A cut with the capacity $7$"
           ],
-          "answer": 0,
-          "hint": "Every cut bounds every flow; equality means both are optimal.",
-          "explain": "At optimality, no augmenting path exists, so every forward edge from $S$ to $V\\setminus S$ is saturated ($f(e)=c(e)$) and every backward edge has $f(e)=0$. The net flow across the cut equals the cut capacity, which also equals $|f|$. Since every cut $\\ge$ every flow, both are simultaneously optimal."
+          "answer": 3,
+          "explain": "No flow is larger than the capacity of a cut. With the capacity $7$ no flow is above $7$. A cut with the capacity $6$ cannot exist if a flow of $7$ exists."
         },
         {
           "type": "numeric",
-          "q": "On a network where every edge has unit capacity, the max-flow / min-cut value equals the number of edge-disjoint $s$–$t$ paths (Menger). For the complete bipartite graph $K_{3,3}$ oriented left-to-right with $s$ as a super-source above the left side and $t$ as a super-sink below the right side, how many edge-disjoint $s$–$t$ paths are there?",
-          "answer": 3,
-          "tol": 0,
-          "hint": "The bottleneck is the source-side $s\\to L$ or sink-side $R\\to t$ — both have 3 unit-capacity edges.",
-          "explain": "The min cut is the 3 edges from $s$ to $L$ (or 3 from $R$ to $t$). Hence max-flow = 3 and there are 3 edge-disjoint $s$–$t$ paths."
+          "q": "The edges are $s\\to a$ with capacity $5$, $s\\to b$ with $4$, $a\\to t$ with $3$, $b\\to t$ with $6$ and $a\\to b$ with $1$. What is the largest flow?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "Send $3$ along $s,a,t$, then $1$ along $s,a,b,t$, and $4$ along $s,b,t$. The cut $\\{s,a\\}$ has the capacity $4+3+1=8$."
         },
         {
-          "type": "ordering",
-          "q": "Place the steps of the Edmonds–Karp max-flow algorithm in order.",
-          "items": [
-            "Initialise $f(e) = 0$ on every edge",
-            "Build the residual graph $G_f$",
-            "BFS from $s$ in $G_f$ to find a shortest augmenting path to $t$",
-            "Push the bottleneck capacity of the path through $f$",
-            "Repeat until no augmenting path exists; the current $f$ is optimal"
+          "type": "mcq",
+          "q": "What does a step against an edge $e$ of an augmenting path do?",
+          "choices": [
+            "It turns the edge round.",
+            "It takes away some of the flow on $e$ and sends it elsewhere.",
+            "It sends water backwards through a pipe, with a negative flow.",
+            "It makes the capacity of $e$ larger."
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3,
-            4
+          "answer": 1,
+          "explain": "The number $f(e)$ becomes smaller but stays at least $0$. The vertices at both ends stay balanced because of the other steps of the path."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "All capacities are doubled. What happens to the largest flow and to the smallest cuts?",
+          "choices": [
+            "The flow stays the same, and the cuts change.",
+            "The flow doubles, and the same sets are the smallest cuts.",
+            "The flow doubles, but other sets can be the smallest cuts.",
+            "The flow grows by $2$."
           ],
-          "hint": "Each iteration rebuilds the residual graph, BFS for a new path, augments by the bottleneck.",
-          "explain": "Edmonds–Karp: initialise with zero flow; iteratively (residual graph → BFS shortest path → augment by bottleneck) until BFS finds no $s$–$t$ path. The $O(|V||E|^2)$ bound comes from BFS-derived monotone shortest distances."
+          "answer": 1,
+          "explain": "The capacity of every cut doubles, so their order does not change.",
+          "hint": "Look at the cuts first."
+        },
+        {
+          "type": "mcq",
+          "q": "All capacities grow by $1$. Must the same sets be smallest cuts afterwards?",
+          "choices": [
+            "Yes, each cut grows by $1$.",
+            "Yes, because the order of the edges stays the same.",
+            "No, because the largest flow does not change.",
+            "No, a cut with many edges grows more than one with few edges."
+          ],
+          "answer": 3,
+          "explain": "A cut with $k$ edges grows by $k$. A cut with three edges of capacity $1$ has $3$ before and $6$ after. One with a single edge of capacity $4$ has $4$ before and $5$ after.",
+          "hint": "By how much does a cut with $k$ edges grow?"
+        },
+        {
+          "type": "numeric",
+          "q": "In a directed graph the smallest number of edges whose removal separates $t$ from $s$ is $4$. How many paths from $s$ to $t$ without a common edge are there at most?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "With capacities $1$ the smallest cut is $4$, so there is a flow of $4$ with the values $0$ and $1$. It splits into $4$ paths. More are impossible, because each path uses an edge of the cut.",
+          "hint": "Give each edge the capacity $1$."
         }
       ]
     },
@@ -150,41 +222,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Berge's lemma characterises maximum matchings as exactly the matchings $M$ such that:",
+          "q": "Why does a matching never have more edges than a vertex cover has vertices?",
           "choices": [
-            "No vertex has more than one matching edge",
-            "There is no $M$-augmenting path (an alternating path between two unmatched vertices)",
-            "Every vertex is matched",
-            "$M$ contains a perfect matching"
+            "The cover contains an end of each edge of the matching, and these ends are all different.",
+            "Every vertex of a cover is an end of an edge of the matching.",
+            "A graph has at least as many vertices as edges.",
+            "Both numbers are always equal."
           ],
-          "answer": 1,
-          "hint": "Augmenting paths flip non-matching to matching and vice versa along the path, gaining one matched edge.",
-          "explain": "Berge: $M$ is maximum iff no augmenting path exists. If a path $v_0 \\to v_1 \\to \\cdots \\to v_{2k+1}$ alternates non-matching/matching/non-matching and starts and ends unmatched, flipping yields $|M|+1$ matched edges."
+          "answer": 0,
+          "explain": "Two edges of a matching have no common end. So the cover needs a separate vertex for each of them."
         },
         {
           "type": "numeric",
-          "q": "By König–Egerváry, in the bipartite graph with $L=\\{a,b,c\\}$, $R=\\{1,2,3\\}$ and edges $\\{(a,1),(a,2),(b,2),(c,2),(c,3)\\}$, what is the size of a maximum matching?",
-          "answer": 3,
-          "tol": 0,
-          "hint": "Try to match each left vertex; with 5 edges and only 3 right vertices, the bottleneck is on the right.",
-          "explain": "A maximum matching is $\\{(a,1),(b,2),(c,3)\\}$, size 3. The minimum vertex cover is also size 3 (e.g. $\\{1,2,3\\}$), confirming König's theorem."
+          "q": "In a bipartite graph the smallest vertex cover has $5$ vertices. How many edges has a largest matching?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "This is the theorem of König."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements about maximum matching in general (non-bipartite) graphs are correct?",
+          "type": "numeric",
+          "q": "How many edges has a largest matching in a cycle with $7$ vertices?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Four edges without common ends would need $8$ vertices."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A matching $M$ has $3$ edges, and there is an augmenting path with $5$ edges. How many edges of the path are in $M$?",
           "choices": [
-            "Edmonds' blossom algorithm runs in polynomial time",
-            "Berge's lemma still characterises maximum matchings by absence of augmenting paths",
-            "König–Egerváry generalises directly to non-bipartite graphs",
-            "Odd cycles (blossoms) require special handling; naive bipartite-style search fails"
+            "$1$",
+            "$2$",
+            "$3$",
+            "$5$"
           ],
-          "answer": [
-            0,
-            1,
-            3
+          "answer": 1,
+          "explain": "The first and the last edge are outside of $M$, and the edges alternate. So three edges are outside and two inside. After the exchange the matching has $4$ edges.",
+          "hint": "The path starts and ends with an edge outside of $M$."
+        },
+        {
+          "type": "mcq",
+          "q": "In which graph is the smallest vertex cover larger than the largest matching?",
+          "choices": [
+            "A cycle with $4$ vertices",
+            "A path with $5$ vertices",
+            "A cycle with $5$ vertices",
+            "A star with $6$ rays"
           ],
-          "hint": "König holds in bipartite graphs only — try the triangle for a counterexample.",
-          "explain": "Edmonds (1965) gave the polynomial algorithm via blossom contraction. Berge's lemma is graph-agnostic. König–Egerváry fails on the triangle: max matching = 1, min vertex cover = 2."
+          "answer": 2,
+          "explain": "The cycle with $5$ vertices has a matching with $2$ edges, but each vertex covers only $2$ of the $5$ edges, so we need $3$ vertices. The other graphs are bipartite.",
+          "hint": "Which graphs are bipartite?"
+        },
+        {
+          "type": "numeric",
+          "q": "Two people can do two jobs. The values are $w(11)=5$, $w(12)=4$, $w(21)=4$ and $w(22)=1$. What is the largest sum of a perfect matching?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "The two perfect matchings have the sums $5+1=6$ and $4+4=8$. The prices $\\alpha=(3,1)$ and $\\beta=(3,1)$ prove it: all four sums $6,4,4,2$ are at least the values, and the sum of the prices is $8$.",
+          "hint": "The best single pair need not be part of the best matching."
         }
       ]
     },
@@ -193,46 +289,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why does total unimodularity of $A$ guarantee that LP optima of $\\max c^\\top x$ s.t. $Ax\\le b$, $x\\ge 0$ are integer for integer $b$?",
+          "q": "Which matrix is totally unimodular?",
           "choices": [
-            "Because Cramer's rule expresses BFS coordinates as ratios of subdeterminants of $A$, and TU forces those denominators to be $\\pm 1$",
-            "Because TU matrices are square",
-            "Because integer programs always have integer optima",
-            "Because the simplex method only uses integer arithmetic"
+            "$\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$"
+          ],
+          "answer": 2,
+          "explain": "Its entries are $0$ and $1$, and its determinant is $1$. The first matrix has the determinant $2$. The other two contain the entry $2$, which is a submatrix of size $1$."
+        },
+        {
+          "type": "numeric",
+          "q": "The region is $x\\ge0$, $x_1+x_2\\le6$, $x_1-x_2\\le3$. What is the largest $x_1$ if both numbers must be whole?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The best corner is $(4.5,1.5)$. With whole numbers $x_1=4$ is possible, for example $(4,1)$, and $x_1=5$ would need $x_2\\le1$ and $x_2\\ge2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are the corners whole if $A$ is totally unimodular and $b$ is whole?",
+          "choices": [
+            "All entries of $A$ are whole numbers.",
+            "We round the corners.",
+            "The region contains only whole points.",
+            "By the rule of Cramer we divide only by $1$ or $-1$."
+          ],
+          "answer": 3,
+          "explain": "A corner solves a system whose determinant is not $0$, so it is $1$ or $-1$. Whole entries of $A$ alone are not enough: the second system in the figure has them too."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The rows of $A$ belong to the vertices and the columns to the edges of a graph. For which graph is $A$ not totally unimodular?",
+          "choices": [
+            "A cycle with $6$ vertices",
+            "A path with $7$ vertices",
+            "A complete graph with $4$ vertices",
+            "A complete bipartite graph with $3$ vertices on both sides"
+          ],
+          "answer": 2,
+          "explain": "It contains a triangle, and the submatrix of a triangle has the determinant $\\pm2$. The others are bipartite.",
+          "hint": "Look for a triangle or another odd cycle."
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ is totally unimodular, and $b$ has the coordinate $\\frac12$. What is true?",
+          "choices": [
+            "A corner can have a coordinate that is not whole.",
+            "All corners are whole in every case.",
+            "The matrix is no longer totally unimodular.",
+            "The region is always empty."
           ],
           "answer": 0,
-          "hint": "BFS coordinates are $x_B = B^{-1} b$ where $B$ is a basis submatrix; by Cramer, each is a subdeterminant ratio.",
-          "explain": "Hoffman–Kruskal: at each BFS, basic variables are $x_B = B^{-1} b$; Cramer's rule writes each entry as a ratio with $\\det B$ in the denominator. TU forces $\\det B \\in \\{-1,0,+1\\}$, so the BFS is integer."
+          "explain": "For example $x_1\\le\\frac12$ with $x_1\\ge0$ has the corner $\\frac12$. The theorem needs a whole $b$.",
+          "hint": "Try one unknown and one inequality."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following matrices are totally unimodular?",
-          "choices": [
-            "Vertex–edge incidence matrix of a bipartite graph",
-            "Signed (head $=-1$, tail $=+1$) incidence matrix of a directed graph",
-            "Vertex–edge incidence matrix of $C_3$ (the triangle)",
-            "Matrix with consecutive-ones property (each row has a contiguous block of 1s)"
-          ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "hint": "Odd cycles break bipartite TU; one of the four listed is an odd cycle.",
-          "explain": "Bipartite incidence, directed signed incidence, and consecutive-ones matrices are all TU. The triangle is the standard counterexample: its incidence matrix has $\\det = \\pm 2$."
-        },
-        {
-          "type": "spot-the-error",
-          "q": "Find the error in the following argument: \"My ILP's constraint matrix $A$ has $\\det A = 1$, so $A$ is totally unimodular, so the LP relaxation has integer vertices and solves the ILP.\"",
-          "steps": [
-            "$A$ is the constraint matrix; compute $\\det A = 1$.",
-            "Since $\\det A = 1 \\in \\{-1,0,+1\\}$, $A$ is totally unimodular.",
-            "By Hoffman–Kruskal, every BFS of $\\{x\\ge 0 : Ax\\le b\\}$ is integer.",
-            "Conclude: the LP relaxation has integer optimum and solves the ILP."
-          ],
-          "answer": 1,
-          "hint": "TU is a property of every square submatrix, not just $A$ itself.",
-          "explain": "Step 1 is correct, and steps 2–4 follow only if 'TU' is correctly applied. Step 2 is the error: TU requires every square submatrix (every $k\\times k$ minor for every $k$) to have determinant in $\\{-1,0,+1\\}$, not just $A$ as a whole. A matrix with $\\det A = 1$ can have, say, a $2\\times 2$ subminor of $2$ — the bipartite incidence of $C_3$ is one such example."
+          "type": "numeric",
+          "q": "What is the determinant of the matrix with the rows $(1,0,0,1)$, $(1,1,0,0)$, $(0,1,1,0)$, $(0,0,1,1)$, which belongs to a cycle with $4$ vertices?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The first row plus the third one is $(1,1,1,1)$, and so is the second row plus the fourth one. The rows are linearly dependent, as for every bipartite graph with two $1$ in each column.",
+          "hint": "Compare the first plus the third row with the second plus the fourth."
         }
       ]
     },
@@ -240,43 +360,71 @@
       "title": "Polyhedral combinatorics",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Edmonds' matching polytope theorem describes $P_{\\mathrm{match}}(G)$ for a general graph $G$ by which family of inequalities (in addition to $x\\ge 0$)?",
-          "choices": [
-            "Degree constraints $\\sum_{e\\ni v} x_e \\le 1$ only",
-            "Degree constraints together with odd-set inequalities $\\sum_{e\\subseteq S} x_e \\le \\lfloor|S|/2\\rfloor$ for every odd $S$",
-            "Only the odd-set inequalities, dropping degree constraints",
-            "Spanning-tree constraints"
-          ],
-          "answer": 1,
-          "hint": "Bipartite graphs need only degree constraints; the new content is the odd-set family for non-bipartite graphs.",
-          "explain": "Edmonds (1965): degree constraints alone are insufficient for non-bipartite graphs — the 5-cycle gives a fractional half-edge solution. Adding the odd-set inequalities for every odd $S \\subseteq V$ exactly describes the matching polytope."
+          "type": "numeric",
+          "q": "A cycle with $9$ vertices has the weight $\\frac12$ on each edge. By how much is the sum of the weights larger than the size of a largest matching?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The sum is $\\frac92$, and a largest matching has $4$ edges."
         },
         {
           "type": "mcq",
-          "q": "Grötschel–Lovász–Schrijver (1981) established the equivalence:",
+          "q": "What are the corners of the matching polytope?",
           "choices": [
-            "polynomial separation $\\iff$ polynomial optimization (via the ellipsoid method)",
-            "polynomial separation $\\iff$ polynomial enumeration of vertices",
-            "polynomial vertex count $\\iff$ polynomial optimization",
-            "every integer program is polynomially solvable"
+            "One corner for each vertex of the graph",
+            "Only the points $\\chi_M$ of the largest matchings",
+            "All points with the coordinates $0$, $\\frac12$ and $1$",
+            "The points $\\chi_M$ of all matchings $M$"
           ],
-          "answer": 0,
-          "hint": "The breakthrough was using the ellipsoid method with an oracle, not a list of constraints.",
-          "explain": "GLS: a polytope admits poly-time LP optimization iff it admits a poly-time separation oracle. The ellipsoid method only asks 'is $x\\in P$? if not, give a violated inequality' at each iteration — so an oracle suffices, even if $P$ has exponentially many facets."
+          "answer": 3,
+          "explain": "The polytope is the convex hull of these points, and none of them is the middle of a segment between other points with coordinates in $[0,1]$. Also the empty matching is a corner."
+        },
+        {
+          "type": "numeric",
+          "q": "A set $U$ has $7$ vertices. What is the right side of the inequality of Edmonds for $U$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac{7-1}2=3$. A matching has at most $3$ edges inside $U$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "From $3x_1+3x_2\\le7$, with whole numbers $x_1,x_2\\ge0$, we divide by $3$ and round down. What do we get?",
+          "choices": [
+            "$x_1+x_2\\le3$",
+            "$x_1+x_2\\le2$",
+            "$x_1+x_2\\le\\frac73$",
+            "$x_1+x_2\\le1$"
+          ],
+          "answer": 1,
+          "explain": "$x_1+x_2\\le\\frac73$, and the left side is a whole number. So it is at most $2$.",
+          "hint": "The left side is a whole number after the division."
         },
         {
           "type": "mcq",
-          "q": "The matching polytope of $C_5$ has a positive integrality gap. With only the degree constraints $\\sum_{e\\ni v} x_e \\le 1$, $x\\ge 0$, what is the fractional LP optimum of $\\max\\sum x_e$? (Recall: integer max matching of $C_5$ is $2$.)",
+          "q": "Why do we not need the inequality for sets $U$ with an even number of vertices?",
           "choices": [
-            "$2$",
-            "$5/2$ (attained by $x_e = 1/2$ on every edge)",
-            "$3$",
-            "$1$"
+            "There are no matchings inside such sets.",
+            "It follows from the inequalities at the vertices.",
+            "It is wrong for some matchings.",
+            "Even sets always contain an odd cycle."
           ],
           "answer": 1,
-          "hint": "On the cycle, the symmetric fractional matching sets every edge equal; check the degree constraints carry the load.",
-          "explain": "Setting $x_e=1/2$ on all 5 edges of $C_5$ satisfies the degree constraints with equality and gives objective $5/2$. The integer optimum is $\\lfloor 5/2\\rfloor = 2$, so the integrality gap is $5/4$. Adding the odd-set inequality $\\sum_{e\\subseteq V} x_e \\le 2$ closes the gap."
+          "explain": "If we add the inequalities at all vertices of $U$, each edge inside $U$ counts twice. So the sum over these edges is at most $\\frac{|U|}2$, which is a whole number already.",
+          "hint": "Add the inequalities at the vertices of $U$."
+        },
+        {
+          "type": "mcq",
+          "q": "A polytope has very many inequalities, but there is a fast test that finds a broken one. What does the theorem of Grötschel, Lovász and Schrijver give?",
+          "choices": [
+            "One can write down all inequalities fast.",
+            "The polytope has few corners.",
+            "All corners are whole.",
+            "One can find a best point for each linear function fast."
+          ],
+          "answer": 3,
+          "explain": "Testing and optimizing are equally hard, up to polynomial time. The number of inequalities does not matter.",
+          "hint": "The theorem compares two tasks. Which ones?"
         }
       ]
     },
@@ -285,37 +433,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Threshold rounding for minimum vertex cover sets $\\hat x_v = 1$ when $x_v \\ge 1/2$, where $x$ is the LP optimum. What is the proven approximation ratio?",
+          "q": "Each edge $uv$ has $x_u+x_v\\ge1$. Why do the vertices with $x_v\\ge\\frac12$ form a vertex cover?",
           "choices": [
-            "Optimal — gives an exact vertex cover",
-            "2-approximation",
-            "$\\ln n$-approximation",
-            "$O(\\sqrt n)$-approximation"
+            "Two numbers below $\\frac12$ have a sum below $1$.",
+            "Most vertices have at least $\\frac12$.",
+            "The best solution has only the values $0$ and $1$.",
+            "The graph is bipartite."
           ],
-          "answer": 1,
-          "hint": "Every LP variable doubles at most when rounded, and feasibility is preserved on every edge.",
-          "explain": "For each edge $(u,v)$ with $x_u + x_v \\ge 1$, at least one of $x_u, x_v \\ge 1/2$, so the rounded cover is feasible. Cost at most doubles, giving a 2-approximation. This is also optimal under the Unique Games Conjecture."
+          "answer": 0,
+          "explain": "So on each edge at least one end has at least $\\frac12$."
         },
         {
           "type": "numeric",
-          "q": "On a universe $U$ of size $n = 100$, the LP relaxation lower bound for set cover is $\\mathrm{OPT}_{\\mathrm{LP}}$. The greedy algorithm produces a cover of size at most  $H_n \\cdot \\mathrm{OPT}_{\\mathrm{LP}}$  where $H_n \\approx \\ln n + \\gamma$. To two decimal places, what is $H_{100}$? (Take $\\sum_{k=1}^{100} 1/k$.)",
-          "answer": 5.19,
-          "tol": 0.05,
-          "hint": "Use $H_n \\approx \\ln n + \\gamma$ with Euler's constant $\\gamma \\approx 0.5772$.",
-          "explain": "$H_{100} = 1 + 1/2 + \\cdots + 1/100 \\approx \\ln 100 + 0.5772 + 1/200 \\approx 5.187$. So greedy / randomized rounding gives a $\\approx 5.19$-approximation on this universe."
+          "q": "The linear program for a vertex cover has the best value $6.5$. How many vertices does the smallest cover have at least?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "The smallest cover is allowed in the linear program, so its size is at least $6.5$. It is a whole number."
+        },
+        {
+          "type": "numeric",
+          "q": "Two arrows have the angle $120°$. What is the chance that a random line through $0$ in their plane separates them? Give two decimals at least.",
+          "answer": 0.6667,
+          "tol": 0.005,
+          "explain": "$\\frac{120}{180}=\\frac23$. The pair counts $\\frac{1-\\cos120°}2=\\frac34$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For a triangle all weights $\\frac12$ are the best solution. What does this say about rounding?",
+          "choices": [
+            "The rounded set is not a cover.",
+            "The rounded cover has $2$ vertices, so it is the best one.",
+            "The rounded cover has $3$ vertices, twice the value $\\frac32$, although $2$ vertices are enough.",
+            "The best cover has $3$ vertices."
+          ],
+          "answer": 2,
+          "explain": "Rounding doubles the value from $\\frac32$ to $3$. The smallest cover has $2$ vertices, so here the result is $\\frac32$ times the best one. The factor $2$ is a bound, not what always happens.",
+          "hint": "Compare three numbers: the value of the program, the best cover and the rounded cover."
+        },
+        {
+          "type": "numeric",
+          "q": "The rule \"most new elements first\" covers a set with $4$ elements. Then it uses at most $H_4$ times as many subsets as necessary. What is $H_4$? Give two decimals at least.",
+          "answer": 2.0833,
+          "tol": 0.005,
+          "explain": "$1+\\frac12+\\frac13+\\frac14=\\frac{25}{12}$, about $2.08$.",
+          "hint": "Add four fractions."
         },
         {
           "type": "mcq",
-          "q": "What is the Goemans–Williamson approximation ratio for max-cut, and how is it achieved?",
+          "q": "A graph is bipartite. What does the method with arrows give for its largest cut?",
           "choices": [
-            "$1/2$, by random partition",
-            "$0.878\\ldots$, by SDP relaxation + random hyperplane rounding",
-            "Optimal (ratio $1$), by LP",
-            "$3/4$, by greedy"
+            "At most $88\\%$ of the edges",
+            "Exactly half of the edges",
+            "All edges, because the best arrows are $v$ and $-v$",
+            "Nothing, because the method needs an odd cycle"
           ],
-          "answer": 1,
-          "hint": "The ratio comes from comparing $\\theta/\\pi$ to $(1-\\cos\\theta)/2$ over $\\theta\\in[0,\\pi]$.",
-          "explain": "Goemans–Williamson (1995): solve the SDP $\\max \\sum_{ij\\in E}(1-v_i\\cdot v_j)/2$ with unit vectors $v_i \\in S^{n-1}$, then round by a random hyperplane through the origin. The probability $(i,j)$ is cut is $\\theta/\\pi$, and $\\min_{\\theta} (\\theta/\\pi) / ((1-\\cos\\theta)/2) = \\alpha_{\\mathrm{GW}} \\approx 0.878567$."
+          "answer": 2,
+          "explain": "All edges can be cut, so the best value is the number of edges. Then each edge counts $1$, so its arrows are opposite, and every line that is not along them separates them.",
+          "hint": "What does an edge count if the two arrows are opposite?"
         }
       ]
     }

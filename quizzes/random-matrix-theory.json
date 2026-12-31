@@ -5,30 +5,61 @@
       "title": "Ensembles and the Dyson index",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the gap between the two eigenvalues of $\\begin{pmatrix}3&4\\\\4&-3\\end{pmatrix}$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "The eigenvalues are $\\pm\\sqrt{3^2+4^2}=\\pm5$."
+        },
+        {
           "type": "mcq",
-          "q": "Which Dyson index $\\beta$ corresponds to the Gaussian Unitary Ensemble (GUE) of $N\\times N$ complex Hermitian matrices with i.i.d. Gaussian entries?",
-          "choices": ["$\\beta=1$", "$\\beta=2$", "$\\beta=4$", "$\\beta=0$ (Poisson limit)"],
-          "answer": 1,
-          "explain": "$\\beta$ is the real dimension of the entry algebra: GOE uses $\\mathbb{R}$ ($\\beta=1$), GUE uses $\\mathbb{C}$ ($\\beta=2$), GSE uses $\\mathbb{H}$ ($\\beta=4$). The joint eigenvalue density carries the Vandermonde factor $\\prod|\\lambda_i-\\lambda_j|^\\beta$."
+          "q": "What does repulsion of eigenvalues mean?",
+          "choices": [
+            "All eigenvalues are far from $0$.",
+            "The gaps grow with the size of the matrix.",
+            "Small gaps between neighbours are rare.",
+            "Two eigenvalues can never be equal."
+          ],
+          "answer": 2,
+          "explain": "Equal eigenvalues are possible, for example for the identity matrix. But near such matrices there is very little space."
         },
         {
           "type": "numeric",
-          "q": "The Wigner surmise for nearest-neighbour eigenvalue gaps in a $\\beta$-ensemble scales as $p_\\beta(s)\\propto s^\\beta$ near $s=0$. For GUE, evaluate the exponent of $s$ in the gap density at $s\\to 0$.",
+          "q": "What is the number $\\beta$ for matrices with complex entries?",
           "answer": 2,
-          "tol": 1e-9,
-          "explain": "GUE has $\\beta=2$, so the surmise behaves as $s^2$ near $0$ — quadratic level repulsion. GOE gives linear ($s$), GSE quartic ($s^4$)."
+          "tol": 0.000001,
+          "explain": "A complex number has two real coordinates."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Take a real symmetric $2\\times2$ matrix. How many real numbers must be $0$ at the same time, after we have subtracted a multiple of the identity, so that both eigenvalues are equal?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The difference of the diagonal entries and the entry beside the diagonal. This is $\\beta+1$ with $\\beta=1$.",
+          "hint": "Look at the matrix with the rows $(x,y)$ and $(y,-x)$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that is true of the classical Wigner ensembles GOE, GUE, GSE.",
+          "type": "mcq",
+          "q": "How does the density of small gaps $s$ behave for complex Hermitian matrices, compared with real symmetric ones?",
           "choices": [
-            "The joint eigenvalue density carries a factor $\\prod_{i\\lt j}|\\lambda_i-\\lambda_j|^\\beta$.",
-            "Above-diagonal entries are independent.",
-            "All three ensembles have the same level-spacing statistics.",
-            "The eigenvalues are real for all three ensembles."
+            "It is smaller: like $s^2$ instead of $s$.",
+            "It is larger: like $1$ instead of $s$.",
+            "It is smaller: like $s^4$ instead of $s$.",
+            "It is the same."
           ],
-          "answer": [0, 1, 3],
-          "explain": "All three are sums of independent (above-diagonal) Gaussians respecting symmetry, all have real spectra (symmetric / Hermitian / self-dual), and all carry the Vandermonde-$\\beta$ joint density. Their level-spacing statistics differ — that's exactly what $\\beta$ controls."
+          "answer": 0,
+          "explain": "The factor is $|\\lambda_i-\\lambda_j|^\\beta$, with $\\beta=2$ for complex and $\\beta=1$ for real entries.",
+          "hint": "What is $\\beta$ in the two cases?"
+        },
+        {
+          "type": "numeric",
+          "q": "For real symmetric $2\\times2$ matrices the share of gaps up to $s$ is $1-e^{-\\pi s^2/4}$. What is the share of gaps that are larger than twice the mean, to three decimals?",
+          "answer": 0.043,
+          "tol": 0.0006,
+          "explain": "$e^{-\\pi}\\approx0.0432$. For independent points it is $e^{-2}\\approx0.135$.",
+          "hint": "Put $s=2$."
         }
       ]
     },
@@ -37,34 +68,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which density is the Wigner semicircle law on $[-2,2]$?",
+          "q": "The entries of a large symmetric matrix are $\\pm1$, chosen by chance. Which curve do the eigenvalues divided by $\\sqrt N$ fill?",
           "choices": [
-            "$\\rho(x)=\\tfrac{1}{2\\pi}\\sqrt{4-x^2}$",
-            "$\\rho(x)=\\tfrac{1}{\\pi}\\sqrt{1-x^2/4}$",
-            "$\\rho(x)=\\tfrac{1}{4}\\sqrt{4-x^2}$",
-            "$\\rho(x)=\\tfrac{1}{2\\pi}\\sqrt{1-x^2}$"
+            "A bell curve",
+            "Two peaks at $1$ and $-1$",
+            "A flat line from $-1$ to $1$",
+            "A semicircle from $-2$ to $2$"
           ],
-          "answer": 0,
-          "explain": "$\\rho_{\\mathrm{sc}}(x)=\\tfrac{1}{2\\pi}\\sqrt{4-x^2}\\mathbf{1}_{[-2,2]}(x)$ integrates to $1$ on $[-2,2]$. It is the weak limit of the empirical spectral measure of $H/\\sqrt N$ for a Wigner matrix."
+          "answer": 3,
+          "explain": "Only the mean $0$ and the variance $1$ of the entries matter."
         },
         {
           "type": "numeric",
-          "q": "Wigner's moment proof gives $\\lim_{N\\to\\infty}\\tfrac{1}{N}\\mathbb{E}\\operatorname{tr} (H/\\sqrt N)^{2m} = C_m$, the $m$-th Catalan number. Compute $C_3$.",
-          "answer": 5,
-          "tol": 1e-9,
-          "explain": "$C_m = \\tfrac{1}{m+1}\\binom{2m}{m}$. $C_3=\\tfrac{1}{4}\\binom{6}{3}=\\tfrac{20}{4}=5$. The semicircle's even moments are exactly the Catalan numbers; odd moments vanish."
+          "q": "A symmetric matrix of size $N=2500$ has independent entries with the mean $0$ and the variance $1$. What is its largest eigenvalue, about?",
+          "answer": 100,
+          "tol": 3,
+          "explain": "$2\\sqrt N=2\\cdot50$."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps of the moment-method proof of Wigner's law.",
-          "items": [
-            "Identify surviving walks: only non-crossing pair-matchings of the $2m$ edges contribute in the limit.",
-            "Expand $\\tfrac{1}{N}\\operatorname{tr} (H/\\sqrt N)^{2m}$ as a sum over closed walks of length $2m$.",
-            "Conclude $\\mu_N\\Rightarrow\\rho_{\\mathrm{sc}}$ by Carleman's moment-determinacy criterion.",
-            "Count: non-crossing pair-matchings of $2m$ edges = Catalan number $C_m$."
+          "type": "numeric",
+          "q": "What is the Catalan number $C_3=\\frac14\\binom63$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$\\binom63=20$. So the mean of $\\lambda^6$ goes to $5$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The entries have the variance $4$ instead of $1$. The eigenvalues are divided by $\\sqrt N$. Where does the semicircle end on the right?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The matrix is twice a matrix with the variance $1$, so everything is twice as large.",
+          "hint": "Write the matrix as a number times a matrix with the variance $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do closed walks that use some edge only once not count in the proof?",
+          "choices": [
+            "They are not closed.",
+            "Their expected value is $0$, because the entry of this edge has the mean $0$.",
+            "There are too few of them.",
+            "Their expected value is negative."
           ],
-          "answer": [1, 0, 3, 2],
-          "explain": "The standard order: expand the trace into a walk sum; identify which walks survive the $N\\to\\infty$ limit (non-crossing pair-matchings only, by edge-coincidence and variance counting); count those matchings (Catalan); match the resulting moments to $\\rho_{\\mathrm{sc}}$ via Carleman."
+          "answer": 1,
+          "explain": "The entry of this edge is independent of all other factors. So its mean $0$ is a factor of the expected value.",
+          "hint": "Use that the entries are independent."
+        },
+        {
+          "type": "mcq",
+          "q": "You want a picture that is closer to the semicircle. Which helps most?",
+          "choices": [
+            "Take a new matrix of the same size.",
+            "Take a matrix that is $100$ times as large.",
+            "Use normal entries instead of $\\pm1$.",
+            "Multiply the matrix by $100$."
+          ],
+          "answer": 1,
+          "explain": "For a large $N$ almost every single matrix shows the law. A new matrix of the same size has about the same error again.",
+          "hint": "The theorem speaks about $N\\to\\infty$."
         }
       ]
     },
@@ -73,29 +135,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For a $p\\times n$ matrix $X$ with i.i.d. unit-variance entries and $c=p/n$, the bulk of the Marchenko–Pastur density is supported on $[(1-\\sqrt c)^2,(1+\\sqrt c)^2]$. For $c=1/4$, what is the upper edge $b=(1+\\sqrt c)^2$?",
+          "q": "$p=100$ quantities and $n=400$ samples of pure noise with the variance $1$. Where does the interval of the eigenvalues end on the right?",
           "answer": 2.25,
-          "tol": 1e-6,
-          "explain": "$\\sqrt{1/4}=1/2$, so $b=(1+1/2)^2=9/4=2.25$. The lower edge is $(1-1/2)^2=1/4=0.25$. As $c$ grows the support widens."
+          "tol": 0.000001,
+          "explain": "$c=\\frac14$ and $(1+\\frac12)^2=2.25$."
         },
         {
           "type": "mcq",
-          "q": "At the critical ratio $c=1$, what happens to the Marchenko–Pastur density?",
+          "q": "All true eigenvalues are $1$. Why do the eigenvalues of the computed covariance matrix spread?",
           "choices": [
-            "It develops a point mass at $0$ of weight $1$.",
-            "Its lower edge contacts $0$ with a $1/\\sqrt x$ singularity, but no point mass.",
-            "It splits into two disjoint intervals.",
-            "It coincides with the semicircle law."
+            "The data are not normal.",
+            "The quantities depend on each other.",
+            "The computer rounds the numbers.",
+            "The number of samples is not much larger than the number of quantities."
           ],
-          "answer": 1,
-          "explain": "At $c=1$ the lower edge is $a=(1-1)^2=0$, and $\\rho_1(x)\\sim 1/(2\\pi\\sqrt x)$ near $0$. No point mass yet — that appears only for $c>1$, when the matrix becomes rank-deficient and forces $p-n$ zero eigenvalues."
+          "answer": 3,
+          "explain": "Only for $\\frac pn\\to0$ all eigenvalues go to $1$. If $\\frac pn$ stays fixed, the spread stays too, however large $p$ and $n$ are."
         },
         {
           "type": "numeric",
-          "q": "For $c=2$ (twice as many dimensions as samples), what is the weight of the point mass at $0$ in the Marchenko–Pastur distribution?",
-          "answer": 0.5,
-          "tol": 1e-6,
-          "explain": "The point-mass weight is $1-1/c$ for $c>1$, accounting for the $p-n$ zero eigenvalues of the rank-$n$ matrix $\\tfrac{1}{n}XX^\\top$ in dimension $p$. At $c=2$ that's $1-1/2=0.5$."
+          "q": "There are $p=300$ quantities and $n=100$ samples. How many eigenvalues of $\\frac1nXX^T$ are $0$ at least?",
+          "answer": 200,
+          "tol": 0.000001,
+          "explain": "The rank is at most $n=100$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$c=\\frac14$, and one direction has the true variance $2$, so $\\theta=1$. Where does the largest eigenvalue go?",
+          "answer": 2.5,
+          "tol": 0.000001,
+          "explain": "$\\theta\\gt\\sqrt c=\\frac12$, so it is $(1+\\theta)(1+\\frac c\\theta)=2\\cdot1.25$.",
+          "hint": "First compare $\\theta$ with $\\sqrt c$."
+        },
+        {
+          "type": "mcq",
+          "q": "$c=1$, and one direction has the true variance $1.5$. What does the largest eigenvalue show?",
+          "choices": [
+            "It is close to $1.5$.",
+            "It is clearly above the interval of the noise.",
+            "It is $0$.",
+            "Nothing: it lies at the end of the interval of the noise."
+          ],
+          "answer": 3,
+          "explain": "$\\theta=0.5$ is smaller than $\\sqrt c=1$. So the largest eigenvalue goes to $4$, as for pure noise.",
+          "hint": "Is $\\theta$ above the border $\\sqrt c$?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many samples does one need for $p=100$ quantities so that the interval of the noise ends at $1.21$?",
+          "answer": 10000,
+          "tol": 0.000001,
+          "explain": "$1+\\sqrt c=1.1$, so $c=0.01$ and $n=\\frac{100}{0.01}$.",
+          "hint": "Solve $(1+\\sqrt c)^2=1.21$."
         }
       ]
     },
@@ -104,39 +197,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a $N\\times N$ GUE matrix, which rescaling makes $\\lambda_{\\mathrm{max}}-2\\sqrt N$ converge to the Tracy–Widom $F_2$ distribution?",
+          "q": "Where does the largest eigenvalue of a large GUE matrix usually lie?",
           "choices": [
-            "$N^{1/2}(\\lambda_{\\mathrm{max}}-2\\sqrt N)$",
-            "$N^{1/6}(\\lambda_{\\mathrm{max}}-2\\sqrt N)$",
-            "$N(\\lambda_{\\mathrm{max}}-2\\sqrt N)$",
-            "$\\log N\\cdot(\\lambda_{\\mathrm{max}}-2\\sqrt N)$"
+            "A little below $2\\sqrt N$",
+            "Far above $2\\sqrt N$",
+            "Near $0$",
+            "Exactly at $2\\sqrt N$"
           ],
-          "answer": 1,
-          "explain": "With the page's unrescaled convention (bulk on $[-2\\sqrt N, 2\\sqrt N]$, joint density $\\propto e^{-\\beta\\sum\\lambda_i^2/4}$), the soft-edge fluctuations of $\\lambda_{\\mathrm{max}}-2\\sqrt N$ are on the $N^{-1/6}$ scale; multiplying by $N^{1/6}$ gives an order-one Tracy–Widom $F_\\beta$ limit. (After first rescaling eigenvalues by $1/\\sqrt N$ so the bulk lives on $[-2,2]$, the fluctuation scale becomes the more familiar $N^{-2/3}$.) Bulk gaps in either convention are on the $N^{-1}$ scale."
+          "answer": 0,
+          "explain": "The law $F_2$ has the mean $-1.77$. The probability to be above the edge is only $3\\,\\%$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every probability model in which the Tracy–Widom $F_2$ distribution is the proven scaling limit of an extreme statistic.",
-          "choices": [
-            "Length of the longest increasing subsequence of a random permutation (Baik–Deift–Johansson).",
-            "Mean of $n$ i.i.d. samples from a Gaussian.",
-            "Height function of TASEP with step initial condition.",
-            "Largest eigenvalue of a Wishart $p\\times p$ sample covariance matrix at its upper edge."
-          ],
-          "answer": [0, 2, 3],
-          "explain": "The KPZ universality class collects exactly these soft-edge / longest-path statistics under $F_2$ (curved or step initial data). The sample mean of i.i.d. Gaussians is Gaussian by exact distribution, not Tracy–Widom — that's a different (Gaussian) universality class."
+          "type": "numeric",
+          "q": "What is the length of the longest chain that goes up in the order $3,1,4,2,5$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "For example $3,4,5$ or $1,2,5$."
+        },
+        {
+          "type": "numeric",
+          "q": "$n=10\\,000$ cards are mixed. What is the length of the longest chain that goes up, about?",
+          "answer": 200,
+          "tol": 12,
+          "explain": "$2\\sqrt n=200$. The mean is a little smaller, about $2\\sqrt n-1.77\\,n^{1/6}\\approx192$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How long must a chain that goes up or down be at least, among the numbers $1$ to $26$ in any order?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$26\\gt5^2$, so there is one with $6$ numbers.",
+          "hint": "Find the largest $k$ with $k^2\\lt26$."
         },
         {
           "type": "mcq",
-          "q": "The Tracy–Widom densities $F_\\beta'$ have negative mean and positive skewness. Compared to a Gaussian of matching mean and variance, the right tail of $F_\\beta'$ is:",
+          "q": "$N$ becomes $64$ times as large. How do the random changes of the largest eigenvalue of $H$ change (not divided by $\\sqrt N$)?",
           "choices": [
-            "Heavier (decays slower as $s\\to\\infty$).",
-            "Lighter (decays faster as $s\\to\\infty$).",
-            "Identical to the Gaussian's right tail.",
-            "Discontinuous."
+            "They become half as large.",
+            "They stay the same.",
+            "They become $8$ times as large.",
+            "They become $64$ times as small."
           ],
-          "answer": 1,
-          "explain": "The right tail decays like $\\exp(-cs^{3/2})$. With the matched-Gaussian variance $\\approx 0.81$, the Gaussian's $\\exp(-s^2/(2\\sigma^2))$ has a much sharper coefficient, so for the moderate $s$ a learner actually sees on the plot the TW right tail is lighter (the Gaussian curve falls off faster than the TW once you go a couple of $\\sigma$ above the mode). The left tail of $F_2$ behaves like $\\exp(-|s|^3/24)$, which is lighter than Gaussian asymptotically but heavier on the moderate-$|s|$ window — the long, slow drift inward you see in the bulk-edge picture. The asymmetry between the two tails is what makes the skewness positive."
+          "answer": 0,
+          "explain": "They have the size $N^{-1/6}$, and $64^{1/6}=2$.",
+          "hint": "$N^{1/6}(\\lambda-2\\sqrt N)$ has a fixed law."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it more improbable to find the largest eigenvalue far inside than far outside?",
+          "choices": [
+            "The semicircle is higher outside.",
+            "Eigenvalues are always positive.",
+            "To be far inside, all other eigenvalues must be pushed in too.",
+            "The entries are normal."
+          ],
+          "answer": 2,
+          "explain": "One eigenvalue can leave the others alone. But if the largest one lies inside, no other one may lie outside.",
+          "hint": "Where are the other eigenvalues in the two cases?"
         }
       ]
     },
@@ -145,34 +264,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Two subalgebras $\\mathcal{B}_1,\\mathcal{B}_2$ of a tracial $\\ast$-algebra $(\\mathcal{A},\\tau)$ are <em>free</em> iff $\\tau(b_1 b_2\\cdots b_k)=0$ for every alternating word with $b_i\\in\\mathcal{B}_{\\epsilon(i)}$, $\\epsilon(i)\\ne\\epsilon(i+1)$, and which extra condition?",
+          "q": "$A$ and $B$ are diagonal with the entries $\\pm1$. Which eigenvalues can $A+B$ have?",
           "choices": [
-            "$\\tau(b_i)=0$ for every $i$.",
-            "$b_1\\cdots b_k=0$.",
-            "Every $b_i$ is self-adjoint.",
-            "The word length $k$ is even."
+            "All numbers between $-2$ and $2$",
+            "$-1$ and $1$",
+            "$-2$, $0$ and $2$",
+            "Only $0$"
           ],
-          "answer": 0,
-          "explain": "Freeness demands the trace of an alternating word in <em>centred</em> elements vanishes. This is the noncommutative analogue of $\\mathbb{E}[\\prod X_i]=\\prod\\mathbb{E} X_i=0$ for centred independent variables — but alternation is essential because the algebra is noncommutative."
-        },
-        {
-          "type": "mcq",
-          "q": "The $R$-transform $R_\\mu$ linearises which operation on free random variables?",
-          "choices": [
-            "Free multiplicative convolution $\\mu\\boxtimes\\nu$.",
-            "Free additive convolution $\\mu\\boxplus\\nu$.",
-            "Classical convolution $\\mu*\\nu$.",
-            "Free compression $\\mu_{[p,q]}$."
-          ],
-          "answer": 1,
-          "explain": "$R_{\\mu\\boxplus\\nu}=R_\\mu+R_\\nu$ — the free additive convolution becomes simple sum of $R$-transforms, exactly as $\\log\\hat\\varphi_{\\mu*\\nu}=\\log\\hat\\varphi_\\mu+\\log\\hat\\varphi_\\nu$ does for classical convolution. The $S$-transform plays the same role for free <em>multiplicative</em> convolution $\\boxtimes$."
+          "answer": 2,
+          "explain": "One adds the diagonal entries."
         },
         {
           "type": "numeric",
-          "q": "Let $\\mu_1=\\mu_2=\\rho_1$ be the standard semicircle of radius $1$. The free additive convolution $\\mu_1\\boxplus\\mu_2$ is the semicircle of what radius?",
-          "answer": 1.41421356,
-          "tol": 1e-4,
-          "explain": "Semicircles are stable under $\\boxplus$ with the rule $\\rho_{r_1}\\boxplus\\rho_{r_2}=\\rho_{\\sqrt{r_1^2+r_2^2}}$, equivalently $R_{\\rho_r}(z)=r^2 z/4$ so $R_{\\rho_1}+R_{\\rho_1}=z/2$, which is the $R$-transform of $\\rho_{\\sqrt 2}$. Radius $\\sqrt 2\\approx 1.414$."
+          "q": "Two free semicircles have the variances $3$ and $1$. What is the variance of the sum?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The $R$-transforms $3w$ and $w$ add up to $4w$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which law plays the role of the bell curve in free probability?",
+          "choices": [
+            "The semicircle",
+            "The uniform law",
+            "The law of Tracy and Widom",
+            "The law of Marchenko and Pastur"
+          ],
+          "answer": 0,
+          "explain": "Sums of many free elements, divided by $\\sqrt n$, go to the semicircle."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$a$ and $b$ are free with $\\tau(a)=\\tau(b)=0$ and $\\tau(a^2)=\\tau(b^2)=1$. What is $\\tau(a^2b^2)$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Write $a^2=1+p$ and $b^2=1+q$ with $\\tau(p)=\\tau(q)=0$. Then $\\tau(a^2b^2)=1+0+0+\\tau(pq)=1$.",
+          "hint": "Subtract the means of $a^2$ and $b^2$ first."
+        },
+        {
+          "type": "numeric",
+          "q": "The same $a$ and $b$. What is $\\tau\\bigl((a+b)^2\\bigr)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\tau(a^2)+\\tau(ab)+\\tau(ba)+\\tau(b^2)=1+0+0+1$.",
+          "hint": "What is $\\tau(ab)$ for free elements with the mean $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two free elements commute with each other, and $\\tau(a)=\\tau(b)=0$. What follows?",
+          "choices": [
+            "They are independent, and nothing else follows.",
+            "$\\tau(a^2)=\\tau(b^2)=1$",
+            "$a=b$",
+            "$\\tau(a^2)\\,\\tau(b^2)=0$"
+          ],
+          "answer": 3,
+          "explain": "Freeness gives $\\tau(abab)=0$ and $\\tau(a^2b^2)=\\tau(a^2)\\tau(b^2)$. If $ab=ba$, the two are equal. So free elements commute only in trivial cases.",
+          "hint": "Compare $\\tau(abab)$ with $\\tau(a^2b^2)$."
         }
       ]
     },
@@ -181,39 +331,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which feature of the entry distribution is enough to determine the limiting eigenvalue density of a Wigner matrix?",
+          "q": "What does universality mean here?",
           "choices": [
-            "All moments up to order $\\log N$.",
-            "Mean and variance only (plus a finite-moment condition).",
-            "The full distribution.",
-            "Skewness and kurtosis."
+            "All matrices have the same eigenvalues.",
+            "For large matrices the statistics of the gaps do not depend on the distribution of the entries.",
+            "The gaps are independent of each other.",
+            "The eigenvalues are the same for real and for complex entries."
           ],
           "answer": 1,
-          "explain": "The semicircle limit depends only on mean (zero) and variance (one), provided a finite-higher-moment condition holds. This is the global semicircle universality theorem — distributional fingerprints wash out, exactly as the CLT washes out the entry distribution for sums."
+          "explain": "It matters if the entries are real or complex, but not how they are distributed (if large values are rare enough)."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement true of the Erdős–Schlein–Yau / Tao–Vu local universality theorems.",
-          "choices": [
-            "The sine-kernel describes the bulk spacing distribution.",
-            "Local eigenvalue statistics in the bulk depend on the entry distribution only through its first two moments (under mild tail conditions).",
-            "Universality holds at the soft edge as well, with Tracy–Widom as the limit.",
-            "Universality holds only for Gaussian entries; non-Gaussian Wigner matrices have ensemble-specific local laws."
-          ],
-          "answer": [0, 1, 2],
-          "explain": "Bulk sine-kernel and edge Tracy–Widom are both universal across Wigner ensembles satisfying mild moment / tail conditions. The whole point of the universality theorems is that the limit law is <em>not</em> ensemble-specific."
+          "type": "numeric",
+          "q": "There is an eigenvalue at $0$. What is the density $1-\\bigl(\\frac{\\sin\\pi r}{\\pi r}\\bigr)^2$ of others at the distance $r=1$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$\\sin\\pi=0$. At the distance of the mean gap the density has its usual value."
         },
         {
           "type": "mcq",
-          "q": "The four-moment method of Tao–Vu proves universality by showing that:",
+          "q": "Points on a line have many tiny gaps and some very large holes. What are they probably?",
           "choices": [
-            "Wigner matrices with the same first four entry moments have asymptotically identical local eigenvalue statistics.",
-            "Every Wigner matrix has the same fourth moment.",
-            "GUE matrices are the only Wigner matrices with universal statistics.",
-            "Four eigenvalues suffice to determine the full spectrum."
+            "Eigenvalues of a real symmetric matrix",
+            "Independent random points",
+            "Eigenvalues of a complex Hermitian matrix",
+            "Points at equal distances"
           ],
-          "answer": 0,
-          "explain": "Tao–Vu's four-moment theorem: if two Wigner matrix distributions match in their first four moments (entry-wise), local eigenvalue statistics are asymptotically the same. Since any Wigner distribution can be moment-matched to GUE up to four moments, universality reduces to the GUE case (where everything is computed exactly via the Hermite kernel)."
+          "answer": 1,
+          "explain": "Eigenvalues repel each other, so they stand more regularly."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "There is an eigenvalue of a large GUE matrix at $0$ (mean gap $1$). What is the density of others at the distance $\\frac12$, to three decimals?",
+          "answer": 0.595,
+          "tol": 0.0006,
+          "explain": "$1-\\bigl(\\frac{1}{\\pi/2}\\bigr)^2=1-\\frac4{\\pi^2}\\approx0.5947$.",
+          "hint": "$\\sin\\frac\\pi2=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "A symmetric matrix of size $N=10\\,000$ has entries $\\pm1$, but one entry on the diagonal is $5000$. What happens to the largest eigenvalue?",
+          "choices": [
+            "It is about $200$, as for other matrices.",
+            "It is $0$.",
+            "It is about $5000+200$.",
+            "It is about $5000$."
+          ],
+          "answer": 3,
+          "explain": "$\\langle He,e\\rangle=5000$ for the vector $e$ of this place, so the largest eigenvalue is at least $5000$. The rest of the matrix changes this only a little: by about $\\frac N{5000}=2$.",
+          "hint": "Compute $\\langle He,e\\rangle$ for a unit vector $e$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which change of a random symmetric matrix changes the limit law of its gaps?",
+          "choices": [
+            "Normal entries instead of $\\pm1$",
+            "Entries that are three times as large",
+            "Another random choice of all entries",
+            "Complex Hermitian instead of real entries"
+          ],
+          "answer": 3,
+          "explain": "This changes $\\beta$ from $1$ to $2$. A factor $3$ multiplies all gaps, but we scale the mean gap to $1$.",
+          "hint": "What does the number $\\beta$ depend on?"
         }
       ]
     },
@@ -221,41 +402,71 @@
       "title": "Katz–Sarnak symmetry",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each natural $L$-function family to its Katz–Sarnak symmetry type.",
-          "left": ["$U(N)$ unitary", "$\\mathrm{USp}(2N)$ symplectic", "$O^+(2N)$ even orthogonal", "$O^-(2N+1)$ odd orthogonal"],
-          "right": [
-            "$L(s,E)$ with global root number $w(E)=-1$",
-            "quadratic Dirichlet $L(s,\\chi_d)$",
-            "the singleton $\\{\\zeta\\}$",
-            "$L(s,E)$ with global root number $w(E)=+1$"
+          "type": "mcq",
+          "q": "Which points do the scaled zeros of the zeta function resemble, high up on the critical line?",
+          "choices": [
+            "Eigenvalues of large complex Hermitian random matrices",
+            "Points at equal distances",
+            "Independent points",
+            "Prime numbers"
           ],
-          "answer": [3, 1, 0, 2],
-          "explain": "$\\zeta$ alone gives unitary statistics (Montgomery's pair correlation). Quadratic Dirichlet $L$-functions form a symplectic family with a forced sign in their functional equation. Elliptic-curve $L$-functions split by root number: $w(E)=+1$ gives even orthogonal $O^+$ (no forced zero at $s=\\tfrac12$), $w(E)=-1$ gives odd orthogonal $O^-$ (forced zero at $s=\\tfrac12$, contributing a $\\delta_0$ to the one-level density)."
+          "answer": 0,
+          "explain": "This is the conjecture of Montgomery, and the computations of Odlyzko support it very well."
         },
         {
           "type": "mcq",
-          "q": "Montgomery's 1972 pair-correlation function for the non-trivial zeros of $\\zeta(s)$ is $R_2(\\alpha)=1-\\bigl(\\tfrac{\\sin\\pi\\alpha}{\\pi\\alpha}\\bigr)^2$. Dyson recognised this immediately as the pair correlation of which random-matrix ensemble?",
+          "q": "What is known about Montgomery's conjecture?",
           "choices": [
-            "Gaussian Orthogonal Ensemble (GOE)",
-            "Gaussian Unitary Ensemble (GUE)",
-            "Gaussian Symplectic Ensemble (GSE)",
-            "Poisson process"
+            "It is proved completely.",
+            "It is known to be false.",
+            "A part is proved under the Riemann hypothesis, and computations agree with it.",
+            "It follows from the prime number theorem."
           ],
-          "answer": 1,
-          "explain": "The $1-\\mathrm{sinc}^2$ kernel is the pair correlation of GUE eigenvalues — the unitary $\\beta=2$ symmetry class. Odlyzko's computations of millions of $\\zeta$-zeros agree with GUE statistics to many decimals, supporting the Hilbert–Pólya / Montgomery–Odlyzko picture that the zeros are eigenvalues of an unidentified self-adjoint operator with GUE-like statistics."
+          "answer": 2,
+          "explain": "Montgomery proved it for a restricted class of test functions."
+        },
+        {
+          "type": "numeric",
+          "q": "An $L$-function has the sign $-1$ in its functional equation. What is its value at the centre?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The functional equation says there $\\Lambda(\\frac12)=-\\Lambda(\\frac12)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the mean gap $\\frac{2\\pi}{\\ln(T/2\\pi)}$ of the zeros at the height $T=2\\pi e^{10}$, to three decimals?",
+          "answer": 0.628,
+          "tol": 0.0006,
+          "explain": "$\\frac{2\\pi}{10}\\approx0.6283$.",
+          "hint": "What is $\\ln(T/2\\pi)$?"
         },
         {
           "type": "mcq",
-          "q": "Over function fields $\\mathbb{F}_q(t)$, the Katz–Sarnak symmetry assignment is:",
+          "q": "In which family should zeros very close to the centre $\\frac12$ be especially rare?",
           "choices": [
-            "A heuristic, supported by partial results.",
-            "A theorem, proved via Deligne's equidistribution and Katz's geometric monodromy computations.",
-            "False for elliptic-curve families.",
-            "Equivalent to GRH over $\\mathbb{F}_q(t)$."
+            "All characters modulo $q$, unitary type",
+            "Modular forms with the sign $+1$, even orthogonal type",
+            "Quadratic characters, symplectic type",
+            "Modular forms with the sign $-1$, odd orthogonal type"
           ],
-          "answer": 1,
-          "explain": "On the function-field side the $L$-functions are polynomials in $T=q^{-s}$ with roots on $|T|=q^{-1/2}$ (Weil), and the Frobenius angles equidistribute against the Haar measure of the geometric monodromy group — exactly Katz–Sarnak. Over number fields the same statement is a conjecture; the function-field calculation is the heuristic engine that motivated the conjecture."
+          "answer": 2,
+          "explain": "The density $1-\\frac{\\sin2\\pi x}{2\\pi x}$ is $0$ at $x=0$. For the sign $-1$ there is even always a zero at the centre.",
+          "hint": "Put $x=0$ into the densities of the table."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can Katz and Sarnak prove more over finite fields?",
+          "choices": [
+            "There the zeros are eigenvalues of a matrix, the one of the Frobenius map.",
+            "There the $L$-functions have no zeros.",
+            "The Riemann hypothesis is false there.",
+            "There are only finitely many $L$-functions."
+          ],
+          "answer": 0,
+          "explain": "For the ordinary zeta function nobody has found such a matrix. To find it would be a great step towards the Riemann hypothesis.",
+          "hint": "Where do the zeros come from in that case?"
         }
       ]
     }

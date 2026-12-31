@@ -1,0 +1,338 @@
+{
+  "topic": "noncommutative-geometry",
+  "quizzes": {
+    "ncg-algebras": {
+      "title": "Noncommutative spaces as C*-algebras",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What corresponds to a point of $X$ in the algebra $C(X)$?",
+          "choices": [
+            "an element $f$ of the algebra with $f^2=f$ and $f\\ne0$",
+            "a map to $\\mathbb C$ that respects sums, products and the unit",
+            "an element of the algebra that has an inverse"
+          ],
+          "answer": 1,
+          "explain": "It is the evaluation $f\\mapsto f(x)$.",
+          "hint": "What can one do with a function and a point?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many maps $M_2(\\mathbb C)\\to\\mathbb C$ respect sums, products and the unit?",
+          "answer": 0,
+          "tol": 1e-06,
+          "explain": "The kernel would be an ideal, and $M_2(\\mathbb C)$ has none except $0$ and itself. A map with the kernel $0$ is impossible too: $\\mathbb C$ is commutative, but $M_2(\\mathbb C)$ is not. So this algebra has no points in this sense.",
+          "hint": "What would the kernel be?"
+        },
+        {
+          "type": "mcq",
+          "q": "$C(X)$ has a quotient algebra $B$. What is $B$ geometrically?",
+          "choices": [
+            "the functions on a closed subset of $X$",
+            "the functions on a quotient of $X$",
+            "the functions on a covering of $X$"
+          ],
+          "answer": 0,
+          "explain": "Restriction of functions to a closed subset is surjective. Quotient spaces correspond to subalgebras.",
+          "hint": "What happens to functions that vanish on a subset?"
+        }
+      ]
+    },
+    "ncg-quotients": {
+      "title": "Bad quotients and crossed products",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many points does an orbit of the rotation by $\\theta=\\tfrac6{15}$ have?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "In lowest terms $\\theta=\\tfrac25$.",
+          "hint": "Reduce the fraction."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are there no interesting continuous functions on the space of orbits of an irrational rotation?",
+          "choices": [
+            "Each orbit is dense, so a continuous function that is constant on it is constant.",
+            "There are only finitely many orbits, so the quotient is too small.",
+            "Two orbits can cross, so the quotient does not exist as a set."
+          ],
+          "answer": 0,
+          "explain": "There are infinitely many orbits, but each one comes near to every point.",
+          "hint": "What did the second goal show?"
+        },
+        {
+          "type": "mcq",
+          "q": "Three points are equivalent to one another. Which algebra replaces the functions on the quotient?",
+          "choices": [
+            "the $3\\times3$ matrices",
+            "$\\mathbb C^3$",
+            "the polynomials in three variables"
+          ],
+          "answer": 0,
+          "explain": "There is one entry for each pair of equivalent points.",
+          "hint": "Look at the example with two points."
+        }
+      ]
+    },
+    "ncg-torus": {
+      "title": "The noncommutative torus",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is $UV^2U^{-1}$ in $A_\\theta$?",
+          "choices": [
+            "$V^2$",
+            "$e^{2\\pi i\\theta}V^2$",
+            "$e^{4\\pi i\\theta}V^2$"
+          ],
+          "answer": 2,
+          "explain": "$UV^2U^{-1}=(UVU^{-1})^2=(e^{2\\pi i\\theta}V)^2$.",
+          "hint": "Write it as a square."
+        },
+        {
+          "type": "numeric",
+          "q": "How many gaps does the spectrum have for $\\theta=\\tfrac38$?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "There are eight bands, and the two in the middle touch. So $7-1$ gaps are left.",
+          "hint": "What happens at the energy $0$ for even $q$?"
+        },
+        {
+          "type": "mcq",
+          "q": "For which $\\theta$ is $A_\\theta$ commutative?",
+          "choices": [
+            "for all integers",
+            "for all rational numbers",
+            "for no $\\theta$"
+          ],
+          "answer": 0,
+          "explain": "$UV=VU$ means $e^{2\\pi i\\theta}=1$.",
+          "hint": "When is the factor equal to $1$?"
+        }
+      ]
+    },
+    "ncg-trace": {
+      "title": "Projections with irrational trace",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $\\theta=\\sqrt2-1\\approx0.414$. Which number is the trace of a projection in $A_\\theta$?",
+          "choices": [
+            "$\\tfrac12$",
+            "$1-2\\theta\\approx0.172$",
+            "$1+\\theta\\approx1.414$"
+          ],
+          "answer": 1,
+          "explain": "It has the form $m+n\\theta$ and lies between $0$ and $1$. $\\tfrac12$ is not of this form, because $\\theta$ is irrational.",
+          "hint": "Which numbers have the form $m+n\\theta$, and which of them lie in $[0,1]$?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\tau\\bigl((U+U^{-1})^2\\bigr)$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$(U+U^{-1})^2=U^2+2+U^{-2}$. The trace takes the constant term.",
+          "hint": "Expand the square."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the space $S^1$ have no functions that are projections, except $0$ and $1$?",
+          "choices": [
+            "It is connected.",
+            "Its trace is not unique.",
+            "Its algebra is not simple."
+          ],
+          "answer": 0,
+          "explain": "A projection is a function with the values $0$ and $1$. If it is continuous, it is constant on a connected space.",
+          "hint": "Which values can a function with $f^2=f$ take?"
+        }
+      ]
+    },
+    "ncg-cyclic": {
+      "title": "Cyclic cohomology",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is a cyclic cocycle of the degree $0$?",
+          "choices": [
+            "a homomorphism to $\\mathbb C$",
+            "a linear map with $\\varphi(xy)=\\varphi(yx)$",
+            "a linear map with $\\varphi(1)=0$"
+          ],
+          "answer": 1,
+          "explain": "The first condition says nothing for $n=0$, and the second one is $\\varphi(a_0a_1)-\\varphi(a_1a_0)=0$.",
+          "hint": "Put $n=0$ into both conditions."
+        },
+        {
+          "type": "numeric",
+          "q": "A projection in $A_\\theta$ has the trace $3-5\\theta$. What is the absolute value of its number $\\varphi(p,p,p)$?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "The number is $\\pm n$ for the trace $m+n\\theta$.",
+          "hint": "Which of the two integers does the cocycle see?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the Hall conductance not change if the material changes a little?",
+          "choices": [
+            "The trace of a projection in any algebra of operators is an integer.",
+            "Impurities have no influence on the electrons in a magnetic field.",
+            "It depends only on the class of a projection in K-theory, and it is an integer."
+          ],
+          "answer": 2,
+          "explain": "An integer cannot change continuously, as long as the gap stays open.",
+          "hint": "What does a cocycle see of a projection?"
+        }
+      ]
+    },
+    "ncg-distance": {
+      "title": "Spectral triples",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "On a circle with $D=-i\\tfrac d{dx}$, what is $\\|[D,f]\\|$?",
+          "choices": [
+            "the largest value of $|f|$",
+            "the integral of $|f'|$",
+            "the largest value of $|f'|$"
+          ],
+          "answer": 2,
+          "explain": "$[D,f]$ is the multiplication by $-if'$.",
+          "hint": "Apply $Df-fD$ to a function $g$."
+        },
+        {
+          "type": "numeric",
+          "q": "Two points with $D=\\begin{pmatrix}0&4\\\\4&0\\end{pmatrix}$. What is their distance?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "The distance is $\\tfrac1m$ with $m=4$.",
+          "hint": "Which $|x-y|$ is allowed if $m|x-y|\\le1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "On a circle of the length $6$, what is the largest value of $|f(P)-f(Q)|$ if all slopes are at most $1$ and $Q$ lies $5$ to the right of $P$?",
+          "choices": [
+            "$5$",
+            "$6$",
+            "$1$"
+          ],
+          "answer": 2,
+          "explain": "The shorter way has the length $1$.",
+          "hint": "There are two ways from $P$ to $Q$."
+        }
+      ]
+    },
+    "ncg-dimension": {
+      "title": "Weyl’s law and the Dixmier trace",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The number $N(\\lambda)$ grows like $7\\lambda^4$. What is the dimension of the space?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "The exponent of $\\lambda$ is the dimension.",
+          "hint": "Compare with the torus."
+        },
+        {
+          "type": "mcq",
+          "q": "The eigenvalues of a positive operator are $\\mu_k=\\tfrac3k$. What is its Dixmier trace?",
+          "choices": [
+            "$\\infty$",
+            "$0$",
+            "$3$"
+          ],
+          "answer": 2,
+          "explain": "$\\sum_{k\\le K}\\tfrac3k$ grows like $3\\log K$.",
+          "hint": "How does the harmonic series grow?"
+        },
+        {
+          "type": "mcq",
+          "q": "The eigenvalues are $\\mu_k=\\tfrac1{k^2}$. What is the Dixmier trace?",
+          "choices": [
+            "$\\tfrac{\\pi^2}6$",
+            "$0$",
+            "$1$"
+          ],
+          "answer": 1,
+          "explain": "The sum converges, and it is divided by $\\log K$. So the Dixmier trace ignores everything that has a finite sum.",
+          "hint": "Divide a bounded number by $\\log K$."
+        }
+      ]
+    },
+    "ncg-assembly": {
+      "title": "The Baum–Connes conjecture",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which statement on projections follows if the assembly map is surjective for a group without elements of finite order?",
+          "choices": [
+            "$C_r^*(G)$ is commutative.",
+            "$C_r^*(G)$ has a projection with the trace $\\tfrac12$.",
+            "$C_r^*(G)$ has only the projections $0$ and $1$."
+          ],
+          "answer": 2,
+          "explain": "This is the statement of Kadison and Kaplansky.",
+          "hint": "Which conjecture follows from surjectivity?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is $C_r^*(\\mathbb Z)$?",
+          "choices": [
+            "the continuous functions on the circle",
+            "the integers with their sum",
+            "the bounded sequences of numbers"
+          ],
+          "answer": 0,
+          "explain": "Fourier series turn the shift by $1$ into the function $z$.",
+          "hint": "Which algebra does one unitary element generate?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $G$ have two elements. Then $C_r^*(G)$ is $\\mathbb C^2$. How many projections does it have?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "Each entry is $0$ or $1$. The group has an element of finite order, so this is no contradiction.",
+          "hint": "Which pairs $(x,y)$ satisfy $x^2=x$ and $y^2=y$?"
+        }
+      ]
+    },
+    "ncg-open": {
+      "title": "Counterexamples to Baum–Connes",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A group $G$ without elements of finite order has a projection in $C_r^*(G)$ besides $0$ and $1$. What follows?",
+          "choices": [
+            "The assembly map is not injective for $G$.",
+            "The assembly map is not surjective for $G$.",
+            "The Novikov conjecture is false for $G$."
+          ],
+          "answer": 1,
+          "explain": "Surjectivity would exclude such projections. The Novikov conjecture depends on injectivity.",
+          "hint": "Which half of the conjecture excludes projections?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the state of the Novikov conjecture at the end of 2026?",
+          "choices": [
+            "It has been refuted together with the Baum–Connes conjecture.",
+            "It is open, and known for many groups.",
+            "It has been proved for all groups."
+          ],
+          "answer": 1,
+          "explain": "No counterexample is known. Even the group whose assembly map is not injective after a tensor product with $\\mathbb Q$ satisfies it.",
+          "hint": "Did the new examples decide it?"
+        },
+        {
+          "type": "numeric",
+          "q": "Between the proposal of the conjecture and the first counterexamples without coefficients lie how many years?",
+          "answer": 44,
+          "tol": 1,
+          "explain": "$2026-1982=44$.",
+          "hint": "When did Baum and Connes propose it?"
+        }
+      ]
+    }
+  }
+}
