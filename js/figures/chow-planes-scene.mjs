@@ -192,8 +192,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: v,
         targets: [
-          { goal: 'Find the class of a curve with $C\\cdot C=0$.', setup, check: () => (!real() ? 'no curve has this class.' : N() === 0 || now()), hint: 'Take a line through $p$.', why: 'Two different lines through $p$ meet only in $p$. In the blow-up they meet $E$ in different points, so they have no common point any more.' },
-          { goal: 'Find the class of a curve with $C\\cdot C=-1$.', setup, check: () => (!real() ? 'no curve has this class.' : N() === -1 || now()), hint: 'Which curve lies over the point $p$?', why: 'This is $E$ itself, with $d=0$ and $m=-1$. No other curve has the same class. If there were one, both would have a number of common points that is not negative. So $E$ cannot be moved.' },
+          { goal: 'Find the class of a curve with $C\\cdot C=0$.', setup, check: () => (!real() ? 'no curve has this class.' : N() === 0 || now()), hint: 'Take a line through $p$.', why: 'For $d=m=1$ this is a line through $p$. Two different lines through $p$ meet only in $p$. In the blow-up they meet $E$ in different points, so they have no common point any more. The class $\\ell+E$ has the number $0$ too, because $1+2\\cdot0-1=0$.' },
+          { goal: 'Find the class of a curve with $C\\cdot C=-1$.', setup, check: () => (!real() ? 'no curve has this class.' : N() === -1 || now()), hint: 'Which curve lies over the point $p$?', why: 'This is $E$ itself, with $d=0$ and $m=-1$. No other curve has the same class. If there were one, both would have a number of common points that is not negative. So $E$ is alone in its class.' },
           { goal: 'Make $C\\cdot C=2$.', setup, impossible: true, check: now, why: 'We need $(d-m)(d+m)=2$. The factors differ by $2m$, so both are even or both are odd. If both are even, the product is a multiple of $4$. If both are odd, it is odd.' },
         ],
         onSelect: () => draw(),
