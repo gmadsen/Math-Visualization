@@ -588,6 +588,19 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
+    // Étale cohomology. Plane figures of js/figures/etale-planes.mjs: points to drag, tapped cells, sliders, buttons.
+    page: 'etale-cohomology.html',
+    interact: [
+      { widget: 'w-et-cover', drag: '#w-et-cover-board [data-key="t"]', by: [-60, 0] },
+      { widget: 'w-et-roots', click: '#ro-p [data-v="7"]' },
+      { widget: 'w-et-circle', click: '#ci-m [data-v="-1"]' },
+      { widget: 'w-et-counts', drag: '#w-et-counts-board [data-key="α"]', by: [-70, 0] },
+      { widget: 'w-et-surface', click: '#w-et-surface-board [data-key="minus"]' },
+      { widget: 'w-et-torsion', click: '#to-o [data-v="false"]' },
+    ],
+    quiz: 'etale-morphism',
+  },
+  {
     // Sheaves. Plane figures of js/figures/sheaf-planes.mjs: points to drag, tapped cells, buttons.
     page: 'sheaves.html',
     interact: [
