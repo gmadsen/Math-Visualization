@@ -1705,6 +1705,53 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Thermodynamics and heat. The figure module js/figures/heat-charts.mjs: a cycle, Carnot's engine, van der Waals' curve, a rod.
+    page: 'thermodynamics.html',
+    interact: [
+      { widget: 'w-cycle', keys: '#w-cycle-board [data-mark=c]', press: ['ArrowDown'], verify: goalState('open') },
+      { widget: 'w-cycle', keys: '#w-cycle-board [data-mark=c]', press: ['ArrowDown'], verify: goalState('met') },
+      { widget: 'w-engine', keys: '#w-engine-l', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-vapour', keys: '#w-vapour-p', press: Array(10).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-rod', keys: '#w-rod-a', press: ['ArrowLeft', 'ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-clausius', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-clausius', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-cycle#1 met', 'goal w-engine#1 met', 'goal w-vapour#1 met', 'goal w-rod#1 met', 'prediction w-clausius#2 correct'],
+    quiz: 'thd-energy',
+  },
+  {
+    // Differential Galois theory. The figure module js/figures/monodromy-charts.mjs: walks around 0, a series, integrals, triangles.
+    page: 'differential-galois-theory.html',
+    interact: [
+      { widget: 'w-loops', keys: '#w-loops-k', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'w-loops', keys: '#w-loops-b', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-series', keys: '#w-series-c', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-integral', keys: '#w-integral-board [data-mark=w]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-triangle', keys: '#w-triangle-l', press: ['ArrowLeft'], verify: goalState('open') },
+      { widget: 'w-triangle', keys: '#w-triangle-n', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-gauss', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-gauss', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-loops#1 met', 'goal w-series#1 met', 'goal w-integral#1 met', 'goal w-triangle#1 met', 'prediction w-gauss#2 correct'],
+    quiz: 'dgt-liouville',
+  },
+  {
+    // Nonstandard analysis. The figure module js/figures/hyperreal-charts.mjs: a microscope, products, one piece decides, a walk.
+    page: 'nonstandard-analysis.html',
+    interact: [
+      { widget: 'w-zoom', keys: '#w-zoom-a', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'w-zoom', keys: '#w-zoom-z', press: Array(9).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-sizes', keys: '#w-sizes-c', press: Array(4).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-sizes', keys: '#w-sizes-q', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-vote', keys: '#w-vote-r', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-walk', keys: '#w-walk-e', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-bolzano', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-bolzano', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-zoom#1 met', 'goal w-sizes#1 met', 'goal w-vote#1 met', 'goal w-walk#1 met', 'prediction w-bolzano#2 correct'],
+    quiz: 'nsa-infinitesimals',
+  },
+  {
     // Inequalities. The figure module js/figures/inequality-charts.mjs: means, two areas, triples, averages.
     page: 'inequalities.html',
     interact: [
@@ -3866,6 +3913,9 @@ const PHONE_PAGES = [
   { page: 'topological-vector-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'hardy-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'inequalities.html', phone: true, check: phoneWidthCheck },
+  { page: 'nonstandard-analysis.html', phone: true, check: phoneWidthCheck },
+  { page: 'differential-galois-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'thermodynamics.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'updates.html', phone: true, meta: true, check: async (page) => {
