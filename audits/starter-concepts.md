@@ -12,11 +12,11 @@ reach into upstream foundations or stay within their own cluster.
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
 | Logic & Foundations | 76 | 108 | 15 | 32 | 0.197 |
-| Algebra & homological | 202 | 310 | 29 | 159 | 0.144 |
+| Algebra & homological | 202 | 310 | 29 | 157 | 0.144 |
 | Higher categories & toposes | 54 | 79 | 30 | 5 | 0.556 |
 | Analysis | 333 | 571 | 83 | 129 | 0.249 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
+| Geometry & topology | 208 | 333 | 52 | 120 | 0.250 |
 | Number theory | 172 | 231 | 76 | 43 | 0.442 |
 | Modular forms & L-functions | 116 | 174 | 63 | 39 | 0.543 |
 | Algebraic geometry | 236 | 357 | 85 | 39 | 0.360 |
@@ -25,7 +25,7 @@ reach into upstream foundations or stay within their own cluster.
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
 | Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
-## EMPTY — concepts with no prereqs (9)
+## EMPTY — concepts with no prereqs (10)
 
 Concepts whose `prereqs` field is `[]` and whose owning topic is *not*
 a foundation/prereq topic. Almost always indicates a missing cross-
@@ -43,6 +43,7 @@ at brand-new progress alongside genuine entry points like
 | discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
 | game-theory | `gt-normal-form` | Games and dominated choices |
+| knot-polynomials | `kp-knots-and-links` | Knots, links and diagrams |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
 ## THIN-NEW — new-arc concepts with intra-topic-only prereqs (13)

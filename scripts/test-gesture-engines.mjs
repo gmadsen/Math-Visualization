@@ -303,7 +303,6 @@ const BOOT_ONLY = [
   'complex-map-2d',
   'eigenvector-explorer-2d',
   'functional-equation-mirror',
-  'knot-crossing-toggle',
   'osculating-circle-2d',
   'q-learning-grid-world',
   'sampling-box',

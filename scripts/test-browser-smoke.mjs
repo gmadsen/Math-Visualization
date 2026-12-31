@@ -1402,6 +1402,23 @@ const PAGES = [
     quiz: 'pure-hodge-structure',
   },
   {
+    // Knot polynomials, on the teaching patterns.
+    page: 'knot-polynomials.html',
+    interact: [
+      { widget: 'w-kn-cross', click: '[data-key="x0"]' },
+      { widget: 'w-kn-moves', click: '#kn-m [data-v="three"]' },
+      { widget: 'w-kn-colors', click: '[data-key="s1"]' },
+      { widget: 'w-kn-states', click: '[data-key="x1"]' },
+      { widget: 'w-kn-flip', click: '[data-key="x0"]' },
+      { widget: 'w-kn-bands', range: '#kn-p' },
+      { widget: 'w-kn-skein', range: '#kn-n' },
+      { widget: 'w-kn-spin', click: '[data-key="t0"]' },
+      { widget: 'w-kn-double', click: '[data-key="x1"]' },
+      { widget: 'w-kn-table', click: '[data-key="x0"]' },
+    ],
+    quiz: 'kp-knots-and-links',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

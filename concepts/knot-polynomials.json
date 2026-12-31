@@ -5,12 +5,10 @@
   "concepts": [
     {
       "id": "kp-knots-and-links",
-      "title": "Knots and links",
+      "title": "Knots, links and diagrams",
       "anchor": "knots",
-      "prereqs": [
-        "fundamental-group"
-      ],
-      "blurb": "An embedding $S^1 \\hookrightarrow S^3$ up to ambient isotopy; a link is the same with finitely many disjoint circles. Orientations distinguish a knot from its mirror and reverse, and the unknot is the equivalence class containing the round circle.",
+      "prereqs": [],
+      "blurb": "A knot is a closed curve in space, up to movements without cutting. A diagram shows it in the plane, with a gap at each lower strand. The crossing number is the smallest number of crossings.",
       "tags": [
         "foundation",
         "classification"
@@ -18,55 +16,77 @@
     },
     {
       "id": "kp-reidemeister-moves",
-      "title": "Reidemeister moves",
+      "title": "Reidemeister moves and the writhe",
       "anchor": "reidemeister",
       "prereqs": [
         "kp-knots-and-links"
       ],
-      "blurb": "Two planar diagrams represent ambient-isotopic knots iff they are connected by a finite sequence of three local moves R1 (twist/untwist), R2 (poke), R3 (slide). Reidemeister's theorem turns 3D isotopy into a combinatorial rewrite system on diagrams.",
+      "blurb": "Two diagrams show the same knot exactly if three kinds of movements connect them. The writhe, the sum of the signs of the crossings, changes only under the first one.",
       "tags": [
         "classification",
         "foundation"
       ]
     },
     {
-      "id": "kp-alexander-polynomial",
-      "title": "Alexander polynomial",
-      "anchor": "alexander",
+      "id": "kp-three-colors",
+      "title": "Colouring with three colours",
+      "anchor": "three-colors",
       "prereqs": [
-        "kp-reidemeister-moves",
-        "singular-homology",
-        "algebraic-structures"
+        "kp-reidemeister-moves"
       ],
-      "blurb": "The first knot polynomial: $\\Delta_K(t) \\in \\mathbb{Z}[t, t^{-1}]$ extracted from a Seifert matrix $V$ via $\\det(V - tV^T)$, well-defined up to $\\pm t^k$. Symmetric: $\\Delta_K(t^{-1}) = \\Delta_K(t)$ up to sign and a power of $t$. Detects unknotting only sometimes — fails on the Conway and Kinoshita–Terasaka knots.",
+      "blurb": "Give each strand one of three colours, such that at each crossing there is one colour or all three. The trefoil can be coloured with more than one colour and the unknot can't. So the trefoil can't be untied.",
       "tags": [
-        "duality",
-        "cohomology"
+        "foundation"
+      ]
+    },
+    {
+      "id": "kp-kauffman-bracket",
+      "title": "The bracket of Kauffman",
+      "anchor": "bracket",
+      "prereqs": [
+        "kp-reidemeister-moves"
+      ],
+      "blurb": "Cut each crossing open in one of two ways. The sum of $A^{a-b}d^{k-1}$ over all states, with $d=-A^2-A^{-2}$, does not change under the second and the third movement.",
+      "tags": [
+        "foundation"
       ]
     },
     {
       "id": "kp-jones-polynomial",
-      "title": "Jones polynomial",
+      "title": "The Jones polynomial",
       "anchor": "jones",
       "prereqs": [
-        "kp-reidemeister-moves",
-        "algebraic-structures"
+        "kp-kauffman-bracket"
       ],
-      "blurb": "$V_K(q) \\in \\mathbb{Z}[q^{1/2}, q^{-1/2}]$ defined by Kauffman's state-sum bracket plus a writhe normalization. Distinguishes the trefoil from its mirror — something Alexander cannot do — and is categorified by Khovanov homology, whose graded Euler characteristic recovers $V_K$.",
+      "blurb": "With the factor $(-A^3)^{-w}$ and $t=A^{-4}$ the bracket becomes an invariant $V(t)$. In the mirror $t$ becomes $t^{-1}$. So the two trefoils are different knots.",
       "tags": [
         "classification",
         "cohomology"
       ]
     },
     {
+      "id": "kp-alexander-polynomial",
+      "title": "The Alexander polynomial",
+      "anchor": "alexander",
+      "prereqs": [
+        "kp-reidemeister-moves",
+        "singular-homology"
+      ],
+      "blurb": "Each knot is the border of a surface with two sides. The winding numbers of its loops give a matrix $M$ and the polynomial $\\Delta=\\det(t^{1/2}M-t^{-1/2}M^T)$, which bounds the genus from below.",
+      "tags": [
+        "duality",
+        "cohomology"
+      ]
+    },
+    {
       "id": "kp-homfly-polynomial",
-      "title": "HOMFLY polynomial",
+      "title": "The HOMFLY polynomial",
       "anchor": "homfly",
       "prereqs": [
         "kp-alexander-polynomial",
         "kp-jones-polynomial"
       ],
-      "blurb": "A two-variable invariant $P_K(\\alpha, z) \\in \\mathbb{Z}[\\alpha^{\\pm 1}, z^{\\pm 1}]$ defined by a single skein relation $\\alpha P(L_+) - \\alpha^{-1} P(L_-) = z\\, P(L_0)$ with $P(\\text{unknot}) = 1$. Specialises to Alexander at $\\alpha = 1$ and to Jones at $\\alpha = q^{-1}$, $z = q^{1/2} - q^{-1/2}$.",
+      "blurb": "The rule $a\\,P(L_+)-a^{-1}P(L_-)=z\\,P(L_0)$ for three diagrams that differ at one place determines a polynomial in two letters. It contains the polynomials of Alexander and Jones.",
       "tags": [
         "classification",
         "duality"
@@ -74,12 +94,12 @@
     },
     {
       "id": "kp-quantum-invariants",
-      "title": "Quantum invariants",
+      "title": "Braids and the Yang–Baxter equation",
       "anchor": "quantum",
       "prereqs": [
         "kp-jones-polynomial"
       ],
-      "blurb": "Each ribbon (modular tensor) category supplies a knot invariant by reading a diagram as a morphism: each crossing becomes the $R$-matrix, each cap/cup becomes evaluation/coevaluation. The Jones polynomial is the invariant for $U_q(\\mathfrak{sl}_2)$ on the standard 2-dim rep; HOMFLY comes from $U_q(\\mathfrak{sl}_n)$.",
+      "blurb": "Put arrows on the strands of a braid and multiply numbers at the crossings. The Yang–Baxter equation says that the third movement does not matter. The closed braid gives the Jones polynomial.",
       "tags": [
         "functoriality",
         "group-action",
@@ -88,13 +108,12 @@
     },
     {
       "id": "kp-vassiliev-invariants",
-      "title": "Vassiliev (finite-type) invariants",
+      "title": "Invariants of finite order",
       "anchor": "vassiliev",
       "prereqs": [
-        "kp-jones-polynomial",
-        "kp-homfly-polynomial"
+        "kp-jones-polynomial"
       ],
-      "blurb": "Extend a knot invariant $V$ to <em>singular knots</em> (immersions with finitely many transverse double points) by the skein $V(K_\\times) = V(K_+) - V(K_-)$. $V$ has <em>type $\\le n$</em> if it vanishes on knots with $\\ge n+1$ double points; the quotients $\\mathcal{V}_n / \\mathcal{V}_{n-1}$ are finite-dimensional and combinatorially controlled by chord diagrams modulo 4T relations. Coefficients of Conway, Jones, and HOMFLY (after suitable expansion in $h$) are Vassiliev. The Kontsevich integral is a universal type-finite invariant.",
+      "blurb": "An invariant is extended to curves with double points by $v(+)-v(-)$. It has the order at most $m$ if it is $0$ for more than $m$ double points. The coefficients of $V(e^h)$ are of this kind.",
       "tags": [
         "classification",
         "finiteness"
@@ -102,13 +121,13 @@
     },
     {
       "id": "kp-khovanov-homology",
-      "title": "Khovanov homology",
+      "title": "The table of Khovanov",
       "anchor": "khovanov",
       "prereqs": [
         "kp-jones-polynomial",
         "chain-complexes"
       ],
-      "blurb": "A categorification of the Jones polynomial: to each diagram $D$ of a link $L$ assign a bigraded chain complex $C^{i,j}(D)$ whose homotopy type is a link invariant. The graded Euler characteristic recovers Jones: $\\sum_{i,j} (-1)^i q^j \\dim H^{i,j}(L) = (q + q^{-1}) V_L(q^2)$. Distinguishes pairs Jones cannot, and detects the unknot (Kronheimer–Mrowka). The first link-homology theory; opens the door to Heegaard–Floer, knot Floer homology, and categorification across geometric topology.",
+      "blurb": "The circles of all states give vector spaces, and changing a cut gives maps between them. The homology is a table with $\\sum(-1)^iq^j\\dim H^{i,j}=(q+q^{-1})V(q^2)$. Only the unknot has a table with two entries.",
       "tags": [
         "cohomology",
         "classification",
