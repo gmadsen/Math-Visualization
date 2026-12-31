@@ -1742,6 +1742,23 @@ function proofStep(shown, step = 3) {
 // rendered KaTeX on the page.
 const META_PAGES = [
   {
+    // The updates of one field: chosen, kept over a reload, and undone by Back or the button.
+    page: 'updates.html',
+    check: async (page) => {
+      const rows = () => page.locator('.ru-card').count();
+      const all = await rows();
+      await page.locator('.chip[data-section-id="analysis"]').click();
+      const some = await rows();
+      assert(some > 0 && some < all, `Analysis lists ${some} of ${all} topics`);
+      await load(page, page.url());
+      assert(await rows() === some && /field=analysis/.test(page.url()), 'the field was lost on reload');
+      await page.locator('#list-state button').click();
+      assert(await rows() === all && !/field=/.test(page.url()), 'Show all fields did not');
+      await page.goBack();
+      assert(await rows() === some && await page.locator('#field').inputValue() === 'analysis', 'Back did not return to the field');
+    },
+  },
+  {
     // The cheatsheet's search: only sections with a match stay, here and in the rail, and a command copies itself.
     page: 'latex-cheatsheet.html',
     katex: true,
@@ -2291,6 +2308,13 @@ const PHONE_PAGES = [
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'updates.html', phone: true, meta: true, check: async (page) => {
+    await phoneWidthCheck(page);
+    await page.locator('#field').selectOption('learning-theory-and-data-science');
+    const bottom = await page.locator('.ru-card').first().evaluate((c) => c.getBoundingClientRect().bottom + scrollY);
+    assert(bottom < PHONE_VIEWPORT.height, `the first update of a field ends at ${Math.round(bottom)} px, below the first screen`);
+  } },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'search.html', phone: true, meta: true, check: searchPhoneCheck },
   { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
