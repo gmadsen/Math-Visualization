@@ -5,40 +5,66 @@
       "title": "Concentration on the sphere",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Which share of the volume of a ball in $\\mathbb R^{10}$ lies inside half of its radius, to four decimals?",
+          "answer": 0.001,
+          "tol": 0.00006,
+          "explain": "$2^{-10}=\\frac1{1024}\\approx0.00098$, which is $0.0010$ to four decimals."
+        },
+        {
           "type": "mcq",
-          "q": "Lévy's lemma asserts that a $1$-Lipschitz function $f:S^{n-1}\\to\\mathbb{R}$ concentrates near its median with what kind of tail?",
+          "q": "Two directions in $\\mathbb R^{1000}$ are chosen by chance. What angle do they probably have?",
           "choices": [
-            "Polynomial: $\\sigma(|f-\\mathrm{med}\\,f|>t)\\le C/t^{n}$",
-            "Sub-exponential: $\\sigma(|f-\\mathrm{med}\\,f|>t)\\le 2e^{-c(n-1)t}$",
-            "Sub-Gaussian: $\\sigma(|f-\\mathrm{med}\\,f|>t)\\le 2e^{-(n-1)t^{2}/2}$",
-            "No tail bound is uniform in $n$"
+            "Close to $0^\\circ$",
+            "Close to $45^\\circ$",
+            "Close to $90^\\circ$",
+            "Each angle is equally probable."
           ],
           "answer": 2,
-          "explain": "Lévy's lemma gives a Gaussian tail with rate $(n-1)/2$, so the deviation scale is $1/\\sqrt n$ — the higher the dimension, the tighter the concentration around the median."
+          "explain": "$\\langle x,y\\rangle$ is almost always close to $0$: its standard deviation is $\\frac1{\\sqrt{1000}}\\approx0.03$."
         },
         {
           "type": "mcq",
-          "q": "If $u,v$ are independent uniform random points on $S^{n-1}$, what is $\\mathbb{E}[\\langle u,v\\rangle^{2}]$?",
+          "q": "Which function on the sphere $S^{999}$ is almost constant?",
           "choices": [
-            "$0$",
-            "$1/n$",
-            "$1/\\sqrt{n}$",
-            "$1/2$"
+            "Each $1$-Lipschitz function",
+            "Each function that is $1$ on one half of the sphere and $0$ on the other",
+            "Each continuous function",
+            "Only constant functions"
           ],
-          "answer": 1,
-          "explain": "By symmetry $\\mathbb{E}[\\langle u,v\\rangle^{2}]=\\mathbb{E}[u_{1}^{2}]=1/n$. So $\\langle u,v\\rangle$ is concentrated on a window of width $1/\\sqrt n$ around $0$ — generic high-D vectors are almost orthogonal."
+          "answer": 0,
+          "explain": "This is Lévy's theorem. A continuous function may change very quickly, for example $\\sin(1000\\,x_1)$, and then the theorem says nothing useful."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A normal vector (mean $0$, variance $1$) has $2500$ independent entries. What is its length, about?",
+          "answer": 50,
+          "tol": 1,
+          "explain": "$|X|\\approx\\sqrt{2500}$.",
+          "hint": "What is the mean of $|X|^2$?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\mathbb E[x_1^2]$ for a uniform random point of $S^{n-1}$ with $n=400$?",
+          "answer": 0.0025,
+          "tol": 1e-7,
+          "explain": "The squares of the $400$ coordinates have the sum $1$ and all the same mean, so each has the mean $\\frac1{400}$.",
+          "hint": "What is the sum of the squares of all coordinates?"
         },
         {
           "type": "mcq",
-          "q": "Why is concentration on the sphere called the \"blessing of dimensionality\"?",
+          "q": "In $\\mathbb R^n$ one looks for many directions such that each two have an angle between $89^\\circ$ and $91^\\circ$. How does the possible number grow with $n$?",
           "choices": [
-            "Because volume grows with $n$, giving more room for clusters",
-            "Because Lipschitz functions are essentially constant on most of $S^{n-1}$, so empirical averages behave deterministically",
-            "Because every set has measure $1$ in the limit $n\\to\\infty$",
-            "Because the curse of dimensionality is a folk myth"
+            "It is always $n$.",
+            "Like $2n$",
+            "Like $n^2$",
+            "Exponentially"
           ],
-          "answer": 1,
-          "explain": "High dimension makes Lipschitz functionals (norms, distances, smooth statistics) almost constant on the sphere — predictable behaviour from random inputs is the engine of modern high-D probability."
+          "answer": 3,
+          "explain": "By the theorem on random directions there are at least $e^{nt^2/4}$ of them, with $t=\\cos89^\\circ\\approx0.0175$. For small $n$ this says nothing, but in the end it wins against each power of $n$.",
+          "hint": "Choose the directions by chance and count the bad pairs."
         }
       ]
     },
@@ -47,39 +73,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Dvoretzky's theorem says every centred convex body $K\\subset\\mathbb{R}^{n}$ has an almost-Euclidean section of dimension at least:",
+          "q": "What does Dvoretzky's theorem say about a symmetric convex body in a high dimension?",
           "choices": [
-            "$O(1)$",
-            "$\\Theta(\\log n)$",
-            "$\\Theta(\\sqrt{n})$",
-            "$\\Theta(n)$"
+            "The body itself is almost round.",
+            "It has slices of a dimension of about $\\ln n$ that are almost round.",
+            "All its slices are almost round.",
+            "It has corners in each direction."
           ],
           "answer": 1,
-          "explain": "Milman's proof gives $k(K,\\varepsilon)=\\Omega(\\varepsilon^{2}\\log n)$ for any centred convex body. The $\\log n$ scaling is sharp for $\\ell^{\\infty}$."
+          "explain": "It gives a subspace on which the norm is almost a multiple of the usual length. In a random plane this is probable, but not certain."
+        },
+        {
+          "type": "numeric",
+          "q": "A plane cuts the ordinary cube in $\\mathbb R^3$ through its centre. How many sides can the slice have at most?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "Each side of the slice lies in one of the six sides of the cube."
         },
         {
           "type": "mcq",
-          "q": "What does \"almost-spherical section\" mean for a normed space $(\\mathbb{R}^{n},\\|\\cdot\\|)$ on a subspace $E$?",
+          "q": "The cube in $\\mathbb R^n$ has almost round slices of a dimension of about $c\\ln n$. We want slices of twice this dimension with the same accuracy. What must we do with $n$?",
           "choices": [
-            "$\\|\\cdot\\|$ restricted to $E$ is exactly the Euclidean norm",
-            "$E$ is contained in the unit sphere of $\\|\\cdot\\|$",
-            "There is $c>0$ with $c\\,|x|\\le\\|x\\|\\le (1+\\varepsilon)c\\,|x|$ for all $x\\in E$",
-            "$E$ has positive Gaussian measure"
+            "Take twice as many dimensions",
+            "Take its square",
+            "Add one dimension",
+            "Nothing, one only has to search longer"
           ],
-          "answer": 2,
-          "explain": "An $(1+\\varepsilon)$-Euclidean section is a subspace on which the given norm is sandwiched between two Hilbert-space norms with ratio $1+\\varepsilon$ — the geometry on $E$ looks Euclidean up to distortion $\\varepsilon$."
+          "answer": 1,
+          "explain": "$\\ln(n^2)=2\\ln n$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A slice of the cube $[-1,1]^n$ with a subspace of dimension $k=8$ lies in the ball of radius $R=1$. What is the smallest whole number $n$ that the bound $k\\le2R^2\\ln(2n)$ allows?",
+          "answer": 28,
+          "tol": 0.000001,
+          "explain": "$2n\\ge e^4\\approx54.6$, so $n\\ge27.3$.",
+          "hint": "Solve $8\\le2\\ln(2n)$."
         },
         {
           "type": "mcq",
-          "q": "Which proof technique drives Dvoretzky's theorem?",
+          "q": "Why does the proof of the bound for the cube fail for the body $|x_1|+\\dots+|x_n|\\le1$?",
           "choices": [
-            "The Hahn–Banach theorem applied to the polar body",
-            "Concentration of $\\|x\\|$ on the sphere combined with an $\\varepsilon$-net argument on Grassmannians",
-            "Spectral decomposition of the moment-of-inertia tensor",
-            "Riemann–Roch on a curve of high genus"
+            "It is not convex.",
+            "It is not symmetric.",
+            "It has no slices.",
+            "It has $2^n$ sides and not $2n$."
           ],
-          "answer": 1,
-          "explain": "Milman's argument: Lévy concentration shows $\\|\\cdot\\|$ is essentially constant on most of $S^{n-1}$; an $\\varepsilon$-net on the Grassmannian then produces a subspace where the deviation is small uniformly."
+          "answer": 3,
+          "explain": "With $2^n$ caps we get only $k\\le2R^2\\,n\\ln2$ if the radii are scaled so that the inner ball has the radius $1$. This allows slices whose dimension is a part of $n$, and they exist.",
+          "hint": "How many inequalities describe each body?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the role of concentration in the proof?",
+          "choices": [
+            "It shows that the norm has almost the same value at most points of the sphere.",
+            "It shows that the body has a small volume.",
+            "It shows that the subspace has a large dimension.",
+            "It shows that the largest value of the norm is small."
+          ],
+          "answer": 0,
+          "explain": "The norm is a Lipschitz function on the sphere. So each single point is good with a high probability, and one can even have many good points at once.",
+          "hint": "Which function on the sphere do we study?"
         }
       ]
     },
@@ -88,39 +145,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "How does the JL target dimension $k$ scale with the number of points $N$ and distortion $\\varepsilon$?",
+          "q": "$1000$ points in $\\mathbb R^n$ get a random projection that must keep all distances up to $10\\,\\%$. What does the bound for the new dimension $k$ depend on?",
           "choices": [
-            "$k=O(N/\\varepsilon)$",
-            "$k=O(\\log N/\\varepsilon^{2})$",
-            "$k=O(\\sqrt{N}\\log(1/\\varepsilon))$",
-            "$k=O(n/\\log N)$"
+            "On $n$",
+            "On the largest distance",
+            "On the number of points and the $10\\,\\%$",
+            "On the position of the points"
           ],
-          "answer": 1,
-          "explain": "The JL lemma gives $k=O(\\varepsilon^{-2}\\log N)$ — independent of the ambient $n$. The $\\varepsilon^{-2}$ comes from the variance of the projected length; the $\\log N$ from a union bound over $\\binom{N}{2}$ pairs."
+          "answer": 2,
+          "explain": "$k\\ge\\frac{2\\ln N}{\\varepsilon^2/4-\\varepsilon^3/6}$."
+        },
+        {
+          "type": "numeric",
+          "q": "The number of points is squared: $N^2$ instead of $N$. By which factor does the bound for $k$ grow?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\ln(N^2)=2\\ln N$."
         },
         {
           "type": "mcq",
-          "q": "For a random $k\\times n$ Gaussian matrix $G$ with i.i.d. $\\mathcal{N}(0,1/k)$ entries and a fixed unit vector $x$, what is $\\mathbb{E}[\\|Gx\\|^{2}]$?",
+          "q": "How does one find the map $P$?",
           "choices": [
-            "$0$",
-            "$1$",
-            "$k$",
-            "$n/k$"
-          ],
-          "answer": 1,
-          "explain": "$\\mathbb{E}[\\|Gx\\|^{2}]=\\sum_{i=1}^{k}\\mathbb{E}[(g_{i}\\cdot x)^{2}]=k\\cdot(1/k)\\|x\\|^{2}=\\|x\\|^{2}=1$. The JL embedding is unbiased; concentration around $1$ is the content of the lemma."
-        },
-        {
-          "type": "mcq",
-          "q": "Why does JL preserve <em>pairwise distances</em>, not arbitrary geometric features?",
-          "choices": [
-            "It uses only differences $x_{i}-x_{j}$, applies the lemma to each, and union-bounds",
-            "Distances are conformally invariant",
-            "It assumes the data lies on a low-dimensional manifold",
-            "The Gaussian projection preserves all rank-1 matrices"
+            "One takes a matrix of random numbers and a factor $\\frac1{\\sqrt k}$.",
+            "One keeps the $k$ largest coordinates.",
+            "One computes the distances first and then solves equations.",
+            "One keeps the first $k$ coordinates."
           ],
           "answer": 0,
-          "explain": "JL lifts a one-vector concentration ($\\|Gx\\|\\approx\\|x\\|$ with high probability) to all $\\binom{N}{2}$ difference vectors via a union bound — giving multiplicative distance preservation but not, say, angle preservation against arbitrary subspaces."
+          "explain": "The matrix does not depend on the points. If one keeps fixed coordinates, two points may differ only in the others."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the bound for $k$ (the next whole number) for $N=1000$ points and $\\varepsilon=0.5$? ($\\ln1000\\approx6.908$)",
+          "answer": 332,
+          "tol": 0.000001,
+          "explain": "$\\varepsilon^2/4-\\varepsilon^3/6=0.0625-0.02083=0.04167$, and $\\frac{13.816}{0.04167}\\approx331.6$.",
+          "hint": "Compute $\\varepsilon^2/4-\\varepsilon^3/6$ first."
+        },
+        {
+          "type": "mcq",
+          "q": "The projection $P$ to $k\\lt n$ dimensions keeps the distances of our points. Does it keep the lengths of all vectors in $\\mathbb R^n$?",
+          "choices": [
+            "Yes, up to the factor $1\\pm\\varepsilon$",
+            "Yes, if $\\varepsilon$ is small",
+            "No, some vectors go to $0$.",
+            "No, all lengths become smaller."
+          ],
+          "answer": 2,
+          "explain": "A linear map to a smaller dimension has a kernel. The points and their differences avoid it, because the map was chosen without knowing it.",
+          "hint": "What is the kernel of $P$?"
+        },
+        {
+          "type": "numeric",
+          "q": "The square of a distance is $1$ before the projection. After it, it is $\\frac1k(g_1^2+\\dots+g_k^2)$. What is its variance for $k=50$?",
+          "answer": 0.04,
+          "tol": 0.000001,
+          "explain": "Each $g_i^2$ has the variance $2$, so the variance is $\\frac{2k}{k^2}=\\frac2k$.",
+          "hint": "What is the variance of $g^2$?"
         }
       ]
     },
@@ -128,40 +211,66 @@
       "title": "Talagrand's inequality",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Talagrand's convex-distance inequality is a concentration statement on which kind of probability space?",
-          "choices": [
-            "Compact Riemannian manifolds with positive curvature",
-            "Product spaces $\\Omega=\\Omega_{1}\\times\\cdots\\times\\Omega_{n}$ with product measure",
-            "Locally compact abelian groups",
-            "Banach spaces with cotype $2$"
-          ],
-          "answer": 1,
-          "explain": "Talagrand's setting is product probability spaces. Its strength is that the bound depends on the convex distance, not on a metric Lipschitz constant — so it controls many functionals that aren't Lipschitz on the Hamming cube."
+          "type": "numeric",
+          "q": "$f$ is the sum of $100$ independent numbers in $[0,1]$. What is $c_1^2+\\dots+c_{100}^2$ in McDiarmid's theorem?",
+          "answer": 100,
+          "tol": 0.000001,
+          "explain": "One number changes the sum by at most $1$."
         },
         {
           "type": "mcq",
-          "q": "For a convex $1$-Lipschitz $f:[0,1]^{n}\\to\\mathbb{R}$ with $X$ uniform on $[0,1]^{n}$, Talagrand gives a tail of order:",
+          "q": "What is special about the bound $4e^{-t^2/4}$ for convex $1$-Lipschitz functions?",
           "choices": [
-            "$e^{-cnt^{2}}$",
-            "$e^{-ct^{2}}$ (no $n$)",
-            "$e^{-cn}$",
-            "$1/(1+t^{2})$"
+            "It does not depend on the number $n$ of variables.",
+            "It holds for each function.",
+            "It is smaller than $1$ for each $t$.",
+            "It is exact."
           ],
-          "answer": 1,
-          "explain": "Talagrand's bound is dimension-free in $n$: $\\mathbb{P}(|f-\\mathrm{med}\\,f|>t)\\le 4e^{-t^{2}/4}$. The Lipschitz constant absorbs scaling; one extra slot does not increase the deviation."
+          "answer": 0,
+          "explain": "For small $t$ the bound is larger than $1$ and says nothing. But it is the same for ten variables and for a million."
         },
         {
           "type": "mcq",
-          "q": "Why is convexity needed in Talagrand's statement (it fails for general $1$-Lipschitz $f$ on the cube)?",
+          "q": "Which function of numbers in $[0,1]$ has a spread that grows with $n$?",
           "choices": [
-            "Convexity is just a convenience; the inequality holds for any Lipschitz $f$",
-            "Convexity ensures $f$ is differentiable a.e.",
-            "Convexity lets the convex distance dominate the increment, so the certificate-based induction closes",
-            "Convexity makes $f$ harmonic"
+            "The largest number",
+            "The length of the vector",
+            "The mean of the numbers",
+            "The sum"
           ],
-          "answer": 2,
-          "explain": "Talagrand's induction over coordinates uses convexity to control how a coordinate-flip changes $f$ in terms of the convex distance — giving the dimension-free constant. For non-convex Lipschitz $f$ on the Hamming cube the standard bound has a $\\sqrt n$ in the deviation."
+          "answer": 3,
+          "explain": "The standard deviation of the sum is $\\sqrt{\\frac n{12}}$ for uniform numbers. The largest number and the length are convex and $1$-Lipschitz, and the mean is $\\frac1n$ times the sum."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "One example of $m=200$ changes the error of a rule by at most $\\frac1{200}$. What is McDiarmid's bound for a deviation of $t=0.1$, to three decimals?",
+          "answer": 0.037,
+          "tol": 0.0006,
+          "explain": "$2\\exp(-2\\cdot200\\cdot0.01)=2e^{-4}\\approx0.0366$.",
+          "hint": "The sum of the squares is $200\\cdot\\frac1{200^2}=\\frac1{200}$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $x=(0,0,0,0)$ and $A=\\{y\\in\\{0,1\\}^4:\\text{exactly one entry is }1\\}$. What is the convex distance $d(x,A)$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The four points are the unit vectors. The nearest point of their convex set is $\\bigl(\\frac14,\\frac14,\\frac14,\\frac14\\bigr)$ with the length $\\frac12$.",
+          "hint": "Which point of the convex set is nearest to $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A function of $n$ independent numbers in $[0,1]$ is $1$-Lipschitz, but not convex. What do we know?",
+          "choices": [
+            "The spread is bounded for all $n$ by the theorem above.",
+            "Its spread is always of the size $\\sqrt n$.",
+            "Nothing at all",
+            "The spread may grow with $n$, but not faster than $\\sqrt n$."
+          ],
+          "answer": 3,
+          "explain": "McDiarmid's theorem still works, because one number changes $f$ by at most $1$. The example with the distance to a set shows that the spread can grow.",
+          "hint": "Which theorem does not need “convex”?"
         }
       ]
     },
@@ -170,39 +279,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Among Borel sets $A\\subset\\mathbb{R}^{n}$ of fixed Gaussian measure, which extremise the Gaussian surface area?",
+          "q": "Among all sets with the normal measure $\\frac12$, which one has the smallest measure after we add all points up to the distance $t$?",
           "choices": [
-            "Euclidean balls",
-            "Halfspaces $\\{x:\\langle x,v\\rangle\\le c\\}$",
-            "Cubes",
-            "Cones with vertex at the origin"
+            "A ball",
+            "A half-space",
+            "A strip",
+            "The outside of a ball"
           ],
           "answer": 1,
-          "explain": "Borell–Sudakov–Tsirelson: halfspaces are the Gaussian-isoperimetric minimisers, in contrast with Euclidean isoperimetry where balls are optimal."
+          "explain": "This is the theorem of Borell, Sudakov and Tsirelson."
+        },
+        {
+          "type": "numeric",
+          "q": "A half-space has the normal measure $\\Phi(0.5)$. It grows by the distance $1$. The new measure is $\\Phi(a)$ for which $a$?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "The edge moves from $0.5$ to $1.5$."
+        },
+        {
+          "type": "numeric",
+          "q": "$f$ is $1$-Lipschitz on $\\mathbb R^n$ with the median $10$. What is the bound $\\frac12e^{-t^2/2}$ for the probability of $f(X)\\ge12$, to three decimals?",
+          "answer": 0.068,
+          "tol": 0.0006,
+          "explain": "$t=2$ gives $\\frac12e^{-2}\\approx0.0677$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the largest of $n$ numbers a $1$-Lipschitz function?",
+          "choices": [
+            "It is at most $1$.",
+            "If no number changes by more than $s$, the largest one does not either, and $s\\le|x-y|$.",
+            "It is a sum of $1$-Lipschitz functions.",
+            "It is continuous."
+          ],
+          "answer": 1,
+          "explain": "$|\\max_ix_i-\\max_iy_i|\\le\\max_i|x_i-y_i|\\le|x-y|$.",
+          "hint": "How much can one coordinate change if $|x-y|=s$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$f(x)=x_1+\\dots+x_{100}$ on $\\mathbb R^{100}$. What is the smallest $L$ for which $f$ is $L$-Lipschitz?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$f(x)=\\langle x,u\\rangle$ with $u=(1,\\dots,1)$, and $|u|=\\sqrt{100}$. The bound is then $\\frac12e^{-t^2/200}$, which fits the variance $100$ of $f(X)$.",
+          "hint": "$f$ grows fastest in the direction $(1,\\dots,1)$."
         },
         {
           "type": "mcq",
-          "q": "What is the Poincaré–Maxwell limit linking the sphere and the Gaussian?",
+          "q": "The largest of $n$ independent normal numbers has a median of about $\\sqrt{2\\ln n}$. What does the theorem say about its spread for large $n$?",
           "choices": [
-            "Uniform measure on $S^{n-1}(\\sqrt n)$ projected onto the first $k$ coordinates converges to $\\mathcal{N}(0,I_{k})$ as $n\\to\\infty$",
-            "$S^{n-1}$ has constant Gaussian curvature, equal to that of $\\mathbb{R}^{n}$",
-            "$L^{2}(S^{n-1})$ is unitarily equivalent to $L^{2}(\\mathbb{R}^{n},\\gamma)$",
-            "The diameter of $S^{n-1}$ converges to $\\infty$"
+            "It grows like $\\sqrt{2\\ln n}$.",
+            "It grows like $\\sqrt n$.",
+            "The theorem says nothing, because the numbers must be bounded.",
+            "It stays bounded by a constant."
           ],
-          "answer": 0,
-          "explain": "Project the uniform measure on the radius-$\\sqrt n$ sphere onto $k$ fixed coordinates: the marginal converges to standard $k$-dim Gaussian. This is why concentration on $S^{n-1}$ \"becomes\" Gaussian concentration in the limit."
-        },
-        {
-          "type": "mcq",
-          "q": "Which functional inequality, due to Gross, is equivalent to Gaussian isoperimetry up to dimension-free constants?",
-          "choices": [
-            "Brunn–Minkowski",
-            "The log-Sobolev inequality $\\mathrm{Ent}_{\\gamma}(f^{2})\\le 2\\int|\\nabla f|^{2}\\,d\\gamma$",
-            "The Bishop–Gromov volume comparison",
-            "The Hardy–Littlewood–Sobolev inequality"
-          ],
-          "answer": 1,
-          "explain": "Gross's log-Sobolev inequality for the Gaussian measure $\\gamma$ controls entropy by Dirichlet energy and is dimension-free. Bobkov's functional refinement is the sharp form that recovers Gaussian isoperimetry directly."
+          "answer": 3,
+          "explain": "The bound $e^{-t^2/2}$ for both sides does not contain $n$. In truth the spread even goes to $0$, like $\\frac1{\\sqrt{\\ln n}}$.",
+          "hint": "What is the Lipschitz constant?"
         }
       ]
     },
@@ -210,40 +345,66 @@
       "title": "Applications",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Compressed sensing recovers a $k$-sparse signal $x\\in\\mathbb{R}^{n}$ from $m$ random linear measurements when:",
-          "choices": [
-            "$m\\ge n$ always",
-            "$m\\ge ck\\log(n/k)$, where the sensing matrix satisfies the Restricted Isometry Property",
-            "$m\\ge\\sqrt{n}$",
-            "$m=k$ exactly"
-          ],
-          "answer": 1,
-          "explain": "Candès–Tao show $\\ell^{1}$-minimisation recovers $k$-sparse $x$ exactly from $m=O(k\\log(n/k))$ Gaussian measurements. RIP is proved via JL-type concentration on every $k$-dim coordinate subspace."
+          "type": "numeric",
+          "q": "Two random points of the cube $[0,1]^n$ with $n=600$ have a distance of about which whole number?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$\\sqrt{\\frac{600}6}=10$."
         },
         {
           "type": "mcq",
-          "q": "What is the limiting empirical spectral distribution of $\\frac{1}{n}WW^{*}$ where $W$ is $m\\times n$ with i.i.d. entries of mean $0$ and variance $1$, as $m,n\\to\\infty$ with $m/n\\to\\lambda$?",
+          "q": "Why can the nearest neighbour lose its meaning in a high dimension?",
           "choices": [
-            "Semicircle law",
-            "Marchenko–Pastur law on $[(1-\\sqrt\\lambda)^{2},(1+\\sqrt\\lambda)^{2}]$",
-            "Standard Gaussian",
-            "Tracy–Widom"
+            "All other points have almost the same distance.",
+            "There are too few points.",
+            "Distances become negative.",
+            "All points come close together."
           ],
-          "answer": 1,
-          "explain": "The Wishart-type matrix has empirical spectrum converging to the Marchenko–Pastur distribution with parameter $\\lambda$. The semicircle is for symmetric Wigner matrices; Tracy–Widom is for the largest eigenvalue."
+          "answer": 0,
+          "explain": "If the coordinates are independent, the distances to all points are close to $\\sqrt{\\frac n6}$."
+        },
+        {
+          "type": "numeric",
+          "q": "A matrix with $m=400$ rows and $n=100$ columns has independent normal entries (mean $0$, variance $1$). What is its largest singular value, about?",
+          "answer": 30,
+          "tol": 1,
+          "explain": "$\\sqrt{400}+\\sqrt{100}=30$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The largest singular value depends on all $mn$ entries of a matrix. Why does it change so little from one random matrix to the next?",
+          "choices": [
+            "It depends only on the largest entry.",
+            "It is the sum of the entries.",
+            "It is a $1$-Lipschitz function of the entries.",
+            "It is a whole number."
+          ],
+          "answer": 2,
+          "explain": "$|s(G)-s(H)|\\le s(G-H)$, and this is at most the length of $G-H$ as a vector with $mn$ entries.",
+          "hint": "Which property did the theorems need?"
+        },
+        {
+          "type": "numeric",
+          "q": "The points $x$ and $y$ of the cube $[0,1]^n$ are random with independent uniform coordinates. What is the variance of $(x_1-y_1)^2$, to four decimals? (Use $\\mathbb E[(x_1-y_1)^4]=\\frac1{15}$.)",
+          "answer": 0.0389,
+          "tol": 0.00006,
+          "explain": "$\\frac1{15}-\\frac1{36}=\\frac7{180}\\approx0.0389$.",
+          "hint": "The mean of $(x_1-y_1)^2$ is $\\frac16$."
         },
         {
           "type": "mcq",
-          "q": "VC-style PAC bounds give a sample complexity of order $m=O(d/\\varepsilon^{2})$ for a hypothesis class of VC dimension $d$. The bound rests on which probabilistic tool?",
+          "q": "A picture has a million pixels. Why can one still find similar pictures with distances?",
           "choices": [
-            "The fundamental theorem of calculus",
-            "Uniform concentration of empirical means (a Talagrand / chaining argument over the class)",
-            "Riemann's hypothesis",
-            "The spectral theorem for self-adjoint operators"
+            "Pixels are independent of each other.",
+            "A million is not a high dimension.",
+            "Neighbouring pixels depend on each other, so real pictures fill only a small part of the space.",
+            "The curse of dimensionality holds only for normal numbers."
           ],
-          "answer": 1,
-          "explain": "PAC learning bounds use uniform concentration: empirical means concentrate around expectations <em>uniformly</em> over the hypothesis class. Talagrand-type inequalities and chaining are the modern tools."
+          "answer": 2,
+          "explain": "The figure used independent coordinates. Real data often lie near a set of a much smaller dimension.",
+          "hint": "Which assumption did the figure use?"
         }
       ]
     }

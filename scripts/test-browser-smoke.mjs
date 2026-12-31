@@ -635,6 +635,21 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // High-dimensional geometry. Plane figures of js/figures/highdim-planes.mjs.
+    page: 'high-dimensional-geometry.html',
+    interact: [
+      { widget: 'w-hd-corner', range: '#co-n' },
+      { widget: 'w-hd-shell', drag: '#w-hd-shell-board [data-key="r"]', by: [30, 0] },
+      { widget: 'w-hd-strip', drag: '#w-hd-strip-board [data-key="t"]', by: [-20, 0] },
+      { widget: 'w-hd-slice', click: '#sl-n [data-v="100"]' },
+      { widget: 'w-hd-squash', click: '#sq-n [data-v="30"]' },
+      { widget: 'w-hd-steady', click: '#sd-f [data-v="length"]' },
+      { widget: 'w-hd-grow', drag: '#w-hd-grow-board [data-key="t"]', by: [20, 0] },
+      { widget: 'w-hd-nearest', click: '#ne-n [data-v="100"]' },
+    ],
+    quiz: 'hdg-sphere-concentration',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [

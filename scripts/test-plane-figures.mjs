@@ -18,6 +18,7 @@ import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, 
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { FIGURES as HIGHDIM, RULES as rules, SETS as growing, ball as ballVolume, below as normalBelow, distances, inside as insideOf, samples, slice as cubeSlice, spread as spreadOf, squash, strip as beltShare } from '../js/figures/highdim-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -32,7 +33,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'highdim-planes': HIGHDIM, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -459,3 +460,19 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('high-dimensional geometry: volumes, belts, slices, projections, spreads and sets that grow', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  near(ballVolume(2, 0.5), Math.PI / 4); near(ballVolume(3, 1), (4 * Math.PI) / 3); near(ballVolume(9, 0.5), 0.00644, 1e-5); assert.ok(ballVolume(8, 0.5) > 0.01);
+  near(insideOf('ball', 20, 0.5 ** (1 / 20)), 0.5); near(insideOf('normal', 2, 1), 1 - Math.exp(-1), 1e-4); near(insideOf('normal', 1, 1), 2 * normalBelow(1) - 1, 1e-3); assert.ok(insideOf('normal', 200, 0.9) < 0.03 && insideOf('normal', 100, 0.9) > 0.03 && insideOf('normal', 200, 1.1) > 0.97);
+  for (const n of [3, 10, 30, 100, 300, 1000]) for (let t = 0.02; t <= 1; t += 0.02) assert.ok(1 - beltShare(n, t) <= 2 * Math.exp((-n * t * t) / 2) + 1e-9, `${n} ${t}`);
+  for (const t of [0.1, 0.5, 0.9]) near(beltShare(3, t), t, 1e-5); assert.ok(beltShare(1000, 0.1) > 0.99 && beltShare(300, 0.1) < 0.99);
+  // A slice contains the unit disc, and for n = 3 its quotient of radii lies between 1/cos 30° and √3.
+  for (let s = 1; s <= 60; s++) { const p = cubeSlice(3, s), q = Math.max(...p) / Math.min(...p); assert.ok(Math.min(...p) >= 1 - 1e-9 && q > 1 / Math.cos(Math.PI / 6) - 1e-3 && Math.max(...p) <= Math.sqrt(3) + 1e-9); }
+  assert.ok([1, 2, 3, 4, 5].some((s) => { const p = cubeSlice(1000, s); return Math.max(...p) / Math.min(...p) < 1.3; }));
+  const v = squash(100, 500, 1); assert.equal(v.length, 4950); assert.ok(Math.min(...v) > 0.8 && Math.max(...v) < 1.2); { const w = squash(100, 10, 3).map((x) => x * x), s = spreadOf(w); near(s.m, 1, 0.05); near(s.s ** 2, 0.2, 0.05); }
+  // Exact means: n/2, n/(n + 1); and the spreads √(n/12) and about √(1/15).
+  for (const n of [10, 100, 1000]) { const w = samples(n, 1); near(spreadOf(w.sum).m, rules.sum.at(n), 4 * Math.sqrt(n / 12000)); near(spreadOf(w.sum).s, Math.sqrt(n / 12), 0.1 * Math.sqrt(n / 12)); near(spreadOf(w.length).s, Math.sqrt(1 / 15), 0.03); near(spreadOf(w.max).m, rules.max.at(n), 0.01); }
+  for (const s of Object.values(growing)) { near(s.of(0), 0.5, 1e-6); for (let t = 0.05; t <= 2; t += 0.05) assert.ok(s.of(t) >= growing.half.of(t) - 1e-9 && s.of(t) >= 1 - Math.exp((-t * t) / 2) / 2 - 1e-9); }
+  for (const n of [100, 1000]) near(spreadOf(distances(n, 2)).m, Math.sqrt(n / 6), 0.06 * Math.sqrt(n / 6)); assert.ok([1, 2, 3].every((s) => Math.max(...distances(100, s)) < 6));
+});
