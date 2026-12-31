@@ -10,7 +10,7 @@
       "prereqs": [
         "chain-complexes"
       ],
-      "blurb": "The homotopy category $K(\\mathcal{A})$ has chain complexes for objects and homotopy classes of chain maps for morphisms. It identifies maps that differ by a chain homotopy and is the first step toward inverting quasi-isomorphisms.",
+      "blurb": "Two chain maps are homotopic if $f-g=ds+sd$ for maps $s$ of degree $-1$. Then they agree on cohomology. The homotopy category $K(\\mathcal{A})$ has the complexes as objects and the homotopy classes of chain maps as morphisms.",
       "tags": [
         "refinement"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "homotopy-category-K"
       ],
-      "blurb": "A quasi-isomorphism is a chain map inducing iso on cohomology. The derived category $D(\\mathcal{A})$ is the localization of $K(\\mathcal{A})$ at the class of quasi-isomorphisms — \"objects up to cohomology agreement.\"",
+      "blurb": "A quasi-isomorphism is a chain map that gives an isomorphism on every $H^n$. It need not have an inverse up to homotopy. Between bounded above complexes of projective objects it always has one.",
       "tags": [
         "refinement"
       ]
@@ -34,7 +34,7 @@
       "prereqs": [
         "quasi-isomorphisms"
       ],
-      "blurb": "The derived category $D(\\mathcal{A})$ is the universal target of a functor out of $\\mathcal{A}$ that inverts quasi-isomorphisms. Its bounded variants $D^+, D^-, D^b$ restrict to complexes that are zero in low / high / both extremes.",
+      "blurb": "In the derived category $D(\\mathcal{A})$ every quasi-isomorphism has an inverse. A morphism $X\\to Y$ is a roof $X\\leftarrow P\\to Y$, where $P\\to X$ is a quasi-isomorphism. For objects of $\\mathcal{A}$, $\\operatorname{Hom}(M,N[i])=\\operatorname{Ext}^i(M,N)$.",
       "tags": [
         "universal-property",
         "cohomology"
@@ -49,7 +49,7 @@
         "exact-sequences",
         "abelian-categories"
       ],
-      "blurb": "$D(\\mathcal{A})$ is a triangulated category: a shift functor $[1]$ and a class of distinguished \"exact\" triangles $X \\to Y \\to Z \\to X[1]$ replacing short exact sequences. The cohomology long exact sequence is a triangle's projection to $\\mathcal{A}$.",
+      "blurb": "The cone of $f\\colon X\\to Y$ has the terms $X^{n+1}\\oplus Y^n$. The sequences $X\\to Y\\to\\operatorname{Cone}(f)\\to X[1]$ are the exact triangles of $D(\\mathcal{A})$. Each one gives a long exact sequence in cohomology.",
       "tags": [
         "exact-sequence",
         "cohomology"
@@ -64,7 +64,7 @@
         "derived-functors",
         "resolutions-ha"
       ],
-      "blurb": "Right (resp. left) derived functors compute $F$ on injective (resp. projective) resolutions. They package the classical $R^iF, L_iF$ into a single triangulated functor $D(\\mathcal{A}) \\to D(\\mathcal{B})$ — Ext and Tor become $\\Hom_{D}$ and $\\otimes^L$.",
+      "blurb": "$RF(X)$ is $F$ applied to a complex of injective objects that is quasi-isomorphic to $X$, for complexes bounded below. $LF(X)$ uses projective objects, for complexes bounded above. These functors respect exact triangles, and their cohomology gives the classical $R^iF$ and $L_iF$.",
       "tags": [
         "cohomology",
         "functoriality"
@@ -78,7 +78,7 @@
         "triangulated-structure",
         "abelian-categories"
       ],
-      "blurb": "A $t$-structure $(D^{\\le 0}, D^{\\ge 0})$ on a triangulated category gives a notion of \"objects concentrated in non-positive (resp. non-negative) degree\" and a heart $D^{\\le 0} \\cap D^{\\ge 0}$ that is abelian. Recovers $\\mathcal{A}$ from $D(\\mathcal{A})$ as the heart of the standard $t$-structure.",
+      "blurb": "A $t$-structure cuts each object of a triangulated category into a part in degrees $\\le0$ and a part in degrees $\\ge1$. The objects that lie in degree $0$ form the heart, an abelian category. For $D(\\mathcal{A})$ the standard heart is $\\mathcal{A}$.",
       "tags": [
         "classification",
         "refinement"
@@ -93,7 +93,7 @@
         "derived-functors-triangulated",
         "sheafification-and-qcoh"
       ],
-      "blurb": "For a smooth projective variety $X$, the bounded derived category of coherent sheaves $D^b(\\mathrm{Coh}\\,X)$ is the modern home of intersection theory and a finer invariant than Picard or cohomology. Fourier–Mukai transforms are equivalences between $D^b(\\mathrm{Coh}\\,X)$ and $D^b(\\mathrm{Coh}\\,Y)$ given by integral kernels.",
+      "blurb": "$D^b(\\mathrm{Coh}\\,X)$ consists of the bounded complexes of coherent sheaves on $X$. Fourier–Mukai transforms are functors between such categories, given by an object on a product. They can connect varieties that are not isomorphic.",
       "tags": [
         "duality",
         "cohomology"

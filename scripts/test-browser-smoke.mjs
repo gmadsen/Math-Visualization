@@ -953,45 +953,94 @@ const PAGES = [
     quiz: 'gt-normal-form',
   },
   {
-    // Quantum field theory. Plane figures of js/figures/vacuum-planes.mjs: sliders, columns and points to press, points to drag, and buttons.
-    page: 'quantum-field-theory.html',
+    // Hecke operators, on the teaching patterns.
+    page: 'hecke-operators.html',
     interact: [
-      { widget: 'w-qf-modes', range: '#mo-t' },
-      { widget: 'w-qf-fock', click: '#w-qf-fock-board [data-key="c2"]' },
-      { widget: 'w-qf-history', drag: '#w-qf-history-board [data-key="p1"]', by: [0, 40] },
-      { widget: 'w-qf-pairs', click: '#w-qf-pairs-board [data-key="1"]' },
-      { widget: 'w-qf-run', range: '#ru-g' },
-      { widget: 'w-qf-mass', drag: '#w-qf-mass-board [data-key="z"]', by: [36, 0] },
+      { widget: 'w-he-mix', range: '#mi-t' },
+      { widget: 'w-he-sub', drag: '#w-he-sub-board [data-key="v"]', by: [27, 0] },
+      { widget: 'w-he-points', click: '#po-p [data-v="3"]' },
+      { widget: 'w-he-coef', click: '#w-he-coef-board [data-key="c4"]' },
+      { widget: 'w-he-order', click: '#w-he-order-board [data-key="a1"]' },
+      { widget: 'w-he-chains', click: '#ch-a [data-v="2"]' },
+      { widget: 'w-he-space', drag: '#w-he-space-board [data-key="z"]', by: [0, 46] },
+      { widget: 'w-he-table', range: '#ta-2' },
+      { widget: 'w-he-adjoint', range: '#ad-w' },
+      { widget: 'w-he-roots', range: '#ro-p' },
     ],
-    quiz: 'qft-canonical-quantization',
+    quiz: 'hecke-operator-tp',
   },
   {
-    // Gauge theory. Plane figures of js/figures/gauge-planes.mjs: corners, crossings and cells to press, sliders, buttons and a point to drag.
-    page: 'gauge-theory.html',
+    // Harmonic functions, on the teaching patterns.
+    page: 'harmonic-functions.html',
     interact: [
-      { widget: 'w-ga-carry', click: '#w-ga-carry-board [data-key="10"]' },
-      { widget: 'w-ga-square', range: '#sq-a' },
-      { widget: 'w-ga-regauge', click: '#w-ga-regauge-board [data-key="c2"]' },
-      { widget: 'w-ga-knot', range: '#kn-p' },
-      { widget: 'w-ga-rings', click: '#w-ga-rings-board [data-key="x1"]' },
-      { widget: 'w-ga-cells', click: '#w-ga-cells-board [data-key="00"]' },
-      { widget: 'w-ga-forms', drag: '#w-ga-forms-board [data-key="z"]', by: [32, 0] },
+      { widget: 'w-hf-bend', range: '#be-c' },
+      { widget: 'w-hf-loop', drag: '#w-hf-loop-board [data-key="c"]', by: [-42, 0] },
+      { widget: 'w-hf-mean', click: '#me-k [data-v="log"]' },
+      { widget: 'w-hf-peak', drag: '#w-hf-peak-board [data-key="z"]', by: [-46, 0] },
+      { widget: 'w-hf-kernel', range: '#ke-b' },
+      { widget: 'w-hf-harnack', range: '#ha-a' },
+      { widget: 'w-hf-lift', click: '#w-hf-lift-board [data-key="c7"]' },
+      { widget: 'w-hf-hole', range: '#ho-k' },
     ],
-    quiz: 'principal-bundles-connections',
+    quiz: 'hf-laplace-equation',
   },
   {
-    // String theory. Plane figures of js/figures/string-planes.mjs: buttons, sliders, columns to press and points to drag.
-    page: 'string-theory.html',
+    // Derived categories, on the teaching patterns.
+    page: 'derived-categories.html',
     interact: [
-      { widget: 'w-st-rod', click: '#ro-k [data-v="round"]' },
-      { widget: 'w-st-tones', click: '#w-st-tones-board [data-key="c1"]' },
-      { widget: 'w-st-masses', range: '#ma-d' },
-      { widget: 'w-st-match', click: '#mt-k [data-v="half"]' },
-      { widget: 'w-st-hidden', range: '#hi-r' },
-      { widget: 'w-st-dual', range: '#du-n' },
-      { widget: 'w-st-branes', drag: '#w-st-branes-board [data-key="b1"]', by: [34, 0] },
+      { widget: 'w-dv-homotopy', range: '#dh-s' },
+      { widget: 'w-dv-pieces', click: '#w-dv-pieces-board [data-key="p2"]' },
+      { widget: 'w-dv-roof', range: '#dr-c' },
+      { widget: 'w-dv-cone', range: '#dc-a' },
+      { widget: 'w-dv-tensor', range: '#dt-n' },
+      { widget: 'w-dv-cut', click: '#w-dv-cut-board [data-key="h1"]' },
+      { widget: 'w-dv-bundle', range: '#db-a' },
     ],
-    quiz: 'worldsheet-action',
+    quiz: 'homotopy-category-K',
+  },
+  {
+    // Grothendieck topologies and sites, on the teaching patterns.
+    page: 'grothendieck-topologies-sites.html',
+    interact: [
+      { widget: 'w-gt-sieve', click: '#w-gt-sieve-board [data-key="o3"]' },
+      { widget: 'w-gt-pull', click: '#gp-v [data-v="5"]' },
+      { widget: 'w-gt-roots', range: '#gr-d' },
+      { widget: 'w-gt-glue', click: '#w-gt-glue-board [data-key="U2"]' },
+      { widget: 'w-gt-closed', click: '#w-gt-closed-board [data-key="o4"]' },
+      { widget: 'w-gt-image', click: '#w-gt-image-board [data-key="x0"]' },
+    ],
+    quiz: 'sieves',
+  },
+  {
+    // Characteristic classes, on the teaching patterns.
+    page: 'characteristic-classes.html',
+    interact: [
+      { widget: 'w-cc-strip', click: '#w-cc-strip-board [data-key="f1"]' },
+      { widget: 'w-cc-pascal', range: '#cp-k' },
+      { widget: 'w-cc-wind', click: '#cw-k [data-v="T"]' },
+      { widget: 'w-cc-split', drag: '#w-cc-split-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-cc-circle', drag: '#w-cc-circle-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-cc-field', click: '#cf-b [data-v="1"]' },
+      { widget: 'w-cc-surface', range: '#cs-s' },
+      { widget: 'w-cc-lines', range: '#cl-k' },
+      { widget: 'w-cc-form', range: '#cq-b' },
+      { widget: 'w-cc-fixed', click: '#cx-m [data-v="3"]' },
+    ],
+    quiz: 'cc-vector-bundles',
+  },
+  {
+    // Class field theory, on the teaching patterns.
+    page: 'class-field-theory.html',
+    interact: [
+      { widget: 'w-cf-paths', click: '#cp-n [data-v="8"]' },
+      { widget: 'w-cf-lattice', range: '#cl-d' },
+      { widget: 'w-cf-tower', range: '#ct-p' },
+      { widget: 'w-cf-artin', click: '#w-cf-artin-board [data-key="q13"]' },
+      { widget: 'w-cf-ray', drag: '#w-cf-ray-board [data-key="z"]', by: [56, 0] },
+      { widget: 'w-cf-field', click: '#w-cf-field-board [data-key="a11"]' },
+      { widget: 'w-cf-conductor', click: '#cc-k [data-v="even"]' },
+    ],
+    quiz: 'idele-class-groups',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
@@ -1132,13 +1181,24 @@ const PAGES = [
     ],
   },
   {
-    // Analysis / dynamics. vector-field-flow-2d (click releases a particle)
-    // and recurrence-plotter.
+    // Dynamical systems, on the teaching patterns.
     page: 'dynamical-systems.html',
     interact: [
-      { widget: 'w-phase-flow', clickAt: 'svg', at: [0.3, 0.35] },
-      { widget: 'w-logistic-chaos', range: 'input[type=range]' },
+      { widget: 'w-ds-flow', drag: '#w-ds-flow-board [data-key="p"]', by: [32, 0] },
+      { widget: 'w-ds-linear', range: '#li-a' },
+      { widget: 'w-ds-trace', drag: '#w-ds-trace-board [data-key="z"]', by: [-38, 0] },
+      { widget: 'w-ds-cycle', range: '#cy-m' },
+      { widget: 'w-ds-cobweb', range: '#co-r' },
+      { widget: 'w-ds-second', range: '#se-r' },
+      { widget: 'w-ds-bifurcation', click: '#bi-k [data-v="fork"]' },
+      { widget: 'w-ds-chaos', range: '#ch-k' },
+      { widget: 'w-ds-area', range: '#ar-t' },
+      { widget: 'w-ds-section', drag: '#w-ds-section-board [data-key="r"]', by: [30, 0] },
+      { widget: 'w-ds-words', click: '#w-ds-words-board [data-key="d0"]' },
+      { widget: 'w-ds-rotation', click: '#er-k [data-v="golden"]' },
+      { widget: 'w-ds-lorenz', range: '#lo-t' },
     ],
+    quiz: 'dyn-orbits-flows',
   },
   {
     // Level buttons read their level from data-n (HTML lowercases attribute

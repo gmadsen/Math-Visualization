@@ -1,45 +1,45 @@
 {
   "topic": "hecke-operators",
   "title": "Hecke operators — the symmetries that pick out eigenforms",
-  "hero": "<section class=\"hero\">\n  <h1>Hecke operators and the eigenforms they crown</h1>\n  <p class=\"sub\">The space of <a href=\"./modular-forms.html\">modular forms</a> of weight $k$ is finite-dimensional but otherwise unremarkable — just a vector space. Hecke operators endow it with a commuting family of self-adjoint maps, and the simultaneous eigenvectors are the <em>eigenforms</em>: the arithmetic atoms whose Fourier coefficients are Galois-theoretic.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Hecke operators</h1>\n  <p class=\"sub\">The coefficients of some modular forms obey surprising rules: the coefficient with the number $6$ is the product of those with the numbers $2$ and $3$. The reason is a family of linear maps that commute with each other. We find them by looking at all sublattices of a lattice, and we look for their common eigenvectors.</p>\n</section>",
   "sections": [
     {
       "id": "why",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"why\">\n<h2>1. Among all modular forms, which are canonical?</h2>\n<p>Fix an even integer $k \\ge 4$. The space $M_k = M_k(\\mathrm{SL}_2(\\mathbb{Z}))$ of weight-$k$ holomorphic modular forms for the full modular group is a finite-dimensional $\\mathbb{C}$-vector space. A basis is easy to write down (<a href=\"./modular-forms.html#eisen\" data-auto-inline-link=\"1\" data-concept-id=\"eisenstein-series-mf\" data-blurb=\"The series E4 and E6 are explicit modular forms, and every modular form of level 1 is a polynomial in them.\">Eisenstein series</a> $E_4, E_6$ and the cusp form $\\Delta$ generate everything), but a basis is not canonical — any linear combination is still a modular form.</p>\n\n<p>So the question is:</p>\n<div class=\"note\">\nAmong all weight-$k$ modular forms, which ones are <em>distinguished</em> by structural properties of the space itself?\n</div>\n\n<p>The answer, discovered in the 1930s, is that $M_k$ carries a commuting family of linear operators indexed by primes:\n$$T_2,\\; T_3,\\; T_5,\\; T_7,\\; \\ldots$$\nThese <strong>Hecke operators</strong> preserve $M_k$. They commute with each other. And under a natural inner product they are <em>self-adjoint</em>. So by the spectral theorem $M_k$ has an orthogonal basis of simultaneous eigenvectors — the <strong>Hecke eigenforms</strong>. These eigenforms, and nothing else, are the distinguished elements.</p>\n\n<p>The Fourier coefficient $a_p$ of a normalized eigenform is then not just a number; it is the eigenvalue of $T_p$. It turns out that sequence of eigenvalues $(a_p)_p$ behaves as if it came from a two-dimensional Galois representation — which, thanks to work in the 1970s through 2000s, it actually does.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-motive",
-            "title": "The spectral decomposition of $M_k$",
-            "hint": "dimensions of $M_k$ for $k = 4,6,8,\\ldots,26$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "motive-svg",
-                "viewBox": "0 0 720 220",
-                "width": 720,
-                "height": 220
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout small\" id=\"motive-out\"></div>"
-              }
-            ],
-            "bodyScript": "  const svg = document.getElementById('motive-svg');\n  const out = document.getElementById('motive-out');\n  if(!svg) return;\n  // dim M_k(SL_2(Z)) for even k >= 4:  floor(k/12) + 1 if k != 2 mod 12, else floor(k/12)\n  function dimMk(k){\n    if(k < 0 || k%2) return 0;\n    if(k === 0) return 1;\n    if(k === 2) return 0;\n    return (k%12 === 2) ? Math.floor(k/12) : Math.floor(k/12)+1;\n  }\n  const ks = [4,6,8,10,12,14,16,18,20,22,24,26];\n  const W = 720, H = 220, m = {l:50, r:20, t:20, b:40};\n  const bw = (W - m.l - m.r) / ks.length;\n  const maxD = 3;\n  const yScale = v => H - m.b - (v / maxD) * (H - m.t - m.b);\n  // axes\n  svg.appendChild(SVG('line',{x1:m.l,y1:H-m.b,x2:W-m.r,y2:H-m.b,stroke:'var(--line)'}));\n  svg.appendChild(SVG('line',{x1:m.l,y1:m.t,x2:m.l,y2:H-m.b,stroke:'var(--line)'}));\n  for(let d=0; d<=maxD; d++){\n    const y = yScale(d);\n    const t = SVG('text',{x:m.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n    t.textContent = d;\n    svg.appendChild(t);\n    if(d>0) svg.appendChild(SVG('line',{x1:m.l,y1:y,x2:W-m.r,y2:y,stroke:'var(--line)','stroke-dasharray':'2,3'}));\n  }\n  ks.forEach((k,i) => {\n    const d = dimMk(k);\n    const x = m.l + bw*i + bw*0.15;\n    const y = yScale(d);\n    const w = bw*0.7;\n    const h = (H - m.b) - y;\n    svg.appendChild(SVG('rect',{x,y,width:w,height:h,fill:'var(--yellow)',opacity:0.85,rx:2}));\n    const tk = SVG('text',{x:x+w/2,y:H-m.b+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    tk.textContent = 'k='+k;\n    svg.appendChild(tk);\n    if(d>0){\n      const td = SVG('text',{x:x+w/2,y:y-4,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n      td.textContent = d;\n      svg.appendChild(td);\n    }\n  });\n  const t = SVG('text',{x:W-m.r,y:m.t+10,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n  t.textContent = 'dim M_k';\n  svg.appendChild(t);\n  out.textContent = 'Each bar is dim M_k. The Hecke algebra acts, and the space splits as an orthogonal sum of eigenspaces — each atom a single eigenform.';"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-motive"
+          "html": "<section id=\"why\">\n<h2>1. Which forms have a product rule?</h2>\n<p>Let $M_k$ be the space of <a href=\"./modular-forms.html\">modular forms</a> of weight $k$ for the group $\\mathrm{SL}_2(\\mathbb Z)$, and $S_k$ the subspace of cusp forms, that is, of forms with the constant term $0$. We write $f=\\sum_{n\\ge0}a_nq^n$ with $q=e^{2\\pi i\\tau}$. For $\\Delta=q-24q^2+252q^3-\\dots$ in $S_{12}$ the rule $a_ma_n=a_{mn}$ holds whenever $m$ and $n$ have no common divisor. Is this a property of all modular forms?</p>\n<p>The space $M_{12}$ has the dimension $2$. One form in it is $\\Delta$, another is a multiple of the <a href=\"./modular-forms.html#eisen\">Eisenstein series</a> $E_{12}$:</p>\n<p style=\"text-align:center\">$\\displaystyle G=\\frac{691}{65520}+\\sum_{n=1}^\\infty\\sigma_{11}(n)\\,q^n,\\qquad\\sigma_{r}(n)=\\sum_{d\\mid n}d^{\\,r}.$</p>\n<p>Both have $a_1=1$, and so has each mixture $(1-t)\\,G+t\\,\\Delta$. We test the rule for $2$ and $3$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hecke-planes",
+          "params": {
+            "widgetId": "w-he-mix",
+            "title": "A mixture of two forms",
+            "hint": "choose $t$",
+            "figure": "mix",
+            "controls": "<div class=\"row\"><label for=\"mi-t\">$t$</label><input id=\"mi-t\" type=\"range\" min=\"-4\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number t\"><span id=\"mi-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So two forms in $M_{12}$ are special, and the mixtures are not. What is special about them? We will see that they are the common <em>eigenvectors</em> of linear maps $T_2,T_3,T_5,\\dots$ on $M_{12}$. Louis Mordell used such maps in 1917 to prove the rule for $\\Delta$, and Erich Hecke made a general theory of them in 1937.</p>\n<p>On this page $k$ is an even number with $k\\ge4$, if we do not say something else, and $p$ is a prime number.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -48,42 +48,66 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tp\">\n<h2>2. The Hecke operator $T_p$ on lattices</h2>\n<p>A weight-$k$ modular form is really a function on <em>lattices</em> in $\\mathbb{C}$: given a lattice $\\Lambda$, $f$ assigns a complex number $f(\\Lambda)$ that scales as $f(c\\Lambda) = c^{-k} f(\\Lambda)$ for $c \\in \\mathbb{C}^\\times$. Writing $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ with $\\tau = \\omega_1/\\omega_2 \\in \\mathcal{H}$ recovers the familiar $f(\\tau)$ on the <a href=\"./upper-half-plane-hyperbolic.html\">upper half-plane</a>.</p>\n\n<p>Now fix a prime $p$. A lattice $\\Lambda$ has finitely many <em>sublattices of index $p$</em>. In fact, there are exactly $p+1$ of them: the index-$p$ sublattices of $\\mathbb{Z}^2$ correspond to the lines in $\\mathbb{F}_p^2$, of which there are $\\frac{p^2-1}{p-1} = p+1$. Explicitly, if $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$, the $p+1$ sublattices are\n$$\\Lambda_\\infty = \\mathbb{Z}(p\\omega_1) + \\mathbb{Z}\\omega_2, \\qquad \\Lambda_b = \\mathbb{Z}(\\omega_1 + b\\omega_2) + \\mathbb{Z}(p\\omega_2)\\ \\ (b=0,1,\\ldots,p-1).$$</p>\n\n<p>The <strong>Hecke operator $T_p$</strong> averages $f$ over these sublattices, with a weight factor that makes the result still weight $k$:\n$$(T_p f)(\\Lambda) \\;=\\; p^{k-1} \\sum_{\\Lambda' \\subset \\Lambda,\\; [\\Lambda:\\Lambda'] = p} f(\\Lambda').$$</p>\n\n<p>Translating back to the $\\tau$-picture: the sublattice $\\Lambda_\\infty$ has basis $(p\\omega_1, \\omega_2)$ with ratio $p\\tau$; each $\\Lambda_b$ has basis $(\\omega_1 + b\\omega_2, p\\omega_2)$, which after scaling by $1/p$ has ratio $(\\tau + b)/p$. Working through the weight-$k$ normalization (scaling by the second basis vector to put the lattice in $\\tau$-form) yields the working formula:</p>\n\n<div class=\"note\">\n$$(T_p f)(\\tau) \\;=\\; p^{\\,k-1}\\, f(p\\tau) \\;+\\; \\frac{1}{p} \\sum_{b=0}^{p-1} f\\!\\left(\\frac{\\tau + b}{p}\\right).$$\n</div>\n\n<p>One term (the \"upstairs\" direction) multiplies $\\tau$ by $p$; the other $p$ terms (the \"downstairs\" directions) divide $\\tau + b$ by $p$, averaging over the $p$ possible lifts. The total is $p+1$ sublattices, weighted by $p^{k-1}$ and $1/p = p^{-1}$ respectively.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-sub",
-            "title": "Sublattices of index $p$",
-            "hint": "the $p+1$ directions that $T_p$ averages over",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>prime $p$</label>\n    <button data-p=\"2\" class=\"pbtn active\">2</button>\n    <button data-p=\"3\" class=\"pbtn\">3</button>\n    <button data-p=\"5\" class=\"pbtn\">5</button>\n    <label style=\"margin-left:1rem\" for=\"sub-re\">lattice point $\\tau$</label>\n    <input type=\"range\" id=\"sub-re\" min=\"-0.5\" max=\"0.5\" step=\"0.02\" value=\"0.2\" aria-label=\"Re(τ)\">\n    <input type=\"range\" id=\"sub-im\" min=\"0.6\" max=\"2.0\" step=\"0.02\" value=\"1.0\" aria-label=\"Im(τ)\">\n    <span id=\"sub-tau\" class=\"pill\">τ</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "sub-svg",
-                "viewBox": "0 0 720 320",
-                "width": 720,
-                "height": 320
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout small\" id=\"sub-out\"></div>"
-              }
-            ],
-            "bodyScript": "  const svg = document.getElementById('sub-svg');\n  const out = document.getElementById('sub-out');\n  const tauEl = document.getElementById('sub-tau');\n  if(!svg) return;\n  let p = 2;\n  const reEl = document.getElementById('sub-re');\n  const imEl = document.getElementById('sub-im');\n  document.querySelectorAll('.pbtn').forEach(b => {\n    b.addEventListener('click', () => {\n      document.querySelectorAll('.pbtn').forEach(x=>x.classList.remove('active'));\n      b.classList.add('active');\n      p = +b.dataset.p;\n      draw();\n    });\n  });\n  reEl.addEventListener('input', draw);\n  imEl.addEventListener('input', draw);\n\n  const W = 720, H = 320;\n  const cxMain = 160, cyMain = 160;\n  const scale = 46;  // pixels per lattice unit for the base lattice\n  function drawLattice(cx, cy, basis, opts={}){\n    const {dotColor='var(--ink)', highlightDots=[], range=4, showBasis=true, basisColor='var(--yellow)', small=false} = opts;\n    const sc = small ? 20 : scale;\n    // draw faint grid of points\n    for(let i=-range;i<=range;i++){\n      for(let j=-range;j<=range;j++){\n        const x = cx + sc*(i*basis.a + j*basis.c);\n        const y = cy - sc*(i*basis.b + j*basis.d);\n        if(x < cx-120 || x > cx+120 || y < cy-120 || y > cy+120) continue;\n        const isHl = highlightDots.some(([ii,jj]) => ii===i && jj===j);\n        svg.appendChild(SVG('circle',{cx:x,cy:y,r:isHl?3:1.8,\n          fill:isHl?'var(--yellow)':dotColor,opacity:isHl?1:0.55}));\n      }\n    }\n    if(showBasis){\n      // basis vectors\n      const e1x = cx + sc*basis.a, e1y = cy - sc*basis.b;\n      const e2x = cx + sc*basis.c, e2y = cy - sc*basis.d;\n      svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:e1x,y2:e1y,stroke:basisColor,'stroke-width':1.6}));\n      svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:e2x,y2:e2y,stroke:basisColor,'stroke-width':1.6}));\n    }\n    svg.appendChild(SVG('circle',{cx,cy,r:2.5,fill:'var(--pink)'}));\n  }\n\n  function draw(){\n    svg.innerHTML = '';\n    const re = +reEl.value, im = +imEl.value;\n    tauEl.textContent = `τ = ${re.toFixed(2)} + ${im.toFixed(2)}i`;\n\n    // background\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel)'}));\n    // divider\n    svg.appendChild(SVG('line',{x1:300,y1:20,x2:300,y2:H-20,stroke:'var(--line)','stroke-dasharray':'3,4'}));\n\n    // base lattice Λ = Z + Zτ\n    // basis in (a + bi) complex form: ω1 = 1, ω2 = τ = re + im·i\n    // we'll represent each as pixel vector: ω1 -> (scale, 0); ω2 -> (scale*re, -scale*im)\n    const base = {a:1, b:0, c:re, d:im};\n    // big label\n    const hdr1 = SVG('text',{x:cxMain,y:30,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    hdr1.textContent = 'Λ = ℤ + ℤτ';\n    svg.appendChild(hdr1);\n    drawLattice(cxMain, cyMain, base, {dotColor:'var(--ink)', showBasis:true, basisColor:'var(--blue)'});\n    const l1 = SVG('text',{x:cxMain + scale + 8, y:cyMain+4,'font-size':11,fill:'var(--blue)'});\n    l1.textContent = '1';\n    svg.appendChild(l1);\n    const l2 = SVG('text',{x:cxMain + scale*re + 8, y:cyMain - scale*im - 4,'font-size':11,fill:'var(--blue)'});\n    l2.textContent = 'τ';\n    svg.appendChild(l2);\n\n    // right side: the p+1 sublattices as small diagrams\n    const hdr2 = SVG('text',{x:510, y:30,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    hdr2.textContent = `${p+1} sublattices of index ${p}`;\n    svg.appendChild(hdr2);\n\n    // arrange p+1 small lattices in a grid around (510, 160)\n    const small_cx0 = 400, small_cy0 = 90;\n    const cellW = 110, cellH = 110;\n    const cols = Math.min(3, p+1);\n    const rows = Math.ceil((p+1)/cols);\n    // sublattice bases (column-wise in complex form):\n    // Λ_∞: ω1' = p, ω2' = τ  => basis {a:p,b:0,c:re,d:im}, after scaling τ_new = τ/p (divide by p)\n    //   but for showing the sublattice inside Λ, we use the lattice structure directly\n    // Λ_b (b = 0..p-1): ω1' = 1 + b·τ, ω2' = p·τ  (scaled so ratio is (τ+b)/p after dividing by p)\n    const lattices = [];\n    lattices.push({label:'Λ_∞ (pτ)', basis:{a:p,b:0,c:re,d:im}, color:'var(--green)'});\n    for(let b=0; b<p; b++){\n      lattices.push({label:`Λ_${b} ((τ+${b})/p)`, basis:{a:1, b:0, c:b+p*re, d:p*im}, color:'var(--cyan)'});\n      // note: using ω1' = 1, ω2' = p*τ + b  as vectors; above encodes that\n    }\n    // Actually better: use ω1' = p, ω2' = τ and ω1' = 1, ω2' = (τ+b) ... but for visualization\n    // the sublattice is best shown as: points (m·ω1' + n·ω2') in Λ. Let's just emphasize the sub-lattice points.\n\n    lattices.forEach((L, idx) => {\n      const c = idx % cols;\n      const r = Math.floor(idx/cols);\n      const cx = small_cx0 + c*cellW + cellW/2;\n      const cy = small_cy0 + r*cellH + cellH/2;\n      // box\n      svg.appendChild(SVG('rect',{x:cx-cellW/2+4, y:cy-cellH/2+4, width:cellW-8, height:cellH-8,\n        fill:'var(--panel2)', stroke:L.color, 'stroke-width':1.2, rx:5}));\n      // background Λ points (faint)\n      const sc = 14;\n      for(let i=-3;i<=3;i++){\n        for(let j=-3;j<=3;j++){\n          const x = cx + sc*(i + j*re);\n          const y = cy - sc*(j*im);\n          if(Math.abs(x-cx) < cellW/2-8 && Math.abs(y-cy) < cellH/2-10){\n            svg.appendChild(SVG('circle',{cx:x,cy:y,r:1.2,fill:'var(--mute)',opacity:0.4}));\n          }\n        }\n      }\n      // sublattice points (highlighted)\n      // for each sublattice, points = a·ω1' + b·ω2' in (x,y). We express ω1', ω2' in terms of (1,τ)\n      let w1, w2;\n      if(idx === 0){ w1 = {x:p, y:0}; w2 = {x:re, y:-im}; }\n      else { const b = idx-1; w1 = {x:1, y:0}; w2 = {x:b + p*re, y:-p*im}; }\n      for(let i=-3;i<=3;i++){\n        for(let j=-2;j<=2;j++){\n          const dx = sc*(i*w1.x + j*w2.x);\n          const dy = sc*(i*w1.y + j*w2.y);\n          const x = cx + dx, y = cy + dy;\n          if(Math.abs(x-cx) < cellW/2-10 && Math.abs(y-cy) < cellH/2-14){\n            svg.appendChild(SVG('circle',{cx:x,cy:y,r:2.4,fill:L.color,opacity:0.95}));\n          }\n        }\n      }\n      // label\n      const t = SVG('text',{x:cx, y:cy+cellH/2-8,'text-anchor':'middle','font-size':10,fill:L.color});\n      t.textContent = L.label;\n      svg.appendChild(t);\n    });\n\n    out.textContent =\n      `p = ${p}: (T_p f)(τ) = p^{k-1} f(pτ)  +  (1/p) · [ f(τ/p) + f((τ+1)/p) + ... + f((τ+${p-1})/p) ].` +\n      `   Total: ${p+1} sublattices. The one marked Λ_∞ is p·ω_1 + ω_2, the others are ω_1 + b·ω_2 + p·ω_2 in the second direction.`;\n  }\n  draw();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sub"
+          "html": "<section id=\"tp\">\n<h2>2. All sublattices of index p</h2>\n<p>A modular form is a function of lattices. For a <a href=\"./modular-forms.html\">lattice</a> $\\Lambda=\\mathbb Z\\omega_1+\\mathbb Z\\omega_2$ in $\\mathbb C$ with $\\operatorname{Im}\\frac{\\omega_1}{\\omega_2}\\gt0$ we put</p>\n<p style=\"text-align:center\">$\\displaystyle F(\\Lambda)=\\omega_2^{-k}\\,f\\!\\left(\\frac{\\omega_1}{\\omega_2}\\right).$</p>\n<p>The rule $f(\\gamma\\tau)=(c\\tau+d)^kf(\\tau)$ says exactly that this does not depend on the basis. Also $F(c\\Lambda)=c^{-k}F(\\Lambda)$, and $f(\\tau)=F(\\mathbb Z\\tau+\\mathbb Z)$.</p>\n<p>How can we make a new function of lattices from $F$? We may only use lattices that belong to $\\Lambda$ in a natural way. Take the sublattices $\\Lambda'\\subset\\Lambda$ of index $p$: those for which the group $\\Lambda/\\Lambda'$ has $p$ elements. How many are there?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The weight factor $p^{k-1}$ is there for exactly one reason: to make $(T_p f)(\\tau)$ a modular form of the <em>same</em> weight $k$ — not of weight $k$ shifted by anything. Checking that $(T_p f)|_k \\gamma = T_p f$ for every $\\gamma \\in \\mathrm{SL}_2(\\mathbb{Z})$ is a short calculation using the right coset decomposition of $\\mathrm{SL}_2(\\mathbb{Z})\\, \\mathrm{diag}(1,p)\\, \\mathrm{SL}_2(\\mathbb{Z})$.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hecke-planes",
+          "params": {
+            "widgetId": "w-he-sub",
+            "title": "Which sublattices contain v?",
+            "hint": "choose $p$; drag the yellow point $v$",
+            "figure": "sub",
+            "controls": "<div class=\"row\" id=\"su-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A sublattice of index $p$ contains $p\\Lambda$. So it belongs to a line in $\\Lambda/p\\Lambda$, a vector space of dimension $2$ over the field with $p$ elements. This space has $p^2-1$ vectors different from $0$. Each of them lies on exactly one line, and each line has $p-1$ of them. So there are $\\frac{p^2-1}{p-1}=p+1$ sublattices. For $\\Lambda=\\mathbb Z\\tau+\\mathbb Z$ they are</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda_\\infty=\\mathbb Z\\,p\\tau+\\mathbb Z,\\qquad\\Lambda_b=\\mathbb Z(\\tau+b)+\\mathbb Z\\,p\\quad(b=0,1,\\dots,p-1).$</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Hecke operator</strong> $T_p$ is the sum over these sublattices, with a factor:\n<p style=\"text-align:center\">$\\displaystyle (T_pF)(\\Lambda)=p^{k-1}\\sum_{[\\Lambda:\\Lambda']=p}F(\\Lambda').$</p></div>\n<p>Now we return to functions of $\\tau$. We have $F(\\Lambda_\\infty)=f(p\\tau)$. From $\\Lambda_b=p\\,\\bigl(\\mathbb Z\\frac{\\tau+b}p+\\mathbb Z\\bigr)$ we get $F(\\Lambda_b)=p^{-k}f\\bigl(\\frac{\\tau+b}p\\bigr)$. So</p>\n<p style=\"text-align:center\">$\\displaystyle (T_pf)(\\tau)=p^{k-1}f(p\\tau)+\\frac1p\\sum_{b=0}^{p-1}f\\!\\left(\\frac{\\tau+b}p\\right).$</p>\n<p>Is $T_pf$ a modular form again? In the figure, $F$ is the set of all $\\tau$ with $|\\operatorname{Re}\\tau|\\le\\frac12$ and $|\\tau|\\ge1$. Each point of the upper half-plane can be moved into it by a matrix of $\\mathrm{SL}_2(\\mathbb Z)$. Here $F$ is a set and not our function of lattices.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hecke-planes",
+          "params": {
+            "widgetId": "w-he-points",
+            "title": "The p + 1 points",
+            "hint": "choose $p$ and a matrix; for $\\tau$ itself you can drag the yellow point",
+            "figure": "points",
+            "controls": "<div class=\"row\" id=\"po-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\" id=\"po-g\" role=\"group\" aria-label=\"The point\"><button type=\"button\" data-v=\"one\">$\\tau$</button><button type=\"button\" data-v=\"shift\">$\\tau+1$</button><button type=\"button\" data-v=\"turn\">$-1/\\tau$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If $f$ is a modular form of weight $k$, then so is $T_pf$. If $f$ is a cusp form, then so is $T_pf$.</div>\n<p><strong>Proof.</strong> The definition of $T_pF$ uses only the lattice and no basis. And $(T_pF)(c\\Lambda)=c^{-k}(T_pF)(\\Lambda)$, because $c\\Lambda'$ runs through the sublattices of $c\\Lambda$. So $T_pf$ has the right transformation rule. It is holomorphic by the formula. The next section shows its $q$-expansion. It has no negative powers of $q$, and the constant term is $(1+p^{k-1})\\,a_0$. $\\square$</p>\n<p>The map $f\\mapsto T_pf$ is linear. So it is an endomorphism of the vector space $M_k$, which has a finite dimension.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "hecke-operator-tp",
+          "html": "<div class=\"quiz\" data-concept=\"hecke-operator-tp\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -99,16 +123,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "hecke-operator-tp",
-          "html": "<div class=\"quiz\" data-concept=\"hecke-operator-tp\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -117,38 +136,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"qexp\">\n<h2>3. Action on $q$-expansions</h2>\n<p>Because $T_p$ commutes with translation $\\tau \\mapsto \\tau+1$ (that is one of the modular transformations), it preserves the Fourier expansion. Plugging the $q$-expansion $f(\\tau) = \\sum_{n \\ge 0} a_n q^n$ with $q = e^{2\\pi i \\tau}$ into the formula from the previous section gives a completely explicit recipe.</p>\n\n<p>The \"$p\\tau$\" term produces $\\sum_n a_n q^{pn}$, multiplied by $p^{k-1}$. The sum over $b$ produces\n$$\\frac{1}{p}\\sum_{b=0}^{p-1} f\\!\\left(\\frac{\\tau+b}{p}\\right) \\;=\\; \\frac{1}{p}\\sum_{b=0}^{p-1} \\sum_n a_n e^{2\\pi i n (\\tau+b)/p} \\;=\\; \\sum_n a_n \\,q^{n/p}\\!\\cdot\\!\\frac{1}{p}\\sum_{b=0}^{p-1}\\! e^{2\\pi i nb/p}.$$\nThe inner sum is $1$ if $p \\mid n$ and $0$ otherwise. So only $n$ divisible by $p$ survives; re-index $n = pm$:\n$$\\frac{1}{p}\\sum_{b=0}^{p-1} f\\!\\left(\\frac{\\tau+b}{p}\\right) \\;=\\; \\sum_m a_{pm} q^m.$$\nCombining:</p>\n\n<div class=\"note\">\n$$T_p f \\;=\\; \\sum_{n \\ge 0} c_n q^n, \\qquad c_n \\;=\\; a_{pn} + p^{k-1} a_{n/p},$$\n</div>\n\n<p>with the convention that $a_{n/p} = 0$ unless $p \\mid n$. So $T_p$ acts on the coefficient sequence by mixing the $p$-th <em>contraction</em> $a_{pn}$ with the $p$-th <em>dilation</em> $p^{k-1} a_{n/p}$.</p>\n\n"
+          "html": "<section id=\"qexp\">\n<h2>3. What happens to the coefficients</h2>\n<p>We put $f=\\sum a_nq^n$ into the formula. The first term gives $p^{k-1}\\sum a_nq^{pn}$. In the other terms we have the sums</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac1p\\sum_{b=0}^{p-1}e^{2\\pi in(\\tau+b)/p}=e^{2\\pi in\\tau/p}\\cdot\\frac1p\\sum_{b=0}^{p-1}e^{2\\pi inb/p}.$</p>\n<p>The last factor is $1$ if $p$ divides $n$. If not, we add all $p$-th roots of unity, and the result is $0$. So only the terms with $n=pm$ stay, and they give $\\sum a_{pm}q^m$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f=\\sum a_nq^n$ be in $M_k$. Then $T_pf=\\sum c_nq^n$ with\n<p style=\"text-align:center\">$\\displaystyle c_n=a_{pn}+p^{k-1}a_{n/p},$</p> where $a_{n/p}=0$ if $p$ does not divide $n$.</div>\n<p>In practice we know only the first coefficients of a form. In the figure these are $a_0,\\dots,a_{10}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "hecke-planes",
           "params": {
-            "widgetId": "w-qact",
-            "title": "$T_p$ on the Fourier coefficients",
-            "hint": "weight-12 cusp form $\\Delta$: try $p=2$ and see $c_n = a_p \\cdot a_n$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"qact-p\">prime $p$</label>\n    <select id=\"qact-p\"><option>2</option><option>3</option><option>5</option><option>7</option></select>\n    <label for=\"qact-k\" style=\"margin-left:.8rem\">weight $k$</label>\n    <select id=\"qact-k\"><option>12</option><option>16</option><option>20</option></select>\n    <label for=\"qact-f\" style=\"margin-left:.8rem\">form</label>\n    <select id=\"qact-f\"><option value=\"delta\">Δ (cusp, weight 12)</option><option value=\"E4\">E_4 (Eisenstein, weight 4)</option></select>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "qact-svg",
-                "viewBox": "0 0 720 260",
-                "width": 720,
-                "height": 260
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout small\" id=\"qact-out\"></div>"
-              }
-            ],
-            "bodyScript": "  const svg = document.getElementById('qact-svg');\n  const out = document.getElementById('qact-out');\n  if(!svg) return;\n  const pSel = document.getElementById('qact-p');\n  const kSel = document.getElementById('qact-k');\n  const fSel = document.getElementById('qact-f');\n\n  // Ramanujan tau coefficients a_n of Δ, indexed by n=1..20\n  const tau = {1:1, 2:-24, 3:252, 4:-1472, 5:4830, 6:-6048, 7:-16744, 8:84480,\n               9:-113643, 10:-115920, 11:534612, 12:-370944, 13:-577738, 14:401856,\n               15:1217160, 16:987136, 17:-6905934, 18:2727432, 19:10661420, 20:-7109760};\n  // Eisenstein E_4 coefficients: E_4 = 1 + 240 Σ σ_3(n) q^n\n  function sigma3(n){ let s=0; for(let d=1; d<=n; d++) if(n%d===0) s += d*d*d; return s; }\n  function E4coeff(n){ return n===0 ? 1 : 240*sigma3(n); }\n\n  function draw(){\n    svg.innerHTML='';\n    const p = +pSel.value, k = +kSel.value, which = fSel.value;\n    let a = {};\n    let Nmax = 20;\n    if(which === 'delta'){\n      for(let n=1;n<=Nmax;n++) a[n] = tau[n] || 0;\n      a[0] = 0;\n    } else {\n      for(let n=0;n<=Nmax;n++) a[n] = E4coeff(n);\n    }\n    const pkm1 = Math.pow(p, k-1);\n    // compute c_n = a_{pn} + p^{k-1} a_{n/p}\n    const c = {};\n    for(let n=0; n<=Math.floor(Nmax/p); n++){\n      const term1 = a[p*n] || 0;\n      const term2 = (n%p===0) ? pkm1 * (a[n/p] || 0) : 0;\n      c[n] = term1 + term2;\n    }\n\n    // layout: upper row = a_n, lower row = c_n\n    // Left margin wide enough for the row names.\n    const W = 720, H = 260, m = {l:110, r:20, t:30, b:30};\n    const rows = 2;\n    const rowH = (H - m.t - m.b) / rows;\n    // normalize bars by log-scaling absolute value\n    const vals = [];\n    for(let n=0;n<=Nmax;n++) if(a[n]!==undefined) vals.push(Math.abs(a[n]));\n    for(const k2 in c) vals.push(Math.abs(c[k2]));\n    const vmax = Math.max(1, ...vals);\n    function lh(v){ return v===0? 0 : (rowH*0.4) * Math.log(1+Math.abs(v)) / Math.log(1+vmax); }\n\n    // upper: a_n\n    const labA = SVG('text',{x:m.l-8,y:m.t+rowH/2+4,'text-anchor':'end','font-size':12,fill:'var(--blue)'});\n    labA.textContent = 'aₙ';\n    svg.appendChild(labA);\n    const barW = (W - m.l - m.r) / (Nmax+1) - 2;\n    for(let n=0;n<=Nmax;n++){\n      const x = m.l + n*(barW+2);\n      const yMid = m.t + rowH/2;\n      const v = a[n] || 0;\n      const h = lh(v);\n      const y = v >= 0 ? yMid - h : yMid;\n      svg.appendChild(SVG('rect',{x,y,width:barW,height:Math.max(0.5,h),fill:v>=0?'var(--blue)':'var(--pink)',opacity:0.8}));\n      if(n % 2 === 0){\n        const t = SVG('text',{x:x+barW/2,y:m.t+rowH+4,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n        t.textContent = n;\n        svg.appendChild(t);\n      }\n    }\n    // lower: c_n\n    const labC = SVG('text',{x:m.l-8,y:m.t+rowH+rowH/2+4,'text-anchor':'end','font-size':12,fill:'var(--yellow)'});\n    labC.textContent = 'cₙ = (Tₚa)ₙ';\n    svg.appendChild(labC);\n    const cmax = Math.max(0, ...Object.keys(c).map(k2 => Math.floor(Nmax/p)+0));\n    for(let n=0;n<=Math.floor(Nmax/p);n++){\n      const x = m.l + n*(barW+2)*p;\n      const yMid = m.t + rowH + rowH/2;\n      const v = c[n] || 0;\n      const h = lh(v);\n      const y = v >= 0 ? yMid - h : yMid;\n      svg.appendChild(SVG('rect',{x,y,width:barW,height:Math.max(0.5,h),fill:v>=0?'var(--yellow)':'var(--pink)',opacity:0.9}));\n      const t = SVG('text',{x:x+barW/2,y:m.t+2*rowH+4,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n      t.textContent = n;\n      svg.appendChild(t);\n    }\n\n    // check eigenform property: c_n == a_p * a_n ?\n    const ap = a[p] || 0;\n    let isEig = true;\n    for(let n=1; n<=Math.floor(Nmax/p); n++){\n      if(Math.abs(c[n] - ap*(a[n] || 0)) > 1e-6){ isEig = false; break; }\n    }\n    if(which === 'delta'){\n      out.textContent =\n        `Δ: p=${p}, k=12.  a_p = ${ap}.  c_1 = a_p · a_1 = ${ap}·1 = ${ap}; computed c_1 = ${c[1]}.\\n` +\n        (isEig ? `✓ Hecke eigenform: c_n = a_p · a_n for all n. The eigenvalue is a_p.` :\n                 `(numerical roundoff aside, c_n should equal a_p · a_n — Δ is an eigenform)`);\n    } else {\n      const lam = 1 + Math.pow(p,3);\n      out.textContent =\n        `E_4 (weight 4, so k=4): p=${p}. Unnormalized a_0 = 1, a_p = 240·σ_3(p) = ${ap} = 240·(1+p^3).\\n` +\n        `Since p|0, a_{0/p} = a_0, so c_0 = a_0 + p^{k-1}·a_0 = (1 + p^{k-1})·a_0; with k=4 that's 1 + p^3 = ${lam}.\\n` +\n        `E_4 is a Hecke eigenform with eigenvalue λ_p = a_p / a_1 = 1 + p^3 = ${lam} (the unique weight-4 form up to scale). Note: c_n shown above uses the k from the selector, not k=4.`;\n    }\n  }\n  [pSel,kSel,fSel].forEach(e => e.addEventListener('change', draw));\n  draw();"
+            "widgetId": "w-he-coef",
+            "title": "Where does a coefficient come from?",
+            "hint": "upper row: the coefficients of $f$; lower row: those of $T_pf$; tap one of them",
+            "figure": "coef",
+            "controls": "<div class=\"row\" id=\"co-f\" role=\"group\" aria-label=\"The modular form\"><button type=\"button\" data-v=\"eis\">$E_4$</button><button type=\"button\" data-v=\"delta\">$\\Delta$</button><button type=\"button\" data-v=\"cube\">$E_4^3$</button></div><div class=\"row\" id=\"co-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-qact"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $n=0$ we have $a_{0/p}=a_0$, so $c_0=(1+p^{k-1})\\,a_0$. For $n=1$ we get $c_1=a_p$. This small remark will be important.</p>\n<p><strong>Example.</strong> The space $S_{12}$ has the dimension $1$. So $T_p\\Delta=\\lambda\\Delta$ with a number $\\lambda$. The coefficients of $q$ give $\\lambda=c_1=\\tau(p)$, where $\\tau(n)$ are the coefficients of $\\Delta$.</p>\n<p><strong>Example.</strong> The space $S_{24}$ has the dimension $2$. A basis is</p>\n<p style=\"text-align:center\">$\\displaystyle g_1=\\Delta E_4^3=q+696q^2+162252q^3+12831808q^4+\\dots,\\qquad g_2=\\Delta^2=q^2-48q^3+1080q^4-\\dots$</p>\n<p>An element of $S_{24}$ is determined by its coefficients $a_1$ and $a_2$. For $T_2g_1$ they are $696$ and $12831808+2^{23}=21220416$, and for $T_2g_2$ they are $1$ and $1080$. So</p>\n<p style=\"text-align:center\">$\\displaystyle T_2g_1=696\\,g_1+20736000\\,g_2,\\qquad T_2g_2=g_1+384\\,g_2.$</p>\n<p>We found the matrix of $T_2$ with nothing but a few coefficients. In section 5 we compute its eigenvalues.</p>"
         },
         {
           "type": "raw",
@@ -169,7 +180,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -178,38 +193,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"algebra\">\n<h2>4. The Hecke algebra</h2>\n<p>Hecke operators are indexed by positive integers, not just primes: there is a $T_n$ for every $n \\ge 1$. On $q$-expansions, the general formula is\n$$(T_n f)_m \\;=\\; \\sum_{d \\mid \\gcd(m,n)} d^{\\,k-1}\\, a_{mn/d^2}.$$\nFor $n = p$ prime this specializes to the formula above. The crucial structural facts are:</p>\n\n<ul>\n  <li><strong>Commutativity.</strong> $T_m T_n = T_n T_m$ for all $m,n$.</li>\n  <li><strong>Multiplicative relation.</strong> $T_m T_n = T_{mn}$ whenever $\\gcd(m,n) = 1$.</li>\n  <li><strong>Prime-power recursion.</strong> $T_{p^{r+1}} = T_p T_{p^r} - p^{k-1}\\, T_{p^{r-1}}$.</li>\n</ul>\n\n<p>So the whole algebra $\\mathbb{T}_k = \\langle T_1, T_2, T_3, \\ldots \\rangle$ is generated — as a commutative ring of operators on $M_k$ — by the $T_p$ for $p$ prime, subject to those relations. In particular, $\\mathbb{T}_k$ is commutative.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-commute",
-            "title": "Hecke algebra commutativity",
-            "hint": "$T_m T_n = T_n T_m$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "cm-svg",
-                "viewBox": "0 0 720 260",
-                "width": 720,
-                "height": 260
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout small\" id=\"cm-out\"></div>"
-              }
-            ],
-            "bodyScript": "  const svg = document.getElementById('cm-svg');\n  const out = document.getElementById('cm-out');\n  if(!svg) return;\n  // Four-corner commutative square: M_k --T_m--> M_k\n  //                                 |              |\n  //                                 T_n            T_n\n  //                                 v              v\n  //                                 M_k --T_m--> M_k\n  // with  \"T_m T_n = T_n T_m = T_mn\" if (m,n)=1  in the center\n  const W = 720, H = 260;\n  const nodes = {\n    TL: {x:220, y:70, lab:'M_k'},\n    TR: {x:500, y:70, lab:'M_k'},\n    BL: {x:220, y:200, lab:'M_k'},\n    BR: {x:500, y:200, lab:'M_k'},\n  };\n  for(const k in nodes){\n    const n = nodes[k];\n    drawNode(svg, n.x, n.y, n.lab, {r:24, stroke:'var(--blue)'});\n  }\n  // arrows\n  drawArrow(svg, [nodes.TL.x, nodes.TL.y], [nodes.TR.x, nodes.TR.y],\n    {label:'T_m', color:'var(--yellow)', pad1:26, pad2:28, markerId:'cm-tm1'});\n  drawArrow(svg, [nodes.BL.x, nodes.BL.y], [nodes.BR.x, nodes.BR.y],\n    {label:'T_m', color:'var(--yellow)', pad1:26, pad2:28, markerId:'cm-tm2'});\n  drawArrow(svg, [nodes.TL.x, nodes.TL.y], [nodes.BL.x, nodes.BL.y],\n    {label:'T_n', color:'var(--green)', pad1:26, pad2:28, markerId:'cm-tn1', labelSide:0});\n  drawArrow(svg, [nodes.TR.x, nodes.TR.y], [nodes.BR.x, nodes.BR.y],\n    {label:'T_n', color:'var(--green)', pad1:26, pad2:28, markerId:'cm-tn2', labelSide:0});\n  // diagonal both ways = T_mn (when gcd(m,n)=1)\n  drawArrow(svg, [nodes.TL.x+20, nodes.TL.y+20], [nodes.BR.x-20, nodes.BR.y-20],\n    {label:'T_{mn}  (if (m,n)=1)', color:'var(--violet)', dash:'4,4', pad1:18, pad2:22, markerId:'cm-diag'});\n  // title\n  const t1 = SVG('text',{x:W/2, y:30,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n  t1.textContent = 'T_m T_n = T_n T_m';\n  svg.appendChild(t1);\n  const t2 = SVG('text',{x:W/2, y:H-16,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n  t2.textContent = 'Both paths TL → BR equal, and (if m,n coprime) equal T_{mn}.';\n  svg.appendChild(t2);\n  out.textContent = 'The square commutes for every pair (m,n). When gcd(m,n)=1, both composites also equal T_{mn} — this is the multiplicativity of the Hecke ring.';"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-commute"
+          "html": "<section id=\"algebra\">\n<h2>4. One operator after the other</h2>\n<p>For every $n\\ge1$ we can define an operator $T_n$ in the same way, with all sublattices of index $n$:</p>\n<p style=\"text-align:center\">$\\displaystyle (T_nF)(\\Lambda)=n^{k-1}\\sum_{[\\Lambda:\\Lambda']=n}F(\\Lambda'),\\qquad\\text{on coefficients}\\quad c_m=\\sum_{d\\mid\\gcd(m,n)}d^{\\,k-1}a_{mn/d^2}\\quad(m\\ge1).$</p>\n<p>Is $T_3(T_2f)$ the same as $T_6f$? We test this with a list of $12$ numbers $a_1,\\dots,a_{12}$. The formula makes sense for any list, whether it comes from a modular form or not. We take $k=2$ here, because then the numbers stay small.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Why does $T_m T_n = T_n T_m$?</h3>\n<p>The slick proof goes through the <em>double coset algebra</em>. The operators $T_p$ correspond to the double coset $\\mathrm{SL}_2(\\mathbb{Z})\\, \\mathrm{diag}(1,p)\\, \\mathrm{SL}_2(\\mathbb{Z})$ in $\\mathrm{GL}_2^+(\\mathbb{Q})$, and the product of two double cosets is commutative by the Satake isomorphism (abstractly: because $\\mathrm{GL}_2$ modulo its center is \"almost\" a symmetric space). A direct coefficient computation also works — expand $T_m T_n$ on $q$-expansions using the formula above and check the divisor sum collapses symmetrically in $m,n$.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hecke-planes",
+          "params": {
+            "widgetId": "w-he-order",
+            "title": "Two operators and their product",
+            "hint": "choose the operators; tap a number of the first row to change it",
+            "figure": "order",
+            "controls": "<div class=\"row\" id=\"or-w\" role=\"group\" aria-label=\"The two operators\"><button type=\"button\" data-v=\"23\">$T_2$, then $T_3$</button><button type=\"button\" data-v=\"32\">$T_3$, then $T_2$</button><button type=\"button\" data-v=\"22\">$T_2$ twice</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $T_2$ and $T_3$ the order does not matter, and the result is $T_6$. The reason is a fact about finite commutative groups. If $\\Lambda/\\Lambda''$ has the order $mn$ and $m,n$ have no common divisor, then it has exactly one subgroup of order $n$. So there is exactly one lattice $\\Lambda'$ between $\\Lambda$ and $\\Lambda''$ with $[\\Lambda:\\Lambda']=m$. Each sublattice of index $mn$ is reached by exactly one chain.</p>\n<p>If we use $T_2$ twice, this is not true. We look at the chains $\\Lambda''\\subset\\Lambda'\\subset\\Lambda$ in which both steps have the index $2$. The first step goes to $\\Lambda'=\\mathbb Z\\alpha+\\mathbb Z\\beta$ with $(\\alpha,\\beta)=(2\\tau,1)$, $(\\tau,2)$ or $(\\tau+1,2)$. The second step does the same with $\\alpha$ and $\\beta$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hecke-planes",
+          "params": {
+            "widgetId": "w-he-chains",
+            "title": "Two steps down",
+            "hint": "choose the two steps",
+            "figure": "chains",
+            "controls": "<div class=\"row\" id=\"ch-a\" role=\"group\" aria-label=\"The first step\"><span class=\"small\">first step</span><button type=\"button\" data-v=\"2\">$2\\tau,\\ 1$</button><button type=\"button\" data-v=\"0\">$\\tau,\\ 2$</button><button type=\"button\" data-v=\"1\">$\\tau+1,\\ 2$</button></div><div class=\"row\" id=\"ch-b\" role=\"group\" aria-label=\"The second step\"><span class=\"small\">second step</span><button type=\"button\" data-v=\"2\">$2\\alpha,\\ \\beta$</button><button type=\"button\" data-v=\"0\">$\\alpha,\\ 2\\beta$</button><button type=\"button\" data-v=\"1\">$\\alpha+\\beta,\\ 2\\beta$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>There are $(p+1)^2$ chains with two steps of index $p$. The lattice $p\\Lambda$ is reached by $p+1$ of them. Each of the other sublattices of index $p^2$ is reached by one chain. So in $T_pT_p$ the lattice $p\\Lambda$ occurs $p$ times more than in $T_{p^2}$. With $F(p\\Lambda)=p^{-k}F(\\Lambda)$ this gives</p>\n<p style=\"text-align:center\">$\\displaystyle T_pT_pF=T_{p^2}F+p^{2(k-1)}\\cdot p\\cdot p^{-k}F=T_{p^2}F+p^{k-1}F.$</p>\n<div class=\"ok\"><strong>Theorem.</strong> <ul><li>$T_mT_n=T_{mn}$ if $m$ and $n$ have no common divisor.</li><li>$T_{p^{r+1}}=T_p\\,T_{p^r}-p^{k-1}\\,T_{p^{r-1}}$ for each $r\\ge1$, where $T_1$ is the identity.</li><li>$T_mT_n=T_nT_m$ for all $m,n\\ge1$.</li></ul></div>\n<p>The second part for $r\\gt1$ is a count of the same kind. The third part follows from the first two. By the recursion $T_{p^r}$ is a polynomial in $T_p$, so all powers of one prime commute. For different primes $T_{p^r}T_{q^s}=T_{p^rq^s}=T_{q^s}T_{p^r}$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Hecke algebra</strong> of $M_k$ is the ring of endomorphisms of $M_k$ that consists of all polynomials in the operators $T_n$, for example with whole numbers as coefficients.</div>\n<p>It is commutative, and the operators $T_p$ for primes $p$ generate it.</p>\n<p>There is another way to see that it is commutative. The sublattices $\\Lambda'$ of index $n$ belong to matrices with <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> $n$, up to multiplication by $\\mathrm{SL}_2(\\mathbb Z)$ on one side. Transposing a matrix changes the order of a product, but it keeps every <em>double coset</em> $\\mathrm{SL}_2(\\mathbb Z)\\,\\alpha\\,\\mathrm{SL}_2(\\mathbb Z)$, the set of all products $\\gamma\\alpha\\delta$ with $\\gamma,\\delta\\in\\mathrm{SL}_2(\\mathbb Z)$. So the order cannot matter. This argument, due to Gelfand, works for many other groups.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -226,11 +260,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./automorphic-forms-adelic.html#satake\">Automorphic forms (adelic)</a> · Spherical Hecke algebra and Satake</div>\n    <div><a href=\"./half-integral-weight-forms.html#shimura-lift\">Half integral weight forms</a> · Shimura's lift to integral weight</div>\n    <div><a href=\"./hecke-operators.html#eigen\">Hecke operators</a> · Eigenforms and Euler factors</div>\n    <div><a href=\"./hecke-operators.html#petersson\">Hecke operators</a> · Self-adjointness of $T_p$</div>\n    <div><a href=\"./modularity-and-flt.html#rt\">Modularity and FLT</a> · The R = T theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -239,62 +281,53 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"eigen\">\n<h2>5. Eigenforms and their arithmetic coefficients</h2>\n<p>Since $\\mathbb{T}_k$ is a commutative algebra of operators on the finite-dimensional space $M_k$, and since — we will see next — each $T_p$ is diagonalizable, the $T_p$'s are <em>simultaneously diagonalizable</em>. A simultaneous eigenvector $f \\in M_k$ is a <strong>Hecke eigenform</strong>:\n$$T_p f \\;=\\; \\lambda_p f \\quad \\text{for every prime } p.$$</p>\n\n<p>Now suppose $f = \\sum a_n q^n$ is a Hecke eigenform. Comparing the $q^1$-coefficient of $T_p f = \\lambda_p f$:\n$$c_1 = a_p + p^{k-1} a_{1/p} = a_p \\quad (\\text{since } a_{1/p}=0), \\qquad c_1 = \\lambda_p \\cdot a_1.$$\nSo $\\lambda_p = a_p / a_1$. It is conventional to <strong>normalize</strong> so that $a_1 = 1$ (possible unless $a_1 = 0$, which for cusp forms is the only degenerate case and forces $f = 0$ by the $q$-expansion principle). Then:</p>\n\n<div class=\"note\">\nFor a normalized Hecke eigenform, the eigenvalue of $T_p$ is exactly $a_p$:\n$$\\boxed{\\;T_p f \\,=\\, a_p\\, f\\;}, \\qquad a_p = \\text{$p$-th Fourier coefficient}.$$\n</div>\n\n<p>The same comparison at $q^n$ gives\n$$\\lambda_p \\, a_n \\;=\\; a_{pn} + p^{k-1} a_{n/p}, \\quad \\text{i.e.} \\quad a_{pn} \\;=\\; a_p a_n - p^{k-1} a_{n/p}.$$\nThis is a <em>recursion</em>: the coefficients $a_{p^r}$ for $r \\ge 2$ are determined by $a_p$. Combined with the fact that $T_m T_n = T_{mn}$ for $\\gcd(m,n) = 1$ applied to $f$, we get the celebrated multiplicative identity:</p>\n\n<div class=\"note\">\n$$a_m \\cdot a_n \\;=\\; a_{mn} \\qquad \\text{whenever } \\gcd(m,n) = 1,$$\nfor any normalized Hecke eigenform. More generally, $a_m a_n = \\sum_{d \\mid \\gcd(m,n)} d^{\\,k-1}\\, a_{mn/d^2}$.\n</div>\n\n<p>So the entire coefficient sequence $(a_n)$ is determined by its values at primes, plus the prime-power recursion. This is a <em>huge</em> reduction: infinitely many integers are encoded by one integer per prime.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-eig",
-            "title": "Ramanujan $\\tau$: eigenvalues of $\\Delta$",
-            "hint": "$a_p = \\tau(p)$ for $\\Delta$, weight 12",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "eig-svg",
-                "viewBox": "0 0 720 240",
-                "width": 720,
-                "height": 240
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout small\" id=\"eig-out\"></div>"
-              }
-            ],
-            "bodyScript": "  const svg = document.getElementById('eig-svg');\n  const out = document.getElementById('eig-out');\n  if(!svg) return;\n  // Ramanujan tau(p) for primes up to 50\n  const primes = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];\n  const taup = {2:-24, 3:252, 5:4830, 7:-16744, 11:534612, 13:-577738, 17:-6905934, 19:10661420,\n                23:18643272, 29:128406630, 31:-52843168, 37:-182213314, 41:308120442, 43:-17125708,\n                47:2687348496};\n  // Left margin wide enough for the axis name.\n  const W = 720, H = 240, m = {l:110, r:30, t:40, b:40};\n  // Deligne bound: |tau(p)| <= 2 p^{11/2}\n  function bound(p){ return 2*Math.pow(p, 11/2); }\n  // normalize to [-1,1] scale by dividing by Deligne bound\n  const barW = (W - m.l - m.r) / primes.length - 4;\n  // zero line\n  const midY = (m.t + H - m.b)/2;\n  svg.appendChild(SVG('line',{x1:m.l,y1:midY,x2:W-m.r,y2:midY,stroke:'var(--line)'}));\n  // axis label\n  const lax = SVG('text',{x:m.l-10, y:midY+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n  lax.textContent = 'τ(p) / 2p¹¹ᐟ²';\n  svg.appendChild(lax);\n  const lax2 = SVG('text',{x:m.l-10, y:m.t+8,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n  lax2.textContent = '+1';\n  svg.appendChild(lax2);\n  const lax3 = SVG('text',{x:m.l-10, y:H-m.b,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n  lax3.textContent = '-1';\n  svg.appendChild(lax3);\n  svg.appendChild(SVG('line',{x1:m.l,y1:m.t,x2:W-m.r,y2:m.t,stroke:'var(--line)','stroke-dasharray':'2,3'}));\n  svg.appendChild(SVG('line',{x1:m.l,y1:H-m.b,x2:W-m.r,y2:H-m.b,stroke:'var(--line)','stroke-dasharray':'2,3'}));\n  // title\n  const tt = SVG('text',{x:W/2,y:22,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n  tt.textContent = 'T_p Δ = τ(p) · Δ — the eigenvalues lie in [-2p^{11/2}, 2p^{11/2}]  (Deligne)';\n  svg.appendChild(tt);\n\n  const halfH = (H - m.t - m.b)/2;\n  primes.forEach((p, i) => {\n    const x = m.l + i*(barW+4);\n    const v = (taup[p] || 0) / bound(p);   // in [-1,1]\n    const h = halfH * Math.abs(v);\n    const y = v >= 0 ? midY - h : midY;\n    svg.appendChild(SVG('rect',{x, y, width:barW, height:Math.max(0.5,h),\n      fill: v>=0 ? 'var(--yellow)' : 'var(--pink)', opacity:0.92}));\n    const tp = SVG('text',{x:x+barW/2,y:H-m.b+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n    tp.textContent = p;\n    svg.appendChild(tp);\n  });\n\n  out.textContent =\n    'Each bar is the Hecke eigenvalue τ(p) of Δ, normalized by the Deligne bound 2p^{11/2}. ' +\n    'All values lie in [-1, +1] — a deep fact proved by linking τ(p) to the trace of Frobenius on an ℓ-adic Galois representation.';"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-eig"
+          "html": "<section id=\"eigen\">\n<h2>5. Common eigenvectors</h2>\n<div class=\"ok\"><strong>Definition.</strong> A form $f\\ne0$ in $M_k$ is an <strong>eigenform</strong> if for each $n\\ge1$ there is a number $\\lambda_n$ with $T_nf=\\lambda_nf$.</div>\n<p>We look for the eigenforms in $M_{12}$. As a basis we take $E_4^3$, which has the constant term $1$, and $\\Delta_0=\\frac{432000}{691}\\,\\Delta$, which has the constant term $0$. The factor is chosen such that $E_{12}=E_4^3-\\Delta_0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "hecke-planes",
           "params": {
-            "widgetId": "w-mult",
-            "title": "Multiplicative relation check: $a_m a_n \\stackrel{?}{=} a_{mn}$ when $\\gcd(m,n)=1$",
-            "hint": "for $\\Delta$ / Ramanujan $\\tau$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"mult-m\">$m$</label>\n    <input type=\"number\" id=\"mult-m\" min=\"1\" max=\"20\" value=\"2\" style=\"width:5em\">\n    <label for=\"mult-n\">$n$</label>\n    <input type=\"number\" id=\"mult-n\" min=\"1\" max=\"20\" value=\"3\" style=\"width:5em\">\n    <button id=\"mult-go\">check</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "mult-out"
-              }
-            ],
-            "bodyScript": "  const out = document.getElementById('mult-out');\n  if(!out) return;\n  // Extended tau: tau(n) for n=1..50 (via multiplicativity and Hecke recursion)\n  // We'll compute tau(n) up to 50 using tau(p) and tau(p^{r+1}) = tau(p) tau(p^r) - p^11 tau(p^{r-1})\n  const tauP = {2:-24, 3:252, 5:4830, 7:-16744, 11:534612, 13:-577738, 17:-6905934, 19:10661420,\n                23:18643272, 29:128406630, 31:-52843168, 37:-182213314, 41:308120442, 43:-17125708, 47:2687348496};\n  const p11 = Math.pow(2, 11)*Math.pow(2,0); // 2^11 = 2048 is for p=2; we need p^11 per prime\n  function tauPrimePower(p, r){\n    if(r === 0) return 1;\n    if(r === 1) return tauP[p];\n    let t_rm1 = 1, t_r = tauP[p];\n    for(let i=1; i<r; i++){\n      const nextVal = tauP[p]*t_r - Math.pow(p,11)*t_rm1;\n      t_rm1 = t_r; t_r = nextVal;\n    }\n    return t_r;\n  }\n  function factor(n){\n    const f = {};\n    let x = n;\n    for(let p=2; p*p<=x; p++){\n      while(x%p===0){ f[p] = (f[p]||0)+1; x/=p; }\n    }\n    if(x>1) f[x] = (f[x]||0)+1;\n    return f;\n  }\n  function tauN(n){\n    if(n === 1) return 1;\n    const f = factor(n);\n    let prod = 1;\n    for(const p in f){ prod *= tauPrimePower(+p, f[p]); }\n    return prod;\n  }\n\n  const mE = document.getElementById('mult-m');\n  const nE = document.getElementById('mult-n');\n  const go = document.getElementById('mult-go');\n\n  function gcd(a,b){ return b===0? a : gcd(b, a%b); }\n\n  function check(){\n    const m = +mE.value, n = +nE.value;\n    if(m<1 || n<1 || m>20 || n>20){ out.textContent = 'use 1 ≤ m,n ≤ 20'; return; }\n    const am = tauN(m), an = tauN(n), amn = tauN(m*n);\n    const g = gcd(m,n);\n    const prod = am*an;\n    let line1 = `τ(${m}) = ${am}\\nτ(${n}) = ${an}\\nτ(${m}·${n}) = τ(${m*n}) = ${amn}\\n`;\n    line1 += `τ(${m})·τ(${n}) = ${prod}\\n`;\n    if(g === 1){\n      const ok = prod === amn;\n      line1 += `gcd(${m},${n}) = 1, so we expect τ(m)τ(n) = τ(mn).  ${ok ? '✓ TRUE' : '✗ FALSE'}`;\n    } else {\n      line1 += `gcd(${m},${n}) = ${g} ≠ 1 — the simple product law does not apply. Instead:\\n`;\n      line1 += `  τ(m)τ(n) = Σ_{d | gcd(m,n)} d^{11} τ(mn/d²).`;\n      // Verify with general formula\n      let rhs = 0;\n      for(let d=1; d<=g; d++){\n        if(g%d===0){\n          rhs += Math.pow(d,11) * tauN((m*n)/(d*d));\n        }\n      }\n      line1 += `\\n  computed RHS = ${rhs}, LHS = ${prod}, equal? ${rhs===prod ? '✓' : '✗ (rounding — numbers are large)'}`;\n    }\n    out.textContent = line1;\n  }\n  go.addEventListener('click', check);\n  check();"
+            "widgetId": "w-he-space",
+            "title": "Same line or not?",
+            "hint": "choose $p$; drag the form $f$",
+            "figure": "space",
+            "controls": "<div class=\"row\" id=\"sp-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mult"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>There are two lines of eigenforms: the multiples of $\\Delta$ and the multiples of $E_{12}$. These are the two special forms of section 1.</p>\n<h3>The eigenvalues are the coefficients</h3>\n<p>Let $f=\\sum a_mq^m$ be an eigenform. The coefficient of $q$ in $T_nf$ is $a_n$, by the formula of section 4 with $m=1$. In $\\lambda_nf$ it is $\\lambda_na_1$. So $a_n=\\lambda_na_1$ for all $n\\ge1$. If $a_1$ were $0$, then $f$ would be constant, and this is impossible for $k\\gt0$. So we can divide by $a_1$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f$ be an eigenform with $a_1=1$. We call it <strong>normalized</strong>. Then\n<ul><li>$T_nf=a_nf$ for all $n\\ge1$,</li><li>$a_ma_n=a_{mn}$ if $m$ and $n$ have no common divisor,</li><li>$a_{p^{r+1}}=a_p\\,a_{p^r}-p^{k-1}a_{p^{r-1}}$ for each prime $p$ and $r\\ge1$.</li></ul></div>\n<p>The second and third parts are the theorem of section 4, applied to $f$. So this explains the rule that we saw for $\\Delta$ and for $G$. The converse is also true: a form in $M_k$ with $a_1=1$ and these two rules is an eigenform.</p>\n<p><strong>The numbers at the primes are enough.</strong> All $a_n$ with $n\\ge1$ follow from the $a_p$. The figure shows this for $k=2$. For $\\mathrm{SL}_2(\\mathbb Z)$ there are no forms of weight $2$ except $0$, but for smaller groups there are, as we explain in section 7. The rules are the same there for all primes except a few.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hecke-planes",
+          "params": {
+            "widgetId": "w-he-table",
+            "title": "Three numbers decide",
+            "hint": "choose $a_2$, $a_3$ and $a_5$",
+            "figure": "table",
+            "controls": "<div class=\"row\"><label for=\"ta-2\">$a_2$</label><input id=\"ta-2\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The coefficient number 2\"><span id=\"ta-2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ta-3\">$a_3$</label><input id=\"ta-3\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The coefficient number 3\"><span id=\"ta-3-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ta-5\">$a_5$</label><input id=\"ta-5\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The coefficient number 5\"><span id=\"ta-5-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $a_2=-2$, $a_3=-1$, $a_5=1$ these are the coefficients of a famous form, $q\\prod_{n\\ge1}(1-q^n)^2(1-q^{11n})^2=q-2q^2-q^3+2q^4+q^5+2q^6-\\dots$</p>\n<p><strong>Eisenstein series.</strong> If $a_0\\ne0$ for a normalized eigenform, then $c_0=(1+p^{k-1})a_0$ shows $a_p=1+p^{k-1}$. So $a_n=\\sigma_{k-1}(n)$ for $n\\ge1$, and $f$ is a multiple of $E_k$. All other eigenforms are cusp forms.</p>\n<p><strong>Weight 24.</strong> The matrix of $T_2$ on $S_{24}$ in section 3 has the trace $696+384=1080$ and the determinant $696\\cdot384-20736000=-20468736$. So its eigenvalues are</p>\n<p style=\"text-align:center\">$\\displaystyle \\lambda=540\\pm12\\sqrt{144169}\\approx5096\\ \\text{ and }\\ -4016.$</p>\n<p>The two normalized eigenforms are $g_1+(\\lambda-696)\\,g_2$, because their coefficient $a_2$ must be $\\lambda$. Their coefficients are not rational numbers, but they lie in the field $\\mathbb Q(\\sqrt{144169})$. In general the matrix of $T_n$ on $S_k$ has whole numbers as entries in a suitable basis. So the coefficients of normalized eigenforms in $S_k$ are algebraic integers, and all of them together lie in one finite extension of $\\mathbb Q$.</p>"
         },
         {
           "type": "raw",
@@ -315,7 +348,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -324,50 +361,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"petersson\">\n<h2>6. The Petersson inner product and self-adjointness</h2>\n<p>To deduce that $M_k$ has a basis of eigenforms, we need the Hecke operators to be <em>normal</em> — and in fact they are self-adjoint for a natural inner product on the space of cusp forms $S_k = \\{\\,f \\in M_k : f \\text{ vanishes at the cusp}\\,\\}$.</p>\n\n<p>The <strong>Petersson inner product</strong> is defined on $S_k$ by\n$$\\langle f, g \\rangle \\;=\\; \\int_{\\mathcal{F}} f(\\tau) \\overline{g(\\tau)} \\, y^{k-2} \\, dx\\,dy,$$\nwhere $\\tau = x + iy$, $y = \\mathrm{Im}(\\tau) > 0$, and $\\mathcal{F}$ is the standard fundamental domain for $\\mathrm{SL}_2(\\mathbb{Z})$ acting on $\\mathcal{H}$. The integrand $y^{k-2}\\,dx\\,dy$ is carefully chosen: the product $f(\\tau)\\overline{g(\\tau)}\\,y^k$ is $\\mathrm{SL}_2(\\mathbb{Z})$-invariant (because $f$ and $g$ each transform by $(c\\tau+d)^k$, and $y^k$ picks up $|c\\tau+d|^{-2k}$), and $dx\\,dy/y^2$ is the <a href=\"./upper-half-plane-hyperbolic.html\">hyperbolic measure</a> on $\\mathcal{H}$ — so $\\langle f,g \\rangle$ is an integral over the finite-volume hyperbolic quotient $\\mathrm{SL}_2(\\mathbb{Z}) \\backslash \\mathcal{H}$.</p>\n\n"
+          "html": "<section id=\"petersson\">\n<h2>6. Why there are enough eigenforms</h2>\n<p>Does $S_k$ always have a basis of eigenforms? A matrix need not have a basis of eigenvectors. But a self-adjoint map has one, by the <a href=\"./linear-algebra.html#spectral\">spectral theorem</a>. A linear map $T$ of a space with an inner product is <strong>self-adjoint</strong> if $\\langle Tu,v\\rangle=\\langle u,Tv\\rangle$ for all $u$ and $v$. What does this mean for the eigenvectors?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "hecke-planes",
           "params": {
-            "widgetId": "w-pet",
-            "title": "Petersson integral on the fundamental domain",
-            "hint": "$\\mathcal{F}$ with hyperbolic measure $y^{-2}\\,dx\\,dy$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "pet-svg",
-                "viewBox": "0 0 720 300",
-                "width": 720,
-                "height": 300
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout small\" id=\"pet-out\"></div>"
-              }
-            ],
-            "bodyScript": "  const svg = document.getElementById('pet-svg');\n  const out = document.getElementById('pet-out');\n  if(!svg) return;\n  const W = 720, H = 300;\n  // horizon line (y=0)\n  const yBase = H - 30;\n  const cx = W/2;\n  const scale = 90; // pixels per unit\n  // axes\n  svg.appendChild(SVG('line',{x1:40,y1:yBase,x2:W-40,y2:yBase,stroke:'var(--line)'}));\n  // background shading for the fundamental domain F = {|τ| >= 1, -1/2 <= Re τ <= 1/2, Im τ > 0}\n  // vertical strips at Re = -1/2 and +1/2\n  const xL = cx - scale/2, xR = cx + scale/2;\n  // polyline for F boundary\n  // arc: circle of radius 1 centered at origin, from (-1/2, √3/2) to (1/2, √3/2)\n  // We'll draw F as path\n  const top = 30;\n  const y_arc_start = yBase - (Math.sqrt(3)/2)*scale;\n  // main path\n  const pth = SVG('path',{\n    d:`M ${xL} ${top} L ${xL} ${y_arc_start} A ${scale} ${scale} 0 0 0 ${xR} ${y_arc_start} L ${xR} ${top} Z`,\n    fill:'var(--yellow)', opacity:0.11, stroke:'var(--yellow)', 'stroke-width':1.4\n  });\n  svg.appendChild(pth);\n  // arc unit circle (for reference)\n  svg.appendChild(SVG('circle',{cx,cy:yBase,r:scale,fill:'none',stroke:'var(--line)','stroke-dasharray':'3,4'}));\n  // marker: i\n  svg.appendChild(SVG('circle',{cx,cy:yBase-scale,r:3,fill:'var(--cyan)'}));\n  const ti = SVG('text',{x:cx+6,y:yBase-scale-4,'font-size':12,fill:'var(--cyan)'});\n  ti.textContent = 'i';\n  svg.appendChild(ti);\n  // ρ = e^{2πi/3} = (-1/2, √3/2)\n  svg.appendChild(SVG('circle',{cx:xL,cy:y_arc_start,r:3,fill:'var(--cyan)'}));\n  const trho = SVG('text',{x:xL-14,y:y_arc_start-4,'font-size':12,fill:'var(--cyan)'});\n  trho.textContent = 'ρ';\n  svg.appendChild(trho);\n  // -1/2, 1/2 on x-axis\n  [['−1/2',xL],['0',cx],['1/2',xR]].forEach(([lab,x]) => {\n    const t = SVG('text',{x,y:yBase+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t.textContent = lab;\n    svg.appendChild(t);\n  });\n  // Dotted mesh inside F showing integration sample points weighted by y^{-2}\n  // sample points\n  const samples = [];\n  for(let yy = 0.95; yy <= 3.0; yy += 0.25){\n    for(let xx = -0.45; xx <= 0.45; xx += 0.15){\n      // check in F\n      if(xx*xx + yy*yy < 1 - 1e-6) continue;\n      const px = cx + xx*scale, py = yBase - yy*scale;\n      if(py < 30) continue;\n      samples.push([px,py,yy]);\n    }\n  }\n  samples.forEach(([px,py,yy]) => {\n    // dot size inversely proportional to y (hyperbolic measure shrinks with y)\n    const r = Math.min(3.5, 1 + 1.1/yy);\n    svg.appendChild(SVG('circle',{cx:px,cy:py,r,fill:'var(--green)',opacity:0.65}));\n  });\n  // label\n  const t1 = SVG('text',{x:cx,y:top-10,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n  t1.textContent = '⟨f, g⟩ = ∫∫_F  f(τ)·conj(g(τ)) · y^{k-2} dx dy';\n  svg.appendChild(t1);\n  // cusp arrow\n  const ci = SVG('text',{x:cx,y:top+12,'text-anchor':'middle','font-size':11,fill:'var(--mute)','font-style':'italic'});\n  ci.textContent = 'cusp at i∞';\n  svg.appendChild(ci);\n\n  out.textContent =\n    'Green dots are sample points in F. Their size reflects the hyperbolic measure y^{-2} dx dy (smaller as y grows). ' +\n    'The integrand |f|² y^k is SL_2(ℤ)-invariant, so the integral descends to the finite-volume quotient.';"
+            "widgetId": "w-he-adjoint",
+            "title": "Two lines of eigenvectors",
+            "hint": "choose the angle between the lines; drag $u$ and $v$",
+            "figure": "adjoint",
+            "controls": "<div class=\"row\"><label for=\"ad-w\">angle</label><input id=\"ad-w\" type=\"range\" min=\"2\" max=\"10\" step=\"1\" value=\"4\" aria-label=\"The angle between the two lines\"><span id=\"ad-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-pet"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Self-adjointness of $T_p$</h3>\n<p>The key fact is:</p>\n\n<div class=\"note\">\nFor every prime $p$,\n$$\\langle T_p f, g \\rangle \\;=\\; \\langle f, T_p g \\rangle.$$\n</div>\n\n<p>The proof is a change-of-variables computation using the explicit formula for $T_p$: the sum over cosets that defines $T_p$ is sent under the integral-equivalence to the \"transpose\" coset sum, and those two coset sums are identical for the standard Hecke operators on $\\mathrm{SL}_2(\\mathbb{Z})$ (for congruence subgroups $\\Gamma_0(N)$, self-adjointness holds for $T_p$ with $p \\nmid N$; at the primes dividing $N$ one gets <em>Atkin–Lehner</em> operators).</p>\n\n<p>Since the $T_p$ are self-adjoint, each is diagonalizable with real eigenvalues. Since they also commute, they are simultaneously diagonalizable. The conclusion is:</p>\n\n<div class=\"ok\">\n$S_k$ admits an orthogonal basis of normalized Hecke eigenforms. This basis is <em>unique</em> (up to reordering and sign) — it is determined by the Hecke algebra acting on $S_k$.\n</div>\n\n<p>The Eisenstein series contribute a 1-dimensional \"non-cuspidal\" part of $M_k$ on which the Hecke operators also act; including them, $M_k = \\mathbb{C}\\,E_k \\oplus S_k$ decomposes as an orthogonal direct sum of Hecke eigenspaces.</p>\n"
+          "html": "<p>On $S_k$ we use the <a href=\"./modular-forms.html#petersson\">Petersson inner product</a>. With $\\tau=x+iy$ and the set $F$ of section 2 it is</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle f,g\\rangle=\\int_Ff(\\tau)\\,\\overline{g(\\tau)}\\,y^{k}\\,\\frac{dx\\,dy}{y^2}.$</p>\n<p>The function $f\\,\\overline g\\,y^k$ and the area $\\frac{dx\\,dy}{y^2}$ do not change under $\\mathrm{SL}_2(\\mathbb Z)$.</p>\n<div class=\"ok\"><strong>Theorem (Petersson).</strong> For all $f,g\\in S_k$ and $n\\ge1$ we have $\\langle T_nf,g\\rangle=\\langle f,T_ng\\rangle$.</div>\n<p><strong>Idea.</strong> Being a sublattice of index $p$ is a symmetric relation, up to a factor: if $\\Lambda'\\subset\\Lambda$ has the index $p$, then $p\\Lambda\\subset\\Lambda'$ also has the index $p$. So the pairs that $T_p$ uses are the same from both sides.</p>\n<p><strong>Proof</strong> for $T_p$. The general case follows, because each $T_n$ is a polynomial with real coefficients in operators $T_p$ that commute. For a real matrix $\\alpha=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ with a positive determinant let</p>\n<p style=\"text-align:center\">$\\displaystyle (f|\\alpha)(\\tau)=(\\det\\alpha)^{k/2}(c\\tau+d)^{-k}f\\!\\left(\\frac{a\\tau+b}{c\\tau+d}\\right).$</p>\n<p>Then $f|\\alpha|\\beta=f|\\alpha\\beta$, and a multiple of the identity matrix changes nothing. The formula for $T_p$ becomes $T_pf=p^{k/2-1}\\sum_jf|\\alpha_j$ with $p+1$ matrices of determinant $p$.</p>\n<ul><li>The form $f|\\alpha$ is modular only for a smaller group of finite index in $\\mathrm{SL}_2(\\mathbb Z)$. For such forms we integrate over a set of orbits of the smaller group and divide by the index. This gives the same inner product as before if both forms are in $S_k$.</li>\n<li>The substitution $\\tau\\mapsto\\alpha^{-1}\\tau$ gives $\\langle f|\\alpha,g\\rangle=\\langle f,g|\\alpha^{-1}\\rangle$.</li>\n<li>All whole-number matrices of determinant $p$ have the form $\\gamma\\alpha\\gamma'$ with one fixed $\\alpha$ and $\\gamma,\\gamma'$ in $\\mathrm{SL}_2(\\mathbb Z)$. And $\\langle f|\\gamma\\alpha\\gamma',g\\rangle=\\langle f|\\alpha,g|\\gamma'^{-1}\\rangle=\\langle f|\\alpha,g\\rangle$. So all $p+1$ terms are equal, and $\\langle T_pf,g\\rangle=p^{k/2-1}(p+1)\\,\\langle f|\\alpha,g\\rangle$.</li>\n<li>In the same way $\\langle f,T_pg\\rangle=p^{k/2-1}(p+1)\\,\\langle f,g|\\beta\\rangle$ for any whole-number matrix $\\beta$ of determinant $p$. We take $\\beta=p\\,\\alpha^{-1}$. Then $g|\\beta=g|\\alpha^{-1}$, and both sides agree. $\\square$</li></ul>\n<div class=\"ok\"><strong>Theorem.</strong> $S_k$ has an orthogonal basis of normalized eigenforms, and all their coefficients are real. This basis is unique, up to the order.</div>\n<p><strong>Proof.</strong> Self-adjoint maps that commute have a common orthogonal basis of eigenvectors, and their eigenvalues are real. We normalize them. If two normalized eigenforms are different, then $a_n\\ne b_n$ for some $n$. So their eigenvalues for $T_n$ are different, and they are orthogonal. Let $h$ be a normalized eigenform that is not in the basis. Then it is orthogonal to all elements of the basis, so $h=0$, a contradiction. $\\square$</p>\n<p>With the Eisenstein series we get $M_k=\\mathbb C\\,E_k\\oplus S_k$, and each part has a basis of eigenforms. For $S_{24}$ the two eigenvalues of $T_2$ are indeed real and different.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#petersson\">Petersson inner product</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#plus-space\">Half integral weight forms</a> · Kohnen's plus space</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -376,7 +397,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#petersson\">Petersson inner product</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#plus-space\">Half integral weight forms</a> · Kohnen's plus space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -385,31 +426,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"forward\">\n<h2>7. Where this goes: Galois, Euler, and $L$-functions</h2>\n<p>The single most astonishing property of Hecke eigenvalues is how they encode <em>Galois-theoretic</em> data.</p>\n\n<h3>Eigenvalues as Frobenius traces</h3>\n<p>For a normalized eigenform $f$ of weight $k \\ge 2$ and level $N$ — a Galois-representation-theoretic object lurking in the background is an $\\ell$-adic <em>Galois representation</em>\n$$\\rho_f \\colon \\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q}) \\to \\mathrm{GL}_2(\\overline{\\mathbb{Q}}_\\ell)$$\nattached to $f$. For every prime $p \\nmid N\\ell$,\n$$\\tr\\rho_f(\\mathrm{Frob}_p) \\;=\\; a_p, \\qquad \\det\\rho_f(\\mathrm{Frob}_p) \\;=\\; p^{\\,k-1}.$$\nThe Hecke eigenvalue $a_p$, computed from a complex-analytic $q$-expansion, equals the trace of Frobenius — a purely algebraic invariant of number fields. This is the modularity / reciprocity principle in a nutshell, and it unifies the arithmetic story with the <a href=\"./representation-theory.html\">representation-theoretic</a> one. (Cross-links to a full account live on the <a href=\"./galois.html\">Galois theory</a> page; a dedicated <em>Galois representations</em> page covers this.)</p>\n\n<h3>The Euler product of $L(f,s)$</h3>\n<p>Define the $L$-function of a normalized eigenform by its Dirichlet series:\n$$L(f, s) \\;=\\; \\sum_{n \\ge 1} \\frac{a_n}{n^s}.$$\nBecause $a_{mn} = a_m a_n$ for coprime $m,n$, the series factors over primes into an <a href=\"./dirichlet-series-euler-products.html\">Euler product</a>, and the prime-power recursion $a_{p^{r+1}} = a_p a_{p^r} - p^{k-1} a_{p^{r-1}}$ says each local factor is a degree-2 rational function:</p>\n\n<div class=\"note\">\n$$L(f, s) \\;=\\; \\prod_{p} \\frac{1}{1 \\,-\\, a_p\\, p^{-s} \\,+\\, p^{\\,k-1}\\, p^{-2s}}.$$\n</div>\n\n<p>The $p$-th Euler factor is the <em>reciprocal</em> of $\\det\\bigl(1 - X\\rho_f(\\mathrm{Frob}_p)\\bigr)$, the reversed characteristic polynomial of Frobenius, evaluated at $X = p^{-s}$. So the classical complex-analytic $L$-function of a modular form and the motivic / $\\ell$-adic $L$-function of its Galois representation are the <em>same</em> object, viewed through different lenses.</p>\n\n<p>From here several threads unfold:</p>\n\n<ul>\n  <li><strong>Ramanujan bound (Deligne).</strong> $|a_p| \\le 2 p^{(k-1)/2}$ for normalized cusp-form eigenforms. Equivalently, the roots $\\alpha_p, \\beta_p$ of $X^2 - a_p X + p^{k-1}$ both have absolute value $p^{(k-1)/2}$. Proved via the Weil conjectures for products of modular curves.</li>\n  <li><strong>Modularity.</strong> For every elliptic curve $E/\\mathbb{Q}$, the $L$-function $L(E,s)$ equals $L(f_E, s)$ for a unique normalized weight-2 eigenform $f_E$ of level $N = $ conductor$(E)$. See <a href=\"./elliptic-curves.html\">elliptic curves</a> for the role Hecke eigenforms play here.</li>\n  <li><strong>Functional equation.</strong> $L(f,s)$ extends to an entire function with a functional equation $s \\leftrightarrow k-s$ — mirroring the functional equation of $\\zeta(s)$ and $\\zeta(1-s)$, and explaining why modular forms are the right <em>automorphic</em> inputs for the Langlands programme.</li>\n</ul>\n\n<p>A dedicated page on $L$-functions will unpack the <a href=\"./complex-analysis.html#analytic-continuation\" data-auto-inline-link=\"1\" data-concept-id=\"analytic-continuation\" data-blurb=\"The identity theorem lets a holomorphic germ extend uniquely along paths; loops around branch points produce monodromy, and $\\log z$ or $\\sqrt z$ live naturally on a Riemann surface rather than $\\mathbb{C}\\setminus\\{0\\}$.\">analytic continuation</a>, functional equation, and special values.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-euler",
-            "title": "Where can the roots of the Euler factor lie?",
-            "hint": "choose $a_2$ in weight $12$; how large can it get before the two roots leave the circle?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"eu-a\">$a_2$</label><input type=\"range\" id=\"eu-a\" min=\"-120\" max=\"120\" step=\"1\" value=\"60\" style=\"flex:1 1 260px\"></div>\n  <svg id=\"eu-svg\" viewBox=\"0 0 440 300\" width=\"440\" height=\"300\"><title>The two roots of X² − a₂X + 2¹¹ in the complex plane, with the circle of radius 2^(11/2)</title></svg>\n  <div class=\"readout\" id=\"eu-out\" aria-live=\"polite\"></div>\n  <div id=\"eu-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  const svg = $('#eu-svg'), out = $('#eu-out'), sl = $('#eu-a');\n  if(!svg) return;\n  // p = 2, weight 12: the roots of X² − aX + 2¹¹ for an integer a. Their product is 2¹¹, so they lie on the\n  // circle of radius 2^(11/2) exactly when a² < 4·2¹¹ (a² = 4·2¹¹ has no integer solution).\n  const P = 2048, R = Math.sqrt(P), K = 2.1, CX = 220, CY = 150;\n  const ink = h => 'color-mix(in srgb, var(--' + h + ') var(--accent-text-mix), var(--ink))';\n  function facts(){\n    const a = +sl.value, D = a*a - 4*P;\n    return D < 0 ? { a, on:true, r:[[a/2,Math.sqrt(-D)/2],[a/2,-Math.sqrt(-D)/2]] } : { a, on:false, r:[[(a + Math.sqrt(D))/2,0],[(a - Math.sqrt(D))/2,0]] };\n  }\n  const num = v => String(v).replace('-','−');\n  function text(x,y,t,o){ const e = SVG('text',{x,y,'font-size':14,fill:'var(--mute)',...o}); e.textContent = t; svg.appendChild(e); }\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const f = facts();\n    svg.appendChild(SVG('line',{x1:8,y1:CY,x2:432,y2:CY,stroke:'var(--line)'})); svg.appendChild(SVG('line',{x1:CX,y1:12,x2:CX,y2:288,stroke:'var(--line)'}));\n    svg.appendChild(SVG('circle',{cx:CX,cy:CY,r:R*K,fill:'none',stroke:'var(--mute)','stroke-width':1.8,'stroke-dasharray':'5 4'}));\n    text(CX - R*K*0.72 - 8,CY - R*K*0.72 - 8,'radius ≈ 45.3',{'text-anchor':'end'});\n    text(CX + 8,24,'Im X'); text(432,CY + 22,'Re X',{'text-anchor':'end'});\n    f.r.forEach(([x,y],i)=>{\n      const px = CX + K*x, py = CY - K*y;\n      svg.appendChild(SVG('line',{x1:CX,y1:CY,x2:px,y2:py,stroke:f.on ? 'var(--green)' : 'var(--pink)','stroke-width':1.8}));\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:8,fill:f.on ? 'var(--green)' : 'var(--pink)',stroke:'var(--panel)','stroke-width':2}));\n      text(px + (f.on ? 14 : 0),f.on ? py + 5 : py - 14,'αβ'[i],{fill:ink(f.on ? 'green' : 'pink'),'font-weight':700,'text-anchor':f.on ? 'start' : 'middle',class:'halo'});\n    });\n    const [m,n] = f.r.map(([x,y])=>Math.hypot(x,y)), lg = v => Math.log2(v).toFixed(2);\n    setMathHTML(out,'$a_2=' + f.a + '$, $\\\\ |\\\\alpha|=' + m.toFixed(1) + '$, $|\\\\beta|=' + n.toFixed(1) + '$.<br>$1-a_2\\\\,2^{-s}+2^{11-2s}$ vanishes on ' + (f.on ? '$\\\\mathrm{Re}\\\\,s=\\\\tfrac{11}2$ only.' : '$\\\\mathrm{Re}\\\\,s=' + lg(m) + '$ and $' + lg(n) + '$.'));\n  }\n  const goals = MVTeach.targets('#eu-teach', {\n    state:facts,\n    targets:[\n      { goal:'Move the roots off the dashed circle.', check:f=>!f.on ? true : 'both roots lie on the circle.',\n        hint:'The roots are complex conjugates, and so of equal size, until $a_2^2$ passes $4\\\\cdot 2^{11}$.', why:'The roots are now real and different. Since $\\\\alpha\\\\beta=2^{11}$, one is inside the circle and one outside.' },\n      { goal:'Find the largest $a_2$ that keeps both roots on the circle.', check:f=>f.a === 90 ? true : f.on ? 'they are on it, but a larger $a_2$ does it too.' : 'they are off it.',\n        hint:'$2\\\\cdot 2^{11/2}\\\\approx 90.5$.', why:'Deligne proved $|a_p|\\\\le 2p^{(k-1)/2}$ for every eigenform like $\\\\Delta$. So for $\\\\Delta$ the sizes beyond $90$ never happen.' },\n      { goal:'Set $a_2$ to its value for $\\\\Delta=q\\\\prod_{n\\\\ge1}(1-q^n)^{24}$: the coefficient $\\\\tau(2)$ of $q^2$.', check:f=>f.a === -24 ? true : f.a === 24 ? 'the size is right, but not the sign.' : '$' + f.a + '$ is not the coefficient of $q^2$.',\n        hint:'Only $q(1-q)^{24}$ reaches $q^2$.', why:'$q(1-q)^{24}=q-24q^2+\\\\cdots$, so $\\\\tau(2)=-24$, well inside Deligne’s bound.' },\n      { goal:'Put both roots outside the circle.', impossible:true, check:f=>f.r.every(([x,y])=>Math.hypot(x,y) > R + 1e-9) ? true : f.on ? 'both roots lie on the circle.' : 'one root is inside it.',\n        why:'$\\\\alpha\\\\beta=2^{11}$ whatever $a_2$ is. In the Galois representation this is $\\\\det\\\\rho_f(\\\\mathrm{Frob}_2)$.' }\n    ]\n  });\n  sl.addEventListener('input',()=>{ goals.update(); draw(); });\n  draw();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-euler"
+          "html": "<section id=\"forward\">\n<h2>7. What eigenforms are good for</h2>\n<p>We put the coefficients of a normalized eigenform $f$ in $S_k$ into a series, its <strong>$L$-function</strong>. The two rules of section 5 say that it is a product over the primes, as for the <a href=\"./dirichlet-series-euler-products.html\">zeta function</a>:</p>\n<p style=\"text-align:center\">$\\displaystyle L(f,s)=\\sum_{n=1}^\\infty\\frac{a_n}{n^s}=\\prod_p\\frac1{1-a_p\\,p^{-s}+p^{k-1}p^{-2s}}\\qquad\\Bigl(\\operatorname{Re}s\\gt\\tfrac{k+1}2\\Bigr).$</p>\n<p>To see this, multiply the series $\\sum_ra_{p^r}X^r$ by $1-a_pX+p^{k-1}X^2$. By the recursion everything except $1$ cancels. Now we write $1-a_pX+p^{k-1}X^2=(1-\\alpha X)(1-\\beta X)$. So $\\alpha+\\beta=a_p$ and $\\alpha\\beta=p^{k-1}$. Where do $\\alpha$ and $\\beta$ lie in the complex plane? We look at $f=\\Delta$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">Related pages:\n<a href=\"./modular-forms.html\">modular forms</a> (prerequisite — the ambient spaces $M_k$ and $S_k$) ·\n<a href=\"./upper-half-plane-hyperbolic.html\">upper half-plane &amp; hyperbolic geometry</a> (where the Petersson integral lives) ·\n<a href=\"./elliptic-curves.html\">elliptic curves</a> (the modularity picture) ·\n<a href=\"./representation-theory.html\">representation theory</a> (the Hecke algebra as a commutative ring) ·\n<a href=\"./dirichlet-series-euler-products.html\">Dirichlet series &amp; Euler products</a> (the analytic form of the product).</p>\n\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hecke-planes",
+          "params": {
+            "widgetId": "w-he-roots",
+            "title": "The two numbers for a prime",
+            "hint": "choose the prime",
+            "figure": "roots",
+            "controls": "<div class=\"row\"><label for=\"ro-p\">prime</label><input id=\"ro-p\" type=\"range\" min=\"0\" max=\"14\" step=\"1\" value=\"1\" aria-label=\"The prime\"><span id=\"ro-p-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Deligne, 1974).</strong> For each normalized eigenform in $S_k$ and each prime $p$ we have $|\\alpha|=|\\beta|=p^{(k-1)/2}$. So $|a_p|\\le2\\,p^{(k-1)/2}$.</div>\n<p>If we divide by $p^{(k-1)/2}$, both numbers lie on the unit circle, at the angles $\\pm\\theta_p$. How these angles are distributed is the question of <a href=\"./sato-tate.html\">Sato and Tate</a>. The proof of the bound uses geometry over finite fields. We only look at three directions in which the story goes on.</p>\n<h3>Smaller groups</h3>\n<p>Let $\\Gamma_0(N)$ be the group of all matrices in $\\mathrm{SL}_2(\\mathbb Z)$ whose lower left entry $c$ is divisible by $N$. If we ask for the transformation rule only for this group, we get modular forms of <strong>level $N$</strong>, and now $k=2$ is possible too. For primes $p$ that do not divide $N$, the operators $T_p$ work as before and are self-adjoint. For $p\\mid N$ the term $p^{k-1}a_{n/p}$ is missing, and the operator need not be self-adjoint. So here a basis of eigenforms for <em>all</em> operators need not exist. Atkin and Lehner showed that it exists on a natural part of $S_k(\\Gamma_0(N))$, the space of <strong>newforms</strong>, which do not come from a smaller level.</p>\n<h3>The $L$-function</h3>\n<p>For $f$ in $S_k$ of level $1$ the function $\\Lambda(f,s)=(2\\pi)^{-s}\\,\\Gamma(s)\\,L(f,s)$ extends to the whole complex plane without poles, and $\\Lambda(f,s)=(-1)^{k/2}\\Lambda(f,k-s)$. The page on <a href=\"./L-functions.html\">$L$-functions</a> explains why. This holds for all cusp forms, but the product over the primes needs an eigenform.</p>\n<h3>Galois groups and elliptic curves</h3>\n<p>For each normalized newform $f$ of level $N$ and weight $k\\ge2$, and for each prime $\\ell$, there is a <a href=\"./galois-representations.html\">Galois representation</a> $\\rho$ of dimension $2$ over an extension of the $\\ell$-adic numbers. For each prime $p$ that does not divide $N\\ell$ it satisfies</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{tr}\\rho(\\mathrm{Frob}_p)=a_p,\\qquad\\det\\rho(\\mathrm{Frob}_p)=p^{k-1}.$</p>\n<p>So $\\alpha$ and $\\beta$ are the eigenvalues of a Frobenius element, and the eigenvalues of $T_p$ know something about number fields. For $k=2$ this is due to Eichler and Shimura, for larger $k$ to Deligne.</p>\n<p>In the other direction, let $E$ be an <a href=\"./elliptic-curves.html\">elliptic curve</a> over $\\mathbb Q$. By the <a href=\"./modularity-and-flt.html\">modularity theorem</a> there is a newform of weight $2$ with whole-number coefficients $a_p$ such that $E$ has $p+1-a_p$ points modulo $p$, for all primes $p$ except a few. For the curve $y^2+y=x^3-x^2$ it is the form of level $11$ from section 5. Since $a_2=-2$, this curve must have $2+1+2=5$ points modulo $2$, with the point at infinity. You can check this: all four pairs $(x,y)$ solve the equation.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
