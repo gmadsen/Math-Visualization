@@ -6,37 +6,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "A simple graph has degree sequence $(4, 3, 3, 2, 2)$. How many edges does it have?",
-          "answer": 7,
-          "tol": 0,
-          "explain": "By the handshake lemma $\\sum_v \\deg(v) = 2|E|$. Here the degrees sum to $4+3+3+2+2 = 14$, so $|E| = 14/2 = 7$."
+          "q": "A graph has $5$ vertices with the degrees $3,3,2,2,2$. How many edges does it have?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The sum of the degrees is $12$, and each edge is counted twice."
         },
         {
           "type": "mcq",
-          "q": "Which of the following can NOT be the degree sequence of a simple graph?",
+          "q": "Can there be a graph with $5$ vertices in which each degree is $3$?",
           "choices": [
-            "$(3, 3, 2, 2, 2)$",
-            "$(4, 3, 2, 2, 1)$",
-            "$(2, 2, 1, 1, 1)$",
-            "$(1, 1, 1, 1)$"
+            "Yes, a cycle with some more edges",
+            "Yes, $K_5$ without some edges",
+            "No, the sum of the degrees would be odd.",
+            "No, $3$ is too large for $5$ vertices."
           ],
           "answer": 2,
-          "explain": "The handshake lemma says the number of odd-degree vertices must be even. The sequence $(2,2,1,1,1)$ has three odd entries, an odd count, so it sums to $7$ — not twice any integer. The others all have an even number of odd degrees."
+          "explain": "The sum would be $15$, but it must be $2|E|$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that the handshake lemma $\\sum_v \\deg(v) = 2|E|$ directly implies.",
+          "type": "numeric",
+          "q": "How many edges does $K_6$ have?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "$\\frac{6\\cdot5}2=15$. Each of the $6$ vertices has $5$ neighbours, and each edge is counted twice."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A graph has $n\\ge2$ vertices. Can all its degrees be different?",
           "choices": [
-            "The sum of all vertex degrees is even",
-            "The number of vertices of odd degree is even",
-            "Every vertex must have even degree",
-            "A graph with an odd number of edges has at least one vertex of odd degree"
+            "No, never",
+            "Yes, for each $n$",
+            "Only if $n$ is even",
+            "Only if the graph is connected"
           ],
-          "answer": [
-            0,
-            1
+          "answer": 0,
+          "explain": "The possible degrees are $0,\\dots,n-1$. So all of them would have to appear. But a vertex of degree $n-1$ is joined to all others, and then none has degree $0$.",
+          "hint": "Which $n$ numbers are possible as degrees? Can the smallest and the largest appear together?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two graphs have the same degrees. One has a triangle and the other one has none. What follows?",
+          "choices": [
+            "They are isomorphic, since the degrees agree.",
+            "One of them is not connected.",
+            "Nothing, since the drawing may be different.",
+            "They are not isomorphic."
           ],
-          "explain": "Because $\\sum_v \\deg(v)=2|E|$ is always even: the degree sum is even, and since the even-degree vertices contribute an even total, the odd-degree vertices must pair up, so their count is even. The lemma does NOT force every vertex to have even degree (a path has two degree-1 ends), and it does not tie the parity of $|E|$ to odd-degree vertices (a triangle has $|E|=3$ odd yet every vertex has even degree $2$)."
+          "answer": 3,
+          "explain": "If one could rename the vertices, then the three vertices of the triangle would be joined to each other in the other graph too.",
+          "hint": "Does a triangle depend on the names of the vertices?"
+        },
+        {
+          "type": "numeric",
+          "q": "Each vertex of a graph has degree $3$, and the graph has $12$ edges. How many vertices does it have?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$3n=2\\cdot12$, so $n=8$. The cube is an example.",
+          "hint": "Write the sum of the degrees in two ways."
         }
       ]
     },
@@ -45,39 +73,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "By Cayley's formula, how many distinct labeled spanning trees does the complete graph $K_4$ have?",
-          "answer": 16,
-          "tol": 0,
-          "explain": "Cayley's formula counts $n^{n-2}$ labeled trees on $n$ vertices. For $n = 4$ that is $4^{4-2} = 4^2 = 16$, which is also the number of spanning trees of $K_4$."
+          "q": "A tree has $20$ vertices. How many edges does it have?",
+          "answer": 19,
+          "tol": 0.000001,
+          "explain": "A tree with $n$ vertices has $n-1$ edges."
         },
         {
           "type": "mcq",
-          "q": "A tree on $n$ vertices has how many edges, and how many paths between a given pair of distinct vertices?",
+          "q": "An edge of a connected graph lies on a cycle. What happens if we take it away?",
           "choices": [
-            "$n$ edges; at least two paths",
-            "$n-1$ edges; exactly one path",
-            "$n-1$ edges; exactly two paths",
-            "$n+1$ edges; exactly one path"
+            "The graph falls into two parts.",
+            "The graph stays connected.",
+            "A new cycle appears.",
+            "The graph becomes a tree."
           ],
           "answer": 1,
-          "explain": "A tree is connected and acyclic, so it has exactly $n-1$ edges. Acyclicity plus connectivity means there is exactly one path between any two vertices; a second path would create a cycle."
+          "explain": "One can go round the rest of the cycle instead."
         },
         {
-          "type": "multi-select",
-          "q": "Let $G$ be a connected graph on $n$ vertices. Select every statement that is always true.",
+          "type": "numeric",
+          "q": "How many trees are there with the vertices $1,2,3,4,5$?",
+          "answer": 125,
+          "tol": 0.000001,
+          "explain": "By Cayley’s formula there are $5^3=125$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A graph has $10$ vertices, no cycle, and $3$ components. How many edges does it have?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "Each component is a tree and has one edge less than it has vertices. So there are $10-3=7$ edges.",
+          "hint": "Count the edges of each component."
+        },
+        {
+          "type": "mcq",
+          "q": "A tree has at least two vertices. How many of its vertices have only one neighbour?",
           "choices": [
-            "$G$ has at least $n-1$ edges",
-            "Every connected graph has a spanning tree",
-            "Adding any edge to a spanning tree of $G$ creates exactly one cycle",
-            "If $G$ has exactly $n-1$ edges then $G$ is a tree"
+            "Exactly one",
+            "At least two",
+            "Possibly none",
+            "Exactly two"
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "A connected graph needs at least $n-1$ edges and always contains a spanning tree (delete edges from cycles until acyclic). Adding any non-tree edge to a tree closes the unique path between its endpoints into exactly one cycle. A connected graph with exactly $n-1$ edges is acyclic, hence a tree."
+          "answer": 1,
+          "explain": "The sum of the degrees is $2n-2$. If at most one vertex had degree $1$, then the sum would be at least $1+2(n-1)=2n-1$. A star has many such vertices, so “exactly two” is wrong.",
+          "hint": "What is the sum of all degrees in a tree with $n$ vertices?"
+        },
+        {
+          "type": "numeric",
+          "q": "In the row of numbers that belongs to a tree with $8$ vertices, the number $5$ stands exactly three times. What is the degree of vertex $5$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The number is written once for each neighbour that is taken away while vertex $5$ stays. One neighbour is left at the end, or it is the one that is written down when vertex $5$ itself is taken away. So the degree is $3+1=4$.",
+          "hint": "In the figure, compare how often a number stands in a box with the degree of the vertex."
         }
       ]
     },
@@ -86,43 +135,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "By Euler's theorem, a connected graph has an Eulerian circuit (a closed walk using every edge exactly once) if and only if:",
+          "q": "Which of these graphs has an Euler circuit?",
           "choices": [
-            "every vertex has even degree",
-            "exactly two vertices have odd degree",
-            "the graph is a tree",
-            "every vertex has degree at least $n/2$"
+            "$K_6$",
+            "$K_4$",
+            "A path with $3$ vertices",
+            "$K_5$"
           ],
-          "answer": 0,
-          "explain": "Euler's theorem: a connected graph has an Eulerian circuit iff every vertex has even degree. With exactly two odd-degree vertices it has an open Eulerian trail (starting and ending at the two odd vertices) but no circuit. Degree $\\ge n/2$ is the Dirac condition for Hamiltonicity, a different notion."
+          "answer": 3,
+          "explain": "In $K_5$ each degree is $4$. In $K_4$ and $K_6$ the degrees are odd, and a path has two ends of degree $1$."
         },
         {
           "type": "mcq",
-          "q": "How many vertices of odd degree does the complete graph $K_5$ have, and is it Eulerian?",
+          "q": "A connected graph has exactly four vertices of odd degree. What is true?",
           "choices": [
-            "0 odd vertices; Eulerian",
-            "5 odd vertices; not Eulerian",
-            "5 even vertices; Eulerian",
-            "2 odd vertices; has an open Eulerian trail"
+            "It has neither an Euler circuit nor an Euler trail.",
+            "It has an Euler trail, but no circuit.",
+            "It has a Hamilton cycle.",
+            "It has an Euler circuit."
           ],
-          "answer": 2,
-          "explain": "In $K_5$ every vertex has degree $4$, which is even, so there are $0$ odd-degree vertices and $K_5$ is connected — hence it has an Eulerian circuit. (Counting 5 odd vertices confuses degree parity; degree $4$ is even.)"
+          "answer": 0,
+          "explain": "A trail allows only two vertices of odd degree, its two ends."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that correctly contrasts Eulerian and Hamiltonian questions.",
+          "type": "mcq",
+          "q": "What does a Hamilton cycle visit exactly once?",
           "choices": [
-            "Whether a graph is Eulerian can be checked in linear time by reading off vertex-degree parities",
-            "Deciding whether a graph has a Hamiltonian cycle is NP-complete",
-            "An Eulerian circuit uses every edge once; a Hamiltonian cycle uses every vertex once",
-            "Every Eulerian graph is automatically Hamiltonian"
+            "Each edge",
+            "Each vertex",
+            "Each triangle",
+            "Each vertex and each edge"
           ],
-          "answer": [
-            0,
-            1,
-            2
+          "answer": 1,
+          "explain": "It returns to its first vertex at the end. The edges are a matter for Euler circuits."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For which $n\\ge3$ does $K_n$ have an Euler circuit?",
+          "choices": [
+            "For all $n$",
+            "For even $n$",
+            "For odd $n$",
+            "For no $n$"
           ],
-          "explain": "Euler's degree test is a fast local check; Hamiltonicity has no such characterization and is NP-complete. The two notions are independent — an Eulerian graph need not be Hamiltonian and vice versa, so being Eulerian does not make a graph Hamiltonian."
+          "answer": 2,
+          "explain": "Each degree is $n-1$, and this is even exactly if $n$ is odd.",
+          "hint": "What is the degree of a vertex in $K_n$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Does $K_{2,3}$ have a Hamilton cycle?",
+          "choices": [
+            "No, because a cycle goes from one group to the other in turns, and the groups have different sizes",
+            "Yes, because it is connected",
+            "No, because it has vertices of odd degree",
+            "Yes, by the theorem of Dirac"
+          ],
+          "answer": 0,
+          "explain": "A cycle through all vertices would need equally many from both groups. Odd degrees do not matter here: $K_4$ has a Hamilton cycle. And Dirac needs degrees of at least $2.5$, but some are $2$.",
+          "hint": "From which group is each second vertex of a cycle?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of Euler’s theorem we walk along free edges until we are stuck. Why can this happen only where we began, if all degrees are even?",
+          "choices": [
+            "Because the graph has a Hamilton cycle",
+            "Because at another vertex we have used an odd number of edges when we arrive, so one is still free",
+            "Because each vertex is visited only once",
+            "Because the graph is planar"
+          ],
+          "answer": 1,
+          "explain": "Each earlier visit used two edges, and the last arrival used one. The degree is even, so an edge is left.",
+          "hint": "Count the edges that are used at a vertex when we arrive there."
         }
       ]
     },
@@ -131,34 +217,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "A connected planar graph is drawn with $V = 6$ vertices and $E = 9$ edges. By Euler's formula $V - E + F = 2$, how many faces $F$ (including the outer face) does the drawing have?",
-          "answer": 5,
-          "tol": 0,
-          "explain": "Euler's formula gives $F = 2 - V + E = 2 - 6 + 9 = 5$. This count is independent of the particular planar embedding."
+          "q": "A connected graph is drawn without crossings. It has $10$ vertices and $15$ edges. How many regions are there?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "$F=2-V+E=2-10+15=7$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the largest possible number of edges of a planar graph with $8$ vertices?",
+          "answer": 18,
+          "tol": 0.000001,
+          "explain": "$3\\cdot8-6=18$, and this can be reached."
         },
         {
           "type": "mcq",
-          "q": "Using the corollary $E \\le 3V - 6$ for a simple connected planar graph with $V \\ge 3$, why is $K_5$ non-planar?",
+          "q": "Why is $K_5$ not planar?",
           "choices": [
-            "$K_5$ has a vertex of degree $5$, exceeding the planar limit",
-            "$K_5$ has $V = 5$, $E = 10$, but $3V - 6 = 9 \\lt 10$, violating the bound",
-            "$K_5$ is bipartite, and bipartite graphs are never planar",
-            "$K_5$ contains a $K_{3,3}$ subdivision"
+            "It has vertices of odd degree.",
+            "Its usual drawing has crossings.",
+            "It has $10$ edges, and only $9$ are possible.",
+            "It has no Hamilton cycle."
           ],
-          "answer": 1,
-          "explain": "For $K_5$, $V = 5$ and $E = \\binom{5}{2} = 10$, while $3V - 6 = 9$. Since $10 \\gt 9$ the edge bound is violated, so $K_5$ cannot be planar. ($K_5$ is not bipartite, and the bound — not a $K_{3,3}$ subdivision — is what this corollary uses.)"
+          "answer": 2,
+          "explain": "$3\\cdot5-6=9$. That one drawing has crossings proves nothing."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A graph has $6$ vertices and $11$ edges. What do we know?",
+          "choices": [
+            "The number of edges alone does not decide whether it is planar.",
+            "It is not planar.",
+            "It has no triangle.",
+            "It is planar, because $11\\le12$."
+          ],
+          "answer": 0,
+          "explain": "The bound $E\\le3V-6$ is only necessary. $K_{3,3}$ with two more edges has $11$ edges and is not planar. But the largest planar graphs with $6$ vertices have $12$ edges, and without one edge they have $11$.",
+          "hint": "Can you find a planar example and one that is not planar?"
+        },
+        {
+          "type": "numeric",
+          "q": "A planar graph with $10$ vertices has no triangle. What is the largest possible number of its edges?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "$2\\cdot10-4=16$. An example is $K_{2,8}$.",
+          "hint": "Which bound holds without triangles?"
         },
         {
           "type": "mcq",
-          "q": "Which pair of graphs are the forbidden minors of the Kuratowski–Wagner characterization of planarity?",
+          "q": "In the proof of Euler’s formula we add an edge to a connected drawing. What changes?",
           "choices": [
-            "$K_4$ and $K_{2,3}$",
-            "$K_5$ and $K_{3,3}$",
-            "$C_5$ and $K_4$",
-            "$K_6$ and the Petersen graph"
+            "$V$ and $E$ grow by $1$.",
+            "$V$ and $F$ grow by $1$.",
+            "Only $E$ grows by $1$.",
+            "$E$ and $F$ grow by $1$."
           ],
-          "answer": 1,
-          "explain": "Wagner's theorem: a graph is planar iff it contains neither $K_5$ nor $K_{3,3}$ as a minor (equivalently, by Kuratowski, no subdivision of either). The triangle-free bound $E \\le 2V - 4$ is what rules out $K_{3,3}$, which has $E = 9 \\gt 2\\cdot 6 - 4 = 8$."
+          "answer": 3,
+          "explain": "The new edge joins two vertices that are there already, closes a cycle, and cuts one region into two.",
+          "hint": "Is there a new vertex? Is there a new region?"
         }
       ]
     },
@@ -167,38 +284,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the chromatic number $\\chi(C_5)$ of the $5$-cycle?",
+          "q": "What is $\\chi(C_7)$?",
           "answer": 3,
-          "tol": 0,
-          "explain": "An even cycle is bipartite ($\\chi = 2$), but an odd cycle is not: $C_5$ cannot be properly $2$-colored, and $3$ colors suffice. Odd cycles are exactly one of the two Brooks-theorem exceptions where $\\chi = \\Delta + 1$."
+          "tol": 0.000001,
+          "explain": "The length is odd, so two colours are not enough. With a third colour for one vertex it works."
         },
         {
           "type": "mcq",
-          "q": "Greedy coloring always uses at most $\\Delta + 1$ colors, where $\\Delta$ is the maximum degree. Brooks' theorem says $\\chi(G) \\le \\Delta$ EXCEPT for which graphs?",
+          "q": "The largest degree in a graph is $4$. How many colours does the greedy method need at most, in any order?",
           "choices": [
-            "trees and forests",
-            "complete graphs and odd cycles",
-            "planar graphs",
-            "bipartite graphs"
+            "$3$",
+            "$4$",
+            "$5$",
+            "As many as there are vertices"
           ],
-          "answer": 1,
-          "explain": "Brooks' theorem: for a connected graph that is neither a complete graph $K_n$ ($\\chi = n = \\Delta + 1$) nor an odd cycle ($\\chi = 3 = \\Delta + 1$), the chromatic number satisfies $\\chi(G) \\le \\Delta$. Those two families are the only ones forcing the full greedy bound $\\Delta + 1$."
+          "answer": 2,
+          "explain": "The neighbours of a vertex block at most $4$ colours, so one of the first $5$ is free."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement about coloring planar graphs that is correct.",
+          "type": "mcq",
+          "q": "Which graph is bipartite?",
           "choices": [
-            "Every planar graph is $5$-colorable, and this has an elementary proof",
-            "Every planar graph is $4$-colorable, but the proof (the Four Color Theorem) is deep and computer-assisted",
-            "Some planar graphs require $5$ colors",
-            "Bipartite planar graphs are $2$-colorable"
+            "$K_3$",
+            "$C_6$",
+            "$C_5$",
+            "$K_4$"
           ],
-          "answer": [
-            0,
-            1,
-            3
+          "answer": 1,
+          "explain": "The cycle has even length, so two colours in turns are enough. The others contain a cycle of odd length."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Take $C_5$ and one more vertex that is joined to all five. What is the chromatic number of this graph?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The cycle needs three colours, and the vertex in the middle has a neighbour of each of these colours.",
+          "hint": "Colour the cycle first."
+        },
+        {
+          "type": "mcq",
+          "q": "A planar graph contains no $K_4$. Are three colours always enough?",
+          "choices": [
+            "Yes, because only $K_4$ needs four colours.",
+            "No. $C_5$ with one more vertex that is joined to all is an example.",
+            "Yes, by the theorem of Brooks",
+            "No, because planar graphs always need four colours."
           ],
-          "explain": "The Five Color Theorem has a short discharging/recoloring proof; the Four Color Theorem (Appel–Haken) is much deeper and computer-assisted. No planar graph needs $5$ colors (that would contradict the Four Color Theorem). Bipartite graphs — planar or not — are $2$-colorable by definition."
+          "answer": 1,
+          "explain": "This graph is planar, has no $K_4$ and needs four colours. Brooks gives only $\\chi\\le5$ here, because the vertex in the middle has degree $5$.",
+          "hint": "Look for a graph with an odd cycle whose vertices have a common neighbour."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof with six colours, why is there a vertex with at most five neighbours?",
+          "choices": [
+            "Because a planar graph has no $K_5$",
+            "Because four colours are enough",
+            "Because each region has at least three edges",
+            "Because the mean of all degrees is smaller than $6$"
+          ],
+          "answer": 3,
+          "explain": "The sum of the degrees is $2E\\le6V-12$. If all degrees were at least $6$, the sum would be at least $6V$. That the regions have at least three edges is only a step on the way to $E\\le3V-6$.",
+          "hint": "What does $E\\le3V-6$ say about the sum of the degrees?"
         }
       ]
     },
@@ -207,39 +356,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hall's marriage theorem states that a bipartite graph with parts $X, Y$ has a matching saturating $X$ if and only if:",
+          "q": "Three persons can do only the same two jobs. What does Hall’s theorem say?",
           "choices": [
-            "$|X| = |Y|$",
-            "$|N(S)| \\ge |S|$ for every subset $S \\subseteq X$",
-            "every vertex of $X$ has degree at least $1$",
-            "the graph is connected"
+            "Not all of them can get a job, because $|N(S)|=2\\lt3=|S|$.",
+            "Each person can get a job.",
+            "Nothing, because there are too few persons.",
+            "Only one person can get a job."
           ],
-          "answer": 1,
-          "explain": "Hall's condition: every subset $S$ of $X$ has at least $|S|$ neighbors in $Y$. If some $S$ has $|N(S)| \\lt |S|$, those vertices cannot all be matched (pigeonhole). The condition is both necessary and sufficient."
+          "answer": 0,
+          "explain": "This group is larger than the set of its jobs. Two of the three can get a job."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the size of the largest matching in $K_{3,5}$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Each edge of the matching needs its own vertex in the group of three. And three edges are possible."
         },
         {
           "type": "mcq",
-          "q": "A bipartite graph has parts $X = \\{x_1, x_2, x_3\\}$ and $Y$, with $N(x_1) = N(x_2) = N(x_3) = \\{y_1, y_2\\}$. Does it have a matching saturating $X$?",
+          "q": "An augmenting path has $7$ edges. How many of them are in the matching before we exchange them?",
           "choices": [
-            "Yes, by König's theorem",
-            "No: the set $S = X$ has $|N(S)| = 2 \\lt 3 = |S|$, violating Hall's condition",
-            "Yes, since each $x_i$ has degree $2$",
-            "Cannot be determined without knowing $|Y|$"
+            "$4$",
+            "$7$",
+            "$3$",
+            "$0$"
           ],
-          "answer": 1,
-          "explain": "All three vertices of $X$ share the same two neighbors, so $S = X$ has $N(S) = \\{y_1, y_2\\}$, giving $|N(S)| = 2 \\lt 3 = |S|$. Hall's condition fails, so no matching can saturate $X$ — at most two of the three can be matched."
+          "answer": 2,
+          "explain": "The path begins and ends with edges outside the matching. So $4$ are outside and $3$ inside, and after the exchange the matching has one edge more."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Each person can do exactly $3$ jobs, and each job can be done by exactly $3$ persons. Can every person get a job?",
+          "choices": [
+            "Only if there are at most three persons",
+            "Only if there are more jobs than persons",
+            "Always",
+            "This depends on the graph."
+          ],
+          "answer": 2,
+          "explain": "From a group $S$ there are $3|S|$ edges. They go to $N(S)$, and there each job has only $3$ edges. So $3|S|\\le3|N(S)|$, and Hall’s condition holds.",
+          "hint": "Count the edges between a group $S$ and $N(S)$ from both sides."
         },
         {
           "type": "mcq",
-          "q": "König's theorem applies to bipartite graphs. What equality does it assert?",
+          "q": "The largest matching of a graph has $1$ edge, and the smallest vertex cover has $2$ vertices. What follows?",
           "choices": [
-            "maximum matching = maximum independent set",
-            "maximum matching size = minimum vertex cover size",
-            "chromatic number = clique number",
-            "number of edges = number of vertices minus components"
+            "The graph is not bipartite.",
+            "The graph has only one edge.",
+            "We have made an error.",
+            "The graph is a tree."
           ],
-          "answer": 1,
-          "explain": "König's theorem: in a bipartite graph the size of a maximum matching equals the size of a minimum vertex cover. This min-max duality is the bipartite special case of the LP-duality behind max-flow / min-cut; augmenting paths construct both a maximum matching and a witnessing cover."
+          "answer": 0,
+          "explain": "In a bipartite graph both numbers are equal by König’s theorem. A triangle is an example with $1$ and $2$. A tree has no cycle, so it is bipartite.",
+          "hint": "For which graphs are both numbers equal?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of Hall’s theorem, why is each job in $N(S)$ taken?",
+          "choices": [
+            "Because there are more persons than jobs",
+            "Because each person in $S$ can do only one job",
+            "Because $x$ has all these jobs",
+            "Because a free job would give an augmenting path, although the matching is as large as possible"
+          ],
+          "answer": 3,
+          "explain": "The path would lead from $x$, who has no job, to a free job. With the exchange the matching would grow.",
+          "hint": "What could we do if we reached a free job from $x$?"
         }
       ]
     }
