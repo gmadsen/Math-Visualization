@@ -2666,12 +2666,18 @@ async function barFocusCheck(page) {
     assert(w.bar <= w.page, `the top bar is ${w.bar}px wide in a ${w.page}px window`);
     assert(await more.isVisible() || await page.locator('.mv-reader-btn').isVisible(), `at ${width}px the bar shows neither "more" nor Display`);
   }
-  await page.setViewportSize({ width: 768, height: 800 });
+  // The page hears of a new size in the frame after it: act once that has run,
+  // or the late event closes the panel this opens.
+  const resized = async (/** @type {number} */ width) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForFunction((w) => innerWidth === w, width);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  };
+  await resized(768);
   await more.focus();
   await page.keyboard.press('Enter');
   await page.locator('#toc-more input[type=radio]:checked').first().focus();
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.waitForTimeout(100);
+  await resized(1280);
   const grown = await page.evaluate(() => ({ open: document.querySelector('.toc-more-btn').getAttribute('aria-expanded'),
     on: document.activeElement.className }));
   assert(grown.open === 'false' && grown.on === 'mv-reader-btn', `growing the window left "more" expanded=${grown.open}, focus on "${grown.on}"`);
