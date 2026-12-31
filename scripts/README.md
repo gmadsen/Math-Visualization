@@ -171,6 +171,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-field-charts.mjs`](./test-field-charts.mjs) | The electromagnetism page's charts (`field-charts`), no browser: flux, polarisation, invariants and field lines against direct calculations, goals, and labels in frame and apart. |
 | [`test-regression-charts.mjs`](./test-regression-charts.mjs) | The linear models page's charts (`regression-charts`), no browser: fits, leverages, sums of squares and errors against direct calculations, goals, and labels in frame and apart. |
 | [`test-weigh-cells.mjs`](./test-weigh-cells.mjs) | The linear models page's board (`weigh-cells`), no browser: all plans for four weighings and their variances, goals, and the keyboard's way through the cells. |
+| [`test-torus-charts.mjs`](./test-torus-charts.mjs) | The noncommutative geometry page's charts (`torus-charts`), no browser: orbits, the bands of the butterfly, slopes and frequencies against known facts, goals, and labels in frame and apart. |
 | [`test-quiver-charts.mjs`](./test-quiver-charts.mjs) | The quiver representations page's charts (`quiver-charts`), no browser: bars and ranks, the Tits form, maps and extensions and the cross-ratio against known facts, goals, and labels in frame and apart. |
 | [`test-operad-charts.mjs`](./test-operad-charts.mjs) | The operads page's charts (`operad-charts`), no browser: the pentagon of trees, the discs and the series of partners against known facts, goals, and labels in frame and apart. |
 | [`test-germ-charts.mjs`](./test-germ-charts.mjs) | The singularity theory page's charts (`germ-charts`), no browser: levels, Milnor numbers, the ball, the caustic and the monodromy against known facts, goals, and labels in frame and apart. |
@@ -367,46 +368,47 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 94. `test-germ-charts.mjs`
 95. `test-operad-charts.mjs`
 96. `test-quiver-charts.mjs`
-97. `test-weigh-cells.mjs`
-98. `test-group-cells.mjs`
-99. `test-subjects.mjs`
-100. `test-theme-literals.mjs`
-101. `test-colour-schemes.mjs`
-102. `test-slider-svg-2d.mjs`
-103. `test-inline-links-detect.mjs`
-104. `test-katex-mathml.mjs`
-105. `validate-concepts.mjs`
-106. `audit-concept-latex.mjs`
-107. `validate-katex.mjs`
-108. `validate-katex-mathml.mjs`
-109. `audit-no-inline-widgets.mjs`
-110. `color-vars.mjs --gate`
-111. `audit-callbacks.mjs --fix --strict`
-112. `inject-used-in-backlinks.mjs --fix`
-113. `build-section-map.mjs --fix`
-114. `inject-index-stats.mjs --fix`
-115. `inject-plan-snapshot.mjs --fix`
-116. `fix-a11y.mjs --fix`
-117. `audit-inline-links.mjs --fix --strict`
-118. `build-pages.mjs` (`--check` under `--no-fix`)
-119. `smoke-test.mjs`
-120. `validate-tour-anchors.mjs`
-121. `test-topic-jsdom.mjs`
-122. `stats-coverage.mjs`
-123. `stats-subjects.mjs`
-124. `audit-notation.mjs`
-125. `audit-draft-index-cards.mjs`
-126. `audit-slug-flavored-titles.mjs`
-127. `audit-starter-concepts.mjs`
-128. `audit-worked-examples.mjs`
-129. `audit-blurb-question-alignment.mjs`
-130. `audit-hint-leakage.mjs`
-131. `audit-widget-interactivity.mjs --strict`
-132. `audit-math-rendering-leaks.mjs --strict`
-133. `test-validate-quiz-references.mjs`
-134. `validate-quiz-references.mjs`
-135. `audit-doc-drift.mjs`
+97. `test-torus-charts.mjs`
+98. `test-weigh-cells.mjs`
+99. `test-group-cells.mjs`
+100. `test-subjects.mjs`
+101. `test-theme-literals.mjs`
+102. `test-colour-schemes.mjs`
+103. `test-slider-svg-2d.mjs`
+104. `test-inline-links-detect.mjs`
+105. `test-katex-mathml.mjs`
+106. `validate-concepts.mjs`
+107. `audit-concept-latex.mjs`
+108. `validate-katex.mjs`
+109. `validate-katex-mathml.mjs`
+110. `audit-no-inline-widgets.mjs`
+111. `color-vars.mjs --gate`
+112. `audit-callbacks.mjs --fix --strict`
+113. `inject-used-in-backlinks.mjs --fix`
+114. `build-section-map.mjs --fix`
+115. `inject-index-stats.mjs --fix`
+116. `inject-plan-snapshot.mjs --fix`
+117. `fix-a11y.mjs --fix`
+118. `audit-inline-links.mjs --fix --strict`
+119. `build-pages.mjs` (`--check` under `--no-fix`)
+120. `smoke-test.mjs`
+121. `validate-tour-anchors.mjs`
+122. `test-topic-jsdom.mjs`
+123. `stats-coverage.mjs`
+124. `stats-subjects.mjs`
+125. `audit-notation.mjs`
+126. `audit-draft-index-cards.mjs`
+127. `audit-slug-flavored-titles.mjs`
+128. `audit-starter-concepts.mjs`
+129. `audit-worked-examples.mjs`
+130. `audit-blurb-question-alignment.mjs`
+131. `audit-hint-leakage.mjs`
+132. `audit-widget-interactivity.mjs --strict`
+133. `audit-math-rendering-leaks.mjs --strict`
+134. `test-validate-quiz-references.mjs`
+135. `validate-quiz-references.mjs`
+136. `audit-doc-drift.mjs`
 
 The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `dropped-condition-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `plane-figures-unit`, `projective-line-unit`, `mobius-coordinates-unit`, `mobius-circles-unit`, `mobius-dynamics-unit`, `mobius-celestial-unit`, `mobius-periods-unit`, `mobius-modular-unit`, `mobius-three-points-unit`, `linear-plane-unit`, `feedback-loop-unit`, `percolation-grid-unit`, `percolation-curves-unit`, `online-experts-unit`, `bandit-curves-unit`, `sparse-cells-unit`, `sparse-charts-unit`, `fluid-charts-unit`, `proof-cells-unit`, `transcendence-cells-unit`, `transcendence-charts-unit`, `borel-cells-unit`, `game-cells-unit`, `queue-cells-unit`, `queue-curves-unit`, `extreme-cells-unit`, `extreme-curves-unit`, `approx-curves-unit`, `teich-charts-unit`, `noise-charts-unit`, `growth-cells-unit`, `conformal-charts-unit`, `kac-cells-unit`, `root-charts-unit`, `digit-cells-unit`, `ode-charts-unit`, `series-cells-unit`, `function-charts-unit`, `hyper-cells-unit`, `transform-charts-unit`, `shadow-cells-unit`, `field-charts-unit`, `regression-charts-unit`, `julia-charts-unit`, `real-charts-unit`, `solid-charts-unit`, `germ-charts-unit`, `operad-charts-unit`, `quiver-charts-unit`, `weigh-cells-unit`, `group-cells-unit`, `subjects-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `subjects`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `quiz-references-unit`, `quiz-references`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `dropped-condition-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `plane-figures-unit`, `projective-line-unit`, `mobius-coordinates-unit`, `mobius-circles-unit`, `mobius-dynamics-unit`, `mobius-celestial-unit`, `mobius-periods-unit`, `mobius-modular-unit`, `mobius-three-points-unit`, `linear-plane-unit`, `feedback-loop-unit`, `percolation-grid-unit`, `percolation-curves-unit`, `online-experts-unit`, `bandit-curves-unit`, `sparse-cells-unit`, `sparse-charts-unit`, `fluid-charts-unit`, `proof-cells-unit`, `transcendence-cells-unit`, `transcendence-charts-unit`, `borel-cells-unit`, `game-cells-unit`, `queue-cells-unit`, `queue-curves-unit`, `extreme-cells-unit`, `extreme-curves-unit`, `approx-curves-unit`, `teich-charts-unit`, `noise-charts-unit`, `growth-cells-unit`, `conformal-charts-unit`, `kac-cells-unit`, `root-charts-unit`, `digit-cells-unit`, `ode-charts-unit`, `series-cells-unit`, `function-charts-unit`, `hyper-cells-unit`, `transform-charts-unit`, `shadow-cells-unit`, `field-charts-unit`, `regression-charts-unit`, `julia-charts-unit`, `real-charts-unit`, `solid-charts-unit`, `germ-charts-unit`, `operad-charts-unit`, `quiver-charts-unit`, `torus-charts-unit`, `weigh-cells-unit`, `group-cells-unit`, `subjects-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `subjects`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `quiz-references-unit`, `quiz-references`, `doc-drift`.

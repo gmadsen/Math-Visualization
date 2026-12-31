@@ -749,6 +749,24 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Geometry and topology. The figure module js/figures/torus-charts.mjs: orbits of a rotation, Hofstadter's butterfly, the distance formula, Weyl's law.
+    page: 'noncommutative-geometry.html',
+    interact: [
+      { widget: 'w-orbit', keys: '#w-orbit-w', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-butterfly', keys: '[data-mark="at"]', press: Array(11).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-trace', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-trace', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-slope', keys: '[data-mark="f1"]', press: ['ArrowUp'] },
+      { widget: 'w-slope', keys: '[data-mark="f3"]', press: ['ArrowUp'] },
+      { widget: 'w-slope', keys: '[data-mark="f2"]', press: Array(2).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-hear', keys: '#w-hear-a', press: Array(2).fill('ArrowRight') },
+      { widget: 'w-hear', keys: '#w-hear-b', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-hear', keys: '#w-hear-r', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-orbit#1 met', 'goal w-butterfly#1 met', 'prediction w-trace#2 correct', 'goal w-slope#1 met', 'goal w-hear#1 met'],
+    quiz: 'ncg-algebras',
+  },
+  {
     // Algebra. The figure module js/figures/quiver-charts.mjs: bars of a chain, the Tits form, an Auslander-Reiten quiver, four lines.
     page: 'quiver-representations.html',
     interact: [
@@ -2149,6 +2167,7 @@ const PHONE_PAGES = [
   { page: 'singularity-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-newton', 'pq'], ['w-valley', 'ab'], ['w-cup', 'P']], 'w-cup') },
   { page: 'operads.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pentagon', 'at'], ['w-swap', 'two']], 'w-swap') },
   { page: 'quiver-representations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-form', 'd'], ['w-knit', 'M']], 'w-form') },
+  { page: 'noncommutative-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-butterfly', 'at'], ['w-slope', 'f3']], 'w-slope') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
