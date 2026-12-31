@@ -161,7 +161,7 @@ export const FIGURES = {
   // Truth values that begin at some time.
   time: {
     height: 300, last: 250,
-    desc: 'Six rows with four times each. A filled cell means that the statement is true at this time.',
+    desc: 'Seven rows with four times each. A filled cell means that the statement is true at this time.',
     draw(fig) {
       const P = fig.plane(152, 140, 1, 142, 126, true), A = slider(fig, 'hy-p', 0, () => change()), B = slider(fig, 'hy-q', 2, () => change()), change = () => { goals.update(); draw(); }, neg1 = (/** @type {number} */ p) => later(p, 4), word = (/** @type {number} */ p) => (p === 4 ? 'never' : `from time ${p}`);
       function draw() {
@@ -250,7 +250,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [...u.map(Number), note.length],
         targets: [
-          { goal: 'Find an open set $U$ with $\\neg\\neg U\\ne U$.', setup: start, check: () => (!same9(D(), u) || 'the two sets are equal.'), hint: 'Leave a wall between two rooms.', why: 'A wall between two rooms of $U$ is too thin for an open set. So it is not in $\\neg U$, and it is in $\\neg\\neg U$.' },
+          { goal: 'Find an open set $U$ with $\\neg\\neg U\\ne U$.', setup: start, check: () => (!same9(D(), u) || 'the two sets are equal.'), hint: 'Leave a wall between two rooms.', why: 'A wall between two rooms of $U$ is too thin for an open set. So it is not in $\\neg U$, and it is in $\\neg\\neg U$. The same holds for the point in the middle.' },
           { goal: 'Make $\\neg\\neg U$ the whole square, but $U$ not.', setup: start, check: () => (!all(D()) ? '$\\neg\\neg U$ is not the whole square.' : !all(u) || 'here $U$ is the whole square.'), why: 'Such an open set is called dense: it meets every open set that is not empty. All four rooms are in it.' },
           { goal: 'Find an open set $U$ such that $\\neg\\neg U$ contains a room that does not lie in $U$.', setup: start, impossible: true, check: () => 'each room of $\\neg\\neg U$ lies in $U$.', why: 'A room outside $U$ is open. So it lies in $\\neg U$, and then it does not lie in $\\neg\\neg U$.' },
         ],
