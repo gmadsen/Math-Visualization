@@ -1,0 +1,339 @@
+{
+  "topic": "discrete-geometry",
+  "title": "Discrete geometry",
+  "hero": "<section class=\"hero\">\n  <h1>Discrete geometry: simple questions about points</h1>\n  <p class=\"sub\">Draw a few points. Must some line contain exactly two of them? How often can the same distance occur? How many colours does the plane need? A child can understand these questions, and some of them stood open until 2026.</p>\n</section>",
+  "sections": [
+    {
+      "id": "lines",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lines\">\n<h2>1. Points and the lines through them</h2>\n<p>Put some points on paper and draw a line through every two of them. <strong>Discrete geometry</strong> asks what can happen with finitely many points, lines or bodies. The questions are easy to state, and many of them are very hard.</p>\n<p>Here is the first one, from James Joseph Sylvester in 1893. Suppose that each line through two of the points contains a third one. Must all points lie on a single line? In the figure a green, dashed line contains exactly two of the six points, and a blue one contains more.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "point-charts",
+          "params": {
+            "widgetId": "w-lines",
+            "mode": "lines",
+            "title": "Is there a line with only two points?",
+            "hint": "drag the points, or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Tibor Gallai, 1944). Finitely many points in the plane, not all on one line, always have a line that contains exactly two of them.</div>\n<p>It took fifty years to find a proof. Leroy Kelly later found this very short one.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-kelly",
+            "title": "There is a line with exactly two points",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "Suppose the opposite",
+                "body": "Let the points not all lie on one line, and suppose that each line through two of them contains a third one. Then there are pairs of a point $p$ and a line $\\ell$ through other points with $p$ not on $\\ell$.",
+                "svgInner": "<line x1=\"16\" y1=\"95\" x2=\"200\" y2=\"95\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"26\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">ℓ</text><circle cx=\"40\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"95\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"165\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"25\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"86\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">p</text><text x=\"212\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">every line has</text><text x=\"212\" y=\"70\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">three points or more</text>"
+              },
+              {
+                "title": "The smallest distance",
+                "body": "There are only finitely many such pairs. So we can take one with the smallest distance between $p$ and $\\ell$. Let $f$ be the point of $\\ell$ that is nearest to $p$.",
+                "svgInner": "<line x1=\"16\" y1=\"95\" x2=\"200\" y2=\"95\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"26\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">ℓ</text><line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"95\" stroke=\"var(--yellow)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"56\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">f</text><circle cx=\"40\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"95\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"165\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"25\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"86\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">p</text><text x=\"212\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the smallest</text><text x=\"212\" y=\"70\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">distance</text>",
+                "ask": {
+                  "prompt": "Among all pairs of a point and a line, which one shall we take?",
+                  "options": [
+                    "the one with the largest distance",
+                    "the one with the most points on the line",
+                    "the one with the smallest distance"
+                  ],
+                  "answer": 2,
+                  "why": "We want a contradiction. A pair with a still smaller distance would be one."
+                }
+              },
+              {
+                "title": "Two points on one side",
+                "body": "The line $\\ell$ contains at least three of our points. The point $f$ cuts it into two sides. So two of them, $q$ and $r$, lie on the same side, where $q$ is the nearer one. Perhaps $q=f$.",
+                "svgInner": "<line x1=\"16\" y1=\"95\" x2=\"200\" y2=\"95\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"26\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">ℓ</text><line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"95\" stroke=\"var(--yellow)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"56\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">f</text><circle cx=\"40\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"95\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"165\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"25\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"86\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">p</text><text x=\"95\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">q</text><text x=\"155\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">r</text><text x=\"212\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">three points,</text><text x=\"212\" y=\"70\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">but only two sides</text>",
+                "ask": {
+                  "prompt": "Where do we use that $\\ell$ contains three points?",
+                  "options": [
+                    "Two of them must lie on the same side of $f$.",
+                    "One of them must be $f$.",
+                    "They have equal distances."
+                  ],
+                  "answer": 0,
+                  "why": "There are two sides and three points. With only two points there could be one on each side."
+                }
+              },
+              {
+                "title": "A smaller distance",
+                "body": "Draw the line through $p$ and $r$. It contains two of our points, so it is one of our lines. The point $q$ is nearer to it than $p$ was to $\\ell$. This contradicts the choice in step 2.",
+                "svgInner": "<line x1=\"16\" y1=\"95\" x2=\"200\" y2=\"95\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"26\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">ℓ</text><line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"95\" stroke=\"var(--yellow)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"56\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">f</text><line x1=\"49.6\" y1=\"10\" x2=\"190.7\" y2=\"114\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"95\" y1=\"95\" x2=\"119.6\" y2=\"61.6\" stroke=\"var(--pink)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"40\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"95\" cy=\"95\" r=\"4.5\" fill=\"var(--pink)\"/><circle cx=\"165\" cy=\"95\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"25\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"86\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">p</text><text x=\"95\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">q</text><text x=\"155\" y=\"114\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">r</text><text x=\"212\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">the new distance</text><text x=\"212\" y=\"70\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">is smaller</text>",
+                "ask": {
+                  "prompt": "Which new pair has a smaller distance?",
+                  "options": [
+                    "$r$ and the line $\\ell$",
+                    "$q$ and the line through $p$ and $r$",
+                    "$p$ and the line through $q$ and $r$"
+                  ],
+                  "answer": 1,
+                  "why": "In the triangle $p$, $f$, $r$ the height from $f$ to the side $pr$ is shorter than $pf$, and $q$ is at least as near to this side."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-kelly"
+        },
+        {
+          "type": "raw",
+          "html": "<p>How many such lines are there? Ben Green and Terence Tao proved in 2013 that $n$ points have at least $\\tfrac n2$ of them if $n$ is large. The proof uses distances and order. This is necessary: in the plane over the complex numbers the nine <a href=\"./elliptic-curves.html\">inflection points of a cubic curve</a> have no line with exactly two of them.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-lines",
+          "html": "<div class=\"quiz\" data-concept=\"dg-lines\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#convex\">Discrete geometry</a> · The happy ending problem</div>\n    <div><a href=\"./discrete-geometry.html#incidences\">Discrete geometry</a> · The Szemerédi–Trotter theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "convex",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"convex\">\n<h2>2. Order in every large set</h2>\n<p>Can we place points so that they form no large convex polygon? In 1933 Esther Klein showed her friends that five points are always enough for a convex quadrilateral, if no three of them lie on a line. In the figure one such quadrilateral is green, and the dashed line is the outer polygon of the five points, their <strong>convex hull</strong>.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "point-charts",
+          "params": {
+            "widgetId": "w-convex",
+            "mode": "convex",
+            "title": "Avoid the convex quadrilateral",
+            "hint": "drag the five points, or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Paul Erdős and George Szekeres proved the general statement in 1935: for each $k$ there is a smallest number $f(k)$ such that any $f(k)$ points, no three on a line, contain the corners of a convex $k$-gon. Klein and Szekeres married later, and Erdős called this the <strong>happy ending problem</strong>.</p>\n<p>We know $f(4)=5$, $f(5)=9$ and $f(6)=17$. Szekeres and Lindsay Peters proved the last one by computer in 2006. The conjecture is $f(k)=2^{k-2}+1$. It is open for $k\\ge7$. Andrew Suk proved in 2016 that $f(k)$ is at most $2^{k+o(k)}$, so the base $2$ is right.</p>\n<p>What if the polygon must also be <strong>empty</strong>, with no other point inside? For pentagons $10$ points are enough. For heptagons no number is enough: Joseph Horton found arbitrarily large sets without an empty one in 1983. The hexagon stayed open for a long time. In 2024 Marijn Heule and Manfred Scheucher proved by computer that $30$ points always contain an empty convex hexagon, and $29$ do not.</p>\n<p>This is a geometric form of <a href=\"./ramsey-theory.html\">Ramsey theory</a>: in every large structure there is an ordered part of a given size.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./extremal-combinatorics.html#ramsey\">Ramsey numbers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-convex",
+          "html": "<div class=\"quiz\" data-concept=\"dg-convex\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "helly",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"helly\">\n<h2>3. Helly’s theorem</h2>\n<p>Now take <a href=\"./convex-geometry.html#bodies\">convex sets</a> instead of points. When do many of them have a common point? It is enough to look at small groups.</p>\n<div class=\"note\"><strong>Helly’s theorem</strong> (1913, published 1923). Let finitely many convex sets in $\\mathbb R^d$ be given, at least $d+1$ of them. If each $d+1$ of them have a common point, then all of them have one.</div>\n<p>On a line, $d=1$, the sets are intervals. If each two of them meet, then all of them meet. Why? The largest left end lies to the left of the smallest right end. In the plane one has to look at triples. Three sides of a triangle show that pairs are not enough.</p>\n<p>The theorem follows from a statement about points:</p>\n<div class=\"note\"><strong>Radon’s theorem</strong> (1921). Each set of $d+2$ points in $\\mathbb R^d$ can be divided into two parts whose convex hulls meet.</div>\n<p>For four points in the plane there are two pictures: two crossing diagonals, or a point in a triangle. To derive Helly’s theorem for $d+2$ sets $K_1,\\dots,K_{d+2}$, choose for each $i$ a point $x_i$ that lies in all sets except perhaps $K_i$. Divide these points by Radon’s theorem. A common point of the two hulls lies in every $K_i$, because $x_i$ is in only one of the two parts, and the hull of the other part lies in $K_i$. For more sets one uses induction.</p>\n<p>Helge Tverberg generalized Radon’s theorem in 1966: $(d+1)(r-1)+1$ points can be divided into $r$ parts whose hulls all have a common point. For $r=2$ this is $d+2$. For $r=3$ in the plane it says that seven points are enough.</p>\n<p><strong>Example.</strong> For each finite set of $n$ points in the plane there is a <strong>centre</strong>: a point such that each half-plane containing it contains at least $\\tfrac n3$ of the points. This is Helly’s theorem for the half-planes that contain more than $\\tfrac{2n}3$ of the points. Three of them have a common point, because fewer than $\\tfrac n3$ points are missing in each.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-geometry.html#bodies\">Convex bodies & supporting hyperplanes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-helly",
+          "html": "<div class=\"quiz\" data-concept=\"dg-helly\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "incidences",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"incidences\">\n<h2>4. How often can points lie on lines?</h2>\n<p>Take $n$ points and $m$ lines. An <strong>incidence</strong> is a pair of a point and a line with the point on the line. How many incidences can there be? At most $mn$, but two lines meet in only one point, so there must be far fewer.</p>\n<p><strong>Example.</strong> Take the points $(x,y)$ with integers $1\\le x\\le k$ and $1\\le y\\le2k^2$, and the lines $y=ax+b$ with integers $1\\le a\\le k$ and $1\\le b\\le k^2$. There are $n=2k^3$ points and $m=k^3$ lines, and each line contains $k$ of the points. So there are $k^4$ incidences, which is about $(mn)^{2/3}$ up to a constant.</p>\n<div class=\"note\"><strong>Theorem</strong> (Endre Szemerédi and William Trotter, 1983). There is a constant $C$ such that $n$ points and $m$ lines in the plane have at most\n$$C\\bigl(m^{2/3}n^{2/3}+m+n\\bigr)$$\nincidences.</div>\n<p>So the grid is the best possible, up to the constant. László Székely found a beautiful proof in 1997. Draw a graph: the vertices are the points, and an edge joins two neighbouring points on a line. A line with $k\\ge1$ points gives $k-1$ edges. So the number $e$ of edges is at least $I-m$, where $I$ is the number of incidences. Two edges cross only where two lines cross, so there are at most $\\tfrac{m^2}2$ crossings.</p>\n<p>But a graph with many edges cannot be drawn with few crossings. A <a href=\"./graph-theory-fundamentals.html#planarity\">planar graph</a> with $n$ vertices has fewer than $3n$ edges. From this one derives the <strong>crossing lemma</strong>: each drawing of a graph with $n$ vertices and $e\\ge4n$ edges has at least $\\tfrac{e^3}{64n^2}$ crossings. If $e\\lt4n$, then $I\\lt4n+m$. Otherwise $\\tfrac{(I-m)^3}{64n^2}\\le\\tfrac{m^2}2$, and this gives $I\\le Cm^{2/3}n^{2/3}+m$.</p>\n<p>The theorem has surprising uses, for example for <a href=\"./additive-number-theory.html\">sums and products</a>. György Elekes used it in 1997 to show that a finite set of real numbers cannot have few sums and few products at the same time.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./graph-theory-fundamentals.html#planarity\">Planarity & Euler's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#unit\">Discrete geometry</a> · The unit distance problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-incidences",
+          "html": "<div class=\"quiz\" data-concept=\"dg-incidences\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "unit",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"unit\">\n<h2>5. The unit distance problem</h2>\n<p>How often can the same distance occur among $n$ points in the plane? Erdős asked this in 1946. We may take the distance $1$. Let $u(n)$ be the largest number of pairs. In the figure the points sit on the lattice of regular triangles, which is a good place for them.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "point-charts",
+          "params": {
+            "widgetId": "w-unit",
+            "mode": "unit",
+            "title": "As many unit distances as possible",
+            "hint": "drag the seven points, or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>A large piece of this lattice gives about $3n$ pairs, because each point inside has six neighbours. Can we do better? Take a square grid, and choose a distance that occurs in many directions. In the integer grid the length $5$ occurs in twelve directions, because $25=0^2+5^2=3^2+4^2$. For larger grids one takes numbers that are a <a href=\"./additive-number-theory.html#twosq\">sum of two squares</a> in many ways. Erdős got at least $n^{1+c/\\log\\log n}$ pairs with a constant $c\\gt0$. This grows faster than any multiple of $n$, but only a little. He conjectured that one cannot do much better, that is, $u(n)\\le n^{1+\\varepsilon}$ for each $\\varepsilon\\gt0$ and large $n$.</p>\n<p>An upper bound comes from the last section. Draw a circle of the radius $1$ around each point. Each pair at the distance $1$ gives two incidences between points and circles. The proof of the theorem on lines works for these circles, too, and it shows $u(n)\\le Cn^{4/3}$. Joel Spencer, Szemerédi and Trotter proved this in 1984. For more than forty years nobody could narrow the gap between the exponents $1$ and $\\tfrac43$. In 2026 it moved on both sides, and the conjecture turned out to be false. We come back to this in section 9.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./additive-number-theory.html#twosq\">Sum of two squares</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#distances\">Discrete geometry</a> · Distinct distances and polynomials</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-unit",
+          "html": "<div class=\"quiz\" data-concept=\"dg-unit\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "distances",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"distances\">\n<h2>6. Different distances</h2>\n<p>The readout of the last figure also counts the different distances. How few can there be? For seven points, the hexagon with its centre has only $1$, $\\sqrt3$ and $2$. Let $g(n)$ be the smallest number of different distances among $n$ points in the plane. A regular $n$-gon has $\\lfloor\\tfrac n2\\rfloor$ of them.</p>\n<p>A square grid with $n$ points is better. The square of a distance is a sum of two squares and at most $2n$. Such numbers get rare slowly. Up to $x$ there are about $c\\,\\tfrac x{\\sqrt{\\log x}}$ of them. So $g(n)$ is at most of the order $\\tfrac n{\\sqrt{\\log n}}$, and Erdős conjectured in 1946 that this is the right order.</p>\n<div class=\"note\"><strong>Theorem</strong> (Larry Guth and Nets Katz, published 2015). There is a constant $c\\gt0$ such that $n$ points in the plane have at least $c\\,\\tfrac n{\\log n}$ different distances.</div>\n<p>So the answer is known up to a factor $\\sqrt{\\log n}$. The proof changes the question twice. If there are few distances, many pairs of points have the same one. If $|pq|=|p'q'|$, there is a motion of the plane that takes $p$ to $p'$ and $q$ to $q'$. The motions that take a given point to another given point form a curve, and in good coordinates it is a line in space. This was an idea of Elekes and Micha Sharir. So one has to show that many lines in space do not meet too often.</p>\n<p>For this Guth and Katz used <strong>polynomials</strong>. For any finite set of points in space there is a polynomial of low degree whose zeros cut the space into cells with few points each. In the cells one counts directly. On the zero set one uses algebraic geometry. The polynomial method has since changed the whole subject.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-distances",
+          "html": "<div class=\"quiz\" data-concept=\"dg-distances\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#open\">Discrete geometry</a> · Point problems solved in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "colouring",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"colouring\">\n<h2>7. Colouring the plane</h2>\n<p>Give each point of the plane a colour, so that two points at the distance $1$ never have the same one. How many colours do we need? Edward Nelson asked this in 1950. The smallest number is the <strong>chromatic number of the plane</strong>, $\\chi(\\mathbb R^2)$.</p>\n<p>Seven are enough. Tile the plane with regular hexagons, and colour them with seven colours in the pattern of the figure. The diameter of a cell is the distance of two opposite corners. The segment has the length $1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "point-charts",
+          "params": {
+            "widgetId": "w-plane",
+            "mode": "plane",
+            "title": "Seven colours are enough",
+            "hint": "drag the ends $A$ and $B$ and choose the diameter of the cells; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>And how many are necessary? Three points of a regular triangle need three colours. For more, take two regular triangles with a common side. The two far corners have the distance $\\sqrt3$. With three colours they must have the same colour. Now turn this figure around one of the far corners until the other one has moved by $1$. The old and the new place would have the same colour, at the distance $1$. So three colours are not enough. These seven points are the <strong>Moser spindle</strong>.</p>\n<p>So the answer lies between $4$ and $7$. This was known around 1950, and it did not change for almost seventy years. Then Aubrey de Grey, who is not a mathematician by profession, found a set of $1581$ points in 2018 that cannot be coloured with four colours. So at least five are needed.</p>\n<p>Is a finite set always enough to prove such a bound? Yes: Nicolaas de Bruijn and Erdős showed in 1951 that a graph can be coloured with $k$ colours if each finite part of it can. The proof uses the <a href=\"./naive-set-theory.html\">axiom of choice</a>. The graph here has the points of the plane as vertices, and it joins two points at the distance $1$. More about such numbers is on the page on <a href=\"./graph-theory-fundamentals.html#coloring\">graphs</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./graph-theory-fundamentals.html#coloring\">Graph coloring</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#open\">Discrete geometry</a> · Point problems solved in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-colouring",
+          "html": "<div class=\"quiz\" data-concept=\"dg-colouring\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "tilings",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tilings\">\n<h2>8. Tilings without a period</h2>\n<p>A <strong>tiling</strong> covers the plane with copies of a few shapes, without gaps and without overlap. It is <strong>periodic</strong> if shifts in two independent directions leave it unchanged. Squares and regular hexagons give such tilings. Can shapes force the opposite, so that they tile the plane, but never periodically?</p>\n<p>Hao Wang thought in 1961 that this cannot happen. Then a computer could decide for each set of tiles whether it covers the plane. One would try larger and larger regions, until no tiling exists or a period appears. But Robert Berger, his student, found a set of $20426$ tiles in 1966 that tile only without a period. And he proved that <a href=\"./computability-and-decidability.html\">no algorithm</a> can decide the question.</p>\n<p>The number of tiles went down fast. In the 1970s Roger Penrose found sets of two. Is a single one possible? The answer came in 2023. David Smith, who likes to play with shapes, found a tile with $13$ sides, the <strong>hat</strong>. With Joseph Myers, Craig Kaplan and Chaim Goodman-Strauss he proved that it tiles the plane only without a period. The hat needs its mirror image. The same authors found a tile soon after, the <strong>spectre</strong>, that does not need it.</p>\n<p>What if one may only shift the tile, and not turn it? In the plane a single tile that tiles by shifts always has a periodic tiling as well. It was conjectured that this is true in all dimensions. Rachel Greenfeld and Tao refuted the conjecture in 2022, with a tile in a space of a very high dimension.</p>\n<p>And which body fills space best without tiling it? The densest arrangements of balls are a subject of the <a href=\"./geometry-of-numbers.html#packing\">geometry of numbers</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-tilings",
+          "html": "<div class=\"quiz\" data-concept=\"dg-tilings\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#open\">Discrete geometry</a> · Point problems solved in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>In 2026 several of these old questions moved, most of them with the help of artificial intelligence. This is the state that we know on 31 December 2026.</p>\n<ul>\n<li><strong>Unit distances: Erdős’s conjecture is false.</strong> In May 2026 OpenAI announced that one of its models had found sets with at least $n^{1+\\varepsilon}$ unit distances, for a fixed $\\varepsilon\\gt0$ and arbitrarily large $n$. Nine mathematicians, among them Noga Alon, Timothy Gowers and Will Sawin, checked the proof and published a simpler one in the same month. The first $\\varepsilon$ was tiny. Sawin made it $0.014$, and later work goes up to about $0.048$. The idea continues that of Erdős. His grid consists of the integers of the field $\\mathbb Q(i)$. The new sets come from number fields of larger and larger degree, in which many numbers have the absolute value $1$.</li>\n<li><strong>Unit distances: the upper bound.</strong> A manuscript that OpenAI published in October 2026 lowers the exponent $\\tfrac43$ by a tiny amount. The true exponent is unknown.</li>\n<li><strong>The plane needs at least six colours.</strong> This is the claim of another manuscript of October 2026. A computer has checked a formal proof in the language Lean, and others have run this check again. We know of no version in a journal. If it stands, $\\chi(\\mathbb R^2)$ is $6$ or $7$. The proof does not give a finite set of points that needs six colours.</li>\n<li><strong>One tile in space.</strong> A third manuscript of October 2026 gives a tile in dimension $3$ that fills space by shifts, but never periodically. We know of no independent review.</li>\n</ul>\n<p>Much is still open. Is $f(7)=33$ in the happy ending problem? Which is the right power of $\\log n$ for the different distances? And does the plane need six colours or seven?</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dg-open",
+          "html": "<div class=\"quiz\" data-concept=\"dg-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

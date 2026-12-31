@@ -489,7 +489,7 @@ const PAGES = [
       { widget: 'w-torus', drag: '#w-torus-board [data-mark=tau]', by: [-60, 20], verify: figureSays('is the same point') },
       { widget: 'w-torus', range: '#w-torus-glue', verify: figureSays('is the same point') },
       { widget: 'w-torus', click: '#w-torus-next', verify: figureSays('z=−0.3+1.6τ') },
-      { widget: 'w-torus', keys: '#w-torus-board [data-mark=G]', press: [...Array(4).fill('ArrowRight'), ...Array(4).fill('ArrowUp')], verify: figureSays('is your guess') },
+      { widget: 'w-torus', keys: '#w-torus-board [data-mark=G]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowUp')], verify: figureSays('is your guess') },
       { widget: 'w-torus', click: '#w-torus-check', verify: figureSays('is the same point', { themes: true }) },
       { widget: 'w-torus', click: '#w-torus-reset', verify: figureSays('z=1.6+0.7τ') },
       // Modular invariance: a wrong move and its undoing, the way in, the fixed point i, the keyboard.
@@ -747,6 +747,26 @@ const PAGES = [
     ],
     outcomes: ['goal w-puzzle#1 met', 'goal w-blocks#1 met', 'goal w-fano#1 met', 'prediction w-jordan#2 correct', 'goal w-tree#1 met'],
     quiz: 'pg-actions',
+  },
+  {
+    // Combinatorics. The figure module js/figures/point-charts.mjs: Sylvester–Gallai, convex quadrilaterals, unit distances, seven colours.
+    page: 'discrete-geometry.html',
+    interact: [
+      { widget: 'w-lines', keys: '[data-mark="p1"]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowDown')] },
+      { widget: 'w-lines', keys: '[data-mark="p2"]', press: ['ArrowRight', 'ArrowDown'] },
+      { widget: 'w-lines', keys: '[data-mark="p3"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowDown'] },
+      { widget: 'w-lines', keys: '[data-mark="p4"]', press: ['ArrowLeft', 'ArrowUp'] },
+      { widget: 'w-lines', keys: '[data-mark="p5"]', press: ['ArrowLeft', ...Array(4).fill('ArrowUp')] },
+      { widget: 'w-lines', keys: '[data-mark="p6"]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowUp')], verify: goalState('met') },
+      { widget: 'w-kelly', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-kelly', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-convex', keys: '[data-mark="p4"]', press: [...Array(3).fill('ArrowRight'), ...Array(5).fill('ArrowDown')] },
+      { widget: 'w-convex', keys: '[data-mark="p5"]', press: Array(3).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-unit', keys: '[data-mark="p1"]', press: ['ArrowRight'] },
+      { widget: 'w-plane', keys: '#w-plane-d', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-lines#1 met', 'prediction w-kelly#2 correct', 'goal w-convex#1 met', 'goal w-plane#1 met'],
+    quiz: 'dg-lines',
   },
   {
     // Number theory. The figure module js/figures/lattice-charts.mjs: two vectors of a lattice, Minkowski's theorem, disc packings, a lattice in motion.
@@ -2187,6 +2207,7 @@ const PHONE_PAGES = [
   { page: 'quiver-representations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-form', 'd'], ['w-knit', 'M']], 'w-form') },
   { page: 'noncommutative-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-butterfly', 'at'], ['w-slope', 'f3']], 'w-slope') },
   { page: 'geometry-of-numbers.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-basis', 'u'], ['w-pack', 'z']], 'w-basis') },
+  { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
