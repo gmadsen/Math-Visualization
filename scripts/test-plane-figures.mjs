@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
-import { FIGURES as GRAVITY, ROUND as danceRound, L2 as hillPoint, away as tangleCurve, crossings, drift as hillMotion, drop as frameDrop, energy as trioEnergy, fly as trioFly, euler as eulerPoints, hill as framePotential, known as knownDance, pull as trioPull, rest as gapsRest, spin as trioSpin, step as tangleStep, strength as gapStrength } from '../js/figures/gravity-planes-scene.mjs';
+import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -33,7 +33,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'gravity-planes': GRAVITY, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -63,20 +63,24 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [0, 0]);
 });
 
-test('Three-body problem: the numbers behind each figure', () => {
-const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), run = (f, x, t, n) => { const h = t / n, go = (a, b, k) => a.map((y, i) => y + k * b[i]); for (let i = 0; i < n; i++) { const a = f(x), b = f(go(x, a, h / 2)), c = f(go(x, b, h / 2)), d = f(go(x, c, h)); x = x.map((y, j) => y + (h * (a[j] + 2 * b[j] + 2 * c[j] + d[j])) / 6); } return x; };
-  // Both dances come back after a round, keep energy and turning, and in the eight each body takes the next place after a third.
-  for (const k of ['eight', 'triangle']) { const a = knownDance(k, 0), b = run(trioPull, a, danceRound[k], 4000); a.forEach((x, i) => near(b[i], x, 1e-4)); near(trioEnergy(b), trioEnergy(a)); near(trioSpin(b), trioSpin(a)); } near(trioSpin(knownDance('eight', 0)), 0); near(trioEnergy(knownDance('triangle', 0)), -1.5);
-  { const a = knownDance('eight', 0), b = run(trioPull, a, danceRound.eight / 3, 2000); for (const i of [0, 2, 4]) assert.ok([0, 2, 4].some((j) => j !== i && Math.hypot(b[i] - a[j], b[i + 1] - a[j + 1]) < 1e-4)); }
-  // With short steps the energy stays, also when bodies come close, and shorter steps give the same places.
-  { const x = [-1, 0, 1, 0, 0.5, 1.5, 0, -0.5, 0, 0.5, 0, 0], a = trioFly(x, 0.01, 8), b = trioFly(x, 0.005, 8), c = trioFly(x, 0.3, 8), e = trioEnergy(x), l = (z) => z[z.length - 1]; near(trioEnergy(l(a)), e, 1e-3); assert.ok(Math.abs(trioEnergy(l(c)) - e) > 1); l(a).slice(0, 6).forEach((v, i) => near(v, l(b)[i], 0.01)); }
-  // The points of rest, the constant of Jacobi, and the border of stability of the triangle.
-  for (const m of [0.012, 0.1]) { const h = 1e-5, g = (x, y) => [(framePotential(m, [x + h, y]) - framePotential(m, [x - h, y])) / (2 * h), (framePotential(m, [x, y + h]) - framePotential(m, [x, y - h])) / (2 * h)]; for (const z of [...eulerPoints(m).map((x) => [x, 0]), [0.5 - m, Math.sqrt(3) / 2]]) for (const d of g(...z)) near(d, 0, 1e-5); const p = frameDrop(m, [0.6, 0.6], 6); for (const [x, y, a, b] of p) near((a * a + b * b) / 2 + framePotential(m, [x, y]), framePotential(m, [0.6, 0.6]), 2e-3); }
-  // The map keeps areas, its mirror is its inverse, and crossings appear only after the first loop.
-  { const k = 1.5, z = [0.3, 0.7], [a, b] = tangleStep(k, z), [c, d] = tangleStep(k, [b, a]); near(c, z[1]); near(d, z[0]); for (const [n, c0] of [[6, 0], [7, 1], [9, 9]]) { const y = tangleCurve(k, n); assert.equal(crossings(y, y.map(([u, v]) => [v, u])), c0); assert.equal(crossings(y, y, true), 0); } }
-  near(gapStrength((Math.sqrt(5) - 1) / 2), 0.381966); near(gapStrength(0.4), 0); assert.ok(gapsRest(0.025) > 1 - 2.74 * 0.025); assert.ok(gapsRest(0.025) < 0.94);
-  // At rest at the second point nothing moves, and small errors grow with the exponent sqrt(1 + 2 sqrt 7).
-  for (const v of hillMotion([hillPoint, 0, 0, 0])) near(v, 0); { const l = Math.sqrt(1 + 2 * Math.sqrt(7)); near(l ** 4 - 2 * l * l - 27, 0); near(58.13 / l, 23.2, 0.1); }
+test('classical mechanics: the equations behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), h = 1e-5;
+  for (const t of [0.3, 2, 5]) { const at = (s) => springState([1, -0.5], s), [q, p] = at(t); near((at(t + h)[0] - at(t - h)[0]) / (2 * h), p); near((at(t + h)[1] - at(t - h)[1]) / (2 * h), -q); }
+  // The momentum is the slope of L, every listed velocity has it, and dH/dp is the velocity.
+  for (const k in LAGRANGE) for (const v of [-1.5, -0.25, 0.5, 1.25]) { const { L, p, all } = LAGRANGE[k]; near((L(v + h) - L(v - h)) / (2 * h), p(v)); for (const w of all(p(v))) near(p(w), p(v)); near((energyOf(k, v + h) - energyOf(k, v - h)) / (p(v + h) - p(v - h)), v, 1e-4); }
+  assert.equal(LAGRANGE.pits.all(0.2).length, 3); assert.equal(LAGRANGE.pits.all(0.5).length, 1);
+  for (const q of [-1.2, 0.4]) near(pitsField([q, 0])[1], -(pits(q + h) - pits(q - h)) / (2 * h));
+  // The first rule multiplies q² + p² by 1 + h² in each step; the second one keeps areas and q² + p² − hqp.
+  for (const s of [0.05, 0.5, 1]) { const size = ([q, p]) => q * q + p * p; near(size(eulerWalk('old', s)[100]) / (1 + s * s) ** 100, 1); for (const [q, p] of eulerWalk('new', s)) near(q * q + p * p - s * q * p, 1); const a = eulerStep('new', [1, 0], s), b = eulerStep('new', [0, 1], s); near(a[0] * b[1] - a[1] * b[0], 1); }
+  // The action of a broken line against a sum over many small pieces.
+  for (const k of ['ball', 'spring']) { const v = [0, 1, 0.5, 2, 0], n = 4000; let S = 0; for (let i = 0; i < 4 * n; i++) { const t = (i + 0.5) / n, j = Math.floor(t), q = v[j] + (t - j) * (v[j + 1] - v[j]); S += ((v[j + 1] - v[j]) ** 2 / 2 - (k === 'ball' ? q : q * q / 2)) / n; } const [T, V] = brokenAction(k, v); near(T - V, S, 1e-5); }
+  for (const k in MASSES) { const { V, F } = MASSES[k], [a, b] = F(0.7, 1.9); near(a, -(V(0.7 + h, 1.9) - V(0.7 - h, 1.9)) / (2 * h)); near(b, -(V(0.7, 1.9 + h) - V(0.7, 1.9 - h)) / (2 * h)); const e = pairMotion(k, 3).at(-1), E = ([x, y, p, q]) => (p * p + q * q) / 2 + V(x, y); near(E(e), E([1, 3, 0.5, 0]), 1e-5); assert.equal(Math.abs(e[2] + e[3] - 0.5) < 1e-9, k === 'inner'); }
+  // The time of one round is the derivative of the area. For the pendulum it is 2π/AGM(1, √(1 − E/2)).
+  for (const k of ['spring', 'steep', 'pendulum']) for (const E of [0.25, 1, 1.75]) near((roundTrip(k, E + 1e-3).A - roundTrip(k, E - 1e-3).A) / 2e-3, roundTrip(k, E).T, 1e-3);
+  let a = 1, b = Math.sqrt(1 - 1.5 / 2); for (let i = 0; i < 20; i++) [a, b] = [(a + b) / 2, Math.sqrt(a * b)]; near(roundTrip('pendulum', 1.5).T, (2 * Math.PI) / a, 1e-3); near(roundTrip('spring', 0.8).T, 2 * Math.PI, 1e-6);
+  assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
+  // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
+  for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
