@@ -5,45 +5,45 @@
   "concepts": [
     {
       "id": "mdp-formulation",
-      "title": "The MDP model",
+      "title": "States, actions and policies",
       "anchor": "formulation",
       "prereqs": ["markov-chains"],
-      "blurb": "A Markov decision process is a tuple (S, A, P(s'|s,a), R(s,a), γ): a controlled Markov chain where an action picks the transition distribution and earns a reward, and a discounted-return objective defines what to optimize. Policies (deterministic/stochastic, stationary) collapse it back to a plain Markov chain."
+      "blurb": "In each state one chooses an action. It brings an income $r(s,a)$, and the next state is $s'$ with the chance $p(s'\\mid s,a)$. A policy is a rule that chooses an action for each state."
     },
     {
       "id": "mdp-value-functions",
-      "title": "Value functions & Bellman expectation",
+      "title": "The value of a state",
       "anchor": "value-functions",
       "prereqs": ["mdp-formulation"],
-      "blurb": "The state-value V^π and action-value Q^π of a fixed policy satisfy the linear Bellman expectation equations; for a finite MDP policy evaluation is the unique solve V^π = (I − γP^π)^{-1} R^π."
+      "blurb": "The value $V^\\pi(s)$ is the expected sum of all incomes from $s$ on, where the income after $t$ steps is multiplied by $\\gamma^t$. It is the only solution of linear equations, one for each state."
     },
     {
       "id": "mdp-bellman-optimality",
-      "title": "Bellman optimality",
+      "title": "The equation for the best values",
       "anchor": "bellman-optimality",
       "prereqs": ["mdp-value-functions", "oc-dp"],
-      "blurb": "Replacing the policy-average with a max-over-actions gives the nonlinear Bellman optimality equation V* = max_a Q*(s,a); a greedy policy w.r.t. V* is optimal, and a deterministic stationary optimal policy always exists."
+      "blurb": "The best values satisfy $V^*(s)=\\max_a\\bigl(r(s,a)+\\gamma\\sum_{s'}p(s'\\mid s,a)V^*(s')\\bigr)$. A policy that takes the best action on the right side is best for all starts."
     },
     {
       "id": "mdp-value-iteration",
-      "title": "Value iteration & contraction",
+      "title": "Value iteration",
       "anchor": "value-iteration",
       "prereqs": ["mdp-bellman-optimality", "fpt-banach"],
-      "blurb": "The Bellman optimality operator T is a γ-contraction in the sup-norm, so by Banach it has the unique fixed point V*; value iteration V_{k+1}=TV_k converges geometrically, ‖V_k − V*‖∞ ≤ γ^k‖V_0 − V*‖∞."
+      "blurb": "If one uses the equation for the best values again and again as a rule, the largest error gets smaller at least by the factor $\\gamma$ in each step, from every start."
     },
     {
       "id": "mdp-policy-iteration",
       "title": "Policy iteration",
       "anchor": "policy-iteration",
       "prereqs": ["mdp-bellman-optimality"],
-      "blurb": "Alternating exact policy evaluation with greedy improvement gives a monotonically improving sequence of policies; since there are finitely many deterministic policies, policy iteration reaches an exactly optimal one in finitely many rounds."
+      "blurb": "Compute the values of a policy, take the best action for these values in each state, and repeat. The values never get smaller, and after finitely many rounds the policy is a best one."
     },
     {
       "id": "mdp-horizons",
-      "title": "Discounting & horizons",
+      "title": "How far one looks ahead",
       "anchor": "horizons",
       "prereqs": ["mdp-value-functions"],
-      "blurb": "The discount γ keeps the return finite and sets the effective horizon 1/(1−γ); discounted, finite-horizon (time-dependent, backward induction), and average-reward (the γ→1 limit) objectives sit on a spectrum."
+      "blurb": "An income of $1$ for ever is worth $\\frac1{1-\\gamma}$, the horizon. If the process ends after a fixed number of steps, the best action can depend on the number of steps that are left."
     }
   ]
 }

@@ -708,6 +708,180 @@ const PAGES = [
     quiz: 'sm-symplectic-form',
   },
   {
+    // Algebraic curves of higher genus, on the teaching patterns.
+    page: 'algebraic-curves-higher-genus.html',
+    interact: [
+      { widget: 'w-ac-roots', drag: '#w-ac-roots-board [data-key="a"]', by: [30, 0] },
+      { widget: 'w-ac-triangle', range: '#tr-d' },
+      { widget: 'w-ac-divisor', range: '#di-m' },
+      { widget: 'w-ac-poles', range: '#po-n' },
+      { widget: 'w-ac-ladder', drag: '#w-ac-ladder-board [data-key="D"]', by: [34, -34] },
+      { widget: 'w-ac-quartic', click: '#qu-w [data-v="slope"]' },
+      { widget: 'w-ac-infinity', range: '#in-n' },
+      { widget: 'w-ac-forms', drag: '#w-ac-forms-board [data-key="r"]', by: [36, 0] },
+      { widget: 'w-ac-pinch', click: '#w-ac-pinch-board [data-key="c1"]' },
+    ],
+    quiz: 'smooth-projective-curve',
+  },
+  {
+    // Morphisms and fiber products, on the teaching patterns.
+    page: 'morphisms-fiber-products.html',
+    interact: [
+      { widget: 'w-mo-back', range: '#ba-m' },
+      { widget: 'w-mo-closed', range: '#cl-a' },
+      { widget: 'w-mo-pairs', click: '#w-mo-pairs-board [data-key="x0"]' },
+      { widget: 'w-mo-product', range: '#pr-c' },
+      { widget: 'w-mo-fiber', click: '#fi-k [data-v="double"]' },
+      { widget: 'w-mo-family', drag: '#w-mo-family-board [data-key="z"]', by: [34, 0] },
+      { widget: 'w-mo-arc', click: '#ar-k [data-v="two"]' },
+    ],
+    quiz: 'scheme-morphisms',
+  },
+  {
+    // Sobolev spaces and distributions, on the teaching patterns.
+    page: 'sobolev-spaces-distributions.html',
+    interact: [
+      { widget: 'w-so-pair', click: '#pa-k [data-v="point"]' },
+      { widget: 'w-so-weak', click: '#we-k [data-v="step"]' },
+      { widget: 'w-so-power', range: '#po-a' },
+      { widget: 'w-so-embed', drag: '#w-so-embed-board [data-key="t"]', by: [-34, 0] },
+      { widget: 'w-so-trace', drag: '#w-so-trace-board [data-key="v0"]', by: [0, 60] },
+      { widget: 'w-so-charge', range: '#ch-r' },
+      { widget: 'w-so-energy', click: '#en-k [data-v="point"]' },
+    ],
+    quiz: 'test-functions-distributions',
+  },
+  {
+    // Frobenius and reciprocity, on the teaching patterns.
+    page: 'frobenius-and-reciprocity.html',
+    interact: [
+      { widget: 'w-fr-factor', click: '#fa-k [data-v="five"]' },
+      { widget: 'w-fr-above', range: '#ab-p' },
+      { widget: 'w-fr-orbit', click: '#w-fr-orbit-board [data-key="g5"]' },
+      { widget: 'w-fr-move', click: '#mo-s [data-v="r"]' },
+      { widget: 'w-fr-count', range: '#co-n' },
+      { widget: 'w-fr-wheel', range: '#wh-m' },
+      { widget: 'w-fr-form', drag: '#w-fr-form-board [data-key="z"]', by: [24, -24] },
+    ],
+    quiz: 'frobenius-element',
+  },
+  {
+    // Lie algebras, on the teaching patterns.
+    page: 'lie-algebras.html',
+    interact: [
+      { widget: 'w-la-loop', drag: '#w-la-loop-board [data-key="p"]', by: [-40, 40] },
+      { widget: 'w-la-adjoint', range: '#ad-a' },
+      { widget: 'w-la-series', click: '#w-la-series-board [data-key="n2"]' },
+      { widget: 'w-la-roots', click: '#w-la-roots-board [data-key="h1_1_m2"]' },
+      { widget: 'w-la-weights', click: '#w-la-weights-board [data-key="w4"]' },
+      { widget: 'w-la-pair', click: '#pr-k [data-v="g"]' },
+      { widget: 'w-la-arms', range: '#ar-q' },
+    ],
+    quiz: 'la-axioms',
+  },
+  {
+    // Harmonic analysis, on the teaching patterns.
+    page: 'harmonic-analysis-fourier.html',
+    interact: [
+      { widget: 'w-ha-series', range: '#se-m' },
+      { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
+      { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
+      { widget: 'w-ha-decay', range: '#de-k' },
+      { widget: 'w-ha-spread', click: '#sp-k [data-v="wave"]' },
+      { widget: 'w-ha-poisson', range: '#po-t' },
+      { widget: 'w-ha-heat', range: '#he-t' },
+      { widget: 'w-ha-characters', range: '#ch-k' },
+    ],
+    quiz: 'fourier-series-circle',
+  },
+  {
+    // Combinatorial optimization. Plane figures of js/figures/optimum-planes.mjs: points to drag, vertices and edges to tap, sliders, buttons.
+    page: 'combinatorial-optimization.html',
+    interact: [
+      { widget: 'w-co-corner', drag: '#w-co-corner-board [data-key="x"]', by: [52, 0] },
+      { widget: 'w-co-prices', drag: '#w-co-prices-board [data-key="x"]', by: [46, 0] },
+      { widget: 'w-co-flow', click: '#fl-p [data-v="sbat"]' },
+      { widget: 'w-co-match', click: '#w-co-match-board [data-key="L4R2"]' },
+      { widget: 'w-co-whole', click: '#wh-k [data-v="good"]' },
+      { widget: 'w-co-cycle', click: '#w-co-cycle-board [data-key="e3"]' },
+      { widget: 'w-co-cover', click: '#w-co-cover-board [data-key="A"]' },
+      { widget: 'w-co-angle', range: '#an-t' },
+    ],
+    quiz: 'lp-simplex',
+  },
+  {
+    // Special relativity. Plane figures of js/figures/spacetime-planes.mjs: events and velocities to drag, sliders, buttons.
+    page: 'special-relativity.html',
+    interact: [
+      { widget: 'w-sr-flash', range: '#fl-v' },
+      { widget: 'w-sr-boost', drag: '#w-sr-boost-board [data-key="P"]', by: [0, -40] },
+      { widget: 'w-sr-speeds', range: '#sp-u' },
+      { widget: 'w-sr-interval', range: '#in-v' },
+      { widget: 'w-sr-turn', drag: '#w-sr-turn-board [data-key="v"]', by: [0, -38] },
+      { widget: 'w-sr-twins', drag: '#w-sr-twins-board [data-key="z"]', by: [24, 0] },
+      { widget: 'w-sr-rod', click: '#ro-k [data-v="rod"]' },
+      { widget: 'w-sr-mass', drag: '#w-sr-mass-board [data-key="p"]', by: [-32, 0] },
+      { widget: 'w-sr-order', range: '#or-v' },
+      { widget: 'w-sr-message', range: '#me-v' },
+    ],
+    quiz: 'sr-postulates',
+  },
+  {
+    // Schrödinger equation. Plane figures of js/figures/quantum-planes.mjs: sliders and buttons.
+    page: 'schrodinger-equation.html',
+    interact: [
+      { widget: 'w-sch-packet', range: '#pa-t' },
+      { widget: 'w-sch-box', click: '#bx-k [data-v="both"]' },
+      { widget: 'w-sch-shoot', range: '#so-e' },
+      { widget: 'w-sch-ladder', click: '#la-p [data-v="up"]' },
+      { widget: 'w-sch-atom', click: '#at-n [data-v="2"]' },
+      { widget: 'w-sch-wall', range: '#wa-e' },
+      { widget: 'w-sch-paths', click: '#pt-h [data-v="half"]' },
+    ],
+    quiz: 'se-time-dependent',
+  },
+  {
+    // Markov decision processes. Plane figures of js/figures/decision-planes.mjs: buttons and sliders.
+    page: 'markov-decision-processes.html',
+    interact: [
+      { widget: 'w-mdp-machine', click: '#ma-a [data-v="run"]' },
+      { widget: 'w-mdp-value', range: '#va-y' },
+      { widget: 'w-mdp-change', range: '#ch-y' },
+      { widget: 'w-mdp-steps', range: '#st-k' },
+      { widget: 'w-mdp-improve', click: '#im-go [data-v="go"]' },
+      { widget: 'w-mdp-late', range: '#la-y' },
+    ],
+    quiz: 'mdp-formulation',
+  },
+  {
+    // Klein-Gordon equation. Plane figures of js/figures/field-planes.mjs: sliders and buttons.
+    page: 'klein-gordon-equation.html',
+    interact: [
+      { widget: 'w-kg-wave', click: '#wv-m [data-v="3"]' },
+      { widget: 'w-kg-frames', range: '#fr-v' },
+      { widget: 'w-kg-packet', range: '#gr-t' },
+      { widget: 'w-kg-turn', range: '#tu-r' },
+      { widget: 'w-kg-charge', click: '#ch-w [data-v="-4"]' },
+      { widget: 'w-kg-slow', range: '#sl-k' },
+    ],
+    quiz: 'kg-derivation',
+  },
+  {
+    // Statistical mechanics. Plane figures of js/figures/ensemble-planes.mjs: a draggable distribution, sliders and buttons.
+    page: 'statistical-mechanics.html',
+    interact: [
+      { widget: 'w-sm-share', click: '#sh-s [data-v="100"]' },
+      { widget: 'w-sm-levels', range: '#lv-t' },
+      { widget: 'w-sm-mix', drag: '#w-sm-mix-board [data-key="p"]', by: [0, -57] },
+      { widget: 'w-sm-fill', click: '#fi-k [data-v="bose"]' },
+      { widget: 'w-sm-magnet', range: '#mg-t' },
+      { widget: 'w-sm-mean', range: '#mf-t' },
+      { widget: 'w-sm-flow', click: '#fl-d [data-v="1"]' },
+      { widget: 'w-sm-wells', click: '#we-n [data-v="500"]' },
+    ],
+    quiz: 'microstates-ensembles',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -737,6 +911,96 @@ const PAGES = [
       { widget: 'w-sc-call', click: '#ca-t [data-v="1"]' },
     ],
     quiz: 'sc-ito-integral',
+  },
+  {
+    // Statistical learning theory. Plane figures of js/figures/learning-planes.mjs.
+    page: 'statistical-learning-theory.html',
+    interact: [
+      { widget: 'w-sl-gap', drag: '#w-sl-gap-board [data-key="a"]', by: [40, 0] },
+      { widget: 'w-sl-luck', click: '#lu-k [data-v="1000"]' },
+      { widget: 'w-sl-split', drag: '#w-sl-split-board [data-key="d"]', by: [0, 50] },
+      { widget: 'w-sl-grow', click: '#gr-k [data-v="half"]' },
+      { widget: 'w-sl-band', drag: '#w-sl-band-board [data-key="e"]', by: [0, -40] },
+      { widget: 'w-sl-noise', click: '#w-sl-noise-board [data-key="s2"]' },
+      { widget: 'w-sl-wiggle', click: '#wi-go [data-v="new"]' },
+      { widget: 'w-sl-shrink', drag: '#w-sl-shrink-board [data-key="z"]', by: [-40, 0] },
+    ],
+    quiz: 'slt-erm',
+  },
+  {
+    // Mathematical statistics. Plane figures of js/figures/statistics-planes.mjs.
+    page: 'mathematical-statistics.html',
+    interact: [
+      { widget: 'w-ms-aim', drag: '#w-ms-aim-board [data-key="t"]', by: [-60, 0] },
+      { widget: 'w-ms-fit', drag: '#w-ms-fit-board [data-key="m"]', by: [40, 0] },
+      { widget: 'w-ms-curve', click: '#cu-n [data-v="160"]' },
+      { widget: 'w-ms-floor', click: '#fl-k [data-v="peak"]' },
+      { widget: 'w-ms-choose', click: '#w-ms-choose-board [data-key="o5"]' },
+      { widget: 'w-ms-test', drag: '#w-ms-test-board [data-key="c"]', by: [40, 0] },
+      { widget: 'w-ms-cover', click: '#co-go [data-v="new"]' },
+      { widget: 'w-ms-agree', click: '#ag-go [data-v="t10"]' },
+      { widget: 'w-ms-delta', drag: '#w-ms-delta-board [data-key="p"]', by: [40, 0] },
+    ],
+    quiz: 'ms-estimators',
+  },
+  {
+    // Random walks. Plane figures of js/figures/walk-planes.mjs.
+    page: 'random-walks-and-mixing.html',
+    interact: [
+      { widget: 'w-rw-spread', click: '#sp-go [data-v="step"]' },
+      { widget: 'w-rw-balance', click: '#w-rw-balance-board [data-key="w2"]' },
+      { widget: 'w-rw-tell', click: '#w-rw-tell-board [data-key="n0"]' },
+      { widget: 'w-rw-lazy', range: '#la-p' },
+      { widget: 'w-rw-modes', click: '#mo-go [data-v="step"]' },
+      { widget: 'w-rw-bridge', click: '#w-rw-bridge-board [data-key="e13"]' },
+      { widget: 'w-rw-meet', click: '#me-r [data-v="turns"]' },
+      { widget: 'w-rw-cards', click: '#w-rw-cards-board [data-key="l4"]' },
+      { widget: 'w-rw-accept', range: '#ac-r' },
+    ],
+    quiz: 'rw-markov-chains',
+  },
+  {
+    // Large deviations. Plane figures of js/figures/rare-planes.mjs.
+    page: 'large-deviations.html',
+    interact: [
+      { widget: 'w-ld-tail', click: '#ta-x [data-v="0.8"]' },
+      { widget: 'w-ld-touch', drag: '#w-ld-touch-board [data-key="t"]', by: [40, 0] },
+      { widget: 'w-ld-shapes', drag: '#w-ld-shapes-board [data-key="x"]', by: [40, 0] },
+      { widget: 'w-ld-triangle', drag: '#w-ld-triangle-board [data-key="v"]', by: [-20, -40] },
+      { widget: 'w-ld-sticky', drag: '#w-ld-sticky-board [data-key="x"]', by: [-40, 0] },
+      { widget: 'w-ld-path', drag: '#w-ld-path-board [data-key="b"]', by: [0, -40] },
+      { widget: 'w-ld-escape', click: '#es-go [data-v="new"]' },
+    ],
+    quiz: 'ld-cramer-theorem',
+  },
+  {
+    // High-dimensional geometry. Plane figures of js/figures/highdim-planes.mjs.
+    page: 'high-dimensional-geometry.html',
+    interact: [
+      { widget: 'w-hd-corner', range: '#co-n' },
+      { widget: 'w-hd-shell', drag: '#w-hd-shell-board [data-key="r"]', by: [30, 0] },
+      { widget: 'w-hd-strip', drag: '#w-hd-strip-board [data-key="t"]', by: [-20, 0] },
+      { widget: 'w-hd-slice', click: '#sl-n [data-v="100"]' },
+      { widget: 'w-hd-squash', click: '#sq-n [data-v="30"]' },
+      { widget: 'w-hd-steady', click: '#sd-f [data-v="length"]' },
+      { widget: 'w-hd-grow', drag: '#w-hd-grow-board [data-key="t"]', by: [20, 0] },
+      { widget: 'w-hd-nearest', click: '#ne-n [data-v="100"]' },
+    ],
+    quiz: 'hdg-sphere-concentration',
+  },
+  {
+    // Stochastic processes and martingales. Plane figures of js/figures/martingale-planes.mjs.
+    page: 'stochastic-processes-and-martingales.html',
+    interact: [
+      { widget: 'w-sp-known', click: '#w-sp-known-board [data-key="o1"]' },
+      { widget: 'w-sp-fair', drag: '#w-sp-fair-board [data-key="HH"]', by: [0, -20] },
+      { widget: 'w-sp-rule', click: '#ru-k [data-v="first"]' },
+      { widget: 'w-sp-walls', drag: '#w-sp-walls-board [data-key="b"]', by: [0, 26] },
+      { widget: 'w-sp-drift', click: '#dr-go [data-v="up"]' },
+      { widget: 'w-sp-settle', click: '#se-k [data-v="urn"]' },
+      { widget: 'w-sp-cloud', click: '#cl-k [data-v="square"]' },
+    ],
+    quiz: 'sp-filtrations',
   },
   {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
@@ -956,6 +1220,129 @@ const PAGES = [
     ],
     outcomes: ['goal w-puzzle#1 met', 'goal w-blocks#1 met', 'goal w-fano#1 met', 'prediction w-jordan#2 correct', 'goal w-tree#1 met'],
     quiz: 'pg-actions',
+  },
+  {
+    // Algebra. The figure module js/figures/borel-charts.mjs: kept lines, orbits of a torus, two flags, two roots.
+    page: 'linear-algebraic-groups.html',
+    interact: [
+      { widget: 'w-matrix', keys: '[data-mark="u"]', press: ['ArrowDown'] },
+      { widget: 'w-matrix', keys: '[data-mark="v"]', press: ['ArrowRight', 'ArrowLeft'] },
+      { widget: 'w-matrix', keys: '[data-mark="u"]', press: ['ArrowLeft', 'ArrowRight'] },
+      { widget: 'w-matrix', keys: '[data-mark="v"]', press: ['ArrowUp', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-orbit', keys: '#w-orbit-a', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-gauss', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-gauss', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-flags', keys: '[data-mark="q"]', press: Array(3).fill('ArrowDown') },
+      { widget: 'w-flags', keys: '[data-mark="r"]', press: ['ArrowDown'], verify: goalState('met') },
+      { widget: 'w-roots', keys: '[data-mark="b"]', press: ['ArrowDown', 'ArrowRight'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-matrix#1 met', 'goal w-orbit#1 met', 'prediction w-gauss#2 correct', 'goal w-flags#1 met', 'goal w-roots#1 met'],
+    quiz: 'lag-groups',
+  },
+  {
+    // Combinatorics. The figure module js/figures/point-charts.mjs: Sylvester–Gallai, convex quadrilaterals, unit distances, seven colours.
+    page: 'discrete-geometry.html',
+    interact: [
+      { widget: 'w-lines', keys: '[data-mark="p1"]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowDown')] },
+      { widget: 'w-lines', keys: '[data-mark="p2"]', press: ['ArrowRight', 'ArrowDown'] },
+      { widget: 'w-lines', keys: '[data-mark="p3"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowDown'] },
+      { widget: 'w-lines', keys: '[data-mark="p4"]', press: ['ArrowLeft', 'ArrowUp'] },
+      { widget: 'w-lines', keys: '[data-mark="p5"]', press: ['ArrowLeft', ...Array(4).fill('ArrowUp')] },
+      { widget: 'w-lines', keys: '[data-mark="p6"]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowUp')], verify: goalState('met') },
+      { widget: 'w-kelly', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-kelly', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-convex', keys: '[data-mark="p4"]', press: [...Array(3).fill('ArrowRight'), ...Array(5).fill('ArrowDown')] },
+      { widget: 'w-convex', keys: '[data-mark="p5"]', press: Array(3).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-unit', keys: '[data-mark="p1"]', press: ['ArrowRight'] },
+      { widget: 'w-plane', keys: '#w-plane-d', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-lines#1 met', 'prediction w-kelly#2 correct', 'goal w-convex#1 met', 'goal w-plane#1 met'],
+    quiz: 'dg-lines',
+  },
+  {
+    // Number theory. The figure module js/figures/lattice-charts.mjs: two vectors of a lattice, Minkowski's theorem, disc packings, a lattice in motion.
+    page: 'geometry-of-numbers.html',
+    interact: [
+      { widget: 'w-basis', keys: '[data-mark="u"]', press: ['ArrowLeft'] },
+      { widget: 'w-basis', keys: '[data-mark="v"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-body', keys: '#w-body-a', press: Array(7).fill('ArrowLeft') },
+      { widget: 'w-body', keys: '#w-body-b', press: Array(3).fill('ArrowRight') },
+      { widget: 'w-body', keys: '#w-body-d', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-squares', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-squares', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-pack', keys: '[data-mark="z"]', press: [...Array(4).fill('ArrowRight'), ...Array(7).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-flow', keys: '#w-flow-k', press: ['ArrowRight', 'ArrowRight'] },
+      { widget: 'w-flow', keys: '#w-flow-t', press: Array(67).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-basis#1 met', 'goal w-body#1 met', 'prediction w-squares#2 correct', 'goal w-pack#1 met', 'goal w-flow#1 met'],
+    quiz: 'gn-lattice',
+  },
+  {
+    // Geometry and topology. The figure module js/figures/torus-charts.mjs: orbits of a rotation, Hofstadter's butterfly, the distance formula, Weyl's law.
+    page: 'noncommutative-geometry.html',
+    interact: [
+      { widget: 'w-orbit', keys: '#w-orbit-w', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-butterfly', keys: '[data-mark="at"]', press: Array(11).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-trace', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-trace', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-slope', keys: '[data-mark="f1"]', press: ['ArrowUp'] },
+      { widget: 'w-slope', keys: '[data-mark="f3"]', press: ['ArrowUp'] },
+      { widget: 'w-slope', keys: '[data-mark="f2"]', press: Array(2).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-hear', keys: '#w-hear-a', press: Array(2).fill('ArrowRight') },
+      { widget: 'w-hear', keys: '#w-hear-b', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-hear', keys: '#w-hear-r', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-orbit#1 met', 'goal w-butterfly#1 met', 'prediction w-trace#2 correct', 'goal w-slope#1 met', 'goal w-hear#1 met'],
+    quiz: 'ncg-algebras',
+  },
+  {
+    // Algebra. The figure module js/figures/quiver-charts.mjs: bars of a chain, the Tits form, an Auslander-Reiten quiver, four lines.
+    page: 'quiver-representations.html',
+    interact: [
+      { widget: 'w-bars', keys: '#w-bars-r', press: ['ArrowRight'] },
+      { widget: 'w-bars', keys: '#w-bars-s', press: ['ArrowRight'] },
+      { widget: 'w-bars', keys: '#w-bars-c', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-form', keys: '#w-form-m', press: ['ArrowRight'] },
+      { widget: 'w-form', keys: '[data-mark="d"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-count', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-count', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-knit', keys: '[data-mark="N"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-lines', keys: '#w-lines-t', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-bars#1 met', 'goal w-form#1 met', 'prediction w-count#2 correct', 'goal w-knit#1 met', 'goal w-lines#1 met'],
+    quiz: 'qr-quivers',
+  },
+  {
+    // Higher categories. The figure module js/figures/operad-charts.mjs: grafting, the pentagon of trees, two little discs, partner operads.
+    page: 'operads.html',
+    interact: [
+      { widget: 'w-graft', keys: '#w-graft-m', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-pentagon', keys: '[data-mark="at"]', press: [...Array(14).fill('ArrowDown'), ...Array(8).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-tiles', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-tiles', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-swap', keys: '[data-mark="two"]', press: [...Array(6).fill('ArrowUp'), ...Array(4).fill('ArrowLeft'), ...Array(4).fill('ArrowUp'), ...Array(12).fill('ArrowLeft'), ...Array(4).fill('ArrowDown'), ...Array(4).fill('ArrowLeft'), ...Array(6).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-mirror', keys: '#w-mirror-q', press: ['ArrowLeft'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-graft#1 met', 'goal w-pentagon#1 met', 'prediction w-tiles#2 correct', 'goal w-swap#1 met', 'goal w-mirror#1 met'],
+    quiz: 'opd-operations',
+  },
+  {
+    // Geometry and topology. The figure module js/figures/germ-charts.mjs: levels, a Newton polygon, a ball in a landscape, light in a cup, monodromy.
+    page: 'singularity-theory.html',
+    interact: [
+      { widget: 'w-morse', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-morse', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-split', keys: '#w-split-e', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-split', keys: '#w-split-t', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-newton', keys: '#w-newton-m', press: Array(2).fill('ArrowLeft') },
+      { widget: 'w-newton', keys: '#w-newton-n', press: ['ArrowRight'] },
+      { widget: 'w-newton', keys: '[data-mark="pq"]', press: Array(3).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-valley', keys: '#w-valley-b', press: Array(10).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cup', keys: '[data-mark="P"]', press: Array(15).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-turn', keys: '#w-turn-s', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-morse#2 correct', 'goal w-split#1 met', 'goal w-newton#1 met', 'goal w-valley#1 met', 'goal w-cup#1 met', 'goal w-turn#1 met'],
+    quiz: 'sgt-germs',
   },
   {
     // Mathematical physics. The figure module js/figures/solid-charts.mjs: strain, the stress on a cut, buckling, a hole in a plate, a balloon.
@@ -1961,6 +2348,7 @@ const META_PAGES = [
       await page.locator('#list-state button').click();
       assert(await rows() === all && !/field=/.test(page.url()), 'Show all fields did not');
       await page.goBack();
+      await page.waitForFunction((n) => document.querySelectorAll('.ru-card').length === n, some, { timeout: 5000 }).catch(() => {});
       assert(await rows() === some && await page.locator('#field').inputValue() === 'analysis', 'Back did not return to the field');
     },
   },
@@ -2399,15 +2787,23 @@ const META_PAGES = [
         return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.className;
       });
       assert(under === 'back-btn', `"All tours" is covered by "${under}"`);
+      const at = () => page.evaluate(() => ({ y: Math.round(scrollY), focus: document.activeElement.dataset.tour || document.activeElement.closest('section.tour')?.id || '', n: history.length }));
+      // Closing a tour goes back in history, which takes a moment, and the page places the focus and the scroll
+      // twice, the second time on the next frame: only after that frame may a test move the focus itself.
+      const closed = async (tour, how) => {
+        await page.waitForFunction((id) => ![...document.querySelectorAll('section.tour')].some((s) => s.offsetParent)
+          && document.activeElement.dataset.tour === id, tour, { timeout: 5000 })
+          .catch(async () => { throw new AssertionFailure(`${how} left "${await open()}" open, at ${JSON.stringify(await at())}`); });
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      };
       await page.locator('#tour-back .back-btn').click();
-      assert(await open() === '', `"All tours" left "${await open()}" open`);
+      await closed('one-triangle', '"All tours"');
       // By keyboard: the tour's heading takes the focus; Escape and Back return to the card, where it was, adding no history.
       const card = page.locator('.tour-card[data-tour="sato-tate"]');
       await card.focus();
-      const at = () => page.evaluate(() => ({ y: Math.round(scrollY), focus: document.activeElement.dataset.tour || document.activeElement.closest('section.tour')?.id || '', n: history.length }));
       const before = await at();
       const returned = async (how) => {
-        await page.waitForTimeout(300);
+        await closed('sato-tate', how);
         const now = await at();
         assert(await open() === '' && now.focus === 'sato-tate' && Math.abs(now.y - before.y) < 3, `${how} returned to ${JSON.stringify(now)}, left from ${JSON.stringify(before)}`);
         return now;
@@ -2595,6 +2991,13 @@ const PHONE_PAGES = [
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
   { page: 'elasticity.html', phone: true, check: phoneWidthCheck },
+  { page: 'singularity-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-newton', 'pq'], ['w-valley', 'ab'], ['w-cup', 'P']], 'w-cup') },
+  { page: 'operads.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pentagon', 'at'], ['w-swap', 'two']], 'w-swap') },
+  { page: 'quiver-representations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-form', 'd'], ['w-knit', 'M']], 'w-form') },
+  { page: 'noncommutative-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-butterfly', 'at'], ['w-slope', 'f3']], 'w-slope') },
+  { page: 'geometry-of-numbers.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-basis', 'u'], ['w-pack', 'z']], 'w-basis') },
+  { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
+  { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'updates.html', phone: true, meta: true, check: async (page) => {
@@ -2611,6 +3014,7 @@ const PHONE_PAGES = [
   { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
   { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
   { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
+  { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
@@ -2796,6 +3200,43 @@ async function phoneSliderCheck(page, widget) {
     }
   }
   await page.setViewportSize(phone);
+}
+
+// No slider on a topic page collapses in a phone's width: a row that does not
+// wrap leaves the track a few px, or none, and only the thumb shows.
+const MIN_TRACK_PX = 110;
+async function sliderWidthCheck(page) {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForTimeout(100);
+  const short = await page.evaluate((min) => [...document.querySelectorAll('.widget input[type=range]')]
+    .filter((e) => e.offsetParent && e.getBoundingClientRect().width < min)
+    .map((e) => `#${e.id} of #${e.closest('.widget').id} (${Math.round(e.getBoundingClientRect().width)} px)`), MIN_TRACK_PX);
+  await page.setViewportSize(VIEWPORT);
+  assert(!short.length, `at 375px wide these sliders have collapsed below ${MIN_TRACK_PX}px: ${short.join(', ')}`);
+}
+
+// Microlocal analysis: every label and curve stays inside the frame, and no
+// exponent is left as markup, in both modes at the ends of both orders.
+async function symbolFigureCheck(page) {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const mode of ['classical', 'noncl']) for (const m1 of [-2, 3]) for (const m2 of [-2, 3]) {
+      const bad = await page.evaluate(([mode, m1, m2]) => {
+        document.getElementById(`ml-sym-${mode}`).click();
+        for (const [id, v] of [['ml-sym-m1', m1], ['ml-sym-m2', m2]]) {
+          const e = document.getElementById(id);
+          e.value = v;
+          e.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const svg = document.getElementById('ml-sym-svg'), f = svg.viewBox.baseVal;
+        return [...svg.querySelectorAll('text, path')].filter((n) => {
+          const b = n.getBBox();
+          return b.x < f.x || b.y < f.y || b.x + b.width > f.x + f.width || b.y + b.height > f.y + f.height || /[\^{}$]/.test(n.textContent);
+        }).map((n) => n.textContent || 'a curve');
+      }, [mode, m1, m2]);
+      assert(!bad.length, `ml-symbol at ${width}px, ${mode}, orders ${m1} and ${m2}: cut off or raw markup: ${bad.join(', ')}`);
+    }
+  }
 }
 
 // A topic's opening on a phone: the title at the phone size, each line of
@@ -3755,6 +4196,7 @@ async function runPage(browser, origin, spec) {
       await page.waitForTimeout(400);
       await checkMasteryPersisted(page, spec.quiz);
     }
+    if (isTopic && !spec.phone && (!spec.part || spec.part[0] === spec.part[1])) await sliderWidthCheck(page);
   } catch (err) {
     failures.push(err instanceof AssertionFailure ? err.message : `${err.name}: ${err.message.split('\n')[0]}`);
   }

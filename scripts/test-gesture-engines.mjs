@@ -395,17 +395,14 @@ const BOOT_ONLY = [
   'cup-product-grid',
   'eigenvector-explorer-2d',
   'functional-equation-mirror',
-  'grid-world-mdp',
   'knot-crossing-toggle',
   'osculating-circle-2d',
   'q-learning-grid-world',
   'sampling-box',
-  'shatter-arena',
   'simplicial-glue',
   'three-body-launcher',
   'torus-orbit-explorer',
   'unroll-the-cover',
-  'weight-ladder-sl2',
 ];
 
 // The classic pre-program renderer families: self-contained too, but not

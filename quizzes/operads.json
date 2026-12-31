@@ -1,0 +1,342 @@
+{
+  "topic": "operads",
+  "quizzes": {
+    "opd-operations": {
+      "title": "Operads and partial composition",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$\\mu$ has $4$ inputs and $\\nu$ has $3$. How many inputs does $\\mu\\circ_2\\nu$ have?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "One input of $\\mu$ is used up, and three new ones come in: $4+3-1$.",
+          "hint": "Use $m+n-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\mu$ has three inputs. Which of these are always equal?",
+          "choices": [
+            "the results of putting $\\nu$ on input $1$ and $\\nu$ on input $2$ of $\\mu$",
+            "the results of putting $\\nu$ on input $1$ and $\\rho$ on input $3$, in either order",
+            "the results of putting $\\nu$ on input $1$ of $\\mu$ and $\\mu$ on input $1$ of $\\nu$"
+          ],
+          "answer": 1,
+          "explain": "Operations on two different inputs do not disturb each other.",
+          "hint": "Draw the trees."
+        },
+        {
+          "type": "mcq",
+          "q": "What is an operation with $n$ inputs in the endomorphism operad of $V$?",
+          "choices": [
+            "a vector in $V$ that is written with $n$ entries",
+            "a list of $n$ linear maps from $V$ to $V$, one for each input",
+            "a map from $V\\times\\dots\\times V$ to $V$ that is linear in each argument"
+          ],
+          "answer": 2,
+          "explain": "It takes $n$ vectors and gives one.",
+          "hint": "It needs $n$ arguments and one value."
+        }
+      ]
+    },
+    "opd-algebras": {
+      "title": "Algebras over an operad",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the dimension of $\\mathsf{Lie}(4)$?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "$(4-1)!=6$.",
+          "hint": "Use the table."
+        },
+        {
+          "type": "mcq",
+          "q": "There is a map of operads $\\mathsf{As}\\to\\mathsf{Com}$. What does it say about algebras?",
+          "choices": [
+            "Every associative algebra is commutative.",
+            "Every associative algebra has a commutative subalgebra.",
+            "Every commutative algebra is an associative one."
+          ],
+          "answer": 2,
+          "explain": "A commutative algebra is a map from $\\mathsf{Com}$. Composed with $\\mathsf{As}\\to\\mathsf{Com}$ it gives a map from $\\mathsf{As}$.",
+          "hint": "Algebras are maps <em>out of</em> the operad."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there no operad whose algebras are the groups?",
+          "choices": [
+            "Groups can be infinite.",
+            "In $x\\cdot x^{-1}=1$ the variable $x$ occurs twice.",
+            "Their product need not be commutative."
+          ],
+          "answer": 1,
+          "explain": "In the rules of an operad each variable occurs exactly once on each side.",
+          "hint": "Which kind of rule can an operad express?"
+        }
+      ]
+    },
+    "opd-trees": {
+      "title": "Free operads and quadratic relations",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In how many ways can one put brackets into a product of five letters $abcde$, so that only products of two factors occur?",
+          "answer": 14,
+          "tol": 1e-06,
+          "explain": "It is the Catalan number $\\tfrac15\\binom84=\\tfrac{70}5=14$.",
+          "hint": "Use $\\tfrac1n\\binom{2n-2}{n-1}$ with $n=5$."
+        },
+        {
+          "type": "mcq",
+          "q": "What are the operations of a free operad?",
+          "choices": [
+            "words in the generators",
+            "permutations of the generators",
+            "trees whose vertices carry generators"
+          ],
+          "answer": 2,
+          "explain": "Words are enough for free groups, where each step has one input. Here an operation can have several inputs, so we get trees.",
+          "hint": "What does one get by putting operations on one another?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which rule is quadratic?",
+          "choices": [
+            "$x_1x_2=0$",
+            "$(x_1x_2)x_3+(x_2x_3)x_1=0$",
+            "$((x_1x_2)x_3)x_4=0$"
+          ],
+          "answer": 1,
+          "explain": "Its trees have exactly two vertices, that is, the product is used twice. In the others it is used once and three times.",
+          "hint": "Count how often the product is used."
+        }
+      ]
+    },
+    "opd-associahedra": {
+      "title": "Associahedra and A-infinity structures",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the dimension of the associahedron $K_6$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "It is $n-2$.",
+          "hint": "$K_4$ is a pentagon, so it has the dimension $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does an edge of an associahedron stand for?",
+          "choices": [
+            "a complete way to put brackets",
+            "a product of only two letters",
+            "one use of the associative rule"
+          ],
+          "answer": 2,
+          "explain": "Its two ends are the ways to put brackets before and after.",
+          "hint": "What lies between two corners?"
+        },
+        {
+          "type": "mcq",
+          "q": "In an $A_\\infty$ algebra with $m_1=0$, what follows for the product $m_2$?",
+          "choices": [
+            "It is commutative.",
+            "It is associative.",
+            "It is $0$."
+          ],
+          "answer": 1,
+          "explain": "On the right side of the formula every term contains $m_1$. So $(xy)z-x(yz)=0$.",
+          "hint": "Look at the formula for $(xy)z-x(yz)$."
+        }
+      ]
+    },
+    "opd-interchange": {
+      "title": "The Eckmann–Hilton argument",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which property of the products was <em>not</em> assumed in the theorem but follows?",
+          "choices": [
+            "that each has a unit",
+            "that they respect each other",
+            "that they are associative"
+          ],
+          "answer": 2,
+          "explain": "Associativity and commutativity both follow from the rule for four tiles and the units.",
+          "hint": "Read the theorem again."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the argument not show that $\\pi_1(X)$ is commutative?",
+          "choices": [
+            "Loops have only one direction in which they can be composed.",
+            "Loops have no unit, not even up to deformation.",
+            "The set $\\pi_1(X)$ is not always a group."
+          ],
+          "answer": 0,
+          "explain": "The argument needs two products. For $n\\ge2$ there are at least two directions.",
+          "hint": "How many products are there?"
+        },
+        {
+          "type": "mcq",
+          "q": "Put $a=b=c=d=e$ into the rule, where $e$ is the unit of both products. What does it say?",
+          "choices": [
+            "$e=e$, so nothing new",
+            "$e=0$",
+            "that $e$ has an inverse"
+          ],
+          "answer": 0,
+          "explain": "Both sides are $e$. One needs squares in which different tiles meet.",
+          "hint": "Compute both sides."
+        }
+      ]
+    },
+    "opd-discs": {
+      "title": "Little discs and iterated loop spaces",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which space has the homotopy type of $E_3(2)$, the pairs of small balls in a ball?",
+          "choices": [
+            "a sphere $S^2$",
+            "a circle",
+            "two points"
+          ],
+          "answer": 0,
+          "explain": "Only the direction from the first ball to the second one counts, and in space the directions form a sphere.",
+          "hint": "Which directions are possible in space?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is $\\Omega^2X$ an algebra over?",
+          "choices": [
+            "$E_\\infty$, for every $X$",
+            "$E_2$",
+            "no operad"
+          ],
+          "answer": 1,
+          "explain": "One puts two-parameter maps into small squares. More commutativity exists only for special spaces.",
+          "hint": "How many parameters are there?"
+        },
+        {
+          "type": "numeric",
+          "q": "An object has an $E_1$ structure and an $E_2$ structure that respect each other. It is then the same as an $E_k$ structure. What is $k$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "By Dunn’s theorem the numbers add up.",
+          "hint": "Which theorem refines the argument with the tiles?"
+        }
+      ]
+    },
+    "opd-koszul": {
+      "title": "Koszul duality of operads",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the partner of $\\mathsf{Lie}$?",
+          "choices": [
+            "$\\mathsf{As}$",
+            "$\\mathsf{Mag}$",
+            "$\\mathsf{Com}$"
+          ],
+          "answer": 2,
+          "explain": "The Jacobi identity is dual to the rules of a commutative associative product.",
+          "hint": "Think of $e^x-1$ and $\\log(1+x)$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the coefficient of $x^3$ in $f_{\\mathsf{As}}(x)$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$\\dim\\mathsf{As}(3)/3!=6/6=1$. So $f_{\\mathsf{As}}=x+x^2+x^3+\\dots=\\tfrac x{1-x}$.",
+          "hint": "Divide the dimension by $3!$."
+        },
+        {
+          "type": "mcq",
+          "q": "A quadratic operad passes the test with the inverse series. Is it Koszul?",
+          "choices": [
+            "Not necessarily: the test can only show that an operad is not Koszul.",
+            "Yes, because the series determine the operad.",
+            "No, Koszul operads never pass it."
+          ],
+          "answer": 0,
+          "explain": "The equation between the series is a consequence of the resolution. It does not say that the homology is right.",
+          "hint": "In which direction does the implication go?"
+        }
+      ]
+    },
+    "opd-homology": {
+      "title": "Homotopy transfer and Gerstenhaber algebras",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where is the information that $H(A)$ with its product alone has lost?",
+          "choices": [
+            "in the higher operations $m_3,m_4,\\dots$ on $H(A)$",
+            "in the dimensions of all groups $H^n(A)$",
+            "in the unit element of the product on $H(A)$"
+          ],
+          "answer": 0,
+          "explain": "With them $A$ can be recovered up to quasi-isomorphism.",
+          "hint": "What does Kadeishvili’s theorem add to the homology?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the degree of the bracket on the homology of an algebra over $E_4$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "It is the class of the sphere $E_4(2)\\simeq S^3$.",
+          "hint": "Use $n-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which picture stands for the bracket of a Gerstenhaber algebra?",
+          "choices": [
+            "one disc that runs a full turn around the other",
+            "two discs at rest",
+            "two discs that change places once"
+          ],
+          "answer": 0,
+          "explain": "It is the class of the loop in $E_2(2)$. Two discs at rest give the product.",
+          "hint": "Which class of the circle has the degree $1$?"
+        }
+      ]
+    },
+    "opd-open": {
+      "title": "The Grothendieck–Teichmüller group and little discs",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which part of the conjecture of Deligne and Drinfeld did Francis Brown prove in 2012?",
+          "choices": [
+            "that the elements $\\sigma_3,\\sigma_5,\\dots$ satisfy no relations",
+            "that they generate the whole Lie algebra $\\mathfrak{grt}_1$",
+            "that $\\mathfrak{grt}_1$ has a finite dimension"
+          ],
+          "answer": 0,
+          "explain": "So $\\mathfrak{grt}_1$ contains a free Lie algebra. That there is nothing else was the missing part.",
+          "hint": "One part gives a lower bound for the size, the other an upper bound."
+        },
+        {
+          "type": "numeric",
+          "q": "In a free Lie algebra on $\\sigma_3,\\sigma_5,\\sigma_7,\\dots$, where $\\sigma_n$ has the degree $n$, what is the dimension of the part of degree $8$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "Only the bracket $[\\sigma_3,\\sigma_5]$ has the degree $8$, and $[\\sigma_5,\\sigma_3]$ is its negative.",
+          "hint": "Which sums of the numbers $3,5,7$ give $8$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which question about $\\widehat{GT}$ is still open?",
+          "choices": [
+            "whether it is a group, or only a set with an operation",
+            "whether it is equal to the Galois group of $\\overline{\\mathbb Q}$ over $\\mathbb Q$",
+            "whether it is a finite group, or at least countable"
+          ],
+          "answer": 1,
+          "explain": "One knows that the Galois group sits inside of it.",
+          "hint": "Which group acts on the completed braid groups?"
+        }
+      ]
+    }
+  }
+}
