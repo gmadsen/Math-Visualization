@@ -5,38 +5,53 @@
       "title": "$\\pi(x)$ and the prime number theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The prime number theorem is the statement that, as $x \\to \\infty$,",
-          "choices": [
-            "$\\pi(x) \\sim x \\log x$",
-            "$\\pi(x) \\sim x / \\log x$",
-            "$\\pi(x) \\sim \\sqrt{x}$",
-            "$\\pi(x) \\sim x$"
-          ],
-          "answer": 1,
-          "hint": "Primes thin out logarithmically: roughly one in $\\log x$ integers near $x$ is prime.",
-          "explain": "PNT says $\\pi(x)/(x/\\log x) \\to 1$. Equivalently $\\pi(x) \\sim \\mathrm{Li}(x)$, which is a numerically tighter approximation."
+          "type": "numeric",
+          "q": "What is $\\pi(20)$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$2,3,5,7,11,13,17,19$."
         },
         {
           "type": "mcq",
-          "q": "Which of $\\pi(x)$, $x/\\log x$, $\\mathrm{Li}(x)$ is the closest numerical approximation to $\\pi(x)$ for moderate $x$ (say $x = 10^9$)?",
+          "q": "At which of these numbers does $\\psi$ jump?",
           "choices": [
-            "$x/\\log x$ (under-shoots by $\\sim 4\\%$)",
-            "$\\mathrm{Li}(x)$ (typically agrees to several leading digits)",
-            "$x$ itself",
-            "$\\sqrt{x}$"
+            "$12$",
+            "$15$",
+            "$25$",
+            "$20$"
           ],
-          "answer": 1,
-          "hint": "$\\mathrm{Li}(x) = \\int_2^x dt/\\log t$ matches the harmonic-density heuristic better than $x/\\log x$.",
-          "explain": "$\\mathrm{Li}(x)$ has the same leading term as $x/\\log x$ but absorbs the correction $x/(\\log x)^2 + \\cdots$, so it tracks $\\pi(x)$ much more tightly."
+          "answer": 2,
+          "explain": "$25=5^2$ is a power of a prime. The jump is $\\log5$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the prime number theorem say about $\\psi$?",
+          "choices": [
+            "$\\frac{\\psi(x)}x\\to1$",
+            "$\\psi(x)=x$ for all $x$",
+            "$\\psi(x)-x\\to0$",
+            "$\\psi(x)\\lt x$ for all $x$"
+          ],
+          "answer": 0,
+          "explain": "The difference $\\psi(x)-x$ does not go to $0$. It is only small in comparison with $x$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "About how many of the numbers near $e^{20}$ are prime? Give the density.",
+          "answer": 0.05,
+          "tol": 0.001,
+          "explain": "$\\frac1{\\log t}=\\frac1{20}$.",
+          "hint": "What is $\\log e^{20}$?"
         },
         {
           "type": "numeric",
-          "q": "$\\pi(100) = ?$ (the number of primes up to $100$)",
-          "answer": 25,
-          "tol": 0,
-          "hint": "Count: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.",
-          "explain": "There are $25$ primes $\\le 100$. The PNT estimate $100/\\log 100 \\approx 21.7$, while $\\mathrm{Li}(100) \\approx 30.1$ — both are in the right ballpark."
+          "q": "$\\psi(10)=\\log m$ for a whole number $m$. What is $m$?",
+          "answer": 2520,
+          "tol": 0.5,
+          "explain": "$2$ counts three times, $3$ twice, $5$ and $7$ once: $8\\cdot9\\cdot5\\cdot7=2520$. This is the smallest number that all of $1,\\dots,10$ divide.",
+          "hint": "Add the logarithms for $2,4,8$, for $3,9$, for $5$ and for $7$."
         }
       ]
     },
@@ -45,37 +60,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of these directly links the non-trivial zeros of $\\zeta(s)$ to the prime-counting error?",
+          "q": "Why is $\\sum\\frac1{n^s}$ equal to a product over the primes?",
           "choices": [
-            "The Euler product $\\zeta(s) = \\prod_p (1-p^{-s})^{-1}$",
-            "The functional equation $\\zeta(s) = \\zeta(1-s)$ (after gamma factors)",
-            "The von Mangoldt explicit formula $\\psi(x) = x - \\sum_\\rho x^\\rho/\\rho - \\log 2\\pi - \\tfrac12\\log(1-x^{-2})$",
-            "The reflection $\\Gamma(s)\\Gamma(1-s) = \\pi/\\sin(\\pi s)$"
+            "Because there are infinitely many primes",
+            "Because $s\\gt1$",
+            "Because $\\zeta$ has zeros",
+            "Because each number is a product of primes in exactly one way"
           ],
-          "answer": 2,
-          "hint": "The explicit formula sums $x^\\rho/\\rho$ over zeros $\\rho$.",
-          "explain": "Apply Perron's formula to $-\\zeta'/\\zeta$: shifting the contour past the non-trivial zeros picks up a residue $-x^\\rho/\\rho$ at each, and the trivial pole at $s=1$ contributes $+x$."
+          "answer": 3,
+          "explain": "If we multiply the series $1+p^{-s}+p^{-2s}+\\dots$ for all $p$, each $n^{-s}$ appears exactly once."
         },
         {
           "type": "mcq",
-          "q": "The Riemann hypothesis ($\\mathrm{Re}\\,\\rho = 1/2$ for every non-trivial zero $\\rho$) is equivalent to which sharpening of PNT?",
+          "q": "Which term does the pole of $\\zeta$ at $1$ give in the explicit formula?",
           "choices": [
-            "$\\psi(x) - x = O(\\log x)$",
-            "$\\psi(x) - x = O(x^{1/2}(\\log x)^2)$",
-            "$\\psi(x) - x = O(x^{1-\\varepsilon})$ for some $\\varepsilon > 0$",
-            "$\\psi(x) - x = O(1)$"
+            "$\\log2\\pi$",
+            "$x$",
+            "$\\sqrt x$",
+            "$\\frac1x$"
           ],
           "answer": 1,
-          "hint": "Each zero $\\rho$ contributes a term $x^\\rho/\\rho$; if all $\\rho$ have real part $1/2$ the total is $O(x^{1/2}\\cdot \\#\\{\\text{zeros up to height }T\\})$.",
-          "explain": "RH is equivalent to $\\psi(x) - x \\ll x^{1/2}(\\log x)^2$. This is the sharpest possible error, because zeros on the critical line force at least $x^{1/2}$ oscillation."
+          "explain": "It is the main term. The zeros give the waves."
+        },
+        {
+          "type": "mcq",
+          "q": "Suppose that $\\zeta$ had a zero with real part $0.9$. What would follow?",
+          "choices": [
+            "There would be finitely many primes",
+            "There would be a wave of the height $x^{0.9}$ in $\\psi(x)-x$",
+            "The prime number theorem would be false",
+            "$\\psi$ would be constant"
+          ],
+          "answer": 1,
+          "explain": "$x^\\rho$ has the absolute value $x^{\\operatorname{Re}\\rho}$. The prime number theorem would still be true, because $x^{0.9}$ is small in comparison with $x$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$x$ is large. Which pair of zeros gives the highest wave, if all of them have the real part $\\frac12$?",
+          "choices": [
+            "The one with the largest $\\gamma$",
+            "All waves are equally high",
+            "The one with $\\gamma\\approx101$",
+            "The one with the smallest $\\gamma$"
+          ],
+          "answer": 3,
+          "explain": "The height is about $\\frac{2\\sqrt x}\\gamma$.",
+          "hint": "Look at $\\frac{x^\\rho}\\rho$."
         },
         {
           "type": "numeric",
-          "q": "The unique pole of $\\zeta(s)$ in $\\mathbb{C}$ is simple and located at $s = ?$",
-          "answer": 1,
-          "tol": 1e-9,
-          "hint": "It is the value of $s$ at which the harmonic series $\\sum 1/n$ would diverge.",
-          "explain": "$\\zeta(s)$ has a simple pole with residue $1$ at $s = 1$; the explicit formula's leading term $+x$ in $\\psi(x)$ comes from this pole."
+          "q": "$\\psi$ jumps at $27$. By how much does the value of the infinite explicit formula at $27$ lie below the upper end of the jump?",
+          "answer": 0.549,
+          "tol": 0.01,
+          "explain": "It gives the middle of the jump. The jump is $\\log3\\approx1.0986$, and half of it is $0.549$.",
+          "hint": "How large is the jump at $27=3^3$?"
         }
       ]
     },
@@ -84,42 +124,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hadamard and de la Vallée Poussin's proof of PNT (1896) hinges on which property of $\\zeta(s)$?",
+          "q": "Which fact about $\\zeta$ is the key to the prime number theorem?",
           "choices": [
-            "$\\zeta(s)$ has no zeros on the line $\\mathrm{Re}\\,s = 1$",
-            "$\\zeta(s)$ has only finitely many zeros in the critical strip",
-            "$\\zeta(s)$ has no zeros with $\\mathrm{Re}\\,s > 1/2$",
-            "$\\zeta(s)$ has a double pole at $s = 1$"
+            "It has no zeros with real part $1$",
+            "It has infinitely many zeros",
+            "It has no zeros at all",
+            "It is an entire function"
           ],
           "answer": 0,
-          "hint": "Pushing a zero off the line $\\mathrm{Re}\\,s = 1$ is the analytic content of PNT.",
-          "explain": "The classical proof uses the inequality $3 + 4\\cos\\theta + \\cos 2\\theta \\ge 0$ applied to $|\\zeta(\\sigma)^3 \\zeta(\\sigma + it)^4 \\zeta(\\sigma + 2it)|$ to rule out $\\zeta(1+it) = 0$."
+          "explain": "Then all waves $x^\\rho$ are small in comparison with $x$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the least value of $3+4\\cos\\theta+\\cos2\\theta$?",
+          "answer": 0,
+          "tol": 0.001,
+          "explain": "It is $2(1+\\cos\\theta)^2$, and it is $0$ for $\\theta=\\pi$."
         },
         {
           "type": "mcq",
-          "q": "The classical zero-free region pushes $\\zeta$'s zeros into",
+          "q": "Why do we need $b\\gt a$ in the proof?",
           "choices": [
-            "$\\sigma > 1$ (no zeros to the right of the line)",
-            "$\\sigma < 1 - c/\\log|t|$ for some constant $c > 0$",
-            "$\\sigma = 1/2$ exactly",
-            "$\\sigma < 0$"
+            "Because $\\zeta(2)$ is finite",
+            "Because the cosine is at most $1$",
+            "Because the zero has to win against the pole",
+            "Because $t$ is large"
           ],
-          "answer": 1,
-          "hint": "It is a thin sliver to the left of $\\sigma = 1$ that narrows as $|t| \\to \\infty$.",
-          "explain": "The de la Vallée Poussin region is $\\sigma > 1 - c/\\log|t|$, narrowing logarithmically; combined with the explicit formula it gives PNT with error $O(x e^{-c\\sqrt{\\log x}})$."
+          "answer": 2,
+          "explain": "The product behaves at most like $(\\sigma-1)^{b-a}$, and it must go to $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Could $\\zeta$ have a double zero at $1+it$, if we only know the inequality with $3,4,1$?",
+          "choices": [
+            "Yes, the inequality says nothing about double zeros",
+            "Yes, if $t$ is large",
+            "No, but only because of the functional equation",
+            "No, then the product would go to $0$ even faster"
+          ],
+          "answer": 3,
+          "explain": "The second factor would be of the size $(\\sigma-1)^8$.",
+          "hint": "How small would the second factor be?"
         },
         {
           "type": "mcq",
-          "q": "Improving the zero-free region from $\\sigma > 1 - c/\\log|t|$ to $\\sigma > 1/2$ would imply",
+          "q": "What does a wider region without zeros give?",
           "choices": [
-            "Dirichlet's theorem on primes in AP",
-            "the Riemann hypothesis (and the optimal PNT remainder)",
-            "the twin-prime conjecture",
-            "Goldbach's conjecture"
+            "More primes",
+            "A pole at $0$",
+            "A better bound for $|\\psi(x)-x|$",
+            "Nothing"
           ],
-          "answer": 1,
-          "hint": "The zero-free region's right edge is the location of the rightmost zero.",
-          "explain": "Pushing all non-trivial zeros to $\\sigma \\le 1/2$ is RH; via the explicit formula this yields $\\psi(x) - x = O(x^{1/2}(\\log x)^2)$."
+          "answer": 2,
+          "explain": "The waves $x^\\rho$ are smaller if $\\operatorname{Re}\\rho$ is smaller.",
+          "hint": "Think of the height of the waves."
         }
       ]
     },
@@ -128,37 +188,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Dirichlet's theorem (1837) states that for $\\gcd(a, q) = 1$, the progression $a, a+q, a+2q, \\ldots$ contains",
+          "q": "Which class modulo $12$ contains infinitely many primes?",
           "choices": [
-            "exactly $\\pi(x)/\\varphi(q)$ primes up to $x$ (no error)",
-            "infinitely many primes",
-            "only finitely many primes",
-            "primes only when $q$ is itself prime"
-          ],
-          "answer": 1,
-          "hint": "It is a qualitative, not asymptotic, statement.",
-          "explain": "Dirichlet showed there are infinitely many primes $\\equiv a \\pmod q$ whenever $\\gcd(a, q) = 1$. The quantitative refinement $\\pi(x; q, a) \\sim \\frac{1}{\\varphi(q)} x/\\log x$ is PNT for APs."
-        },
-        {
-          "type": "mcq",
-          "q": "The crucial analytic input in Dirichlet's proof is",
-          "choices": [
-            "$L(1, \\chi) \\ne 0$ for every non-trivial character $\\chi$ mod $q$",
-            "the functional equation of $\\zeta$",
-            "the residue theorem applied to $\\zeta'/\\zeta$",
-            "the Cauchy integral formula"
+            "$7$",
+            "$9$",
+            "$3$",
+            "$10$"
           ],
           "answer": 0,
-          "hint": "If $L(1, \\chi) = 0$ for some $\\chi$, the prime sums over the progression would not diverge.",
-          "explain": "Orthogonality $\\frac{1}{\\varphi(q)} \\sum_\\chi \\bar\\chi(a) \\chi(p) = \\mathbf 1_{p \\equiv a}$ converts $\\sum_{p \\equiv a} p^{-s}$ into a sum over $\\log L(s, \\chi)$. Each non-trivial $L(s, \\chi)$ stays finite at $s = 1$ provided $L(1, \\chi) \\ne 0$, and the trivial character contributes the $\\log \\zeta(s)$ blow-up."
+          "explain": "Only $7$ has no common factor with $12$."
         },
         {
           "type": "numeric",
-          "q": "How many residue classes $a \\bmod 12$ with $\\gcd(a, 12) = 1$ are there? (This is $\\varphi(12)$, the number of primes-in-AP classes mod 12.)",
-          "answer": 4,
-          "tol": 0,
-          "hint": "List units mod 12: $1, 5, 7, 11$.",
-          "explain": "$\\varphi(12) = \\varphi(4)\\varphi(3) = 2 \\cdot 2 = 4$. Each class $1, 5, 7, 11 \\pmod{12}$ contains $\\sim x/(4 \\log x)$ primes up to $x$."
+          "q": "What part of all primes ends with the digit $3$, in the limit?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "$\\varphi(10)=4$, and each of the classes $1,3,7,9$ gets one quarter."
+        },
+        {
+          "type": "mcq",
+          "q": "What do we use characters for?",
+          "choices": [
+            "To count the divisors of $q$",
+            "To find a pole of $\\zeta$",
+            "To make a sum finite",
+            "To select one class modulo $q$"
+          ],
+          "answer": 3,
+          "explain": "The sum of $\\overline{\\chi(a)}\\chi(n)$ over all $\\chi$ is $0$ except for $n\\equiv a$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\chi$ is the character modulo $4$ with $\\chi(3)=-1$. What is $L(1,\\chi)$?",
+          "choices": [
+            "$0$",
+            "$\\infty$",
+            "$1$",
+            "$\\frac\\pi4$"
+          ],
+          "answer": 3,
+          "explain": "$1-\\frac13+\\frac15-\\frac17+\\dots=\\frac\\pi4$. It is not $0$, and so both classes contain infinitely many primes.",
+          "hint": "Write down the first terms of the series."
+        },
+        {
+          "type": "numeric",
+          "q": "How many characters are there modulo $15$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$\\varphi(15)=2\\cdot4$.",
+          "hint": "Count the classes without a common factor with $15$."
         }
       ]
     },
@@ -166,43 +246,58 @@
       "title": "Sieve methods",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Naive Möbius-weighted inclusion–exclusion $\\sum_{d \\mid P(z)} \\mu(d) \\lfloor x/d \\rfloor$ counts integers up to $x$ with no prime factor $\\le z$. Why does it fail to count primes directly?",
-          "choices": [
-            "The Möbius function is undefined on primes",
-            "The error term grows like $2^{\\pi(z)}$ when $z$ approaches $\\sqrt{x}$, swamping the main term",
-            "It only counts prime powers, not primes",
-            "It always gives a negative answer"
-          ],
-          "answer": 1,
-          "hint": "The sum has $2^{\\pi(z)}$ terms, each contributing an $O(1)$ error.",
-          "explain": "Each $\\lfloor x/d \\rfloor$ has error $O(1)$, and there are $2^{\\pi(z)}$ divisors of $P(z) = \\prod_{p \\le z} p$. Truncating the sum at small $d$ (Brun, Selberg) is the modern fix."
+          "type": "numeric",
+          "q": "How many of the numbers $1,\\dots,30$ are not divisible by $2$, $3$ or $5$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$30-15-10-6+5+3+2-1=8$."
         },
         {
           "type": "mcq",
-          "q": "Brun's sieve famously gives which conditional twin-prime result?",
+          "q": "We stop the sum after we have subtracted the multiples of single primes. What do we know?",
           "choices": [
-            "There are infinitely many twin primes",
-            "$\\sum_{p, p+2 \\text{ both prime}} (1/p + 1/(p+2))$ converges (Brun's constant)",
-            "There are no twin primes above $10^{18}$",
-            "The twin-prime constant equals $\\pi$"
+            "The result is too large or correct",
+            "The result is too small or correct",
+            "The result is always correct",
+            "Nothing"
           ],
           "answer": 1,
-          "hint": "Convergence of the reciprocal sum is the celebrated 1919 Brun bound.",
-          "explain": "Brun (1919) proved $\\#\\{p \\le x : p, p+2 \\text{ both prime}\\} \\ll x/(\\log x)^2$, which makes the reciprocal sum converge to Brun's constant $B_2 \\approx 1.902\\ldots$ — strikingly, this stops short of proving infinitude either way."
+          "explain": "Level $1$ is odd, so the sum is never too large."
         },
         {
           "type": "mcq",
-          "q": "The Selberg upper-bound sieve finds the optimal weights $\\lambda_d$ in",
+          "q": "Why is the exact formula not useful for $z=\\sqrt x$?",
           "choices": [
-            "$\\sum_{n \\le x} \\bigl(\\sum_{d \\mid n} \\lambda_d\\bigr)^2 \\ge \\#\\{\\text{sifted } n\\}$",
-            "$\\sum_{n \\le x} \\bigl(\\sum_{d \\mid n} \\lambda_d\\bigr)^2 \\le \\#\\{\\text{sifted } n\\}$",
-            "$\\sum_{n \\le x} \\sum_{d \\mid n} \\lambda_d \\cdot \\mu(d)$ exactly",
-            "$\\prod_{p \\le z} (1 - 1/p)$"
+            "It is false",
+            "It has too many terms with rounding errors",
+            "It uses complex numbers",
+            "It counts only even numbers"
           ],
-          "answer": 0,
-          "hint": "Squares are non-negative, so the LHS is an automatic upper bound for any indicator-truncation of the divisor sum.",
-          "explain": "Selberg's $\\Lambda^2$ trick: $\\bigl(\\sum_{d \\mid n} \\lambda_d\\bigr)^2 \\ge 1$ whenever $\\lambda_1 = 1$, so the squared sum is an upper bound. Optimizing $\\lambda$ subject to $\\lambda_d = 0$ for $d > z$ becomes a quadratic program with a clean closed form."
+          "answer": 1,
+          "explain": "There are $2^{\\pi(z)}$ terms."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$n$ is divisible by exactly three of the primes that we use. How often is it counted at level $2$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$1-3+3=1$. The correct value is $0$, and level $3$ subtracts the last $1$.",
+          "hint": "How many products of one and of two of these three primes are there?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the parity problem say?",
+          "choices": [
+            "Sieves only work for even numbers",
+            "There are as many even as odd primes",
+            "A sieve needs an even level",
+            "A sieve can't tell numbers with one prime factor from those with two"
+          ],
+          "answer": 3,
+          "explain": "More exactly, it can't see if the number of prime factors is even or odd.",
+          "hint": "Think of what separates a prime from a product of two primes."
         }
       ]
     },
@@ -211,42 +306,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Bombieri–Vinogradov theorem (1965) bounds $\\sum_{q \\le Q} \\max_{\\gcd(a,q)=1} |\\pi(x;q,a) - \\mathrm{Li}(x)/\\varphi(q)|$ for which range of $Q$?",
+          "q": "What does the theorem of Bombieri and Vinogradov control?",
           "choices": [
-            "$Q \\le \\log x$",
-            "$Q \\le x^{1/2}/(\\log x)^A$",
-            "$Q \\le x$",
-            "$Q \\le x^{1-\\varepsilon}$"
-          ],
-          "answer": 1,
-          "hint": "The barrier is $Q \\le \\sqrt{x}$, the same threshold GRH would yield individually.",
-          "explain": "Bombieri–Vinogradov works up to $Q \\le x^{1/2}/(\\log x)^A$ and gives a bound $\\ll x/(\\log x)^B$. This is GRH-quality on average — pushing $Q$ past $x^{1/2}$ is the Elliott–Halberstam conjecture."
-        },
-        {
-          "type": "mcq",
-          "q": "Why is Bombieri–Vinogradov as strong as GRH for many applications?",
-          "choices": [
-            "It implies GRH directly",
-            "Most arithmetic applications only need an average bound over moduli, not a pointwise bound for each $q$",
-            "It bounds the zeros of $\\zeta(s)$",
-            "It eliminates the need for sieve weights"
-          ],
-          "answer": 1,
-          "hint": "Sieve and prime-distribution arguments typically sum errors over $q$, so $\\ell^1$-on-average is the relevant norm.",
-          "explain": "Many sieve applications (e.g. Chen's theorem, twin almost-primes, bounded gaps) need $\\sum_q E(x; q, a)$ small, not each individual $E(x; q, a)$. Bombieri–Vinogradov supplies exactly that, hence the slogan 'GRH on average'."
-        },
-        {
-          "type": "mcq",
-          "q": "The Elliott–Halberstam conjecture extends Bombieri–Vinogradov by allowing",
-          "choices": [
-            "$Q$ up to $x^{1-\\varepsilon}$ for any fixed $\\varepsilon > 0$",
-            "complex residue classes $a$",
-            "weighted sums with Möbius coefficients",
-            "moduli that are prime powers only"
+            "The sum of the largest errors over many $q$",
+            "The error for one fixed $q$",
+            "The number of zeros of $\\zeta$",
+            "The distance of twin primes"
           ],
           "answer": 0,
-          "hint": "It pushes the cutoff from $\\sqrt{x}$ to nearly $x$.",
-          "explain": "Elliott–Halberstam (1968) conjectures the same average bound holds for $Q \\le x^{1-\\varepsilon}$. Conditional on it, sieve methods give bounded prime gaps as small as $12$ (Maynard); Zhang's unconditional gap of $70 \\cdot 10^6$ used a weakened EH result."
+          "explain": "For a single $q$ it says little. But it shows that the errors are small for most $q$."
+        },
+        {
+          "type": "mcq",
+          "q": "Up to which size of $q$ does the theorem go?",
+          "choices": [
+            "About $x$",
+            "About $\\log x$",
+            "About $\\sqrt x$",
+            "About $x^2$"
+          ],
+          "answer": 2,
+          "explain": "The limit is $\\sqrt x$, divided by a power of $\\log x$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which distance between infinitely many pairs of primes was reached in 2014?",
+          "choices": [
+            "$2$",
+            "$6$",
+            "$246$",
+            "$70$ million"
+          ],
+          "answer": 2,
+          "explain": "$70$ million was Zhang's number of 2013. The distance $2$ is still open."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$x=10^6$, $q=7$. How many primes up to $x$ do we expect in the class of $3$? Use $\\pi(10^6)=78498$.",
+          "answer": 13083,
+          "tol": 1,
+          "explain": "$\\frac{78498}6$. The true number is $13105$.",
+          "hint": "$\\varphi(7)=6$."
+        },
+        {
+          "type": "mcq",
+          "q": "What would the conjecture of Elliott and Halberstam change in the theorem?",
+          "choices": [
+            "It would allow $q$ up to $x^\\theta$ for each $\\theta\\lt1$",
+            "It would remove the condition on $a$",
+            "It would replace the sum by a maximum",
+            "It would make all errors $0$"
+          ],
+          "answer": 0,
+          "explain": "So one could use much larger $q$ than $\\sqrt x$.",
+          "hint": "Which limit for $q$ appears in the theorem?"
         }
       ]
     },
@@ -254,38 +369,58 @@
       "title": "The Hardy–Littlewood circle method",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In the circle method, the count $r_k(N)$ of representations of $N$ as a sum of $k$ values of $f$ is recovered as which integral over the generating exponential sum $S(\\alpha) = \\sum_n e(\\alpha f(n))$?",
-          "choices": [
-            "$\\int_0^1 S(\\alpha)\\,d\\alpha$",
-            "$\\int_0^1 S(\\alpha)^k\\,d\\alpha$",
-            "$\\int_0^1 S(\\alpha)^k\\, e(-N\\alpha)\\,d\\alpha$",
-            "$\\int_0^\\infty S(\\alpha)^k\\,d\\alpha$"
-          ],
+          "type": "numeric",
+          "q": "In how many ways is $20$ a sum of two primes, without order?",
           "answer": 2,
-          "hint": "Multiplying by $e(-N\\alpha)$ and integrating extracts the Fourier coefficient at $N$.",
-          "explain": "$S(\\alpha)^k = \\sum_{n_1,\\ldots,n_k} e(\\alpha\\,(f(n_1)+\\cdots+f(n_k)))$, and $\\int_0^1 e(\\alpha m)\\,d\\alpha = \\mathbf 1_{m=0}$, so $\\int_0^1 S(\\alpha)^k e(-N\\alpha)\\,d\\alpha$ counts solutions to $f(n_1)+\\cdots+f(n_k)=N$."
+          "tol": 0.001,
+          "explain": "$3+17$ and $7+13$."
         },
         {
           "type": "mcq",
-          "q": "On the major arcs (the union of small neighborhoods of rationals $a/q$ with $q$ small), the exponential sum $S(\\alpha)$ behaves like",
+          "q": "Why do multiples of $6$ have more ways than other even numbers?",
           "choices": [
-            "a clean main term $\\frac{1}{q}\\,c_q(a) \\cdot v(\\alpha - a/q)$ from a singular series, plus a controllable error",
-            "a random walk of length $\\sqrt{N}$",
-            "exactly zero",
-            "a rapidly oscillating noise indistinguishable from white noise"
+            "They are larger",
+            "Each prime divides them",
+            "They have fewer divisors",
+            "$n-p$ is never divisible by $3$ for $p\\ne3$"
+          ],
+          "answer": 3,
+          "explain": "For other even $n$ one class of $p$ modulo $3$ is lost."
+        },
+        {
+          "type": "mcq",
+          "q": "What are the major arcs?",
+          "choices": [
+            "The parts near fractions with a small denominator",
+            "The parts where the sum is $0$",
+            "The first half of the circle",
+            "The parts near irrational numbers only"
           ],
           "answer": 0,
-          "hint": "Near $a/q$, the integers $n$ split into residue classes mod $q$, giving a Ramanujan-type sum $c_q(a) = \\sum_{(t,q)=1} e(at/q)$ and a smooth integral $v$.",
-          "explain": "The major-arc analysis writes $S(\\alpha)$ near $a/q$ in terms of a Gauss/Ramanujan sum (the arithmetic factor $c_q(a)/q$) times a smooth oscillatory integral $v(\\alpha - a/q)$ that contains the analytic content. Summing these contributions across rationals gives the singular series — the heuristic main term."
+          "explain": "There the sum over primes is large, and we can compute it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does $\\int_0^1S(\\alpha)^2e(-n\\alpha)\\,d\\alpha$ count the pairs with $p+q=n$?",
+          "choices": [
+            "Because $S$ is real",
+            "Because $\\int_0^1e(m\\alpha)\\,d\\alpha$ is $0$ except for $m=0$",
+            "Because $S(0)$ is the number of primes",
+            "Because $n$ is even"
+          ],
+          "answer": 1,
+          "explain": "$S(\\alpha)^2e(-n\\alpha)$ is the sum of $e((p+q-n)\\alpha)$ over all pairs.",
+          "hint": "Multiply out $S(\\alpha)^2$."
         },
         {
           "type": "numeric",
-          "q": "The Hardy–Littlewood prediction for $r_3(N) = \\#\\{(p_1,p_2,p_3): p_1+p_2+p_3 = N, \\text{ each } p_i \\text{ prime}\\}$ has main term $\\mathfrak{S}(N) \\cdot N^2/(2\\,(\\log N)^3)$ for odd $N$. For even $N$, the singular series $\\mathfrak{S}(N)$ vanishes; what is its value?",
-          "answer": 0,
-          "tol": 0,
-          "hint": "An even number is a sum of three odd primes only if one of them is $2$, which is rare; the local obstruction at $2$ kills $\\mathfrak{S}$.",
-          "explain": "Three odd primes always sum to an odd number, so $\\mathfrak{S}(N) = 0$ for even $N$. This is the local obstruction at $p=2$. For odd $N$, $\\mathfrak{S}(N) \\ge \\mathfrak{S}_0 > 0$, and Vinogradov's theorem says ternary Goldbach holds for every sufficiently large odd $N$ (now every odd $N \\ge 7$, by Helfgott)."
+          "q": "By which factor does the prime factor $5$ of $n$ increase the expected number of pairs?",
+          "answer": 1.3333,
+          "tol": 0.01,
+          "explain": "$\\frac{p-1}{p-2}=\\frac43$.",
+          "hint": "Look at the product over $p\\mid n$."
         }
       ]
     },
@@ -293,43 +428,63 @@
       "title": "Exponential sums and equidistribution",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Weyl's criterion characterizes equidistribution of $\\{a_n\\} \\subset \\mathbb{R}/\\mathbb{Z}$ as the condition that, for every nonzero integer $k$,",
-          "choices": [
-            "$\\frac{1}{N}\\sum_{n \\le N} e(k a_n) \\to 0$",
-            "$\\frac{1}{N}\\sum_{n \\le N} a_n \\to 1/2$",
-            "$\\sum_n e(k a_n)$ converges absolutely",
-            "$a_n$ is irrational for every $n$"
-          ],
+          "type": "numeric",
+          "q": "What is $\\sum_{n=1}^{100}e\\bigl(\\frac n2\\bigr)$?",
           "answer": 0,
-          "hint": "Equidistribution is dual to cancellation in every nonzero Fourier mode.",
-          "explain": "By Weierstrass, equidistribution of $\\{a_n\\}$ on the circle is equivalent to $\\frac{1}{N}\\sum f(a_n) \\to \\int f$ for every continuous $f$. Trigonometric polynomials are dense, so it reduces to the single-frequency condition $\\frac{1}{N}\\sum e(k a_n) \\to 0$ for $k \\ne 0$."
+          "tol": 0.001,
+          "explain": "The terms are $-1,1,-1,1,\\dots$, and there are $100$ of them."
         },
         {
           "type": "mcq",
-          "q": "Why is $\\{n\\alpha\\}_{n=1}^\\infty$ equidistributed on $[0,1)$ exactly when $\\alpha$ is irrational?",
+          "q": "What does Weyl's criterion test?",
           "choices": [
-            "Rational $\\alpha$ makes the sequence periodic, so it samples only finitely many values",
-            "Irrationality is unrelated to equidistribution",
-            "Rational $\\alpha$ has Hausdorff dimension zero",
-            "Rational $\\alpha$ violates Weyl's criterion only for $k = 0$"
-          ],
-          "answer": 0,
-          "hint": "If $\\alpha = p/q$, the sequence cycles with period $q$.",
-          "explain": "For rational $\\alpha = p/q$, $\\{n\\alpha\\}$ takes only finitely many values $0, 1/q, \\ldots, (q-1)/q$, so $\\frac{1}{N}\\sum e(k n\\alpha)$ does not vanish for $k$ a multiple of $q$. For irrational $\\alpha$ the geometric sum $\\sum_{n=1}^N e(k n\\alpha) = (e(k(N+1)\\alpha) - e(k\\alpha))/(e(k\\alpha)-1)$ is bounded by $1/|\\sin \\pi k\\alpha|$, so $1/N$ times it tends to $0$ — Weyl's criterion holds."
-        },
-        {
-          "type": "mcq",
-          "q": "Weyl's inequality bounds $\\bigl|\\sum_{n \\le N} e(\\alpha n^k)\\bigr|$ when $\\alpha$ has a rational approximation $|\\alpha - a/q| < 1/q^2$, $\\gcd(a,q)=1$. The key consequence is",
-          "choices": [
-            "the sum is exactly zero",
-            "the sum is $\\ll N (q^{-1} + N^{-1} + qN^{-k})^{1/2^{k-1}}$, so it is small unless $q$ is in a narrow range",
-            "the sum equals $N$",
-            "the sum has size $\\sqrt{N}$ regardless of $\\alpha$"
+            "If a series converges",
+            "If a sequence is spread evenly modulo $1$",
+            "If a number is prime",
+            "If a function is continuous"
           ],
           "answer": 1,
-          "hint": "Weyl's inequality is what makes the minor-arc bound in the circle method work — the exponent $1/2^{k-1}$ is small but nontrivial.",
-          "explain": "Weyl's inequality gives $|\\sum_{n \\le N} e(\\alpha n^k)| \\ll N^{1+\\varepsilon} (q^{-1} + N^{-1} + qN^{-k})^{1/2^{k-1}}$, which is nontrivial when $q$ is neither too small (then $\\alpha$ is on a major arc) nor too large (then $qN^{-k}$ dominates). The $1/2^{k-1}$ savings degrade with $k$, motivating Vinogradov's mean-value theorem for sharper bounds."
+          "explain": "The means of $e(kx_n)$ must go to $0$ for each $k\\ge1$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $\\alpha$ are the multiples $n\\alpha$ spread evenly modulo $1$?",
+          "choices": [
+            "For no $\\alpha$",
+            "Only for $\\alpha=\\sqrt2$",
+            "For all rational $\\alpha$",
+            "For all irrational $\\alpha$"
+          ],
+          "answer": 3,
+          "explain": "If $\\alpha$ is irrational, $k\\alpha$ is never whole, and the geometric series is bounded."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\alpha=\\frac37$. For which $k$ does Weyl's criterion fail?",
+          "choices": [
+            "For all multiples of $7$",
+            "Only for $k=3$",
+            "For no $k$",
+            "For all $k$"
+          ],
+          "answer": 0,
+          "explain": "$k\\alpha$ is whole exactly if $7$ divides $k$. Then all terms are $1$.",
+          "hint": "When is $\\frac{3k}7$ a whole number?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does Weyl do with the sum of $e(n^2\\alpha)$?",
+          "choices": [
+            "He takes its derivative",
+            "He replaces $n^2$ by $n$",
+            "He multiplies it with its conjugate, and gets linear exponents",
+            "He uses only prime numbers $n$"
+          ],
+          "answer": 2,
+          "explain": "$(n+h)^2-n^2=2nh+h^2$ is linear in $n$.",
+          "hint": "Which step makes the degree smaller?"
         }
       ]
     },
@@ -338,42 +493,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Selberg's symmetry formula reads",
+          "q": "What does \"elementary\" mean here?",
           "choices": [
-            "$\\sum_{p \\le x} \\log p = x + O(x/\\log x)$",
-            "$\\sum_{p \\le x} \\log^2 p + \\sum_{pq \\le x} \\log p \\log q = 2 x \\log x + O(x)$",
-            "$\\sum_{n \\le x} \\Lambda(n) = x$",
-            "$\\sum_{p \\le x} 1/p = \\log\\log x + M$"
+            "The proof is easy",
+            "The proof is short",
+            "The proof uses no complex functions",
+            "The proof uses only prime numbers"
           ],
-          "answer": 1,
-          "hint": "It is symmetric in primes ($p$) and prime pairs ($pq$).",
-          "explain": "Selberg derived $\\sum_{p \\le x} \\log^2 p + \\sum_{pq \\le x} \\log p \\log q = 2 x \\log x + O(x)$ by elementary manipulations of $\\Lambda * 1 = \\log$ and $\\Lambda + \\Lambda * \\Lambda$. The two sums are forced to balance: if one is too small the other must be too large, leading to a contradiction unless both behave like $x \\log x$."
+          "answer": 2,
+          "explain": "The proof is even harder than the one with $\\zeta$."
         },
         {
           "type": "mcq",
-          "q": "Why was the elementary proof of PNT (Erdős–Selberg, 1948–49) historically significant?",
+          "q": "Which numbers does Selberg's formula count together?",
           "choices": [
-            "It gave a sharper error term than Hadamard's analytic proof",
-            "It showed that complex analysis is not strictly necessary for PNT, contrary to what was widely believed",
-            "It eliminated the need to define $\\pi(x)$",
-            "It generalized PNT to infinite-dimensional algebras"
+            "Primes and products of two primes",
+            "Even and odd numbers",
+            "Primes and squares",
+            "Zeros and poles"
           ],
+          "answer": 0,
+          "explain": "Each of the two kinds alone is hard to count."
+        },
+        {
+          "type": "numeric",
+          "q": "Both sums in Selberg's formula are divided by $x\\log x$. What is the limit of the first one, by the prime number theorem?",
           "answer": 1,
-          "hint": "Hardy and others had conjectured no elementary proof was possible.",
-          "explain": "Hardy had publicly speculated that PNT could not be proved without complex analysis, viewing the depth of the result as inseparable from the analytic structure of $\\zeta(s)$. The Erdős–Selberg argument refuted this — though the resulting error term is weaker than the analytic proof's $O(x e^{-c\\sqrt{\\log x}})$, the proof is essentially real-variable."
+          "tol": 0.001,
+          "explain": "Both sums go to $1$, and together to $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is there no contradiction to the parity problem?",
+          "choices": [
+            "Because $x$ is large",
+            "Because the formula has an error term",
+            "Because Selberg uses complex numbers",
+            "Because the formula contains numbers with one and with two prime factors"
+          ],
+          "answer": 3,
+          "explain": "A sieve can count them together. The step to the primes alone needs a further idea.",
+          "hint": "What can't a sieve separate?"
         },
         {
           "type": "mcq",
-          "q": "The bootstrap from Selberg's symmetry formula to PNT proceeds by",
+          "q": "Which property of $\\psi$ is used in the second part of the proof?",
           "choices": [
-            "directly invoking the residue theorem",
-            "showing that $A = \\limsup_x |\\psi(x)/x - 1|$ satisfies $A \\le (1-\\delta) A + o(1)$ for some fixed $\\delta > 0$ (so $A = 0$), via the symmetry's averaging effect",
-            "induction on the number of prime factors",
-            "Mellin-transform inversion"
+            "$\\psi$ is continuous",
+            "$\\psi$ never goes down",
+            "$\\psi$ is periodic",
+            "$\\psi$ is bounded"
           ],
           "answer": 1,
-          "hint": "Symmetry feeds back the same quantity strictly contracted — a self-improvement loop forces zero.",
-          "explain": "Define $R(x) = \\psi(x) - x$. Selberg's formula combined with a Tauberian averaging argument gives a contraction $A \\le (1-\\delta) A + o(1)$ for $A := \\limsup_x |R(x)/x|$ and some fixed $\\delta > 0$, which iterates down to $A = 0$ — i.e. $\\psi(x) \\sim x$, equivalent to PNT. The averaging on the right is the symmetric pairing of $p$ with $pq$. (Older sketches sometimes use $\\tfrac{1}{2}$ as the contraction constant for illustration; the literal proof produces a smaller, less explicit $\\delta$.)"
+          "explain": "So $R(x)=\\psi(x)-x$ can fall at most as fast as $-x$.",
+          "hint": "Why can't $R$ jump from a high to a low value?"
         }
       ]
     },
@@ -382,37 +557,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The (analytic) large sieve inequality bounds",
+          "q": "When is the large sieve especially good?",
           "choices": [
-            "$\\sum_{q \\le Q} \\sum_{\\chi \\bmod q}^{*} \\bigl|\\sum_{n \\le N} a_n \\chi(n)\\bigr|^2 \\le (Q^2 + N) \\sum_{n \\le N} |a_n|^2$",
-            "$\\sum_{n \\le N} |a_n|^2 \\le \\sum_p (\\log p)^2$",
-            "$\\sum_{q \\le Q} \\bigl|\\sum_{n \\le N} a_n e(n/q)\\bigr|^2 \\le Q^2 \\sum |a_n|^2$",
-            "$\\sum_{p \\le N} 1/p \\le \\log\\log N + B$"
+            "If no class is removed",
+            "If many classes are removed modulo each prime",
+            "If only even numbers are removed",
+            "If $N=1$"
           ],
-          "answer": 0,
-          "hint": "Sum is over $q \\le Q$ and primitive characters $\\chi^*$ mod $q$; the constant is $Q^2 + N$.",
-          "explain": "The Montgomery–Bombieri form of the large sieve says $\\sum_{q \\le Q} \\sum_{\\chi^*} |\\sum_{n \\le N} a_n \\chi(n)|^2 \\le (Q^2 + N)\\|a\\|_2^2$. The dual form bounds $\\sum_r |\\sum_n a_n e(n\\alpha_r)|^2$ by $(\\delta^{-1}+N)\\|a\\|_2^2$ for $\\delta$-spaced frequencies $\\alpha_r$ — the two are equivalent via Plancherel."
-        },
-        {
-          "type": "mcq",
-          "q": "The large sieve constant $(Q^2 + N)$ is essentially sharp because",
-          "choices": [
-            "the number of primitive characters $\\sum_{q \\le Q}\\varphi^*(q) \\sim Q^2/(2\\zeta(2))$, and the inequality is tight when $a_n$ is supported on a residue class",
-            "primes have density zero",
-            "$\\zeta(s)$ has a pole at $s = 1$",
-            "Riemann's hypothesis would imply a smaller constant"
-          ],
-          "answer": 0,
-          "hint": "Counting primitive characters mod $q \\le Q$ is asymptotic to $Q^2 / (2\\zeta(2))$.",
-          "explain": "There are $\\asymp Q^2$ primitive characters of conductors $\\le Q$, so the LHS already has $\\asymp Q^2 \\|a\\|_2^2$ Plancherel mass when $a$ is concentrated on one residue class. The $N$ on the right is the trivial bound from Cauchy–Schwarz applied to a single Dirichlet sum. Both regimes show up — hence $Q^2 + N$, not max."
+          "answer": 1,
+          "explain": "Then $H$ is large."
         },
         {
           "type": "numeric",
-          "q": "Take $N = 100$ and $a_n = 1$ for $n \\le N$, $0$ otherwise. The right-hand side coefficient $\\sum_{n \\le N} |a_n|^2$ in the large sieve equals what number?",
-          "answer": 100,
-          "tol": 0,
-          "hint": "It is just the count of nonzero entries.",
-          "explain": "$\\sum |a_n|^2 = \\sum_{n \\le 100} 1 = 100$. So with $Q = \\sqrt{N} = 10$, the large sieve gives $\\sum_{q,\\chi^*} |\\sum_n \\chi(n)|^2 \\le (Q^2+N) N = 200 \\cdot 100 = 20000$ — substantially sharper than the trivial $\\sum_q q \\cdot N^2$."
+          "q": "We remove one class modulo $3$ and nothing else. What is $H$ for $Q=3$?",
+          "answer": 1.5,
+          "tol": 0.001,
+          "explain": "$q=1$ gives $1$, and $q=3$ gives $\\frac1{3-1}$."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\frac bq\\ne\\frac{b'}{q'}$ are fractions with denominators at most $10$. What is the smallest possible lower bound $\\frac1{Q^2}$ for their distance?",
+          "answer": 0.01,
+          "tol": 0.0001,
+          "explain": "The distance is at least $\\frac1{qq'}\\ge\\frac1{100}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which set shows that $\\sqrt N$ is the right size if half of all classes are removed?",
+          "choices": [
+            "The primes",
+            "The squares",
+            "The even numbers",
+            "The powers of $2$"
+          ],
+          "answer": 1,
+          "explain": "They avoid $\\frac{p-1}2$ classes modulo each odd prime $p$, and there are about $\\sqrt N$ of them.",
+          "hint": "Which numbers appear in the figure in yellow?"
+        },
+        {
+          "type": "numeric",
+          "q": "We remove one class modulo $2$ and one modulo $3$. What is $H$ for $Q=6$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$q=1$: $1$. $q=2$: $\\frac11=1$. $q=3$: $\\frac12$. $q=6$: $1\\cdot\\frac12$. The sum is $3$. The part $\\frac13$ of all numbers survives, so this fits.",
+          "hint": "Don't forget $q=6$."
         }
       ]
     }

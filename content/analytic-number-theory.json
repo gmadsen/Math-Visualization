@@ -1,30 +1,41 @@
 {
   "topic": "analytic-number-theory",
   "title": "Analytic number theory",
-  "hero": "<section class=\"hero\">\n  <h1>Analytic number theory</h1>\n  <p class=\"sub\">From counting primes to controlling them. Riemann's $\\zeta(s)$, the explicit formula, zero-free regions, Dirichlet's theorem on primes in arithmetic progressions, sieve methods, and the Bombieri–Vinogradov theorem — analysis as a microscope on the integers.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Analytic number theory</h1>\n  <p class=\"sub\">How many primes are there up to a million? How are they spread over the remainders modulo $10$? Is each even number a sum of two primes? These are questions about whole numbers. But the best answers come from integrals, waves and complex functions.</p>\n</section>",
   "sections": [
     {
       "id": "pnt",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pnt\">\n<h2>1. $\\pi(x)$ and the prime number theorem</h2>\n<p>Let $\\pi(x) = \\#\\{p \\le x : p \\text{ prime}\\}$. The earliest serious prediction about $\\pi(x)$ is Gauss's, made in 1792 (he was fifteen): the density of primes near $x$ should be $1/\\log x$, so\n$$\\pi(x) \\;\\approx\\; \\mathrm{Li}(x) \\;=\\; \\int_2^x \\frac{dt}{\\log t}.$$\nIntegration by parts gives $\\mathrm{Li}(x) = x/\\log x + x/(\\log x)^2 + 2x/(\\log x)^3 + \\cdots$, so the leading-order content is $\\pi(x) \\sim x/\\log x$ — the <strong>prime number theorem</strong> (PNT) of Hadamard and de la Vallée Poussin (1896). The logarithmic integral $\\mathrm{Li}(x)$ keeps the higher-order corrections and matches $\\pi(x)$ to many leading digits, while $x/\\log x$ undershoots by several percent in the range we can compute.</p>\n\n<p>The story splits into two questions. <em>How fast does $\\pi(x)/(x/\\log x) \\to 1$?</em> is a question about the error term in PNT, and the answer is intimately tied to the zeros of the Riemann zeta function. <em>How are primes distributed within a fixed residue class</em> $a \\bmod q$? is Dirichlet's question, and its answer involves a family of $L$-functions. We treat both in this page; sieve methods (the third pillar) handle the residual cases — twin primes, almost-primes, primes in short intervals — where $\\zeta$ alone is too blunt.</p>\n\n"
+          "html": "<section id=\"pnt\">\n<h2>1. How often do primes occur?</h2>\n<p>Let $\\pi(x)$ be the number of primes $p\\le x$. As a boy, Gauss looked at tables and guessed that near $t$ about one number in $\\log t$ is prime. Then $\\pi(x)$ should be close to <p style=\"text-align:center\">$\\displaystyle \\operatorname{Li}(x)=\\int_2^x\\frac{dt}{\\log t} .$</p></p>\n<p>There is a second way to count. Each prime gets the weight $\\log p$, so that rare large primes count more. And each power $p^2,p^3,\\dots$ gets the weight $\\log p$ as well: <p style=\"text-align:center\">$\\displaystyle \\psi(x)=\\sum_{p^k\\le x}\\log p .$</p> If Gauss was right, this should be close to $x$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ant-pnt-comparison",
+          "slug": "sieve-planes",
           "params": {
-            "widgetId": "w-pnt",
-            "title": "$\\pi(x)$ vs. $x/\\log x$ vs. $\\mathrm{Li}(x)$",
-            "hint": "drag $x$ from $10$ to $10000$",
-            "bodyMarkup": "  <svg id=\"pnt-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>$\\pi(x)$ vs. $x/\\log x$ vs. $\\mathrm{Li}(x)$</title></svg>\n  <div class=\"row\">\n    <label for=\"pnt-x\">$x$</label>\n    <input type=\"range\" id=\"pnt-x\" min=\"10\" max=\"10000\" step=\"10\" value=\"2000\">\n    <span id=\"pnt-xv\" class=\"readout\" style=\"min-width:120px;flex:0 0 auto\">$x = 2000$</span>\n  </div>\n  <div class=\"readout\" id=\"pnt-out\"></div>\n  <div class=\"small\">All three curves grow like $x/\\log x$ to leading order. $\\mathrm{Li}(x)$ tracks $\\pi(x)$ closely; $x/\\log x$ undershoots by $\\sim x/(\\log x)^2$. PNT is the statement that the ratio $\\pi(x)/(x/\\log x) \\to 1$, even though both curves grow without bound.</div>",
-            "sectionComment": "=============================== SECTION 1 widget: pi(x) vs x/log x vs Li(x) ===============================",
-            "bodyScript": "  const svg = document.querySelector(\"#pnt-svg\");\n  const xR = document.querySelector(\"#pnt-x\");\n  const xv = document.querySelector(\"#pnt-xv\");\n  const out = document.querySelector(\"#pnt-out\");\n  const W = 620, H = 320, pad = 50;\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const X = parseInt(xR.value, 10);\n    xv.textContent = `x = ${X}`;\n    const samples = 80;\n    const xs = [], piX = [], xlogX = [], LiX = [];\n    let pCount = 0;\n    let pIdx = 0;\n    for(let i=1; i<=samples; i++){\n      const x = Math.round(X * i / samples);\n      while(pIdx < ANT.primes.length && ANT.primes[pIdx] <= x){ pCount++; pIdx++; }\n      xs.push(x);\n      piX.push(pCount);\n      xlogX.push(x < 3 ? 0 : x / Math.log(x));\n      LiX.push(ANT.Li(x));\n    }\n    const ymax = Math.max(...piX, ...LiX) * 1.1 + 1;\n    const xmin = 2;\n    const toX = x => pad + (x-xmin)/(X-xmin)*(W-2*pad);\n    const toY = y => H - pad - y/ymax*(H-2*pad);\n\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:pad,y1:toY(0),x2:W-pad,y2:toY(0),stroke:\"var(--mute)\"}));\n    svg.appendChild(SVG(\"line\",{x1:pad,y1:toY(0),x2:pad,y2:toY(ymax),stroke:\"var(--mute)\"}));\n\n    // x-axis ticks\n    for(let k=0; k<=5; k++){\n      const v = Math.round(X*k/5);\n      const t = SVG(\"text\",{x:toX(Math.max(xmin,v)), y:toY(0)+18, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = v; svg.appendChild(t);\n    }\n    // y-axis ticks\n    for(let k=0; k<=4; k++){\n      const v = Math.round(ymax*k/4);\n      const t = SVG(\"text\",{x:pad-8, y:toY(v)+4, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = v; svg.appendChild(t);\n    }\n\n    function path(values, color, dash){\n      let d = \"\";\n      for(let i=0; i<xs.length; i++){\n        d += (i===0?\"M\":\"L\") + toX(xs[i]) + \" \" + toY(values[i]) + \" \";\n      }\n      const p = SVG(\"path\",{d, fill:\"none\", stroke:color, \"stroke-width\":2});\n      if(dash) p.setAttribute(\"stroke-dasharray\", dash);\n      svg.appendChild(p);\n    }\n    path(xlogX, \"var(--pink)\", \"5 4\");\n    path(LiX, \"var(--green)\", \"4 3\");\n    path(piX, \"var(--yellow)\", null);\n\n    // legend (viewport coords)\n    const items = [\n      [\"— π(x) (exact)\", \"var(--yellow)\"],\n      [\"- - Li(x)\", \"var(--green)\"],\n      [\"- - x / log x\", \"var(--pink)\"]\n    ];\n    items.forEach((it, i) => {\n      const t = SVG(\"text\",{x:pad+10, y:pad+14+i*16, \"font-size\":12, fill:it[1]});\n      t.textContent = it[0]; svg.appendChild(t);\n    });\n\n    const piVal = piX[piX.length-1];\n    const xLog = xlogX[xlogX.length-1];\n    const li = LiX[LiX.length-1];\n    out.textContent = `at x = ${X}:  π(x) = ${piVal},  x/log x ≈ ${xLog.toFixed(1)},  Li(x) ≈ ${li.toFixed(1)}.   ratio π(x)/(x/log x) = ${(piVal/xLog).toFixed(4)}`;\n  }\n  xR.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-nt-jumps",
+            "title": "Where does the staircase jump?",
+            "hint": "choose the function and $x$; blue: the staircase; green: $\\operatorname{Li}(x)$ or the line $y=x$; orange points: the jumps at $4,8,9,\\dots$, which are powers of primes but not primes",
+            "figure": "jumps",
+            "controls": "<div class=\"row\" id=\"nt-f\" role=\"group\" aria-label=\"The function\"><button type=\"button\" data-v=\"p\">$\\pi(x)$</button><button type=\"button\" data-v=\"s\">$\\psi(x)$</button></div><div class=\"row\"><label for=\"nt-x\">$x$</label><input id=\"nt-x\" type=\"range\" min=\"0\" max=\"58\" step=\"1\" value=\"8\" aria-label=\"The number x\"><span id=\"nt-x-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Prime number theorem (Hadamard, de la Vallée Poussin, 1896).</strong> <p style=\"text-align:center\">$\\displaystyle \\lim_{x\\to\\infty}\\frac{\\pi(x)}{x/\\log x}=1,\\qquad\\lim_{x\\to\\infty}\\frac{\\psi(x)}x=1 .$</p></div>\n<p>The two statements are equivalent. The orange jumps don't matter for this, because up to $x$ there are only about $\\sqrt x$ squares and even fewer higher powers. $\\operatorname{Li}(x)$ also divided by $\\frac x{\\log x}$ goes to $1$, but it is much closer to $\\pi(x)$. For $x=10^6$ we have $\\pi(x)=78498$. The integral gives $78627$, and $\\frac x{\\log x}$ gives only $72382$.</p>\n<p>Why do we use $\\psi$ if we want to know $\\pi$? Because $\\psi$ has a formula.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -33,15 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n    <li><a href=\"./real-analysis.html#real-numbers\">Real numbers</a></li>\n    <li><a href=\"./real-analysis.html#numeric-series\">Numeric series & convergence tests</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#explicit\">Analytic number theory</a> · $\\zeta(s)$ and the explicit formula</div>\n    <div><a href=\"./analytic-number-theory.html#dirichlet\">Analytic number theory</a> · Dirichlet's theorem on primes in AP</div>\n    <div><a href=\"./analytic-number-theory.html#expsums\">Analytic number theory</a> · Exponential sums and equidistribution</div>\n    <div><a href=\"./analytic-number-theory.html#selberg-elementary\">Analytic number theory</a> · Selberg's symmetry formula and elementary PNT</div>\n    <div><a href=\"./analytic-number-theory.html#sieves\">Analytic number theory</a> · Sieve methods</div>\n    <div><a href=\"./analytic-number-theory.html#circle-method\">Analytic number theory</a> · The Hardy–Littlewood circle method</div>\n    <div class=\"more\">… and 1 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#numeric-series\">Numeric series & convergence tests</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#dirichlet\">Analytic number theory</a> · Dirichlet's theorem on primes</div>\n    <div><a href=\"./analytic-number-theory.html#explicit\">Analytic number theory</a> · Explicit formula for the primes</div>\n    <div><a href=\"./analytic-number-theory.html#selberg-elementary\">Analytic number theory</a> · Selberg's formula</div>\n    <div><a href=\"./analytic-number-theory.html#sieves\">Analytic number theory</a> · Sieve methods</div>\n    <div><a href=\"./probabilistic-number-theory.html#typical\">Probabilistic number theory</a> · The theorem of Hardy and Ramanujan</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -50,31 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"explicit\">\n<h2>2. $\\zeta(s)$ and the explicit formula</h2>\n<p>The Euler product\n$$\\zeta(s) \\;=\\; \\sum_{n \\ge 1} \\frac{1}{n^s} \\;=\\; \\prod_p \\frac{1}{1 - p^{-s}}, \\qquad \\mathrm{Re}\\,s > 1$$\nmakes $\\zeta$ an analytic encoding of the primes. Taking $-\\log$ and differentiating,\n$$-\\frac{\\zeta'(s)}{\\zeta(s)} \\;=\\; \\sum_{n \\ge 1} \\frac{\\Lambda(n)}{n^s}, \\qquad \\Lambda(n) = \\begin{cases} \\log p & n = p^k, \\\\ 0 & \\text{else.} \\end{cases}$$\nThe von Mangoldt $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$ is the natural prime-counting cousin: PNT is equivalent to $\\psi(x) \\sim x$. Apply <a href=\"./dirichlet-series-euler-products.html#perron\">Perron's formula</a> to $-\\zeta'/\\zeta$ and shift the contour past the poles. The pole of $\\zeta(s)$ at $s = 1$ becomes the residue $-(-1) \\cdot x^1/1 = x$ in $\\psi(x)$. Each non-trivial zero $\\rho = \\beta + i\\gamma$ of $\\zeta$ contributes a residue $-x^\\rho/\\rho$ via $-\\zeta'(\\rho)/\\zeta(\\rho)$'s pole. The trivial zeros at $-2, -4, \\ldots$ contribute $-\\tfrac12 \\log(1 - x^{-2})$.</p>\n\n<p>The result is Riemann's <strong>explicit formula</strong> (proved rigorously by von Mangoldt):\n$$\\boxed{\\;\\psi(x) \\;=\\; x \\;-\\; \\sum_{\\rho} \\frac{x^\\rho}{\\rho} \\;-\\; \\log 2\\pi \\;-\\; \\tfrac12 \\log\\!\\bigl(1 - x^{-2}\\bigr).\\;}$$\nThe error in $\\psi(x) - x$ is exactly the sum over zeros. Riemann's hypothesis — that every non-trivial $\\rho$ has $\\mathrm{Re}\\,\\rho = 1/2$ — is precisely the assertion that $\\psi(x) - x = O(x^{1/2}(\\log x)^2)$, the smallest possible error.</p>\n\n"
+          "html": "<section id=\"explicit\">\n<h2>2. A formula for the primes</h2>\n<p>For $\\operatorname{Re}s\\gt1$ the zeta function has two forms: <p style=\"text-align:center\">$\\displaystyle \\zeta(s)=\\sum_{n\\ge1}\\frac1{n^s}=\\prod_p\\frac1{1-p^{-s}} .$</p> The second one is the <a href=\"./dirichlet-series-euler-products.html#euler\">Euler product</a>. It holds because each number is a product of primes in exactly one way. We take the logarithm and the derivative: <p style=\"text-align:center\">$\\displaystyle -\\frac{\\zeta'(s)}{\\zeta(s)}=\\sum_{p,k}\\frac{\\log p}{p^{ks}} .$</p> The coefficients are the weights in $\\psi$. The <a href=\"./dirichlet-series-euler-products.html#perron\">formula of Perron</a> is an integral that adds up the coefficients with $n\\le x$. Now we move the path of integration to the left. By the <a href=\"./complex-analysis.html#residue-theorem\">residue theorem</a> we get one term for each pole of $\\frac{\\zeta'}\\zeta$. These are the pole of $\\zeta$ at $1$ and all zeros of $\\zeta$.</p>\n<div class=\"ok\"><strong>Explicit formula (Riemann, von Mangoldt).</strong> If $x\\gt1$ is not a power of a prime, then <p style=\"text-align:center\">$\\displaystyle \\psi(x)=x-\\sum_\\rho\\frac{x^\\rho}\\rho-\\log2\\pi-\\tfrac12\\log(1-x^{-2}) .$</p> The sum is over the zeros $\\rho$ of $\\zeta$ with $0\\lt\\operatorname{Re}\\rho\\lt1$, ordered by $|\\operatorname{Im}\\rho|$.</div>\n<p>The zeros come in pairs $\\frac12\\pm i\\gamma$. The first one has $\\gamma\\approx14.13$. Each such pair adds a wave $-2\\operatorname{Re}\\frac{x^\\rho}\\rho$. It has roughly the height $\\frac{2\\sqrt x}\\gamma$ and turns with $\\gamma\\log x$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ant-explicit-formula",
+          "slug": "sieve-planes",
           "params": {
-            "widgetId": "w-explicit",
-            "title": "Zeros of $\\zeta(s)$ and the truncated explicit formula",
-            "hint": "add zeros, watch $\\psi(x)$ converge",
-            "bodyMarkup": "  <svg id=\"ex-svg\" viewBox=\"0 0 620 420\" width=\"620\" height=\"420\"><title>Zeros of $\\zeta(s)$ and the truncated explicit formula</title></svg>\n  <div class=\"row\">\n    <label for=\"ex-N\">number of zero-pairs $N$</label>\n    <input type=\"range\" id=\"ex-N\" min=\"0\" max=\"20\" step=\"1\" value=\"6\">\n    <span id=\"ex-Nv\" class=\"readout\" style=\"min-width:90px;flex:0 0 auto\">$N = 6$</span>\n  </div>\n  <div class=\"readout\" id=\"ex-out\"></div>\n  <div class=\"small\">Top: critical strip with the first $20$ non-trivial zeros (heights $\\gamma_n$ from the LMFDB). Bottom: the truncated explicit formula $x - \\sum_{|\\gamma_k| \\le \\gamma_N} x^{\\rho_k}/\\rho_k$ vs. $\\psi(x)$. Each pair of zeros adds an oscillation of frequency $\\gamma_k$ and amplitude $x^{1/2}/|\\rho_k|$.</div>",
-            "sectionComment": "=============================== SECTION 2 widget: zeros + truncated explicit formula ===============================",
-            "bodyScript": "  const svg = document.querySelector(\"#ex-svg\");\n  const NR = document.querySelector(\"#ex-N\");\n  const Nv = document.querySelector(\"#ex-Nv\");\n  const out = document.querySelector(\"#ex-out\");\n  // H fits the strip, the plot below it and the plot's x-axis labels.\n  const W = 620, H = 420, pad = 50;\n  const stripH = 150, plotH = 160, gap = 20;\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const N = parseInt(NR.value, 10);\n    Nv.textContent = `N = ${N}`;\n\n    // ===== top: critical strip + zeros =====\n    const stripY0 = pad;\n    const sigmin = -1, sigmax = 2.5;\n    const tmax = 80;\n    const sx = s => pad + (s - sigmin)/(sigmax - sigmin)*(W - 2*pad);\n    const sy = t => stripY0 + stripH/2 - t/tmax * (stripH/2 - 8);\n\n    // critical-strip shading 0..1\n    svg.appendChild(SVG(\"rect\",{x:sx(0), y:stripY0, width:sx(1)-sx(0), height:stripH,\n      fill:\"color-mix(in srgb, var(--blue) 10%, transparent)\"}));\n    // critical line at sigma = 1/2\n    svg.appendChild(SVG(\"line\",{x1:sx(0.5), y1:stripY0, x2:sx(0.5), y2:stripY0+stripH,\n      stroke:\"var(--cyan)\", \"stroke-width\":1.2, \"stroke-dasharray\":\"4 4\"}));\n    // pole at s = 1\n    svg.appendChild(SVG(\"circle\",{cx:sx(1), cy:sy(0), r:5, fill:\"var(--pink)\"}));\n    const pl = SVG(\"text\",{x:sx(1)+8, y:sy(0)+4, \"font-size\":11, fill:\"var(--pink)\"});\n    pl.textContent = \"pole at s=1\"; svg.appendChild(pl);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:sx(sigmin), y1:sy(0), x2:sx(sigmax), y2:sy(0), stroke:\"var(--mute)\"}));\n    // sigma ticks\n    [0, 0.5, 1].forEach(s => {\n      const t = SVG(\"text\",{x:sx(s), y:stripY0+stripH+14, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = `σ=${s}`; svg.appendChild(t);\n    });\n    // zeros\n    for(let k=0; k<ANT.ZEROS.length; k++){\n      const g = ANT.ZEROS[k];\n      const active = k < N;\n      const color = active ? \"var(--yellow)\" : \"var(--mute)\";\n      svg.appendChild(SVG(\"circle\",{cx:sx(0.5), cy:sy(g), r:active?4:2.5, fill:color}));\n      svg.appendChild(SVG(\"circle\",{cx:sx(0.5), cy:sy(-g), r:active?4:2.5, fill:color}));\n    }\n    const tt = SVG(\"text\",{x:pad, y:stripY0-8, \"font-size\":12, fill:\"var(--ink)\"});\n    tt.textContent = \"critical strip 0 ≤ σ ≤ 1, zeros at σ = 1/2 (yellow = active)\"; svg.appendChild(tt);\n\n    // ===== bottom: psi(x) vs truncated explicit formula =====\n    const plotY0 = stripY0 + stripH + gap + 10;\n    const xmin = 2, xmax = 100;\n    const px = x => pad + (x - xmin)/(xmax - xmin)*(W - 2*pad);\n\n    // exact psi(x)\n    const xs = [], psi = [];\n    let acc = 0;\n    let nextSample = 1;\n    const Mx = 200;\n    for(let m=1; m<=Mx; m++){\n      const x = xmin + (xmax-xmin)*m/Mx;\n      acc = 0;\n      for(let n=2; n<=Math.floor(x); n++){\n        // count Lambda(n): log p if n=p^k else 0\n        let r = n;\n        let p = 0;\n        for(let q=2; q*q<=r; q++){\n          if(r%q===0){ p = q; while(r%q===0) r /= q; break; }\n        }\n        if(r > 1){ if(p===0 || r===n) p = r; else { p = -1; } }\n        if(p > 0){\n          // verify n is a prime power\n          let nn = n;\n          while(nn % p === 0) nn /= p;\n          if(nn === 1) acc += Math.log(p);\n        }\n      }\n      xs.push(x); psi.push(acc);\n      nextSample++;\n    }\n    // truncated explicit formula\n    const approx = xs.map(x => {\n      let val = x;\n      for(let k=0; k<N && k<ANT.ZEROS.length; k++){\n        const g = ANT.ZEROS[k];\n        // rho = 1/2 + i g, x^rho/rho + x^{bar rho}/bar rho = 2 Re(x^rho / rho)\n        // x^rho = x^{1/2} * (cos(g log x) + i sin(g log x))\n        const lx = Math.log(x);\n        const xr = Math.sqrt(x) * Math.cos(g*lx);\n        const xi = Math.sqrt(x) * Math.sin(g*lx);\n        // 1/rho = (1/2 - i g)/(1/4 + g^2)\n        const denom = 0.25 + g*g;\n        const rRe = 0.5/denom, rIm = -g/denom;\n        // x^rho / rho real part:\n        const re = xr*rRe - xi*rIm;\n        val -= 2*re;\n      }\n      return val;\n    });\n\n    const ymin = 0, ymax = xmax * 1.15;\n    const py = y => plotY0 + plotH - (y - ymin)/(ymax - ymin)*plotH;\n\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:px(xmin), y1:py(0), x2:px(xmax), y2:py(0), stroke:\"var(--mute)\"}));\n    svg.appendChild(SVG(\"line\",{x1:px(xmin), y1:py(0), x2:px(xmin), y2:py(ymax), stroke:\"var(--mute)\"}));\n    // y = x reference\n    let dRef = \"\";\n    for(let i=0; i<xs.length; i++){\n      dRef += (i===0?\"M\":\"L\") + px(xs[i]) + \" \" + py(xs[i]) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dRef, fill:\"none\", stroke:\"var(--mute)\", \"stroke-width\":1, \"stroke-dasharray\":\"3 4\"}));\n    // exact psi\n    let dPsi = \"\";\n    for(let i=0; i<xs.length; i++){\n      dPsi += (i===0?\"M\":\"L\") + px(xs[i]) + \" \" + py(psi[i]) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dPsi, fill:\"none\", stroke:\"var(--green)\", \"stroke-width\":2}));\n    // approximation\n    let dApp = \"\";\n    for(let i=0; i<xs.length; i++){\n      const v = Math.max(ymin, Math.min(ymax, approx[i]));\n      dApp += (i===0?\"M\":\"L\") + px(xs[i]) + \" \" + py(v) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dApp, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2}));\n    // ticks\n    for(let k=0; k<=5; k++){\n      const v = Math.round(xmin + (xmax-xmin)*k/5);\n      const t = SVG(\"text\",{x:px(v), y:py(0)+15, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = v; svg.appendChild(t);\n    }\n    // legend\n    const li = [\n      [\"— ψ(x) (exact)\", \"var(--green)\"],\n      [`— x − Σ x^ρ/ρ over ${N} zero pairs`, \"var(--yellow)\"],\n      [\"- - y = x (main term)\", \"var(--mute)\"]\n    ];\n    li.forEach((it, i) => {\n      const t = SVG(\"text\",{x:pad+10, y:plotY0+14+i*15, \"font-size\":11, fill:it[1]});\n      t.textContent = it[0]; svg.appendChild(t);\n    });\n\n    out.textContent = `${N} pairs of zeros active. At x = 50: ψ(x) = ${psi[Math.floor(Mx*0.49)].toFixed(2)}, truncated approximation = ${approx[Math.floor(Mx*0.49)].toFixed(2)}.`;\n  }\n  NR.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-nt-waves",
+            "title": "Can waves make a staircase?",
+            "hint": "choose how many pairs of zeros are used; blue: $\\psi(x)$ for $x\\le30$; yellow: the formula with these pairs; orange: its value at $x=7$; the average error is the mean distance of the two graphs",
+            "figure": "waves",
+            "controls": "<div class=\"row\"><label for=\"nt-k\">pairs</label><input id=\"nt-k\" type=\"range\" min=\"0\" max=\"30\" step=\"1\" value=\"1\" aria-label=\"The number of pairs\"><span id=\"nt-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#perron\">Perron's formula</a></li>\n    <li><a href=\"./complex-analysis.html#residue-theorem\">Residue theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So the zeros of $\\zeta$ know where the primes are. The position of the zeros also decides how good the approximation $\\psi(x)\\approx x$ is. A zero with real part $\\beta$ gives a wave of the height $x^\\beta$.</p>\n<p>The <strong>Riemann hypothesis</strong> says that each of these zeros has the real part $\\frac12$. It is equivalent to $|\\psi(x)-x|\\le C\\sqrt x\\,(\\log x)^2$ for all $x\\ge2$ with a constant $C$. A proof was announced in November 2026. The <a href=\"./capstone-millennium-prizes-story.html#status\">page on the Millennium problems</a> says how far its examination has come.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#zerofree\">Analytic number theory</a> · Zero-free regions and PNT proofs</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -83,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#residue-theorem\">Residue theorem</a></li>\n    <li><a href=\"./dirichlet-series-euler-products.html#perron\">Perron's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#zerofree\">Analytic number theory</a> · Zero-free region of the zeta function</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -92,23 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"zerofree\">\n<h2>3. Zero-free regions and PNT proofs</h2>\n<p>To prove $\\psi(x) \\sim x$, the only thing the explicit formula demands is that <em>no zero $\\rho$ has $\\mathrm{Re}\\,\\rho = 1$</em>. Hadamard and de la Vallée Poussin's 1896 argument is short and beautiful. From the Euler product,\n$$\\log \\zeta(\\sigma + it) \\;=\\; \\sum_p \\sum_{k \\ge 1} \\frac{1}{k\\, p^{k(\\sigma + it)}} \\;=\\; \\sum_{p,k} \\frac{\\cos(t k \\log p) - i \\sin(t k \\log p)}{k\\, p^{k\\sigma}},$$\nso $\\mathrm{Re}\\,\\log\\zeta(\\sigma + it) = \\sum_{p,k} \\cos(tk\\log p)/(k p^{k\\sigma})$. The key trigonometric inequality\n$$3 + 4\\cos\\theta + \\cos 2\\theta \\;=\\; 2(1 + \\cos\\theta)^2 \\;\\ge\\; 0$$\napplied term-by-term to $\\theta = tk\\log p$ gives\n$$3\\,\\mathrm{Re}\\log\\zeta(\\sigma) \\;+\\; 4\\,\\mathrm{Re}\\log\\zeta(\\sigma + it) \\;+\\; \\mathrm{Re}\\log\\zeta(\\sigma + 2it) \\;\\ge\\; 0,$$\ni.e. $|\\zeta(\\sigma)^3 \\zeta(\\sigma+it)^4 \\zeta(\\sigma+2it)| \\ge 1$. As $\\sigma \\searrow 1$, $\\zeta(\\sigma)$ blows up like $1/(\\sigma-1)$. A double zero $\\zeta(1+it) = 0$ would force the product to vanish; the inequality forbids this, so $\\zeta(1+it) \\ne 0$.</p>\n\n<p>Sharpening the argument with growth bounds for $\\zeta$ and $\\zeta'/\\zeta$ (Borel–Carathéodory) extends the conclusion to a thin region:\n$$\\zeta(\\sigma + it) \\ne 0 \\qquad \\text{for} \\qquad \\sigma \\;>\\; 1 - \\frac{c}{\\log|t|}, \\quad |t| \\ge 2.$$\nCombined with the explicit formula and a Hadamard product expansion, this yields PNT with effective remainder $\\psi(x) = x + O(x \\exp(-c\\sqrt{\\log x}))$. Vinogradov–Korobov sharpens this to $\\sigma > 1 - c / (\\log|t|)^{2/3}(\\log\\log|t|)^{1/3}$, the best region known by classical methods.</p>\n\n"
+          "html": "<section id=\"zerofree\">\n<h2>3. No zeros on the line Re s = 1</h2>\n<p>For the prime number theorem we need less. If no zero has the real part $1$, then each wave is small in comparison with $x$, and one can show that $\\frac{\\psi(x)}x\\to1$. Suppose that $\\zeta$ has a zero at $1+it$. We look at $\\zeta$ at the points $\\sigma$, $\\sigma+it$ and $\\sigma+2it$ for $\\sigma\\gt1$. From the Euler product, <p style=\"text-align:center\">$\\displaystyle \\log|\\zeta(\\sigma+it)|=\\sum_{p,k}\\frac{\\cos(kt\\log p)}{k\\,p^{k\\sigma}} .$</p> So with $\\theta=kt\\log p$ a sum $a\\log|\\zeta(\\sigma)|+b\\log|\\zeta(\\sigma+it)|+\\log|\\zeta(\\sigma+2it)|$ has the terms $a+b\\cos\\theta+\\cos2\\theta$, with positive factors. We would like to have a sum that is never negative.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ant-zero-free-region",
+          "slug": "sieve-planes",
           "params": {
-            "widgetId": "w-zerofree",
-            "title": "The critical strip and the zero-free region",
-            "hint": "drag $c$, see the forbidden zone shrink",
-            "bodyMarkup": "  <svg id=\"zf-svg\" viewBox=\"0 0 620 360\" width=\"620\" height=\"360\"><title>The critical strip and the zero-free region</title></svg>\n  <div class=\"row\">\n    <label for=\"zf-c\">constant $c$</label>\n    <input type=\"range\" id=\"zf-c\" min=\"0.1\" max=\"3\" step=\"0.05\" value=\"1\">\n    <span id=\"zf-cv\" class=\"readout\" style=\"min-width:90px;flex:0 0 auto\">$c = 1.00$</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"zf-mode\">region</label>\n    <select id=\"zf-mode\">\n      <option value=\"classical\">classical: $\\sigma &gt; 1 - c/\\log|t|$</option>\n      <option value=\"vk\">Vinogradov–Korobov: $\\sigma &gt; 1 - c/(\\log|t|)^{2/3}$</option>\n      <option value=\"rh\">RH: $\\sigma &gt; 1/2$</option>\n    </select>\n  </div>\n  <div class=\"small\">Critical strip $0 \\le \\sigma \\le 1$ shaded blue. Forbidden-zero region (where $\\zeta \\ne 0$) shaded green. The first 20 non-trivial zeros (real part $1/2$, heights $\\gamma_n$) plotted as yellow dots — they all sit on the critical line, regardless of which proven region we draw.</div>",
-            "sectionComment": "=============================== SECTION 3 widget: critical strip + zero-free region ===============================",
-            "bodyScript": "  const svg = document.querySelector(\"#zf-svg\");\n  const cR = document.querySelector(\"#zf-c\");\n  const cv = document.querySelector(\"#zf-cv\");\n  const mode = document.querySelector(\"#zf-mode\");\n  const W = 620, H = 360, pad = 50;\n  const sigmin = -0.2, sigmax = 1.4;\n  const tmax = 60;\n  const sx = s => pad + (s - sigmin)/(sigmax - sigmin)*(W - 2*pad);\n  const sy = t => H/2 - t/tmax * (H/2 - pad);\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const c = parseFloat(cR.value);\n    cv.textContent = `c = ${c.toFixed(2)}`;\n    const m = mode.value;\n\n    // critical-strip shading 0..1\n    svg.appendChild(SVG(\"rect\",{x:sx(0), y:pad, width:sx(1)-sx(0), height:H-2*pad,\n      fill:\"color-mix(in srgb, var(--blue) 10%, transparent)\"}));\n\n    // forbidden-zero region: shade where |t| > something, sigma > boundary(t)\n    // build a polygon (left edge = sigma_*(t), right edge = sigmax)\n    function boundary(t){\n      const at = Math.max(2, Math.abs(t));\n      if(m === \"rh\") return 0.5;\n      if(m === \"vk\") return 1 - c / Math.pow(Math.log(at), 2/3);\n      return 1 - c/Math.log(at);\n    }\n    const Nt = 100;\n    let dpath = \"\";\n    // upper edge\n    for(let i=0; i<=Nt; i++){\n      const t = -tmax + 2*tmax*i/Nt;\n      const sig = boundary(t);\n      const x = sx(Math.max(sigmin, Math.min(sigmax, sig)));\n      const y = sy(t);\n      dpath += (i===0?\"M\":\"L\") + x + \" \" + y + \" \";\n    }\n    // close along right edge\n    dpath += \"L\" + sx(sigmax) + \" \" + sy(tmax) + \" \";\n    dpath += \"L\" + sx(sigmax) + \" \" + sy(-tmax) + \" Z\";\n    svg.appendChild(SVG(\"path\",{d:dpath, fill:\"color-mix(in srgb, var(--green) 15%, transparent)\", stroke:\"var(--green)\", \"stroke-width\":1.2}));\n\n    // axes: real/imaginary\n    svg.appendChild(SVG(\"line\",{x1:sx(sigmin), y1:sy(0), x2:sx(sigmax), y2:sy(0), stroke:\"var(--mute)\"}));\n    svg.appendChild(SVG(\"line\",{x1:sx(0), y1:pad, x2:sx(0), y2:H-pad, stroke:\"var(--mute)\"}));\n    // critical line σ = 1/2\n    svg.appendChild(SVG(\"line\",{x1:sx(0.5), y1:pad, x2:sx(0.5), y2:H-pad,\n      stroke:\"var(--cyan)\", \"stroke-width\":1.2, \"stroke-dasharray\":\"4 4\"}));\n    // line σ = 1\n    svg.appendChild(SVG(\"line\",{x1:sx(1), y1:pad, x2:sx(1), y2:H-pad,\n      stroke:\"var(--mute)\", \"stroke-width\":1.2, \"stroke-dasharray\":\"3 5\"}));\n    // pole at s = 1\n    svg.appendChild(SVG(\"circle\",{cx:sx(1), cy:sy(0), r:5, fill:\"var(--pink)\"}));\n\n    // ticks\n    [0, 0.5, 1].forEach(s => {\n      const t = SVG(\"text\",{x:sx(s), y:H-pad+18, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = `σ=${s}`; svg.appendChild(t);\n    });\n    [-50, -25, 25, 50].forEach(t => {\n      const tt = SVG(\"text\",{x:sx(0)+6, y:sy(t)+4, \"font-size\":11, fill:\"var(--mute)\"});\n      tt.textContent = `t=${t}`; svg.appendChild(tt);\n    });\n\n    // zeros\n    for(let k=0; k<ANT.ZEROS.length; k++){\n      const g = ANT.ZEROS[k];\n      svg.appendChild(SVG(\"circle\",{cx:sx(0.5), cy:sy(g), r:3.5, fill:\"var(--yellow)\"}));\n      svg.appendChild(SVG(\"circle\",{cx:sx(0.5), cy:sy(-g), r:3.5, fill:\"var(--yellow)\"}));\n    }\n\n    // legend\n    const li = [\n      [\"█ critical strip 0 ≤ σ ≤ 1\", \"var(--cyan)\"],\n      [\"█ proven zero-free region\", \"var(--green)\"],\n      [\"• non-trivial zeros (σ = 1/2)\", \"var(--yellow)\"]\n    ];\n    li.forEach((it, i) => {\n      const t = SVG(\"text\",{x:pad+8, y:pad+14+i*16, \"font-size\":12, fill:it[1]});\n      t.textContent = it[0]; svg.appendChild(t);\n    });\n  }\n  cR.addEventListener(\"input\", draw);\n  mode.addEventListener(\"change\", draw);\n  draw();"
+            "widgetId": "w-nt-trig",
+            "title": "Which sum is never negative?",
+            "hint": "choose $a$ and $b$; the graph shows $a+b\\cos\\theta+\\cos2\\theta$ from $0$ to $2\\pi$; green: never negative",
+            "figure": "trig",
+            "controls": "<div class=\"row\"><label for=\"nt-a\">$a$</label><input id=\"nt-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number a\"><span id=\"nt-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nt-b\">$b$</label><input id=\"nt-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number b\"><span id=\"nt-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We take $a=3$ and $b=4$. Then for all $\\sigma\\gt1$ <p style=\"text-align:center\">$\\displaystyle |\\zeta(\\sigma)|^3\\,|\\zeta(\\sigma+it)|^4\\,|\\zeta(\\sigma+2it)|\\ge1 .$</p> Now $\\sigma$ goes to $1$. The first factor grows like $(\\sigma-1)^{-3}$, because $\\zeta$ has a simple pole at $1$. If there is a zero at $1+it$, the second factor is at most a constant times $(\\sigma-1)^4$. The third factor stays bounded. So the product goes to $0$, and this is a contradiction. We see why $b\\gt a$ is important: the zero must win against the pole.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $\\zeta(1+it)\\ne0$ for all real $t\\ne0$.</div>\n<p>With more care the same idea gives a region without zeros to the left of the line. It becomes narrower as $|t|$ grows: <p style=\"text-align:center\">$\\displaystyle \\operatorname{Re}s\\gt1-\\frac c{\\log(|t|+2)}\\qquad\\Longrightarrow\\qquad|\\psi(x)-x|\\le C\\,x\\,e^{-c'\\sqrt{\\log x}} .$</p> Here $c,c',C$ are positive constants. This is the theorem of de la Vallée Poussin of 1899. In 1958 Ivan Vinogradov and Nikolai Korobov found a slightly larger region.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -117,11 +174,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#selberg-elementary\">Analytic number theory</a> · Selberg's symmetry formula and elementary PNT</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -130,31 +191,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dirichlet\">\n<h2>4. Dirichlet's theorem on primes in AP</h2>\n<p><strong>Theorem (Dirichlet, 1837).</strong> <em>If $\\gcd(a, q) = 1$, the arithmetic progression $a, a+q, a+2q, \\ldots$ contains infinitely many primes.</em></p>\n\n<p><strong>Worked example: orthogonality of characters.</strong> The proof of Dirichlet's theorem uses character orthogonality to extract the contribution of one residue class from $\\sum_{p \\le x} 1$.</p>\n<p>The proof hinges on <a href=\"./dirichlet-series-euler-products.html#chars\">Dirichlet $L$-functions</a> $L(s, \\chi) = \\sum_n \\chi(n)/n^s$, where $\\chi : (\\mathbb{Z}/q)^\\times \\to \\mathbb{C}^\\times$ is a multiplicative character. Orthogonality of characters gives\n$$\\frac{1}{\\varphi(q)} \\sum_{\\chi \\bmod q} \\bar\\chi(a)\\,\\chi(n) \\;=\\; \\mathbf{1}[n \\equiv a \\pmod q],$$\nso summing $\\log L(s, \\chi)$ weighted by $\\bar\\chi(a)/\\varphi(q)$ over all $\\chi$ collapses to the partial sum $\\sum_{p \\equiv a} p^{-s} + O(1)$. The trivial character contributes $\\log\\zeta(s)$, which blows up as $s \\to 1^+$. Each non-trivial $\\chi$ contributes $\\log L(s, \\chi)$. <em>Provided</em> $L(1, \\chi) \\ne 0$ for every non-trivial $\\chi$, those terms are bounded. So the prime sum diverges, and infinitely many primes hit the class $a$.</p>\n\n<p>The non-vanishing $L(1, \\chi) \\ne 0$ is the heart of the proof. For complex $\\chi$ it follows easily from the meromorphic continuation of the product $\\prod_\\chi L(s, \\chi) = \\zeta_K(s)$, the Dedekind zeta of the cyclotomic field $\\mathbb{Q}(\\zeta_q)$, which has a simple pole. The hard case is real (quadratic) $\\chi$, where Dirichlet's class-number formula\n$$L(1, \\chi) \\;=\\; \\frac{2\\pi h_d}{w_d \\sqrt{|d|}} \\quad \\text{(or analogous formula for } \\mathrm{Re} > 0\\text{)}$$\nexpresses $L(1, \\chi)$ as a positive multiple of the class number $h_d$ — and class numbers are positive integers.</p>\n\n"
+          "html": "<section id=\"dirichlet\">\n<h2>4. Primes and their remainders</h2>\n<p>Which last digits can a prime have? After $2$ and $5$ only $1,3,7,9$ are left. More generally, a class $a$ modulo $q$ can contain many primes only if $a$ and $q$ have no common factor. There are $\\varphi(q)$ such classes. Do all of them get primes?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ant-dirichlet-residue-wheel",
+          "slug": "sieve-planes",
           "params": {
-            "widgetId": "w-dirichlet",
-            "title": "Primes mod $q$ on a residue wheel",
-            "hint": "pick $q$, watch the equidistribution",
-            "bodyMarkup": "  <svg id=\"dr-svg\" viewBox=\"0 0 620 440\" width=\"620\" height=\"440\"><title>Primes mod $q$ on a residue wheel</title></svg>\n  <div class=\"row\">\n    <label for=\"dr-q\">modulus $q$</label>\n    <select id=\"dr-q\">\n      <option value=\"3\">$q = 3$</option>\n      <option value=\"4\">$q = 4$</option>\n      <option value=\"5\">$q = 5$</option>\n      <option value=\"6\">$q = 6$</option>\n      <option value=\"7\">$q = 7$</option>\n      <option value=\"8\" selected>$q = 8$</option>\n      <option value=\"10\">$q = 10$</option>\n      <option value=\"12\">$q = 12$</option>\n    </select>\n    <label for=\"dr-x\">primes up to $x$</label>\n    <input type=\"range\" id=\"dr-x\" min=\"50\" max=\"3000\" step=\"50\" value=\"500\">\n    <span id=\"dr-xv\" class=\"small\">x = 500</span>\n  </div>\n  <div class=\"readout\" id=\"dr-out\"></div>\n  <div class=\"small\">Each spoke is a residue class $a \\bmod q$. Coprime classes (where Dirichlet predicts $\\sim x/(\\varphi(q)\\log x)$ primes) are highlighted; non-coprime classes (where $\\gcd(a, q) > 1$) catch only the prime divisor of $q$ itself, if any.</div>",
-            "sectionComment": "=============================== SECTION 4 widget: residue wheel ===============================",
-            "bodyScript": "  const svg = document.querySelector(\"#dr-svg\");\n  const qS = document.querySelector(\"#dr-q\");\n  const xR = document.querySelector(\"#dr-x\");\n  const xv = document.querySelector(\"#dr-xv\");\n  const out = document.querySelector(\"#dr-out\");\n  // Labels sit at R + 80 from the centre, so the frame is 2·(R + 80) + 40 tall.\n  const W = 620, H = 440;\n  const cx = W/2, cy = H/2;\n  const R = 120;\n\n  function gcd(a,b){ while(b){ [a,b] = [b, a%b]; } return a; }\n  function phi(n){\n    let c = 0;\n    for(let k=1; k<=n; k++) if(gcd(k,n)===1) c++;\n    return c;\n  }\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const q = parseInt(qS.value, 10);\n    const X = parseInt(xR.value, 10);\n    xv.textContent = `x = ${X}`;\n\n    // count primes by class\n    const counts = new Array(q).fill(0);\n    for(let i=0; i<ANT.primes.length; i++){\n      const p = ANT.primes[i];\n      if(p > X) break;\n      counts[p % q]++;\n    }\n    const totalCop = counts.reduce((a,c,i) => a + (gcd(i,q)===1 ? c : 0), 0);\n    const f = phi(q);\n    const expected = totalCop / f;\n    const maxC = Math.max(...counts, 1);\n    const Rmax = R + 72;\n\n    // wheel center marker\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:R, fill:\"none\", stroke:\"var(--line)\", \"stroke-width\":1.2}));\n\n    // bars\n    for(let a=0; a<q; a++){\n      const ang = -Math.PI/2 + 2*Math.PI*a/q;\n      const cop = (gcd(a,q)===1);\n      const c = counts[a];\n      const len = (c/maxC) * 60;\n      const x1 = cx + Math.cos(ang)*R;\n      const y1 = cy + Math.sin(ang)*R;\n      const x2 = cx + Math.cos(ang)*(R+len);\n      const y2 = cy + Math.sin(ang)*(R+len);\n      const color = cop ? \"var(--yellow)\" : \"var(--mute)\";\n      svg.appendChild(SVG(\"line\",{x1,y1,x2,y2,stroke:color,\"stroke-width\":cop?5:2.5}));\n      // label\n      const xl = cx + Math.cos(ang)*(Rmax+8);\n      const yl = cy + Math.sin(ang)*(Rmax+8) + 4;\n      const t = SVG(\"text\",{x:xl, y:yl, \"text-anchor\":\"middle\", \"font-size\":12,\n        fill: cop ? \"var(--yellow)\" : \"var(--mute)\",\n        \"font-weight\": cop ? 600 : 400});\n      t.textContent = `${a}: ${c}`;\n      svg.appendChild(t);\n    }\n\n    // central caption\n    const t1 = SVG(\"text\",{x:cx, y:cy-10, \"text-anchor\":\"middle\", \"font-size\":14, fill:\"var(--ink)\", \"font-weight\":600});\n    t1.textContent = `q = ${q}`; svg.appendChild(t1);\n    const t2 = SVG(\"text\",{x:cx, y:cy+10, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--mute)\"});\n    t2.textContent = `φ(q) = ${f}`; svg.appendChild(t2);\n    const t3 = SVG(\"text\",{x:cx, y:cy+30, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--cyan)\"});\n    t3.textContent = `expected per coprime class ≈ ${expected.toFixed(1)}`; svg.appendChild(t3);\n\n    // readout\n    const lines = [];\n    for(let a=0; a<q; a++){\n      if(gcd(a,q)===1){\n        lines.push(`π(x; ${q}, ${a}) = ${counts[a]}`);\n      }\n    }\n    out.textContent = lines.join(\"   \") + `   |   total in coprime classes = ${totalCop}, perfectly equidistributed would give ${expected.toFixed(2)} per class.`;\n  }\n  qS.addEventListener(\"change\", draw);\n  xR.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-nt-classes",
+            "title": "Where do the primes go?",
+            "hint": "choose $q$ and $x$, and tap a class; the bars count the primes up to $x$ with this remainder modulo $q$; pink: classes with a common factor with $q$",
+            "figure": "classes",
+            "controls": "<div class=\"row\" id=\"nt-q\" role=\"group\" aria-label=\"The number q\"><span class=\"small\">$q=$</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"8\">$8$</button><button type=\"button\" data-v=\"10\">$10$</button><button type=\"button\" data-v=\"12\">$12$</button></div><div class=\"row\"><label for=\"nt-y\">$x$</label><input id=\"nt-y\" type=\"range\" min=\"0\" max=\"498\" step=\"1\" value=\"98\" aria-label=\"The number x\"><span id=\"nt-y-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#dir\">Dirichlet characters and L-series</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Dirichlet 1837).</strong> If $a$ and $q$ have no common factor, then there are infinitely many primes $p\\equiv a$ modulo $q$.</div>\n<p>Even more is true: each of the $\\varphi(q)$ classes gets the same part $\\frac1{\\varphi(q)}$ of all primes in the limit.</p>\n<p><strong>The idea of the proof.</strong> We want to select one class. A <strong>character</strong> modulo $q$ is a function $\\chi$ on the whole numbers with $\\chi(mn)=\\chi(m)\\chi(n)$ that depends only on $n$ modulo $q$ and is $0$ exactly if $n$ and $q$ have a common factor. There are $\\varphi(q)$ of them. They are like waves on the group $(\\mathbb Z/q)^\\times$, and <p style=\"text-align:center\">$\\displaystyle \\frac1{\\varphi(q)}\\sum_\\chi\\overline{\\chi(a)}\\,\\chi(n)=\\begin{cases}1&n\\equiv a\\bmod q\\\\0&\\text{otherwise.}\\end{cases}$</p> For $q=4$ there are two characters: one is $1$ on all odd numbers, and the other one is $1$ for $n\\equiv1$ and $-1$ for $n\\equiv3$.</p>\n<p>Each character has a function <a href=\"./dirichlet-series-euler-products.html#dir\">$L(s,\\chi)=\\sum\\frac{\\chi(n)}{n^s}$</a> with an Euler product. As in section 2, its logarithm adds the primes with the weights $\\chi(p)$. The character that is $1$ on all $n$ without a common factor with $q$ is called the principal one. Its $L$-function has a pole at $1$, as $\\zeta$ has, and this pole gives infinitely many primes. The others must not destroy it. The main step is that $L(1,\\chi)\\ne0$ for all other characters.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#bombieri\">Analytic number theory</a> · Bombieri–Vinogradov on average</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -163,7 +227,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#dir\">Dirichlet characters and L-series</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#bombieri\">Analytic number theory</a> · Bombieri–Vinogradov theorem</div>\n    <div><a href=\"./analytic-number-theory.html#circle-method\">Analytic number theory</a> · Circle method for sums of primes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -172,27 +256,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sieves\">\n<h2>5. Sieve methods</h2>\n<p>Erathosthenes's sieve runs as inclusion–exclusion. To count integers $n \\le x$ with no prime factor $\\le z$,\n$$S(x, z) \\;=\\; \\sum_{n \\le x}\\,\\sum_{d \\mid \\gcd(n, P(z))} \\mu(d) \\;=\\; \\sum_{d \\mid P(z)} \\mu(d)\\, \\Bigl\\lfloor \\frac{x}{d} \\Bigr\\rfloor, \\qquad P(z) = \\prod_{p \\le z} p.$$\nThe naive identity is exact, but useless for primes: if $z = \\sqrt{x}$, the sifted set is $\\{1\\} \\cup \\{\\text{primes in } (\\sqrt{x}, x]\\}$, so $S(x, \\sqrt{x}) = \\pi(x) - \\pi(\\sqrt{x}) + 1$. The trouble: $P(z)$ has $2^{\\pi(z)}$ divisors, each contributing an $O(1)$ rounding error, and $2^{\\pi(\\sqrt{x})}$ swamps the main term $x \\prod_{p \\le \\sqrt{x}}(1 - 1/p) \\sim 2 e^{-\\gamma} \\sqrt{x}/\\log\\sqrt{x}$.</p>\n\n<p><strong>Brun's idea (1915):</strong> truncate the inclusion–exclusion at $r$ levels. Brun's pure sieve uses\n$$\\sum_{\\substack{d \\mid P(z) \\\\ \\omega(d) \\le 2r}} \\mu(d) \\mathbf{1}[d \\mid n] \\;\\ge\\; \\mathbf{1}[\\gcd(n, P(z)) = 1] \\;\\ge\\; \\sum_{\\substack{d \\mid P(z) \\\\ \\omega(d) \\le 2r+1}} \\mu(d) \\mathbf{1}[d \\mid n].$$\nTruncated upper bounds yield bounds like $\\pi_2(x) = \\#\\{p \\le x : p, p+2 \\text{ both prime}\\} \\ll x/(\\log x)^2$ — so $\\sum_{p, p+2 \\text{ prime}}(1/p + 1/(p+2))$ converges to <strong>Brun's constant</strong> $B_2 \\approx 1.902\\ldots$. The convergence is the original surprise: even if there are infinitely many twin primes, they are sparse.</p>\n\n<p><strong>Selberg (1947):</strong> replace truncation by squares. For any sequence $(\\lambda_d)$ with $\\lambda_1 = 1$,\n$$\\bigl(\\textstyle\\sum_{d \\mid n} \\lambda_d\\bigr)^2 \\;\\ge\\; \\mathbf{1}[\\gcd(n, P(z)) = 1].$$\nSumming over $n \\le x$ and optimizing in $\\lambda$ gives an upper bound that is best possible up to a constant — the <strong>Selberg sieve</strong>. This is the engine behind Bombieri–Vinogradov (next section), Chen's theorem (every large even number is $p + p_2$ with $p_2$ a prime or product of two primes), and Maynard–Tao bounded gaps between primes.</p>\n\n"
+          "html": "<section id=\"sieves\">\n<h2>5. Sieves count without knowing</h2>\n<p>How many numbers up to $100$ are not divisible by $2$, $3$, $5$ or $7$? We start with $100$ and subtract the multiples of each prime. But then a number like $6$ is subtracted twice, so we add the multiples of $2\\cdot3$ again. Then we must correct again, and so on. We call the number of corrections the level. At level $k$ we use all products of at most $k$ of the four primes.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ant-sieve-truncation",
+          "slug": "sieve-planes",
           "params": {
-            "widgetId": "w-sieves",
-            "title": "Truncated inclusion–exclusion vs. exact sieve",
-            "hint": "truncation level $r$, watch error oscillate",
-            "bodyMarkup": "  <svg id=\"sv-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Truncated inclusion–exclusion vs. exact sieve</title></svg>\n  <div class=\"row\">\n    <label for=\"sv-r\">truncation $r$ (terms with $\\omega(d) \\le r$)</label>\n    <input type=\"range\" id=\"sv-r\" min=\"0\" max=\"8\" step=\"1\" value=\"3\">\n    <span id=\"sv-rv\" class=\"readout\" style=\"min-width:90px;flex:0 0 auto\">$r = 3$</span>\n    <label for=\"sv-z\">sift threshold $z$</label>\n    <input type=\"range\" id=\"sv-z\" min=\"2\" max=\"20\" step=\"1\" value=\"7\">\n    <span id=\"sv-zv\" class=\"small\">z = 7</span>\n  </div>\n  <div class=\"readout\" id=\"sv-out\"></div>\n  <div class=\"small\">Counting integers $\\le x = 200$ coprime to $P(z) = \\prod_{p \\le z} p$. Exact answer (green dashed) vs. truncated alternating sum (yellow). Even $r$ over-counts, odd $r$ under-counts — the inclusion–exclusion error oscillates as $r$ grows, and Brun's trick is to stop at the right truncation.</div>",
-            "sectionComment": "=============================== SECTION 5 widget: truncated inclusion-exclusion ===============================",
-            "bodyScript": "  const svg = document.querySelector(\"#sv-svg\");\n  const rR = document.querySelector(\"#sv-r\");\n  const rv = document.querySelector(\"#sv-rv\");\n  const zR = document.querySelector(\"#sv-z\");\n  const zv = document.querySelector(\"#sv-zv\");\n  const out = document.querySelector(\"#sv-out\");\n  const W = 620, H = 320, pad = 50;\n  const X = 200;\n\n  function smallPrimes(z){\n    const ps = [];\n    for(let p=2; p<=z; p++){\n      let prime = true;\n      for(let q=2; q*q<=p; q++) if(p%q===0){ prime = false; break; }\n      if(prime) ps.push(p);\n    }\n    return ps;\n  }\n  function squarefreeDivisors(ps){\n    const out = [{d:1, omega:0, mu:1}];\n    for(const p of ps){\n      const cur = out.slice();\n      for(const e of cur){\n        out.push({d:e.d*p, omega:e.omega+1, mu:-e.mu});\n      }\n    }\n    return out;\n  }\n\n  function compute(z, rmax){\n    const ps = smallPrimes(z);\n    const divs = squarefreeDivisors(ps);\n    // exact: sum mu(d) floor(X/d)\n    let exact = 0;\n    for(const e of divs) exact += e.mu * Math.floor(X/e.d);\n    // truncated up to omega <= r, for r = 0..rmax+1\n    const trunc = [];\n    for(let r=0; r<=rmax; r++){\n      let s = 0;\n      for(const e of divs){ if(e.omega <= r) s += e.mu * Math.floor(X/e.d); }\n      trunc.push(s);\n    }\n    // Mertens-style main term: X * prod_{p<=z} (1 - 1/p)\n    let main = X;\n    for(const p of ps) main *= (1 - 1/p);\n    return {exact, trunc, main, ps};\n  }\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const r = parseInt(rR.value, 10);\n    const z = parseInt(zR.value, 10);\n    rv.textContent = `r = ${r}`;\n    zv.textContent = `z = ${z}`;\n\n    const rmaxKnob = parseInt(rR.max, 10);\n    const data = compute(z, rmaxKnob);\n    const numPrimes = data.ps.length;\n    const rmaxPlot = Math.min(rmaxKnob, numPrimes);\n\n    const xmin = 0, xmax = rmaxPlot;\n    const allVals = data.trunc.slice(0, rmaxPlot+1).concat([data.exact, data.main]);\n    let ymin = Math.min(...allVals), ymax = Math.max(...allVals);\n    const margin = (ymax - ymin) * 0.15 + 1;\n    ymin -= margin; ymax += margin;\n\n    const toX = x => pad + (x - xmin)/(xmax - xmin)*(W - 2*pad);\n    const toY = y => H - pad - (y - ymin)/(ymax - ymin)*(H - 2*pad);\n\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:pad, y1:H-pad, x2:W-pad, y2:H-pad, stroke:\"var(--mute)\"}));\n    svg.appendChild(SVG(\"line\",{x1:pad, y1:pad, x2:pad, y2:H-pad, stroke:\"var(--mute)\"}));\n\n    // exact line (green dashed)\n    svg.appendChild(SVG(\"line\",{x1:pad, y1:toY(data.exact), x2:W-pad, y2:toY(data.exact),\n      stroke:\"var(--green)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"5 4\"}));\n    // main term line (cyan dashed)\n    svg.appendChild(SVG(\"line\",{x1:pad, y1:toY(data.main), x2:W-pad, y2:toY(data.main),\n      stroke:\"var(--cyan)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"3 4\"}));\n\n    // truncated values as connected dots\n    let d = \"\";\n    for(let i=0; i<=rmaxPlot; i++){\n      const px = toX(i);\n      const py = toY(data.trunc[i]);\n      d += (i===0?\"M\":\"L\") + px + \" \" + py + \" \";\n      const active = (i === r);\n      svg.appendChild(SVG(\"circle\",{cx:px, cy:py, r:active?6:3.5,\n        fill: active ? \"var(--yellow)\" : \"var(--pink)\"}));\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":1.5}));\n\n    // x ticks\n    for(let i=0; i<=rmaxPlot; i++){\n      const t = SVG(\"text\",{x:toX(i), y:H-pad+16, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = i; svg.appendChild(t);\n    }\n    // y ticks\n    for(let k=0; k<=4; k++){\n      const v = Math.round(ymin + (ymax-ymin)*k/4);\n      const t = SVG(\"text\",{x:pad-8, y:toY(v)+4, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = v; svg.appendChild(t);\n    }\n\n    // legend\n    const li = [\n      [\"• truncated alternating sum (up to r terms)\", \"var(--pink)\"],\n      [`- - exact ${\"S(X,z)\"} = ${data.exact}`, \"var(--green)\"],\n      [`- - Mertens main term X·Π(1−1/p) ≈ ${data.main.toFixed(2)}`, \"var(--cyan)\"]\n    ];\n    li.forEach((it, i) => {\n      const t = SVG(\"text\",{x:pad+8, y:pad+14+i*15, \"font-size\":11, fill:it[1]});\n      t.textContent = it[0]; svg.appendChild(t);\n    });\n\n    out.textContent = `X = 200, primes ≤ z = [${data.ps.join(\", \")}].   truncated at r = ${r}: ${data.trunc[Math.min(r, rmaxPlot)]}.   exact: ${data.exact}.   error: ${(data.trunc[Math.min(r, rmaxPlot)] - data.exact).toFixed(0)}`;\n  }\n  rR.addEventListener(\"input\", draw);\n  zR.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-nt-levels",
+            "title": "Count, correct, correct again",
+            "hint": "choose the level; the cells are the numbers from $1$ to $100$ in rows of ten; each cell shows how often its number is counted; the right value is $1$ for a number without the factors $2,3,5,7$ and $0$ for all others",
+            "figure": "levels",
+            "controls": "<div class=\"row\"><label for=\"nt-l\">level</label><input id=\"nt-l\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The level\"><span id=\"nt-l-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#series\">Dirichlet series basics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The $22$ numbers are $1$ and the $21$ primes from $11$ to $97$, because a composite number up to $100$ has a prime factor up to $10$. In general let $P$ be the product of all primes $p\\le z$. Then <p style=\"text-align:center\">$\\displaystyle \\#\\{n\\le x:\\ n\\text{ has no prime factor}\\le z\\}=\\sum_{d\\mid P}\\mu(d)\\Bigl\\lfloor\\frac xd\\Bigr\\rfloor ,$</p> where $\\mu(d)$ is $1$ if $d$ is a product of an even number of different primes, and $-1$ for an odd number.</p>\n<p>This is exact, but there are $2^{\\pi(z)}$ terms, and each one has a rounding error of up to $1$. For $z=\\sqrt x$ the errors are hopeless. The figure shows a way out. If we stop at an even level, the sum is never too small, and at an odd level it is never too large. So we get bounds with much fewer terms.</p>\n<p>In 1919 Viggo Brun used this idea with a clever choice of the products $d$. He showed that the pairs of primes $p,p+2$ are rare: the sum $\\sum\\bigl(\\frac1p+\\frac1{p+2}\\bigr)$ over all such pairs is finite. The sum of $\\frac1p$ over all primes is infinite.</p>\n<p><a href=\"./grothendieck-topologies-sites.html#sieves\" data-auto-inline-link=\"1\" data-concept-id=\"sieves\" data-blurb=\"A sieve on $c$ is a set of arrows with target $c$ that contains with $f$ also every composite $fg$. It is the same thing as a subfunctor of $\\operatorname{Hom}(-,c)$. For open sets: a family that contains with $V$ also every smaller open set.\">Sieves</a> alone cannot find primes. They can't see if a number has an even or an odd number of prime factors. This is called the parity problem. The theorem of Chen Jingrun of 1973 comes as close as possible: each large even number is $p+m$, where $p$ is a prime and $m$ has at most two prime factors.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -201,7 +292,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#large-sieve\">Analytic number theory</a> · Large sieve</div>\n    <div><a href=\"./analytic-number-theory.html#selberg-elementary\">Analytic number theory</a> · Selberg's formula</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -210,31 +313,11 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bombieri\">\n<h2>6. Bombieri–Vinogradov: GRH on average</h2>\n<p>PNT for arithmetic progressions says $\\pi(x; q, a) \\sim \\mathrm{Li}(x)/\\varphi(q)$ for $\\gcd(a, q) = 1$. The error term\n$$E(x; q, a) \\;=\\; \\pi(x; q, a) - \\frac{\\mathrm{Li}(x)}{\\varphi(q)}$$\nis the analogue of $\\psi(x) - x$ for the progression. The <strong>generalized Riemann hypothesis</strong> (GRH) for $L(s, \\chi)$ would give $E(x; q, a) \\ll x^{1/2} (\\log x)^2$ uniformly in $q \\le x$ — strong enough for almost any application. For a century nothing like that was known without assuming GRH. (A computer-checked proof of GRH for all $L(s,\\chi)$ was announced on 20 November 2026 and is still being studied; see <a href=\"./capstone-millennium-prizes-story.html#status\">where it stands</a>.) But on average over $q$, a theorem from 1965 gives essentially the same strength.</p>\n\n<p><strong>Theorem (Bombieri 1965, A. I. Vinogradov 1965).</strong> <em>For every $A > 0$ there exists $B > 0$ such that\n$$\\sum_{q \\le Q} \\;\\max_{\\gcd(a, q) = 1} |E(x; q, a)| \\;\\ll_A\\; \\frac{x}{(\\log x)^A}, \\qquad Q = \\frac{x^{1/2}}{(\\log x)^B}.$$</em></p>\n\n<p>The bound matches what GRH would give summed over $q \\le \\sqrt{x}$. Most arithmetic applications need exactly this $\\ell^1$-on-moduli norm, not pointwise control, so the slogan \"GRH on average\" is fair. The proof goes through the large sieve inequality of Montgomery and Bombieri, controlling sums $\\sum_{q \\le Q} \\sum_\\chi^* |\\sum_{n \\le x} a_n \\chi(n)|^2$ for primitive characters $\\chi$; the prime-counting function feeds into this via a Vaughan-type identity that splits $\\Lambda(n)$ into bilinear pieces. Pushing $Q$ past $\\sqrt{x}$ is the open <strong>Elliott–Halberstam conjecture</strong> ($Q$ up to $x^{1-\\varepsilon}$), which would lower the Maynard–Tao prime gap from $246$ to as small as $12$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "ant-bombieri-vinogradov",
-          "params": {
-            "widgetId": "w-bv",
-            "title": "Distribution of $|E(x; q, a)|$ over moduli $q$",
-            "hint": "drag $x$, see the histogram",
-            "bodyMarkup": "  <svg id=\"bv-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Distribution of $|E(x; q, a)|$ over moduli $q$</title></svg>\n  <div class=\"row\">\n    <label for=\"bv-x\">$x$</label>\n    <input type=\"range\" id=\"bv-x\" min=\"200\" max=\"5000\" step=\"100\" value=\"2000\">\n    <span id=\"bv-xv\" class=\"readout\" style=\"min-width:90px;flex:0 0 auto\">$x = 2000$</span>\n  </div>\n  <div class=\"readout\" id=\"bv-out\"></div>\n  <div class=\"small\">For each $q \\in [2, \\sqrt{x}]$ we compute $\\max_{\\gcd(a,q)=1} |E(x;q,a)|$ and bin the values. Bombieri–Vinogradov bounds the <em>sum</em> over $q$ (i.e. the bulk mass on the left of the histogram); individual $q$ may have larger error, but they are rare.</div>",
-            "sectionComment": "=============================== SECTION 6 widget: Bombieri-Vinogradov error histogram ===============================",
-            "bodyScript": "  const svg = document.querySelector(\"#bv-svg\");\n  const xR = document.querySelector(\"#bv-x\");\n  const xv = document.querySelector(\"#bv-xv\");\n  const out = document.querySelector(\"#bv-out\");\n  const W = 620, H = 320, pad = 50;\n\n  function gcd(a,b){ while(b){ [a,b] = [b, a%b]; } return a; }\n  function phi(n){\n    let c = 0;\n    for(let k=1; k<=n; k++) if(gcd(k,n)===1) c++;\n    return c;\n  }\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const X = parseInt(xR.value, 10);\n    xv.textContent = `x = ${X}`;\n    const Q = Math.floor(Math.sqrt(X));\n    const Lix = ANT.Li(X);\n\n    // for each q in [3, Q], compute max_a |pi(x;q,a) - Li(x)/phi(q)|\n    const errs = [];\n    for(let q=3; q<=Q; q++){\n      const cnt = new Array(q).fill(0);\n      for(let i=0; i<ANT.primes.length; i++){\n        const p = ANT.primes[i];\n        if(p > X) break;\n        cnt[p % q]++;\n      }\n      const fq = phi(q);\n      const expected = Lix / fq;\n      let maxErr = 0;\n      for(let a=0; a<q; a++){\n        if(gcd(a,q) !== 1) continue;\n        const e = Math.abs(cnt[a] - expected);\n        if(e > maxErr) maxErr = e;\n      }\n      errs.push(maxErr);\n    }\n\n    if(errs.length === 0){\n      out.textContent = \"x too small — pick larger x.\";\n      return;\n    }\n\n    // histogram\n    const eMax = Math.max(...errs);\n    const bins = 14;\n    const counts = new Array(bins).fill(0);\n    for(const e of errs){\n      const b = Math.min(bins-1, Math.floor(e/(eMax+1e-9) * bins));\n      counts[b]++;\n    }\n    const cMax = Math.max(...counts);\n    const xmin = 0, xmax = bins;\n    const ymin = 0, ymax = cMax * 1.15 + 1;\n    const toX = i => pad + i/bins*(W-2*pad);\n    const toY = y => H - pad - y/ymax*(H-2*pad);\n\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:pad, y1:toY(0), x2:W-pad, y2:toY(0), stroke:\"var(--mute)\"}));\n    svg.appendChild(SVG(\"line\",{x1:pad, y1:toY(0), x2:pad, y2:toY(ymax), stroke:\"var(--mute)\"}));\n\n    // bars\n    const bw = (W - 2*pad)/bins - 2;\n    for(let i=0; i<bins; i++){\n      const h = toY(0) - toY(counts[i]);\n      svg.appendChild(SVG(\"rect\",{x:toX(i)+1, y:toY(counts[i]), width:bw, height:h,\n        fill:\"var(--violet)\", opacity:0.85, stroke:\"var(--line)\"}));\n    }\n\n    // average and total error\n    let totErr = 0; for(const e of errs) totErr += e;\n    const avg = totErr / errs.length;\n\n    // label x-axis (error magnitude)\n    for(let k=0; k<=bins; k+=Math.max(1,Math.floor(bins/7))){\n      const v = (k/bins * eMax).toFixed(1);\n      const t = SVG(\"text\",{x:toX(k), y:toY(0)+16, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--mute)\"});\n      t.textContent = v; svg.appendChild(t);\n    }\n    const xt = SVG(\"text\",{x:W/2, y:H-8, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n    xt.textContent = `bin: max_a |π(x;q,a) − Li(x)/φ(q)|`;\n    svg.appendChild(xt);\n\n    // y label\n    for(let k=0; k<=4; k++){\n      const v = Math.round(ymax*k/4);\n      const t = SVG(\"text\",{x:pad-8, y:toY(v)+4, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = v; svg.appendChild(t);\n    }\n\n    // legend\n    const sumLabel = SVG(\"text\",{x:pad+8, y:pad+14, \"font-size\":12, fill:\"var(--cyan)\"});\n    sumLabel.textContent = `Σ_q max|E| = ${totErr.toFixed(1)}    avg = ${avg.toFixed(2)}    Q = √x = ${Q}`;\n    svg.appendChild(sumLabel);\n    const bvLabel = SVG(\"text\",{x:pad+8, y:pad+30, \"font-size\":12, fill:\"var(--mute)\"});\n    bvLabel.textContent = `BV bound x/(log x)^A: at x = ${X}, x/(log x)^3 ≈ ${(X/Math.pow(Math.log(X),3)).toFixed(1)}`;\n    svg.appendChild(bvLabel);\n\n    out.textContent = `${errs.length} moduli q ∈ [3, ${Q}].  Σ_q max_a |E(x;q,a)| = ${totErr.toFixed(1)};  bulk of mass sits at small errors — that is BV's content.`;\n  }\n  xR.addEventListener(\"input\", draw);\n  draw();"
-          }
+          "html": "<section id=\"bombieri\">\n<h2>6. Good on average</h2>\n<p>Let $\\pi(x;q,a)$ be the number of primes $p\\le x$ with $p\\equiv a$ modulo $q$. By section 4 it should be close to $\\frac{\\operatorname{Li}(x)}{\\varphi(q)}$. How close? Here are the numbers for $x=10^6$. The last column is the largest distance between $\\pi(x;q,a)$ and $\\frac{\\pi(x)}{\\varphi(q)}$ among all classes $a$ without a common factor with $q$.</p>\n<table><thead><tr><th>$q$</th><th>number of classes $\\varphi(q)$</th><th>$\\frac{\\pi(x)}{\\varphi(q)}$</th><th>largest distance</th></tr></thead><tbody><tr><td>$3$</td><td>$2$</td><td>$39249$</td><td>$18$</td></tr><tr><td>$4$</td><td>$2$</td><td>$39249$</td><td>$74$</td></tr><tr><td>$7$</td><td>$6$</td><td>$13083$</td><td>$22$</td></tr><tr><td>$8$</td><td>$4$</td><td>$19625$</td><td>$73$</td></tr><tr><td>$100$</td><td>$40$</td><td>$1962$</td><td>$36$</td></tr><tr><td>$101$</td><td>$100$</td><td>$785$</td><td>$31$</td></tr></tbody></table>\n<p>All distances are much smaller than $\\sqrt x=1000$. The <strong>generalized Riemann hypothesis</strong> says that all zeros of all $L(s,\\chi)$ with real part between $0$ and $1$ have the real part $\\frac12$. It would give a bound $C\\sqrt x\\log x$ for all $q\\le x$. A computer-checked proof of it was announced on 20 November 2026 and is still being studied. See <a href=\"./capstone-millennium-prizes-story.html#status\">where it stands</a>.</p>\n<p>But many applications use all $q$ up to some limit at the same time. Then it is enough that the distances are small for most $q$.</p>\n<div class=\"ok\"><strong>Theorem (Bombieri, A. I. Vinogradov, 1965).</strong> For each $A\\gt0$ there are $B$ and $C$ with <p style=\"text-align:center\">$\\displaystyle \\sum_{q\\le\\sqrt x/(\\log x)^B}\\ \\max_{a}\\ \\Bigl|\\pi(x;q,a)-\\frac{\\operatorname{Li}(x)}{\\varphi(q)}\\Bigr|\\le C\\,\\frac x{(\\log x)^A}\\qquad(x\\ge2) .$</p> The maximum is over the classes $a$ without a common factor with $q$.</div>\n<p>Without any theorem the sum is at most about $x$. So we win each power of $\\log x$. In this sum the generalized Riemann hypothesis would give almost the same result. This is why one calls the theorem \"the Riemann hypothesis on average\". Peter Elliott and Heini Halberstam conjectured that $\\sqrt x$ can be replaced by $x^\\theta$ for each $\\theta\\lt1$. This is open.</p>\n<p>In 2013 Yitang Zhang went a little beyond $\\sqrt x$ for special $q$, and proved that infinitely many pairs of neighbouring primes have a distance below $70$ million. James Maynard and Terence Tao found a simpler way that needs only the theorem above, and a group around Tao reached the distance $246$ in 2014. Several preprints of 2026 claim smaller numbers. The smallest one we know is $176$ (<a href=\"https://arxiv.org/abs/2612.03693\" target=\"_blank\" rel=\"noopener\">arXiv 2612.03693</a>, December 2026). It is not refereed. The distance $2$ is open.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./L-functions.html#unified\">Prototype L-functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#large-sieve\">Analytic number theory</a> · The large sieve inequality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -243,7 +326,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./L-functions.html#unified\">Prototype L-functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#large-sieve\">Analytic number theory</a> · Large sieve</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -252,55 +355,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"circle-method\">\n<h2>7. The Hardy–Littlewood circle method</h2>\n<p>For an additive counting problem — \"how many ways can $N$ be written as a sum of $k$ values of $f$?\" — the generating exponential sum\n$$S(\\alpha) \\;=\\; \\sum_{n \\le N} e(\\alpha\\,f(n)), \\qquad e(x) := e^{2\\pi i x}$$\nencodes everything. Expanding $S(\\alpha)^k$ and using $\\int_0^1 e(\\alpha m)\\,d\\alpha = \\mathbf 1_{m=0}$,\n$$r_k(N) \\;=\\; \\#\\{(n_1,\\ldots,n_k): f(n_1) + \\cdots + f(n_k) = N\\} \\;=\\; \\int_0^1 S(\\alpha)^k\\, e(-N\\alpha)\\,d\\alpha.$$\nThe trick is dissecting the integration domain $[0,1]$ into the rationals where $S$ is large and predictable (<strong>major arcs</strong>) and everywhere else (<strong>minor arcs</strong>).</p>\n\n<p><strong>Major arcs.</strong> Fix a height $K$ and let $\\mathfrak{M} = \\bigcup_{q \\le K} \\bigcup_{(a,q)=1} \\bigl[a/q - K/N,\\ a/q + K/N\\bigr]$. Near $\\alpha = a/q$, the substitution $\\alpha = a/q + \\beta$ separates an arithmetic factor (a Ramanujan-type sum mod $q$) from an analytic factor (an oscillatory integral in $\\beta$). The sum of major-arc contributions is the <em>singular series</em> $\\mathfrak{S}(N) \\cdot$ (smooth main term). For ternary Goldbach ($f(n) = n$, $k = 3$, $n$ prime), $\\mathfrak{S}(N) > 0$ on odd $N$ and the prediction is $r_3(N) \\sim \\mathfrak{S}(N) \\frac{N^2}{2(\\log N)^3}$.</p>\n\n<p><strong>Minor arcs.</strong> Everywhere off the major arcs, $\\alpha$ has poor rational approximations, and Weyl's inequality (next section) gives cancellation in $S(\\alpha)$. The minor-arc integral is an error term, dominated when $K$ is chosen well.</p>\n\n<p>This circle of ideas was Hardy and Littlewood's framework for Waring's problem — every integer is a sum of $g(k)$ $k$-th powers, with $g(2) = 4$ (Lagrange), $g(3) = 9$ (Wieferich), $g(4) = 19$ (Balasubramanian–Deshouillers–Dress) — and Vinogradov's 1937 proof that every sufficiently large odd $N$ is a sum of three primes (the remaining finite range was finally closed by Helfgott in 2013, completing the ternary Goldbach conjecture for all odd $N \\ge 7$).</p>\n\n"
+          "html": "<section id=\"circle-method\">\n<h2>7. Sums of primes</h2>\n<p>In 1742 Christian Goldbach wrote to Euler about sums of primes. Is each even number $n\\ge4$ a sum of two primes? Let us count the ways.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "sieve-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-cm",
-            "svgId": "cm-svg",
-            "outputId": "cm-out",
-            "title": "Major arcs vs. minor arcs on $[0,1]$",
-            "hint": "drag $K$ — watch the major arcs grow",
-            "viewBox": "0 0 620 280",
-            "svgWidth": 620,
-            "svgHeight": 280,
-            "sliders": [
-              {
-                "id": "cm-K",
-                "outId": "cm-Kv",
-                "label": "major-arc cutoff $K$",
-                "min": 1,
-                "max": 12,
-                "step": 1,
-                "init": 4,
-                "initReadout": "K = 4"
-              }
-            ],
-            "bodyScript": "  const svg = $('#cm-svg'), out = $('#cm-out');\n  const KR = $('#cm-K'), Kv = $('#cm-Kv');\n  const W = 620, H = 280, pad = 50;\n  const N = 200; // notional N for arc-half-width K/N\n  function draw(){\n    svg.innerHTML = '';\n    const K = parseInt(KR.value, 10);\n    Kv.textContent = 'K = ' + K;\n    const y0 = 130;\n    // baseline\n    svg.appendChild(SVG('line',{x1:pad, y1:y0, x2:W-pad, y2:y0, stroke:'var(--mute)','stroke-width':1.5}));\n    // ticks at 0, 1\n    [0,1].forEach(v => {\n      const x = pad + v*(W-2*pad);\n      svg.appendChild(SVG('line',{x1:x, y1:y0-6, x2:x, y2:y0+6, stroke:'var(--mute)'}));\n      const t = SVG('text',{x:x, y:y0+22, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n      t.textContent = v; svg.appendChild(t);\n    });\n    // gather rationals a/q with q<=K, gcd(a,q)=1, in [0,1]\n    function gcd(a,b){ while(b){[a,b]=[b,a%b];} return a; }\n    const arcs = [];\n    for(let q=1; q<=K; q++){\n      for(let a=0; a<=q; a++){\n        if(gcd(a,q)===1 || (a===0 && q===1) || (a===q && q===1)){\n          arcs.push({a, q, val: a/q});\n        }\n      }\n    }\n    // arc half-width K/N\n    const halfW = K / N;\n    // draw arcs\n    arcs.forEach(({a,q,val}) => {\n      const cx = pad + val*(W-2*pad);\n      const wPx = halfW*(W-2*pad);\n      svg.appendChild(SVG('rect',{x:cx-wPx, y:y0-26, width:2*wPx, height:52,\n        fill:'var(--cyan)', 'fill-opacity':0.18, stroke:'var(--cyan)', 'stroke-width':1}));\n      // tick + label\n      svg.appendChild(SVG('line',{x1:cx, y1:y0-30, x2:cx, y2:y0+30, stroke:'var(--cyan)','stroke-width':1.2}));\n      if(q <= 6 || (q <= K && q*q <= 36)){\n        const t = SVG('text',{x:cx, y:y0-36, 'text-anchor':'middle','font-size':11, fill:'var(--cyan)'});\n        t.textContent = a + '/' + q; svg.appendChild(t);\n      }\n    });\n    // legend boxes\n    svg.appendChild(SVG('rect',{x:pad, y:30, width:14, height:14, fill:'var(--cyan)','fill-opacity':0.18, stroke:'var(--cyan)'}));\n    const lt1 = SVG('text',{x:pad+22, y:42, 'font-size':12, fill:'var(--ink)'});\n    lt1.textContent = 'major arcs (rationals a/q with q ≤ K)'; svg.appendChild(lt1);\n    svg.appendChild(SVG('rect',{x:pad, y:52, width:14, height:14, fill:'transparent', stroke:'var(--mute)', 'stroke-dasharray':'3 3'}));\n    const lt2 = SVG('text',{x:pad+22, y:64, 'font-size':12, fill:'var(--mute)'});\n    lt2.textContent = 'minor arcs = everything else'; svg.appendChild(lt2);\n    // count + coverage\n    const numArcs = arcs.length;\n    const coverage = Math.min(1, numArcs * 2 * halfW);\n    out.textContent = 'K = ' + K + ':  ' + numArcs + ' major arcs, each of half-width K/N = ' + halfW.toFixed(4)\n      + '\\nfraction of [0,1] covered by major arcs ≈ ' + (coverage*100).toFixed(1) + '%'\n      + '\\nas K grows the arcs multiply but each arc shrinks for fixed N — chosen optimally to absorb the singular series without overlap.';\n  }\n  KR.addEventListener('input', draw);\n  draw();"
+            "widgetId": "w-nt-comet",
+            "title": "How many ways are there?",
+            "hint": "choose an even number $n$; the height of its dot is the number of ways to write $n=p+q$ with primes $p\\le q$; green: multiples of $6$; blue: all other even numbers",
+            "figure": "comet",
+            "controls": "<div class=\"row\"><label for=\"nt-n\">$n$</label><input id=\"nt-n\" type=\"range\" min=\"0\" max=\"98\" step=\"1\" value=\"8\" aria-label=\"The even number\"><span id=\"nt-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The number of ways seems to grow, and the multiples of $6$ form an upper band. Why? If $n$ is not divisible by $3$, then for each prime $p\\ne3$ with $p\\equiv n$ modulo $3$ the number $n-p$ is divisible by $3$. So about one half of all $p$ are lost. If $3$ divides $n$, this never happens.</p>\n<p>Around 1920 Godfrey Hardy and John Littlewood turned this into a method. We write $e(t)=e^{2\\pi it}$ and <p style=\"text-align:center\">$\\displaystyle S(\\alpha)=\\sum_{p\\le n}e(p\\alpha),\\qquad\\#\\{(p,q):p+q=n\\}=\\int_0^1S(\\alpha)^2\\,e(-n\\alpha)\\,d\\alpha .$</p> The formula holds because $\\int_0^1e(m\\alpha)\\,d\\alpha$ is $1$ for $m=0$ and $0$ for all other whole numbers $m$. The sum $S(\\alpha)$ is large near fractions with a small denominator. There the primes are spread evenly over few classes, and we can compute it by section 4. These parts of the circle are the <strong>major arcs</strong>. On the rest, the <strong>minor arcs</strong>, the arrows $e(p\\alpha)$ should almost cancel. The page on <a href=\"./additive-number-theory.html#circle\">additive number theory</a> shows such sums.</p>\n<p>The major arcs give the number of ordered pairs that we expect: <p style=\"text-align:center\">$\\displaystyle 2C\\prod_{p\\mid n,\\ p\\gt2}\\frac{p-1}{p-2}\\cdot\\frac n{(\\log n)^2},\\qquad C=\\prod_{p\\gt2}\\Bigl(1-\\frac1{(p-1)^2}\\Bigr)\\approx0.660 .$</p> The factor of $p=3$ is $2$, and this is the upper band. For two primes nobody has been able to control the minor arcs. For three primes it works: in 1937 Ivan Vinogradov proved that each large odd number is a sum of three primes. In 2013 Harald Helfgott gave a proof for all odd numbers $n\\ge7$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#cauchy-integral-formula\">Cauchy integral formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#expsums\">Analytic number theory</a> · Exponential sums and equidistribution</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -309,7 +391,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#expsums\">Analytic number theory</a> · Exponential sums and Weyl's criterion</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -318,28 +416,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"expsums\">\n<h2>8. Exponential sums and equidistribution</h2>\n<p>The minor-arc bounds <a href=\"./additive-number-theory.html#circle\" data-auto-inline-link=\"1\" data-concept-id=\"circle-method-intro\" data-blurb=\"With $f(\\alpha)=\\sum_{x\\le M}e(\\alpha x^k)$ the number of ways to write $N$ as a sum of $s$ powers is $\\int_0^1f(\\alpha)^se(-\\alpha N)\\,d\\alpha$.\">the circle method</a> demands are statements that exponential sums $\\sum e(f(n))$ <em>cancel</em> — that the unit-circle vectors $e(f(n))$ point in enough different directions to leave a small residual. Quantifying this is the subject of <strong>Weyl's inequality</strong>, <strong>van der Corput's $A$- and $B$-processes</strong>, and the connection to <strong>equidistribution</strong>.</p>\n\n<p><strong>Weyl's criterion (1916).</strong> A sequence $\\{a_n\\}_{n=1}^\\infty \\subset \\mathbb{R}/\\mathbb{Z}$ is equidistributed iff for every $k \\in \\mathbb{Z}\\setminus\\{0\\}$,\n$$\\frac{1}{N} \\sum_{n=1}^N e(k a_n) \\;\\longrightarrow\\; 0.$$\nThis dualizes equidistribution into a Fourier statement: cancellation in every nonzero frequency.</p>\n\n<p><strong>Weyl's inequality.</strong> If $|\\alpha - a/q| \\le 1/q^2$ with $\\gcd(a, q) = 1$, then\n$$\\biggl|\\sum_{n \\le N} e(\\alpha n^k)\\biggr| \\;\\ll\\; N^{1+\\varepsilon}\\bigl(q^{-1} + N^{-1} + qN^{-k}\\bigr)^{1/2^{k-1}}.$$\nThe square-root cancellation degrades exponentially in $k$ — for $k=3$ we save only $1/4$, for $k=4$ only $1/8$. Sharper bounds came later: Vinogradov's mean-value theorem (1935), refined to optimality by Wooley and by Bourgain–Demeter–Guth (2016) via $\\ell^2$-decoupling.</p>\n\n<p><strong>Consequences.</strong> Weyl's criterion + estimates of $\\sum_{p \\le N} e(\\alpha p)$ give <em>Vinogradov's three-primes theorem</em>: $\\{p\\alpha\\}$ is equidistributed for irrational $\\alpha$. The same machinery proves equidistribution of $\\{n^2 \\alpha\\}$, $\\{P(n)\\alpha\\}$ for any non-constant integer polynomial $P$, and underlies modern density results in additive combinatorics (e.g. Furstenberg–Sárközy on $n^2$-differences in dense sets).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "inline-code-cell",
-          "params": {
-            "widgetId": "w-weyl",
-            "title": "Weyl-sum sandbox: $\\sum_{n=1}^N e(\\alpha n^k)$",
-            "hint": "edit α and k, hit Run · prelude includes gcd, mod, factor, isPrime, primes, pow",
-            "initialCode": "// Compute the Weyl sum  S(alpha; N, k) = sum_{n=1..N} e(2*pi*i*alpha*n^k)\n// and report its magnitude / N (the Weyl-criterion ratio).\n// Try:\n//   alpha = sqrt(2)        // irrational, ratio -> 0 as N grows\n//   alpha = 1/3            // rational, ratio stays away from 0 when k=1\n//   alpha = 0.5*Math.sqrt(5) - 0.5  // golden ratio - 1 (badly approximable)\n//   k = 1, 2, 3, 4         // higher k gets harder per Weyl's inequality\nconst alpha = Math.sqrt(2);\nconst k = 2;\nconst Ns = [100, 1000, 10000, 50000];\nfor (const N of Ns) {\n  let re = 0, im = 0;\n  for (let n = 1; n <= N; n++) {\n    const theta = 2 * Math.PI * alpha * Math.pow(n, k);\n    re += Math.cos(theta);\n    im += Math.sin(theta);\n  }\n  const mag = Math.sqrt(re*re + im*im);\n  console.log('N = ' + N + ':  |S| = ' + mag.toFixed(2)\n    + ',   |S|/N = ' + (mag/N).toFixed(4)\n    + ',   |S|/sqrt(N) = ' + (mag/Math.sqrt(N)).toFixed(3));\n}\n// Weyl's criterion: |S|/N -> 0 means {alpha n^k} is equidistributed.\n// Square-root heuristic: |S| ~ sqrt(N) for generic irrational alpha.\n",
-            "prelude": "math",
-            "rows": 16,
-            "runLabel": "Run"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-weyl"
+          "html": "<section id=\"expsums\">\n<h2>8. When do waves cancel?</h2>\n<p>In section 7 we need sums $\\sum e(\\dots)$ that are much smaller than their number of terms. The simplest case are the multiples $\\alpha,2\\alpha,3\\alpha,\\dots$ of a number. We look at their fractional parts, and place $t$ at the point $e(t)$ of the circle. Are they spread evenly? To test this, we also look at the multiples $k\\alpha,2k\\alpha,3k\\alpha,\\dots$ for whole numbers $k\\ge1$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sieve-planes",
+          "params": {
+            "widgetId": "w-nt-mean",
+            "title": "Do the points balance?",
+            "hint": "choose $\\alpha$, $k$ and $N$; blue: the points $e(kn\\alpha)$ for $n=1,\\dots,N$; yellow: their mean",
+            "figure": "mean",
+            "controls": "<div class=\"row\" id=\"nt-c\" role=\"group\" aria-label=\"The number alpha\"><span class=\"small\">$\\alpha=$</span><button type=\"button\" data-v=\"g\">$\\frac{\\sqrt5-1}2$</button><button type=\"button\" data-v=\"s\">$\\sqrt2$</button><button type=\"button\" data-v=\"r\">$\\frac37$</button></div><div class=\"row\"><label for=\"nt-h\">$k$</label><input id=\"nt-h\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"0\" aria-label=\"The number k\"><span id=\"nt-h-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nt-m\">$N$</label><input id=\"nt-m\" type=\"range\" min=\"0\" max=\"99\" step=\"1\" value=\"19\" aria-label=\"The number of points\"><span id=\"nt-m-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If $k\\alpha$ is not a whole number, we have a geometric series: <p style=\"text-align:center\">$\\displaystyle \\Bigl|\\sum_{n=1}^Ne(kn\\alpha)\\Bigr|=\\frac{|\\sin\\pi Nk\\alpha|}{|\\sin\\pi k\\alpha|}\\le\\frac1{|\\sin\\pi k\\alpha|} .$</p> This bound does not depend on $N$. So the mean goes to $0$ for $N\\to\\infty$.</p>\n<div class=\"ok\"><strong>Criterion of Weyl (1916).</strong> The fractional parts of a sequence $x_1,x_2,\\dots$ are spread evenly over $[0,1)$ if and only if <p style=\"text-align:center\">$\\displaystyle \\frac1N\\sum_{n=1}^Ne(kx_n)\\to0\\qquad\\text{for each whole number }k\\ge1 .$</p></div>\n<p>\"Spread evenly\" means that each interval gets a part of the sequence that is equal to its length. The reason for the theorem is that each continuous function on the circle is almost a sum of waves $e(kt)$. The criterion shows that the multiples of an irrational number $\\alpha$ are spread evenly.</p>\n<p>Hermann Weyl also found out how to treat $n^2\\alpha$. We multiply the sum with its conjugate: <p style=\"text-align:center\">$\\displaystyle \\Bigl|\\sum_{n=1}^Ne(n^2\\alpha)\\Bigr|^2=\\sum_{m,n}e\\bigl((m^2-n^2)\\alpha\\bigr) .$</p> With $m=n+h$ the exponent is $2nh+h^2$. For a fixed $h$ this is linear in $n$, and we are back at a geometric series. In this way the numbers $n^2\\alpha$ are spread evenly too, for irrational $\\alpha$. For higher powers one repeats the step.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -348,11 +452,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#large-sieve\">Analytic number theory</a> · The large sieve inequality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-number-theory.html#large-sieve\">Analytic number theory</a> · Large sieve</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -361,53 +473,11 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"selberg-elementary\">\n<h2>9. Selberg's symmetry formula and elementary PNT</h2>\n<p>Hardy speculated that PNT could not be proved without complex analysis — that the depth of the result was inseparable from the analytic structure of $\\zeta(s)$. The 1948–49 work of Atle Selberg and Paul Erdős refuted this, deriving PNT from real-variable manipulations of $\\Lambda$ and $\\log$. The keystone is</p>\n\n<p><strong>Selberg's symmetry formula:</strong>\n$$\\sum_{p \\le x} \\log^2 p \\;+\\; \\sum_{pq \\le x} \\log p \\, \\log q \\;=\\; 2x \\log x + O(x).$$\nThe two sums are <em>symmetric</em> partners: the first counts primes weighted by $\\log^2 p$; the second counts ordered pairs of primes $(p,q)$ with $pq \\le x$. Their sum is rigid — if PNT failed, one term would be too small (forcing the other to be too large), but the total is pinned to $2x \\log x$ to within $O(x)$.</p>\n\n<p><strong>Sketch.</strong> Start from $\\Lambda * 1 = \\log$ (i.e. $\\sum_{d \\mid n} \\Lambda(d) = \\log n$). Möbius-invert to get $\\Lambda = \\mu * \\log$. Then\n$$\\Lambda(n) \\log n \\;+\\; (\\Lambda * \\Lambda)(n) \\;=\\; \\sum_{d \\mid n} \\mu(d) \\log^2(n/d).$$\nSumming both sides for $n \\le x$ and using elementary asymptotics $\\sum_{n \\le x} \\log^2 n = x\\log^2 x - 2x\\log x + 2x + O(\\log^2 x)$ gives Selberg's identity after Abel summation.</p>\n\n<p><strong>The bootstrap.</strong> Set $R(x) = \\psi(x) - x$. Selberg's identity rewrites as $R(x)\\log x + \\int_1^x R(x/t)\\,d\\psi(t) = O(x)$. Erdős's contribution: an averaging argument over a Tauberian smoothing that yields a self-improvement of the form $A \\le (1-\\delta)\\,A + o(1)$ for $A := \\limsup_x |R(x)/x|$ and some fixed $\\delta > 0$, forcing $A = 0$ — equivalent to PNT. The error is weaker than the analytic proof's $O(x e^{-c\\sqrt{\\log x}})$, but the proof is real-variable.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "proof-scrubber",
-          "params": {
-            "widgetId": "w-selberg",
-            "title": "Selberg–Erdős bootstrap to PNT",
-            "hint": "drag the slider — or press play",
-            "viewBox": "0 0 320 180",
-            "autoplayMs": 2600,
-            "steps": [
-              {
-                "title": "Setup: $\\Lambda * 1 = \\log$",
-                "body": "Define $\\Lambda(n) = \\log p$ if $n = p^k$, else $0$. Then $\\sum_{d \\mid n} \\Lambda(d) = \\log n$ — every $\\log n$ decomposes via the prime-power divisor lattice. Möbius-invert to recover $\\Lambda(n) = \\sum_{d \\mid n} \\mu(d) \\log(n/d)$.",
-                "svgInner": "<text x='160' y='40' text-anchor='middle' font-size='14' fill='var(--ink)'>Λ ∗ 1 = log</text><text x='160' y='75' text-anchor='middle' font-size='13' fill='var(--mute)'>Σ_{d|n} Λ(d) = log n</text><text x='160' y='115' text-anchor='middle' font-size='13' fill='var(--cyan)'>Λ = μ ∗ log</text><text x='160' y='150' text-anchor='middle' font-size='12' fill='var(--mute)'>(Möbius inversion)</text>"
-              },
-              {
-                "title": "Selberg's identity",
-                "body": "Apply $\\mu * \\log$ to both factors of $\\log^2$. After Abel summation,\n$$\\sum_{p \\le x} \\log^2 p + \\sum_{pq \\le x} \\log p \\log q = 2x \\log x + O(x).$$\nThe two sums are symmetric — primes weighted by $\\log^2$, paired with prime pairs weighted by $\\log p \\log q$.",
-                "svgInner": "<text x='160' y='35' text-anchor='middle' font-size='12' fill='var(--ink)'>Σ_{p≤x} log²p</text><text x='160' y='60' text-anchor='middle' font-size='14' fill='var(--mute)'>+</text><text x='160' y='85' text-anchor='middle' font-size='12' fill='var(--ink)'>Σ_{pq≤x} log p · log q</text><line x1='60' y1='105' x2='260' y2='105' stroke='var(--mute)'/><text x='160' y='130' text-anchor='middle' font-size='14' fill='var(--yellow)'>= 2x log x + O(x)</text>"
-              },
-              {
-                "title": "Translate to $\\psi(x) - x$",
-                "body": "Both sums can be re-expressed via $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$. Setting $R(x) := \\psi(x) - x$, Selberg's identity becomes a functional inequality\n$$R(x)\\log x \\;+\\; \\int_1^x R(x/t)\\,d\\psi(t) \\;=\\; O(x).$$\nA defect $R(x) > 0$ forces the integral to be negative, which forces a defect $R(x/t) < 0$ at smaller scales — and vice versa. The two errors anti-correlate.",
-                "svgInner": "<text x='160' y='40' text-anchor='middle' font-size='13' fill='var(--ink)'>R(x) := ψ(x) − x</text><text x='160' y='75' text-anchor='middle' font-size='12' fill='var(--mute)'>R(x) log x + ∫ R(x/t) dψ(t) = O(x)</text><text x='160' y='110' text-anchor='middle' font-size='12' fill='var(--cyan)'>positive R at x</text><text x='160' y='130' text-anchor='middle' font-size='12' fill='var(--cyan)'>↕ forces negative R at x/t</text>"
-              },
-              {
-                "title": "Erdős's averaging step",
-                "body": "Erdős's key insight: the symmetry forces an averaging inequality. If $A := \\limsup_x |R(x)/x|$, then a Tauberian averaging argument applied to Selberg's identity yields\n$$A \\;\\le\\; (1-\\delta)\\,A \\;+\\; o(1)$$\nfor some fixed $\\delta > 0$ — i.e. the limsup is strictly contracted at each step. Iterating gives $A \\le (1-\\delta)^k A + o(1)$ for every $k$, hence $A = 0$. (The factor $\\tfrac{1}{2}$ in older sketches is illustrative, not the literal contraction the proof produces.)",
-                "svgInner": "<text x='160' y='40' text-anchor='middle' font-size='13' fill='var(--ink)'>A := lim sup |R(x)/x|</text><text x='160' y='80' text-anchor='middle' font-size='14' fill='var(--yellow)'>A ≤ (1−δ) A + o(1)</text><text x='160' y='110' text-anchor='middle' font-size='12' fill='var(--mute)'>iterate ⟹ A ≤ (1−δ)ᵏ A → 0</text><text x='160' y='145' text-anchor='middle' font-size='13' fill='var(--green)'>R(x) = o(x)</text>"
-              },
-              {
-                "title": "Conclude PNT",
-                "body": "$R(x) = o(x)$ is equivalent to $\\psi(x) \\sim x$, which by partial summation is equivalent to $\\pi(x) \\sim x/\\log x$ — the prime number theorem. No contour integration, no $\\zeta$-zeros — just real-variable manipulations of multiplicative functions. The error term is weaker than de la Vallée Poussin's analytic $O(x e^{-c\\sqrt{\\log x}})$, but the proof is elementary in the precise technical sense.",
-                "svgInner": "<text x='160' y='45' text-anchor='middle' font-size='14' fill='var(--green)'>ψ(x) ∼ x</text><text x='160' y='75' text-anchor='middle' font-size='14' fill='var(--green)'>π(x) ∼ x / log x</text><text x='160' y='115' text-anchor='middle' font-size='13' fill='var(--ink)'>PNT — no complex analysis</text><text x='160' y='145' text-anchor='middle' font-size='11' fill='var(--mute)'>Erdős–Selberg, 1948–49</text>"
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-selberg"
+          "html": "<section id=\"selberg-elementary\">\n<h2>9. A proof without complex numbers</h2>\n<p>The prime number theorem speaks only of whole numbers and logarithms. Is there a proof without the zeta function? For a long time many experts thought that there is none. In 1948 Atle Selberg found a formula, and he and Paul Erdős used it for such a proof. It is called elementary, because it does not use complex functions. But it is not easy.</p>\n<div class=\"ok\"><strong>Selberg's formula.</strong> <p style=\"text-align:center\">$\\displaystyle \\sum_{p\\le x}(\\log p)^2+\\sum_{pq\\le x}\\log p\\,\\log q=2x\\log x+O(x) .$</p> The second sum is over all ordered pairs of primes. $O(x)$ stands for an error of at most a constant times $x$.</div>\n<p>The formula counts primes and products of two primes together. What does it say about each of the two sums? If the prime number theorem is true, then both are close to $x\\log x$. Here are the two sums, divided by $x\\log x$:</p>\n<table><thead><tr><th>$x$</th><th>primes</th><th>products of two primes</th><th>together</th></tr></thead><tbody><tr><td>$10^3$</td><td>$0.823$</td><td>$0.514$</td><td>$1.338$</td></tr><tr><td>$10^4$</td><td>$0.884$</td><td>$0.612$</td><td>$1.496$</td></tr><tr><td>$10^5$</td><td>$0.911$</td><td>$0.685$</td><td>$1.595$</td></tr><tr><td>$10^6$</td><td>$0.926$</td><td>$0.736$</td><td>$1.662$</td></tr></tbody></table>\n<p>The sum goes to $2$, but slowly: the error is about $\\frac1{\\log x}$ times a constant.</p>\n<p><strong>Why is this formula easier than the theorem itself?</strong> The numbers with one prime factor are hard to count, because a sieve can't separate them from the numbers with two. This is the parity problem of section 5. But for both kinds together a sieve is good enough.</p>\n<p><strong>How does the theorem follow?</strong> Let $R(x)=\\psi(x)-x$. Suppose that $\\frac{|R(x)|}x$ is near its largest limit value $c\\gt0$. Selberg's formula says that an excess of primes must be balanced by the products of two primes. So $\\frac{R(y)}y$ would be close to $c$ for some $y$ and close to $-c$ for others. But $\\psi$ never goes down, and so $R$ can't fall quickly. Between the two there are long intervals on which $R$ is small. With these intervals one gets a smaller limit value than $c$. So $c=0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -416,7 +486,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -425,57 +499,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"large-sieve\">\n<h2>10. The large sieve inequality</h2>\n<p>The Bombieri–Vinogradov theorem (Section 6) is a statement; the <strong>large sieve inequality</strong> is the engine that proves it. In its analytic form (Montgomery–Bombieri, late 1960s):</p>\n\n<p><strong>Theorem (analytic large sieve).</strong> <em>For any complex sequence $(a_n)_{n \\le N}$ and any $Q \\ge 1$,\n$$\\sum_{q \\le Q} \\;\\sum_{\\chi \\bmod q}^{*} \\;\\biggl|\\sum_{n \\le N} a_n \\chi(n)\\biggr|^2 \\;\\le\\; (Q^2 + N) \\sum_{n \\le N} |a_n|^2,$$\nwhere the inner sum is over primitive characters $\\chi$ mod $q$.</em></p>\n\n<p>The constant $Q^2 + N$ is essentially sharp. The number of primitive characters of conductors $\\le Q$ is $\\asymp Q^2/(2\\zeta(2))$, so when $a_n$ is concentrated on a single residue class the LHS is already $\\asymp Q^2 \\|a\\|_2^2$; the trivial Cauchy–Schwarz bound gives $N \\|a\\|_2^2$. Both regimes appear — hence the sum, not the max.</p>\n\n<p><strong>Dual / Plancherel reformulation.</strong> Equivalently, for $\\delta$-spaced frequencies $\\alpha_1, \\ldots, \\alpha_R \\in \\mathbb{R}/\\mathbb{Z}$,\n$$\\sum_{r=1}^R \\biggl|\\sum_{n \\le N} a_n e(n\\alpha_r)\\biggr|^2 \\;\\le\\; (\\delta^{-1} + N) \\sum |a_n|^2.$$\nThe Farey rationals $\\{a/q : q \\le Q\\}$ are $1/Q^2$-spaced, so $\\delta^{-1} = Q^2$. This is the form most directly visible in the circle method's minor-arc analysis.</p>\n\n<p><strong>From large sieve to Bombieri–Vinogradov.</strong> Run a Vaughan-style identity that decomposes $\\Lambda(n)$ into a sum of bilinear forms $\\sum_{m,k} \\alpha_m \\beta_k \\mathbf 1_{mk \\le x}$. Each bilinear form's $\\ell^2$-mass over characters is bounded by the large sieve inequality applied to $(\\alpha)$ and $(\\beta)$ separately. Summing gives the Bombieri–Vinogradov bound — a GRH-quality error on average. Pushing $Q$ past $\\sqrt{x}$ would need cancellation among <em>off-diagonal</em> bilinear pairs, which is the substance of Elliott–Halberstam and the post-Zhang work on bounded gaps between primes.</p>\n\n"
+          "html": "<section id=\"large-sieve\">\n<h2>10. The large sieve</h2>\n<p>In section 5 we removed one class modulo each prime. What happens if we remove many classes, for example half of them? For the squares this is natural: modulo $7$ a square is $0,1,2$ or $4$, and never $3,5$ or $6$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "sieve-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-ls",
-            "svgId": "ls-svg",
-            "outputId": "ls-out",
-            "title": "Large sieve: LHS vs. $(Q^2 + N)\\|a\\|^2$",
-            "hint": "drag $Q$ — see when each side dominates",
-            "viewBox": "0 0 620 320",
-            "svgWidth": 620,
-            "svgHeight": 320,
-            "sliders": [
-              {
-                "id": "ls-Q",
-                "outId": "ls-Qv",
-                "label": "$Q$ (modulus cutoff)",
-                "min": 2,
-                "max": 50,
-                "step": 1,
-                "init": 10,
-                "initReadout": "Q = 10"
-              },
-              {
-                "id": "ls-N",
-                "outId": "ls-Nv",
-                "label": "$N$ (sequence length)",
-                "min": 50,
-                "max": 800,
-                "step": 10,
-                "init": 200,
-                "initReadout": "N = 200"
-              }
-            ],
-            "bodyScript": "  const svg = $('#ls-svg'), out = $('#ls-out');\n  const QR = $('#ls-Q'), Qv = $('#ls-Qv');\n  const NR = $('#ls-N'), Nv = $('#ls-Nv');\n  const W = 620, H = 320, pad = 50;\n  function gcd(a,b){ while(b){[a,b]=[b,a%b];} return a; }\n  // simulate large-sieve LHS for the test sequence a_n = 1 for n<=N, else 0\n  // -- against Farey rationals a/q with q in [1..Qmax]: |sum_{n<=N} e(n*a/q)|^2\n  // -- Plancherel form (frequencies are Q^{-2}-spaced via Farey)\n  function lsSimulated(Qmax, N){\n    let total = 0;\n    let count = 0;\n    for(let q=1; q<=Qmax; q++){\n      for(let a=1; a<=q; a++){\n        if(gcd(a,q) !== 1) continue;\n        const alpha = a/q;\n        // |sum_{n<=N} e(n alpha)|^2 = |(e((N+1)alpha) - e(alpha))/(e(alpha)-1)|^2\n        // for alpha != 0, otherwise N^2.\n        if(Math.abs(alpha - Math.round(alpha)) < 1e-12){\n          total += N*N;\n        } else {\n          const num = Math.sin(Math.PI * alpha * N) / Math.sin(Math.PI * alpha);\n          total += num * num;\n        }\n        count++;\n      }\n    }\n    return {total, count};\n  }\n  function draw(){\n    svg.innerHTML = '';\n    const Qmax = parseInt(QR.value, 10);\n    const N = parseInt(NR.value, 10);\n    Qv.textContent = 'Q = ' + Qmax;\n    Nv.textContent = 'N = ' + N;\n\n    // sample LHS over Q = 2..Qmax\n    const Qs = [], lhs = [], rhs = [];\n    for(let Q=2; Q<=Qmax; Q++){\n      const {total} = lsSimulated(Q, N);\n      Qs.push(Q);\n      lhs.push(total);\n      // RHS is (Q^2 + N) * ||a||^2 = (Q^2 + N) * N\n      rhs.push((Q*Q + N) * N);\n    }\n    const allVals = lhs.concat(rhs);\n    const ymax = Math.max(...allVals) * 1.1 + 1;\n    const xmin = 2, xmax = Qmax;\n    const toX = q => pad + (q-xmin)/(xmax-xmin)*(W-2*pad);\n    const toY = y => H - pad - y/ymax*(H-2*pad);\n\n    // axes\n    svg.appendChild(SVG('line',{x1:pad, y1:toY(0), x2:W-pad, y2:toY(0), stroke:'var(--mute)'}));\n    svg.appendChild(SVG('line',{x1:pad, y1:toY(0), x2:pad, y2:toY(ymax), stroke:'var(--mute)'}));\n\n    // RHS = (Q^2+N) N curve (cyan dashed)\n    let dR = '';\n    for(let i=0; i<Qs.length; i++){\n      dR += (i===0?'M':'L') + toX(Qs[i]) + ' ' + toY(rhs[i]) + ' ';\n    }\n    svg.appendChild(SVG('path',{d:dR, fill:'none', stroke:'var(--cyan)', 'stroke-width':2, 'stroke-dasharray':'5 4'}));\n\n    // LHS curve (yellow solid)\n    let dL = '';\n    for(let i=0; i<Qs.length; i++){\n      dL += (i===0?'M':'L') + toX(Qs[i]) + ' ' + toY(lhs[i]) + ' ';\n    }\n    svg.appendChild(SVG('path',{d:dL, fill:'none', stroke:'var(--yellow)', 'stroke-width':2}));\n\n    // x ticks\n    for(let k=0; k<=5; k++){\n      const v = Math.round(xmin + (xmax-xmin)*k/5);\n      const t = SVG('text',{x:toX(v), y:toY(0)+18, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      t.textContent = v; svg.appendChild(t);\n    }\n    const xlab = SVG('text',{x:W/2, y:H-8, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n    xlab.textContent = 'modulus cutoff Q'; svg.appendChild(xlab);\n\n    // legend (viewport coords)\n    const items = [\n      ['— Σ_{q≤Q} Σ_χ* |Σ a_n χ(n)|² (LHS, simulated)', 'var(--yellow)'],\n      ['- - (Q² + N)·||a||² (large-sieve bound)', 'var(--cyan)']\n    ];\n    items.forEach((it, i) => {\n      const t = SVG('text',{x:pad+10, y:pad+14+i*16, 'font-size':12, fill:it[1]});\n      t.textContent = it[0]; svg.appendChild(t);\n    });\n\n    const lhsAtQ = lhs[lhs.length-1];\n    const rhsAtQ = rhs[rhs.length-1];\n    const slack = rhsAtQ / Math.max(1, lhsAtQ);\n    out.textContent = 'Q = ' + Qmax + ', N = ' + N + ':  LHS ≈ ' + lhsAtQ.toFixed(0)\n      + ',   (Q²+N)·N = ' + rhsAtQ.toFixed(0)\n      + ',   slack = RHS/LHS ≈ ' + slack.toFixed(2)\n      + '\\nLarge sieve is sharp up to a constant; here the test sequence (a_n = 1) is concentrated, so the bound is essentially tight.';\n  }\n  QR.addEventListener('input', draw);\n  NR.addEventListener('input', draw);\n  draw();"
+            "widgetId": "w-nt-remove",
+            "title": "How many can survive?",
+            "hint": "choose how many classes are removed modulo $3$, $5$ and $7$; classes without squares go first; coloured: the numbers up to $100$ that survive; yellow: squares; the bound is the number in the theorem below with $Q=7$",
+            "figure": "remove",
+            "controls": "<div class=\"row\"><label for=\"nt-r3\">modulo 3</label><input id=\"nt-r3\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"Classes modulo 3\"><span id=\"nt-r3-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nt-r5\">modulo 5</label><input id=\"nt-r5\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"Classes modulo 5\"><span id=\"nt-r5-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nt-r7\">modulo 7</label><input id=\"nt-r7\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"Classes modulo 7\"><span id=\"nt-r7-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ls"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (large sieve).</strong> Let $w(p)\\lt p$ classes be removed modulo each prime $p$. Then at most $\\frac{N+Q^2}H$ of the numbers $1,\\dots,N$ survive, for each $Q\\ge1$. Here <p style=\"text-align:center\">$\\displaystyle H=\\sum_{q}\\ \\prod_{p\\mid q}\\frac{w(p)}{p-w(p)} ,$</p> and the sum is over all $q\\le Q$ that are products of different primes, with $q=1$ included.</div>\n<p>In the figure $w(2)=0$. So only $q=1,3,5,7$ count, and $H=1+\\frac{w(3)}{3-w(3)}+\\frac{w(5)}{5-w(5)}+\\frac{w(7)}{7-w(7)}$. If we remove about half of the classes modulo each prime, then $H$ is at least about $Q$ times a constant. With $Q=\\sqrt N$ at most a constant times $\\sqrt N$ numbers survive. The squares show that this is the right size.</p>\n<p>The theorem comes from an inequality about waves. For numbers $a_1,\\dots,a_N$ let $S(\\alpha)=\\sum a_ne(n\\alpha)$. Then <p style=\"text-align:center\">$\\displaystyle \\sum_{q\\le Q}\\ \\sum_{b}\\ \\Bigl|S\\Bigl(\\frac bq\\Bigr)\\Bigr|^2\\le(N+Q^2)\\sum_{n=1}^N|a_n|^2 ,$</p> where $b$ runs over the classes modulo $q$ without a common factor with $q$.</p>\n<p><strong>Why?</strong> Two different fractions $\\frac bq$ with denominators up to $Q$ have at least the distance $\\frac1{Q^2}$. If $\\frac1{Q^2}$ is larger than $\\frac1N$, then the waves with these frequencies are almost orthogonal to each other. So the inequality is almost <a href=\"./functional-analysis.html#hilbert\">the one of Bessel</a>. The term $Q^2$ takes care of the case that the points are closer together.</p>\n<p>And how do we get the theorem? Let $a_n=1$ for the survivors and $0$ for all others. If they avoid classes modulo $p$, they are not spread evenly modulo $p$. So the sums $S\\bigl(\\frac bp\\bigr)$ must be large. But the inequality does not allow too much of this.</p>\n<p>Yuri Linnik had the idea in 1941. In the same way one can control the characters of all $q\\le Q$ together. This is the main tool in the proof of the theorem of Bombieri and Vinogradov in section 6.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -484,68 +535,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "outro",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>11. Connections</h2>\n\n<p>Analytic number theory translates additive / multiplicative questions about integers into questions about complex-analytic functions — and then exploits the dictionary in both directions.</p>\n\n<h3>Dirichlet series and L-functions</h3>\n\n<p><a href=\"./dirichlet-series-euler-products.html\">Dirichlet series</a> are the engines: $\\zeta(s)$ for primes, $L(s, \\chi)$ for primes in AP, more elaborate <a href=\"./L-functions.html\">$L$-functions</a> for arithmetic objects. Euler products are the bridge from \"sum over $n$\" to \"product over primes\".</p>\n\n<h3>Modular forms and Galois representations</h3>\n\n<p>Hecke L-functions live both as Mellin transforms of modular forms and as compositions through Galois representations; <a href=\"./modular-forms.html\">modular forms</a>, <a href=\"./hecke-operators.html\">Hecke operators</a>, and <a href=\"./galois-representations.html\">Galois representations</a> form a single arc of which analytic NT is the analytic vertex.</p>\n\n<h3>Complex analysis</h3>\n\n<p><a href=\"./complex-analysis.html\">Complex analysis</a> — residues, <a href=\"./complex-analysis.html#contour-integral\" data-auto-inline-link=\"1\" data-concept-id=\"contour-integral\" data-blurb=\"Integrate $f\\,dz$ along a piecewise smooth $\\gamma$; the real 1-forms $u\\,dx - v\\,dy$ and $v\\,dx + u\\,dy$ are closed exactly when $f$ is holomorphic.\">contour integrals</a>, Phragmén–Lindelöf — is the proof technique. The explicit formula and zero-free regions read off the analytic structure of $\\zeta$.</p>\n\n<h3>Sieve theory and additive combinatorics</h3>\n\n<p>Sieve methods (Brun, Selberg) connect to <a href=\"./extremal-combinatorics.html\">extremal combinatorics</a>; Bombieri–Vinogradov is the strongest unconditional input for the Goldston–Pintz–Yıldırım circle, leading to bounded gaps between primes.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Frontiers: understanding the proof of the Riemann hypothesis, and of GRH for Dirichlet $L$-functions, announced in November 2026 (<a href=\"./capstone-millennium-prizes-story.html#status\">where it stands</a>); the parity problem in sieve theory; Vinogradov's mean-value theorem and Bourgain–Demeter decoupling; recent work on bounded gaps between primes (Maynard, Tao).</p>\n</section>\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<script>\n/* =============================== shared: prime sieve + Li(x) =============================== */\nconst ANT = (function(){\n  const N = 5200;\n  const composite = new Uint8Array(N+1);\n  for(let p=2; p*p<=N; p++) if(!composite[p]) for(let k=p*p; k<=N; k+=p) composite[k] = 1;\n  const primes = [];\n  const isPrime = new Uint8Array(N+1);\n  for(let p=2; p<=N; p++) if(!composite[p]){ primes.push(p); isPrime[p] = 1; }\n  // Li(x) via Simpson's rule on int_2^x dt/log t\n  function Li(x){\n    if(x <= 2) return 0;\n    const M = 200;\n    const h = (x - 2) / M;\n    let s = 1/Math.log(2) + 1/Math.log(x);\n    for(let k=1; k<M; k++){\n      const t = 2 + k*h;\n      s += (k%2 ? 4 : 2) / Math.log(t);\n    }\n    return s * h / 3;\n  }\n  function pi(x){\n    let c = 0;\n    for(let k=0; k<primes.length && primes[k] <= x; k++) c++;\n    return c;\n  }\n  // first 20 imaginary parts of non-trivial zeros of zeta (Riemann zeros, LMFDB)\n  const ZEROS = [\n    14.134725142, 21.022039639, 25.010857580, 30.424876126, 32.935061588,\n    37.586178159, 40.918719012, 43.327073281, 48.005150881, 49.773832478,\n    52.970321478, 56.446247697, 59.347044003, 60.831778525, 65.112544048,\n    67.079810529, 69.546401711, 72.067157674, 75.704690699, 77.144840069\n  ];\n  return {primes, isPrime, Li, pi, ZEROS, N};\n})();\n</script>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pnt"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-explicit"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-zerofree"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dirichlet"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sieves"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bv"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }

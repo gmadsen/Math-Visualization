@@ -1586,6 +1586,15 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Analytic number theory, on the teaching patterns.
+    page: 'analytic-number-theory.html',
+    interact: [
+      { widget: 'w-nt-waves', range: '#nt-k' },
+      { widget: 'w-nt-comet', range: '#nt-n' },
+    ],
+    quiz: 'ant-prime-counting',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
