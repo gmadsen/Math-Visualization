@@ -818,6 +818,38 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Analysis. The figure module js/figures/julia-charts.mjs: an orbit near a fixed point, the Mandelbrot set beside a filled Julia set, Newton's method.
+    page: 'complex-dynamics.html',
+    interact: [
+      { widget: 'w-spiral', keys: '#w-spiral-d', press: Array(3).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-crit', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-crit', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-pair', keys: '#w-pair-p', press: Array(8).fill('ArrowRight') },
+      { widget: 'w-pair', keys: '#w-pair-q', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-newton', keys: '#w-newton-x', press: Array(2).fill('ArrowLeft') },
+      { widget: 'w-newton', keys: '#w-newton-y', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-spiral#1 met', 'prediction w-crit#2 correct', 'goal w-pair#1 met', 'goal w-newton#1 met'],
+    quiz: 'cd-orbits',
+  },
+  {
+    // Probability & statistics. The figure modules js/figures/regression-charts.mjs and weigh-cells.mjs: a line through data, a lever, three groups, shrinking, a weighing plan.
+    page: 'linear-models.html',
+    interact: [
+      { widget: 'w-line', keys: '#w-line-b', press: Array(2).fill('ArrowRight') },
+      { widget: 'w-line', keys: '#w-line-a', press: Array(2).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-short', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-short', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-lever', keys: '#w-lever-z', press: Array(7).fill('ArrowLeft') },
+      { widget: 'w-lever', keys: '#w-lever-u', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-groups', keys: '#w-groups-m', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-shrink', keys: '#w-shrink-l', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-plan', keys: '#w-plan-board [data-cell="10"]', press: ['ArrowRight', 'Enter', 'ArrowDown', 'ArrowRight', 'Enter', 'ArrowDown', 'ArrowLeft', 'ArrowLeft', 'Enter', 'ArrowDown', 'Enter', 'ArrowRight', 'Enter', 'ArrowRight', 'Enter'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-line#1 met', 'prediction w-short#2 correct', 'goal w-lever#1 met', 'goal w-groups#1 met', 'goal w-shrink#1 met', 'goal w-plan#1 met'],
+    quiz: 'lm-model',
+  },
+  {
     // Mathematical physics. The figure module js/figures/field-charts.mjs: flux out of a loop, polarised light, a moving observer, a pushed charge.
     page: 'electromagnetism.html',
     interact: [
@@ -2099,6 +2131,8 @@ const PHONE_PAGES = [
   { page: 'special-functions.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-nodes', 'b']], 'w-nodes') },
   { page: 'integral-transforms.html', phone: true, check: phoneWidthCheck },
   { page: 'electromagnetism.html', phone: true, check: phoneWidthCheck },
+  { page: 'linear-models.html', phone: true, check: phoneWidthCheck },
+  { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
