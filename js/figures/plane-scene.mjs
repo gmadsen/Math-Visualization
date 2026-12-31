@@ -193,7 +193,9 @@ export function layout({ planes, items, handles, taps }, w) {
   /** @type {any[]} */ const captions = [], pictures = [];
   const stroke = (/** @type {string} */ d, /** @type {any} */ i) => strokes.push({ id: `s${strokes.length}`, d, css: css(i.style), chart: i.plane });
   const caption = (/** @type {Pt} */ [x, y], /** @type {any} */ i) => {
-    const size = i.style['font-size'] ?? (narrow ? 14 : 15), half = 0.26 * size * i.s.replace(/[_^{}]/g, '').length;
+    const set = i.style['font-size'] ?? (narrow ? 14 : 15), full = 0.54 * set * i.s.replace(/[_^{}]/g, '').length, room = w - (i.style['text-anchor'] === 'start' ? x : 0);
+    // A line beside the planes that is too wide for a phone gets smaller letters.
+    const size = narrow && i.plane === null && full > room ? Math.max(11, Math.floor((10 * set * room) / full) / 10) : set, half = 0.26 * size * i.s.replace(/[_^{}]/g, '').length;
     if (i.style['text-anchor'] !== 'start') x = Math.max(half, Math.min(w - half, x));
     captions.push({
       id: `t${captions.length}`, text: i.s, html: rich(i.s), [i.style['text-anchor'] === 'start' ? 'left' : 'cx']: r1(x), cy: r1(y - 5), size,
