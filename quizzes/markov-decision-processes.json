@@ -6,34 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which property is the defining feature that makes a controlled process a Markov decision process?",
+          "q": "What must a state contain?",
           "choices": [
-            "The reward is always positive",
-            "The next state and reward depend only on the current state and action, not on the full history",
-            "Every action is available in every state",
-            "The discount factor equals 1"
+            "Everything from the past that matters for the chances of the future",
+            "The whole list of all earlier states and actions, in every case",
+            "Only the last income",
+            "The best action"
           ],
-          "answer": 1,
-          "explain": "The Markov property is that the transition $P(s'\\mid s,a)$ and reward $R(s,a)$ depend only on the current state-action pair, not on how you arrived. That memorylessness is exactly what lets a single value function summarize the future."
+          "answer": 0,
+          "explain": "The chances may depend only on the state and the action now. If something from the past matters, it must be a part of the state."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a policy?",
+          "choices": [
+            "A list of all incomes",
+            "The chance to go from one state to another",
+            "A rule that chooses an allowed action for each state",
+            "The state in which the process starts"
+          ],
+          "answer": 2,
+          "explain": "A policy says for each state what to do. With a fixed policy the process is an ordinary Markov chain."
         },
         {
           "type": "numeric",
-          "q": "In a state $s$ with action $a$, the transition row is $P(s_1\\mid s,a)=0.3$, $P(s_2\\mid s,a)=0.5$. If these are the only reachable states besides $s$ itself, what must $P(s\\mid s,a)$ equal?",
-          "answer": 0.2,
-          "tol": 0.001,
-          "explain": "Each row $P(\\cdot\\mid s,a)$ is a probability distribution over next states, so it must sum to $1$. Here $0.3+0.5=0.8$, leaving $P(s\\mid s,a)=1-0.8=0.2$."
+          "q": "A good machine runs once. What is the expected income of the first two steps together, if a worn machine runs too?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "The first step brings $4$. Then the machine is good or worn with the chance $\\frac12$ each, and the second step brings $\\frac{4+2}2=3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A process has $4$ states, and in each state $3$ actions are allowed. How many policies are there?",
+          "answer": 81,
+          "tol": 0.000001,
+          "explain": "For each of the $4$ states there are $3$ choices, so $3^4=81$.",
+          "hint": "The choices for different states are independent."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that is true about policies in a finite discounted MDP.",
+          "type": "mcq",
+          "q": "After three repairs a machine can never be good again. How can one describe this with a Markov decision process?",
           "choices": [
-            "A deterministic stationary policy is a map π: S → A",
-            "Fixing a policy turns the MDP into an ordinary Markov chain with kernel P^π",
-            "A stochastic policy assigns a probability distribution π(a|s) over actions",
-            "Every policy must change its action choice over time to be useful"
+            "One counts the repairs and makes this number a part of the state.",
+            "One uses a smaller discount factor.",
+            "One makes the repair more expensive.",
+            "This is not possible."
           ],
-          "answer": [0, 1, 2],
-          "explain": "A deterministic stationary policy is a state-to-action map; a stochastic one gives a distribution over actions per state; and once a policy is fixed the MDP reduces to the Markov chain $P^\\pi(s'\\mid s)=\\sum_a\\pi(a\\mid s)P(s'\\mid s,a)$. A useful policy need not change over time — for discounted MDPs a single stationary (time-invariant) policy is optimal."
+          "answer": 0,
+          "explain": "With states like “worn, two repairs so far” the chances depend again only on the state now.",
+          "hint": "What must one know to say what the next repair does?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the figure, why can luck not bring a worn machine back to good while it runs?",
+          "choices": [
+            "The income would be too large.",
+            "The three series of chances are too short.",
+            "The policy forbids it.",
+            "In the model this step has the chance $0$."
+          ],
+          "answer": 3,
+          "explain": "For “worn” and “run” only “worn” and “broken” have a positive chance.",
+          "hint": "Look at the chances $p(s'\\mid\\text{worn},\\text{run})$."
         }
       ]
     },
@@ -42,29 +78,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "A state $s$ self-loops to itself with probability 1 under policy π, earning reward $R=1$ every step, with discount $\\gamma=0.9$. What is $V^\\pi(s)$?",
-          "answer": 10,
-          "tol": 0.05,
-          "explain": "The return is the geometric series $\\sum_{t\\ge 0}\\gamma^t\\cdot 1 = \\frac{1}{1-\\gamma} = \\frac{1}{1-0.9}=10$. Equivalently the Bellman expectation equation $V^\\pi(s)=1+0.9\\,V^\\pi(s)$ solves to $V^\\pi(s)=10$."
+          "q": "A state brings $3$ in every step for ever, and $\\gamma=0.8$. What is its value?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "$V=3+0.8V$, so $V=\\frac3{0.2}=15$."
         },
         {
           "type": "numeric",
-          "q": "Compute one Bellman-expectation backup. Action $a$ in state $s$ has $R(s,a)=5$ and goes to $s'_1$ with prob $0.8$ and $s'_2$ with prob $0.2$. The current value estimates are $V(s'_1)=10$, $V(s'_2)=0$, and $\\gamma=0.9$. What is $Q^\\pi(s,a)=R+\\gamma\\sum P\\cdot V$?",
-          "answer": 12.2,
-          "tol": 0.05,
-          "explain": "$Q^\\pi(s,a)=5+0.9\\,(0.8\\cdot 10 + 0.2\\cdot 0)=5+0.9\\cdot 8 = 5+7.2 = 12.2$."
+          "q": "The good machine has the value $6$, and $\\gamma=\\frac12$. What is the value of the broken machine?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "$-5+\\frac12\\cdot6=-2$."
         },
         {
           "type": "mcq",
-          "q": "Why does the policy-evaluation linear system $(I-\\gamma P^\\pi)V^\\pi = R^\\pi$ have a unique solution for a finite MDP with $\\gamma<1$?",
+          "q": "What does $\\gamma=0$ mean?",
           "choices": [
-            "Because $P^\\pi$ is symmetric",
-            "Because $\\gamma<1$ and $P^\\pi$ is stochastic, so $I-\\gamma P^\\pi$ is invertible",
-            "Because $R^\\pi$ is always nonnegative",
-            "Because there is only one policy"
+            "All incomes count the same.",
+            "The process never ends.",
+            "Only later incomes count.",
+            "Only the income of the first step counts."
+          ],
+          "answer": 3,
+          "explain": "All later incomes are multiplied by a power of $0$. So $V^\\pi(s)=r(s,\\pi(s))$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A state brings $1$ in each step. After each step it stays with the chance $\\frac12$, and with the chance $\\frac12$ it goes to a state that brings nothing for ever. Let $\\gamma=0.8$. What is its value? Give three decimals at least.",
+          "answer": 1.6667,
+          "tol": 0.001,
+          "explain": "$V=1+0.8\\cdot\\frac12V$, so $V=\\frac1{0.6}\\approx1.667$.",
+          "hint": "Write the equation of Bellman for this state."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do the linear equations for a policy have only one solution?",
+          "choices": [
+            "There are more equations than unknowns.",
+            "The largest difference $m$ of two solutions satisfies $m\\le\\gamma m$, and $\\gamma\\lt1$.",
+            "All incomes are positive.",
+            "The policy is a best one."
           ],
           "answer": 1,
-          "explain": "A stochastic matrix has spectral radius $1$, so $\\gamma P^\\pi$ has spectral radius $\\le\\gamma<1$; hence $I-\\gamma P^\\pi$ is invertible and $V^\\pi=(I-\\gamma P^\\pi)^{-1}R^\\pi$ is the unique solution."
+          "explain": "The difference of two solutions is $\\gamma$ times an average of differences. This forces $m=0$. The policy need not be good for this.",
+          "hint": "Compare two solutions at the state where they differ most."
+        },
+        {
+          "type": "mcq",
+          "q": "All incomes get larger by $1$. What happens with the values of a policy?",
+          "choices": [
+            "They all get larger by $1$.",
+            "They all get larger by $\\frac1{1-\\gamma}$.",
+            "They are multiplied by $\\gamma$.",
+            "It depends on the state."
+          ],
+          "answer": 1,
+          "explain": "One more unit in each step is worth $1+\\gamma+\\gamma^2+\\dots=\\frac1{1-\\gamma}$, in every state. So this does not change which policy is best.",
+          "hint": "What is an additional $1$ in every step worth?"
         }
       ]
     },
@@ -72,40 +144,71 @@
       "title": "Bellman optimality",
       "questions": [
         {
+          "type": "numeric",
+          "q": "In a state there are two actions. The first one brings $5$ and leads to a state with $V^*=10$. The second one brings $1$ and leads to a state with $V^*=16$. Let $\\gamma=0.5$. What is $V^*$ of this state?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$5+0.5\\cdot10=10$ and $1+0.5\\cdot16=9$. The larger number is $10$."
+        },
+        {
           "type": "mcq",
-          "q": "How does the Bellman optimality equation differ from the Bellman expectation equation?",
+          "q": "Now $\\gamma=0.9$ in the same question: the first action brings $5$ and leads to the value $10$, the second one brings $1$ and leads to the value $16$. Which one is better?",
           "choices": [
-            "It replaces the discount γ with 1",
-            "It replaces the policy-weighted average over actions with a maximum over actions",
-            "It drops the transition probabilities",
-            "It removes the reward term"
+            "The first one, because it brings more now",
+            "The second one",
+            "Both are equally good.",
+            "It depends on the past."
           ],
           "answer": 1,
-          "explain": "The expectation equation averages over the policy's action distribution; the optimality equation takes $\\max_a$ instead: $V^*(s)=\\max_a\\{R(s,a)+\\gamma\\sum_{s'}P(s'\\mid s,a)V^*(s')\\}$. The max is what makes it nonlinear."
+          "explain": "$5+9=14$ and $1+14.4=15.4$. For a larger $\\gamma$ the future counts more."
         },
         {
           "type": "mcq",
-          "q": "Once $Q^*(s,a)$ is known, how do you extract an optimal policy?",
+          "q": "What can a strategy that remembers the whole past do better than the best policy?",
           "choices": [
-            "Pick the action that minimizes $Q^*(s,a)$",
-            "Pick any action uniformly at random",
-            "Act greedily: $\\pi^*(s)\\in\\arg\\max_a Q^*(s,a)$",
-            "Average all actions weighted by $Q^*$"
+            "It gets more in every process.",
+            "It gets more if there are many states.",
+            "It gets more only for small $\\gamma$.",
+            "Nothing. The best value can be reached with a rule that looks only at the state now."
+          ],
+          "answer": 3,
+          "explain": "In the proof every strategy, also with a memory or with dice, gets at most the solution of the equation. A policy reaches it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$V$ satisfies $V(s)\\ge r(s,a)+\\gamma\\sum_{s'}p(s'\\mid s,a)V(s')$ for all $s$ and $a$, but not always with equality. What follows?",
+          "choices": [
+            "$V=V^*$",
+            "$V\\le V^*$",
+            "$V\\ge V^*$",
+            "Nothing"
           ],
           "answer": 2,
-          "explain": "A greedy policy with respect to the optimal action-values is optimal: $\\pi^*(s)\\in\\arg\\max_a Q^*(s,a)$. (We maximize because rewards are being accumulated.)"
+          "explain": "The first half of the proof uses only this inequality. It shows that no strategy gets more than $V$.",
+          "hint": "Which half of the proof uses only this inequality?"
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that holds for a finite discounted MDP.",
+          "type": "numeric",
+          "q": "A worn machine that runs brings $2$ now. In another factory it brings $x$, and all other numbers are the same, with $\\gamma=\\frac12$ and the values $6$, $2$, $-2$ for good, worn and broken if a worn machine is repaired. Above which $x$ is it better to run it?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "A repair is worth $2$. To run it once is worth $x+\\frac12\\cdot\\frac{2-2}2=x$. So the change is at $x=2$.",
+          "hint": "Compare the two actions for one step, with the given values afterwards."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $Q^*$ useful for somebody who does not know the chances?",
           "choices": [
-            "There always exists a deterministic stationary optimal policy",
-            "An optimal policy is optimal from every start state simultaneously",
-            "The Bellman optimality equation is linear in V*",
-            "V*(s) = max over policies of V^π(s)"
+            "The action with the largest $Q^*(s,a)$ is best, and to find it one needs no chances.",
+            "$Q^*$ contains only the incomes.",
+            "$Q^*$ is always easier to compute than $V^*$.",
+            "$Q^*$ does not depend on $\\gamma$."
           ],
-          "answer": [0, 1, 3],
-          "explain": "Finite discounted MDPs admit a deterministic stationary optimal policy that is optimal from every state, and $V^*(s)=\\max_\\pi V^\\pi(s)$ by definition. The optimality equation is not linear in $V^*$: the $\\max_a$ makes it nonlinear (it has a kink), which is why a matrix inverse does not solve it."
+          "answer": 0,
+          "explain": "From $V^*$ alone one still needs the chances to compare the actions. In $Q^*$ they are already used.",
+          "hint": "What does one need to find the best action from $V^*$?"
         }
       ]
     },
@@ -113,35 +216,66 @@
       "title": "Value iteration & contraction",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Why does value iteration $V_{k+1}=TV_k$ converge to a unique fixed point from any starting $V_0$?",
-          "choices": [
-            "Because $T$ is linear",
-            "Because $T$ is a γ-contraction in the sup-norm, so the Banach fixed-point theorem applies",
-            "Because $V_0$ must be chosen as $V^*$",
-            "Because the state space is infinite"
-          ],
-          "answer": 1,
-          "explain": "$T$ satisfies $\\|TU-TV\\|_\\infty\\le\\gamma\\|U-V\\|_\\infty$ with $\\gamma<1$, a contraction on the complete space $(\\mathbb R^{|S|},\\|\\cdot\\|_\\infty)$. Banach's theorem then gives a unique fixed point ($V^*$) and convergence from any seed."
+          "type": "numeric",
+          "q": "The error at the start is $40$, and $\\gamma=0.5$. What does the bound say after $3$ steps?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$0.5^3\\cdot40=5$."
         },
         {
           "type": "numeric",
-          "q": "Value iteration starts with $\\|V_0 - V^*\\|_\\infty = 10$ and $\\gamma = 0.9$. The guaranteed bound is $\\|V_k - V^*\\|_\\infty \\le \\gamma^k\\|V_0-V^*\\|_\\infty$. What is the bound after $k=2$ steps?",
-          "answer": 8.1,
-          "tol": 0.05,
-          "explain": "$\\gamma^k\\,\\|V_0-V^*\\|_\\infty = 0.9^2\\cdot 10 = 0.81\\cdot 10 = 8.1$. The error shrinks geometrically by a factor of $\\gamma$ each backup."
+          "q": "Value iteration starts with $0$ in all states. What is $V_1$ of the worn machine?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "All later values are $0$, so the best action is the one with the largest income: $\\max(2,-1)=2$."
         },
         {
           "type": "mcq",
-          "q": "How does the discount factor $\\gamma$ affect the convergence rate of value iteration?",
+          "q": "Value iteration starts with very bad numbers. What happens?",
           "choices": [
-            "Larger γ (closer to 1) makes convergence faster",
-            "Larger γ (closer to 1) makes convergence slower",
-            "γ has no effect on the rate",
-            "Convergence only happens when γ = 1"
+            "It ends at a policy that is not the best one.",
+            "It goes to infinity.",
+            "It comes to the best values from every start.",
+            "It stays at the start."
           ],
-          "answer": 1,
-          "explain": "The per-step error contracts by the factor $\\gamma$, so the rate is $\\gamma^k$. As $\\gamma\\to 1$ the contraction weakens toward $1$ and convergence slows dramatically — the price of caring about the distant future."
+          "answer": 2,
+          "explain": "Each step makes the largest error at least by the factor $\\gamma$ smaller, whatever the start is."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Two lists of three numbers differ at each place by at most $2$. What is true for their largest numbers?",
+          "choices": [
+            "They are at the same place.",
+            "They are equal.",
+            "They differ by at most $2$.",
+            "They can differ by $6$."
+          ],
+          "answer": 2,
+          "explain": "The largest number of the first list is at most $2$ more than the number at the same place in the second list, and so at most $2$ more than its largest number. The same holds the other way round.",
+          "hint": "Compare the largest number of one list with its neighbour in the other list."
+        },
+        {
+          "type": "numeric",
+          "q": "In the last step no value changed by more than $0.1$, and $\\gamma=0.9$. How far from $V^*$ are the values at most?",
+          "answer": 0.9,
+          "tol": 0.001,
+          "explain": "$\\frac{0.9}{1-0.9}\\cdot0.1=0.9$. A small change does not mean a small error if $\\gamma$ is near $1$.",
+          "hint": "Use the bound with $\\frac\\gamma{1-\\gamma}$."
+        },
+        {
+          "type": "mcq",
+          "q": "We want the error to become $100$ times smaller. About how many steps does the bound need for $\\gamma=0.9$, compared with $\\gamma=0.99$?",
+          "choices": [
+            "About ten times more",
+            "The same number",
+            "About ten times fewer",
+            "About twice as many"
+          ],
+          "answer": 2,
+          "explain": "The number is $\\frac{\\ln100}{-\\ln\\gamma}$. For $\\gamma=0.9$ this is about $44$, and for $\\gamma=0.99$ about $458$.",
+          "hint": "$-\\ln\\gamma$ is about $1-\\gamma$."
         }
       ]
     },
@@ -150,39 +284,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What two steps make up one round of policy iteration?",
+          "q": "What does one round of policy iteration do?",
           "choices": [
-            "Random restart, then gradient descent",
-            "Policy evaluation (solve V^π), then policy improvement (greedy w.r.t. V^π)",
-            "Sort states, then prune actions",
-            "Take a single Bellman backup, then normalize"
+            "It computes the values of the policy and then takes the best action in each state for these values.",
+            "It changes one value by chance.",
+            "It makes $\\gamma$ larger.",
+            "It tries all policies."
           ],
-          "answer": 1,
-          "explain": "Each round exactly evaluates the current policy ($V^\\pi=(I-\\gamma P^\\pi)^{-1}R^\\pi$), then improves it by acting greedily with respect to that value. Repeat until the policy stops changing."
+          "answer": 0,
+          "explain": "The values come from linear equations. Then each state gets the action that is best if the old policy goes on afterwards."
         },
         {
           "type": "mcq",
-          "q": "Why does policy iteration terminate in finitely many rounds at an exactly optimal policy?",
+          "q": "Why does policy iteration end?",
           "choices": [
-            "Because it only converges in the limit, like value iteration",
-            "Because each round strictly improves the policy and there are only finitely many deterministic policies",
-            "Because γ must equal 0",
-            "Because the value function is always 0"
+            "$\\gamma$ is smaller than $1$, so the values go to $0$.",
+            "It ends only for processes with one action.",
+            "The number of rounds is at most the number of states.",
+            "Each round has better values, and there are only finitely many policies."
           ],
-          "answer": 1,
-          "explain": "The policy improvement theorem guarantees $V^{\\pi_{k+1}}\\ge V^{\\pi_k}$ with strict improvement until the policy is greedy w.r.t. its own value (hence optimal). With only $|A|^{|S|}$ deterministic policies, a strictly improving sequence must stop after finitely many rounds."
+          "answer": 3,
+          "explain": "The values never get smaller, and they get larger at some state as long as the policy changes. So no policy comes twice."
         },
         {
-          "type": "multi-select",
-          "q": "Select every correct contrast between value iteration and policy iteration.",
+          "type": "numeric",
+          "q": "In the example with $\\gamma=0.9$ we start with “good: rest, worn: run”. After how many improvements is the best policy reached?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "First the good machine starts to run. Then the worn machine is repaired."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the first improvement not already repair the worn machine?",
           "choices": [
-            "Value iteration does cheap inexact backups and converges geometrically in the limit",
-            "Policy iteration does an expensive exact evaluation each round but converges in finitely many rounds",
-            "Both are instances of generalized policy iteration",
-            "Policy iteration can never reach the optimal policy"
+            "With the old policy a good machine only rests, so to have a good machine is worth nothing.",
+            "The repair is not allowed in the first round.",
+            "The repair costs more than the income of a good machine.",
+            "Only one state can change in each round."
           ],
-          "answer": [0, 1, 2],
-          "explain": "Value iteration repeats cheap one-step backups, converging only in the limit at rate $\\gamma^k$; policy iteration solves an exact linear system per round but converges in a small finite number of rounds. Both are points on the generalized-policy-iteration spectrum. So policy iteration does reach the optimal policy: it terminates exactly at $\\pi^*$."
+          "answer": 0,
+          "explain": "A repair is worth $-1+0.9\\cdot0=-1$ then, and to run is worth about $-0.45$. The improvement looks only at the values of the old policy.",
+          "hint": "What is the value of “good” for the old policy?"
+        },
+        {
+          "type": "mcq",
+          "q": "The policy $\\pi$ is not changed by “improve”. What do we know?",
+          "choices": [
+            "$\\pi$ is best only for the first state.",
+            "$\\pi$ is best among the policies that differ in one state, but maybe not among all.",
+            "$V^\\pi$ satisfies the equation for the best values, so $\\pi$ is a best policy.",
+            "The start was chosen badly."
+          ],
+          "answer": 2,
+          "explain": "No action is better, so $V^\\pi(s)$ is the maximum over all actions. Only $V^*$ satisfies this equation.",
+          "hint": "Write down what it means that no action is better."
+        },
+        {
+          "type": "numeric",
+          "q": "For $\\gamma=0.9$ and the policy “good: rest, worn: run” the values of worn and broken are $W=2+0.45(W+B)$ and $B=-5$. What is $W$? Give two decimals at least.",
+          "answer": -0.4545,
+          "tol": 0.005,
+          "explain": "$0.55W=2-2.25=-0.25$, so $W\\approx-0.4545$.",
+          "hint": "Put $B=-5$ into the first equation."
         }
       ]
     },
@@ -191,34 +356,59 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For a discount factor $\\gamma = 0.95$, what is the effective horizon $1/(1-\\gamma)$ (in steps)?",
+          "q": "What is the horizon $\\frac1{1-\\gamma}$ for $\\gamma=0.95$?",
           "answer": 20,
-          "tol": 0.1,
-          "explain": "$\\frac{1}{1-\\gamma}=\\frac{1}{1-0.95}=\\frac{1}{0.05}=20$. Rewards much beyond about $20$ steps contribute almost nothing to the discounted return."
+          "tol": 0.000001,
+          "explain": "$\\frac1{0.05}=20$."
         },
         {
           "type": "mcq",
-          "q": "What is the main qualitative difference between the optimal policy of a finite-horizon MDP and that of an infinite-horizon discounted MDP?",
+          "q": "A process ends after a fixed number of steps. What can happen with the best action?",
           "choices": [
-            "The finite-horizon optimal policy is generally time-dependent (nonstationary)",
-            "The finite-horizon MDP has no optimal policy",
-            "The discounted MDP requires a different reward at each state",
-            "There is no difference"
+            "It is the same in all steps.",
+            "It never depends on the state.",
+            "It can depend on the number of steps that are left.",
+            "There is no best action."
           ],
-          "answer": 0,
-          "explain": "With a fixed number $N$ of steps remaining, the best action depends on how many steps are left (solved by backward induction $V_n$), so the optimal policy is time-dependent. In the infinite-horizon discounted case a single stationary policy is optimal."
+          "answer": 2,
+          "explain": "On the last day nobody repairs the machine. With two days left the repair is better."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\gamma=0.5$. An income of $24$ comes after $3$ steps. What is it worth now?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$0.5^3\\cdot24=3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The machine has no discount, and $V_1=(4,2,-5)$ for good, worn and broken. What is $V_2$ of the good machine?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "To run gives $4+\\frac{4+2}2=7$, and to rest gives $0+4=4$.",
+          "hint": "Compare “run” and “rest” with one step left afterwards."
+        },
+        {
+          "type": "numeric",
+          "q": "A machine is in the state “good” for $\\frac34$ of the time and brings $4$ there. For the rest it is “worn” and brings $-1$. What is the average income per step?",
+          "answer": 2.75,
+          "tol": 0.001,
+          "explain": "$\\frac34\\cdot4-\\frac14=\\frac{11}4$."
         },
         {
           "type": "mcq",
-          "q": "The average-reward objective $\\lim_{N\\to\\infty}\\frac1N\\mathbb E[\\sum_{t=0}^{N-1}R_t]$ is best described as:",
+          "q": "An income of $20$ comes in step $3$, or there is $1$ in every step. Why does somebody with $\\gamma=0.95$ choose the steady income, although somebody with $\\gamma=0.8$ waits for the $20$?",
           "choices": [
-            "The same as the discounted objective with γ = 0",
-            "The γ → 1 limit, used when no natural discounting exists",
-            "Always equal to the total undiscounted reward",
-            "Only defined for deterministic MDPs"
+            "For $\\gamma=0.95$ the $20$ is worth less than for $\\gamma=0.8$.",
+            "For $\\gamma$ near $1$ the steady income is worth more than $20$ or nearly so, and the $20$ is a bit less because it is late.",
+            "The two have made a mistake.",
+            "For $\\gamma=0.95$ nobody can wait three steps."
           ],
           "answer": 1,
-          "explain": "Average-reward optimizes the per-step gain and is the $\\gamma\\to 1$ limiting regime; it is used when the process runs indefinitely with no natural discount. The plain undiscounted sum $\\sum_t R_t$ diverges, which is why the per-step average (and its own gain–bias Bellman machinery) is needed."
+          "explain": "For $\\gamma=0.95$ the values are $20$ and about $17.1$. For $\\gamma=0.8$ they are $5$ and about $10.2$.",
+          "hint": "Compute both values for both factors."
         }
       ]
     }

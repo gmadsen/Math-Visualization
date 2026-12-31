@@ -604,6 +604,19 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Markov decision processes. Plane figures of js/figures/decision-planes.mjs: buttons and sliders.
+    page: 'markov-decision-processes.html',
+    interact: [
+      { widget: 'w-mdp-machine', click: '#ma-a [data-v="run"]' },
+      { widget: 'w-mdp-value', range: '#va-y' },
+      { widget: 'w-mdp-change', range: '#ch-y' },
+      { widget: 'w-mdp-steps', range: '#st-k' },
+      { widget: 'w-mdp-improve', click: '#im-go [data-v="go"]' },
+      { widget: 'w-mdp-late', range: '#la-y' },
+    ],
+    quiz: 'mdp-formulation',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
