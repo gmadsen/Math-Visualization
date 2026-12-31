@@ -6,70 +6,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the radius of convergence of $\\sum_{n\\ge 0} z^n/(2^n\\,n)$? (Hint: root test or ratio test.)",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$|c_n|^{1/n} = (1/(2^n n))^{1/n} = (1/2)\\cdot n^{-1/n} \\to 1/2$, so $R = 1/\\limsup|c_n|^{1/n} = 2$."
+          "q": "What is the radius of convergence of the power series of $\\frac1{z-3i}$ around $4$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "The only singular point is $3i$. Its distance from $4$ is $\\sqrt{16+9}=5$."
         },
         {
           "type": "mcq",
-          "q": "Two holomorphic functions $f, g$ on a connected open set $U$ agree on the sequence $z_n = 1/n$ (which accumulates at $0 \\in U$). What can you conclude?",
+          "q": "$f$ and $g$ are holomorphic on the whole plane and agree for all $z$ with $|z|\\lt0.01$. What follows?",
           "choices": [
-            "they agree at the $z_n$ but may differ elsewhere",
-            "they agree on a neighborhood of $0$ only",
-            "$f \\equiv g$ on all of $U$",
-            "nothing; countable agreement is not enough"
+            "$f=g$ only in this small disk",
+            "$f-g$ is a constant that is not $0$",
+            "$f=g$ on the whole plane",
+            "Nothing about other points"
           ],
           "answer": 2,
-          "explain": "The identity theorem: if a holomorphic function on a connected open set vanishes on a set with an accumulation point in $U$, it vanishes identically. Apply to $f-g$."
+          "explain": "They have the same germ at $0$, and the plane is connected."
         },
         {
           "type": "mcq",
-          "q": "The geometric series $\\sum z^n$ defines $1/(1-z)$ for $|z|<1$. Why is $1/(1-z)$, defined on $\\mathbb{C}\\setminus\\{1\\}$, called ‘the’ analytic continuation?",
+          "q": "Why does the series of $\\frac1{1+x^2}$ around $0$ diverge for $x=2$, though the function is smooth there?",
           "choices": [
-            "it happens to be the simplest formula",
-            "because $\\mathbb{C}\\setminus\\{1\\}$ is connected and extensions are unique by the identity theorem",
-            "because the series converges everywhere on $\\mathbb{C}\\setminus\\{1\\}$",
-            "a matter of convention only"
+            "Because of the singular points $i$ and $-i$",
+            "Because the function is too small there",
+            "Because $2$ is not an integer multiple of $\\pi$",
+            "Because the function is not real"
           ],
-          "answer": 1,
-          "explain": "On the connected domain $\\mathbb{C}\\setminus\\{1\\}$ any holomorphic function agreeing with $\\sum z^n$ on the unit disk must equal $1/(1-z)$ by the identity theorem—hence uniqueness."
+          "answer": 0,
+          "explain": "The series converges in a disk, and the disk ends at the nearest singular point. Its distance is $1$."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "The series $\\sum_{n\\ge 0} n!\\,z^n$ has radius of convergence $R$. Enter $R$.",
-          "answer": 0,
-          "tol": 0.000001,
-          "hint": "Apply $1/\\limsup|a_n|^{1/n}$ with $a_n = n!$.",
-          "explain": "By the ratio test $|c_{n+1}/c_n|=(n+1)\\to\\infty$, so $R=0$: the series converges only at $z=0$. This function has no analytic continuation to any open set."
+          "q": "$\\frac1{1+z^2}$ is written as a power series around the real centre $a=\\sqrt3$. What is the radius of convergence?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The distance from $\\sqrt3$ to $i$ is $\\sqrt{3+1}=2$.",
+          "hint": "Where are the singular points?"
         },
         {
           "type": "mcq",
-          "q": "A function $f$ holomorphic on $D(0,1)$ satisfies $f(1/n)=0$ for all $n\\ge 2$. Which conclusion is valid?",
+          "q": "The power series of $\\frac{z^2-1}{z-1}$ around $0$, with the gap at $1$ filled in: what is its radius of convergence?",
           "choices": [
-            "$f$ is identically zero on $D(0,1)$",
-            "$f$ may be nonzero away from the sequence",
-            "$f$ must have a zero of infinite order at $0$",
-            "$f$ cannot be extended past the unit circle"
+            "$1$",
+            "$2$",
+            "$\\frac12$",
+            "It converges everywhere"
           ],
-          "answer": 0,
-          "hint": "Accumulation of zeros at $0$ forces $f \\equiv 0$ by the identity theorem.",
-          "explain": "The sequence $1/n\\to 0\\in D(0,1)$; by the identity theorem, a holomorphic function vanishing on a sequence with an accumulation point inside its domain is identically zero."
-        },
-        {
-          "type": "mcq",
-          "q": "Let $f$ and $g$ be germs at $0$ with $f(z)=\\sum a_n z^n$ and $g(z)=\\sum b_n z^n$, both with radius $R>0$. If $a_n=b_n$ for all even $n$ and $a_n=-b_n$ for all odd $n$, which relation holds?",
-          "choices": [
-            "$g(z)=f(-z)$",
-            "$g(z)=-f(z)$",
-            "$g(z)=\\overline{f(z)}$",
-            "$g(z)=f(z^2)$"
-          ],
-          "answer": 0,
-          "hint": "Even-coefficient agreement constrains $f(z) + f(-z)$ but not the odd part.",
-          "explain": "$f(-z)=\\sum a_n(-z)^n=\\sum a_n(-1)^n z^n$. For even $n$, $(-1)^n=1$ giving $a_n$; for odd $n$, $(-1)^n=-1$ giving $-a_n=b_n$. So $g(z)=f(-z)$."
+          "answer": 3,
+          "explain": "The quotient is $z+1$. The point $1$ is no singular point, because the function extends to it.",
+          "hint": "Divide first."
         }
       ]
     },
@@ -78,71 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "You continue the principal branch of $\\log z$ along the semicircle from $1$ around $0$ to $-1$ in the upper half plane. What value do you arrive at?",
+          "q": "Where may the next centre lie in a chain of disks?",
           "choices": [
-            "$0$",
-            "$i\\pi$",
-            "$-i\\pi$",
-            "$2\\pi i$"
+            "Anywhere in the plane",
+            "In the last disk",
+            "Only on the real line",
+            "At a singular point"
           ],
           "answer": 1,
-          "explain": "$\\log z = \\ln|z| + i\\arg z$; along the upper arc $\\arg$ moves continuously from $0$ to $\\pi$. So you arrive at $\\ln 1 + i\\pi = i\\pi$."
+          "explain": "There the last series gives the values and all derivatives, so we can write down the new series."
         },
         {
           "type": "mcq",
-          "q": "Weierstrass disk-chaining: if $f$ has germ at $a$ with radius $r$, and the next center $b$ lies at distance $d < r$, which of the following guarantees a valid continuation step?",
+          "q": "The germ of $\\sqrt z$ with the value $1$ at $1$ is continued along the upper half circle to $-1$. What is its value there?",
           "choices": [
-            "the next germ's radius is at least $d$",
-            "the new germ agrees with $f$ on the overlap $D(a,r)\\cap D(b,?)$",
-            "the new series is obtained by re-expanding $f$ at $b$, and its radius of convergence is at least $r-d$",
-            "nothing beyond continuity is required"
+            "$-1$",
+            "$1$",
+            "$-i$",
+            "$i$"
           ],
-          "answer": 2,
-          "hint": "How far is $b$ from the boundary of $D(a,r)$, and what does that say about the radius of convergence of the series re-expanded at $b$?",
-          "explain": "Re-expanding $f$ in powers of $(z-b)$ gives a series with radius of convergence at least $r-d$ (the distance from $b$ to the boundary of $D(a,r)$); the germs agree on the nonempty intersection, so the chain step is legitimate."
+          "answer": 3,
+          "explain": "The angle grows from $0$ to $\\pi$, and the angle of the root from $0$ to $\\frac\\pi2$."
         },
         {
-          "type": "numeric",
-          "q": "Starting from the principal branch of $\\sqrt{z}$ near $z=1$, continue along the circle $|z|=1$ once counter-clockwise back to $z=1$. The new value at $1$ is $(-1)^k$ for $k = $?",
-          "answer": 1,
-          "tol": 0.0001,
-          "explain": "$\\sqrt{z} = e^{(\\log z)/2}$ picks up $e^{i\\pi} = -1$ after one full loop; so $k=1$ and $\\sqrt{1}$ becomes $-1$."
+          "type": "mcq",
+          "q": "A germ satisfies $f'=f$. What do we know about its continuation along a path?",
+          "choices": [
+            "It satisfies $f'=f$ too",
+            "It satisfies $f'=-f$",
+            "It is $0$",
+            "It satisfies no equation"
+          ],
+          "answer": 0,
+          "explain": "$f'-f$ is $0$ in the first disk. By the identity theorem it is $0$ in each disk of the chain."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "Start with the principal branch of $\\log z$ at $z_0=1$. Continue along the path $\\gamma(t)=e^{-4\\pi i t}$ for $t\\in[0,1]$ (two full clockwise loops). The value at the end of the path is $\\log 1=k\\pi i$. What is $k$?",
-          "answer": -4,
-          "tol": 0.000001,
-          "hint": "Each full clockwise loop subtracts $2\\pi i$ from the log.",
-          "explain": "Along the path the continued logarithm is $\\log\\gamma(t)=-4\\pi i t$, since this is continuous and equals $0$ at $t=0$. At $t=1$ it is $-4\\pi i$, so $k=-4$. Each clockwise loop contributes $-2\\pi i$."
+          "q": "We walk with $\\sqrt z$ from $4$, where it has the value $2$, once around $0$ and then on to $9$. What is the value at $9$?",
+          "answer": -3,
+          "tol": 0.001,
+          "explain": "After one round the value at $4$ is $-2$. From there it changes continuously to $-3$.",
+          "hint": "What is the value when we are back at $4$?"
         },
         {
-          "type": "mcq",
-          "q": "You disk-chain the principal log from $z_0=1$ along a path that goes: first counterclockwise halfway around $0$ to $z=-1$ (upper half-plane), then straight to $z=-2$, then counterclockwise $3/4$ of the way around $0$ on $|z|=2$, ending at $z=2i$. What is $\\operatorname{Im}(\\log(2i))$ at the end?",
-          "choices": [
-            "$\\pi/2$",
-            "$5\\pi/2$",
-            "$3\\pi/2$",
-            "$-3\\pi/2$"
-          ],
-          "answer": 1,
-          "hint": "Track the argument of $z$ continuously along each of the three pieces, without resetting it when the path crosses the negative real axis.",
-          "explain": "Follow the argument continuously. It starts at $0$ and grows to $\\pi$ on the half circle to $-1$. It stays at $\\pi$ on the segment to $-2$. The $3/4$ turn adds $3\\pi/2$, so it ends at $\\pi+3\\pi/2=5\\pi/2$, and the continued value is $\\ln 2+\\frac{5\\pi}{2}i$. The principal value has $\\pi/2$. The two differ by $2\\pi$ because the path has gone once around $0$ and crossed the cut."
-        },
-        {
-          "type": "mcq",
-          "q": "The Weierstrass disk-chain for $\\sqrt{z}$ starting at $z_0=4$ with $\\sqrt{4}=2$ reaches $z=9$ by two routes: Route A goes through the upper half-plane; Route B goes entirely through the lower half-plane. The values differ by a factor of:",
-          "choices": [
-            "$1$ (they agree)",
-            "$-1$",
-            "$i$",
-            "$e^{i\\pi/2}$"
-          ],
-          "answer": 0,
-          "hint": "Going through $-1$ versus through $0$ sees different monodromy.",
-          "explain": "Both routes stay in $\\mathbb{C}\\setminus\\{0\\}$ and neither encircles the branch point $z=0$; they are homotopic in the punctured plane. By the monodromy theorem (or by direct calculation: $e^{(\\log 9)/2}=3$ regardless of path that doesn't loop around $0$), the two chains reach the same value $+3$. A loop that encircles $0$ would introduce a factor of $-1$, but neither route here does so."
+          "type": "numeric",
+          "q": "How many different values can $\\sqrt[3]z$ have at the point $8$ after continuation along closed paths that do not meet $0$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The values are $2$, $2\\omega$ and $2\\omega^2$ with $\\omega=e^{2\\pi i/3}$. Each satisfies $w^3=8$.",
+          "hint": "Which equation do all continuations satisfy?"
         }
       ]
     },
@@ -151,70 +124,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The monodromy theorem says: if $U$ is simply connected and a germ at $p\\in U$ continues along every path in $U$, then…",
+          "q": "What does $\\log z$ gain if we walk once around $0$ against the clock?",
           "choices": [
-            "the continuation depends only on endpoints (path-independent)",
-            "$U$ must equal $\\mathbb{C}$",
-            "the continuation is bounded",
-            "$U$ has trivial homology in every degree"
+            "Nothing",
+            "$2\\pi i$",
+            "$\\pi$",
+            "A factor $-1$"
           ],
-          "answer": 0,
-          "explain": "Simply connected means any two paths with the same endpoints are homotopic; the continuation is a locally constant function of the homotopy class of the path."
-        },
-        {
-          "type": "numeric",
-          "q": "Continue the principal branch of $\\log z$ along the loop $\\gamma(t)=e^{2\\pi i t}$, $t\\in[0,1]$. By how much does $\\log z$ change after one loop? Enter the imaginary part divided by $\\pi$.",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$\\log$ picks up $2\\pi i$ per full loop around $0$; imaginary part / $\\pi = 2$. This is the monodromy generator of $\\pi_1(\\mathbb{C}^*)\\cong\\mathbb{Z}$."
+          "answer": 1,
+          "explain": "The imaginary part of the logarithm is the angle, and it grows by $2\\pi$."
         },
         {
           "type": "mcq",
-          "q": "Why does $\\sqrt{z}$ become single-valued on $\\mathbb{C}\\setminus(-\\infty, 0]$ but not on $\\mathbb{C}\\setminus\\{0\\}$?",
+          "q": "On which region is there a holomorphic $\\log z$ with a single value at each point?",
           "choices": [
-            "because removing the negative real axis makes the domain simply connected",
-            "because $\\sqrt{z}$ happens to have no pole there",
-            "because $\\sqrt{z}$ is analytic only on slit planes",
-            "because of analytic continuation around $z=-1$"
+            "The plane without $0$",
+            "The plane without the real numbers $x\\le0$",
+            "The ring $1\\lt|z|\\lt2$",
+            "The disk $|z|\\lt1$ without $0$"
           ],
-          "answer": 0,
-          "explain": "A slit plane $\\mathbb{C}\\setminus(-\\infty,0]$ is simply connected, so monodromy forces $\\sqrt{z}$ to be single-valued. On the punctured plane $\\pi_1=\\mathbb{Z}$ and one loop around $0$ swaps the two branches."
+          "answer": 1,
+          "explain": "This region is simply connected and does not contain $0$. In the other three we can walk around $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "A germ can be continued along all paths in a disk. What does the monodromy theorem say?",
+          "choices": [
+            "The value depends on the length of the path",
+            "The germ has a branch point in the disk",
+            "The germ is constant",
+            "The value at each point does not depend on the path"
+          ],
+          "answer": 3,
+          "explain": "A disk is simply connected, so all paths with the same ends can be deformed into each other."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $U=\\mathbb{C}\\setminus((-\\infty,0]\\cup[1,\\infty))$. A germ at $1/2$ can be continued along every path in $U$, but the continuation is NOT single-valued. Which topological property of $U$ accounts for this?",
+          "q": "We continue $\\sqrt{z(z-1)(z-2)}$ along a circle that goes once around all three points $0,1,2$. What happens?",
           "choices": [
-            "$U$ is not connected",
-            "$U$ is not simply connected — $\\pi_1(U)\\neq 0$",
-            "$U$ is bounded",
-            "$U$ contains no open disk"
+            "The sign changes",
+            "The value is multiplied by $i$",
+            "It gains $2\\pi i$",
+            "The value stays the same"
           ],
-          "answer": 1,
-          "hint": "Simply connected domains give single-valued continuations; $U$ is not simply connected.",
-          "explain": "$U$ has two punctures (one at $0$ and one at $1$ from the two removed rays meeting them), so $\\pi_1(U)\\cong\\mathbb{Z}*\\mathbb{Z}$ (free product) or a rank-2 free group. The monodromy theorem fails precisely because $U$ is not simply connected."
+          "answer": 0,
+          "explain": "Each of the three points changes the sign once, and $(-1)^3=-1$.",
+          "hint": "What does each single point do?"
         },
         {
           "type": "numeric",
-          "q": "Continue $\\log z$ starting at $z_0=1$ (value $0$) along the figure-eight path: counterclockwise around $z=0$ once, then clockwise around $z=2$ once. Taking $2\\pi i$ per CCW loop around a point, the total change in $\\log z$ (imaginary part divided by $\\pi$) is:",
-          "answer": 2,
-          "tol": 0.000001,
-          "hint": "The figure-eight winding around $0$ and $-1$ differently gives total winding zero.",
-          "explain": "CCW around $z=0$ contributes $+2\\pi i$ (imaginary part $+2\\pi$). The clockwise loop around $z=2$ does NOT encircle the branch point $z=0$, so $\\log z$ picks up no monodromy from it. Total imaginary change $=2\\pi$; divided by $\\pi$ gives $2$."
-        },
-        {
-          "type": "mcq",
-          "q": "For $f(z)=z^{1/3}$, a single CCW loop around $0$ multiplies the value by $e^{2\\pi i/3}$. How many CCW loops are needed to return to the original branch?",
-          "choices": [
-            "2",
-            "3",
-            "6",
-            "it never returns"
-          ],
-          "answer": 1,
-          "hint": "You need three loops so the cube of the primitive cube root equals $1$.",
-          "explain": "$(e^{2\\pi i/3})^3=e^{2\\pi i}=1$. After $3$ full CCW loops the monodromy is trivial and we return to the starting branch."
+          "q": "A path goes twice around $1$ against the clock and once around $-1$ with the clock. By which multiple of $2\\pi i$ does $\\log\\frac{z-1}{z+1}$ change?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The two turns around $1$ add $2$. The turn around $-1$ with the clock adds $-(-1)=1$.",
+          "hint": "The logarithm is $\\log(z-1)-\\log(z+1)$."
         }
       ]
     },
@@ -223,70 +188,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $f$ be holomorphic on the upper half disk $D^+=\\{|z|<1,\\,\\operatorname{Im}z>0\\}$, extend continuously to the diameter $(-1,1)$, and take real values on that diameter. The Schwarz extension to $D^-$ is given by…",
+          "q": "$f$ is holomorphic on the plane and real on the real line, and $f(1+2i)=3-i$. What is $f(1-2i)$?",
           "choices": [
-            "$f(\\bar z)$",
-            "$\\overline{f(\\bar z)}$",
-            "$\\overline{f(z)}$",
-            "$-f(\\bar z)$"
+            "$3-i$",
+            "$-3+i$",
+            "$3+i$",
+            "$-3-i$"
           ],
-          "answer": 1,
-          "explain": "Define $\\tilde f(z)=\\overline{f(\\bar z)}$ on $D^-$. This is holomorphic there (the composition of two antiholomorphic maps is holomorphic) and matches $f$ on the real boundary because $f$ is real there."
+          "answer": 2,
+          "explain": "$f(\\bar z)=\\overline{f(z)}$, and the mirror image of $3-i$ is $3+i$."
         },
         {
           "type": "mcq",
-          "q": "Which of these boundary-value situations does the Schwarz reflection principle NOT apply to directly?",
+          "q": "Which condition on the real line does the reflection principle need?",
           "choices": [
-            "$f$ real-valued on a real segment",
-            "$f$ sending a circular arc to another circular arc (with a Möbius pre/post-composition)",
-            "$f$ with essential singularity on the boundary arc",
-            "$f$ purely imaginary on a real segment"
+            "$f$ is $0$ there",
+            "$f$ has no zeros there",
+            "$f$ has real values there",
+            "$f$ is bounded there"
           ],
           "answer": 2,
-          "explain": "Schwarz reflection needs continuous boundary values mapping onto a real-analytic arc (line, circle, or general analytic curve after a Möbius twist). Essential singularities do not extend continuously to the boundary, so the principle fails."
+          "explain": "Then both parts agree on the line, because real numbers are their own mirror images."
         },
         {
-          "type": "numeric",
-          "q": "If $f$ is holomorphic on $D^+$, continuous on its closure, and takes real values on $(-1,1)$, and $f(i/2)=3+4i$, then the extension satisfies $\\tilde f(-i/2) = a+bi$ with $b = $?",
-          "answer": -4,
-          "tol": 0.000001,
-          "explain": "$\\tilde f(z) = \\overline{f(\\bar z)}$. With $z=-i/2$, $\\bar z = i/2$, so $\\tilde f(-i/2) = \\overline{f(i/2)} = \\overline{3+4i} = 3-4i$; imaginary part $-4$."
+          "type": "mcq",
+          "q": "Which of these functions satisfies $f(\\bar z)=\\overline{f(z)}$ for all $z$?",
+          "choices": [
+            "$z^3-2z$",
+            "$iz^2$",
+            "$z+i$",
+            "$(1+i)z$"
+          ],
+          "answer": 0,
+          "explain": "Its coefficients are real, so it is real on the real line."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Suppose $f$ is holomorphic on $D^+$, continuous on $\\overline{D^+}$, real on $(-1,1)$, and $f$ has zeros at $z_k = i/k$ for $k=1,2,3,\\ldots$ (all accumulating at $0$). What happens when you try to Schwarz-reflect $f$?",
+          "q": "$f$ is holomorphic on the plane and real on the real line, and $f(2+i)=0$. Which other zero do we know?",
           "choices": [
-            "the reflection $\\tilde f$ is well-defined and holomorphic on $D$",
-            "the extension forces $\\tilde f\\equiv 0$ on all of $D$ by the identity theorem",
-            "the reflection is only continuous, not holomorphic, on the real axis",
-            "the reflection produces a meromorphic function with poles at $-i/k$"
+            "$-2-i$",
+            "$-2+i$",
+            "None",
+            "$2-i$"
           ],
-          "answer": 1,
-          "hint": "Reflect zeros across the real axis to get conjugate zeros.",
-          "explain": "Schwarz reflection gives $\\tilde f(z)=\\overline{f(\\bar z)}$ on $D^-$, and $\\tilde f = f$ on the real segment. The resulting extension is holomorphic on all of $D$. By the identity theorem, $\\tilde f$ vanishes on the accumulation sequence $\\{i/k\\}\\cup\\{-i/k\\}$ accumulating at $0\\in D$, forcing $\\tilde f\\equiv 0$ on the connected disk $D$."
+          "answer": 3,
+          "explain": "$f(2-i)=\\overline{f(2+i)}=\\overline0=0$. So the zeros that are not real come in pairs.",
+          "hint": "Take the mirror image of the point."
         },
         {
-          "type": "complex",
-          "q": "Let $f$ be holomorphic on the upper half of the disk $|z|<1$, continuous up to the arc $\\{|z|=1,\\ \\operatorname{Im}z>0\\}$, and real on that arc. Schwarz reflection extends $f$ across the arc to a function $\\tilde f$. If $f(\\tfrac12 e^{i\\pi/4})=3+2i$, what is $\\tilde f(2e^{i\\pi/4})$?",
-          "answer": [3, -2],
-          "tol": 0.000001,
-          "hint": "Reflection in the unit circle sends $z$ to $1/\\bar z$. The value is conjugated too, as in reflection across the real axis.",
-          "explain": "The extension outside the disk is $\\tilde f(z)=\\overline{f(1/\\bar z)}$. It is holomorphic, and it agrees with $f$ on the arc, because there $1/\\bar z=z$ and $f$ is real. For $z=2e^{i\\pi/4}$, $1/\\bar z=1/(2e^{-i\\pi/4})=\\tfrac12e^{i\\pi/4}$. So $\\tilde f(2e^{i\\pi/4})=\\overline{3+2i}=3-2i$."
-        },
-        {
-          "type": "mcq",
-          "q": "The Schwarz reflection principle can be generalized: if $f$ maps an arc $\\gamma$ analytically onto another arc $\\sigma$, a holomorphic extension across $\\gamma$ is obtained via Möbius transformations. Which key property of $\\gamma$ and $\\sigma$ must hold?",
-          "choices": [
-            "both must be straight lines",
-            "both must be real-analytic arcs (lines or circles suffice)",
-            "$\\gamma$ must be a circle and $\\sigma$ must be a line",
-            "both must lie in the unit disk"
-          ],
-          "answer": 1,
-          "hint": "Parametrize the arcs analytically and reduce to Schwarz reflection on half-planes.",
-          "explain": "The generalized Schwarz reflection works whenever $\\gamma$ and $\\sigma$ are real-analytic arcs. In practice, lines and circles cover most cases: conjugate across $\\gamma$ and apply the Möbius map that sends $\\gamma\\to\\mathbb{R}$, reflect, then apply its inverse composed with the map sending $\\mathbb{R}\\to\\sigma$."
+          "type": "numeric",
+          "q": "$f$ is holomorphic on the plane and has purely imaginary values on the real line, and $f(i)=2+5i$. What is the real part of $f(-i)$?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "$g=if$ is real on the real line. $g(i)=-5+2i$, so $g(-i)=-5-2i$, and $f(-i)=-ig(-i)=-2+5i$.",
+          "hint": "Multiply $f$ by $i$ first."
         }
       ]
     },
@@ -295,70 +252,185 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Riemann's integral representation $\\pi^{-s/2}\\Gamma(s/2)\\zeta(s) = \\tfrac12\\int_0^\\infty (\\theta(x)-1)\\,x^{s/2-1}dx$ converges for $\\operatorname{Re}(s)>1$. What step turns this into an entire-minus-poles meromorphic formula on all of $\\mathbb{C}$?",
+          "q": "Which map of the plane belongs to the symmetry of $\\Lambda$?",
           "choices": [
-            "differentiating under the integral",
-            "splitting at $x=1$ and using the theta transformation $\\theta(1/x)=\\sqrt{x}\\,\\theta(x)$ on $(0,1)$",
-            "replacing $\\theta(x)$ by its $q$-expansion",
-            "applying the residue theorem to the Mellin kernel"
+            "The reflection in the real line",
+            "The half turn around $\\frac12$",
+            "The shift by $1$",
+            "The half turn around $0$"
           ],
           "answer": 1,
-          "explain": "Split $\\int_0^1 + \\int_1^\\infty$, change variable $x\\to 1/x$ on $(0,1)$, and use $\\theta(1/x)=\\sqrt{x}\\,\\theta(x)$. The $\\int_1^\\infty$ piece converges for ALL $s$, and the explicit $1/s(s-1)$ poles show up as boundary terms."
+          "explain": "$s\\mapsto1-s$ fixes $\\frac12$ and turns the plane by $180$ degrees around it."
         },
         {
           "type": "mcq",
-          "q": "The completed zeta function is $\\xi(s) = \\tfrac12 s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$. What is the functional equation?",
+          "q": "Where does the proof use the symmetry of the theta function?",
           "choices": [
-            "$\\xi(s) = -\\xi(1-s)$",
-            "$\\xi(s) = \\xi(1-s)$",
-            "$\\xi(s) = \\xi(-s)$",
-            "$\\xi(s)\\xi(1-s) = 1$"
+            "To show that $\\zeta$ has no zeros for $\\operatorname{Re}s\\gt1$",
+            "To turn the integral from $0$ to $1$ into an integral from $1$ to infinity",
+            "To define the gamma function",
+            "To show that the series converges"
           ],
           "answer": 1,
-          "explain": "The Riemann integral is visibly symmetric under $s\\mapsto 1-s$ after the theta-transformation step; the factor $s(s-1)$ clears the two poles. Result: $\\xi(s)=\\xi(1-s)$."
+          "explain": "Near to $0$ the function $\\omega$ is large. The symmetry moves this part to large $x$, where $\\omega$ is very small."
         },
         {
+          "type": "mcq",
+          "q": "Which numbers are zeros of $\\zeta$?",
+          "choices": [
+            "$2$ and $4$",
+            "$-1$ and $-3$",
+            "$0$ and $1$",
+            "$-2$ and $-4$"
+          ],
+          "answer": 3,
+          "explain": "There $\\Gamma(\\frac s2)$ has poles, but $\\Lambda$ does not. So $\\zeta$ must be $0$."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "Use $\\xi(s)=\\xi(1-s)$ and $\\zeta(2)=\\pi^2/6$ to compute $\\zeta(-1)$. (Hint: $\\Gamma(1/2)=\\sqrt\\pi$, $\\Gamma(-1/2)=-2\\sqrt\\pi$.) Enter a decimal.",
-          "answer": -0.0833333333,
-          "tol": 0.0001,
-          "explain": "$\\xi(2)=\\xi(-1)$ gives $\\tfrac12\\cdot 2\\cdot 1\\cdot \\pi^{-1}\\Gamma(1)\\zeta(2) = \\tfrac12\\cdot(-1)\\cdot(-2)\\pi^{1/2}\\Gamma(-1/2)\\zeta(-1)$. Plugging in, $\\pi^{-1}\\cdot\\pi^2/6 = \\pi^{1/2}\\cdot(-2\\sqrt\\pi)\\zeta(-1) = -2\\pi\\,\\zeta(-1)$, so $\\zeta(-1) = -\\pi/(6)\\cdot 1/(2\\pi) = -1/12$."
+          "q": "$\\Lambda(-1)=\\Lambda(2)=\\pi^{-1}\\Gamma(1)\\,\\zeta(2)=\\frac\\pi6$. We also have $\\Lambda(-1)=\\pi^{1/2}\\,\\Gamma(-\\frac12)\\,\\zeta(-1)$ with $\\Gamma(-\\frac12)=-2\\sqrt\\pi$. What is $\\zeta(-1)$? Give three digits after the point.",
+          "answer": -0.083,
+          "tol": 0.0006,
+          "explain": "$\\frac\\pi6=-2\\pi\\,\\zeta(-1)$, so $\\zeta(-1)=-\\frac1{12}\\approx-0.083$.",
+          "hint": "Put both formulas for $\\Lambda(-1)$ together."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\Lambda$ is negative at $\\frac12+14i$ and positive at $\\frac12+15i$. What follows?",
+          "choices": [
+            "$\\zeta$ has a zero on the line between these two points",
+            "$\\zeta$ has no zero in the strip",
+            "$\\Lambda$ is not real on this line",
+            "$\\zeta$ has a pole in between"
+          ],
+          "answer": 0,
+          "explain": "On this line $\\Lambda$ is real and continuous, so it is $0$ somewhere in between. The other factors $\\pi^{-s/2}$ and $\\Gamma(\\frac s2)$ are never $0$.",
+          "hint": "$\\Lambda$ is a continuous real function on the line."
+        }
+      ]
+    },
+    "ac-natural-boundary": {
+      "title": "Natural boundaries",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is a natural boundary?",
+          "choices": [
+            "A border with exactly one singular point",
+            "A border on which the function is $0$",
+            "A border that no continuation can cross at any place",
+            "The border of any disk of convergence"
+          ],
+          "answer": 2,
+          "explain": "For $\\frac1{1-z}$ the unit circle is the border of the disk of convergence, but we can cross it everywhere except at $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "$f(z)=z+z^2+z^4+z^8+\\cdots$. What is $f(z)-f(z^2)$?",
+          "choices": [
+            "$z$",
+            "$z^2$",
+            "$0$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explain": "$f(z^2)=z^2+z^4+z^8+\\cdots$. This is $f(z)$ without the first term."
+        },
+        {
+          "type": "mcq",
+          "q": "For which series does the gap theorem of Hadamard give a natural boundary?",
+          "choices": [
+            "$\\sum z^k$",
+            "$\\sum z^{2k}$",
+            "$\\sum z^{3^k}$",
+            "$\\sum z^{k^2}$"
+          ],
+          "answer": 2,
+          "explain": "Here each exponent is $3$ times the one before. For $k^2$ the quotients $\\frac{(k+1)^2}{k^2}$ tend to $1$, so this theorem says nothing."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In the proof that $\\zeta(s)$ extends meromorphically to $\\mathbb{C}$, one splits $\\int_0^\\infty (\\theta(x)-1)x^{s/2-1}dx = \\int_0^1 + \\int_1^\\infty$. After substituting $x\\to 1/x$ in the $(0,1)$ piece and applying $\\theta(1/x)=\\sqrt{x}\\,\\theta(x)$, the resulting formula is symmetric under $s\\mapsto 1-s$. Which part of the argument crucially requires absolute convergence for $\\operatorname{Re}s>1$ before the analytic continuation is valid?",
+          "q": "$f(z)=\\sum z^{2^k}$. At which point of the unit circle does the argument with $f(z)=z+f(z^2)$ not show directly that $f$ is unbounded?",
           "choices": [
-            "the Jacobi identity $\\theta(1/x)=\\sqrt{x}\\,\\theta(x)$",
-            "dominating $|\\theta(x)-1|$ by $e^{-\\pi x}$ to justify exchanging sum and integral for $\\operatorname{Re}s>1$",
-            "the partial fraction expansion of $\\Gamma(s/2)$",
-            "Cauchy's theorem on the strip $0<\\operatorname{Re}s<1$"
+            "$-1$",
+            "$i$",
+            "$e^{2\\pi i/8}$",
+            "$e^{2\\pi i/3}$"
           ],
-          "answer": 1,
-          "hint": "Split at $x=1$ to isolate the divergence and apply the theta functional equation.",
-          "explain": "For $\\operatorname{Re}s>1$, the rapid decay $\\theta(x)-1=O(e^{-\\pi x})$ as $x\\to\\infty$ and $O(x^{-1/2})$ as $x\\to 0^+$ (after the theta transform) justifies interchanging sum and Mellin integral. This absolute-convergence step anchors the entire analytic continuation."
+          "answer": 3,
+          "explain": "The other three have a power $w^{2^m}=1$. For $w=e^{2\\pi i/3}$ the squares go back and forth between $w^2$ and $w$. Still there is no continuation there, because points of the first kind are near.",
+          "hint": "Square each point again and again."
         },
         {
           "type": "numeric",
-          "q": "The trivial zeros of $\\zeta(s)$ are at $s=-2,-4,-6,\\ldots$. Use the functional equation $\\xi(s)=\\xi(1-s)$ to determine the value of $\\zeta(s)$ at $s=0$ up to the simple pole of $\\Gamma(s/2)$ there. The residue of $\\Gamma(s/2)$ at $s=0$ is $2$. Given $\\xi(0)=\\xi(1)=1/2$, compute $\\zeta(0)$ from $\\xi(0) = \\frac{1}{2}\\cdot 0\\cdot(-1)\\cdot\\pi^0\\cdot\\Gamma(0)\\cdot\\zeta(0)$... Actually use $\\lim_{s\\to 0}\\tfrac{1}{2}s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)=1/2$. With $\\Gamma(s/2)\\approx 2/s$ near $s=0$, find $\\zeta(0)$.",
-          "answer": -0.5,
-          "tol": 0.0001,
-          "hint": "At $s = -2$ the left side vanishes; track the gamma pole on the right.",
-          "explain": "$\\xi(0)=1/2$. Near $s=0$: $\\tfrac12 s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)\\approx\\tfrac12\\cdot s\\cdot(-1)\\cdot 1\\cdot(2/s)\\cdot\\zeta(0)=-\\zeta(0)$. Setting this equal to $1/2$ gives $\\zeta(0)=-1/2$."
+          "q": "All terms of $f(x)=x+x^2+x^4+\\cdots$ are positive for $0\\lt x\\lt1$. What is the smallest $m$ for which the first $m$ terms alone tend to a value above $100$ as $x\\to1$?",
+          "answer": 101,
+          "tol": 0.001,
+          "explain": "Each term tends to $1$. So the first $m$ terms tend to $m$. This shows that $f$ is unbounded.",
+          "hint": "What is the limit of a single term?"
+        }
+      ]
+    },
+    "ac-zeta-strip": {
+      "title": "Zeta beyond its series",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "For which $s$ does the series $\\sum n^{-s}$ converge?",
+          "choices": [
+            "$\\operatorname{Re}s\\gt1$",
+            "$\\operatorname{Re}s\\gt0$",
+            "All $s\\ne1$",
+            "$|s|\\lt1$"
+          ],
+          "answer": 0,
+          "explain": "For the other numbers the function $\\zeta$ is defined by continuation, not by this series."
         },
         {
           "type": "mcq",
-          "q": "Order these steps in Riemann's analytic continuation of $\\zeta(s)$ correctly: (P) apply $\\theta(1/x)=\\sqrt{x}\\,\\theta(x)$ to the $(0,1)$ integral; (Q) write $\\Gamma(s/2)\\zeta(s)\\pi^{-s/2}$ as a Mellin transform of $\\theta(x)-1$; (R) split the Mellin integral at $x=1$; (S) observe symmetry under $s\\mapsto 1-s$.",
+          "q": "What does $\\zeta$ do at $s=1$?",
           "choices": [
-            "Q → R → P → S",
-            "R → Q → S → P",
-            "P → Q → R → S",
-            "Q → P → R → S"
+            "It is $0$",
+            "It has a branch point",
+            "It has the value $-\\frac12$",
+            "It has a simple pole with the residue $1$"
           ],
-          "answer": 0,
-          "hint": "Apply the theta transformation first, then flip the integration limits.",
-          "explain": "First (Q) express $\\Gamma(s/2)\\zeta(s)\\pi^{-s/2}$ as the Mellin integral of $\\theta(x)-1$. Then (R) split at $x=1$. Then (P) substitute $x\\to 1/x$ and use the theta functional equation on the $(0,1)$ piece. Finally (S) read off the $s\\mapsto 1-s$ symmetry from the merged formula."
+          "answer": 3,
+          "explain": "$\\zeta(s)-\\frac1{s-1}$ is holomorphic near to $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two people extend $\\zeta$ to $\\operatorname{Re}s\\gt0$, $s\\ne1$, with different formulas. What do we know?",
+          "choices": [
+            "One of them made a mistake",
+            "They found the same function",
+            "Their functions differ by a constant",
+            "Their functions agree only for real $s$"
+          ],
+          "answer": 1,
+          "explain": "This is the identity theorem. Both functions agree for $\\operatorname{Re}s\\gt1$, and the region is connected."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The difference in the figure tends to $\\zeta(s)-\\frac1{s-1}$. What is the limit for $s=2$? Use $\\zeta(2)\\approx1.645$. Give two digits after the point.",
+          "answer": 0.645,
+          "tol": 0.006,
+          "explain": "$\\frac1{2-1}=1$, and $1.645-1=0.645$.",
+          "hint": "What is $\\frac1{s-1}$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$\\eta(s)=1-\\frac1{2^s}+\\frac1{3^s}-\\frac1{4^s}+\\cdots$ converges for real $s\\gt0$, and $\\eta(s)=(1-2^{1-s})\\zeta(s)$. By which number do we multiply $\\eta(0.5)$ to get $\\zeta(0.5)$? Give two digits after the point.",
+          "answer": -2.41,
+          "tol": 0.01,
+          "explain": "$1-2^{0.5}\\approx-0.414$, and $\\frac1{-0.414}\\approx-2.41$. So $\\zeta(\\frac12)$ is negative, though $\\eta(\\frac12)$ is positive.",
+          "hint": "Compute $1-2^{1-s}$ for $s=\\frac12$."
         }
       ]
     }

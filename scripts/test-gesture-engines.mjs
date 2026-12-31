@@ -284,7 +284,6 @@ const BOOT_ONLY = [
   'belief-grid-localization',
   'build-a-formula',
   'complex-map-2d',
-  'functional-equation-mirror',
   'q-learning-grid-world',
   'sampling-box',
   'torus-orbit-explorer',

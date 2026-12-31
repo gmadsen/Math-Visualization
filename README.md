@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1948-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1950-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -208,7 +208,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Partitions & generating functions](https://gmadsen.github.io/Math-Visualization/partitions-generating-functions.html) — Euler's pentagonal number theorem, $p(n)$
 - [Hecke operators](https://gmadsen.github.io/Math-Visualization/hecke-operators.html) — Hecke algebra, eigenforms, coefficient multiplicativity
 - [Dirichlet series & Euler products](https://gmadsen.github.io/Math-Visualization/dirichlet-series-euler-products.html) — analytic continuation and Euler factorizations
-- [Analytic continuation](https://gmadsen.github.io/Math-Visualization/analytic-continuation.html) — zeta at negative integers, reflection formula, functional-equation narrative
+- [Analytic continuation](https://gmadsen.github.io/Math-Visualization/analytic-continuation.html) — power series and their disks, chains of disks, monodromy, reflection, natural boundaries, the zeta function beyond its series and its symmetry
 - [Zeta values](https://gmadsen.github.io/Math-Visualization/zeta-values.html) — $\zeta(2)=\pi^2/6$, Apéry's $\zeta(3)$, $\zeta(-2n)=0$ trivial zeros
 - [L-functions](./L-functions.html) — functional equations and arithmetic avatars
 - [Galois representations](https://gmadsen.github.io/Math-Visualization/galois-representations.html) — linear actions of Galois groups, Frobenius traces, modularity

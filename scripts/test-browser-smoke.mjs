@@ -1552,6 +1552,20 @@ const PAGES = [
     quiz: 'vm-functional-derivative',
   },
   {
+    // Analytic continuation, on the teaching patterns.
+    page: 'analytic-continuation.html',
+    interact: [
+      { widget: 'w-ct-disk', keys: '[data-key="c"]', press: ['ArrowRight'] },
+      { widget: 'w-ct-chain', keys: '[data-key="p"]', press: ['ArrowUp'] },
+      { widget: 'w-ct-loop', keys: '[data-key="z0"]', press: ['ArrowUp'] },
+      { widget: 'w-ct-mirror', keys: '[data-key="z"]', press: ['ArrowUp'] },
+      { widget: 'w-ct-ray', range: '#ct-m' },
+      { widget: 'w-ct-strip', range: '#ct-t' },
+      { widget: 'w-ct-zeta', keys: '[data-key="s"]', press: ['ArrowUp'] },
+    ],
+    quiz: 'power-series-radius-analytic',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
