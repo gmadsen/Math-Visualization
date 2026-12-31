@@ -116,7 +116,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [up, L, R],
         targets: [
-          { goal: 'Separate the blue points from the pink ones.', setup, check: () => bad() === 0 || `$${bad()}$ ${bad() === 1 ? 'point is' : 'points are'} on the wrong side.`, hint: 'Lift the points first.', why: 'In the plane one straight line is enough. Back on the line this means two cuts: the points with $x^2$ below a bound.' },
+          { goal: 'Separate the blue points from the pink ones.', setup, check: () => bad() === 0 || `$${bad()}$ ${bad() === 1 ? 'point is' : 'points are'} on the wrong side.`, hint: 'Lift the points first.', why: 'In the plane one straight line is enough. Back on the line this means two cuts: the points with $x^2$ below a straight line.' },
           { goal: 'Separate the groups so that each point has at least the vertical distance $0.4$ from the line.', setup, check: () => (bad() ? 'the line does not separate the groups.' : gap() >= 0.4 - 1e-9 || `the smallest one is $${num(gap())}$.`), hint: 'The closest points are at the heights $0.49$ and $1.44$.', why: 'Between the groups there is only little room. Section 4 looks for the line with the most room.' },
           { goal: 'Do not lift the points, and separate the groups.', setup, impossible: true, check: () => (up === 'yes' ? 'put the points back on the line.' : `$${bad()}$ points are on the wrong side.`), why: 'A straight line cuts the $x$-axis only once. So on one side of the cut there would have to be only blue points, but there are pink ones at both ends.' },
         ],
@@ -187,7 +187,7 @@ export const FIGURES = {
         state: () => [lam(), W()],
         targets: [
           { goal: 'Bring the mean distance to the truth below $0.18$.', setup, check: () => off() < 0.18 || `it is $${num(off(), 3)}$.`, hint: 'The width should fit the size of the waves, and the penalty should be small, but not tiny.', why: 'The best fit does not go through the points. It leaves out their errors.' },
-          { goal: 'Make the fit so stiff that its distance to the points is above $0.6$.', setup, check: () => miss() > 0.6 || `it is $${num(miss(), 3)}$.`, hint: 'What does a large penalty do?', why: 'A large $\\lambda$ makes every weight small. The curve sinks to $0$ and learns nothing.' },
+          { goal: 'Make the fit so stiff that its distance to the points is above $0.6$.', setup, check: () => miss() > 0.6 || `it is $${num(miss(), 3)}$.`, hint: 'What does a large penalty do?', why: 'A large $\\lambda$, or a kernel that is much too wide, makes the curve flat. It misses the waves.' },
           { goal: 'Make the distance to the points exactly $0$.', setup, impossible: true, check: () => `it is $${num(miss(), 6)}$.`, why: 'For $\\lambda\\gt0$ the fit misses the $i$-th point by $\\lambda\\alpha_i$: from $(K+\\lambda I)\\alpha=y$ we get $y-K\\alpha=\\lambda\\alpha$. This is $0$ for all points only if $\\alpha=0$ and $y=0$.' },
         ],
         onSelect: () => draw(),
@@ -233,8 +233,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [k, s.get(), w.get()],
         targets: [
-          { goal: 'Find a border with at most two points on the wrong side.', setup, check: () => now().wrong <= 2 || `$${now().wrong}$ points are on the wrong side.`, hint: 'Can a straight line do it?', why: 'The border is a straight cut in the space of features. In the plane it is a closed curve around the middle group.' },
-          { goal: 'Bring all $14$ points to the right side.', setup, check: () => now().wrong === 0 || `$${now().wrong}$ ${now().wrong === 1 ? 'point is' : 'points are'} on the wrong side.`, hint: 'Make mistakes expensive, or make the bumps narrow.', why: 'With the bell kernel this is always possible. But look at the border: it makes islands or detours for the two unusual points. This is probably not what we want for new points.' },
+          { goal: 'Find a border with at most two points on the wrong side.', setup, check: () => now().wrong <= 2 || `$${now().wrong}$ points are on the wrong side.`, hint: 'Can a straight line do it?', why: 'The border is a straight cut in the space of features. In the plane it is curved. With a moderate price it is a closed curve around the middle group.' },
+          { goal: 'Bring all $14$ points to the right side.', setup, check: () => now().wrong === 0 || `$${now().wrong}$ ${now().wrong === 1 ? 'point is' : 'points are'} on the wrong side.`, hint: 'Make mistakes expensive, or make the bumps narrow.', why: 'With the bell kernel this is possible if mistakes are expensive enough. But look at the border: it makes islands or detours for the two unusual points. This is probably not what we want for new points.' },
           { goal: 'Use the ordinary inner product, and bring all $14$ points to the right side.', setup, impossible: true, check: () => (k !== 'line' ? 'take the ordinary inner product.' : `$${now().wrong}$ points are on the wrong side.`), why: 'The pink points surround the blue ones. A line cannot separate a point from others that lie on all sides of it.' },
         ],
         onSelect: () => draw(),
