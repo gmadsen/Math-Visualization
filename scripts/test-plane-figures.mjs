@@ -2458,7 +2458,7 @@ test('Advanced complex analysis: growth, solutions, Bloch disks, products, sums 
 test('Vertex operator algebras: formal series, the free boson, partial sums, the Kac determinant, characters, the moonshine pieces, fusion', () => {
   const V = VERTEX, whole = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i), box = whole(-4, 3);
   for (const k of [1, 2, 3]) for (const N of whole(0, 4)) assert.equal(box.every((i) => box.every((j) => V.rest(N, k, i, j) === 0)), N >= k); assert.equal(V.term('z', 2, -4, 2), 3); assert.equal(V.rest(0, 1, 2, -3), 1);
-  const x = { c: 1, e: [3, 1, 0] }; for (const m of [1, 2, 3]) for (const n of [1, 2, 3]) { const a = V.mode(m, V.mode(-n, x)), b = V.mode(-n, V.mode(m, x)); assert.equal(a.c - (b.c || 0), m === n ? m : 0); } assert.equal(V.degree(x), 5);
+  const x = { c: 1, e: [3, 1, 0] }; for (const m of [1, 2, 3]) for (const n of [1, 2, 3]) { const a = V.mode(m, V.mode(-n, x)), b = V.mode(-n, V.mode(m, x)); assert.equal(a.c - (b.c || 0), m === n ? m : 0); } assert.equal(V.degree(x), 5); assert.deepEqual(V.mode(-1, V.mode(2, V.mode(2, x))), { c: 0, e: [0, 0, 0] });
   assert.ok(Math.abs(V.partial('z', 3, 1, 40) - 1 / 4) < 1e-12); assert.ok(Math.abs(V.partial('w', 1, 3, 40) - 1 / 4) < 1e-12);
   assert.equal(V.kac(0.5, 0.5), 0); assert.equal(V.kac(0.5, 1 / 16), 0); for (const c of [1.1, 5, 12, 24.9]) for (const h of whole(1, 40)) assert.ok(V.kac(c, h / 16) > 0);
   assert.deepEqual(V.colors(1).slice(0, 8), [1, 1, 2, 3, 5, 7, 11, 15]); assert.deepEqual([V.STATES['8'][1], V.STATES['8'][2], V.STATES['16'][1]], [248, 4124, 496]);

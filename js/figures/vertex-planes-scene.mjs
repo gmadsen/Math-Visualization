@@ -24,7 +24,7 @@ export const term = (side, k, i, j) => { if (i + j !== -k) return 0; return side
 /** The coefficient of z^i w^j in (z − w)^N times the difference of both series. @param {number} N @param {number} k @param {number} i @param {number} j */
 export const rest = (N, k, i, j) => range(0, N).reduce((s, r) => s + (r % 2 ? -1 : 1) * choose(N, r) * (term('z', k, i - N + r, j - r) - term('w', k, i - N + r, j - r)), 0);
 /** What the operator a_n does with c · x₁^e₁ x₂^e₂ x₃^e₃. @typedef {{ c: number, e: number[] }} State @param {number} n @param {State} s @returns {State} */
-export const mode = (n, { c, e }) => { const m = Math.abs(n), f = [...e]; if (n < 0) { f[m - 1]++; return { c, e: f }; } if (!e[m - 1] || !c) return { c: 0, e: [0, 0, 0] }; f[m - 1]--; return { c: c * m * e[m - 1], e: f }; };
+export const mode = (n, { c, e }) => { const m = Math.abs(n), f = [...e]; if (!c) return { c: 0, e: [0, 0, 0] }; if (n < 0) { f[m - 1]++; return { c, e: f }; } if (!e[m - 1]) return { c: 0, e: [0, 0, 0] }; f[m - 1]--; return { c: c * m * e[m - 1], e: f }; };
 export const degree = (/** @type {State} */ s) => s.e.reduce((d, k, i) => d + k * (i + 1), 0);
 /** The first terms of 1/(z − w)² in one of the two orders, added up. @param {string} side @param {number} z @param {number} w @param {number} n */
 export const partial = (side, z, w, n) => { const [a, b] = side === 'z' ? [z, w] : [w, z]; return range(1, n).reduce((s, m) => s + (m * (b / a) ** (m - 1)) / (a * a), 0); };
@@ -93,7 +93,7 @@ export const FIGURES = {
     height: 300, last: 250,
     desc: 'Three stacks of blocks that show a monomial.',
     draw(fig) {
-      const P = fig.plane(152, 140, 1, 142, 126, true); let s = /** @type {State} */ ({ c: 1, e: [0, 0, 0] }), last = ''; const change = () => { goals.update(); draw(); }; fig.press('vx-m', (/** @type {string} */ v) => { const n = +v, t = mode(n, s); if (n < 0 && degree(t) > 12) last = 'the degree stops at 12'; else { s = t; last = ''; } change(); });
+      const P = fig.plane(152, 140, 1, 142, 126, true); let s = /** @type {State} */ ({ c: 1, e: [0, 0, 0] }), last = ''; const change = () => { goals.update(); draw(); }; for (const id of ['vx-m', 'vx-u']) fig.press(id, (/** @type {string} */ v) => { const n = +v, t = mode(n, s); if (!s.c) last = 'every operator sends 0 to 0'; else if (n < 0 && degree(t) > 12) last = 'the degree stops at 12'; else { s = t; last = ''; } change(); }); fig.press('vx-r1', () => { last = degree(s) || s.c !== 1 ? '' : 'the state is 1 already'; s = { c: 1, e: [0, 0, 0] }; change(); });
       function draw() {
         fig.clear(); frame(P, 142, 126); P.path([[-126, -92], [126, -92]], { stroke: paint('mute'), 'stroke-width': 1.4 }); for (const i of [0, 1, 2]) { const x = -84 + 84 * i; P.text([x, -108], `x${['₁', '₂', '₃'][i]}`, { ...SMALL, 'font-size': 14 }, 0, 4); for (const j of range(0, s.e[i] - 1)) P.path(corners(x - 26, -90 + 16.5 * j, 52, 14.5), { close: 1, fill: paint(['blue', 'green', 'orange'][i]), stroke: 'none' }); }
         const l = lines(fig, 312), T = s.e.map((k, i) => (k ? `x${['₁', '₂', '₃'][i]}${k > 1 ? String(k).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('') : ''}` : '')).join(' ').trim(); l(48, `state: ${!s.c ? '0' : `${s.c === 1 && T ? '' : big(s.c)} ${T}`.trim()}`, bold(s.c ? 'yellow' : 'pink')); l(84, s.c ? `degree: ${degree(s)}` : 'the state is lost', bold('blue')); if (last) l(120, last, bold('mute'));
@@ -150,7 +150,7 @@ export const FIGURES = {
         state: () => [c(), h()],
         targets: [
           { goal: 'Take $c=\\frac12$ and find $h\\gt0$ with the determinant $0$.', setup: start, check: () => (S.v !== 5 ? 'take $c=0.5$.' : !T.v ? 'take $h\\gt0$.' : zero() || 'the determinant is not $0$.'), why: '$h=\\frac1{16}$ and $h=\\frac12$. These are the values of the Ising model.' },
-          { goal: 'Find $c$ and $h$ with a negative determinant.', setup: start, check: () => (D() * h() < -1e-9 || 'the determinant is not negative.'), why: 'All points inside of the pink region. There some vector has a negative square length.' },
+          { goal: 'Find $c$ and $h$ with a negative determinant.', setup: start, check: () => (D() * h() < -1e-9 || 'the determinant is not negative.'), why: 'All points inside the pink region. There some vector has a negative square length.' },
           { goal: 'Find $c\\gt1$ and $h\\gt0$ with a determinant that is $0$ or negative.', setup: start, impossible: true, check: () => (c() <= 1 ? 'take $c\\gt1$.' : !T.v ? 'take $h\\gt0$.' : 'the determinant is positive.'), why: 'The curve has points only for $(c-1)(c-25)\\ge0$. For $1\\lt c\\lt25$ the determinant is positive for all $h\\gt0$.' },
         ],
         onSelect: () => draw(),
@@ -209,7 +209,7 @@ export const FIGURES = {
     height: 300, last: 250,
     desc: 'Three columns of blocks for three kinds of modules.',
     draw(fig) {
-      const P = fig.plane(152, 140, 1, 142, 126, true); let v = [1, 0, 0], last = ''; const change = () => { goals.update(); draw(); }; fig.press('vx-f', (/** @type {string} */ x) => { const u = fuse(x, v); if (Math.max(...u) > 8) last = 'the figure stops here'; else { v = u; last = ''; } change(); });
+      const P = fig.plane(152, 140, 1, 142, 126, true); let v = [1, 0, 0], last = ''; const change = () => { goals.update(); draw(); }; fig.press('vx-f', (/** @type {string} */ x) => { const u = fuse(x, v); if (Math.max(...u) > 8) last = 'the figure stops here'; else { v = u; last = ''; } change(); }); fig.press('vx-r2', () => { last = v.join() === '1,0,0' ? 'the sum is 1 already' : ''; v = [1, 0, 0]; change(); });
       function draw() {
         fig.clear(); frame(P, 142, 126); P.path([[-126, -92], [126, -92]], { stroke: paint('mute'), 'stroke-width': 1.4 }); for (const i of [0, 1, 2]) { const x = -84 + 84 * i; P.text([x, -108], ['1', 'ε', 'σ'][i], { ...SMALL, 'font-size': 14 }, 0, 4); for (const j of range(0, v[i] - 1)) P.path(corners(x - 26, -90 + 24 * j, 52, 21), { close: 1, fill: paint(['blue', 'green', 'orange'][i]), stroke: 'none' }); }
         const l = lines(fig, 312); l(48, v.map((n, i) => (n ? `${n > 1 || !i ? n : ''}${['', 'ε', 'σ'][i]}` : '')).filter(Boolean).join(' + '), bold('yellow')); l(84, `size: ${v[2] ? `${v[2]}·√2` : v[0] + v[1]}`, bold('blue')); if (last) l(120, last, bold('mute'));
