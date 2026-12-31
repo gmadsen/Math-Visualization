@@ -12,14 +12,14 @@ reach into upstream foundations or stay within their own cluster.
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
 | Logic & Foundations | 76 | 108 | 15 | 32 | 0.197 |
-| Algebra & homological | 202 | 310 | 29 | 158 | 0.144 |
+| Algebra & homological | 202 | 310 | 29 | 157 | 0.144 |
 | Higher categories & toposes | 57 | 83 | 30 | 5 | 0.526 |
 | Analysis | 335 | 567 | 83 | 129 | 0.248 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
 | Geometry & topology | 217 | 344 | 52 | 121 | 0.240 |
 | Number theory | 175 | 233 | 76 | 44 | 0.434 |
 | Modular forms & L-functions | 121 | 182 | 67 | 39 | 0.554 |
-| Algebraic geometry | 240 | 362 | 85 | 40 | 0.354 |
+| Algebraic geometry | 240 | 365 | 84 | 40 | 0.350 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 10 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
@@ -48,7 +48,7 @@ at brand-new progress alongside genuine entry points like
 | knot-polynomials | `kp-knots-and-links` | Knots, links and diagrams |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
-## THIN-NEW — new-arc concepts with intra-topic-only prereqs (16)
+## THIN-NEW — new-arc concepts with intra-topic-only prereqs (18)
 
 New-arc topics (capstone arc + Stacks-Project arc + cocartesian-fibrations)
 whose concepts list `prereqs` but every entry stays inside the same topic.
@@ -67,6 +67,8 @@ uses these to populate "See also" asides).
 | elementary-topos-theory | `power-objects` | Power objects $P(A)$ | `subobject-classifier` |
 | etale-fundamental-group | `comparison-topological` | Comparison with topological $\pi_1$ | `etale-pi1` |
 | grothendieck-topologies-sites | `grothendieck-topology` | Grothendieck topology axioms | `sieves` |
+| group-schemes | `examples-Ga-Gm-mu-n` | The groups $\mathbb{G}_a$, $\mathbb{G}_m$, $\mu_n$ and $\alpha_p$ | `group-scheme-definition` |
+| group-schemes | `hopf-algebra` | Hopf algebras and Cartier duality | `examples-Ga-Gm-mu-n` |
 | heyting-algebras-toposes | `choice-excluded-middle` | Choice and excluded middle | `kripke-joyal-semantics` |
 | heyting-algebras-toposes | `heyting-implication` | Implication in a Heyting algebra | `heyting-algebra` |
 | heyting-algebras-toposes | `kripke-worlds` | Worlds of Kripke | `heyting-implication` |

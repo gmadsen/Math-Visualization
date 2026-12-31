@@ -5,46 +5,58 @@
       "title": "What is a group scheme?",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Which of the following are group schemes over $\\mathbb{Z}$?",
-          "choices": [
-            "$\\mathrm{GL}_n = \\operatorname{Spec}\\,\\mathbb{Z}[x_{ij}, \\det^{-1}]$",
-            "$\\mathbb{A}^1 = \\operatorname{Spec}\\,\\mathbb{Z}[t]$ (the bare affine line, with no group structure picked out)",
-            "$\\mathbb{G}_a = \\operatorname{Spec}\\,\\mathbb{Z}[t]$ with $\\Delta(t) = t \\otimes 1 + 1 \\otimes t$",
-            "$\\mathbb{P}^1 = \\mathrm{Proj}\\,\\mathbb{Z}[x_0, x_1]$"
-          ],
-          "answer": [
-            0,
-            2
-          ],
-          "explain": "$\\mathrm{GL}_n$ and $\\mathbb{G}_a$ are group schemes (one comes with matrix multiplication, the other with addition). The bare $\\mathbb{A}^1$ without designated $(m, e, \\iota)$ is just a scheme — same underlying scheme as $\\mathbb{G}_a$ but the group structure is part of the data, not implicit. $\\mathbb{P}^1$ admits no group-scheme structure (it's a non-trivial projective variety; the only connected projective group schemes are abelian varieties, and $\\mathbb{P}^1$ has genus 0 not 1).",
-          "hint": "A group scheme is a scheme equipped with $(m, e, \\iota)$, not just a scheme."
+          "type": "numeric",
+          "q": "How many elements has $\\mu_2(\\mathbb Z/8)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The solutions of $x^2=1$ are $1,3,5,7$."
         },
         {
           "type": "mcq",
-          "q": "For the affine group scheme $\\mathbb{G}_a = \\operatorname{Spec}\\,k[t]$ (additive group), what is the comultiplication $\\Delta\\colon k[t] \\to k[t] \\otimes k[t]$ encoding the multiplication $m\\colon \\mathbb{G}_a \\times \\mathbb{G}_a \\to \\mathbb{G}_a$?",
+          "q": "Which ring $A$ satisfies $\\mathbb G_m(R)=\\operatorname{Hom}(A,R)$?",
           "choices": [
-            "$\\Delta(t) = t \\otimes t$",
-            "$\\Delta(t) = t \\otimes 1 + 1 \\otimes t$",
-            "$\\Delta(t) = t \\otimes 1 \\cdot 1 \\otimes t$",
-            "$\\Delta(t) = 1 \\otimes 1$"
+            "$k[t]$",
+            "$k[t]/(t^2)$",
+            "$k[t,t^{-1}]$",
+            "$k$"
           ],
-          "answer": 1,
-          "explain": "On $T$-points, $\\mathbb{G}_a(T) = \\Gamma(T,\\mathcal{O}_T)$ with addition. So the multiplication map sends $(a, b) \\mapsto a + b$, dualising to $\\Delta(t) = t \\otimes 1 + 1 \\otimes t$. The choice $t \\otimes t$ would encode multiplication of units, which is $\\mathbb{G}_m$, not $\\mathbb{G}_a$.",
-          "hint": "Read off what the group law does to functions: $f(a+b)$ in terms of $f(a)$ and $f(b)$."
+          "answer": 2,
+          "explain": "A homomorphism from $k[t,t^{-1}]$ sends $t$ to an element with an inverse."
         },
         {
           "type": "mcq",
-          "q": "If $G$ is a group scheme over $S$, what does the functor of points $h_G\\colon T \\mapsto G(T) = \\operatorname{Hom}_S(T, G)$ land in?",
+          "q": "Why is $R\\mapsto\\mu_n(R)$ more than a list of groups?",
           "choices": [
-            "The category of sets",
-            "The category of groups",
-            "The category of topological spaces",
-            "The category of rings"
+            "Each homomorphism $R\\to R'$ gives a homomorphism of the groups",
+            "All these groups are isomorphic",
+            "All these groups are finite",
+            "Each group is contained in $\\mathbb C$"
           ],
-          "answer": 1,
-          "explain": "By definition, the structure morphisms $(m, e, \\iota)$ on $G$ make each $G(T)$ a group, and morphisms in $T$ induce group homomorphisms in $G(T)$. So $h_G$ factors through $\\mathbf{Grp}$. This is the functor-of-points characterisation.",
-          "hint": "What does the multiplication $m\\colon G \\times G \\to G$ induce on $T$-points?"
+          "answer": 0,
+          "explain": "The groups are connected by the maps between the rings."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$R=R_1\\times R_2$ is a product of two rings. What is $G(R)$ for an affine group scheme $G$ given by equations?",
+          "choices": [
+            "$G(R_1)$",
+            "Not determined by $G(R_1)$ and $G(R_2)$",
+            "$G(R_1)\\cup G(R_2)$",
+            "$G(R_1)\\times G(R_2)$"
+          ],
+          "answer": 3,
+          "explain": "An equation holds in $R_1\\times R_2$ if it holds in both coordinates. For example $\\mu_2(\\mathbb Z/15)=\\mu_2(\\mathbb Z/3)\\times\\mu_2(\\mathbb Z/5)$ has $4$ elements.",
+          "hint": "When does an equation hold for a pair $(x_1,x_2)$?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements has $\\mu_3(\\mathbb Z/91)$? Here $91=7\\cdot13$.",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$\\mu_3$ has $3$ elements over $\\mathbb Z/7$ and $3$ over $\\mathbb Z/13$, because $3$ divides $6$ and $12$.",
+          "hint": "$\\mathbb Z/91=\\mathbb Z/7\\times\\mathbb Z/13$."
         }
       ]
     },
@@ -53,40 +65,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $|\\mu_{15}(\\bar{\\mathbb{F}_5})|$, the number of $\\bar{\\mathbb{F}_5}$-points of $\\mu_{15} = \\operatorname{Spec}\\,\\mathbb{F}_5[t]/(t^{15} - 1)$.",
-          "answer": 3,
-          "tol": 0,
-          "explain": "Over $\\bar{\\mathbb{F}_5}$, $t^{15} - 1$ has $\\gcd(15, 5)$-related splitting: write $15 = 3 \\cdot 5$. Then $t^{15} - 1 = (t^3 - 1)^5$ in characteristic $5$, so the only roots are the 3rd roots of unity, of which there are 3 (since $\\gcd(3,5) = 1$). General formula: $|\\mu_n(\\bar{\\mathbb{F}_p})| = n / p^{v_p(n)}$ — divide $n$ by the largest power of $p$ that divides it.",
-          "hint": "Factor out the $p$-part: $\\mu_n = \\mu_{p^k} \\times \\mu_{n/p^k}$ where $n = p^k m$ with $\\gcd(m,p) = 1$. The $p^k$ piece is purely infinitesimal."
+          "q": "How many different solutions has $x^{10}=1$ in an algebraically closed field of characteristic $5$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$x^{10}-1=(x^2-1)^5$."
         },
         {
-          "type": "multi-select",
-          "q": "Over $\\bar{\\mathbb{F}_p}$, which of the following are étale (no infinitesimal piece)?",
-          "choices": [
-            "$\\mathbb{Z}/n$ as a constant group scheme, for $\\gcd(n,p) = 1$",
-            "$\\mu_p$",
-            "$\\alpha_p$",
-            "$\\mu_n$ for $\\gcd(n,p) = 1$"
-          ],
-          "answer": [
-            0,
-            3
-          ],
-          "explain": "Étale over $\\bar{\\mathbb{F}_p}$ ⇔ no $\\bar{\\mathbb{F}_p}$-multiplicity, i.e. the defining polynomial is separable. $\\mu_n$ is étale iff $n$ is invertible in $k$, so for $\\gcd(n,p) = 1$. The constant group scheme $\\mathbb{Z}/n$ is always étale. $\\mu_p$ has $t^p - 1 = (t-1)^p$ — connected, infinitesimal. $\\alpha_p = \\operatorname{Spec}\\,k[t]/(t^p)$ is purely connected/infinitesimal.",
-          "hint": "Étale ⇔ separable defining polynomial, which fails when char divides the multiplicity."
+          "type": "numeric",
+          "q": "What is the order of the group scheme $\\mu_{10}$ in characteristic $5$?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$k[t]/(t^{10}-1)$ has the dimension $10$."
         },
         {
           "type": "mcq",
-          "q": "What is the order of $\\mu_n$ as a finite group scheme over $\\mathbb{Q}$ (where order is $\\dim_{\\mathbb{Q}} \\Gamma(\\mu_n, \\mathcal{O}))$?",
+          "q": "What is $\\alpha_p(k)$ for a field $k$ of characteristic $p$?",
           "choices": [
-            "$\\varphi(n)$ (Euler totient)",
-            "$n$",
-            "$1$",
-            "$n - 1$"
+            "$k$",
+            "$\\{0\\}$",
+            "Empty",
+            "$\\{0,1,\\dots,p-1\\}$"
           ],
           "answer": 1,
-          "explain": "$\\mu_n = \\operatorname{Spec}\\,\\mathbb{Q}[t]/(t^n - 1)$ has coordinate ring of $\\mathbb{Q}$-dimension $n$ (basis $1, t, t^2, \\ldots, t^{n-1}$). The Galois action splits this into eigenspaces by primitive $d$-th roots for $d \\mid n$, but the rank — the order of the group scheme — is $n$. Distinguish from $|\\mu_n(\\mathbb{Q})|$, which depends on what's in $\\mathbb{Q}$.",
-          "hint": "Order of a finite group scheme = rank of its coordinate algebra over $k$, not the number of $k$-points."
+          "explain": "In a field $x^p=0$ gives $x=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$k$ has the characteristic $p$. Is $x\\mapsto x^p$ from $\\mathbb G_m$ to $\\mathbb G_m$ injective on $R$-points for all $R$?",
+          "choices": [
+            "Yes, because it is injective on fields",
+            "No, its kernel is $\\mu_p$",
+            "Yes, because its kernel is $\\alpha_p$",
+            "No, because $\\mathbb G_m$ is infinite"
+          ],
+          "answer": 1,
+          "explain": "For example, $1+\\varepsilon$ in $k[\\varepsilon]$ is sent to $1$.",
+          "hint": "Test it with $R=k[\\varepsilon]$, $\\varepsilon^2=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Over which field is $\\mu_3$ isomorphic to the constant group $\\mathbb Z/3$?",
+          "choices": [
+            "$\\mathbb Q$",
+            "$\\mathbb R$",
+            "$\\mathbb F_5$",
+            "$\\mathbb F_7$"
+          ],
+          "answer": 3,
+          "explain": "We need three solutions of $x^3=1$ in the field itself. In $\\mathbb F_7$ they are $1,2,4$. In the other fields there is only $1$.",
+          "hint": "How many points has $\\mathbb Z/3$ over each field?"
         }
       ]
     },
@@ -94,82 +123,63 @@
       "title": "Affine group schemes ↔ commutative Hopf algebras",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each affine group scheme to its comultiplication $\\Delta(t)$ on the indicated generator.",
-          "left": [
-            "$t \\otimes t$",
-            "$t \\otimes 1 + 1 \\otimes t$",
-            "$t \\otimes t$ (in $k[t]/(t^n-1)$)",
-            "$t \\otimes 1 + 1 \\otimes t$ (in $k[t]/(t^p)$, char $p$)"
+          "type": "mcq",
+          "q": "What does the comultiplication describe?",
+          "choices": [
+            "The multiplication of the group, seen by functions",
+            "The product of two functions",
+            "The inverse in the group",
+            "The number of points"
           ],
-          "right": [
-            "$\\mathbb{G}_a = \\operatorname{Spec}\\,k[t]$",
-            "$\\mu_n = \\operatorname{Spec}\\,k[t]/(t^n-1)$",
-            "$\\alpha_p = \\operatorname{Spec}\\,k[t]/(t^p)$",
-            "$\\mathbb{G}_m = \\operatorname{Spec}\\,k[t, t^{-1}]$"
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "explain": "$\\mathbb{G}_m$ and $\\mu_n$ both have $\\Delta(t) = t \\otimes t$ — they encode the same multiplication law on units, just with different relations on $t$. $\\mathbb{G}_a$ and $\\alpha_p$ both have $\\Delta(t) = t \\otimes 1 + 1 \\otimes t$ — additive comultiplication, with $\\alpha_p$ adding the relation $t^p = 0$.",
-          "hint": "Multiplicative groups have $\\Delta(t) = t \\otimes t$; additive groups have $\\Delta(t) = t \\otimes 1 + 1 \\otimes t$."
+          "answer": 0,
+          "explain": "$\\Delta(f)$ is the function $(x,y)\\mapsto f(xy)$."
         },
         {
           "type": "mcq",
-          "q": "What is the antipode $S\\colon k[t, t^{-1}] \\to k[t, t^{-1}]$ for the Hopf algebra of $\\mathbb{G}_m$?",
+          "q": "What is $\\Delta(t^2)$ for $\\mathbb G_m$?",
           "choices": [
-            "$S(t) = -t$",
-            "$S(t) = t^{-1}$",
-            "$S(t) = 1$",
-            "$S(t) = t^2$"
+            "$t^2\\otimes1+1\\otimes t^2$",
+            "$t\\otimes t$",
+            "$t^2\\otimes t^2$",
+            "$2\\,t\\otimes t$"
           ],
-          "answer": 1,
-          "explain": "The antipode pulls back the inverse map $\\iota\\colon \\mathbb{G}_m \\to \\mathbb{G}_m$, $a \\mapsto a^{-1}$. So $S(t) = t^{-1}$. The check: $\\mu \\circ (\\mathrm{id} \\otimes S) \\circ \\Delta(t) = \\mu(t \\otimes t^{-1}) = t \\cdot t^{-1} = 1 = \\eta(\\epsilon(t))$. The choice $S(t) = -t$ is for $\\mathbb{G}_a$.",
-          "hint": "What is the inverse of $a \\in T^\\times$? Pull that back along $\\Delta$ via $a \\mapsto a^{-1}$."
+          "answer": 2,
+          "explain": "$\\Delta$ is a ring homomorphism, and $\\Delta(t)=t\\otimes t$."
         },
         {
           "type": "mcq",
-          "q": "The category of affine group schemes over $k$ is equivalent to which category?",
+          "q": "What is the Cartier dual of $\\mu_5$?",
           "choices": [
-            "Commutative Hopf algebras over $k$",
-            "The opposite of commutative Hopf algebras over $k$",
-            "Lie algebras over $k$",
-            "Cocommutative Hopf algebras over $k$"
+            "$\\alpha_5$",
+            "$\\mu_5$",
+            "$\\mathbb Z/5$",
+            "$\\mathbb G_m$"
           ],
-          "answer": 1,
-          "explain": "$\\operatorname{Spec}$ is contravariant: morphisms of affine schemes go opposite to morphisms of rings. So affine group schemes / $k$ are equivalent to the <em>opposite</em> of commutative Hopf algebras / $k$. (Equivalently: covariantly equivalent to the category of commutative Hopf algebras with arrows reversed.) Cocommutative Hopf algebras correspond to commutative group schemes, a subclass.",
-          "hint": "Spec reverses arrows."
+          "answer": 2,
+          "explain": "$D(\\mathbb Z/5)=\\mu_5$, and the double dual is the group itself."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Let $A$ be the Hopf algebra of an affine group scheme $G$ over $k$. The Lie algebra $\\mathrm{Lie}(G)$ can be recovered from $A$ as which of the following?",
-          "choices": [
-            "$\\operatorname{Hom}_k(I/I^2, k)$, where $I = \\ker \\epsilon$ is the augmentation ideal",
-            "$A/I$",
-            "$I^2/I^3$",
-            "$\\operatorname{Hom}_k(A, k)$"
-          ],
-          "answer": 0,
-          "explain": "$\\mathrm{Lie}(G) = T_e G = \\operatorname{Hom}_k(\\mathfrak{m}_e/\\mathfrak{m}_e^2, k)$ where $\\mathfrak{m}_e = I$ is the maximal ideal at the identity. The cotangent space at the identity is $I/I^2$; the tangent space is its $k$-linear dual. The bracket on $\\mathrm{Lie}(G)$ comes from the adjoint coaction, also encoded purely in the Hopf-algebra data.",
-          "hint": "Tangent space at a closed point is dual to maximal-ideal-mod-its-square."
+          "type": "numeric",
+          "q": "For how many $d$ with $1\\le d\\le30$ is $t\\mapsto t^d$ a homomorphism $\\mathbb G_a\\to\\mathbb G_a$ in characteristic $3$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The numbers $1,3,9,27$.",
+          "hint": "$d$ must be a power of $3$."
         },
         {
           "type": "mcq",
-          "q": "Cartier duality is an anti-equivalence on the category of finite commutative group schemes. For $G$ with Hopf algebra $A$, the Cartier dual $G^\\vee$ has Hopf algebra:",
+          "q": "$k$ is a field. Which homomorphisms $\\mathbb G_a\\to\\mathbb G_m$ over $k$ are there?",
           "choices": [
-            "$A$ itself with $\\Delta$ and $\\mu$ swapped",
-            "$A^* = \\operatorname{Hom}_k(A, k)$ with $\\Delta$ and $\\mu$ swapped",
-            "$A \\otimes A$",
-            "$A^{\\mathrm{op}}$"
+            "Only the trivial one",
+            "Two",
+            "One for each $c\\in k$",
+            "Infinitely many, given by $e^{ct}$"
           ],
-          "answer": 1,
-          "explain": "Cartier duality on a finite Hopf algebra is the linear dual $A^* = \\operatorname{Hom}_k(A, k)$, with the multiplication and comultiplication swapped (and similarly $\\eta \\leftrightarrow \\epsilon$, $S^\\vee = S$). For $G$ finite, $A$ is finite-dimensional so $A^*$ is again finite-dimensional and is again a (commutative, since $G$ commutative) Hopf algebra. Examples: $(\\mathbb{Z}/n)^\\vee = \\mu_n$, $\\alpha_p^\\vee = \\alpha_p$ (Cartier self-dual).",
-          "hint": "On a finite-dimensional Hopf algebra, dualising swaps algebra and coalgebra structures."
+          "answer": 0,
+          "explain": "It would be an element of $k[t]$ with an inverse. In $k[t]$ these are the constants $\\ne0$, and the neutral element must go to $1$. The exponential function is not a polynomial.",
+          "hint": "Which elements of $k[t]$ have an inverse?"
         }
       ]
     },
@@ -178,73 +188,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the étale part of $\\mu_p$ over a perfect field $k$ of characteristic $p$?",
+          "q": "Which group of order $p$ in characteristic $p$ has $p$ points over a field?",
           "choices": [
-            "$\\mu_p$ itself",
-            "Trivial: $\\mu_p^{ét} = 1$",
-            "$\\mathbb{Z}/p$",
-            "$\\alpha_p$"
+            "$\\mu_p$",
+            "$\\alpha_p$",
+            "None",
+            "$\\mathbb Z/p$"
           ],
-          "answer": 1,
-          "explain": "Over $k$ of char $p$, $\\mu_p = \\operatorname{Spec}\\,k[t]/(t^p - 1) = \\operatorname{Spec}\\,k[t]/((t-1)^p)$ — the coordinate ring is local Artinian with one closed point, all nilpotents above. So $\\mu_p$ is connected (infinitesimal) and its étale quotient is trivial. Equivalently: $\\mu_p$ has only one $\\bar k$-point.",
-          "hint": "$t^p - 1 = (t-1)^p$ in characteristic $p$. How many distinct roots?"
+          "answer": 3,
+          "explain": "The other two have one point over each field."
         },
         {
           "type": "mcq",
-          "q": "What is the connected part of $\\mathbb{Z}/n$ (the constant group scheme of order $n$) over any field?",
+          "q": "$k$ has the characteristic $5$. Which group is étale?",
           "choices": [
-            "$\\mathbb{Z}/n$ itself",
-            "Trivial: $(\\mathbb{Z}/n)^\\circ = 1$",
-            "$\\mu_n$",
-            "$\\alpha_n$"
+            "$\\mu_5$",
+            "$\\mu_6$",
+            "$\\mu_{10}$",
+            "$\\alpha_5$"
           ],
           "answer": 1,
-          "explain": "The constant group scheme $\\mathbb{Z}/n = \\bigsqcup_{i=0}^{n-1} \\operatorname{Spec}\\,k$ is a disjoint union of $n$ copies of $\\operatorname{Spec}\\,k$ — étale by definition (it is finite étale of degree $n$). Connected component of identity is just the identity copy of $\\operatorname{Spec}\\,k$, i.e. trivial.",
-          "hint": "A constant group scheme is the disjoint union of $|G|$ copies of $\\operatorname{Spec}\\,k$. What is its identity component?"
+          "explain": "$5$ does not divide $6$, so there are $6$ different roots."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are true over a perfect field $k$ of characteristic $p > 0$?",
-          "choices": [
-            "Every finite commutative group scheme decomposes as $G^\\circ \\times G^{ét}$",
-            "$\\alpha_p$ and $\\mu_p$ are isomorphic as group schemes",
-            "Every finite étale group scheme over $k$ is trivial",
-            "In char 0, every finite group scheme is étale"
-          ],
-          "answer": [
-            0,
-            3
-          ],
-          "explain": "The decomposition $G^\\circ \\times G^{ét}$ is the connected/étale decomposition over a perfect field. $\\alpha_p$ and $\\mu_p$ are NOT isomorphic: their Lie algebras are both $k$ (1-dim) but their Cartier duals differ ($\\alpha_p^\\vee = \\alpha_p$, $\\mu_p^\\vee = \\mathbb{Z}/p$). Finite étale group schemes over $k$ need not be trivial: they correspond to finite groups with continuous Galois action; lots of them. In char 0, every finite scheme is reduced (no non-trivial nilpotents), hence étale.",
-          "hint": "$\\alpha_p$ and $\\mu_p$ are both purely infinitesimal — but are they the same?"
+          "type": "numeric",
+          "q": "What is the order of the connected part of $\\mu_{12}$ in characteristic $3$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\mu_{12}=\\mu_3\\times\\mu_4$, and $\\mu_3$ is connected."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $G$ be a finite commutative group scheme of order $p^n$ over $\\bar{\\mathbb{F}_p}$. Cartier duality interchanges connected and étale pieces. What is the Cartier dual of $\\alpha_p$?",
+          "q": "Let $p\\lt q$ be primes. What is the group scheme $\\mu_{pq}$ in characteristic $q$ over an algebraically closed field?",
           "choices": [
-            "$\\mu_p$",
-            "$\\alpha_p$ (self-dual)",
-            "$\\mathbb{Z}/p$",
-            "$\\mathbb{G}_m$"
+            "$\\mathbb Z/p\\times\\mu_q$",
+            "$\\mathbb Z/(pq)$",
+            "$\\mu_p\\times\\mathbb Z/q$",
+            "$\\alpha_p\\times\\alpha_q$"
           ],
-          "answer": 1,
-          "explain": "Cartier duality is given by $G^\\vee = \\operatorname{Hom}(G, \\mathbb{G}_m)$ in an appropriate sense; on finite group schemes, on Hopf algebras it is linear dualisation $A \\mapsto A^*$. For $A = k[t]/(t^p)$ with $\\Delta(t) = t \\otimes 1 + 1 \\otimes t$, the dual Hopf algebra is again $k[t]/(t^p)$ with the same comultiplication — $\\alpha_p$ is Cartier self-dual. The pair $(\\mu_p, \\mathbb{Z}/p)$ are also Cartier dual to each other.",
-          "hint": "$\\alpha_p$ is purely infinitesimal — its dual must also be purely infinitesimal (Cartier swaps connected and étale, but here both pieces are connected on each side)."
+          "answer": 0,
+          "explain": "$\\mu_{pq}=\\mu_p\\times\\mu_q$. The first factor is étale, and over an algebraically closed field it is constant. The second one is connected.",
+          "hint": "Which of the primes divides the characteristic?"
         },
         {
           "type": "mcq",
-          "q": "Over a non-perfect field $k$ of characteristic $p$, the connected/étale decomposition $1 \\to G^\\circ \\to G \\to G^{ét} \\to 1$ may fail to:",
+          "q": "$G$ is finite, commutative and connected, and its dual is connected too. The field is algebraically closed of characteristic $p$, and $G$ has the order $p$. What is $G$?",
           "choices": [
-            "Be a short exact sequence",
-            "Split (i.e. $G \\not\\cong G^\\circ \\rtimes G^{ét}$ in general)",
-            "Have $G^\\circ$ connected",
-            "Have $G^{ét}$ étale"
+            "$\\mu_p$",
+            "$\\alpha_p$",
+            "$\\mathbb Z/p$",
+            "This does not exist"
           ],
           "answer": 1,
-          "explain": "Over a perfect field, the sequence splits canonically. Over a non-perfect field, the splitting can fail — there are obstructions involving $p$-th-root-extraction (essentially, the imperfection ideal $k^{1/p} \\setminus k$). The sequence is still exact, $G^\\circ$ is still connected, and $G^{ét}$ is still étale, but $G$ need not be the semidirect product. Examples come from forms of $\\alpha_p$ over function fields like $\\mathbb{F}_p(s)$.",
-          "hint": "What goes wrong when $k$ is non-perfect — does the splitting use $p$-th roots?"
+          "explain": "The dual of $\\mu_p$ is $\\mathbb Z/p$, which is étale. Only $\\alpha_p$ is its own dual.",
+          "hint": "Go through the three groups of order $p$."
         }
       ]
     },
@@ -253,37 +252,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $\\dim_k \\mathrm{Lie}(\\mathrm{GL}_n)$ for $n = 4$.",
-          "answer": 16,
-          "tol": 0,
-          "explain": "$\\mathrm{Lie}(\\mathrm{GL}_n) = \\mathfrak{gl}_n = \\mathrm{Mat}_n(k)$, dimension $n^2$. For $n = 4$: $4^2 = 16$. Verify: a $k[\\epsilon]$-point of $\\mathrm{GL}_n$ lifting $I$ is $I + \\epsilon X$ for any $X \\in \\mathrm{Mat}_n(k)$ — the determinant condition $\\det(I + \\epsilon X) = 1 + \\epsilon\\,\\operatorname{tr}(X) \\in k[\\epsilon]^\\times$ is automatic.",
-          "hint": "$\\mathrm{Lie}(\\mathrm{GL}_n)$ is what set of matrices?"
+          "q": "What is the dimension of the Lie algebra of $\\mathrm{SL}_3$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "There are $9$ entries and one condition: the trace is $0$."
         },
         {
           "type": "mcq",
-          "q": "What is $\\mathrm{Lie}(\\mathbb{G}_m)$ as a Lie algebra over $k$?",
+          "q": "What is $\\det(1+\\varepsilon X)$ for $\\varepsilon^2=0$?",
           "choices": [
-            "$k$ with the trivial bracket $[a, b] = 0$ (the abelian 1-dim Lie algebra)",
-            "$k^\\times$, with bracket $[a, b] = ab - ba$",
-            "$\\mathfrak{gl}_1 = k$, with bracket $[a, b] = a - b$",
-            "Trivial: $\\{0\\}$"
+            "$1+\\varepsilon\\det X$",
+            "$1$",
+            "$\\varepsilon^n\\det X$",
+            "$1+\\varepsilon\\operatorname{tr}X$"
+          ],
+          "answer": 3,
+          "explain": "All products with two or more factors $\\varepsilon$ are $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "When is a group scheme over a field smooth?",
+          "choices": [
+            "If its Lie algebra has the same dimension as the group",
+            "If it is finite",
+            "If it is commutative",
+            "If its Lie algebra is $0$"
           ],
           "answer": 0,
-          "explain": "A $k[\\epsilon]$-point of $\\mathbb{G}_m$ lifting $1$ is a unit of the form $1 + \\epsilon a$, $a \\in k$. So $\\mathrm{Lie}(\\mathbb{G}_m) = k$ as a vector space. Since $\\mathbb{G}_m$ is commutative, the bracket is identically zero. This is the 1-dimensional abelian Lie algebra.",
-          "hint": "$\\mathbb{G}_m$ is commutative — what does that say about the bracket on its Lie algebra?"
-        },
+          "explain": "The Lie algebra is never smaller, but it can be larger."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "If $G \\hookrightarrow H$ is a closed immersion of group schemes (i.e. $G$ is a closed subgroup of $H$), the induced map on Lie algebras $\\mathrm{Lie}(G) \\to \\mathrm{Lie}(H)$ is:",
+          "q": "$1+\\varepsilon X$ satisfies $AA^T=1$. What is the condition for $X$ in a field of characteristic $\\ne2$?",
           "choices": [
-            "Always an isomorphism",
-            "Always injective",
-            "Always surjective",
-            "Generally neither injective nor surjective"
+            "$\\operatorname{tr}X=1$",
+            "$X=X^T$",
+            "$X=-X^T$",
+            "$XX^T=1$"
           ],
+          "answer": 2,
+          "explain": "$(1+\\varepsilon X)(1+\\varepsilon X^T)=1+\\varepsilon(X+X^T)$.",
+          "hint": "Multiply $(1+\\varepsilon X)(1+\\varepsilon X^T)$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the dimension of $\\operatorname{Lie}(\\mu_6)$ in characteristic $3$?",
           "answer": 1,
-          "explain": "The Lie functor preserves closed immersions: if $G \\hookrightarrow H$ is closed, then $G(k[\\epsilon]) \\hookrightarrow H(k[\\epsilon])$ is injective, and restricting to the kernels of reduction-to-$G(k)$ / $H(k)$ gives $\\mathrm{Lie}(G) \\hookrightarrow \\mathrm{Lie}(H)$. Surjectivity fails in general (e.g. for $\\mathrm{SL}_n \\subset \\mathrm{GL}_n$, the codimension is $1$).",
-          "hint": "Closed immersions on dual-number points stay closed immersions on the kernels."
+          "tol": 0.001,
+          "explain": "$(1+b\\varepsilon)^6=1+6b\\varepsilon=1$ for all $b$, because $6=0$ in this field.",
+          "hint": "For which $b$ is $(1+b\\varepsilon)^6=1$?"
         }
       ]
     },
@@ -292,70 +311,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is $H^1_{ét}(\\operatorname{Spec}\\,k, \\mathbb{G}_m)$ for $k$ a field?",
+          "q": "When is a torsor trivial?",
           "choices": [
-            "The unit group $k^\\times$",
-            "Trivial: $0$",
-            "$k^\\times / (k^\\times)^2$",
-            "$\\operatorname{Gal}(\\bar k/k)$"
-          ],
-          "answer": 1,
-          "explain": "Hilbert 90: $H^1(\\operatorname{Gal}(\\bar k/k), \\bar k^\\times) = 0$ for any field $k$. Equivalently, $H^1_{ét}(\\operatorname{Spec}\\,k, \\mathbb{G}_m) = \\mathrm{Pic}(\\operatorname{Spec}\\,k) = 0$ — over a field there is only the trivial line bundle. Every $\\mathbb{G}_m$-torsor over $\\operatorname{Spec}\\,k$ trivialises.",
-          "hint": "Hilbert 90 in its sheaf-cohomological form."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following gives a non-trivial $\\mu_2$-torsor on $\\operatorname{Spec}\\,\\mathbb{Q}$?",
-          "choices": [
-            "$\\operatorname{Spec}\\,\\mathbb{Q} \\sqcup \\operatorname{Spec}\\,\\mathbb{Q}$ (with the swap action)",
-            "$\\operatorname{Spec}\\,\\mathbb{Q}[\\sqrt{2}] \\to \\operatorname{Spec}\\,\\mathbb{Q}$",
-            "$\\operatorname{Spec}\\,\\mathbb{Q}[i]/(i^2 + 1)$ over $\\operatorname{Spec}\\,\\mathbb{Q}[i]$",
-            "$\\operatorname{Spec}\\,\\mathbb{Q}[t]/(t^2 - 1) \\to \\operatorname{Spec}\\,\\mathbb{Q}$"
-          ],
-          "answer": 1,
-          "explain": "By Kummer theory, $H^1_{ét}(\\operatorname{Spec}\\,\\mathbb{Q}, \\mu_2) = \\mathbb{Q}^\\times/(\\mathbb{Q}^\\times)^2$. The class of $a \\in \\mathbb{Q}^\\times$ corresponds to the torsor $\\operatorname{Spec}\\,\\mathbb{Q}[\\sqrt{a}]$. For $a = 2$, this is non-trivial because $2 \\not\\in (\\mathbb{Q}^\\times)^2$. Two copies of $\\operatorname{Spec}\\,\\mathbb{Q}$ with the swap action are the trivial torsor (this is $\\mu_2 \\times \\operatorname{Spec}\\,\\mathbb{Q}$). $\\operatorname{Spec}\\,\\mathbb{Q}[t]/(t^2-1)$ is reducible: $t^2 - 1 = (t-1)(t+1)$, also trivial.",
-          "hint": "Non-trivial $\\mu_2$-torsors on $\\operatorname{Spec}\\,\\mathbb{Q}$ correspond to non-square rationals $a$; the torsor is $\\operatorname{Spec}\\,\\mathbb{Q}[\\sqrt{a}]$."
-        },
-        {
-          "type": "mcq",
-          "q": "For $X = \\mathbb{P}^1_k$ over a field $k$, what is $H^1_{ét}(X, \\mathbb{G}_m)$?",
-          "choices": [
-            "$0$",
-            "$k^\\times$",
-            "$\\mathbb{Z}$",
-            "$\\operatorname{Gal}(\\bar k/k)$"
+            "If $G$ is commutative",
+            "If it is finite",
+            "If it has a point over $S$",
+            "Always"
           ],
           "answer": 2,
-          "explain": "$H^1_{ét}(\\mathbb{P}^1, \\mathbb{G}_m) = \\mathrm{Pic}(\\mathbb{P}^1) = \\mathbb{Z}$, generated by the class of $\\mathcal{O}(1)$. The Picard group of projective space is the group of line bundles up to isomorphism; for $\\mathbb{P}^n$ this is always $\\mathbb{Z}$ (the degree map is an isomorphism).",
-          "hint": "$H^1_{ét}(X, \\mathbb{G}_m) = \\mathrm{Pic}(X)$. What is the Picard group of $\\mathbb{P}^1$?"
+          "explain": "A point $x$ gives the isomorphism $g\\mapsto gx$."
+        },
+        {
+          "type": "mcq",
+          "q": "Is the $\\mu_2$-torsor $x^2=-1$ trivial over $\\mathbb R$?",
+          "choices": [
+            "No, there is no real solution",
+            "Yes, because $\\mu_2$ is commutative",
+            "Yes, because $\\mathbb C$ contains a solution",
+            "No, because there are two complex solutions"
+          ],
+          "answer": 0,
+          "explain": "Over $\\mathbb C$ it becomes trivial."
+        },
+        {
+          "type": "mcq",
+          "q": "Which numbers $a,b\\in\\mathbb Q^\\times$ give the same $\\mu_2$-torsor over $\\mathbb Q$?",
+          "choices": [
+            "$2$ and $4$",
+            "$1$ and $-1$",
+            "$2$ and $3$",
+            "$2$ and $8$"
+          ],
+          "answer": 3,
+          "explain": "$8=2\\cdot2^2$, so the numbers differ by a square."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Over a field $k$ of characteristic $p$, the Artin–Schreier sequence $0 \\to \\mathbb{Z}/p \\to \\mathbb{G}_a \\xrightarrow{F - \\mathrm{id}} \\mathbb{G}_a \\to 0$ (where $F$ is Frobenius) gives, for $X = \\operatorname{Spec}\\,k$ with $k$ separably closed:",
-          "choices": [
-            "$H^1_{ét}(\\operatorname{Spec}\\,k, \\mathbb{Z}/p) = 0$",
-            "$H^1_{ét}(\\operatorname{Spec}\\,k, \\mathbb{Z}/p) = k$",
-            "$H^1_{ét}(\\operatorname{Spec}\\,k, \\mathbb{Z}/p) = k/(F - \\mathrm{id})k$",
-            "$H^1_{ét}(\\operatorname{Spec}\\,k, \\mathbb{Z}/p) = \\mathbb{Z}/p$"
-          ],
-          "answer": 0,
-          "explain": "If $k$ is separably closed, every $\\mathbb{Z}/p$-torsor (i.e. every $\\mathbb{Z}/p$-Galois étale cover) of $\\operatorname{Spec}\\,k$ is trivial because the absolute Galois group of $k$ is trivial. Equivalently, the Artin–Schreier map $F - \\mathrm{id}\\colon k \\to k$ is surjective for $k$ separably closed (every element of $k$ is $a^p - a$ for some $a$). For non-sep-closed $k$, the answer is $k/(F-\\mathrm{id})k$.",
-          "hint": "$\\operatorname{Spec}$ of a separably closed field has trivial étale fundamental group."
+          "type": "numeric",
+          "q": "How many $\\mu_3$-torsors over $\\mathbb F_{7}$ are there, up to isomorphism?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\mathbb F_7^\\times$ has $6$ elements, and $2$ of them are cubes. So there are $3$ classes.",
+          "hint": "Count $\\mathbb F_7^\\times$ modulo cubes."
         },
         {
           "type": "mcq",
-          "q": "For $X$ a smooth projective curve of genus $g \\geq 1$ over $\\bar k$, the group $H^1_{ét}(X, \\mu_n)$ for $\\gcd(n, \\mathrm{char}\\,k) = 1$ is:",
+          "q": "$k$ has the characteristic $p$, and $a\\in k$ is not a $p$-th power. How does the torsor $x^p=a$ look over an algebraic closure?",
           "choices": [
-            "$0$",
-            "$(\\mathbb{Z}/n)^{2g}$",
-            "$\\mathbb{Z}/n$",
-            "$\\mathbb{Z}^{2g}$"
+            "It has $p$ different points",
+            "It has one point, and there it looks like $\\mu_p$",
+            "It is empty",
+            "It is the constant group $\\mathbb Z/p$"
           ],
           "answer": 1,
-          "explain": "By the Kummer sequence $1 \\to \\mu_n \\to \\mathbb{G}_m \\xrightarrow{[n]} \\mathbb{G}_m \\to 1$ (exact in the étale topology for $n$ invertible in $k$), we get $\\Gamma^\\times/(\\Gamma^\\times)^n \\to H^1(X, \\mu_n) \\to \\mathrm{Pic}(X)[n] \\to 0$. For $X$ a complete curve over $\\bar k$, $\\Gamma(X, \\mathcal{O}_X) = \\bar k$, so the first piece is trivial. Then $H^1(X, \\mu_n) = \\mathrm{Pic}(X)[n] = \\mathrm{Pic}^0(X)[n] = J(X)[n] = (\\mathbb{Z}/n)^{2g}$ (the $n$-torsion of the Jacobian, for $\\gcd(n, p) = 1$).",
-          "hint": "$\\mathrm{Pic}^0(X)$ is the Jacobian, an abelian variety of dimension $g$; its $n$-torsion has rank $2g$ when $n$ is coprime to char."
+          "explain": "With a root $r$ we have $x^p-a=(x-r)^p$. And $\\frac xr$ satisfies the equation of $\\mu_p$.",
+          "hint": "Write $a=r^p$ and factor $x^p-r^p$."
         }
       ]
     }

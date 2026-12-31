@@ -5,25 +5,25 @@
   "concepts": [
     {
       "id": "group-scheme-definition",
-      "title": "What is a group scheme?",
+      "title": "Group schemes as families of groups",
       "anchor": "group-scheme-definition",
       "prereqs": [
-        "spectrum-primes"
+        "spectrum-primes",
+        "yoneda-functor-points"
       ],
-      "blurb": "A group scheme over $S$ is an $S$-scheme $G$ equipped with multiplication $m: G \\times_S G \\to G$, inverse $\\iota: G \\to G$, and identity $e: S \\to G$ satisfying the group axioms diagrammatically. Equivalently, a group object in the category of $S$-schemes.",
+      "blurb": "A group scheme $G$ gives a group $G(R)$ for each $k$-algebra $R$, and a homomorphism for each map of algebras. In the affine case $G(R)=\\operatorname{Hom}(A,R)$ for one algebra $A$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "examples-Ga-Gm-mu-n",
-      "title": "Examples: $\\mathbb{G}_a, \\mathbb{G}_m, \\mu_n, \\alpha_p$",
+      "title": "The groups $\\mathbb{G}_a$, $\\mathbb{G}_m$, $\\mu_n$ and $\\alpha_p$",
       "anchor": "examples-Ga-Gm",
       "prereqs": [
-        "group-scheme-definition",
-        "spectrum-primes"
+        "group-scheme-definition"
       ],
-      "blurb": "$\\mathbb{G}_a = \\Spec\\,k[t]$ (additive), $\\mathbb{G}_m = \\Spec\\,k[t, t^{-1}]$ (multiplicative), $\\mu_n = \\Spec\\,k[t]/(t^n - 1)$ (roots of unity), and in characteristic $p$ the infinitesimal $\\alpha_p = \\Spec\\,k[t]/(t^p)$. The four basic affine group schemes.",
+      "blurb": "$\\mathbb{G}_a$ is $R$ with addition, $\\mathbb{G}_m$ is $R^\\times$, $\\mu_n$ is $x^n=1$, and $\\alpha_p$ is $x^p=0$ in characteristic $p$. The order of $\\mu_n$ is always $n$, but it can have fewer points.",
       "tags": [
         "classification",
         "group-action"
@@ -31,52 +31,54 @@
     },
     {
       "id": "hopf-algebra",
-      "title": "Affine group schemes ↔ commutative Hopf algebras",
+      "title": "Hopf algebras and Cartier duality",
       "anchor": "hopf-algebra",
       "prereqs": [
-        "group-scheme-definition",
-        "algebraic-structures"
+        "examples-Ga-Gm-mu-n"
       ],
-      "blurb": "An affine group scheme $G = \\Spec\\,A$ is the same data as a commutative Hopf algebra $A$: comultiplication $\\Delta: A \\to A \\otimes A$, counit $\\epsilon: A \\to k$, and antipode $S: A \\to A$ from the multiplication, identity, and inverse maps.",
+      "blurb": "The multiplication of $G$ becomes a map $\\Delta:A\\to A\\otimes A$ on functions. For finite commutative $G$ the dual of $A$ is again a Hopf algebra, and it belongs to the Cartier dual. The dual of $\\mathbb{Z}/n$ is $\\mu_n$.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "etale-vs-connected",
-      "title": "Étale, connected, and infinitesimal pieces",
+      "title": "Étale and connected group schemes",
       "anchor": "etale-vs-connected",
       "prereqs": [
         "examples-Ga-Gm-mu-n",
-        "etale-morphism"
+        "hopf-algebra",
+        "nilpotent-probes"
       ],
-      "blurb": "Over a perfect field, every finite commutative group scheme decomposes canonically as $G$ as a semidirect product of a connected (infinitesimal) piece $G^\\circ$ and an étale piece $G^{\\acute{e}t}$, with $G^\\circ$ connected (infinitesimal) and $G^{\\acute{e}t}$ étale. In characteristic 0, $G^\\circ$ is trivial and group schemes reduce to ordinary discrete groups; in char $p$, $\\alpha_p, \\mu_p$ live in $G^\\circ$.",
+      "blurb": "In characteristic $p$, $\\mathbb{Z}/p$ has $p$ points over a field, and $\\mu_p$ and $\\alpha_p$ have only one. Each finite group scheme over a field has a connected normal subgroup with an étale quotient.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "lie-algebra-of-G",
-      "title": "Lie algebra $\\mathrm{Lie}(G)$",
+      "title": "The Lie algebra of a group scheme",
       "anchor": "lie-algebra",
       "prereqs": [
-        "group-scheme-definition",
-        "lie-bracket-fields"
+        "etale-vs-connected",
+        "lie-algebra-tangent",
+        "dual-number-points"
       ],
-      "blurb": "$\\mathrm{Lie}(G) = \\ker(G(k[\\epsilon]/\\epsilon^2) \\to G(k))$ — the tangent space at the identity, with bracket from the adjoint action. Recovers the classical Lie algebra of a Lie group when $k = \\mathbb{R}$ or $\\mathbb{C}$ and $G$ is smooth.",
+      "blurb": "The points $1+\\varepsilon X$ of $G$ with $\\varepsilon^2=0$ form the Lie algebra. Its dimension is at least the dimension of $G$, with equality if and only if $G$ is smooth.",
       "tags": [
         "lifting"
       ]
     },
     {
       "id": "torsors-and-cohomology",
-      "title": "$G$-torsors and $H^1(X, G)$",
+      "title": "Torsors under a group scheme",
       "anchor": "torsors",
       "prereqs": [
-        "group-scheme-definition",
-        "cech-cohomology"
+        "examples-Ga-Gm-mu-n",
+        "cech-cohomology",
+        "etale-morphism"
       ],
-      "blurb": "A $G$-torsor over $X$ is a scheme $P \\to X$ with a free transitive $G$-action that is étale-locally trivial. Isomorphism classes of $G$-torsors are classified by the étale cohomology $H^1_{\\acute{e}t}(X, G)$ — generalizes Galois cohomology and the Picard group ($G = \\mathbb{G}_m$).",
+      "blurb": "A $G$-torsor looks like $G$ after we pass to a covering, but it need not have a point. The equation $x^n=a$ is a torsor under $\\mu_n$. The classes of torsors form $H^1(S,G)$.",
       "tags": [
         "fibration",
         "cohomology",
