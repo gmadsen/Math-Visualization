@@ -6,42 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which condition makes $g = (g_v)_v$ an element of $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q})$ rather than the naïve product?",
+          "q": "For which primes is $\\begin{pmatrix}1&0\\\\0&10\\end{pmatrix}$ <em>not</em> in $K_p$?",
           "choices": [
-            "$g_v \\in \\mathrm{GL}_2(\\mathbb{Q}_v)$ for every place $v$.",
-            "$g_p \\in \\mathrm{GL}_2(\\mathbb{Z}_p)$ for all but finitely many primes $p$.",
-            "$\\det g_v = 1$ for every $v$.",
-            "$g_v$ is upper-triangular at every finite place."
+            "For all primes",
+            "For $10$ only",
+            "For $2$ and $5$",
+            "For no prime"
           ],
-          "answer": 1,
-          "explain": "The restricted-product constraint is membership in the compact open $\\mathrm{GL}_2(\\mathbb{Z}_p)$ at almost all $p$. Without it the topology would not be locally compact."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following are open subgroups of $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q})$?",
-          "choices": [
-            "$\\mathrm{GL}_2(\\hat{\\mathbb{Z}}) = \\prod_p \\mathrm{GL}_2(\\mathbb{Z}_p)$",
-            "$\\mathrm{GL}_2(\\mathbb{Q})$ (diagonal embedding)",
-            "$\\mathrm{GL}_2(\\mathbb{R})^+ \\cdot \\mathrm{GL}_2(\\hat{\\mathbb{Z}})$",
-            "The principal congruence subgroup $\\Gamma(N) \\subset \\mathrm{SL}_2(\\mathbb{Z})$"
-          ],
-          "answer": [
-            0,
-            2
-          ],
-          "explain": "$\\mathrm{GL}_2(\\hat{\\mathbb{Z}})$ is compact open; multiplying by the open $\\mathrm{GL}_2(\\mathbb{R})^+$ stays open. $\\mathrm{GL}_2(\\mathbb{Q})$ is discrete (not open), and a classical congruence subgroup is a subgroup of $\\mathrm{SL}_2(\\mathbb{Z})$, not of the adelic group."
+          "answer": 2,
+          "explain": "The determinant is $10=2\\cdot5$. For all other $p$ it is a unit in $\\mathbb Z_p$."
         },
         {
           "type": "mcq",
-          "q": "Which factorisation of $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q})$ separates archimedean and finite-adelic data?",
+          "q": "Why does a rational matrix give an element of $\\operatorname{GL}_2(\\mathbb A)$?",
           "choices": [
-            "$\\mathrm{GL}_2(\\mathbb{R}) \\times \\mathrm{GL}_2(\\mathbb{A}_f)$",
-            "$\\mathrm{GL}_2(\\mathbb{Q}) \\times \\mathrm{GL}_2(\\hat{\\mathbb{Z}})$",
-            "$\\mathrm{GL}_2(\\mathbb{Z}) \\times \\mathrm{GL}_2(\\mathbb{Q}_p)$ for some single $p$",
-            "$\\mathrm{SL}_2(\\mathbb{R}) \\times \\mathrm{SO}_2$"
+            "Because only finitely many primes occur in the denominators and the determinant",
+            "Because $\\mathbb Q$ is dense in $\\mathbb R$",
+            "Because its determinant is $1$",
+            "Because it is integral at each prime"
           ],
           "answer": 0,
-          "explain": "The adèle ring splits as $\\mathbb{R} \\times \\mathbb{A}_f$, and applying $\\mathrm{GL}_2$ pointwise gives $\\mathrm{GL}_2(\\mathbb{R}) \\times \\mathrm{GL}_2(\\mathbb{A}_f)$."
+          "explain": "So it lies in $K_p$ for almost all $p$."
+        },
+        {
+          "type": "numeric",
+          "q": "For how many primes is $\\begin{pmatrix}\\frac16&0\\\\0&6\\end{pmatrix}$ not in $K_p$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The determinant is $1$, but $\\frac16$ is not in $\\mathbb Z_2$ and not in $\\mathbb Z_3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "An element of $\\operatorname{GL}_2(\\mathbb A)$ has the component $\\begin{pmatrix}p&0\\\\0&p^{-1}\\end{pmatrix}$ at <em>each</em> prime $p$. What is wrong?",
+          "choices": [
+            "Its determinant is not $1$",
+            "It has no real component",
+            "Nothing is wrong",
+            "Almost all components must lie in $K_p$, and none does"
+          ],
+          "answer": 3,
+          "explain": "$p^{-1}\\notin\\mathbb Z_p$ for each $p$.",
+          "hint": "Compare with the definition of the restricted product."
+        },
+        {
+          "type": "mcq",
+          "q": "When do $g$ and $h$ in $\\operatorname{GL}_2(\\mathbb Q_p)$ describe the same lattice in $\\mathbb Q_p^2$?",
+          "choices": [
+            "If $\\det g=\\det h$",
+            "If $h=gk$ with $k\\in K_p$",
+            "Only if $g=h$",
+            "If $h=kg$ with $k\\in K_p$"
+          ],
+          "answer": 1,
+          "explain": "Multiplication from the right mixes the columns, and $k$ is a change of the basis over $\\mathbb Z_p$.",
+          "hint": "The lattice is spanned by the columns."
         }
       ]
     },
@@ -50,41 +70,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Strong approximation for $\\mathrm{GL}_2$ at level $N$ asserts $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q}) = \\,?$",
+          "q": "For which pair are there whole numbers $c\\equiv c_0$ and $d\\equiv d_0$ modulo $15$ without a common factor?",
           "choices": [
-            "$\\mathrm{GL}_2(\\mathbb{Q}) \\cdot (\\mathrm{GL}_2(\\mathbb{R})^+ \\cdot K_0(N))$",
-            "$\\mathrm{GL}_2(\\mathbb{Q}) \\cdot \\mathrm{GL}_2(\\mathbb{Z})$",
-            "$\\mathrm{GL}_2(\\mathbb{R}) \\cdot K_0(N)$",
-            "$\\mathrm{GL}_2(\\mathbb{Q}_p) \\cdot K_0(N)$ for each $p$ separately"
-          ],
-          "answer": 0,
-          "explain": "The full adelic group is the product of the (discrete) global rationals with the (open) connected archimedean component times an open compact $K_f$. This is the form that translates double cosets into $Y_0(N)$."
-        },
-        {
-          "type": "mcq",
-          "q": "What is the resulting double-coset description of $Y_0(N)$?",
-          "choices": [
-            "$Y_0(N) = \\mathrm{GL}_2(\\mathbb{Q}) \\backslash \\mathrm{GL}_2(\\mathbb{A}) / (Z(\\mathbb{R}) \\mathrm{O}_2(\\mathbb{R}) \\cdot K_0(N))$",
-            "$Y_0(N) = \\mathrm{SL}_2(\\mathbb{Z}) \\backslash \\mathbb{H}$",
-            "$Y_0(N) = \\mathrm{GL}_2(\\mathbb{A}_f) / K_0(N)$",
-            "$Y_0(N) = \\Gamma_0(N) \\backslash \\mathrm{GL}_2(\\mathbb{R})$"
-          ],
-          "answer": 0,
-          "hint": "Write $\\mathbb{H}$ as a quotient of $\\mathrm{GL}_2(\\mathbb{R})^+$, then ask which elements of $\\mathrm{GL}_2(\\mathbb{Q})^+$ also lie in $K_0(N)$ at every finite prime.",
-          "explain": "$\\mathbb{H} \\cong \\mathrm{GL}_2(\\mathbb{R})^+ / Z(\\mathbb{R})^+ \\mathrm{SO}_2(\\mathbb{R})$ and quotienting on both sides by $\\mathrm{GL}_2(\\mathbb{Q})$ on the left and by $K_0(N)$ on the right recovers $\\Gamma_0(N) \\backslash \\mathbb{H}$."
-        },
-        {
-          "type": "mcq",
-          "q": "Why does strong approximation fail for the adelic group at $\\mathrm{GL}_1$ (i.e. for $\\mathbb{A}^\\times$)?",
-          "choices": [
-            "$\\mathbb{Q}^\\times$ is not discrete in $\\mathbb{A}^\\times$.",
-            "$\\mathrm{GL}_1$ has non-trivial idèle class group $\\mathbb{A}^\\times/\\mathbb{Q}^\\times$ — connected components of finite-adelic data don't all collapse.",
-            "$\\mathbb{Z}_p^\\times$ is not compact.",
-            "The product formula fails."
+            "$(5,10)$",
+            "$(3,5)$",
+            "$(3,6)$",
+            "$(0,0)$"
           ],
           "answer": 1,
-          "hint": "Strong approximation is a statement about $\\mathrm{SL}_2$. For $\\mathrm{GL}_1$, compare with the idèle class group $C_\\mathbb{Q}$: is it trivial?",
-          "explain": "Strong approximation for $\\mathrm{GL}_2$ uses that $\\mathrm{SL}_2$ has trivial idèle class group; $\\mathrm{GL}_1$'s class group is precisely $C_\\mathbb{Q}$, which is non-trivial — so $\\mathbb{A}^\\times \\ne \\mathbb{Q}^\\times \\cdot \\mathbb{R}^\\times \\cdot \\hat{\\mathbb{Z}}^\\times$ in a single double coset."
+          "explain": "$3$, $5$ and $15$ have no common factor. For the other pairs $5$, $3$ and $15$ divide everything."
+        },
+        {
+          "type": "mcq",
+          "q": "What does strong approximation say for $\\operatorname{SL}_2$?",
+          "choices": [
+            "$\\operatorname{SL}_2(\\mathbb Z/N)$ is commutative",
+            "$\\operatorname{SL}_2(\\mathbb Z)$ is finite",
+            "Each matrix modulo $N$ has the determinant $1$",
+            "$\\operatorname{SL}_2(\\mathbb Z)\\to\\operatorname{SL}_2(\\mathbb Z/N)$ is surjective for each $N$"
+          ],
+          "answer": 3,
+          "explain": "Remainders of a matrix with determinant $1$ can be lifted to whole numbers with determinant exactly $1$."
+        },
+        {
+          "type": "numeric",
+          "q": "Which prime divides both numbers for <em>all</em> $c\\equiv4$ and $d\\equiv10$ modulo $6$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$4$, $10$ and $6$ are even. So $c$ and $d$ are always even."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which group is $\\operatorname{GL}_2(\\mathbb Q)\\cap\\operatorname{GL}_2(\\mathbb R)^+K_0(N)$?",
+          "choices": [
+            "$\\Gamma_0(N)$",
+            "$\\operatorname{SL}_2(\\mathbb Q)$",
+            "$\\operatorname{GL}_2(\\mathbb Z)$",
+            "The trivial group"
+          ],
+          "answer": 0,
+          "explain": "The entries are integral at each prime, so they are whole. The determinant is a unit at each prime and positive, so it is $1$. And $N$ divides the lower left entry.",
+          "hint": "A rational number that is a unit at each prime is $1$ or $-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "The theorem fails if we replace $\\operatorname{SL}_2$ by the numbers different from $0$ under multiplication. Which example shows it?",
+          "choices": [
+            "$1$ modulo $5$",
+            "$-1$ modulo $5$",
+            "$2$ modulo $5$",
+            "$4$ modulo $5$"
+          ],
+          "answer": 2,
+          "explain": "The only whole numbers with a whole inverse are $1$ and $-1$. So the unit $2$ modulo $5$ does not come from one. And $4\\equiv-1$.",
+          "hint": "Which whole numbers have a whole inverse?"
         }
       ]
     },
@@ -92,45 +133,63 @@
       "title": "Adelic automorphic forms",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Which conditions are required of an automorphic form $\\phi : \\mathrm{GL}_2(\\mathbb{Q}) \\backslash \\mathrm{GL}_2(\\mathbb{A}) \\to \\mathbb{C}$?",
+          "type": "mcq",
+          "q": "Which condition replaces weight and level?",
           "choices": [
-            "Right $K$-finiteness under a maximal compact subgroup.",
-            "$\\mathfrak{z}$-finiteness (annihilated by a finite-codimension ideal of $Z(\\mathfrak{g})$).",
-            "Moderate (polynomial) growth.",
-            "Compact support on $\\mathrm{GL}_2(\\mathbb{Q}) \\backslash \\mathrm{GL}_2(\\mathbb{A})$."
+            "Growth like a power",
+            "The differential equation",
+            "The translates under the compact group span a space of finite dimension",
+            "$\\varphi(\\gamma g)=\\varphi(g)$"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "Compact support is too strong — it would rule out Eisenstein series. The three required conditions are right $K$-finiteness, $\\mathfrak{z}$-finiteness, and moderate growth."
+          "answer": 2,
+          "explain": "Rotations at the real place give the weight, and the groups $K_p$ give the level."
+        },
+        {
+          "type": "numeric",
+          "q": "$E_4=1+240q+2160q^2+\\dots$ with $q=e^{2\\pi i\\tau}$. What is $\\int_0^1E_4(x+2i)\\,dx$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "The mean is the constant term, for each height $y$."
         },
         {
           "type": "mcq",
-          "q": "An automorphic form $\\phi$ is a cusp form when:",
+          "q": "Which functions are automorphic forms, but do not come from holomorphic modular forms?",
           "choices": [
-            "$\\phi$ is bounded.",
-            "$\\int_{\\mathbb{Q} \\backslash \\mathbb{A}} \\phi(n_x g)\\,dx = 0$ for all $g$, where $n_x$ runs over the upper-triangular unipotent.",
-            "$\\phi$ vanishes at $g = e$.",
-            "$\\phi$ is invariant under the centre."
+            "Maass forms",
+            "$\\Delta$",
+            "Theta series",
+            "Eisenstein series of weight $4$"
           ],
-          "answer": 1,
-          "explain": "The Whittaker / constant-term integral over the unipotent radical of the standard Borel must vanish; this is the adelic translation of \"$f$ vanishes at every cusp\"."
+          "answer": 0,
+          "explain": "They satisfy another differential equation, given by the Laplacian."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why do we study the space of all translates $\\varphi(gh)$?",
+          "choices": [
+            "It is a representation, and it splits into one piece for each place",
+            "It has dimension $1$",
+            "It consists of holomorphic functions",
+            "It is a compact group"
+          ],
+          "answer": 0,
+          "explain": "This is the gain of the adelic language.",
+          "hint": "What does the last paragraph of the section say?"
         },
         {
           "type": "mcq",
-          "q": "Why is left-$\\mathrm{GL}_2(\\mathbb{Q})$-invariance built into the definition?",
+          "q": "$f$ is a form for $\\Gamma_0(N)$ with $a_0=0$ at the cusp $\\infty$. Is it a cusp form?",
           "choices": [
-            "Because the diagonal $\\mathrm{GL}_2(\\mathbb{Q})$ is dense in $\\mathrm{GL}_2(\\mathbb{A})$.",
-            "Because $\\mathrm{GL}_2(\\mathbb{Q})$ is discrete and we want functions on the quotient.",
-            "Because $\\mathrm{GL}_2(\\mathbb{Q})$ is compact.",
-            "Because $\\phi$ must be a homomorphism."
+            "Yes, always",
+            "No, never",
+            "Only if $N$ is a prime",
+            "Only if $a_0=0$ at all other cusps too"
           ],
-          "answer": 1,
-          "hint": "How does $\\mathrm{GL}_2(\\mathbb{Q})$ sit inside $\\mathrm{GL}_2(\\mathbb{A})$, and which classical quotient does that resemble?",
-          "explain": "$\\mathrm{GL}_2(\\mathbb{Q})$ embeds discretely in the locally compact $\\mathrm{GL}_2(\\mathbb{A})$, so the quotient $\\mathrm{GL}_2(\\mathbb{Q}) \\backslash \\mathrm{GL}_2(\\mathbb{A})$ is the analogue of $\\Gamma \\backslash G$ in the classical setting."
+          "answer": 3,
+          "explain": "$\\Gamma_0(N)$ has several cusps for $N\\gt1$. The adelic integral must be $0$ for all $g$, and this contains all cusps.",
+          "hint": "How many cusps has $\\Gamma_0(p)$?"
         }
       ]
     },
@@ -139,39 +198,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Given $f \\in M_k(\\Gamma_0(N))$ and the decomposition $g = \\gamma g_\\infty k_f$ from strong approximation, the adelic lift $\\phi_f$ is defined by:",
+          "q": "What happens to $\\varphi_f(g)$ if we multiply $g$ on the left by $\\gamma\\in\\operatorname{GL}_2(\\mathbb Q)$?",
           "choices": [
-            "$\\phi_f(g) = f(g_\\infty \\cdot i)$",
-            "$\\phi_f(g) = (f|_k g_\\infty)(i)$",
-            "$\\phi_f(g) = f(\\det g_\\infty)$",
-            "$\\phi_f(g) = \\sum_p f(g_p)$"
+            "It is multiplied by $(c\\tau+d)^k$",
+            "Nothing",
+            "It becomes $0$",
+            "It is multiplied by $\\det\\gamma$"
           ],
           "answer": 1,
-          "explain": "The slash-operator $f|_k g_\\infty$ accounts for the weight-$k$ automorphy factor; evaluating at $i \\in \\mathbb{H}$ projects to $\\mathbb{C}$. The decomposition is well-defined modulo the stabiliser of $i$ inside $K_\\infty K_f$."
+          "explain": "The factor of $f$ is built into the definition of $\\varphi_f$."
+        },
+        {
+          "type": "numeric",
+          "q": "$f$ has weight $4$. By which angle in degrees, between $0$ and $90$, must we turn at the real place, so that $\\varphi_f$ changes its sign?",
+          "answer": 45,
+          "tol": 0.01,
+          "explain": "$e^{4i\\theta}=-1$ for $\\theta=45^\\circ$."
         },
         {
           "type": "mcq",
-          "q": "Under this dictionary, the right $K_0(N)$-invariant adelic forms of weight $k$ correspond to:",
+          "q": "Where do we see the level $N$ of $f$?",
           "choices": [
-            "All functions on $\\mathbb{H}$.",
-            "Modular forms in $M_k(\\Gamma_0(N))$.",
-            "Eisenstein series only.",
-            "Hecke eigenforms only."
+            "In the angle of the rotations",
+            "In the group $K_0(N)$ that fixes $\\varphi_f$ from the right",
+            "In the matrices $\\gamma\\in\\operatorname{GL}_2(\\mathbb Q)$",
+            "Nowhere"
           ],
           "answer": 1,
-          "explain": "Right $K_0(N)$-invariance is exactly the level structure; combined with weight $k$ and the adelic transformation law, this carves out $M_k(\\Gamma_0(N))$ on the classical side."
+          "explain": "Only the components at the primes that divide $N$ matter."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The weight of $f$ is $12$. Which rotation at the real place leaves $\\varphi_f$ unchanged for each $g$?",
+          "choices": [
+            "By $15^\\circ$",
+            "By $20^\\circ$",
+            "By $45^\\circ$",
+            "By $30^\\circ$"
+          ],
+          "answer": 3,
+          "explain": "$12\\cdot30^\\circ=360^\\circ$. The others give $180^\\circ$, $540^\\circ$ and $240^\\circ$.",
+          "hint": "$12\\theta$ must be a multiple of $360^\\circ$."
         },
         {
           "type": "mcq",
-          "q": "What corresponds adelically to a classical cusp form $f \\in S_k(\\Gamma_0(N))$?",
+          "q": "Why is $|\\varphi_f(g)|=y^{k/2}|f(\\tau)|$ for $g_\\infty$ with $g_\\infty i=\\tau=x+iy$ and $k=1$ at all primes?",
           "choices": [
-            "A bounded automorphic form.",
-            "An automorphic form whose constant term along the upper-unipotent vanishes.",
-            "An automorphic function on $\\mathrm{GL}_1(\\mathbb{A})$.",
-            "A Hecke character."
+            "Because $y=\\frac{\\det g_\\infty}{|ci+d|^2}$",
+            "Because $y=1$",
+            "Because $|f|$ is constant",
+            "Because $f$ is a cusp form"
           ],
-          "answer": 1,
-          "explain": "Classical cuspidality (vanishing at all cusps) translates into the adelic constant-term condition $\\int_{\\mathbb{Q} \\backslash \\mathbb{A}} \\phi(n_x g)\\,dx = 0$."
+          "answer": 0,
+          "explain": "So $\\det(g_\\infty)^{k/2}|ci+d|^{-k}=y^{k/2}$.",
+          "hint": "Compute the imaginary part of $g_\\infty i$."
         }
       ]
     },
@@ -179,40 +261,58 @@
       "title": "Spherical Hecke algebra and Satake",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The spherical Hecke algebra $\\mathcal{H}_p = C_c(\\mathrm{GL}_2(\\mathbb{Z}_p) \\backslash \\mathrm{GL}_2(\\mathbb{Q}_p) / \\mathrm{GL}_2(\\mathbb{Z}_p))$ is, as an algebra:",
-          "choices": [
-            "Non-commutative.",
-            "Commutative, generated by the characteristic functions of $\\mathrm{GL}_2(\\mathbb{Z}_p) \\operatorname{diag}(p^a, p^b) \\mathrm{GL}_2(\\mathbb{Z}_p)$.",
-            "Always isomorphic to $\\mathbb{C}$.",
-            "A field."
-          ],
-          "answer": 1,
-          "explain": "The Cartan / Smith decomposition shows the double cosets are indexed by $a \\ge b$ in $\\mathbb{Z}$; convolution makes the algebra commutative — Gelfand pair argument."
+          "type": "numeric",
+          "q": "Of how many cosets $gK_5$ does $K_5\\begin{pmatrix}5&0\\\\0&1\\end{pmatrix}K_5$ consist?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$p+1=6$. They belong to the lattices of index $5$ in $\\mathbb Z_5^2$."
         },
         {
           "type": "mcq",
-          "q": "The Satake isomorphism identifies $\\mathcal{H}_p$ with:",
+          "q": "$\\alpha$ and $\\beta$ are the parameters for $\\lambda=1$. Where do they lie?",
           "choices": [
-            "$\\mathbb{C}[X^{\\pm 1}, Y^{\\pm 1}]^{S_2}$, symmetric Laurent polynomials in two variables.",
-            "$\\mathbb{C}[T]$, polynomials in one variable.",
-            "$M_2(\\mathbb{C})$.",
-            "The group ring $\\mathbb{C}[\\mathrm{GL}_2(\\mathbb{Z}_p)]$."
-          ],
-          "answer": 0,
-          "explain": "The Satake transform sends Hecke functions to symmetric polynomials in the Satake parameters; the Weyl group of $\\mathrm{GL}_2$ is $S_2$, hence the symmetrisation."
-        },
-        {
-          "type": "mcq",
-          "q": "If $\\pi_p$ is unramified with Satake parameters $(\\alpha, \\beta)$, the Hecke eigenvalue of $T_p$ on the new-vector is:",
-          "choices": [
-            "$\\alpha + \\beta$",
-            "$\\alpha \\beta$",
-            "$(\\alpha + \\beta) \\cdot p^{(k-1)/2}$ (in the classical normalisation, weight $k$)",
-            "$p$"
+            "Both on the real line",
+            "One in $0$",
+            "On the unit circle",
+            "They are equal"
           ],
           "answer": 2,
-          "explain": "The classical Hecke eigenvalue $a_p$ relates to the Satake parameters by $a_p = (\\alpha + \\beta) p^{(k-1)/2}$ (or $\\alpha + \\beta$ in the unitary normalisation). Either form of the answer is acceptable; this option gives the classical weight-$k$ normalisation."
+          "explain": "$X^2-X+1=0$ has the solutions $e^{\\pm i\\pi/3}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What do the Satake parameters describe?",
+          "choices": [
+            "The level",
+            "The weight",
+            "An unramified representation $\\pi_p$",
+            "The cusps"
+          ],
+          "answer": 2,
+          "explain": "Two numbers without order for each prime that does not divide the level."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$a_2=-24$ for $\\Delta$, of weight $12$. What is $\\lambda_2=a_2/2^{11/2}$, up to two digits after the point?",
+          "answer": -0.53,
+          "tol": 0.006,
+          "explain": "$2^{5.5}\\approx45.25$ and $-24/45.25\\approx-0.53$. So the parameters lie on the unit circle.",
+          "hint": "$2^{5.5}=32\\sqrt2$."
+        },
+        {
+          "type": "mcq",
+          "q": "The constant function on $\\operatorname{GL}_2(\\mathbb A)$ is unramified at each $p$. For it, $\\lambda_p=p^{1/2}+p^{-1/2}$. What are the parameters?",
+          "choices": [
+            "$p^{1/2}$ and $p^{-1/2}$",
+            "$p$ and $1$",
+            "$1$ and $1$",
+            "$i$ and $-i$"
+          ],
+          "answer": 0,
+          "explain": "Their product is $1$ and their sum is $\\lambda_p$. They do not lie on the unit circle, and the constant function is not a cusp form.",
+          "hint": "Find two numbers with the product $1$ and this sum."
         }
       ]
     },
@@ -220,41 +320,58 @@
       "title": "Whittaker model and the new-form",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A Whittaker functional on $\\pi_v$ is a linear $W$-functional satisfying $W(\\pi_v(n_x) v) = \\,?$",
-          "choices": [
-            "$W(v)$",
-            "$\\psi(x) W(v)$ for a fixed non-trivial additive character $\\psi$",
-            "$|x|_v W(v)$",
-            "$0$ for all $v$"
-          ],
-          "answer": 1,
-          "explain": "The defining $\\psi$-equivariance is what distinguishes a Whittaker functional and forces uniqueness (up to scalar) for generic representations — local multiplicity-one."
+          "type": "numeric",
+          "q": "$\\pi_p$ has $c=2$. How many independent vectors does $K_0(p^5)$ fix?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$m-c+1=5-2+1$."
         },
         {
           "type": "mcq",
-          "q": "Casselman's new-vector theorem says that for an irreducible admissible $\\pi_p$, there is a unique vector (up to scalar) fixed by:",
+          "q": "What is $c$ for an unramified $\\pi_p$?",
           "choices": [
-            "$\\mathrm{GL}_2(\\mathbb{Z}_p)$ — always.",
-            "$K_0(p^{c_p})$ for the smallest $c_p \\ge 0$ admitting any fixed vector.",
-            "The whole $\\mathrm{GL}_2(\\mathbb{Q}_p)$.",
-            "The unipotent radical."
+            "$1$",
+            "$p$",
+            "It has none",
+            "$0$"
           ],
-          "answer": 1,
-          "explain": "$c_p$ is the local conductor exponent. Smaller $c_p$ would give a fixed vector of even lower level, contradicting minimality; larger gives a multidimensional space. Multiplying these gives the global conductor $N = \\prod_p p^{c_p}$, which equals the classical level."
+          "answer": 3,
+          "explain": "$K_0(p^0)=K_p$ fixes a vector."
         },
         {
           "type": "mcq",
-          "q": "Which classical theorem is the Whittaker / new-form story the adelic upgrade of?",
+          "q": "$f$ is a newform for $\\Gamma_0(11)$. Which function is an old form for $\\Gamma_0(22)$?",
           "choices": [
-            "Atkin–Lehner new-form theory inside $S_k(\\Gamma_0(N))$.",
-            "The Riemann–Roch theorem.",
-            "The valuative criterion.",
-            "Dirichlet's theorem on primes in arithmetic progressions."
+            "$f(\\tau)+1$",
+            "$f(2\\tau)$",
+            "$f(\\tau)^2$",
+            "$f(\\tau/2)$"
           ],
-          "answer": 0,
-          "hint": "Atkin–Lehner theory picks out one normalised newform at its exact level. What would the same statement say at a single prime?",
-          "explain": "Atkin–Lehner singles out a unique normalised new-form at each level $N \\mid M$ in the classical decomposition $S_k(\\Gamma_0(M)) = \\bigoplus_{N \\mid M} S_k^{\\mathrm{new}}(\\Gamma_0(N))^{\\mathrm{dim}}$ — the same statement, prime by prime, in the local Whittaker / Kirillov language."
+          "answer": 1,
+          "explain": "$f(\\tau)$ and $f(2\\tau)$ span the space of old forms that come from $f$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$f$ is a newform for $\\Gamma_0(11)$. How many independent forms does it give for $\\Gamma_0(11\\cdot4\\cdot3)$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "At $2$ we have $c=0$ and $m=2$, which gives $3$. At $3$ we get $2$, and at $11$ we get $1$. The product is $6$.",
+          "hint": "Count for each prime alone, and multiply."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\alpha=\\beta=1$. What is $\\alpha^3+\\alpha^2\\beta+\\alpha\\beta^2+\\beta^3$, the number in the brackets of $W_p$ for $n=3$?",
+          "choices": [
+            "$1$",
+            "$4$",
+            "$3$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "There are $n+1=4$ terms, and each is $1$.",
+          "hint": "Count the terms."
         }
       ]
     },
@@ -263,40 +380,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For an unramified $\\pi_p$ with Satake parameters $(\\alpha, \\beta)$, the local $L$-factor is:",
+          "q": "Which factor belongs to a prime with the parameters $i$ and $-i$?",
           "choices": [
-            "$(1 - \\alpha p^{-s})(1 - \\beta p^{-s})$",
-            "$(1 - \\alpha p^{-s})^{-1}(1 - \\beta p^{-s})^{-1}$",
-            "$(1 - (\\alpha + \\beta) p^{-s})^{-1}$",
-            "$(1 - p^{-s})^{-1}$"
+            "$1+p^{-s}$",
+            "$\\frac1{1-p^{-s}}$",
+            "$\\frac1{1-p^{-2s}}$",
+            "$\\frac1{1+p^{-2s}}$"
           ],
-          "answer": 1,
-          "explain": "Each Satake parameter contributes a geometric series. The product of two such factors is the rank-2 Euler factor at $p$."
+          "answer": 3,
+          "explain": "$(1-ip^{-s})(1+ip^{-s})=1+p^{-2s}$."
         },
         {
           "type": "mcq",
-          "q": "When $\\pi$ corresponds to a classical eigenform $f$ of weight $k$ and level $N$, the global automorphic $L$-function $L(s, \\pi) = \\prod_v L_v(s, \\pi_v)$ equals:",
+          "q": "Where does the functional equation of $L(s,\\pi)$ connect?",
           "choices": [
-            "The Riemann zeta function $\\zeta(s)$.",
-            "The Dirichlet $L$-function $L(s, \\chi)$ of a character mod $N$.",
-            "The classical $L$-function $L(s, f)$ (up to a shift / archimedean factor).",
-            "The Selberg zeta function."
-          ],
-          "answer": 2,
-          "explain": "The unramified local factors reproduce the Hecke Euler factors of $f$; the archimedean factor is a shifted gamma. This is the dictionary that makes the adelic theory a true generalisation of the classical."
-        },
-        {
-          "type": "mcq",
-          "q": "Why is the adelic formulation necessary for higher rank $\\mathrm{GL}_n$ rather than just $\\mathrm{GL}_2$?",
-          "choices": [
-            "Because $\\mathbb{H}$ is only a symmetric space for $\\mathrm{SL}_2(\\mathbb{R})$.",
-            "Because higher-rank groups have more places of bad reduction than $\\mathrm{GL}_2$.",
-            "Because higher-rank symmetric spaces support no classical functions.",
-            "Because Dirichlet series have no analogue beyond $\\mathrm{GL}_1$."
+            "$s$ with $1-s$",
+            "$s$ with $-s$",
+            "$s$ with $k-s$",
+            "$s$ with $2s$"
           ],
           "answer": 0,
-          "hint": "$\\mathbb{H}$ is a complex manifold. Does the symmetric space of $\\mathrm{GL}_n(\\mathbb{R})$ still have a complex structure when $n \\ge 3$?",
-          "explain": "$\\mathbb{H} = \\mathrm{GL}_2(\\mathbb{R})^+ / Z \\mathrm{SO}_2$ is a special low-dimensional symmetric space; for $\\mathrm{GL}_n$ with $n \\ge 3$ the analogous symmetric space is non-Kähler and the classical theory of holomorphic modular forms breaks down. Working directly on $\\mathrm{GL}_n(\\mathbb{Q}) \\backslash \\mathrm{GL}_n(\\mathbb{A})$ avoids the issue."
+          "explain": "We shifted $s$ by $\\frac{k-1}2$, so the center is $\\frac12$ for each weight."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we need automorphic forms and not only modular forms?",
+          "choices": [
+            "Modular forms have no $L$-functions",
+            "Modular forms do not converge",
+            "For $\\operatorname{GL}_n$ with $n\\ge3$ there are no holomorphic modular forms",
+            "Modular forms have no weight"
+          ],
+          "answer": 2,
+          "explain": "But the definitions of this page work for each $n$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$\\alpha_p=\\beta_p=1$ and $p^{-s}=\\frac12$. What is $L_p(s,\\pi_p)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$\\frac1{(1-\\frac12)^2}=4$.",
+          "hint": "Put the numbers into the formula."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the coefficient of $p^{-2s}$ in $L_p(s,\\pi_p)$, if $\\alpha_p\\beta_p=1$ and $\\alpha_p+\\beta_p=\\lambda$?",
+          "choices": [
+            "$\\lambda^2$",
+            "$2\\lambda$",
+            "$\\lambda^2-1$",
+            "$\\lambda^2-2$"
+          ],
+          "answer": 2,
+          "explain": "$\\alpha^2+\\alpha\\beta+\\beta^2=(\\alpha+\\beta)^2-\\alpha\\beta$.",
+          "hint": "Write $\\alpha^2+\\alpha\\beta+\\beta^2$ with the sum and the product."
         }
       ]
     },
@@ -305,34 +444,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The right regular representation on $L^2(\\mathrm{GL}_2(\\mathbb{Q}) \\backslash \\mathrm{GL}_2(\\mathbb{A})^1)$ decomposes as:",
+          "q": "Which functions form the continuous part of $L^2(X)$?",
           "choices": [
-            "$L^2_{\\mathrm{cusp}}$ alone — every $L^2$ automorphic function is a cusp form.",
-            "$L^2_{\\mathrm{cusp}} \\oplus L^2_{\\mathrm{res}} \\oplus L^2_{\\mathrm{cont}}$ — cuspidal $\\oplus$ residual $\\oplus$ continuous.",
-            "$L^2_{\\mathrm{cusp}} \\oplus L^2_{\\mathrm{cont}}$ — only two pieces.",
-            "An irreducible representation."
+            "The integrals over $E(\\tau,\\frac12+it)$",
+            "The constants",
+            "The cusp forms",
+            "All polynomials in $y$"
           ],
-          "answer": 1,
-          "explain": "The full $L^2$ splits into three: cuspidal (discrete, built from cusp forms), residual (discrete, from residues of Eisenstein series), continuous (a direct integral of Eisenstein series along the unitary axis $\\Re s = 1/2$)."
+          "answer": 0,
+          "explain": "They belong to the waves in the tube at the cusp."
         },
         {
           "type": "mcq",
-          "q": "Where does the continuous spectrum of $L^2(\\mathrm{GL}_2(\\mathbb{Q}) \\backslash \\mathrm{GL}_2(\\mathbb{A})^1)$ live as a contour in the $s$-plane?",
+          "q": "What happens at $s=1$?",
           "choices": [
-            "$\\Re s = 0$",
-            "$\\Re s = 1/2$ (the unitary axis)",
-            "$\\Re s = 1$",
-            "It is a discrete sum, not a contour."
+            "Nothing",
+            "$E(\\tau,s)$ is $0$",
+            "$c(s)=1$",
+            "$E(\\tau,s)$ has a pole, and the residue is a constant"
           ],
-          "answer": 1,
-          "explain": "The continuous spectrum is the direct integral $\\int_{\\Re s = 1/2}^\\oplus E(\\,\\cdot\\,, s)\\, ds$. Eisenstein series along the unitary axis are unitary (the intertwiner $M(s)$ is a unitary operator there) and exhaust the continuous part."
+          "answer": 3,
+          "explain": "$\\zeta(2s-1)$ has a pole there."
         },
         {
-          "type": "numeric",
-          "q": "For the toy Eisenstein constant term $E_0(s) = 1 + \\xi(2s-1)/\\xi(2s)$, at which real $s \\in (0, 2)$ does the residual pole sit (the one giving the residual constant in $L^2_{\\mathrm{res}}$)?",
+          "type": "mcq",
+          "q": "What is the mean of a cusp form over $0\\le x\\le1$?",
+          "choices": [
+            "$y^s$",
+            "$0$",
+            "$c(s)$",
+            "$1$"
+          ],
           "answer": 1,
-          "tol": 0.01,
-          "explain": "$\\xi(2s-1)$ acquires the simple pole of $\\zeta$ when $2s-1 = 1$, i.e. $s = 1$. The residue at $s=1$ of $E(g, s)$ is the constant function (after the unitary shift, $|\\det g|^{1/2}$), whose $L^2$-span is the one-dimensional residual spectrum."
+          "explain": "This is the definition. So cusp forms do not see the waves in the tube."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The residue of $c(s)$ at $s=1$ is $\\sqrt\\pi\\cdot\\frac{\\Gamma(1/2)}{\\Gamma(1)\\zeta(2)}\\cdot\\frac12$. What is this, up to three digits after the point?",
+          "answer": 0.955,
+          "tol": 0.001,
+          "explain": "$\\Gamma(\\frac12)=\\sqrt\\pi$ and $\\zeta(2)=\\frac{\\pi^2}6$. So we get $\\frac{\\pi}2\\cdot\\frac6{\\pi^2}=\\frac3\\pi$.",
+          "hint": "$\\Gamma(\\frac12)=\\sqrt\\pi$ and $\\zeta(2)=\\frac{\\pi^2}6$."
+        },
+        {
+          "type": "mcq",
+          "q": "$|c(\\frac12+it)|=1$. What does it mean for the waves?",
+          "choices": [
+            "There is no wave",
+            "The wave that comes back is as large as the wave that goes in",
+            "The wave becomes smaller at each step",
+            "The wave stands still"
+          ],
+          "answer": 1,
+          "explain": "$|y^{1/2+it}|=|y^{1/2-it}|=y^{1/2}$, so both terms have the same size.",
+          "hint": "Compare the absolute values of $y^s$ and $c(s)y^{1-s}$ on this line."
         }
       ]
     },
@@ -340,36 +507,58 @@
       "title": "Functoriality and the $L$-group",
       "questions": [
         {
-          "type": "mcq",
-          "q": "What is the dual group $\\hat G$ of $G = \\mathrm{GL}_n$?",
-          "choices": [
-            "$\\mathrm{SL}_n(\\mathbb{C})$",
-            "$\\mathrm{GL}_n(\\mathbb{C})$",
-            "$\\mathrm{PGL}_n(\\mathbb{C})$",
-            "$\\mathrm{Sp}_{2n}(\\mathbb{C})$"
-          ],
-          "answer": 1,
-          "explain": "$\\mathrm{GL}_n$ is self-dual under root-datum duality: $\\hat{\\mathrm{GL}}_n = \\mathrm{GL}_n(\\mathbb{C})$. This makes ${}^L\\mathrm{GL}_n = \\mathrm{GL}_n(\\mathbb{C}) \\times \\operatorname{Gal}$ (split case)."
+          "type": "numeric",
+          "q": "$\\alpha=e^{i\\theta}$ and $\\beta=e^{-i\\theta}$ with $\\theta=90^\\circ$. What is the sum of the eigenvalues of $\\operatorname{Sym}^2$?",
+          "answer": -1,
+          "tol": 0.001,
+          "explain": "$\\alpha^2+1+\\beta^2=-1+1-1$."
         },
         {
           "type": "mcq",
-          "q": "Under the symmetric-power transfer $\\mathrm{Sym}^k : {}^L\\mathrm{GL}_2 \\to {}^L\\mathrm{GL}_{k+1}$, the Satake parameters $(\\alpha, \\beta)$ of $\\pi$ map to:",
+          "q": "What is the dual group of $\\operatorname{GL}_3$?",
           "choices": [
-            "$(\\alpha + \\beta, \\alpha\\beta, \\dots)$ — the elementary symmetric polynomials.",
-            "$(\\alpha^k, \\alpha^{k-1}\\beta, \\alpha^{k-2}\\beta^2, \\dots, \\beta^k)$ — the $k+1$ monomials.",
-            "$(\\alpha^k, \\beta^k)$ — pairs of pure powers.",
-            "$(k\\alpha, k\\beta)$ — scaled."
+            "$\\operatorname{SO}_3(\\mathbb C)$",
+            "$\\operatorname{SL}_3(\\mathbb C)$",
+            "$\\operatorname{Sp}_6(\\mathbb C)$",
+            "$\\operatorname{GL}_3(\\mathbb C)$"
           ],
-          "answer": 1,
-          "hint": "$\\mathrm{Sym}^k \\mathbb{C}^2$ has basis $e_1^k, e_1^{k-1}e_2, \\dots, e_2^k$. How does $\\mathrm{diag}(\\alpha, \\beta)$ act on each basis vector?",
-          "explain": "$\\mathrm{Sym}^k$ on the standard 2-dim rep has eigenvalues $\\alpha^{k-i}\\beta^i$ for $i = 0, \\dots, k$ — exactly $k+1$ values, matching $\\dim \\mathrm{GL}_{k+1}$'s standard rep. This is why Sato–Tate moments need $\\mathrm{Sym}^k$ functoriality for every $k$."
+          "answer": 3,
+          "explain": "$\\operatorname{GL}_n$ is dual to itself."
+        },
+        {
+          "type": "mcq",
+          "q": "On which group does the form for $\\operatorname{Sym}^4$ live, if we start with $\\operatorname{GL}_2$?",
+          "choices": [
+            "$\\operatorname{GL}_5$",
+            "$\\operatorname{GL}_4$",
+            "$\\operatorname{GL}_8$",
+            "$\\operatorname{GL}_2$"
+          ],
+          "answer": 0,
+          "explain": "There are $k+1=5$ eigenvalues."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Suppose that $\\operatorname{Sym}^k$ gives a cuspidal form for each $k$, and that the parameters of a cuspidal form on $\\operatorname{GL}_n$ are smaller than $p^{1/2}$ in absolute value for each $n$. What follows for $\\alpha_p$?",
+          "choices": [
+            "$|\\alpha_p|=p^{1/2}$",
+            "$\\alpha_p=1$",
+            "$|\\alpha_p|=1$",
+            "Nothing"
+          ],
+          "answer": 2,
+          "explain": "$|\\alpha_p|^k\\lt p^{1/2}$ for all $k$ gives $|\\alpha_p|\\le1$. The same holds for $\\beta_p=\\alpha_p^{-1}$. Langlands saw this in 1967.",
+          "hint": "Take the $k$-th root of the inequality."
         },
         {
           "type": "numeric",
-          "q": "If a cuspidal $\\pi$ on $\\mathrm{GL}_2$ has Satake parameter pair $(\\alpha, \\beta) = (2, 1/2)$ at $p = 11$ (so $a_{11} = \\alpha + \\beta = 2.5$), what is the trace of $\\mathrm{Sym}^3(c(\\pi_{11}))$ on the standard 4-dim representation of $\\mathrm{GL}_4(\\mathbb{C})$ — i.e. $\\alpha^3 + \\alpha^2\\beta + \\alpha\\beta^2 + \\beta^3$?",
-          "answer": 10.625,
-          "tol": 0.01,
-          "explain": "$\\alpha\\beta = 1$ and $\\alpha + \\beta = 2.5$, so $\\alpha^2\\beta + \\alpha\\beta^2 = \\alpha\\beta(\\alpha+\\beta) = 2.5$ and $\\alpha^3 + \\beta^3 = (\\alpha+\\beta)^3 - 3\\alpha\\beta(\\alpha+\\beta) = 15.625 - 7.5 = 8.125$. Total $= 10.625$. The Sato–Tate $k$-th moment is built from such traces."
+          "q": "What is the largest possible value of the sum of the eigenvalues of $\\operatorname{Sym}^5$ for $\\alpha=e^{i\\theta}$ and $\\beta=e^{-i\\theta}$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "For $\\theta=0$ all six eigenvalues are $1$.",
+          "hint": "How many eigenvalues are there, and how large is each?"
         }
       ]
     }
