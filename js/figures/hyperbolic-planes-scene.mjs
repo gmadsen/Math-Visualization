@@ -5,6 +5,7 @@
 // change; js/figures/plane-scene.mjs record() says what `fig` offers.
 
 import { abs, add, div, fmt, num, sub } from './plane-scene.mjs';
+import { meets } from './plane-chart.mjs';
 
 /** @typedef {[number, number]} Pt */
 
@@ -44,18 +45,18 @@ export function segment(p, q) { const s = semicircle(p, q); if (!s) return [p, q
 function half(fig, cx, cy, u, R, y1) {
   const y0 = -0.5, m = (y0 + y1) / 2, b = (y1 - y0) / 2, P = fig.plane(cx, cy, u, R, b, true), at = (/** @type {Pt} */ z) => /** @type {Pt} */ ([z[0], z[1] - m]);
   const inside = (/** @type {Pt} */ z) => Math.abs(z[0]) <= R && z[1] >= 0 && z[1] <= y1;
-  /** @type {{ z: Pt, r: number }[]} */ let dots = []; /** @type {{ x: number, y: number, w: number }[]} */ let words = [];
+  /** @type {{ z: Pt, r: number }[]} */ let dots = []; /** @type {{ x: number, y: number, w: number }[]} */ let words = []; /** @type {Pt[][]} */ let strokes = [[[-R, 0], [R, 0]]];
   return {
     inside,
     frame() {
-      dots = []; words = [];
+      dots = []; words = []; strokes = [[[-R, 0], [R, 0]]];
       P.path([[-R, -b], [R, -b], [R, b], [-R, b]], { close: 1, fill: 'var(--inset)', stroke: paint('line') });
       for (let x = -Math.floor(R); x <= R; x++) P.path([at([x, 0]), at([x, y1])], { stroke: paint('line'), 'stroke-width': 0.7 });
       for (let y = 1; y <= y1; y++) P.path([at([-R, y]), at([R, y])], { stroke: paint('line'), 'stroke-width': 0.7 });
       P.path([at([-R, 0]), at([R, 0])], { stroke: paint('ink'), 'stroke-width': 2 });
     },
     /** A curve, cut off at the box. @param {Pt[]} zs @param {any} style */
-    path(zs, style) { /** @type {Pt[]} */ let run = []; for (const z of zs) { if (inside(z)) run.push(at(z)); else { if (run.length > 1) P.path(run, style); run = []; } } if (run.length > 1) P.path(run, style); },
+    path(zs, style) { strokes.push(zs); /** @type {Pt[]} */ let run = []; for (const z of zs) { if (inside(z)) run.push(at(z)); else { if (run.length > 1) P.path(run, style); run = []; } } if (run.length > 1) P.path(run, style); },
     /** A closed region inside the box. @param {Pt[]} zs @param {any} style */
     region: (zs, style) => P.path(zs.map((z) => at([z[0], Math.min(z[1], y1)])), { close: 1, ...style }),
     /** The whole line with the feet c − r and c + r, or the vertical line at c. @param {number} c @param {number} r @param {any} style */
@@ -65,7 +66,7 @@ function half(fig, cx, cy, u, R, y1) {
     /** A name beside a point, where it is free. @param {Pt} z @param {string} s @param {string} c */
     name(z, s, c) {
       const w = 9 * s.length, X = z[0] * u, Y = -z[1] * u, ok = (/** @type {Pt} */ d) => { const x = X + d[0], y = Y + d[1] - 5; return Math.abs(x) + w / 2 < R * u - 2 && y - 8 > -y1 * u && y + 7 < -y0 * u && dots.every((o) => Math.abs(o.z[0] * u - x) > w / 2 + o.r || Math.abs(-o.z[1] * u - y) > 7 + o.r) && words.every((o) => Math.abs(o.x - x) > (o.w + w) / 2 || Math.abs(o.y - y) > 14); };
-      const d = /** @type {Pt[]} */ ([[0, -14], [20, 5], [-20, 5], [0, 25], [18, -10], [-18, -10], [18, 20], [-18, 20], [0, -30], [32, 5], [-32, 5], [0, 40]]).find(ok) ?? [0, -14]; words.push({ x: X + d[0], y: Y + d[1] - 5, w }); P.text(at(z), s, { ...THICK, ...mid(c), class: 'halo' }, d[0], d[1]);
+      const spots = /** @type {Pt[]} */ ([[0, -14], [20, 5], [-20, 5], [0, 25], [18, -10], [-18, -10], [18, 20], [-18, 20], [0, -30], [32, 5], [-32, 5], [0, 40], [28, -18], [-28, -18], [28, 28], [-28, 28]]), clear = (/** @type {Pt} */ e) => ok(e) && strokes.every((l) => l.every((q, i) => !i || !meets([l[i - 1][0] * u, -l[i - 1][1] * u], [q[0] * u, -q[1] * u], X + e[0], Y + e[1] - 5, w / 2 + 1, 8))), d = spots.find(clear) ?? spots.find(ok) ?? [0, -14]; words.push({ x: X + d[0], y: Y + d[1] - 5, w }); P.text(at(z), s, { ...THICK, ...mid(c), class: 'halo' }, d[0], d[1]);
     },
     /** A point the reader moves on the grid of halves. @param {string} key @param {string} label @param {Pt} z @param {string} c @param {(z: Pt) => boolean} ok @param {(z: Pt) => void} move */
     drag(key, label, z, c, ok, move) { dots.push({ z, r: 9 }); const back = (/** @type {Pt} */ p) => /** @type {Pt} */ ([p[0], p[1] + m]); P.drag(key, label, at(z), { ok: (/** @type {Pt} */ p) => { const w = back(p); return Math.abs(w[0]) <= R - 0.5 && w[1] >= 0.5 && w[1] <= y1 - 0.5 && ok(w); }, step: 0.5, color: paint(c), say: (/** @type {Pt} */ p) => fmt(back(p)) }, (/** @type {Pt} */ p) => move(back(p))); },

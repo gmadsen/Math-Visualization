@@ -1,0 +1,125 @@
+{
+  "topic": "integral-transforms",
+  "title": "Integral transforms and integral equations",
+  "page": "integral-transforms.html",
+  "concepts": [
+    {
+      "id": "kr-kernel",
+      "title": "Kernels as continuous matrices",
+      "anchor": "kernel",
+      "prereqs": [
+        "lin-eigenvectors",
+        "fourier-transform-real-line"
+      ],
+      "blurb": "A transform $F(s)=\\int K(s,t)f(t)\\,dt$ is a matrix without gaps. With eigenfunctions of the derivative as kernel, the derivative becomes a multiplication.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-laplace",
+      "title": "Laplace transform of a function",
+      "anchor": "laplace",
+      "prereqs": [
+        "kr-kernel",
+        "ode-forced"
+      ],
+      "blurb": "Damp a function with $e^{-st}$ and take the area. Derivatives and convolutions become algebra, and start values are built in.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-inverse",
+      "title": "Inversion of the Laplace transform",
+      "anchor": "inverse",
+      "prereqs": [
+        "kr-laplace",
+        "residue-theorem"
+      ],
+      "blurb": "A continuous function is determined by its transform. The poles of $F$ show the behaviour for large $t$, and large $s$ shows small $t$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-mellin",
+      "title": "Mellin transform and scaling",
+      "anchor": "mellin",
+      "prereqs": [
+        "kr-inverse",
+        "sf-gamma"
+      ],
+      "blurb": "The kernel $t^{s-1}$ sorts functions by scaling. It turns $\\sum f(nt)$ into a product with $\\zeta(s)$, and its poles show $f$ near $0$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-radon",
+      "title": "Radon transform and the slice theorem",
+      "anchor": "radon",
+      "prereqs": [
+        "kr-kernel",
+        "fourier-transform-real-line"
+      ],
+      "blurb": "The integrals along lines in one direction give the Fourier transform on one line through the origin. All directions together give the function.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-volterra",
+      "title": "Volterra equations of the second kind",
+      "anchor": "volterra",
+      "prereqs": [
+        "kr-laplace",
+        "ode-picard"
+      ],
+      "blurb": "If the present depends only on the past, the steps converge on every interval, because the bound is $(Mt)^n/n!$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-fredholm",
+      "title": "Fredholm equations and their alternative",
+      "anchor": "fredholm",
+      "prereqs": [
+        "kr-volterra",
+        "lin-kernel-rank",
+        "st-compact-fredholm"
+      ],
+      "blurb": "Either the equation has one solution for every $f$, or the equation with $f=0$ has a solution that is not $0$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-symmetric",
+      "title": "Symmetric kernels and Green functions",
+      "anchor": "symmetric",
+      "prereqs": [
+        "kr-fredholm",
+        "lin-spectral-theorem",
+        "ode-sturm"
+      ],
+      "blurb": "A symmetric kernel is a sum $\\sum\\mu_n\\varphi_n(t)\\varphi_n(s)$. For the Green function of a string, the trace gives $\\sum1/n^2=\\pi^2/6$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kr-first-kind",
+      "title": "Ill-posed equations of the first kind",
+      "anchor": "first-kind",
+      "prereqs": [
+        "kr-symmetric"
+      ],
+      "blurb": "To undo an integral makes small fast errors large. One must add knowledge about the answer, as in Tikhonov’s method.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
