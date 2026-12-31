@@ -170,7 +170,7 @@ export const GOALS = {
       goal: 'Take $x\\ge6$ and come within $0.05$ of $\\sqrt{\\pi/x}$.',
       check: (s) => (s.x < 6 ? '$x$ is too small.' : Math.abs(total(s) - predicted(s.x)) <= 0.05 || `the difference is $${Math.abs(total(s) - predicted(s.x)).toFixed(3)}$.`),
       why: 'Only the piece near $c$, where the swinging pauses, brings the sum forward. The two spirals before and after it hardly do.',
-      hint: 'Put $c$ into the middle.',
+      hint: 'Put $c$ near the middle, and try a larger $x$.',
     },
     {
       goal: 'Take $c$ between $-1$ and $1$ and make the size smaller than $0.3$.',
