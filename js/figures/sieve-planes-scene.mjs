@@ -65,7 +65,7 @@ const ring = (P, z, r, style) => P.path(Array.from({ length: r > 20 ? 72 : 28 },
 const knob = (P, z, t, on, color) => { ring(P, z, 12, { fill: on ? paint(color) : 'var(--inset)', stroke: paint(on ? color : 'mute'), 'stroke-width': 2, 'pointer-events': 'none' }); if (t) P.text(z, t, { ...NUM, fill: on ? 'var(--on-accent)' : 'var(--ink)', 'pointer-events': 'none' }, 0, 5); };
 const SMALL = { ...NUM, 'font-size': 12, 'font-weight': 400, ...mid('mute') };
 /** A slider with its number. @param {any} fig @param {string} id @param {number} start @param {() => void} change */
-function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, show(/** @type {string} */ t) { o.textContent = t; } }; }
+function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, set max(/** @type {number} */ x) { s.max = String(x); }, show(/** @type {string} */ t) { o.textContent = t; } }; }
 
 const dec = (/** @type {number} */ x, /** @type {number} */ k = 3) => neg(+x.toFixed(k)), pts = (/** @type {number} */ n, /** @type {string} */ w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 /** A smaller knob, for long rows. @param {any} P @param {Pt} z @param {string} t @param {boolean} on @param {string} color */
@@ -250,7 +250,7 @@ export const FIGURES = {
         state: () => w(),
         targets: [
           { goal: 'Leave at most $10$ survivors.', setup: start, check: () => (z() <= 10 || `there are $${z()}$.`), why: 'For example, remove two classes modulo $3$, three modulo $5$ and four modulo $7$.' },
-          { goal: 'Remove as many classes as you can and keep all ten squares. Leave less than $25$ survivors.', setup: start, check: () => (left(w()).filter((n) => Number.isInteger(Math.sqrt(n))).length < 10 ? 'a square is gone.' : z() < 25 || `there are $${z()}$ survivors.`), why: 'We can remove the classes without squares: one modulo $3$, two modulo $5$ and three modulo $7$.' },
+          { goal: 'Remove as many classes as you can and keep all ten squares. Leave fewer than $25$ survivors.', setup: start, check: () => (left(w()).filter((n) => Number.isInteger(Math.sqrt(n))).length < 10 ? 'a square is gone.' : z() < 25 || `there are $${z()}$ survivors.`), why: 'We can remove the classes without squares: one modulo $3$, two modulo $5$ and three modulo $7$.' },
           { goal: 'Find a choice with more survivors than the bound.', setup: start, impossible: true, check: () => `there are $${z()}$ survivors, and the bound is $${bound(w()).toFixed(1)}$.`, why: 'The large sieve inequality below proves the bound for each choice of classes.' },
         ],
         onSelect: () => draw(),
