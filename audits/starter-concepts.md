@@ -16,10 +16,10 @@ reach into upstream foundations or stay within their own cluster.
 | Higher categories & toposes | 57 | 83 | 30 | 5 | 0.526 |
 | Analysis | 335 | 567 | 83 | 129 | 0.248 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 219 | 341 | 54 | 121 | 0.247 |
+| Geometry & topology | 219 | 341 | 54 | 120 | 0.247 |
 | Number theory | 175 | 233 | 76 | 44 | 0.434 |
 | Modular forms & L-functions | 121 | 182 | 67 | 41 | 0.554 |
-| Algebraic geometry | 241 | 365 | 85 | 42 | 0.353 |
+| Algebraic geometry | 241 | 365 | 84 | 42 | 0.349 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 9 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
@@ -48,7 +48,7 @@ at brand-new progress alongside genuine entry points like
 | knot-polynomials | `kp-knots-and-links` | Knots, links and diagrams |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
-## THIN-NEW — new-arc concepts with intra-topic-only prereqs (17)
+## THIN-NEW — new-arc concepts with intra-topic-only prereqs (18)
 
 New-arc topics (capstone arc + Stacks-Project arc + cocartesian-fibrations)
 whose concepts list `prereqs` but every entry stays inside the same topic.
@@ -66,7 +66,8 @@ uses these to populate "See also" asides).
 | derived-categories | `quasi-isomorphisms` | Quasi-isomorphisms and localization | `homotopy-category-K` |
 | elementary-topos-theory | `characteristic-maps` | Characteristic maps as truth values | `subobject-classifier` |
 | elementary-topos-theory | `power-objects` | Power objects $P(A)$ | `subobject-classifier` |
-| etale-fundamental-group | `comparison-topological` | Comparison with topological $\pi_1$ | `etale-pi1` |
+| etale-fundamental-group | `comparison-topological` | Étale and topological fundamental group | `etale-pi1` |
+| etale-fundamental-group | `etale-pi1` | The étale fundamental group | `fiber-functor` |
 | grothendieck-topologies-sites | `grothendieck-topology` | Grothendieck topology axioms | `sieves` |
 | heyting-algebras-toposes | `choice-excluded-middle` | Choice and excluded middle | `kripke-joyal-semantics` |
 | heyting-algebras-toposes | `heyting-implication` | Implication in a Heyting algebra | `heyting-algebra` |
