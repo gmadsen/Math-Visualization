@@ -52,7 +52,7 @@ export const FORCES = {
 /** The angular momentum of a state. @param {number[]} s */
 export const spin = ([x, y, a, b]) => x * b - y * a;
 /** The area of the shadow on the plane (q₁, p₁) of the unit ball in four dimensions, moved by one of two kinds of maps with the numbers s and k. @param {string} kind @param {number} s @param {number} k @returns {Pt} the half axes of the shadow */
-export const shadow = (kind, s, k) => (kind === 'volume' ? [s, s] : [s * Math.hypot(1, k), 1 / s]);
+export const shadow = (kind, s, k) => [s * Math.hypot(1, k), kind === 'volume' ? s : 1 / s];
 /** The section p = c + a cos q + b cos 2q of the cylinder. @param {number} a @param {number} b @param {number} c */
 export const section = (a, b, c) => (/** @type {number} */ q) => c + a * Math.cos(q) + b * Math.cos(2 * q);
 /** The places in [0, 2π) where this section is 0, and whether it changes its sign at all of them. @param {number} a @param {number} b @param {number} c */
@@ -254,7 +254,7 @@ export const FIGURES = {
         state: () => [k, z, v, +s.value],
         targets: [
           { goal: 'Find a force that changes the angular momentum.', setup: start, check: () => (t() === 0 ? 'no time has passed.' : moved() || 'the angular momentum has not changed.'), hint: 'Look at the grey curves. On each of them the potential is constant.', why: 'The third potential $\\frac{x^2}2+2y^2$ is not the same in all directions. The force does not always point to $0$, so it turns the motion.' },
-          { goal: 'Take one of the first two forces. Find a start with a velocity for which the angular momentum stays $0$.', setup: start, check: () => (k === 'narrow' ? 'this is the third force.' : near(J()[0], 0) || `the angular momentum is $${tex(J()[0])}$.`), hint: 'In which direction must the velocity point?', why: 'The velocity lies on the line through $0$ and the point. The point stays on this line for ever.' },
+          { goal: 'Take one of the first two forces. Find a start with a velocity for which the angular momentum stays $0$.', setup: start, check: () => (k === 'narrow' ? 'this is the third force.' : near(J()[0], 0) || `the angular momentum is $${tex(J()[0])}$.`), hint: 'In which direction must the velocity point?', why: 'The velocity lies on the line through $0$ and the point. The point stays on this line for ever. If the start is $0$, every velocity works.' },
           { goal: 'Take one of the first two forces, and change the angular momentum.', setup: start, impossible: true, check: () => (k === 'narrow' ? 'this is the third force.' : t() === 0 ? 'no time has passed.' : moved() || 'the angular momentum has not changed.'), why: 'These potentials depend only on the distance from $0$. So a rotation does not change the energy, and the function that generates the rotations keeps its value.' },
         ],
         onSelect: () => draw(),
@@ -299,7 +299,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [kind, +s.value, +k.value],
         targets: [
-          { goal: 'Take the map that only preserves the volume. Make the area of the shadow less than $1$.', setup: start('volume'), check: () => (kind !== 'volume' ? other : size() < 1 || now()), hint: 'Make $s$ small.', why: 'Both directions of this plane shrink, and the two directions of the other plane grow. The volume does not notice it.' },
+          { goal: 'Take the map that only preserves the volume. Make the area of the shadow less than $1$.', setup: start('volume'), check: () => (kind !== 'volume' ? other : size() < 1 || now()), hint: 'Make $s$ small. The number $k$ only makes the shadow wider.', why: 'Both directions of this plane shrink, and the two directions of the other plane grow. The volume does not notice it.' },
           { goal: 'Take the symplectic map. Make the area of the shadow larger than $4$.', setup: start('symplectic'), check: () => (kind !== 'symplectic' ? other : size() > 4 || now()), hint: 'The number $s$ does not change the area.', why: 'For $k=1$ the area is $\\pi\\sqrt2$. A symplectic map can make the shadow larger.' },
           { goal: 'Take the symplectic map. Make the area of the shadow less than $\\pi$.', setup: start('symplectic'), impossible: true, check: () => (kind !== 'symplectic' ? other : size() < Math.PI - 1e-9 || now()), why: 'The area is $\\pi\\sqrt{1+k^2}$ here. The theorem below says that no linear symplectic map can do it.' },
         ],
