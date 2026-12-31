@@ -1218,7 +1218,6 @@ const PAGES = [
     ],
     outcomes: ['goal w-lines#1 met', 'goal w-loop#3 met', 'prediction w-kelvin#2 correct', 'goal w-pipe#1 met', 'goal w-zoom#1 met'],
     quiz: 'fd-flow',
-    quiz: 'co-convex-sets-functions',
   },
   {
     // Classical mechanics. Plane figures of js/figures/mechanics-planes.mjs: states and points to drag, sliders, buttons.
@@ -1253,6 +1252,7 @@ const PAGES = [
       { widget: 'w-co-central', range: '#ce-k' },
       { widget: 'w-co-noise', range: '#no-r' },
     ],
+    quiz: 'co-convex-sets-functions',
   },
   {
     // Learning theory & data science. parametric-plot engine.

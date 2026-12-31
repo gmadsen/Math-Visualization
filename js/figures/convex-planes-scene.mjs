@@ -196,19 +196,19 @@ export const FIGURES = {
     height: 300, last: 214,
     desc: 'A triangle with three sides, a point q and the point p of the triangle nearest to q. When p is a corner held by two sides, two arrows at p point out of the triangle and add up to q − p. The sides push back with the opposite arrows.',
     draw(fig) {
-      const V = view(fig, 145, 145, 50, [1.4, 1.4], 2.7, 2.7); /** @type {Pt} */ let q = [1, 1]; const change = () => { goals.update(); draw(); }, C = ['pink', 'violet', 'blue'];
+      const V = view(fig, 145, 145, 50, [1.5, 1.5], 2.7, 2.7); /** @type {Pt} */ let q = [1, 1]; const fits = (/** @type {Pt} */ z) => { const { p, l } = nearest(z); return l.filter((x) => x > 1e-9).length < 2 || WALLS.every(([a], i) => [0, 1].every((j) => Math.abs(p[j] + l[i] * a[j] - 1.5) <= 2.55)); }; const change = () => { goals.update(); draw(); }, C = ['pink', 'violet', 'blue'];
       function draw() {
         fig.clear(); V.frame(); V.region([[0, 0], [3, 0], [0, 3]], { fill: wash('green', 18), stroke: 'none' }); const { p, l: L } = nearest(q), ends = /** @type {[Pt, Pt][]} */ ([[[0, 0], [0, 3]], [[0, 0], [3, 0]], [[3, 0], [0, 3]]]); ends.forEach(([a, b], i) => V.path([a, b], { stroke: paint(C[i]), 'stroke-width': L[i] > 1e-9 ? 5 : 2.5 }));
-        if (abs(sub(q, p)) > 1e-9) V.path([p, q], { stroke: paint('yellow'), 'stroke-width': 2, 'stroke-dasharray': '5 4' }); if (L.filter((x) => x > 1e-9).length > 1) WALLS.forEach(([a], i) => { if (L[i] > 1e-9) V.arrow(p, [L[i] * a[0], L[i] * a[1]], C[i]); }); V.dot(p, 7, 'green'); V.drag('q', 'the point q', q, { ok: (/** @type {Pt} */ z) => Math.abs(z[0] - 1.5) <= 2.5 && Math.abs(z[1] - 1.5) <= 2.5, say: pair }, (/** @type {Pt} */ z) => { q = z; change(); });
-        const l = lines(fig, 312); l(46, `q = ${pair(q)}`, bold('yellow')); l(70, `p = ${pair(p)}`, bold('green')); l(118, 'multipliers', bold('mute')); l(142, `left side: ${num(L[0])}`, bold('pink')); l(166, `lower side: ${num(L[1])}`, bold('violet')); l(190, `slanted side: ${num(L[2])}`, bold('blue'));
+        if (abs(sub(q, p)) > 1e-9) V.path([p, q], { stroke: paint('yellow'), 'stroke-width': 2, 'stroke-dasharray': '5 4' }); if (L.filter((x) => x > 1e-9).length > 1) WALLS.forEach(([a], i) => { if (L[i] > 1e-9) V.arrow(p, [L[i] * a[0], L[i] * a[1]], C[i]); }); V.dot(p, 7, 'green'); V.drag('q', 'the point q', q, { ok: (/** @type {Pt} */ z) => Math.abs(z[0] - 1.5) <= 2.5 && Math.abs(z[1] - 1.5) <= 2.5 && fits(z), say: pair }, (/** @type {Pt} */ z) => { q = z; change(); });
+        const l = lines(fig, 312); l(46, `q = ${pair(q)}`, bold('yellow')); l(70, `p = ${pair(p)}`, bold('green')); l(118, 'prices of the sides', bold('mute')); l(142, `left side: ${num(L[0])}`, bold('pink')); l(166, `lower side: ${num(L[1])}`, bold('violet')); l(190, `slanted side: ${num(L[2])}`, bold('blue'));
       }
-      const count = () => nearest(q).l.filter((x) => x > 1e-9).length, setup = () => { q = [1, 1]; }, now = () => `${count() ? `${count()} of the multipliers ${count() === 1 ? 'is' : 'are'} positive.` : 'all multipliers are $0$.'}`;
+      const count = () => nearest(q).l.filter((x) => x > 1e-9).length, setup = () => { q = [1, 1]; }, now = () => `${count() ? `${count()} of the prices ${count() === 1 ? 'is' : 'are'} positive.` : 'all prices are $0$.'}`;
       const goals = fig.goals({
         state: () => q,
         targets: [
-          { goal: 'Make exactly one multiplier positive.', setup, check: () => count() === 1 || now(), hint: 'Move $q$ a little out of the triangle, across the middle of a side.', why: 'Only this side stops $p$ from coming closer to $q$. The vector $q-p$ is at a right angle to it.' },
-          { goal: 'Make two multipliers positive at the same time.', setup, check: () => count() === 2 || now(), hint: 'Then $p$ is a corner. Move $q$ far out behind a corner.', why: 'The vector $q-p$ is a sum of one vector at a right angle to each of the two sides, with positive factors.' },
-          { goal: 'Make a multiplier positive whose side does not contain $p$.', setup, impossible: true, check: () => now(), why: 'A side that $p$ does not touch does not stop it. If only such a side were in the way, $p$ could move a little closer to $q$.' },
+          { goal: 'Make exactly one price positive.', setup, check: () => count() === 1 || now(), hint: 'Move $q$ a little out of the triangle, across the middle of a side.', why: 'Only this side stops $p$ from coming closer to $q$. The vector $q-p$ is at a right angle to it.' },
+          { goal: 'Make two prices positive at the same time.', setup, check: () => count() === 2 || now(), hint: 'Then $p$ is a corner. Move $q$ far out behind a corner.', why: 'The vector $q-p$ is a sum of one vector at a right angle to each of the two sides, with positive factors.' },
+          { goal: 'Make a price positive whose side does not contain $p$.', setup, impossible: true, check: () => now(), why: 'A side that $p$ does not touch does not stop it. If only such a side were in the way, $p$ could move a little closer to $q$.' },
         ],
         onSelect: () => draw(),
       });
