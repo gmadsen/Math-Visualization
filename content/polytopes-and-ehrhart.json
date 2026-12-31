@@ -1,61 +1,45 @@
 {
   "topic": "polytopes-and-ehrhart",
   "title": "Polytopes and ehrhart",
-  "hero": "<section class=\"hero\">\n  <h1>Polytopes and Ehrhart theory</h1>\n  <p class=\"sub\">Count the lattice points inside an integer polytope as you inflate it, and a single polynomial falls out — its degree the dimension, its top coefficient the volume — connecting convex geometry, the Euler relation, and generating functions in one stroke.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Polytopes and Ehrhart theory</h1>\n  <p class=\"sub\">Draw a polygon whose corners are points of a square lattice, and enlarge it step by step. How many lattice points does it contain each time? The answers follow a polynomial, in any dimension. It knows the volume, and if we put in negative numbers, it even counts the points that lie strictly inside.</p>\n</section>",
   "sections": [
     {
       "id": "polytopes",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"polytopes\">\n<h2>1. Convex polytopes: V- and H-representations</h2>\n<p>A <strong>convex polytope</strong> in $\\mathbb{R}^d$ can be described in two dual ways. The <strong>V-representation</strong> presents it as the <em>convex hull</em> of a finite set of points, $P = \\mathrm{conv}(v_1, \\ldots, v_n) = \\{\\sum_i \\lambda_i v_i : \\lambda_i \\ge 0,\\ \\sum_i \\lambda_i = 1\\}$. The <strong>H-representation</strong> presents the same set as a <em>bounded intersection of half-spaces</em>, $P = \\{x \\in \\mathbb{R}^d : Ax \\le b\\}$, a finite list of linear inequalities.</p>\n<p style=\"text-align:center\"><strong>Minkowski–Weyl theorem.</strong> A subset of $\\mathbb{R}^d$ is the convex hull of finitely many points if and only if it is a bounded intersection of finitely many half-spaces.</p>\n<p>The boundedness is the whole content of the word <em>polytope</em>: drop it and an intersection of half-spaces is a <em>polyhedron</em>, possibly unbounded (a cone, a slab, a half-space). Minkowski–Weyl is what lets us flip freely between &ldquo;here are my corners&rdquo; and &ldquo;here are my constraints.&rdquo;</p>\n\n<h3>Faces and the face lattice</h3>\n<p>A <strong>face</strong> of $P$ is the intersection $P \\cap H$ with a <em>supporting hyperplane</em> $H$ — a hyperplane that touches $P$ with all of $P$ on one side — together with the two improper faces $\\varnothing$ and $P$ itself. Faces of dimension $0$, $1$, and $d-1$ are the <strong>vertices</strong>, <strong>edges</strong>, and <strong>facets</strong>. Ordered by inclusion, the faces form the <strong>face lattice</strong>: a graded lattice with bottom $\\varnothing$ and top $P$, where meet is intersection and join is the smallest face containing both.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> The unit square $[0,1]^2$ has V-representation $\\mathrm{conv}\\{(0,0),(1,0),(1,1),(0,1)\\}$ and H-representation $\\{0 \\le x \\le 1,\\ 0 \\le y \\le 1\\}$ — four vertices, four facets (here edges). Its face lattice has $1$ empty face, $4$ vertices, $4$ edges, and the square: $1+4+4+1 = 10$ faces, the lattice $\\hat 0 < \\text{vertices} < \\text{edges} < \\hat 1$.</div>\n\n<p>Pick a polygon below. The widget shows its V-representation (the vertex list), its H-representation (one inequality per edge, written as outer normal $\\cdot x \\le b$), and the f-vector counting vertices and edges.</p>\n\n"
+          "html": "<section id=\"polytopes\">\n<h2>1. Two ways to describe a polytope</h2>\n<p>A triangle can be given by its three corners. It can also be given by three conditions such as $x\\ge0$, $y\\ge0$, $x+y\\le1$. Both ways work in every dimension.</p>\n<ul>\n<li>The <strong>convex hull</strong> of points $v_1,\\dots,v_n$ is the smallest set that contains them and, with any two points, the segment between them. It consists of all $\\lambda_1v_1+\\dots+\\lambda_nv_n$ with $\\lambda_i\\ge0$ and $\\lambda_1+\\dots+\\lambda_n=1$.</li>\n<li>A condition $a_1x_1+\\dots+a_dx_d\\le b$, in which not all $a_i$ are $0$, describes a <strong>half-space</strong>. In the plane it is one side of a line, together with the line.</li>\n</ul>\n<p>In the figure you choose conditions, and see the points that satisfy all of them.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "polytope-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-polytopes",
-            "svgId": "polytopes-svg",
-            "outputId": "polytopes-out",
-            "title": "V-representation and H-representation of a polygon",
-            "hint": "pick a polygon; the readout lists its vertices and its half-space inequalities",
-            "viewBox": "0 0 600 360",
-            "svgWidth": 600,
-            "svgHeight": 360,
-            "svgTitle": "A convex polygon shown with its vertices (V-representation) and its bounding half-space inequalities (H-representation), with the f-vector counting vertices and edges",
-            "outputInitial": "",
-            "pick": {
-              "id": "polytopes-pick",
-              "label": "polygon:",
-              "options": [
-                {
-                  "value": "triangle",
-                  "label": "triangle $\\mathrm{conv}\\{(0,0),(2,0),(0,2)\\}$",
-                  "selected": true
-                },
-                {
-                  "value": "square",
-                  "label": "square $[0,2]^2$"
-                },
-                {
-                  "value": "hexagon",
-                  "label": "hexagon (six vertices)"
-                }
-              ]
-            },
-            "modes": {
-              "triangle": {},
-              "square": {},
-              "hexagon": {}
-            },
-            "initialMode": "triangle",
-            "bodyScript": "  const svg=$('#polytopes-svg'), out=$('#polytopes-out'), pick=$('#polytopes-pick');\n  const W=600,H=360;\n  // each polygon: counter-clockwise vertex list in lattice coords\n  const POLY={\n    triangle:{ name:'triangle conv{(0,0),(2,0),(0,2)}', verts:[[0,0],[2,0],[0,2]] },\n    square:{ name:'square [0,2]^2', verts:[[0,0],[2,0],[2,2],[0,2]] },\n    hexagon:{ name:'hexagon', verts:[[1,-1],[2,0],[2,1],[1,2],[0,1],[0,0]] }\n  };\n  let cur='triangle';\n  // map lattice coords -> pixels. origin and unit chosen per-polygon to centre it\n  function bbox(vs){ let xs=vs.map(v=>v[0]), ys=vs.map(v=>v[1]); return {xmin:Math.min(...xs),xmax:Math.max(...xs),ymin:Math.min(...ys),ymax:Math.max(...ys)}; }\n  function render(){\n    const P=POLY[cur], vs=P.verts; svg.innerHTML='';\n    const bb=bbox(vs); const pad=70;\n    const spanx=Math.max(1,bb.xmax-bb.xmin), spany=Math.max(1,bb.ymax-bb.ymin);\n    const u=Math.min((W-2*pad)/spanx,(H-2*pad)/spany);\n    const cx=(bb.xmin+bb.xmax)/2, cy=(bb.ymin+bb.ymax)/2;\n    const px=(x)=> W/2 + (x-cx)*u;\n    const py=(y)=> H/2 - (y-cy)*u;\n    // grid lines\n    for(let gx=Math.floor(bb.xmin)-1; gx<=Math.ceil(bb.xmax)+1; gx++){ svg.appendChild(SVG('line',{x1:px(gx),y1:py(bb.ymin-1.5),x2:px(gx),y2:py(bb.ymax+1.5),stroke:'var(--line)','stroke-width':0.7,opacity:0.5})); }\n    for(let gy=Math.floor(bb.ymin)-1; gy<=Math.ceil(bb.ymax)+1; gy++){ svg.appendChild(SVG('line',{x1:px(bb.xmin-1.5),y1:py(gy),x2:px(bb.xmax+1.5),y2:py(gy),stroke:'var(--line)','stroke-width':0.7,opacity:0.5})); }\n    // filled polygon\n    const pts=vs.map(v=>px(v[0])+','+py(v[1])).join(' ');\n    svg.appendChild(SVG('polygon',{points:pts,fill:'var(--violet)','fill-opacity':0.18,stroke:'var(--violet)','stroke-width':2}));\n    // lattice dots\n    for(let gx=Math.floor(bb.xmin)-1; gx<=Math.ceil(bb.xmax)+1; gx++) for(let gy=Math.floor(bb.ymin)-1; gy<=Math.ceil(bb.ymax)+1; gy++){ svg.appendChild(SVG('circle',{cx:px(gx),cy:py(gy),r:1.7,fill:'var(--mute)'})); }\n    // vertices\n    vs.forEach((v,i)=>{ svg.appendChild(SVG('circle',{cx:px(v[0]),cy:py(v[1]),r:6,fill:'var(--yellow)',stroke:'var(--bg)','stroke-width':1.5}));\n      const t=SVG('text',{x:px(v[0])+10,y:py(v[1])-8,'font-size':12,fill:'var(--yellow)'}); t.textContent='('+v[0]+','+v[1]+')'; svg.appendChild(t); });\n    // H-representation: for each ccw edge (a->b), inner normal n=(-(by-ay),(bx-ax)); n.x <= n.b\n    const ineqs=[];\n    const n=vs.length;\n    for(let i=0;i<n;i++){ const a=vs[i], b=vs[(i+1)%n]; const dx=b[0]-a[0], dy=b[1]-a[1]; let nx=dy, ny=-dx; // outer normal for ccw\n      // reduce by gcd\n      function g(p,q){ p=Math.abs(p);q=Math.abs(q); while(q){[p,q]=[q,p%q];} return p||1; }\n      const gg=g(nx,ny); nx/=gg; ny/=gg; const rhs=nx*a[0]+ny*a[1];\n      const lhs=(nx!==0?(nx===1?'':nx===-1?'-':nx)+'x':'')+(ny!==0?((ny>0&&nx!==0)?' + ':(nx!==0?' - ':(ny===-1?'-':'')))+(Math.abs(ny)===1?'y':Math.abs(ny)+'y'):'');\n      ineqs.push((lhs||'0')+' <= '+rhs);\n    }\n    const cap=SVG('text',{x:20,y:26,'font-size':12,fill:'var(--mute)'}); cap.textContent=P.name+'   yellow = vertices (V-rep)'; svg.appendChild(cap);\n    out.textContent =\n      'V-representation: conv of '+vs.length+' vertices  '+vs.map(v=>'('+v[0]+','+v[1]+')').join(', ')+'\\n'+\n      'H-representation ('+ineqs.length+' half-spaces, each an outer-normal inequality):\\n  '+ineqs.join('\\n  ')+'\\n'+\n      'f-vector (f0, f1) = ('+vs.length+', '+vs.length+')   '+vs.length+' vertices, '+vs.length+' edges';\n  }\n  pick.addEventListener('change',()=>{ cur=pick.value; render(); });\n  render();"
+            "widgetId": "w-pe-halves",
+            "title": "Enclose a region",
+            "hint": "tap the conditions",
+            "figure": "halves"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-polytopes"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Minkowski, Weyl). A subset of $\\mathbb R^d$ is the convex hull of finitely many points exactly if it is bounded and is the common part of finitely many half-spaces.</div>\n<p>Such a set is called a <strong>polytope</strong>. In the plane it is a convex polygon, a segment or a point. The word “bounded” is necessary, as the figure shows.</p>\n<p>Now take a half-space that contains the whole polytope $P$. If its border touches $P$, the common points are a <strong>face</strong> of $P$. Faces of dimension $0$ are the <strong>corners</strong>, those of dimension $1$ are the <strong>edges</strong>. A face has <strong>dimension</strong> $k$ if it lies in a $k$-dimensional space and not in a smaller one. For completeness one also counts the empty set and $P$ itself as faces. Ordered by inclusion, the faces form a <a href=\"./order-theory-and-lattices.html#lattices\">lattice in the sense of order theory</a>.</p>\n<p>Both descriptions are useful. A linear function has its largest value on $P$ at a corner, so the corners help to find it. To test whether a point lies in $P$, the conditions are better. <a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization</a> is built on this change of view.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pe-polytopes",
+          "html": "<div class=\"quiz\" data-concept=\"pe-polytopes\"></div>"
         },
         {
           "type": "raw",
@@ -67,16 +51,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#euler\">Polytopes and Ehrhart theory</a> · Faces &amp; the Euler relation</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#pick\">Polytopes and Ehrhart theory</a> · Pick's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "pe-polytopes",
-          "html": "<div class=\"quiz\" data-concept=\"pe-polytopes\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#euler\">Polytopes and Ehrhart theory</a> · Faces &amp; the Euler relation</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#pick\">Polytopes and Ehrhart theory</a> · Pick's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -85,64 +72,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"euler\">\n<h2>2. Faces &amp; the Euler relation</h2>\n<p>Collect the face counts of a polytope by dimension into the <strong>f-vector</strong> $(f_0, f_1, \\ldots, f_{d-1})$, where $f_i$ is the number of $i$-dimensional faces. For a $3$-polytope this is $(f_0, f_1, f_2) = (V, E, F)$ — vertices, edges, $2$-faces. These numbers are not free: they satisfy one universal linear relation.</p>\n<p style=\"text-align:center\"><strong>Euler–Poincaré relation.</strong> For a convex $d$-polytope, $\\displaystyle \\sum_{i=0}^{d-1} (-1)^i f_i = 1 - (-1)^d.$</p>\n<p>For $d = 3$ the right side is $1 - (-1)^3 = 2$, so $f_0 - f_1 + f_2 = 2$, i.e. the familiar <strong>$V - E + F = 2$</strong>. For $d = 2$ it reads $f_0 - f_1 = 0$, i.e. a polygon has as many edges as vertices. The relation is the polytopal shadow of the fact that the boundary sphere $\\partial P \\cong S^{d-1}$ has Euler characteristic $1 - (-1)^d$.</p>\n\n<h3>Dehn–Sommerville</h3>\n<p>For <strong>simplicial</strong> polytopes — every facet a simplex — the single Euler relation expands into a whole family of linear relations among the $f_i$, the <strong>Dehn–Sommerville equations</strong>, of which Euler is the first. They are what make the $g$-theorem's characterization of simplicial f-vectors possible; we mention them here and pursue counting in the dilation direction instead.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> The five Platonic solids all satisfy $V - E + F = 2$: tetrahedron $(4,6,4)$ gives $4-6+4=2$; cube $(8,12,6)$ gives $8-12+6=2$; octahedron $(6,12,8)$ gives $6-12+8=2$; dodecahedron $(20,30,12)$ gives $20-30+12=2$; icosahedron $(12,30,20)$ gives $12-30+20=2$.</div>\n\n<p>Pick a $3$-polytope below. The widget displays its f-vector $(V, E, F)$ as a labelled table and evaluates $V - E + F$, confirming the Euler relation each time.</p>\n\n"
+          "html": "<section id=\"euler\">\n<h2>2. Counting faces</h2>\n<p>A cube has $8$ corners, $12$ edges and $6$ faces of dimension $2$. How do these numbers change if we cut off a corner? In this section “faces” means faces of dimension $2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "polytope-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-euler",
-            "svgId": "euler-svg",
-            "outputId": "euler-out",
-            "title": "The Euler relation V − E + F = 2",
-            "hint": "pick a solid; the readout reads off its f-vector and checks V − E + F",
-            "viewBox": "0 0 600 320",
-            "svgWidth": 600,
-            "svgHeight": 320,
-            "svgTitle": "The f-vector of a chosen 3-polytope and the verification that V minus E plus F equals 2",
-            "outputInitial": "",
-            "pick": {
-              "id": "euler-pick",
-              "label": "polytope:",
-              "options": [
-                {
-                  "value": "tetra",
-                  "label": "tetrahedron",
-                  "selected": true
-                },
-                {
-                  "value": "cube",
-                  "label": "cube"
-                },
-                {
-                  "value": "octa",
-                  "label": "octahedron"
-                },
-                {
-                  "value": "dodeca",
-                  "label": "dodecahedron"
-                },
-                {
-                  "value": "icosa",
-                  "label": "icosahedron"
-                }
-              ]
-            },
-            "modes": {
-              "tetra": {},
-              "cube": {},
-              "octa": {},
-              "dodeca": {},
-              "icosa": {}
-            },
-            "initialMode": "tetra",
-            "bodyScript": "  const svg=$('#euler-svg'), out=$('#euler-out'), pick=$('#euler-pick');\n  const W=600,H=320;\n  // f-vector data and a small 2D schematic (vertex positions for a wireframe sketch)\n  const SOL={\n    tetra:{ name:'tetrahedron', V:4,E:6,F:4, pts:[[300,60],[180,250],[420,250],[300,180]], edges:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]] },\n    cube:{ name:'cube', V:8,E:12,F:6, pts:[[200,110],[400,110],[400,250],[200,250],[260,70],[460,70],[460,210],[260,210]], edges:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]] },\n    octa:{ name:'octahedron', V:6,E:12,F:8, pts:[[300,50],[300,270],[170,160],[430,160],[250,160],[350,160]], edges:[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]] },\n    dodeca:{ name:'dodecahedron', V:20,E:30,F:12, pts:[], edges:[] },\n    icosa:{ name:'icosahedron', V:12,E:30,F:20, pts:[], edges:[] }\n  };\n  let cur='tetra';\n  function render(){\n    const s=SOL[cur]; svg.innerHTML='';\n    // wireframe sketch when we have coordinates\n    if(s.pts.length){\n      for(const [a,b] of s.edges){ svg.appendChild(SVG('line',{x1:s.pts[a][0],y1:s.pts[a][1],x2:s.pts[b][0],y2:s.pts[b][1],stroke:'var(--violet)','stroke-width':1.6,opacity:0.85})); }\n      for(const p of s.pts){ svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:5,fill:'var(--yellow)',stroke:'var(--bg)','stroke-width':1.3})); }\n    } else {\n      const t=SVG('text',{x:300,y:150,'text-anchor':'middle','font-size':16,fill:'var(--mute)'}); t.textContent='('+s.name+' — counts shown below)'; svg.appendChild(t);\n    }\n    const cap=SVG('text',{x:20,y:26,'font-size':12,fill:'var(--mute)'}); cap.textContent=s.name+'   f-vector (V, E, F) = ('+s.V+', '+s.E+', '+s.F+')'; svg.appendChild(cap);\n    // numbers panel\n    const labels=[['V (vertices)',s.V,'var(--yellow)'],['E (edges)',s.E,'var(--violet)'],['F (faces)',s.F,'var(--cyan)']];\n    labels.forEach((L,i)=>{ const x=120+i*180, y=295; const t=SVG('text',{x,y,'text-anchor':'middle','font-size':14,fill:L[2],'font-weight':700}); t.textContent=L[0]+' = '+L[1]; svg.appendChild(t); });\n    const chi=s.V-s.E+s.F;\n    out.textContent =\n      s.name+':  V = '+s.V+',  E = '+s.E+',  F = '+s.F+'\\n'+\n      'Euler relation:  V − E + F = '+s.V+' − '+s.E+' + '+s.F+' = '+chi+(chi===2?'  ✓ (= 2, as every 3-polytope must)':'  ✗')+'\\n'+\n      'this is the d = 3 case of Σ (−1)^i f_i = 1 − (−1)^d = 2.';\n  }\n  pick.addEventListener('change',()=>{ cur=pick.value; render(); });\n  render();"
+            "widgetId": "w-pe-cut",
+            "title": "Cut off the corners",
+            "hint": "tap a corner",
+            "figure": "cut"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-euler"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Euler). For a polytope of dimension $3$ with $V$ corners, $E$ edges and $F$ faces</div>\n<p style=\"text-align:center\">$\\displaystyle V-E+F=2.$</p>\n<p>One can see this from <a href=\"./graph-theory-fundamentals.html#planarity\">graphs in the plane</a>. Look into the polytope from a point very close to one of its faces. Then all other faces appear inside of this one, and the edges are drawn in the plane without crossings.</p>\n<p>In dimension $d$ let $f_i$ be the number of faces of dimension $i$. Then the general formula of Schläfli and Poincaré is</p>\n<p style=\"text-align:center\">$\\displaystyle f_0-f_1+f_2-\\dots+(-1)^{d-1}f_{d-1}=1-(-1)^d.$</p>\n<p>For a polygon it says $f_0-f_1=0$: there are as many corners as edges.</p>\n<p>Which numbers are possible? In dimension $3$ we know the full answer. At each corner at least three edges meet, so $3V\\le2E$. Each face has at least three edges, and each edge belongs to two faces, so $3F\\le2E$. With $E=V+F-2$ this gives</p>\n<p style=\"text-align:center\">$\\displaystyle V\\le2F-4,\\qquad F\\le2V-4.$</p>\n<p>Ernst Steinitz showed in 1906 that nothing else is needed: for all integers $V,F\\ge4$ with these two properties there is a polytope. In dimension $4$ the corresponding question for all $f_i$ is still open.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pe-faces-euler",
+          "html": "<div class=\"quiz\" data-concept=\"pe-faces-euler\"></div>"
         },
         {
           "type": "raw",
@@ -153,13 +114,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./graph-theory-fundamentals.html#planarity\">Planarity & Euler's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "pe-faces-euler",
-          "html": "<div class=\"quiz\" data-concept=\"pe-faces-euler\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -168,46 +128,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pick\">\n<h2>3. Pick's theorem</h2>\n<p>Restrict attention to <strong>lattice polygons</strong> — polygons whose vertices lie at integer points $\\mathbb{Z}^2$. For these, the area is determined entirely by counting lattice points, with no integration at all.</p>\n<p style=\"text-align:center\"><strong>Pick's theorem (1899).</strong> A simple lattice polygon with $I$ interior lattice points and $B$ boundary lattice points has area $\\displaystyle \\mathrm{Area} = I + \\frac{B}{2} - 1.$</p>\n<p>The intuition: each interior point &ldquo;owns&rdquo; a full unit of area, each boundary point owns roughly half, and the $-1$ corrects for the polygon being a single closed region (an Euler-characteristic term). The clean proof triangulates the polygon into <em>primitive</em> lattice triangles — triangles with no lattice points except their three vertices — each of which has area exactly $\\tfrac12$, and then counts.</p>\n<p>Pick's theorem is exactly the two-dimensional case of Ehrhart theory: as we will see in §4, the lattice-point count of a dilated polygon is a quadratic whose coefficients are the area, half the boundary, and $1$.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> Take the triangle with vertices $(0,0)$, $(4,0)$, $(0,3)$. The number of boundary lattice points an edge with integer direction vector $(p,q)$ contributes is $\\gcd(|p|,|q|)$ (counting one endpoint per edge), so $B = \\gcd(4,0) + \\gcd(0,3) + \\gcd(4,3) = 4 + 3 + 1 = 8$. A direct sweep finds $I = 3$ interior points. Pick then gives $\\mathrm{Area} = I + B/2 - 1 = 3 + 4 - 1 = 6$, exactly the shoelace area $\\tfrac12 \\cdot 4 \\cdot 3 = 6.$ &check;</div>\n\n<p>Drag the three vertices of the lattice triangle below across the grid. The widget recounts the interior points $I$ and boundary points $B$ live, evaluates Pick's formula $I + B/2 - 1$, and checks it against the shoelace area.</p>\n\n"
+          "html": "<section id=\"pick\">\n<h2>3. Area by counting</h2>\n<p>From now on the corners are <strong>lattice points</strong>: all their coordinates are integers. In the figure you can move the corners of a triangle. We count the lattice points strictly inside and those on the boundary.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "polytope-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-pick",
-            "svgId": "pick-svg",
-            "outputId": "pick-out",
-            "title": "Pick's theorem on a draggable lattice triangle",
-            "hint": "drag the three vertices; I, B and the area update live",
-            "viewBox": "0 0 600 420",
-            "svgWidth": 600,
-            "svgHeight": 420,
-            "svgTitle": "A lattice triangle whose vertices snap to the integer grid, with live counts of interior and boundary lattice points verifying Pick's theorem",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "pick-spin",
-                "outId": "pick-spin-lbl",
-                "label": "cycle preset triangle:",
-                "min": 0,
-                "max": 2,
-                "step": 1,
-                "init": 0
-              }
-            ],
-            "buttons": [
-              {
-                "id": "pick-reset",
-                "label": "reset vertices"
-              }
-            ],
-            "bodyScript": "  const svg=$('#pick-svg'), out=$('#pick-out');\n  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls\n  const spinSl=$('#pick-spin'), spinL=$('#pick-spin-lbl'), resetBtn=$('#pick-reset');\n  const W=600,H=420;\n  // Lattice range shown: x in [0,8], y in [0,5] — all a 600×420 figure fits at 65 px per unit.\n  const GMIN=0, GMAX=8, GMAXY=5;\n  const pad=40; const u=(W-2*pad)/(GMAX-GMIN);\n  const px=(x)=> pad + (x-GMIN)*u;\n  const py=(y)=> H-pad - (y-GMIN)*u;\n  const inv=(sx,sy)=>[ Math.round((sx-pad)/u)+GMIN, Math.round((H-pad-sy)/u)+GMIN ];\n  const PRESETS=[ [[1,1],[6,1],[1,5]], [[2,0],[7,2],[3,5]], [[0,0],[8,1],[1,5]] ];\n  let verts = PRESETS[0].map(v=>v.slice());\n  let dragging=-1;\n  function gcd(a,b){ a=Math.abs(a);b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a; }\n  function shoelace(vs){ let s=0; for(let i=0;i<vs.length;i++){ const a=vs[i], b=vs[(i+1)%vs.length]; s+=a[0]*b[1]-b[0]*a[1]; } return Math.abs(s)/2; }\n  function boundaryCount(vs){ let B=0; for(let i=0;i<vs.length;i++){ const a=vs[i], b=vs[(i+1)%vs.length]; B+=gcd(b[0]-a[0], b[1]-a[1]); } return B; }\n  function pointInOrOn(pt,vs){ // winding / sign test for a simple polygon; returns 'in' | 'on' | 'out'\n    const n=vs.length; let onEdge=false;\n    for(let i=0;i<n;i++){ const a=vs[i], b=vs[(i+1)%n]; const cross=(b[0]-a[0])*(pt[1]-a[1])-(b[1]-a[1])*(pt[0]-a[0]); const dot=(pt[0]-a[0])*(pt[0]-b[0])+(pt[1]-a[1])*(pt[1]-b[1]); if(cross===0 && dot<=0) onEdge=true; }\n    if(onEdge) return 'on';\n    // ray cast\n    let inside=false; for(let i=0,j=n-1;i<n;j=i++){ const xi=vs[i][0],yi=vs[i][1],xj=vs[j][0],yj=vs[j][1]; const intersect=((yi>pt[1])!==(yj>pt[1])) && (pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi); if(intersect) inside=!inside; }\n    return inside?'in':'out';\n  }\n  function render(){\n    svg.innerHTML='';\n    spinL.textContent='preset '+(+spinSl.value);\n    // grid\n    for(let g=GMIN; g<=GMAX; g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(GMIN),x2:px(g),y2:py(GMAXY),stroke:'var(--line)','stroke-width':0.7,opacity:0.5}));\n      if(g<=GMAXY) svg.appendChild(SVG('line',{x1:px(GMIN),y1:py(g),x2:px(GMAX),y2:py(g),stroke:'var(--line)','stroke-width':0.7,opacity:0.5})); }\n    // triangle\n    const pts=verts.map(v=>px(v[0])+','+py(v[1])).join(' ');\n    svg.appendChild(SVG('polygon',{points:pts,fill:'var(--cyan)','fill-opacity':0.16,stroke:'var(--cyan)','stroke-width':2}));\n    // classify every lattice point\n    let I=0,B=0;\n    for(let gx=GMIN; gx<=GMAX; gx++) for(let gy=GMIN; gy<=GMAXY; gy++){ const cls=pointInOrOn([gx,gy],verts); let col='var(--mute)', r=1.8;\n      if(cls==='in'){ I++; col='var(--green)'; r=4; } else if(cls==='on'){ B++; col='var(--pink)'; r=4; }\n      svg.appendChild(SVG('circle',{cx:px(gx),cy:py(gy),r,fill:col})); }\n    // vertices (draggable)\n    verts.forEach((v,i)=>{ svg.appendChild(SVG('circle',{cx:px(v[0]),cy:py(v[1]),r:8,fill:'var(--yellow)',stroke:'var(--bg)','stroke-width':2,style:'cursor:grab'})); });\n    const area=shoelace(verts); const pick=I+B/2-1; const agree=Math.abs(area-pick)<1e-9;\n    const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent='drag yellow vertices  ·  green = interior (I)  ·  pink = boundary (B)'; svg.appendChild(cap);\n    out.textContent =\n      'interior points I = '+I+'    boundary points B = '+B+'\\n'+\n      'Pick:  I + B/2 − 1 = '+I+' + '+B+'/2 − 1 = '+pick+'\\n'+\n      'shoelace area = '+area+'    '+(agree?'✓ Pick matches the area':'✗ mismatch');\n  }\n  svg.addEventListener('pointerdown',(ev)=>{ const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height;\n    let best=-1,bd=1e9; verts.forEach((v,i)=>{ const dd=(px(v[0])-sx)**2+(py(v[1])-sy)**2; if(dd<bd){bd=dd;best=i;} }); if(bd<400){ dragging=best; } });\n  svg.addEventListener('pointermove',(ev)=>{ if(dragging<0) return; const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height; const g=inv(sx,sy); g[0]=Math.max(GMIN,Math.min(GMAX,g[0])); g[1]=Math.max(GMIN,Math.min(GMAXY,g[1]));\n    // forbid degenerate / coincident vertices\n    if(verts[dragging][0]===g[0] && verts[dragging][1]===g[1]){ const raw=inv(sx,sy); if(raw[0]!==g[0] || raw[1]!==g[1]) out.textContent='this vertex is at the edge of the lattice shown'; return; }\n    // A refused move says why, rather than silently leaving the vertex where it was.\n    if(verts.some((v,i)=>i!==dragging && v[0]===g[0] && v[1]===g[1])){ out.textContent='two vertices cannot share a lattice point'; return; }\n    const was=verts[dragging]; verts[dragging]=g;\n    if(shoelace(verts)<0.4){ verts[dragging]=was; out.textContent='that move would flatten the triangle to zero area'; return; }\n    render(); });\n  svg.addEventListener('pointerup',()=>{ dragging=-1; });\n  svg.addEventListener('pointercancel',()=>{ dragging=-1; });\n  svg.addEventListener('pointerleave',()=>{ dragging=-1; });\n  spinSl.addEventListener('input',()=>{ verts=PRESETS[+spinSl.value].map(v=>v.slice()); render(); });\n  resetBtn.addEventListener('click',()=>{ verts=PRESETS[+spinSl.value].map(v=>v.slice()); render(); });\n  render();"
+            "widgetId": "w-pe-dots",
+            "title": "Count the points",
+            "hint": "move the three blue corners",
+            "figure": "dots"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-pick"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Pick's theorem</strong> (1899). Let a polygon without self-crossings have lattice points as corners. If $I$ lattice points lie inside and $B$ on the boundary, then its area is</div>\n<p style=\"text-align:center\">$\\displaystyle A=I+\\frac B2-1.$</p>\n<p><strong>Proof.</strong> Cut the polygon into triangles, so that all $I+B$ lattice points are used as corners. Then each small triangle contains no lattice points except its corners. We use that such a triangle has area $\\frac12$: two of them make a parallelogram whose copies fill the plane, with one lattice point for each copy.</p>\n<p>So we only have to count the triangles. Let there be $N$. The sum of all their angles is $N\\cdot180^\\circ$. Now add the same angles point by point. Around each point inside we get $360^\\circ$. The boundary is a polygon with $B$ corners, if we also count the points where it goes straight on, and its angles have the sum $(B-2)\\cdot180^\\circ$. So</p>\n<p style=\"text-align:center\">$\\displaystyle N=2I+(B-2),\\qquad A=\\frac N2=I+\\frac B2-1.\\qquad\\square$</p>\n<p>In space there is no formula of this kind. The tetrahedron with the corners $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, $(1,1,r)$ contains no other lattice points, for each $r=1,2,3,\\dots$ But its volume is $\\frac r6$, as large as we like (John Reeve 1957). So one must look for something else.</p>"
         },
         {
           "type": "raw",
@@ -220,11 +163,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#ehrhart\">Polytopes and Ehrhart theory</a> · The Ehrhart polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -233,65 +184,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ehrhart\">\n<h2>4. The Ehrhart polynomial</h2>\n<p>Pick's theorem counts one polygon. Ehrhart's insight is to count the whole <em>family</em> of dilates at once. For a <strong>lattice polytope</strong> $P \\subseteq \\mathbb{R}^d$ (vertices in $\\mathbb{Z}^d$) and an integer $t \\ge 1$, write $tP = \\{t\\,x : x \\in P\\}$ for the $t$-fold dilate, and define the <strong>Ehrhart function</strong></p>\n<p style=\"text-align:center\">$L_P(t) \\;=\\; \\#\\bigl(tP \\cap \\mathbb{Z}^d\\bigr),$</p>\n<p>the number of lattice points in the inflated copy.</p>\n<p style=\"text-align:center\"><strong>Ehrhart's theorem (1962).</strong> $L_P(t)$ agrees, for all integers $t \\ge 0$, with a polynomial in $t$ of degree $d = \\dim P$. Moreover</p>\n<ul>\n  <li>the leading coefficient is $\\mathrm{vol}(P)$ (lattice points fill out the volume as $t \\to \\infty$);</li>\n  <li>the constant term is $L_P(0) = 1$ (the dilate $0\\cdot P$ is the single point $\\{0\\}$ counted once);</li>\n  <li>for $d = 2$, the coefficient of $t^{d-1} = t$ is $\\tfrac12$ of the boundary lattice-length — exactly Pick's $B/2$.</li>\n</ul>\n\n<div class=\"note\"><strong>Worked mini-examples.</strong> The unit square $[0,1]^2$ dilates to $[0,t]^2$, whose lattice points form a $(t+1)\\times(t+1)$ grid, so $L(t) = (t+1)^2 = t^2 + 2t + 1$ — leading coefficient $1 = \\mathrm{vol}$, constant $1$, middle coefficient $2 = \\tfrac12\\cdot 4$ (half the boundary). The standard triangle $\\mathrm{conv}\\{(0,0),(1,0),(0,1)\\}$ has $L(t) = \\binom{t+2}{2} = \\tfrac{(t+1)(t+2)}{2} = \\tfrac12 t^2 + \\tfrac32 t + 1$ — leading coefficient $\\tfrac12 = \\mathrm{vol}$, constant $1$.</div>\n\n<p>Dilate a lattice polygon below and watch $L_P(t)$ build up. The widget counts lattice points in $tP$ for $t = 1, 2, 3, \\ldots$, fits the unique interpolating quadratic, and displays it together with its leading (volume) coefficient.</p>\n\n"
+          "html": "<section id=\"ehrhart\">\n<h2>4. Enlarge and count again</h2>\n<p>In the 1960s Eugène Ehrhart, a teacher in France, had the right idea: do not count once, but for all enlarged copies. For a polytope $P$ and a number $t=1,2,3,\\dots$ let $tP$ be the copy enlarged by the factor $t$, and let</p>\n<p style=\"text-align:center\">$\\displaystyle L_P(t)=\\text{the number of lattice points in }tP.$</p>\n<p>The points on the boundary count, too.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "polytope-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-ehrhart",
-            "svgId": "ehrhart-svg",
-            "outputId": "ehrhart-out",
-            "title": "Counting lattice points in the dilate tP",
-            "hint": "pick a polygon, slide t; the readout fits L_P(t) and reads off its volume term",
-            "viewBox": "0 0 600 420",
-            "svgWidth": 600,
-            "svgHeight": 420,
-            "svgTitle": "Counting the lattice points of the t-fold dilate of a lattice polygon and fitting the Ehrhart polynomial whose leading coefficient is the area",
-            "outputInitial": "",
-            "pick": {
-              "id": "ehrhart-pick",
-              "label": "polygon $P$:",
-              "options": [
-                {
-                  "value": "square",
-                  "label": "unit square $[0,1]^2$",
-                  "selected": true
-                },
-                {
-                  "value": "triangle",
-                  "label": "standard triangle $\\mathrm{conv}\\{(0,0),(1,0),(0,1)\\}$"
-                },
-                {
-                  "value": "rect",
-                  "label": "rectangle $[0,2]\\times[0,1]$"
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "ehrhart-t",
-                "outId": "ehrhart-t-lbl",
-                "label": "dilation factor $t$:",
-                "min": 1,
-                "max": 5,
-                "step": 1,
-                "init": 2
-              }
-            ],
-            "modes": {
-              "square": {},
-              "triangle": {},
-              "rect": {}
-            },
-            "initialMode": "square",
-            "bodyScript": "  const svg=$('#ehrhart-svg'), out=$('#ehrhart-out'), pick=$('#ehrhart-pick');\n  const tSl=$('#ehrhart-t'), tL=$('#ehrhart-t-lbl');\n  const W=600,H=420;\n  const POLY={\n    square:{ name:'unit square', verts:[[0,0],[1,0],[1,1],[0,1]] },\n    triangle:{ name:'standard triangle', verts:[[0,0],[1,0],[0,1]] },\n    rect:{ name:'rectangle [0,2]x[0,1]', verts:[[0,0],[2,0],[2,1],[0,1]] }\n  };\n  let cur='square';\n  function classify(pt,vs){ const n=vs.length; let onEdge=false;\n    function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}\n    for(let i=0;i<n;i++){ const a=vs[i],b=vs[(i+1)%n]; const cross=(b[0]-a[0])*(pt[1]-a[1])-(b[1]-a[1])*(pt[0]-a[0]); const dot=(pt[0]-a[0])*(pt[0]-b[0])+(pt[1]-a[1])*(pt[1]-b[1]); if(cross===0&&dot<=0) onEdge=true; }\n    if(onEdge) return 'on';\n    let inside=false; for(let i=0,j=n-1;i<n;j=i++){ const xi=vs[i][0],yi=vs[i][1],xj=vs[j][0],yj=vs[j][1]; if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)) inside=!inside; }\n    return inside?'in':'out';\n  }\n  function countLattice(vs,t){ const sv=vs.map(v=>[v[0]*t,v[1]*t]); let xs=sv.map(p=>p[0]),ys=sv.map(p=>p[1]); const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys); let c=0; for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){ const cl=classify([gx,gy],sv); if(cl==='in'||cl==='on') c++; } return c; }\n  function fitQuadratic(pts){ // pts: [[t,y]] for t=0,1,2 -> a t^2 + b t + c\n    const [[t0,y0],[t1,y1],[t2,y2]]=pts;\n    // t0=0,t1=1,t2=2 assumed\n    const c=y0; const a=(y2-2*y1+y0)/2; const b=y1-y0-a; return {a,b,c};\n  }\n  function fmtPoly(q){ const a=q.a,b=q.b,c=q.c; function term(co,sym){ if(co===0) return ''; const s=co>0?' + ':' − '; const m=Math.abs(co); return s+(m===1&&sym?'':m)+sym; } let s=(a!==0?(a===1?'':a)+'t²':''); s+=term(b,'t'); s+=term(c,''); s=s.replace(/^ \\+ /,''); return s||'0'; }\n  function render(){\n    const P=POLY[cur]; const t=+tSl.value; tL.textContent='t = '+t; svg.innerHTML='';\n    const sv=P.verts.map(v=>[v[0]*t,v[1]*t]);\n    let xs=sv.map(p=>p[0]),ys=sv.map(p=>p[1]); const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);\n    const GMAX=Math.max(x1,y1,1)+1; const pad=40; const u=(Math.min(W,H-60)-2*pad)/GMAX; const ox=pad, oy=H-60-pad;\n    const px=(x)=> ox + x*u, py=(y)=> oy - y*u;\n    for(let g=0; g<=GMAX; g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(0),x2:px(g),y2:py(GMAX),stroke:'var(--line)','stroke-width':0.6,opacity:0.45}));\n      svg.appendChild(SVG('line',{x1:px(0),y1:py(g),x2:px(GMAX),y2:py(g),stroke:'var(--line)','stroke-width':0.6,opacity:0.45})); }\n    const pts=sv.map(v=>px(v[0])+','+py(v[1])).join(' ');\n    svg.appendChild(SVG('polygon',{points:pts,fill:'var(--green)','fill-opacity':0.16,stroke:'var(--green)','stroke-width':2}));\n    let cnt=0; for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){ const cl=classify([gx,gy],sv); if(cl==='in'||cl==='on'){ cnt++; svg.appendChild(SVG('circle',{cx:px(gx),cy:py(gy),r:3.5,fill:'var(--yellow)'})); } }\n    const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent=P.name+'  dilated by t='+t+'   yellow = lattice points counted   L_P('+t+') = '+cnt; svg.appendChild(cap);\n    // fit polynomial from t=0,1,2 exact counts\n    const c0=1; const c1=countLattice(P.verts,1), c2=countLattice(P.verts,2);\n    const q=fitQuadratic([[0,c0],[1,c1],[2,c2]]);\n    // verify the fit on the current t\n    const fitAtT=q.a*t*t+q.b*t+q.c; const ok=Math.abs(fitAtT-cnt)<1e-9;\n    function shoelace(vs){ let s=0; for(let i=0;i<vs.length;i++){ const a=vs[i],b=vs[(i+1)%vs.length]; s+=a[0]*b[1]-b[0]*a[1]; } return Math.abs(s)/2; }\n    const area=shoelace(P.verts);\n    out.textContent =\n      'L_P(t) counts lattice points in tP.   L_P(1)='+c1+',  L_P(2)='+c2+',  …\\n'+\n      'fitted Ehrhart polynomial:  L_P(t) = '+fmtPoly(q)+'\\n'+\n      'leading coefficient = '+q.a+' = vol(P) = '+area+';   constant term L_P(0) = '+q.c+'  (always 1)\\n'+\n      'check at t='+t+':  formula gives '+fitAtT+', direct count '+cnt+'   '+(ok?'✓':'✗');\n  }\n  pick.addEventListener('change',()=>{ cur=pick.value; render(); });\n  tSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-pe-grow",
+            "title": "How many points?",
+            "hint": "choose a polygon and the factor $t$",
+            "figure": "grow",
+            "controls": "<div class=\"row\" id=\"gr-s\" role=\"group\" aria-label=\"The polygon\"><span class=\"small\">polygon</span><button type=\"button\" data-v=\"a\">small triangle</button><button type=\"button\" data-v=\"b\">square</button><button type=\"button\" data-v=\"c\">flat triangle</button></div><div class=\"row\"><label for=\"gr-t\">$t$</label><input id=\"gr-t\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The factor t\"><span id=\"gr-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ehrhart"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For polygons we can explain what happens. If $P$ has area $A$ and $B$ lattice points on the boundary, then $tP$ has area $t^2A$ and $tB$ lattice points on the boundary. By Pick's theorem the number of points inside is $t^2A-\\frac{tB}2+1$. Together with the boundary this gives</p>\n<p style=\"text-align:center\">$\\displaystyle L_P(t)=A\\,t^2+\\frac B2\\,t+1.$</p>\n<div class=\"ok\"><strong>Theorem</strong> (Ehrhart 1962). Let $P$ be a polytope of dimension $d$ in $\\mathbb R^d$ whose corners are lattice points. Then $L_P(t)$ is a polynomial in $t$ of degree $d$. Its first coefficient is the volume of $P$, and its constant term is $1$.</div>\n<p>The part about the volume is plausible. For large $t$ each lattice point in $tP$ stands for a small cube with volume $1$, so $L_P(t)$ is about $t^d$ times the volume. That we get an <em>exact</em> polynomial is the surprise. The proof comes in section 6.</p>\n<p>For example, the cube with edges of length $1$ in dimension $d$ has $L(t)=(t+1)^d$. And for the tetrahedra of Reeve</p>\n<p style=\"text-align:center\">$\\displaystyle L(t)=\\frac r6t^3+t^2+\\frac{12-r}6\\,t+1.$</p>\n<p>So the polynomial can have negative coefficients, here for $r\\ge13$. For $t=1$ we get $4$, whatever $r$ is. For $t=2$ we get $r+9$, and this shows the difference.</p>"
         },
         {
           "type": "raw",
@@ -304,11 +220,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#reciprocity\">Polytopes and Ehrhart theory</a> · Ehrhart–Macdonald reciprocity</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#series\">Polytopes and Ehrhart theory</a> · The Ehrhart series &amp; h*-vector</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -317,65 +241,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reciprocity\">\n<h2>5. Ehrhart–Macdonald reciprocity</h2>\n<p>The Ehrhart polynomial $L_P(t)$ is defined by a counting problem for $t \\ge 1$, but as a <em>polynomial</em> it can be evaluated anywhere — including at negative integers. Macdonald discovered that those values are not nonsense: they count the lattice points strictly <em>inside</em> the dilate.</p>\n<p style=\"text-align:center\"><strong>Ehrhart–Macdonald reciprocity.</strong> For a lattice $d$-polytope $P$ with interior $P^\\circ$, $\\displaystyle (-1)^d\\, L_P(-t) \\;=\\; L_{P^\\circ}(t) \\;=\\; \\#\\bigl(\\mathrm{int}(tP) \\cap \\mathbb{Z}^d\\bigr) \\quad (t \\ge 1).$</p>\n<p>One polynomial thus carries two enumerations: plug in positive $t$ to count <em>all</em> lattice points of $tP$, and plug in negative $t$ (up to the sign $(-1)^d$) to count only the <em>interior</em> ones. The boundary contribution flips between the two.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> For the unit square, $L(t) = (t+1)^2$ and $d = 2$. Reciprocity gives the interior count as $(-1)^2 L(-t) = (-t+1)^2 = (t-1)^2$. Check directly: the interior lattice points of $[0,t]^2$ are $\\{1, \\ldots, t-1\\}^2$, which is $(t-1)^2$ points. At $t = 3$ that is $4$ interior points; at $t = 1$ it is $0$, correctly saying the unit square itself has no interior lattice points. For the standard triangle, $L(t) = \\tfrac{(t+1)(t+2)}{2}$, so the interior count is $L(-t) = \\tfrac{(1-t)(2-t)}{2} = \\tfrac{(t-1)(t-2)}{2}$, vanishing at $t = 1, 2$ as it must.</div>\n\n<p>Before sliding $t$ below, predict: for the second triangle, what is $L_P(-1)$? The curve is fitted only to the counts of <em>all</em> lattice points at $t=0,1,2$; it is never told how many are interior. In the plane $(-1)^d=1$, so the value at $-t$ should be the interior count itself.</p>\n\n"
+          "html": "<section id=\"reciprocity\">\n<h2>5. Negative numbers</h2>\n<p>A polynomial does not know that $t$ is a factor for enlarging. We may put in $t=-1$, $t=-2$ and so on. What do these values mean?</p>\n<p>In the figure, for negative $t$ we draw the copy with the factor $|t|$ and mark only the points <em>inside</em>. The number $L(t)$ is calculated with the formula. Before you move the slider to $-2$: what do you expect?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "polytope-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-reciprocity",
-            "svgId": "reciprocity-svg",
-            "outputId": "reciprocity-out",
-            "title": "Reciprocity: one polynomial, two counts",
-            "hint": "slide $t$: read $L_P(t)$ and $L_P(-t)$ off the curve and compare them with the dots in the polygon",
-            "viewBox": "0 0 600 420",
-            "svgWidth": 600,
-            "svgHeight": 420,
-            "svgTitle": "Lattice points of a dilated polygon beside the graph of its Ehrhart polynomial, marked at t and at minus t",
-            "outputInitial": "",
-            "pick": {
-              "id": "reciprocity-pick",
-              "label": "polygon $P$:",
-              "options": [
-                {
-                  "value": "square",
-                  "label": "unit square $[0,1]^2$",
-                  "selected": true
-                },
-                {
-                  "value": "triangle",
-                  "label": "standard triangle $\\mathrm{conv}\\{(0,0),(1,0),(0,1)\\}$"
-                },
-                {
-                  "value": "skew",
-                  "label": "triangle $\\mathrm{conv}\\{(0,0),(2,1),(1,3)\\}$"
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "reciprocity-t",
-                "outId": "reciprocity-t-lbl",
-                "label": "dilation factor $t$:",
-                "min": 1,
-                "max": 5,
-                "step": 1,
-                "init": 3
-              }
-            ],
-            "modes": {
-              "square": {},
-              "triangle": {},
-              "skew": {}
-            },
-            "initialMode": "square",
-            "bodyScript": "  const svg=$('#reciprocity-svg'), out=$('#reciprocity-out'), pick=$('#reciprocity-pick');\n  const tSl=$('#reciprocity-t'), tL=$('#reciprocity-t-lbl');\n  const W=600,H=420;\n  const POLY={\n    square:{ name:'unit square', verts:[[0,0],[1,0],[1,1],[0,1]] },\n    triangle:{ name:'standard triangle', verts:[[0,0],[1,0],[0,1]] },\n    skew:{ name:'triangle (0,0), (2,1), (1,3)', verts:[[0,0],[2,1],[1,3]] }\n  };\n  // Count the lattice points of tP directly; the Ehrhart polynomial (degree 2) is then the\n  // parabola through the closed counts at t = 0, 1, 2, so interior counts are never fed in.\n  function count(P,t){ const sv=P.verts.map(v=>[v[0]*t,v[1]*t]), m=3*t; let i=0,o=0;\n    for(let x=0;x<=m;x++)for(let y=0;y<=m;y++){ const c=classify([x,y],sv); if(c==='in')i++; else if(c==='on')o++; } return {in:i,all:i+o}; }\n  function ehrhart(P){ const c1=count(P,1).all, c2=count(P,2).all, a=(c2-2*c1+1)/2, b=c1-1-a; return t=>a*t*t+b*t+1; }\n  let cur='square';\n  function classify(pt,vs){ const n=vs.length; let onEdge=false;\n    for(let i=0;i<n;i++){ const a=vs[i],b=vs[(i+1)%n]; const cross=(b[0]-a[0])*(pt[1]-a[1])-(b[1]-a[1])*(pt[0]-a[0]); const dot=(pt[0]-a[0])*(pt[0]-b[0])+(pt[1]-a[1])*(pt[1]-b[1]); if(cross===0&&dot<=0) onEdge=true; }\n    if(onEdge) return 'on';\n    let inside=false; for(let i=0,j=n-1;i<n;j=i++){ const xi=vs[i][0],yi=vs[i][1],xj=vs[j][0],yj=vs[j][1]; if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)) inside=!inside; }\n    return inside?'in':'out';\n  }\n  function render(){\n    const P=POLY[cur]; const t=+tSl.value; tL.textContent='t = '+t; svg.innerHTML='';\n    const sv=P.verts.map(v=>[v[0]*t,v[1]*t]);\n    let xs=sv.map(p=>p[0]),ys=sv.map(p=>p[1]); const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);\n    const GMAX=Math.max(x1,y1,1)+1; const pad=40; const u=(Math.min(W,H-60)-2*pad)/GMAX; const ox=pad, oy=H-60-pad;\n    const px=(x)=> ox + x*u, py=(y)=> oy - y*u;\n    for(let g=0; g<=GMAX; g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(0),x2:px(g),y2:py(GMAX),stroke:'var(--line)','stroke-width':0.6,opacity:0.45}));\n      svg.appendChild(SVG('line',{x1:px(0),y1:py(g),x2:px(GMAX),y2:py(g),stroke:'var(--line)','stroke-width':0.6,opacity:0.45})); }\n    const pts=sv.map(v=>px(v[0])+','+py(v[1])).join(' ');\n    svg.appendChild(SVG('polygon',{points:pts,fill:'var(--cyan)','fill-opacity':0.14,stroke:'var(--cyan)','stroke-width':2}));\n    let inCnt=0,onCnt=0; for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){ const cl=classify([gx,gy],sv);\n      if(cl==='in'){ inCnt++; svg.appendChild(SVG('circle',{cx:px(gx),cy:py(gy),r:4,fill:'var(--green)'})); }\n      else if(cl==='on'){ onCnt++; svg.appendChild(SVG('circle',{cx:px(gx),cy:py(gy),r:4,fill:'var(--pink)'})); } }\n    const closed=inCnt+onCnt;\n    const label=(x,y,str,o)=>{ const n=SVG('text',Object.assign({x,y,'font-size':12,fill:'var(--mute)'},o)); n.textContent=str; svg.appendChild(n); };\n    label(20,24,P.name+' scaled by '+t); label(20,398,'green: interior',{fill:'var(--green)'}); label(120,398,'pink: boundary',{fill:'var(--pink)'});\n    // graph of L_P over [-5, 5]\n    const L=ehrhart(P), top=L(5), gx=s=>470+s*22, gy=v=>330-v/top*270;\n    svg.appendChild(SVG('line',{x1:gx(-5),y1:gy(0),x2:gx(5),y2:gy(0),stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:gx(0),y1:gy(0),x2:gx(0),y2:gy(top),stroke:'var(--line)','stroke-width':1}));\n    let d=''; for(let i=0;i<=100;i++){ const s=-5+i/10; d+=(i?'L':'M')+gx(s).toFixed(1)+' '+gy(L(s)).toFixed(1)+' '; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    [[t,'var(--cyan)','all'],[-t,'var(--green)','interior']].forEach(([s,col])=>{\n      svg.appendChild(SVG('line',{x1:gx(s),y1:gy(0),x2:gx(s),y2:gy(L(s)),stroke:col,'stroke-dasharray':'3 3'}));\n      svg.appendChild(SVG('circle',{cx:gx(s),cy:gy(L(s)),r:5,fill:col}));\n      label(gx(s),gy(L(s))-10,String(L(s)),{'text-anchor':'middle',fill:col,'font-weight':600,class:'halo'});\n      label(gx(s),gy(0)+18,String(s).replace('-','−'),{'text-anchor':'middle'});\n    });\n    label(470,24,'the polynomial L(t)',{'text-anchor':'middle'});\n    const okAll=L(t)===closed, okIn=L(-t)===inCnt;\n    setMathHTML(out,\n      '$L_P('+t+') = '+L(t)+'$, and $'+(t===1?'':t)+'P$ has '+closed+' lattice points '+(okAll?'✓':'✗')+'\\n'+\n      '$L_P(-'+t+') = '+L(-t)+'$, and '+inCnt+' of them are interior '+(okIn?'✓':'✗'));\n  }\n  pick.addEventListener('change',()=>{ cur=pick.value; render(); });\n  tSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-pe-mirror",
+            "title": "A formula that knows the inside",
+            "hint": "choose a polygon and the number $t$",
+            "figure": "mirror",
+            "controls": "<div class=\"row\" id=\"mi-s\" role=\"group\" aria-label=\"The polygon\"><span class=\"small\">polygon</span><button type=\"button\" data-v=\"d\">slanted triangle</button><button type=\"button\" data-v=\"a\">small triangle</button><button type=\"button\" data-v=\"b\">square</button></div><div class=\"row\"><label for=\"mi-t\">$t$</label><input id=\"mi-t\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number t\"><span id=\"mi-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-reciprocity"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In the plane we can prove this at once. The number of points inside of $tP$ was $t^2A-\\frac{tB}2+1$. This is exactly $L_P(-t)$. In other dimensions there is a sign.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Ehrhart, Macdonald 1971). Let $P$ be a polytope of dimension $d$ in $\\mathbb R^d$ whose corners are lattice points. For $t=1,2,3,\\dots$</div>\n<p style=\"text-align:center\">$\\displaystyle (-1)^d\\,L_P(-t)=\\text{the number of lattice points inside of }tP.$</p>\n<p>One calls this <strong>reciprocity</strong>. For the cube we have $L(t)=(t+1)^d$. So $(-1)^dL(-t)=(t-1)^d$, and indeed the points inside of $tP$ have all coordinates between $1$ and $t-1$.</p>\n<p>The theorem saves work. A polynomial of degree $3$ is determined by four values. We know $L(0)=1$. So for a polytope in space it is enough to count the points in $P$, the points inside of $P$, and to know the volume.</p>"
         },
         {
           "type": "raw",
@@ -388,7 +277,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -397,59 +290,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"series\">\n<h2>6. The Ehrhart series &amp; h*-vector</h2>\n<p>The cleanest packaging of the entire sequence $L_P(0), L_P(1), L_P(2), \\ldots$ is a generating function, the <strong>Ehrhart series</strong></p>\n<p style=\"text-align:center\">$\\displaystyle \\mathrm{Ehr}_P(z) \\;=\\; \\sum_{t \\ge 0} L_P(t)\\, z^t.$</p>\n<p>Because $L_P$ is a polynomial of degree $d$, this series is a rational function with denominator $(1-z)^{d+1}$. Writing the numerator out gives the central object of the subject.</p>\n<p style=\"text-align:center\"><strong>Stanley's theorem.</strong> $\\displaystyle \\mathrm{Ehr}_P(z) = \\frac{h^*(z)}{(1-z)^{d+1}}, \\qquad h^*(z) = h^*_0 + h^*_1 z + \\cdots + h^*_d z^d,$ where the <strong>$h^*$-vector</strong> $(h^*_0, \\ldots, h^*_d)$ consists of <em>nonnegative integers</em>.</p>\n<p>The nonnegativity is deep — it is not visible from the polynomial $L_P$ and was Stanley's theorem via commutative algebra (the $h^*$-vector is the Hilbert function of a Cohen–Macaulay graded ring). Two normalizations are forced: $h^*_0 = 1$ always (from $L_P(0) = 1$), and</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{i=0}^{d} h^*_i \\;=\\; h^*(1) \\;=\\; d!\\,\\mathrm{vol}(P),$</p>\n<p>the <strong>normalized volume</strong> — always a positive integer for a lattice polytope.</p>\n\n<div class=\"note\"><strong>Worked mini-examples.</strong> Unit square: $L(t) = (t+1)^2$, and $\\sum_t (t+1)^2 z^t = \\tfrac{1+z}{(1-z)^3}$, so $d = 2$, $h^* = (1,1,0)$, and $\\sum h^*_i = 2 = 2!\\cdot 1$. Standard triangle: $L(t) = \\tfrac{(t+1)(t+2)}{2}$, and $\\mathrm{Ehr}(z) = \\tfrac{1}{(1-z)^3}$, so $h^* = (1,0,0)$ and $\\sum h^*_i = 1 = 2!\\cdot\\tfrac12$. Both numerators have nonnegative coefficients, as Stanley guarantees.</div>\n\n<p>Pick a lattice polygon below. The widget computes $L_P(t)$, forms the Ehrhart series, extracts the $h^*$-vector $(h^*_0, h^*_1, h^*_2)$, checks nonnegativity, and confirms that the entries sum to the normalized volume $d!\\,\\mathrm{vol}(P)$.</p>\n\n"
+          "html": "<section id=\"series\">\n<h2>6. Three numbers that say everything</h2>\n<p>We put all the numbers $L_P(t)$ into one <a href=\"./enumerative-combinatorics.html#generating-functions\">generating function</a>, with $L_P(0)=1$:</p>\n<p style=\"text-align:center\">$\\displaystyle 1+L_P(1)\\,z+L_P(2)\\,z^2+L_P(3)\\,z^3+\\cdots$</p>\n<p>It is called the <strong>Ehrhart series</strong>. For the small triangle the numbers are $1,3,6,10,\\dots$, and the series is $\\frac1{(1-z)^3}$. For other polygons there is a polynomial above the line:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{h^*_0+h^*_1z+h^*_2z^2}{(1-z)^3},\\qquad h^*_0=1.$</p>\n<p>Multiplying by $z$ moves the row $1,3,6,10,\\dots$ one place to the right. So the numbers $L_P(t)$ are a sum of three rows. In the figure you choose $h^*_1$ and $h^*_2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "polytope-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-series",
-            "svgId": "series-svg",
-            "outputId": "series-out",
-            "title": "The Ehrhart series and its h*-vector",
-            "hint": "pick a polygon; the readout extracts h* and checks the normalized-volume sum",
-            "viewBox": "0 0 600 320",
-            "svgWidth": 600,
-            "svgHeight": 320,
-            "svgTitle": "Extracting the h-star-vector of a lattice polygon from its Ehrhart series and verifying nonnegativity and the normalized-volume identity",
-            "outputInitial": "",
-            "pick": {
-              "id": "series-pick",
-              "label": "polygon $P$:",
-              "options": [
-                {
-                  "value": "square",
-                  "label": "unit square $[0,1]^2$",
-                  "selected": true
-                },
-                {
-                  "value": "triangle",
-                  "label": "standard triangle $\\mathrm{conv}\\{(0,0),(1,0),(0,1)\\}$"
-                },
-                {
-                  "value": "rect21",
-                  "label": "rectangle $[0,2]\\times[0,1]$"
-                },
-                {
-                  "value": "tri2",
-                  "label": "triangle $\\mathrm{conv}\\{(0,0),(2,0),(0,2)\\}$"
-                }
-              ]
-            },
-            "modes": {
-              "square": {},
-              "triangle": {},
-              "rect21": {},
-              "tri2": {}
-            },
-            "initialMode": "square",
-            "bodyScript": "  const svg=$('#series-svg'), out=$('#series-out'), pick=$('#series-pick');\n  const W=600,H=320;\n  const POLY={\n    square:{ name:'unit square', verts:[[0,0],[1,0],[1,1],[0,1]] },\n    triangle:{ name:'standard triangle', verts:[[0,0],[1,0],[0,1]] },\n    rect21:{ name:'rectangle [0,2]x[0,1]', verts:[[0,0],[2,0],[2,1],[0,1]] },\n    tri2:{ name:'triangle conv{(0,0),(2,0),(0,2)}', verts:[[0,0],[2,0],[0,2]] }\n  };\n  let cur='square';\n  function classify(pt,vs){ const n=vs.length; let onEdge=false;\n    for(let i=0;i<n;i++){ const a=vs[i],b=vs[(i+1)%n]; const cross=(b[0]-a[0])*(pt[1]-a[1])-(b[1]-a[1])*(pt[0]-a[0]); const dot=(pt[0]-a[0])*(pt[0]-b[0])+(pt[1]-a[1])*(pt[1]-b[1]); if(cross===0&&dot<=0) onEdge=true; }\n    if(onEdge) return 'on';\n    let inside=false; for(let i=0,j=n-1;i<n;j=i++){ const xi=vs[i][0],yi=vs[i][1],xj=vs[j][0],yj=vs[j][1]; if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)) inside=!inside; }\n    return inside?'in':'out';\n  }\n  function L(vs,t){ if(t===0) return 1; const sv=vs.map(v=>[v[0]*t,v[1]*t]); let xs=sv.map(p=>p[0]),ys=sv.map(p=>p[1]); const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys); let c=0; for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){ const cl=classify([gx,gy],sv); if(cl==='in'||cl==='on') c++; } return c; }\n  function shoelace(vs){ let s=0; for(let i=0;i<vs.length;i++){ const a=vs[i],b=vs[(i+1)%vs.length]; s+=a[0]*b[1]-b[0]*a[1]; } return Math.abs(s)/2; }\n  // h* from L: for d=2, h*_0 = L(0), h*_1 = L(1) - (d+1)*L(0) = L(1) - 3, h*_2 = L(2) - 3 L(1) + 3 L(0)\n  // (this is the standard binomial transform: h*_k = sum_{i} (-1)^{k-i} C(d+1, k-i) L(i))\n  function hstar(vs){ const d=2; const Lv=[L(vs,0),L(vs,1),L(vs,2)]; function C(n,k){ if(k<0||k>n) return 0; let r=1; for(let i=0;i<k;i++) r=r*(n-i)/(i+1); return Math.round(r); }\n    const h=[]; for(let k=0;k<=d;k++){ let s=0; for(let i=0;i<=k;i++){ s+= Math.pow(-1,k-i)*C(d+1,k-i)*Lv[i]; } h.push(s); } return {h,Lv}; }\n  function render(){\n    const P=POLY[cur]; svg.innerHTML='';\n    // draw P itself (small)\n    let xs=P.verts.map(v=>v[0]),ys=P.verts.map(v=>v[1]); const mx=Math.max(...xs,...ys,1);\n    const pad=40, u=Math.min(160,(220-2*0))/Math.max(mx,1); const ox=60, oy=240;\n    const px=(x)=>ox+x*u, py=(y)=>oy-y*u;\n    for(let g=0;g<=mx;g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(0),x2:px(g),y2:py(mx),stroke:'var(--line)','stroke-width':0.6,opacity:0.45})); svg.appendChild(SVG('line',{x1:px(0),y1:py(g),x2:px(mx),y2:py(g),stroke:'var(--line)','stroke-width':0.6,opacity:0.45})); }\n    const ptsS=P.verts.map(v=>px(v[0])+','+py(v[1])).join(' ');\n    svg.appendChild(SVG('polygon',{points:ptsS,fill:'var(--yellow)','fill-opacity':0.18,stroke:'var(--yellow)','stroke-width':2}));\n    const {h,Lv}=hstar(P.verts); const d=2; const vol=shoelace(P.verts); const sum=h.reduce((a,b)=>a+b,0); const nv=Math.round(factorial(d)*vol);\n    const nonneg=h.every(x=>x>=0 && Number.isInteger(x));\n    // h*-vector bars\n    const bx=320, by=80, bw=70, gap=20; const maxh=Math.max(1,...h);\n    h.forEach((hi,i)=>{ const bh=80*hi/maxh; const x=bx+i*(bw+gap); svg.appendChild(SVG('rect',{x,y:by+(80-bh),width:bw,height:Math.max(bh,2),rx:5,fill:'var(--cyan)',opacity:0.85,stroke:'var(--line)'}));\n      const lab=SVG('text',{x:x+bw/2,y:by+96,'text-anchor':'middle','font-size':13,fill:'var(--mute)'}); lab.textContent='h*_'+i; svg.appendChild(lab);\n      const val=SVG('text',{x:x+bw/2,y:by+(80-bh)-6,'text-anchor':'middle','font-size':14,fill:'var(--cyan)','font-weight':700}); val.textContent=hi; svg.appendChild(val); });\n    const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent=P.name+'   (left: P; right: the h*-vector bars)'; svg.appendChild(cap);\n    out.textContent =\n      'L_P(0,1,2) = '+Lv.join(', ')+'\\n'+\n      'Ehrhart series  Σ L_P(t) z^t = h*(z) / (1−z)^'+(d+1)+'  with  h* = ('+h.join(', ')+')\\n'+\n      'nonnegativity (Stanley): '+(nonneg?'all h*_i ≥ 0 are integers ✓':'FAILED ✗')+'\\n'+\n      'Σ h*_i = '+sum+'  should equal  d!·vol(P) = '+d+'!·'+vol+' = '+nv+'   '+(sum===nv?'✓':'✗');\n  }\n  function factorial(n){ let r=1; for(let i=2;i<=n;i++) r*=i; return r; }\n  pick.addEventListener('change',()=>{ cur=pick.value; render(); });\n  render();"
+            "widgetId": "w-pe-star",
+            "title": "Build the numbers",
+            "hint": "choose $h^*_1$ and $h^*_2$",
+            "figure": "star",
+            "controls": "<div class=\"row\"><label for=\"st-a\">$h^*_1$</label><input id=\"st-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The second number\"><span id=\"st-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"st-b\">$h^*_2$</label><input id=\"st-b\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The third number\"><span id=\"st-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-series"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a polygon $h^*_2=I$ and $h^*_1=I+B-3$. In the general case one has $d+1$ numbers $h^*_0,\\dots,h^*_d$ and the denominator $(1-z)^{d+1}$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Stanley 1980). All $h^*_i$ are nonnegative integers. Also $h^*_0=1$, and $h^*_0+h^*_1+\\dots+h^*_d$ is $d!$ times the volume of $P$.</div>\n<h3>Why it is true for a simplex</h3>\n<p>A <strong>simplex</strong> of dimension $d$ has $d+1$ corners $v_0,\\dots,v_d$, like a triangle or a tetrahedron. Here we can see everything, and we also get a proof that $L_P$ is a polynomial.</p>\n<p>Put $P$ at height $1$ in a space with one more dimension: replace $v_i$ by $w_i=(v_i,1)$. The points $\\lambda_0w_0+\\dots+\\lambda_dw_d$ with $\\lambda_i\\ge0$ form a cone. At height $t$ it is a copy of $tP$. So we have to count the lattice points in this cone height by height.</p>\n<p>Write each $\\lambda_i$ as a nonnegative integer plus a rest that is at least $0$ and less than $1$. Then each lattice point of the cone is, in exactly one way, a sum of</p>\n<ul>\n<li>a lattice point in the <strong>box</strong> of all $\\lambda_0w_0+\\dots+\\lambda_dw_d$ with $0\\le\\lambda_i\\lt1$, and</li>\n<li>some of the vectors $w_0,\\dots,w_d$, each taken any number of times.</li>\n</ul>\n<p>Each $w_i$ has height $1$ and gives a factor $1+z+z^2+\\dots=\\frac1{1-z}$. So the series is $\\frac{h^*(z)}{(1-z)^{d+1}}$, where $h^*_i$ is the number of lattice points in the box at height $i$. This number is an integer and not negative. The heights in the box are less than $d+1$, so $h^*$ has degree at most $d$. From such a fraction one gets a polynomial $L_P(t)$ of degree at most $d$. $\\square$</p>\n<p>A general polytope is cut into simplices. Some care is needed at the common faces, so that no point is counted twice.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pe-ehrhart-series",
+          "html": "<div class=\"quiz\" data-concept=\"pe-ehrhart-series\"></div>"
         },
         {
           "type": "raw",
@@ -460,13 +333,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./enumerative-combinatorics.html#generating-functions\">Recurrences and generating functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "pe-ehrhart-series",
-          "html": "<div class=\"quiz\" data-concept=\"pe-ehrhart-series\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -475,7 +347,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Ehrhart theory sits where convex geometry, commutative algebra, and combinatorics meet. The frontier is alive: classifying the $h^*$-vectors that actually arise (which integer sequences are Ehrhart $h^*$-vectors?) is open, the question of when a lattice polytope is <em>Gorenstein</em> or has a <em>unimodal</em> $h^*$-vector drives current research, and reflexive polytopes are the combinatorial backbone of mirror symmetry for Calabi–Yau hypersurfaces. A beginner is often surprised that counting integer points — the most elementary thing imaginable — should encode volume, the Euler characteristic, and the Hilbert function of a ring all at once.</p>\n\n<ul>\n<li><a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization — polyhedral combinatorics</a> — the V/H duality and integer hulls of §1 are the language of linear and integer programming; total unimodularity is exactly when the LP relaxation has integral vertices.</li>\n<li><a href=\"./graph-theory-fundamentals.html#planarity\">Graph theory — planarity &amp; Euler's formula</a> — the $V - E + F = 2$ of §2 is the same relation that governs planar graphs, viewed through the boundary $2$-sphere of a $3$-polytope.</li>\n<li><a href=\"./enumerative-combinatorics.html#generating-functions\">Enumerative combinatorics — generating functions</a> — the Ehrhart series of §6 is a generating function whose rational form $(1-z)^{-(d+1)}$ encodes that $L_P$ is a polynomial of degree $d$.</li>\n<li><a href=\"./order-theory-and-lattices.html#lattices\">Order theory &amp; lattices — meet &amp; join</a> — the face lattice of a polytope is a graded lattice, ordered by inclusion, with the empty face at bottom and $P$ at top.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<p>Counting points gives volumes, and a polynomial counts more than it was made for. Some ways to continue:</p>\n<ul>\n<li><a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization</a>: find the best lattice point in a polytope.</li>\n<li><a href=\"./graph-theory-fundamentals.html#planarity\">Graph theory</a>: more about $V-E+F=2$.</li>\n<li><a href=\"./simplicial-complexes-combinatorial.html\">Simplicial complexes</a>: other lists of numbers of faces, and which of them are possible.</li>\n<li><a href=\"./partitions-generating-functions.html\">Partitions and generating functions</a>: counting the ways to write a number as a sum. This, too, is counting lattice points in polytopes.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
