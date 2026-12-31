@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as GAUGE, FORM as gaugeForm, LOOP as gaugeLoop, SIGNS as ringSigns, UNIT as gaugeUnit, along as carryAlong, around as gaugeAround, called as gaugeName, defect as turnDefect, density as knotDensity, edge as cellEdge, inverse as quatInverse, linking as ringLinking, regauge, times as quatTimes, total as knotTotal } from '../js/figures/gauge-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -35,7 +36,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'gauge-planes': GAUGE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -83,6 +84,21 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('gauge theory: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // A loop round n cells turns by n steps, under the other rule by none.
+  { const L = [[0, 0], [3, 0], [3, 2], [1, 2], [1, 1], [0, 1], [0, 0]], W = [[0, 0]]; for (const [x, y] of L.slice(1)) while (W.at(-1)[0] !== x || W.at(-1)[1] !== y) { const [a, b] = W.at(-1); W.push([a + Math.sign(x - a), b + Math.sign(y - b)]); } assert.equal(carryAlong('curved', W), 5); assert.equal(carryAlong('flat', W), 0); }
+  near(turnDefect([0, 1, 0], Math.PI / 2, Math.PI / 2), 120, 1e-6); near(turnDefect([1, 0, 0], 1, 0.7), 0, 1e-5); { const h = 0.01; near((turnDefect([0, 1, 0], h, h) * Math.PI) / 180 / h ** 2, 1, 1e-2); } assert.ok(turnDefect([0, 1, 0], Math.PI / 36, Math.PI / 36) < 0.5 && turnDefect([0, 1, 0], Math.PI / 18, Math.PI / 18) > 0.5);
+  // The eight matrices, and what a change of the frames does to the loop.
+  { const { i, j, k } = gaugeUnit; assert.equal(gaugeName(quatTimes(i, j)), 'k'); assert.equal(gaugeName(quatTimes(j, i)), '−k'); assert.equal(gaugeName(quatTimes(k, k)), '−1'); let U = gaugeLoop.map((u) => [...u]); assert.equal(gaugeName(gaugeAround(U)), 'i'); for (let n = 0; n < 200; n++) { const c = (n * 7) % 4, h = [i, j, k][(n * 5) % 3], p = gaugeAround(U); U = regauge(U, c, h); assert.deepEqual(gaugeAround(U), c ? p : quatTimes(quatInverse(h), quatTimes(p, h))); assert.equal(gaugeAround(U)[0], 0); assert.ok(U.some((u) => gaugeName(u) !== '1')); } }
+  // The action of the fields in dimension four: a sum against the formula.
+  for (const p of [1, 2, 3.5]) for (const s of [0.25, 1]) { let a = 0; for (let t = -40; t < 40; t += 0.01) a += knotDensity(p, s, t) * 0.01 * Math.LN2; near(a, knotTotal(p), 1e-6); } for (let p = 1; p <= 8; p++) assert.ok(knotTotal(p / 2) >= 1);
+  { const seen = new Set(); for (let n = 0; n < 16; n++) seen.add(ringLinking([0, 1, 2, 3].map((i) => !!((n >> i) & 1)))); assert.deepEqual([...seen].sort((a, b) => a - b), [-2, -1, 0, 1, 2]); assert.equal(ringSigns.reduce((a, b) => a + b), 0); }
+  // The area law on a piece of two by two cells, over all signs on the twelve edges.
+  { const E = []; for (let y = 0; y < 3; y++) for (let x = 0; x < 2; x++) E.push(['h', x, y]); for (let y = 0; y < 2; y++) for (let x = 0; x < 3; x++) E.push(['v', x, y]); const id = (k, x, y) => E.findIndex((e) => e[0] === k && e[1] === x && e[2] === y), cell = (x, y) => [id('h', x, y), id('h', x, y + 1), id('v', x, y), id('v', x + 1, y)], P = [cell(0, 0), cell(1, 0), cell(0, 1), cell(1, 1)], b = 0.7, w = Math.tanh(b), sum = (C) => { const L = E.map((_, i) => C.filter((c) => c.includes(i)).length % 2); let z = 0, m = 0; for (let n = 0; n < 4096; n++) { const u = (i) => ((n >> i) & 1 ? -1 : 1), g = Math.exp(b * P.reduce((s, p) => s + p.reduce((r, i) => r * u(i), 1), 0)); z += g; m += g * L.reduce((r, on, i) => (on ? r * u(i) : r), 1); } return m / z; }; near(sum([P[0]]), w); near(sum([P[0], P[1], P[2]]), w ** 3); near(sum(P), w ** 4); }
+  assert.equal(cellEdge(['1,1', '2,1', '1,2', '2,2']), 8); assert.equal(cellEdge(['1,1', '2,1', '1,2']), 8); assert.equal(cellEdge(['0,1', '1,1', '2,1', '3,1']), 10); assert.equal(gaugeForm.minus([1, 2]), -3);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {

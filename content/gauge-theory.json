@@ -1,64 +1,41 @@
 {
   "topic": "gauge-theory",
   "title": "Gauge theory — connections, curvature, and 4-manifold invariants",
-  "hero": "<section class=\"hero\">\n  <h1>Gauge theory</h1>\n  <p class=\"sub\">Connections on principal bundles, curvature as the obstruction to flatness, and the Yang-Mills action whose critical points are the gauge fields of fundamental physics. From holonomy and Wilson loops to instantons, Chern-Simons, lattice discretization, and the Donaldson / Seiberg-Witten invariants that detect exotic smooth structures in dimension four.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Gauge theory</h1>\n  <p class=\"sub\">How can we compare directions at two different places? We need a rule that carries an arrow along a path. Such rules are the fields of physics: light and the other forces are all of this kind. On this page we find out what a loop can tell about them, which fields have the smallest action, and how they help to understand knots and spaces of dimension four.</p>\n</section>",
   "sections": [
     {
       "id": "principal-bundles-connections",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"principal-bundles-connections\">\n<h2>1. Principal bundles and connections</h2>\n\n<p>A <strong>principal $G$-bundle</strong> is a smooth fiber bundle $\\pi\\colon P\\to M$ together with a smooth right action of a Lie group $G$ on $P$ that is free, fiber-preserving, and transitive on each fiber. Local triviality says every $x\\in M$ has a neighborhood $U$ with a $G$-equivariant diffeomorphism $\\pi^{-1}(U)\\cong U\\times G$; transition functions on overlaps are smooth maps $g_{\\alpha\\beta}\\colon U_\\alpha\\cap U_\\beta\\to G$ acting by left multiplication. The bundle is determined up to isomorphism by its cocycle $\\{g_{\\alpha\\beta}\\}$.</p>\n\n<p>The fundamental fields make the Lie algebra $\\mathfrak{g}$ visible inside $TP$. For each $\\xi\\in\\mathfrak{g}$ define the <em>fundamental vector field</em> $\\xi^*$ on $P$ by $\\xi^*_p = \\tfrac{d}{dt}\\big|_{t=0}\\,p\\cdot\\exp(t\\xi)$. Its image at every $p$ spans the <strong>vertical subspace</strong> $V_p P = \\ker d\\pi_p \\subset T_pP$ — the directions tangent to the fiber.</p>\n\n<div class=\"note\"><strong>What we still need.</strong> The vertical bundle $V\\subset TP$ is canonical (it sees only the fiber action). To talk about <em>parallel transport</em> we need a choice of horizontal complement: a $G$-equivariant subbundle $H\\subset TP$ with $V\\oplus H = TP$. This choice is a <em>connection</em>.</div>\n\n<p>The cleanest packaging is a $\\mathfrak{g}$-valued 1-form on $P$:</p>\n\n<div class=\"note\">A <strong>connection 1-form</strong> on $P$ is $A\\in\\Omega^1(P;\\mathfrak{g})$ such that:\n<ul>\n  <li><strong>Verticality</strong>: $A(\\xi^*) = \\xi$ for every $\\xi\\in\\mathfrak{g}$ — the form recovers the Lie-algebra direction of fundamental fields.</li>\n  <li><strong>Equivariance</strong>: $R_g^* A = \\mathrm{Ad}(g^{-1})A$ for every $g\\in G$ — translating along the fiber adjoint-twists the form.</li>\n</ul>\nThe horizontal subspace at $p$ is then $H_p = \\ker A_p$.</div>\n\n<p>Picking a local section $\\sigma\\colon U\\to P$ produces a <strong>local gauge potential</strong> $A^\\sigma = \\sigma^*A\\in\\Omega^1(U;\\mathfrak{g})$ — the physicist's $A_\\mu$. On a triviality patch with coordinates $x^\\mu$, $A^\\sigma = A_\\mu(x)\\,dx^\\mu$ where each $A_\\mu$ is matrix-valued ($A_\\mu\\in\\mathfrak{g}$). Two sections $\\sigma$ and $\\sigma\\cdot g$ give potentials related by the gauge transformation law (§3); the bundle picture is the geometry that makes that law forced.</p>\n\n<p>Given a smooth path $\\gamma\\colon [0,1]\\to M$ and an initial point $\\tilde p_0\\in\\pi^{-1}(\\gamma(0))$, the <strong>horizontal lift</strong> is the unique path $\\tilde\\gamma\\colon [0,1]\\to P$ with $\\pi\\circ\\tilde\\gamma = \\gamma$, $\\tilde\\gamma(0) = \\tilde p_0$, and $\\dot{\\tilde\\gamma}\\in H_{\\tilde\\gamma}$ at every time. This is an ODE of the form $\\dot{\\tilde\\gamma} = -A(\\dot\\gamma)\\cdot\\tilde\\gamma$ in local coordinates — a first-order linear equation in $G$ — so existence and uniqueness are automatic. <strong>Parallel transport</strong> $P_\\gamma\\colon\\pi^{-1}(\\gamma(0))\\to\\pi^{-1}(\\gamma(1))$ is the resulting fiber map.</p>\n\n"
+          "html": "<section id=\"principal-bundles-connections\">\n<h2>1. Carry an arrow along a path</h2>\n<p>You stand in a city with an arrow in your hand. You walk to a friend, and on the way you try to keep the direction of the arrow. What does “the same direction” mean at another place? Somebody must give a rule. Here are two rules for a grid of streets.</p>\n<ul>\n<li><strong>Rule A.</strong> Each step to the right and each step up turns the arrow by $30^\\circ$ to the left. Each step to the left or down turns it back by $30^\\circ$.</li>\n<li><strong>Rule B.</strong> Steps to the right and to the left do not turn the arrow. A step up in the column number $n$ turns it by $n\\cdot30^\\circ$ to the left, and a step down turns it back. The columns have the numbers $0,1,2,3$.</li>\n</ul>\n<p>Does the result depend on the way? And can the arrow come home turned?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gauge-planes",
           "params": {
-            "widgetId": "w-hopf",
-            "title": "$U(1)$ bundle: horizontal lift of a circle",
-            "hint": "slide the connection strength — the lifted path tilts",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "hopf-A",
-                "label": "connection strength $A_0$:",
-                "min": -2,
-                "max": 2,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "hopf-Aval",
-                "text": "1.00"
-              }
-            ],
-            "svg": {
-              "id": "hopf-svg",
-              "viewBox": "-180 -180 360 360",
-              "width": "100%",
-              "height": 360,
-              "title": "Horizontal lift on a U(1) bundle"
-            },
-            "readout": {
-              "id": "hopf-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('hopf-svg');\n  const out = document.getElementById('hopf-out');\n  const slider = document.getElementById('hopf-A');\n  const valLabel = document.getElementById('hopf-Aval');\n  function render(){\n    const A0 = parseFloat(slider.value);\n    valLabel.textContent = A0.toFixed(2);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const base = SVG('ellipse',{cx:0,cy:80,rx:140,ry:30,\n      fill:'none',stroke:'var(--mute)','stroke-width':1.2,'stroke-dasharray':'4 3'});\n    svg.appendChild(base);\n    const loop = SVG('ellipse',{cx:0,cy:80,rx:90,ry:18,\n      fill:'none',stroke:'var(--blue)','stroke-width':1.8});\n    svg.appendChild(loop);\n    const lblBase = SVG('text',{x:0,y:128,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    lblBase.textContent='base loop γ ⊂ M'; svg.appendChild(lblBase);\n    const N = 24;\n    for(let i=0; i<N; i++){\n      const t = i/N * 2*Math.PI;\n      const bx = 90*Math.cos(t), by = 80 + 18*Math.sin(t);\n      svg.appendChild(SVG('line',{x1:bx,y1:by,x2:bx,y2:by-110,\n        stroke:'var(--line)','stroke-width':0.6}));\n    }\n    let pts = [];\n    const STEPS = 200;\n    for(let k=0; k<=STEPS; k++){\n      const t = k/STEPS * 2*Math.PI;\n      const bx = 90*Math.cos(t), by = 80 + 18*Math.sin(t);\n      const integrand = A0 * t;\n      const h = -integrand * 8;   // 8 px per unit: at |A₀| = 2 the lift's end moves 100 px and stays in the frame\n      const yTop = by + h - 30;\n      pts.push([bx, yTop]);\n    }\n    const d = 'M' + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.2}));\n    const start = pts[0], end = pts[pts.length-1];\n    svg.appendChild(SVG('circle',{cx:start[0],cy:start[1],r:4,fill:'var(--yellow)'}));\n    svg.appendChild(SVG('circle',{cx:end[0],cy:end[1],r:4,fill:'var(--pink)'}));\n    if(Math.abs(end[1]-start[1]) > 2){\n      svg.appendChild(SVG('line',{x1:start[0],y1:start[1],x2:end[0],y2:end[1],\n        stroke:'var(--pink)','stroke-width':1.4,'stroke-dasharray':'3 3'}));\n      const tx = SVG('text',{x:start[0]+10, y:(start[1]+end[1])/2, 'font-size':12, fill:'var(--pink)','font-style':'italic'});\n      tx.textContent = 'holonomy gap';\n      svg.appendChild(tx);\n    }\n    const lblTotal = SVG('text',{x:0,y:-150,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    lblTotal.textContent='total space P (fiber direction up)'; svg.appendChild(lblTotal);\n    const phase = -A0 * 2*Math.PI;\n    out.textContent =\n      `connection: A = A₀ dθ on the U(1)-bundle, with A₀ = ${A0.toFixed(2)}\\n` +\n      `holonomy phase ∮γ A = ${phase.toFixed(3)} rad   (= ${(phase/Math.PI).toFixed(3)} π)\\n` +\n      `lift fails to close iff A₀ ≠ 0 — the gap measures curvature integrated over the disk γ bounds.`;\n  }\n  slider.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-ga-carry",
+            "title": "An arrow on its way",
+            "hint": "choose a rule and press neighbours of the yellow point",
+            "figure": "carry",
+            "controls": "<div class=\"row\" id=\"ca-k\" role=\"group\" aria-label=\"The rule\"><button type=\"button\" data-v=\"curved\">rule B</button><button type=\"button\" data-v=\"flat\">rule A</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Below is a base loop $\\gamma\\subset M$ (the projected ellipse). Each gray vertical line is a fiber circle $G = U(1)$, drawn edge-on so we see only the lift's height. The yellow path is the horizontal lift of $\\gamma$ under $A = A_0\\,d\\theta$ — when $A_0\\ne 0$ the lift fails to close up, and the vertical gap is the holonomy phase $e^{i\\oint_\\gamma A}$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#exp\">Lie algebra and exponential map</a></li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Now we make this precise. At each point $x$ of a space $M$ there is a vector space, for example the plane of all arrows at $x$. To describe an arrow by numbers, we need a basis at $x$, a <strong>frame</strong>. Let $G$ be a group of matrices, such as the group $U(1)$ of the turns of a plane. We allow only frames that differ by a matrix in $G$. All allowed frames at all points together form a new space $P$, a <strong>principal bundle</strong> with the group $G$. In general one cannot choose a frame at all points of $M$ in a continuous way. An example is the sphere with the arrows that touch it, because it has no field of arrows <a href=\"./algebraic-topology.html\">without a zero</a>.</p>\n<p>On a small piece of $M$ we choose frames. Then a rule to carry arrows is given by matrices $A_1(x),A_2(x),\\dots$, one for each direction, from the <a href=\"./lie-groups.html#algebra\">Lie algebra</a> of $G$. We write $A=\\sum A_i\\,dx_i$. This is called a <strong>connection</strong>. An arrow $w$ is carried along a path $\\gamma(t)$ if\n<p style=\"text-align:center\">$\\displaystyle \\dot w=-A(\\dot\\gamma)\\,w,\\qquad A(\\dot\\gamma)=\\sum\\dot\\gamma_i\\,A_i(\\gamma(t)).$</p></p>\n<div class=\"ok\"><strong>Theorem.</strong> For each path $\\gamma$ there is exactly one matrix $U_\\gamma$ that gives the arrow at the end, $w(1)=U_\\gamma w(0)$, for all arrows at the start. It lies in $G$. For two paths, one after the other, the matrices are multiplied. For the same path backwards we get $U_\\gamma^{-1}$.</div>\n<p><strong>Proof.</strong> The equation is linear, so it has exactly one solution for each start, and $w(1)$ depends on $w(0)$ in a linear way. The next two claims follow, because after a part of the way we can begin again, and backwards the same solution runs back. We show $U\\in G$ for the group of all $U$ with $U^*U=1$. Its Lie algebra contains the matrices with $A^*=-A$. So $\\frac d{dt}U^*U=-U^*(A^*+A)U=0$, and $U^*U$ stays $1$. The proof for other closed groups of matrices uses the same idea: the velocity always touches the group. $\\square$</p>\n<p>For the group $U(1)$ an arrow is a complex number and $A=-ia$, where $a$ is a <a href=\"./differential-forms.html#wedge\">form</a> with real values. Then the arrow is turned by the angle $\\int_\\gamma a$. In units of $30^\\circ$, rule A is $a=dx+dy$ and rule B is $a=x\\,dy$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#curvature-yang-mills\">Gauge theory</a> · Curvature and the Yang-Mills action</div>\n    <div><a href=\"./gauge-theory.html#gauge-transformations-holonomy\">Gauge theory</a> · Gauge transformations and holonomy</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -67,15 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hopf"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#exp\">Lie algebra and exponential map</a></li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#curvature-yang-mills\">Gauge theory</a> · Curvature and the action of Yang and Mills</div>\n    <div><a href=\"./gauge-theory.html#gauge-transformations-holonomy\">Gauge theory</a> · Gauge transformations and holonomy</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -84,48 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"curvature-yang-mills\">\n<h2>2. Curvature and the Yang-Mills action</h2>\n\n<p>Given a connection $A$ on a principal $G$-bundle $P\\to M$, its <strong>curvature</strong> is the $\\mathfrak{g}$-valued 2-form</p>\n\n$$F_A \\;=\\; dA + \\tfrac{1}{2}[A\\wedge A] \\;=\\; dA + A\\wedge A,$$\n\n<p>where the second equality holds in matrix-Lie-algebra notation (the wedge $A\\wedge A$ uses both the antisymmetric form product and matrix multiplication). Equivalently $F_A$ is the $\\mathfrak{g}$-valued horizontal 2-form on $P$ measuring the failure of horizontal subspaces to be Frobenius-integrable: $F_A(X, Y) = -A([X^h, Y^h])$ on horizontal lifts. The connection is <em>flat</em> when $F_A = 0$.</p>\n\n<p>The curvature obeys two universal identities:</p>\n\n<div class=\"note\">\n<ul>\n  <li><strong>Bianchi identity</strong>: $d_A F_A = dF_A + [A, F_A] = 0$, automatic from $d^2 = 0$ and the structure equation. No equation of motion is invoked.</li>\n  <li><strong>Tensoriality under gauge change</strong>: $A\\to g^{-1}Ag + g^{-1}dg$ implies $F_A\\to g^{-1}F_A g$. The inhomogeneous shift in $A$ is absorbed by the wedge term in $F$; this is the design of the curvature.</li>\n</ul>\n</div>\n\n<p>Pick an $\\mathrm{Ad}$-invariant inner product on $\\mathfrak{g}$ (e.g. $\\langle X, Y\\rangle = -\\tr(XY)$ for $\\mathfrak{su}(N)$) and a Riemannian metric on $M$. The <strong>Yang-Mills action</strong> is</p>\n\n$$S_{YM}(A) \\;=\\; \\tfrac{1}{2}\\int_M \\langle F_A\\wedge *F_A\\rangle.$$\n\n<p>Varying with respect to $A$ gives the <strong>Yang-Mills equations</strong></p>\n\n$$d_A^* F_A \\;=\\; 0, \\qquad d_A F_A \\;=\\; 0\\;(\\text{Bianchi}),$$\n\n<p>where $d_A^* = -*d_A*$ is the formal adjoint. The pair is the non-abelian generalization of Maxwell: for $G = U(1)$, $\\mathfrak{g} = \\mathbb{R}$, all brackets vanish, $F = dA$ becomes a closed 2-form, and the equations reduce to $dF = 0$ (no magnetic monopoles) and $d^*F = 0$ (no electric sources) in vacuum. For non-abelian $G$, the wedge term $A\\wedge A$ makes Yang-Mills <em>nonlinear</em> — and the source of the rich non-perturbative phenomenology of QCD.</p>\n\n"
+          "html": "<section id=\"curvature-yang-mills\">\n<h2>2. What a small loop tells us</h2>\n<p>With rule B a loop turns the arrow by an angle that is proportional to the area. So let us look at small loops. For matrices there is a new effect. Look at a sphere that can turn. We turn it by the angle $a$ round one axis, and by the angle $b$ round a second one. Then we take back the first turn, and then the second one. Is the sphere now as before?</p>\n<p>The figure follows one point of the sphere. We compare what is left with the product $ab$ of the two angles, measured in the unit in which a full turn is $2\\pi$. We can choose two axes at a right angle, or the same axis twice.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gauge-planes",
           "params": {
-            "widgetId": "w-curv",
-            "title": "Abelian curvature density on a square",
-            "hint": "choose a profile; see $F = dA$ and the action density",
-            "controls": [
-              {
-                "type": "select",
-                "id": "curv-prof",
-                "label": "profile:",
-                "optionsHtml": "\n      <option value=\"solenoid\">solenoidal: $A = (-y, x)/(x^2+y^2+\\epsilon)$</option>\n      <option value=\"constB\">uniform $B$: $A = (-y/2, x/2)$</option>\n      <option value=\"dipole\">oscillating: $A_x = -y\\sin(0.6 x),\\; A_y = 0$</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "curv-svg",
-              "viewBox": "-180 -120 360 240",
-              "width": "100%",
-              "height": 260,
-              "title": "Curvature density of a 2D vector potential"
-            },
-            "readout": {
-              "id": "curv-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('curv-svg');\n  const out = document.getElementById('curv-out');\n  const sel = document.getElementById('curv-prof');\n  function profile(name, x, y){\n    if(name === 'solenoid'){\n      const r2 = x*x + y*y + 0.05;\n      return [-y/r2, x/r2];\n    } else if(name === 'constB'){\n      return [-y*0.5, x*0.5];\n    } else {\n      return [-y*Math.sin(x*0.6), 0];\n    }\n  }\n  function curlF(name, x, y){\n    const h = 0.01;\n    const Apx = profile(name, x+h, y);\n    const Amx = profile(name, x-h, y);\n    const Apy = profile(name, x, y+h);\n    const Amy = profile(name, x, y-h);\n    return (Apx[1] - Amx[1])/(2*h) - (Apy[0] - Amy[0])/(2*h);\n  }\n  function paint(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const name = sel.value;\n    const W = 12, H = 8, scale = 28;\n    let totalF2 = 0, count = 0;\n    for(let i=-W; i<=W; i++){\n      for(let j=-H; j<=H; j++){\n        const x = i/3, y = j/3;\n        if(Math.abs(x)>4 || Math.abs(y)>2.5) continue;\n        const F = curlF(name, x, y);\n        totalF2 += F*F;\n        count++;\n        const c = Math.max(-1, Math.min(1, F/2));\n        const fill = c > 0 ?\n          `color-mix(in srgb, var(--cyan) ${(100*(0.15 + 0.55*c)).toFixed(1)}%, transparent)` :\n          `color-mix(in srgb, var(--pink) ${(100*(0.15 + 0.55*(-c))).toFixed(1)}%, transparent)`;\n        svg.appendChild(SVG('rect',{x:i*scale-scale/2, y:-j*scale-scale/2,\n          width:scale, height:scale, fill, stroke:'none'}));\n      }\n    }\n    for(let i=-W+1; i<=W; i+=3){\n      for(let j=-H+1; j<=H; j+=2){\n        const x = i/3, y = j/3;\n        if(Math.abs(x)>4 || Math.abs(y)>2.5) continue;\n        const A = profile(name, x, y);\n        const Lmag = Math.hypot(A[0], A[1]) + 1e-9;\n        const len = Math.min(15, Lmag*7);\n        const ux = A[0]/Lmag, uy = A[1]/Lmag;\n        const x1 = i*scale, y1 = -j*scale;\n        const x2 = x1 + ux*len, y2 = y1 - uy*len;\n        ensureArrow(svg, 'arr-curv', 'var(--ink)');\n        svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke:'var(--ink)',\n          'stroke-width':1.1,'marker-end':'url(#arr-curv)','opacity':0.55}));\n      }\n    }\n    svg.appendChild(SVG('rect',{x:-160,y:-100,width:320,height:200,\n      fill:'none',stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    const avg = totalF2/Math.max(1,count);\n    const total = avg * 16;\n    out.textContent =\n      `profile: ${name}\\n` +\n      `mean |F_xy|² over sample = ${avg.toFixed(3)}\\n` +\n      `S_YM ∝ ∫|F|² ≈ ${total.toFixed(2)} (window-integrated)\\n` +\n      (name === 'constB' ? 'F = const ⇒ uniform magnetic field; S_YM grows linearly with area.' :\n       name === 'solenoid' ? 'F concentrates near origin; finite total flux despite ⟨A⟩ ≠ 0 outside.' :\n       'F oscillates; mixed positive/negative regions integrate to zero net flux.');\n  }\n  sel.addEventListener('change', paint);\n  paint();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-ga-square",
+            "title": "There and back",
+            "hint": "choose the axes and both angles",
+            "figure": "square",
+            "controls": "<div class=\"row\" id=\"sq-k\" role=\"group\" aria-label=\"The axes\"><button type=\"button\" data-v=\"two\">two different axes</button><button type=\"button\" data-v=\"one\">the same axis twice</button></div><div class=\"row\"><label for=\"sq-a\">$a$</label><input id=\"sq-a\" type=\"range\" min=\"0\" max=\"18\" step=\"1\" value=\"6\" aria-label=\"The first angle, in steps of five degrees\"><span id=\"sq-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sq-b\">$b$</label><input id=\"sq-b\" type=\"range\" min=\"0\" max=\"18\" step=\"1\" value=\"6\" aria-label=\"The second angle, in steps of five degrees\"><span id=\"sq-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Color encodes $F_{xy} = \\partial_x A_y - \\partial_y A_x$: cyan is positive flux density, pink negative, dim is near zero. The arrows show the vector field $(A_x, A_y)$ itself. The total $S_{YM} \\propto \\int|F|^2$ is summed over the visible window.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Exterior derivative</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>This is what happens on a small square, even if the matrices $A_1$ and $A_2$ are the same at all places. We carry an arrow round a square with the side $\\varepsilon$ in the plane of the first two coordinates, first in the direction $1$, then in the direction $2$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The matrix of the square is $U=1-\\varepsilon^2F_{12}$ plus terms of the order $\\varepsilon^3$, where\n<p style=\"text-align:center\">$\\displaystyle F_{12}=\\partial_1A_2-\\partial_2A_1+[A_1,A_2],\\qquad[A_1,A_2]=A_1A_2-A_2A_1.$</p></div>\n<p><strong>Proof.</strong> Let $A_1$ and $A_2$ be constant first. The four sides give, from right to left, <p style=\"text-align:center\">$\\displaystyle U=e^{\\varepsilon A_2}e^{\\varepsilon A_1}e^{-\\varepsilon A_2}e^{-\\varepsilon A_1}.$</p> We multiply the series and keep all terms up to $\\varepsilon^2$. The terms with $\\varepsilon$ cancel, and so do $A_1^2$ and $A_2^2$. What is left is $\\varepsilon^2(A_2A_1-A_1A_2)$. If the matrices change from place to place, the side on the right has $A_2+\\varepsilon\\,\\partial_1A_2$ in place of $A_2$. This gives $-\\varepsilon^2\\partial_1A_2$ more. In the same way the upper side, which we go backwards, gives $+\\varepsilon^2\\partial_2A_1$. $\\square$</p>\n<p>The matrices $F_{ij}$ are the <strong>curvature</strong> of the connection. For $G=U(1)$ the bracket is $0$, and $F$ is the <a href=\"./differential-forms.html#d\">derivative</a> $dA$. In general one writes $F=dA+A\\wedge A$. If $F=0$ everywhere, small loops do nothing. Then a path can be moved without a change of $U_\\gamma$, as long as its ends are fixed. But a loop round a hole can still have $U_\\gamma\\ne1$.</p>\n<h3>The equation of Yang and Mills</h3>\n<p>Which connections does nature choose? For matrices with $X^*=-X$ the number $-\\operatorname{tr}(X^2)$ is a square of a length. We add the squares of all $F_{ij}$ with $i\\lt j$ and call the sum $|F|^2$. The <strong>action</strong> of Yang and Mills (1954) is $S(A)=\\int_M|F|^2$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $A$ makes $S$ stationary exactly if <p style=\"text-align:center\">$\\displaystyle \\sum_i\\bigl(\\partial_iF_{ij}+[A_i,F_{ij}]\\bigr)=0\\quad\\text{for all }j.$</p> (We write it for the flat space and for changes of $A$ that are $0$ far away.)</div>\n<p><strong>Proof.</strong> We replace $A$ by $A+tB$. Let $D_iX=\\partial_iX+[A_i,X]$. Then $F_{ij}$ changes by $t(D_iB_j-D_jB_i)+t^2[B_i,B_j]$. So the derivative of $S$ at $t=0$ is $-2\\int\\sum_{i\\lt j}\\operatorname{tr}\\bigl((D_iB_j-D_jB_i)F_{ij}\\bigr)$. Because $F_{ij}=-F_{ji}$, this is $-2\\int\\sum_{i,j}\\operatorname{tr}\\bigl((D_iB_j)F_{ij}\\bigr)$. The trace of a product does not change if we move the first factor to the end. So $\\operatorname{tr}([A_i,B]F)=-\\operatorname{tr}(B[A_i,F])$, and together with integration by parts we get $2\\int\\sum_{i,j}\\operatorname{tr}(B_jD_iF_{ij})$. This is $0$ for all $B$ exactly if the sum over $i$ is $0$ for each $j$. $\\square$</p>\n<p>For $U(1)$ in space and time these are the <a href=\"./electromagnetism.html\">equations of Maxwell</a> without charges, and $F$ contains the electric and the magnetic field. They are linear, and two beams of light run through each other. For other groups the bracket makes the equation nonlinear: the field acts on itself. The fields of the <a href=\"./quantum-field-theory.html#gauge-fields\">strong and the weak force</a> are of this kind.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#chern-simons\">Gauge theory</a> · Chern-Simons theory</div>\n    <div><a href=\"./gauge-theory.html#instantons-selfdual\">Gauge theory</a> · Self-dual connections and instantons</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -134,15 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-curv"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Exterior derivative</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#instantons-selfdual\">Gauge theory</a> · Self-dual fields and instantons</div>\n    <div><a href=\"./gauge-theory.html#chern-simons\">Gauge theory</a> · The action of Chern and Simons</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -151,54 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gauge-transformations-holonomy\">\n<h2>3. Gauge transformations and holonomy</h2>\n\n<p>The <strong>gauge group</strong> is $\\mathcal{G} = \\Gamma(P\\times_{\\mathrm{Ad}} G)$ — sections of the associated bundle whose fiber is $G$ acting on itself by conjugation. Concretely, after a local trivialization, $\\mathcal{G}$ consists of smooth $G$-valued functions $g\\colon U\\to G$ identified across overlaps via $g_\\beta = h_{\\alpha\\beta}^{-1} g_\\alpha h_{\\alpha\\beta}$ where $\\{h_{\\alpha\\beta}\\}$ are the bundle's transition functions.</p>\n\n<p>An element $g\\in\\mathcal{G}$ acts on a connection $A$ (locally) by</p>\n\n$$A \\;\\longmapsto\\; A^g \\;=\\; g^{-1}\\,A\\,g \\;+\\; g^{-1}\\,dg.$$\n\n<p>The conjugation $g^{-1}Ag$ rotates $A$ in the Lie-algebra fiber; the inhomogeneous Maurer-Cartan tail $g^{-1}dg$ is what makes the transformation respect <em>changes of section</em> rather than tensor changes of frame. Curvature transforms tensorially, $F_A\\to g^{-1}F_A g$ — the inhomogeneous tail evaporates because $F$ is built to compensate. So $\\tr(F_A^k)$ and $\\langle F_A\\wedge *F_A\\rangle$ are gauge-invariant; $A$ alone is not.</p>\n\n<div class=\"note\"><strong>Holonomy.</strong> Parallel transport (§1) along a closed loop $\\gamma$ based at $x\\in M$ produces a fiber automorphism $P_\\gamma\\colon\\pi^{-1}(x)\\to\\pi^{-1}(x)$, which after a choice of base-point is encoded as an element $\\mathrm{Hol}_A(\\gamma; p_0)\\in G$. Changing the base-point by $h\\in G$ conjugates: $\\mathrm{Hol}_A(\\gamma; p_0\\cdot h) = h^{-1}\\mathrm{Hol}_A(\\gamma; p_0)h$. So $\\mathrm{Hol}$ is well-defined as a conjugacy class. Under a gauge transformation $g$, $\\mathrm{Hol}_{A^g}(\\gamma) = g(x)^{-1}\\mathrm{Hol}_A(\\gamma)g(x)$ — also conjugation.</div>\n\n<p>The conjugation-equivariance kills the gauge dependence inside an invariant function of the holonomy. The <strong>Wilson loop</strong> in representation $R\\colon G\\to GL(V)$ is</p>\n\n$$W_R(\\gamma) \\;=\\; \\tr_V\\bigl(R(\\mathrm{Hol}_A(\\gamma))\\bigr),$$\n\n<p>and is gauge-invariant (cyclicity of trace cancels the conjugation). Wilson loops generate the algebra of gauge-invariant local-and-non-local observables and are the object of choice for confinement diagnostics (§6) and Chern-Simons knot invariants (§5).</p>\n\n<p>For the abelian case $G = U(1)$, the noncommuting matrix structure disappears: $\\mathrm{Hol}_A(\\gamma) = \\exp\\bigl(i\\oint_\\gamma A\\bigr)\\in U(1)$. Stokes' theorem on a bounding disk $D$ gives $\\oint_\\gamma A = \\int_D F$, so the holonomy is just the exponential of enclosed flux — the <em>Aharonov-Bohm phase</em>.</p>\n\n"
+          "html": "<section id=\"gauge-transformations-holonomy\">\n<h2>3. Everybody may choose a frame</h2>\n<p>The matrices $A$ depend on the frames, and nobody can say which frame is right. So what is real? We look at a small world with four places and four streets. On each street stands the matrix that carries an arrow from its end back to its start. We use only eight matrices: $\\pm1,\\pm i,\\pm j,\\pm k$ from the group $SU(2)$. They satisfy\n<p style=\"text-align:center\">$\\displaystyle i^2=j^2=k^2=-1,\\qquad ij=k,\\quad jk=i,\\quad ki=j,\\qquad ji=-k,\\ \\text{and so on.}$</p>\nThe trace of $1$ is $2$, the trace of $-1$ is $-2$, and all others have the trace $0$.</p>\n<p>If the frame at a corner is changed by a matrix $h$, two streets change. The matrix $U$ of the street that comes in becomes $Uh$, and the matrix of the street that goes out becomes $h^{-1}U$. What can we change in this way, and what stays?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gauge-planes",
           "params": {
-            "widgetId": "w-wilson",
-            "title": "$U(1)$ Wilson loop around a flux tube",
-            "hint": "drag the loop to enclose more or less flux",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "wilson-radius",
-                "label": "loop radius:",
-                "min": 20,
-                "max": 140,
-                "value": 80,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "wilson-cx",
-                "label": "center x:",
-                "min": -100,
-                "max": 100,
-                "value": 0,
-                "format": "separate",
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "wilson-svg",
-              "viewBox": "-250 -150 500 300",
-              "width": "100%",
-              "height": 300,
-              "title": "Wilson loop encircling a magnetic flux tube"
-            },
-            "readout": {
-              "id": "wilson-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('wilson-svg');\n  const out = document.getElementById('wilson-out');\n  const sR = document.getElementById('wilson-radius');\n  const sC = document.getElementById('wilson-cx');\n  const fluxR = 35, fluxX = 0, fluxY = 0;\n  const B = 1.0;\n  function intersectArea(R, cx, cy, r, ox, oy){\n    const d = Math.hypot(cx-ox, cy-oy);\n    if(d >= R + r) return 0;\n    if(d + r <= R) return Math.PI*r*r;\n    if(d + R <= r) return Math.PI*R*R;\n    const a1 = R*R*Math.acos((d*d + R*R - r*r)/(2*d*R));\n    const a2 = r*r*Math.acos((d*d + r*r - R*R)/(2*d*r));\n    const a3 = 0.5*Math.sqrt((-d+R+r)*(d+R-r)*(d-R+r)*(d+R+r));\n    return a1 + a2 - a3;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // Frame and grid sized for the largest loop the sliders allow (radius 140 centred at x = ±100).\n    for(let i=-240; i<=240; i+=30){\n      svg.appendChild(SVG('line',{x1:i,y1:-140,x2:i,y2:140,stroke:'var(--line)','stroke-width':0.5}));\n      if(i>=-120 && i<=120)\n        svg.appendChild(SVG('line',{x1:-240,y1:i,x2:240,y2:i,stroke:'var(--line)','stroke-width':0.5}));\n    }\n    svg.appendChild(SVG('circle',{cx:fluxX,cy:fluxY,r:fluxR,fill:'color-mix(in srgb, var(--pink) 25%, transparent)',\n      stroke:'var(--pink)','stroke-width':1.5}));\n    const lab1 = SVG('text',{x:fluxX,y:fluxY+5,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});\n    lab1.textContent='flux tube'; svg.appendChild(lab1);\n    const R = parseFloat(sR.value), cx = parseFloat(sC.value), cy = 0;\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--blue)','stroke-width':2}));\n    ensureArrow(svg,'arr-wil','var(--blue)');\n    const at = 0.4*Math.PI;\n    const ax = cx + R*Math.cos(at), ay = cy - R*Math.sin(at);\n    const tx = -R*Math.sin(at), ty = -R*Math.cos(at);\n    svg.appendChild(SVG('line',{x1:ax,y1:ay,x2:ax+tx*0.1,y2:ay+ty*0.1,\n      stroke:'var(--blue)','stroke-width':2,'marker-end':'url(#arr-wil)'}));\n    const A = intersectArea(R, cx, cy, fluxR, fluxX, fluxY);\n    const phi = B * A * 0.001;\n    const fullPhi = B * Math.PI * fluxR*fluxR * 0.001;\n    out.textContent =\n      `loop: center (${cx.toFixed(0)}, 0), radius ${R.toFixed(0)}\\n` +\n      `enclosed flux Φ = B · area-overlap = ${phi.toFixed(3)} (in units of 2π)\\n` +\n      `holonomy: Hol(γ) = exp(2πi · Φ) = exp(${(2*Math.PI*phi).toFixed(2)} i)\\n` +\n      `total flux of the tube: Φ_total = ${fullPhi.toFixed(3)} · 2π\\n` +\n      (A < 1 ? '⇒ loop misses the flux entirely; holonomy ≈ 1.' :\n       A > Math.PI*fluxR*fluxR - 1 ? '⇒ loop fully encloses the tube; holonomy = exp(2πi Φ_total).' :\n       '⇒ partial overlap; phase changes continuously.');\n  }\n  sR.addEventListener('input', render);\n  sC.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-ga-regauge",
+            "title": "Change the frames",
+            "hint": "choose $h$ and press the corners",
+            "figure": "regauge",
+            "controls": "<div class=\"row\" id=\"re-h\" role=\"group\" aria-label=\"The matrix h\"><span class=\"small\">$h=$</span><button type=\"button\" data-v=\"i\">$i$</button><button type=\"button\" data-v=\"j\">$j$</button><button type=\"button\" data-v=\"k\">$k$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The pink disk is a localized region of constant magnetic flux $F = B\\,dx\\wedge dy$. The blue solid circle is the Wilson loop $\\gamma$. The holonomy phase is $e^{i\\Phi}$ where $\\Phi$ is the flux through the part of the disk enclosed by $\\gamma$ — when the loop misses the flux tube the phase is $1$; when it fully encloses the tube the phase is $e^{i\\Phi_{\\mathrm{total}}}$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>On a space $M$ we choose a matrix $g(x)$ in $G$ at each point, and we describe each arrow $w$ by $g^{-1}w$. This is a <strong>gauge transformation</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In the new frames we have\n<p style=\"text-align:center\">$\\displaystyle A'=g^{-1}Ag+g^{-1}dg,\\qquad F'=g^{-1}Fg,\\qquad U'_\\gamma=g(\\text{end})^{-1}\\,U_\\gamma\\,g(\\text{start}).$</p></div>\n<p><strong>Proof.</strong> Let $w'=g^{-1}w$ along a path. From $gg^{-1}=1$ we get $\\frac d{dt}g^{-1}=-g^{-1}\\dot g\\,g^{-1}$. So $\\dot w'=-g^{-1}\\dot g\\,g^{-1}w-g^{-1}A(\\dot\\gamma)w=-(g^{-1}\\dot g+g^{-1}A(\\dot\\gamma)g)\\,w'$. This is the first formula. The third one is clear: from the new frame to the old one, along the path, and to the new one again. The second one follows from the third one for small squares, by the theorem of section 2. $\\square$</p>\n<p>For a loop the start is the end, so $U'_\\gamma=g^{-1}U_\\gamma g$. This matrix is called the <strong>holonomy</strong> of the loop. It depends on the frame, but its trace does not, because $\\operatorname{tr}(g^{-1}Ug)=\\operatorname{tr}U$. The number $W(\\gamma)=\\operatorname{tr}U_\\gamma$ is called the <strong>Wilson loop</strong>. Also $|F|^2$ and the action do not depend on the frames. These are the real things.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In a connected network of places and streets, choose a set of streets that connects all places and has no loops (a <strong>tree</strong>). Then one can choose the frames so that all streets of the tree carry the matrix $1$.</div>\n<p><strong>Proof.</strong> We start at one place and walk through the tree. At each new place exactly one street of the tree leads back, and we choose the frame there so that its matrix becomes $1$. $\\square$</p>\n<p>For $U(1)$ the holonomy of a loop round a piece $D$ of the plane is the turn by $\\int_Db\\,dx\\,dy$, where $da=b\\,dx\\wedge dy$, and $b$ is the magnetic field. An electron can feel this even if there is no field at any place where it can be. Let the field be only inside a thin coil, and send electrons on both sides past the coil. The two parts of the wave are turned against each other, and one sees it on a screen behind. Aharonov and Bohm predicted this in 1959, and it was measured soon after.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -207,19 +174,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#lattice-gauge\">Gauge theory</a> · Lattice gauge theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-wilson"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#lattice-gauge\">Gauge theory</a> · Gauge fields on a grid</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -228,49 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"instantons-selfdual\">\n<h2>4. Self-dual connections and instantons</h2>\n\n<p>On an oriented Riemannian 4-manifold $(M, g)$, the Hodge star $*\\colon\\Omega^k\\to\\Omega^{4-k}$ takes a special form on 2-forms: $*\\colon\\Omega^2(M)\\to\\Omega^2(M)$ with $*^2 = +1$. This involution is the structural seed of all of 4D gauge theory — it splits</p>\n\n$$\\Omega^2(M) \\;=\\; \\Omega^2_+(M) \\oplus \\Omega^2_-(M),$$\n\n<p>the <strong>self-dual</strong> ($+1$ eigenspace) and <strong>anti-self-dual</strong> ($-1$ eigenspace) summands. Curvature also splits: $F_A = F_A^+ + F_A^-$.</p>\n\n<div class=\"note\"><strong>Bogomolny bound.</strong> For any connection on a closed Riemannian 4-manifold,\n$$S_{YM}(A) \\;=\\; \\tfrac{1}{2}\\int |F_A|^2 \\;=\\; \\tfrac{1}{2}\\int(|F_A^+|^2 + |F_A^-|^2) \\;\\ge\\; \\bigl|\\tfrac{1}{2}\\int(|F_A^+|^2 - |F_A^-|^2)\\bigr| \\;=\\; 8\\pi^2|k|,$$\nwhere $k = \\tfrac{1}{8\\pi^2}\\int\\tr(F_A\\wedge F_A)\\in\\mathbb{Z}$ is the second Chern number (instanton charge). Equality holds iff $F_A^+ = 0$ (anti-self-dual) or $F_A^- = 0$ (self-dual).</div>\n\n<p>So <strong>(anti-)self-dual connections</strong> ($*F_A = \\pm F_A$) are the <em>absolute minima</em> of Yang-Mills in their topological class. They automatically solve the Yang-Mills equations: if $*F_A = -F_A$ then $d_A^* F_A = -*\\,d_A * F_A = -*\\,d_A(-F_A) = *\\,d_A F_A = 0$ by the Bianchi identity. The full ASD condition is a <em>first-order</em> nonlinear PDE — far more tractable than the second-order YM equations — and the seed of Donaldson's program (§7).</p>\n\n<p>The <strong>BPST instanton</strong> (Belavin-Polyakov-Schwartz-Tyupkin, 1975) is the explicit charge-1 ASD $SU(2)$ connection on $\\mathbb{R}^4 = \\mathbb{H}$ given (in 't Hooft form) by</p>\n\n$$A \\;=\\; \\mathrm{Im}\\!\\left(\\frac{\\bar q\\,dq}{|q|^2 + \\rho^2}\\right) \\;\\in\\; \\Omega^1(\\mathbb{R}^4;\\mathfrak{su}(2)),$$\n\n<p>where $q\\in\\mathbb{H}\\cong\\mathbb{R}^4$ and $\\rho > 0$ is the <strong>size parameter</strong>. The curvature density is</p>\n\n$$|F|^2(x) \\;=\\; \\frac{96\\,\\rho^4}{(|x|^2 + \\rho^2)^4},$$\n\n<p>concentrated within a region of radius $\\sim\\rho$ around the origin. Translating gives the 4-parameter family $A_{x_0,\\rho}$. After conformal compactification $\\mathbb{R}^4\\cup\\{\\infty\\}\\cong S^4$, the gauge field extends smoothly: the BPST instanton lives on $S^4$.</p>\n\n<p>The space of charge-1 BPST instantons on $S^4$ modulo gauge is parametrized by $(x_0, \\rho)\\in\\mathbb{R}^4\\times\\mathbb{R}_{>0}$ — a 5-dimensional <strong>moduli space</strong> $\\mathcal{M}_1$. For higher charge $k$, $\\dim\\mathcal{M}_k = 8k - 3$. Donaldson's invariants (§7) come from intersection theory on $\\mathcal{M}_k(X)$ when the base is replaced by a general 4-manifold $X$.</p>\n\n"
+          "html": "<section id=\"instantons-selfdual\">\n<h2>4. Fields that hold themselves</h2>\n<p>We look for fields with the smallest action on the space $\\mathbb R^4$. Of course $A=0$ has the action $0$. But there are fields that cannot be changed into it without an infinite action on the way.</p>\n<p>We write points of $\\mathbb R^4$ as quaternions $q$ with the length $r$. For $q\\ne0$ let $g=\\frac qr$. The quaternions of length $1$ form the group $SU(2)$. We try $A=f(r)\\,g^{-1}dg$, where $f$ grows from $0$ at the centre to $1$ far away. Far away we have $A=g^{-1}dg$, and by section 3 this is only the field $0$ in other frames. So the field is really there only in a region round the centre. In the figure $f(r)=\\frac{r^p}{r^p+s^p}$. The number $s$ is the size of the region, and $p$ says how steep $f$ is. How large is the action?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gauge-planes",
           "params": {
-            "widgetId": "w-bpst",
-            "title": "BPST instanton density",
-            "hint": "slide $\\rho$ — the lump localizes or spreads",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "bpst-rho",
-                "label": "size $\\rho$:",
-                "min": 0.3,
-                "max": "3.0",
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "bpst-rval",
-                "text": "1.00"
-              }
-            ],
-            "svg": {
-              "id": "bpst-svg",
-              "viewBox": "-180 -120 360 240",
-              "width": "100%",
-              "height": 260,
-              "title": "BPST instanton energy density"
-            },
-            "readout": {
-              "id": "bpst-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('bpst-svg');\n  const out = document.getElementById('bpst-out');\n  const sl = document.getElementById('bpst-rho');\n  const lbl = document.getElementById('bpst-rval');\n  function render(){\n    const rho = parseFloat(sl.value);\n    lbl.textContent = rho.toFixed(2);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-160,y1:80,x2:160,y2:80,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-100,x2:0,y2:80,stroke:'var(--mute)','stroke-width':1}));\n    const lx = SVG('text',{x:155,y:74,'font-size':11,fill:'var(--mute)'});\n    lx.textContent='r'; svg.appendChild(lx);\n    const ly = SVG('text',{x:6,y:-92,'font-size':11,fill:'var(--mute)'});\n    ly.textContent='|F|²'; svg.appendChild(ly);\n    const fmax = 96/(Math.pow(rho,4));\n    const pts = [];\n    for(let i=-160; i<=160; i+=2){\n      const r = i/30;\n      const f = 96*Math.pow(rho,4)/Math.pow(r*r + rho*rho, 4);\n      const y = 80 - 160*Math.min(1, f/fmax);\n      pts.push([i, y]);\n    }\n    const d = 'M' + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    svg.appendChild(SVG('path',{d:d + ` L160,80 L-160,80 Z`,fill:'color-mix(in srgb, var(--yellow) 15%, transparent)',stroke:'none'}));\n    const xTick = rho*30;\n    svg.appendChild(SVG('line',{x1:xTick,y1:75,x2:xTick,y2:85,stroke:'var(--cyan)','stroke-width':1.5}));\n    const lbl2 = SVG('text',{x:xTick,y:98,'text-anchor':'middle','font-size':11,fill:'var(--cyan)'});\n    lbl2.textContent='ρ'; svg.appendChild(lbl2);\n    out.textContent =\n      `ρ = ${rho.toFixed(2)}\\n` +\n      `peak |F(0)|² = 96/ρ⁴ = ${(96/Math.pow(rho,4)).toFixed(2)}\\n` +\n      `concentration radius ~ ρ;  half-max at r ≈ ρ\\n` +\n      `total ∫|F|² d⁴x = 16π²·k = 16π² (k=1)\nso S_YM = ½·∫|F|² = 8π²·k saturates the Bogomolny bound\nindependent of ρ — conformal invariance`;\n  }\n  sl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-ga-knot",
+            "title": "A field in dimension four",
+            "hint": "choose the steepness and the size",
+            "figure": "knot",
+            "controls": "<div class=\"row\"><label for=\"kn-p\">steepness $p$</label><input id=\"kn-p\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"6\" aria-label=\"The steepness p, in halves\"><span id=\"kn-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kn-s\">size $s$</label><input id=\"kn-s\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The size, a power of two\"><span id=\"kn-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The radial profile $|F|^2(r) = 96\\rho^4/(r^2+\\rho^2)^4$ is plotted along a slice through the center. The total $\\int|F|^2 = 16\\pi^2$ (so $S_{YM} = \\tfrac{1}{2}\\int|F|^2 = 8\\pi^2$, saturating the Bogomolny bound for $k=1$) is independent of $\\rho$ — a characteristic feature of conformal field configurations: the instanton has the same total action whether it's a tight spike or a broad shoulder.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For such a field one finds, with $t=\\ln r$, <p style=\"text-align:center\">$\\displaystyle S=24\\pi^2\\int_{-\\infty}^\\infty\\Bigl(\\tfrac12\\dot f^2+2f^2(1-f)^2\\Bigr)dt.$</p> By $x^2+y^2\\ge2xy$ the bracket is at least $2f(1-f)\\dot f$. The integral of this is $2\\int_0^1f(1-f)\\,df=\\frac13$. So $S\\ge8\\pi^2$, and the two sides are equal for $\\dot f=2f(1-f)$. This gives $f=\\frac{r^2}{r^2+s^2}$.</p>\n<p>The same trick works for all fields. In dimension four there are six pairs of directions, and each one has a partner: $12$ and $34$, $13$ and $42$, $14$ and $23$. The <strong>star</strong> exchanges the partners: $(*F)_{12}=F_{34}$, and so on. So $**F=F$. If $*F=F$, the field is called <strong>self-dual</strong>, and if $*F=-F$, <strong>anti-self-dual</strong>. Let <p style=\"text-align:center\">$\\displaystyle k=-\\frac1{8\\pi^2}\\int\\langle F,*F\\rangle,$</p> where $\\langle\\ ,\\ \\rangle$ is the product that belongs to $|F|^2$. For the group $SU(2)$ and a field that is $g^{-1}dg$ far away, $k$ is a whole number, the <strong>charge</strong>. Up to the sign it says how often the map $g$ from the large sphere to $SU(2)$ covers this group. So it cannot change if we change the field a little.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $S(A)\\ge8\\pi^2|k|$, and the two sides are equal exactly if $*F=F$ or $*F=-F$. In this case $A$ satisfies the equation of Yang and Mills.</div>\n<p><strong>Proof.</strong> The star keeps lengths, so $0\\le\\int|F\\pm*F|^2=2S\\pm2\\int\\langle F,*F\\rangle=2S\\mp16\\pi^2k$. This holds for both signs. If the two sides are equal, one of the integrals is $0$. A field with the smallest action for its $k$ is stationary, because $k$ does not change under small changes that are $0$ far away. $\\square$</p>\n<p>The equation $*F=\\pm F$ contains only first derivatives, so it is much simpler. The field with $p=2$ was found in 1975 by Belavin, Polyakov, Schwartz and Tyupkin and is called the <strong>instanton</strong>. We can move its centre and choose its size. So the instantons with $|k|=1$ form a space of dimension $4+1=5$. For the charge $\\pm k$ with $k\\ge1$ the dimension is $8k-3$: this was computed with the <a href=\"./atiyah-singer-index-theorem.html\">index theorem</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -279,19 +231,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#donaldson-sw-invariants\">Gauge theory</a> · Donaldson and Seiberg-Witten invariants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bpst"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./gauge-theory.html#donaldson-sw-invariants\">Gauge theory</a> · Fields and spaces of dimension four</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -300,35 +252,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"chern-simons\">\n<h2>5. Chern-Simons theory</h2>\n\n<p>On a closed oriented 3-manifold $M$, define the <strong>Chern-Simons 3-form</strong> of a connection $A$ on a $G$-bundle (locally / for trivial bundles)</p>\n\n$$\\omega_{CS}(A) \\;=\\; \\tr\\!\\left(A\\wedge dA \\;+\\; \\tfrac{2}{3}\\,A\\wedge A\\wedge A\\right).$$\n\n<p>A direct computation using the structure equation $F = dA + A\\wedge A$ gives the <em>transgression</em></p>\n\n$$d\\omega_{CS}(A) \\;=\\; \\tr(F\\wedge F),$$\n\n<p>so $\\omega_{CS}$ is a primitive on $M^3$ for the second <a href=\"./k-theory.html#chern-character\" data-auto-inline-link=\"1\" data-concept-id=\"k-chern-character\" data-blurb=\"The Chern character $\\mathrm{ch}\\colon K^0(X)\\to H^{\\text{even}}(X;\\mathbb{Q})$, $\\mathrm{ch}(E)=\\sum_i e^{x_i}$ on Chern roots, is a ring homomorphism — additive on $\\oplus$ and multiplicative on $\\otimes$. After tensoring with $\\mathbb{Q}$ it becomes an iso $K^0(X)\\otimes\\mathbb{Q}\\xrightarrow{\\sim} H^{\\text{even}}(X;\\mathbb{Q})$ for finite CW $X$. Rationally K-theory carries no information beyond ordinary cohomology; the integral torsion is the new invariant.\">Chern character</a> living naturally on a 4-dimensional bulk. The <strong>Chern-Simons action</strong> at level $k\\in\\mathbb{Z}$ is</p>\n\n$$S_{CS}(A) \\;=\\; \\tfrac{k}{4\\pi}\\int_M \\omega_{CS}(A).$$\n\n<p>Two miracles:</p>\n\n<div class=\"note\"><strong>Metric independence.</strong> $\\omega_{CS}$ uses only $\\wedge$ and $d$ — there is no Hodge $*$, no metric. So $S_{CS}$ is a smooth-structure invariant of $(M, A)$. Diffeomorphisms act trivially on the action (modulo the gauge-orbit subtlety below).</div>\n\n<div class=\"note\"><strong>Level quantization.</strong> Under a 'large' gauge transformation $g\\colon M\\to G$ (not homotopic to the identity), one finds $S_{CS}(A^g) - S_{CS}(A) = 2\\pi k\\cdot\\deg(g)$, where $\\deg(g)\\in\\pi_3(G) = \\mathbb{Z}$ for simply-connected simple $G$. So $e^{iS_{CS}}$ is well-defined as a function on the quotient by gauge transformations only when $k\\in\\mathbb{Z}$ — the <em>level</em> is quantized.</div>\n\n<p>Witten (1989) showed that the path integral $Z(M) = \\int\\mathcal{D}A\\,e^{iS_{CS}(A)}$ over the gauge orbits computes a topological invariant of the 3-manifold $M$. Inserting Wilson loops $W_R(\\gamma) = \\tr_R\\,\\mathrm{Hol}_A(\\gamma)$ for a knot $\\gamma\\subset M$ in representation $R$ produces the <strong>colored Jones polynomial</strong> of the knot $(\\gamma, R)$ — at level $k$ for $G = SU(2)$ and the fundamental rep, the result is the Jones polynomial evaluated at $q = e^{2\\pi i/(k+2)}$.</p>\n\n<p>This was the first interpretation of a knot invariant as a <em>quantum field theory</em> expectation value, and the founding example of a <strong>topological quantum field theory</strong> (Atiyah-Segal axiomatization) producing 3-manifold invariants by cutting along surfaces.</p>\n\n"
+          "html": "<section id=\"chern-simons\">\n<h2>5. An action without lengths</h2>\n<p>Take two closed strings in space. Can you pull them apart without cutting? One can find this out by counting. We draw the strings and look at each crossing of one with the other. At a crossing one string is above. Seen in the directions of the arrows, the crossing gets the sign $+1$ if one must turn the upper arrow to the left, by less than $180^\\circ$, to reach the lower one. Otherwise it gets $-1$. Half of the sum is the <strong>linking number</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "gauge-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-cs",
-            "title": "Chern-Simons knots: Jones polynomial of small knots",
-            "svgId": "cs-svg",
-            "svgViewBox": "-180 -100 360 200",
-            "svgTitle": "Knot diagram",
-            "svgWidthAttr": "100%",
-            "svgHeightAttr": "220",
-            "hint": "click a knot — see its Jones polynomial $V(t)$ at $t = e^{2\\pi i/(k+2)}$",
-            "outputId": "cs-out",
-            "readoutContent": "click a knot above…",
-            "layout": "controls-first",
-            "controlsLiteral": "    <button data-knot=\"unknot\" class=\"active\">unknot</button>\n    <button data-knot=\"trefoil\">trefoil $3_1$</button>\n    <button data-knot=\"figure8\">figure-8 $4_1$</button>\n    <button data-knot=\"cinquefoil\">cinquefoil $5_1$</button>\n    <label for=\"cs-k\" style=\"margin-left:1em\">level $k$:</label>\n    <input id=\"cs-k\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"3\" />\n    <span id=\"cs-kval\" class=\"small\">3</span>",
-            "scriptBodyLiteral": "(function(){\n  const svg = document.getElementById('cs-svg');\n  const out = document.getElementById('cs-out');\n  const buttons = document.querySelectorAll('#w-cs button[data-knot]');\n  const sk = document.getElementById('cs-k');\n  const skLab = document.getElementById('cs-kval');\n  const KNOTS = {\n    unknot: {\n      name: 'unknot 0₁',\n      latex: 'V(t) = 1',\n      draw: () => {\n        svg.appendChild(SVG('circle',{cx:0,cy:0,r:60,fill:'none',\n          stroke:'var(--blue)','stroke-width':3}));\n      }\n    },\n    trefoil: {\n      name: 'trefoil 3₁',\n      latex: 'V(t) = -t^{-4} + t^{-3} + t^{-1}',\n      draw: () => {\n        const R = 50;\n        for(let i=0; i<3; i++){\n          const a = i*2*Math.PI/3;\n          const x = R*Math.cos(a), y = R*Math.sin(a);\n          svg.appendChild(SVG('circle',{cx:x,cy:y,r:36,fill:'none',\n            stroke:'var(--blue)','stroke-width':3}));\n        }\n        for(let i=0; i<3; i++){\n          const a = i*2*Math.PI/3 + Math.PI/3;\n          const x = 0.6*R*Math.cos(a), y = 0.6*R*Math.sin(a);\n          svg.appendChild(SVG('circle',{cx:x,cy:y,r:5,fill:'var(--panel)','stroke':'none'}));\n        }\n      }\n    },\n    figure8: {\n      name: 'figure-8 4₁',\n      latex: 'V(t) = t^{-2} - t^{-1} + 1 - t + t^{2}',\n      draw: () => {\n        const N = 200;\n        const pts = [];\n        for(let i=0; i<=N; i++){\n          const u = i/N * 2*Math.PI;\n          const r = 70 / (1 + Math.sin(u)*Math.sin(u));\n          const x = r*Math.cos(u);\n          const y = r*Math.sin(u)*Math.cos(u);\n          pts.push([x, y]);\n        }\n        const d = 'M' + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');\n        svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':3}));\n        svg.appendChild(SVG('circle',{cx:0,cy:0,r:6,fill:'var(--panel)','stroke':'none'}));\n      }\n    },\n    cinquefoil: {\n      name: 'cinquefoil 5₁',\n      latex: 'V(t) = -t^{-7} + t^{-6} - t^{-5} + t^{-4} + t^{-2}',\n      draw: () => {\n        const N = 200, R = 60, r = 25;\n        const pts = [];\n        for(let i=0; i<=N; i++){\n          const u = i/N * 2*Math.PI;\n          const x = (R + r*Math.cos(5*u))*Math.cos(2*u);\n          const y = (R + r*Math.cos(5*u))*Math.sin(2*u);\n          pts.push([x*0.7, y*0.7]);\n        }\n        const d = 'M' + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');\n        svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':2.8}));\n      }\n    }\n  };\n  let active = 'unknot';\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    KNOTS[active].draw();\n    const k = parseInt(sk.value, 10);\n    skLab.textContent = String(k);\n    let val;\n    if(active === 'unknot'){ val = 1; }\n    else {\n      const theta = 2*Math.PI/(k+2);\n      const cos = n => Math.cos(n*theta);\n      if(active === 'trefoil') val = -cos(-4) + cos(-3) + cos(-1);\n      else if(active === 'figure8') val = cos(-2) - cos(-1) + 1 - cos(1) + cos(2);\n      else if(active === 'cinquefoil') val = -cos(-7) + cos(-6) - cos(-5) + cos(-4) + cos(-2);\n    }\n    out.textContent =\n      `knot: ${KNOTS[active].name}\\n` +\n      `Jones polynomial: ${KNOTS[active].latex}\\n` +\n      `at level k = ${k}, evaluated at t = exp(2πi/${k+2}):\\n` +\n      `Re V(t) = ${val.toFixed(4)}\\n` +\n      `Witten: ⟨W(γ)⟩_{CS,k} = V_γ(e^{2πi/(k+2)}) up to framing prefactor.`;\n  }\n  buttons.forEach(b => b.addEventListener('click', () => {\n    buttons.forEach(x => x.classList.remove('active'));\n    b.classList.add('active');\n    active = b.getAttribute('data-knot');\n    render();\n  }));\n  sk.addEventListener('input', render);\n  render();\n})();"
+            "widgetId": "w-ga-rings",
+            "title": "Two rings",
+            "hint": "press a crossing",
+            "figure": "rings"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The Jones polynomial $V(t)\\in\\mathbb{Z}[t^{\\pm 1/2}]$ is a knot invariant computable by the Kauffman bracket and <a href=\"./knot-polynomials.html#reidemeister\" data-auto-inline-link=\"1\" data-concept-id=\"kp-reidemeister-moves\" data-blurb=\"Two planar diagrams represent ambient-isotopic knots iff they are connected by a finite sequence of three local moves R1 (twist/untwist), R2 (poke), R3 (slide). Reidemeister&#39;s theorem turns 3D isotopy into a combinatorial rewrite system on diagrams.\">Reidemeister moves</a>. In Chern-Simons theory at level $k$ for $G = SU(2)$ in the fundamental rep, $\\langle W(\\gamma)\\rangle$ on $S^3$ equals $V_\\gamma(e^{2\\pi i/(k+2)})$ up to a framing-dependent prefactor — closing the loop between QFT and knot theory.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#chern-weil\">Chern–Weil theory</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The linking number is a whole number, and it does not change if the strings are moved without cutting.</div>\n<p><strong>Proof.</strong> If the first string is above everywhere, we may lift it far up and then move it away. In the picture the first one becomes another curve, still above everywhere. Two closed curves in the plane that cross do so equally often from left to right and from right to left. So the sum is $0$. Each change of a crossing changes the sum by $\\pm2$. So half of it is always a whole number. For the second claim we use the <a href=\"./knot-polynomials.html#reidemeister\">theorem of Reidemeister</a>: three kinds of small moves are enough. The first one concerns only one string. The second one makes or removes two crossings with opposite signs. The third one moves a string over a crossing and keeps all signs. $\\square$</p>\n<p>What has this to do with fields? In dimension three there is an action that needs no lengths and no angles. For a connection $A$ on a closed space $M$ of dimension three with one frame for all points let\n<p style=\"text-align:center\">$\\displaystyle S_k(A)=\\frac k{4\\pi}\\int_M\\operatorname{tr}\\bigl(A\\wedge dA+\\tfrac23A\\wedge A\\wedge A\\bigr).$</p>\nThis is the action of <strong>Chern and Simons</strong> (1974).</p>\n<div class=\"ok\"><strong>Theorem.</strong> $d\\operatorname{tr}\\bigl(A\\wedge dA+\\frac23A\\wedge A\\wedge A\\bigr)=\\operatorname{tr}(F\\wedge F)$.</div>\n<p><strong>Proof.</strong> The trace of a product of forms with matrix values may be turned in a circle, with the sign of the forms. So $\\operatorname{tr}(A^4)=-\\operatorname{tr}(A^4)=0$, and $d\\operatorname{tr}(A^3)=3\\operatorname{tr}(dA\\wedge A^2)$. The left side is $\\operatorname{tr}(dA\\wedge dA)+2\\operatorname{tr}(dA\\wedge A^2)$. The right side is $\\operatorname{tr}((dA+A^2)^2)=\\operatorname{tr}(dA\\wedge dA)+2\\operatorname{tr}(dA\\wedge A^2)+\\operatorname{tr}(A^4)$. $\\square$</p>\n<p>So this action is what is left of the charge of section 4 on the edge of a space of dimension four. If we change the frames by $g$, then $S_k$ changes by $2\\pi k$ times a whole number, for $G=SU(2)$. In quantum theory only $e^{iS_k}$ counts, as in the <a href=\"./quantum-field-theory.html#path-integral\">sum over all histories</a>. It does not depend on the frames exactly if $k$ is a whole number. So this constant, the <strong>level</strong>, cannot be chosen freely.</p>\n<p>In 1989 Witten added $e^{iS_k}$ over all connections, together with the traces $W(\\gamma)$ for some closed strings $\\gamma$. Because no lengths occur, the result can depend only on how the strings are knotted. For $U(1)$ the linking numbers come out. For $SU(2)$ one gets the <a href=\"./knot-polynomials.html#jones\">polynomial of Jones</a> at the point $e^{2\\pi i/(k+2)}$. The sum over all connections is not defined in the strict sense. But the answer can be made exact in another way (Reshetikhin and Turaev 1991).</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -337,15 +287,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cs"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#chern-weil\">Chern–Weil theory</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -354,59 +308,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lattice-gauge\">\n<h2>6. Lattice gauge theory</h2>\n\n<p>To make the Yang-Mills path integral $Z = \\int\\mathcal{D}A\\,e^{-S_{YM}(A)}$ rigorously well-defined and amenable to Monte Carlo simulation, Wilson (1974) discretized to a hypercubic lattice $\\Lambda = a\\mathbb{Z}^4$ with spacing $a$. The trick: replace the connection $A_\\mu(x)$ by <strong>link variables</strong> $U_{xy}\\in G$ on each oriented edge $\\langle x, y\\rangle$, interpreted as the parallel transport from $x$ to $y$. In the continuum limit,</p>\n\n$$U_{x, x+a\\hat\\mu} \\;\\approx\\; \\exp\\!\\bigl(a\\, A_\\mu(x)\\bigr).$$\n\n<p>Around each elementary square (<strong>plaquette</strong>) bounded by four links, the holonomy is the ordered product</p>\n\n$$U_p \\;=\\; U_{x, x+a\\hat\\mu}\\, U_{x+a\\hat\\mu, x+a\\hat\\mu+a\\hat\\nu}\\, U_{x+a\\hat\\mu+a\\hat\\nu, x+a\\hat\\nu}\\, U_{x+a\\hat\\nu, x}.$$\n\n<p>The Baker-Campbell-Hausdorff expansion gives $U_p \\approx \\exp(a^2 F_{\\mu\\nu}(x) + O(a^4))$, identifying the plaquette as the discretized field strength.</p>\n\n<p>The <strong>Wilson plaquette action</strong> is</p>\n\n$$S_W \\;=\\; \\beta\\sum_p\\,\\mathrm{Re}\\,\\tr(\\mathbb{1} - U_p)\\;\\approx\\;\\frac{\\beta a^4}{2}\\sum_p\\,\\tr(F_{\\mu\\nu}^2(x)) + O(a^6),$$\n\n<p>recovering the continuum action with $\\beta = 2N/g^2$ for $G = SU(N)$. The win:</p>\n\n<div class=\"note\">\n<ul>\n  <li><strong>Exact gauge invariance at finite $a$</strong>: under $U_{xy}\\mapsto g_x^{-1}U_{xy}g_y$, every closed-loop product is conjugated, hence its real-part trace is unchanged. No gauge fixing during simulation.</li>\n  <li><strong>Compact group $\\Rightarrow$ canonical Haar measure</strong>: $\\int dU\\,f(U)$ is well-defined for finite link-variable count, no Faddeev-Popov ghosts, no functional measure issues.</li>\n  <li><strong>Monte Carlo accessible</strong>: the partition function $Z = \\int\\prod dU_{xy}\\,e^{-S_W}$ at finite lattice volume is a finite-dimensional integral simulable by Metropolis-Hastings, heat-bath, or hybrid Monte Carlo updates of one link at a time.</li>\n</ul>\n</div>\n\n<p>The decisive observable is the <strong>Wilson loop</strong>: for a closed lattice path $\\gamma$, $W(\\gamma) = \\tr\\bigl(\\prod_{\\langle x,y\\rangle\\in\\gamma}U_{xy}\\bigr)$. The expectation value $\\langle W(\\gamma)\\rangle$ on a large rectangular $T\\times R$ loop encodes the static quark-antiquark potential. Two regimes:</p>\n\n<table class=\"plain\">\n<thead><tr><th>regime</th><th>$\\langle W\\rangle$ scaling</th><th>$V(R)$ at large $R$</th><th>physics</th></tr></thead>\n<tbody>\n<tr><td><strong>strong coupling</strong> ($\\beta\\to 0$)</td><td>$\\sim e^{-\\sigma A(\\gamma)}$ — area law</td><td>$V(R) = \\sigma R$ — linear</td><td>confinement; quarks bound by a string of tension $\\sigma$</td></tr>\n<tr><td><strong>weak coupling</strong> ($\\beta\\to\\infty$)</td><td>$\\sim e^{-\\mu P(\\gamma)}$ — perimeter law</td><td>$V(R)\\to\\mathrm{const}$</td><td>Coulombic / deconfined phase</td></tr>\n</tbody>\n</table>\n\n<p>For non-abelian gauge theories with the right matter content (e.g. $SU(3)$ with a few quark flavors — i.e. QCD), lattice Monte Carlo provides the only first-principles evidence that $\\sigma > 0$ at all $\\beta$, hence permanent confinement.</p>\n\n"
+          "html": "<section id=\"lattice-gauge\">\n<h2>6. Matrices on the edges of a grid</h2>\n<p>For a computer one needs finitely many numbers. In 1974 Wilson replaced space and time by a grid, with one matrix $U$ from $G$ on each edge. This is the picture of section 3. The changes of the frames are still exact. Around each small cell we have the product $U_p$ of its four edges, and the action is a sum over all cells. For small cells $U_p\\approx1-\\varepsilon^2F$, so we get the action of Yang and Mills back.</p>\n<p>The simplest group is $G=\\{1,-1\\}$. Each choice of signs on the edges has the weight $e^{\\beta\\sum_pU_p}$, with a number $\\beta\\gt0$. For a loop we take the product of the signs on its edges. What is the mean of this product? We put $w=\\frac{e^\\beta-e^{-\\beta}}{e^\\beta+e^{-\\beta}}$. This number is between $0$ and $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gauge-planes",
           "params": {
-            "widgetId": "w-lattice",
-            "title": "2D $U(1)$ lattice gauge — Metropolis Monte Carlo",
-            "hint": "click \"step\" to evolve; raise $\\beta$ to drive ordering",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lat-beta",
-                "label": "$\\beta$:",
-                "min": 0.1,
-                "max": 6,
-                "value": "2.0",
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "lat-bval",
-                "text": "2.0"
-              },
-              {
-                "type": "button",
-                "id": "lat-step",
-                "text": "step ×500"
-              },
-              {
-                "type": "button",
-                "id": "lat-reset",
-                "text": "reset"
-              }
-            ],
-            "svg": {
-              "id": "lat-svg",
-              "viewBox": "-180 -120 360 240",
-              "width": "100%",
-              "height": 280,
-              "title": "2D U(1) lattice with link phases and plaquette colors"
-            },
-            "readout": {
-              "id": "lat-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('lat-svg');\n  const out = document.getElementById('lat-out');\n  const sb = document.getElementById('lat-beta');\n  const bval = document.getElementById('lat-bval');\n  const btn = document.getElementById('lat-step');\n  const reset = document.getElementById('lat-reset');\n  const Lx = 12, Ly = 8;\n  function init(){\n    const t = [];\n    for(let i=0; i<Lx; i++){\n      t.push([]);\n      for(let j=0; j<Ly; j++){\n        t[i].push([0, 0]);\n      }\n    }\n    return t;\n  }\n  let theta = init();\n  function plaquette(x, y){\n    return theta[x][y][0] + theta[(x+1)%Lx][y][1]\n         - theta[x][(y+1)%Ly][0] - theta[x][y][1];\n  }\n  function actionLink(x, y, dir){\n    let S = 0;\n    if(dir === 0){\n      S += -Math.cos(plaquette(x, y));\n      S += -Math.cos(plaquette(x, (y-1+Ly)%Ly));\n    } else {\n      S += -Math.cos(plaquette(x, y));\n      S += -Math.cos(plaquette((x-1+Lx)%Lx, y));\n    }\n    return S;\n  }\n  function metropolis(beta){\n    const x = Math.floor(Math.random()*Lx);\n    const y = Math.floor(Math.random()*Ly);\n    const dir = Math.random() < 0.5 ? 0 : 1;\n    const dt = (Math.random()-0.5)*Math.PI*0.5;\n    const Sold = actionLink(x, y, dir);\n    theta[x][y][dir] += dt;\n    const Snew = actionLink(x, y, dir);\n    const dS = Snew - Sold;\n    if(dS > 0 && Math.random() > Math.exp(-beta*dS)){\n      theta[x][y][dir] -= dt;\n      return false;\n    }\n    return true;\n  }\n  function step500(){\n    const beta = parseFloat(sb.value);\n    let acc = 0;\n    for(let i=0; i<500; i++) if(metropolis(beta)) acc++;\n    return acc/500;\n  }\n  function avgPlaq(){\n    let s = 0;\n    for(let x=0; x<Lx; x++) for(let y=0; y<Ly; y++) s += Math.cos(plaquette(x, y));\n    return s/(Lx*Ly);\n  }\n  function render(rate){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cell = 24;\n    const x0 = -cell*Lx/2, y0 = -cell*Ly/2;\n    for(let x=0; x<Lx; x++){\n      for(let y=0; y<Ly; y++){\n        const c = Math.cos(plaquette(x, y));\n        const fill = c > 0 ?\n          `color-mix(in srgb, var(--cyan) ${(100*(0.05 + 0.6*Math.max(0,c))).toFixed(1)}%, transparent)` :\n          `color-mix(in srgb, var(--pink) ${(100*(0.05 + 0.6*Math.max(0,-c))).toFixed(1)}%, transparent)`;\n        svg.appendChild(SVG('rect',{x:x0+x*cell, y:y0+y*cell, width:cell, height:cell,\n          fill, stroke:'none'}));\n      }\n    }\n    for(let x=0; x<=Lx; x++){\n      svg.appendChild(SVG('line',{x1:x0+x*cell, y1:y0, x2:x0+x*cell, y2:y0+Ly*cell,\n        stroke:'var(--line)','stroke-width':0.6}));\n    }\n    for(let y=0; y<=Ly; y++){\n      svg.appendChild(SVG('line',{x1:x0, y1:y0+y*cell, x2:x0+Lx*cell, y2:y0+y*cell,\n        stroke:'var(--line)','stroke-width':0.6}));\n    }\n    const beta = parseFloat(sb.value);\n    bval.textContent = beta.toFixed(1);\n    out.textContent =\n      `β = ${beta.toFixed(2)}    L = ${Lx}×${Ly}    ⟨cos θ_p⟩ = ${avgPlaq().toFixed(4)}` +\n      (rate !== undefined ? `    accept rate ≈ ${(100*rate).toFixed(0)}%\\n` : '\\n') +\n      `strong coupling (β→0): plaquettes random ⇒ ⟨cos θ_p⟩ → 0; confinement.\\n` +\n      `weak coupling (β→∞): plaquettes ordered ⇒ ⟨cos θ_p⟩ → 1; deconfined.`;\n  }\n  btn.addEventListener('click', () => {\n    const r = step500();\n    render(r);\n  });\n  reset.addEventListener('click', () => { theta = init(); render(); });\n  sb.addEventListener('input', () => render());\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-ga-cells",
+            "title": "A loop round some cells",
+            "hint": "choose $w$ and press the cells inside the loop",
+            "figure": "cells",
+            "controls": "<div class=\"row\" id=\"ce-k\" role=\"group\" aria-label=\"The number w\"><span class=\"small\">$w=$</span><button type=\"button\" data-v=\"half\">$0.5$</button><button type=\"button\" data-v=\"more\">$0.8$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Each link carries a $U(1)$ phase $\\theta_{xy}\\in[-\\pi,\\pi)$ ($U_{xy} = e^{i\\theta_{xy}}$). Plaquette holonomy is the sum of phases around the square; cell color encodes $\\cos(\\theta_p)$ (cyan = ordered, near $1$; pink = disordered, near $0$ or $-1$). Metropolis updates a random link with $\\Delta\\theta\\sim\\mathcal{U}(-\\pi/4,\\pi/4)$, accepting with probability $\\min(1, e^{-\\beta\\Delta S})$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (area law)<strong>.</strong> On a finite piece of a plane grid, the mean of the product round a loop is $w^n$, where $n$ is the number of cells inside.</div>\n<p><strong>Proof.</strong> Each $U_p$ is $\\pm1$. So $e^{\\beta U_p}=c\\,(1+wU_p)$ with $c=\\frac12(e^\\beta+e^{-\\beta})$: check it for both signs. Now we multiply out the product over all cells. We get a sum over all sets $X$ of cells, with the term $w^{|X|}\\prod_{p\\in X}U_p$. We multiply by the product round the loop and add over all signs on the edges. If an edge occurs an odd number of times, the terms with $+1$ and $-1$ on it cancel. So only those sets $X$ are left whose edge, the edges that belong to exactly one cell of $X$, is the loop. In a piece of the plane there is only one such set, the cells inside. For the sum without a loop only the empty set is left. The quotient is $w^n$. $\\square$</p>\n<p>In more dimensions many surfaces have the loop as their edge. If $\\beta$ is small, the smallest surface wins, and we get an area law again. What does it mean? Take a long rectangle: two particles stay at the distance $R$ for the time $T$. The mean behaves like $e^{-V(R)T}$, where $V(R)$ is the energy of the pair. For the area law $V(R)=\\sigma R$. So the energy grows with the distance without end, as if a string held the two together. One can never pull them apart. This is called <strong>confinement</strong>. If the mean falls only like $e^{-c\\cdot\\text{length}}$, the energy stays bounded, and the particles can become free.</p>\n<p>In dimension four, $U(1)$ has the area law for small $\\beta$ and not for large $\\beta$. This has been proved, and it is as it should be: single electrons exist. For $SU(3)$, the group of the quarks, computers find the area law for all $\\beta$. A proof for large $\\beta$ is missing. It is close to one of the <a href=\"./capstone-millennium-prizes-story.html\">seven prize problems</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -415,15 +344,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lattice"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -432,74 +357,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"donaldson-sw-invariants\">\n<h2>7. Donaldson and Seiberg-Witten invariants</h2>\n\n<p>Dimension 4 is uniquely strange. Freedman (1982) classified <em>topological</em> simply-connected 4-manifolds: each is determined by its intersection form on $H^2$ together with the Kirby-Siebenmann obstruction. Donaldson (1983) showed that this topological classification radically <em>over</em>counts smooth 4-manifolds: many of Freedman's topological types admit no smooth structure, and many that do admit several inequivalent ones. The discriminator is gauge theory.</p>\n\n<p><strong>Donaldson's program.</strong> Fix a closed oriented simply-connected 4-manifold $X$ with $b_2^+(X)\\ge 1$. Equip it with a Riemannian metric $g$ and consider the <strong>moduli space</strong></p>\n\n$$\\mathcal{M}_k(X, g) \\;=\\; \\{A \\in \\mathcal{A}_k\\;:\\;F_A^+ = 0\\}\\,/\\,\\mathcal{G},$$\n\n<p>of charge-$k$ ASD $SU(2)$ connections modulo gauge. For generic $g$, $\\mathcal{M}_k$ is a smooth manifold of expected dimension $8k - 3(1 + b_2^+(X))$. A natural map $\\mu\\colon H_2(X;\\mathbb{Z})\\to H^2(\\mathcal{M}_k;\\mathbb{Z})$ produces cohomology on the moduli space from cycles on $X$. Donaldson's polynomial invariants are intersection numbers</p>\n\n$$D_X(\\alpha_1,\\dots,\\alpha_d) \\;=\\; \\int_{\\bar{\\mathcal{M}}_k}\\mu(\\alpha_1)\\smile\\cdots\\smile\\mu(\\alpha_d),$$\n\n<p>where $\\bar{\\mathcal{M}}_k$ is the Uhlenbeck compactification (allowing instantons to \"bubble off\" at points). These intersection numbers depend only on the smooth structure on $X$ — and they distinguish exotic 4-manifolds.</p>\n\n<p><strong>Seiberg-Witten (1994).</strong> A decade later, Seiberg and Witten extracted from string-theory dualities a far simpler abelian moduli problem. Pick a <em>Spin$^c$ structure</em> $\\mathfrak{s}$ on $X$ (always exists when $X$ is simply-connected and almost-complex; classified by $H^2(X;\\mathbb{Z})$). Couple a $U(1)$ connection $A$ on the determinant line $L_\\mathfrak{s}$ to a section $\\phi$ of the positive spinor bundle $W_\\mathfrak{s}^+$. The SW equations are</p>\n\n$$F_A^+ \\;=\\; \\sigma(\\phi),\\qquad D_A\\phi \\;=\\; 0,$$\n\n<p>where $D_A$ is the Spin$^c$ Dirac operator and $\\sigma(\\phi)$ is the trace-free part of $\\phi\\otimes\\phi^*$. The crucial features:</p>\n\n<div class=\"note\">\n<ul>\n  <li><strong>Compact moduli space</strong>: the spinor mass term forbids bubbling, so $\\mathcal{M}_{SW}(\\mathfrak{s})$ is compact <em>without</em> Uhlenbeck compactification. Generically it is a finite collection of points.</li>\n  <li><strong>Signed point counts</strong>: the SW invariant $\\mathrm{SW}(\\mathfrak{s})\\in\\mathbb{Z}$ is the algebraic count of points in $\\mathcal{M}_{SW}(\\mathfrak{s})$. Only finitely many $\\mathfrak{s}$ have $\\mathrm{SW}(\\mathfrak{s})\\ne 0$ — the <em>basic classes</em>.</li>\n  <li><strong>Witten's relation</strong>: there is a universal formula expressing Donaldson polynomials in terms of SW invariants and basic classes — the Donaldson moduli's hard non-abelian analysis is (conjecturally, proved in many cases) equivalent to the abelian SW computation.</li>\n</ul>\n</div>\n\n<p>Some SW invariants:</p>\n\n<table class=\"plain\">\n<thead><tr><th>4-manifold</th><th>$b_2^+$</th><th>basic classes</th><th>$\\mathrm{SW}$ values</th></tr></thead>\n<tbody>\n<tr><td>$S^4$, $\\mathbb{CP}^2$</td><td>$0$ or $1$</td><td>(SW invariants undefined — $b_2^+\\le 1$ excluded)</td><td>—</td></tr>\n<tr><td>K3</td><td>$3$</td><td>$\\mathfrak{s}_0$ (canonical Spin)</td><td>$\\mathrm{SW}(\\mathfrak{s}_0) = 1$</td></tr>\n<tr><td>elliptic surface $E(n)$</td><td>$2n-1$</td><td>$(n-2-2j)F$, $j = 0,\\dots, n-2$</td><td>$(-1)^j\\binom{n-2}{j}$</td></tr>\n<tr><td>K3 $\\#\\overline{\\mathbb{CP}^2}$ (blow-up)</td><td>$3$</td><td>$\\pm E$, $E$ exceptional</td><td>$\\pm 1$ (blow-up formula)</td></tr>\n</tbody>\n</table>\n\n<p><strong>Exotic $\\mathbb{R}^4$.</strong> Combining Freedman's topological theorem with Donaldson's \"Diagonalizability Theorem\" (intersection forms of smooth simply-connected 4-manifolds with $b_2^+ = 0$ must be diagonalizable over $\\mathbb{Z}$), Taubes (1987) constructed uncountably many smooth 4-manifolds homeomorphic but not diffeomorphic to standard $\\mathbb{R}^4$. They are distinguished by gauge-theoretic invariants of compact pieces — there is no analogue of this phenomenon in any other dimension.</p>\n\n"
+          "html": "<section id=\"donaldson-sw-invariants\">\n<h2>7. What fields say about spaces of dimension four</h2>\n<p>In 1983 Donaldson used instantons to learn something about spaces. Let $X$ be a closed smooth space of dimension four in which each loop can be pulled together to a point. Two surfaces in $X$ cross in points, and we count them with signs. This gives a product $x\\cdot y$ of whole numbers on the group $H_2(X)\\cong\\mathbb Z^n$, the <strong>form</strong> of $X$. The value $x\\cdot x$ counts how a surface crosses a copy of itself that was moved a little.</p>\n<p>In the figure $n=2$. The three forms belong to three spaces: $x^2+y^2$ and $x^2-y^2$ to two copies of the complex projective plane joined together, where in the second case one of them is reflected, and $2xy$ to the product of two spheres. Can we tell the forms apart?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "gauge-planes",
           "params": {
-            "widgetId": "w-sw",
-            "title": "SW invariants of small 4-manifolds (curated table)",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "dataAttr": {
-                      "name": "data-mfd",
-                      "value": "K3"
-                    },
-                    "className": "active",
-                    "label": "K3"
-                  },
-                  {
-                    "dataAttr": {
-                      "name": "data-mfd",
-                      "value": "E3"
-                    },
-                    "label": "$E(3)$"
-                  },
-                  {
-                    "dataAttr": {
-                      "name": "data-mfd",
-                      "value": "K3blow"
-                    },
-                    "label": "K3 $\\#\\overline{\\mathbb{CP}^2}$"
-                  },
-                  {
-                    "dataAttr": {
-                      "name": "data-mfd",
-                      "value": "dolgachev"
-                    },
-                    "label": "Dolgachev $E(1)_{2,3}$"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "sw-svg",
-                "viewBox": "-180 -100 360 200",
-                "width": "100%",
-                "height": 200,
-                "titleText": "Lattice of basic classes for the chosen 4-manifold"
-              },
-              {
-                "kind": "readout",
-                "id": "sw-out",
-                "content": "click a manifold above…"
-              }
-            ],
-            "hint": "click a manifold to see its basic classes",
-            "bodyScript": "  const svg = document.getElementById('sw-svg');\n  const out = document.getElementById('sw-out');\n  const buttons = document.querySelectorAll('#w-sw button[data-mfd]');\n  const DATA = {\n    K3: {\n      name: 'K3 surface (b₂⁺=3, b₂⁻=19, σ = -16)',\n      basic: [{x:0, y:0, sw:1, label:'0'}],\n      note: 'Single basic class at 0 ∈ H²(K3); SW = 1. The K3 is \"minimal\" — no exceptional spheres to sum over.'\n    },\n    E3: {\n      name: 'E(3) elliptic surface (b₂⁺ = 5)',\n      basic: [\n        {x:-60, y:0, sw:-1, label:'-F'},\n        {x:60, y:0, sw:1, label:'+F'}\n      ],\n      note: 'Basic classes (n−2−2j)F at n=3, j ∈ {0, 1} ⇒ classes +F, −F with SW = (−1)^j · C(1,j) = +1, −1.'\n    },\n    K3blow: {\n      name: 'K3 # CP²-bar (one blow-up; b₂⁺ = 3)',\n      basic: [\n        {x:-50, y:0, sw:1, label:'-E'},\n        {x:50, y:0, sw:-1, label:'+E'}\n      ],\n      note: 'Blow-up formula: SW basic classes of X#CP²-bar are c±E for each basic c of X. K3 has c=0, so the new basics are ±E.'\n    },\n    dolgachev: {\n      name: 'Dolgachev surface E(1)_{2,3}',\n      basic: [{x:0, y:0, sw:1, label:'log-tr class'}],\n      note: 'Homeomorphic to CP² # 9 CP²-bar but not diffeomorphic; the SW-nonzero log-transform class detects the exotic smooth structure. (E(1) has b₂⁺ = 1 — strictly speaking on the boundary of the SW domain; treated via wall-crossing.)'\n    }\n  };\n  let active = 'K3';\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-160,y1:0,x2:160,y2:0,stroke:'var(--mute)','stroke-width':0.8,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-80,x2:0,y2:80,stroke:'var(--mute)','stroke-width':0.8,'stroke-dasharray':'3 3'}));\n    const lblax = SVG('text',{x:155,y:-6,'font-size':10,fill:'var(--mute)'});\n    lblax.textContent='H²(X;ℝ)'; svg.appendChild(lblax);\n    const data = DATA[active];\n    for(const b of data.basic){\n      const fill = b.sw > 0 ? 'var(--cyan)' : 'var(--pink)';\n      svg.appendChild(SVG('circle',{cx:b.x,cy:b.y,r:12,fill,'stroke':'var(--ink)','stroke-width':1}));\n      const t = SVG('text',{x:b.x,y:b.y+5,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':600});\n      t.textContent = (b.sw > 0 ? '+' : '') + b.sw; svg.appendChild(t);\n      const lt = SVG('text',{x:b.x,y:b.y+30,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      lt.textContent = b.label; svg.appendChild(lt);\n    }\n    out.textContent =\n      `${data.name}\\n` +\n      `basic classes: ${data.basic.length}\\n` +\n      data.basic.map(b => `  ${b.label}:  SW = ${b.sw}`).join('\\n') + '\\n\\n' +\n      data.note;\n  }\n  buttons.forEach(b => b.addEventListener('click', () => {\n    buttons.forEach(x => x.classList.remove('active'));\n    b.classList.add('active');\n    active = b.getAttribute('data-mfd');\n    render();\n  }));\n  render();"
+            "widgetId": "w-ga-forms",
+            "title": "Values of a form",
+            "hint": "choose a form and drag the point",
+            "figure": "forms",
+            "controls": "<div class=\"row\" id=\"fo-k\" role=\"group\" aria-label=\"The form\"><button type=\"button\" data-v=\"plus\">$x^2+y^2$</button><button type=\"button\" data-v=\"minus\">$x^2-y^2$</button><button type=\"button\" data-v=\"hyper\">$2xy$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Each dot is a basic class $c\\in H^2(X;\\mathbb{Z})$ (an integer cohomology class for which $\\mathrm{SW}(\\mathfrak{s}_c)\\ne 0$); the integer next to it is $\\mathrm{SW}$. The diagram is a small hand-picked selection — actual computations involve gluing formulas, surgery sequences, and (for elliptic surfaces) the Fintushel-Stern fiber-sum formula.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#chern\">Chern classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The form has the determinant $\\pm1$ (Poincaré). It is called <strong>definite</strong> if $x\\cdot x$ has the same sign for all $x\\ne0$. There are many definite forms with the determinant $1$. The most famous one is $E_8$, with $n=8$. All its values are even, so it is not a sum of squares in any basis. In 1982 Freedman proved that every form with the determinant $\\pm1$ belongs to some space of this kind, if the space need not be smooth.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Donaldson 1983)<strong>.</strong> If $X$ is smooth and its form is definite, then in a suitable basis the form is $x_1^2+\\dots+x_n^2$ or $-x_1^2-\\dots-x_n^2$.</div>\n<p><strong>The idea of the proof.</strong> We may assume that the form is negative; the other case is the mirror image. Take the space of all connections with $*F=-F$ and $k=1$ for $SU(2)$, up to changes of the frames. It has the dimension $5$. At one end the instantons shrink to points of $X$. So a copy of $X$ is the edge of this space. Inside it has only finitely many bad points, one for each pair $\\pm e$ with $e\\cdot e=-1$. Near such a point the space is a cone over a complex projective plane. If we cut off these tips, we see that $X$ and $m$ projective planes together are the edge of a space of dimension five, where $m$ is the number of pairs. Then the sums of the signs of the forms must agree, so $n\\le m$. The rest is algebra:</p>\n<div class=\"ok\"><strong>Theorem.</strong> A definite form on $\\mathbb Z^n$ has at most $n$ pairs $\\pm e$ with $e\\cdot e=\\pm1$. If it has $n$ pairs, it is a sum of squares, up to the sign.</div>\n<p><strong>Proof.</strong> Let the form be positive. If $e$ and $f$ belong to different pairs, then $|e\\cdot f|\\lt1$ by the inequality of Cauchy and Schwarz. This is a whole number, so $e\\cdot f=0$. So the vectors of different pairs are at right angles, and there are at most $n$ of them. Let there be $n$ of them, $e_1,\\dots,e_n$. For $x$ in $\\mathbb Z^n$ let $y=x-\\sum(x\\cdot e_i)e_i$. Then $y\\cdot e_i=0$ for all $i$, so $y=0$. Thus the $e_i$ are a basis, and in this basis the form is a sum of squares. $\\square$</p>\n<p>So the space with the form $E_8$ cannot be smooth. With such results one also finds that $\\mathbb R^4$ carries more than one smooth structure. In fact it has infinitely many, more than one can count. For all other $\\mathbb R^n$ there is only one.</p>\n<p>The spaces of instantons are hard to use, because instantons can shrink to points. In 1994 Seiberg and Witten found other equations, with the group $U(1)$ and a <a href=\"./dirac-equation.html\">field like that of the electron</a>. Their solutions always form a compact space. Within weeks many of the old theorems had short proofs, and new ones followed. For example Taubes showed that for a <a href=\"./symplectic-manifolds.html\">symplectic space</a> of dimension four these equations always have a solution, if the form has more than one positive direction.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -508,15 +393,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sw"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#chern\">Chern classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -525,7 +414,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Connections</h2>\n\n<p>Gauge theory sits at a crossroads. The same Yang-Mills functional whose moduli detect smooth 4-manifold structures is the action of the Standard Model gauge fields; the Chern-Simons functional whose level quantization gives knot polynomials is also the boundary action of a 4D topological field theory; lattice gauge theory feeds Monte Carlo back into hadron mass calculations. Active research includes the geometric Langlands correspondence (gauge theory on Riemann surfaces $\\Leftrightarrow$ representation theory of $\\pi_1$), Kapustin-Witten 4D twists, Floer homologies for low-dimensional topology, and conjectural extensions of SW theory to non-abelian groups.</p>\n\n<ul>\n  <li><a href=\"./differential-geometry.html#geodesics\">Differential geometry — geodesics and parallel transport</a> — the metric-compatible Levi-Civita connection is the special case where $G = O(n)$ and $A$ comes from the metric; gauge theory abstracts the principle.</li>\n  <li><a href=\"./lie-groups.html#exp\">Lie groups and the exponential map</a> — every value $\\exp(A)$ takes is a parallel-transport element along an infinitesimal step.</li>\n  <li><a href=\"./characteristic-classes.html#chern-weil\">Chern-Weil theory</a> — characteristic classes are differential-form polynomials in the curvature; Chern-Simons is the secondary class that lives on a bounding 3-manifold.</li>\n  <li><a href=\"./atiyah-singer-index-theorem.html#statement\">Atiyah-Singer index theorem</a> — the Dirac operator coupled to a gauge field has analytic index computed by characteristic numbers; this powers Witten's TQFT computations.</li>\n  <li><a href=\"./knot-polynomials.html#jones\">Knot polynomials</a> — Wilson loops in Chern-Simons reproduce Jones, HOMFLY, and Kauffman polynomials, putting knot theory inside QFT.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where to go next</h2>\n<ul>\n<li>The same fields in quantum theory, and the masses of $W$ and $Z$: <a href=\"./quantum-field-theory.html\">quantum field theory</a>.</li>\n<li>Groups of matrices and their Lie algebras: <a href=\"./lie-groups.html\">Lie groups</a>.</li>\n<li>Numbers such as $k$ for all bundles: <a href=\"./characteristic-classes.html\">characteristic classes</a>.</li>\n<li>A connection on the arrows of a curved space: <a href=\"./riemannian-geometry.html\">Riemannian geometry</a>.</li>\n<li>More about knots: <a href=\"./knot-polynomials.html\">knot polynomials</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
