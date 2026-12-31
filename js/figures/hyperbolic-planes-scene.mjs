@@ -258,7 +258,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [...z, steps],
         targets: [
-          { goal: 'Move the point into the violet tile.', setup: setup(LOW), check: () => inTile(z) || 'the point is not in the tile.', hint: 'If the point lies below the unit circle, $-\\frac1z$ lifts it. Then move it to the middle.', why: 'You have used $z\\mapsto-\\frac1z$ and two times $z\\mapsto z+1$. Every point of the half-plane can be moved into the tile in this way.' },
+          { goal: 'Move the point into the violet tile.', setup: setup(LOW), check: () => inTile(z) || 'the point is not in the tile.', hint: 'If the point lies below the unit circle, $-\\frac1z$ lifts it. Then move it to the middle.', why: 'The shortest way is $z\\mapsto-\\frac1z$ and then two times $z\\mapsto z+1$. Every point of the half-plane can be moved into the tile with these maps.' },
           { goal: 'Start at $2i$ and bring the point below the height $0.1$.', setup: setup(HIGH), check: () => z[1] < 0.1 || now(), hint: 'First $-\\frac1z$, then move sideways, then $-\\frac1z$ again.', why: 'The map $-\\frac1z$ divides the height by $|z|^2$. A point far to the side has a large $|z|$.' },
           { goal: 'Start at $2i$ and bring the point above the height $2$.', setup: setup(HIGH), impossible: true, check: () => now(), why: 'The new height is $\\frac2{|cz+d|^2}$ with whole numbers $c,d$ that are not both $0$. For $z=2i$ we have $|cz+d|^2=4c^2+d^2\\ge1$.' },
         ],
