@@ -1643,6 +1643,41 @@ const PAGES = [
     quiz: 'as-index',
   },
   {
+    // Automorphic forms, on the teaching patterns.
+    page: 'automorphic-forms-adelic.html',
+    interact: [
+      { widget: 'w-au-place', click: '#au-m [data-v="h"]' },
+      { widget: 'w-au-lift', click: '#au-n [data-v="5"]' },
+      { widget: 'w-au-track', range: '#au-r' },
+      { widget: 'w-au-mean', range: '#au-y' },
+      { widget: 'w-au-par', range: '#au-l' },
+      { widget: 'w-au-level', range: '#au-v' },
+      { widget: 'w-au-euler', range: '#au-k' },
+      { widget: 'w-au-const', range: '#au-w' },
+      { widget: 'w-au-sym', range: '#au-h' },
+    ],
+    quiz: 'gl2-adelic-group',
+  },
+  {
+    // Advanced complex analysis, on the teaching patterns.
+    page: 'advanced-complex-analysis.html',
+    interact: [
+      { widget: 'w-cx-growth', range: '#cx-r' },
+      { widget: 'w-cx-near', range: '#cx-e' },
+      { widget: 'w-cx-bloch', range: '#cx-n' },
+      { widget: 'w-cx-zeros', range: '#cx-k' },
+      { widget: 'w-cx-poles', range: '#cx-p' },
+      { widget: 'w-cx-sector', range: '#cx-a' },
+      { widget: 'w-cx-circles', range: '#cx-s' },
+      { widget: 'w-cx-count', range: '#cx-c' },
+      { widget: 'w-cx-edge', range: '#cx-t' },
+      { widget: 'w-cx-kernel', range: '#cx-u' },
+      { widget: 'w-cx-ellipse', range: '#cx-m' },
+      { widget: 'w-cx-shell', range: '#cx-j' },
+    ],
+    quiz: 'aca-overview',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
