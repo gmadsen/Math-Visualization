@@ -119,18 +119,18 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 
 ### Probability & statistics
 - [Probability theory](https://gmadsen.github.io/Math-Visualization/probability-theory.html) — measure-theoretic foundations, expectation, independence, limit theorems, characteristic functions
-- [Stochastic processes and martingales](https://gmadsen.github.io/Math-Visualization/stochastic-processes-and-martingales.html) — filtrations, Markov chains, martingale convergence, optional stopping
+- [Stochastic processes and martingales](https://gmadsen.github.io/Math-Visualization/stochastic-processes-and-martingales.html) — what a player knows, fair games, when to stop, walks between two walls, Doob\'s theorems, martingales made of Brownian motion
 - [Stochastic calculus](https://gmadsen.github.io/Math-Visualization/stochastic-calculus.html) — Brownian motion, Itô integral, SDEs, Girsanov, Feynman–Kac
 - [Stochastic PDEs](https://gmadsen.github.io/Math-Visualization/stochastic-pdes.html) — space-time white noise, the stochastic heat equation, mild solutions, roughness and scaling, multiplicative noise, the KPZ equation, Wick renormalization, regularity structures, stochastic quantization
-- [Random walks and mixing](https://gmadsen.github.io/Math-Visualization/random-walks-and-mixing.html) — recurrence, return times, mixing time, spectral gap, expander mixing
+- [Random walks and mixing](https://gmadsen.github.io/Math-Visualization/random-walks-and-mixing.html) — transition matrices, stationary distributions, mixing time, spectral gap, coupling, Markov chain Monte Carlo
 - [Percolation](https://gmadsen.github.io/Math-Visualization/percolation.html) — critical probability, path counting and the Peierls argument, trees and branching processes, duality and the value one half, the giant component, universality
 - [Queueing theory](https://gmadsen.github.io/Math-Visualization/queueing-theory.html) — Lindley's recursion, Little's law, Poisson arrivals and the bus paradox, M/M/1 and M/M/c, Erlang's loss formula, Pollaczek–Khinchine, shortest job first, Burke's and Jackson's theorems
 - [Extreme value theory](https://gmadsen.github.io/Math-Visualization/extreme-value-theory.html) — the law of a maximum, records, the Gumbel limit, the Fisher–Tippett–Gnedenko theorem, domains of attraction, return periods, peaks over a threshold, one big jump, the extremal index
 - [Information theory](https://gmadsen.github.io/Math-Visualization/information-theory.html) — entropy, KL divergence, mutual information, Shannon coding, AEP, Fisher–Cramér–Rao
-- [Large deviations](https://gmadsen.github.io/Math-Visualization/large-deviations.html) — Cramér, Sanov, Varadhan's lemma, rate functions
+- [Large deviations](https://gmadsen.github.io/Math-Visualization/large-deviations.html) — Cramér, Sanov, Gärtner–Ellis, rate functions, rare paths
 - [Mathematical statistics](https://gmadsen.github.io/Math-Visualization/mathematical-statistics.html) — sufficiency, MLE, Cramér–Rao, asymptotic normality, hypothesis tests
 - [Linear models and the design of experiments](https://gmadsen.github.io/Math-Visualization/linear-models.html) — least squares as a projection, the Gauss–Markov theorem, error bars, several predictors, leverage, analysis of variance, shrinkage, planning experiments
-- [High-dimensional geometry](https://gmadsen.github.io/Math-Visualization/high-dimensional-geometry.html) — concentration of measure, Johnson–Lindenstrauss, isoperimetry, random projections
+- [High-dimensional geometry](https://gmadsen.github.io/Math-Visualization/high-dimensional-geometry.html) — where the volume of a ball lies, almost round slices of a cube, random projections (Johnson–Lindenstrauss), concentration of measure
 - [Random matrix theory](https://gmadsen.github.io/Math-Visualization/random-matrix-theory.html) — eigenvalue statistics of large random matrices: Wigner's semicircle, Marchenko–Pastur, Tracy–Widom universality, Voiculescu's free probability, and the Katz–Sarnak dictionary between $L$-function families and random-matrix ensembles.
 - [Computational molecular biology](https://gmadsen.github.io/Math-Visualization/computational-molecular-biology.html) — sequence alignment (Needleman–Wunsch, Smith–Waterman), suffix arrays and the Burrows–Wheeler transform, HMMs and Viterbi, phylogenetic inference (UPGMA, neighbor-joining, Felsenstein pruning), the coalescent in inference, RNA secondary-structure DP, and protein contact maps
 
