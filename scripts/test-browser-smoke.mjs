@@ -1678,6 +1678,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Ergodic theory, on the teaching patterns.
+    page: 'ergodic-theory.html',
+    interact: [
+      { widget: 'w-ey-before', range: '#ey-a' },
+      { widget: 'w-ey-shares', range: '#ey-n' },
+    ],
+    quiz: 'et-measure-preserving',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

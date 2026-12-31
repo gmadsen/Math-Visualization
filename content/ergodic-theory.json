@@ -1,56 +1,54 @@
 {
   "topic": "ergodic-theory",
   "title": "Ergodic theory",
-  "hero": "<section class=\"hero\">\n  <h1>Ergodic theory</h1>\n  <p class=\"sub\">The long-run statistics of measure-preserving dynamics: recurrence, ergodicity and Birkhoff’s theorem, the mixing hierarchy, Kolmogorov–Sinai entropy, and Weyl equidistribution.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Ergodic theory</h1>\n  <p class=\"sub\">A point moves by the same rule again and again. We often can't predict where it will be after a million steps. But we can ask how much of its time it spends in each region. Ergodic theory studies such averages, and it asks when all orbits agree on them.</p>\n</section>",
   "sections": [
     {
       "id": "mpt",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mpt\">\n<h2>1. Measure-preserving transformations</h2>\n<p>Ergodic theory is the study of the long-run statistics of a dynamical system that preserves a measure. The basic object is a <strong>measure-preserving system</strong> $(X,\\mathcal{B},\\mu,T)$: a probability space together with a map $T$ such that</p>\n<p>$$\\mu(T^{-1}A)=\\mu(A)\\qquad\\text{for every measurable }A.$$</p>\n<p>The invariant measure $\\mu$ is exactly what makes time averages meaningful. Three running examples: the <em>circle rotation</em> $Tx=x+\\alpha\\bmod1$, the <em>doubling map</em> $Tx=2x\\bmod1$, and the <em>Bernoulli shift</em> on sequences. Linearly, $T$ induces the <strong>Koopman operator</strong> $f\\mapsto f\\circ T$, a unitary on $L^2(\\mu)$ — the bridge to spectral methods.</p>\n"
+          "html": "<section id=\"mpt\">\n<h2>1. Maps that keep sizes</h2>\n<p>Let $X$ be a space with a <a href=\"./measure-theory.html#sigma\">measure</a> $\\mu$ of total size $1$. We think of $\\mu(A)$ as the probability that a random point lies in $A$. A map $T:X\\to X$ describes one step of a motion. We say that $T$ <strong>preserves the measure</strong> if <p style=\"text-align:center\">$\\displaystyle \\mu(T^{-1}A)=\\mu(A)\\qquad\\text{for each measurable set }A .$</p> Here $T^{-1}A$ is the <strong>preimage</strong>: the set of all points that $T$ sends into $A$.</p>\n<p>Why do we use the preimage and not the image? If $x$ is a random point, then $Tx$ lies in $A$ exactly if $x$ lies in $T^{-1}A$. So the condition says: after one step the random point has the same distribution as before. We test three maps of the interval $[0,1)$ with the usual length.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "average-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 240,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-mpt",
-            "svgId": "mpt-svg",
-            "outputId": "mpt-out",
-            "title": "A circle rotation orbit",
-            "hint": "rational vs irrational α",
-            "viewBox": "0 0 640 240",
-            "svgTitle": "Orbit of a circle rotation, periodic for rational alpha and dense for irrational",
-            "sliders": [
-              {
-                "id": "mpt-a",
-                "outId": "mpt-a-lbl",
-                "label": "rotation $\\alpha$",
-                "min": 0,
-                "max": 1,
-                "step": 0.001,
-                "init": 0.618
-              },
-              {
-                "id": "mpt-n",
-                "outId": "mpt-n-lbl",
-                "label": "iterates $N$",
-                "min": 1,
-                "max": 400,
-                "step": 1,
-                "init": 120
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#mpt-svg'), out=$('#mpt-out');\n  const av=$('#mpt-a'), aL=$('#mpt-a-lbl'), nv=$('#mpt-n'), nL=$('#mpt-n-lbl');\n  const cx=320, cy=130, R=100;\n  function nearRational(a){ // detect small-denominator rational\n    for(let q=2;q<=12;q++){ const p=Math.round(a*q); if(Math.abs(a-p/q)<0.004) return p+'/'+q; } return null; }\n  function render(){\n    svg.innerHTML='';\n    const a=+av.value, N=Math.round(+nv.value);\n    aL.textContent='rotation α = '+a.toFixed(3); nL.textContent='iterates N = '+N;\n    svg.appendChild(SVG('circle',{cx:cx,cy:cy,r:R,fill:'none',stroke:'var(--line)','stroke-width':1.5}));\n    const seen={};\n    for(let k=0;k<N;k++){ const x=((k*a)%1+1)%1; const key=x.toFixed(3); seen[key]=1;\n      const th=2*Math.PI*x - Math.PI/2;\n      svg.appendChild(SVG('circle',{cx:cx+R*Math.cos(th),cy:cy+R*Math.sin(th),r:3.2,fill:'var(--cyan)','fill-opacity':0.75}));\n    }\n    const rat=nearRational(a), distinct=Object.keys(seen).length;\n    const lab=function(x,y,t,c){const e=SVG('text',{x:x,y:y,'text-anchor':'middle','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(cx,cy-R-12,'circle  ℝ/ℤ','var(--mute)');\n    out.textContent='circle rotation  Tx = x + α (mod 1)  — preserves Lebesgue measure: μ(T⁻¹A)=μ(A)\\n'\n      +'orbit {0, α, 2α, …, (N−1)α} mod 1:  '+distinct+' distinct points among '+N+' iterates\\n'\n      +(rat ? 'α ≈ '+rat+' (rational): the orbit is PERIODIC — it lands on finitely many points and never fills the circle.'\n            : 'α looks irrational: the orbit never repeats and fills the circle densely (and equidistributes — see §3, §6).');\n  }\n  av.addEventListener('input',render); nv.addEventListener('input',render); render();\n"
+            "widgetId": "w-ey-before",
+            "title": "Does the map keep lengths?",
+            "hint": "choose a map and an interval $A$ on the vertical axis (yellow); blue: its preimage on the horizontal axis",
+            "figure": "before",
+            "controls": "<div class=\"row\" id=\"ey-m\" role=\"group\" aria-label=\"The map\"><button type=\"button\" data-v=\"d\">$2x$ mod $1$</button><button type=\"button\" data-v=\"r\">$x+\\frac5{16}$ mod $1$</button><button type=\"button\" data-v=\"l\">$4x(1-x)$</button></div><div class=\"row\"><label for=\"ey-a\">begin</label><input id=\"ey-a\" type=\"range\" min=\"0\" max=\"15\" step=\"1\" value=\"4\" aria-label=\"The beginning of the interval\"><span id=\"ey-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ey-l\">length</label><input id=\"ey-l\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The length of the interval\"><span id=\"ey-l-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mpt"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The image under $x\\mapsto2x$ is twice as long as a short interval, but the preimage has the same length. So this map preserves the length, although it stretches everything. The map $4x(1-x)$ does not preserve the length. But it preserves another measure, the one with the density $\\frac1{\\pi\\sqrt{x(1-x)}}$.</p>\n<p>There are many other examples: a rotation of a circle, a shift of a random sequence, and the motion of a <a href=\"./hamiltonians-classical-mechanics.html\">mechanical system</a> without friction in the space of all positions and momenta.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "et-measure-preserving",
+          "html": "<div class=\"quiz\" data-concept=\"et-measure-preserving\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -58,12 +56,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ergodic-theory.html#ergodicity\">Ergodic theory</a> · Ergodicity and Birkhoff's theorem</div>\n    <div><a href=\"./ergodic-theory.html#recurrence\">Ergodic theory</a> · Poincaré recurrence</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ergodic-theory.html#ergodicity\">Ergodic theory</a> · Ergodic maps and Birkhoff's theorem</div>\n    <div><a href=\"./ergodic-theory.html#recurrence\">Ergodic theory</a> · Poincaré's recurrence theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "et-measure-preserving",
-          "html": "<div class=\"quiz\" data-concept=\"et-measure-preserving\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -76,54 +73,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"recurrence\">\n<h2>2. Poincaré recurrence</h2>\n<p>The first theorem of the subject is almost free. <strong>Poincaré recurrence</strong>: in a finite measure-preserving system, for any set $A$ with $\\mu(A)>0$, almost every point of $A$ returns to $A$ — in fact infinitely often.</p>\n<p>The proof is a one-liner. Let $B\\subseteq A$ be the points that never return. Then $B, T^{-1}B, T^{-2}B,\\dots$ are pairwise disjoint and all have measure $\\mu(B)$; infinitely many disjoint sets of equal measure cannot fit in a space of total measure $1$ unless $\\mu(B)=0$. The conclusion is dramatic — a gas in a box must return arbitrarily close to its initial state — but it controls neither the recurrence time (astronomically long) nor anything topological.</p>\n"
+          "html": "<section id=\"recurrence\">\n<h2>2. Every orbit comes back</h2>\n<p>We identify the circle with $[0,1)$ and turn it by the angle $\\sqrt2-1$ of a full circle in each step. We begin in an arc and wait until the point is in the arc again.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "average-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 240,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-rec",
-            "svgId": "rec-svg",
-            "outputId": "rec-out",
-            "title": "Returns to a set A",
-            "hint": "count the comebacks",
-            "viewBox": "0 0 640 240",
-            "svgTitle": "Orbit points returning to a marked arc of the circle",
-            "sliders": [
-              {
-                "id": "rec-a",
-                "outId": "rec-a-lbl",
-                "label": "rotation $\\alpha$",
-                "min": 0,
-                "max": 1,
-                "step": 0.001,
-                "init": 0.618
-              },
-              {
-                "id": "rec-n",
-                "outId": "rec-n-lbl",
-                "label": "iterates $N$",
-                "min": 1,
-                "max": 400,
-                "step": 1,
-                "init": 120
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#rec-svg'), out=$('#rec-out');\n  const av=$('#rec-a'), aL=$('#rec-a-lbl'), nv=$('#rec-n'), nL=$('#rec-n-lbl');\n  const cx=320, cy=130, R=100, arcLen=0.15;\n  function render(){\n    svg.innerHTML='';\n    const a=+av.value, N=Math.round(+nv.value);\n    aL.textContent='rotation α = '+a.toFixed(3); nL.textContent='iterates N = '+N;\n    // draw arc A = [0,arcLen) as a thick highlighted band\n    const a0=-Math.PI/2, a1=-Math.PI/2+2*Math.PI*arcLen;\n    const ax0=cx+R*Math.cos(a0), ay0=cy+R*Math.sin(a0), ax1=cx+R*Math.cos(a1), ay1=cy+R*Math.sin(a1);\n    svg.appendChild(SVG('path',{d:'M'+ax0+' '+ay0+' A '+R+' '+R+' 0 0 1 '+ax1+' '+ay1,fill:'none',stroke:'var(--yellow)','stroke-width':7,'stroke-opacity':0.5}));\n    svg.appendChild(SVG('circle',{cx:cx,cy:cy,r:R,fill:'none',stroke:'var(--line)','stroke-width':1.5}));\n    let returns=0;\n    for(let k=0;k<N;k++){ const x=((k*a)%1+1)%1; const inA=(x<arcLen); if(inA&&k>0) returns++;\n      const th=2*Math.PI*x-Math.PI/2;\n      svg.appendChild(SVG('circle',{cx:cx+R*Math.cos(th),cy:cy+R*Math.sin(th),r:inA?4.5:3,fill:inA?'var(--yellow)':'var(--cyan)','fill-opacity':inA?0.95:0.55}));\n    }\n    const lab=function(x,y,t,c){const e=SVG('text',{x:x,y:y,'text-anchor':'middle','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(cx,cy-R-12,'set A = [0, 0.15)','var(--yellow)');\n    out.textContent='Poincaré recurrence: starting in A (the yellow arc), the orbit keeps coming back to A — infinitely often for a.e. point.\\n'\n      +'returns to A among the first '+N+' iterates:  '+returns+'   (expected ≈ N·μ(A) = '+(N*arcLen).toFixed(1)+', since the rotation is ergodic)\\n'\n      +'the theorem only needs finite measure + invariance — it says nothing about how LONG a return takes.';\n  }\n  av.addEventListener('input',render); nv.addEventListener('input',render); render();\n"
+            "widgetId": "w-ey-back",
+            "title": "When does the point come back?",
+            "hint": "choose the length of the yellow arc and the starting point in it; blue: the points on the way, numbered; green: the first point that lies in the arc again",
+            "figure": "back",
+            "controls": "<div class=\"row\"><label for=\"ey-c\">length</label><input id=\"ey-c\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The length of the arc\"><span id=\"ey-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ey-s\">start</label><input id=\"ey-s\" type=\"range\" min=\"0\" max=\"19\" step=\"1\" value=\"0\" aria-label=\"The place of the starting point in the arc\"><span id=\"ey-s-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-rec"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Recurrence theorem (Poincaré 1890).</strong> Let $T$ preserve a measure $\\mu$ of total size $1$, and let $\\mu(A)\\gt0$. Then almost every point of $A$ comes back to $A$, and even infinitely often.</div>\n<p><strong>Proof.</strong> Let $B$ be the set of points of $A$ that never come back to $A$. If a point lies in both $T^{-m}B$ and $T^{-n}B$ with $m\\lt n$, then after $m$ steps it is in $B$, and $n-m$ steps later it is in $B\\subset A$ again. This contradicts the choice of $B$. So the sets $B,T^{-1}B,T^{-2}B,\\dots$ have no common points. They all have the size $\\mu(B)$, and together at most $1$. So $\\mu(B)=0$. The same argument for $T^2,T^3,\\dots$ gives infinitely many returns.</p>\n<p>The total size must be finite. The map $x\\mapsto x+1$ on the real line preserves the length, but no point comes back to $[0,1)$.</p>\n<p>How long do we wait? Mark Kac found the answer in 1947: if $T$ cannot be split, as we explain in the next section, the mean of the return time over $A$ is $\\frac1{\\mu(A)}$. For a gas in a box, let $A$ be the set of states with all molecules in one half. The theorem says that they return there. But $\\frac1{\\mu(A)}$ is about $2^n$ steps for $n$ molecules. Nobody can wait so long.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
           "concept": "et-poincare-recurrence",
           "html": "<div class=\"quiz\" data-concept=\"et-poincare-recurrence\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -136,69 +122,47 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ergodicity\">\n<h2>3. Ergodicity and Birkhoff’s theorem</h2>\n<p>A system is <strong>ergodic</strong> if every $T$-invariant set has measure $0$ or $1$ — it cannot be split into two invariant pieces. The payoff is <strong>Birkhoff’s pointwise ergodic theorem</strong>: for $f\\in L^1$ and almost every $x$,</p>\n<p>$$\\frac1N\\sum_{k=0}^{N-1}f(T^k x)\\;\\longrightarrow\\;\\int_X f\\,d\\mu.$$</p>\n<p>The <em>time average</em> along a single orbit equals the <em>space average</em> over the whole system — a dynamical strong law of large numbers, and the rigorous form of the physicists’ ergodic hypothesis. For the irrational rotation with $f$ the indicator of an arc, the running time average converges to the arc’s length.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 210,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-birk",
-            "svgId": "birk-svg",
-            "outputId": "birk-out",
-            "title": "Time average → space average",
-            "hint": "grow N, vary the arc",
-            "viewBox": "0 0 640 210",
-            "svgTitle": "Birkhoff time average converging to the space average",
-            "sliders": [
-              {
-                "id": "birk-b",
-                "outId": "birk-b-lbl",
-                "label": "arc length $b$",
-                "min": 0.05,
-                "max": 0.95,
-                "step": 0.01,
-                "init": 0.3
-              },
-              {
-                "id": "birk-n",
-                "outId": "birk-n-lbl",
-                "label": "steps $N$",
-                "min": 10,
-                "max": 3000,
-                "step": 10,
-                "init": 800
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#birk-svg'), out=$('#birk-out');\n  const bv=$('#birk-b'), bL=$('#birk-b-lbl'), nv=$('#birk-n'), nL=$('#birk-n-lbl');\n  const W=640, ox=60, oy=30, w=540, h=150;\n  const alpha=(Math.sqrt(5)-1)/2; // golden, irrational\n  function render(){\n    svg.innerHTML='';\n    const b=+bv.value, N=Math.round(+nv.value);\n    bL.textContent='arc length b = '+b.toFixed(2); nL.textContent='steps N = '+N;\n    // running time average of indicator [0,b) along orbit kα\n    const PX=function(n){ return ox + (n/N)*w; };\n    const PY=function(v){ return oy + (1-v)*h; };\n    // axes\n    svg.appendChild(SVG('line',{x1:ox,y1:oy+h,x2:ox+w,y2:oy+h,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:ox,y1:oy,x2:ox,y2:oy+h,stroke:'var(--line)'}));\n    // target line at b\n    svg.appendChild(SVG('line',{x1:ox,y1:PY(b),x2:ox+w,y2:PY(b),stroke:'var(--yellow)','stroke-dasharray':'5 4'}));\n    let cnt=0, d='', last=0;\n    for(let k=0;k<N;k++){ const x=((k*alpha)%1+1)%1; if(x<b) cnt++; const avg=cnt/(k+1); last=avg;\n      if(k%Math.max(1,Math.floor(N/400))===0||k===N-1) d+=(d?'L':'M')+PX(k+1).toFixed(1)+' '+PY(avg).toFixed(1)+' ';\n    }\n    svg.appendChild(SVG('path',{d:d,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    const lab=function(x,y,t,c,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'start','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(ox+w-4,PY(b)-6,'space average = b = '+b.toFixed(2),'var(--yellow)','end');\n    lab(ox+4,oy+10,'time average  (1/N)Σ 1[0,b)(kα)','var(--cyan)');\n    out.textContent='Birkhoff:  (1/N) Σ f(Tᵏx) → ∫ f dμ  for a.e. x.   Here T = rotation by the golden ratio (irrational, ergodic),\\n'\n      +'f = indicator of [0, '+b.toFixed(2)+'), so the space average is its length b = '+b.toFixed(2)+'.\\n'\n      +'time average after N = '+N+' steps:  '+last.toFixed(4)+'   → converging to b.  (Time average = space average.)';\n  }\n  bv.addEventListener('input',render); nv.addEventListener('input',render); render();\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-birk"
+          "html": "<section id=\"ergodicity\">\n<h2>3. When do all orbits have the same average?</h2>\n<p>How much of its time does an orbit spend in a set $A$? After $N$ steps the share is <p style=\"text-align:center\">$\\displaystyle \\frac1N\\,\\#\\{k\\lt N:\\;T^kx\\in A\\} .$</p> Does it depend on $x$? We take the half circle $A=[0,\\frac12)$ and three rotations: by the angle $\\frac25$, by $\\sqrt2-1$, and by the irrational number $\\frac25+\\frac{\\sqrt2}{5000}$, which is very close to $\\frac25$.</p>"
         },
         {
           "type": "raw",
-          "html": "<p>The plot above tracks how the <em>time average</em> of a function along one orbit converges to its <em>space average</em> — Birkhoff's theorem as a number. Here is the same statement as a picture you steer: <strong>click anywhere on the torus</strong> to drop an initial point and watch its forward orbit under a measure-preserving map. Under an <strong>ergodic</strong> map — an irrational rotation — the single orbit <em>equidistributes</em>: its points fill every region in proportion to area, so the time average of any observable equals the space average. <strong>Arnold's cat map</strong> is <em>mixing</em> — a stronger property that scrambles whole regions, not just single orbits (you met it in §4); a single orbit still equidistributes, much as the rotation does. But a <strong>rational</strong> rotation traps the orbit in a finite periodic set — the time average sees only those few points and never the whole torus, so the map is <em>not</em> ergodic. Cycle through the maps and extend the orbit; the coverage readout tracks the orbit’s <em>support</em> filling the torus — the geometric shadow of the time average reaching the space average (full coverage hints at ergodicity rather than proving it).</p>"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "torus-orbit-explorer",
+          "slug": "average-planes",
           "params": {
-            "widgetId": "w-torb",
-            "svgId": "torb-svg",
-            "outputId": "torb-out",
-            "title": "Steer an orbit: equidistribution on the torus",
-            "hint": "click to seed; ergodic orbits fill the torus, periodic ones don’t",
-            "svgTitle": "A forward orbit under a measure-preserving map of the 2-torus, equidistributing for an ergodic map and staying periodic for a rational rotation"
+            "widgetId": "w-ey-shares",
+            "title": "Do two orbits have the same average?",
+            "hint": "choose an angle, two starting points and the number $N$ of steps; the curves show the share of the time in the half circle for both points; across: the number of steps, on a logarithmic scale",
+            "figure": "shares",
+            "controls": "<div class=\"row\" id=\"ey-r\" role=\"group\" aria-label=\"The angle\"><span class=\"small\">angle</span><button type=\"button\" data-v=\"r\">$\\frac25$</button><button type=\"button\" data-v=\"i\">$\\sqrt2-1$</button><button type=\"button\" data-v=\"n\">close to $\\frac25$</button></div><div class=\"row\"><label for=\"ey-x\">blue</label><input id=\"ey-x\" type=\"range\" min=\"0\" max=\"19\" step=\"1\" value=\"0\" aria-label=\"The first starting point\"><span id=\"ey-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ey-y\">orange</label><input id=\"ey-y\" type=\"range\" min=\"0\" max=\"19\" step=\"1\" value=\"1\" aria-label=\"The second starting point\"><span id=\"ey-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ey-n\">$N$</label><input id=\"ey-n\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number of steps\"><span id=\"ey-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-torb"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For the angle $\\frac25$ the circle splits. The set of all points whose orbit has $3$ points in $A$ is invariant, and it has the size $\\frac12$. We call $T$ <strong>ergodic</strong> if this does not happen: each set $E$ with $T^{-1}E=E$ has the size $0$ or $1$.</p>\n<div class=\"ok\"><strong>Ergodic theorem (Birkhoff 1931).</strong> Let $T$ preserve $\\mu$ and be ergodic, and let $f$ be a function with $\\int|f|\\,d\\mu\\lt\\infty$. Then for almost every $x$ <p style=\"text-align:center\">$\\displaystyle \\frac1N\\sum_{k=0}^{N-1}f(T^kx)\\;\\longrightarrow\\;\\int f\\,d\\mu .$</p></div>\n<p>On the left we follow one point for a long time. On the right we take the average over the whole space at one moment. For a sequence of independent random numbers and the shift this is the strong <a href=\"./probability-theory.html#lln\">law of large numbers</a>.</p>\n<p><strong>A rotation by an irrational angle $\\alpha$ is ergodic.</strong> Let $E$ be invariant, and write its indicator function as a Fourier series $\\sum c_ke^{2\\pi ikx}$. Invariance gives $c_k=c_ke^{2\\pi ik\\alpha}$. Since $k\\alpha$ is not a whole number for $k\\ne0$, all these $c_k$ are $0$. So the function is constant almost everywhere, and $E$ has the size $0$ or $1$.</p>\n<p>The figure also shows a limit of experiments. The first $100$ steps look almost the same for $\\frac25$ and for the irrational angle nearby. But one map is ergodic and the other one is not. No finite piece of an orbit can prove that a map is ergodic. We need an argument like the one above.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "et-ergodicity",
+          "html": "<div class=\"quiz\" data-concept=\"et-ergodicity\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -206,12 +170,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ergodic-theory.html#equidistribution\">Ergodic theory</a> · Equidistribution and homogeneous dynamics</div>\n    <div><a href=\"./ergodic-theory.html#entropy\">Ergodic theory</a> · Kolmogorov–Sinai entropy</div>\n    <div><a href=\"./ergodic-theory.html#mixing\">Ergodic theory</a> · Mixing and the ergodic hierarchy</div>\n    <div><a href=\"./geometry-of-numbers.html#space\">Geometry of numbers</a> · The space of lattices</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ergodic-theory.html#equidistribution\">Ergodic theory</a> · Equidistributed sequences and Weyl's criterion</div>\n    <div><a href=\"./ergodic-theory.html#mixing\">Ergodic theory</a> · Mixing maps</div>\n    <div><a href=\"./ergodic-theory.html#entropy\">Ergodic theory</a> · The entropy of a measure-preserving map</div>\n    <div><a href=\"./geometry-of-numbers.html#space\">Geometry of numbers</a> · The space of lattices</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "et-ergodicity",
-          "html": "<div class=\"quiz\" data-concept=\"et-ergodicity\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -224,45 +187,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mixing\">\n<h2>4. Mixing and the ergodic hierarchy</h2>\n<p>Ergodicity is the weakest of a whole ladder of randomness conditions. A system is <strong>mixing</strong> if</p>\n<p>$$\\mu(T^{-n}A\\cap B)\\;\\longrightarrow\\;\\mu(A)\\,\\mu(B),$$</p>\n<p>so any set, evolved forward, becomes asymptotically independent of every other — a drop of dye spreads to uniform grey. Mixing implies ergodic but not conversely: the irrational rotation is ergodic yet an arc stays an arc, never spreading. The full hierarchy is Bernoulli $\\Rightarrow$ Kolmogorov $\\Rightarrow$ mixing $\\Rightarrow$ weak mixing $\\Rightarrow$ ergodic. Arnold’s cat map $T(x,y)=(2x+y,\\,x+y)\\bmod1$ sits near the top — watch a clustered blob shred and fill the torus.</p>\n"
+          "html": "<section id=\"mixing\">\n<h2>4. Forgetting the beginning</h2>\n<p>An ergodic map does not need to look random. A rotation moves the whole circle without changing any distance. We now ask for more: after many steps the map should forget where a point began.</p>\n<p>Let $A=[0,\\frac12)$ and $B=[0,\\frac13)$. We begin in $B$. How probable is it to be in $A$ after $n$ steps? The set of points in $B$ with $T^nx\\in A$ is $T^{-n}A\\cap B$. If both events were independent, it would have the size $\\mu(A)\\,\\mu(B)=\\frac16$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "average-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 260,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-mix",
-            "svgId": "mix-svg",
-            "outputId": "mix-out",
-            "title": "Arnold’s cat map mixes the torus",
-            "hint": "iterate and watch it spread",
-            "viewBox": "0 0 640 260",
-            "svgTitle": "A clustered set spreading over the torus under the cat map",
-            "sliders": [
-              {
-                "id": "mix-n",
-                "outId": "mix-n-lbl",
-                "label": "iterations $n$",
-                "min": 0,
-                "max": 10,
-                "step": 1,
-                "init": 0
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#mix-svg'), out=$('#mix-out');\n  const nv=$('#mix-n'), nL=$('#mix-n-lbl');\n  const ox=200, oy=20, S=200; // unit square on screen\n  // initial cluster: grid of points in [0.40,0.55]^2\n  const pts0=[]; for(let i=0;i<22;i++)for(let k=0;k<22;k++){ pts0.push([0.40+0.15*i/21, 0.40+0.15*k/21]); }\n  function render(){\n    svg.innerHTML='';\n    const n=Math.round(+nv.value); nL.textContent='cat-map iterations n = '+n;\n    // square outline\n    svg.appendChild(SVG('rect',{x:ox,y:oy,width:S,height:S,fill:'none',stroke:'var(--line)'}));\n    for(const p0 of pts0){ let x=p0[0], y=p0[1];\n      for(let it=0;it<n;it++){ const nx=(2*x+y)%1, ny=(x+y)%1; x=nx; y=ny; }\n      svg.appendChild(SVG('circle',{cx:ox+x*S,cy:oy+(1-y)*S,r:1.6,fill:'var(--cyan)','fill-opacity':0.7}));\n    }\n    const lab=function(x,y,t,c){const e=SVG('text',{x:x,y:y,'text-anchor':'middle','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(ox+S/2,oy+S+20,'unit torus  [0,1)²','var(--mute)');\n    out.textContent='Arnold’s cat map  T(x,y) = (2x+y, x+y) mod 1 — a mixing (in fact Bernoulli) automorphism of the torus.\\n'\n      +'a small clustered blob of '+pts0.length+' points, iterated '+n+' time(s): it stretches along the unstable direction and folds back,\\n'\n      +'spreading to fill the torus uniformly. Mixing: μ(T⁻ⁿA ∩ B) → μ(A)μ(B) — all memory of the initial location is lost.';\n  }\n  nv.addEventListener('input',render); render();\n"
+            "widgetId": "w-ey-mix",
+            "title": "Does the map forget where a point began?",
+            "hint": "choose a map and the number $n$ of steps; stripes: all points that land in $A$ after $n$ steps; green: those of them in $B$; below: the length of the green part for each $n$, and the product $\\frac16$ (dashed)",
+            "figure": "mix",
+            "controls": "<div class=\"row\" id=\"ey-f\" role=\"group\" aria-label=\"The map\"><button type=\"button\" data-v=\"r\">rotation by $\\sqrt2-1$</button><button type=\"button\" data-v=\"d\">$2x$ mod $1$</button></div><div class=\"row\"><label for=\"ey-j\">$n$</label><input id=\"ey-j\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The number of steps\"><span id=\"ey-j-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mix"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>$T$ is called <strong>mixing</strong> if <p style=\"text-align:center\">$\\displaystyle \\mu(T^{-n}A\\cap B)\\to\\mu(A)\\,\\mu(B)\\qquad\\text{for all measurable }A,B .$</p> Every mixing map is ergodic: if $T^{-1}E=E$, take $A=B=E$. This gives $\\mu(E)=\\mu(E)^2$, so $\\mu(E)$ is $0$ or $1$. A rotation is never mixing.</p>\n<p>Ergodic means exactly that the <em>averages</em> of the numbers $\\mu(T^{-n}A\\cap B)$ over $n=0,\\dots,N-1$ tend to $\\mu(A)\\,\\mu(B)$. Between the two there is <strong>weak mixing</strong>: the averages of $|\\mu(T^{-n}A\\cap B)-\\mu(A)\\mu(B)|$ tend to $0$.</p>\n<p>These properties can be seen in the <a href=\"./functional-analysis.html#hilbert\">Hilbert space</a> $L^2(\\mu)$. The map $f\\mapsto f\\circ T$ preserves scalar products. $T$ is ergodic exactly if only the constants are fixed, and weakly mixing exactly if there are no other eigenfunctions at all. For a rotation each $e^{2\\pi ikx}$ is an eigenfunction.</p>\n<p>An old question about mixing is still open. Vladimir Rokhlin asked in 1949: if $T$ is mixing for two sets, is it also mixing for three? That means $\\mu(A\\cap T^{-m}B\\cap T^{-m-n}C)\\to\\mu(A)\\mu(B)\\mu(C)$ as $m,n\\to\\infty$. As of December 2026 we know of no proof and of no counterexample.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
           "concept": "et-mixing",
           "html": "<div class=\"quiz\" data-concept=\"et-mixing\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -275,40 +236,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"entropy\">\n<h2>5. Kolmogorov–Sinai entropy</h2>\n<p>How much information does a system generate per step? The <strong>Kolmogorov–Sinai entropy</strong> $h(T)$ answers this: it is the supremum over finite partitions $P$ of</p>\n<p>$$h(T,P)=\\lim_{n\\to\\infty}\\frac1n\\,H\\!\\Big(\\bigvee_{k=0}^{n-1}T^{-k}P\\Big),$$</p>\n<p>built from the Shannon entropy $H$. It measures how fast initially-indistinguishable orbits separate as the partition is refined. The Bernoulli$(p_1,\\dots,p_m)$ shift has $h=-\\sum p_i\\log p_i$, maximal for the uniform distribution. Entropy is a conjugacy invariant — and by <strong>Ornstein’s theorem</strong> a <em>complete</em> one for Bernoulli shifts: equal entropy forces isomorphism.</p>\n"
+          "html": "<section id=\"entropy\">\n<h2>5. How much is new in each step?</h2>\n<p>We observe a point, but only roughly. In each step we only see in which half of the circle it is. After $n$ steps we have a record of $n$ letters. How much does it tell us about the starting point?</p>\n<p>All starting points with the same record form a piece of the circle. If the pieces have the lengths $p_1,p_2,\\dots$, the <a href=\"./information-theory.html#entropy\">information</a> in the record is $H_n=-\\sum p_i\\log_2p_i$ bits.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "average-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 210,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-ent",
-            "svgId": "ent-svg",
-            "outputId": "ent-out",
-            "title": "Entropy of the Bernoulli(p) shift",
-            "hint": "drag p",
-            "viewBox": "0 0 640 210",
-            "svgTitle": "Binary entropy function, maximal at p = 1/2",
-            "sliders": [
-              {
-                "id": "ent-p",
-                "outId": "ent-p-lbl",
-                "label": "probability $p$",
-                "min": 0.01,
-                "max": 0.99,
-                "step": 0.01,
-                "init": 0.5
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#ent-svg'), out=$('#ent-out');\n  const pv=$('#ent-p'), pL=$('#ent-p-lbl');\n  const W=640, ox=70, oy=25, w=500, h=150;\n  function H(p){ if(p<=0||p>=1) return 0; return -p*Math.log2(p)-(1-p)*Math.log2(1-p); }\n  function render(){\n    svg.innerHTML='';\n    const p=+pv.value; pL.textContent='Bernoulli p = '+p.toFixed(2);\n    const PX=function(pp){ return ox+pp*w; }, PY=function(v){ return oy+(1-v)*h; };\n    svg.appendChild(SVG('line',{x1:ox,y1:oy+h,x2:ox+w,y2:oy+h,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:ox,y1:oy,x2:ox,y2:oy+h,stroke:'var(--line)'}));\n    let d='';for(let i=0;i<=200;i++){ const pp=i/200; d+=(i?'L':'M')+PX(pp).toFixed(1)+' '+PY(H(pp)).toFixed(1)+' '; }\n    svg.appendChild(SVG('path',{d:d,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    const hp=H(p);\n    svg.appendChild(SVG('line',{x1:PX(p),y1:oy,x2:PX(p),y2:oy+h,stroke:'var(--yellow)','stroke-dasharray':'4 3'}));\n    svg.appendChild(SVG('circle',{cx:PX(p),cy:PY(hp),r:4.5,fill:'var(--yellow)'}));\n    const lab=function(x,y,t,c,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'start','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(ox,oy-8,'h = H(p) bits','var(--cyan)'); lab(PX(0.5),oy+h+18,'p = 0.5','var(--mute)','middle');\n    lab(ox+w-2,oy+h+18,'p','var(--mute)','end');\n    out.textContent='KS entropy of the Bernoulli(p, 1−p) shift  h = −p log₂p − (1−p)log₂(1−p)\\n'\n      +'at p = '+p.toFixed(2)+':  h = '+hp.toFixed(4)+' bits per step\\n'\n      +'maximal (1 bit) at p = 0.5 (fair coin, most unpredictable); h → 0 as p → 0 or 1 (deterministic). Entropy is a complete invariant for Bernoulli shifts (Ornstein).';\n  }\n  pv.addEventListener('input',render); render();\n"
+            "widgetId": "w-ey-bits",
+            "title": "How much do we learn in each step?",
+            "hint": "choose a map and the number $n$ of observations; top: the pieces with the same record; below: $H_n$ in bits, for $n=1,\\dots,10$",
+            "figure": "bits",
+            "controls": "<div class=\"row\" id=\"ey-g\" role=\"group\" aria-label=\"The map\"><button type=\"button\" data-v=\"d\">$2x$ mod $1$</button><button type=\"button\" data-v=\"r\">rotation by $\\sqrt2-1$</button></div><div class=\"row\"><label for=\"ey-t\">$n$</label><input id=\"ey-t\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"2\" aria-label=\"The number of steps\"><span id=\"ey-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ent"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The <strong>entropy</strong> of $T$ is the information per step in the long run: <p style=\"text-align:center\">$\\displaystyle h(T)=\\sup_P\\;\\lim_{n\\to\\infty}\\frac{H_n(P)}n .$</p> Here $P$ runs over all ways to divide $X$ into finitely many measurable pieces, not only into two halves. For $2x$ the entropy is $1$ bit, for a rotation it is $0$: from the past we can predict the next letter better and better.</p>\n<p>Two maps are <strong>isomorphic</strong> if a measure-preserving bijection, defined almost everywhere, turns one into the other. Then they have the same entropy. Andrei Kolmogorov used this in 1958. Throw a fair coin infinitely often in both directions of time and shift the sequence. The entropy is $1$ bit. For a fair die with three sides it is $\\log_23\\approx1.58$ bits. So these shifts are not isomorphic. All other invariants known before were the same for both.</p>\n<div class=\"ok\"><strong>Theorem (Ornstein 1970).</strong> Two shifts of independent random letters, infinite in both directions of time, are isomorphic exactly if they have the same entropy.</div>\n<p>For example, letters with the probabilities $\\frac14,\\frac14,\\frac14,\\frac14$ and letters with $\\frac12,\\frac18,\\frac18,\\frac18,\\frac18$ both have $2$ bits.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -321,6 +276,14 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "</section>\n"
         }
       ]
@@ -330,49 +293,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"equidistribution\">\n<h2>6. Equidistribution and homogeneous dynamics</h2>\n<p>When a system is <strong>uniquely ergodic</strong> — it has exactly one invariant probability measure — <em>every</em> orbit equidistributes, with no exceptional starting points. The model case is <strong>Weyl’s theorem</strong>: for irrational $\\alpha$ the sequence $\\{n\\alpha\\bmod1\\}$ equidistributes in $[0,1)$, proved by the exponential-sum criterion $\\frac1N\\sum_{n\\le N}e^{2\\pi i k n\\alpha}\\to0$ for all $k\\neq0$.</p>\n<p>The modern theory lives on homogeneous spaces $G/\\Gamma$: <strong>Ratner’s theorems</strong> classify the invariant measures and orbit closures of unipotent flows, an astonishing rigidity that resolved the Oppenheim conjecture on values of quadratic forms and now drives much of analytic number theory.</p>\n"
+          "html": "<section id=\"equidistribution\">\n<h2>6. Every orbit, not almost every</h2>\n<p>Birkhoff's theorem says nothing about one given point. It could be one of the exceptions. For $x\\mapsto2x$ there are many: the point $0$ never moves. For some maps there are none.</p>\n<p>A sequence $x_1,x_2,\\dots$ in $[0,1)$ is <strong>equidistributed</strong> if the share of its first $N$ members in each interval tends to the length of the interval. We test three sequences, always taken mod $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "average-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 210,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-equi",
-            "svgId": "equi-svg",
-            "outputId": "equi-out",
-            "title": "Weyl equidistribution of {nα}",
-            "hint": "irrational fills, rational clumps",
-            "viewBox": "0 0 640 210",
-            "svgTitle": "Histogram of fractional parts of n alpha approaching uniform",
-            "sliders": [
-              {
-                "id": "equi-a",
-                "outId": "equi-a-lbl",
-                "label": "$\\alpha$",
-                "min": 0,
-                "max": 1,
-                "step": 0.001,
-                "init": 0.618
-              },
-              {
-                "id": "equi-n",
-                "outId": "equi-n-lbl",
-                "label": "terms $N$",
-                "min": 10,
-                "max": 4000,
-                "step": 10,
-                "init": 1000
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#equi-svg'), out=$('#equi-out');\n  const av=$('#equi-a'), aL=$('#equi-a-lbl'), nv=$('#equi-n'), nL=$('#equi-n-lbl');\n  const W=640, ox=50, oy=25, w=540, h=150, bins=20;\n  function nearRational(a){ for(let q=2;q<=12;q++){ const p=Math.round(a*q); if(Math.abs(a-p/q)<0.004) return p+'/'+q; } return null; }\n  function render(){\n    svg.innerHTML='';\n    const a=+av.value, N=Math.round(+nv.value);\n    aL.textContent='α = '+a.toFixed(3); nL.textContent='terms N = '+N;\n    const cnt=new Array(bins).fill(0);\n    for(let n=1;n<=N;n++){ const x=((n*a)%1+1)%1; let b=Math.floor(x*bins); if(b>=bins)b=bins-1; cnt[b]++; }\n    const ideal=N/bins; let maxdev=0;\n    const bw=w/bins;\n    for(let i=0;i<bins;i++){ maxdev=Math.max(maxdev,Math.abs(cnt[i]-ideal)/N);\n      const bh=(cnt[i]/Math.max(1,Math.max.apply(null,cnt)))*h;\n      svg.appendChild(SVG('rect',{x:ox+i*bw+1,y:oy+h-bh,width:bw-2,height:bh,fill:'var(--cyan)','fill-opacity':0.55}));\n    }\n    // ideal level\n    const idealH=(ideal/Math.max(1,Math.max.apply(null,cnt)))*h;\n    svg.appendChild(SVG('line',{x1:ox,y1:oy+h-idealH,x2:ox+w,y2:oy+h-idealH,stroke:'var(--yellow)','stroke-dasharray':'5 4'}));\n    svg.appendChild(SVG('line',{x1:ox,y1:oy+h,x2:ox+w,y2:oy+h,stroke:'var(--line)'}));\n    const lab=function(x,y,t,c,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'start','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(ox+w-2,oy+h-idealH-6,'uniform level N/'+bins,'var(--yellow)','end');\n    lab(ox,oy-8,'histogram of {nα mod 1}, '+bins+' bins','var(--cyan)');\n    const rat=nearRational(a);\n    out.textContent='Weyl equidistribution: {α, 2α, 3α, …} mod 1 over '+N+' terms, binned into '+bins+' cells.\\n'\n      +'max relative bin deviation from uniform: '+(maxdev).toFixed(4)+'\\n'\n      +(rat ? 'α ≈ '+rat+' (rational): the sequence is periodic and piles into a few bins — NOT equidistributed.'\n            : 'α irrational: bins level off toward N/'+bins+' as N grows — the sequence equidistributes (Weyl).');\n  }\n  av.addEventListener('input',render); nv.addEventListener('input',render); render();\n"
+            "widgetId": "w-ey-spread",
+            "title": "Does the sequence fill the interval evenly?",
+            "hint": "choose a sequence and the number $N$ of members; bars: the share in each tenth of the interval, compared with the right share (dashed); each member $x$ is also an arrow $e^{2\\pi ix}$ of length $1$, and the text shows the length of the mean of these arrows",
+            "figure": "spread",
+            "controls": "<div class=\"row\" id=\"ey-q\" role=\"group\" aria-label=\"The sequence\"><button type=\"button\" data-v=\"s\">$n\\sqrt2$</button><button type=\"button\" data-v=\"q\">$n^2\\sqrt2$</button><button type=\"button\" data-v=\"l\">$\\log_{10}n$</button></div><div class=\"row\"><label for=\"ey-w\">$N$</label><input id=\"ey-w\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number of members\"><span id=\"ey-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-equi"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Weyl's criterion (1916).</strong> A sequence is equidistributed exactly if for each whole number $k\\ne0$ <p style=\"text-align:center\">$\\displaystyle \\frac1N\\sum_{n=1}^Ne^{2\\pi ikx_n}\\to0 .$</p></div>\n<p>For $x_n=n\\alpha$ with irrational $\\alpha$ the sum is a geometric series. Its absolute value is at most $\\frac2{|1-e^{2\\pi ik\\alpha}|}$ for all $N$. Divided by $N$ it tends to $0$. So here every orbit is equidistributed. Behind this stands a general fact: the length is the only invariant probability measure of an irrational rotation. Such maps are called <strong>uniquely ergodic</strong>, and for a continuous map of a compact space this property gives the averages of continuous functions for every point.</p>\n<p>The same idea works for much larger spaces. The lattices of size $1$ in $\\mathbb R^n$ form <a href=\"./geometry-of-numbers.html#space\">a space</a> on which matrices act. Marina Ratner proved around 1990 that for actions of a certain kind, called unipotent, each orbit is equidistributed in a simple geometric subset. Some years before, Grigori Margulis had used such orbits to solve a problem on numbers. Let $Q$ be a nondegenerate quadratic form in at least three variables that takes positive and negative values and is not a multiple of a form with rational coefficients. Then the values of $Q$ at whole numbers come arbitrarily close to every real number. This was a conjecture of Alexander Oppenheim.</p>\n<p>Harry Furstenberg found another connection with numbers in 1977. He proved that for each set $A$ with $\\mu(A)\\gt0$ and each $k$ there is an $n\\ge1$ with <p style=\"text-align:center\">$\\displaystyle \\mu(A\\cap T^{-n}A\\cap T^{-2n}A\\cap\\dots\\cap T^{-kn}A)\\gt0 .$</p> For $k=1$ this is Poincaré's theorem. The general case gives a new proof of the <a href=\"./additive-number-theory.html\">theorem of Szemerédi</a>: a set of whole numbers with positive density contains arbitrarily long arithmetic progressions.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -381,16 +329,11 @@
         },
         {
           "type": "raw",
-          "html": "</section>\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<p>Ergodic theory is the measure-theoretic heart of dynamics, and its reach keeps growing: the multiple ergodic averages behind Szemerédi’s theorem on arithmetic progressions, the rigidity of homogeneous flows, and the spectral and operator-algebraic study of the Koopman operator. The frontier includes effective equidistribution rates, the dynamics of moduli spaces (Teichmüller flow), and connections to the KPZ universality class.</p>\n<ul>\n<li><a href=\"./measure-theory.html#sigma\">Measure theory — σ-algebras and measures</a> — the probability space every system lives on.</li>\n<li><a href=\"./probability-theory.html#lln\">Probability — the law of large numbers</a> — Birkhoff’s theorem is its dynamical generalization.</li>\n<li><a href=\"./information-theory.html#entropy\">Information theory — Shannon entropy</a> — the per-step quantity KS entropy is built from.</li>\n<li><a href=\"./dynamical-systems.html#ergodic\">Dynamical systems — ergodicity and invariant measures</a> — the topological/smooth dynamics this measure theory complements.</li>\n<li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — Hilbert spaces</a> — von Neumann’s mean ergodic theorem is a statement about the Koopman operator on $L^2$.</li>\n</ul>\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     }

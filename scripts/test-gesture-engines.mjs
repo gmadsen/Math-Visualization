@@ -286,7 +286,6 @@ const BOOT_ONLY = [
   'complex-map-2d',
   'q-learning-grid-world',
   'sampling-box',
-  'torus-orbit-explorer',
   'unroll-the-cover',
 ];
 

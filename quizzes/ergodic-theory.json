@@ -6,39 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A transformation $T$ of a probability space $(X,\\mathcal{B},\\mu)$ is measure-preserving when:",
+          "q": "When does $T$ preserve the measure $\\mu$?",
           "choices": [
-            "$\\mu(T^{-1}A)=\\mu(A)$ for every measurable set $A$",
-            "$T$ is a bijection",
-            "$T$ is continuous",
-            "$\\mu(T(A))=\\mu(A)$ only for open sets $A$"
+            "If $\\mu(TA)=\\mu(A)$ for all $A$",
+            "If $T$ is a bijection",
+            "If $\\mu(T^{-1}A)=\\mu(A)$ for all $A$",
+            "If $T$ is continuous"
           ],
-          "answer": 0,
-          "explain": "The defining condition is $\\mu(T^{-1}A)=\\mu(A)$ for all $A\\in\\mathcal{B}$ — phrased with preimages so it makes sense even when $T$ is non-invertible (like the doubling map). It says $\\mu$ is invariant under the dynamics, which is exactly what makes time averages well-defined."
+          "answer": 2,
+          "explain": "The preimage tells us which points land in $A$. For $2x$ the images of short intervals are twice as long."
+        },
+        {
+          "type": "numeric",
+          "q": "$T(x)=3x$ mod $1$. How long is the preimage of an interval of length $0.2$?",
+          "answer": 0.2,
+          "tol": 0.001,
+          "explain": "It has three pieces, each a third as long as the interval."
         },
         {
           "type": "mcq",
-          "q": "Which of these is a standard measure-preserving system?",
+          "q": "Which map of $[0,1)$ does not preserve the length?",
           "choices": [
-            "the circle rotation $Tx=x+\\alpha \\bmod 1$ preserving Lebesgue measure",
-            "the map $Tx=2x$ on $\\mathbb{R}$ preserving Lebesgue measure",
-            "the map $Tx=x^2$ on $[0,1]$ preserving Lebesgue measure",
-            "any continuous map of $[0,1]$"
+            "$x^2$",
+            "$2x$ mod $1$",
+            "$x+0.3$ mod $1$",
+            "$1-x$, with $0$ sent to $0$"
           ],
           "answer": 0,
-          "explain": "Rotation by $\\alpha$ just shifts Lebesgue measure to itself, so it is measure-preserving. $Tx=2x$ on $\\mathbb{R}$ doubles lengths (not preserving), and $x^2$ distorts Lebesgue measure on $[0,1]$. (The doubling map $2x\\bmod 1$ on the circle, by contrast, does preserve Lebesgue measure.)"
-        },
+          "explain": "The preimage of $[0,\\frac14)$ is $[0,\\frac12)$."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "The Koopman operator of a measure-preserving system acts on $L^2(\\mu)$ by $Uf=f\\circ T$. What is its key property?",
+          "q": "$T$ preserves $\\mu$, and $x$ is a random point with the distribution $\\mu$. Which distribution has $T(T(x))$?",
           "choices": [
-            "it is an isometry (unitary when $T$ is invertible), because $\\mu$ is $T$-invariant",
-            "it is compact",
-            "it is nilpotent",
-            "it has finite rank"
+            "This depends on $T$",
+            "The uniform one",
+            "It has no distribution",
+            "$\\mu$ again"
           ],
-          "answer": 0,
-          "explain": "Invariance of $\\mu$ gives $\\int|f\\circ T|^2 d\\mu=\\int|f|^2 d\\mu$, so $U$ preserves the $L^2$ norm — an isometry, and unitary if $T$ is invertible. This linearization is the gateway to spectral methods in ergodic theory (and to von Neumann's mean ergodic theorem)."
+          "answer": 3,
+          "explain": "$T(x)$ has the distribution $\\mu$, and we can use the same argument again.",
+          "hint": "What does one step do with the distribution?"
+        },
+        {
+          "type": "numeric",
+          "q": "$T(x)=2x$ mod $1$. How many intervals form the preimage of $[0.1,0.2)$ under four steps, $T^{-4}[0.1,0.2)$?",
+          "answer": 16,
+          "tol": 0.001,
+          "explain": "Each step doubles the number of intervals.",
+          "hint": "One step gives two intervals."
         }
       ]
     },
@@ -47,39 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Poincaré's recurrence theorem guarantees that in a finite measure-preserving system, for any set $A$ with $\\mu(A)>0$:",
+          "q": "What does the recurrence theorem say?",
           "choices": [
-            "almost every point of $A$ returns to $A$ — indeed infinitely often",
-            "every point of $A$ returns to $A$ after a bounded number of steps",
-            "no point of $A$ ever leaves $A$",
-            "the orbit of each point of $A$ is dense in $X$"
+            "Every point returns exactly to its place",
+            "Almost every point of $A$ comes back to $A$ infinitely often",
+            "All points come back at the same time",
+            "Each point visits every set"
           ],
-          "answer": 0,
-          "explain": "Recurrence is an almost-everywhere, infinitely-often statement — but it gives no control on how long the return takes, and it does not say orbits are dense (that is closer to ergodicity). The bound is purely measure-theoretic, not topological."
+          "answer": 1,
+          "explain": "It returns to the set $A$, not necessarily to the same point."
+        },
+        {
+          "type": "numeric",
+          "q": "An ergodic map preserves $\\mu$, and $\\mu(A)=0.05$. What is the mean return time to $A$?",
+          "answer": 20,
+          "tol": 0.001,
+          "explain": "By Kac's theorem it is $\\frac1{\\mu(A)}$."
         },
         {
           "type": "mcq",
-          "q": "What is the essential idea of the proof?",
+          "q": "Why does the theorem fail for $x\\mapsto x+1$ on the real line?",
           "choices": [
-            "the set of points of $A$ that never return has preimages that are pairwise disjoint, so its measure must be $0$ in a finite space",
-            "$T$ is a contraction, so orbits converge",
-            "the orbit visits every set by continuity",
-            "entropy forces returns"
+            "Because the map is not continuous",
+            "Because the total length is infinite",
+            "Because the map is not a bijection",
+            "Because the map does not preserve lengths"
           ],
-          "answer": 0,
-          "explain": "Let $B\\subseteq A$ be the points that never come back. Then $B,T^{-1}B,T^{-2}B,\\dots$ are pairwise disjoint and all have measure $\\mu(B)$; in a space of total measure $1$ infinitely many disjoint equal-measure sets force $\\mu(B)=0$. Finite measure is the crucial hypothesis."
-        },
+          "answer": 1,
+          "explain": "The proof needs that infinitely many disjoint sets of the same positive size have no room."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "A common misreading of recurrence (e.g. for a gas returning near its initial state) is corrected by which fact?",
+          "q": "Where does the proof use that $T$ preserves the measure?",
           "choices": [
-            "recurrence times can be astronomically large, so recurrence has no practical thermodynamic consequence",
-            "recurrence actually fails for gases",
-            "the theorem requires the system to be reversible",
-            "recurrence implies the entropy decreases"
+            "$B$ is measurable",
+            "The sets $T^{-n}B$ are disjoint",
+            "$B$ is a subset of $A$",
+            "The sets $B,T^{-1}B,T^{-2}B,\\dots$ all have the same size"
           ],
-          "answer": 0,
-          "explain": "Poincaré recurrence is a genuine theorem, but for a macroscopic gas the recurrence time vastly exceeds the age of the universe. It coexists with the second law precisely because the return, while certain, is unobservably rare — it does not imply any decrease of entropy."
+          "answer": 3,
+          "explain": "If the sizes could shrink, infinitely many disjoint sets would have room.",
+          "hint": "Compare the sizes of $B$ and $T^{-1}B$."
+        },
+        {
+          "type": "numeric",
+          "q": "$8$ molecules move in a box as if each were in the left half with probability $\\frac12$, independently and at each step. How many steps does it take on average until all of them are in the left half again?",
+          "answer": 256,
+          "tol": 0.001,
+          "explain": "$\\mu(A)=2^{-8}$.",
+          "hint": "How large is the set $A$ of these states?"
         }
       ]
     },
@@ -88,34 +124,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A measure-preserving system is ergodic when:",
+          "q": "When is $T$ ergodic?",
           "choices": [
-            "every $T$-invariant measurable set has measure $0$ or $1$",
-            "every point has a dense orbit",
-            "$T$ is a homeomorphism",
-            "the entropy is positive"
+            "If each invariant set has the size $0$ or $1$",
+            "If each point has a finite orbit",
+            "If $T$ is a rotation",
+            "If all orbits are equal"
           ],
           "answer": 0,
-          "explain": "Ergodicity is the indecomposability condition: $T^{-1}A=A$ forces $\\mu(A)\\in\\{0,1\\}$, so the system cannot be split into two invariant pieces of positive measure. Equivalently, $T$-invariant functions are constant almost everywhere."
+          "explain": "Then the space cannot be split into two invariant parts of positive size."
         },
         {
           "type": "mcq",
-          "q": "Birkhoff's pointwise ergodic theorem states that for an ergodic system and $f\\in L^1(\\mu)$, the time averages $\\frac1N\\sum_{k=0}^{N-1}f(T^kx)$ converge for a.e. $x$ to:",
+          "q": "For which angle is the rotation ergodic?",
           "choices": [
-            "the space average $\\int f\\,d\\mu$",
-            "$f(x)$ itself",
-            "the supremum of $f$",
-            "zero"
+            "$\\frac17$",
+            "$\\frac{355}{113}$",
+            "$\\frac{\\sqrt3}{10}$",
+            "$0.123$"
           ],
-          "answer": 0,
-          "explain": "For an ergodic system the limit of the time averages is the $T$-invariant conditional expectation $\\mathbb{E}[f\\mid \\mathcal{I}]$, which is constant ($=\\int f\\,d\\mu$) precisely because the invariant $\\sigma$-algebra $\\mathcal{I}$ is trivial. This is the rigorous “time average = space average,” a dynamical strong law of large numbers."
+          "answer": 2,
+          "explain": "Only this angle is irrational."
         },
         {
           "type": "numeric",
-          "q": "Take the irrational rotation $Tx=x+\\alpha\\bmod 1$ (ergodic) and $f=\\mathbf{1}_{[0,0.3)}$, the indicator of an arc of length $0.3$. By Birkhoff, what value does the time average $\\frac1N\\sum_{k=0}^{N-1}f(T^kx)$ converge to?",
+          "q": "An ergodic map preserves the length on $[0,1)$. Which share of the time does almost every orbit spend in $[0.2,0.5)$?",
           "answer": 0.3,
           "tol": 0.001,
-          "explain": "The time average converges to the space average $\\int f\\,d\\mu=\\mu([0,0.3))=0.3$ — the long-run fraction of iterates landing in the arc equals the arc's length. This is exactly Weyl equidistribution of $\\{x+k\\alpha\\}$."
+          "explain": "By Birkhoff's theorem it is the length of the interval."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A computer shows $10000$ steps of an orbit, and the averages look right. What do we know?",
+          "choices": [
+            "The map is ergodic",
+            "The map is not ergodic",
+            "Nothing certain about ergodicity: another map with the same first steps may not be ergodic",
+            "The angle is irrational"
+          ],
+          "answer": 2,
+          "explain": "A rational number close to the angle gives almost the same $10000$ steps.",
+          "hint": "Compare $\\frac25$ with a number close to it."
+        },
+        {
+          "type": "numeric",
+          "q": "Rotation by $\\frac14$: which share of the time does the orbit of $x=0.1$ spend in $[0,0.4)$?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "The orbit is $0.1,\\,0.35,\\,0.6,\\,0.85$. Two of the four points lie in the interval.",
+          "hint": "Write down the four points."
         }
       ]
     },
@@ -124,34 +183,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A measure-preserving system is (strong) mixing when, for all measurable $A,B$:",
+          "q": "Which statement is right?",
           "choices": [
-            "$\\mu(T^{-n}A\\cap B)\\to\\mu(A)\\,\\mu(B)$ as $n\\to\\infty$",
-            "$\\mu(T^{-1}A)=\\mu(A)$",
-            "every orbit is dense",
-            "the entropy is zero"
+            "Rotations are mixing",
+            "Every ergodic map is mixing",
+            "Every mixing map is ergodic",
+            "Mixing maps have only finite orbits"
           ],
-          "answer": 0,
-          "explain": "Mixing says that the evolved set $T^{-n}A$ becomes asymptotically independent of any fixed $B$: the overlap factorizes as $\\mu(A)\\mu(B)$. Intuitively a drop of dye spreads uniformly through the fluid, losing all memory of where it started."
+          "answer": 2,
+          "explain": "Take $A=B=E$ for an invariant set $E$."
+        },
+        {
+          "type": "numeric",
+          "q": "$T$ is mixing, $\\mu(A)=0.4$ and $\\mu(B)=0.5$. To which number does $\\mu(T^{-n}A\\cap B)$ tend?",
+          "answer": 0.2,
+          "tol": 0.001,
+          "explain": "To the product of the sizes."
         },
         {
           "type": "mcq",
-          "q": "Which implication holds between mixing and ergodicity?",
+          "q": "Why is a rotation not mixing?",
           "choices": [
-            "mixing implies ergodic, but not conversely",
-            "ergodic implies mixing, but not conversely",
-            "they are equivalent",
-            "neither implies the other"
+            "Because it moves an arc as a whole, so the overlap with another arc does not settle",
+            "Because its angle is irrational",
+            "Because it does not preserve the length",
+            "Because it is not ergodic"
           ],
           "answer": 0,
-          "explain": "Mixing is strictly stronger. The irrational rotation is the standard counterexample: it is ergodic (every orbit equidistributes) yet never mixing — an arc rotated by $n\\alpha$ stays an arc of the same length and never spreads out to become independent of a test set."
+          "explain": "After suitable numbers of steps the overlap is again as large as at the beginning."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$T$ has an eigenfunction $f$ that is not constant: $f(Tx)=c\\,f(x)$ with $|c|=1$. What follows?",
+          "choices": [
+            "$T$ is mixing",
+            "$T$ has entropy $1$",
+            "$T$ is not ergodic",
+            "$T$ is not weakly mixing, and so not mixing"
+          ],
+          "answer": 3,
+          "explain": "An irrational rotation has such functions, and it is ergodic.",
+          "hint": "Think of $e^{2\\pi ix}$ and a rotation."
         },
         {
-          "type": "ordering",
-          "q": "Order these conditions from STRONGEST to WEAKEST in the ergodic hierarchy.",
-          "items": ["Bernoulli", "Kolmogorov (K)", "strong mixing", "weak mixing", "ergodic"],
-          "answer": [0, 1, 2, 3, 4],
-          "explain": "The standard ladder is Bernoulli $\\Rightarrow$ K $\\Rightarrow$ strong mixing $\\Rightarrow$ weak mixing $\\Rightarrow$ ergodic, each implication strict. Bernoulli shifts are the most random; ergodicity is the minimal indecomposability assumption at the bottom."
+          "type": "numeric",
+          "q": "$T(x)=2x$ mod $1$, $A=[0,\\frac12)$ and $B=[0,\\frac14)$. What is the length of $T^{-2}A\\cap B$?",
+          "answer": 0.125,
+          "tol": 0.001,
+          "explain": "After two steps the point is in $A$ if its third binary digit is $0$. $B$ fixes the first two digits.",
+          "hint": "Use binary digits."
         }
       ]
     },
@@ -159,35 +241,58 @@
       "title": "Kolmogorov–Sinai entropy",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Kolmogorov–Sinai entropy $h(T)$ measures:",
-          "choices": [
-            "the asymptotic rate at which the system generates information (orbits become distinguishable under partition refinement)",
-            "the total measure of the space",
-            "the number of fixed points of $T$",
-            "the largest Lyapunov exponent, always exactly"
-          ],
-          "answer": 0,
-          "explain": "KS entropy is the supremum over finite partitions of the per-step growth rate of the Shannon entropy of the refined partition $\\bigvee_{k=0}^{n-1}T^{-k}P$. It quantifies unpredictability — how many bits per step you learn by observing which partition element the orbit visits. (For nice systems Pesin's formula relates it to positive Lyapunov exponents, but they are not identical in general.)"
-        },
-        {
           "type": "numeric",
-          "q": "The Bernoulli shift on two symbols with probabilities $(p,1-p)$ has KS entropy $h=-p\\log_2 p-(1-p)\\log_2(1-p)$ bits. Evaluate $h$ for the fair shift $p=\\tfrac12$.",
+          "q": "What is the entropy of $T(x)=2x$ mod $1$, in bits?",
           "answer": 1,
           "tol": 0.001,
-          "explain": "$h=-\\tfrac12\\log_2\\tfrac12-\\tfrac12\\log_2\\tfrac12=1$ bit per step — the maximum for a 2-symbol shift, achieved at $p=\\tfrac12$. Each new symbol of a fair coin sequence is one fresh bit of information."
+          "explain": "Each step shows one more binary digit."
         },
         {
           "type": "mcq",
-          "q": "Ornstein's theorem makes entropy especially powerful for Bernoulli shifts because it shows that:",
+          "q": "Why has a rotation the entropy $0$?",
           "choices": [
-            "entropy is a complete invariant — two Bernoulli shifts are measure-theoretically isomorphic if and only if they have equal entropy",
-            "every measure-preserving system is a Bernoulli shift",
-            "entropy is always an integer",
-            "entropy equals the number of symbols"
+            "Because it has no invariant measure",
+            "Because the number of possible records grows only linearly",
+            "Because all orbits are finite",
+            "Because it is ergodic"
           ],
-          "answer": 0,
-          "explain": "Entropy is always a conjugacy invariant; Ornstein proved the deep converse for Bernoulli shifts — equal entropy forces isomorphism. So the Bernoulli$(\\tfrac12,\\tfrac12)$ shift and a Bernoulli shift on more symbols tuned to the same entropy $1$ bit are measure-theoretically the same system, despite different alphabets."
+          "answer": 1,
+          "explain": "So $H_n\\le\\log_2(2n)$ for the two halves, and $\\frac{H_n}n\\to0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two shifts of independent letters have different entropies. What follows?",
+          "choices": [
+            "They are isomorphic",
+            "They are not isomorphic",
+            "One of them is not ergodic",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "Isomorphic maps have the same entropy."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Which entropy has the shift of independent letters with the probabilities $\\frac12,\\frac14,\\frac18,\\frac18$, in bits?",
+          "answer": 1.75,
+          "tol": 0.001,
+          "explain": "$\\frac12\\cdot1+\\frac14\\cdot2+2\\cdot\\frac18\\cdot3$.",
+          "hint": "$-\\sum p_i\\log_2p_i$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which shift of independent letters, in both directions of time, is isomorphic to the one of a fair coin?",
+          "choices": [
+            "Three letters with probability $\\frac13$ each",
+            "Two letters with $\\frac13$ and $\\frac23$",
+            "Four letters with $\\frac14$ each",
+            "Any shift of independent letters with the entropy of $1$ bit"
+          ],
+          "answer": 3,
+          "explain": "This is Ornstein's theorem. The number of letters may be different.",
+          "hint": "Which number decides?"
         }
       ]
     },
@@ -196,39 +301,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does unique ergodicity (exactly one invariant probability measure) buy you that mere ergodicity does not?",
+          "q": "Which sequence is not equidistributed mod $1$?",
           "choices": [
-            "$\\textit{every}$ orbit equidistributes with respect to that measure, not just almost every orbit",
-            "the entropy is automatically zero",
-            "the system becomes mixing",
-            "the map becomes invertible"
+            "$\\frac n7$",
+            "$n^2\\sqrt2$",
+            "$n\\sqrt3$",
+            "$n\\pi$"
           ],
           "answer": 0,
-          "explain": "Ergodicity gives Birkhoff convergence for almost every starting point; unique ergodicity upgrades this to a uniform statement holding for $\\textbf{every}$ point (with uniform convergence for continuous $f$). The irrational rotation is uniquely ergodic, which is why no orbit is exceptional."
+          "explain": "It has only seven different values."
         },
         {
           "type": "mcq",
-          "q": "Weyl's equidistribution theorem states that for irrational $\\alpha$, the sequence $\\{n\\alpha\\bmod 1\\}$ equidistributes in $[0,1)$. The standard proof uses:",
+          "q": "What must Weyl's sums do for an equidistributed sequence?",
           "choices": [
-            "the exponential-sum criterion: $\\frac1N\\sum_{n\\le N}e^{2\\pi i k n\\alpha}\\to 0$ for every nonzero integer $k$",
-            "the intermediate value theorem",
-            "induction on $N$",
-            "the prime number theorem"
+            "They must grow like $N$",
+            "They must be $0$ for all $N$",
+            "Divided by $N$ they must tend to $0$, for each $k\\ne0$",
+            "They must be real"
           ],
-          "answer": 0,
-          "explain": "Weyl's criterion reduces equidistribution to the decay of exponential sums. For $\\{n\\alpha\\}$ the sum is geometric and bounded by $1/(N\\,|\\sin\\pi k\\alpha|)\\to 0$ since $k\\alpha\\notin\\mathbb{Z}$ — instantly giving equidistribution. Rational $\\alpha$ fails the criterion (the sequence is periodic)."
+          "answer": 2,
+          "explain": "The arrows $e^{2\\pi ikx_n}$ must cancel each other."
         },
         {
           "type": "mcq",
-          "q": "Ratner's theorems, the cornerstone of modern homogeneous dynamics, classify the invariant measures and orbit closures for:",
+          "q": "What is special about uniquely ergodic maps?",
           "choices": [
-            "unipotent flows on homogeneous spaces $G/\\Gamma$",
-            "arbitrary continuous maps of compact spaces",
-            "hyperbolic toral automorphisms only",
-            "geodesic flows on flat tori"
+            "They are mixing",
+            "They have only one orbit",
+            "They have only one invariant probability measure",
+            "They have positive entropy"
+          ],
+          "answer": 2,
+          "explain": "For a continuous map of a compact space, the averages of continuous functions then converge at every point."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Is $x\\mapsto2x$ mod $1$ uniquely ergodic?",
+          "choices": [
+            "No, because it also preserves the measure concentrated at $0$",
+            "No, because it does not preserve the length",
+            "Yes, because it is ergodic",
+            "Yes, because it is mixing"
           ],
           "answer": 0,
-          "explain": "Ratner proved that for unipotent flows on $G/\\Gamma$, every orbit closure is a nice homogeneous subset and every invariant measure is algebraic — rigidity with no exotic behaviour. This delivered the Oppenheim conjecture (values of quadratic forms) and underlies much of modern analytic number theory."
+          "explain": "The point $0$ is fixed. So there are at least two invariant measures.",
+          "hint": "Look at the fixed point."
+        },
+        {
+          "type": "numeric",
+          "q": "How many of the first $1000$ members of an equidistributed sequence do we expect in $[0.3,0.55)$, approximately?",
+          "answer": 250,
+          "tol": 0.001,
+          "explain": "The share tends to the length $0.25$.",
+          "hint": "Use the length of the interval."
         }
       ]
     }
