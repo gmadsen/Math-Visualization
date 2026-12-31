@@ -953,6 +953,47 @@ const PAGES = [
     quiz: 'gt-normal-form',
   },
   {
+    // Quantum field theory. Plane figures of js/figures/vacuum-planes.mjs: sliders, columns and points to press, points to drag, and buttons.
+    page: 'quantum-field-theory.html',
+    interact: [
+      { widget: 'w-qf-modes', range: '#mo-t' },
+      { widget: 'w-qf-fock', click: '#w-qf-fock-board [data-key="c2"]' },
+      { widget: 'w-qf-history', drag: '#w-qf-history-board [data-key="p1"]', by: [0, 40] },
+      { widget: 'w-qf-pairs', click: '#w-qf-pairs-board [data-key="1"]' },
+      { widget: 'w-qf-run', range: '#ru-g' },
+      { widget: 'w-qf-mass', drag: '#w-qf-mass-board [data-key="z"]', by: [36, 0] },
+    ],
+    quiz: 'qft-canonical-quantization',
+  },
+  {
+    // Gauge theory. Plane figures of js/figures/gauge-planes.mjs: corners, crossings and cells to press, sliders, buttons and a point to drag.
+    page: 'gauge-theory.html',
+    interact: [
+      { widget: 'w-ga-carry', click: '#w-ga-carry-board [data-key="10"]' },
+      { widget: 'w-ga-square', range: '#sq-a' },
+      { widget: 'w-ga-regauge', click: '#w-ga-regauge-board [data-key="c2"]' },
+      { widget: 'w-ga-knot', range: '#kn-p' },
+      { widget: 'w-ga-rings', click: '#w-ga-rings-board [data-key="x1"]' },
+      { widget: 'w-ga-cells', click: '#w-ga-cells-board [data-key="00"]' },
+      { widget: 'w-ga-forms', drag: '#w-ga-forms-board [data-key="z"]', by: [32, 0] },
+    ],
+    quiz: 'principal-bundles-connections',
+  },
+  {
+    // String theory. Plane figures of js/figures/string-planes.mjs: buttons, sliders, columns to press and points to drag.
+    page: 'string-theory.html',
+    interact: [
+      { widget: 'w-st-rod', click: '#ro-k [data-v="round"]' },
+      { widget: 'w-st-tones', click: '#w-st-tones-board [data-key="c1"]' },
+      { widget: 'w-st-masses', range: '#ma-d' },
+      { widget: 'w-st-match', click: '#mt-k [data-v="half"]' },
+      { widget: 'w-st-hidden', range: '#hi-r' },
+      { widget: 'w-st-dual', range: '#du-n' },
+      { widget: 'w-st-branes', drag: '#w-st-branes-board [data-key="b1"]', by: [34, 0] },
+    ],
+    quiz: 'worldsheet-action',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
