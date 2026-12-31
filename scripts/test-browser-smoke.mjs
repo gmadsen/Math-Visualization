@@ -1189,6 +1189,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Ramsey theory. Plane figures of js/figures/ramsey-planes.mjs: points, distances, numbers and words to tap, buttons, sliders.
+    page: 'ramsey-theory.html',
+    interact: [
+      { widget: 'w-rt-six', click: '#w-rt-six-board [data-key="v1"]' },
+      { widget: 'w-rt-split', range: '#sp-r' },
+      { widget: 'w-rt-distances', click: '#w-rt-distances-board [data-key="d4"]' },
+      { widget: 'w-rt-pairs', click: '#w-rt-pairs-board [data-key="n8"]' },
+      { widget: 'w-rt-progress', click: '#w-rt-progress-board [data-key="n3"]' },
+      { widget: 'w-rt-words', click: '#w-rt-words-board [data-key="w5"]' },
+    ],
+    quiz: 'rt-pigeonhole',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

@@ -33,9 +33,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as RAMSEY from '../js/figures/ramsey-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'ramsey-planes': RAMSEY.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -214,6 +215,22 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('Ramsey theory: triangles, the split of the neighbours, circles, homogeneous sets, progressions, lines of words', () => {
+  const { PAIRS, RULES, full, group, lines, progressions, triangles } = RAMSEY;
+  const pairs = (n) => Array.from({ length: n }, (_, i) => i).flatMap((i) => Array.from({ length: n - i - 1 }, (_, j) => String(i) + (i + j + 1))), all = (n) => Array.from({ length: 2 ** pairs(n).length }, (_, m) => triangles(n, pairs(n).filter((__, i) => (m >> i) & 1)).length);
+  const five = all(5), six = all(6); assert.equal(five.filter((x) => !x).length, 12); assert.equal(Math.min(...six), 2);
+  // Splits: 3 red of 9 points, none of 10, 8 red of 17 points, none of 18, at most 13 points for R(3, 5).
+  const out = (k, n) => Array.from({ length: n }, (_, r) => r).filter((r) => r < PAIRS[k].red && n - 1 - r < PAIRS[k].blue); assert.deepEqual(out('a', 9), [3]); assert.deepEqual(out('a', 10), []); assert.deepEqual(out('b', 17), [8]); assert.deepEqual(out('b', 18), []); assert.deepEqual(out('c', 13), [4]); assert.deepEqual(out('c', 14), []);
+  const D = (n) => Array.from({ length: 2 ** Math.floor(n / 2) }, (_, m) => Array.from({ length: Math.floor(n / 2) }, (__, i) => i + 1).filter((d) => (m >> (d - 1)) & 1)), good = (n, s, t) => D(n).filter((d) => group(n, d, true).length < s && group(n, d, false).length < t).map(String);
+  assert.deepEqual(good(8, 3, 4).sort(), ['1,4', '3,4']); assert.deepEqual(good(9, 3, 4), []); assert.deepEqual(good(17, 4, 4).sort(), ['1,2,4,8', '3,5,6,7']);
+  // Homogeneous sets among 1 to 16.
+  const most = (red) => { let b = 0; const go = (c, f) => { b = Math.max(b, c.length); for (let i = f; i < 17; i++) if (c.every((x) => red(x, i))) go([...c, i], i + 1); }; go([], 1); return b; }; assert.equal(most(RULES.digits.red), 8); assert.equal(most((i, j) => !RULES.digits.red(i, j)), 5); assert.ok(most((i, j) => !RULES.prime.red(i, j)) >= 8);
+  const col = (n) => Array.from({ length: 2 ** n }, (_, m) => Array.from({ length: n }, (__, i) => !((m >> i) & 1))); assert.equal(col(8).filter((c) => !progressions(c).length).length, 6); const nine = col(9).map((c) => progressions(c).length); assert.equal(Math.min(...nine), 1);
+  assert.equal(lines(3).length, 7); assert.equal(lines(2).length, 5); assert.ok(col(4).every((c) => full(2, c).length)); assert.ok(col(9).some((c) => !full(3, c).length && c[2] && c[4] && c[6])); for (const L of lines(3)) assert.equal(L[1] - L[0], L[2] - L[1]);
+  // The block argument: 325 numbers; three colours on six points without a triangle.
+  const K = (i, j) => (i < 3 !== j < 3 ? 0 : (i % 3) + (j % 3) === 1 ? 1 : 2); for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) for (let k = j + 1; k < 6; k++) assert.ok(!(K(i, j) === K(j, k) && K(i, j) === K(i, k)));
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
