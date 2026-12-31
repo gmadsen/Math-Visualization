@@ -1089,13 +1089,22 @@ const PAGES = [
     interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
   },
   {
-    // Control theory & optimization. sketch-curve-2d (draw with the mouse)
-    // and a second inline-code-cell instance.
+    // Convex optimization, on the teaching patterns.
     page: 'convex-optimization.html',
     interact: [
-      { widget: 'w-cvx-sketch', drag: 'svg', at: [0.2, 0.3], by: [300, 120] },
-      { widget: 'cv-w-subgrad', range: '#cv-sub-x' },
+      { widget: 'w-co-separate', drag: '#w-co-separate-board [data-key="c"]', by: [32, 0] },
+      { widget: 'w-co-chord', drag: '#w-co-chord-board [data-key="a"]', by: [-60, 0] },
+      { widget: 'w-co-conjugate', range: '#cj-y' },
+      { widget: 'w-co-subgradient', range: '#su-g' },
+      { widget: 'w-co-wall', drag: '#w-co-wall-board [data-key="q"]', by: [75, 0] },
+      { widget: 'w-co-price', click: '#pr-k [data-v="hill"]' },
+      { widget: 'w-co-slice', range: '#sl-z' },
+      { widget: 'w-co-descent', range: '#de-s' },
+      { widget: 'w-co-prox', click: '#px-l [data-v="2"]' },
+      { widget: 'w-co-central', range: '#ce-k' },
+      { widget: 'w-co-noise', range: '#no-r' },
     ],
+    quiz: 'co-convex-sets-functions',
   },
   {
     // Learning theory & data science. parametric-plot engine.
