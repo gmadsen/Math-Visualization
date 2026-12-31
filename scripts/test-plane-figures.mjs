@@ -2187,6 +2187,8 @@ test('Differential geometry: total turns, maps, geodesics, triangles, total curv
   near(B.mapped([-60, 60], [60, 60]), 60); near(Math.sin((B.apart(B.globe([-60, 60]), B.globe([60, 60])) * Math.PI) / 360), Math.sqrt(3) / 4);
   // Paper that is bent keeps its lengths: a short path on it is as long as its image in space.
   for (const c of [0.1, 0.5, Math.PI / 4]) { const h = 1e-5, a = B.paper(c, [1, 0.5]), b = B.paper(c, [1 + 0.6 * h, 0.5 + 0.8 * h]); near(Math.hypot(...a.map((x, i) => x - b[i])) / h, 1, 1e-4); }
+  // On the sphere the readout says "back at the start" exactly where the end of the path meets the start, for each start angle.
+  const spot = ([u, v]) => [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)]; for (let n = 1; n <= 24; n++) for (const a of [0, 0.5, 1.2]) { const g = B.geodesic('s', a, (n * Math.PI) / 6), [x, y] = [spot(g[0]), spot(g[g.length - 1])], d = Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); assert.equal(d < 1e-3, B.complete(n)); assert.equal(d > 2 - 1e-6, B.around(n) === 'at the opposite point'); }
   // The law of Clairaut along a geodesic of the ring: only steep paths reach the inner circle.
   const reach = (deg) => B.geodesic('t', (deg * Math.PI) / 180, 4 * Math.PI).some((q) => Math.abs(q[1]) >= Math.PI - 1e-3); assert.deepEqual([45, 67.5, 75, 90].map(reach), [false, false, true, true]);
   // The sum of the angles minus 180 degrees is the area.

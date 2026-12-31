@@ -51,6 +51,10 @@ export const mapped = (a, b) => { const n = 400; let s = 0; for (const i of rang
 export const normal = (p, q, t) => p * Math.cos(t * RAD) ** 2 + q * Math.sin(t * RAD) ** 2;
 /** A point of a sheet of paper that is bent to a part of a tube with the curvature c. @param {number} c @param {Pt} z @returns {P3} */
 export const paper = (c, [s, y]) => (c ? [Math.sin(c * s) / c, y, (1 - Math.cos(c * s)) / c] : [s, y, 0]);
+/** Whether a great circle of n steps of 30° ends where it began. @param {number} n */
+export const complete = (n) => n > 0 && n % 12 === 0;
+/** Where its end lies. @param {number} n */
+export const around = (n) => (complete(n) ? 'back at the start' : n % 12 === 6 ? 'at the opposite point' : n % 12 < 6 ? 'before the opposite point' : 'past the opposite point');
 /** A geodesic on a sphere or on a ring, from the outer equator, as pairs of angles. @param {string} k @param {number} angle @param {number} length @returns {Pt[]} */
 export function geodesic(k, angle, length) {
   const n = Math.max(2, Math.round(length * 40)), h = length / n, R = k === 's' ? 0 : 1, r = k === 's' ? 1 : 0.45; let x = [0, 0, Math.cos(angle) / (R + r), Math.sin(angle) / r]; const out = /** @type {Pt[]} */ ([[0, 0]]);
@@ -258,13 +262,13 @@ export const FIGURES = {
       function draw() {
         show(); A.show(`${dec(7.5 * A.v, 1)}°`); L.show(dec(size(), 2)); const s = k === 's' ? 100 : 80; fig.clear(); frame(P, 142, 126); const vs = k === 's' ? range(-5, 5).map((j) => 15 * j) : range(0, 11).map((j) => 30 * j), us = range(0, 11).map((i) => 30 * i); for (const v of vs) over(P, range(0, 72).map((i) => pos(5 * i * RAD, v * RAD)), s, 'line', 1.2); for (const u of us) over(P, range(0, 72).map((i) => pos(u * RAD, (k === 's' ? -90 + 2.5 * i : 5 * i) * RAD)), s, 'line', 1.2);
         const g = G(); over(P, g.map((q) => pos(q[0], q[1])), s, 'yellow', 3); P.dot(see(pos(0, 0).p, s), 5, paint('green')); const e = g[g.length - 1]; P.dot(see(pos(e[0], e[1]).p, s), 5, paint(pos(e[0], e[1]).on ? 'pink' : 'mute'));
-        const l = lines(fig, 312); l(48, `start angle: ${dec(7.5 * A.v, 1)}°`, bold('green')); l(72, `length: ${dec(size(), 2)}`, bold('yellow')); if (k === 's') { l(108, L.v >= 12 ? 'back at the start' : L.v >= 6 ? 'past the opposite point' : 'before the opposite point'); if (L.v >= 12) l(132, 'the path has closed', bold('green')); } else { l(108, inner() ? 'reached the inner circle' : 'not yet at the inner circle', bold(inner() ? 'green' : 'ink')); l(132, `closest to the axis: ${dec(Math.min(...g.map((q) => 1 + 0.45 * Math.cos(q[1]))), 3)}`); }
+        const l = lines(fig, 312); l(48, `start angle: ${dec(7.5 * A.v, 1)}°`, bold('green')); l(72, `length: ${dec(size(), 2)}`, bold('yellow')); if (k === 's') { l(108, around(L.v)); if (complete(L.v)) l(132, 'the path has closed', bold('green')); else if (L.v > 12) l(132, 'already once around'); } else { l(108, inner() ? 'reached the inner circle' : 'not yet at the inner circle', bold(inner() ? 'green' : 'ink')); l(132, `closest to the axis: ${dec(Math.min(...g.map((q) => 1 + 0.45 * Math.cos(q[1]))), 3)}`); }
       }
       const start = () => { k = 's'; A.v = 4; L.v = 5; };
       const goals = fig.goals({
         state: () => [k.charCodeAt(0), A.v, L.v],
         targets: [
-          { goal: 'Take the sphere, and walk until the path closes.', setup: start, check: () => (k !== 's' ? 'take the sphere.' : L.v >= 12 || 'the path is not closed yet.'), why: 'The path is a great circle with the length $2\\pi\\approx6.28$. This is true for each start angle.' },
+          { goal: 'Take the sphere, and walk until the path closes.', setup: start, check: () => (k !== 's' ? 'take the sphere.' : complete(L.v) || (L.v > 12 ? 'the path has gone past the start again.' : 'the path is not closed yet.')), why: 'The path is a great circle with the length $2\\pi\\approx6.28$. This is true for each start angle.' },
           { goal: 'Take the ring, and find a path that reaches the inner circle.', setup: start, check: () => (k !== 't' ? 'take the ring.' : inner() || 'the path stays away from the inner circle.'), hint: 'The path must start steeply.', why: 'If the start angle is small, the path swings back to the outer side. It passes the hole only if it starts steeply enough.' },
           { goal: 'Take the sphere, and find a path of length at least $\\pi$ that does not go through the point opposite to the start.', setup: start, impossible: true, check: () => (k !== 's' ? 'take the sphere.' : L.v < 6 ? 'the path is too short.' : 'it goes through the opposite point.'), why: 'All great circles through a point meet again in the opposite point, after the length $\\pi$.' },
         ],
