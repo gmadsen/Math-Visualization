@@ -46,6 +46,22 @@ export function galleryIssues(gallery, sections) {
 /** Hand-picked iconic gallery figure previewed quietly on index.html (#798). */
 export const FEATURED_KEY = 'complex-analysis#w-res-contour';
 
+/** The part of that figure's picture with the plane: the text beside it is left out. */
+const FEATURED_VIEW = '44 4 292 292';
+
+/**
+ * The small picture for the home page: the plane with the circle and the poles, and no text,
+ * which would be about 5 px high there.
+ * @param {string} svg
+ */
+export function featuredPicture(svg) {
+  return svg
+    .replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, '')
+    .replace(/<svg\b[^>]*>/, (tag) => tag
+      .replace(/ (?:width|height)="[^"]*"/g, '')
+      .replace(/viewBox="[^"]*"/, `viewBox="${FEATURED_VIEW}"`));
+}
+
 /**
  * @param {object} input
  * @param {object} input.gallery
@@ -66,7 +82,9 @@ export function galleryFiles({ gallery, sections, titleOf, pictures }) {
   const all = gallery.fields.flatMap((f) => f.figures);
   const picked = all.find((x) => `${x.topic}#${x.widget}` === FEATURED_KEY) || all[0];
   if (picked) {
-    files.set('featured.js', script(`g.featured = ${JSON.stringify(figure(picked))};`));
+    const entry = figure(picked);
+    if (`${picked.topic}#${picked.widget}` === FEATURED_KEY && entry[5]) entry[5] = featuredPicture(entry[5]);
+    files.set('featured.js', script(`g.featured = ${JSON.stringify(entry)};`));
   }
   for (const f of gallery.fields) {
     files.set(`${f.field}.js`, script(`g.byField[${JSON.stringify(f.field)}] = ${JSON.stringify(f.figures.map(figure))};`));
