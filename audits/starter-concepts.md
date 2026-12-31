@@ -12,20 +12,20 @@ reach into upstream foundations or stay within their own cluster.
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
 | Logic & Foundations | 76 | 108 | 15 | 32 | 0.197 |
-| Algebra & homological | 202 | 310 | 29 | 159 | 0.144 |
-| Higher categories & toposes | 54 | 79 | 30 | 5 | 0.556 |
+| Algebra & homological | 202 | 310 | 29 | 157 | 0.144 |
+| Higher categories & toposes | 57 | 83 | 30 | 5 | 0.526 |
 | Analysis | 333 | 571 | 83 | 129 | 0.249 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
+| Geometry & topology | 213 | 340 | 52 | 120 | 0.244 |
 | Number theory | 174 | 231 | 76 | 46 | 0.437 |
 | Modular forms & L-functions | 118 | 178 | 67 | 39 | 0.568 |
-| Algebraic geometry | 236 | 357 | 85 | 40 | 0.360 |
+| Algebraic geometry | 240 | 362 | 85 | 40 | 0.354 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 10 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
 | Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
-## EMPTY — concepts with no prereqs (10)
+## EMPTY — concepts with no prereqs (12)
 
 Concepts whose `prereqs` field is `[]` and whose owning topic is *not*
 a foundation/prereq topic. Almost always indicates a missing cross-
@@ -40,13 +40,15 @@ at brand-new progress alongside genuine entry points like
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
 | continued-fractions | `cf-expansion` | Continued fractions |
 | convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
+| differential-geometry | `curve-curvature` | Curvature of a curve |
 | discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
 | discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
 | game-theory | `gt-normal-form` | Games and dominated choices |
+| knot-polynomials | `kp-knots-and-links` | Knots, links and diagrams |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
-## THIN-NEW — new-arc concepts with intra-topic-only prereqs (13)
+## THIN-NEW — new-arc concepts with intra-topic-only prereqs (16)
 
 New-arc topics (capstone arc + Stacks-Project arc + cocartesian-fibrations)
 whose concepts list `prereqs` but every entry stays inside the same topic.
@@ -65,7 +67,10 @@ uses these to populate "See also" asides).
 | elementary-topos-theory | `power-objects` | Power objects $P(A)$ | `subobject-classifier` |
 | etale-fundamental-group | `comparison-topological` | Comparison with topological $\pi_1$ | `etale-pi1` |
 | grothendieck-topologies-sites | `grothendieck-topology` | Grothendieck topology axioms | `sieves` |
-| heyting-algebras-toposes | `lem-failure` | Why LEM fails: double negation in toposes | `internal-language`, `kripke-joyal-semantics` |
+| heyting-algebras-toposes | `choice-excluded-middle` | Choice and excluded middle | `kripke-joyal-semantics` |
+| heyting-algebras-toposes | `heyting-implication` | Implication in a Heyting algebra | `heyting-algebra` |
+| heyting-algebras-toposes | `kripke-worlds` | Worlds of Kripke | `heyting-implication` |
+| heyting-algebras-toposes | `lem-failure` | Double negation and excluded middle | `internal-language`, `kripke-joyal-semantics` |
 | infinity-topoi | `hypercompletion` | Hypercompletion and Whitehead's theorem | `infty-topos-definition` |
 | simplicial-sets-and-nerve | `horn-filling` | Inner-horn filling and quasi-categorical nerves | `kan-complex`, `nerve-of-category` |
 | simplicial-sets-and-nerve | `kan-complex` | Kan complexes | `simplicial-set` |
