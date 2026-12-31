@@ -5,14 +5,14 @@
   "concepts": [
     {
       "id": "gcb-cocycle-cohomology",
-      "title": "Galois cocycles and $H^i(G,M)$",
+      "title": "Galois cocycles and Theorem 90",
       "anchor": "cocycles",
       "prereqs": [
         "h1-crossed-homs",
         "field-extensions-galois",
         "fundamental-theorem-galois"
       ],
-      "blurb": "For a finite Galois extension $L/K$ with $G=\\Gal(L/K)$ acting on a $G$-module $M$, $H^i(G,M)$ is computed by inhomogeneous cochains $c:G^i\\to M$ modulo coboundaries. Examples: $H^0=M^G$, $H^1(G,L^\\times)=1$ (Hilbert 90), $H^1(G,\\mu_n)=K^\\times/(K^\\times)^n$ (Kummer).",
+      "blurb": "For a Galois extension $L$ of $K$ with the group $G$, a cocycle is a choice of numbers $c_\\sigma$ with $c_{\\sigma\\tau}=c_\\sigma\\cdot\\sigma(c_\\tau)$. By Theorem 90 each cocycle in $L^\\times$ has the form $w/\\sigma(w)$, so $H^1(G,L^\\times)=0$.",
       "tags": [
         "cohomology",
         "group-action",
@@ -21,12 +21,12 @@
     },
     {
       "id": "gcb-h1-torsors",
-      "title": "$H^1$ classifies torsors and twisted forms",
+      "title": "Torsors and twisted forms",
       "anchor": "torsors",
       "prereqs": [
         "gcb-cocycle-cohomology"
       ],
-      "blurb": "$H^1(G,A(L))$ parameterises isomorphism classes of $G$-torsors under an algebraic group $A$ — equivalently, $L/K$-twisted forms of an object with automorphism group $A$. For $A=\\mathrm{PGL}_n$ the torsors are central simple algebras of degree $n$; for $A=\\mathrm{O}_q$ they are quadratic forms in the same genus.",
+      "blurb": "The solutions of $x^n=a$ form a torsor of the roots of unity: a copy of the group without a starting point. $H^1(G_K,A)$ describes the torsors of $A$, and also objects that become isomorphic over a larger field.",
       "tags": [
         "cohomology",
         "classification",
@@ -35,13 +35,13 @@
     },
     {
       "id": "gcb-h2-extensions",
-      "title": "$H^2$ and group extensions",
+      "title": "Obstructions in $H^2$",
       "anchor": "extensions",
       "prereqs": [
         "gcb-cocycle-cohomology",
         "h2-extensions"
       ],
-      "blurb": "$H^2(G,A)$ parameterises equivalence classes of central extensions $1\\to A\\to E\\to G\\to 1$. The Schur multiplier $M(G)=H^2(G,\\mathbb{C}^\\times)$ controls projective representations: every projective rep lifts to a linear rep of a central extension by $M(G)$.",
+      "blurb": "The field $\\mathbb Q(\\sqrt d)$ lies in a field with a cyclic group of order $4$ exactly if $d$ is a sum of two squares. The obstruction is an element of $H^2(G_{\\mathbb Q},\\{1,-1\\})$.",
       "tags": [
         "cohomology",
         "classification",
@@ -50,13 +50,13 @@
     },
     {
       "id": "gcb-brauer-group",
-      "title": "Brauer group $\\mathrm{Br}(K) = H^2(K,\\bar K^\\times)$",
+      "title": "Quaternion algebras and the Brauer group",
       "anchor": "brauer",
       "prereqs": [
         "gcb-h2-extensions",
         "gcb-h1-torsors"
       ],
-      "blurb": "The Brauer group is $\\mathrm{Br}(K)=H^2(\\Gal(\\bar K/K),\\bar K^\\times)$, equivalently equivalence classes of central simple $K$-algebras under $A\\sim B$ iff $M_m(A)\\cong M_n(B)$. Each class has a unique division-algebra representative; cyclic algebras $(a,b)_n$ generate via the cup product $K^\\times/(K^\\times)^n \\otimes K^\\times/(K^\\times)^n \\to \\mathrm{Br}(K)[n]$.",
+      "blurb": "The quaternion algebra $(a,b)$ consists of matrices exactly if $ax^2+by^2=z^2$ has a solution other than zero. Classes of such algebras form the Brauer group $\\mathrm{Br}(K)=H^2(G_K,\\bar K^\\times)$.",
       "tags": [
         "cohomology",
         "classification",
@@ -64,14 +64,24 @@
       ]
     },
     {
+      "id": "gcb-local-invariants",
+      "title": "Local values of an algebra",
+      "anchor": "places",
+      "prereqs": [
+        "gcb-brauer-group",
+        "hensel-lemma"
+      ],
+      "blurb": "An algebra over $\\mathbb Q$ has a value at each prime and at $\\mathbb R$. These values determine it, and their sum is a whole number. This contains quadratic reciprocity."
+    },
+    {
       "id": "gcb-cup-product-cassels-tate",
-      "title": "Cup product and Tate local duality",
+      "title": "Cup product and local Tate duality",
       "anchor": "cup-product",
       "prereqs": [
-        "gcb-cocycle-cohomology",
-        "gcb-brauer-group"
+        "gcb-h1-torsors",
+        "gcb-local-invariants"
       ],
-      "blurb": "The cup product $H^p(G,M)\\otimes H^q(G,N)\\to H^{p+q}(G,M\\otimes N)$ pairs cocycles. Over a non-archimedean local field $K$, Tate duality gives a perfect pairing $H^i(K,M)\\times H^{2-i}(K,M^*) \\to H^2(K,\\bar K^\\times) = \\mathbb{Q}/\\mathbb{Z}$ for finite $M$ — the cohomological avatar of local class field theory.",
+      "blurb": "Two torsors have a product in $H^2$. Over $\\mathbb Q_p$ this pairing is perfect, by a theorem of Tate: only zero has the product zero with everything.",
       "tags": [
         "cohomology",
         "duality"
@@ -79,13 +89,12 @@
     },
     {
       "id": "gcb-applications-arithmetic",
-      "title": "Applications: Hasse principle, Selmer, descent",
+      "title": "The Brauer–Manin obstruction",
       "anchor": "applications",
       "prereqs": [
-        "gcb-brauer-group",
-        "gcb-cup-product-cassels-tate"
+        "gcb-local-invariants"
       ],
-      "blurb": "Albert–Brauer–Hasse–Noether: a central simple algebra splits over $\\mathbb{Q}$ iff it splits over every $\\mathbb{Q}_v$. The Brauer–Manin obstruction explains why some smooth varieties have local points everywhere yet no global point. Selmer groups in BSD-style descent are kernels of restriction maps between Galois cohomology groups.",
+      "blurb": "An equation can have solutions at all places, but no rational one. An algebra on it can explain this: its values would have to add up to a whole number, and they do not.",
       "tags": [
         "cohomology",
         "duality",

@@ -6,42 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $G=\\operatorname{Gal}(\\mathbb{Q}(i)/\\mathbb{Q})=\\langle\\sigma\\rangle$. Which statement is Hilbert's Theorem 90 in this case?",
+          "q": "Which number of $\\mathbb Q(i)$ is $w/\\sigma(w)$ for $w=1+i$?",
           "choices": [
-            "$H^1(G,\\mathbb{Q}(i)^\\times)=1$, so every norm-one $\\beta\\in\\mathbb{Q}(i)^\\times$ has the form $\\sigma(\\alpha)/\\alpha$.",
-            "$H^2(G,\\mathbb{Q}(i)^\\times)=0$.",
-            "Every element of $\\mathbb{Q}(i)$ is a sum of two squares.",
-            "$H^0(G,\\mathbb{Q}(i)^\\times)=\\mathbb{Q}(i)^\\times$."
+            "$1$",
+            "$-i$",
+            "$i$",
+            "$-1$"
           ],
-          "answer": 0,
-          "hint": "Hilbert 90 is about cyclic Galois extensions and norm-one elements.",
-          "explain": "Hilbert 90 says $H^1$ of a cyclic Galois group with coefficients in $L^\\times$ vanishes. The cocycle attached to $\\beta\\in\\ker N$ is then a coboundary $g\\mapsto\\sigma(\\alpha)/\\alpha$."
+          "answer": 2,
+          "explain": "$\\frac{1+i}{1-i}=\\frac{(1+i)^2}2=i$."
         },
         {
           "type": "mcq",
-          "q": "A 1-cochain $\\varphi:G\\to M$ is a cocycle iff",
+          "q": "What does $H^1(G,L^\\times)=0$ say?",
           "choices": [
-            "$\\varphi(gh)=\\varphi(g)+g\\cdot\\varphi(h)$ for all $g,h\\in G$.",
-            "$\\varphi(gh)=\\varphi(g)+\\varphi(h)$ for all $g,h$.",
-            "$\\varphi(g)\\cdot\\varphi(h)=\\varphi(gh)$.",
-            "$\\varphi$ is a homomorphism."
+            "Each cocycle has the form $c_\\sigma=\\frac w{\\sigma(w)}$",
+            "$L^\\times$ has only one element",
+            "$G$ is trivial",
+            "There are no cocycles"
           ],
           "answer": 0,
-          "hint": "The action of $g$ on the second factor twists the homomorphism law.",
-          "explain": "The 1-cocycle (crossed homomorphism) condition is $\\varphi(gh)=\\varphi(g)+g\\cdot\\varphi(h)$. When the action is trivial it collapses to an ordinary homomorphism."
+          "explain": "Every cocycle is trivial."
+        },
+        {
+          "type": "numeric",
+          "q": "For $z=\\frac{3+4i}5$ we take $w=1+z=\\frac{8+4i}5$. Then $w$ is a multiple of $2+ci$. What is $c$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$8+4i=4\\,(2+i)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $c$ be a cocycle. What is $c_1$ for the identity $1\\in G$, if $M=L^\\times$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "From $c_{1\\cdot1}=c_1\\cdot c_1$ we get $c_1=1$.",
+          "hint": "Put $\\sigma=\\tau=1$ into the equation."
         },
         {
           "type": "mcq",
-          "q": "What is $H^0(\\operatorname{Gal}(\\bar K/K),\\bar K^\\times)$?",
+          "q": "Let $G=\\{1,\\sigma\\}$ act trivially on $M=\\{1,-1\\}$. How many elements has $H^1(G,M)$?",
           "choices": [
-            "$K^\\times$.",
-            "$\\bar K^\\times$.",
-            "$0$.",
-            "$\\mathbb{Z}/2$."
+            "$1$",
+            "$3$",
+            "$4$",
+            "$2$"
           ],
-          "answer": 0,
-          "hint": "$H^0$ is fixed points; a nonzero element of $\\bar K$ fixed by every automorphism lies in $K$.",
-          "explain": "By definition $H^0(G,M)=M^G$. The fixed field of $\\operatorname{Gal}(\\bar K/K)$ is $K$, so the fixed elements of $\\bar K^\\times$ are $K^\\times$."
+          "answer": 3,
+          "explain": "Both signs are allowed for $c_\\sigma$, and the only trivial cocycle is $c_\\sigma=1$.",
+          "hint": "Which $c_\\sigma$ satisfy $c_\\sigma\\cdot c_\\sigma=1$? Which of them have the form $w/\\sigma(w)$?"
         }
       ]
     },
@@ -50,42 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A $G$-torsor under $A$ is a $G$-set $X$ on which $A$ acts simply transitively, with the $G$-action and $A$-action compatible. What is the role of $H^1(G,A)$?",
+          "q": "When is a torsor trivial?",
           "choices": [
-            "It is the pointed set of isomorphism classes of $G$-torsors under $A$.",
-            "It counts subgroups of $A$.",
-            "It computes the Galois group of $X$.",
-            "It is always trivial when $A$ is abelian."
+            "If it has only one point",
+            "If it has a rational point",
+            "If its group is commutative",
+            "If it has no rational point"
           ],
-          "answer": 0,
-          "hint": "Trivial torsor $\\leftrightarrow$ trivial cohomology class.",
-          "explain": "$H^1(G,A)$ parameterises isomorphism classes of $G$-torsors under $A$; the trivial class is the trivial torsor $A$ acting on itself."
+          "answer": 1,
+          "explain": "A rational point is a starting point, and then the torsor looks like the group."
         },
         {
           "type": "mcq",
-          "q": "By Galois descent, $H^1(\\operatorname{Gal}(\\bar K/K),\\mathrm{PGL}_n(\\bar K))$ classifies",
+          "q": "Which equation gives the same torsor of $\\mu_2$ over $\\mathbb Q$ as $x^2=3$?",
           "choices": [
-            "Central simple algebras over $K$ of degree $n$.",
-            "Vector spaces over $K$ of dimension $n$.",
-            "Subfields of $\\bar K$ of degree $n$.",
-            "Quadratic forms over $K$ in $n$ variables."
+            "$x^2=6$",
+            "$x^2=12$",
+            "$x^2=-3$",
+            "$x^2=9$"
           ],
-          "answer": 0,
-          "hint": "$\\mathrm{PGL}_n$ is the automorphism group of $M_n$.",
-          "explain": "$\\mathrm{PGL}_n(\\bar K)=\\mathrm{Aut}(M_n(\\bar K))$ as a $\\bar K$-algebra, so its $H^1$ classifies $\\bar K/K$-twisted forms of $M_n(K)$ — exactly the central simple $K$-algebras of degree $n$."
+          "answer": 1,
+          "explain": "$12=3\\cdot2^2$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many groups do the solutions of $x^4=1$ form over $\\mathbb Q$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\{1\\}$, $\\{-1\\}$ and $\\{i,-i\\}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many elements has $H^1(G_{\\mathbb R},\\mu_2)=\\mathbb R^\\times/(\\mathbb R^\\times)^2$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "Positive and negative numbers.",
+          "hint": "Which real numbers are squares?"
         },
         {
           "type": "mcq",
-          "q": "Why is $H^1(\\operatorname{Gal}(\\bar K/K),\\mathrm{GL}_n(\\bar K))=1$?",
+          "q": "Why have vector spaces no twisted forms?",
           "choices": [
-            "The only $\\bar K/K$-twisted form of $K^n$ as a $K$-vector space is itself — Hilbert 90 generalised.",
-            "$\\mathrm{GL}_n$ is abelian.",
-            "The action factors through a finite quotient.",
-            "It follows from Sylow's theorem."
+            "Because they have no symmetries",
+            "Because $\\mathbb Q$ has only one symmetry",
+            "Because their dimension is finite",
+            "Because $H^1$ of the group of invertible matrices has only one element"
           ],
-          "answer": 0,
-          "hint": "All $K$-vector spaces of the same dimension are isomorphic.",
-          "explain": "There is only one $K$-vector space of dimension $n$ up to isomorphism, so there is only one $\\bar K/K$-twisted form of $K^n$ — i.e. $H^1$ vanishes. This is the matrix-valued Hilbert 90."
+          "answer": 3,
+          "explain": "This is Theorem 90 for matrices. For $1\\times1$ matrices it is the theorem of section 1.",
+          "hint": "Twisted forms correspond to $H^1$ of the symmetry group."
         }
       ]
     },
@@ -94,41 +124,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An extension $1\\to A\\to E\\to G\\to 1$ with $A$ abelian and central is split iff",
+          "q": "Which field lies in a field with the symmetry group $C_4$?",
           "choices": [
-            "Its class in $H^2(G,A)$ is zero.",
-            "$A$ is trivial.",
-            "$G$ is solvable.",
-            "$E$ is abelian."
+            "$\\mathbb Q(\\sqrt{13})$",
+            "$\\mathbb Q(\\sqrt7)$",
+            "$\\mathbb Q(\\sqrt3)$",
+            "$\\mathbb Q(\\sqrt{-1})$"
           ],
           "answer": 0,
-          "hint": "A splitting is a section of $E\\to G$ that is a homomorphism; the obstruction is the cocycle.",
-          "explain": "Split central extensions are exactly the trivial cocycle classes in $H^2(G,A)$. A non-zero class records an obstruction to choosing a homomorphic section."
+          "explain": "$13=3^2+2^2$. The numbers $3$, $7$ and $-1$ are not sums of two rational squares."
         },
         {
           "type": "mcq",
-          "q": "The Schur multiplier of a finite group $G$ is",
+          "q": "Where does the obstruction against a lift of $G_{\\mathbb Q}\\to C_2$ to $C_4$ live?",
           "choices": [
-            "$M(G) = H^2(G,\\mathbb{C}^\\times)$, classifying central extensions by $\\mathbb{C}^\\times$.",
-            "The number of conjugacy classes of $G$.",
-            "$G/[G,G]$.",
-            "The character table determinant."
+            "In $H^1(G_{\\mathbb Q},C_4)$",
+            "In $H^0$",
+            "In $H^2(G_{\\mathbb Q},\\{1,-1\\})$",
+            "In $C_4$"
           ],
-          "answer": 0,
-          "hint": "It controls the projective representations of $G$.",
-          "explain": "$M(G)=H^2(G,\\mathbb{C}^\\times)$ classifies central extensions by $\\mathbb{C}^\\times$. Every projective representation of $G$ lifts to a linear representation of a central extension by an element of $M(G)$."
+          "answer": 2,
+          "explain": "The products of the lifts are wrong by signs with two indices."
         },
         {
+          "type": "numeric",
+          "q": "$5=2^2+1^2$. We add the root of $5+x\\sqrt5$ with $x=2$ to $\\mathbb Q$. What is $(5+2\\sqrt5)(5-2\\sqrt5)$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$25-4\\cdot5=5$. It is $d\\,y^2$ with $d=5$ and $y=1$."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "Up to equivalence, how many extensions $1\\to\\mathbb{Z}/2\\to E\\to\\mathbb{Z}/2\\to 1$ exist (trivial action)?",
+          "q": "Why does $\\mathbb Q(i)$ not lie in a field with the group $C_4$?",
           "choices": [
-            "Two: the split extension $E=V_4$ and the cyclic $E=C_4$.",
-            "One.",
-            "Four.",
-            "Infinitely many."
+            "Because $i$ is not real",
+            "Because $C_4$ has no subgroup with $2$ elements",
+            "Because $-1$ is not a sum of two rational squares",
+            "Because $-1$ is a square"
           ],
-          "answer": 0,
-          "explain": "$H^2(\\mathbb{Z}/2,\\mathbb{Z}/2)=\\mathbb{Z}/2$. The zero class gives $V_4=\\mathbb{Z}/2\\times\\mathbb{Z}/2$; the nontrivial class gives $\\mathbb{Z}/4$."
+          "answer": 2,
+          "explain": "Sums of squares of rational numbers are never negative.",
+          "hint": "Use the theorem with $d=-1$."
+        },
+        {
+          "type": "numeric",
+          "q": "The zero element of $H^2(C_2,\\{1,-1\\})$ with the trivial action belongs to a group with $4$ elements. How many of its elements have the order $2$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "It is $C_2\\times C_2$. The other extension is $C_4$.",
+          "hint": "In this extension $C_2$ has a homomorphic lift."
         }
       ]
     },
@@ -137,42 +183,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which is the Brauer group $\\mathrm{Br}(K)$ as a Galois cohomology group?",
+          "q": "Which algebra are Hamilton's quaternions?",
           "choices": [
-            "$H^2(\\operatorname{Gal}(\\bar K/K),\\bar K^\\times)$.",
-            "$H^1(\\operatorname{Gal}(\\bar K/K),\\bar K^\\times)$.",
-            "$H^2(\\operatorname{Gal}(\\bar K/K),\\bar K)$.",
-            "$H^0(\\operatorname{Gal}(\\bar K/K),\\bar K^\\times)$."
+            "$(-1,-1)$ over $\\mathbb R$",
+            "$(1,1)$ over $\\mathbb R$",
+            "$(-1,1)$ over $\\mathbb R$",
+            "$(-1,-1)$ over $\\mathbb C$"
           ],
           "answer": 0,
-          "hint": "Hilbert 90 kills the $H^1$.",
-          "explain": "By definition $\\mathrm{Br}(K)=H^2(G_K,\\bar K^\\times)$. $H^1$ vanishes by Hilbert 90; $H^2$ first encounters interesting twisting and matches central simple algebras."
+          "explain": "$i^2=j^2=-1$ over the real numbers."
         },
         {
           "type": "mcq",
-          "q": "$\\mathrm{Br}(\\mathbb{R})$ is",
+          "q": "Is $(2,-1)$ over $\\mathbb Q$ a division algebra?",
           "choices": [
-            "$\\mathbb{Z}/2$, generated by the class of Hamilton's quaternions $\\mathbb{H}$.",
-            "$0$.",
-            "$\\mathbb{Q}/\\mathbb{Z}$.",
-            "$\\mathbb{Z}$."
+            "Yes, because $-1\\lt0$",
+            "Yes, because $2$ is a prime",
+            "No, because $2$ is even",
+            "No, because $2x^2-y^2=z^2$ has the solution $(1,1,1)$"
           ],
-          "answer": 0,
-          "hint": "Frobenius classified finite-dimensional division algebras over $\\mathbb{R}$.",
-          "explain": "Over $\\mathbb{R}$ the only finite-dimensional central division algebras are $\\mathbb{R}$ and $\\mathbb{H}$ (quaternions), giving $\\mathrm{Br}(\\mathbb{R})=\\mathbb{Z}/2$."
+          "answer": 3,
+          "explain": "A solution other than zero gives the algebra of matrices."
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements has $\\mathrm{Br}(\\mathbb R)$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The class of the matrices and the class of Hamilton's quaternions."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is $(3,5)+(3,5)$ in the Brauer group of $\\mathbb Q$?",
+          "choices": [
+            "$(6,10)$",
+            "$0$",
+            "$(9,25)$, and this is not $0$",
+            "$(3,10)$"
+          ],
+          "answer": 1,
+          "explain": "$(3,5)+(3,5)=(3,25)=0$, because $25$ is a square.",
+          "hint": "Use $(a,b)+(a,c)=(a,bc)$."
         },
         {
           "type": "mcq",
-          "q": "The cyclic algebra $(a,b)_n$ is the $K$-algebra generated by $x,y$ with $x^n=a$, $y^n=b$, $yx=\\zeta_n xy$. Which is true?",
+          "q": "Why is $(a,1-a)$ always the algebra of matrices, for $a\\ne0,1$?",
           "choices": [
-            "Its class in $\\mathrm{Br}(K)$ equals the cup product of $a,b\\in K^\\times/(K^\\times)^n\\cong H^1(K,\\mu_n)$.",
-            "It is always a matrix algebra.",
-            "It is commutative.",
-            "Its class is trivial in $\\mathrm{Br}(K)$."
+            "Because $a$ is a square",
+            "Because $ax^2+(1-a)y^2=z^2$ has the solution $(1,1,1)$",
+            "Because $a+(1-a)=0$",
+            "Because $1-a$ is negative"
           ],
-          "answer": 0,
-          "hint": "Kummer + cup product into $\\mathrm{Br}(K)[n]$.",
-          "explain": "By Kummer theory $K^\\times/(K^\\times)^n=H^1(K,\\mu_n)$ when $\\mu_n\\subset K$. The cup product lands in $H^2(K,\\mu_n\\otimes\\mu_n)\\cong H^2(K,\\mu_n)\\subset\\mathrm{Br}(K)[n]$ and is represented by the cyclic algebra $(a,b)_n$."
+          "answer": 1,
+          "explain": "$a+(1-a)=1$.",
+          "hint": "Look for a very small solution."
         }
       ]
     },
@@ -180,43 +246,58 @@
       "title": "Cup product and Tate local duality",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Local Tate duality for a non-archimedean local field $K$ with finite Galois module $M$ gives a perfect pairing",
-          "choices": [
-            "$H^i(K,M)\\times H^{2-i}(K,M^*)\\to H^2(K,\\bar K^\\times)=\\mathbb{Q}/\\mathbb{Z}$.",
-            "$H^i(K,M)\\times H^i(K,M)\\to\\mathbb{Z}$.",
-            "$H^0(K,M)\\times H^2(K,M)\\to K^\\times$.",
-            "$H^1(K,M)\\times H^1(K,M^*)\\to\\mathbb{Z}/2$."
-          ],
-          "answer": 0,
-          "hint": "The dualizing module is $\\bar K^\\times$, whose $H^2$ is $\\mathrm{Br}(K)=\\mathbb{Q}/\\mathbb{Z}$ for local $K$.",
-          "explain": "For a local field the Brauer group is canonically $\\mathbb{Q}/\\mathbb{Z}$, and local Tate duality pairs $H^i(K,M)$ with $H^{2-i}(K,\\operatorname{Hom}(M,\\bar K^\\times))$ into it."
+          "type": "numeric",
+          "q": "How many elements has $\\mathbb Q_7^\\times/(\\mathbb Q_7^\\times)^2$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The classes of $1$, $u$, $7$ and $7u$."
         },
         {
           "type": "mcq",
-          "q": "The cup product on Galois cohomology",
+          "q": "What does it mean that the pairing is perfect?",
           "choices": [
-            "Is graded-commutative: $\\alpha\\cup\\beta=(-1)^{|\\alpha||\\beta|}\\beta\\cup\\alpha$ on cohomology.",
-            "Is symmetric on cochains.",
-            "Vanishes on $H^1\\otimes H^1$.",
-            "Lands in degree $\\max(|\\alpha|,|\\beta|)$."
+            "All products are $1$",
+            "All products are $-1$",
+            "The groups are infinite",
+            "Only the zero element has the product zero with everything"
           ],
-          "answer": 0,
-          "hint": "Cocycle-level commutativity holds only up to a coboundary; sign appears on cohomology.",
-          "explain": "The Alexander–Whitney cup product satisfies graded-commutativity on cohomology classes but only up to coboundaries on cochains."
+          "answer": 3,
+          "explain": "For the symbols: only squares have the symbol $1$ with every number."
         },
         {
           "type": "mcq",
-          "q": "Local class field theory says that for a non-archimedean local $K$, the local invariant",
+          "q": "Which algebra belongs to the product of $x^2=a$ and $x^2=b$?",
           "choices": [
-            "$\\mathrm{inv}_K:\\mathrm{Br}(K)\\xrightarrow{\\sim}\\mathbb{Q}/\\mathbb{Z}$ is an isomorphism.",
-            "$\\mathrm{Br}(K)=0$.",
-            "$\\mathrm{Br}(K)=\\mathbb{Z}/2$.",
-            "$\\mathrm{Br}(K)$ is uncountable."
+            "$(a,b)$",
+            "$(ab,1)$",
+            "$(a+b,1)$",
+            "$(1,1)$"
           ],
           "answer": 0,
-          "hint": "Each finite cyclic unramified extension contributes $\\mathbb{Z}/n$.",
-          "explain": "For non-archimedean local $K$, the unramified Brauer group is $\\mathrm{Br}(K^{\\mathrm{ur}}/K)=\\mathbb{Q}/\\mathbb{Z}$ via Frobenius, and this exhausts $\\mathrm{Br}(K)$."
+          "explain": "The cup product of the two torsors is the class of the quaternion algebra."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $p=4k+3$. Which symbol has $p$ with itself over $\\mathbb Q_p$?",
+          "choices": [
+            "$1$, because each number has the symbol $1$ with itself",
+            "$1$, because $p$ is a prime",
+            "$-1$, because $(p,p)=(p,-1)$ and $-1$ is not a square modulo $p$",
+            "It is not defined"
+          ],
+          "answer": 2,
+          "explain": "From $(p,-p)=1$ we get $(p,p)=(p,-1)$.",
+          "hint": "$px^2-py^2=z^2$ has the solution $(1,1,0)$. So $(p,-p)=1$."
+        },
+        {
+          "type": "numeric",
+          "q": "$G=G_{\\mathbb Q_p}$ acts on $M=\\mu_3$. The group $M'$ has $3$ elements, and $G$ does not move them. How many elements has $H^2(G,\\mu_3)$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "It has as many elements as $H^0(G,M')$, by the theorem of Tate.",
+          "hint": "Use $i=2$ in the theorem."
         }
       ]
     },
@@ -225,42 +306,116 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Albert–Brauer–Hasse–Noether says: a central simple algebra $A$ over a number field $K$ is split iff",
+          "q": "What is special about the equation of Iskovskikh?",
           "choices": [
-            "It is split over every completion $K_v$ of $K$.",
-            "It is split over $K_\\infty$ alone.",
-            "It is non-trivial in $\\mathrm{Br}(K)$.",
-            "It is a quaternion algebra."
+            "It has no real solution",
+            "It has infinitely many rational solutions",
+            "It has a solution at each place, but no rational one",
+            "It has no solution modulo $3$"
           ],
-          "answer": 0,
-          "hint": "Local-global for the Brauer group.",
-          "explain": "ABHN gives the exact sequence $0\\to\\mathrm{Br}(K)\\to\\bigoplus_v\\mathrm{Br}(K_v)\\xrightarrow{\\sum\\mathrm{inv}_v}\\mathbb{Q}/\\mathbb{Z}\\to 0$, so vanishing locally everywhere implies vanishing globally."
+          "answer": 2,
+          "explain": "The Brauer group shows that there is no rational solution."
+        },
+        {
+          "type": "numeric",
+          "q": "Suppose there is a rational solution. What would be the sum of the values of $(3-t^2,-1)$?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "Only the prime $2$ gives a value other than $0$, and it gives $\\frac12$."
         },
         {
           "type": "mcq",
-          "q": "The Brauer–Manin obstruction is",
+          "q": "Which torsor belongs to a point $P$ of an elliptic curve?",
           "choices": [
-            "An obstruction to local-everywhere points lifting to a global rational point, computed by pairing with Brauer classes on $X$.",
-            "A bound on the rank of an elliptic curve.",
-            "The discriminant of a Galois extension.",
-            "An invariant of formal groups."
+            "All points $Q$ with $nQ=P$",
+            "All multiples of $P$",
+            "All points with $Q=-P$",
+            "The point $P$ alone"
           ],
           "answer": 0,
-          "hint": "It refines the Hasse principle when the principle fails.",
-          "explain": "For a smooth proper variety $X$, points of $X(\\mathbb{A}_K)$ orthogonal to every Brauer class on $X$ form $X(\\mathbb{A}_K)^{\\mathrm{Br}}\\supseteq X(K)$; failure of equality is the Brauer–Manin obstruction."
+          "explain": "The group $E[n]$ moves these points into each other."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the value of $(3-t^2,-1)$ at $\\mathbb R$ equal to $0$ if there is a real solution?",
+          "choices": [
+            "Because $-1$ is a square",
+            "Because $t$ is rational",
+            "Because $3-t^2$ is negative",
+            "Because $3-t^2$ is positive or $0$"
+          ],
+          "answer": 3,
+          "explain": "If both factors were negative, their sum could not be $1$.",
+          "hint": "The two factors have the sum $1$ and a product that is not negative."
+        },
+        {
+          "type": "numeric",
+          "q": "Which is the smallest denominator of a rational $t\\gt0$ with $2\\lt t^2\\lt3$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$t=\\frac32$ with $t^2=\\frac94$. No whole number works.",
+          "hint": "Try the denominators one after the other."
+        }
+      ]
+    },
+    "gcb-local-invariants": {
+      "title": "Local values of an algebra",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What are the places of $\\mathbb Q$?",
+          "choices": [
+            "The rational numbers",
+            "The primes and $\\mathbb R$",
+            "The primes only",
+            "The digits of a number"
+          ],
+          "answer": 1,
+          "explain": "At each prime we use $\\mathbb Q_p$, and there is one more place for the real numbers."
+        },
+        {
+          "type": "numeric",
+          "q": "$(-1,-1)$ has the value $\\frac12$ at $\\mathbb R$ and at exactly one prime. Which one?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "At odd primes $x^2+y^2=-1$ has a solution, so the value is $0$ there. The sum must be a whole number, so the value at $2$ is $\\frac12$."
         },
         {
           "type": "mcq",
-          "q": "In BSD-style descent on an elliptic curve $E/K$, the Selmer group $\\mathrm{Sel}_n(E/K)$ sits in an exact sequence",
+          "q": "What do we know about a quaternion algebra with the value $0$ at all places?",
           "choices": [
-            "$0\\to E(K)/nE(K)\\to \\mathrm{Sel}_n(E/K)\\to \\mathrm{III}(E/K)[n]\\to 0$.",
-            "$0\\to \\mathrm{Sel}_n(E/K)\\to \\mathbb{Z}\\to E(K)\\to 0$.",
-            "$0\\to E(K)\\to E(\\bar K)\\to \\mathrm{Sel}_n(E/K)\\to 0$.",
-            "$\\mathrm{Sel}_n(E/K) = \\mathrm{Br}(K)[n]$."
+            "It is a division algebra",
+            "It is the algebra of matrices over $\\mathbb Q$",
+            "Nothing",
+            "It is commutative"
+          ],
+          "answer": 1,
+          "explain": "An algebra is determined by its values."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We only check the primes for $ax^2+by^2=z^2$ and find solutions everywhere, but forget $\\mathbb R$. Can we still conclude that there is a rational solution?",
+          "choices": [
+            "Yes, because the value at $\\mathbb R$ follows from the others",
+            "No, $\\mathbb R$ could have the value $\\frac12$",
+            "No, we need infinitely many places again",
+            "Only if $a=b$"
           ],
           "answer": 0,
-          "hint": "Selmer is the local-global Galois cohomology kernel; Tate–Shafarevich is what's left after subtracting the global Mordell–Weil image.",
-          "explain": "$\\mathrm{Sel}_n$ is the kernel of $H^1(K,E[n])\\to\\prod_v H^1(K_v,E)$. Its image of the Kummer map is $E(K)/nE(K)$; the cokernel is $\\mathrm{III}(E/K)[n]$."
+          "explain": "The sum is a whole number. If all other values are $0$, the last one is $0$ too.",
+          "hint": "What do we know about the sum of the values?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many quaternion algebras over $\\mathbb Q$, up to isomorphism, have the value $0$ at all places except perhaps $\\mathbb R$, $2$, $3$ and $5$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "We choose a set with an even number of the four places: $1+6+1$.",
+          "hint": "Count the subsets of four places with an even number of elements."
         }
       ]
     }
