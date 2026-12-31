@@ -37,7 +37,29 @@
 // Optional per-question: `hint` (short text revealed on the ? button; falls
 // back to the first sentence of `explain` when absent).
 (function(global){
-  function num(s){ return parseFloat(String(s).trim()); }
+  // The number a reader typed: a decimal ("-3", ".5", "1.2e-3") or a fraction
+  // of two decimals ("1/2"). NaN unless the whole entry reads as one, so
+  // "12xyz" is not 12. A pasted minus sign (U+2212) counts as "-".
+  const DECIMAL = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+  function num(s){
+    const parts = String(s).replace(/\u2212/g, '-').split('/').map(p => p.trim());
+    if(parts.length > 2 || !parts.every(p => DECIMAL.test(p))) return NaN;
+    const v = parts.length === 2 ? Number(parts[0]) / Number(parts[1]) : Number(parts[0]);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
+  // What stops a typed answer from being graded (a box left blank, an entry
+  // that is not a number), as a message; '' when every box holds a number or
+  // the question has no boxes.
+  function entryProblem(q, raw){
+    const entries = q.type === 'numeric' ? [raw]
+      : q.type === 'complex' ? [raw.re, raw.im]
+      : q.type === 'guess-my-rule' ? raw : [];
+    if(entries.some(e => !String(e).trim())) return entries.length === 1 ? 'enter a number' : 'fill in every box';
+    const bad = entries.find(e => !Number.isFinite(num(e)));
+    return bad === undefined ? ''
+      : `can’t read “${String(bad).trim()}” as a number: use a form like -3, 0.25, 1/2 or 1.5e-3`;
+  }
 
   // Bubbling, so one listener on document hears every quiz. On the static
   // site nothing listens; a listener that throws is reported by the browser
@@ -129,7 +151,6 @@
   // submission, `a` is the correct answer, `tol` is the absolute tolerance
   // the bank specifies. Messages are short and never reveal the answer.
   function numericFeedback(v, a, tol){
-    if(!Number.isFinite(v)) return '✗ enter a number';
     const diff = v - a;
     const absDiff = Math.abs(diff);
     // Sign flip: roughly opposite sign, magnitudes comparable.
@@ -156,7 +177,6 @@
 
   // Directional feedback for a wrong complex answer.
   function complexFeedback(vre, vim, ans, tol){
-    if(!Number.isFinite(vre) || !Number.isFinite(vim)) return '✗ enter two numbers';
     const [are, aim] = ans;
     const reOk = Math.abs(vre - are) <= tol;
     const imOk = Math.abs(vim - aim) <= tol;
@@ -278,13 +298,11 @@
       return '✗ fill in every test case';
     }
     const tol = q.tol ?? 1e-6;
-    let matched = 0, blank = 0;
+    let matched = 0;
     for(let i = 0; i < q.testCases.length; i++){
       const v = num(submitted[i]);
-      if(!Number.isFinite(v)){ blank++; continue; }
       if(Math.abs(v - q.testCases[i][1]) <= tol) matched++;
     }
-    if(blank > 0) return `✗ ${blank} entr${blank === 1 ? 'y' : 'ies'} missing`;
     return `✗ ${matched} of ${q.testCases.length} test cases match`;
   }
 
@@ -566,7 +584,7 @@
     const testRowsHTML = q.testCases.map(([a], i) =>
       `<div style="display:flex;align-items:center;gap:.5rem;margin:.25rem 0">
          <span>input $${a}$ →</span>
-         <input type="text" inputmode="decimal" data-role="gmr-in"
+         <input type="text" data-role="gmr-in"
            data-idx="${i}" placeholder="output"
            style="width:110px;background:var(--panel);color:var(--ink);
            border:1px solid var(--line);border-radius:6px;padding:.15rem .4rem;font:inherit"/>
@@ -613,11 +631,11 @@
            </label>`
         ).join('');
       } else if(q.type === 'numeric'){
-        inputHTML = `<input type="text" inputmode="decimal" data-role="numin" placeholder="number" style="width:160px"/>`;
+        inputHTML = `<input type="text" data-role="numin" placeholder="number" style="width:160px"/>`;
       } else if(q.type === 'complex'){
-        inputHTML = `<input type="text" inputmode="decimal" data-role="re" placeholder="Re" style="width:90px"/>
+        inputHTML = `<input type="text" data-role="re" placeholder="Re" style="width:90px"/>
                      <span style="color:var(--mute)">+</span>
-                     <input type="text" inputmode="decimal" data-role="im" placeholder="Im" style="width:90px"/>
+                     <input type="text" data-role="im" placeholder="Im" style="width:90px"/>
                      <span style="color:var(--mute)">i</span>`;
       } else if(q.type === 'multi-select'){
         inputHTML = q.choices.map((c,j) =>
@@ -749,6 +767,8 @@
         } else if(q.type === 'guess-my-rule'){
           raw = guessMyRuleWidget ? guessMyRuleWidget.getSelection() : [];
         }
+        const problem = entryProblem(q, raw);
+        if(problem){ fb.textContent = problem; fb.style.color = 'var(--mute)'; return; }
         const ok = grade(q, raw);
         if(ok){
           fb.textContent = '✓ correct';
