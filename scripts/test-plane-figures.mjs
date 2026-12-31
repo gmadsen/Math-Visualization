@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
+import { FIGURES as OPTIMUM, MAKE, NET, PAIRS as JOBS, PRICE, SHAPE, SYSTEM, TOWNS, best as bestValue, chance, corners as cornersOf, counted, cutSize, holds as allowed, income, isMatching, offer, open as openEdges, send as sendUnit, short as shortEdges, value as flowValue, whole as isWhole } from '../js/figures/optimum-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -29,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'optimum-planes': OPTIMUM, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -57,6 +58,21 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
+});
+
+test('combinatorial optimization: the numbers behind each figure', () => {
+assert.equal(cornersOf(SHAPE).length, 5); assert.equal(bestValue(SHAPE, [2, 1]), 7);
+  // The best plan and the best prices have the same value, and no plan is above any price.
+  assert.equal(bestValue(MAKE, [3, 2]), 10); const G = Array.from({ length: 81 }, (_, i) => [(i % 9) / 2, Math.floor(i / 9) / 2]), X = G.filter((z) => allowed(MAKE, z)), Y = G.filter((z) => allowed(PRICE, z)); assert.equal(Math.min(...Y.map(offer)), 10); for (const x of X) for (const y of Y) assert.ok(income(x) <= offer(y));
+  // All flows with whole numbers: the largest is the smallest cut.
+  let most = 0; for (let i = 0; i < 4 ** 5; i++) { const f = NET.map((_, k) => Math.floor(i / 4 ** k) % 4); if (f.every((x, k) => x <= NET[k][2]) && f[0] === f[2] + f[3] && f[1] + f[2] === f[4]) most = Math.max(most, flowValue(f)); }
+  assert.equal(most, 4); assert.equal(Math.min(...[['s'], ['s', 'a'], ['s', 'b'], ['s', 'a', 'b']].map(cutSize)), 4); for (const p of ['sat', 'sbt', 'sabt']) assert.equal(sendUnit([3, 0, 2, 1, 2], p), null); assert.deepEqual(sendUnit([3, 0, 2, 1, 2], 'sbat'), [3, 1, 1, 2, 2]);
+  // The largest matching has as many edges as the smallest cover has vertices.
+  const subsets = (A) => Array.from({ length: 2 ** A.length }, (_, i) => A.filter((_, k) => (i >> k) & 1)); assert.equal(Math.max(...subsets(JOBS).filter(isMatching).map((M) => M.length)), 3); assert.equal(Math.min(...subsets(['L1', 'L2', 'L3', 'L4', 'R1', 'R2', 'R3', 'R4']).filter((C) => !openEdges(C).length).map((C) => C.length)), 3);
+  for (let p = 1; p <= 5; p++) for (let q = 0; q <= 4; q++) { assert.ok(cornersOf(SYSTEM.good([p, q])).every(isWhole)); assert.equal(cornersOf(SYSTEM.bad([p, q])).every(isWhole), q >= p || (p + q) % 2 === 0); }
+  // Weights on the vertices: the smallest sum is 5/2, with whole numbers 3.
+  const W = Array.from({ length: 3 ** 5 }, (_, i) => Object.fromEntries([...'ABCDE'].map((k, j) => [k, (Math.floor(i / 3 ** j) % 3) / 2]))).filter((w) => !shortEdges(w).length), sum = (w) => Object.values(w).reduce((s, x) => s + x, 0); assert.equal(TOWNS.length, 5); assert.equal(Math.min(...W.map(sum)), 2.5); assert.equal(Math.min(...W.filter((w) => Object.values(w).every(Number.isInteger)).map(sum)), 3);
+  let least = 1; for (let i = 1; i <= 100000; i++) { const t = (i * Math.PI) / 100000; least = Math.min(least, chance(t) / counted(t)); } assert.ok(Math.abs(least - 0.8785672) < 1e-6);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {

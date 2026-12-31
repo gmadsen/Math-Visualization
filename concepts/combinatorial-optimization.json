@@ -5,85 +5,85 @@
   "concepts": [
     {
       "id": "lp-simplex",
-      "title": "Linear programming and the simplex method",
+      "title": "Linear programs and the simplex method",
       "anchor": "lp-simplex",
       "prereqs": [
         "algebraic-structures"
       ],
-      "blurb": "Linear programs $\\max c^\\top x$ s.t. $Ax\\le b$, $x\\ge 0$ are optimized over polyhedra; the fundamental theorem locates optima at vertices, so a combinatorial search over basic feasible solutions suffices. The simplex method walks adjacent vertices with strictly improving reduced costs; smoothed analysis explains its empirical polynomial behavior despite worst-case exponential Klee–Minty examples.",
+      "blurb": "A linear program asks for the largest value of $c\\cdot x$ with $Ax\\le b$ and $x\\ge0$. If there is an optimal point, then some corner is optimal. The simplex method walks from corner to corner along edges that go up.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "lp-duality",
-      "title": "LP duality and min-max theorems",
+      "title": "Duality of linear programs",
       "anchor": "duality",
       "prereqs": [
         "lp-simplex"
       ],
-      "blurb": "To every primal LP $\\max c^\\top x$ s.t. $Ax\\le b$, $x\\ge 0$ corresponds the dual $\\min b^\\top y$ s.t. $A^\\top y \\ge c$, $y\\ge 0$. Weak duality is one line; strong duality $\\max = \\min$ (von Neumann) yields combinatorial min-max theorems — König–Egerváry, max-flow / min-cut, Menger — by LP relaxation of TU integer programs.",
+      "blurb": "Each allowed $y$ of the dual program $\\min b\\cdot y$, $A^{\\mathsf T}y\\ge c$, $y\\ge0$ proves the bound $c\\cdot x\\le b\\cdot y$. If there is an optimal point, then the best bound is reached: $\\max c\\cdot x=\\min b\\cdot y$.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "network-flows",
-      "title": "Network flows: max-flow / min-cut",
+      "title": "Largest flow and smallest cut",
       "anchor": "flows",
       "prereqs": [
         "lp-duality"
       ],
-      "blurb": "On a capacitated directed graph, the maximum $s$–$t$ flow equals the minimum $s$–$t$ cut (Ford–Fulkerson). The augmenting-path algorithm in the residual graph improves any non-optimal flow; choosing shortest augmenting paths (Edmonds–Karp) gives $O(|V||E|^2)$. The constraint matrix is TU, so integer capacities yield integer-valued optimum flows.",
+      "blurb": "The largest flow from $s$ to $t$ equals the smallest capacity of a cut (Ford and Fulkerson). Augmenting paths improve a flow, and when none is left, the vertices that one can still reach form a smallest cut.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "matching",
-      "title": "Matching and assignment",
+      "title": "Matchings and vertex covers",
       "anchor": "matching",
       "prereqs": [
         "network-flows"
       ],
-      "blurb": "A matching is a set of pairwise non-adjacent edges. In bipartite graphs, maximum matching reduces to max-flow and König gives $\\max|M| = \\min |\\text{vertex cover}|$. The Hungarian algorithm solves weighted assignment in $O(n^3)$. For general graphs, Edmonds' blossom algorithm handles odd cycles and gives the polynomial-time matching algorithm.",
+      "blurb": "In a bipartite graph the largest matching has as many edges as the smallest vertex cover has vertices (König). In other graphs odd cycles get in the way, and the algorithm of Edmonds shrinks them.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "ip-tu",
-      "title": "Integer programming and total unimodularity",
+      "title": "Integer programs and whole corners",
       "anchor": "ip-tu",
       "prereqs": [
         "lp-simplex"
       ],
-      "blurb": "Integer linear programs are NP-hard in general (subset-sum reduces to ILP). But when the constraint matrix is totally unimodular — every square submatrix has determinant in $\\{-1,0,+1\\}$ — every LP vertex is integer (Hoffman–Kruskal), so the LP relaxation solves the ILP exactly. Bipartite incidence and network incidence matrices are TU.",
+      "blurb": "If every square submatrix of $A$ has the determinant $-1$, $0$ or $1$ and $b$ is whole, then all corners of $\\{x\\ge0:Ax\\le b\\}$ are whole. This holds for bipartite graphs and for networks. In general integer programs are NP-hard.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "polyhedral",
-      "title": "Polyhedral combinatorics",
+      "title": "The matching polytope",
       "anchor": "polyhedral",
       "prereqs": [
         "matching",
         "ip-tu"
       ],
-      "blurb": "The characteristic polytope $P(\\mathcal{F}) = \\operatorname{conv}\\{\\chi_F : F\\in\\mathcal{F}\\}$ converts combinatorial optimization to LP. Edmonds described the matching polytope by degree + odd-set inequalities. Grötschel–Lovász–Schrijver: polynomial separation $\\Leftrightarrow$ polynomial optimization, via the ellipsoid method. Chvátal–Gomory cuts close the integrality gap iteratively.",
+      "blurb": "The convex hull of all matchings is described by the inequalities at the vertices and one inequality for each odd set of vertices (Edmonds). A fast test for points is enough to find best points fast.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "approximation",
-      "title": "LP rounding and approximation algorithms",
+      "title": "Rounding and approximation",
       "anchor": "approximation",
       "prereqs": [
         "polyhedral"
       ],
-      "blurb": "When the LP relaxation has an integrality gap, rounding the fractional optimum yields approximation algorithms with guaranteed ratios. Vertex cover: threshold rounding gives 2-approximation, optimal under UGC. Set cover: greedy / randomised rounding give $H_n \\le \\ln n + 1$. Max-cut: Goemans–Williamson SDP rounding achieves $\\alpha_{\\mathrm{GW}} \\approx 0.878$.",
+      "blurb": "Rounding a linear program gives a vertex cover with at most twice the smallest size. The rule of the most new elements covers a set with at most $H_n$ times the smallest number of subsets. A random plane gives $0.878$ of the largest cut.",
       "tags": [
         "classification"
       ]

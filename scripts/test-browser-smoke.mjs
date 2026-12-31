@@ -590,6 +590,21 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
+    // Combinatorial optimization. Plane figures of js/figures/optimum-planes.mjs: points to drag, vertices and edges to tap, sliders, buttons.
+    page: 'combinatorial-optimization.html',
+    interact: [
+      { widget: 'w-co-corner', drag: '#w-co-corner-board [data-key="x"]', by: [52, 0] },
+      { widget: 'w-co-prices', drag: '#w-co-prices-board [data-key="x"]', by: [46, 0] },
+      { widget: 'w-co-flow', click: '#fl-p [data-v="sbat"]' },
+      { widget: 'w-co-match', click: '#w-co-match-board [data-key="L4R2"]' },
+      { widget: 'w-co-whole', click: '#wh-k [data-v="good"]' },
+      { widget: 'w-co-cycle', click: '#w-co-cycle-board [data-key="e3"]' },
+      { widget: 'w-co-cover', click: '#w-co-cover-board [data-key="A"]' },
+      { widget: 'w-co-angle', range: '#an-t' },
+    ],
+    quiz: 'lp-simplex',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
