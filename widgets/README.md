@@ -30,7 +30,7 @@ The table below covers the registry's **shared** modules (one renderer for many 
 | `parametric-plot` | shared | slider-driven 2D plots. Single-mode (one plot) and multi-mode (select + plots) branches via `oneOf`; `labelWraps` flag handles the `<label>text <input></label>` markup variant. |
 | `button-stepper` | shared | SVG + button-only widgets (no sliders) — step through a sequence of states. |
 | `slider-svg-2d` | shared | the standard controls row (sliders / buttons / selects / number inputs) + SVG + readout chrome, with a typed `controls` list and the drawing in `bodyScript`. |
-| gesture engines | shared | self-contained direct-manipulation engines, one gesture each: `draggable-points-2d` (drag), `sketch-curve-2d` (draw), `animated-svg-2d` (play), `surface-3d` (rotate a surface), and more — see each `widgets/<slug>/README.md` and PLAN.md § "Widget-variety program". |
+| gesture engines | shared | self-contained direct-manipulation engines, one gesture each: `draggable-points-2d` (drag), `sketch-curve-2d` (draw), `animated-svg-2d` (play), and more — see each `widgets/<slug>/README.md` and PLAN.md § "Widget-variety program". |
 | `svg-illustration` | shared | static SVG figures with no driving script. Registered for `meta` + portability (alternate frontends can pick an illustration-appropriate rendering strategy). `renderScript` always returns `''`. |
 | `proof-scrubber` | shared | declarative wrapper over `MVProofScrubber` (`js/widget-proof-scrubber.js`). `steps: [{title, body, svgInner?, ask?}]` — slider + play-pause walks through proof steps with synchronized SVG. Per-step state is data, not closures. A step with `ask` is a faded step (§ "Teaching patterns"). |
 | `recurrence-plotter` | shared | declarative wrapper over `MVRecurrencePlotter` (`js/widget-recurrence-plotter.js`). Iterates `x_{n+1} = f(x_n)` (or two-term) for a curated `kind` whitelist (logistic, quadratic, linear-2term); shows trajectory + cobweb. |
@@ -57,7 +57,6 @@ Pick by what the reader *does*, not by what's easiest to wire:
 | **step** through a sequence | `button-stepper`           | Discrete states with prev/next/reset; default for "stages of a construction."                       |
 | **scrub** through a proof | `proof-scrubber`           | Multi-step argument with synchronized prose + diagram; scrubber + play/pause; longer than a stepper. |
 | **drag a slider** to vary one parameter | `parametric-plot`, `recurrence-plotter`, `modular-arithmetic-clock` | Parameter sweep, bifurcation, iteration, basis change, region morphing. Pick by what's being plotted. |
-| **drag a 3D view** | `surface-3d`               | 3D surface with yaw/pitch by dragging.                                                            |
 | **click** a node / region of an SVG | `clickable-diagram`, `clickable-graph` | Selection-driven exploration: pick a morphism / pick a graph node, see consequences in a readout.  |
 | **browse a curated case library** | `counterexample-explorer`  | "Here are 4 candidates and 4 hypotheses; for each pair, does it pass?" Pure data, no eval.        |
 | **edit and run code** | `inline-code-cell`         | Computational asides — number-theory experiments, lattice searches, sieve playgrounds. JS in a Web Worker. |

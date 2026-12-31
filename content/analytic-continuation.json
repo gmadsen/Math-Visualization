@@ -1,63 +1,29 @@
 {
   "topic": "analytic-continuation",
   "title": "Analytic continuation — germs, monodromy, and the functional equation",
-  "css": "  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}\n  @media(max-width:640px){.twocol{grid-template-columns:1fr}}",
-  "hero": "<section class=\"hero\">\n  <h1>Analytic continuation — germs, monodromy, and the functional equation</h1>\n  <p class=\"sub\">A holomorphic function is a local recipe, but its global life is often richer than any one formula. Tracking a germ from disk to disk, we meet branch points, natural boundaries, and — as the flagship example — Riemann's trick that promotes $\\zeta(s)$ from a half-plane series to a meromorphic function satisfying $\\xi(s) = \\xi(1-s)$.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Analytic continuation</h1>\n  <p class=\"sub\">The series $1+z+z^2+\\dots$ has a sum only for $|z|\\lt1$. But the sum is $\\frac1{1-z}$, and this makes sense almost everywhere. A holomorphic function is often larger than the formula that we first find for it. We ask how far it can be extended, whether the result depends on the way, and what happens if we try this with the most famous series of number theory.</p>\n</section>",
   "sections": [
     {
       "id": "germs",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"germs\">\n<h2>1. Germs and the identity theorem</h2>\n\n<p>The local object of complex analysis is the <strong>germ</strong>: a convergent power series $\\sum c_n (z-a)^n$ centered at some point $a$. Its disk of convergence has radius\n$$R \\;=\\; \\frac{1}{\\limsup_{n\\to\\infty}|c_n|^{1/n}}.$$\nInside $D(a,R)$ the germ defines a holomorphic function; on the boundary anything can happen; outside, the series diverges but the function it represents may still extend.</p>\n\n<p>The <strong>identity theorem</strong> is the single algebraic fact that makes analytic continuation well-defined:</p>\n\n<div class=\"note\"><strong>Identity theorem.</strong> If $f,g$ are holomorphic on a connected open set $U$ and agree on a subset of $U$ with an accumulation point <em>inside</em> $U$, then $f\\equiv g$ on all of $U$.</div>\n\n<p>Equivalently: a holomorphic function is rigid. Two overlapping germs that agree on any open subset of the overlap must agree wherever both are defined. In particular, if $f$ admits a holomorphic extension from an open set to a larger connected open set, the extension is <em>unique</em>. \"The\" analytic continuation is unambiguous — when it exists.</p>\n\n<h3>Example: the geometric germ</h3>\n\n<p>The germ at $0$,\n$$f(z) \\;=\\; \\sum_{n\\ge 0} z^n,$$\nhas radius $R=1$. Already inside the disk we can <em>re-expand</em> it around any point $a\\in D(0,1)$:</p>\n\n<p>$$f(z) \\;=\\; \\frac{1}{1-z} \\;=\\; \\frac{1}{(1-a)-(z-a)} \\;=\\; \\frac{1}{1-a}\\sum_{n\\ge 0}\\left(\\frac{z-a}{1-a}\\right)^{\\!n},$$</p>\n\n<p>a new germ centered at $a$ with radius $|1-a|$. As $a$ moves toward the boundary point $z=1$ the radius shrinks to zero; as $a$ moves away from $1$, the new disk can escape the original $D(0,1)$. Chaining these re-expansions covers all of $\\mathbb{C}\\setminus\\{1\\}$ with local power series — and by the identity theorem every such chain recovers the same function $1/(1-z)$.</p>\n\n"
+          "html": "<section id=\"germs\">\n<h2>1. A function from one small disk</h2>\n<p>A holomorphic function has a <a href=\"./complex-analysis.html#analyticity\">power series</a> around each point $a$ of its region: $f(z)=\\sum c_n(z-a)^n$. The numbers $c_n$ depend only on the values of $f$ very near to $a$. Such a convergent power series is called a <strong>germ</strong> at $a$. How much does it know about the rest of the function?</p>\n<p>A power series converges in a disk around its centre, and diverges outside of it. The radius of this disk is the <strong>radius of convergence</strong>. For $\\frac1{1+z^2}$ and the centre $0$ it is $1$. On the real line there is no reason for this, because $\\frac1{1+x^2}$ is smooth everywhere. But at $z=i$ and $z=-i$ the denominator is $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-germ",
-          "slug": "parametric-plot",
+          "slug": "germ-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-germ",
-            "svgId": "germ-svg",
-            "outputId": "germ-out",
-            "title": "Re-expansion widget",
-            "hint": "move $a$ inside $|z|<1$; watch the new disk escape",
-            "viewBox": "0 0 620 360",
-            "svgWidth": 620,
-            "svgHeight": 360,
-            "sliders": [
-              {
-                "id": "germ-ax",
-                "outId": "germ-ax-out",
-                "label": "$a$ (drag center):",
-                "min": -0.95,
-                "max": 0.95,
-                "step": 0.01,
-                "init": 0.5,
-                "initReadout": "Re a = 0.50"
-              },
-              {
-                "id": "germ-ay",
-                "outId": "germ-ay-out",
-                "label": "Im $a$:",
-                "min": -0.95,
-                "max": 0.95,
-                "step": 0.01,
-                "init": 0,
-                "initReadout": "Im a = 0.00"
-              }
-            ],
-            "sectionComment": "========== Section 1: re-expansion disk widget ==========",
-            "bodyScript": "  const svg=$('#germ-svg'), out=$('#germ-out');\n  const axs=$('#germ-ax'), ays=$('#germ-ay'), axo=$('#germ-ax-out'), ayo=$('#germ-ay-out');\n  const W=620, H=360;\n  const cx=310, cy=180, sc=150;  // scale: 1 unit -> 150px\n  function toPx(z){ return [cx + sc*z[0], cy - sc*z[1]]; }\n  function draw(){\n    svg.innerHTML='';\n    // axes\n    svg.appendChild(SVG('line',{x1:20,y1:cy,x2:W-20,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    // original disk D(0,1)\n    svg.appendChild(SVG('circle',{cx:cx,cy:cy,r:sc*1,fill:'none',stroke:'var(--violet)','stroke-width':1.5,'stroke-dasharray':'4,4',opacity:0.7}));\n    // original center\n    svg.appendChild(SVG('circle',{cx:cx,cy:cy,r:3,fill:'var(--violet)'}));\n    const t0 = SVG('text',{x:cx+6,y:cy-6,'font-size':12,fill:'var(--violet)'}); t0.textContent='0'; svg.appendChild(t0);\n    // singularity at 1\n    const p1 = toPx([1,0]);\n    svg.appendChild(SVG('circle',{cx:p1[0],cy:p1[1],r:4,fill:'var(--pink)'}));\n    const t1 = SVG('text',{x:p1[0]+8,y:p1[1]-8,'font-size':13,fill:'var(--pink)'}); t1.textContent='z=1 (pole)'; svg.appendChild(t1);\n    // center a\n    const ax=parseFloat(axs.value), ay=parseFloat(ays.value);\n    const a=[ax,ay];\n    const pa=toPx(a);\n    // New radius = |1 - a|\n    const R = Math.hypot(1-ax, -ay);\n    svg.appendChild(SVG('circle',{cx:pa[0],cy:pa[1],r:sc*R,fill:'none',stroke:'var(--yellow)','stroke-width':1.8}));\n    svg.appendChild(SVG('circle',{cx:pa[0],cy:pa[1],r:4,fill:'var(--yellow)'}));\n    const ta = SVG('text',{x:pa[0]+6,y:pa[1]-8,'font-size':12,fill:'var(--yellow)'}); ta.textContent='a'; svg.appendChild(ta);\n    // legend\n    axo.textContent = 'Re a = ' + ax.toFixed(2);\n    ayo.textContent = 'Im a = ' + ay.toFixed(2);\n    // Does new disk cover points outside |z|=1?\n    const reachesOut = R > (1 - Math.hypot(ax,ay)) + 0.01;\n    const excess = Math.max(0, R - (1 - Math.hypot(ax,ay)));\n    out.textContent =\n      'Re-expansion of 1/(1-z) at a gives a series with radius R = |1-a| = ' + R.toFixed(3) + '.\\n' +\n      'Distance from a to ∂D(0,1): ' + (1 - Math.hypot(ax,ay)).toFixed(3) + '.\\n' +\n      (reachesOut\n        ? 'The new disk ESCAPES the original — continuation reaches points outside |z|<1, excess radius ≈ ' + excess.toFixed(3) + '.'\n        : 'The new disk lies inside the original — no new ground covered yet.');\n  }\n  axs.addEventListener('input',draw);\n  ays.addEventListener('input',draw);\n  draw();"
+            "widgetId": "w-ct-disk",
+            "title": "How far does the series reach?",
+            "hint": "drag the blue centre and the yellow point $z$; pink crosses: the singular points; blue: the disk of convergence",
+            "figure": "disk",
+            "controls": "<div class=\"row\" id=\"ct-f\" role=\"group\" aria-label=\"The function\"><span class=\"small\">$f(z)=$</span><button type=\"button\" data-v=\"q\">1/(1 + z²)</button><button type=\"button\" data-v=\"p\">1/(1 − z)</button></div><div class=\"row\"><label for=\"ct-n\">terms</label><input id=\"ct-n\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"3\" aria-label=\"The number of terms\"><span id=\"ct-n-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#analytic-continuation\">Analytic continuation</a></li>\n    <li><a href=\"./complex-analysis.html#analyticity\">Analyticity = holomorphy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -65,11 +31,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-continuation.html#path\">Analytic continuation</a> · Continuation along a path</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $f$ be holomorphic in a region, and let $a$ be a point of it. The power series of $f$ at $a$ converges at least in the largest open disk around $a$ that lies in the region.</div>\n<p>This follows from the integral formula of Cauchy. If a function has only separate singular points at which it tends to infinity, as in the figure, the radius is exactly the distance to the nearest one.</p>\n<p>The germ determines much more than its disk. For this we need the theorem that makes everything on this page work.</p>\n<div class=\"ok\"><strong>Identity theorem.</strong> Let $f$ and $g$ be holomorphic on a connected region. If they have the same germ at one point, they are equal on the whole region.</div>\n<p>So a function can be extended to a larger connected region in at most one way. If two people extend it with different formulas, they get the same function.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -78,19 +44,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-germ"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#analytic-continuation\">Analytic continuation</a></li>\n    <li><a href=\"./complex-analysis.html#analyticity\">Analyticity = holomorphy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-continuation.html#path\">Analytic continuation</a> · Continuation along a path</div>\n    <div><a href=\"./analytic-continuation.html#natural\">Analytic continuation</a> · Natural boundaries</div>\n    <div><a href=\"./analytic-continuation.html#strip\">Analytic continuation</a> · Zeta beyond its series</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -99,45 +73,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"path\">\n<h2>2. Continuation along a path — disk-chaining</h2>\n\n<p>Given a holomorphic germ at $a$ and a path $\\gamma\\colon [0,1]\\to\\mathbb{C}$ with $\\gamma(0)=a$, Weierstrass's procedure produces a continuation along $\\gamma$ — whenever one exists — by <em>disk-chaining</em>:</p>\n\n<ol>\n  <li>Start with the germ $(f_0, D_0=D(a,R_0))$.</li>\n  <li>Pick $t_1 > 0$ so that $\\gamma(t_1)\\in D_0$. Re-expand $f_0$ at $\\gamma(t_1)$ to get $(f_1, D_1)$, where $D_1=D(\\gamma(t_1), R_1)$ with $R_1 \\ge R_0 - |\\gamma(t_1)-a|$.</li>\n  <li>Iterate, choosing $t_2 < t_3 < \\dots$ so each $\\gamma(t_k)\\in D_{k-1}$.</li>\n  <li>Stop when $\\gamma$ is covered, or the radii shrink to $0$ (obstruction — typically a singularity on the path).</li>\n</ol>\n\n<p>The key point from the identity theorem: on the overlap $D_{k-1}\\cap D_k$, the functions $f_{k-1}$ and $f_k$ agree (they come from the same function). The chain defines one coherent function along $\\gamma$.</p>\n\n<p>Two different subdivisions of the same path produce the same final germ — but two different <em>paths</em> with the same endpoints may not. That's the subtlety Section 3 resolves.</p>\n\n"
+          "html": "<section id=\"path\">\n<h2>2. From disk to disk</h2>\n<p>Karl Weierstrass used this to extend a function step by step. We start with a germ and its disk. We choose a new centre in this disk, and write the function as a power series around it. The new disk may reach beyond the old one. Then we choose the next centre in the new disk, and so on. If each disk contains the piece of a path from its centre to the next centre, this is <strong>analytic continuation along the path</strong>.</p>\n<p>We try it with $\\sqrt z$. At the centre $1$ we choose the root with the value $1$. The point $0$ is singular, because the root has no derivative there. So the disk around $c$ has the radius $|c|$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-chain",
-          "slug": "parametric-plot",
+          "slug": "germ-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-chain",
-            "svgId": "chain-svg",
-            "outputId": "chain-out",
-            "title": "Chain of disks along a path",
-            "hint": "drag the slider to sweep the path; watch the radius shrink near $z=1$",
-            "viewBox": "0 0 620 360",
-            "svgWidth": 620,
-            "svgHeight": 360,
-            "sliders": [
-              {
-                "id": "chain-t",
-                "outId": "chain-tout",
-                "label": "path parameter $t$:",
-                "min": 0,
-                "max": 1,
-                "step": 0.005,
-                "init": 0.5,
-                "initReadout": "t = 0.50"
-              }
-            ],
-            "sectionComment": "========== Section 2: chain of disks widget ==========",
-            "bodyScript": "  const svg=$('#chain-svg'), out=$('#chain-out'), tin=$('#chain-t'), tout=$('#chain-tout');\n  const W=620, H=360, cx=310, cy=180, sc=130;\n  function toPx(z){ return [cx + sc*z[0], cy - sc*z[1]]; }\n  // path goes from z = -0.7 to z = +0.9, straight line, aiming toward the pole at z=1\n  function pathAt(t){ return [-0.7 + t*1.6, 0.2]; }\n  function draw(){\n    svg.innerHTML='';\n    // axes\n    svg.appendChild(SVG('line',{x1:20,y1:cy,x2:W-20,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    // pole at z=1\n    const p1 = toPx([1,0]);\n    svg.appendChild(SVG('circle',{cx:p1[0],cy:p1[1],r:5,fill:'var(--pink)'}));\n    const t1 = SVG('text',{x:p1[0]+8,y:p1[1]-8,'font-size':13,fill:'var(--pink)'}); t1.textContent='z=1 (pole)'; svg.appendChild(t1);\n    // full path\n    const P0=toPx(pathAt(0)), P1=toPx(pathAt(1));\n    svg.appendChild(SVG('line',{x1:P0[0],y1:P0[1],x2:P1[0],y2:P1[1],stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3,3'}));\n    // chain of disks: greedy — always jump to the boundary of the current disk\n    const t = parseFloat(tin.value);\n    const maxT = t;\n    const centers = [];\n    let cur = 0;\n    centers.push(pathAt(0));\n    let safety = 0;\n    while(cur < maxT && safety < 200){\n      safety++;\n      const c = pathAt(cur);\n      const R = Math.hypot(1-c[0], -c[1]);  // radius of convergence when expanded at c\n      // step length along path in world units: path speed is 1.6 per unit t\n      // step in t such that distance = 0.85 R\n      const stepDist = 0.85 * R;\n      const step = Math.min(maxT - cur, stepDist / 1.6);\n      cur += step;\n      if(step < 1e-4) break;\n      centers.push(pathAt(cur));\n    }\n    // draw disks\n    centers.forEach((c, k) => {\n      const pc = toPx(c);\n      const R = Math.hypot(1-c[0], -c[1]);\n      const color = k === centers.length-1 ? 'var(--yellow)' : 'var(--blue)';\n      const op = k === centers.length-1 ? 0.28 : 0.12;\n      svg.appendChild(SVG('circle',{cx:pc[0],cy:pc[1],r:sc*R,fill:color,'fill-opacity':op,stroke:color,'stroke-width':1,opacity:0.8}));\n      svg.appendChild(SVG('circle',{cx:pc[0],cy:pc[1],r:3,fill:color}));\n    });\n    // current position marker\n    const ct = pathAt(t), pct = toPx(ct);\n    svg.appendChild(SVG('circle',{cx:pct[0],cy:pct[1],r:5,fill:'var(--green)',stroke:'#000','stroke-width':1}));\n    const tx = SVG('text',{x:pct[0]+8,y:pct[1]+16,'font-size':12,fill:'color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))'}); tx.textContent='γ(t)'; svg.appendChild(tx);\n    // readout\n    tout.textContent = 't = ' + t.toFixed(2);\n    const lastC = centers[centers.length-1];\n    const lastR = Math.hypot(1-lastC[0], -lastC[1]);\n    out.textContent =\n      'Chain length: ' + centers.length + ' disks.\\n' +\n      'Current radius at γ(t): R = |1 − γ(t)| = ' + lastR.toFixed(3) + '.\\n' +\n      (t > 0.95\n        ? 'Near the pole z=1 the radii shrink — but the chain still continues f = 1/(1−z).'\n        : 'Each re-expansion step jumps ≈ 0.85·R along the path; the chain advances.');\n  }\n  tin.addEventListener('input',draw);\n  draw();"
+            "widgetId": "w-ct-chain",
+            "title": "A walk with disks",
+            "hint": "drag the yellow point in the blue disk, and make it the next centre; green: the way so far",
+            "figure": "chain",
+            "controls": "<div class=\"row\" id=\"ct-b\" role=\"group\" aria-label=\"The next step\"><button type=\"button\" data-v=\"new\">new disk here</button><button type=\"button\" data-v=\"back\">one step back</button></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#paths\">Paths and homotopy</a></li>\n    <li><a href=\"./algebraic-topology.html#pi1\">Paths and homotopy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -145,11 +96,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-continuation.html#mono\">Analytic continuation</a> · Monodromy theorem</div>\n    <div><a href=\"./analytic-continuation.html#zeta\">Analytic continuation</a> · Riemann’s functional equation for $\\zeta$</div>\n    <div><a href=\"./analytic-continuation.html#schwarz\">Analytic continuation</a> · Schwarz reflection principle</div>\n    <div><a href=\"./differential-galois-theory.html#monodromy\">Differential Galois theory</a> · Monodromy groups and Schwarz’s triangles</div>\n    <div><a href=\"./ordinary-differential-equations.html#complex\">Ordinary differential equations</a> · Monodromy of a linear equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>Two chains of disks along the same path give the same germ at the end. For on the overlap of two neighbouring disks the functions agree, and we can use the identity theorem again and again. If the radii of the disks tend to $0$ before the end of the path, there is no continuation along this path.</p>\n<div class=\"ok\"><strong>Equations continue too.</strong> If the germ $f$ satisfies an equation like $f(z)^2=z$, then each continuation of $f$ satisfies it. The same holds for differential equations with coefficients that can be continued.</div>\n<p><strong>Proof.</strong> $f(z)^2-z$ is holomorphic along the whole path. It is $0$ in the first disk, so it is $0$ in all disks. $\\square$</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -158,19 +109,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-chain"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Paths and homotopy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-continuation.html#mono\">Analytic continuation</a> · The monodromy theorem</div>\n    <div><a href=\"./analytic-continuation.html#schwarz\">Analytic continuation</a> · The reflection principle</div>\n    <div><a href=\"./differential-galois-theory.html#monodromy\">Differential Galois theory</a> · Monodromy groups and Schwarz’s triangles</div>\n    <div><a href=\"./ordinary-differential-equations.html#complex\">Ordinary differential equations</a> · Monodromy of a linear equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -179,49 +138,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mono\">\n<h2>3. Monodromy around a branch point</h2>\n\n<p>Two paths from $p$ to $q$ through a region where continuation works may produce <em>different</em> germs at $q$ if the region is not simply connected. This is the phenomenon of <strong>monodromy</strong>. The obstructing singularities are called <em>branch points</em>.</p>\n\n<p>The basic example is $\\log z$ on $\\mathbb{C}^*$. Start at $z_0=1$ with the principal value $\\log 1 = 0$. Along any path $\\gamma\\colon[0,1]\\to\\mathbb{C}^*$, continuation gives\n$$\\log\\gamma(t) \\;=\\; \\int_0^t \\frac{\\gamma'(s)}{\\gamma(s)}\\,ds,$$\nwhich is the argument variation plus a real part. Around a loop that winds $n$ times around $0$, the imaginary part picks up $2\\pi i n$. The \"branches\" of $\\log$ differ by this additive constant.</p>\n\n<div class=\"note\"><strong>Monodromy theorem.</strong> Let $U$ be a <em>simply connected</em> open set, $p\\in U$. If a holomorphic germ at $p$ continues along every path in $U$, then the continuation is independent of the path and defines a single-valued holomorphic function on $U$. <br><br> Proof sketch: two paths with the same endpoints are homotopic through paths; continuation is locally constant in the path (a standard compactness argument), hence constant on homotopy classes; in a simply connected space there is only one class.</div>\n\n<p>On a non-simply-connected $U$, the continuations are indexed by $\\pi_1(U)$: each homotopy class of loops acts on the stalk at $p$ by a <em>monodromy representation</em>. For $U=\\mathbb{C}^*$, $\\pi_1=\\mathbb{Z}$, and $\\log$'s monodromy is $\\mathbb{Z}\\to(\\mathbb{C},+)$, $n\\mapsto 2\\pi i n$. For $\\sqrt z$ it's $\\mathbb{Z}\\to\\{\\pm 1\\}$ with generator $\\mapsto -1$, a two-sheeted cover.</p>\n\n"
+          "html": "<section id=\"mono\">\n<h2>3. Two ways, two values</h2>\n<p>With the root we came to the same point with two different values. What does this depend on? We take two functions with the singular points $1$ and $-1$, and walk along a closed path. The first function is $\\sqrt{z^2-1}$. The second one is $\\log\\frac{z-1}{z+1}$. Its derivative $\\frac1{z-1}-\\frac1{z+1}$ has a single value everywhere, but the logarithm itself does not.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-mono",
-          "slug": "parametric-plot",
+          "slug": "germ-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-mono",
-            "svgId": "mono-svg",
-            "outputId": "mono-out",
-            "title": "Monodromy of log around 0",
-            "hint": "drag the slider to walk a loop; watch $\\mathrm{Im}\\log z$ climb by $2\\pi$",
-            "viewBox": "0 0 620 360",
-            "svgWidth": 620,
-            "svgHeight": 360,
-            "sliders": [
-              {
-                "id": "mono-t",
-                "outId": "mono-tout",
-                "label": "path (fraction of loop):",
-                "min": 0,
-                "max": 2,
-                "step": 0.005,
-                "init": 0.5,
-                "initReadout": "t = 0.50 turns"
-              }
-            ],
-            "sectionComment": "========== Section 3: monodromy of log ==========",
-            "bodyScript": "  const svg=$('#mono-svg'), out=$('#mono-out'), tin=$('#mono-t'), tout=$('#mono-tout');\n  const W=620, H=360;\n  // LEFT: z-plane with loop | RIGHT: Im log plot\n  const L = {cx:170, cy:180, sc:110};\n  const R = {x0:360, y0:330, xw:230, yh:280};  // plot area\n  function toL(z){ return [L.cx + L.sc*z[0], L.cy - L.sc*z[1]]; }\n  function draw(){\n    svg.innerHTML='';\n    const tmax = parseFloat(tin.value);  // number of turns (0..2)\n    // --- left: z plane ---\n    // axes\n    svg.appendChild(SVG('line',{x1:40,y1:L.cy,x2:320,y2:L.cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:L.cx,y1:50,x2:L.cx,y2:310,stroke:'var(--line)'}));\n    // branch point at 0\n    svg.appendChild(SVG('circle',{cx:L.cx,cy:L.cy,r:5,fill:'var(--pink)'}));\n    const t0 = SVG('text',{x:L.cx+8,y:L.cy-8,'font-size':12,fill:'var(--pink)'}); t0.textContent='0'; svg.appendChild(t0);\n    // unit circle dashed\n    svg.appendChild(SVG('circle',{cx:L.cx,cy:L.cy,r:L.sc,fill:'none',stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3,3'}));\n    // the traced arc\n    const arcPts = [];\n    const N = Math.max(6, Math.round(200 * tmax));\n    for(let k=0;k<=N;k++){\n      const tt = tmax * k / N;\n      const theta = 2*Math.PI * tt;\n      arcPts.push(toL([Math.cos(theta), Math.sin(theta)]));\n    }\n    let dpath = 'M ' + arcPts[0][0] + ' ' + arcPts[0][1];\n    for(let k=1;k<arcPts.length;k++) dpath += ' L ' + arcPts[k][0] + ' ' + arcPts[k][1];\n    svg.appendChild(SVG('path',{d:dpath, stroke:'var(--yellow)','stroke-width':2,fill:'none'}));\n    // endpoint marker\n    const ep = arcPts[arcPts.length-1];\n    svg.appendChild(SVG('circle',{cx:ep[0],cy:ep[1],r:5,fill:'var(--yellow)',stroke:'#000'}));\n    // starting point\n    const sp = toL([1,0]);\n    svg.appendChild(SVG('circle',{cx:sp[0],cy:sp[1],r:4,fill:'var(--blue)'}));\n    const ts = SVG('text',{x:sp[0]+6,y:sp[1]+16,'font-size':11,fill:'var(--blue)'}); ts.textContent='z₀=1'; svg.appendChild(ts);\n    const tl = SVG('text',{x:80,y:70,'font-size':12,fill:'var(--mute)'}); tl.textContent='z-plane'; svg.appendChild(tl);\n\n    // --- right: Im log(z) vs t ---\n    // axes\n    svg.appendChild(SVG('line',{x1:R.x0,y1:R.y0,x2:R.x0+R.xw,y2:R.y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:R.x0,y1:R.y0,x2:R.x0,y2:R.y0-R.yh,stroke:'var(--line)'}));\n    // y-axis ticks at 0, 2pi, 4pi\n    const ymax = 4*Math.PI + 1;\n    function ty(y){ return R.y0 - (y/ymax)*R.yh; }\n    [0, 2*Math.PI, 4*Math.PI].forEach(yv => {\n      const yy = ty(yv);\n      svg.appendChild(SVG('line',{x1:R.x0-4,y1:yy,x2:R.x0,y2:yy,stroke:'var(--line)'}));\n      const tx = SVG('text',{x:R.x0-8,y:yy+4,'font-size':10,fill:'var(--mute)','text-anchor':'end'});\n      tx.textContent = (yv===0?'0': (yv/Math.PI).toFixed(0) + 'π');\n      svg.appendChild(tx);\n    });\n    // x-axis ticks at 0, 1, 2 turns\n    [0,1,2].forEach(xv => {\n      const xx = R.x0 + (xv/2)*R.xw;\n      svg.appendChild(SVG('line',{x1:xx,y1:R.y0,x2:xx,y2:R.y0+4,stroke:'var(--line)'}));\n      const tx = SVG('text',{x:xx,y:R.y0+16,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      tx.textContent = xv + ' turn' + (xv===1?'':'s');\n      svg.appendChild(tx);\n    });\n    // curve: Im log(z(t)) = 2π t as a straight line\n    const Nc = Math.max(6, Math.round(200 * tmax));\n    let cd = '';\n    for(let k=0;k<=Nc;k++){\n      const tt = tmax * k / Nc;\n      const yv = 2*Math.PI*tt;\n      const xx = R.x0 + (tt/2)*R.xw;\n      const yy = ty(yv);\n      cd += (k===0?'M':'L') + xx + ' ' + yy + ' ';\n    }\n    svg.appendChild(SVG('path',{d:cd,stroke:'var(--yellow)','stroke-width':2,fill:'none'}));\n    // mark 2π level\n    const y2pi = ty(2*Math.PI);\n    svg.appendChild(SVG('line',{x1:R.x0,y1:y2pi,x2:R.x0+R.xw,y2:y2pi,stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'3,3',opacity:0.6}));\n    const lbl = SVG('text',{x:R.x0+R.xw-2,y:y2pi-4,'font-size':11,fill:'var(--pink)','text-anchor':'end'});\n    lbl.textContent = 'one full loop → +2πi';\n    svg.appendChild(lbl);\n    const tr = SVG('text',{x:R.x0+10,y:R.y0-R.yh+8,'font-size':12,fill:'var(--mute)'}); tr.textContent='Im log z(t)'; svg.appendChild(tr);\n\n    tout.textContent = 't = ' + tmax.toFixed(2) + ' turn' + (tmax===1?'':'s');\n    const total = 2*Math.PI*tmax;\n    out.textContent =\n      'After ' + tmax.toFixed(2) + ' loops around 0:\\n' +\n      '  continued value of log(1) = 0 + i·(' + total.toFixed(3) + ') = i·' + (total/Math.PI).toFixed(3) + 'π.\\n' +\n      'Monodromy generator: +2πi per loop. On C\\\\{0} we have π₁=ℤ; log is ℤ-sheeted.';\n  }\n  tin.addEventListener('input',draw);\n  draw();"
+            "widgetId": "w-ct-loop",
+            "title": "What changes on a round trip?",
+            "hint": "drag the four corners; the path starts and ends at the black or white point; ↺ and ↻ show the direction",
+            "figure": "loop",
+            "controls": "<div class=\"row\" id=\"ct-g\" role=\"group\" aria-label=\"The function\"><span class=\"small\">function</span><button type=\"button\" data-v=\"r\">the root</button><button type=\"button\" data-v=\"l\">the logarithm</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n    <li><a href=\"./algebraic-topology.html#simply-connected\">Simply connected domains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The change of value on a closed path is called the <strong>monodromy</strong>. A singular point like $0$ for $\\sqrt z$, around which the value changes, is a <strong>branch point</strong>. In the figure only the numbers of turns around the two points count, not the exact shape of the path.</p>\n<div class=\"ok\"><strong>Monodromy theorem.</strong> Suppose that a germ at $p$ can be continued along each path in a region $U$ that starts at $p$. If two paths from $p$ to $q$ can be deformed into each other in $U$ with fixed ends, they give the same germ at $q$. So if $U$ is <a href=\"./algebraic-topology.html#pi1\">simply connected</a>, the continuation is a function on $U$ with a single value at each point.</div>\n<p><strong>Idea of the proof.</strong> If we change a path only very little, the new path runs through the same chain of disks. So the germ at the end does not change. A deformation consists of many such small steps. $\\square$</p>\n<p>For example, there is a logarithm on each simply connected region without $0$. On the whole plane without $0$ there is none. Instead of one function with many values we can take a larger space, with one copy of the point $z$ for each value. This is the way to the <a href=\"./riemann-surfaces.html#branched\">Riemann surfaces</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Simply connected domains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -230,19 +178,15 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mono"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -251,58 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"schwarz\">\n<h2>4. Schwarz reflection principle</h2>\n\n<p>Schwarz reflection is a targeted analytic continuation across a real-analytic boundary. Its prototype:</p>\n\n<div class=\"note\"><strong>Schwarz reflection (real-axis case).</strong> Let $U^+$ be an open subset of the upper half plane whose boundary contains an open interval $I\\subset\\mathbb{R}$. Suppose $f\\colon U^+\\to\\mathbb{C}$ is holomorphic, extends continuously to $U^+\\cup I$, and takes <em>real</em> values on $I$. Then the formula\n$$\\tilde f(z) \\;=\\; \\overline{f(\\bar z)},\\qquad z\\in U^- := \\{\\bar z : z\\in U^+\\},$$\ndefines a holomorphic extension of $f$ to $U^+\\cup I\\cup U^-$.</div>\n\n<p>The formula is forced: on $I$ both sides equal $f$ (because $f$ is real there); the map $z\\mapsto \\overline{f(\\bar z)}$ is holomorphic because $z\\mapsto\\bar z$ and $w\\mapsto\\bar w$ are each antiholomorphic, and two antiholomorphic maps compose to a holomorphic one. Morera plus continuity across $I$ does the gluing.</p>\n\n<p>Variants replace the straight boundary arc with any real-analytic arc (line, circle, more generally a real-analytic curve) — and replace \"real values\" with \"values on another real-analytic arc.\" The reflection is through the unique antiholomorphic involution that fixes the boundary arc.</p>\n\n<h3>An application: boundary regularity</h3>\n\n<p>Reflection turns boundary regularity into interior regularity. If $f$ is a conformal map of $D$ onto a Jordan domain $\\Omega$ and the boundary of $\\Omega$ is real-analytic, then $f$ extends holomorphically across $\\partial D$. Riemann surfaces are often glued out of half-disks by precisely this move.</p>\n\n"
+          "html": "<section id=\"schwarz\">\n<h2>4. Continuing by reflection</h2>\n<p>Sometimes we get a continuation in one step, without disks. Suppose that $f$ is known only above the real line. Below the line we have the mirror images $\\bar z$ of the points above. Can we use this? We could try $\\overline{f(\\bar z)}$: go to the mirror image, take the value there, and reflect the value.</p>\n<p>This is holomorphic, because it reflects twice. But does it fit to $f$ on the line? In the figure we know the functions already on the whole plane, and look whether they have this symmetry.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "germ-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-schwarz",
-            "svgId": "sch-svg",
-            "outputId": "sch-out",
-            "title": "Schwarz reflection across the real axis",
-            "viewBox": "0 0 620 360",
-            "svgWidth": 620,
-            "svgHeight": 360,
-            "sliders": [
-              {
-                "id": "sch-x",
-                "label": "Re $z$:",
-                "min": -1.4,
-                "max": 1.4,
-                "step": 0.01,
-                "init": 0.5,
-                "outId": "sch-xo",
-                "initReadout": "Re z = 0.50"
-              },
-              {
-                "id": "sch-y",
-                "label": "Im $z$ (&gt;0):",
-                "min": 0.05,
-                "max": 1.3,
-                "step": 0.01,
-                "init": 0.8,
-                "outId": "sch-yo",
-                "initReadout": "Im z = 0.80"
-              }
-            ],
-            "bodyScript": "  const svg=$('#sch-svg'), out=$('#sch-out');\n  const xs=$('#sch-x'), ys=$('#sch-y'), xo=$('#sch-xo'), yo=$('#sch-yo');\n  const W=620, H=360;\n  // left = z-plane, right = w-plane\n  const Lp = {cx:170, cy:180, sc:100};\n  const Rp = {cx:450, cy:180, sc:90};\n  function toL(z){ return [Lp.cx + Lp.sc*z[0], Lp.cy - Lp.sc*z[1]]; }\n  function toR(w){ return [Rp.cx + Rp.sc*w[0], Rp.cy - Rp.sc*w[1]]; }\n  // f(z) = z^3 + 0.3 z  — real on real axis (real coefficients)\n  function f(z){ const [x,y]=z;\n    // z^3 = (x+iy)^3 = x^3 - 3xy^2 + i(3x^2 y - y^3)\n    const re = x*x*x - 3*x*y*y + 0.3*x;\n    const im = 3*x*x*y - y*y*y + 0.3*y;\n    return [re, im];\n  }\n  function draw(){\n    svg.innerHTML='';\n    // left axes\n    svg.appendChild(SVG('line',{x1:40,y1:Lp.cy,x2:300,y2:Lp.cy,stroke:'var(--cyan)','stroke-width':1.5}));  // real axis highlighted\n    svg.appendChild(SVG('line',{x1:Lp.cx,y1:50,x2:Lp.cx,y2:310,stroke:'var(--line)'}));\n    const llab = SVG('text',{x:50,y:Lp.cy-8,'font-size':11,fill:'var(--cyan)'}); llab.textContent='real axis (boundary I)'; svg.appendChild(llab);\n    // right axes\n    svg.appendChild(SVG('line',{x1:340,y1:Rp.cy,x2:600,y2:Rp.cy,stroke:'var(--cyan)','stroke-width':1.5}));\n    svg.appendChild(SVG('line',{x1:Rp.cx,y1:50,x2:Rp.cx,y2:310,stroke:'var(--line)'}));\n    // upper-half tint on left\n    svg.appendChild(SVG('rect',{x:40,y:50,width:260,height:130,fill:'var(--blue)','fill-opacity':0.06}));\n    svg.appendChild(SVG('rect',{x:40,y:180,width:260,height:130,fill:'var(--yellow)','fill-opacity':0.06}));\n    const tU = SVG('text',{x:45,y:65,'font-size':11,fill:'var(--blue)'}); tU.textContent='U⁺ (original f)'; svg.appendChild(tU);\n    const tD = SVG('text',{x:45,y:300,'font-size':11,fill:'var(--yellow)'}); tD.textContent='U⁻ (extension f̃(z)=f(z̄))'; svg.appendChild(tD);\n\n    const x=parseFloat(xs.value), y=parseFloat(ys.value);\n    const z=[x,y], zb=[x,-y];\n    const pz = toL(z), pzb = toL(zb);\n    // vertical dashed line connecting z and zbar\n    svg.appendChild(SVG('line',{x1:pz[0],y1:pz[1],x2:pzb[0],y2:pzb[1],stroke:'var(--violet)','stroke-dasharray':'3,3','stroke-width':1}));\n    svg.appendChild(SVG('circle',{cx:pz[0],cy:pz[1],r:5,fill:'var(--blue)',stroke:'#000'}));\n    svg.appendChild(SVG('circle',{cx:pzb[0],cy:pzb[1],r:5,fill:'var(--yellow)',stroke:'#000'}));\n    const tzt = SVG('text',{x:pz[0]+8,y:pz[1]-4,'font-size':11,fill:'var(--blue)'}); tzt.textContent='z'; svg.appendChild(tzt);\n    const tzbt = SVG('text',{x:pzb[0]+8,y:pzb[1]+14,'font-size':11,fill:'var(--yellow)'}); tzbt.textContent='z̄'; svg.appendChild(tzbt);\n\n    // right side: images\n    const w = f(z), wc = [w[0], -w[1]];  // f̃(z̄) = conj f(z)\n    // |f| reaches ~7 at the sliders' corners, far past the w-plane box (340–600 × 50–310):\n    // an image outside it waits hollow at the box edge.\n    const clampR = (p) => [Math.max(346, Math.min(594, p[0])), Math.max(56, Math.min(304, p[1]))];\n    const pw = clampR(toR(w)), pwc = clampR(toR(wc));\n    const wIn = pw[0] === toR(w)[0] && pw[1] === toR(w)[1];\n    svg.appendChild(SVG('line',{x1:pw[0],y1:pw[1],x2:pwc[0],y2:pwc[1],stroke:'var(--violet)','stroke-dasharray':'3,3','stroke-width':1}));\n    svg.appendChild(SVG('circle',{cx:pw[0],cy:pw[1],r:5,fill:wIn ? 'var(--blue)' : 'none',stroke:wIn ? '#000' : 'var(--blue)','stroke-width':wIn ? 1 : 2}));\n    svg.appendChild(SVG('circle',{cx:pwc[0],cy:pwc[1],r:5,fill:wIn ? 'var(--yellow)' : 'none',stroke:wIn ? '#000' : 'var(--yellow)','stroke-width':wIn ? 1 : 2}));\n    const flip = pw[0] > 500;\n    const tw = SVG('text',{x:pw[0]+(flip ? -8 : 8),y:pw[1]-4,'font-size':11,fill:'var(--blue)','text-anchor':flip ? 'end' : 'start'}); tw.textContent = wIn ? 'f(z)' : 'f(z), off the plot'; svg.appendChild(tw);\n    const twc = SVG('text',{x:pwc[0]+(flip ? -8 : 8),y:pwc[1]+14,'font-size':11,fill:'var(--yellow)','text-anchor':flip ? 'end' : 'start'}); twc.textContent='f(z̄) = f(z)‾'; svg.appendChild(twc);\n\n    // labels\n    const tl = SVG('text',{x:170,y:40,'font-size':12,fill:'var(--mute)','text-anchor':'middle'}); tl.textContent='z-plane'; svg.appendChild(tl);\n    const tr = SVG('text',{x:450,y:40,'font-size':12,fill:'var(--mute)','text-anchor':'middle'}); tr.textContent='w-plane,  f(z) = z³ + 0.3 z'; svg.appendChild(tr);\n\n    xo.textContent = 'Re z = ' + x.toFixed(2);\n    yo.textContent = 'Im z = ' + y.toFixed(2);\n    out.textContent =\n      'z  = ' + x.toFixed(3) + ' + ' + y.toFixed(3) + 'i\\n' +\n      'f(z) = ' + w[0].toFixed(3) + ' + ' + w[1].toFixed(3) + 'i\\n' +\n      'f̃(z̄) = conj f(z) = ' + wc[0].toFixed(3) + ' + ' + wc[1].toFixed(3) + 'i\\n' +\n      'Because f has real coefficients, f(ℝ)⊂ℝ; reflection extends f to lower half plane by conjugation.';\n  }\n  xs.addEventListener('input',draw); ys.addEventListener('input',draw);\n  draw();",
-            "hint": "move $z$ in upper half plane; watch $\\bar z$ track, and $f,\\tilde f$ values pair by conjugation",
-            "sectionComment": "========== Section 4: Schwarz reflection widget =========="
+            "widgetId": "w-ct-mirror",
+            "title": "A function and its mirror image",
+            "hint": "drag the yellow point; blue: its mirror image, and the value there; ring: the mirror image of the yellow value",
+            "figure": "mirror",
+            "controls": "<div class=\"row\" id=\"ct-h\" role=\"group\" aria-label=\"The function\"><span class=\"small\">$f(z)=$</span><button type=\"button\" data-v=\"q\">z²</button><button type=\"button\" data-v=\"i\">iz</button><button type=\"button\" data-v=\"a\">z² + i</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#harmonic-functions\">Harmonic functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Reflection principle (Schwarz).</strong> Let $U$ be a region that is symmetric to the real line. Let $f$ be holomorphic on the part of $U$ above the line, and continuous up to the line, with real values on it. Then <p style=\"text-align:center\">$\\displaystyle f(\\bar z)=\\overline{f(z)}$</p> extends $f$ to a holomorphic function on $U$.</div>\n<p><strong>Idea of the proof.</strong> Above and below the line the function is holomorphic. On the line both parts agree, because <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> are their own mirror images. So the function is continuous on $U$. The integral around a triangle that crosses the line is the sum of two integrals around its parts above and below, and both are $0$. By the theorem of Morera the function is holomorphic. $\\square$</p>\n<p>The same works with circles in place of lines, because a <a href=\"./complex-analysis.html#mobius-transformations\">Möbius transformation</a> takes a circle to a line. With reflections one can extend a map from a triangle to the whole plane or to a disk, if the angles of the triangle are $\\frac\\pi l$, $\\frac\\pi m$ and $\\frac\\pi n$ with whole numbers $l,m,n$. For <a href=\"./harmonic-functions.html#laplace-equation\">harmonic functions</a> there is a similar principle: if the function is $0$ on the line, we take the opposite value at the mirror image.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -311,19 +231,23 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-schwarz"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#harmonic-functions\">Harmonic functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-continuation.html#zeta\">Analytic continuation</a> · The functional equation of zeta</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -332,72 +256,104 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"natural\">\n<h2>5. Natural boundaries — lacunary series</h2>\n\n<p>Not every holomorphic function on a domain can be continued beyond it. Sometimes the boundary is <strong>natural</strong>: every boundary point is a singularity, and no germ on the inside extends through any arc of the boundary.</p>\n\n<div class=\"note\"><strong>Hadamard's gap theorem (1892).</strong> If a power series $\\sum c_n z^n$ has radius $1$ and its nonzero coefficients occur only on indices $n_k$ with $n_{k+1}/n_k \\ge 1+\\delta > 1$ (a true geometric gap), the unit circle is a natural boundary. The textbook witness is $\\sum z^{2^k}$.</div>\n\n<p>A subtler example, with quadratic — not exponential — gaps, is the <em>theta-like</em> lacunary series\n$$F(z) \\;=\\; \\sum_{n=0}^\\infty z^{n^2} \\;=\\; 1+z+z^4+z^9+z^{16}+\\cdots$$\nHere the gap exponents $n_k = k^2$ satisfy $n_{k+1}/n_k = (k+1)^2/k^2 \\to 1$, so Hadamard's hypothesis <em>fails</em> — but the unit circle is still a natural boundary, by a different mechanism.</p>\n\n<p>On $|z|<1$ the series converges absolutely, defining a holomorphic $F$. Near any root of unity $\\zeta = e^{2\\pi i p/q}$ on the boundary, one shows $|F(r\\zeta)|\\to\\infty$ as $r\\to 1^-$ — the rigorous mechanism is theta-modularity: write $F(e^{2\\pi i\\tau}) = \\frac{1+\\theta_3(\\tau)}{2}$ where $\\theta_3(\\tau) = \\sum_{n\\in\\mathbb{Z}} e^{\\pi i n^2 \\tau}$, and apply the Jacobi transformation law $\\theta_3(-1/\\tau) = \\sqrt{-i\\tau}\\,\\theta_3(\\tau)$ to see that $\\theta_3$ blows up at every cusp of the upper half-plane — i.e. at every rational $p/q$, and hence at every root of unity in the $q$-disc picture. Roots of unity are <em>dense</em> in the unit circle, so $F$ cannot be continued across <em>any</em> boundary arc — each would contain infinitely many singular points.</p>\n\n<p>This is typical: lacunary series produce functions with the unit disk as a \"private universe.\" Another famous example: $\\eta(\\tau) = q^{1/24}\\prod(1-q^n)$ as a function of $q=e^{2\\pi i\\tau}$ has the unit circle as a natural boundary (from the $q$-side).</p>\n\n"
+          "html": "<section id=\"natural\">\n<h2>5. Where no way leads out</h2>\n<p>So far we could always walk around the singular points. But there may be too many of them. Compare two series with the radius of convergence $1$:</p>\n<p style=\"text-align:center\">$\\displaystyle 1+z+z^2+z^3+z^4+\\cdots\\qquad\\text{and}\\qquad f(z)=z+z^2+z^4+z^8+z^{16}+\\cdots$</p>\n<p>In the second one only the powers with the exponents $2^k$ occur. We move on a ray from $0$ to the border and look at the size of the sum.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "germ-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-lac",
-            "svgId": "lac-svg",
-            "outputId": "lac-out",
-            "title": "Lacunary series $\\sum z^{n^2}$ near the unit circle",
-            "viewBox": "0 0 620 360",
-            "svgWidth": 620,
-            "svgHeight": 360,
-            "sliders": [
-              {
-                "id": "lac-r",
-                "label": "radius $r$:",
-                "min": 0.5,
-                "max": 0.995,
-                "step": 0.005,
-                "init": 0.9,
-                "outId": "lac-ro",
-                "initReadout": "r = 0.900"
-              },
-              {
-                "id": "lac-t",
-                "label": "$\\theta/(2\\pi)$:",
-                "min": 0,
-                "max": 1,
-                "step": 0.001,
-                "init": 0.25,
-                "outId": "lac-to",
-                "initReadout": "θ = π/2"
-              },
-              {
-                "id": "lac-n",
-                "label": "truncation $N$:",
-                "min": 20,
-                "max": 500,
-                "step": 1,
-                "init": 150,
-                "outId": "lac-no",
-                "initReadout": "N = 150"
-              }
-            ],
-            "bodyScript": "  const svg=$('#lac-svg'), out=$('#lac-out');\n  const rs=$('#lac-r'), ts=$('#lac-t'), ns=$('#lac-n');\n  const ro=$('#lac-ro'), to=$('#lac-to'), no=$('#lac-no');\n  const W=620, H=360;\n  // LEFT: z-plane with point and unit circle\n  const Lp={cx:170, cy:180, sc:110};\n  // RIGHT: magnitude plot |F(z)| vs r for fixed theta\n  const Rp={x0:360, y0:320, xw:230, yh:260};\n  function toL(z){ return [Lp.cx + Lp.sc*z[0], Lp.cy - Lp.sc*z[1]]; }\n  function partial(r, theta, N){\n    let re=0, im=0;\n    for(let n=0;n<=N;n++){\n      const k = n*n;\n      const rho = Math.pow(r, k);\n      const ang = k*theta;\n      re += rho*Math.cos(ang);\n      im += rho*Math.sin(ang);\n    }\n    return [re,im];\n  }\n  function draw(){\n    svg.innerHTML='';\n    // left axes\n    svg.appendChild(SVG('line',{x1:40,y1:Lp.cy,x2:300,y2:Lp.cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:Lp.cx,y1:50,x2:Lp.cx,y2:310,stroke:'var(--line)'}));\n    // unit circle\n    svg.appendChild(SVG('circle',{cx:Lp.cx,cy:Lp.cy,r:Lp.sc,fill:'none',stroke:'var(--pink)','stroke-width':1.2,'stroke-dasharray':'3,3'}));\n    // mark some roots of unity\n    for(const q of [2,3,4,5,6,7,8,12]){\n      for(let p=0;p<q;p++){\n        const ang = 2*Math.PI*p/q;\n        const pp = toL([Math.cos(ang), Math.sin(ang)]);\n        svg.appendChild(SVG('circle',{cx:pp[0],cy:pp[1],r:2,fill:'var(--pink)',opacity:0.7}));\n      }\n    }\n    const r=parseFloat(rs.value), tval=parseFloat(ts.value), N=parseInt(ns.value);\n    const theta = 2*Math.PI*tval;\n    const z = [r*Math.cos(theta), r*Math.sin(theta)];\n    const pz = toL(z);\n    svg.appendChild(SVG('circle',{cx:pz[0],cy:pz[1],r:5,fill:'var(--yellow)',stroke:'#000'}));\n    const tl = SVG('text',{x:90,y:65,'font-size':11,fill:'var(--mute)'}); tl.textContent='z-plane (singularities dense on unit circle)'; svg.appendChild(tl);\n\n    // right: |F_N(r e^{iθ})| vs r for current θ\n    // axes\n    svg.appendChild(SVG('line',{x1:Rp.x0,y1:Rp.y0,x2:Rp.x0+Rp.xw,y2:Rp.y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:Rp.x0,y1:Rp.y0,x2:Rp.x0,y2:Rp.y0-Rp.yh,stroke:'var(--line)'}));\n    // compute curve |F(r' e^{iθ})| for r' in [0,0.995], fixed θ\n    const samples = 120;\n    let maxVal = 1;\n    const pts = [];\n    for(let k=0;k<=samples;k++){\n      const rp = 0.995 * k/samples;\n      const v = partial(rp, theta, N);\n      const mag = Math.hypot(v[0], v[1]);\n      pts.push([rp, mag]);\n      if(mag>maxVal) maxVal = mag;\n    }\n    // cap to reasonable\n    const cap = Math.min(maxVal, 60);\n    function px(rp){ return Rp.x0 + (rp/1.0)*Rp.xw; }\n    function py(m){ return Rp.y0 - Math.min(m,cap)/cap * Rp.yh; }\n    let d='';\n    pts.forEach((pt,k)=>{ d += (k===0?'M':'L') + px(pt[0]) + ' ' + py(pt[1]) + ' '; });\n    svg.appendChild(SVG('path',{d,stroke:'var(--cyan)','stroke-width':1.8,fill:'none'}));\n    // current r marker\n    const cv = partial(r, theta, N);\n    const cmag = Math.hypot(cv[0],cv[1]);\n    const mx = px(r), my = py(cmag);\n    svg.appendChild(SVG('circle',{cx:mx,cy:my,r:4,fill:'var(--yellow)',stroke:'#000'}));\n    // axis labels\n    [0,0.5,1].forEach(xv=>{\n      const xx=px(xv);\n      svg.appendChild(SVG('line',{x1:xx,y1:Rp.y0,x2:xx,y2:Rp.y0+4,stroke:'var(--line)'}));\n      const t = SVG('text',{x:xx,y:Rp.y0+16,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      t.textContent = xv.toFixed(xv===0?0:1); svg.appendChild(t);\n    });\n    const tr = SVG('text',{x:Rp.x0+Rp.xw/2,y:Rp.y0+30,'font-size':11,fill:'var(--mute)','text-anchor':'middle'}); tr.textContent='radius r′'; svg.appendChild(tr);\n    const tl2 = SVG('text',{x:Rp.x0+6,y:Rp.y0-Rp.yh+10,'font-size':11,fill:'var(--mute)'}); tl2.textContent='|F_N(r′e^{iθ})|, capped at '+cap.toFixed(0); svg.appendChild(tl2);\n\n    // readouts\n    ro.textContent = 'r = ' + r.toFixed(3);\n    // detect rational-ish angle\n    let nearRat = '';\n    for(const q of [2,3,4,5,6,7,8,10,12]){\n      for(let p=0;p<q;p++){\n        if(Math.abs(tval - p/q) < 0.003){ nearRat = ' (near p/q = '+p+'/'+q+')'; }\n      }\n    }\n    to.textContent = 'θ = ' + (tval===0?'0':(tval*2).toFixed(3)+'π') + nearRat;\n    no.textContent = 'N = ' + N;\n    out.textContent =\n      '|F_N(z)| ≈ ' + cmag.toFixed(3) + '  at z = ' + r.toFixed(3) + '·exp(i·' + (tval*2).toFixed(3) + 'π), N=' + N + '\\n' +\n      (r>0.985 ? 'Near the boundary the partial sums start to blow up. Try nudging θ to a rational multiple of π — the blow-up is present there too.' :\n       nearRat ? 'At roots of unity the partial sums grow like 1/√(1−r); the boundary point is singular.' :\n                 'Inside the disk F(z) is perfectly holomorphic, but the unit circle is a natural boundary.');\n  }\n  rs.addEventListener('input',draw);\n  ts.addEventListener('input',draw);\n  ns.addEventListener('input',draw);\n  draw();",
-            "hint": "move $r$ toward $1$ and rotate $\\theta$; partial sums blow up at any rational angle",
-            "sectionComment": "========== Section 5: lacunary sum widget =========="
+            "widgetId": "w-ct-ray",
+            "title": "A wall of singular points",
+            "hint": "choose a direction and a radius; bars: the absolute value for the radii $\\frac12,\\frac34,\\frac78,\\dots$ up to the chosen one; bars above $14$ are pink and cut off",
+            "figure": "ray",
+            "controls": "<div class=\"row\" id=\"ct-k\" role=\"group\" aria-label=\"The series\"><span class=\"small\">series</span><button type=\"button\" data-v=\"g\">all powers</button><button type=\"button\" data-v=\"l\">the powers 1, 2, 4, 8, …</button></div><div class=\"row\"><label for=\"ct-j\">direction</label><input id=\"ct-j\" type=\"range\" min=\"0\" max=\"15\" step=\"1\" value=\"3\" aria-label=\"The direction\"><span id=\"ct-j-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ct-m\">radius</label><input id=\"ct-m\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"0\" aria-label=\"The radius\"><span id=\"ct-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">Try $\\theta = 0$ (corresponding to $z=r$ real): the partial sums grow like $1/\\sqrt{1-r}$, diverging at $r=1$. Try a rational angle $\\theta = 2\\pi\\cdot p/q$: same growth, after pulling out a root-of-unity phase. Try a \"generic\" irrational angle: partial sums oscillate wildly but individual values are small — yet no neighborhood of the angle is free of singularities.</p>"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lac"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p><strong>Why it happens.</strong> On the positive real line all terms are positive, and the sum tends to infinity at $1$. Now $f(z)=z+f(z^2)$. So $f$ is also unbounded along the ray to $-1$, because the squares there tend to $1$. In the same way we get the rays to $i$ and $-i$, and to all points $w$ with $w^{2^m}=1$. These points are dense on the circle. If $f$ had a continuation across a small arc, it would be bounded near to each point of the arc. But the arc contains points at which $f$ is unbounded. $\\square$</p>\n<div class=\"ok\"><strong>Definition.</strong> The border of a region is a <strong>natural boundary</strong> of a function if the function has no continuation across any piece of it.</div>\n<div class=\"ok\"><strong>Gap theorem (Hadamard 1892).</strong> Let $\\sum c_kz^{n_k}$ with all $c_k\\ne0$ have the radius of convergence $1$, and suppose that $n_{k+1}\\ge qn_k$ for all $k$, with a fixed $q\\gt1$. Then the unit circle is a natural boundary.</div>\n<p>This is not rare. The <a href=\"./modular-forms.html#forms\">modular forms</a>, which are functions on the upper half plane, have (if they are not constant) the real line as a natural boundary. And for each region of the plane there is a holomorphic function that cannot be continued across any part of the border. With two complex variables this is false, as the page about <a href=\"./several-complex-variables.html#hartogs\">several variables</a> shows.</p>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ac-natural-boundary",
+          "html": "<div class=\"quiz\" data-concept=\"ac-natural-boundary\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "strip",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"strip\">\n<h2>6. Zeta beyond its series</h2>\n<p>Now we take the series <p style=\"text-align:center\">$\\displaystyle \\zeta(s)=1+\\frac1{2^s}+\\frac1{3^s}+\\frac1{4^s}+\\cdots$</p> It converges if the real part of $s$ is larger than $1$. For $s=1$ it is the harmonic series, and for smaller real $s$ the terms are even larger. Is there a function behind it that goes on?</p>\n<p>We compare the sum with an integral. In the figure $s$ is real. The first $N$ terms are bars of width $1$. We take away the area under the curve $x^{-s}$ from $1$ to $N$. What is left is green: the parts of the bars above the curve, and the whole last bar.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "germ-planes",
+          "params": {
+            "widgetId": "w-ct-strip",
+            "title": "What the integral leaves",
+            "hint": "choose $s$ and the number $N$ of terms; yellow: the curve $x^{-s}$; green: the difference",
+            "figure": "strip",
+            "controls": "<div class=\"row\"><label for=\"ct-s\">$s$</label><input id=\"ct-s\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"7\" aria-label=\"The number s\"><span id=\"ct-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ct-t\">$N$</label><input id=\"ct-t\" type=\"range\" min=\"0\" max=\"29\" step=\"1\" value=\"3\" aria-label=\"The number N of terms\"><span id=\"ct-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $\\operatorname{Re}s\\gt1$ we can let $N$ go to infinity. The whole integral is $\\frac1{s-1}$, and the last bar tends to $0$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\zeta(s)=\\frac1{s-1}+\\sum_{n=1}^\\infty\\int_n^{n+1}\\bigl(n^{-s}-x^{-s}\\bigr)\\,dx .$</p>\n<p>The right side makes sense for more numbers $s$. Between $n$ and $n+1$ the function $x^{-s}$ changes by at most $|s|\\,n^{-\\operatorname{Re}s-1}$. So the new series converges for $\\operatorname{Re}s\\gt0$, and the sum is holomorphic there.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $\\zeta$ has a continuation to $\\operatorname{Re}s\\gt0$ that is holomorphic except at $s=1$. There it has a simple pole with the residue $1$.</div>\n<p>By the identity theorem it is the only possible one. For $s=\\frac12$ the difference tends to about $0.54$, so $\\zeta(\\frac12)\\approx0.54-2=-1.46$. This is not the sum of the positive numbers $1+\\frac1{\\sqrt2}+\\frac1{\\sqrt3}+\\cdots$, which is infinite. It is the value of the function that belongs to the series.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#series\">Dirichlet series basics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./analytic-continuation.html#zeta\">Analytic continuation</a> · The functional equation of zeta</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ac-zeta-strip",
+          "html": "<div class=\"quiz\" data-concept=\"ac-zeta-strip\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -406,161 +362,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"zeta\">\n<h2>6. The Riemann zeta functional equation</h2>\n\n<p>The flagship example of analytic continuation is Riemann's 1859 memoir, where he produces a meromorphic extension of\n$$\\zeta(s) \\;=\\; \\sum_{n=1}^\\infty \\frac{1}{n^s}\\quad(\\mathrm{Re}s>1)$$\nto all of $\\mathbb{C}\\setminus\\{1\\}$ and discovers its symmetry $s\\leftrightarrow 1-s$. The mechanism is a Mellin transform against the <strong>Jacobi theta function</strong>\n$$\\theta(x) \\;=\\; \\sum_{n\\in\\mathbb{Z}} e^{-\\pi n^2 x} \\;=\\; 1 + 2\\sum_{n\\ge 1}e^{-\\pi n^2 x}\\quad(x>0).$$</p>\n\n<h3>Step 1 — from Dirichlet series to Mellin integral</h3>\n\n<p>Start with the gamma integral: for $\\mathrm{Re}s>0$,\n$$\\Gamma(s/2)\\,n^{-s}\\pi^{-s/2} \\;=\\; \\int_0^\\infty e^{-\\pi n^2 x}\\,x^{s/2 - 1}\\,dx.$$\nSumming over $n\\ge 1$ and interchanging (justified for $\\mathrm{Re}s>1$),\n$$\\pi^{-s/2}\\Gamma(s/2)\\zeta(s) \\;=\\; \\int_0^\\infty \\bigl(\\tfrac{\\theta(x)-1}{2}\\bigr)\\,x^{s/2 - 1}\\,dx.$$\nThis is the Mellin transform of the \"nontrivial\" part $\\tfrac{\\theta(x)-1}{2} = \\sum_{n\\ge 1}e^{-\\pi n^2 x}$.</p>\n\n<h3>Step 2 — split at $x=1$ and apply theta's functional equation</h3>\n\n<p><a href=\"./harmonic-analysis-fourier.html#poisson\" data-auto-inline-link=\"1\" data-concept-id=\"poisson-summation\" data-blurb=\"$\\sum_nf(n)=\\sum_k\\hat f(k)$ for each Schwartz function. For $f=e^{-\\pi tx^2}$ this is the formula $\\vartheta(1/t)=\\sqrt t\\,\\vartheta(t)$, which leads to modular forms and to the zeta function.\">Poisson summation</a> gives the <em>theta transformation law</em>:\n$$\\theta(1/x) \\;=\\; \\sqrt{x}\\,\\theta(x).$$\nSplit the integral at $x=1$: $\\int_0^\\infty = \\int_0^1 + \\int_1^\\infty$. On $\\int_0^1$, change variables $x\\mapsto 1/x$ and apply the transformation. After the dust settles (an exercise in careful bookkeeping),\n$$\\pi^{-s/2}\\Gamma(s/2)\\zeta(s) \\;=\\; -\\frac{1}{s(1-s)} + \\int_1^\\infty \\bigl(\\tfrac{\\theta(x)-1}{2}\\bigr)\\bigl(x^{s/2 - 1} + x^{(1-s)/2 - 1}\\bigr)\\,dx.$$</p>\n\n<h3>Step 3 — the completed zeta is symmetric</h3>\n\n<p>The integral on the right converges for <em>all</em> $s\\in\\mathbb{C}$ (because $\\theta(x)-1 = 2e^{-\\pi x}+\\cdots$ decays super-exponentially at $\\infty$), and it is manifestly invariant under $s\\mapsto 1-s$. Defining\n$$\\xi(s) \\;:=\\; \\tfrac12 s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s),$$\nthe $1/s(1-s)$ pole is cancelled and we obtain Riemann's functional equation:</p>\n\n<div class=\"ok\"><strong>Riemann's functional equation.</strong> $\\xi$ extends to an entire function of $s$, and\n$$\\boxed{\\;\\xi(s) \\;=\\; \\xi(1-s)\\;}$$\nfor all $s\\in\\mathbb{C}$. Equivalently,\n$$\\zeta(s) \\;=\\; 2^s\\pi^{s-1}\\sin\\!\\tfrac{\\pi s}{2}\\,\\Gamma(1-s)\\,\\zeta(1-s).$$\nConsequences: $\\zeta$ has a simple pole at $s=1$ (with residue $1$), \"trivial\" zeros at $s=-2,-4,-6,\\dots$ (from $\\sin(\\pi s/2)$), and a <em>critical strip</em> $0<\\mathrm{Re}s<1$ symmetric about $\\mathrm{Re}s=1/2$ containing all nontrivial zeros.</div>\n\n<p>The two pillars — Mellin continuation and theta's modularity — are exactly the two cross-links on this page: the Mellin transform ships in from <a href=\"./dirichlet-series-euler-products.html#mellin\">Dirichlet series</a>, and the theta transformation from <a href=\"./theta-functions.html#trans\">theta functions</a>. Analytic continuation is the glue that turns a divergent-looking series into a global, symmetric object.</p>\n\n"
+          "html": "<section id=\"zeta\">\n<h2>7. The symmetry of zeta</h2>\n<p>Bernhard Riemann found in 1859 the continuation to the whole plane, and with it a hidden symmetry. It appears if we multiply $\\zeta$ by a suitable factor:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(s)=\\pi^{-s/2}\\,\\Gamma\\bigl(\\tfrac s2\\bigr)\\,\\zeta(s).$</p>\n<p>Here $\\Gamma$ is the gamma function, $\\Gamma(s)=\\int_0^\\infty e^{-x}x^{s-1}dx$ for $\\operatorname{Re}s\\gt0$. It has a continuation too, with poles at $0,-1,-2,\\dots$ and without zeros.</p>\n<div class=\"ok\"><strong>Theorem (Riemann).</strong> $\\Lambda$ has a continuation to the whole plane, with poles only at $0$ and $1$, and <p style=\"text-align:center\">$\\displaystyle \\Lambda(s)=\\Lambda(1-s).$</p></div>\n<p>The map $s\\mapsto1-s$ is the half turn around the point $\\frac12$. In the figure both values are computed separately from $\\zeta$ and $\\Gamma$. For large imaginary parts $t$ they are very small, so the figure shows them multiplied by $e^{\\pi|t|/4}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "germ-planes",
           "params": {
-            "widgetId": "w-zeta",
-            "title": "Walk through Riemann's derivation",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "zeta-svg",
-                "viewBox": "0 0 620 360",
-                "width": 620,
-                "height": 360,
-                "titleText": "Walk through Riemann&#39;s derivation"
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "label": "0. series",
-                    "dataAttr": {
-                      "name": "data-step",
-                      "value": "0"
-                    },
-                    "className": "z-step active"
-                  },
-                  {
-                    "label": "1. gamma → Mellin",
-                    "dataAttr": {
-                      "name": "data-step",
-                      "value": "1"
-                    },
-                    "className": "z-step"
-                  },
-                  {
-                    "label": "2. split at x=1",
-                    "dataAttr": {
-                      "name": "data-step",
-                      "value": "2"
-                    },
-                    "className": "z-step"
-                  },
-                  {
-                    "label": "3. θ(1/x) = √x · θ(x)",
-                    "dataAttr": {
-                      "name": "data-step",
-                      "value": "3"
-                    },
-                    "className": "z-step"
-                  },
-                  {
-                    "label": "4. ξ(s) = ξ(1−s)",
-                    "dataAttr": {
-                      "name": "data-step",
-                      "value": "4"
-                    },
-                    "className": "z-step"
-                  }
-                ]
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"zeta-s\">s = </label>\n    <input type=\"range\" id=\"zeta-s\" min=\"-3\" max=\"4\" step=\"0.05\" value=\"2.0\">\n    <span class=\"small\" id=\"zeta-so\">s = 2.00</span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "zeta-out",
-                "content": "&nbsp;"
-              }
-            ],
-            "bodyScript": "  const svg=$('#zeta-svg'), out=$('#zeta-out');\n  const sin=$('#zeta-s'), sout=$('#zeta-so');\n  const buttons=$$('.z-step');\n  let step = 0;\n  const W=620, H=360;\n  // plot area\n  const P={x0:80, y0:300, xw:490, yh:240};\n  // theta function approx\n  function theta(x){\n    // sum_{n in Z} exp(-pi n^2 x). Use |n|<=8 for x>0.1; use transform for x<0.1\n    if(x<0.1){\n      return theta(1/x) / Math.sqrt(x);\n    }\n    let s=1;\n    for(let n=1;n<=15;n++){\n      const t = Math.exp(-Math.PI*n*n*x);\n      if(t<1e-16) break;\n      s += 2*t;\n    }\n    return s;\n  }\n  function integrand(x, s, variant){\n    // variant: 0 = (θ(x)-1)/2 * x^{s/2-1} (original)\n    //         1 = same, split show [0,1]∪[1,∞)\n    //         2 = (θ(x)-1)/2 * x^{s/2-1} (orig) over [1,∞)\n    //         3 = symmetric: (θ(x)-1)/2 * (x^{s/2-1} + x^{(1-s)/2-1}) on [1,∞)\n    const th = (theta(x) - 1)/2;\n    if(variant===3) return th * (Math.pow(x, s/2-1) + Math.pow(x, (1-s)/2-1));\n    return th * Math.pow(x, s/2-1);\n  }\n  function draw(){\n    svg.innerHTML='';\n    sin.disabled = false;\n    // axes\n    svg.appendChild(SVG('line',{x1:P.x0,y1:P.y0,x2:P.x0+P.xw,y2:P.y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:P.x0,y1:P.y0,x2:P.x0,y2:P.y0-P.yh,stroke:'var(--line)'}));\n    // x-axis label\n    const lx = SVG('text',{x:P.x0+P.xw/2,y:P.y0+32,'font-size':12,fill:'var(--mute)','text-anchor':'middle'});\n    lx.textContent = 'x';  svg.appendChild(lx);\n\n    const s = parseFloat(sin.value);\n    sout.textContent = 's = ' + s.toFixed(2);\n\n    // x range: log-ish from 0.03 to 5\n    const xmin=0.03, xmax=5;\n    function xtoPx(x){ return P.x0 + ((x-xmin)/(xmax-xmin))*P.xw; }\n    // draw x=1 vertical guide\n    const x1p = xtoPx(1);\n    svg.appendChild(SVG('line',{x1:x1p,y1:P.y0,x2:x1p,y2:P.y0-P.yh,stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'3,3',opacity:0.6}));\n    const lab1 = SVG('text',{x:x1p+4,y:P.y0-P.yh+12,'font-size':11,fill:'var(--pink)'}); lab1.textContent='x=1'; svg.appendChild(lab1);\n\n    // sample integrand\n    const N=200;\n    let vals=[]; let maxV=0;\n    for(let k=0;k<=N;k++){\n      const x = xmin + (xmax-xmin)*k/N;\n      const v = (step<=2)\n        ? integrand(x, s, 0)\n        : (step===3 || step===4)\n          ? (x>=1 ? integrand(x, s, 3) : 0)\n          : integrand(x, s, 0);\n      vals.push([x,v]);\n      if(Math.abs(v)>maxV && isFinite(v)) maxV = Math.abs(v);\n    }\n    if(maxV<0.1) maxV = 0.1;\n    function ytoPx(y){ return P.y0 - (y/maxV)*P.yh*0.9; }\n\n    // y-axis ticks\n    [0, maxV/2, maxV].forEach(yv=>{\n      const yy = ytoPx(yv);\n      svg.appendChild(SVG('line',{x1:P.x0-4,y1:yy,x2:P.x0,y2:yy,stroke:'var(--line)'}));\n      const tt = SVG('text',{x:P.x0-8,y:yy+4,'font-size':10,fill:'var(--mute)','text-anchor':'end'});\n      tt.textContent = yv.toFixed(2); svg.appendChild(tt);\n    });\n\n    // shaded region\n    if(step>=2){\n      // shade x<1 differently from x>=1\n      let d1 = 'M ' + xtoPx(vals[0][0]) + ' ' + P.y0;\n      let d2 = null;\n      for(let k=0;k<vals.length;k++){\n        const [x,v] = vals[k];\n        if(x<=1){\n          d1 += ' L ' + xtoPx(x) + ' ' + ytoPx(v);\n        } else {\n          if(d2===null){ d2 = 'M ' + xtoPx(x) + ' ' + P.y0 + ' L ' + xtoPx(x) + ' ' + ytoPx(v); }\n          else { d2 += ' L ' + xtoPx(x) + ' ' + ytoPx(v); }\n        }\n      }\n      d1 += ' L ' + xtoPx(1) + ' ' + P.y0 + ' Z';\n      d2 += ' L ' + xtoPx(xmax) + ' ' + P.y0 + ' Z';\n      if(step===2){\n        svg.appendChild(SVG('path',{d:d1,fill:'var(--violet)','fill-opacity':0.25,stroke:'var(--violet)','stroke-width':1}));\n        svg.appendChild(SVG('path',{d:d2,fill:'var(--cyan)','fill-opacity':0.25,stroke:'var(--cyan)','stroke-width':1}));\n      } else {\n        // step 3, 4: [0,1) piece folded away, only [1,∞) shown symmetric\n        svg.appendChild(SVG('path',{d:d2,fill:'var(--green)','fill-opacity':0.25,stroke:'var(--green)','stroke-width':1.2}));\n      }\n    } else {\n      // single shaded region\n      let d = 'M ' + xtoPx(vals[0][0]) + ' ' + P.y0;\n      for(const [x,v] of vals) d += ' L ' + xtoPx(x) + ' ' + ytoPx(v);\n      d += ' L ' + xtoPx(xmax) + ' ' + P.y0 + ' Z';\n      svg.appendChild(SVG('path',{d, fill:'var(--yellow)','fill-opacity':0.22,stroke:'var(--yellow)','stroke-width':1.2}));\n    }\n\n    // step-specific caption\n    let cap = '';\n    if(step===0){\n      cap = 'ζ(s) = Σ 1/n^s,  converges only for Re s > 1.';\n    } else if(step===1){\n      cap = 'Gamma trick: π^{−s/2} Γ(s/2) ζ(s) = ∫₀^∞ (θ(x)−1)/2 · x^{s/2−1} dx.   Shaded = integrand over (0,∞).';\n    } else if(step===2){\n      cap = 'Split at x=1:  (0,1) violet,  [1,∞) cyan.  The (0,1) piece is the troublesome one for small Re s.';\n    } else if(step===3){\n      cap = 'Under x→1/x on (0,1) and θ(1/x)=√x·θ(x), the violet piece re-expresses as an integral on [1,∞), producing −1/(s(1−s)) + symmetric integrand on [1,∞).';\n    } else if(step===4){\n      cap = 'Completed ξ(s) = ½ s(s−1) π^{−s/2} Γ(s/2) ζ(s) is entire, and ξ(s)=ξ(1−s).  Slider changes s; integrand on [1,∞) is MANIFESTLY symmetric under s↦1−s.';\n    }\n    out.textContent = cap;\n\n    // header text\n    const ttl = SVG('text',{x:P.x0, y:40, 'font-size':13, fill:'var(--ink)','font-weight':600});\n    ttl.textContent = ['0. ζ(s)=Σ n^{−s}',\n                       '1. Mellin via gamma',\n                       '2. split at x=1',\n                       '3. use θ(1/x)=√x·θ(x)',\n                       '4. ξ(s)=ξ(1−s)'][step];\n    svg.appendChild(ttl);\n  }\n  buttons.forEach(b => b.addEventListener('click', ()=>{\n    step = parseInt(b.dataset.step);\n    buttons.forEach(x => x.classList.remove('active'));\n    b.classList.add('active');\n    draw();\n  }));\n  sin.addEventListener('input', draw);\n  draw();",
-            "hint": "step through the four moves; the readout shows the current integrand and its symmetry status",
-            "buttons": [
-              {
-                "label": "0. series",
-                "dataAttr": {
-                  "name": "data-step",
-                  "value": "0"
-                },
-                "className": "z-step active"
-              },
-              {
-                "label": "1. gamma → Mellin",
-                "dataAttr": {
-                  "name": "data-step",
-                  "value": "1"
-                },
-                "className": "z-step"
-              },
-              {
-                "label": "2. split at x=1",
-                "dataAttr": {
-                  "name": "data-step",
-                  "value": "2"
-                },
-                "className": "z-step"
-              },
-              {
-                "label": "3. θ(1/x) = √x · θ(x)",
-                "dataAttr": {
-                  "name": "data-step",
-                  "value": "3"
-                },
-                "className": "z-step"
-              },
-              {
-                "label": "4. ξ(s) = ξ(1−s)",
-                "dataAttr": {
-                  "name": "data-step",
-                  "value": "4"
-                },
-                "className": "z-step"
-              }
-            ],
-            "sectionComment": "========== Section 6: zeta derivation stepper ==========",
-            "svgId": "zeta-svg",
-            "viewBox": "0 0 620 360",
-            "readoutId": "zeta-out"
+            "widgetId": "w-ct-zeta",
+            "title": "The half turn of zeta",
+            "hint": "drag the yellow point $s$; green: the point $1-s$; the blue strip lies between the real parts $0$ and $1$, with the line $\\operatorname{Re}s=\\frac12$ in its middle",
+            "figure": "zeta"
           }
         },
         {
           "type": "raw",
-          "html": "\n<h3>See the symmetry: drag $s$, watch $\\xi(1-s)$ follow</h3>\n<p>The functional equation $\\xi(s)=\\xi(1-s)$ is a <em>point reflection</em>: the completed zeta takes the same value at $s$ and at its partner $1-s$, the $180^\\circ$ rotation of $s$ about the centre $(\\tfrac12,0)$ (so $\\sigma+it \\mapsto (1-\\sigma)-it$). Drag the puck $s$ across the plane below and its partner $1-s$ moves in lockstep, the two $\\xi$-values staying <strong>equal</strong> no matter where you go \\u2014 the dashed connector always runs straight through the centre. The cyan band is the <em>critical strip</em> $0\\le\\mathrm{Re}\\,s\\le 1$, and the yellow line $\\mathrm{Re}\\,s=\\tfrac12$ is the <em>critical line</em>, where every known nontrivial zero lies (the pink rings; that they all lie exactly here is the Riemann Hypothesis). Drag $s$ onto the line near a ring and watch $|\\xi(s)|\\to 0$.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "functional-equation-mirror",
-          "params": {
-            "widgetId": "w-fem",
-            "svgId": "fem-svg",
-            "outputId": "fem-out",
-            "title": "Riemann’s functional equation: drag $s$, its mirror $1-s$ takes the same value",
-            "hint": "drag $s=\\sigma+it$. Its functional-equation partner $1-s$ (the green ring \\u2014 the $180^\\circ$ point reflection of $s$ about $(\\tfrac12,0)$) carries the <em>same</em> completed-zeta value: $\\xi(s)=\\xi(1-s)$ everywhere. $\\xi(s)=\\tfrac12 s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ is computed honestly from the everywhere-convergent symmetric integral. The yellow line $\\mathrm{Re}\\,s=\\tfrac12$ is the critical line, where the nontrivial zeros (pink rings) lie and $\\xi$ vanishes.",
-            "svgTitle": "The complex s-plane: a draggable point s, its functional-equation partner 1−s, the critical line Re s = 1/2, and the first nontrivial zeros of the completed zeta function.",
-            "sigma0": -1.5,
-            "sigma1": 2.5,
-            "t0": -27,
-            "t1": 27,
-            "sigmaInit": 0.8,
-            "tInit": 9,
-            "zeros": [
-              14.134725,
-              21.02204,
-              25.010858
-            ],
-            "viewBox": "0 0 440 660",
-            "svgWidth": 440,
-            "svgHeight": 660
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p><strong>Proof.</strong> In the integral for $\\Gamma(\\frac s2)$ we replace $x$ by $\\pi n^2x$. This gives $\\pi^{-s/2}\\Gamma(\\frac s2)n^{-s}=\\int_0^\\infty e^{-\\pi n^2x}x^{s/2}\\frac{dx}x$. We add this over all $n\\ge1$, for $\\operatorname{Re}s\\gt1$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(s)=\\int_0^\\infty\\omega(x)\\,x^{s/2}\\,\\frac{dx}x,\\qquad\\omega(x)=\\sum_{n\\ge1}e^{-\\pi n^2x}.$</p>\n<p>The <a href=\"./theta-functions.html#trans\">theta function</a> $1+2\\omega(x)$ has a symmetry: $1+2\\omega(\\frac1x)=\\sqrt x\\,(1+2\\omega(x))$. We cut the integral at $x=1$, and in the part from $0$ to $1$ we replace $x$ by $\\frac1x$. With the symmetry of $\\omega$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(s)=-\\frac1s-\\frac1{1-s}+\\int_1^\\infty\\omega(x)\\bigl(x^{s/2}+x^{(1-s)/2}\\bigr)\\frac{dx}x .$</p>\n<p>$\\omega(x)$ becomes small as fast as $e^{-\\pi x}$. So this integral converges for all $s$. And the right side does not change if $s$ and $1-s$ change places. $\\square$</p>\n<p>What does this say about the zeros? For $\\operatorname{Re}s\\gt1$ there are none, as the <a href=\"./dirichlet-series-euler-products.html#euler\">product over the primes</a> shows. By the symmetry the only zeros with $\\operatorname{Re}s\\lt0$ are $-2,-4,-6,\\dots$, where $\\Gamma(\\frac s2)$ has its poles. All other zeros lie in the strip $0\\le\\operatorname{Re}s\\le1$.</p>\n<p>On the line in the middle we have $1-s=\\bar s$. By the reflection principle $\\Lambda(\\bar s)=\\overline{\\Lambda(s)}$. So $\\Lambda$ is real on this line, and we can find zeros there by looking for changes of sign. The <strong>Riemann hypothesis</strong> says that all zeros in the strip lie on this line. In November 2026 a proof was announced and checked with a computer. As of December 2026 it is not yet accepted for the prize; the page about the <a href=\"./capstone-millennium-prizes-story.html#status\">Millennium problems</a> says more.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -573,23 +401,15 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-zeta"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fem"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -598,7 +418,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coda\">\n<h2>7. Coda — where to next</h2>\n\n<p>Analytic continuation is the organizing principle behind three different halves of this notebook:</p>\n\n<ul>\n  <li><strong>Complex analysis</strong> — the identity theorem, Laurent series, and branch points set the stage. Read <a href=\"./complex-analysis.html\">complex-analysis</a> for the machinery of amplitwists, contour integrals, and residues that makes everything on this page rigorous.</li>\n  <li><strong>Riemann surfaces</strong> — the correct universe for multi-valued functions. The universal cover of $\\mathbb{C}^*$ resolves $\\log$ into a single-valued function on a spiral; $\\sqrt z$ lives on a two-sheeted cover. Monodromy becomes deck-transformation on the cover. See <a href=\"./riemann-surfaces.html\">riemann-surfaces</a>.</li>\n  <li><strong>Dirichlet series &amp; $L$-functions</strong> — $\\zeta$ is the first example; the same Mellin/theta trick continues Dirichlet $L$-functions, Hecke $L$-functions, and modular $L$-functions. Each has its own functional equation relating $s$ to $k-s$ for a <em>completion level</em> $k$. See <a href=\"./dirichlet-series-euler-products.html\">Dirichlet series</a> and <a href=\"./L-functions.html\">L-functions</a>.</li>\n</ul>\n\n<p>The $\\xi(s)=\\xi(1-s)$ symmetry is the prototype for a wall of conjectural and proven functional equations covering every <em>automorphic</em> $L$-function. Langlands' program asserts that they all arise the same way: from a Mellin pairing with an automorphic form, whose transformation law is the grandchild of Poisson summation. Analytic continuation is not a trick — it is the organizing mechanism of modern number theory.</p>\n\n<div class=\"note\"><strong>Cross-links.</strong> <a href=\"./complex-analysis.html#analytic-continuation\">complex-analysis</a> · <a href=\"./riemann-surfaces.html\">riemann-surfaces</a> · <a href=\"./dirichlet-series-euler-products.html#mellin\">dirichlet-series-euler-products</a> · <a href=\"./theta-functions.html#trans\">theta-functions</a> · <a href=\"./L-functions.html\">L-functions</a> · <a href=\"./algebraic-topology.html#pi1\">algebraic-topology (π₁)</a>.</div>\n\n</section>\n"
+          "html": "<section id=\"coda\">\n<h2>8. Where it goes on</h2>\n<p>The same plan, an integral with a symmetric function in it, gives the continuation of many other <a href=\"./L-functions.html#continuation\">$L$-functions</a>. The values of $\\zeta$ at $-1,-3,\\dots$ are rational numbers, and they are on the page about <a href=\"./zeta-values.html#negative-integer-values\">zeta values</a>. What the zeros say about the primes is on the page about <a href=\"./analytic-number-theory.html#explicit\">analytic number theory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -25,7 +25,7 @@
 // coordinates through the same map. An engine that forgets .inverse() or
 // skips matrixTransform() therefore lands wildly off-target and fails, which
 // an identity polyfill would mask. Engines that use raw client *deltas*
-// (surface-3d) just see uniformly scaled deltas.
+// just see uniformly scaled deltas.
 //
 // Run via:
 //   node scripts/test-gesture-engines.mjs        (node:test, exit ≠ 0 on failure)
@@ -271,23 +271,6 @@ const DRIVERS = {
     playBtn.click();
     assert.equal(playBtn.textContent, playLabel, 'Pause click should flip the button back');
   },
-
-  // Drag to rotate: yaw/pitch integrate raw client deltas; assert both the
-  // projected mesh and the yaw/pitch readout responded.
-  'surface-3d'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const host = doc.getElementById(params.widgetId);
-    const vb = parseViewBox(svg);
-    const x = vb.x + vb.w / 2;
-    const y = vb.y + vb.h / 2;
-    const meshBefore = svg.innerHTML;
-    ptr(w, svg, 'pointerdown', x, y);
-    ptr(w, w, 'pointermove', x + 40, y + 25);
-    ptr(w, w, 'pointerup', x + 40, y + 25);
-    // no readout assertion: a custom readoutText() may legitimately be static
-    assert.notEqual(svg.innerHTML, meshBefore, 'rotating should re-project the mesh');
-    assert.ok(host.children.length > 0, 'host stays populated after the drag');
-  },
 };
 
 // ---------------------------------------------------------------------------
@@ -301,7 +284,6 @@ const BOOT_ONLY = [
   'belief-grid-localization',
   'build-a-formula',
   'complex-map-2d',
-  'functional-equation-mirror',
   'q-learning-grid-world',
   'sampling-box',
   'torus-orbit-explorer',

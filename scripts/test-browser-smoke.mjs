@@ -1506,6 +1506,66 @@ const PAGES = [
     quiz: 'kp-knots-and-links',
   },
   {
+    // Homotopy theory, on the teaching patterns.
+    page: 'homotopy-theory.html',
+    interact: [
+      { widget: 'w-hm-slide', keys: '[data-key="z0"]', press: ['ArrowRight'] },
+      { widget: 'w-hm-degree', click: '#hm-c [data-v="3"]' },
+      { widget: 'w-hm-hopf', range: '#hm-e' },
+      { widget: 'w-hm-exact', click: '#hm-b [data-v="c"]' },
+      { widget: 'w-hm-balloons', click: '[data-key="b1"]' },
+      { widget: 'w-hm-extend', click: '[data-key="e2"]' },
+      { widget: 'w-hm-stable', range: '#hm-k' },
+      { widget: 'w-hm-kill', range: '#hm-y' },
+      { widget: 'w-hm-sweep', range: '#hm-t' },
+    ],
+    quiz: 'ht-pi-n',
+  },
+  {
+    // Convex geometry, on the teaching patterns.
+    page: 'convex-geometry.html',
+    interact: [
+      { widget: 'w-cv-line', range: '#cv-t' },
+      { widget: 'w-cv-support', click: '#cv-n [data-v="8"]' },
+      { widget: 'w-cv-sum', click: '#cv-b [data-v="rod"]' },
+      { widget: 'w-cv-mean', range: '#cv-m' },
+      { widget: 'w-cv-count', keys: '[data-key="z"]', press: ['ArrowRight'] },
+      { widget: 'w-cv-john', range: '#cv-l' },
+      { widget: 'w-cv-polar', keys: '[data-key="z0"]', press: ['ArrowUp'] },
+      { widget: 'w-cv-section', range: '#cv-d' },
+    ],
+    quiz: 'cg-convex-bodies',
+  },
+  {
+    // Variational methods, on the teaching patterns.
+    page: 'variational-methods.html',
+    interact: [
+      { widget: 'w-vm-string', keys: '[data-key="u2"]', press: ['ArrowDown'] },
+      { widget: 'w-vm-fall', keys: '[data-key="k0"]', press: ['ArrowDown'] },
+      { widget: 'w-vm-wave', range: '#vm-l' },
+      { widget: 'w-vm-teeth', range: '#vm-n' },
+      { widget: 'w-vm-wall', range: '#vm-w' },
+      { widget: 'w-vm-pass', keys: '[data-key="z1"]', press: ['ArrowUp'] },
+      { widget: 'w-vm-hinge', range: '#vm-a' },
+      { widget: 'w-vm-film', click: '#vm-f [data-v="n"]' },
+    ],
+    quiz: 'vm-functional-derivative',
+  },
+  {
+    // Analytic continuation, on the teaching patterns.
+    page: 'analytic-continuation.html',
+    interact: [
+      { widget: 'w-ct-disk', keys: '[data-key="c"]', press: ['ArrowRight'] },
+      { widget: 'w-ct-chain', keys: '[data-key="p"]', press: ['ArrowUp'] },
+      { widget: 'w-ct-loop', keys: '[data-key="z0"]', press: ['ArrowUp'] },
+      { widget: 'w-ct-mirror', keys: '[data-key="z"]', press: ['ArrowUp'] },
+      { widget: 'w-ct-ray', range: '#ct-m' },
+      { widget: 'w-ct-strip', range: '#ct-t' },
+      { widget: 'w-ct-zeta', keys: '[data-key="s"]', press: ['ArrowUp'] },
+    ],
+    quiz: 'power-series-radius-analytic',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
