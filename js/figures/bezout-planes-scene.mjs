@@ -201,7 +201,7 @@ export const FIGURES = {
         state: () => c,
         targets: [
           { goal: 'Make four different real common points.', setup: start, check: () => M().real.length === 4 || `there ${M().real.length === 1 ? 'is' : 'are'} $${M().real.length}$.`, hint: 'Move the centres close to each other.', why: 'Four is the maximum. Two conics without a common part cannot have five common points.' },
-          { goal: 'Make exactly three different real common points.', setup: start, check: () => M().real.length === 3 || `there ${M().real.length === 1 ? 'is' : 'are'} $${M().real.length}$.`, hint: 'At one of the points the ellipses must touch. Try an end of the wide ellipse.', why: 'For the centre $(-1,0)$ the tall ellipse touches the wide one at $(-2,0)$ from inside. This point counts twice, and the sum is $2+1+1=4$.' },
+          { goal: 'Make exactly three different real common points.', setup: start, check: () => M().real.length === 3 || `there ${M().real.length === 1 ? 'is' : 'are'} $${M().real.length}$.`, hint: 'At one of the points the ellipses must touch. Try an end of the wide ellipse.', why: 'For the centre $(-1,0)$ the two ellipses touch at $(-2,0)$. This point counts twice, and the sum is $2+1+1=4$.' },
           { goal: 'Make the number of real common points odd, if we count them with multiplicity.', setup: start, impossible: true, check: () => `the number is $${all()}$.`, why: 'The equations have real coefficients. So if $(x,y)$ is a common point, then $(\\bar x,\\bar y)$ is one too, with the same multiplicity. The points that are not real come in pairs, and $4$ minus an even number is even.' },
         ],
         onSelect: () => draw(),
@@ -228,7 +228,7 @@ export const FIGURES = {
         state: () => w,
         targets: [
           { goal: 'Make the yellow line horizontal.', setup: start, check: () => { const L = axis(); return !L ? 'it is the line at infinity.' : Math.abs(L[1][1]) < 1e-6 * Math.hypot(...L[1]) || 'it is not horizontal.'; }, hint: 'Make the picture symmetric: opposite points $1,4$ and $2,5$ and $3,6$ should be mirror images of each other.', why: 'If the points $1,2,3$ are the mirror images of $4,5,6$, then opposite sides are mirror images too. They meet on the axis of the reflection, and this is the yellow line.' },
-          { goal: 'Make two opposite sides parallel.', setup: start, check: () => X().includes(null) || 'no opposite sides are parallel.', hint: 'Look at the violet sides $34$ and $61$. Move the point $4$ to the other side of the circle.', why: 'Now one of the three points lies at infinity, and the yellow line has the direction of the two parallel sides. The theorem remains true, because it is a theorem about the projective plane.' },
+          { goal: 'Make two opposite sides parallel.', setup: start, check: () => X().includes(null) || 'no opposite sides are parallel.', hint: 'Look at the violet sides $34$ and $61$. Move the point $4$ to the other side of the circle.', why: 'Now one of the three points lies at infinity, and the yellow line has the direction of the two parallel sides. If all three pairs are parallel, it is the line at infinity. The theorem remains true, because it is a theorem about the projective plane.' },
           { goal: 'Find six points for which the three pink points do not lie on one line.', setup: start, impossible: true, check: () => 'the three points lie on one line.', why: 'This is the theorem of Pascal, who found it in 1640, when he was sixteen. We prove it below by counting.' },
         ],
         onSelect: () => draw(),
