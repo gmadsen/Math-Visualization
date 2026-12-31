@@ -15,7 +15,7 @@ reach into upstream foundations or stay within their own cluster.
 | Algebra & homological | 193 | 296 | 29 | 149 | 0.150 |
 | Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
 | Analysis | 297 | 498 | 79 | 109 | 0.266 |
-| Probability & statistics | 130 | 204 | 34 | 55 | 0.262 |
+| Probability & statistics | 139 | 219 | 35 | 55 | 0.252 |
 | Geometry & topology | 188 | 309 | 44 | 115 | 0.234 |
 | Number theory | 146 | 199 | 62 | 44 | 0.425 |
 | Modular forms & L-functions | 116 | 172 | 64 | 37 | 0.552 |
@@ -23,7 +23,7 @@ reach into upstream foundations or stay within their own cluster.
 | Combinatorics & graph theory | 111 | 114 | 42 | 10 | 0.378 |
 | Mathematical physics | 120 | 138 | 70 | 6 | 0.583 |
 | Control theory & optimization | 67 | 72 | 30 | 17 | 0.448 |
-| Learning theory & data science | 74 | 78 | 41 | 3 | 0.554 |
+| Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
 ## EMPTY — concepts with no prereqs (8)
 
