@@ -878,6 +878,20 @@ const PAGES = [
     quiz: 'microstates-ensembles',
   },
   {
+    // Gauge theory. Plane figures of js/figures/gauge-planes.mjs: corners, crossings and cells to press, sliders, buttons and a point to drag.
+    page: 'gauge-theory.html',
+    interact: [
+      { widget: 'w-ga-carry', click: '#w-ga-carry-board [data-key="10"]' },
+      { widget: 'w-ga-square', range: '#sq-a' },
+      { widget: 'w-ga-regauge', click: '#w-ga-regauge-board [data-key="c2"]' },
+      { widget: 'w-ga-knot', range: '#kn-p' },
+      { widget: 'w-ga-rings', click: '#w-ga-rings-board [data-key="x1"]' },
+      { widget: 'w-ga-cells', click: '#w-ga-cells-board [data-key="00"]' },
+      { widget: 'w-ga-forms', drag: '#w-ga-forms-board [data-key="z"]', by: [32, 0] },
+    ],
+    quiz: 'principal-bundles-connections',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
