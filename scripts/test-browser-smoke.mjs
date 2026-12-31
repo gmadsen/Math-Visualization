@@ -1156,6 +1156,20 @@ const PAGES = [
     interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
   },
   {
+    // Sobolev spaces and distributions, on the teaching patterns.
+    page: 'sobolev-spaces-distributions.html',
+    interact: [
+      { widget: 'w-so-pair', click: '#pa-k [data-v="point"]' },
+      { widget: 'w-so-weak', click: '#we-k [data-v="step"]' },
+      { widget: 'w-so-power', range: '#po-a' },
+      { widget: 'w-so-embed', drag: '#w-so-embed-board [data-key="t"]', by: [-34, 0] },
+      { widget: 'w-so-trace', drag: '#w-so-trace-board [data-key="v0"]', by: [0, 60] },
+      { widget: 'w-so-charge', range: '#ch-r' },
+      { widget: 'w-so-energy', click: '#en-k [data-v="point"]' },
+    ],
+    quiz: 'test-functions-distributions',
+  },
+  {
     // Morphisms and fiber products, on the teaching patterns.
     page: 'morphisms-fiber-products.html',
     interact: [
