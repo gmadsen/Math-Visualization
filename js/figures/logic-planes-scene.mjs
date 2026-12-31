@@ -38,7 +38,7 @@ export const SIZES = [
   { key: 'three', say: 'at least 3 elements', ok: (/** @type {number} */ n) => n >= 3 },
   { key: 'four', say: 'at most 4 elements', ok: (/** @type {number} */ n) => n <= 4 },
   { key: 'pairs', say: 'f makes pairs', ok: (/** @type {number} */ n) => n === Infinity || n % 2 === 0 },
-  { key: 'top', say: 'no largest element', ok: (/** @type {number} */ n) => n === Infinity },
+  { key: 'top', say: 'always a larger one', ok: (/** @type {number} */ n) => n === Infinity },
 ];
 /** Is there a y with all these bounds, between the numbers x? −1: x < y, 1: y < x, 0: no condition. On the integers there must be an integer between. @param {number[]} x @param {number[]} b @param {boolean} dense */
 export function between(x, b, dense) {
@@ -230,7 +230,7 @@ export const FIGURES = {
         state: () => on,
         targets: [
           { goal: 'Let every model have exactly $4$ elements.', setup, check: () => list().join() === '4' || now(), hint: 'Which sentence excludes $3$?', why: 'One finite size can always be described: we say that there are at least $n$ and at most $n$ elements.' },
-          { goal: 'Let every model be infinite.', setup, check: () => (list().length === 1 && list()[0] === Infinity) || now(), hint: 'One sentence is enough.', why: 'In a finite order there is a largest element. So a single sentence can exclude all finite sizes.' },
+          { goal: 'Let every model be infinite.', setup, check: () => (list().length === 1 && list()[0] === Infinity) || now(), hint: 'One sentence is enough.', why: 'In a finite strict order we cannot go up forever, so some element has no larger one. So a single sentence can exclude all finite sizes.' },
           { goal: 'Let there be models of the size $\\aleph_0$, but none of the size $\\aleph_1$.', setup, impossible: true, check: () => now(), why: 'No choice of sentences can do this, also not one with other sentences than these four. If a theory in a countable language has an infinite model, it has models in all infinite sizes. This is the theorem of this section.' },
         ],
         onSelect: () => draw(),
