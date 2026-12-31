@@ -1643,6 +1643,22 @@ const PAGES = [
     quiz: 'as-index',
   },
   {
+    // Automorphic forms, on the teaching patterns.
+    page: 'automorphic-forms-adelic.html',
+    interact: [
+      { widget: 'w-au-place', click: '#au-m [data-v="h"]' },
+      { widget: 'w-au-lift', click: '#au-n [data-v="5"]' },
+      { widget: 'w-au-track', range: '#au-r' },
+      { widget: 'w-au-mean', range: '#au-y' },
+      { widget: 'w-au-par', range: '#au-l' },
+      { widget: 'w-au-level', range: '#au-v' },
+      { widget: 'w-au-euler', range: '#au-k' },
+      { widget: 'w-au-const', range: '#au-w' },
+      { widget: 'w-au-sym', range: '#au-h' },
+    ],
+    quiz: 'gl2-adelic-group',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
