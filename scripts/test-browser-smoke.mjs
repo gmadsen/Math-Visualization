@@ -749,6 +749,22 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Algebra. The figure module js/figures/table-charts.mjs: laws of a table, a congruence, three lattices, two-input functions.
+    page: 'universal-algebra.html',
+    interact: [
+      { widget: 'w-law', keys: '#w-law-a', press: ['ArrowRight'] },
+      { widget: 'w-law', keys: '#w-law-b', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-glue', keys: '[data-mark="v"]', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-birkhoff', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-birkhoff', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-triple', keys: '#w-triple-l', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-gate', keys: '#w-gate-f', press: ['ArrowLeft'] },
+      { widget: 'w-gate', keys: '#w-gate-g', press: Array(7).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-law#1 met', 'goal w-glue#1 met', 'prediction w-birkhoff#2 correct', 'goal w-triple#1 met', 'goal w-gate#1 met'],
+    quiz: 'ua-algebras',
+  },
+  {
     // Analysis. The figure module js/figures/shift-charts.mjs: walks on a graph, words, binary digits, cellular automata.
     page: 'symbolic-dynamics.html',
     interact: [
@@ -2245,6 +2261,7 @@ const PHONE_PAGES = [
   { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
   { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
   { page: 'symbolic-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-code', 'x']], 'w-code') },
+  { page: 'universal-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-triple', 'c']], 'w-triple') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
