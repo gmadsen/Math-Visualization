@@ -1156,6 +1156,20 @@ const PAGES = [
     interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
   },
   {
+    // Morphisms and fiber products, on the teaching patterns.
+    page: 'morphisms-fiber-products.html',
+    interact: [
+      { widget: 'w-mo-back', range: '#ba-m' },
+      { widget: 'w-mo-closed', range: '#cl-a' },
+      { widget: 'w-mo-pairs', click: '#w-mo-pairs-board [data-key="x0"]' },
+      { widget: 'w-mo-product', range: '#pr-c' },
+      { widget: 'w-mo-fiber', click: '#fi-k [data-v="double"]' },
+      { widget: 'w-mo-family', drag: '#w-mo-family-board [data-key="z"]', by: [34, 0] },
+      { widget: 'w-mo-arc', click: '#ar-k [data-v="two"]' },
+    ],
+    quiz: 'scheme-morphisms',
+  },
+  {
     // Algebraic curves of higher genus, on the teaching patterns.
     page: 'algebraic-curves-higher-genus.html',
     interact: [
