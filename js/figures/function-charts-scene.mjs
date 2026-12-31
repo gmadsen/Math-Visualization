@@ -124,7 +124,7 @@ export function readoutTeX(mode, s) {
   if (mode === 'gamma') return `$s=${num(s.s, 1)}$: $f(1)=1$, $f(2)=1$, $f(3)=2$, $f(4)=6$. ${bends(s.s).length ? 'On the pink parts $\\log f$ bends down.' : 'The function $\\log f$ bends up everywhere.'}`;
   if (mode === 'product') return `The signed area under $P_{${s.m}}(x)\\,P_{${s.n}}(x)$ is $${s.m === s.n ? `\\tfrac2{${2 * s.n + 1}}\\approx${num(area(s.m, s.n), 3)}` : '0'}$.`;
   if (mode === 'nodes') { const [u, v] = weights(s.a, s.b); return `The rule is $${num(u)}\\,f(a)${v < 0 ? '-' : '+'}${num(Math.abs(v))}\\,f(b)$. For $x^{${s.k}}$ it is wrong by $${num(miss(s.a, s.b, s.k), 3)}$.`; }
-  if (mode === 'multipole') return `Distance $t=${num(s.t, 1)}$, terms up to $L=${s.l}$: the sum and the potential differ by at most $${s.t === 1 ? '\\infty' : num(worst(s.l, s.t), 3)}$.`;
+  if (mode === 'multipole') return `Distance $t=${num(s.t, 1)}$, terms up to $L=${s.l}$: the sum and the potential differ by ${s.t === 1 ? 'any amount near $x=1$' : worst(s.l, s.t) < 1e-12 ? 'nothing' : worst(s.l, s.t) < 0.001 ? 'less than $0.001$' : `at most $${num(worst(s.l, s.t), 3)}$`}.`;
   return `At $x=${num(s.x, 1)}$ we have $J_{${s.n}}(x)=${num(bessel(s.n, s.x), 4)}$, and the wave has the value $${num(far(s.n, s.x), 4)}$.`;
 }
 /** @param {Mode} mode @param {State} s @param {string} [id] */
@@ -213,7 +213,7 @@ export const GOALS = {
       goal: 'Take $t>1$ and find an $L$ with a difference of less than $0.1$ everywhere.',
       impossible: true,
       check: ({ t, l }) => (t <= 1 ? 'the distance is not larger than $1$.' : `they differ by up to $${num(worst(l, t), 3)}$.`),
-      why: 'For $t>1$ the terms grow, and the series does not converge. One must then use powers of $1/t$.',
+      why: 'For $t>1$ the terms at $x=1$ grow, and the series does not converge. No $L$ comes close everywhere. One must then use powers of $1/t$.',
     },
   ],
   bessel: [
