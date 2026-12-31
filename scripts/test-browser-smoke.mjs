@@ -1502,10 +1502,20 @@ const PAGES = [
     quiz: 'dyn-orbits-flows',
   },
   {
-    // Level buttons read their level from data-n (HTML lowercases attribute
-    // names, so a data-N / dataset.N pair silently reads undefined).
+    // Modular curves, on the teaching patterns.
     page: 'modular-curves.html',
-    interact: [{ widget: 'w-jac', click: 'button[data-n="23"]', expect: 'genus g(X₀(N)) = 2' }],
+    interact: [
+      { widget: 'w-mc-glue', click: '#mc-n [data-v="2"]' },
+      { widget: 'w-mc-subgroup', click: '[data-key="p12"]' },
+      { widget: 'w-mc-quotient', click: '[data-key="d11"]' },
+      { widget: 'w-mc-torus', range: '#mc-y' },
+      { widget: 'w-mc-genus', range: '#mc-g' },
+      { widget: 'w-mc-cusps', range: '#mc-f' },
+      { widget: 'w-mc-old', range: '#mc-o' },
+      { widget: 'w-mc-heegner', click: '#mc-h [data-v="7"]' },
+      { widget: 'w-mc-family', drag: '#w-mc-family-board [data-key="p"]', by: [39, 0] },
+    ],
+    quiz: 'mc-y0-x0',
   },
   {
     // Logic & foundations, on the teaching patterns. A goal met by editing a
