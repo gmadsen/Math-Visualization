@@ -604,17 +604,31 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
-    // General relativity. Plane figures of js/figures/falling-planes.mjs: a ball to drag, buttons and sliders.
-    page: 'general-relativity.html',
+    // Moduli spaces, on the teaching patterns.
+    page: 'moduli-spaces.html',
     interact: [
-      { widget: 'w-gr-fall', drag: '#w-gr-fall-board [data-key="B"]', by: [40, 0] },
-      { widget: 'w-gr-cloud', range: '#cl-x' },
-      { widget: 'w-gr-hole', range: '#ho-r' },
-      { widget: 'w-gr-spin', range: '#sp-w' },
-      { widget: 'w-gr-cosmos', range: '#co-m' },
-      { widget: 'w-gr-wave', range: '#wv-c' },
+      { widget: 'w-ms-cross', drag: '#w-ms-cross-board [data-key="d"]', by: [-42, 0] },
+      { widget: 'w-ms-weights', drag: '#w-ms-weights-board [data-key="z"]', by: [27, 27] },
+      { widget: 'w-ms-map', range: '#ma-t' },
+      { widget: 'w-ms-glue', click: '#gl-s [data-v="r"]' },
+      { widget: 'w-ms-six', drag: '#w-ms-six-board [data-key="z"]', by: [-22, 0] },
+      { widget: 'w-ms-parts', click: '#pa-m [data-v="3"]' },
     ],
-    quiz: 'gr-spacetime',
+    quiz: 'fine-vs-coarse-moduli',
+  },
+  {
+    // Intersection theory, on the teaching patterns.
+    page: 'intersection-theory-chow.html',
+    interact: [
+      { widget: 'w-ch-level', drag: '#w-ch-level-board [data-key="t"]', by: [0, 40] },
+      { widget: 'w-ch-remove', range: '#re-e' },
+      { widget: 'w-ch-proper', drag: '#w-ch-proper-board [data-key="A"]', by: [38, 38] },
+      { widget: 'w-ch-quadric', range: '#qu-a' },
+      { widget: 'w-ch-blowup', range: '#bl-m' },
+      { widget: 'w-ch-bundle', range: '#bu-a' },
+      { widget: 'w-ch-euler', range: '#eu-d' },
+    ],
+    quiz: 'cycles-and-equivalence',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
@@ -865,6 +879,21 @@ const PAGES = [
     ],
     outcomes: ['goal w-puzzle#1 met', 'goal w-blocks#1 met', 'goal w-fano#1 met', 'prediction w-jordan#2 correct', 'goal w-tree#1 met'],
     quiz: 'pg-actions',
+  },
+  {
+    // Algebraic geometry. The figure module js/figures/real-charts.mjs: Sturm's chain, the roots of a cubic, bounds by squares, ovals of a quartic.
+    page: 'real-algebraic-geometry.html',
+    interact: [
+      { widget: 'w-sturm', keys: '#w-sturm-b', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cusp', keys: '#w-cusp-p', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-motzkin', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-motzkin', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-bound', keys: '#w-bound-t', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-bound', keys: '#w-bound-m', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-ovals', keys: '#w-ovals-e', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-sturm#1 met', 'goal w-cusp#1 met', 'prediction w-motzkin#2 correct', 'goal w-bound#1 met', 'goal w-ovals#1 met'],
+    quiz: 'rag-roots',
   },
   {
     // Analysis. The figure module js/figures/julia-charts.mjs: an orbit near a fixed point, the Mandelbrot set beside a filled Julia set, Newton's method.
@@ -2209,8 +2238,11 @@ const PHONE_PAGES = [
   { page: 'linear-models.html', phone: true, check: phoneWidthCheck },
   { page: 'permutation-groups.html', phone: true, check: phoneWidthCheck },
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
+  { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
+  { page: 'search.html', phone: true, meta: true, check: searchPhoneCheck },
+  { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
@@ -2351,6 +2383,93 @@ async function phoneBarCheck(page) {
   await page.touchscreen.tap(8, open.y + open.height + 40);
   await page.waitForTimeout(100);
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
+  await barFocusCheck(page);
+}
+
+// The bar by keyboard, and at the widths between a phone and a desktop: Tab
+// reaches every control in the panel and comes round through the button; the
+// bar never widens the page; and a resize that ends the compact bar closes
+// the panel without losing focus.
+async function barFocusCheck(page) {
+  const more = page.locator('nav.toc .toc-more-btn');
+  const at = () => page.evaluate(() => {
+    const a = document.activeElement;
+    return a.matches('.toc-more-btn') ? 'more' : a.closest('#toc-more') ? a.name || a.textContent || a.closest('label')?.textContent : `outside (${a.tagName})`;
+  });
+  await more.focus();
+  await page.keyboard.press('Enter');
+  const forward = [await at()];
+  while (forward.at(-1) !== 'more' && forward.length < 30) { await page.keyboard.press('Tab'); forward.push(await at()); }
+  // One stop per radio group: its arrow keys do the rest.
+  const want = await page.evaluate(() => {
+    const stops = [...document.querySelectorAll('#toc-more :is(input, a[href], button)')]
+      .filter((e) => e.getClientRects().length && !e.disabled && (e.type !== 'radio' || e.checked));
+    return [...stops.map((e) => e.name || e.textContent || e.closest('label')?.textContent), 'more'];
+  });
+  assert(want[0] === 'q' && want.some((n) => /^mv-theme/.test(n)) && forward.join() === want.join(),
+    `Tab in the "more" panel went [${forward}], expected [${want}]`);
+  const back = [];
+  while (back.at(-1) !== 'more' && back.length < 30) { await page.keyboard.press('Shift+Tab'); back.push(await at()); }
+  assert(back.join() === [...want.slice(0, -1).reverse(), 'more'].join(), `Shift+Tab in the "more" panel went [${back}]`);
+  await page.keyboard.press('Escape');
+
+  const phone = page.viewportSize();
+  for (const width of [320, 700, 701, 768, 1024, 1180, 1181, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(100);
+    const w = await page.evaluate(() => ({ bar: document.querySelector('nav.toc').scrollWidth, page: document.documentElement.clientWidth }));
+    assert(w.bar <= w.page, `the top bar is ${w.bar}px wide in a ${w.page}px window`);
+    assert(await more.isVisible() || await page.locator('.mv-reader-btn').isVisible(), `at ${width}px the bar shows neither "more" nor Display`);
+  }
+  await page.setViewportSize({ width: 768, height: 800 });
+  await more.focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#toc-more input[type=radio]:checked').first().focus();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(100);
+  const grown = await page.evaluate(() => ({ open: document.querySelector('.toc-more-btn').getAttribute('aria-expanded'),
+    on: document.activeElement.className }));
+  assert(grown.open === 'false' && grown.on === 'mv-reader-btn', `growing the window left "more" expanded=${grown.open}, focus on "${grown.on}"`);
+  await page.setViewportSize(phone);
+}
+
+// search.html on a phone: the box and the first result on one small screen,
+// the box where it was before anything was typed, and no result widening the page.
+async function searchPhoneCheck(page) {
+  await barFocusCheck(page);
+  for (const [width, height] of [[375, 667], [320, 667], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.locator('#q').fill('');
+    await page.locator('#recent').waitFor({ state: 'visible' });
+    const top = () => page.locator('#q').evaluate((q) => q.getBoundingClientRect().top + scrollY);
+    const before = await top();
+    for (const q of ['Algebra', 'galois']) {
+      await page.locator('#q').fill(q);
+      await page.locator('#results .hit mark', { hasText: new RegExp(q, 'i') }).first().waitFor({ timeout: 5000 });
+      assert(await top() === before, `the search box moved from ${before}px to ${await top()}px on typing "${q}"`);
+      const title = await page.locator('#results .htitle').first().evaluate((t) => t.getBoundingClientRect().bottom + scrollY);
+      assert(title < height, `at ${width}×${height} the first result for "${q}" ends ${Math.round(title)}px down`);
+      await phoneWidthCheck(page);
+    }
+  }
+}
+
+// topics.html on a phone: the row of fields shows the selected one, however it
+// was selected, without moving the page.
+async function fieldStripCheck(page) {
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    for (const field of ['learning-theory-and-data-science', 'logic-and-foundations', 'number-theory', null]) {
+      if (field) await page.evaluate((f) => { location.hash = f; }, field); else await page.goBack();
+      await page.waitForTimeout(200);
+      const r = await page.evaluate(() => {
+        const a = document.querySelector('.sj-link[aria-current]').getBoundingClientRect();
+        return { left: a.left, right: a.right, y: scrollY, on: document.activeElement.tagName };
+      });
+      assert(r.left >= 0 && r.right <= width, `at ${width}px ${field || 'the field gone back to'} sits at ${Math.round(r.left)} to ${Math.round(r.right)}px in the row`);
+      assert(r.y === 0 && r.on === 'BODY', `choosing ${field || 'Back'} scrolled the page ${r.y}px, focus on ${r.on}`);
+    }
+  }
 }
 
 // search.html: Enter opens a result of the query in the field, never of the
@@ -2398,9 +2517,16 @@ async function searchEnterCheck(page) {
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowUp');
   await page.waitForTimeout(200);
+  // The choice is announced, in the same words a reader sees marked.
+  const [said, marked] = await page.evaluate(() => [document.getElementById('chosen').textContent, document.querySelector('#results .hit.active .htitle').textContent]);
+  assert(said.startsWith(marked), `the chosen result "${marked}" is announced as "${said}"`);
   await page.keyboard.press('Enter');
   const [opened, second] = await page.evaluate(() => [window.__opened.join(), document.querySelectorAll('#results .hit .htitle')[1].textContent]);
   assert(opened === second, `three ArrowDowns, an ArrowUp and Enter opened "${opened}", not the second result "${second}"`);
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#chosen').textContent() === '', 'Escape left the chosen result announced');
+  await page.locator('#q').fill('Yoneda');
+  await page.locator('#results .hit').first().waitFor({ timeout: 5000 });
 }
 
 // pathway.html (see its PAGES entry).

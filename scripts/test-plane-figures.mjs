@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
-import { FIGURES as FALLING, fall as fallTo, history as worldHistory, outward as outwardLight, ring as waveRing, spins as holeSpins, voyage as holeVoyage } from '../js/figures/falling-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -19,6 +18,8 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { FIGURES as MODULI, S3 as CORNERS, bad as cubicDisc, cross as crossRatio, different, fits as keepsSides, jAt, jLambda, jOf, joined, rounds, six as sixValues } from '../js/figures/moduli-planes-scene.mjs';
+import { FIGURES as CHOW, MAPS as RATIONAL, common as commonPoints, euler as eulerNumber, gcd as commonDivisor, selfNumber } from '../js/figures/chow-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -34,7 +35,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'falling-planes': FALLING, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -82,20 +83,6 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
-});
-
-test('General relativity: the numbers behind each figure', () => {
-const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
-  // The tide 1/10 sideways and 2/10 upwards for small distances and times, and the energy of a falling ball.
-  { const A = fallTo([0, 0]), S = fallTo([0.01, 0]), U = fallTo([0, 0.01]), i = 8, t = 0.2; near((S[i][0] / 0.01 - 1) / (t * t / 2), -0.1, 1e-3); near(((U[i][1] - A[i][1]) / 0.01 - 1) / (t * t / 2), 0.2, 2e-3); const [x, y, a, b] = A.at(-1); near((a * a + b * b) / 2 - 100 / Math.hypot(x, y + 10), -10, 1e-6); }
-  // Light away from the hole: r + 2 ln|r − 2| ·2 grows with s, and inside every ship ends at r = 0.
-  { const zs = holeVoyage(3, 1), F = (r) => r + 4 * Math.log(Math.abs(r - 2)); for (const [r, s] of zs) near(F(r) - F(3), s, 2e-3); for (const r of [0.5, 1, 1.75]) for (const p of [0, 0.5, 1]) assert.equal(holeVoyage(r, p).at(-1)[0], 0); near(holeVoyage(4, 0.75).at(-1)[0], 4); assert.equal(outwardLight(2), 0); }
-  // The limits of the angular speed are the zeros of h, and both are positive in the ergosphere.
-  for (const a of [0.3, 0.9]) for (const r of [2, 1.96, 3, 5]) { const b = holeSpins(a, r); for (const w of b) near(1 - 2 / r + (4 * a * w) / r - (r * r + a * a + (2 * a * a) / r) * w * w, 0, 1e-9); assert.ok(r < 2 ? b[0] > 0 : b[0] <= 1e-12); } assert.equal(holeSpins(0.9, 1.1), null);
-  // Known ages: 2/3 with matter alone, 0.964 for our universe, and the end of a universe with much matter.
-  near(worldHistory(1, 0).age, 2 / 3, 1e-3); near(worldHistory(0.3, 0.7).age, 0.9641, 1e-3); near(worldHistory(0, 0).age, 1, 2e-3); assert.equal(worldHistory(0, 1).age, Infinity); { const { age, end, zs } = worldHistory(2, 0); near(age + end, 2 * Math.PI, 5e-3); near(Math.max(...zs.map((z) => z[1])), 2, 1e-3); }
-  for (let m = 0; m <= 20; m++) for (let l = 0; l <= 10; l++) assert.equal(worldHistory(m / 10, l / 10).age === Infinity, m === 0 && l === 10, `${m} ${l}`); for (let m = 0; m <= 20; m++) assert.equal(worldHistory(m / 10, 0).end < Infinity, m > 10);
-  near(waveRing(0.3, 0.3).turn, 22.5); near(waveRing(0, 0.4).turn, 45); near(waveRing(0.3, 0.4).size, 0.25);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
@@ -495,3 +482,28 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Moduli spaces: the cross-ratio, j, the six values of λ, gluings and curves with nodes', () => {
+  // The cross-ratio does not change under x ↦ (px + q)/(rx + s), and it sends the first three points to 0, 1, ∞.
+  const p = [-3, -1, 3, 1], f = (/** @type {number} */ x) => (2 * x + 1) / (x + 7); assert.equal(crossRatio(p), 4); assert.ok(Math.abs(crossRatio(p.map(f)) - 4) < 1e-9); assert.deepEqual([crossRatio([-3, -1, 3, -3]), crossRatio([-3, -1, 3, -1])], [0, 1]);
+  // j does not change under (a, b) ↦ (u⁴a, u⁶b), it is 1728 for b = 0 and 0 for a = 0, and with three real roots it is at least 1728.
+  for (let a = -4; a <= 4; a += 0.5) for (let b = -4; b <= 4; b += 0.5) { if (Math.abs(cubicDisc(a, b)) < 1e-9) continue; assert.ok(Math.abs(jOf(a, b) - jOf(1.5 ** 4 * a, 1.5 ** 6 * b)) < 1e-6 * (1 + Math.abs(jOf(a, b)))); if (cubicDisc(a, b) < 0) assert.ok(jOf(a, b) >= 1728 - 1e-9); }
+  assert.deepEqual([jOf(2, 0), jOf(0, 3), jOf(-3, 1), jAt('move', 2), jAt('move', -1), jAt('six', 0), jAt('six', -3), jAt('two', 2.5)], [1728, 0, 2304, null, 2304, null, 0, 2304]);
+  // The six values have the same j, and the number of different ones is 6, 3 or 2.
+  for (const l of /** @type {[number, number][]} */ ([[1.5, 0.75], [2, 0], [-1, 0], [0.5, Math.sqrt(3) / 2], [0.25, -1.25]])) { const J = jLambda(l); for (const w of sixValues(l)) { const K = jLambda(w); assert.ok(Math.hypot(K[0] - J[0], K[1] - J[1]) < 1e-6 * (1 + Math.hypot(...J))); } }
+  assert.deepEqual([[1.5, 0.75], [2, 0], [0.5, Math.sqrt(3) / 2]].map((l) => different(sixValues(/** @type {[number, number]} */ (l))).length), [6, 3, 2]); assert.ok(Math.abs(jLambda([2, 0])[0] - 1728) < 1e-9);
+  assert.deepEqual(['three', 'two', 'none'].map((k) => Object.keys(CORNERS).filter((s) => keepsSides(k, s)).join('')), ['eabcrs', 'ea', 'e']); assert.deepEqual([rounds('e').length, rounds('a').length, rounds('c').length, rounds('r').length], [1, 2, 1, 3]);
+  // In a stable curve with two parts and m nodes the parameters are 3g − 3 + n − m, and genus 2 without points and with two nodes is not stable.
+  for (let i = 0; i < 243; i++) { const [a, b, c, d, e] = [0, 1, 2, 3, 4].map((j) => Math.floor(i / 3 ** j) % 3), x = joined([a, b], [c, d], e + 1); if (!x.stable) continue; assert.equal(x.parts[0] + x.parts[1], 3 * x.genus - 3 + x.marks - (e + 1)); assert.ok(x.parts.every((q) => q >= 0)); assert.ok(!(x.genus === 2 && x.marks === 0 && e === 1)); }
+});
+
+test('Intersection theory: cycles of f = t, common points, self-intersections and Euler characteristics', () => {
+  // Every listed point solves f = t, also the ones that are not real, and the degree does not depend on t.
+  const f = /** @type {Record<string, (z: [number, number]) => [number, number]>} */ ({ cubic: ([x, y]) => [x ** 3 - 3 * x * y * y - 3 * x, 3 * x * x * y - y ** 3 - 3 * y], sum: ([x, y]) => [x + x / (x * x + y * y), y - y / (x * x + y * y)], square: ([x, y]) => [x * x - y * y, 2 * x * y] });
+  for (const [k, m] of Object.entries(RATIONAL)) for (let t = -2.5; t <= 2.5; t += 0.5) { const c = m.at(t); assert.equal(c.reduce((s, q) => s + q[2], 0), m.degree); for (const [x, y] of c) { const [a, b] = f[k]([x, y]); assert.ok(Math.hypot(a - t, b) < 1e-9); } }
+  assert.deepEqual([RATIONAL.cubic.at(2).length, RATIONAL.cubic.at(1).length, RATIONAL.sum.at(-2).length], [2, 3, 1]); assert.deepEqual([commonDivisor(6, 4), commonDivisor(3, 0), commonDivisor(2, 3)], [2, 3, 1]);
+  // The points in the plane and at infinity together give the number of the classes, if the curves meet properly.
+  for (let i = 0; i < 625; i++) { const [a, b, c, d] = [0, 1, 2, 3].map((j) => (Math.floor(i / 5 ** j) % 5) - 2); if (a === c && b === d) continue; for (const k of ['parabola', 'line']) { const r = commonPoints(k, [a, b], [c, d]); assert.equal(r.proper, !(k === 'line' && b === 1 && d === 1)); if (r.proper) assert.equal(r.plane.reduce((s, q) => s + q[2], 0) + r.far, r.n); for (const [x, y] of r.plane) if (!y) assert.ok(Math.abs((x - a) * (d - b) - ((k === 'line' ? 1 : x * x - 1) - b) * (c - a)) < 1e-9); } }
+  // d² − m² is never 2, and the Euler characteristic of O(d) is the number of monomials.
+  for (let d = -9; d < 10; d++) { for (let m = -9; m < 10; m++) assert.notEqual(selfNumber(d, m), 2); let n = 0; for (let i = 0; i <= d; i++) n += d - i + 1; const e = eulerNumber(d); if (d >= 0) assert.equal(e.chi, n); assert.equal(e.chi, eulerNumber(-3 - d).chi); assert.equal(e.chi, e.h0 + e.h2); assert.equal(e.chi, d * d / 2 + 3 * d / 2 + 1); }
+});
