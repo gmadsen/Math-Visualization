@@ -6,35 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why does the linear-Gaussian setup keep the posterior $p(x_t\\mid y_{1:t})$ exactly Gaussian forever (rather than only approximately, as in moment-matching filters)?",
+          "q": "In the rule $\\hat x+k(y-\\hat x)$, what happens for $k=1$?",
           "choices": [
-            "Because the noises $w_t,v_t$ have finite variance",
-            "Because Gaussian distributions are closed under affine maps and under addition of independent Gaussians",
-            "Because the Kalman gain is bounded",
-            "Because $x_0$ is chosen to be deterministic"
+            "The measurements are ignored.",
+            "The estimate is the mean of all measurements.",
+            "The estimate is always the newest measurement.",
+            "The error is zero."
           ],
-          "answer": 1,
-          "explain": "$x_{t+1}=Fx_t+w_t$ is an affine map of a Gaussian plus an independent Gaussian — still Gaussian. The same closure makes the conditional $p(x_t\\mid y_t)$ Gaussian (multiplying two Gaussian densities of $x$ gives a Gaussian). So the family $\\mathcal{N}(\\hat x_t,\\Sigma_t)$ is invariant under both predict and update; tracking $(\\hat x_t,\\Sigma_t)$ is therefore exact, not an approximation.",
-          "hint": "What family does $Ax+b+\\text{Gaussian}$ land in?"
+          "answer": 2,
+          "explain": "$\\hat x+(y-\\hat x)=y$."
         },
         {
           "type": "mcq",
-          "q": "In the linear-Gaussian model $y_t = H x_t + v_t$, the matrix $H$ encodes",
+          "q": "What does the matrix $R$ describe?",
           "choices": [
-            "How fast the state evolves",
-            "Which linear combinations of the state the sensor measures",
-            "The covariance of the observation noise",
-            "The prior over the initial state $x_0$"
+            "How uncertain the measurements are",
+            "Which part of the state is measured",
+            "How much the state shakes",
+            "How the state moves"
           ],
-          "answer": 1,
-          "explain": "$H$ is the observation operator: each row of $H$ is one scalar measurement, expressed as a linear combination of the state coordinates. If the state is $(p_x,p_y,v_x,v_y)$ and a GPS reports position only, then $H=\\begin{pmatrix}1&0&0&0\\\\ 0&1&0&0\\end{pmatrix}$. Dynamics live in $F$; observation noise lives in $R$; prior lives in $\\Sigma_0$."
+          "answer": 0,
+          "explain": "$R$ belongs to the errors $v_t$ of the sensor."
         },
         {
           "type": "numeric",
-          "q": "A 2D constant-velocity tracker has state $(p_x,p_y,v_x,v_y)\\in\\mathbb{R}^4$ and observation $y = H x$ with $H=\\begin{pmatrix}1&0&0&0\\\\ 0&1&0&0\\end{pmatrix}$. How many scalar quantities does each observation reveal directly?",
+          "q": "The estimate is $10$, a measurement says $14$, and $k=0.25$. What is the new estimate?",
+          "answer": 11,
+          "tol": 0.000001,
+          "explain": "$10+0.25\\cdot4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The ship does not move at all. How should $k$ change with the time?",
+          "choices": [
+            "It should stay at $\\frac12$.",
+            "It should become larger and larger.",
+            "It should stay at $1$.",
+            "It should become smaller and smaller."
+          ],
+          "answer": 3,
+          "explain": "The old measurements stay useful. The best estimate is their mean, and a new one counts $\\frac1n$.",
+          "hint": "How much does the $n$th measurement change a mean?"
+        },
+        {
+          "type": "mcq",
+          "q": "The state is (place, speed), and one measures only the speed. What is $H$?",
+          "choices": [
+            "$(1\\;\\;0)$",
+            "$(1\\;\\;1)$",
+            "$(0\\;\\;1)$",
+            "$(0\\;\\;0)$"
+          ],
           "answer": 2,
-          "tol": 0,
-          "explain": "$H$ is a $2\\times 4$ matrix — two rows, hence two scalar observations per time step ($p_x$ and $p_y$). The two velocity coordinates $v_x,v_y$ are never observed directly; the filter has to infer them from how successive position residuals correlate over time."
+          "explain": "$(0\\;\\;1)$ times the state is the speed.",
+          "hint": "$y=Hx$ must be the second entry of $x$."
         }
       ]
     },
@@ -42,31 +69,53 @@
       "title": "Bayesian fusion of two Gaussians",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Two independent measurements have the variances $3$ and $6$. What is the variance of both together?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\frac13+\\frac16=\\frac12$."
+        },
+        {
+          "type": "numeric",
+          "q": "One device says $0$ with the variance $1$, another says $10$ with the variance $4$. What is the mean of both together?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$K=\\frac1{1+4}$, and $0+\\frac15\\cdot10=2$."
+        },
+        {
           "type": "mcq",
-          "q": "Two independent Gaussian beliefs $\\mathcal{N}(\\mu_1,\\sigma_1^2)$ and $\\mathcal{N}(\\mu_2,\\sigma_2^2)$ about the same scalar combine into a Gaussian whose variance $\\sigma^2$ satisfies",
+          "q": "Two measurements are very different from each other. What happens to the variance of both together?",
           "choices": [
-            "$\\sigma^2 = \\sigma_1^2 + \\sigma_2^2$",
-            "$\\sigma^2 = (\\sigma_1^2 + \\sigma_2^2)/2$",
-            "$1/\\sigma^2 = 1/\\sigma_1^2 + 1/\\sigma_2^2$",
-            "$\\sigma = \\min(\\sigma_1,\\sigma_2)$"
+            "It grows.",
+            "It does not depend on this.",
+            "It falls.",
+            "It becomes infinite."
+          ],
+          "answer": 1,
+          "explain": "The formula contains only the two variances."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many independent measurements with the variance $9$ does one need for the variance $1$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "Each one has the precision $\\frac19$, and precisions add.",
+          "hint": "Add the precisions."
+        },
+        {
+          "type": "mcq",
+          "q": "The second measurement is infinitely uncertain. What is the result?",
+          "choices": [
+            "Nothing is known.",
+            "The mean of both",
+            "The first measurement, unchanged",
+            "The second measurement"
           ],
           "answer": 2,
-          "explain": "Multiplying the two Gaussian densities and completing the square gives a Gaussian whose precision (inverse variance) is the sum of the two precisions. Adding precisions, not variances — even a hazy second witness makes the posterior sharper than either input.",
-          "hint": "Multiply the densities, look at the coefficient of $x^2$ in the exponent."
-        },
-        {
-          "type": "numeric",
-          "q": "Combine $\\mathcal{N}(0, 1)$ with $\\mathcal{N}(2, 1)$ (both independent, same target). What is the posterior mean?",
-          "answer": 1.0,
-          "tol": 0.01,
-          "explain": "Equal precisions $1/\\sigma_1^2=1/\\sigma_2^2=1$ make the precision-weighted average reduce to the ordinary average: $\\mu = (0\\cdot 1 + 2\\cdot 1)/(1+1) = 1$. Posterior variance is $1/(1+1)=0.5$, so $\\sigma\\approx 0.707$ — sharper than either input."
-        },
-        {
-          "type": "numeric",
-          "q": "Combine $\\mathcal{N}(\\mu_1, 4)$ with $\\mathcal{N}(\\mu_2, 1)$ (so $\\sigma_1=2,\\sigma_2=1$). What is the posterior standard deviation $\\sigma$, to two decimals?",
-          "answer": 0.89,
-          "tol": 0.02,
-          "explain": "$1/\\sigma^2 = 1/4 + 1/1 = 5/4$, so $\\sigma^2=4/5=0.8$ and $\\sigma = 2/\\sqrt 5 \\approx 0.894$. The sharper witness dominates but the hazy one still narrows the posterior — every Bayesian observation contracts uncertainty."
+          "explain": "Its precision is $0$, so $K=0$.",
+          "hint": "What is $K$ if $\\sigma_2^2$ is very large?"
         }
       ]
     },
@@ -74,36 +123,58 @@
       "title": "The 1D Kalman cycle — predict and update",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For scalar dynamics $x_{t+1}=ax_t+w_t$ with $\\mathrm{Var}(w_t)=q$, the predict step turns a prior variance $\\sigma_t^2$ into",
-          "choices": [
-            "$\\sigma_t^2 + q$",
-            "$a\\,\\sigma_t^2 + q$",
-            "$a^2\\,\\sigma_t^2 + q$",
-            "$\\sigma_t^2/a^2 + q$"
-          ],
-          "answer": 2,
-          "explain": "$\\mathrm{Var}(ax_t + w_t) = a^2\\mathrm{Var}(x_t) + \\mathrm{Var}(w_t) = a^2\\sigma_t^2 + q$ when $x_t$ and $w_t$ are independent. The factor $a^2$ (not $a$) is the standard scaling: variance is a quadratic functional of $x$.",
-          "hint": "$\\mathrm{Var}(aX) = a^2 \\mathrm{Var}(X)$."
+          "type": "numeric",
+          "q": "Let $a=1$, $P=2$, $q=1$ and $r=3$. What is the variance after one step and one measurement?",
+          "answer": 1.5,
+          "tol": 0.001,
+          "explain": "$P^-=3$, $K=\\frac12$, $P=\\frac12\\cdot3$."
         },
         {
           "type": "mcq",
-          "q": "The scalar Kalman gain is $K = \\sigma^2_{\\mathrm{pred}}/(\\sigma^2_{\\mathrm{pred}}+r)$. As the observation noise $r\\to\\infty$,",
+          "q": "What happens to the variance if no measurement comes in, with $a=1$?",
           "choices": [
-            "$K\\to 1$ and the filter snaps to each measurement",
-            "$K\\to 0$ and the filter ignores the observation, keeping its prediction",
-            "$K\\to \\sigma_{\\mathrm{pred}}$ and the filter scales the residual by the prior sd",
-            "$K$ diverges and the variance update fails"
+            "It stays the same.",
+            "It grows by $q$ in each step.",
+            "It falls by $r$.",
+            "It is halved."
           ],
           "answer": 1,
-          "explain": "Large $r$ makes the denominator huge while the numerator is fixed — $K\\to 0$, so the update $\\hat x \\leftarrow \\hat x + K(y-\\hat x)$ keeps the prediction unchanged. This matches intuition: an infinitely noisy sensor carries no information."
+          "explain": "Only the prediction is left: $P+q$."
         },
         {
+          "type": "mcq",
+          "q": "Can one compute the variances before the first measurement?",
+          "choices": [
+            "No, one needs the measured values.",
+            "Only if $q=0$",
+            "Yes, they depend only on the start, $a$, $q$ and $r$.",
+            "Only if $r=0$"
+          ],
+          "answer": 2,
+          "explain": "The measured values change only the estimate."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "With $\\sigma^2_{\\mathrm{pred}}=2$ and $r=2$, what is the scalar Kalman gain $K$?",
-          "answer": 0.5,
-          "tol": 0.01,
-          "explain": "$K = 2/(2+2) = 0.5$. Equal trust in prediction and observation gives equal weight: the posterior mean is exactly halfway between the prior and the measurement, and the posterior variance is $(1-K)\\sigma^2_{\\mathrm{pred}} = 0.5\\cdot 2 = 1$."
+          "q": "Let $a=1$. The variance settles at $P_*=3$ with $q=6$ (after each measurement). What is $r$?",
+          "answer": 4.5,
+          "tol": 0.001,
+          "explain": "$P^-=9$ and $\\frac{9r}{9+r}=3$ gives $6r=27$.",
+          "hint": "First find $P^-$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $a=2$, so the state runs away. What does the variance of the estimate do if one always measures?",
+          "choices": [
+            "It settles at $0$.",
+            "It is doubled in each step.",
+            "It becomes four times as large in each step.",
+            "It settles at a number below $r$."
+          ],
+          "answer": 3,
+          "explain": "The theorem holds for each $a$.",
+          "hint": "Which assumptions does the theorem have?"
         }
       ]
     },
@@ -112,41 +183,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For vector state $x\\in\\mathbb{R}^n$ with dynamics $x_{t+1}=Fx_t+w_t$ and $\\mathrm{Cov}(w_t)=Q$, the predict step on the covariance $\\Sigma$ is",
+          "q": "What does a tilted ellipse for place and speed say?",
           "choices": [
-            "$\\Sigma \\to F^\\top \\Sigma F + Q$",
-            "$\\Sigma \\to F \\Sigma F^\\top + Q$",
-            "$\\Sigma \\to F \\Sigma F^{-1} + Q$",
-            "$\\Sigma \\to \\Sigma + F Q F^\\top$"
+            "The errors of the place and of the speed go together.",
+            "The ship turns.",
+            "The sensor is broken.",
+            "The speed is known exactly."
           ],
-          "answer": 1,
-          "explain": "$\\mathrm{Cov}(FX+w) = F\\,\\mathrm{Cov}(X)\\,F^\\top + \\mathrm{Cov}(w)$ when $X,w$ are independent. The right-multiplication by $F^\\top$ (not $F^{-1}$) is non-negotiable — it's the matrix analogue of the scalar $a^2\\sigma^2$.",
-          "hint": "Match dimensions: $F$ is $n\\times n$, $\\Sigma$ is $n\\times n$, and the answer should be $n\\times n$ symmetric PSD."
+          "answer": 0,
+          "explain": "The covariance is not $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "The place and the speed have the variances $1$ and $4$ and the covariance $0$. After one step without pushes, $p$ becomes $p+v$. What is its variance now?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$1+4$, since both are independent."
         },
         {
           "type": "mcq",
-          "q": "Geometrically, the predict step pictures the covariance ellipse $\\{x : x^\\top \\Sigma^{-1} x = 1\\}$ as",
+          "q": "How can a filter find a speed that no sensor measures?",
           "choices": [
-            "Unchanged in shape, translated by $F\\hat x$",
-            "Rotated and stretched by $F$, then inflated by $Q$",
-            "Shrunk by a factor equal to $\\det F$",
-            "Reflected across the origin"
+            "It guesses.",
+            "It needs a second sensor.",
+            "It takes the last difference of two measurements.",
+            "After a step of time, place and speed go together."
           ],
-          "answer": 1,
-          "explain": "$\\Sigma \\to F\\Sigma F^\\top$ applies the linear map $F$ to the ellipse — rotating and stretching its principal axes. Adding $Q$ then inflates it (the new ellipse contains the old, in the matrix-PSD sense). The translation $\\hat x\\to F\\hat x$ moves the centre, but the shape change is the geometric content of the matrix step."
-        },
+          "answer": 3,
+          "explain": "So a measurement of the place also corrects the speed."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "The update step in vector form is $\\Sigma_{\\mathrm{post}} = (I - KH)\\Sigma_{\\mathrm{pred}}$. Why is this consistent with $\\Sigma_{\\mathrm{post}}$ remaining symmetric and positive-definite?",
+          "q": "In the proof, why does the surprise $s$ say nothing about the new error $e$?",
           "choices": [
-            "Because $I-KH$ is automatically symmetric for any $K, H$",
-            "Because $K$ is by construction the projection onto the observation subspace",
-            "Because the equivalent Joseph form $(I-KH)\\Sigma(I-KH)^\\top + KRK^\\top$ is manifestly symmetric and PSD, and equals the simpler form when $K$ is the Kalman gain",
-            "Because $\\Sigma_{\\mathrm{pred}}$ commutes with $H$"
+            "Because $s$ is zero",
+            "Because $e$ is zero",
+            "Because their covariance is $0$ and they are jointly normal",
+            "Because the sensor is exact"
           ],
           "answer": 2,
-          "explain": "The compact form $(I-KH)\\Sigma$ can lose symmetry under finite-precision arithmetic; the Joseph form $(I-KH)\\Sigma(I-KH)^\\top + KRK^\\top$ is the algebraically equivalent expression that is guaranteed symmetric and PSD for any $K$, not just the optimal Kalman gain. Production code often uses Joseph form for numerical stability — a real practical concern in long-running filters.",
-          "hint": "Compact form and Joseph form are equal at the optimal $K$; one is robust to roundoff and the other isn't."
+          "explain": "For jointly normal vectors, covariance $0$ means independence.",
+          "hint": "Look at the mean of $e\\,s^{\\mathsf T}$."
+        },
+        {
+          "type": "numeric",
+          "q": "The place $p$ and the speed $v$ have the variances $1$ and $4$ and the covariance $0$. In one step $p$ becomes $p+v$. What is the covariance of place and speed after it?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The mean of $(p+v)v$ is the variance of $v$.",
+          "hint": "Multiply out $(p+v)v$."
         }
       ]
     },
@@ -154,36 +241,63 @@
       "title": "The Kalman gain as optimal mixing",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Kalman gain in vector form is",
-          "choices": [
-            "$K = H^\\top \\Sigma^{-1}$",
-            "$K = \\Sigma\\, H^\\top(H \\Sigma H^\\top + R)^{-1}$",
-            "$K = (H^\\top R^{-1} H + \\Sigma^{-1})^{-1}$",
-            "$K = \\Sigma\\, H(R + H \\Sigma H^\\top)^{-1}$"
-          ],
-          "answer": 1,
-          "explain": "$K = \\Sigma_{\\mathrm{pred}} H^\\top (H\\Sigma_{\\mathrm{pred}} H^\\top + R)^{-1}$. The factor $H \\Sigma H^\\top + R$ is the innovation covariance — the variance of the residual $y - H\\hat x$ under the prior. Dividing by it is exactly the precision-weighting we saw in the scalar fusion problem, lifted to matrices.",
-          "hint": "Innovation covariance = predicted observation variance + sensor variance."
+          "type": "numeric",
+          "q": "The place has the variance $6$ and is measured with the variance $2$. What is the gain for the place?",
+          "answer": 0.75,
+          "tol": 0.001,
+          "explain": "$\\frac6{6+2}$."
         },
         {
           "type": "mcq",
-          "q": "Among all linear update rules $\\hat x_{\\mathrm{post}} = \\hat x_{\\mathrm{pred}} + L(y - H\\hat x_{\\mathrm{pred}})$, the Kalman gain $L=K$ is uniquely characterised by:",
+          "q": "Place and speed have the covariance $0$, and one measures the place. How is the speed corrected?",
           "choices": [
-            "Minimising the trace of the posterior covariance $\\Sigma_{\\mathrm{post}}$",
-            "Maximising the determinant of $\\Sigma_{\\mathrm{post}}$",
-            "Making $\\hat x_{\\mathrm{post}}$ equal the observation $y$",
-            "Making the innovation $y - H\\hat x_{\\mathrm{pred}}$ identically zero"
+            "Not at all",
+            "By half of the surprise",
+            "By the whole surprise",
+            "By the variance of the place"
           ],
           "answer": 0,
-          "explain": "Differentiating $\\mathrm{tr}\\,\\Sigma_{\\mathrm{post}}(L)$ with respect to $L$ and setting the result to zero gives $L = K$ exactly. Equivalently $K$ is the MAP estimate (negative log-posterior is quadratic, minimised at $K$) and the weighted-least-squares solution stacking prediction and observation as a joint residual — all three converge in the linear-Gaussian world."
+          "explain": "The second entry of $P^-H^{\\mathsf T}$ is the covariance."
         },
         {
-          "type": "numeric",
-          "q": "Scalar case: prior $\\sigma^2_{\\mathrm{pred}}=1$, observation noise $R=3$. What is the Kalman gain $K$ (to two decimals)?",
-          "answer": 0.25,
-          "tol": 0.01,
-          "explain": "$K = 1/(1+3) = 0.25$. The filter trusts its prediction three times more than the observation, so it moves only a quarter of the way toward $y$. Posterior variance becomes $(1-K)\\sigma^2 = 0.75$ — smaller than the prior, larger than what a clean sensor would have left."
+          "type": "mcq",
+          "q": "What does the gain do if the sensor becomes nearly exact?",
+          "choices": [
+            "The gain for the measured part goes to $0$.",
+            "The gain does not change.",
+            "The gain for the measured part goes to $1$.",
+            "The gain becomes negative."
+          ],
+          "answer": 2,
+          "explain": "$\\frac{P^-}{P^-+r}$ goes to $1$ for $r\\to0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Someone corrects by $2K$ instead of $K$. How good is this?",
+          "choices": [
+            "Twice as good",
+            "Better than $K$",
+            "Worse than without any measurement",
+            "As good as without any measurement"
+          ],
+          "answer": 3,
+          "explain": "$(L-K)S(L-K)^{\\mathsf T}$ is the same for $L=2K$ and $L=0$.",
+          "hint": "Compare the second term for $L=0$ and $L=2K$."
+        },
+        {
+          "type": "mcq",
+          "q": "The errors are not normal, but their variances are known and they do not go together. What is still true?",
+          "choices": [
+            "Nothing",
+            "The filter is the best of all rules.",
+            "The filter is the best linear rule.",
+            "The filter is exact."
+          ],
+          "answer": 2,
+          "explain": "The proof for the sum of the errors uses only means and covariances.",
+          "hint": "Which facts did the proof of the last theorem use?"
         }
       ]
     },
@@ -192,41 +306,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a 2D constant-velocity tracker observing position only, how can the filter possibly estimate the velocity components?",
+          "q": "What does the filter at the time $4$ know?",
           "choices": [
-            "By numerical differentiation of the observed positions",
-            "Through the off-diagonal blocks of $\\Sigma_t$, which couple position and velocity and update during the Bayesian step",
-            "By assuming the velocity is constant and reading it off the slope of the trajectory",
-            "It can't — velocity has to be measured directly"
+            "Only the fourth measurement",
+            "The measurements up to the time $4$",
+            "All measurements",
+            "The measurements after the time $4$"
           ],
           "answer": 1,
-          "explain": "After a few prediction steps the covariance $\\Sigma_t$ acquires nonzero $(p_x,v_x)$ and $(p_y,v_y)$ off-diagonal entries — the filter has learned that residuals in position correlate with errors in velocity. The Bayesian update, which uses the full $\\Sigma_t$ matrix (not just its position-block), then improves the velocity estimate every time a position observation arrives. Numerical differentiation throws away exactly this correlation structure, which is why naive smoothers are worse.",
-          "hint": "What information sits in the $(p,v)$ off-diagonal of $\\Sigma$?"
+          "explain": "It cannot look into the future."
         },
         {
           "type": "mcq",
-          "q": "Increasing the observation-noise variance $R$ while keeping process noise $Q$ fixed changes the Kalman tracker how?",
+          "q": "At which time are the filter and the look back always equal?",
           "choices": [
-            "The filter trusts measurements more, so the trajectory becomes jittery",
-            "The filter trusts its dynamic model more, so the trajectory becomes a smoothed (low-pass) version of the truth with lag",
-            "The filter diverges because the gain becomes unbounded",
-            "Nothing changes — gain scales out"
+            "At the first time",
+            "In the middle",
+            "Never",
+            "At the last time"
           ],
-          "answer": 1,
-          "explain": "Bigger $R$ shrinks the gain $K$ toward zero. Each update barely moves $\\hat x$ toward the observation, so the filter follows the deterministic propagation through $F$ — which acts as a low-pass filter on the position trace, lagging fast wiggles and smoothing them out. Cranking $Q$ instead has the opposite effect.",
-          "hint": "Gain shrinks when sensor confidence shrinks; predictions get the steering wheel."
+          "answer": 3,
+          "explain": "Then both know all measurements."
         },
         {
           "type": "mcq",
-          "q": "For the standard 2D constant-velocity model, the process-noise matrix $Q$ is usually structured with off-diagonal terms $\\propto \\Delta t^2/2$ coupling position and velocity. Why?",
+          "q": "A sensor always shows $3$ too much, and the filter does not know it. What does the filter report?",
           "choices": [
-            "To make $Q$ symmetric — any off-diagonal works",
-            "Because acceleration noise propagates over $\\Delta t$ to give correlated position/velocity perturbations, and ignoring the coupling would over-trust the position estimate",
-            "To minimise the trace of $Q$",
-            "It's a numerical-stability trick with no physical meaning"
+            "The same variance as with a good sensor",
+            "A larger variance",
+            "The shift",
+            "Nothing"
           ],
-          "answer": 1,
-          "explain": "The CV model is really 'true motion is constant-acceleration with white-noise acceleration of intensity $q$, integrated over $\\Delta t$.' Integrating $a$ gives a velocity perturbation $\\Delta v = \\int_0^{\\Delta t} a\\,ds$ and a position perturbation $\\Delta p = \\int_0^{\\Delta t}\\int_0^s a\\,du\\,ds$. Both are linear functionals of the same $a(s)$, so the cross-covariance is nonzero. The standard result is $\\mathrm{Cov}(\\Delta p,\\Delta v) = q\\,\\Delta t^2/2$, $\\mathrm{Var}(\\Delta v)=q\\,\\Delta t$, $\\mathrm{Var}(\\Delta p)=q\\,\\Delta t^3/3$ — the off-diagonal coupling reflects the shared origin in $a$. A diagonal $Q$ would falsely treat position and velocity perturbations as independent and the filter would underestimate position uncertainty."
+          "answer": 0,
+          "explain": "The variances do not depend on the measured values."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A filter reports the variance $1$ in the long run. The state is one number, a walk with $F=1$, and the sensor is shifted by $2$. What is the true mean square error?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$P+b^2=1+4$.",
+          "hint": "The shift goes fully into the estimate."
+        },
+        {
+          "type": "mcq",
+          "q": "The same measurement is counted three times. What happens?",
+          "choices": [
+            "The report and the true error become smaller.",
+            "Nothing changes.",
+            "The report becomes larger, and the true error becomes smaller.",
+            "The report becomes smaller, and the true error becomes larger."
+          ],
+          "answer": 3,
+          "explain": "The filter is too sure and uses a gain that is too large.",
+          "hint": "Which variance does the filter calculate with?"
         }
       ]
     }
