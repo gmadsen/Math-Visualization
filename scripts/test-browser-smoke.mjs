@@ -2261,7 +2261,7 @@ const PHONE_PAGES = [
   { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
   { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
   { page: 'symbolic-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-code', 'x']], 'w-code') },
-  { page: 'universal-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-triple', 'c']], 'w-triple') },
+  { page: 'universal-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-glue', 'v']], 'w-glue') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

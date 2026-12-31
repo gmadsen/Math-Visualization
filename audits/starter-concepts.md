@@ -11,8 +11,8 @@ reach into upstream foundations or stay within their own cluster.
 
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
-| Logic & Foundations | 67 | 95 | 9 | 28 | 0.134 |
-| Algebra & homological | 184 | 281 | 26 | 146 | 0.141 |
+| Logic & Foundations | 67 | 95 | 9 | 31 | 0.134 |
+| Algebra & homological | 193 | 296 | 29 | 146 | 0.150 |
 | Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
 | Analysis | 288 | 484 | 74 | 108 | 0.257 |
 | Probability & statistics | 121 | 188 | 31 | 55 | 0.256 |
