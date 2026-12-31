@@ -1,50 +1,94 @@
 {
   "topic": "continued-fractions",
   "title": "Continued fractions",
-  "hero": "<section class=\"hero\">\n  <h1>Continued fractions and Diophantine approximation</h1>\n  <p class=\"sub\">From $\\pi\\approx 355/113$ to Roth's theorem: how rational approximations to irrationals encode their arithmetic depth — and the gap between the best you can hope for and the best you can prove.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Continued fractions and approximation</h1>\n  <p class=\"sub\">How well can we replace a number like $\\pi$ or $\\sqrt2$ by a fraction, if the denominator must stay small? An old and simple algorithm gives the best answers. It also leads to deep questions: which numbers are hard to approximate, and what does this say about equations?</p>\n</section>",
   "sections": [
+    {
+      "id": "euclid",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"euclid\">\n<h2>1. Cut squares from a rectangle</h2>\n<p>Take a rectangle with whole numbers as sides. Cut off the largest squares that fit, as many as possible. A smaller rectangle remains. Do the same with it, and go on until nothing is left. How many squares of each size do we get?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fraction-planes",
+          "params": {
+            "widgetId": "w-kf-squares",
+            "title": "Cut squares from a rectangle",
+            "hint": "choose the two sides",
+            "figure": "squares",
+            "controls": "<div class=\"row\"><label for=\"kf-a\">$a$</label><input id=\"kf-a\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"16\" aria-label=\"The width a\"><span id=\"kf-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kf-b\">$b$</label><input id=\"kf-b\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"11\" aria-label=\"The height b\"><span id=\"kf-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This is Euclid's algorithm. Each step divides the longer side by the shorter one and keeps the remainder. For $16$ and $11$ the lines are</p>\n<p style=\"text-align:center\">$\\displaystyle 16=1\\cdot11+5,\\qquad11=2\\cdot5+1,\\qquad5=5\\cdot1+0 .$</p>\n<p>We can write the same as one fraction. Divide the first line by $11$, and then turn $\\frac5{11}$ upside down:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{16}{11}=1+\\frac5{11}=1+\\cfrac1{\\frac{11}5}=1+\\cfrac1{2+\\cfrac15}=[1;2,5] .$</p>\n<p>For any real number $\\alpha$ we do the same. Let $a_0$ be the largest whole number with $a_0\\le\\alpha$. If something remains, let $\\alpha_1=\\frac1{\\alpha-a_0}$, take its whole part $a_1$, and so on. The result</p>\n<p style=\"text-align:center\">$\\displaystyle \\alpha=a_0+\\cfrac1{a_1+\\cfrac1{a_2+\\cfrac1{a_3+\\cdots}}}=[a_0;a_1,a_2,a_3,\\dots]$</p>\n<p>is the <strong>continued fraction</strong> of $\\alpha$. The numbers $a_n$ are its <strong>partial quotients</strong>. From $a_1$ on they are at least $1$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The continued fraction of $\\alpha$ ends exactly if $\\alpha$ is rational.</div>\n<p><strong>Proof.</strong> If it ends, we can add up from the bottom and get a fraction. If $\\alpha=\\frac ab$, the steps are those of Euclid's algorithm. The remainders are whole numbers that get smaller, so one of them is $0$. $\\square$</p>\n<p>So for irrational numbers the list never ends. Here are some lists:</p>\n<p style=\"text-align:center\">$\\displaystyle \\sqrt2=[1;2,2,2,\\dots],\\quad e=[2;1,2,1,1,4,1,1,6,\\dots],\\quad\\pi=[3;7,15,1,292,1,1,\\dots]$</p>\n<p>For $e$ there is a law, found by Euler. For $\\pi$ nobody knows one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cf-expansion",
+          "html": "<div class=\"quiz\" data-concept=\"cf-expansion\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#convergents\">Continued fractions</a> · Convergents and best approximation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "convergents",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"convergents\">\n<h2>1. Convergents and best approximations</h2>\n\n<p>Pick a real $\\alpha$. Apply Euclid's algorithm in reverse: set $a_0=\\lfloor\\alpha\\rfloor$, $\\alpha_1=1/(\\alpha-a_0)$, then $a_1=\\lfloor\\alpha_1\\rfloor$, $\\alpha_2=1/(\\alpha_1-a_1)$, and so on. The expansion\n$$\\alpha\\;=\\;a_0+\\cfrac{1}{a_1+\\cfrac{1}{a_2+\\cfrac{1}{a_3+\\cdots}}}\\;=\\;[a_0;\\,a_1,a_2,a_3,\\ldots]$$\nis the <strong>continued fraction</strong> of $\\alpha$. Truncating at depth $n$ gives the $n$-th <strong>convergent</strong> $p_n/q_n$, which is computed by the recursion\n$$p_n=a_n p_{n-1}+p_{n-2},\\qquad q_n=a_n q_{n-1}+q_{n-2},$$\nseeded by $p_{-1}=1,\\,p_0=a_0$ and $q_{-1}=0,\\,q_0=1$. Two basic identities follow at once:\n$$p_n q_{n-1}-p_{n-1}q_n=(-1)^{n-1},\\qquad \\alpha-\\frac{p_n}{q_n}=\\frac{(-1)^n}{q_n(q_{n+1}+q_n\\beta_{n+2})}\\;,$$\nwhere $\\beta_k\\in[0,1)$ is the tail. So consecutive convergents straddle $\\alpha$ and the error decays at least as $1/(q_n q_{n+1})\\le 1/q_n^2$.</p>\n\n<div class=\"note\"><strong>Best-approximation property.</strong> The convergents $p_n/q_n$ are exactly the rationals $p/q$ such that no other rational with denominator $\\le q$ is closer to $\\alpha$. More precisely: if $0&lt;q&lt;q_{n+1}$ and $p/q\\ne p_n/q_n$, then $|q\\alpha-p|>|q_n\\alpha-p_n|$. The recursion $p_n=a_n p_{n-1}+p_{n-2}$ is hill-climbing among rationals.</div>\n\n<p>The widget below builds the convergents for any real you type. Try $\\pi$, $\\sqrt{2}$, $e$, or the golden ratio $\\varphi=(1+\\sqrt{5})/2$; watch the partial quotients $a_n$ and the error $q_n^2|\\alpha-p_n/q_n|$ side by side. For $\\pi=[3;7,15,1,292,1,1,\\ldots]$ the entry $a_4=292$ is what makes $355/113$ astonishingly accurate — a large partial quotient means the previous convergent is very close.</p>\n\n"
+          "html": "<section id=\"convergents\">\n<h2>2. The nearest points of a grid</h2>\n<p>If we stop the list after $a_n$, we get a fraction</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{p_n}{q_n}=[a_0;a_1,\\dots,a_n] .$</p>\n<p>It is called the $n$-th <strong>convergent</strong> of $\\alpha$. For $\\pi$ the convergents are $3,\\ \\frac{22}7,\\ \\frac{333}{106},\\ \\frac{355}{113},\\dots$ One gets them quickly, because each numerator and each denominator comes from the two before:</p>\n<p style=\"text-align:center\">$\\displaystyle p_n=a_np_{n-1}+p_{n-2},\\qquad q_n=a_nq_{n-1}+q_{n-2} .$</p>\n<p>We begin with $p_{-1}=1,\\ q_{-1}=0$ and $p_0=a_0,\\ q_0=1$.</p>\n<p>Are these fractions good? We draw each fraction $\\frac pq$ as the point $(q,p)$ in a grid, and $\\alpha$ as the line $y=\\alpha x$. The vertical distance between the point and the line is $|q\\alpha-p|$. We allow only denominators up to a border and look for the point that is nearest to the line. If there are several, we take the one with the smallest $q$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "continued-fractions-w1",
+          "slug": "fraction-planes",
           "params": {
-            "widgetId": "w-cf",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-cf\">\n  <div class=\"hd\"><div class=\"ttl\">Continued-fraction calculator</div><div class=\"hint\">type a real, see partial quotients &amp; convergents</div></div>\n  <div class=\"row\">\n    <label for=\"cf-input\">$\\alpha$ =</label>\n    <input type=\"text\" id=\"cf-input\" value=\"pi\" style=\"width:14em\" />\n    <span class=\"small\">try <code>pi</code>, <code>e</code>, <code>phi</code>, <code>sqrt2</code>, <code>sqrt7</code>, or any decimal</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"cf-depth\">depth $n$</label>\n    <input type=\"range\" id=\"cf-depth\" min=\"1\" max=\"12\" step=\"1\" value=\"6\" />\n    <span class=\"readout\" id=\"cf-depth-val\" style=\"min-width:2em;display:inline-block\">6</span>\n  </div>\n  <table class=\"plain\" id=\"cf-tbl\">\n    <thead><tr><th>$n$</th><th>$a_n$</th><th>$p_n/q_n$</th><th>error $|\\alpha-p_n/q_n|$</th><th>$q_n^2\\cdot|\\alpha-p_n/q_n|$</th></tr></thead>\n    <tbody></tbody>\n  </table>\n  <div class=\"readout\" id=\"cf-out\">…</div>\n</div>",
-            "bodyScript": "",
-            "title": "Continued-fraction calculator",
-            "hint": "type a real, see partial quotients &amp; convergents"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "algorithm-stepper",
-          "params": {
-            "widgetId": "w-cf-step",
-            "tableId": "cf-step-table",
-            "outputId": "cf-step-out",
-            "title": "Step the algorithm: the continued fraction of π, one convergent at a time",
-            "hint": "press <strong>Step</strong> to run Euclid’s algorithm on $\\pi$ one term at a time. Each step takes the integer part $a_n=\\lfloor\\alpha_n\\rfloor$, builds the convergent $p_n/q_n$ from the recurrence $p_n=a_np_{n-1}+p_{n-2}$ (shown in the $p_n$ column), and inverts the leftover $\\alpha_{n+1}=1/(\\alpha_n-a_n)$. Watch the record approximations appear: $a_1=7$ gives $22/7$, and $a_3=1$ gives $355/113$ — accurate to seven digits. The error column shows each convergent beating all smaller denominators.",
-            "columns": [
-              "n",
-              "aₙ",
-              "pₙ = aₙpₙ₋₁+pₙ₋₂",
-              "qₙ",
-              "pₙ/qₙ",
-              "|π − pₙ/qₙ|"
-            ],
-            "maxSteps": 6,
-            "bodyScript": "function initial(){ var a=Math.PI, a0=Math.floor(a); return {n:0,x:a,an:a0,p:a0,q:1,p1:1,p2:0,q1:0,q2:1,xn:(a-a0>1e-9?1/(a-a0):null),al:a}; }\nfunction step(s){ if(s.xn==null) return null; var x=s.xn, an=Math.floor(x), p=an*s.p+s.p1, q=an*s.q+s.q1, f=x-an; return {n:s.n+1,x:x,an:an,p:p,q:q,p1:s.p,p2:s.p1,q1:s.q,q2:s.q1,xn:(f>1e-9?1/f:null),al:s.al}; }\nfunction row(s){ var err=Math.abs(s.al-s.p/s.q); var rec=(s.n===0)?(s.an+\"\\u00b71+0\"):(s.an+\"\\u00b7\"+s.p1+\"+\"+s.p2); return [s.n, s.an, rec+\" = \"+s.p, s.q, (s.p/s.q).toFixed(8), err.toExponential(2)]; }\nfunction note(s){ return \"convergent <b style=\\\"color:var(--cyan)\\\">\"+s.p+\"/\"+s.q+\"</b> = \"+(s.p/s.q).toFixed(7)+\" &nbsp; (\\u03c0 = 3.1415927)\"; }"
+            "widgetId": "w-kf-slope",
+            "title": "Which point is nearest to the line?",
+            "hint": "drag the blue point to turn the line, and choose the border for $q$",
+            "figure": "slope",
+            "controls": "<div class=\"row\"><label for=\"kf-n\">$q\\le$</label><input id=\"kf-n\" type=\"range\" min=\"1\" max=\"14\" step=\"1\" value=\"5\" aria-label=\"The largest denominator\"><span id=\"kf-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>Lagrange (1770).</strong> The continued fraction of $\\alpha\\in\\mathbb{R}$ is eventually periodic if and only if $\\alpha$ is a real quadratic irrational, i.e. satisfies $a\\alpha^2+b\\alpha+c=0$ with $a,b,c\\in\\mathbb{Z}$ and $b^2-4ac>0$ not a square. Examples: $\\sqrt{2}=[1;\\overline{2}]$, $\\sqrt{3}=[1;\\overline{1,2}]$, $\\varphi=[\\overline{1}]$. The continued-fraction expansions of $\\pi,\\,e^2,\\,\\sqrt[3]{2}$ have no known pattern.</div>\n\n<p>The simplest case — purely periodic, with all $a_i=1$ — is the golden ratio. Its convergents $p_n/q_n=F_{n+1}/F_n$ are ratios of Fibonacci numbers. They are also the worst polynomial-rate approximations possible: $q_n^2\\,|\\varphi-p_n/q_n|\\to 1/\\sqrt{5}$, never lower. This is the punchline of section 2.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (best approximation).</strong> Let $\\frac pq$ be a fraction with $0\\lt q\\lt q_{n+1}$. Then\n<p style=\"text-align:center\">$\\displaystyle |q\\alpha-p|\\ \\ge\\ |q_n\\alpha-p_n| .$</p></div>\n<p><strong>Proof.</strong> From the rule for $p_n$ and $q_n$ one gets, step by step, $p_{n+1}q_n-p_nq_{n+1}=(-1)^n$. So the two points $(q_n,p_n)$ and $(q_{n+1},p_{n+1})$ form <a href=\"./geometry-of-numbers.html#lattice\">a basis of the grid</a>, and</p>\n<p style=\"text-align:center\">$\\displaystyle (q,p)=x\\,(q_n,p_n)+y\\,(q_{n+1},p_{n+1})$</p>\n<p>with whole numbers $x$ and $y$. Here $x\\ne0$, since otherwise $q\\ge q_{n+1}$. If $y=0$, the claim is clear. If $y\\ne0$, then $x$ and $y$ have opposite signs, because $0\\lt q\\lt q_{n+1}$. The two basis points lie on different sides of the line, or the second one lies on it. So the two parts of $q\\alpha-p$ have the same sign and add up:</p>\n<p style=\"text-align:center\">$\\displaystyle |q\\alpha-p|=|x|\\,|q_n\\alpha-p_n|+|y|\\,|q_{n+1}\\alpha-p_{n+1}|\\ \\ge\\ |q_n\\alpha-p_n| .\\qquad\\square$</p>\n<p>Two neighbouring convergents lie on different sides of $\\alpha$, and their distance is $\\frac1{q_nq_{n+1}}$. This gives a bound for the error:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Bigl|\\alpha-\\frac{p_n}{q_n}\\Bigr|\\le\\frac1{q_nq_{n+1}}\\lt\\frac1{a_{n+1}\\,q_n^2}\\quad(n\\ge1) .$</p>\n<p>So each irrational number has infinitely many fractions with an error smaller than $\\frac1{q^2}$. And if the next partial quotient is large, the convergent is very good. For $\\pi$ the number $292$ comes after $\\frac{355}{113}$. That is why this fraction has six correct decimals.</p>\n<p>There is also a test in the other direction. Legendre proved: if $|\\alpha-\\frac pq|\\lt\\frac1{2q^2}$, then $\\frac pq$ is a convergent.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -53,28 +97,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#normal-separable\">Field extensions and minimal polynomials</a></li>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Number fields and rings of integers</a></li>\n    <li><a href=\"./galois.html#galois\">Field extensions and automorphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#hurwitz\">Continued fractions</a> · Hurwitz's theorem and the constant $\\sqrt{5}$</div>\n    <div><a href=\"./continued-fractions.html#liouville\">Continued fractions</a> · Liouville numbers and the first transcendence proof</div>\n    <div><a href=\"./dirichlet-unit-theorem.html#pell\">Dirichlet unit theorem</a> · Real quadratic units and Pell's equation</div>\n    <div><a href=\"./geometry-of-numbers.html#space\">Geometry of numbers</a> · The space of lattices</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-cf",
-          "html": "<script>\n/* =============================== SECTION 1 widget =============================== */\n(function(){\n  const inp=$('#cf-input'), depth=$('#cf-depth'), depthVal=$('#cf-depth-val');\n  const tbody=$('#cf-tbl tbody'), out=$('#cf-out');\n  function parseAlpha(s){\n    s = (s||'').trim().toLowerCase();\n    if(s==='pi') return Math.PI;\n    if(s==='e')  return Math.E;\n    if(s==='phi'||s==='golden') return (1+Math.sqrt(5))/2;\n    if(s==='sqrt2') return Math.sqrt(2);\n    if(s==='sqrt3') return Math.sqrt(3);\n    if(s==='sqrt5') return Math.sqrt(5);\n    if(s==='sqrt7') return Math.sqrt(7);\n    if(s==='sqrt10') return Math.sqrt(10);\n    if(/^sqrt(\\d+)$/.test(s)) return Math.sqrt(parseInt(s.slice(4),10));\n    const x = parseFloat(s);\n    return isNaN(x)?Math.PI:x;\n  }\n  function computeCF(alpha, n){\n    // returns [{a, p, q, err}]\n    const rows=[];\n    let x = alpha;\n    let pPrev=1, pCurr=Math.floor(x);\n    let qPrev=0, qCurr=1;\n    let a0 = Math.floor(x);\n    rows.push({n:0, a:a0, p:pCurr, q:qCurr, err:Math.abs(alpha-pCurr/qCurr)});\n    let frac = x - a0;\n    for(let k=1;k<=n;k++){\n      if(frac<1e-15) break;\n      const xk = 1/frac;\n      const a = Math.floor(xk);\n      const p = a*pCurr + pPrev;\n      const q = a*qCurr + qPrev;\n      rows.push({n:k, a, p, q, err:Math.abs(alpha-p/q)});\n      pPrev=pCurr; pCurr=p;\n      qPrev=qCurr; qCurr=q;\n      frac = xk - a;\n    }\n    return rows;\n  }\n  function fmt(x){\n    if(x===0) return '0';\n    if(Math.abs(x)<1e-12) return x.toExponential(2);\n    if(Math.abs(x)<1e-3) return x.toExponential(2);\n    return x.toPrecision(6);\n  }\n  function render(){\n    const alpha = parseAlpha(inp.value);\n    const n = parseInt(depth.value,10);\n    depthVal.textContent = n;\n    const rows = computeCF(alpha, n);\n    tbody.innerHTML = '';\n    for(const r of rows){\n      const tr = document.createElement('tr');\n      const ratio = r.q*r.q*r.err;\n      tr.innerHTML = `<td>${r.n}</td><td>${r.a}</td><td>${r.p}/${r.q}</td><td>${fmt(r.err)}</td><td>${fmt(ratio)}</td>`;\n      tbody.appendChild(tr);\n    }\n    out.textContent = `α ≈ ${alpha.toFixed(10)}.  last convergent: ${rows[rows.length-1].p}/${rows[rows.length-1].q}.\\nfinal q_n^2|α - p/q| = ${fmt(rows[rows.length-1].q*rows[rows.length-1].q*rows[rows.length-1].err)}  (Hurwitz says infinitely many fall below 1/√5 ≈ 0.4472).`;\n  }\n  inp.addEventListener('input', render);\n  depth.addEventListener('input', render);\n  render();\n})();\n</script>"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cf-step"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#liouville\">Continued fractions</a> · Liouville's theorem on approximation</div>\n    <div><a href=\"./continued-fractions.html#periodic\">Continued fractions</a> · Periodic continued fractions</div>\n    <div><a href=\"./continued-fractions.html#hurwitz\">Continued fractions</a> · The theorem of Hurwitz</div>\n    <div><a href=\"./dirichlet-unit-theorem.html#pell\">Dirichlet unit theorem</a> · Real quadratic units and Pell's equation</div>\n    <div><a href=\"./geometry-of-numbers.html#space\">Geometry of numbers</a> · The space of lattices</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -83,39 +126,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hurwitz\">\n<h2>2. Hurwitz's theorem and the constant $\\sqrt{5}$</h2>\n\n<p>Dirichlet's pigeonhole argument shows: for every irrational $\\alpha$, there are infinitely many $p/q\\in\\mathbb{Q}$ with $|\\alpha-p/q|<1/q^2$. The convergents already achieve this. Can the constant $1$ in the numerator be improved?</p>\n\n<div class=\"ok\"><strong>Hurwitz (1891).</strong> For every irrational $\\alpha\\in\\mathbb{R}$,\n$$\\Big|\\alpha-\\frac{p}{q}\\Big|\\;<\\;\\frac{1}{\\sqrt{5}\\,q^2}\\qquad\\text{has infinitely many rational solutions }p/q.$$\nMoreover the constant $\\sqrt{5}$ is best possible: replacing it by any $C>\\sqrt{5}$ fails for $\\alpha=\\varphi=(1+\\sqrt{5})/2$.</div>\n\n<p><strong>Why the golden ratio is extremal.</strong> Recall $\\varphi=[1;1,1,1,\\ldots]$ and its convergents $p_n/q_n=F_{n+1}/F_n$. Then\n$$q_n^2\\Big|\\varphi-\\frac{p_n}{q_n}\\Big|\\;=\\;\\frac{q_n}{q_{n+1}+q_n\\beta_{n+2}}\\;\\longrightarrow\\;\\frac{1}{\\varphi+1/\\varphi}\\;=\\;\\frac{1}{\\sqrt{5}}.$$\nEvery \"1\" in the continued fraction makes the next convergent only marginally better than the current one. Replace any $1$ by $\\ge 2$ and the rate improves: the worst-approximable irrationals are exactly those with all-$1$ tails, i.e. those $\\mathrm{GL}_2(\\mathbb{Z})$-equivalent to $\\varphi$.</p>\n\n<p>The widget shows the spectrum of approximation rates concretely. Pick an irrational; the chart plots $q_n^2|\\alpha-p_n/q_n|$ versus $n$, with the Hurwitz floor $1/\\sqrt{5}\\approx 0.4472$ drawn as a horizontal line. The golden ratio sits exactly on it; everyone else dips below at least once.</p>\n\n"
+          "html": "<section id=\"hurwitz\">\n<h2>3. The number that is hardest to approximate</h2>\n<p>We want to compare fractions with different denominators. So we multiply the error by $q^2$ and look at $q^2\\,|\\alpha-\\frac pq|$. For convergents this can be computed exactly. Let $\\alpha_{n+1}=[a_{n+1};a_{n+2},\\dots]$ be the remaining tail. Then</p>\n<p style=\"text-align:center\">$\\displaystyle q_n^2\\,\\Bigl|\\alpha-\\frac{p_n}{q_n}\\Bigr|=\\frac1{\\alpha_{n+1}+\\dfrac{q_{n-1}}{q_n}} .$</p>\n<p>The fraction $\\frac{q_{n-1}}{q_n}$ lies between $0$ and $1$. So the result is small if $a_{n+1}$ is large. In the figure the partial quotients are two numbers $a$ and $b$ in turn.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "fraction-planes",
           "params": {
-            "widgetId": "w-hur",
-            "title": "Approximation rates vs. Hurwitz floor",
-            "hint": "$q_n^2|\\alpha-p_n/q_n|$ along convergents",
-            "controls": [
-              {
-                "type": "select",
-                "id": "hur-pick",
-                "label": "$\\alpha$",
-                "optionsHtml": "\n      <option value=\"phi\" selected>$\\varphi$ — golden ratio (extremal)</option>\n      <option value=\"sqrt2\">$\\sqrt{2}$</option>\n      <option value=\"sqrt3\">$\\sqrt{3}$</option>\n      <option value=\"sqrt5\">$\\sqrt{5}$</option>\n      <option value=\"e\">$e$</option>\n      <option value=\"pi\">$\\pi$</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "hur-svg",
-              "viewBox": "0 0 620 280",
-              "width": 620,
-              "height": 280
-            },
-            "readout": {
-              "id": "hur-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kf-quality",
+            "title": "How good are the convergents?",
+            "hint": "choose the two numbers that repeat",
+            "figure": "quality",
+            "controls": "<div class=\"row\"><label for=\"kf-c\">$a$</label><input id=\"kf-c\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number a\"><span id=\"kf-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kf-d\">$b$</label><input id=\"kf-d\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"kf-d-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Beyond Hurwitz: the Markoff sequence.</strong> If you exclude $\\varphi$ (and its $\\mathrm{GL}_2(\\mathbb{Z})$-orbit), the next worst irrational class is centred on $\\sqrt{2}$, with limiting rate $1/\\sqrt{8}$. Excluding that, you reach $\\sqrt{221}/5$ centred on a quadratic irrational built from the Markoff number $5$, then $\\sqrt{1517}/13$ from $m=13$, and so on. The Lagrange spectrum is the descending sequence of these rates — and below the value $3$ it is exactly the Markoff sequence (§5).</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Hurwitz 1891).</strong> For each irrational $\\alpha$ there are infinitely many fractions with\n<p style=\"text-align:center\">$\\displaystyle \\Bigl|\\alpha-\\frac pq\\Bigr|\\lt\\frac1{\\sqrt5\\,q^2} .$</p>\nIf we replace $\\sqrt5$ by a larger number, this is false for the golden ratio $\\varphi=\\frac{1+\\sqrt5}2$.</div>\n<p>The first part follows from a statement that you saw in the figure: of three convergents in a row at least one satisfies the inequality.</p>\n<p><strong>Why the golden ratio?</strong> We have $\\varphi=1+\\frac1\\varphi$, so $\\varphi=[1;1,1,1,\\dots]$. All partial quotients are as small as possible. The convergents are quotients of neighbouring Fibonacci numbers, $\\frac21,\\frac32,\\frac53,\\frac85,\\dots$ In the formula the tail is always $\\varphi$, and $\\frac{q_{n-1}}{q_n}$ tends to $\\frac1\\varphi$. So</p>\n<p style=\"text-align:center\">$\\displaystyle q_n^2\\,\\Bigl|\\varphi-\\frac{p_n}{q_n}\\Bigr|\\ \\longrightarrow\\ \\frac1{\\varphi+\\frac1\\varphi}=\\frac1{\\sqrt5} .$</p>\n<p>By the theorem of Legendre, fractions that are not convergents are even worse here, because $\\frac12\\gt\\frac1{\\sqrt5}$. $\\square$</p>\n<p>The same limit appears for all numbers whose list ends with $1,1,1,\\dots$ For all other irrational numbers one can replace $\\sqrt5$ by $\\sqrt8$. We come back to this in section 7.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -124,20 +162,72 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#markoff\">Continued fractions</a> · Markoff spectrum and Markoff numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-hur",
-          "html": "<script>\n/* =============================== SECTION 2 widget =============================== */\n(function(){\n  const pick=$('#hur-pick'), svg=$('#hur-svg'), out=$('#hur-out');\n  const NAMES = {\n    phi: ['φ (golden ratio)', (1+Math.sqrt(5))/2],\n    sqrt2:['√2', Math.sqrt(2)],\n    sqrt3:['√3', Math.sqrt(3)],\n    sqrt5:['√5', Math.sqrt(5)],\n    e:    ['e',     Math.E],\n    pi:   ['π', Math.PI]\n  };\n  function convergents(alpha, N){\n    const rows=[];\n    let x=alpha, pPrev=1, pCurr=Math.floor(x);\n    let qPrev=0, qCurr=1;\n    rows.push({a:Math.floor(x), p:pCurr, q:qCurr});\n    let frac = x - rows[0].a;\n    for(let k=1;k<N;k++){\n      if(frac<1e-14) break;\n      const xk=1/frac, a=Math.floor(xk);\n      const p=a*pCurr+pPrev, q=a*qCurr+qPrev;\n      rows.push({a, p, q});\n      pPrev=pCurr; pCurr=p;\n      qPrev=qCurr; qCurr=q;\n      frac = xk - a;\n    }\n    return rows;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const [name, alpha] = NAMES[pick.value];\n    const rows = convergents(alpha, 12);\n    const W=620, H=280, padL=60, padR=20, padT=20, padB=40;\n    const N = rows.length-1; // we plot for n=1..N\n    const xmin=1, xmax=Math.max(N,2);\n    const ymin=0, ymax=1;\n    function X(n){ return padL + (n-xmin)/(xmax-xmin)*(W-padL-padR); }\n    function Y(v){ return padT + (1-(v-ymin)/(ymax-ymin))*(H-padT-padB); }\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    // y-grid 0, .25, .5, .75, 1\n    for(const v of [0,0.25,0.5,0.75,1]){\n      const y=Y(v);\n      svg.appendChild(SVG('line',{x1:padL,y1:y,x2:W-padR,y2:y,stroke:'var(--line)','stroke-dasharray':'2,3','stroke-width':0.7}));\n      const t=SVG('text',{x:padL-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(2);\n      svg.appendChild(t);\n    }\n    // x-ticks\n    for(let k=1;k<=N;k++){\n      const x=X(k);\n      const t=SVG('text',{x,y:H-padB+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=k;\n      svg.appendChild(t);\n    }\n    // Hurwitz floor 1/sqrt5\n    const hur = 1/Math.sqrt(5);\n    svg.appendChild(SVG('line',{x1:padL,y1:Y(hur),x2:W-padR,y2:Y(hur),stroke:'var(--yellow)','stroke-width':1.5}));\n    const tFloor=SVG('text',{x:W-padR-4,y:Y(hur)-5,'text-anchor':'end','font-size':12,fill:'var(--yellow)','font-style':'italic'});\n    tFloor.textContent='1/√5  ≈ 0.4472  (Hurwitz)';\n    svg.appendChild(tFloor);\n    // plot points\n    let minVal=Infinity, sumVal=0, count=0;\n    let prevPt=null;\n    for(let k=1;k<=N;k++){\n      const r = rows[k];\n      const err = Math.abs(alpha - r.p/r.q);\n      const v = r.q*r.q*err;\n      const x = X(k), y = Y(Math.min(v,1));\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:4,fill:'var(--blue)'}));\n      if(prevPt) svg.appendChild(SVG('line',{x1:prevPt[0],y1:prevPt[1],x2:x,y2:y,stroke:'var(--blue)','stroke-width':1.5}));\n      prevPt=[x,y];\n      minVal = Math.min(minVal, v);\n      sumVal += v; count++;\n    }\n    // axis labels\n    const xl=SVG('text',{x:(W+padL)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xl.textContent='convergent index n';\n    svg.appendChild(xl);\n    const yl=SVG('text',{x:14,y:(H+padT)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90,14,${(H+padT)/2})`});\n    yl.textContent='q_n^2 |α - p_n/q_n|';\n    svg.appendChild(yl);\n    out.textContent = `α = ${name}.  min over plotted convergents: ${minVal.toFixed(4)}.  ${minVal<hur-1e-3?'dips strictly below the Hurwitz floor.':'never gets below 1/√5 — extremal class.'}`;\n  }\n  pick.addEventListener('change', render);\n  render();\n})();\n</script>"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#markoff\">Continued fractions</a> · Markoff numbers and the Lagrange spectrum</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "periodic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"periodic\">\n<h2>4. Lists that repeat</h2>\n<p>Which numbers have a list that repeats? Take $x=[1;2,1,2,\\dots]$. After two steps we see the same number again:</p>\n<p style=\"text-align:center\">$\\displaystyle x=1+\\cfrac1{2+\\cfrac1x}=\\frac{3x+1}{2x+1} .$</p>\n<p>So $2x^2-2x-1=0$ and $x=\\frac{1+\\sqrt3}2$. In the same way each list that repeats from some point on leads to a quadratic equation with whole coefficients. Lagrange showed that this also works in the other direction.</p>\n<div class=\"ok\"><strong>Theorem (Lagrange 1770).</strong> The continued fraction of an irrational $\\alpha$ repeats from some point on exactly if $\\alpha$ satisfies an equation $a\\alpha^2+b\\alpha+c=0$ with whole numbers $a\\ne0,\\ b,\\ c$.</div>\n<p>The idea for the second direction: each tail $\\alpha_n$ satisfies such an equation too, with the same number $b^2-4ac$. Because the convergents are so good, the coefficients stay bounded. So there are only finitely many equations, and some tail must come back.</p>\n<p>If $D$ is not a square, the period of $\\sqrt D$ begins right after the whole part. It ends with twice the whole part, and before this number it is symmetric.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fraction-planes",
+          "params": {
+            "widgetId": "w-kf-period",
+            "title": "Look for the period",
+            "hint": "choose $D$",
+            "figure": "period",
+            "controls": "<div class=\"row\"><label for=\"kf-r\">$D$</label><input id=\"kf-r\" type=\"range\" min=\"0\" max=\"33\" step=\"1\" value=\"5\" aria-label=\"The number D\"><span id=\"kf-r-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The green line in the figure is no accident. Let $\\ell$ be the length of the period, and take the convergent $\\frac xy$ just before the last number of the period. Then</p>\n<p style=\"text-align:center\">$\\displaystyle x^2-Dy^2=(-1)^\\ell .$</p>\n<p>The equation $x^2-Dy^2=1$ is called <a href=\"./dirichlet-unit-theorem.html#pell\">Pell's equation</a>. If $\\ell$ is odd, we go through the period twice. So for each $D$ that is not a square there is a solution with $y\\ne0$, and the continued fraction finds the smallest one. It can be surprisingly large: for $D=61$ it is $x=1766319049$, $y=226153980$.</p>\n<p>What about numbers of degree $3$, such as $\\sqrt[3]2=[1;3,1,5,1,1,4,\\dots]$? Here nobody has found a law. We do not even know whether the partial quotients are bounded.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cf-periodic",
+          "html": "<div class=\"quiz\" data-concept=\"cf-periodic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#markoff\">Continued fractions</a> · Markoff numbers and the Lagrange spectrum</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -146,22 +236,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"liouville\">\n<h2>3. Liouville numbers and the first transcendence proof</h2>\n\n<p>A number is <strong>algebraic</strong> if it is a root of some non-zero polynomial in $\\mathbb{Z}[x]$; otherwise it is <strong>transcendental</strong>. Until 1844 nobody knew a single transcendental number existed concretely. Liouville's contribution was a clean inequality that any algebraic irrational must satisfy — followed by a counterexample, hence a transcendental.</p>\n\n<div class=\"ok\"><strong>Liouville's inequality.</strong> Let $\\alpha$ be a real algebraic number of degree $d\\ge 2$ with minimal polynomial $m(x)\\in\\mathbb{Z}[x]$. Then there is a constant $C=C(\\alpha)>0$ such that for every rational $p/q\\ne\\alpha$,\n$$\\Big|\\alpha-\\frac{p}{q}\\Big|\\;>\\;\\frac{C}{q^d}.$$\n</div>\n\n<p><em>Proof in two lines.</em> Since $m(p/q)\\ne 0$ and $q^d m(p/q)$ is a non-zero integer, $|m(p/q)|\\ge 1/q^d$. By the mean value theorem $|m(p/q)|=|m(p/q)-m(\\alpha)|\\le M\\cdot|p/q-\\alpha|$ for $M=\\sup_{|t-\\alpha|\\le 1}|m'(t)|$. Combine: $|\\alpha-p/q|\\ge 1/(M q^d)$. Take $C=\\min(1, 1/M)$ — done.</p>\n\n<p>So algebraic numbers cannot be rationally approximated faster than polynomial rate $q^{-d}$. A real that <em>can</em> be approximated faster than $q^{-n}$ for every $n$ must be transcendental. Such reals exist explicitly:</p>\n\n<div class=\"note\"><strong>Liouville's constant (1844).</strong> The number\n$$L\\;=\\;\\sum_{k=1}^\\infty 10^{-k!}\\;=\\;0.\\underbrace{1}_{k=1}\\underbrace{1}_{k=2}000\\underbrace{1}_{k=3}000\\cdots\\underbrace{1}_{k=4}\\cdots$$\nis transcendental. The truncations $L_n=\\sum_{k=1}^n 10^{-k!}$ are rationals $p_n/q_n$ with $q_n=10^{n!}$, and\n$$\\Big|L-\\frac{p_n}{q_n}\\Big|\\;<\\;2\\cdot 10^{-(n+1)!}\\;=\\;2\\,q_n^{-(n+1)}.$$\nFor any algebraic degree $d$ this beats $q_n^{-d}$ once $n\\ge d$, contradicting Liouville's inequality. Hence $L$ is transcendental.</div>\n\n<p>Liouville constants are now defined as any irrational $\\alpha$ admitting infinitely many $p/q$ with $|\\alpha-p/q|&lt;q^{-n}$ for every $n\\ge 1$. They form a comeagre but Lebesgue-null set in $\\mathbb{R}$, so most reals are <em>not</em> Liouville — yet finding non-Liouville transcendentals (e.g. $e,\\pi$) is a separate, harder problem that needs Hermite, Lindemann, and ultimately Roth.</p>\n\n<p>The widget builds a Liouville-style number with adjustable gap-rate. Set the exponent $\\beta$; the construction $\\alpha=\\sum 10^{-\\lfloor\\beta^k\\rfloor}$ produces an irrational with explicit good rational approximations. For $\\beta\\ge d$ the bound exceeds Liouville's threshold and forces transcendence over algebraic numbers of degree $\\le d$.</p>\n\n"
+          "html": "<section id=\"liouville\">\n<h2>5. Numbers that are too easy to approximate</h2>\n<p>A number is <a href=\"./transcendence.html#algebraic\"><em>algebraic</em></a> if it is a root of a polynomial $f\\ne0$ with whole coefficients. The smallest possible degree of $f$ is the <strong>degree</strong> of the number. All other numbers are <strong>transcendental</strong>. In 1844 Liouville was the first to show that they exist. His idea: an algebraic number cannot be approximated too well.</p>\n<div class=\"ok\"><strong>Theorem (Liouville).</strong> Let $\\alpha$ be a real algebraic number of degree $d\\ge2$. Then there is a constant $C\\gt0$ such that for all fractions\n<p style=\"text-align:center\">$\\displaystyle \\Bigl|\\alpha-\\frac pq\\Bigr|\\ge\\frac C{q^d} .$</p></div>\n<p><strong>Proof.</strong> We may assume $|\\alpha-\\frac pq|\\le1$. Let $f$ be the polynomial of degree $d$. It has no rational root, because otherwise the degree of $\\alpha$ would be smaller. So $q^df(\\frac pq)$ is a whole number different from $0$, and $|f(\\frac pq)|\\ge\\frac1{q^d}$. By the mean value theorem $|f(\\frac pq)|=|f(\\frac pq)-f(\\alpha)|\\le M\\,|\\frac pq-\\alpha|$, where $M$ is the maximum of $|f'|$ near $\\alpha$. So $C=\\frac1M$ works, or $C=1$ if this is smaller. $\\square$</p>\n<p>Now we need a number with fractions that are better than this for each $d$. Take</p>\n<p style=\"text-align:center\">$\\displaystyle \\lambda=\\sum_{k\\ge1}10^{-k!}=0.110001000000000000000001000\\dots$</p>\n<p>The decimals number $1!,2!,3!,\\dots$ are $1$, and all others are $0$. If we stop after $n!$ decimals, we have a fraction with the denominator $q=10^{n!}$. The next one stands at the place $(n+1)!=(n+1)\\cdot n!$. So the difference is about $\\frac1{q^{n+1}}$. In the figure both bars are measured in units of $n!$ zeros.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "continued-fractions-w3",
+          "slug": "fraction-planes",
           "params": {
-            "widgetId": "w-li",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-li\">\n  <div class=\"hd\"><div class=\"ttl\">Liouville-style construction</div><div class=\"hint\">tune the gap rate, watch the bound</div></div>\n  <div class=\"row\">\n    <label for=\"li-beta\">growth $\\beta$ (gap doubles every step at $\\beta=2$)</label>\n    <input type=\"range\" id=\"li-beta\" min=\"1.5\" max=\"6\" step=\"0.1\" value=\"3\" />\n    <span class=\"readout\" id=\"li-beta-val\" style=\"min-width:3em;display:inline-block\">3.0</span>\n  </div>\n  <table class=\"plain\" id=\"li-tbl\">\n    <thead><tr><th>$k$</th><th>gap exponent $\\lfloor\\beta^k\\rfloor$</th><th>denominator $q_k=10^{\\lfloor\\beta^k\\rfloor}$</th><th>error bound $\\le 2/q_k^\\beta$</th></tr></thead>\n    <tbody></tbody>\n  </table>\n  <div class=\"readout\" id=\"li-out\">…</div>\n</div>",
-            "bodyScript": "",
-            "title": "Liouville-style construction",
-            "hint": "tune the gap rate, watch the bound"
+            "widgetId": "w-kf-gap",
+            "title": "Too close for an algebraic number",
+            "hint": "choose how many ones we keep, and the degree $d$ that $\\lambda$ might have",
+            "figure": "gap",
+            "controls": "<div class=\"row\"><label for=\"kf-m\">$n$</label><input id=\"kf-m\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number of ones that we keep\"><span id=\"kf-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kf-e\">$d$</label><input id=\"kf-e\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The degree d\"><span id=\"kf-e-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Corollary.</strong> $\\lambda$ is transcendental.</div>\n<p><strong>Proof.</strong> The decimals of $\\lambda$ do not repeat, so it is not rational. If it had the degree $d$, then $\\frac C{q^d}\\le\\frac2{q^{n+1}}$ for all $n$. For $n\\ge d$ this gives $C\\le\\frac2{q}$, and $q=10^{n!}$ grows without bound. $\\square$</p>\n<p>A number is called a <strong>Liouville number</strong> if for each $n$ there is a fraction with $0\\lt|\\alpha-\\frac pq|\\lt\\frac1{q^n}$ and $q\\gt1$. Such numbers are rare: together they have <a href=\"./measure-theory.html#lebesgue\">the length $0$</a>. Neither $e$ nor $\\pi$ is one of them. For these numbers other methods are needed, one for <a href=\"./transcendence.html#hermite\">$e$</a> and one for <a href=\"./transcendence.html#lindemann\">$\\pi$</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -170,7 +272,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Number fields and algebraic integers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -178,16 +288,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-li",
-          "html": "<script>\n/* =============================== SECTION 3 widget =============================== */\n(function(){\n  const slider=$('#li-beta'), valSpan=$('#li-beta-val'), tbody=$('#li-tbl tbody'), out=$('#li-out');\n  function render(){\n    const beta = parseFloat(slider.value);\n    valSpan.textContent = beta.toFixed(1);\n    tbody.innerHTML = '';\n    let firstBeats = null;\n    for(let k=1;k<=6;k++){\n      const exp = Math.floor(Math.pow(beta, k));\n      // we don't actually compute 10^exp for large exp; just print symbolically\n      const errExp = beta * exp; // 2/q^beta has p-adic exponent beta*exp\n      const tr = document.createElement('tr');\n      tr.innerHTML = `<td>${k}</td><td>${exp}</td><td>10^${exp}</td><td>2 / 10^${errExp.toFixed(0)}</td>`;\n      tbody.appendChild(tr);\n      if(firstBeats===null && beta > 2.001) firstBeats = k;\n    }\n    if(beta < 2 - 1e-6){\n      out.textContent = `β = ${beta.toFixed(2)} < 2: the bound 2/q^β does not yet violate Liouville for any algebraic degree d ≥ 2. The number is irrational but the construction is too slow to certify transcendence.`;\n    } else if(beta < 2 + 1e-6){\n      out.textContent = `β = ${beta.toFixed(2)} = 2: rate matches Dirichlet's bound. Still consistent with algebraic of degree 2 (a quadratic irrational could have this).`;\n    } else {\n      out.textContent = `β = ${beta.toFixed(2)} > 2: the bound 2/q^β beats Liouville's q^{-d} threshold once d < β. So this construction proves transcendence over the algebraic numbers of degree d ≤ ⌊β⌋. At β = 3 it kills all degree-2 algebraic candidates; at β → ∞ (gap exponent k!) it kills all algebraic candidates simultaneously.`;\n    }\n  }\n  slider.addEventListener('input', render);\n  render();\n})();\n</script>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -196,65 +301,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"roth\">\n<h2>4. Roth's theorem</h2>\n\n<p>Liouville says: an algebraic of degree $d$ is hard to approximate to rate $q^{-d}$. But the actual exponent of approximability is universally bounded — independently of degree.</p>\n\n<div class=\"ok\"><strong>Roth (1955).</strong> Let $\\alpha$ be a real algebraic irrational. For every $\\varepsilon>0$, the inequality\n$$\\Big|\\alpha-\\frac{p}{q}\\Big|\\;<\\;\\frac{1}{q^{2+\\varepsilon}}$$\nhas only finitely many solutions $p/q\\in\\mathbb{Q}$.</div>\n\n<p>This was awarded the Fields Medal in 1958. The exponent $2$ is sharp on the upper side because Dirichlet's pigeonhole argument always produces infinitely many $p/q$ with $|\\alpha-p/q|&lt;q^{-2}$ for any irrational. Roth shows the gap between Dirichlet (which is universal: trivial lower bound on approximability) and the actual approximability of algebraic numbers is the smallest possible.</p>\n\n<table class=\"plain\">\n<thead><tr><th>theorem</th><th>year</th><th>exponent</th><th>effective?</th></tr></thead>\n<tbody>\n<tr><td>Liouville</td><td>1844</td><td>$d=\\deg\\alpha$</td><td>yes</td></tr>\n<tr><td>Thue</td><td>1909</td><td>$d/2+1+\\varepsilon$</td><td>no</td></tr>\n<tr><td>Siegel</td><td>1921</td><td>$2\\sqrt{d}$</td><td>no</td></tr>\n<tr><td>Dyson, Gelfond</td><td>1947</td><td>$\\sqrt{2d}$</td><td>no</td></tr>\n<tr><td><strong>Roth</strong></td><td><strong>1955</strong></td><td>$\\mathbf{2+\\varepsilon}$</td><td><strong>no</strong></td></tr>\n<tr><td>Schmidt subspace</td><td>1972</td><td>(higher-dim sequel)</td><td>no</td></tr>\n<tr><td>Baker (effective)</td><td>1966</td><td>$d-\\kappa(d)$ for explicit $\\kappa$</td><td>yes</td></tr>\n</tbody>\n</table>\n\n<div class=\"bad\"><strong>Ineffectiveness.</strong> The proof bounds the <em>number</em> of exceptional $p/q$ but not their size. Given $\\alpha$ and $\\varepsilon$, no algorithm extracts a $Q_0(\\alpha,\\varepsilon)$ such that the bound holds for $q\\ge Q_0$. This obstructs algorithmic resolution of e.g. Thue equations $F(x,y)=k$ for higher-degree irreducible $F$. Effective Roth-type bounds (via Baker's theory of logarithmic forms) exist but with weaker exponents.</div>\n\n<p><strong>Why Liouville's exponent $d$ collapses to $2+\\varepsilon$.</strong> The argument constructs an auxiliary polynomial $P(x_1,\\ldots,x_m)\\in\\mathbb{Z}[x_1,\\ldots,x_m]$ that vanishes to high order at $(\\alpha,\\ldots,\\alpha)$ and whose evaluation at simultaneous good rational approximations forces a non-zero integer to be tiny — an extremal application of Liouville's \"non-zero integers are big\" trick across many variables at once. The \"index\" calibration is what lets the exponent be $2+\\varepsilon$ instead of $d$.</p>\n\n<p>The widget compares the three exponents — Dirichlet (lower bound), Roth (upper bound), Liouville (per-degree upper bound) — on a log-log plot. Pick a degree $d$ for $\\alpha$; the Liouville bound has slope $-d$, Roth's has slope $-2-\\varepsilon$, Dirichlet's has slope $-2$. The shaded \"Roth-finite\" region is where only finitely many $p/q$ can land.</p>\n\n"
+          "html": "<section id=\"roth\">\n<h2>6. The exponent 2 is the limit</h2>\n<p>For which $\\kappa$ are there only finitely many fractions with $|\\alpha-\\frac pq|\\lt\\frac1{q^{\\kappa}}$? For an algebraic number of degree $d$, <a href=\"#liouville\">Liouville's theorem</a> says: for each $\\kappa\\gt d$. By section 2 it is false for $\\kappa=2$. What is true between $2$ and $d$?</p>\n<p>The question is worth the effort. Let $m\\ne0$ be a whole number, and look at the equation $x^3-2y^3=m$. For a large solution</p>\n<p style=\"text-align:center\">$\\displaystyle \\Bigl|\\sqrt[3]2-\\frac xy\\Bigr|=\\frac{|m|}{|y|\\,\\bigl|x^2+\\sqrt[3]2\\,xy+\\sqrt[3]4\\,y^2\\bigr|}\\approx\\frac{\\text{constant}}{|y|^3} .$</p>\n<p>So if there is an exponent smaller than $3$ for $\\sqrt[3]2$, the equation has only finitely many solutions. Liouville's exponent $3$ is just not enough. Thue made the first step in 1909, and others improved it. (Dyson's exponent was also found by Gelfond.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "fraction-planes",
           "params": {
-            "widgetId": "w-roth",
-            "title": "Liouville vs. Roth vs. Dirichlet",
-            "hint": "approximation regions on a log-log scale",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "rt-d",
-                "label": "algebraic degree $d$ of $\\alpha$",
-                "min": 2,
-                "max": 6,
-                "value": 3,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "rt-d-val",
-                "class": "readout",
-                "text": "3"
-              },
-              {
-                "type": "slider",
-                "id": "rt-eps",
-                "label": "$\\varepsilon$ in Roth",
-                "min": 0.05,
-                "max": 1,
-                "value": 0.3,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "rt-eps-val",
-                "class": "readout",
-                "text": "0.30"
-              }
-            ],
-            "svg": {
-              "id": "rt-svg",
-              "viewBox": "0 0 620 320",
-              "width": 620,
-              "height": 320
-            },
-            "readout": {
-              "id": "rt-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kf-bounds",
+            "title": "Better and better exponents",
+            "hint": "choose a theorem and the degree",
+            "figure": "bounds",
+            "controls": "<div class=\"row\" id=\"kf-t\" role=\"group\" aria-label=\"The theorem\"><span class=\"small\">Theorem</span><button type=\"button\" data-v=\"L\">L</button><button type=\"button\" data-v=\"T\">T</button><button type=\"button\" data-v=\"S\">S</button><button type=\"button\" data-v=\"D\">D</button><button type=\"button\" data-v=\"R\">R</button></div><div class=\"row\"><label for=\"kf-g\">$d$</label><input id=\"kf-g\" type=\"range\" min=\"2\" max=\"16\" step=\"1\" value=\"4\" aria-label=\"The degree d\"><span id=\"kf-g-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Roth 1955).</strong> Let $\\alpha$ be a real algebraic number that is not rational, and let $\\varepsilon\\gt0$. Then only finitely many fractions satisfy\n<p style=\"text-align:center\">$\\displaystyle \\Bigl|\\alpha-\\frac pq\\Bigr|\\lt\\frac1{q^{2+\\varepsilon}} .$</p></div>\n<p>So in this sense algebraic numbers behave like almost all numbers: for almost every real number the same statement is true. Roth received the Fields Medal in 1958.</p>\n<p><strong>The idea of the proof.</strong> Suppose that there are infinitely many such fractions. Choose several of them, each with a much larger denominator than the one before. Construct a polynomial in several variables with whole coefficients that vanishes to a high order at the point $(\\alpha,\\dots,\\alpha)$. Then it must be very small near this point, and so also at the point of our fractions. But a value with a known denominator that is small enough must be $0$. The difficult part is to show that the polynomial does not vanish there to a high order.</p>\n<p><strong>What the theorem does not say.</strong> It does not tell us how large the denominators of these finitely many fractions can be. The proof begins with one very good fraction, and we do not know whether there is one. We call such a theorem <strong>ineffective</strong>. For Thue's equations one can compute a bound by <a href=\"./transcendence.html#baker\">the method of Baker</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -263,24 +337,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./heights-arithmetic-geometry.html#naive\">Heights of rational points</a></li>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Number fields and minimal polynomials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#padic-roth\">Continued fractions</a> · $p$-adic Roth and the subspace theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-roth",
-          "html": "<script>\n/* =============================== SECTION 4 widget =============================== */\n(function(){\n  const dSl=$('#rt-d'), epsSl=$('#rt-eps'), dVal=$('#rt-d-val'), epsVal=$('#rt-eps-val');\n  const svg=$('#rt-svg'), out=$('#rt-out');\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const d = parseInt(dSl.value,10);\n    const eps = parseFloat(epsSl.value);\n    dVal.textContent = d;\n    epsVal.textContent = eps.toFixed(2);\n    const W=620, H=320, padL=60, padR=20, padT=20, padB=44;\n    // x = log10(q), y = log10(|alpha-p/q|).\n    const xmin=0, xmax=6;       // q from 1 to 10^6\n    const ymin=-12, ymax=0;     // error from 1 down to 10^{-12}\n    function X(v){ return padL + (v-xmin)/(xmax-xmin)*(W-padL-padR); }\n    function Y(v){ return padT + (1-(v-ymin)/(ymax-ymin))*(H-padT-padB); }\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    // grid\n    for(let lq=0;lq<=6;lq++){\n      const x=X(lq);\n      svg.appendChild(SVG('line',{x1:x,y1:padT,x2:x,y2:H-padB,stroke:'var(--line)','stroke-dasharray':'2,4','stroke-width':0.5}));\n      const t=SVG('text',{x,y:H-padB+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent='10^'+lq;\n      svg.appendChild(t);\n    }\n    for(let le=ymin;le<=0;le+=2){\n      const y=Y(le);\n      svg.appendChild(SVG('line',{x1:padL,y1:y,x2:W-padR,y2:y,stroke:'var(--line)','stroke-dasharray':'2,4','stroke-width':0.5}));\n      const t=SVG('text',{x:padL-6,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent='10^'+le;\n      svg.appendChild(t);\n    }\n    // bounds: line y = -slope * x (intercept 0 for simplicity).\n    // Dirichlet: slope 2 (infinitely many BELOW this line).\n    // Roth:      slope 2+eps (only finitely many BELOW this line).\n    // Liouville: slope d (algebraic of degree d cannot be BELOW this line beyond a constant).\n    function plotLine(slope, color, dash, label, labelOffsetY){\n      const x1 = xmin, y1 = -slope*x1;\n      const x2 = xmax, y2 = Math.max(-slope*x2, ymin);\n      const path = SVG('line',{x1:X(x1), y1:Y(y1), x2:X(x2), y2:Y(y2),\n        stroke:color, 'stroke-width':1.8});\n      if(dash) path.setAttribute('stroke-dasharray', dash);\n      svg.appendChild(path);\n      // label near the right edge\n      const tx = X(xmax) - 6, ty = Y(Math.max(-slope*xmax, ymin)) + (labelOffsetY||-8);\n      const t = SVG('text',{x:tx, y:ty, 'text-anchor':'end', 'font-size':11, fill:color, 'font-style':'italic'});\n      t.textContent = label;\n      svg.appendChild(t);\n    }\n    plotLine(2,        'var(--cyan)',  '4,3',   'Dirichlet  q^{-2}',         -8);\n    plotLine(2+eps,    'var(--yellow)',null,    `Roth  q^{-2-ε}, ε=${eps.toFixed(2)}`, 14);\n    plotLine(d,        'var(--pink)',  '6,3',   `Liouville  q^{-d}, d=${d}`, 30);\n    // labels axes\n    const xl=SVG('text',{x:(W+padL)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xl.textContent='denominator q (log scale)';\n    svg.appendChild(xl);\n    const yl=SVG('text',{x:14,y:(H+padT)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90,14,${(H+padT)/2})`});\n    yl.textContent='|α - p/q| (log scale)';\n    svg.appendChild(yl);\n    out.textContent = `Roth (yellow) is the binding constraint for algebraic α once q is large: only finitely many p/q lie strictly below it. Liouville (pink) is the older and weaker per-degree bound; Dirichlet (cyan) is the lower envelope — every irrational has infinitely many p/q below this line.`;\n  }\n  dSl.addEventListener('input', render);\n  epsSl.addEventListener('input', render);\n  render();\n})();\n</script>"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#padic-roth\">Continued fractions</a> · The theorems of Ridout and Schmidt</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -289,22 +366,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"markoff\">\n<h2>5. Markoff spectrum and Markoff numbers</h2>\n\n<p>Section 2 left a hint: $\\sqrt{5}$ in Hurwitz is followed by $\\sqrt{8}$, $\\sqrt{221}/5$, $\\sqrt{1517}/13$, ... — a discrete sequence accumulating at $3$. The numbers $1,\\,2,\\,5,\\,13,\\,29,\\,\\ldots$ are Markoff numbers, and they parametrise the Lagrange spectrum below $3$.</p>\n\n<div class=\"ok\"><strong>Lagrange constant.</strong> For irrational $\\alpha$ define\n$$L(\\alpha)\\;=\\;\\limsup_{q\\to\\infty}\\frac{1}{q^2|\\alpha-p/q|}\\quad\\text{over }p/q\\in\\mathbb{Q}.$$\nThis measures the eventual best approximation rate. The <strong>Lagrange spectrum</strong> $\\mathcal{L}\\subset[\\sqrt{5},\\infty]$ is the set of values $L(\\alpha)$.</div>\n\n<p>The arithmetic of the Lagrange spectrum is governed by an integer Diophantine equation, the <strong>Markoff equation</strong>:</p>\n\n<div class=\"note\"><strong>Markoff equation.</strong>\n$$x^2+y^2+z^2\\;=\\;3xyz,\\qquad x,y,z\\in\\mathbb{Z}_{\\ge 1}.$$\nSolutions form a tree: from a base solution $(x,y,z)$ the <em>Vieta jump</em> $(x,y,z)\\mapsto(x,y,3xy-z)$ produces another solution (the third root of the quadratic in $z$ given the other two). The tree is rooted at $(1,1,1)$ and the largest coordinate of each triple is a <strong>Markoff number</strong>.</div>\n\n<p>The first triples and their Markoff coordinates:</p>\n\n<table class=\"plain\">\n<thead><tr><th>triple $(x,y,z)$</th><th>Markoff number $m$</th><th>Lagrange value $\\sqrt{9-4/m^2}$</th></tr></thead>\n<tbody>\n<tr><td>$(1,1,1)$</td><td>$1$</td><td>$\\sqrt{5}\\approx 2.2361$</td></tr>\n<tr><td>$(1,1,2)$</td><td>$2$</td><td>$\\sqrt{8}\\approx 2.8284$</td></tr>\n<tr><td>$(1,2,5)$</td><td>$5$</td><td>$\\sqrt{221}/5\\approx 2.9732$</td></tr>\n<tr><td>$(1,5,13)$</td><td>$13$</td><td>$\\sqrt{1517}/13\\approx 2.9959$</td></tr>\n<tr><td>$(2,5,29)$</td><td>$29$</td><td>$\\sqrt{7565}/29\\approx 2.9992$</td></tr>\n</tbody>\n</table>\n\n<div class=\"ok\"><strong>Markoff (1879).</strong> The Lagrange spectrum below $3$ is exactly $\\{\\sqrt{9-4/m^2}\\,:\\,m\\text{ a Markoff number}\\}$, and these values accumulate at $3$ from below.</div>\n\n<p>Above $3$ the structure gets wilder. <strong>Hall's theorem (1947)</strong>: the Lagrange spectrum contains an entire half-line $[\\mu,\\infty)$ — Hall's ray — so it has positive <a href=\"./measure-theory.html#lebesgue\" data-auto-inline-link=\"1\" data-concept-id=\"lebesgue-measure\" data-blurb=\"Apply Carathéodory to the length premeasure on intervals to get a translation-invariant complete measure on R; null sets and outer/inner regularity; non-measurable Vitali sets.\">Lebesgue measure</a>. The exact start of Hall's ray was pinned down by Freiman (1975) at $\\mu=F\\approx 4.5278\\,\\!\\cdots\\!$ explicit, with closed form $F=(2221564096+283748\\sqrt{462})/491993569$; this value is Freiman's constant, and the spectrum below $F$ is a (very complicated) Cantor-like set.</p>\n\n<p>Below the value $3$ the Vieta-jump tree organises everything. The widget builds the tree by clicking on a triple to apply a Vieta jump; the readout displays the Markoff number, its Lagrange value, and a simple proof-of-concept of the unicity conjecture: each Markoff number determines its triple uniquely up to permutation (still open in general, conjectured by Frobenius 1913).</p>\n\n"
+          "html": "<section id=\"markoff\">\n<h2>7. The numbers of Markoff</h2>\n<p>By section 3 the golden ratio is the worst case with the constant $\\sqrt5$. What comes next? For an irrational $\\alpha$ let $L(\\alpha)$ be the largest number with the following property: for each $c\\lt L(\\alpha)$ there are infinitely many fractions with $|\\alpha-\\frac pq|\\lt\\frac1{c\\,q^2}$. So $L(\\varphi)=\\sqrt5$ and $L(\\sqrt2)=\\sqrt8$. For some numbers, such as Liouville's, there is no largest one. The set of all finite values is the <strong>Lagrange spectrum</strong>.</p>\n<p>Markoff discovered that its beginning is described by an equation in positive whole numbers:</p>\n<p style=\"text-align:center\">$\\displaystyle x^2+y^2+z^2=3xyz .$</p>\n<p>One solution is $x=y=z=1$. If we know a solution, we can make a new one. For fixed $x$ and $y$ this is a quadratic equation for $z$. The sum of its two roots is $3xy$. So $3xy-z$ is the other root, and it is a whole number too. In the figure you tap a number to replace it by the other root.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "continued-fractions-w5",
+          "slug": "fraction-planes",
           "params": {
-            "widgetId": "w-mk",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-mk\">\n  <div class=\"hd\"><div class=\"ttl\">Markoff tree explorer</div><div class=\"hint\">click a triple to Vieta-jump from it</div></div>\n  <div class=\"row\">\n    <span id=\"mk-current\" class=\"readout\" style=\"flex:1\">current triple: (1, 1, 1)</span>\n    <button id=\"mk-reset\">reset</button>\n  </div>\n  <div class=\"row\">\n    <button data-mk-coord=\"0\">jump on first coordinate</button>\n    <button data-mk-coord=\"1\">jump on second coordinate</button>\n    <button data-mk-coord=\"2\">jump on third coordinate</button>\n  </div>\n  <div class=\"readout\" id=\"mk-out\">starting triple is (1,1,1).</div>\n  <table class=\"plain\" id=\"mk-tbl\">\n    <thead><tr><th>step</th><th>triple</th><th>Markoff $m$</th><th>Lagrange $\\sqrt{9-4/m^2}$</th></tr></thead>\n    <tbody></tbody>\n  </table>\n</div>",
-            "bodyScript": "",
-            "title": "Markoff tree explorer",
-            "hint": "click a triple to Vieta-jump from it"
+            "widgetId": "w-kf-tree",
+            "title": "Jump from solution to solution",
+            "hint": "tap a number to replace it",
+            "figure": "tree"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Except for $1,1,1$ and $1,1,2$, the three numbers are different, and the largest one can always be replaced by a smaller one. So each solution goes back to $1,1,1$, and all of them form a tree. The numbers in them, $1,2,5,13,29,34,89,\\dots$, are the <strong>Markoff numbers</strong>.</p>\n<div class=\"ok\"><strong>Theorem (Markoff 1879, 1880).</strong> The values of the Lagrange spectrum below $3$ are exactly the numbers\n<p style=\"text-align:center\">$\\displaystyle \\sqrt{9-\\frac4{m^2}}\\qquad\\text{for all Markoff numbers }m .$</p></div>\n<p>So we get $\\sqrt5,\\ \\sqrt8,\\ \\frac{\\sqrt{221}}5,\\ \\frac{\\sqrt{1517}}{13},\\dots$ These numbers tend to $3$. Each belongs to quadratic numbers whose partial quotients are $1$ and $2$ from some point on.</p>\n<p>Above $3$ the picture is completely different. Hall showed in 1947 that the spectrum contains all numbers from some point on. Freiman found the exact place in 1975. It is about $4.528$. Between $3$ and this number the spectrum has infinitely many gaps and a complicated structure.</p>\n<p><strong>An open question.</strong> Can the same number be the largest one in two different solutions? Frobenius conjectured in 1913 that this is impossible. For numbers up to very large bounds it is true. In October 2026 W. Chen published <a href=\"https://hexagonmath.org/pdf/2610.00281v2\">a preprint</a> with a proof that exceptions are at least very rare: their share among the Markoff numbers up to $X$ tends to $0$. It is not refereed yet, and the conjecture itself is open. (State of December 2026.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -313,16 +401,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-mk",
-          "html": "<script>\n/* =============================== SECTION 5 widget =============================== */\n(function(){\n  const cur=$('#mk-current'), reset=$('#mk-reset'), out=$('#mk-out');\n  const tbody=$('#mk-tbl tbody');\n  let triple = [1,1,1];\n  let history = [];\n  function lagrange(m){ return Math.sqrt(9 - 4/(m*m)); }\n  function maxOf(t){ return Math.max(t[0], t[1], t[2]); }\n  function pushHistory(){\n    history.push(triple.slice());\n    const tr = document.createElement('tr');\n    const m = maxOf(triple);\n    tr.innerHTML = `<td>${history.length-1}</td><td>(${triple.join(', ')})</td><td>${m}</td><td>${lagrange(m).toFixed(4)}</td>`;\n    tbody.appendChild(tr);\n  }\n  function show(){\n    cur.textContent = `current triple: (${triple.join(', ')})`;\n    const m = maxOf(triple);\n    out.textContent = `Markoff number m = max = ${m}.  Lagrange constant L = √(9 - 4/m²) = ${lagrange(m).toFixed(6)}.`;\n  }\n  function jump(i){\n    // Vieta-jump on coordinate i: replace triple[i] by 3*p*q - triple[i] where p,q are the other two.\n    const others = [0,1,2].filter(j=>j!==i);\n    const p = triple[others[0]], q = triple[others[1]];\n    const newVal = 3*p*q - triple[i];\n    if(newVal <= 0){ out.textContent = 'jump produced a non-positive value — root reached, no smaller move from here.'; return; }\n    triple = triple.slice();\n    triple[i] = newVal;\n    triple.sort((a,b)=>a-b);  // canonical order: small to large\n    pushHistory();\n    show();\n  }\n  document.querySelectorAll('[data-mk-coord]').forEach(btn=>{\n    btn.addEventListener('click', ()=>jump(parseInt(btn.getAttribute('data-mk-coord'),10)));\n  });\n  reset.addEventListener('click', ()=>{\n    triple = [1,1,1];\n    history = [];\n    tbody.innerHTML = '';\n    pushHistory();\n    show();\n  });\n  pushHistory();\n  show();\n})();\n</script>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -331,36 +414,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"padic-roth\">\n<h2>6. $p$-adic Roth and the Schmidt subspace theorem</h2>\n\n<p>Roth's theorem is an archimedean statement: it controls the rate at which $|\\alpha-p/q|$ can be small, where $|\\cdot|$ is the usual real absolute value. The same machinery generalises to other absolute values on $\\mathbb{Q}$.</p>\n\n<p>Recall: every absolute value on $\\mathbb{Q}$ is equivalent to the archimedean $|\\cdot|_\\infty$ or to a $p$-adic $|\\cdot|_p$ for some prime $p$ (Ostrowski). Algebraic $\\alpha\\in\\overline{\\mathbb{Q}}$ embeds into the completion $\\mathbb{Q}_p$ along each chosen place above $p$.</p>\n\n<div class=\"ok\"><strong>Mahler–Ridout $p$-adic Roth.</strong> Fix a prime $p$ and an algebraic $\\alpha\\in\\mathbb{Q}_p\\setminus\\mathbb{Q}$. For every $\\varepsilon>0$, the inequality\n$$\\Big|\\alpha-\\frac{a}{b}\\Big|_p\\;<\\;\\frac{1}{H(a/b)^{\\,2+\\varepsilon}}$$\nhas only finitely many solutions $a/b\\in\\mathbb{Q}$, where $H(a/b)=\\max(|a|,|b|)$ is the naive height.</div>\n\n<p>One can do better: combine archimedean and finitely many $p$-adic places at once. Let $S=\\{\\infty, p_1,\\ldots,p_k\\}$ be a finite set of places of $\\mathbb{Q}$. The <strong>$S$-unit version</strong> of Roth says: for algebraic $\\alpha$ and $\\varepsilon>0$,\n$$\\prod_{v\\in S}\\,\\min\\big(1,\\,|\\alpha-p/q|_v\\big)\\;<\\;H(p/q)^{-2-\\varepsilon}$$\nhas only finitely many $p/q\\in\\mathbb{Q}$. Specialising $S=\\{\\infty\\}$ recovers Roth; $S=\\{p\\}$ recovers Mahler–Ridout.</p>\n\n<div class=\"ok\"><strong>Schmidt's subspace theorem (1972).</strong> Let $L_1,\\ldots,L_n$ be linearly independent linear forms on $\\mathbb{Q}^n$ with algebraic coefficients in $\\overline{\\mathbb{Q}}$, and fix $\\varepsilon>0$. The integer points $\\mathbf{x}\\in\\mathbb{Z}^n\\setminus\\{0\\}$ with\n$$|L_1(\\mathbf{x})|\\cdots|L_n(\\mathbf{x})|\\;<\\;\\|\\mathbf{x}\\|^{-\\varepsilon}$$\nare contained in a finite union of proper rational subspaces of $\\mathbb{Q}^n$.</div>\n\n<p>For $n=2$ — taking $L_1(x_1,x_2)=x_1-\\alpha x_2$ and $L_2(x_1,x_2)=x_2$ — the inequality becomes $|x_1-\\alpha x_2|\\cdot|x_2|<\\|\\mathbf{x}\\|^{-\\varepsilon}$ which (after rearranging) is Roth's inequality. The \"finite union of proper subspaces\" reduces in dimension 2 to \"a finite set of points\" — i.e. finitely many exceptional $p/q$.</p>\n\n<div class=\"note\"><strong>What Schmidt buys you in higher dimensions.</strong> Counting integer points on subvarieties of tori, finiteness of solutions of $S$-unit equations $u+v=1$ with $u,v\\in\\mathcal{O}_{K,S}^\\times$, the Mordell–Lang conjecture for tori (Laurent, Schmidt) and finiteness of solutions of decomposable form equations all flow from the subspace theorem. Vojta's reformulation explicitly compares it to Faltings' proof of Mordell — they are conjecturally two faces of one diophantine inequality.</div>\n\n<p>To see where the exponent 2 comes from, take $\\alpha=\\sqrt{-7}\\in\\mathbb{Q}_2$, the root that is $3$ mod $4$. For odd $b$, the fraction $a/b$ is within $2^{-k}$ of $\\alpha$ exactly when $a\\equiv\\alpha b \\pmod{2^k}$. Those pairs form a lattice in the plane, with one point per area $2^k$.</p>\n\n"
+          "html": "<section id=\"padic-roth\">\n<h2>8. Other ways to be close</h2>\n<p>There are <a href=\"./p-adic-numbers.html#abs\">other ways to measure</a> how small a rational number is. For a prime $p$ the $p$-adic absolute value $|x|_p$ is small if $x$ is divisible by a high power of $p$. Roth's theorem has a version that uses several absolute values at the same time.</p>\n<div class=\"ok\"><strong>Theorem (Ridout 1957, a special case).</strong> Let $\\alpha\\ne0$ be a real algebraic number, and fix finitely many primes. Let $\\varepsilon\\gt0$. Then only finitely many fractions $\\frac pq\\ne\\alpha$, for which $p$ and $q$ have no other prime factors than these, satisfy\n<p style=\"text-align:center\">$\\displaystyle \\Bigl|\\alpha-\\frac pq\\Bigr|\\lt\\frac1{q^{\\varepsilon}} .$</p></div>\n<p>In Roth's theorem the exponent was $2+\\varepsilon$. Now it is just $\\varepsilon$! Such fractions are rare, and so they cannot come close to any algebraic number. We test this with $\\alpha=1$ and the primes $2$ and $3$. How close can a power of $2$ come to a power of $3$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "fraction-planes",
           "params": {
-            "widgetId": "w-pa",
-            "title": "Approximate $\\sqrt{-7}$ in $\\mathbb{Q}_2$",
-            "hint": "pick a lattice point: is its fraction closer than its height deserves?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"pa-k\">$k=$ <output id=\"pa-kv\"></output></label><input id=\"pa-k\" type=\"range\" min=\"3\" max=\"14\" step=\"1\" value=\"4\"></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"pa-svg\" viewBox=\"-175 -175 350 350\" width=\"350\" height=\"350\" style=\"flex:0 1 350px\"><title>The lattice of pairs (a, b) with a congruent to alpha b modulo a power of two, and the square of height two to the k over two</title></svg>\n    <div style=\"flex:1 1 280px\"><div class=\"readout\" id=\"pa-out\"></div><div id=\"pa-teach\"></div><p class=\"small\">Dashed square: $\\max(|a|,|b|) \\le 2^{k/2}$.</p></div>\n  </div>"
-              }
-            ],
-            "sectionComment": "§6 p-adic Roth: good approximations as short lattice vectors",
-            "bodyScript": "  const svg = $('#pa-svg'), kS = $('#pa-k'), out = $('#pa-out');\n  if(!svg) return;\n  let alpha = 3n, sel = null;                       // the root of x² = −7 that is 3 mod 4, to 40 binary digits\n  for(let j = 3n; j < 44n; j++) if((alpha*alpha + 7n) % (1n << (j + 1n))) alpha += 1n << (j - 1n);\n  alpha %= 1n << 40n;\n  const gcd = (a,b) => b ? gcd(b,a % b) : Math.abs(a);\n  // For the reduced fraction a/b: its height H and v with |α − a/b|₂ = 2^(−v) (b is odd at every point drawn, once reduced).\n  function frac([a,b]){ const g = gcd(a,b); a /= g; b /= g; if(b < 0){ a = -a; b = -b; }\n    let n = BigInt(a) - alpha*BigInt(b), v = 0; while(n % 2n === 0n && v < 39){ n /= 2n; v++; } return {a,b,H:Math.max(Math.abs(a),b),v}; }\n  const st = () => ({k:+kS.value, q:sel && frac(sel)});\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':14,...o}); t.textContent = s; svg.appendChild(t); }\n  function draw(focus){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const {k,q} = st(), m = 2**k, lim = 2.2*Math.sqrt(m), u = 158/lim, r = Number(alpha % BigInt(m)); $('#pa-kv').textContent = k;\n    svg.appendChild(SVG('rect',{x:-165,y:-165,width:330,height:330,fill:'var(--inset)',stroke:'var(--line)'}));\n    svg.appendChild(SVG('path',{d:'M-165 0H165M0 -165V165',stroke:'var(--line)','stroke-width':1.5}));\n    const h = Math.sqrt(m)*u; svg.appendChild(SVG('rect',{x:-h,y:-h,width:2*h,height:2*h,fill:'none',stroke:'var(--violet)','stroke-width':2,'stroke-dasharray':'6 5'}));\n    text(156,-8,'a',{'font-style':'italic',fill:'var(--mute)'}); text(8,-150,'b',{'font-style':'italic',fill:'var(--mute)'});\n    for(let b = -Math.floor(lim); b <= lim; b++){\n      const a0 = ((r*b) % m + m) % m;\n      for(const a of [a0,a0 - m]){ if(Math.abs(a) > lim || (!a && !b)) continue;\n        const on = sel && sel[0] === a && sel[1] === b;\n        const g = SVG('g',{tabindex:0,role:'button','aria-label':'point (' + a + ', ' + b + ')',style:'cursor:pointer'});\n        g.appendChild(SVG('circle',{cx:a*u,cy:-b*u,r:14,fill:'transparent'}));\n        g.appendChild(SVG('circle',{cx:a*u,cy:-b*u,r:on ? 8 : 5.5,fill:on ? 'var(--yellow)' : 'var(--cyan)'}));\n        const choose = f => { sel = [a,b]; goals.update(); draw(f); };\n        g.addEventListener('click',()=>choose(false)); g.addEventListener('keydown',e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choose(true); } });\n        svg.appendChild(g); if(on && focus) g.focus(); }\n    }\n    svg.appendChild(SVG('circle',{r:3.5,fill:'var(--mute)'}));\n    if(sel && Math.max(Math.abs(sel[0]),Math.abs(sel[1])) <= lim) text(sel[0]*u,-sel[1]*u + (sel[1]*u > 130 ? 26 : -14),'(' + sel.join(', ') + ')',{'text-anchor':sel[0]*u > 120 ? 'end' : sel[0]*u < -120 ? 'start' : 'middle',class:'halo'});\n    setMathHTML(out, q ? '$\\\\tfrac ab = \\\\tfrac{' + q.a + '}{' + q.b + '}$, $H = ' + q.H + '$<br>$|\\\\alpha - \\\\tfrac ab|_2 = 2^{-' + q.v + '} = \\\\tfrac1{' + 2**q.v + '}$<br>$H^2 = ' + q.H**2 + '$, $H^{2.5} \\\\approx ' + Math.round(q.H**2.5) + '$' : 'Pick a point.');\n  }\n  const none = s => s.q ? '' : 'no point is picked.';\n  const pow = (s,e,E) => s.q.H**e < 2**s.q.v ? true : '$H^{' + E + '} \\\\approx ' + Math.round(s.q.H**e) + '$ is not below $' + 2**s.q.v + '$.';\n  const goals = MVTeach.targets('#pa-teach',{ state:st, targets:[\n    { goal:'Find $a/b$ with $H \\\\ge 10$ and $|\\\\alpha - \\\\tfrac ab|_2 \\\\lt H^{-2}$.', check:s=>none(s) || (s.q.H < 10 ? 'the height is only $' + s.q.H + '$.' : pow(s,2,'2')), hint:'Look inside the dashed square, for larger $k$.', why:'The square has area $4\\\\cdot 2^k$, so by Minkowski it always holds a nonzero lattice point. That is why exponent $2$ is reached again and again.' },\n    { goal:'Beat a higher exponent: $H \\\\ge 2$ and $|\\\\alpha - \\\\tfrac ab|_2 \\\\lt H^{-2.5}$.', check:s=>none(s) || (s.q.H < 2 ? 'the height is only $1$.' : pow(s,2.5,'2.5')), hint:'Small heights have the best chance. Try $k=5$.', why:'$\\\\tfrac13$ is remarkably close: $1+7\\\\cdot 3^2 = 2^6$.' },\n    { goal:'Beat exponent $2.5$ again, now with $H \\\\ge 16.$', impossible:true, check:s=>none(s) || (s.q.H < 16 ? 'the height is only $' + s.q.H + '$.' : pow(s,2.5,'2.5')), why:'If $|\\\\alpha-\\\\tfrac ab|_2 = 2^{-v}$, then $2^{v+1}$ divides $a^2+7b^2$, which is positive and at most $8H^2$. So $2^v \\\\le 4H^2$, which is at most $H^{2.5}$ once $H \\\\ge 16$.' }\n  ]});\n  kS.addEventListener('input',()=>{ sel = null; goals.update(); draw(); }); draw();"
+            "widgetId": "w-kf-powers",
+            "title": "Powers of 2 and of 3",
+            "hint": "choose the exponents in $2^i$ and $3^j$",
+            "figure": "powers",
+            "controls": "<div class=\"row\"><label for=\"kf-i\">$i$</label><input id=\"kf-i\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The exponent i\"><span id=\"kf-i-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kf-j\">$j$</label><input id=\"kf-j\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"3\" aria-label=\"The exponent j\"><span id=\"kf-j-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For a quadratic $\\alpha$ this elementary argument is enough. Ridout's theorem gives the same finiteness for algebraic $\\alpha$ of any degree, and for any exponent above $2$. The product form puts the real place and the $p$-adic places on an equal footing.</p>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>For $\\frac{2^i}{3^j}$ the theorem says $|2^i-3^j|\\ge3^{j(1-\\varepsilon)}$ with finitely many exceptions. So the difference grows almost as fast as the powers themselves.</p>\n<div class=\"ok\"><strong>Corollary.</strong> For each whole number $c\\ne0$ the equation $2^i-3^j=c$ has only finitely many solutions.</div>\n<p><strong>Proof.</strong> Take $\\varepsilon=\\frac12$. For all but finitely many pairs $|c|\\ge3^{j/2}$. This bounds $j$, and then $2^i=3^j+c$ bounds $i$. $\\square$</p>\n<p>Schmidt found the version for more variables. A <strong>linear form</strong> is an expression $L(x)=c_1x_1+\\dots+c_nx_n$.</p>\n<div class=\"ok\"><strong>Subspace theorem (Schmidt 1972).</strong> Let $L_1,\\dots,L_n$ be independent linear forms with algebraic coefficients, and let $\\varepsilon\\gt0$. Then all points $x\\ne0$ with whole coordinates and\n<p style=\"text-align:center\">$\\displaystyle |L_1(x)|\\cdots|L_n(x)|\\lt\\frac1{\\|x\\|^{\\varepsilon}}$</p>\nlie in finitely many proper subspaces that are given by equations with rational coefficients.</div>\n<p>For $n=2$ take $L_1=q\\alpha-p$ and $L_2=q$. The product is $q^2\\,|\\alpha-\\frac pq|$, and a proper subspace is a line through $0$. It contains only one fraction. So this is Roth's theorem.</p>\n<p>There is a version with $p$-adic absolute values too, due to Schlickewei. It gives a statement on sums of more powers. For example, the equation $2^a+3^b-2^c3^d=1$ has only finitely many solutions for which no part of the left side adds up to $0$. In <a href=\"./heights-arithmetic-geometry.html#vojta\">the arithmetic of curves</a> all these theorems are special cases of one large conjecture by Vojta.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#abs\">$p$-adic absolute value</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#naive\">Heights of rational points</a></li>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Algebraic numbers and number fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -369,24 +450,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pa"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#abs\">$p$-adic absolute value</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#naive\">Heights of rational points</a></li>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Algebraic numbers and number fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>The frontier of the area: <em>effectivising</em> Roth and Schmidt — every modern Diophantine finiteness result (Mordell, Mordell–Lang, Vojta) carries the same defect, that the proof bounds the number of exceptions but not their size. Baker's logarithmic forms (1966; 1970 Fields Medal) made Liouville-style bounds effective at the cost of a weaker exponent; making the same trade-off work for Roth — let alone Schmidt — would algorithmically resolve every Thue equation, every $S$-unit equation, and via Faltings' isogeny step, every Mordell-type problem. The Markoff unicity conjecture (1913) — that each Markoff number $m$ determines its triple uniquely — remains open after a century, despite computer verification far into the tree.</p>\n\n<ul>\n<li><a href=\"./algebraic-number-theory.html#examples\">Algebraic number theory — number fields</a> — Liouville's inequality lives entirely inside this language; algebraic degree is the exponent that Roth removes.</li>\n<li><a href=\"./p-adic-numbers.html#abs\">$p$-adic numbers — absolute value and completion</a> — Mahler–Ridout works because $|\\cdot|_p$ is just another absolute value on $\\mathbb{Q}$, and Roth's proof barely notices.</li>\n<li><a href=\"./heights-arithmetic-geometry.html#naive\">Heights in arithmetic geometry — naive height</a> — Schmidt's $\\|\\mathbf{x}\\|$ <em>is</em> the naive height of a projective point; the subspace theorem is height-theoretic.</li>\n<li><a href=\"./analytic-number-theory.html#expsums\">Analytic number theory — exponential sums &amp; equidistribution</a> — Weyl's equidistribution of $\\{n\\alpha\\}$ is the equidistribution shadow of Diophantine approximation; cancellation in $\\sum e(n\\alpha)$ is dual to the smallness of $|n\\alpha-m|$.</li>\n<li><a href=\"./bsd.html\">Birch–Swinnerton-Dyer</a> — the analogous archimedean-vs-$p$-adic interplay (real period vs. $p$-adic $L$-value) sits at the heart of the BSD conjecture; Diophantine approximation is the toy version of those analytic obstructions.</li>\n</ul>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
