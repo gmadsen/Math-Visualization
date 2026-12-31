@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1942-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1943-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -213,7 +213,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [L-functions](./L-functions.html) — functional equations and arithmetic avatars
 - [Galois representations](https://gmadsen.github.io/Math-Visualization/galois-representations.html) — linear actions of Galois groups, Frobenius traces, modularity
 - [Moonshine](https://gmadsen.github.io/Math-Visualization/moonshine.html) — $j$-function coefficients and the monster, McKay–Thompson series
-- [Sato–Tate](https://gmadsen.github.io/Math-Visualization/sato-tate.html) — Frobenius angles, the semicircular measure, symmetric-power $L$-functions
+- [Sato–Tate](https://gmadsen.github.io/Math-Visualization/sato-tate.html) — counting points modulo primes, Weyl's test, random matrices, the law of Sato and Tate, complex multiplication, symmetric powers
 - [Birch & Swinnerton-Dyer](https://gmadsen.github.io/Math-Visualization/bsd.html) — Mordell–Weil, $L$-function order of vanishing, rank equality
 - [Modularity & FLT](https://gmadsen.github.io/Math-Visualization/modularity-and-flt.html) — From a solution of Fermat's equation to an elliptic curve, the modularity theorem, what the p-torsion sees, Ribet's theorem, the map of the proof, deformation rings and R = T
 - [Modular curves](https://gmadsen.github.io/Math-Visualization/modular-curves.html) — $X(N)$, $X_0(N)$, $Y_1(N)$, moduli of elliptic curves with level structure
