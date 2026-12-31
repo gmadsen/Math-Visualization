@@ -37,6 +37,7 @@ export const part = ({ a, b }, k) => ((a * k) % b) / b;
 
 /** The coefficients of P in the solution P(x) e^(x^2/2) for c > 0 and P(x) e^(-x^2/2) for c <= 0. @param {State} s @param {number} count */
 export function coefficients({ c, t }, count) {
+  /** @type {number[]} */
   const a = Array.from({ length: count }, (_, i) => (i === t ? 1 : 0));
   for (let k = t; k + 2 < count; k += 2) a[k + 2] = (a[k] * (c > 0 ? c - 1 - 2 * k : 2 * k + 1 + c)) / ((k + 1) * (k + 2));
   return a.map((v) => v + 0);
