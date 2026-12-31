@@ -99,6 +99,21 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Harmonic functions, on the teaching patterns.
+    page: 'harmonic-functions.html',
+    interact: [
+      { widget: 'w-hf-bend', range: '#be-c' },
+      { widget: 'w-hf-loop', drag: '#w-hf-loop-board [data-key="c"]', by: [-42, 0] },
+      { widget: 'w-hf-mean', click: '#me-k [data-v="log"]' },
+      { widget: 'w-hf-peak', drag: '#w-hf-peak-board [data-key="z"]', by: [-46, 0] },
+      { widget: 'w-hf-kernel', range: '#ke-b' },
+      { widget: 'w-hf-harnack', range: '#ha-a' },
+      { widget: 'w-hf-lift', click: '#w-hf-lift-board [data-key="c7"]' },
+      { widget: 'w-hf-hole', range: '#ho-k' },
+    ],
+    quiz: 'hf-laplace-equation',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just

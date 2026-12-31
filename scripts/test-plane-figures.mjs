@@ -17,6 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { BOARD, FIELDS as POTENTIALS, FIGURES as HARMONIC, INNER, TERMS as ADDED, between, caught, hill, kernel as poissonKernel, lift as liftCell, mean as circleMean, round as onceRound, warm } from '../js/figures/potential-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -31,7 +32,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'potential-planes': HARMONIC, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -443,3 +444,18 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Harmonic functions: second derivatives, circles, the Poisson kernel, lifts and holes', () => {
+  /** @typedef {[number, number]} Z */
+  const close = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), h = 1e-3;
+  const laplace = (/** @type {(z: Z) => number} */ u, /** @type {Z} */ [x, y]) => (u([x + h, y]) + u([x - h, y]) + u([x, y + h]) + u([x, y - h]) - 4 * u([x, y])) / (h * h);
+  for (const t of Object.values(ADDED)) for (const z of /** @type {Z[]} */ ([[0.5, -1], [1, 0.3]])) { close((t.u([z[0] + h, z[1]]) + t.u([z[0] - h, z[1]]) - 2 * t.u(z)) / (h * h), t.xx(z), 1e-4); close(laplace(t.u, z), t.xx(z) + t.yy(z), 1e-4); }
+  for (const [k, f] of Object.entries(POTENTIALS)) for (const z of /** @type {Z[]} */ ([[0.8, 0.7], [-0.3, 0.9]])) { close(laplace(f.u, z), k === 'bowl' ? 4 : 0, 1e-3); close((f.u([z[0] + h, z[1]]) - f.u([z[0] - h, z[1]])) / (2 * h), f.grad(z)[0], 1e-4); close((f.u([z[0], z[1] + h]) - f.u([z[0], z[1] - h])) / (2 * h), f.grad(z)[1], 1e-4); }
+  // The mean value is the value at the centre if no missing point lies in the disk, and v closes up then.
+  for (const k of ['saddle', 'log', 'two']) for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const r of [0.75, 1.25, 1.75]) { const c = /** @type {Z} */ ([i / 2, j / 2]), n = caught(k, c, r), turn = onceRound(k, c, r) / (2 * Math.PI); close(turn, Math.round(turn), 1e-4); if (!n) { close(circleMean(POTENTIALS[k].u, c, r), POTENTIALS[k].u(c)); close(turn, 0, 1e-4); } if (k === 'log') close(turn, n, 1e-4); if (k === 'two' && n === 2) close(turn, 0, 1e-4); }
+  close(circleMean(POTENTIALS.bowl.u, [1, 0.5], 1.25) - 1.25, 1.25 ** 2); close(laplace(hill, [0.2, 0.3]), 0, 1e-3);
+  // The kernel has the mean value 1; the closed formula for an arc is its integral.
+  for (const z of /** @type {Z[]} */ ([[0, 0], [0.5, 0.5], [-0.75, 0], [0, -0.75]])) { let all = 0; for (let i = 0; i < 2000; i++) all += poissonKernel(z, (2 * Math.PI * i) / 2000) / 2000; close(all, 1); for (const b of [0.5, Math.PI / 2, 2.6]) { const n = 4000; let s = 0; for (let i = 0; i < n; i++) s += poissonKernel(z, -b + (2 * b * (i + 0.5)) / n); close((s * 2 * b) / n / (2 * Math.PI), warm(z, b), 1e-5); } }
+  { let v = [...BOARD]; for (let n = 0; n < 100; n++) for (const i of INNER) { const w = liftCell(v, i); assert.ok(w[i] >= v[i] - 1e-12); v = w; } close(v[12], 2); for (const i of INNER) close(v[i], (v[i - 1] + v[i + 1] + v[i - 5] + v[i + 5]) / 4); assert.equal(liftCell(liftCell(liftCell(BOARD, 7), 12), 17)[17], 0.125); }
+  close(laplace((z) => between('plane', 0.01, Math.hypot(...z)), [0.4, 0.3]), 0, 1e-3); close(between('space', 0.1, 0.5), 1 / 9); close(between('plane', 0.1, 1), 0);
+});
