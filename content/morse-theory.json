@@ -1,38 +1,81 @@
 {
   "topic": "morse-theory",
   "title": "Morse theory",
-  "hero": "<section class=\"hero\">\n  <h1>Morse theory</h1>\n  <p class=\"sub\">Pick a smooth function $f\\colon M\\to\\mathbb{R}$ whose critical points are non-degenerate, watch the sublevel sets $\\{f\\le c\\}$ grow as $c$ increases, and read off the topology of $M$ from the indices of the critical points. The local picture (Hessian) controls the global picture (handles, cells, homology) — that is the whole idea.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Morse theory</h1>\n  <p class=\"sub\">Pour water over a landscape and watch the lakes. They are born in the valleys, they join at the passes, and an island drowns at each summit. Between these moments nothing happens. So a single function knows the shape of the land on which it lives. Morse theory makes this precise, in all dimensions.</p>\n</section>",
   "sections": [
+    {
+      "id": "flood",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"flood\">\n<h2>1. Flood a landscape</h2>\n<p>Here is the map of a landscape. It has two valleys $A$ and $B$, a hill $m$, and two passes $s$ and $t$ between the valleys. The thin curves are lines of equal height. Water rises everywhere to the same level $c$.</p>\n<p>When does the <em>number</em> of lakes or islands change?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "morse-planes",
+          "params": {
+            "widgetId": "w-mo-lakes",
+            "title": "Raise the water",
+            "hint": "choose the level $c$ of the water; blue: the land under water",
+            "figure": "lakes",
+            "controls": "<div class=\"row\"><label for=\"mo-c\">$c$</label><input id=\"mo-c\" type=\"range\" min=\"-5\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The level c\"><span id=\"mo-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Only five moments matter: the heights of the five marked points. At the bottom of a valley a new lake is born. At a pass the water meets itself, and there are two possibilities. Either two different lakes become one, or one lake closes a loop. At the top of the hill a loop is filled.</p>\n<p>We count: $2$ valleys, $2$ passes, $1$ hill, and $2-2+1=1$. At the end everything is under water, and the whole map is just a disk, with the <a href=\"./algebraic-topology.html#chi\">Euler characteristic</a> $1$. This is not an accident.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "morse-functions",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"morse-functions\">\n<h2>1. Morse functions</h2>\n<p>To extract the topology of $M$ from a function $f\\colon M\\to\\mathbb{R}$, we need $f$ to be generic enough that its critical behaviour is non-degenerate everywhere. The <em>Morse condition</em> is the right genericity requirement — strong enough to force a quadratic-form normal form at every critical point, weak enough to be satisfied by a dense set of smooth functions.</p>\n\n<p>Let $M$ be a smooth $n$-manifold and $f\\colon M\\to\\mathbb{R}$ smooth. A point $p\\in M$ is a <strong>critical point</strong> of $f$ if $df_p=0$. At a critical point the <em>Hessian</em>\n$$H_p f \\colon T_pM\\times T_pM \\to \\mathbb{R}$$\nis a well-defined symmetric bilinear form (the choice of chart drops out because $df_p=0$). The critical point is <strong>non-degenerate</strong> if $H_pf$ is non-degenerate as a bilinear form, equivalently the Hessian matrix in any chart is invertible.</p>\n\n<p>A function is a <strong>Morse function</strong> if all of its critical points are non-degenerate. The <strong>Morse index</strong> $\\ind(p)$ is the number of negative eigenvalues of $H_pf$ — the dimension of the maximal subspace on which the Hessian is negative-definite.</p>\n\n<div class=\"note\"><strong>Morse lemma.</strong> Around any non-degenerate critical point $p$ of index $k$, there is a chart $(x_1,\\dots,x_n)$ with $p\\mapsto 0$ in which\n$$f = f(p) - x_1^2 - \\cdots - x_k^2 + x_{k+1}^2 + \\cdots + x_n^2.$$\nSo locally, every Morse critical point looks the same — only the index distinguishes them.</div>\n\n"
+          "html": "<section id=\"morse-functions\">\n<h2>2. Morse functions</h2>\n<p>Let $M$ be a smooth <a href=\"./smooth-manifolds.html#intro\">manifold</a> of dimension $n$ and $f\\colon M\\to\\mathbb R$ a smooth function. A point $p$ is a <strong>critical point</strong> if the derivative $df_p$ is $0$, that is, if all partial derivatives of $f$ at $p$ vanish in local coordinates. The value $f(p)$ is then a <strong>critical value</strong>.</p>\n<p>Near a critical point the second derivatives decide what $f$ looks like. They form a symmetric matrix, the <strong>Hessian</strong> $H=\\Bigl(\\frac{\\partial^2f}{\\partial x_i\\partial x_j}(p)\\Bigr)$. In other coordinates we get $J^THJ$ with the matrix $J$ of the change of coordinates. This is true only at critical points. So it makes sense to say:</p>\n<div class=\"ok\"><strong>Definition.</strong> A critical point is <strong>nondegenerate</strong> if $\\det H\\ne0$. Its <strong>index</strong> is the number of negative eigenvalues of $H$, counted with multiplicity. A <strong>Morse function</strong> is a function all of whose critical points are nondegenerate.</div>\n<p>The index is the number of independent directions in which $f$ goes down. On a surface a minimum has the index $0$, a pass or <strong>saddle</strong> has the index $1$, and a maximum has the index $2$. The figure shows the function $f=ax^2+2bxy+cy^2$, whose Hessian is $2\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "morse-torus-height",
+          "slug": "morse-planes",
           "params": {
-            "widgetId": "w-morse",
-            "title": "Widget · height function on the torus",
-            "hint": "drag the slider; critical points light up",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"m-tilt\">tilt direction $\\theta$</label>\n    <input type=\"range\" id=\"m-tilt\" min=\"0\" max=\"90\" value=\"0\" step=\"1\">\n    <span class=\"pill\" id=\"m-tilt-out\">0°</span>\n  </div>\n  <svg id=\"m-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · height function on the torus</title></svg>\n  <div class=\"readout\" id=\"m-out\"></div>\n  <p class=\"small\">A vertically-mounted torus has four critical points of the height function $h(x,y,z)=z$: a minimum and a maximum at the bottom/top rims (indices $0,2$) and two saddles where the inner equator meets the level set (indices $1,1$). Tilting away from vertical perturbs the critical-point positions but keeps the count: Morse functions form an open set.</p>",
-            "sectionComment": "§ 1 height function on torus",
-            "bodyScript": "  const svg = document.getElementById(\"m-svg\");\n  const tilt = document.getElementById(\"m-tilt\");\n  const tiltOut = document.getElementById(\"m-tilt-out\");\n  const out = document.getElementById(\"m-out\");\n  if(!svg) return;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · height function on the torus</title>\";\n    const cx=380, cy=160;\n    const R=110, r=40;\n    const theta = parseFloat(tilt.value) * Math.PI/180;\n    // outer ellipse\n    const aO=R+r, bO=(R+r)*Math.cos(theta);\n    const aI=R-r, bI=(R-r)*Math.cos(theta);\n    svg.appendChild(SVG(\"ellipse\",{cx,cy,rx:aO,ry:bO,fill:\"var(--panel2)\",stroke:\"var(--blue)\",\"stroke-width\":1.5}));\n    svg.appendChild(SVG(\"ellipse\",{cx,cy,rx:aI,ry:bI,fill:\"var(--panel)\",stroke:\"var(--mute)\",\"stroke-width\":1,\"stroke-dasharray\":\"4 3\"}));\n    // critical points: top max, bottom min, two saddles on inner equator\n    const pts = [\n      {x:cx, y:cy-bO, k:2, name:\"max\"},\n      {x:cx, y:cy+bO, k:0, name:\"min\"},\n      {x:cx-aI, y:cy, k:1, name:\"saddle\"},\n      {x:cx+aI, y:cy, k:1, name:\"saddle\"}\n    ];\n    const colorFor = k => k===0?\"var(--green)\":(k===2?\"var(--pink)\":\"var(--yellow)\");\n    for(const p of pts){\n      svg.appendChild(SVG(\"circle\",{cx:p.x,cy:p.y,r:7,fill:colorFor(p.k),stroke:\"#111\",\"stroke-width\":1.5}));\n      const t = SVG(\"text\",{x:p.x+12,y:p.y+4,\"font-size\":12,fill:colorFor(p.k)});\n      t.textContent = `index ${p.k}`;\n      svg.appendChild(t);\n    }\n    // height bar\n    svg.appendChild(SVG(\"line\",{x1:90,y1:50,x2:90,y2:270,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"text\",{x:90,y:42,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"z\";\n    // legend\n    const lg = SVG(\"g\");\n    const items = [[\"index 0 (min)\",\"var(--green)\"],[\"index 1 (saddle)\",\"var(--yellow)\"],[\"index 2 (max)\",\"var(--pink)\"]];\n    items.forEach((it,i)=>{\n      lg.appendChild(SVG(\"circle\",{cx:600,cy:60+i*22,r:6,fill:it[1]}));\n      const t = SVG(\"text\",{x:614,y:64+i*22,\"font-size\":12,fill:\"var(--ink)\"});\n      t.textContent = it[0];\n      lg.appendChild(t);\n    });\n    svg.appendChild(lg);\n    tiltOut.textContent = `${tilt.value}°`;\n    out.textContent = `c_0 = 1, c_1 = 2, c_2 = 1   →   χ(T²) = 1 - 2 + 1 = 0   ✓`;\n  }\n  tilt.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-mo-form",
+            "title": "Minimum, saddle or maximum?",
+            "hint": "choose $a$, $b$ and $c$; the curves have constant $f$",
+            "figure": "form",
+            "controls": "<div class=\"row\"><label for=\"mo-fa\">$a$</label><input id=\"mo-fa\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number a\"><span id=\"mo-fa-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-fb\">$b$</label><input id=\"mo-fb\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"mo-fb-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-fc\">$c$</label><input id=\"mo-fc\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number c\"><span id=\"mo-fc-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Why insist on non-degeneracy? Two reasons.</p>\n<ol>\n  <li><strong>Isolation.</strong> The Morse lemma quadratic form has $0$ as its only critical point, so each non-degenerate critical point is isolated. Functions like $x^4$ on $\\mathbb{R}$ have a degenerate critical point at $0$ that is non-isolated under perturbation.</li>\n  <li><strong>Density.</strong> By Sard's theorem and a perturbation argument, Morse functions are <em>open and dense</em> in $C^\\infty(M,\\mathbb{R})$: every smooth $f$ can be approximated arbitrarily well by a Morse function. So nothing is lost by working only with Morse functions.</li>\n</ol>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Lemma of Morse.</strong> Let $p$ be a nondegenerate critical point of index $k$. Then there are coordinates around $p$ in which\n<p style=\"text-align:center\">$\\displaystyle f=f(p)-x_1^2-\\dots-x_k^2+x_{k+1}^2+\\dots+x_n^2 .$</p></div>\n<p>So the index is the only thing that distinguishes nondegenerate critical points. The formula also shows that $p$ is the only critical point in this neighbourhood. Hence a Morse function on a compact manifold has only finitely many critical points.</p>\n<p><strong>A degenerate example.</strong> The function $x^4$ has a critical point at $0$ with $f''(0)=0$. It is isolated too, but it is not stable: the function $x^4-\\varepsilon x^2$ has three critical points near $0$. A nondegenerate critical point stays a single nondegenerate critical point if we change $f$ a little.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $M$ be a submanifold of $\\mathbb R^N$ and $f$ a smooth function on $M$. For almost all $(a_1,\\dots,a_N)$ the function $f+a_1x_1+\\dots+a_Nx_N$ is a Morse function on $M$.</div>\n<p>So each function becomes a Morse function after an arbitrarily small change. This follows from the <a href=\"./smooth-manifolds.html#sub\">theorem of Sard</a>. In particular each closed manifold, that is, each compact manifold without boundary, has Morse functions: we can take almost any linear function on it.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#cerf-theory\">Morse theory</a> · Cerf theory and wall-crossing</div>\n    <div><a href=\"./morse-theory.html#handle-decomp\">Morse theory</a> · Handle decomposition via sublevel sets</div>\n    <div><a href=\"./singularity-theory.html#germs\">Singularity theory</a> · Germs and the Morse lemma</div>\n    <div><a href=\"./symplectic-manifolds.html#floer\">Symplectic manifolds</a> · Floer homology — a preview</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -41,7 +84,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#cerf-theory\">Morse theory</a> · Cerf theory and wall-crossing</div>\n    <div><a href=\"./morse-theory.html#handle-decomp\">Morse theory</a> · Handle decomposition via sublevel sets</div>\n    <div><a href=\"./symplectic-manifolds.html#floer\">Symplectic manifolds</a> · Floer homology — a preview</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -50,35 +113,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"handle-decomp\">\n<h2>2. Handle decomposition</h2>\n<p>Fix a Morse function $f\\colon M\\to\\mathbb{R}$ on a closed manifold and consider the family of <strong>sublevel sets</strong>\n$$M^c = \\{p\\in M : f(p)\\le c\\}.$$\nAs $c$ increases from $\\min f$ to $\\max f$, $M^c$ grows from empty to all of $M$. Two fundamental theorems describe how.</p>\n\n<div class=\"note\"><strong>Theorem A (regular intervals).</strong> If $[a,b]$ contains no critical values of $f$, then $M^a$ is a deformation retract of $M^b$, and $M^b\\setminus \\mathrm{int}(M^a)$ is diffeomorphic to a collar $\\partial M^a\\times [a,b]$. (Proof: integrate the rescaled negative gradient $-\\nabla f / \\|\\nabla f\\|^2$.)</div>\n\n<div class=\"note\"><strong>Theorem B (crossing a critical value).</strong> If $[c-\\epsilon,c+\\epsilon]$ contains a single critical value with one critical point $p$ of index $k$, then up to diffeomorphism\n$$M^{c+\\epsilon} \\;\\cong\\; M^{c-\\epsilon} \\cup_\\varphi (D^k\\times D^{n-k}),$$\nwhere the $k$-handle $D^k\\times D^{n-k}$ is glued along $\\partial D^k\\times D^{n-k}\\subset \\partial M^{c-\\epsilon}$.</div>\n\n<p>So topology is built handle-by-handle. The cell that \"matters\" — the descending disk — has dimension equal to the Morse index $k$; the transverse $D^{n-k}$ is just thickening to keep things a manifold.</p>\n\n"
+          "html": "<section id=\"handle-decomp\">\n<h2>3. What happens at a critical point</h2>\n<p>Let $f$ be a Morse function on a closed manifold $M$. We look at the part of $M$ below the height $c$:</p>\n<p style=\"text-align:center\">$\\displaystyle M^c=\\{p\\in M\\mid f(p)\\le c\\} .$</p>\n<div class=\"ok\"><strong>Theorem A.</strong> If there is no critical value in the interval $[a,b]$, then $M^a$ and $M^b$ are diffeomorphic, and $M^b$ can be contracted to $M^a$.</div>\n<p><strong>Proof.</strong> We choose a Riemannian metric, that is, a way to measure lengths and angles. Then $f$ has a gradient $\\nabla f$. The part $f^{-1}([a,b])$ is compact and contains no critical points. There we take the <a href=\"./smooth-manifolds.html#bundle\">vector field</a> $-\\frac{\\nabla f}{|\\nabla f|^2}$, and we let it become $0$ a little outside of this part. Along its <a href=\"./smooth-manifolds.html#flows\">flow</a> the height decreases with the speed $1$. So after the time $b-a$ the set $M^b$ has moved exactly onto $M^a$. $\\square$</p>\n<p>So changes happen only at critical values. What does change there? We look at the most famous example, a torus that stands upright. As a square with glued sides it has the two angles $\\theta$ and $\\varphi$ as coordinates, and the height is $-(2+\\cos\\varphi)\\cos\\theta$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "morse-handle-decomp",
+          "slug": "morse-planes",
           "params": {
-            "widgetId": "w-handles",
-            "title": "Widget · sublevel sets of a height function",
-            "hint": "drag $c$ from min to max; watch handles glue on",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"h-c\">level $c$</label>\n    <input type=\"range\" id=\"h-c\" min=\"-10\" max=\"110\" value=\"-10\" step=\"1\">\n    <span class=\"pill\" id=\"h-c-out\">$c=-1.0$</span>\n    <button id=\"h-play\">play</button>\n  </div>\n  <svg id=\"h-svg\" viewBox=\"0 0 760 340\" width=\"100%\"><title>Widget · sublevel sets of a torus height function</title></svg>\n  <div class=\"readout\" id=\"h-out\"></div>\n  <p class=\"small\">Schematic of the four sublevel-set transitions for an upright torus, $f=z$: empty $\\to$ disk (0-handle, min) $\\to$ cylinder (1-handle, saddle) $\\to$ pair-of-pants/genus surface (1-handle, saddle) $\\to$ closed torus (2-handle, max). The dot in the height bar marks $c$; coloured handles are the new piece glued at each crossing.</p>",
-            "sectionComment": "§ 2 sublevel sets",
-            "bodyScript": "  const svg = document.getElementById(\"h-svg\");\n  const c = document.getElementById(\"h-c\");\n  const cOut = document.getElementById(\"h-c-out\");\n  const out = document.getElementById(\"h-out\");\n  const playBtn = document.getElementById(\"h-play\");\n  if(!svg) return;\n  // critical values normalised: 0 (min), 35 (saddle 1), 65 (saddle 2), 100 (max)\n  const crits = [\n    {v:0, k:0, name:\"minimum\"},\n    {v:35, k:1, name:\"saddle 1\"},\n    {v:65, k:1, name:\"saddle 2\"},\n    {v:100, k:2, name:\"maximum\"}\n  ];\n  function draw(){\n    svg.innerHTML = \"<title>Widget · sublevel sets of a torus height function</title>\";\n    const cval = parseFloat(c.value);\n    cOut.textContent = `c = ${(cval/10).toFixed(1)}`;\n    // height bar on left\n    const x0=70, y0=40, y1=300;\n    const yFor = v => y1 - (v/100)*(y1-y0);\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:y0,x2:x0,y2:y1,stroke:\"var(--mute)\",\"stroke-width\":2}));\n    // critical-value tick marks\n    for(const cr of crits){\n      const y = yFor(cr.v);\n      svg.appendChild(SVG(\"line\",{x1:x0-6,y1:y,x2:x0+6,y2:y,stroke:cr.k===0?\"var(--green)\":(cr.k===2?\"var(--pink)\":\"var(--yellow)\"),\"stroke-width\":2}));\n      const t = SVG(\"text\",{x:x0-12,y:y+4,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = cr.name;\n      svg.appendChild(t);\n    }\n    // current c marker\n    const cy = yFor(Math.max(0, Math.min(100, cval)));\n    svg.appendChild(SVG(\"circle\",{cx:x0,cy:cy,r:6,fill:\"var(--cyan)\",stroke:\"#111\",\"stroke-width\":1.5}));\n    // axis label\n    const ax = SVG(\"text\",{x:x0,y:y0-12,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    ax.textContent = \"f\";\n    svg.appendChild(ax);\n    // sublevel-set diagram on right\n    const dx = 280, dy = 170, dw = 380;\n    // count handles attached so far\n    let handlesAttached = crits.filter(cr => cval >= cr.v).length;\n    let label = \"\";\n    if(cval < 0){ label = \"M^c = ∅ (below min)\"; }\n    else if(handlesAttached === 1){ label = \"M^c ≃ disk D² (after 0-handle)\"; }\n    else if(handlesAttached === 2){ label = \"M^c ≃ cylinder D¹×S¹ (1-handle attached)\"; }\n    else if(handlesAttached === 3){ label = \"M^c ≃ pair-of-pants core (2nd 1-handle attached)\"; }\n    else if(handlesAttached === 4){ label = \"M^c = T² (after 2-handle)\"; }\n    // schematic shapes\n    const colorByH = [\"#0000\",\"var(--green)\",\"var(--yellow)\",\"var(--yellow)\",\"var(--pink)\"];\n    if(handlesAttached >= 1){\n      // 0-handle: disk\n      svg.appendChild(SVG(\"circle\",{cx:dx,cy:dy,r:34,fill:\"var(--panel2)\",stroke:\"var(--green)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"text\",{x:dx,y:dy+5,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"})).textContent = \"D²\";\n    }\n    if(handlesAttached >= 2){\n      // first saddle: 1-handle band stretching to right\n      svg.appendChild(SVG(\"path\",{d:`M ${dx+34} ${dy-22} q 50 -8 100 0 q 50 8 100 -2 q -10 12 0 28 q -50 14 -100 0 q -50 -14 -100 0 z`,\n        fill:\"var(--panel)\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"text\",{x:dx+150,y:dy+6,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--yellow)\"})).textContent = \"1-handle\";\n    }\n    if(handlesAttached >= 3){\n      // second saddle: pair-of-pants splitting\n      svg.appendChild(SVG(\"circle\",{cx:dx+260,cy:dy-22,r:18,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"circle\",{cx:dx+260,cy:dy+22,r:18,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"text\",{x:dx+330,y:dy,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--yellow)\"})).textContent = \"+1-handle\";\n    }\n    if(handlesAttached >= 4){\n      // 2-handle: cap onto the \"inside\" — show as filled torus icon\n      svg.appendChild(SVG(\"ellipse\",{cx:dx+170,cy:dy+90,rx:130,ry:30,fill:\"var(--panel2)\",stroke:\"var(--pink)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"ellipse\",{cx:dx+170,cy:dy+90,rx:60,ry:14,fill:\"var(--panel)\",stroke:\"var(--mute)\",\"stroke-width\":1,\"stroke-dasharray\":\"3 3\"}));\n      svg.appendChild(SVG(\"text\",{x:dx+170,y:dy+135,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--pink)\"})).textContent = \"2-handle → T²\";\n    }\n    if(handlesAttached === 0){\n      svg.appendChild(SVG(\"text\",{x:dx+150,y:dy,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"M^c = ∅\";\n    }\n    out.textContent = `${label}     handles attached: ${handlesAttached} of 4`;\n  }\n  playback(playBtn, {\n    figure: svg, slider: c, every: 60,\n    onStart: () => { if(parseFloat(c.value) >= 110) { c.value = -10; draw(); } },\n    step: () => {\n      c.value = parseFloat(c.value) + 1; draw();\n      return parseFloat(c.value) < 110;\n    }\n  });\n  c.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-mo-torus",
+            "title": "Slice by slice",
+            "hint": "choose the height $c$; blue: the part of the torus below $c$",
+            "figure": "torus",
+            "controls": "<div class=\"row\"><label for=\"mo-h\">$c$</label><input id=\"mo-h\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"-4\" aria-label=\"The height c\"><span id=\"mo-h-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds</a> · gradient flow integrates a vector field; we use it to push $M^b$ onto $M^a$.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem B.</strong> Suppose that $f^{-1}([c-\\varepsilon,c+\\varepsilon])$ contains exactly one critical point, that it has the height $c$ and the index $k$. Then for small $\\varepsilon$ the manifold $M^{c+\\varepsilon}$ arises from $M^{c-\\varepsilon}$, up to diffeomorphism, if we attach a <strong>$k$-handle</strong>: a product $D^k\\times D^{n-k}$ of two balls, which is glued along the part $\\partial D^k\\times D^{n-k}$ of its boundary.</div>\n<p>We can see this in the coordinates of Morse's lemma. The ball $D^k$ lies in the $k$ directions in which $f$ goes down. Its boundary already lies under water, and so it connects the critical point with $M^{c-\\varepsilon}$. The other directions only make it thick.</p>\n<p>On a surface there are three kinds of handles:</p>\n<ul>\n<li>A $0$-handle is a new disk. It is not glued to anything.</li>\n<li>A $1$-handle is a strip $[-1,1]\\times D^1$ that is glued at its two ends. We call it a <strong>band</strong>.</li>\n<li>A $2$-handle is a disk that is glued along its whole boundary circle.</li>\n</ul>\n<p>The smooth structure of the corners needs some care, which we leave out. A manifold that is built in this way has a <strong>handle decomposition</strong>. So each closed manifold has one, with one $k$-handle for each critical point of index $k$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cobordism.html#surgery\">Cobordism</a> · Surgery and the $h$-cobordism theorem</div>\n    <div><a href=\"./heegaard-floer.html#splittings\">Heegaard Floer &amp; knot Floer homology</a> · Heegaard splittings and diagrams</div>\n    <div><a href=\"./morse-theory.html#cerf-theory\">Morse theory</a> · Cerf theory and wall-crossing</div>\n    <div><a href=\"./morse-theory.html#cw-structure\">Morse theory</a> · CW structure from a Morse function</div>\n    <div><a href=\"./morse-theory.html#morse-smale\">Morse theory</a> · Morse–Smale gradients and transversality</div>\n    <div><a href=\"./surgery-theory.html#handles\">Surgery theory &amp; high-dimensional manifolds</a> · Handle decompositions and surgery</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -87,7 +149,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds</a> · gradient flow integrates a vector field; we use it to push $M^b$ onto $M^a$.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cobordism.html#surgery\">Cobordism</a> · Surgery and the $h$-cobordism theorem</div>\n    <div><a href=\"./heegaard-floer.html#splittings\">Heegaard Floer &amp; knot Floer homology</a> · Heegaard splittings and diagrams</div>\n    <div><a href=\"./morse-theory.html#cerf-theory\">Morse theory</a> · Cerf theory and wall-crossing</div>\n    <div><a href=\"./morse-theory.html#cw-structure\">Morse theory</a> · CW structure from a Morse function</div>\n    <div><a href=\"./morse-theory.html#morse-smale\">Morse theory</a> · Morse–Smale gradients and transversality</div>\n    <div><a href=\"./surgery-theory.html#handles\">Surgery theory &amp; high-dimensional manifolds</a> · Handle decompositions and surgery</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -96,31 +178,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cw-structure\">\n<h2>3. CW structure</h2>\n<p>A $k$-handle $D^k\\times D^{n-k}$ deformation-retracts onto its <strong>core disk</strong> $D^k\\times\\{0\\}$. Iterating Theorem B and contracting each handle to its core, the manifold $M$ has the homotopy type of a CW complex with one cell of dimension $k$ for every critical point of $f$ of Morse index $k$.</p>\n\n<div class=\"note\"><strong>CW theorem (Milnor).</strong> Every closed smooth manifold $M$ admitting a Morse function $f$ is homotopy equivalent to a CW complex with one $k$-cell for each index-$k$ critical point of $f$.</div>\n\n<p>This is the bridge from differential to algebraic topology: smooth analysis (Morse theory) computes the same invariants as cellular methods (CW homology). Concrete consequence — the Euler characteristic\n$$\\chi(M) \\;=\\; \\sum_k (-1)^k c_k(f)$$\nwhere $c_k(f)$ counts the index-$k$ critical points. Independent of the Morse function chosen.</p>\n\n"
+          "html": "<section id=\"cw-structure\">\n<h2>4. Where are the bands attached?</h2>\n<p>The numbers of handles do not determine the surface. It also matters where and how they are glued. If the two ends of a band lie on different pieces, then the band joins the pieces. If they lie on the same piece, then a new loop is formed. In the figure we start with one disk and attach two bands. At the end we close each boundary circle with a disk.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "morse-cw-cells",
+          "slug": "morse-planes",
           "params": {
-            "widgetId": "w-cw",
-            "title": "Widget · matching critical points to cells",
-            "hint": "click a critical point on the torus to highlight its cell",
-            "bodyMarkup": "  <svg id=\"cw-svg\" viewBox=\"0 0 760 344\" width=\"100%\"><title>Widget · critical points to CW cells</title></svg>\n  <div class=\"readout\" id=\"cw-out\">click a critical point</div>\n  <p class=\"small\">Left: torus with the four critical points of the standard height function (one min, two saddles, one max). Right: corresponding CW structure on $T^2$ with one 0-cell, two 1-cells, and one 2-cell. Clicking matches the index-$k$ critical point to its $k$-cell.</p>",
-            "sectionComment": "§ 3 CW structure matching",
-            "bodyScript": "  const svg = document.getElementById(\"cw-svg\");\n  const out = document.getElementById(\"cw-out\");\n  if(!svg) return;\n  // four critical points on torus (left), four cells on right\n  const cps = [\n    {x:160, y:90,  k:2, label:\"max\", color:\"var(--pink)\"},\n    {x:160, y:230, k:0, label:\"min\", color:\"var(--green)\"},\n    {x:80,  y:160, k:1, label:\"saddle a\", color:\"var(--yellow)\"},\n    {x:240, y:160, k:1, label:\"saddle b\", color:\"var(--yellow)\"}\n  ];\n  // CW cells on right (square model of T²)\n  const sx=440, sy=80, sw=220;\n  // 0-cell at corners; 1-cells = top/bottom and left/right edges; 2-cell = interior\n  function highlight(idx){\n    svg.innerHTML = \"<title>Widget · critical points to CW cells</title>\";\n    // draw outline torus on left\n    svg.appendChild(SVG(\"ellipse\",{cx:160,cy:160,rx:110,ry:75,fill:\"var(--panel2)\",stroke:\"var(--blue)\",\"stroke-width\":1.5}));\n    svg.appendChild(SVG(\"ellipse\",{cx:160,cy:160,rx:50,ry:30,fill:\"var(--panel)\",stroke:\"var(--mute)\",\"stroke-width\":1,\"stroke-dasharray\":\"3 3\"}));\n    // critical points\n    cps.forEach((p,i)=>{\n      const isHi = (idx===i);\n      svg.appendChild(SVG(\"circle\",{cx:p.x,cy:p.y,r:isHi?10:7,fill:p.color,stroke:\"#111\",\"stroke-width\":1.5,style:\"cursor:pointer\",\n        \"data-idx\":i}));\n      const t = SVG(\"text\",{x:p.x,y:p.y-14,\"text-anchor\":\"middle\",\"font-size\":11,fill:p.color,style:\"pointer-events:none\"});\n      t.textContent = `${p.label} (k=${p.k})`;\n      svg.appendChild(t);\n    });\n    // CW square\n    // 2-cell (interior) — highlighted if max selected\n    const twoCellHi = (idx>=0 && cps[idx].k===2);\n    svg.appendChild(SVG(\"rect\",{x:sx,y:sy,width:sw,height:sw,\n      fill: twoCellHi ? \"color-mix(in srgb, var(--pink) 25%, transparent)\" : \"var(--panel2)\",\n      stroke:\"var(--mute)\",\"stroke-width\":1}));\n    if(twoCellHi){\n      svg.appendChild(SVG(\"text\",{x:sx+sw/2,y:sy+sw/2+4,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--pink)\",\"font-weight\":600})).textContent = \"2-cell\";\n    }\n    // 1-cells: top/bottom (saddle a), left/right (saddle b). Each pair is identified.\n    const aHi = (idx>=0 && cps[idx].label===\"saddle a\");\n    const bHi = (idx>=0 && cps[idx].label===\"saddle b\");\n    // top\n    svg.appendChild(SVG(\"line\",{x1:sx,y1:sy,x2:sx+sw,y2:sy,stroke:aHi?\"var(--yellow)\":\"var(--mute)\",\"stroke-width\":aHi?4:2}));\n    // bottom\n    svg.appendChild(SVG(\"line\",{x1:sx,y1:sy+sw,x2:sx+sw,y2:sy+sw,stroke:aHi?\"var(--yellow)\":\"var(--mute)\",\"stroke-width\":aHi?4:2}));\n    // left\n    svg.appendChild(SVG(\"line\",{x1:sx,y1:sy,x2:sx,y2:sy+sw,stroke:bHi?\"var(--yellow)\":\"var(--mute)\",\"stroke-width\":bHi?4:2}));\n    // right\n    svg.appendChild(SVG(\"line\",{x1:sx+sw,y1:sy,x2:sx+sw,y2:sy+sw,stroke:bHi?\"var(--yellow)\":\"var(--mute)\",\"stroke-width\":bHi?4:2}));\n    // arrows on edges to show identification\n    svg.appendChild(SVG(\"text\",{x:sx+sw/2,y:sy-6,\"text-anchor\":\"middle\",\"font-size\":11,fill:aHi?\"var(--yellow)\":\"var(--mute)\"})).textContent = \"a\";\n    svg.appendChild(SVG(\"text\",{x:sx+sw/2,y:sy+sw+16,\"text-anchor\":\"middle\",\"font-size\":11,fill:aHi?\"var(--yellow)\":\"var(--mute)\"})).textContent = \"a\";\n    svg.appendChild(SVG(\"text\",{x:sx-12,y:sy+sw/2+4,\"text-anchor\":\"middle\",\"font-size\":11,fill:bHi?\"var(--yellow)\":\"var(--mute)\"})).textContent = \"b\";\n    svg.appendChild(SVG(\"text\",{x:sx+sw+12,y:sy+sw/2+4,\"text-anchor\":\"middle\",\"font-size\":11,fill:bHi?\"var(--yellow)\":\"var(--mute)\"})).textContent = \"b\";\n    // 0-cells (4 corners but identified to one)\n    const minHi = (idx>=0 && cps[idx].k===0);\n    [[sx,sy],[sx+sw,sy],[sx,sy+sw],[sx+sw,sy+sw]].forEach(([cx,cy])=>{\n      svg.appendChild(SVG(\"circle\",{cx,cy,r:minHi?7:5,fill:minHi?\"var(--green)\":\"var(--mute)\",stroke:\"#111\",\"stroke-width\":1}));\n    });\n    if(minHi){\n      svg.appendChild(SVG(\"text\",{x:sx+sw/2,y:sy+sw+38,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--green)\"})).textContent = \"0-cell (corners identified)\";\n    }\n    // labels\n    svg.appendChild(SVG(\"text\",{x:160,y:30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"T² with critical points\";\n    svg.appendChild(SVG(\"text\",{x:sx+sw/2,y:60,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"CW model: aba⁻¹b⁻¹\";\n  }\n  highlight(-1);\n  svg.addEventListener(\"click\", (ev)=>{\n    const t = ev.target;\n    if(t && t.dataset && t.dataset.idx !== undefined){\n      const i = parseInt(t.dataset.idx,10);\n      const p = cps[i];\n      out.textContent = `${p.label} (Morse index ${p.k}) ↔ ${p.k}-cell highlighted on the right`;\n      highlight(i);\n    }\n  });"
+            "widgetId": "w-mo-bands",
+            "title": "Build a surface",
+            "hint": "drag the ends of the yellow and the violet band, and twist them",
+            "figure": "bands",
+            "controls": "<div class=\"row\" id=\"mo-t1\" role=\"group\" aria-label=\"The yellow band\"><span class=\"small\">yellow</span><button type=\"button\" data-v=\"0\">straight</button><button type=\"button\" data-v=\"1\">twisted</button></div><div class=\"row\" id=\"mo-t2\" role=\"group\" aria-label=\"The violet band\"><span class=\"small\">violet</span><button type=\"button\" data-v=\"0\">straight</button><button type=\"button\" data-v=\"1\">twisted</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For homotopy theory the thickness of a handle does not matter. We can contract $D^k\\times D^{n-k}$ to its core $D^k\\times\\{0\\}$, a <strong>cell</strong> of dimension $k$. A space that is built from cells, where each cell is glued along its boundary to cells of lower dimension, is called a <strong>CW complex</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f$ be a Morse function on a closed manifold $M$. Then $M$ is homotopy equivalent to a CW complex with exactly one cell of dimension $k$ for each critical point of index $k$.</div>\n<p>Let $c_k$ be the number of critical points of index $k$. The Euler characteristic of a CW complex is the number of its cells, with alternating signs. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\chi(M)=\\sum_{k=0}^n(-1)^kc_k .$</p>\n<p>The left side does not depend on $f$. For the torus we get $1-2+1=0$, and for each function on the sphere the number of minima minus the number of saddles plus the number of maxima is $2$. A closed orientable surface with $g$ holes, that is, of <strong>genus</strong> $g$, has the Euler characteristic $2-2g$. The sphere has the genus $0$ and the torus the genus $1$.</p>\n<p><strong>Turn it upside down.</strong> The function $-f$ has the same critical points, and the index $k$ becomes $n-k$. So each handle decomposition gives a second one, in which the $k$-handles are $(n-k)$-handles. If $n$ is odd, then we get $\\chi(M)=-\\chi(M)$, so $\\chi(M)=0$. This is one side of <a href=\"./cohomology-and-duality.html#poincare-duality\">Poincaré duality</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#morse-homology\">Morse theory</a> · Morse homology</div>\n    <div><a href=\"./morse-theory.html#inequalities\">Morse theory</a> · Morse inequalities</div>\n    <div><a href=\"./singularity-theory.html#fibre\">Singularity theory</a> · The Milnor fibre and the link</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -129,7 +214,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#morse-homology\">Morse theory</a> · Morse homology</div>\n    <div><a href=\"./morse-theory.html#inequalities\">Morse theory</a> · Morse inequalities</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -138,134 +243,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"inequalities\">\n<h2>4. Morse inequalities</h2>\n<p>Let $b_k(M)=\\mathrm{rank}\\,H_k(M;\\mathbb{Q})$ be the $k$-th Betti number. Since $b_k(M)$ is bounded above by the rank of $C_k$ in any cellular chain complex, we get the <strong>weak Morse inequalities</strong>:\n$$b_k(M) \\;\\le\\; c_k(f) \\quad \\text{for every } k.$$\nThe <strong>strong Morse inequalities</strong> sharpen this:\n$$\\sum_{k\\le j} (-1)^{j-k}\\bigl(c_k(f) - b_k(M)\\bigr) \\;\\ge\\; 0 \\quad \\text{for every } j,$$\nwith equality at $j=n$ (Euler–Poincaré: the alternating sum equals $\\chi(M)$).</p>\n\n"
+          "html": "<section id=\"inequalities\">\n<h2>5. How many critical points are necessary?</h2>\n<p>We begin with the simplest closed manifold, the circle. Draw a function on it. A minimum has the index $0$ and a maximum the index $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "morse-betti-counts",
+          "slug": "morse-planes",
           "params": {
-            "widgetId": "w-ineq",
-            "title": "Widget · Betti vs Morse counts on $\\Sigma_g$",
-            "hint": "drag $g$; see how counts grow",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"ineq-g\">genus $g$</label>\n    <input type=\"range\" id=\"ineq-g\" min=\"0\" max=\"4\" value=\"2\" step=\"1\">\n    <span class=\"pill\" id=\"ineq-g-out\">$g=2$</span>\n  </div>\n  <svg id=\"ineq-svg\" viewBox=\"0 0 760 280\" width=\"100%\"><title>Widget · Betti numbers vs Morse counts on a genus-g surface</title></svg>\n  <div class=\"readout\" id=\"ineq-out\"></div>\n  <p class=\"small\">Bar chart per index: $b_0=1$, $b_1=2g$, $b_2=1$ (Betti numbers of $\\Sigma_g$), and minimal $c_k = b_k$ for the standard height function on the obvious embedding. Equality everywhere — the standard height function is <em>perfect</em>. The Euler characteristic $\\chi(\\Sigma_g)=2-2g$ falls out as $1 - 2g + 1$.</p>",
-            "sectionComment": "§ 4 Morse inequalities bar chart",
-            "bodyScript": "  const svg = document.getElementById(\"ineq-svg\");\n  const g = document.getElementById(\"ineq-g\");\n  const gOut = document.getElementById(\"ineq-g-out\");\n  const out = document.getElementById(\"ineq-out\");\n  if(!svg) return;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Betti numbers vs Morse counts on a genus-g surface</title>\";\n    const G = parseInt(g.value, 10);\n    gOut.textContent = `g=${G}`;\n    const b = [1, 2*G, 1];\n    const c = [1, 2*G, 1];\n    const chi = b[0] - b[1] + b[2];\n    // chart\n    const x0=60, y0=40, w=620, h=200, by=y0+h;\n    const maxV = Math.max(2, b[1], 4);\n    const barW = 60;\n    const groupGap = 30;\n    const groupW = barW*2 + 12;\n    const startX = 130;\n    for(let k=0;k<3;k++){\n      const cx = startX + k*(groupW + groupGap);\n      // Betti\n      const bH = (b[k]/maxV)*h*0.8;\n      svg.appendChild(SVG(\"rect\",{x:cx,y:by-bH,width:barW,height:bH,fill:\"var(--cyan)\",stroke:\"#111\"}));\n      svg.appendChild(SVG(\"text\",{x:cx+barW/2,y:by-bH-6,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--cyan)\"})).textContent = `b${k}=${b[k]}`;\n      // Morse\n      const cH = (c[k]/maxV)*h*0.8;\n      svg.appendChild(SVG(\"rect\",{x:cx+barW+12,y:by-cH,width:barW,height:cH,fill:\"var(--yellow)\",stroke:\"#111\"}));\n      svg.appendChild(SVG(\"text\",{x:cx+barW+12+barW/2,y:by-cH-6,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--yellow)\"})).textContent = `c${k}=${c[k]}`;\n      // index label\n      svg.appendChild(SVG(\"text\",{x:cx+groupW/2,y:by+18,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\"})).textContent = `index ${k}`;\n    }\n    // axis\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:by,x2:x0+w,y2:by,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    // legend\n    svg.appendChild(SVG(\"rect\",{x:580,y:50,width:14,height:14,fill:\"var(--cyan)\"}));\n    svg.appendChild(SVG(\"text\",{x:600,y:62,\"font-size\":12,fill:\"var(--cyan)\"})).textContent = \"b_k (Betti)\";\n    svg.appendChild(SVG(\"rect\",{x:580,y:72,width:14,height:14,fill:\"var(--yellow)\"}));\n    svg.appendChild(SVG(\"text\",{x:600,y:84,\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"c_k (Morse)\";\n    out.textContent = `Σ_g, g=${G}:  b = (${b.join(\", \")}),  c = (${c.join(\", \")}),  χ = ${chi}.   Equality b_k = c_k everywhere → standard height function is perfect.`;\n  }\n  g.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-mo-circle",
+            "title": "A function on a circle",
+            "hint": "drag the eight points; green: minimum; pink: maximum",
+            "figure": "circle"
           }
         },
         {
           "type": "raw",
-          "html": "\n  <p>The counts above are read off a fixed family. Now draw the Morse function yourself. The strip below is a circle — left and right edges glued — and you sketch a height function $f\\colon S^1 \\to \\mathbb{R}$ on it. The widget marks every local minimum (green) and maximum (pink) of the cyclic function and reports the count. Try to draw a function with more maxima than minima: you can’t. On a circle ups and downs must alternate, so $\\#\\mathrm{min} - \\#\\mathrm{max} = \\chi(S^1) = 0$ — the Morse <em>equality</em> $\\sum_i (-1)^i c_i = \\chi$ enforced by your own hand. The weak inequalities ride along: $c_0 \\ge b_0 = 1$ and $c_1 \\ge b_1 = 1$ — no minimum-free and no maximum-free functions exist. (The sketch is piecewise-linear; read each direction-change as the critical point of the smooth Morse function it perturbs to, and a plateau counts once.)</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "sketch-curve-2d",
-          "params": {
-            "widgetId": "w-morse-sketch",
-            "svgId": "morse-sketch-svg",
-            "outputId": "morse-sketch-out",
-            "title": "Draw the height function — χ(S¹) = 0 is not optional",
-            "hint": "drag across the strip to sketch $f$ on the circle (the edges are glued — a cliff at the seam is just a steep stretch of the cyclic function); green = minima, pink = maxima. Add wiggles, carve plateaus, build cliffs — #min &minus; #max stays 0",
-            "svgTitle": "A sketchable height function on the circle whose local minima and maxima are counted live, demonstrating that their difference is always the Euler characteristic zero",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "samples": 72,
-            "x0": 0,
-            "x1": 1,
-            "ymin": -1,
-            "ymax": 1,
-            "initialY": [
-              0,
-              0.053,
-              0.106,
-              0.157,
-              0.208,
-              0.257,
-              0.304,
-              0.348,
-              0.39,
-              0.429,
-              0.464,
-              0.496,
-              0.524,
-              0.548,
-              0.567,
-              0.582,
-              0.593,
-              0.599,
-              0.6,
-              0.596,
-              0.588,
-              0.575,
-              0.558,
-              0.536,
-              0.511,
-              0.481,
-              0.447,
-              0.41,
-              0.37,
-              0.326,
-              0.281,
-              0.233,
-              0.183,
-              0.132,
-              0.079,
-              0.027,
-              -0.027,
-              -0.079,
-              -0.132,
-              -0.183,
-              -0.233,
-              -0.281,
-              -0.326,
-              -0.37,
-              -0.41,
-              -0.447,
-              -0.481,
-              -0.511,
-              -0.536,
-              -0.558,
-              -0.575,
-              -0.588,
-              -0.596,
-              -0.6,
-              -0.599,
-              -0.593,
-              -0.582,
-              -0.567,
-              -0.548,
-              -0.524,
-              -0.496,
-              -0.464,
-              -0.429,
-              -0.39,
-              -0.348,
-              -0.304,
-              -0.257,
-              -0.208,
-              -0.157,
-              -0.106,
-              -0.053,
-              0
-            ],
-            "bodyScript": "\n  // The sketch domain [0,1] is read as the CIRCLE: index i mod M, so the\n  // left and right edges are glued (a height jump at the seam is just a\n  // steep stretch of the cyclic function). Critical points = sign\n  // alternations of the cyclic discrete derivative after collapsing\n  // plateaus; on a cycle ups and downs alternate, so #min = #max always:\n  // chi(S^1) = 0, live and unbreakable.\n  function draw(ys){\n    G.innerHTML='';\n    // plot the sketched curve\n    var d2='';\n    for(var i=0;i<M;i++){ d2+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(ys[i]).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--cyan)','stroke-width':2,'pointer-events':'none'}));\n    // glue seam indicator\n    G.appendChild(SVG('line',{x1:X(M-1),y1:Y(ys[M-1]),x2:X(M-1)+8,y2:Y(ys[0]),stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'2 3',opacity:0.7,'pointer-events':'none'}));\n    var lg=SVG('text',{x:X(0)+4,y:Y(1)-6,'font-size':11,fill:'var(--mute)','pointer-events':'none'});\n    lg.textContent='left and right edges are glued: f lives on the circle'; G.appendChild(lg);\n    // collapse plateaus into runs (cyclic)\n    var runs=[]; // {start, len, v}\n    for(var i2=0;i2<M;i2++){\n      if(runs.length&&Math.abs(ys[i2]-runs[runs.length-1].v)<0.003){ runs[runs.length-1].len++; } // half-pixel tolerance: hand-drawn plateaus jitter\n      else runs.push({start:i2,len:1,v:ys[i2]});\n    }\n    if(runs.length>1&&Math.abs(runs[0].v-runs[runs.length-1].v)<0.003){\n      runs[0].start=runs[runs.length-1].start; runs[0].len+=runs[runs.length-1].len; runs.pop();\n    }\n    var R2=runs.length;\n    if(R2<2){\n      out.innerHTML='<span class=\"bad\">flat \\u2014 every point is critical, so this is not a Morse function; sketch a wiggle</span>';\n      return;\n    }\n    var mins=[], maxs=[];\n    for(var r=0;r<R2;r++){\n      var prev=runs[(r-1+R2)%R2].v, cur=runs[r].v, next=runs[(r+1)%R2].v;\n      var mid=(runs[r].start+Math.floor(runs[r].len/2))%M;\n      if(cur<prev&&cur<next) mins.push(mid);\n      else if(cur>prev&&cur>next) maxs.push(mid);\n    }\n    mins.forEach(function(i3){ G.appendChild(SVG('circle',{cx:X(i3),cy:Y(ys[i3]),r:5,fill:'var(--green)','pointer-events':'none'})); });\n    maxs.forEach(function(i3){ G.appendChild(SVG('circle',{cx:X(i3),cy:Y(ys[i3]),r:5,fill:'var(--pink)','pointer-events':'none'})); });\n    var k=mins.length, K=maxs.length;\n    var msg='#minima (green) = <b>'+k+'</b> \\u00b7 #maxima (pink) = <b>'+K+'</b> \\u00b7 #min \\u2212 #max = <b>'+(k-K)+'</b>';\n    if(k===K&&k>=1){\n      msg+=' = \\u03c7(S\\u00b9) \\u2014 <span class=\"ok\">every wiggle you draw creates a min\\u2013max PAIR; the difference is topological, not yours to choose</span>';\n      msg+=' \\u00b7 Morse inequalities: c\\u2080 = '+k+' \\u2265 b\\u2080 = 1 and c\\u2081 = '+K+' \\u2265 b\\u2081 = 1 \\u2713';\n    } else if(k!==K){\n      // unreachable for a cyclic sequence (ups and downs must alternate) — defensive only\n      msg+=' \\u2014 unexpected state; hit Reset';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-morse-sketch"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>A Morse function can have many more critical points than necessary, but not fewer than a certain number. Let $b_k$ be the <a href=\"./algebraic-topology.html#homology\">Betti numbers</a> of $M$ with coefficients in a field $F$, that is, $b_k=\\dim H_k(M;F)$.</p>\n<div class=\"ok\"><strong>Morse inequalities.</strong> For each Morse function on a closed manifold and each $k$\n<p style=\"text-align:center\">$\\displaystyle c_k\\ge b_k .$</p>\nMore precisely, for each $j$\n<p style=\"text-align:center\">$\\displaystyle c_j-c_{j-1}+c_{j-2}-\\dots\\pm c_0\\ \\ge\\ b_j-b_{j-1}+b_{j-2}-\\dots\\pm b_0 .$</p></div>\n<p><strong>Proof.</strong> The homology of a CW complex is the homology of a complex of vector spaces $C_k$ with $\\dim C_k=c_k$ and boundary maps $\\partial_k\\colon C_k\\to C_{k-1}$. Let $r_k$ be the rank of $\\partial_k$. The kernel of $\\partial_k$ has the dimension $c_k-r_k$, and we divide by an image of dimension $r_{k+1}$. So $b_k=c_k-r_k-r_{k+1}$, or</p>\n<p style=\"text-align:center\">$\\displaystyle c_k-b_k=r_k+r_{k+1}\\ge0 .$</p>\n<p>In the alternating sum for $j$ almost all ranks cancel, and $r_{j+1}\\ge0$ remains. $\\square$</p>\n<p><strong>Example.</strong> A closed orientable surface of genus $g$ has the Betti numbers $1,2g,1$. So each Morse function on it has at least $2g+2$ critical points, and at least $2g$ of them are saddles.</p>\n<p>The result depends on the field. The projective plane has the Betti numbers $1,0,0$ over $\\mathbb Q$, but $1,1,1$ over $\\mathbb Z/2$. So each Morse function on it has at least three critical points. With rational numbers we would not see this.</p>\n<p>A Morse function with $c_k=b_k$ for all $k$ is called <strong>perfect</strong> for this field. For example, on $\\mathbb{CP}^n$ take</p>\n<p style=\"text-align:center\">$\\displaystyle f([z_0:\\dots:z_n])=\\frac{\\sum_jj\\,|z_j|^2}{\\sum_j|z_j|^2} .$</p>\n<p>Its critical points are the $n+1$ points where only one coordinate is not $0$. At the $j$-th point the function decreases in the directions of the coordinates $z_0,\\dots,z_{j-1}$. These are $j$ complex directions, so the index is $2j$. All indices are even, hence there are no two critical points whose indices differ by $1$. So all boundary maps are $0$, and we have found the homology of $\\mathbb{CP}^n$ without any calculation: $\\mathbb Z$ in the degrees $0,2,\\dots,2n$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>A Morse function with $c_k(f)=b_k(M)$ for all $k$ is called <strong>perfect</strong>. Perfect Morse functions exist on $\\mathbb{C}P^n$, on flag varieties, and on compact Lie groups (Bott). They do <em>not</em> exist on every manifold: the strong inequalities can be strict.</p>\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Algebraic topology</a> · singular homology and Betti numbers.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#applications\">Morse theory</a> · Applications and generalisations</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -274,7 +278,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Algebraic topology</a> · singular homology and Betti numbers.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#applications\">Morse theory</a> · Applications and generalisations</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -283,35 +307,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"morse-homology\">\n<h2>5. Morse homology</h2>\n<p>The Morse inequalities motivate a chain complex whose generators <em>are</em> the critical points. Pick a Riemannian metric $g$ on $M$ so that $-\\nabla f$ has integral curves, and assume $(f,g)$ is a <strong>Morse–Smale</strong> pair: stable and unstable manifolds of critical points intersect transversally.</p>\n\n<p>Define\n$$C_k(f) \\;=\\; \\mathbb{Z}\\langle\\,p \\in \\mathrm{Crit}(f) : \\ind(p)=k\\,\\rangle.$$\nFor $\\ind(p)=k$ and $\\ind(q)=k-1$ the moduli space of unparameterised gradient trajectories from $p$ to $q$ is a finite set (under Morse–Smale + <a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">compactness</a>); count signed:\n$$\\partial p \\;=\\; \\sum_{\\ind(q)=k-1} \\#\\mathcal{M}(p,q) \\cdot q.$$</p>\n\n<div class=\"note\"><strong>Theorem.</strong> $\\partial^2 = 0$, and the resulting homology $HM_*(M;f,g)$ is independent of the Morse–Smale pair; there is a canonical isomorphism\n$$HM_*(M) \\;\\cong\\; H_*(M;\\mathbb{Z}).$$</div>\n\n"
+          "html": "<section id=\"morse-homology\">\n<h2>6. Count the lines of descent</h2>\n<p>The numbers $c_k$ give only inequalities. Can we find the boundary maps $\\partial_k$ too, and so the homology itself? We go back to the landscape. From a pass, water flows down on two sides. Each of the two lines ends in a valley.</p>\n<p>We choose a direction on the line from $A$ over the pass $s$ to $B$. Then the boundary of $s$ should be the end minus the start, $B-A$. For $t$ we do the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "morse-gradient-flow",
+          "slug": "morse-planes",
           "params": {
-            "widgetId": "w-flow",
-            "title": "Widget · gradient flow lines on the torus",
-            "hint": "click a saddle to see its descending and ascending trajectories",
-            "bodyMarkup": "  <svg id=\"fl-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · gradient flow on the torus</title></svg>\n  <div class=\"readout\" id=\"fl-out\">click a saddle</div>\n  <p class=\"small\">For the upright torus $T^2$ with $f=z$: from each saddle, two trajectories descend to the minimum (canceling in pairs over $\\mathbb{Z}/2$) and two ascend to the maximum. The Morse complex is $\\mathbb{Z}^1 \\xleftarrow{0} \\mathbb{Z}^2 \\xleftarrow{0} \\mathbb{Z}^1$; Morse homology equals singular homology of $T^2$: $H_0=\\mathbb{Z}, H_1=\\mathbb{Z}^2, H_2=\\mathbb{Z}$.</p>",
-            "sectionComment": "§ 5 gradient flow on torus",
-            "bodyScript": "  const svg = document.getElementById(\"fl-svg\");\n  const out = document.getElementById(\"fl-out\");\n  if(!svg) return;\n  const cx=380, cy=160, R=130, r=46;\n  const max = {x:cx, y:cy-r-50, label:\"max\", color:\"var(--pink)\"};\n  const min = {x:cx, y:cy+r+50, label:\"min\", color:\"var(--green)\"};\n  const sad1 = {x:cx-R, y:cy, label:\"saddle a\", color:\"var(--yellow)\"};\n  const sad2 = {x:cx+R, y:cy, label:\"saddle b\", color:\"var(--yellow)\"};\n  function draw(highlight){\n    svg.innerHTML = \"<title>Widget · gradient flow on the torus</title>\";\n    // outer torus\n    svg.appendChild(SVG(\"ellipse\",{cx,cy,rx:R+r,ry:r+10,fill:\"var(--panel2)\",stroke:\"var(--blue)\",\"stroke-width\":1.5}));\n    svg.appendChild(SVG(\"ellipse\",{cx,cy,rx:R-r,ry:r-26,fill:\"var(--panel)\",stroke:\"var(--mute)\",\"stroke-width\":1,\"stroke-dasharray\":\"3 3\"}));\n    // draw flow lines from selected saddle (or all)\n    function flowsFromSaddle(s){\n      // descending: two trajectories to min\n      drawArrow(svg,[s.x,s.y],[min.x-30,min.y],{color:\"var(--green)\",curve:30,markerId:\"arr-down1\",width:1.5,label:\"−∇f\"});\n      drawArrow(svg,[s.x,s.y],[min.x+30,min.y],{color:\"var(--green)\",curve:-30,markerId:\"arr-down2\",width:1.5});\n      // ascending: two trajectories to max\n      drawArrow(svg,[s.x,s.y],[max.x-30,max.y],{color:\"var(--pink)\",curve:-30,markerId:\"arr-up1\",width:1.5,label:\"+∇f\"});\n      drawArrow(svg,[s.x,s.y],[max.x+30,max.y],{color:\"var(--pink)\",curve:30,markerId:\"arr-up2\",width:1.5});\n    }\n    if(highlight===\"a\") flowsFromSaddle(sad1);\n    else if(highlight===\"b\") flowsFromSaddle(sad2);\n    // critical points\n    [max,min,sad1,sad2].forEach(p=>{\n      svg.appendChild(SVG(\"circle\",{cx:p.x,cy:p.y,r:8,fill:p.color,stroke:\"#111\",\"stroke-width\":1.5,style:\"cursor:pointer\",\"data-label\":p.label}));\n      const t = SVG(\"text\",{x:p.x,y:p.y-14,\"text-anchor\":\"middle\",\"font-size\":11,fill:p.color,style:\"pointer-events:none\"});\n      t.textContent = p.label;\n      svg.appendChild(t);\n    });\n    // chain complex display\n    const cy2 = 290;\n    svg.appendChild(SVG(\"text\",{x:cx,y:cy2,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"Morse complex:  ℤ¹  ←0—  ℤ² (saddles)  ←0—  ℤ¹     →  HM_*(T²) = ℤ, ℤ², ℤ\";\n  }\n  svg.addEventListener(\"click\", ev => {\n    const t = ev.target;\n    if(t && t.dataset && t.dataset.label){\n      const lbl = t.dataset.label;\n      if(lbl === \"saddle a\"){ draw(\"a\"); out.textContent = \"Saddle a: 2 descending trajectories → minimum, 2 ascending → maximum. Boundary count over ℤ/2 is 0.\"; }\n      else if(lbl === \"saddle b\"){ draw(\"b\"); out.textContent = \"Saddle b: 2 descending trajectories → minimum, 2 ascending → maximum. Same picture, independent generator of H_1.\"; }\n      else { draw(null); out.textContent = `${lbl}: click a saddle to see its trajectories.`; }\n    }\n  });\n  draw(null);"
+            "widgetId": "w-mo-descent",
+            "title": "From the passes to the valleys",
+            "hint": "choose how often we take the passes, $u=xs+yt$; yellow: the lines that belong to $u$",
+            "figure": "descent",
+            "controls": "<div class=\"row\"><label for=\"mo-x\">$x$</label><input id=\"mo-x\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number x\"><span id=\"mo-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-y\">$y$</label><input id=\"mo-y\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The number y\"><span id=\"mo-y-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Differential forms</a> · the dual story is de Rham cohomology; perfect Morse functions match Hodge theory.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The general construction is the same. We need a Riemannian metric on $M$. A <strong>line of descent</strong> is a solution of $\\gamma'=-\\nabla f(\\gamma)$. For $t\\to\\pm\\infty$ it approaches critical points $p$ and $q$, and we say that it goes from $p$ to $q$. For a suitable metric there are only finitely many such lines if the index of $q$ is smaller by $1$ than the index of $p$. The next section explains when this is true.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Morse complex</strong> of $f$ has the group $C_k$ of integer combinations of the critical points of index $k$. The boundary map is\n<p style=\"text-align:center\">$\\displaystyle \\partial p=\\sum_qn(p,q)\\,q ,$</p>\nwhere $q$ runs over the critical points of index $k-1$, and $n(p,q)$ is the number of the lines from $p$ to $q$, counted with signs.</div>\n<p>The signs come from orientations. For each critical point $p$ we choose an orientation of the $k$ directions of descent. Modulo $2$ we do not need them.</p>\n<div class=\"ok\"><strong>Theorem.</strong> We have $\\partial\\circ\\partial=0$, and the homology of the Morse complex is isomorphic to $H_*(M;\\mathbb Z)$. So it depends neither on $f$ nor on the metric.</div>\n<p><strong>Example.</strong> On the circle, let $f$ have one minimum $q$ and one maximum $p$. Two lines go from $p$ to $q$, and they arrive from opposite sides. So they have opposite signs, and $\\partial p=q-q=0$. We get $H_0=\\mathbb Z$ and $H_1=\\mathbb Z$.</p>\n<p><strong>Example.</strong> On the projective plane there is a Morse function with one critical point of each index $0,1,2$; we will see it in section 8. The two lines from the saddle $s$ to the minimum have opposite signs. But the two lines from the maximum $m$ to the saddle have the <em>same</em> sign, and $\\partial m=\\pm2s$. So $H_1=\\mathbb Z/2$ and $H_2=0$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#applications\">Morse theory</a> · Applications and generalisations</div>\n    <div><a href=\"./morse-theory.html#morse-smale\">Morse theory</a> · Morse–Smale gradients and transversality</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -320,41 +343,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "applications",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications and generalisations</h2>\n<p>Even before Morse homology, the theory has bite.</p>\n\n<h3>Reeb's sphere theorem</h3>\n<p>If a closed connected $M^n$ admits a Morse function with exactly two critical points, then $M$ is homeomorphic to $S^n$. (The two critical points must be a min and a max — index $0$ and $n$ — so $M$ is two disks glued along their common boundary.) This was Milnor's route to the <em>exotic 7-spheres</em>: certain $S^3$-bundles over $S^4$ admit such a \"two-critical-point\" $f$ but are not <em>diffeomorphic</em> to the standard $S^7$.</p>\n\n<h3>$S^2$ vs $\\mathbb{R}P^2$</h3>\n<p>A direct contrast. The standard height function on $S^2$ has 2 critical points: indices $0,2$, so $\\chi(S^2)=1-0+1=2$. The minimal Morse function on $\\mathbb{R}P^2$ has 3 critical points: indices $0,1,2$, giving $\\chi(\\mathbb{R}P^2)=1-1+1=1$. The extra index-$1$ critical point is not optional: $\\mathbb{R}P^2$ is non-orientable, $b_1(\\mathbb{R}P^2;\\mathbb{Q})=0$ but the $\\mathbb{Z}/2$ Betti number is $1$, and Morse counts respect that.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "morse-sphere-vs-rp2",
-          "params": {
-            "widgetId": "w-app",
-            "title": "Widget · $S^2$ vs $\\mathbb{RP}^2$ via Morse counts",
-            "hint": "toggle",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"app-s2\" class=\"active\">$S^2$</button>\n    <button id=\"app-rp2\">$\\mathbb{RP}^2$</button>\n  </div>\n  <svg id=\"app-svg\" viewBox=\"0 0 760 280\" width=\"100%\"><title>Widget · S^2 vs RP^2 Morse decompositions</title></svg>\n  <div class=\"readout\" id=\"app-out\"></div>\n  <p class=\"small\">$S^2$ as a CW complex: one 0-cell + one 2-cell, $\\chi=2$. $\\mathbb{RP}^2$ as a CW complex: one 0-cell + one 1-cell + one 2-cell, $\\chi=1$. The 1-cell is the Möbius core that distinguishes $\\mathbb{RP}^2$ from the sphere.</p>",
-            "sectionComment": "§ 6 S^2 vs RP^2",
-            "bodyScript": "  const svg = document.getElementById(\"app-svg\");\n  const out = document.getElementById(\"app-out\");\n  const bS = document.getElementById(\"app-s2\");\n  const bR = document.getElementById(\"app-rp2\");\n  if(!svg) return;\n  function draw(mode){\n    svg.innerHTML = \"<title>Widget · S² vs RP² Morse decompositions</title>\";\n    // left: critical-point list\n    const lx=120, ly=60;\n    let pts;\n    if(mode===\"s2\"){\n      pts = [\n        {label:\"min\",  k:0, color:\"var(--green)\"},\n        {label:\"max\",  k:2, color:\"var(--pink)\"}\n      ];\n    } else {\n      pts = [\n        {label:\"min\",    k:0, color:\"var(--green)\"},\n        {label:\"saddle\", k:1, color:\"var(--yellow)\"},\n        {label:\"max\",    k:2, color:\"var(--pink)\"}\n      ];\n    }\n    svg.appendChild(SVG(\"text\",{x:lx,y:30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"critical points\";\n    pts.forEach((p,i)=>{\n      svg.appendChild(SVG(\"circle\",{cx:lx,cy:ly+i*48,r:9,fill:p.color,stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:lx+22,y:ly+i*48+5,\"font-size\":13,fill:\"var(--ink)\"})).textContent = `${p.label} (index ${p.k})`;\n    });\n    // right: CW cells stacked\n    const cx=440, cy=140;\n    if(mode===\"s2\"){\n      svg.appendChild(SVG(\"text\",{x:cx+90,y:30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"CW model of S²\";\n      // 0-cell\n      svg.appendChild(SVG(\"circle\",{cx:cx,cy:cy,r:80,fill:\"color-mix(in srgb, var(--pink) 18%, transparent)\",stroke:\"var(--pink)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"text\",{x:cx,y:cy+5,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--pink)\"})).textContent = \"2-cell\";\n      svg.appendChild(SVG(\"circle\",{cx:cx,cy:cy-80,r:7,fill:\"var(--green)\",stroke:\"#111\"}));\n      svg.appendChild(SVG(\"text\",{x:cx,y:cy-95,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--green)\"})).textContent = \"0-cell\";\n    } else {\n      svg.appendChild(SVG(\"text\",{x:cx+90,y:30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"CW model of RP²\";\n      // 2-cell disk\n      svg.appendChild(SVG(\"circle\",{cx:cx,cy:cy,r:80,fill:\"color-mix(in srgb, var(--pink) 18%, transparent)\",stroke:\"var(--pink)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"text\",{x:cx,y:cy+5,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--pink)\"})).textContent = \"2-cell\";\n      // 1-cell as a loop (with antipodal identification)\n      svg.appendChild(SVG(\"circle\",{cx:cx,cy:cy,r:80,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":3}));\n      svg.appendChild(SVG(\"text\",{x:cx+88,y:cy+5,\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"1-cell (Möbius core)\";\n      // antipodal arrows\n      svg.appendChild(SVG(\"path\",{d:`M ${cx-80} ${cy} A 80 80 0 0 1 ${cx+80} ${cy}`,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2,\"stroke-dasharray\":\"5 4\"}));\n      // 0-cell\n      svg.appendChild(SVG(\"circle\",{cx:cx-80,cy:cy,r:7,fill:\"var(--green)\",stroke:\"#111\"}));\n      svg.appendChild(SVG(\"circle\",{cx:cx+80,cy:cy,r:7,fill:\"var(--green)\",stroke:\"#111\"}));\n      svg.appendChild(SVG(\"text\",{x:cx-80,y:cy+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--green)\"})).textContent = \"0-cell\";\n      svg.appendChild(SVG(\"text\",{x:cx+80,y:cy+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--green)\"})).textContent = \"= 0-cell\";\n    }\n    if(mode===\"s2\"){\n      out.textContent = \"S²: c = (1, 0, 1).   χ = 1 - 0 + 1 = 2.   Two critical points — Reeb's theorem applies.\";\n    } else {\n      out.textContent = \"RP²: c = (1, 1, 1).   χ = 1 - 1 + 1 = 1.   The index-1 critical point realises the non-orientable Möbius core.\";\n    }\n    bS.classList.toggle(\"active\", mode===\"s2\");\n    bR.classList.toggle(\"active\", mode===\"rp2\");\n  }\n  bS.addEventListener(\"click\", () => draw(\"s2\"));\n  bR.addEventListener(\"click\", () => draw(\"rp2\"));\n  draw(\"s2\");"
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Bott and infinite dimensions</h3>\n<p>Bott observed that Morse theory works <em>nearly</em> as well when critical points are replaced by non-degenerate critical <em>submanifolds</em> (Morse–Bott theory). Applied to the energy functional on path/loop spaces of compact Lie groups, this gave <a href=\"./k-theory.html#bott\" data-auto-inline-link=\"1\" data-concept-id=\"k-bott-periodicity\" data-blurb=\"Complex topological K-theory is $2$-periodic: $K^n(X)\\cong K^{n+2}(X)$, with the iso induced by external product with the Bott class $\\beta=[\\mathcal{O}(1)]-[\\mathbf 1]\\in\\widetilde K^0(S^2)$. Real K-theory $KO$ is $8$-periodic. The periodicity makes $K^*$ a $\\mathbb{Z}/2$-graded cohomology theory and is the engine behind the Atiyah–Singer index theorem.\">Bott periodicity</a> — one of the cleanest periodicity statements in topology.</p>\n\n<p>The further leap: in the 1980s, Floer realised the action functional on the loop space of a symplectic manifold is \"Morse\" in a formal sense. Critical points are periodic orbits of a Hamiltonian; gradient flow lines are pseudo-holomorphic cylinders; the analogue of Morse homology is <strong>Floer homology</strong>, which proved the Arnold conjecture and is now ubiquitous in symplectic topology.</p>\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "mt-applications",
-          "html": "<div class=\"quiz\" data-concept=\"mt-applications\"></div>"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Differential forms</a> · the dual story is de Rham cohomology; perfect Morse functions match Hodge theory.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./morse-theory.html#applications\">Morse theory</a> · Applications and generalisations</div>\n    <div><a href=\"./morse-theory.html#morse-smale\">Morse theory</a> · Morse–Smale gradients and transversality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -363,27 +372,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"morse-smale\">\n<h2>7. Morse–Smale flows and transversality</h2>\n<p>The Morse-homology section quietly invoked a <em>Morse–Smale</em> pair $(f,g)$ — a Morse function plus a Riemannian metric whose negative gradient flow has a transversality property. That assumption is the engine: it turns the abstract count of trajectories into a counting argument with finitely many isolated answers, and it forces the squared boundary $\\partial^2$ to vanish for a geometric reason rather than by hand. This section opens up that machinery.</p>\n\n<p>Fix a Morse $f\\colon M\\to\\mathbb{R}$ and a Riemannian metric $g$ defining $\\nabla f$. For each critical point $p$, the <strong>stable</strong> and <strong>unstable manifolds</strong> are\n$$W^s(p) = \\{x\\in M : \\Phi_t(x)\\to p \\text{ as } t\\to+\\infty\\}, \\quad W^u(p) = \\{x\\in M : \\Phi_t(x)\\to p \\text{ as } t\\to-\\infty\\},$$\nwhere $\\Phi_t$ is the negative gradient flow. Each $W^s(p)$ is a smoothly embedded open disk of dimension $n-\\ind(p)$; each $W^u(p)$ has dimension $\\ind(p)$. They partition $M$:\n$$M \\;=\\; \\bigsqcup_{p\\in\\mathrm{Crit}(f)} W^u(p) \\;=\\; \\bigsqcup_{p\\in\\mathrm{Crit}(f)} W^s(p).$$\nA gradient trajectory from $p$ to $q$ is exactly a point of $W^u(p)\\cap W^s(q)$.</p>\n\n<div class=\"note\"><strong>Morse–Smale condition.</strong> The pair $(f,g)$ is <em>Morse–Smale</em> if for every $p,q\\in\\mathrm{Crit}(f)$, the stable manifold $W^s(q)$ meets the unstable manifold $W^u(p)$ <em>transversally</em>:\n$$T_xW^u(p) + T_xW^s(q) \\;=\\; T_xM \\quad \\text{at every } x\\in W^u(p)\\cap W^s(q).$$\nWhen $\\ind(p) - \\ind(q) = 1$, this forces $W^u(p)\\cap W^s(q)$ to be a $1$-manifold; modding out the $\\mathbb{R}$-action of reparametrising the trajectory leaves a discrete set $\\mathcal{M}(p,q)/\\mathbb{R}$ of trajectories.</div>\n\n<p>Why expect transversality? It is not automatic: stable and unstable manifolds can intersect non-transversally. But Smale proved that for any fixed Morse $f$, the set of metrics $g$ making $(f,g)$ Morse–Smale is <em>open and dense</em> in $C^\\infty(M, \\mathrm{Sym}^2_+ T^*M)$. So the Morse–Smale condition is generic — perturbing the metric a little if needed, we can always assume it.</p>\n\n"
+          "html": "<section id=\"morse-smale\">\n<h2>7. The torus must not stand upright</h2>\n<p>For the count we need that lines between critical points behave well. Our most famous example does not! We draw the lines of descent on the torus from section 3. In the figure we can also tilt the torus a little.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "morse-smale-saddle",
+          "slug": "morse-planes",
           "params": {
-            "widgetId": "w-msmale",
-            "title": "Widget · stable/unstable manifolds of a saddle",
-            "hint": "toggle a transverse vs degenerate metric — and a saddle-saddle pair",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ms-trans\" class=\"active\">transverse $(f,g)$</button>\n    <button id=\"ms-deg\">degenerate metric</button>\n    <button id=\"ms-sad\">saddle–saddle</button>\n  </div>\n  <svg id=\"ms-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · stable and unstable manifolds, transverse vs degenerate</title></svg>\n  <div class=\"readout\" id=\"ms-out\"></div>\n  <p class=\"small\">For a saddle $p$ of index $1$ on a surface, $W^u(p)$ is a $1$-disk (yellow) and $W^s(p)$ is a $1$-disk (cyan). On a generic metric, $W^u(p)$ meets $W^s(q)$ at a discrete set of trajectories (left); on a degenerate metric, the manifolds can overlap on a positive-dimensional locus (middle), and $\\mathcal{M}(p,q)$ ceases to be a manifold. The right toggle shows a saddle–saddle: $\\dim W^u(p) + \\dim W^s(q) = 1+1 = 2 = \\dim M$, so by transversality the intersection is $0$-dimensional — a finite set, the count of trajectories.</p>",
-            "sectionComment": "§ 7 Morse–Smale: stable/unstable manifolds, transverse vs degenerate",
-            "bodyScript": "  const svg = document.getElementById(\"ms-svg\");\n  const out = document.getElementById(\"ms-out\");\n  const bT = document.getElementById(\"ms-trans\");\n  const bD = document.getElementById(\"ms-deg\");\n  const bS = document.getElementById(\"ms-sad\");\n  if(!svg) return;\n  function draw(mode){\n    svg.innerHTML = \"<title>Widget · stable and unstable manifolds, transverse vs degenerate</title>\";\n    bT.classList.toggle(\"active\", mode===\"trans\");\n    bD.classList.toggle(\"active\", mode===\"deg\");\n    bS.classList.toggle(\"active\", mode===\"sad\");\n    // ambient background panel\n    svg.appendChild(SVG(\"rect\",{x:60,y:30,width:640,height:260,fill:\"var(--panel2)\",stroke:\"var(--line)\",\"stroke-width\":1,rx:6}));\n    if(mode===\"trans\"){\n      // saddle p in middle, q to the right (lower critical value)\n      const p = {x:240, y:160};\n      const q = {x:540, y:160};\n      // W^u(p) — yellow horizontal disk through p (1-dim)\n      svg.appendChild(SVG(\"path\",{d:`M 130 160 L 360 160`,stroke:\"var(--yellow)\",\"stroke-width\":3,fill:\"none\"}));\n      svg.appendChild(SVG(\"text\",{x:140,y:152,\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"W^u(p)\";\n      // W^s(q) — cyan vertical disk through q (1-dim)\n      svg.appendChild(SVG(\"path\",{d:`M 540 60 L 540 260`,stroke:\"var(--cyan)\",\"stroke-width\":3,fill:\"none\"}));\n      svg.appendChild(SVG(\"text\",{x:548,y:74,\"font-size\":12,fill:\"var(--cyan)\"})).textContent = \"W^s(q)\";\n      // intersection: a single point if W^u(p) hits W^s(q)\n      // (here W^u(p) is horizontal at y=160 between x=130..360; W^s(q) is x=540 — they don't actually meet,\n      //  so we draw a curved gradient trajectory from p to q to indicate the trajectory)\n      drawArrow(svg,[p.x,p.y],[q.x,q.y],{color:\"var(--green)\",curve:35,markerId:\"ms-tr-arr\",width:2,label:\"−∇f\"});\n      // critical points\n      svg.appendChild(SVG(\"circle\",{cx:p.x,cy:p.y,r:8,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:p.x,y:p.y-14,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"p (ind 1)\";\n      svg.appendChild(SVG(\"circle\",{cx:q.x,cy:q.y,r:8,fill:\"var(--green)\",stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:q.x,y:q.y-14,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--green)\"})).textContent = \"q (ind 0)\";\n      svg.appendChild(SVG(\"text\",{x:380,y:50,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--ink)\"})).textContent = \"W^u(p) ⋔ W^s(q):  transverse intersection\";\n      out.textContent = \"Transverse: T_x W^u(p) + T_x W^s(q) = T_x M at every intersection. The 1-d moduli M(p,q)/ℝ has dimension ind(p)−ind(q)−1 = 1−0−1 = 0, a discrete set — finite count, ✓.\";\n    } else if(mode===\"deg\"){\n      // degenerate: W^u(p) and W^s(q) overlap on a positive-dimensional locus\n      const p = {x:240, y:160};\n      const q = {x:540, y:160};\n      svg.appendChild(SVG(\"path\",{d:`M 130 160 L 650 160`,stroke:\"var(--yellow)\",\"stroke-width\":3,fill:\"none\"}));\n      svg.appendChild(SVG(\"text\",{x:140,y:152,\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"W^u(p)\";\n      // W^s(q) — also horizontal — overlapping the segment from p to q (degenerate)\n      svg.appendChild(SVG(\"path\",{d:`M 240 168 L 650 168`,stroke:\"var(--cyan)\",\"stroke-width\":3,fill:\"none\",\"stroke-dasharray\":\"6 4\"}));\n      svg.appendChild(SVG(\"text\",{x:560,y:188,\"font-size\":12,fill:\"var(--cyan)\"})).textContent = \"W^s(q) (degenerate overlap)\";\n      svg.appendChild(SVG(\"rect\",{x:240,y:152,width:300,height:18,fill:\"var(--pink)\",\"fill-opacity\":0.18,stroke:\"var(--pink)\",\"stroke-width\":1,\"stroke-dasharray\":\"4 3\"}));\n      // critical points\n      svg.appendChild(SVG(\"circle\",{cx:p.x,cy:p.y,r:8,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:p.x,y:p.y-14,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"p (ind 1)\";\n      svg.appendChild(SVG(\"circle\",{cx:q.x,cy:q.y,r:8,fill:\"var(--green)\",stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:q.x,y:q.y-14,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--green)\"})).textContent = \"q (ind 0)\";\n      svg.appendChild(SVG(\"text\",{x:380,y:50,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--pink)\"})).textContent = \"W^u(p) ⋂ W^s(q) — non-transverse: positive-dim overlap (pink)\";\n      out.textContent = \"Degenerate: T_x W^u(p) + T_x W^s(q) ⊊ T_x M on the overlap. The moduli M(p,q) ceases to be a manifold and the count ⟨∂p, q⟩ is ill-defined. Smale: such metrics form a closed nowhere-dense subset, ✗.\";\n    } else {\n      // saddle-saddle on a surface: ind(p) = ind(q) = 1, dim W^u(p) + dim W^s(q) = 1+1 = 2 = dim M.\n      const p = {x:200, y:160};\n      const q = {x:540, y:160};\n      // W^u(p) — yellow curve\n      svg.appendChild(SVG(\"path\",{d:`M 80 220 Q 200 160 320 100`,stroke:\"var(--yellow)\",\"stroke-width\":3,fill:\"none\"}));\n      svg.appendChild(SVG(\"text\",{x:80,y:240,\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"W^u(p)\";\n      // W^s(q) — cyan curve crossing it transversally\n      svg.appendChild(SVG(\"path\",{d:`M 660 80 Q 540 160 380 220`,stroke:\"var(--cyan)\",\"stroke-width\":3,fill:\"none\"}));\n      svg.appendChild(SVG(\"text\",{x:670,y:80,\"font-size\":12,fill:\"var(--cyan)\"})).textContent = \"W^s(q)\";\n      // intersection points (manually picked): two points of transverse intersection\n      const ix1 = {x:300, y:120};\n      const ix2 = {x:430, y:200};\n      svg.appendChild(SVG(\"circle\",{cx:ix1.x,cy:ix1.y,r:6,fill:\"var(--pink)\",stroke:\"#111\",\"stroke-width\":1}));\n      svg.appendChild(SVG(\"circle\",{cx:ix2.x,cy:ix2.y,r:6,fill:\"var(--pink)\",stroke:\"#111\",\"stroke-width\":1}));\n      svg.appendChild(SVG(\"text\",{x:ix1.x+10,y:ix1.y-6,\"font-size\":11,fill:\"var(--pink)\"})).textContent = \"+1\";\n      svg.appendChild(SVG(\"text\",{x:ix2.x+10,y:ix2.y-6,\"font-size\":11,fill:\"var(--pink)\"})).textContent = \"−1\";\n      // critical points\n      svg.appendChild(SVG(\"circle\",{cx:p.x,cy:p.y,r:8,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:p.x,y:p.y-14,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"p (ind 1)\";\n      svg.appendChild(SVG(\"circle\",{cx:q.x,cy:q.y,r:8,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:q.x,y:q.y-14,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"q (ind 1)\";\n      svg.appendChild(SVG(\"text\",{x:380,y:50,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--ink)\"})).textContent = \"saddle–saddle:  ind(p)=ind(q)=1,  dim M = 2\";\n      out.textContent = \"Saddle-saddle: ind(p)=ind(q)=1 means ind(p)−ind(q)=0, so this pair contributes to ∂² — not to ∂. The signed intersection #(W^u(p) ∩ W^s(q)) = +1 + (−1) = 0 over ℤ; it is the boundary of the 1-dim moduli M(p′,q)/ℝ for some index-2 critical point p′ flowing as p′→p→q, and its vanishing is exactly ⟨∂²p′, q⟩ = 0.\";\n    }\n  }\n  bT.addEventListener(\"click\", () => draw(\"trans\"));\n  bD.addEventListener(\"click\", () => draw(\"deg\"));\n  bS.addEventListener(\"click\", () => draw(\"sad\"));\n  draw(\"trans\");"
+            "widgetId": "w-mo-tilt",
+            "title": "Tilt the torus",
+            "hint": "choose the tilt; yellow and blue: the lines of descent from the two saddles",
+            "figure": "tilt",
+            "controls": "<div class=\"row\"><label for=\"mo-i\">tilt</label><input id=\"mo-i\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The tilt\"><span id=\"mo-i-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Once transversality is in place, the moduli space $\\mathcal{M}(p,q)$ of <em>parameterised</em> trajectories from $p$ to $q$ is a smooth manifold of dimension $\\ind(p) - \\ind(q)$, and the unparameterised moduli $\\mathcal{M}(p,q)/\\mathbb{R}$ has dimension $\\ind(p) - \\ind(q) - 1$. So:</p>\n<ul>\n  <li>$\\ind(p)-\\ind(q) = 1$: $\\mathcal{M}(p,q)/\\mathbb{R}$ is $0$-dimensional — a discrete set, generically <em>finite</em> by compactness arguments. Count it. That count is the matrix entry $\\langle\\partial p, q\\rangle$.</li>\n  <li>$\\ind(p)-\\ind(q) = 2$: $\\mathcal{M}(p,q)/\\mathbb{R}$ is $1$-dimensional. Its compactification has boundary points which are <em>broken trajectories</em> $p \\to r \\to q$ through an intermediate critical point of index $\\ind(p) - 1$. The signed count of such boundary points is zero — and that is exactly $\\langle\\partial^2 p, q\\rangle$.</li>\n</ul>\n\n<div class=\"note\"><strong>Why $\\partial^2 = 0$ in one line.</strong> The boundary of a compact $1$-manifold is a finite set of points, signed-counting to zero. Identify those boundary points with broken trajectories through index-$(\\ind(p)-1)$ critical points: that identification is the gluing/compactness theorem for gradient flow. Each broken pair $p\\to r\\to q$ contributes the product $\\#\\mathcal{M}(p,r)\\cdot\\#\\mathcal{M}(r,q)$, and summing over $r$ gives the matrix entry of $\\partial\\circ\\partial$.</div>\n\n<p>This is why Morse–Smale is the right hypothesis: it makes <em>compactness</em>, <em>transversality</em>, and <em>orientability of the moduli</em> all hold simultaneously. Drop any one and the count $\\partial$ is no longer well-defined as a chain map. It is the same trinity that has to be re-established for every Floer-theoretic generalisation: pick a generic almost-complex structure (transversality), prove Gromov compactness, fix coherent orientations.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds</a> · vector-field flows and integral curves underlie $W^s(p)$ and $W^u(p)$.</li>\n    <li><a href=\"./differential-geometry.html\">Differential geometry</a> · Riemannian metrics and gradient construction.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For a critical point $p$ let $W^u(p)$ be the set of all points on lines that start at $p$, and $W^s(p)$ the set of all points on lines that end at $p$. The point $p$ belongs to both. They are called the <strong>unstable</strong> and the <strong>stable manifold</strong> of $p$. If $p$ has the index $k$, then $W^u(p)$ looks like $\\mathbb R^k$, and $W^s(p)$ looks like $\\mathbb R^{n-k}$. A line from $p$ to $q$ lies in $W^u(p)\\cap W^s(q)$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The function $f$ and the metric form a <strong>Morse–Smale pair</strong> if for all $p$ and $q$ the manifolds $W^u(p)$ and $W^s(q)$ are <strong>transverse</strong>: at each common point their tangent spaces together span the tangent space of $M$.</div>\n<p>On the upright torus $W^u$ of the upper saddle and $W^s$ of the lower saddle contain the same curve. Both have the dimension $1$ and the same tangent, so together they do not span the plane. If we tilt the torus, they do not meet at all, and then the condition is satisfied.</p>\n<p><strong>What we gain.</strong> Transverse manifolds of the dimensions $k$ and $n-l$ meet in a manifold of dimension $k+(n-l)-n=k-l$. Here $k$ is the index of $p$ and $l$ the index of $q$. The intersection consists of whole lines, so the <em>set of the lines</em> from $p$ to $q$ has the dimension $k-l-1$.</p>\n<ul>\n<li><strong>If $k-l\\le0$ and $p\\ne q$,</strong> there are no lines. In particular no line joins two saddles of a surface.</li>\n<li><strong>If $k-l=1$,</strong> the set of lines has the dimension $0$. One can show that it is finite. So we can count.</li>\n<li><strong>If $k-l=2$,</strong> the lines form curves. Such a curve either closes up, or at each of its two ends the lines approach a <strong>broken line</strong>: a line from $p$ to a critical point $r$ of the index $k-1$, followed by a line from $r$ to $q$.</li>\n</ul>\n<p>The last case explains $\\partial\\circ\\partial=0$. The coefficient of $q$ in $\\partial\\partial p$ is the number of broken lines from $p$ to $q$. They are the ends of curves, and each curve has two ends. So their number is even, and with signs the two ends cancel. In the landscape there are two broken lines from $m$ to $A$, one over $s$ and one over $t$, and the lines in between fill the region that they enclose.</p>\n<p>Smale showed that for each Morse function almost each metric gives a Morse–Smale pair. So the condition is no real restriction.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -392,7 +408,68 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds</a> · vector-field flows and integral curves underlie $W^s(p)$ and $W^u(p)$.</li>\n    <li><a href=\"./differential-geometry.html\">Differential geometry</a> · Riemannian metrics and gradient construction.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"applications\">\n<h2>8. From functions to manifolds</h2>\n<p>What can we say about a manifold with very few critical points? The minimum and the maximum are always there.</p>\n<div class=\"ok\"><strong>Theorem of Reeb.</strong> If a closed manifold of dimension $n$ has a Morse function with exactly two critical points, then it is homeomorphic to the sphere $S^n$.</div>\n<p><strong>Proof.</strong> The two points are the minimum and the maximum. By Morse's lemma the points just above the minimum form a ball, and so do the points just below the maximum. There is no critical value in between. So by theorem A the manifold consists of two balls that are glued along their boundary spheres. We map the first ball to the lower half of $S^n$. The gluing map $h\\colon S^{n-1}\\to S^{n-1}$ can be extended to the second ball by $h(rx)=r\\,h(x)$ for $0\\le r\\le1$, and this gives a homeomorphism. $\\square$</p>\n<p>The extension is in general not smooth at $r=0$. And indeed the word \"homeomorphic\" cannot be replaced by \"diffeomorphic\". In 1956 Milnor found manifolds of dimension $7$ that have such a function, but are not diffeomorphic to $S^7$. They are called <strong>exotic spheres</strong>.</p>\n<p><strong>The projective plane.</strong> The function $f=ax^2+by^2+cz^2$ on the sphere $x^2+y^2+z^2=1$ has the same value at opposite points. So it is also a function on the projective plane, where opposite points are identified.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "morse-planes",
+          "params": {
+            "widgetId": "w-mo-axes",
+            "title": "Critical points on the axes",
+            "hint": "choose $a$, $b$ and $c$; we look at the sphere from above; the numbers are indices",
+            "figure": "axes",
+            "controls": "<div class=\"row\"><label for=\"mo-aa\">$a$</label><input id=\"mo-aa\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"mo-aa-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-ab\">$b$</label><input id=\"mo-ab\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number b\"><span id=\"mo-ab-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-ac\">$c$</label><input id=\"mo-ac\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The number c\"><span id=\"mo-ac-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The critical points are the eigenvectors of the matrix with the diagonal $a,b,c$. In the same way a symmetric matrix with $n+1$ different eigenvalues gives a Morse function on $\\mathbb{RP}^n$ with $n+1$ critical points, one for each index $0,1,\\dots,n$. Over $\\mathbb Z/2$ this function is perfect.</p>\n<p>If two eigenvalues are equal, then there is a whole circle of critical points. Bott extended the theory to functions whose critical points form submanifolds, and applied it to spaces of paths. One example is the energy of the paths on a Lie group. In this way he found the <a href=\"./k-theory.html#bott\">periodicity</a> of the homotopy groups of the unitary groups.</p>\n<p><strong>Infinite dimensions.</strong> In the 1980s Floer applied the Morse complex to a function on the space of closed curves in a <a href=\"./symplectic-manifolds.html#floer\">symplectic manifold</a>. Its critical points are the periodic orbits of a mechanical system. All indices are infinite there, but the <em>differences</em> of two indices still make sense, and so does the count of lines. <strong>Floer homology</strong> gives lower bounds for the number of periodic orbits, just as the Morse inequalities do for critical points.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "mt-applications",
+          "html": "<div class=\"quiz\" data-concept=\"mt-applications\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -401,31 +478,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cerf-theory\">\n<h2>8. Cerf theory and wall-crossing</h2>\n<p>So far we have fixed a Morse function $f$ and read off topology. Now <em>vary</em> $f$. Two different Morse functions on the same $M$ both produce CW models of $M$ — but those models can have different cell counts, and translating one to the other is a non-trivial combinatorial move. Cerf theory describes the moves precisely by studying the geometry of the space $\\mathcal{F}(M) = C^\\infty(M,\\mathbb{R})$ itself.</p>\n\n<p>Inside $\\mathcal{F}(M)$, the Morse functions form an open dense subset $\\mathcal{F}_{\\mathrm{Morse}}\\subset\\mathcal{F}(M)$. Its complement is a stratified subset — the <strong>wall</strong> — and the codimension-$1$ part of the wall has two pieces:</p>\n\n<ul>\n  <li><strong>Birth–death points.</strong> Locally $f = x_1^3 + Q(x_2,\\dots,x_n) + \\text{const}$ where $Q$ is a non-degenerate quadratic. The point $0\\in\\mathbb{R}^n$ is a degenerate critical point: $df_0 = 0$ but $H_0 f$ has a one-dimensional null space. A 1-parameter perturbation $f_t = x_1^3 - t x_1 + Q + \\cdots$ either creates a pair of critical points (for $t > 0$) of consecutive indices, or annihilates such a pair. This is the universal way two Morse pictures can differ.</li>\n  <li><strong>Independent crossings.</strong> Two Morse critical points $p,q$ with the same index can swap their critical values — $f(p) < f(q)$ before, $f(p) > f(q)$ after, equality at the wall — without any topological event. The handle decomposition reorders, but the cell count is unchanged.</li>\n</ul>\n\n<div class=\"note\"><strong>Cerf's theorem.</strong> The space $\\mathcal{F}(M)$ is a (Fréchet) smooth manifold. The complement of $\\mathcal{F}_{\\mathrm{Morse}}$ is a stratified set of codimension $\\ge 1$, with the codimension-$1$ stratum exactly the union of birth–death and independent-crossing points. Generic 1-parameter families $f_t$ meet this stratum transversally and miss codimension $\\ge 2$ strata.</div>\n\n<p>The simplest birth–death is on $\\mathbb{R}$ itself:\n$$f_t(x) \\;=\\; x^3 - t x.$$\nFor $t < 0$ the equation $3x^2 = t$ has no real solutions — no critical points. For $t = 0$ we have the degenerate critical point at $x=0$ (Hessian $f_0''(0) = 0$). For $t > 0$ two critical points $x = \\pm\\sqrt{t/3}$ are born: the right one is a minimum ($f''>0$, index $0$), the left one a maximum ($f''<0$, index $1$). The pair (index $k$, index $k+1$) appearing together is the universal birth-death signature.</p>\n\n"
+          "html": "<section id=\"cerf-theory\">\n<h2>9. When the function changes</h2>\n<p>Two Morse functions $f_0$ and $f_1$ on the same manifold can have different numbers of critical points. How are they related? We join them by a family $f_s$ and watch the critical points. In the figure we take functions on the line, $f(x)=\\frac{x^4}4-\\frac{tx^2}2+sx$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "morse-cerf-birth-death",
+          "slug": "morse-planes",
           "params": {
-            "widgetId": "w-cerf",
-            "title": "Widget · birth-death of a critical pair $f_t(x)=x^3-tx$",
-            "hint": "drag $t$ across $0$ to watch the pair appear",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"cf-t\">parameter $t$</label>\n    <input type=\"range\" id=\"cf-t\" min=\"-100\" max=\"100\" value=\"-50\" step=\"1\">\n    <span class=\"pill\" id=\"cf-t-out\">$t=-1.0$</span>\n    <button id=\"cf-play\">play</button>\n  </div>\n  <svg id=\"cf-svg\" viewBox=\"0 0 760 340\" width=\"100%\"><title>Widget · birth-death of a critical pair</title></svg>\n  <div class=\"readout\" id=\"cf-out\"></div>\n  <p class=\"small\">Graph of $f_t(x) = x^3 - tx$ over $x\\in[-2,2]$. For $t<0$ the graph is monotone and there are no real critical points; at $t=0$ the inflection point $x=0$ is the degenerate (birth-death) critical point; for $t>0$ a min and a max appear at $x=\\pm\\sqrt{t/3}$, indices $0$ and $1$. The Cerf graphic at the bottom plots the critical values vs $t$ — the two branches meet in a cusp at $t=0$.</p>",
-            "sectionComment": "§ 8 Cerf theory: birth-death of f_t(x) = x^3 - tx",
-            "bodyScript": "  const svg = document.getElementById(\"cf-svg\");\n  const tIn = document.getElementById(\"cf-t\");\n  const tOut = document.getElementById(\"cf-t-out\");\n  const out = document.getElementById(\"cf-out\");\n  const playBtn = document.getElementById(\"cf-play\");\n  if(!svg) return;\n  // graph viewport: x in [-2, 2], y in [-3, 3]\n  // graph panel on the left, Cerf graphic on the right\n  function draw(){\n    svg.innerHTML = \"<title>Widget · birth-death of a critical pair</title>\";\n    const traw = parseFloat(tIn.value);\n    const t = traw / 50; // map slider [-100..100] to t in [-2..2]\n    tOut.textContent = `t = ${t.toFixed(2)}`;\n    // === LEFT PANEL: graph of f_t(x) = x^3 - t x ===\n    const lx0=60, ly0=40, lw=320, lh=260;\n    const xMin=-2, xMax=2, yMin=-3, yMax=3;\n    const xToPx = x => lx0 + (x - xMin)/(xMax - xMin) * lw;\n    const yToPx = y => ly0 + lh - (y - yMin)/(yMax - yMin) * lh;\n    // background panel\n    svg.appendChild(SVG(\"rect\",{x:lx0,y:ly0,width:lw,height:lh,fill:\"var(--panel2)\",stroke:\"var(--line)\",\"stroke-width\":1,rx:6}));\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:lx0,y1:yToPx(0),x2:lx0+lw,y2:yToPx(0),stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:xToPx(0),y1:ly0,x2:xToPx(0),y2:ly0+lh,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    // graph of f_t\n    const N = 200;\n    let d = \"\";\n    for(let i=0;i<=N;i++){\n      const x = xMin + (xMax - xMin) * i / N;\n      const y = x*x*x - t*x;\n      const yClipped = Math.max(yMin, Math.min(yMax, y));\n      d += (i===0?\"M\":\"L\") + xToPx(x).toFixed(2) + \" \" + yToPx(yClipped).toFixed(2) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, stroke:\"var(--blue)\",\"stroke-width\":2,fill:\"none\"}));\n    // critical points: x = ±sqrt(t/3) when t > 0\n    const eps = 1e-3;\n    let crits = [];\n    if(t > eps){\n      const x1 = Math.sqrt(t/3);\n      crits = [\n        {x: x1, y: x1*x1*x1 - t*x1, k:0, color:\"var(--green)\", label:\"min\"},\n        {x:-x1, y:-x1*x1*x1 + t*x1, k:1, color:\"var(--pink)\",  label:\"max\"}\n      ];\n    } else if(Math.abs(t) <= eps){\n      // birth-death moment: degenerate critical point at x=0\n      crits = [{x:0, y:0, k:\"BD\", color:\"var(--yellow)\", label:\"degenerate\"}];\n    }\n    for(const c of crits){\n      svg.appendChild(SVG(\"circle\",{cx:xToPx(c.x),cy:yToPx(Math.max(yMin,Math.min(yMax,c.y))),r:7,fill:c.color,stroke:\"#111\",\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"text\",{x:xToPx(c.x)+10,y:yToPx(Math.max(yMin,Math.min(yMax,c.y)))-8,\"font-size\":11,fill:c.color})).textContent = `${c.label}${c.k!==\"BD\"?\" k=\"+c.k:\"\"}`;\n    }\n    svg.appendChild(SVG(\"text\",{x:lx0+lw/2,y:ly0-6,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--ink)\"})).textContent = `f_t(x) = x³ − t x   (t = ${t.toFixed(2)})`;\n    // === RIGHT PANEL: Cerf graphic — critical values vs t ===\n    const rx0=420, ry0=40, rw=280, rh=260;\n    svg.appendChild(SVG(\"rect\",{x:rx0,y:ry0,width:rw,height:rh,fill:\"var(--panel2)\",stroke:\"var(--line)\",\"stroke-width\":1,rx:6}));\n    const tMin=-2, tMax=2, vMin=-2, vMax=2;\n    const tToPx = tt => rx0 + (tt - tMin)/(tMax - tMin) * rw;\n    const vToPx = v  => ry0 + rh - (v - vMin)/(vMax - vMin) * rh;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:rx0,y1:vToPx(0),x2:rx0+rw,y2:vToPx(0),stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:tToPx(0),y1:ry0,x2:tToPx(0),y2:ry0+rh,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"text\",{x:rx0+rw/2,y:ry0-6,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--ink)\"})).textContent = \"Cerf graphic: critical values vs t\";\n    svg.appendChild(SVG(\"text\",{x:rx0+rw-8,y:vToPx(0)-4,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"})).textContent = \"t →\";\n    svg.appendChild(SVG(\"text\",{x:tToPx(0)+8,y:ry0+12,\"font-size\":11,fill:\"var(--mute)\"})).textContent = \"f_t(crit)\";\n    // For t > 0: critical values are f_t(±√(t/3)) = ∓ (2/3) t √(t/3) = ∓ (2t/3) √(t/3)\n    // Two branches meeting in a cusp at t=0.\n    let dMin = \"\", dMax = \"\";\n    for(let i=0;i<=N;i++){\n      const tt = (tMax - 0) * i / N;\n      if(tt < 0) continue;\n      const xc = Math.sqrt(tt/3);\n      const v_min =  xc*xc*xc - tt*xc;  // below the t-axis\n      const v_max = -xc*xc*xc + tt*xc;  // above\n      const x = tToPx(tt);\n      dMin += (i===0?\"M\":\"L\") + x.toFixed(2) + \" \" + vToPx(v_min).toFixed(2) + \" \";\n      dMax += (i===0?\"M\":\"L\") + x.toFixed(2) + \" \" + vToPx(v_max).toFixed(2) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dMin, stroke:\"var(--green)\",\"stroke-width\":2.5,fill:\"none\"}));\n    svg.appendChild(SVG(\"path\",{d:dMax, stroke:\"var(--pink)\",\"stroke-width\":2.5,fill:\"none\"}));\n    // current-t marker\n    svg.appendChild(SVG(\"line\",{x1:tToPx(t),y1:ry0,x2:tToPx(t),y2:ry0+rh,stroke:\"var(--cyan)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"4 4\"}));\n    svg.appendChild(SVG(\"circle\",{cx:tToPx(t),cy:vToPx(0),r:5,fill:\"var(--cyan)\",stroke:\"#111\",\"stroke-width\":1.2}));\n    // birth-death cusp marker\n    svg.appendChild(SVG(\"circle\",{cx:tToPx(0),cy:vToPx(0),r:6,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n    svg.appendChild(SVG(\"text\",{x:tToPx(0)+10,y:vToPx(0)-10,\"font-size\":11,fill:\"var(--yellow)\"})).textContent = \"birth-death (t=0)\";\n    // legend\n    svg.appendChild(SVG(\"text\",{x:rx0+10,y:ry0+18,\"font-size\":11,fill:\"var(--green)\"})).textContent = \"min branch\";\n    svg.appendChild(SVG(\"text\",{x:rx0+10,y:ry0+34,\"font-size\":11,fill:\"var(--pink)\"})).textContent = \"max branch\";\n    // readout\n    let label;\n    if(t > eps) label = `2 critical points (min k=0 + max k=1).  Number of critical points: 2.`;\n    else if(Math.abs(t) <= eps) label = `Birth-death moment: 1 degenerate critical point at x=0; Hessian f_0''(0)=0.`;\n    else label = `0 real critical points (f_t monotone).`;\n    out.textContent = `${label}    Cerf graphic: a cusp where the two branches v=∓(2t/3)√(t/3) meet at the origin.`;\n  }\n  playback(playBtn, {\n    figure: svg, slider: tIn, every: 60,\n    onStart: () => { if(parseFloat(tIn.value) >= 100) { tIn.value = -100; draw(); } },\n    step: () => {\n      tIn.value = parseFloat(tIn.value) + 2; draw();\n      return parseFloat(tIn.value) < 100;\n    }\n  });\n  tIn.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-mo-family",
+            "title": "Critical points meet",
+            "hint": "choose $s$ and $t$; green: minimum; pink: maximum; right: the critical values for all $s$ with the same $t$",
+            "figure": "family",
+            "controls": "<div class=\"row\"><label for=\"mo-s\">$s$</label><input id=\"mo-s\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number s\"><span id=\"mo-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-u\">$t$</label><input id=\"mo-u\" type=\"range\" min=\"-1\" max=\"3\" step=\"1\" value=\"3\" aria-label=\"The number t\"><span id=\"mo-u-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The graph of <em>critical values</em> as a function of $t$ — the <strong>Cerf graphic</strong> — encodes the family. A birth-death is a horizontal cusp where two branches meet; an independent crossing is a transverse intersection of two branches. Cerf's theorem implies that any two Morse functions $f_0, f_1$ on a connected $M$ are connected by a generic path $f_t$ whose Cerf graphic is a finite collection of these two events; conversely, any sequence of births, deaths, and crossings that returns to a Morse function realises an admissible move on the handle decomposition.</p>\n\n<h3>Why this is structural</h3>\n\n<p>Cerf theory is the foundation of three classical theorems:</p>\n<ol>\n  <li><strong>$h$-cobordism (Smale).</strong> A simply-connected cobordism $W^{n+1}$ between simply-connected $M_0, M_1$ with $H_*(W,M_0) = 0$ and $n\\ge 5$ admits a Morse function with no critical points. The proof: start with any Morse function on $W$, and use sequences of births, deaths, and handle slides — each one a controlled wall-crossing — to cancel the critical points two at a time.</li>\n  <li><strong>Kirby calculus.</strong> The $h$-cobordism strategy in dimension $4$ (where smooth $h$-cobordism fails — Donaldson, exotic $\\mathbb{R}^4$ — though topological $h$-cobordism survives by Freedman) is replaced by Kirby's diagrammatic calculus on framed link presentations of $4$-manifolds. The two Kirby moves (handle slide, handle creation/cancellation) are exactly the wall-crossings of Cerf theory.</li>\n  <li><strong>Pseudo-isotopy theory.</strong> Cerf's original motivation: classify diffeomorphisms of $M\\times I$ rel boundary, equivalently understand the space of Morse functions modulo isotopy. The Cerf-graphic invariants of a generic 2-parameter family of functions are the input to the Hatcher–Wagoner theorem computing $\\pi_0$ of the pseudo-isotopy space $\\mathcal{P}(M)$ for $\\dim M$ large (in terms of $\\mathrm{Wh}_2(\\pi_1 M)$ and $K_2(\\mathbb{Z}[\\pi_1 M])$), which feeds into $\\pi_0\\,\\mathrm{Diff}(M)$ via the pseudo-isotopy fibration only indirectly.</li>\n</ol>\n\n<p>The key take-away: Morse data is not a single static gadget but a <em>moduli space</em> of choices, and the rigidity of differential topology emerges from the controlled way moves on that moduli space act on the underlying combinatorics.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds</a> · the function space $C^\\infty(M,\\mathbb{R})$ that Cerf theory stratifies.</li>\n    <li><a href=\"./differential-forms.html\">Differential forms</a> · pseudo-isotopy and the calculus of $1$-parameter families.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Two kinds of events occur.</p>\n<ul>\n<li><strong>Two critical values cross.</strong> For a moment two critical points have the same height. The critical points themselves do not change.</li>\n<li><strong>Birth and death.</strong> Two critical points meet and disappear, or a pair is born. At this moment the function is not a Morse function. In suitable coordinates the family looks like\n<p style=\"text-align:center\">$\\displaystyle f_s=x_1^3-sx_1\\pm x_2^2\\pm\\dots\\pm x_n^2 .$</p>\nFor $s\\lt0$ there is no critical point, for $s=0$ there is a degenerate one, and for $s\\gt0$ there are two, at $x_1=\\pm\\sqrt{s/3}$. The second derivative in the direction $x_1$ is $6x_1$. So the two indices are $k$ and $k+1$ for some $k$.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem of Cerf.</strong> Two Morse functions on a closed manifold can be joined by a smooth family $f_s$ in which $f_s$ is a Morse function with different critical values for all but finitely many $s$, and at each of these exceptions exactly one of the two events happens.</div>\n<p>The curves of the critical values over $s$, as on the right side of the figure, are called the <strong>Cerf diagram</strong>. A birth or death is a sharp point, a cusp.</p>\n<p>In the other direction we can ask when a given pair of critical points can be removed. A pair with the indices $k$ and $k+1$ cancels if there is exactly <em>one</em> line of descent from the upper to the lower point, for a Morse–Smale pair. In the picture of handles: a $k$-handle disappears if a $(k+1)$-handle is attached that passes over it exactly once.</p>\n<p>This is the main tool of Smale's <strong>theorem on h-cobordisms</strong>. Let $W$ be a compact manifold of dimension at least $6$ with two boundary parts $M_0$ and $M_1$. If $W$, $M_0$ and $M_1$ are simply connected and $H_*(W,M_0)=0$, then $W$ is diffeomorphic to $M_0\\times[0,1]$. For the proof one starts with any Morse function on $W$ and removes all its critical points, pair by pair. It follows that each closed manifold of dimension $n\\ge6$ that is homotopy equivalent to $S^n$ is homeomorphic to $S^n$. This is the Poincaré conjecture in high dimensions. More about this is on the page on <a href=\"./cobordism.html#surgery\">cobordism</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cobordism.html#surgery\">Cobordism</a> · Surgery and the $h$-cobordism theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -434,7 +514,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds</a> · the function space $C^\\infty(M,\\mathbb{R})$ that Cerf theory stratifies.</li>\n    <li><a href=\"./differential-forms.html\">Differential forms</a> · pseudo-isotopy and the calculus of $1$-parameter families.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cobordism.html#surgery\">Cobordism</a> · Surgery and the $h$-cobordism theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -443,75 +543,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>9. Connections</h2>\n\n<p>Morse theory is a hinge between three different ways of looking at a smooth manifold — analysis (gradients, flow), topology (cells, homology), and combinatorics (the index data). Each thread points to a sibling page that picks up where this one stops.</p>\n\n<h3>Differential geometry and gradient flow</h3>\n\n<p>The negative gradient flow $\\dot \\gamma = -\\nabla f$ is the workhorse of <a href=\"./differential-geometry.html\">differential geometry</a> applications: heat-flow regularisation, Łojasiewicz inequalities, mean-curvature-flow analysis. The Morse stratification is the prototype every gradient-flow argument generalises.</p>\n\n<h3>Algebraic topology and CW homology</h3>\n\n<p><a href=\"./algebraic-topology.html\">Singular homology</a>, the Mayer–Vietoris sequence, and CW-complex homology are the algebraic targets — Morse homology is isomorphic to all three for compact $M$. The Morse inequalities are a numerical witness that this isomorphism is non-trivial: $f$ has at least the topology of $M$ baked in.</p>\n\n<h3>Lie groups and homogeneous spaces</h3>\n\n<p>Bott’s theorem on the homotopy of compact <a href=\"./lie-groups.html\">Lie groups</a> uses Morse theory of the energy functional on the loop space of $G$. Equivariant Morse theory (Atiyah–Bott) extends to manifolds with group actions and underlies the Witten-style proofs of Atiyah–Singer.</p>\n\n<h3>Symplectic and Floer-theoretic generalisations</h3>\n\n<p>Floer’s insight: do Morse theory on the symplectic action functional on the loop space of a symplectic manifold. <a href=\"./characteristic-classes.html\">Characteristic classes</a> and pseudo-holomorphic curves take the place of the Hessian; Floer homology generalises Morse homology to infinite-dimensional settings (Lagrangian, Hamiltonian, instanton, monopole, Heegaard).</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: discrete Morse theory and topological data analysis (Forman, persistent homology); $A_\\infty$- and $L_\\infty$-Morse theory (Fukaya, Kontsevich); equivariant and twisted Floer theories (Seiberg–Witten, Heegaard, embedded contact); the symplectic-cobordism / Khovanov-homology bridge.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>10. Where to go next</h2>\n<ul>\n<li><a href=\"./cohomology-and-duality.html\">Cohomology and duality</a>: the function $-f$ and the second handle decomposition lead to the general form of Poincaré duality.</li>\n<li><a href=\"./heegaard-floer.html#splittings\">Heegaard splittings</a>: a Morse function on a manifold of dimension $3$ cuts it into two simple pieces.</li>\n<li><a href=\"./surgery-theory.html#handles\">Surgery</a>: handles are used to change one manifold into another one.</li>\n<li><a href=\"./topological-data-analysis.html\">Topological data analysis</a>: the birth and the death of lakes and islands, as the water rises, describe the shape of data.</li>\n<li><a href=\"./symplectic-manifolds.html#floer\">Floer homology</a>: lines of descent in spaces of infinite dimension.</li>\n</ul>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-morse"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-handles"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cw"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ineq"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-flow"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-app"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-msmale"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cerf"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }

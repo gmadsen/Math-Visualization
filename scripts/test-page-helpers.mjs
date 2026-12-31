@@ -174,12 +174,16 @@ test('playback, steps: stops at the end, and reset stops it at the start', () =>
   assert.deepEqual([at(s), s.$('#go').textContent, s.loops()], [0, 'play', 0]);
 });
 
-for (const { id, slider, play, step, max } of [
-  { id: 'w-handles', slider: '#h-c', play: '#h-play', step: 1, max: 110 },
-  { id: 'w-cerf', slider: '#cf-t', play: '#cf-play', step: 2, max: 100 },
-]) {
-  test(`playback on morse-theory ${id}: moving the slider pauses it there, and play goes on from there`, () => {
-    const s = pageWidget('morse-theory', id);
+// A figure with a slider that shows the position of the playback: its value goes from −100 to max.
+const sliderFigure = (step, max) => stage(
+  `<div id="w-run"><input type="range" id="run-t" min="-100" max="${max}" value="-100"><button id="run-play">play</button></div>`,
+  `{ const s = document.getElementById('run-t');
+     playback(document.getElementById('run-play'), { figure: document.getElementById('w-run'), slider: s, every: 60,
+       onStart(){ if(+s.value >= ${max}) s.value = -100; },
+       step(){ s.value = Math.min(${max}, +s.value + ${step}); return +s.value < ${max}; } }); }`, 60);
+for (const { step, max } of [{ step: 1, max: 110 }, { step: 2, max: 100 }]) {
+  test(`playback with a slider, in steps of ${step}: moving the slider pauses it there, and play goes on from there`, () => {
+    const s = sliderFigure(step, max), slider = '#run-t', play = '#run-play';
     const at = () => +s.$(slider).value;
     for (const v of [10, max - step]) {
       s.$(play).click(); s.run(500);
