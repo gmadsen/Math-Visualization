@@ -749,6 +749,22 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Inequalities. The figure module js/figures/inequality-charts.mjs: means, two areas, triples, averages.
+    page: 'inequalities.html',
+    interact: [
+      { widget: 'w-means', keys: '#w-means-b', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'w-means', keys: '#w-means-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-young', keys: '#w-young-board [data-mark=w]', press: Array(6).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-spread', keys: '#w-spread-board [data-mark=y]', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-hardy', keys: '#w-hardy-k', press: Array(3).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-hardy', keys: '#w-hardy-s', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-elliott', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-elliott', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-means#1 met', 'goal w-young#1 met', 'goal w-spread#1 met', 'goal w-hardy#1 met', 'prediction w-elliott#2 correct'],
+    quiz: 'inq-convex',
+  },
+  {
     // Hardy spaces. The figure module js/figures/hardy-charts.mjs: means, zeros, an inverse, points on a radius.
     page: 'hardy-spaces.html',
     interact: [
@@ -2446,6 +2462,7 @@ const PHONE_PAGES = [
   { page: 'metric-geometry.html', phone: true, check: phoneWidthCheck },
   { page: 'topological-vector-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'hardy-spaces.html', phone: true, check: phoneWidthCheck },
+  { page: 'inequalities.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

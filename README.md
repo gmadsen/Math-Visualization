@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1884-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1893-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -90,6 +90,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 
 ### Analysis
 - [Real analysis](https://gmadsen.github.io/Math-Visualization/real-analysis.html) — completeness of $\mathbb{R}$, $\varepsilon$–$\delta$ continuity, differentiation, uniform convergence, Riemann integration, multivariable diff/int, inverse function theorem
+- [Inequalities](https://gmadsen.github.io/Math-Visualization/inequalities.html) — Jensen, power means, Young, Hölder and Minkowski, majorization, rearrangement, Hardy’s inequality, Brunn–Minkowski, best constants
 - [Measure theory](https://gmadsen.github.io/Math-Visualization/measure-theory.html) — Lebesgue measure, $L^p$, DCT
 - [Complex analysis](https://gmadsen.github.io/Math-Visualization/complex-analysis.html) — Needham-style: amplitwist, residues, Möbius
 - [Functional analysis](https://gmadsen.github.io/Math-Visualization/functional-analysis.html) — Banach/Hilbert, four pillars, spectrum

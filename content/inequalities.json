@@ -1,0 +1,347 @@
+{
+  "topic": "inequalities",
+  "title": "Inequalities",
+  "hero": "<section class=\"hero\">\n  <h1>Inequalities: how large can it be?</h1>\n  <p class=\"sub\">Means, sums and volumes obey bounds that hold without exception. Most of them grow from one idea, a curve that bends upwards. For each bound we ask two questions: what is the best constant, and who reaches it?</p>\n</section>",
+  "sections": [
+    {
+      "id": "convex",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"convex\">\n<h2>1. One idea behind many inequalities</h2>\n<p>An inequality says how large something can be when we know only a little about it. Many of the famous ones come from one picture. Take a curve that bends upwards and join two of its points by a straight line. The line lies above the curve.</p>\n<div class=\"note\"><strong>Definition.</strong> A function $f$ on an interval is <strong>convex</strong> if\n$$f\\bigl((1-t)x+ty\\bigr)\\le(1-t)f(x)+tf(y)$$\nfor all $x,y$ in the interval and all $t$ between $0$ and $1$. If $-f$ is convex, then $f$ is <strong>concave</strong>.</div>\n<p>If $f$ has a second <a href=\"./real-analysis.html#real-differentiation\">derivative</a>, then $f$ is convex exactly if $f''\\ge0$. So $x^2$ and $e^x$ are convex, and $\\log x$ is concave for $x\\gt0$.</p>\n<p>The definition speaks of two points. It gives the same for any number of points, by induction. Numbers $t_1,\\dots,t_n\\ge0$ with the sum $1$ are called <strong>weights</strong>.</p>\n<div class=\"note\"><strong>Jensen’s inequality</strong> (Johan Jensen, 1906). Let $f$ be convex and let $t_1,\\dots,t_n$ be weights. Then\n$$f(t_1x_1+\\dots+t_nx_n)\\le t_1f(x_1)+\\dots+t_nf(x_n).$$</div>\n<p>In words: the value at the average is at most the average of the values. The same holds for integrals, if the whole space has the measure $1$, and for the expected value of a random number: $f(\\mathbb E X)\\le\\mathbb E f(X)$.</p>\n<p><strong>Example.</strong> Take $f(x)=e^x$ and $x_i=\\log a_i$ with $a_i\\gt0$. Then Jensen’s inequality says</p>\n$$a_1^{t_1}a_2^{t_2}\\cdots a_n^{t_n}\\le t_1a_1+t_2a_2+\\dots+t_na_n.$$\n<p>With all $t_i=\\frac1n$ this is the inequality between the <strong>geometric</strong> and the <strong>arithmetic mean</strong>. Augustin-Louis Cauchy proved it in 1821 in another way: first for $2$, $4$, $8$, … numbers, then for all the numbers between.</p>\n<p>When are both sides equal? For $e^x$ and positive weights only if all $a_i$ are equal, because $e^x$ is nowhere a straight line. This question belongs to each inequality. The cases of equality show which objects are the best ones.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./inequalities.html#means\">Inequalities</a> · Power means and their order</div>\n    <div><a href=\"./inequalities.html#order\">Inequalities</a> · Rearranging sums and functions</div>\n    <div><a href=\"./inequalities.html#holder\">Inequalities</a> · Young’s, Hölder’s and Minkowski’s inequalities</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-convex",
+          "html": "<div class=\"quiz\" data-concept=\"inq-convex\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "means",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"means\">\n<h2>2. A ladder of means</h2>\n<p>There are many ways to average positive numbers $a_1,\\dots,a_n$. For $p\\ne0$ the <strong>power mean</strong> is</p>\n$$M_p=\\Bigl(\\frac{a_1^p+\\dots+a_n^p}n\\Bigr)^{1/p}.$$\n<p>$M_1$ is the arithmetic mean. $M_{-1}$ is the <strong>harmonic mean</strong>: if you drive the same distance twice, with the speeds $a$ and $b$, then $M_{-1}$ is your average speed. For $p\\to0$ the means $M_p$ tend to the geometric mean, so we call this one $M_0$. For $p\\to\\infty$ they tend to the largest number, and for $p\\to-\\infty$ to the smallest one.</p>\n<div class=\"note\"><strong>Theorem.</strong> If $p\\lt q$, then $M_p\\le M_q$. Both are equal only if all numbers are equal.</div>\n<p><strong>Proof</strong> for $0\\lt p\\lt q$. The function $f(x)=x^{q/p}$ is convex. Put $x_i=a_i^p$ into Jensen’s inequality: $\\bigl(\\frac1n\\sum a_i^p\\bigr)^{q/p}\\le\\frac1n\\sum a_i^q$. Take the $q$th root. The other cases are similar. $\\square$</p>\n<p>In the figure there are two numbers $a$ and $b$. The pink line on the left is the mean $M_p$. On the right you see $M_p$ for all $p$ from $-5$ to $5$, between two dashed lines for $a$ and $b$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "inequality-charts",
+          "params": {
+            "widgetId": "w-means",
+            "mode": "means",
+            "title": "From the smallest to the largest",
+            "hint": "choose the numbers $a$ and $b$ and the power $p$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $p\\ge1$ one can use $M_p$ to measure the size of a function: replace the sum by an integral. That leads to the <a href=\"./measure-theory.html#lp\">spaces $L^p$</a>. If the whole space has the measure $1$, the theorem says $\\|f\\|_p\\le\\|f\\|_q$ for $p\\lt q$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-means",
+          "html": "<div class=\"quiz\" data-concept=\"inq-means\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./inequalities.html#majorization\">Inequalities</a> · Majorization and doubly stochastic matrices</div>\n    <div><a href=\"./inequalities.html#volume\">Inequalities</a> · Volumes of sums of sets</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "holder",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"holder\">\n<h2>3. The inequalities of Young, Hölder and Minkowski</h2>\n<p>Let $p\\gt1$. The <strong>conjugate exponent</strong> $q$ is the number with $\\frac1p+\\frac1q=1$, so $q=\\frac p{p-1}$. For $p=2$ it is $q=2$, for $p=3$ it is $q=\\frac32$.</p>\n<div class=\"note\"><strong>Young’s inequality</strong> (William Henry Young, 1912). For $u,v\\ge0$\n$$uv\\le\\frac{u^p}p+\\frac{v^q}q,$$\nand both sides are equal exactly if $v=u^{p-1}$.</div>\n<p>Look at the curve $y=x^{p-1}$ in the figure. Read from the other side it is $x=y^{q-1}$. The blue area lies under the curve, from $0$ to $u$, and is $\\frac{u^p}p$. The green area lies to the left of the curve, from the height $0$ to $v$, and is $\\frac{v^q}q$. The dashed rectangle has the area $uv$. On the right you can compare $uv$ with the sum of the two areas.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "inequality-charts",
+          "params": {
+            "widgetId": "w-young",
+            "mode": "young",
+            "title": "Two areas cover a rectangle",
+            "hint": "drag the corner $(u,v)$ and choose $p$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Hölder’s inequality</strong> (Leonard James Rogers, 1888, and Otto Hölder, 1889). For functions $f$ and $g$ on a measure space\n$$\\int|fg|\\le\\|f\\|_p\\,\\|g\\|_q,\\qquad\\|f\\|_p=\\Bigl(\\int|f|^p\\Bigr)^{1/p}.$$</div>\n<p><strong>Proof.</strong> Let both norms be finite and not $0$. If we multiply $f$ by a number, both sides change by the same factor. So we may take $\\|f\\|_p=\\|g\\|_q=1$. Young’s inequality at each point gives $\\int|fg|\\le\\frac1p\\int|f|^p+\\frac1q\\int|g|^q=\\frac1p+\\frac1q=1$. $\\square$</p>\n<p>This proof has a pattern that you will meet again: first use the scaling to make the norms $1$, then use an inequality between numbers at each point. For $p=q=2$ the result is the <strong>Cauchy–Schwarz inequality</strong>.</p>\n<div class=\"note\"><strong>Minkowski’s inequality</strong> (Hermann Minkowski, 1896, for sums). For $1\\le p\\lt\\infty$ we have $\\|f+g\\|_p\\le\\|f\\|_p+\\|g\\|_p$.</div>\n<p>It is the triangle inequality of $L^p$. For the proof when $p\\gt1$ write $|f+g|^p\\le|f|\\,|f+g|^{p-1}+|g|\\,|f+g|^{p-1}$ and use Hölder’s inequality for each of the two products.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#integral\">Lebesgue integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./inequalities.html#sharp\">Inequalities</a> · Best constants and who reaches them</div>\n    <div><a href=\"./inequalities.html#hardy\">Inequalities</a> · Hardy’s inequality for averages</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-holder",
+          "html": "<div class=\"quiz\" data-concept=\"inq-holder\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "majorization",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"majorization\">\n<h2>4. When is one list more even than another?</h2>\n<p>Three people share $12$ coins. The shares $(4,4,4)$ are more even than $(1,7,4)$, and these are more even than $(12,0,0)$. Can one compare all lists? Let $x$ and $y$ be two lists of $n$ numbers with the same sum. For each $k$ add the $k$ largest numbers of each list.</p>\n<div class=\"note\"><strong>Definition.</strong> We write $y\\prec x$, and say that $x$ <strong>majorizes</strong> $y$, if for each $k$ the sum of the $k$ largest numbers of $y$ is at most the sum of the $k$ largest numbers of $x$, and the sums of all numbers are equal.</div>\n<p>So $y\\prec x$ means that $y$ is at least as even as $x$. In the figure each point of the triangle stands for three whole numbers with the sum $12$. The small spot in the middle is $(4,4,4)$, and the corners are the lists in which one person has everything. On the right you see the sums of the $k$ largest numbers, for $k=0,1,2,3$: a pink line for $x$ and a dashed blue line for $y$. The pink polygon has its corners at the six orders of $x$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "inequality-charts",
+          "params": {
+            "widgetId": "w-spread",
+            "mode": "spread",
+            "title": "Which shares are more even?",
+            "hint": "drag the lists $x$ and $y$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The relation can be described in four ways that look very different.</p>\n<div class=\"note\"><strong>Theorem</strong> (Godfrey Harold Hardy, John Littlewood and George Pólya, 1929; Richard Rado, 1952). The following statements are equivalent.\n<ul>\n<li>$y\\prec x$.</li>\n<li>$y$ is an average, with weights, of the lists that arise from $x$ by changing the order.</li>\n<li>$y=Dx$ for a matrix $D$ with entries $\\ge0$ in which each row and each column has the sum $1$.</li>\n<li>$\\sum f(y_i)\\le\\sum f(x_i)$ for each convex function $f$ on $\\mathbb R$.</li>\n</ul></div>\n<p>A matrix like $D$ is called <strong>doubly stochastic</strong>. The fourth statement gives a new inequality for each convex $f$. With $f(x)=x^2$ it compares sums of squares. The last statement for one $f$ alone is not enough: it must hold for all of them.</p>\n<p>Two places where majorization appears:</p>\n<ul>\n<li><strong>Muirhead’s inequality</strong> (Robert Muirhead, 1903). Let $a,b,c\\gt0$. Add up $a^{x_1}b^{x_2}c^{x_3}$ over all six orders of the exponents. If $y\\prec x$, then the sum for the exponents $y$ is at most the sum for $x$, for all $a,b,c$. For example, $(1,1,1)\\prec(2,1,0)$ gives $6abc\\le a^2b+a^2c+b^2a+b^2c+c^2a+c^2b$.</li>\n<li><strong>Schur’s theorem</strong> (Issai Schur, 1923). The diagonal of a real <a href=\"./linear-algebra.html#spectral\">symmetric matrix</a> is majorized by its eigenvalues. So $\\sum_i a_{ii}^2\\le\\sum_i\\lambda_i^2$, for example.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-majorization",
+          "html": "<div class=\"quiz\" data-concept=\"inq-majorization\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"order\">\n<h2>5. Putting things in order</h2>\n<p>You have $3$ kinds of notes, worth $5$, $20$ and $100$, and you may take $1$, $2$ and $3$ pieces, one number for each kind. Of course you take $3$ of the largest. That is a theorem:</p>\n<div class=\"note\"><strong>Rearrangement inequality.</strong> Let $a_1\\le\\dots\\le a_n$ and $b_1\\le\\dots\\le b_n$. Among all sums $\\sum a_ib_{\\sigma(i)}$ over the orders $\\sigma$, the largest is $\\sum a_ib_i$, and the smallest is $\\sum a_ib_{n+1-i}$.</div>\n<p><strong>Proof.</strong> Suppose that $i\\lt j$ but $b_{\\sigma(i)}\\gt b_{\\sigma(j)}$. If we swap these two, the sum changes by $(a_j-a_i)(b_{\\sigma(i)}-b_{\\sigma(j)})\\ge0$. After finitely many swaps all is in order. $\\square$</p>\n<p>The mean of all these sums over all orders is $\\frac1n\\bigl(\\sum a_i\\bigr)\\bigl(\\sum b_i\\bigr)$. So $\\frac1n\\sum a_ib_i\\ge\\bigl(\\frac1n\\sum a_i\\bigr)\\bigl(\\frac1n\\sum b_i\\bigr)$. This is an inequality of Pafnuty Chebyshev.</p>\n<p>One can also put functions in order. Let $f\\ge0$ be a function on $\\mathbb R^n$ that tends to $0$ at infinity. Its <strong>symmetric rearrangement</strong> $f^*$ depends only on the distance from $0$, falls with it, and for each height $h\\gt0$ the set $\\{f^*\\gt h\\}$ has the same volume as $\\{f\\gt h\\}$. Imagine that you push the sand of a landscape, layer by layer, into one round hill. The norms stay: $\\|f^*\\|_p=\\|f\\|_p$. But three things change in a known direction:</p>\n<ul>\n<li>$\\int fg\\le\\int f^*g^*$, the rearrangement inequality for functions.</li>\n<li>$\\iint f(x)\\,g(x-y)\\,h(y)\\,dx\\,dy\\le\\iint f^*(x)\\,g^*(x-y)\\,h^*(y)\\,dx\\,dy$ (Frigyes Riesz, 1930, for $n=1$; later for all $n$).</li>\n<li>$\\int|\\nabla f^*|^p\\le\\int|\\nabla f|^p$ for $p\\ge1$ (Pólya and Gábor Szegő). A round hill is the least steep one.</li>\n</ul>\n<p>With the third one Georg Faber and Edgar Krahn answered a question of Lord Rayleigh in the 1920s: among all drums of the same area the round one has the lowest tone. For the lowest tone comes from the smallest value of $\\int|\\nabla f|^2/\\int f^2$, over the functions $f$ that are $0$ on the edge.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#integral\">Lebesgue integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-order",
+          "html": "<div class=\"quiz\" data-concept=\"inq-order\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "hardy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hardy\">\n<h2>6. Hardy’s inequality</h2>\n<p>Take numbers $a_1,a_2,\\dots\\ge0$ and their averages $A_n=\\frac{a_1+\\dots+a_n}n$. If $\\sum a_n^2$ is finite, is $\\sum A_n^2$ finite, too? Hardy looked for a simple proof of a theorem of Hilbert and found this:</p>\n<div class=\"note\"><strong>Hardy’s inequality</strong> (1920 to 1925). For $p\\gt1$ and $a_n\\ge0$, not all $0$, with $\\sum a_n^p\\lt\\infty$\n$$\\sum_{n=1}^\\infty A_n^p\\lt\\Bigl(\\frac p{p-1}\\Bigr)^p\\sum_{n=1}^\\infty a_n^p.$$\nThe number $\\bigl(\\frac p{p-1}\\bigr)^p$ cannot be replaced by a smaller one (Edmund Landau).</div>\n<p>For $p=2$ the number is $4$. In the figure $a_n=n^{-s}$ for $n=1,\\dots,N$. On the left you see the first ten numbers as yellow bars and their averages as blue points. On the right is the <strong>ratio</strong> $\\sum A_n^2/\\sum a_n^2$ of the sums up to $N$, over the logarithm of $N$ to the base $10$. The dashed line is at $4$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "inequality-charts",
+          "params": {
+            "widgetId": "w-hardy",
+            "mode": "hardy",
+            "title": "How large can averages be?",
+            "hint": "choose the power $s$ and the number $N$ of terms; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The number $4$ is the best one, but no list of numbers reaches it. The following proof for $p=2$ is due to Edwin Elliott (1926). It needs nothing but $2xy\\le x^2+y^2$ and the Cauchy–Schwarz inequality.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-elliott",
+            "title": "Four is enough",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "What must be shown",
+                "body": "We take finitely many numbers $a_1,\\dots,a_N\\ge0$, not all $0$, and show $\\sum A_n^2\\lt4\\sum a_n^2$. All sums go from $n=1$ to $N$. For infinitely many numbers let $N\\to\\infty$; that gives $\\le$, and with a little more care $\\lt$.",
+                "svgInner": "<path d=\"M36,118V38\" stroke=\"var(--yellow)\" stroke-width=\"13\"/><circle cx=\"36\" cy=\"38.0\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--panel)\"/><path d=\"M70,118V90\" stroke=\"var(--yellow)\" stroke-width=\"13\"/><circle cx=\"70\" cy=\"64.0\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--panel)\"/><path d=\"M104,118V54\" stroke=\"var(--yellow)\" stroke-width=\"13\"/><circle cx=\"104\" cy=\"60.7\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--panel)\"/><path d=\"M138,118V102\" stroke=\"var(--yellow)\" stroke-width=\"13\"/><circle cx=\"138\" cy=\"71.0\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--panel)\"/><path d=\"M172,118V78\" stroke=\"var(--yellow)\" stroke-width=\"13\"/><circle cx=\"172\" cy=\"72.4\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--panel)\"/><path d=\"M206,118V66\" stroke=\"var(--yellow)\" stroke-width=\"13\"/><circle cx=\"206\" cy=\"71.3\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--panel)\"/><path d=\"M18,118H232\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"280\" y=\"56\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">numbers</text><text x=\"280\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">averages</text>"
+              },
+              {
+                "title": "Write the numbers with the averages",
+                "body": "The sum of the first $n$ numbers is $nA_n$. So $a_n=nA_n-(n-1)A_{n-1}$, where the last term is $0$ for $n=1$. Now everything can be said with averages alone: $A_n^2-2A_na_n=(1-2n)A_n^2+2(n-1)A_nA_{n-1}$.",
+                "svgInner": "<rect x=\"30\" y=\"28\" width=\"200\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><rect x=\"30\" y=\"76\" width=\"152\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><rect x=\"186\" y=\"76\" width=\"44\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--pink) 22%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"130\" y=\"51\" font-size=\"16\" text-anchor=\"middle\">n · A<tspan dy=\"3\" font-size=\"10\">n</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"106\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">(n − 1) · A<tspan dy=\"3\" font-size=\"10\">n−1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"208\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">a<tspan dy=\"3\" font-size=\"10\">n</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"280\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">sum of n</text><text x=\"280\" y=\"98\" font-size=\"14\" text-anchor=\"middle\">the last one</text>",
+                "ask": {
+                  "prompt": "How does one get $a_n$ back from the averages?",
+                  "options": [
+                    "$a_n=A_n-A_{n-1}$",
+                    "$a_n=nA_n-(n-1)A_{n-1}$",
+                    "$a_n=n(A_n-A_{n-1})$"
+                  ],
+                  "answer": 1,
+                  "why": "$nA_n$ is the sum of the first $n$ numbers."
+                }
+              },
+              {
+                "title": "Make the sum collapse",
+                "body": "By $2xy\\le x^2+y^2$ we have $2(n-1)A_nA_{n-1}\\le(n-1)A_n^2+(n-1)A_{n-1}^2$. So $A_n^2-2A_na_n\\le(n-1)A_{n-1}^2-nA_n^2$. Add this for $n=1,\\dots,N$. Nearly all terms cancel, and $\\sum A_n^2-2\\sum A_na_n\\le-NA_N^2\\lt0$.",
+                "svgInner": "<rect x=\"14\" y=\"40\" width=\"96\" height=\"40\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"62\" y=\"65\" font-size=\"13\" text-anchor=\"middle\">0 − 1·A²<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"118\" y=\"40\" width=\"96\" height=\"40\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"166\" y=\"65\" font-size=\"13\" text-anchor=\"middle\">1·A²<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan> − 2·A²<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"222\" y=\"40\" width=\"96\" height=\"40\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"270\" y=\"65\" font-size=\"13\" text-anchor=\"middle\">2·A²<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan> − 3·A²<tspan dy=\"3\" font-size=\"10\">3</tspan><tspan dy=\"-3\">&#8203;</tspan></text><path d=\"M88,86Q113,112 138,86\" stroke=\"var(--pink)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M192,86Q217,112 242,86\" stroke=\"var(--pink)\" stroke-width=\"2.4\" fill=\"none\"/><text x=\"113\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">cancel</text><text x=\"217\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">cancel</text>",
+                "ask": {
+                  "prompt": "The product $A_nA_{n-1}$ is in the way. What do we do with it?",
+                  "options": [
+                    "We bound it by the squares of $A_n$ and $A_{n-1}$.",
+                    "We leave it out, since it is not negative.",
+                    "We replace $A_{n-1}$ by the larger number $A_n$."
+                  ],
+                  "answer": 0,
+                  "why": "$2xy\\le x^2+y^2$. The averages need not grow, and the product has a plus sign."
+                }
+              },
+              {
+                "title": "Separate the averages from the numbers",
+                "body": "So $\\sum A_n^2\\lt2\\sum A_na_n\\le2\\bigl(\\sum A_n^2\\bigr)^{1/2}\\bigl(\\sum a_n^2\\bigr)^{1/2}$ by Cauchy and Schwarz. Divide by $\\bigl(\\sum A_n^2\\bigr)^{1/2}$ and square: $\\sum A_n^2\\lt4\\sum a_n^2$. $\\square$",
+                "svgInner": "<rect x=\"24\" y=\"30\" width=\"250\" height=\"30\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><rect x=\"24\" y=\"78\" width=\"140\" height=\"30\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><rect x=\"164\" y=\"78\" width=\"140\" height=\"30\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"149\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">length of the averages</text><text x=\"94\" y=\"98\" font-size=\"14\" text-anchor=\"middle\">length of a</text><text x=\"234\" y=\"98\" font-size=\"14\" text-anchor=\"middle\">length of a</text><text x=\"165\" y=\"134\" font-size=\"14\" text-anchor=\"middle\">at most twice as long</text>",
+                "ask": {
+                  "prompt": "We know $\\sum A_n^2\\lt2\\sum A_na_n$. Which inequality helps now?",
+                  "options": [
+                    "the one between the geometric and the arithmetic mean",
+                    "the rearrangement inequality",
+                    "the Cauchy–Schwarz inequality"
+                  ],
+                  "answer": 2,
+                  "why": "It splits the sum of the products into the two sums of squares."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-elliott"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Relatives of this inequality are used everywhere in analysis:</p>\n<ul>\n<li><strong>Hilbert’s inequality:</strong> $\\sum_{m,n\\ge1}\\frac{a_mb_n}{m+n}\\le\\pi\\bigl(\\sum a_m^2\\bigr)^{1/2}\\bigl(\\sum b_n^2\\bigr)^{1/2}$. The number $\\pi$ is the best one.</li>\n<li><strong>Carleman’s inequality</strong> (Torsten Carleman, 1922): $\\sum(a_1a_2\\cdots a_n)^{1/n}\\lt e\\sum a_n$ for $a_n\\gt0$ with a finite sum.</li>\n<li><strong>In space:</strong> $\\int\\frac{|f(x)|^2}{|x|^2}dx\\le\\frac4{(n-2)^2}\\int|\\nabla f|^2dx$ on $\\mathbb R^n$ for $n\\ge3$. In quantum mechanics it says that a particle near a point of attraction must pay with energy of motion. That is one way to see why a hydrogen atom does not collapse.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#numeric-series\">Numeric series & convergence tests</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-hardy",
+          "html": "<div class=\"quiz\" data-concept=\"inq-hardy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"volume\">\n<h2>7. Volumes</h2>\n<p>For sets $A,B\\subset\\mathbb R^n$ let $A+B$ be the set of all sums $a+b$ with $a\\in A$ and $b\\in B$. We write $|A|$ for the volume.</p>\n<div class=\"note\"><strong>Brunn–Minkowski inequality.</strong> For nonempty compact sets $A$ and $B$ in $\\mathbb R^n$\n$$|A+B|^{1/n}\\ge|A|^{1/n}+|B|^{1/n}.$$</div>\n<p>Hermann Brunn found it in 1887 for convex bodies, and Lazar Lusternik proved it in 1935 for all compact sets. For boxes it is the inequality between two means. Let $A$ have the sides $a_1,\\dots,a_n$ and $B$ the sides $b_1,\\dots,b_n$. Then $A+B$ is a box with the sides $a_i+b_i$, and</p>\n$$\\Bigl(\\prod\\frac{a_i}{a_i+b_i}\\Bigr)^{1/n}+\\Bigl(\\prod\\frac{b_i}{a_i+b_i}\\Bigr)^{1/n}\\le\\frac1n\\sum\\frac{a_i}{a_i+b_i}+\\frac1n\\sum\\frac{b_i}{a_i+b_i}=1.$$\n<p>From boxes one goes on to finite unions of boxes, by cutting them with a plane, and then to all compact sets. More on convex bodies is in <a href=\"./convex-geometry.html#brunn-minkowski\">convex geometry</a>.</p>\n<p><strong>The ball has the smallest surface.</strong> Let $B$ be the unit ball and $\\varepsilon\\gt0$. The set $A+\\varepsilon B$ consists of all points whose distance from $A$ is at most $\\varepsilon$. For a body $A$ with a smooth surface the difference $|A+\\varepsilon B|-|A|$ is about $\\varepsilon$ times the surface area $S(A)$. On the other hand it is at least $\\bigl(|A|^{1/n}+\\varepsilon|B|^{1/n}\\bigr)^n-|A|$. For $\\varepsilon\\to0$ this gives</p>\n$$S(A)\\ge n\\,|A|^{(n-1)/n}\\,|B|^{1/n}.$$\n<p>For a ball both sides are equal. This is the <a href=\"./variational-methods.html#isoperimetric\">isoperimetric inequality</a>.</p>\n<p>There is also a version for functions. It looks like Hölder’s inequality, but it points in the other direction.</p>\n<div class=\"note\"><strong>Theorem</strong> (András Prékopa and László Leindler, early 1970s). Let $0\\lt t\\lt1$, and let $f,g,h\\ge0$ be integrable functions on $\\mathbb R^n$ with $h\\bigl((1-t)x+ty\\bigr)\\ge f(x)^{1-t}g(y)^t$ for all $x$ and $y$. Then\n$$\\int h\\ge\\Bigl(\\int f\\Bigr)^{1-t}\\Bigl(\\int g\\Bigr)^t.$$</div>\n<p>For the functions that are $1$ on $A$, on $B$ and on $(1-t)A+tB$, and $0$ elsewhere, it says $|(1-t)A+tB|\\ge|A|^{1-t}|B|^t$. This is another form of the Brunn–Minkowski inequality, and it does not contain the dimension.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./inequalities.html#sharp\">Inequalities</a> · Best constants and who reaches them</div>\n    <div><a href=\"./inequalities.html#open\">Inequalities</a> · Sharp inequalities in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-volume",
+          "html": "<div class=\"quiz\" data-concept=\"inq-volume\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sharp",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sharp\">\n<h2>8. The best constant</h2>\n<p>An inequality often comes with a constant that somebody found on the way. The <strong>best constant</strong> is the smallest one for which it is true. To find it one must find the objects that come nearest to equality.</p>\n<p><strong>Three shadows.</strong> Let $K$ be a compact set in space, and let $K_{xy}$, $K_{yz}$, $K_{xz}$ be its shadows on the three coordinate planes. Then</p>\n$$|K|^2\\le|K_{xy}|\\,|K_{yz}|\\,|K_{xz}|.$$\n<p>Lynn Loomis and Hassler Whitney proved this in 1949. A box with the sides $a,b,c$ gives equality: $(abc)^2=ab\\cdot bc\\cdot ac$. So here the best constant is $1$.</p>\n<p><strong>The Fourier transform.</strong> Let $\\hat f(\\xi)=\\int f(x)e^{-2\\pi ix\\xi}dx$ on $\\mathbb R$. For $1\\lt p\\le2$ and the conjugate exponent $q$ one has $\\|\\hat f\\|_q\\le\\|f\\|_p$, by Felix Hausdorff and Young. But this is not the best one.</p>\n<div class=\"note\"><strong>Theorem</strong> (Konstantin Babenko, 1961, for even $q$; William Beckner, 1975).\n$$\\|\\hat f\\|_q\\le\\Bigl(\\frac{p^{1/p}}{q^{1/q}}\\Bigr)^{1/2}\\|f\\|_p\\qquad(1\\lt p\\le2).$$\nFor $f(x)=e^{-\\pi x^2}$ both sides are equal.</div>\n<p>This bell curve is its own <a href=\"./harmonic-analysis-fourier.html#heat\">Fourier transform</a>. For $p=2$ the constant is $1$, and then all functions give equality, as Plancherel’s theorem says. For $1\\lt p\\lt2$ the constant is smaller than $1$.</p>\n<p><strong>One family.</strong> In 1976 Herm Brascamp and Elliott Lieb found a frame for such results. Take linear maps $L_i$ from $\\mathbb R^n$ onto smaller spaces and powers $c_i\\gt0$. The inequality</p>\n$$\\int_{\\mathbb R^n}\\prod_if_i(L_ix)^{c_i}\\,dx\\le C\\,\\prod_i\\Bigl(\\int f_i\\Bigr)^{c_i}$$\n<p>contains the inequalities of Hölder, of Loomis and Whitney, and Young’s inequality for <a href=\"./harmonic-analysis-fourier.html#convolution\">convolutions</a>. By a theorem of Lieb (1990) one finds the best $C$ by testing bell curves $e^{-Q(x)}$ only, where $Q$ is a positive quadratic form.</p>\n<p><strong>Other shapes.</strong> Bell curves are not always the best. In the <a href=\"./sobolev-spaces-distributions.html#embeddings\">Sobolev inequality</a> $\\|f\\|_6\\le C\\|\\nabla f\\|_2$ on $\\mathbb R^3$ the best functions are $(1+|x|^2)^{-1/2}$ and their copies, moved, stretched and multiplied by numbers. Thierry Aubin and Giorgio Talenti showed this in 1976. Talenti first makes $f$ round, as in section 5. Then only functions of one variable are left.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./inequalities.html#open\">Inequalities</a> · Sharp inequalities in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-sharp",
+          "html": "<div class=\"quiz\" data-concept=\"inq-sharp\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>Some old questions about sharp inequalities moved in 2026.</p>\n<ul>\n<li><strong>A body and its dual.</strong> For a convex body $K\\subset\\mathbb R^n$ with $K=-K$ let $K^\\circ$ be the set of all $y$ with $\\langle x,y\\rangle\\le1$ for all $x\\in K$. If $K$ grows, then $K^\\circ$ shrinks. The product $|K|\\,|K^\\circ|$ is largest for the ball; that is a theorem of Wilhelm Blaschke and Luis Santaló. Kurt Mahler asked in 1939 whether it is smallest for the cube, so whether $|K|\\,|K^\\circ|\\ge\\frac{4^n}{n!}$. This was known for $n=2$ and, since 2020, for $n=3$. In October 2026 OpenAI published a proof for all $n$ that an AI model had written, together with a check by the computer language Lean. For bodies without $K=-K$ the smallest product should belong to the simplex. OpenAI published a proof of that, too, but we know of no check by a computer.</li>\n<li><strong>A stronger Brunn–Minkowski inequality.</strong> Let $K=-K$ and $L=-L$ be convex bodies. For a unit vector $u$ let $h_K(u)$ be the largest value of $\\langle x,u\\rangle$ for $x\\in K$. In section 7 we took the body $(1-t)K+tL$, which consists of all $x$ with $\\langle x,u\\rangle\\le(1-t)h_K(u)+t\\,h_L(u)$ for all $u$. Replace the right side by the smaller number $h_K(u)^{1-t}h_L(u)^t$. Is the volume of this smaller body still at least $|K|^{1-t}|L|^t$? Károly Böröczky, Erwin Lutwak, Deane Yang and Gaoyong Zhang asked this in 2012 and proved it in the plane. In October 2026 OpenAI published a proof for all $n$, also with a check in Lean.</li>\n<li><strong>Grothendieck’s constant.</strong> Let $(m_{ij})$ be a real matrix with $\\bigl|\\sum m_{ij}s_it_j\\bigr|\\le1$ for all signs $s_i,t_j=\\pm1$. Now put unit vectors in the place of the signs and scalar products in the place of the products. Alexander Grothendieck proved in 1953 that the sum stays below a number $K_G$ that depends neither on the size of the matrix nor on the dimension of the vectors. Nobody knows its exact value. It lies between $1.67$ and $1.79$. Several calculations of 2026 narrow this down, but not all of them have been confirmed.</li>\n</ul>\n<p>How sure is this? As of December 2026 we know of no refereed version of the proofs by the AI model. A check in Lean means that the computer has verified each step from the axioms. Humans must still see that the statement in Lean is the right one.</p>\n<p>Can a computer find inequalities by itself? For polynomials there is a method: write the difference of the two sides as a <a href=\"./real-algebraic-geometry.html#squares\">sum of squares</a>. Alfred Tarski showed that there is even a method that <a href=\"./real-algebraic-geometry.html#decision\">decides</a> each statement about polynomials and <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>. It is slow, and it does not help with integrals.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-geometry.html#polar\">Polar duality & Mahler conjecture</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "inq-open",
+          "html": "<div class=\"quiz\" data-concept=\"inq-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
