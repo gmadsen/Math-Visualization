@@ -30,7 +30,7 @@
 // attribute) means editing this file and running `node scripts/rebuild.mjs`;
 // no content/*.json changes.
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseTours } from '../build-tours-data.mjs';
@@ -74,27 +74,75 @@ export function loadShellContext(repoRoot) {
   return ctx;
 }
 
-// topic -> newest ISO date from `Maths-checked: <slug>` git trailers on HEAD.
+// Strip build-written asides and auto inline links, matching scripts/maths-check.mjs
+// so routine cross-link injections do not invalidate a textbook check.
+function stripGeneratedMarkup(text) {
+  return text
+    .replace(/<!-- (callback|backlinks)-auto-begin -->[^]*?<!-- \1-auto-end -->/g, '')
+    .replace(/<a(?: [\w-]+=\\"(?:(?!\\")[^])*\\")+>([^<]*)<\/a>/g, (link, inner) =>
+      (link.includes(' data-auto-inline-link=') ? inner : link));
+}
+
+function gitShowFile(repoRoot, commit, file) {
+  const shown = spawnSync('git', ['show', `${commit}:${file}`], {
+    cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 28,
+  });
+  return shown.status === 0 ? shown.stdout : '';
+}
+
+// topic -> { state: 'checked' | 'changed', date, commit } from `Maths-checked: <slug>`
+// git trailers on HEAD, invalidating `checked` whenever authored material in
+// content/, quizzes/, or concepts/ differs from the checking commit.
 // Purely local (never fetches), returning an empty map outside a git checkout.
-function readMathsChecked(repoRoot) {
-  const checked = new Map();
+export function readMathsChecked(repoRoot) {
+  const raw = new Map();
   try {
     const out = execFileSync(
       'git',
-      ['log', 'HEAD', '--format=%cs%x09%(trailers:key=Maths-checked,valueonly,separator=%x2C)'],
+      ['log', 'HEAD', '--format=%H%x09%cs%x09%(trailers:key=Maths-checked,valueonly,separator=%x2C)'],
       { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 24 },
     );
     for (const line of out.split('\n')) {
       if (!line) continue;
-      const [date, named] = line.split('\t');
+      const [commit, date, named] = line.split('\t');
       for (const s of (named || '').split(',').map((x) => x.trim()).filter(Boolean)) {
-        if (!checked.has(s)) checked.set(s, date);
+        if (!raw.has(s)) raw.set(s, { commit, date });
       }
     }
+    const byCommit = new Map();
+    for (const [slug, info] of raw) {
+      if (!byCommit.has(info.commit)) byCommit.set(info.commit, []);
+      byCommit.get(info.commit).push([slug, info]);
+    }
+    const checked = new Map();
+    for (const [commit, entries] of byCommit) {
+      const diffOut = execFileSync(
+        'git',
+        ['diff', '--name-only', commit, '--', 'content/', 'quizzes/', 'concepts/'],
+        { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 24 },
+      );
+      const touched = new Set(diffOut.split('\n').filter(Boolean));
+      for (const [slug, info] of entries) {
+        const files = ['content', 'quizzes', 'concepts'].map((d) => `${d}/${slug}.json`);
+        let changed = false;
+        for (const f of files) {
+          if (!touched.has(f)) continue;
+          const prev = stripGeneratedMarkup(gitShowFile(repoRoot, commit, f));
+          const abs = join(repoRoot, f);
+          const curr = stripGeneratedMarkup(existsSync(abs) ? readFileSync(abs, 'utf8') : '');
+          if (prev !== curr) {
+            changed = true;
+            break;
+          }
+        }
+        checked.set(slug, { state: changed ? 'changed' : 'checked', date: info.date, commit });
+      }
+    }
+    return checked;
   } catch {
     /* non-git export: treat as unchecked */
+    return new Map();
   }
-  return checked;
 }
 
 // "Algebra & homological" -> "algebra-and-homological". css/notebook.css keys
@@ -407,15 +455,23 @@ function renderBodyOpen(doc, ctx, bodyText) {
 // fills the mount from the concept graph), the guided tours it is part of, and
 // its declared maturity status (design principles S4, S6).
 export function topicMaturity(slug, bodyText, checkedOf) {
-  const checkedDate = checkedOf?.get(slug) || null;
-  if (checkedDate) {
+  const entry = checkedOf?.get(slug) || null;
+  if (entry?.state === 'checked') {
     return {
       state: 'reviewed',
       label: 'Reviewed',
-      detail: `checked against standard texts (${checkedDate})`,
+      detail: `checked against standard texts (${entry.date})`,
     };
   }
-  if (/\bMVTeach\b|\bdata-figure="/.test(bodyText)) {
+  const reworked = /\bMVTeach\b|\bdata-figure="/.test(bodyText);
+  if (entry?.state === 'changed') {
+    return {
+      state: reworked ? 'reworked' : 'draft',
+      label: 'Draft (revised)',
+      detail: `edited since its ${entry.date} textbook check`,
+    };
+  }
+  if (reworked) {
     return {
       state: 'reworked',
       label: 'Draft (reworked)',

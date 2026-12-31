@@ -2,10 +2,13 @@
 // ABOUTME: Unit tests for the page shell's two consumers: renderDocPage() (the head and body parts the Astro build
 // ABOUTME: puts in its own <head> and <body>) must reassemble to exactly the page renderDoc() writes, for every topic.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDoc, renderDocPage } from './lib/render-doc.mjs';
+import { readMathsChecked, topicMaturity } from './lib/topic-shell.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -37,6 +40,46 @@ for (const slug of slugs) {
       && !/(?:src|href)="(?:https?:)?\/\//.test(page.head));
   check(`${slug}: declares S6 maturity status`, /class="ctx-row page-maturity" data-maturity="(?:reviewed|reworked|draft)"/.test(html));
   checked++;
+}
+
+// Throwaway git repo verifying Maths-checked invalidation on authored edits
+// while preserving Reviewed status across generated callback/auto-link writes.
+const tmp = mkdtempSync(join(tmpdir(), 'mv-topic-shell-'));
+try {
+  const git = (...args) => execFileSync('git', args, { cwd: tmp, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  git('init', '-q');
+  git('config', 'user.email', 'test@example.test');
+  git('config', 'user.name', 'Test');
+  for (const d of ['content', 'quizzes', 'concepts']) mkdirSync(join(tmp, d));
+  const writePage = (slug, body) => {
+    writeFileSync(join(tmp, 'content', `${slug}.json`), JSON.stringify({ topic: slug, body }));
+    writeFileSync(join(tmp, 'quizzes', `${slug}.json`), '{}');
+    writeFileSync(join(tmp, 'concepts', `${slug}.json`), '{}');
+  };
+  writePage('alpha', 'Original theorem statement.');
+  writePage('beta', 'Another theorem statement.');
+  git('add', '.');
+  git('commit', '-q', '-m', 'Check alpha and beta\n\nMaths-checked: alpha, beta');
+
+  let map = readMathsChecked(tmp);
+  check('maturity: fresh checked page is Reviewed', topicMaturity('alpha', '', map).state === 'reviewed');
+
+  // Generated-only update on alpha: callback fence + auto inline link must NOT invalidate Reviewed.
+  writePage('alpha', '<!-- callback-auto-begin -->aside<!-- callback-auto-end -->Original <a href="x.html" data-auto-inline-link="1">theorem</a> statement.');
+  git('add', '.');
+  git('commit', '-q', '-m', 'Inject generated links');
+  map = readMathsChecked(tmp);
+  check('maturity: generated-only edit keeps Reviewed', topicMaturity('alpha', '', map).state === 'reviewed');
+
+  // Authored update on beta must invalidate Reviewed.
+  writePage('beta', 'Edited theorem statement.');
+  git('add', '.');
+  git('commit', '-q', '-m', 'Edit beta prose');
+  map = readMathsChecked(tmp);
+  const betaMat = topicMaturity('beta', 'data-figure="x"', map);
+  check('maturity: authored edit invalidates Reviewed', betaMat.state === 'reworked' && betaMat.label === 'Draft (revised)');
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
 }
 
 if (failures.length) {

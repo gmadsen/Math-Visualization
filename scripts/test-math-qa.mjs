@@ -114,38 +114,155 @@ test('positive-characteristic-ag w-witt-add: [1] + [1] in W_2(F_5) has carry -6 
   assert.ok(logs.some((l) => l.includes('agrees')), 'initialCode confirms agreement with Z/25');
 });
 
-// 3. Functional analysis (#554 / #632): independent eigenvalue & operator-norm verification.
-test('functional-analysis: symmetric eigenvalues and shear operator norm match independent math', () => {
-  // Exact #632 3x3 symmetric check: A23 = A32 = -0.4, all other entries 0 -> eigenvalues {-0.4, 0, 0.4}.
-  const A = [
-    [0, 0, 0],
-    [0, 0, -0.4],
-    [0, -0.4, 0],
-  ];
-  const pairs = [
-    [-0.4, [0, Math.SQRT1_2, Math.SQRT1_2]],
-    [0, [1, 0, 0]],
-    [0.4, [0, Math.SQRT1_2, -Math.SQRT1_2]],
-  ];
-  for (const [lam, v] of pairs) {
-    near(Math.hypot(...v), 1, 1e-12);
-    const Av = A.map((row) => row.reduce((s, a, j) => s + a * v[j], 0));
-    for (let i = 0; i < 3; i++) near(Av[i], lam * v[i], 1e-12);
+// 3. Functional analysis (#554 / #632): drive production functional-planes-scene figures
+//    and compare their actual geometry, readouts, and goals against independent math.
+test('functional-analysis: production opnorm (sym & shear) and spectral functional calculus match independent math', () => {
+  assert.ok(Functional.FIGURES.opnorm, 'functional-planes opnorm figure exists');
+  assert.ok(Functional.FIGURES.sym, 'functional-planes sym figure exists');
+
+  // Lightweight control/goal harness for plane-scene record(figure, page).
+  function makeHarness(buttonsById, slidersById) {
+    const listeners = new Map();
+    const controls = new Map();
+    const buttons = new Map();
+    for (const [id, vals] of Object.entries(buttonsById)) {
+      const list = vals.map((v) => {
+        const cls = new Set();
+        const attrs = new Map();
+        const handlers = [];
+        return {
+          dataset: { v },
+          classList: { toggle: (name, on) => (on ? cls.add(name) : cls.delete(name)), has: (name) => cls.has(name) },
+          setAttribute: (k, val) => attrs.set(k, val),
+          addEventListener: (ev, fn) => { if (ev === 'click') handlers.push(fn); },
+          click: () => { for (const fn of handlers) fn(); },
+        };
+      });
+      buttons.set(id, list);
+      controls.set(id, { querySelectorAll: () => list });
+    }
+    for (const [id, initial] of Object.entries(slidersById)) {
+      const handlers = [];
+      const ctrl = {
+        value: initial,
+        textContent: '',
+        addEventListener: (ev, fn) => { handlers.push({ ev, fn }); },
+        set(val) {
+          this.value = val;
+          for (const h of handlers) if (h.ev === 'input') h.fn();
+        },
+      };
+      listeners.set(id, handlers);
+      controls.set(id, ctrl);
+    }
+    let capturedGoals = null;
+    const page = {
+      changed() {},
+      control: (id) => {
+        if (!controls.has(id)) controls.set(id, { value: 0, textContent: '', addEventListener() {} });
+        return controls.get(id);
+      },
+      goals: (opts) => {
+        capturedGoals = opts;
+        return { update() {} };
+      },
+    };
+    return { page, controls, buttons, getGoals: () => capturedGoals };
   }
 
-  // Independent check of functional-planes-scene opnorm figure:
-  // For shear [[1, 1], [0, 1]], T^T T = [[1, 1], [1, 2]] has eigenvalues (3 ± sqrt(5))/2,
-  // so ||T|| = sqrt((3 + sqrt(5))/2) = (1 + sqrt(5))/2 (golden ratio), strictly > spectral radius 1.
+  // --- Part A: opnorm figure (sym and shear branches) ---
+  const opH = makeHarness({ 'op-t': ['sym', 'shear', 'row'] }, { 'op-a': 0 });
+  const opNow = record(Functional.FIGURES.opnorm.draw, opH.page);
+
+  const readNormText = (snap) => {
+    const line = snap.items.find((it) => it.kind === 'text' && it.plane === null && String(it.s).startsWith('|Tx| = '));
+    assert.ok(line, 'production |Tx| readout text exists');
+    return Number(String(line.s).replace('|Tx| = ', '').replace('−', '-'));
+  };
+  const readPinkDot = (snap) => {
+    const dot = snap.items.find((it) => it.kind === 'dot' && it.style?.fill === 'var(--pink)');
+    assert.ok(dot, 'production Tx pink dot exists');
+    return dot.z;
+  };
+  const readPinkEllipse = (snap) => {
+    const curve = snap.items.find((it) => it.kind === 'path' && it.style?.stroke === 'var(--pink)' && it.runs?.[0]?.length > 10);
+    assert.ok(curve, 'production image ellipse exists');
+    return curve.runs[0];
+  };
+
+  // A1. Symmetric matrix [[1, 2], [2, 1]]: eigenvalues 3 (at 45°) and -1 (at 135°), ||T|| = 3.
+  opH.controls.get('op-a').set(3); // 45°: x = (1,1)/sqrt(2), Tx = 3x
+  const txSym45 = readPinkDot(opNow);
+  near(txSym45[0], 3 * Math.SQRT1_2, 1e-9);
+  near(txSym45[1], 3 * Math.SQRT1_2, 1e-9);
+  near(readNormText(opNow), 3, 1e-3);
+  assert.equal(opH.getGoals().targets[0].check(), true, 'sym max-norm goal passes at 45°');
+
+  opH.controls.get('op-a').set(9); // 135°: x = (-1,1)/sqrt(2), Tx = -1 * x
+  const txSym135 = readPinkDot(opNow);
+  near(txSym135[0], Math.SQRT1_2, 1e-9);
+  near(txSym135[1], -Math.SQRT1_2, 1e-9);
+  near(readNormText(opNow), 1, 1e-3);
+
+  // A2. Shear matrix [[1, 1], [0, 1]]: spectral radius is 1, but ||T|| = (1 + sqrt(5))/2 (golden ratio).
+  const shearBtn = opH.buttons.get('op-t').find((b) => b.dataset.v === 'shear');
+  shearBtn.click();
   const phi = (1 + Math.sqrt(5)) / 2;
-  const maxShear = Math.max(...Array.from({ length: 3600 }, (_, k) => {
-    const th = (k * Math.PI) / 1800;
-    const x = Math.cos(th), y = Math.sin(th);
-    return Math.hypot(x + y, y);
-  }));
-  near(maxShear, phi, 1e-4);
-  assert.ok(Functional.FIGURES.opnorm, 'functional-planes opnorm figure exists');
-  const drawn = record(Functional.FIGURES.opnorm.draw);
-  assert.ok(drawn.planes.length >= 1, 'functional-planes opnorm figure renders a plane');
+
+  // Check every sampled point on the production shear ellipse against [[1,1],[0,1]] * unit circle.
+  const shearPts = readPinkEllipse(opNow);
+  const maxProducedNorm = Math.max(...shearPts.map(([u, v]) => Math.hypot(u, v)));
+  near(maxProducedNorm, phi, 1e-3);
+  assert.ok(maxProducedNorm > 1.6, 'production shear ellipse exceeds spectral radius 1');
+
+  // Sweep production slider across angles and verify exact Tx coordinates & |Tx| readout vs independent formula.
+  let maxSliderReadout = 0;
+  for (let step = 0; step < 24; step++) {
+    opH.controls.get('op-a').set(step);
+    const th = (step * Math.PI) / 12;
+    const expectedTx = [Math.cos(th) + Math.sin(th), Math.sin(th)];
+    const expectedNorm = Math.hypot(expectedTx[0], expectedTx[1]);
+    const gotTx = readPinkDot(opNow);
+    near(gotTx[0], expectedTx[0], 1e-9);
+    near(gotTx[1], expectedTx[1], 1e-9);
+    const shownNorm = readNormText(opNow);
+    near(shownNorm, expectedNorm, 1e-3);
+    if (shownNorm > maxSliderReadout) maxSliderReadout = shownNorm;
+  }
+  assert.ok(maxSliderReadout > 1.6, `production shear slider must reach > 1.6, got ${maxSliderReadout}`);
+
+  // Production shear goal must fail at 0° (|Tx| = 1) and pass at 60° (|Tx| ≈ 1.608 > 1.6).
+  opH.controls.get('op-a').set(0);
+  assert.notEqual(opH.getGoals().targets[1].check(), true, 'shear goal rejects 0°');
+  opH.controls.get('op-a').set(4); // 60°
+  assert.equal(opH.getGoals().targets[1].check(), true, 'shear goal accepts 60°');
+
+  // --- Part B: spectral functional calculus figure (eigenvalues {-1, 1, 2}) ---
+  const symH = makeHarness({}, {});
+  const symNow = record(Functional.FIGURES.sym.draw, symH.page);
+  const readSymTexts = (snap) => snap.items.filter((it) => it.kind === 'text' && it.plane === null).map((it) => String(it.s));
+
+  // Initial f = [-1, 1, 2] -> f(T) = T itself, norm = max(|-1|, |1|, |2|) = 2.
+  const initTexts = readSymTexts(symNow);
+  assert.ok(initTexts.includes('f(T) is T itself'), 'initial functional calculus reads T itself');
+  assert.ok(initTexts.includes('norm of f(T): 2'), 'initial spectral norm is 2');
+
+  // Drag handles to f(λ) = λ^2 -> [1, 1, 4]: norm = max(1, 1, 4) = 4, goal 0 passes.
+  symNow.handles.get('f0').go([-1, 1]);
+  symNow.handles.get('f2').go([2, 4]);
+  const sqTexts = readSymTexts(symNow);
+  assert.ok(sqTexts.includes('f(T) is T^2'), 'dragging to [1, 1, 4] reads T^2');
+  assert.ok(sqTexts.includes('norm of f(T): 4'), 'spectral norm of T^2 is 4');
+  assert.equal(symH.getGoals().targets[0].check(), true, 'T^2 goal passes on [1, 1, 4]');
+
+  // Drag handles to spectral projection onto λ = 2 -> [0, 0, 1]: norm = 1, goal 1 passes.
+  symNow.handles.get('f0').go([-1, 0]);
+  symNow.handles.get('f1').go([1, 0]);
+  symNow.handles.get('f2').go([2, 1]);
+  const projTexts = readSymTexts(symNow);
+  assert.ok(projTexts.includes('f(T) is an orthogonal projection'), 'dragging to [0, 0, 1] reads orthogonal projection');
+  assert.ok(projTexts.includes('norm of f(T): 1'), 'projection norm is 1');
+  assert.equal(symH.getGoals().targets[1].check(), true, 'projection goal passes on [0, 0, 1]');
 });
 
 // 4. Dirichlet series (#554 / #625): alternating eta(s) convergence regimes.
