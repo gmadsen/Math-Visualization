@@ -149,6 +149,51 @@ const PAGES = [
     ],
   },
   {
+    // Riemann surfaces. Plane figures of js/figures/riemann-planes.mjs: points to drag, tapped sides and cells, buttons, a slider.
+    page: 'riemann-surfaces.html',
+    interact: [
+      { widget: 'w-rs-charts', click: '#ch-m [data-v="conj"]' },
+      { widget: 'w-sphere', drag: '#w-sphere-board [data-key="B"]', by: [-30, 0] },
+      { widget: 'w-branch', drag: '#w-branch-board [data-key="z"]', by: [0, -28] },
+      { widget: 'w-fold', click: '#w-fold-board [data-key="s2"]' },
+      { widget: 'w-rh', click: '#w-rh-board [data-key="c2"]' },
+      { widget: 'w-uniform', range: '#di-r' },
+      { widget: 'w-div', drag: '#w-div-board [data-key="A"]', by: [30, 0] },
+      { widget: 'w-gaps', click: '#w-gaps-board [data-key="n3"]' },
+    ],
+  },
+  {
+    // Lie groups. Plane figures of js/figures/lie-planes.mjs: points to drag, tapped entries, buttons, sliders.
+    page: 'lie-groups.html',
+    interact: [
+      { widget: 'w-affine', drag: '#w-affine-board [data-key="h"]', by: [20, 0] },
+      { widget: 'w-lie-tangent', click: '#w-lie-tangent-board [data-key="m0"]' },
+      { widget: 'w-expso3', range: '#ba-t' },
+      { widget: 'w-flows', range: '#fl-b' },
+      { widget: 'w-comm', range: '#pa-t' },
+      { widget: 'w-cover', range: '#li-t' },
+      { widget: 'w-lie-killing', range: '#cn-q' },
+      { widget: 'w-roots', click: '#ro-a [data-v="120"]', verify: goalState('open') },
+    ],
+  },
+  {
+    // Galois theory. Plane figures of js/figures/galois-planes.mjs: tapped tiles, buttons, sliders.
+    page: 'galois.html',
+    interact: [
+      { widget: 'w-permute', click: '#w-permute-board [data-key="i0"]' },
+      { widget: 'w-permute', click: '#pe-r button' },
+      { widget: 'w-gal', click: '#ro-f [data-v="true"]', verify: goalState('met') },
+      { widget: 'w-galois-normsep', click: '#ad-f [data-v="cube"]', verify: goalState('met') },
+      { widget: 'w-galois-primitive', range: '#co-c' },
+      { widget: 'w-solv', click: '#w-solv-board [data-key="st"]', verify: goalState('met') },
+      { widget: 'w-quintic-branching', click: '#se-g [data-v="S4"]', verify: goalState('open') },
+      { widget: 'w-a5', click: '#w-a5-board [data-key="c1"]', verify: goalState('met') },
+      { widget: 'w-quintic-roots', range: '#qu-a' },
+      { widget: 'w-cs', range: '#he-a' },
+      { widget: 'w-ngon', range: '#ng-n' },
+    ],
+  },
+  {
     // Commutative algebra. Plane figures of js/figures/ring-planes.mjs: tapped tiles, buttons, sliders, points to drag.
     page: 'commutative-algebra.html',
     interact: [
@@ -361,13 +406,20 @@ const PAGES = [
     ],
   },
   {
-    // Number theory. s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
+    // Number theory. Plane figures of js/figures/dirichlet-planes.mjs, and s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
     page: 'dirichlet-series-euler-products.html',
     interact: [
       { widget: 'w-halfplane', keys: '#w-halfplane-handle', press: Array(20).fill('ArrowLeft'), verify: chartSays('converges, but not absolutely', 2) },
       { widget: 'w-halfplane', click: '[data-series=zeta]', verify: chartSays('diverges', 2) },
+      { widget: 'w-dz-inverse', click: '#w-dz-inverse-board [data-key="b2"]' },
+      { widget: 'w-dz-mult', click: '#w-dz-mult-board [data-key="a4"]' },
+      { widget: 'w-dz-char', drag: '#w-dz-char-board [data-key="z"]', by: [-100, 0] },
+      { widget: 'w-dz-mellin', click: '#w-dz-mellin-board [data-key="c2"]' },
+      { widget: 'w-dz-perron', drag: '#w-dz-perron-board [data-key="y"]', by: [-70, 0] },
+      { widget: 'w-dz-filter', click: '#w-dz-filter-board [data-key="k1"]' },
     ],
-    outcomes: ['goal w-halfplane#1 met'],
+    outcomes: ['goal w-halfplane#1 met', 'goal w-dz-char#1 met'],
+    quiz: 'euler-product-structure',
   },
   {
     // Real point counts: the bound rises when the prediction is revealed, and n = 4 and 8 show the curve is not Sato–Tate.
@@ -538,12 +590,65 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
-    // Number theory. inline-code-cell (Web Worker sandbox) and the
-    // modular-arithmetic-clock engine.
+    // Sheaves. Plane figures of js/figures/sheaf-planes.mjs: points to drag, tapped cells, buttons.
+    page: 'sheaves.html',
+    interact: [
+      { widget: 'w-sv-glue', drag: '#w-sv-glue-board [data-key="s2"]', by: [0, 60] },
+      { widget: 'w-sv-two', click: '#w-sv-two-board [data-key="m10"]' },
+      { widget: 'w-sv-germs', drag: '#w-sv-germs-board [data-key="x"]', by: [70, 0] },
+      { widget: 'w-sv-lift', click: '#li-c [data-v="true"]' },
+      { widget: 'w-sv-parts', click: '#w-sv-parts-board [data-key="u5"]' },
+      { widget: 'w-sv-units', click: '#un-r [data-v="0.25"]' },
+      { widget: 'w-sv-tilde', click: '#w-sv-tilde-board [data-key="k3"]' },
+    ],
+    quiz: 'presheaf-sheaf-axioms',
+  },
+  {
+    // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
+    page: 'algebraic-de-rham-cohomology.html',
+    interact: [
+      { widget: 'w-dr-fibre', click: '#ka-c [data-v="cusp"]' },
+      { widget: 'w-dr-powers', click: '#w-dr-powers-board [data-key="n-1"]' },
+      { widget: 'w-dr-overlap', click: '#w-dr-overlap-board [data-key="m0"]' },
+      { widget: 'w-dr-periods', drag: '#w-dr-periods-board [data-key="c"]', by: [0, -54] },
+      { widget: 'w-dr-line', drag: '#w-dr-line-board [data-key="v"]', by: [54, 0] },
+      { widget: 'w-dr-diamond', click: '#w-dr-diamond-board [data-key="h11"]' },
+      { widget: 'w-dr-reduce', click: '#re-d [data-v="1"]' },
+    ],
+    quiz: 'de-rham-complex',
+  },
+  {
+    // Stochastic calculus. Plane figures of js/figures/stochastic-planes.mjs.
+    page: 'stochastic-calculus.html',
+    interact: [
+      { widget: 'w-sc-stakes', click: '#w-sc-stakes-board [data-key="h0"]' },
+      { widget: 'w-sc-rough', click: '#ro-f [data-v="smooth"]' },
+      { widget: 'w-sc-sums', click: '#su-w [data-v="0.5"]' },
+      { widget: 'w-sc-bend', drag: '#w-sc-bend-board [data-key="x"]', by: [-50, 0] },
+      { widget: 'w-sc-growth', range: '#gr-s' },
+      { widget: 'w-sc-pull', drag: '#w-sc-pull-board [data-key="x"]', by: [0, 40] },
+      { widget: 'w-sc-tilt', range: '#ti-t' },
+      { widget: 'w-sc-reward', drag: '#w-sc-reward-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-sc-copy', drag: '#w-sc-copy-board [data-key="lo"]', by: [0, 40] },
+      { widget: 'w-sc-call', click: '#ca-t [data-v="1"]' },
+    ],
+    quiz: 'sc-ito-integral',
+  },
+  {
+    // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
+      { widget: 'w-near', drag: '#w-near-board [data-key="y"]', by: [62, 0] },
+      { widget: 'w-ratio', range: '#ra-2' },
+      { widget: 'w-triangle', drag: '#w-triangle-board [data-key="y"]', by: [60, 20] },
+      { widget: 'w-balls', click: '#ba-r [data-v="1"]' },
+      { widget: 'w-digits', click: '#w-digits-board [data-key="d0"]' },
+      { widget: 'w-tower', drag: '#w-tower-board [data-key="x1"]', by: [180, 0] },
+      { widget: 'w-lift', range: '#li-c' },
       { widget: 'w-hensel-sandbox', code: '6*7', expect: '⇒ 42' },
-      { widget: 'w-padic-mult-clock', range: 'input[type=range]' },
+      { widget: 'w-padic-newton', drag: '#w-padic-newton-board [data-key="a0"]', by: [0, -60] },
+      { widget: 'w-padic-ram', click: '#va-d [data-v="3"]' },
+      { widget: 'w-places', drag: '#w-places-board [data-key="(a, b)"]', by: [80, 0] },
     ],
   },
   {
@@ -1059,6 +1164,20 @@ const PAGES = [
     quiz: 'tr-algebraic',
   },
   {
+    // First-order logic. Plane figures of js/figures/logic-planes.mjs: tapped cells, points to drag, buttons.
+    page: 'first-order-logic-and-completeness.html',
+    interact: [
+      { widget: 'w-fol-scope', click: '#w-fol-scope-board [data-key="v1"]' },
+      { widget: 'w-fol-relation', click: '#w-fol-relation-board [data-key="r10"]' },
+      { widget: 'w-fol-proof', click: '#pf-s [data-v="back"]' },
+      { widget: 'w-fol-terms', click: '#te-d [data-v="true"]' },
+      { widget: 'w-fol-nonstandard', click: '#ns-m [data-v="big"]' },
+      { widget: 'w-fol-sizes', click: '#w-fol-sizes-board [data-key="top"]' },
+      { widget: 'w-fol-dense', drag: '#w-fol-dense-board [data-key="x1"]', by: [80, 0] },
+    ],
+    quiz: 'fol-semantics',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
@@ -1132,9 +1251,21 @@ const PAGES = [
     quiz: 'fd-flow',
   },
   {
-    // Mathematical physics. Slider-driven Kepler orbit.
+    // Classical mechanics. Plane figures of js/figures/mechanics-planes.mjs: states and points to drag, sliders, buttons.
     page: 'hamiltonians-classical-mechanics.html',
-    interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
+    interact: [
+      { widget: 'w-hcm-state', drag: '#w-hcm-state-board [data-key="A"]', by: [0, -36] },
+      { widget: 'w-hcm-legendre', click: '#le-k [data-v="pits"]' },
+      { widget: 'w-hcm-well', drag: '#w-hcm-well-board [data-key="z"]', by: [33, 0] },
+      { widget: 'w-hcm-steps', click: '#sp-k [data-v="new"]' },
+      { widget: 'w-hcm-action', drag: '#w-hcm-action-board [data-key="q2"]', by: [0, -50] },
+      { widget: 'w-hcm-shift', click: '#sh-k [data-v="wall"]' },
+      { widget: 'w-hcm-period', range: '#pe-e' },
+      { widget: 'w-hcm-torus', range: '#to-n' },
+      { widget: 'w-hcm-kicked', range: '#ki-k' },
+      { widget: 'w-hcm-kepler', range: '#ke-v' },
+    ],
+    quiz: 'hcm-phase-space',
   },
   {
     // Control theory & optimization. sketch-curve-2d (draw with the mouse)
@@ -1867,6 +1998,7 @@ const META_PAGES = [
       await page.locator('#results .hit .label.question').first()
         .waitFor({ timeout: 5000 })
         .catch(() => { throw new Error('search for "Yoneda" returned no quiz question'); });
+      await searchEnterCheck(page);
     },
   },
   {
@@ -2241,6 +2373,56 @@ async function phoneBarCheck(page) {
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
 }
 
+// search.html: Enter opens a result of the query in the field, never of the
+// one before it, however soon it follows. Pasting and the keys after it are
+// sent in one task, so they always beat the delay before a typed search.
+// Links are recorded instead of followed. Ends with a search on screen.
+async function searchEnterCheck(page) {
+  await page.evaluate(() => {
+    window.__opened = [];
+    document.getElementById('results').addEventListener('click', (e) => {
+      const a = e.target.closest('a.hit');
+      if (a) { e.preventDefault(); window.__opened.push(a.querySelector('.htitle').textContent); }
+    });
+    localStorage.removeItem('mvnb.search.recent.v1');
+  });
+  const pasteThen = (text, ...keys) => page.evaluate(([t, ks]) => {
+    const q = document.getElementById('q');
+    window.__opened.length = 0;
+    q.value = t;
+    q.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
+    for (const key of ks) q.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    return { opened: [...window.__opened], recent: JSON.parse(localStorage.getItem('mvnb.search.recent.v1') || '[]'),
+      titles: [...document.querySelectorAll('#results .hit .htitle')].map((x) => x.textContent) };
+  }, [text, keys]);
+
+  let got = await pasteThen('Galois', 'Enter');
+  assert(got.opened.length === 1 && /galois/i.test(got.opened[0]), `"Galois" pasted over "Yoneda", then Enter, opened [${got.opened}]`);
+  assert(got.recent[0] === 'Galois' && !got.recent.includes('Yoneda'), `it left the recent searches [${got.recent}]`);
+  got = await pasteThen('zzqxj', 'Enter');
+  assert(got.opened.length === 0, `a query with no results opened "${got.opened}"`);
+  got = await pasteThen('Yoneda', 'ArrowDown', 'ArrowDown', 'Enter');
+  assert(got.titles.length > 1 && got.opened[0] === got.titles[1], `pasting, two ArrowDowns and Enter opened "${got.opened}", not the second result "${got.titles[1]}"`);
+  assert(!got.recent.includes('zzqxj'), 'a query with no results is in the recent searches');
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen(',', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `a query of only a comma opened "${got.opened}"`);
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen('', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `Enter in the cleared field opened "${got.opened}"`);
+
+  // At a reader's pace: the arrow keys choose, and the choice outlasts a pause.
+  await page.locator('#q').fill('Yoneda');
+  await page.locator('#results .hit').first().waitFor({ timeout: 5000 });
+  await page.waitForTimeout(200);
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter');
+  const [opened, second] = await page.evaluate(() => [window.__opened.join(), document.querySelectorAll('#results .hit .htitle')[1].textContent]);
+  assert(opened === second, `three ArrowDowns, an ArrowUp and Enter opened "${opened}", not the second result "${second}"`);
+}
+
 // pathway.html (see its PAGES entry).
 async function pathwayCheck(page) {
   const terminus = page.locator('.pw-terminus .pw-row');
@@ -2294,6 +2476,7 @@ async function pathwayCheck(page) {
   await page.locator('#pw-status [data-act="undo"]').click();
   await page.waitForTimeout(100);
   assert(/^0 of /.test(await progress()), `Undo did not restore the progress: "${await progress()}"`);
+  await pathwayUndoCheck(page);
 
   // A topic heading opens and closes its concepts.
   const head = page.locator('.pw-head').first();
@@ -2370,6 +2553,44 @@ async function pathwayCheck(page) {
   await terminus.click();
   const whys = await page.locator('.pw-terminus .pw-detail li').evaluateAll((ls) => ls.map((l) => !!l.querySelector('.pw-why')));
   assert(whys.length > 0 && whys.every(Boolean), `${whys.filter((w) => !w).length} of the goal's ${whys.length} prerequisites do not say what they are for`);
+}
+
+// "Mark as not mastered", Undo and a reload keep the record a concept had, at
+// each tier; a record another tab has changed in between is left alone. Ends
+// with nothing mastered and the page as it was before.
+async function pathwayUndoCheck(page) {
+  const url = page.url();
+  const id = await page.locator('.pw-terminus .pw-c').getAttribute('data-id');
+  const read = () => page.evaluate((k) => JSON.parse(localStorage.getItem('mvnb.progress.v1') || '{}')[k], id);
+  const write = (rec) => page.evaluate(([k, r]) => localStorage.setItem('mvnb.progress.v1', JSON.stringify(r ? { [k]: r } : {})), [id, rec]);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const unmark = async (rec) => {
+    await write(rec);
+    await load(page, url.replace(/[?#].*$/, '') + `?goal=${encodeURIComponent(id)}&selected=${encodeURIComponent(id)}`);
+    await page.locator('.pw-terminus [data-act="unknow"]').click();
+    assert((await read()) === undefined, `"Mark as not mastered" left ${JSON.stringify(await read())}`);
+  };
+  const undo = async () => {
+    await page.locator('#pw-status [data-act="undo"]').click();
+    return page.locator('#pw-status').innerText();
+  };
+  const at = 1700000000000;
+  for (const rec of [{ v1: true, hard: false, expert: false, at }, { v1: true, hard: true, expert: false, at }, { v1: true, hard: true, expert: true, at }]) {
+    await unmark(rec);
+    const said = await undo();
+    assert(/is as it was/.test(said), `after Undo the page says "${said}"`);
+    await load(page, page.url());
+    assert(same(await read(), rec), `after unmark, Undo and reload the record is ${JSON.stringify(await read())}, was ${JSON.stringify(rec)}`);
+    assert(await page.locator('.pw-terminus [data-act="unknow"]').isVisible(), 'after Undo and a reload the concept is not shown as mastered');
+  }
+  const newer = { v1: true, hard: false, expert: false, at: at + 1 };
+  await unmark({ v1: true, hard: true, expert: true, at });
+  await write(newer);
+  const said = await undo();
+  assert(/has changed since/.test(said), `Undo after another tab's change says "${said}"`);
+  assert(same(await read(), newer), `Undo overwrote another tab's record: ${JSON.stringify(await read())}`);
+  await write(null);
+  await load(page, url);
 }
 
 async function pathwayPhoneCheck(page) {

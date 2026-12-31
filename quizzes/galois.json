@@ -5,69 +5,71 @@
       "title": "Field extensions and automorphisms",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $L=\\mathbb{Q}(\\sqrt[3]{2},\\omega)$ be the splitting field of $x^3-2$ over $\\mathbb{Q}$, where $\\omega=e^{2\\pi i/3}$. What is $[L:\\mathbb{Q}]$?",
-          "choices": [
-            "$3$",
-            "$4$",
-            "$6$",
-            "$9$"
-          ],
-          "answer": 2,
-          "explain": "The minimal polynomial of $\\sqrt[3]{2}$ has degree $3$ and that of $\\omega$ has degree $2$, so $[L:\\mathbb{Q}]=3\\cdot 2=6$ by the tower law."
-        },
-        {
           "type": "numeric",
-          "q": "What is the order of $\\operatorname{Gal}(\\mathbb{Q}(\\zeta_5)/\\mathbb{Q})$, where $\\zeta_5=e^{2\\pi i/5}$?",
+          "q": "What is the degree $[\\mathbb Q(\\sqrt2,\\sqrt5):\\mathbb Q]$?",
           "answer": 4,
           "tol": 0.000001,
-          "explain": "The fifth cyclotomic polynomial $\\Phi_5$ has degree $\\varphi(5)=4$, so the Galois group has order $4$ (it is cyclic, isomorphic to $(\\mathbb{Z}/5)^\\times$)."
+          "explain": "$\\sqrt5$ is not in $\\mathbb Q(\\sqrt2)$. So the degree is $2\\cdot2$ by the tower law."
         },
         {
-          "type": "complex",
-          "q": "The nontrivial automorphism of $\\mathbb{Q}(i)/\\mathbb{Q}$ sends $i\\mapsto -i$. What is its image on $2+3i$, written as $a+bi$?",
-          "answer": [
-            2,
-            -3
+          "type": "mcq",
+          "q": "$\\sigma$ is the automorphism of $\\mathbb Q(\\sqrt3)$ that is not the identity. What is $\\sigma(5-2\\sqrt3)$?",
+          "choices": [
+            "$-5+2\\sqrt3$",
+            "$5-2\\sqrt3$",
+            "$5+2\\sqrt3$",
+            "$-5-2\\sqrt3$"
           ],
-          "tol": 0.000001,
-          "explain": "Complex conjugation fixes $\\mathbb{Q}$ and sends $i\\mapsto -i$, so $2+3i\\mapsto 2-3i$."
+          "answer": 2,
+          "explain": "$\\sigma$ fixes rational numbers and sends $\\sqrt3$ to $-\\sqrt3$."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\sigma$ is an automorphism of the splitting field of $x^4-2$. Which number can be $\\sigma(\\sqrt[4]2)$?",
+          "choices": [
+            "$i\\sqrt[4]2$",
+            "$\\sqrt2$",
+            "$2\\sqrt[4]2$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explain": "The image is again a root of $x^4-2$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Let $\\sigma\\in\\operatorname{Gal}(\\mathbb{Q}(\\zeta_5)/\\mathbb{Q})$ be defined by $\\sigma(\\zeta_5)=\\zeta_5^2$. Which power of $\\sigma$ is the identity automorphism?",
-          "choices": [
-            "$\\sigma^2$",
-            "$\\sigma^3$",
-            "$\\sigma^4$",
-            "$\\sigma^5$"
-          ],
-          "answer": 2,
-          "hint": "Find the order of $2$ in $(\\mathbb{Z}/5)^\\times$.",
-          "explain": "$\\sigma^k(\\zeta_5)=\\zeta_5^{2^k}$. We need $2^k\\equiv 1\\pmod{5}$: $2^1=2,2^2=4,2^3=3,2^4=16\\equiv 1$. So $\\sigma$ has order $4$ and $\\sigma^4=\\mathrm{id}$."
-        },
-        {
           "type": "numeric",
-          "q": "How many intermediate fields $F$ satisfy $\\mathbb{Q}\\subsetneq F\\subsetneq\\mathbb{Q}(\\zeta_5)$? (Use the Galois correspondence with $\\operatorname{Gal}\\cong\\mathbb{Z}/4$.)",
-          "answer": 1,
+          "q": "$\\sigma$ is the automorphism of $\\mathbb Q(\\zeta_7)$ with $\\sigma(\\zeta_7)=\\zeta_7^2$. What is its order?",
+          "answer": 3,
           "tol": 0.000001,
-          "hint": "Count proper nontrivial subgroups of $\\mathbb{Z}/4$.",
-          "explain": "$\\mathbb{Z}/4$ has exactly one proper nontrivial subgroup, namely $\\{0,2\\}\\cong\\mathbb{Z}/2$, corresponding to the unique intermediate field $\\mathbb{Q}(\\sqrt{5})$."
+          "explain": "$\\sigma^k(\\zeta_7)=\\zeta_7^{2^k}$, and $2^3=8\\equiv1$ modulo $7$.",
+          "hint": "Which powers of $2$ are $1$ modulo $7$?"
         },
         {
           "type": "mcq",
-          "q": "The extension $\\mathbb{Q}(\\sqrt[4]{2})/\\mathbb{Q}$ has degree $4$. Which statement about its automorphism group is correct?",
+          "q": "How many automorphisms does the field $\\mathbb Q(\\sqrt2,\\sqrt3,\\sqrt5)$ have?",
           "choices": [
-            "$|\\operatorname{Aut}(\\mathbb{Q}(\\sqrt[4]{2})/\\mathbb{Q})|=4$, so it is Galois",
-            "$|\\operatorname{Aut}(\\mathbb{Q}(\\sqrt[4]{2})/\\mathbb{Q})|=2$, because the other roots of $x^4-2$ are not in the field",
-            "$|\\operatorname{Aut}(\\mathbb{Q}(\\sqrt[4]{2})/\\mathbb{Q})|=1$, so no nontrivial automorphisms exist",
-            "$|\\operatorname{Aut}(\\mathbb{Q}(\\sqrt[4]{2})/\\mathbb{Q})|=8$"
+            "$3$",
+            "$6$",
+            "$9$",
+            "$8$"
+          ],
+          "answer": 3,
+          "explain": "Each of the three square roots can change its sign or not, and all combinations are possible because the degree is $8$.",
+          "hint": "Which signs can you choose?"
+        },
+        {
+          "type": "mcq",
+          "q": "An automorphism $\\sigma$ of a field $L$ of characteristic $0$ is given. Which statement is always true?",
+          "choices": [
+            "$\\sigma$ fixes every element.",
+            "$\\sigma$ fixes every rational number.",
+            "$\\sigma$ fixes every real number in $L$.",
+            "$\\sigma$ has finite order."
           ],
           "answer": 1,
-          "hint": "Only real conjugates can live in this real field.",
-          "explain": "An automorphism must permute the roots of $x^4-2$. The real roots are $\\pm\\sqrt[4]{2}$, and the complex roots $\\pm i\\sqrt[4]{2}$ do not lie in $\\mathbb{Q}(\\sqrt[4]{2})\\subset\\mathbb{R}$. So the only $\\mathbb{Q}$-automorphisms send $\\sqrt[4]{2}\\mapsto\\pm\\sqrt[4]{2}$, giving a group of order $2$. Since $2<4$, the extension is not Galois."
+          "explain": "$\\sigma(1)=1$, so $\\sigma$ fixes all sums of $1$ and their quotients. The automorphism $\\sqrt2\\mapsto-\\sqrt2$ does not fix a real number.",
+          "hint": "Start with $\\sigma(1)$."
         }
       ]
     },
@@ -75,83 +77,66 @@
       "title": "Fundamental theorem of Galois theory",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$L$ is a Galois extension of $K$ with $|\\Gal(L/K)|=20$, and $H$ is a subgroup with $4$ elements. What is $[L^H:K]$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "It is the index of $H$, $20/4$."
+        },
+        {
           "type": "mcq",
-          "q": "The Galois correspondence for a Galois extension $L/K$ matches intermediate fields $K\\subseteq F\\subseteq L$ with:",
+          "q": "$H\\subset H'$ are two different subgroups of $\\Gal(L/K)$. What do we know about the fixed fields?",
           "choices": [
-            "subgroups of $\\operatorname{Gal}(L/K)$, order-preserving",
-            "subgroups of $\\operatorname{Gal}(L/K)$, order-reversing",
-            "quotients of $\\operatorname{Gal}(L/K)$ only",
-            "elements of $L$ fixed by conjugation"
+            "$L^H\\subset L^{H'}$, and they are different.",
+            "$L^{H'}\\subset L^H$, and they are different.",
+            "They are equal.",
+            "Neither contains the other."
           ],
           "answer": 1,
-          "explain": "The correspondence $F\\leftrightarrow \\operatorname{Gal}(L/F)$ is an inclusion-reversing bijection: bigger fields correspond to smaller subgroups."
+          "explain": "More automorphisms fix fewer elements."
         },
         {
           "type": "numeric",
-          "q": "$L=\\mathbb{Q}(\\sqrt{2},\\sqrt{3})$ has $\\operatorname{Gal}(L/\\mathbb{Q})\\cong(\\mathbb{Z}/2)^2$ of order $4$. How many intermediate fields strictly between $\\mathbb{Q}$ and $L$ are there?",
-          "answer": 3,
+          "q": "The group of $L$ over $\\mathbb Q$ is cyclic of order $12$. How many fields $M$ with $\\mathbb Q\\subseteq M\\subseteq L$ are there, with $\\mathbb Q$ and $L$?",
+          "answer": 6,
           "tol": 0.000001,
-          "explain": "The Klein four-group has three proper nontrivial subgroups, each of order $2$, corresponding to the three quadratic subfields $\\mathbb{Q}(\\sqrt{2}),\\mathbb{Q}(\\sqrt{3}),\\mathbb{Q}(\\sqrt{6})$."
-        },
-        {
-          "type": "matching",
-          "q": "Match each subgroup of $\\operatorname{Gal}(L/\\mathbb{Q})\\cong(\\mathbb{Z}/2)^2$ for $L=\\mathbb{Q}(\\sqrt{2},\\sqrt{3})$ with its fixed field.",
-          "left": [
-            "the trivial subgroup $\\{e\\}$",
-            "the whole group $(\\mathbb{Z}/2)^2$",
-            "$\\langle\\sigma\\rangle$ where $\\sigma\\colon\\sqrt{2}\\mapsto-\\sqrt{2},\\sqrt{3}\\mapsto\\sqrt{3}$",
-            "$\\langle\\tau\\rangle$ where $\\tau\\colon\\sqrt{2}\\mapsto-\\sqrt{2},\\sqrt{3}\\mapsto-\\sqrt{3}$"
-          ],
-          "right": [
-            "$\\mathbb{Q}$",
-            "$\\mathbb{Q}(\\sqrt{3})$",
-            "$\\mathbb{Q}(\\sqrt{6})$",
-            "$L=\\mathbb{Q}(\\sqrt{2},\\sqrt{3})$"
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "Inclusion-reversing: trivial subgroup fixes all of $L$; whole group fixes only $\\mathbb{Q}$. For each order-$2$ subgroup, find which $\\sqrt{d}$ is fixed.",
-          "explain": "By the Galois correspondence: $\\{e\\}\\leftrightarrow L$, $G\\leftrightarrow\\mathbb{Q}$. The subgroup $\\langle\\sigma\\rangle$ fixes $\\sqrt{3}$, hence fixes $\\mathbb{Q}(\\sqrt{3})$; $\\langle\\tau\\rangle$ fixes $\\sqrt{2}\\sqrt{3}=\\sqrt{6}$ (since both signs flip together), hence fixes $\\mathbb{Q}(\\sqrt{6})$. The third order-$2$ subgroup $\\langle\\sigma\\tau\\rangle$ fixes $\\mathbb{Q}(\\sqrt{2})$."
+          "explain": "A cyclic group of order $12$ has one subgroup for each divisor of $12$: $1,2,3,4,6,12$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In the extension $L=\\mathbb{Q}(\\sqrt[3]{2},\\omega)/\\mathbb{Q}$ with $\\operatorname{Gal}(L/\\mathbb{Q})\\cong S_3$, the fixed field of the unique normal subgroup $A_3\\cong\\mathbb{Z}/3$ is:",
+          "q": "$L$ is the splitting field of $x^3-2$ over $\\mathbb Q$. Which field between $\\mathbb Q$ and $L$ is a Galois extension of $\\mathbb Q$ of degree $2$?",
           "choices": [
-            "$\\mathbb{Q}(\\sqrt[3]{2})$",
-            "$\\mathbb{Q}(\\omega)$",
-            "$\\mathbb{Q}(\\sqrt{-3})$",
-            "$\\mathbb{Q}$"
+            "$\\mathbb Q(\\sqrt[3]2)$",
+            "$\\mathbb Q(\\sqrt2)$",
+            "$\\mathbb Q(i)$",
+            "$\\mathbb Q(\\omega)$"
           ],
-          "answer": 1,
-          "hint": "The unique index-2 subgroup fixes the unique quadratic subfield.",
-          "explain": "$A_3$ is the unique normal subgroup of $S_3$ of index $2$. By the Galois correspondence, its fixed field is the unique quadratic subfield. Since $\\omega=\\frac{-1+\\sqrt{-3}}{2}$, we have $\\mathbb{Q}(\\omega)=\\mathbb{Q}(\\sqrt{-3})$, which is the fixed field of $A_3$."
+          "answer": 3,
+          "explain": "It belongs to $A_3$, the only subgroup of $S_3$ with index $2$, and this is normal.",
+          "hint": "Which subgroup of $S_3$ has index $2$?"
         },
         {
           "type": "numeric",
-          "q": "Let $G=\\operatorname{Gal}(L/\\mathbb{Q})\\cong S_3$ for $L=\\mathbb{Q}(\\sqrt[3]{2},\\omega)$. How many subgroups does $S_3$ have in total (including trivial and whole group)?",
-          "answer": 6,
+          "q": "The group of $L$ over $K$ is $\\mathbb Z/2\\times\\mathbb Z/2\\times\\mathbb Z/2$. How many fields $M$ with $[M:K]=2$ are there in $L$?",
+          "answer": 7,
           "tol": 0.000001,
-          "hint": "Count subgroups by order: 1, 2, 3, 6.",
-          "explain": "$S_3$ has: $\\{e\\}$, three subgroups of order $2$ (each generated by a transposition), one subgroup of order $3$ (namely $A_3$), and $S_3$ itself — giving $1+3+1+1=6$ subgroups. By Galois correspondence these give $6$ intermediate fields including $\\mathbb{Q}$ and $L$."
+          "explain": "They belong to the subgroups of index $2$. These are the kernels of the $2^3-1=7$ homomorphisms onto $\\mathbb Z/2$. For $\\mathbb Q(\\sqrt2,\\sqrt3,\\sqrt5)$ the fields are $\\mathbb Q(\\sqrt d)$ with $d=2,3,5,6,10,15,30$.",
+          "hint": "Take $\\mathbb Q(\\sqrt2,\\sqrt3,\\sqrt5)$ as an example."
         },
         {
           "type": "mcq",
-          "q": "Which is the correct chain of subgroup inclusions encoding the tower $\\mathbb{Q}\\subset\\mathbb{Q}(\\omega)\\subset L$ via the Galois correspondence (groups listed large to small as fields go small to large)?",
+          "q": "The group of $L$ over $K$ is $A_4$. Is there a field $M$ between them with $[M:K]=2$?",
           "choices": [
-            "$\\{e\\}\\trianglelefteq A_3\\trianglelefteq S_3$",
-            "$S_3\\trianglerighteq A_3\\trianglerighteq\\{e\\}$",
-            "$\\{e\\}\\subset\\langle(12)\\rangle\\subset S_3$",
-            "$A_3\\subset S_3\\subset\\{e\\}$"
+            "No",
+            "Yes, three",
+            "Yes, the fixed field of the subgroup with four elements",
+            "Yes, exactly one"
           ],
-          "answer": 1,
-          "hint": "Field inclusions reverse on the group side.",
-          "explain": "The correspondence reverses inclusion: $\\mathbb{Q}\\subset\\mathbb{Q}(\\omega)\\subset L$ corresponds to $S_3\\supset A_3\\supset\\{e\\}$. Since $A_3\\trianglelefteq S_3$, the intermediate field $\\mathbb{Q}(\\omega)$ is indeed normal over $\\mathbb{Q}$, with $\\operatorname{Gal}(\\mathbb{Q}(\\omega)/\\mathbb{Q})\\cong S_3/A_3\\cong\\mathbb{Z}/2$."
+          "answer": 0,
+          "explain": "It would belong to a subgroup of order $6$, and $A_4$ has none. The fixed field of the subgroup with four elements has the degree $3$.",
+          "hint": "Which order would the subgroup have?"
         }
       ]
     },
@@ -159,96 +144,76 @@
       "title": "Solvability by radicals",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each polynomial with its Galois group over $\\mathbb{Q}$, and conclude solvability accordingly.",
-          "left": [
-            "$\\mathbb{Z}/4$ (cyclic, solvable)",
-            "$S_3$ (solvable via $S_3\\supset A_3\\supset\\{e\\}$)",
-            "$S_4$ (solvable via $S_4\\supset A_4\\supset V_4\\supset\\{e\\}$)",
-            "$S_5$ (not solvable: $A_5$ is simple non-abelian)"
+          "type": "mcq",
+          "q": "Which group is not solvable?",
+          "choices": [
+            "$S_4$",
+            "$D_{100}$, the symmetries of a regular polygon with $100$ sides",
+            "$A_5$",
+            "$\\mathbb Z/60$"
           ],
-          "right": [
-            "$x^3-2$ (irreducible cubic, not all roots real)",
-            "general quartic with $S_4$ Galois group",
-            "$x^5-x-1$ (irreducible, one real root)",
-            "$x^5-1$ (cyclotomic of degree $4$)"
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "Cyclotomic gives abelian; the irreducible cubic with one real root gives $S_3$; generic quartics give $S_4$; $x^5-x-1$ has $S_5$ via its factors mod $2$ and a $5$-cycle.",
-          "explain": "$\\Phi_5(x)=x^4+x^3+x^2+x+1$ has Galois group $(\\mathbb{Z}/5)^\\times\\cong\\mathbb{Z}/4$. $x^3-2$ has Galois group $S_3$, solvable via $S_3\\supset A_3\\supset\\{e\\}$. The general quartic has $S_4$, solvable via $S_4\\supset A_4\\supset V_4\\supset\\{e\\}$. $x^5-x-1$ is irreducible, so its group contains a $5$-cycle. Modulo $2$ it is $(x^2+x+1)(x^3+x^2+1)$, so the group also contains a permutation of cycle type $(2,3)$, whose cube is a transposition. Together they generate $S_5$, which is not solvable."
+          "answer": 2,
+          "explain": "$A_5$ is simple and not abelian. $S_4$ has the series $S_4,A_4,V,1$. The group $D_{100}$ has the rotations as an abelian normal subgroup of index $2$."
         },
         {
-          "type": "ordering",
-          "q": "Arrange the steps that prove the general quintic $x^5-x-1$ is not solvable by radicals.",
-          "items": [
-            "Show $A_5$ is simple by ruling out every union of conjugacy classes (sizes $1,15,20,12,12$) summing to a proper divisor of $60$.",
-            "Conclude $S_5$ is not solvable, hence $f$ has no radical formula.",
-            "Verify $x^5-x-1$ is irreducible over $\\mathbb{Q}$, so the Galois group acts transitively on five roots.",
-            "Apply Galois' criterion: $f$ is solvable by radicals iff $\\operatorname{Gal}(f/\\mathbb{Q})$ is a solvable group.",
-            "Factor $f\\equiv(x^2+x+1)(x^3+x^2+1)$ modulo $2$ to get a permutation of cycle type $(2,3)$, whose cube is a transposition; combined with a $5$-cycle from transitivity, this generates $S_5$."
-          ],
-          "answer": [
-            3,
-            2,
-            4,
-            0,
-            1
-          ],
-          "hint": "Set up Galois' criterion first, then identify the Galois group as $S_5$, then prove $S_5$ is not solvable.",
-          "explain": "The full chain: invoke Galois' criterion, prove the Galois group is $S_5$ (irreducibility gives a $5$-cycle; the cube of the type-$(2,3)$ permutation from reduction mod $2$ is a transposition, and the two generate $S_5$), then show $A_5$ is simple via conjugacy-class arithmetic, hence $S_5$ is not solvable."
+          "type": "numeric",
+          "q": "What is the order of the commutator subgroup of $S_4$?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "It is $A_4$."
         },
         {
           "type": "mcq",
-          "q": "Which polynomial's Galois group over $\\mathbb{Q}$ is all of $S_5$, preventing a radical solution?",
+          "q": "The Galois group of $f\\in\\mathbb Q[x]$ has $8$ elements. Is $f(x)=0$ solvable by radicals?",
           "choices": [
-            "$x^5-1$",
-            "$x^5-x-1$",
-            "$x^5-2$",
-            "$(x^2-2)(x^3-2)$"
+            "Only if the group is abelian",
+            "No, never",
+            "Yes, always",
+            "Only if $f$ has degree $8$"
           ],
-          "answer": 1,
-          "explain": "$x^5-x-1$ is irreducible over $\\mathbb{Q}$, which gives a $5$-cycle, and factors as $(x^2+x+1)(x^3+x^2+1)$ modulo $2$, which gives a permutation of cycle type $(2,3)$, whose cube is a transposition. These generate $S_5$."
+          "answer": 2,
+          "explain": "A group of order $8$ has a normal subgroup of order $4$, which is abelian, and the quotient has order $2$. So it is solvable. The same is true for every group whose order is a power of a prime."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The derived series of $S_4$ is $S_4\\supset A_4\\supset V_4\\supset\\{e\\}$ where $V_4$ is the Klein four-group. Which statement correctly identifies why this proves $S_4$ is solvable?",
+          "q": "$f\\in\\mathbb Q[x]$ is irreducible of degree $5$, and its Galois group has $20$ elements. What follows?",
           "choices": [
-            "Each quotient $S_4/A_4$, $A_4/V_4$, $V_4/\\{e\\}$ is abelian, giving an abelian tower",
-            "$S_4$ has order $24$, which is less than $60=|A_5|$, so all groups of order $<60$ are solvable",
-            "The series has length $3$, and any series of length $3$ witnesses solvability",
-            "$V_4\\cong(\\mathbb{Z}/2)^2$ is normal in $S_4$, so $S_4$ itself is abelian"
+            "$f(x)=0$ is solvable by radicals.",
+            "$f(x)=0$ is not solvable by radicals.",
+            "$f$ has five real roots.",
+            "This is impossible."
           ],
           "answer": 0,
-          "hint": "Check every successive quotient for abelianness.",
-          "explain": "Solvability requires a subnormal series with abelian quotients: $S_4/A_4\\cong\\mathbb{Z}/2$, $A_4/V_4\\cong\\mathbb{Z}/3$, $V_4/\\{e\\}\\cong(\\mathbb{Z}/2)^2$ — all abelian. Hence every quartic is solvable by radicals."
+          "explain": "The group contains a normal subgroup of order $5$, and the quotient is cyclic of order $4$. The example is $x^5-2$, with the splitting field $\\mathbb Q(\\sqrt[5]2,\\zeta_5)$.",
+          "hint": "Think of $x^5-2$."
         },
         {
           "type": "mcq",
-          "q": "A key step in proving $A_5$ is not solvable is showing it is simple (no normal subgroups). Which argument is correct?",
+          "q": "$f\\in\\mathbb Q[x]$ is irreducible of degree $7$ and has exactly five real roots. What is its Galois group?",
           "choices": [
-            "Any normal subgroup $N\\trianglelefteq A_5$ must be a union of conjugacy classes including $\\{e\\}$; the class sizes in $A_5$ are $1,15,20,12,12$ and no sub-sum including $1$ divides $60$ except $1$ and $60$",
-            "$A_5$ has order $60$, and all groups of prime-squared order are simple",
-            "$A_5$ contains no elements of order $2$, so it cannot have proper normal subgroups",
-            "$A_5$ is generated by $3$-cycles, hence simple"
+            "$A_7$",
+            "$\\mathbb Z/7$",
+            "$S_5$",
+            "$S_7$"
           ],
-          "answer": 0,
-          "hint": "Normal subgroups are unions of conjugacy classes whose sizes sum to a divisor.",
-          "explain": "A normal subgroup is a union of conjugacy classes containing $e$. The conjugacy class sizes in $A_5$ are $\\{1,15,20,12,12\\}$. The only sub-sums including $1$ that divide $|A_5|=60$ are $1$ and $60$ themselves, so $A_5$ has no proper nontrivial normal subgroup — it is simple."
+          "answer": 3,
+          "explain": "Conjugation exchanges exactly two roots, and $7$ divides the order. An exchange and a cycle of prime length $7$ generate $S_7$.",
+          "hint": "What does complex conjugation do?"
         },
         {
-          "type": "numeric",
-          "q": "The solvable radical length of $S_5$ is the minimum length of a subnormal series with abelian quotients reaching $\\{e\\}$. Since $S_5$ is not solvable, this length is undefined. Instead: what is the order of the commutator subgroup $[S_5,S_5]$?",
-          "answer": 60,
-          "tol": 0.000001,
-          "hint": "The commutator subgroup of $S_n$ is $A_n$ for $n\\ge 2$.",
-          "explain": "For $n\\ge 5$, $[S_n,S_n]=A_n$. Thus $[S_5,S_5]=A_5$, which has order $60$. The fact that $A_5$ equals its own commutator subgroup ($A_5$ is perfect) is what destroys solvability."
+          "type": "mcq",
+          "q": "Why is $S_n$ not solvable for $n\\ge5$?",
+          "choices": [
+            "Because $S_n$ is not abelian",
+            "Because its order is even",
+            "Because it contains $A_5$, and subgroups of solvable groups are solvable",
+            "Because $S_n$ is simple"
+          ],
+          "answer": 2,
+          "explain": "$A_5$ acts on the first five of the $n$ elements. $S_3$ is not abelian and has even order, but it is solvable. $S_n$ is not simple, because $A_n$ is normal.",
+          "hint": "Which group that you know is contained in $S_n$?"
         }
       ]
     },
@@ -257,70 +222,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which extension of $\\mathbb{Q}$ is <em>not</em> normal?",
+          "q": "Which field is a Galois extension of $\\mathbb Q$?",
           "choices": [
-            "$\\mathbb{Q}(\\sqrt{2})$",
-            "$\\mathbb{Q}(i)$",
-            "$\\mathbb{Q}(\\sqrt[3]{2})$",
-            "$\\mathbb{Q}(\\zeta_7)$"
+            "$\\mathbb Q(\\sqrt[3]5)$",
+            "$\\mathbb Q(\\sqrt2,i)$",
+            "$\\mathbb Q(\\sqrt[5]2)$",
+            "$\\mathbb Q(\\sqrt[4]3)$"
           ],
-          "answer": 2,
-          "explain": "$\\mathbb{Q}(\\sqrt[3]{2})$ contains only one root of $x^3-2$; the other two roots $\\omega\\sqrt[3]{2},\\omega^2\\sqrt[3]{2}$ are complex. A normal extension must contain all roots of the minimal polynomial of any element."
+          "answer": 1,
+          "explain": "It is the splitting field of $(x^2-2)(x^2+1)$. The others are real, and their minimal polynomials have roots that are not real."
         },
         {
           "type": "numeric",
-          "q": "For a finite Galois extension $L/K$ one has $|\\operatorname{Gal}(L/K)|=[L:K]$. If $[L:K]=12$, what is $|\\operatorname{Gal}(L/K)|$?",
-          "answer": 12,
+          "q": "How many automorphisms does the field $\\mathbb Q(\\sqrt[6]2)$ have?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "Galois is exactly the equality $|\\operatorname{Gal}(L/K)|=[L:K]$. If either side is $12$, so is the other."
+          "explain": "The real roots of $x^6-2$ are $\\pm\\sqrt[6]2$, and the field contains only real numbers."
         },
         {
           "type": "mcq",
-          "q": "Which statement characterizes separability of $\\alpha$ over $K$?",
+          "q": "Why is every finite extension of $\\mathbb Q$ separable?",
           "choices": [
-            "the minimal polynomial $m_\\alpha$ has integer coefficients",
-            "the minimal polynomial $m_\\alpha$ has distinct roots in an algebraic closure",
-            "$\\alpha$ has finite order in the multiplicative group $L^\\times$",
-            "$\\alpha$ lies in a tower of quadratic extensions"
+            "Every polynomial over $\\mathbb Q$ has only simple roots.",
+            "An irreducible polynomial over $\\mathbb Q$ has no multiple roots.",
+            "Every finite extension of $\\mathbb Q$ is normal.",
+            "$\\mathbb Q$ is infinite."
           ],
           "answer": 1,
-          "explain": "By definition $\\alpha$ is separable over $K$ iff its minimal polynomial over $K$ has no repeated roots in any extension. In characteristic zero this is automatic."
+          "explain": "If $f$ is irreducible, it has no common factor with $f'\\ne0$, because $f'$ has a smaller degree. A polynomial such as $x^2$ has a multiple root, but it is not irreducible."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $K=\\mathbb{F}_p(t)$ and $L=K(t^{1/p})$. Which of the following is true?",
+          "q": "$K\\subseteq M\\subseteq L$, and $L$ is a Galois extension of $K$. What is always true?",
           "choices": [
-            "$L/K$ is separable because $\\mathbb{F}_p$ has characteristic $p$",
-            "$L/K$ is normal but not separable: $x^p-t=(x-t^{1/p})^p$ in $L[x]$, with a repeated root",
-            "$L/K$ is Galois of degree $p$",
-            "$[L:K]=p^2$"
+            "$M$ is a Galois extension of $K$.",
+            "$L$ is a Galois extension of $M$.",
+            "$M=K$ or $M=L$.",
+            "$[M:K]=[L:M]$."
           ],
           "answer": 1,
-          "hint": "Frobenius collapses $x^p-t$ into a perfect $p$-th power.",
-          "explain": "In $L[x]$, $x^p-t=(x-t^{1/p})^p$ by the Frobenius identity in characteristic $p$. The minimal polynomial of $t^{1/p}$ over $K$ is $x^p-t$, which has a single root of multiplicity $p$. So $t^{1/p}$ is inseparable. $L$ is the splitting field of $x^p-t$ (only one root), so it is normal — but it is not Galois since separability fails."
+          "explain": "$L$ is the splitting field of the same polynomial over $M$. The field $\\mathbb Q(\\sqrt[3]2)$ inside the splitting field of $x^3-2$ shows that the first statement can fail.",
+          "hint": "Of which polynomial is $L$ the splitting field?"
         },
         {
           "type": "numeric",
-          "q": "Let $L/\\mathbb{Q}$ be Galois with $\\operatorname{Gal}(L/\\mathbb{Q})\\cong S_3$. The unique normal subgroup $A_3\\cong\\mathbb{Z}/3$ has index $2$ in $S_3$. What is $[L^{A_3}:\\mathbb{Q}]$, the degree of the fixed field of $A_3$ over $\\mathbb{Q}$?",
-          "answer": 2,
+          "q": "$L=\\mathbb F_5(t)$ and $K=\\mathbb F_5(t^5)$. How many automorphisms does $L$ have over $K$?",
+          "answer": 1,
           "tol": 0.000001,
-          "hint": "Fixed-field degree equals the index of the subgroup.",
-          "explain": "The Galois correspondence gives $[L^H:K]=[G:H]$ for $G=\\operatorname{Gal}(L/K)$. Here $[S_3:A_3]=2$, so $[L^{A_3}:\\mathbb{Q}]=2$. The fixed field is a quadratic extension of $\\mathbb{Q}$."
+          "explain": "$t$ is a root of $x^5-t^5=(x-t)^5$, and this has only the root $t$. The degree is $5$, but the extension is not separable.",
+          "hint": "What are the roots of $x^5-t^5$?"
         },
         {
           "type": "mcq",
-          "q": "Which is a correct example of a finite extension that is normal but NOT separable?",
+          "q": "Every extension of degree $2$ of $\\mathbb Q$ is normal. Why?",
           "choices": [
-            "$\\mathbb{Q}(\\sqrt[3]{2})/\\mathbb{Q}$",
-            "$\\mathbb{Q}(\\zeta_7)/\\mathbb{Q}$",
-            "$\\mathbb{F}_p(t^{1/p})/\\mathbb{F}_p(t)$",
-            "$\\mathbb{Q}(\\sqrt{2},\\sqrt{3})/\\mathbb{Q}$"
+            "Because its elements are real",
+            "Because it contains $i$",
+            "Because the sum of the two roots of a quadratic polynomial is rational, so with one root the field contains the other",
+            "Because $2$ is prime"
           ],
           "answer": 2,
-          "hint": "Characteristic-$p$ examples are where inseparability hides.",
-          "explain": "$\\mathbb{F}_p(t^{1/p})/\\mathbb{F}_p(t)$ is the splitting field of $x^p-t$ (which factors as $(x-t^{1/p})^p$), hence normal. But $t^{1/p}$ has minimal polynomial $x^p-t$ with a repeated root, so the extension is inseparable. The other options are either not normal ($\\mathbb{Q}(\\sqrt[3]{2})$) or are Galois (hence separable)."
+          "explain": "For $x^2+px+q$ with the root $\\alpha$ the other root is $-p-\\alpha$. An extension of the prime degree $3$ need not be normal.",
+          "hint": "Write the second root with the first one."
         }
       ]
     },
@@ -329,70 +294,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The primitive element theorem says that every finite separable extension $L/K$ is:",
+          "q": "Which element generates $\\mathbb Q(\\sqrt2,\\sqrt3)$ over $\\mathbb Q$?",
           "choices": [
-            "abelian",
-            "normal",
-            "simple — generated by a single element $\\theta$ with $L=K(\\theta)$",
-            "of prime degree"
+            "$\\sqrt6$",
+            "$1+\\sqrt2$",
+            "$2\\sqrt3$",
+            "$\\sqrt2+\\sqrt3$"
           ],
-          "answer": 2,
-          "explain": "A finite separable extension admits a primitive element: $L=K(\\theta)$ for some $\\theta\\in L$. Such an extension is called simple."
+          "answer": 3,
+          "explain": "Its four images $\\pm\\sqrt2\\pm\\sqrt3$ are different. The other elements have the degree $2$."
         },
         {
           "type": "numeric",
-          "q": "The element $\\theta=\\sqrt{2}+\\sqrt{3}$ is primitive for $\\mathbb{Q}(\\sqrt{2},\\sqrt{3})/\\mathbb{Q}$. What is the degree of its minimal polynomial over $\\mathbb{Q}$?",
-          "answer": 4,
+          "q": "$L$ is a Galois extension of $\\mathbb Q$ of degree $12$, and $L=\\mathbb Q(\\theta)$. What is the degree of the minimal polynomial of $\\theta$?",
+          "answer": 12,
           "tol": 0.000001,
-          "explain": "$[\\mathbb{Q}(\\sqrt{2},\\sqrt{3}):\\mathbb{Q}]=4$, and if $\\theta$ is primitive then $[\\mathbb{Q}(\\theta):\\mathbb{Q}]=4$, so $m_\\theta$ has degree $4$ (explicitly $x^4-10x^2+1$)."
+          "explain": "$[\\mathbb Q(\\theta):\\mathbb Q]$ is the degree of the minimal polynomial."
         },
         {
           "type": "mcq",
-          "q": "Where can the primitive element theorem <em>fail</em>?",
+          "q": "$\\theta=\\sqrt2+i$. Which number is not an image of $\\theta$ under an automorphism of $\\mathbb Q(\\sqrt2,i)$?",
           "choices": [
-            "for finite separable extensions of $\\mathbb{Q}$",
-            "for finite extensions of $\\mathbb{C}$",
-            "for inseparable extensions in positive characteristic, e.g. $\\mathbb{F}_p(x,y)/\\mathbb{F}_p(x^p,y^p)$",
-            "for extensions of degree $2$"
+            "$1+\\sqrt2\\,i$",
+            "$\\sqrt2-i$",
+            "$-\\sqrt2-i$",
+            "$-\\sqrt2+i$"
           ],
-          "answer": 2,
-          "explain": "Separability is essential. $\\mathbb{F}_p(x,y)/\\mathbb{F}_p(x^p,y^p)$ has degree $p^2$ but every element generates a subfield of degree at most $p$, so it is not simple."
+          "answer": 0,
+          "explain": "An automorphism only changes the signs of $\\sqrt2$ and $i$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The standard proof that $\\mathbb{Q}(\\alpha,\\beta)/\\mathbb{Q}$ has a primitive element (assuming separability) constructs $\\theta=\\alpha+c\\beta$ for almost all $c\\in\\mathbb{Q}$. Which step correctly identifies why almost every $c$ works?",
+          "q": "How many generators does the group $\\mathbb F_9\\setminus\\{0\\}$ have?",
           "choices": [
-            "Each bad $c$ satisfies a polynomial of degree $\\deg(m_\\alpha)\\cdot\\deg(m_\\beta)$, so there are finitely many bad values and infinitely many good ones",
-            "A bad $c$ arises when two conjugates $\\alpha_i+c\\beta_j=\\alpha_k+c\\beta_l$ (with $(i,j)\\ne(k,l)$ and $\\beta_j\\ne\\beta_l$), forcing $c=(\\alpha_k-\\alpha_i)/(\\beta_j-\\beta_l)$; there are only finitely many such ratios",
-            "Almost every $c$ works because the extension has finite degree",
-            "The primitive element is always $\\alpha+\\beta$ regardless of $c$"
+            "$8$",
+            "$1$",
+            "$4$",
+            "$2$"
           ],
-          "answer": 1,
-          "hint": "Collisions among conjugates force $c$ to lie in a finite set.",
-          "explain": "A primitive element $\\theta=\\alpha+c\\beta$ fails when some other root $\\alpha_i$ of $m_\\alpha$ satisfies $\\alpha_i+c\\beta_j=\\theta$ for some conjugate $\\beta_j\\ne\\beta$. This forces $c=(\\alpha-\\alpha_i)/(\\beta_j-\\beta)$. There are finitely many pairs $(i,j)$ with $\\beta_j\\ne\\beta$, giving finitely many bad values of $c$. Since $\\mathbb{Q}$ is infinite, good values exist."
+          "answer": 2,
+          "explain": "It is cyclic of order $8$. If $g$ is one generator, then the generators are the odd powers $g,g^3,g^5,g^7$, because an even power has at most the order $4$. Each of them is a primitive element of $\\mathbb F_9$ over $\\mathbb F_3$.",
+          "hint": "It is a cyclic group. Of which order?"
         },
         {
           "type": "numeric",
-          "q": "Let $\\theta=\\sqrt{2}+\\sqrt{3}$. Using $m_\\theta(x)=x^4-10x^2+1$, verify: what is $m_\\theta(\\sqrt{2}+\\sqrt{3})$ evaluated at $x=\\theta$? (Enter the numeric value.)",
-          "answer": 0,
+          "q": "How many elements of $\\mathbb F_{16}$ do not generate $\\mathbb F_{16}$ over $\\mathbb F_2$?",
+          "answer": 4,
           "tol": 0.000001,
-          "hint": "Minimal polynomials vanish on their defining element by definition.",
-          "explain": "By definition $m_\\theta$ is the minimal polynomial of $\\theta$, so $m_\\theta(\\theta)=0$. Explicitly: $(\\theta^2)=5+2\\sqrt{6}$, $\\theta^4=49+20\\sqrt{6}$, so $\\theta^4-10\\theta^2+1=49+20\\sqrt{6}-50-20\\sqrt{6}+1=0$."
+          "explain": "An element that is not primitive lies in a smaller field. The largest one is $\\mathbb F_4$, and it contains $\\mathbb F_2$.",
+          "hint": "Which fields lie between $\\mathbb F_2$ and $\\mathbb F_{16}$?"
         },
         {
           "type": "mcq",
-          "q": "Which of the following correctly orders the logical steps in proving the Primitive Element Theorem for a finite separable extension $L=K(\\alpha,\\beta)/K$ when $K$ is infinite?",
+          "q": "In the proof we need that $\\beta$ is a simple root of its minimal polynomial $g$. For what?",
           "choices": [
-            "1. Pick $c\\in K$; 2. Show $K(\\alpha+c\\beta)=L$ by degree count; 3. Conclude $L$ is simple",
-            "1. Enumerate all elements of $L$; 2. Pick the one with largest degree; 3. Verify it generates $L$",
-            "1. List the finitely many 'bad' values of $c$; 2. Choose $c$ not in that list; 3. Show $\\alpha,\\beta\\in K(\\alpha+c\\beta)$ by expressing each via $m_\\alpha$ and the chosen $\\theta$; 4. Conclude $K(\\alpha+c\\beta)=L$",
-            "1. Use the Galois closure; 2. Apply the normal basis theorem; 3. Extract a primitive element"
+            "So that $c$ exists",
+            "So that $K$ is infinite",
+            "So that the greatest common divisor is $x-\\beta$ and not a higher power",
+            "So that $\\theta\\ne0$"
           ],
           "answer": 2,
-          "hint": "Avoid bad $c$, then recover $\\alpha,\\beta$ from $\\theta$ via gcd.",
-          "explain": "The proof: identify bad $c$ values (finitely many), choose a good $c$, set $\\theta=\\alpha+c\\beta$, recover $\\beta$ as a root of $\\gcd(m_\\alpha(\\theta-cx),m_\\beta(x))$ over $K(\\theta)$ (which must be linear since $c$ is good), then get $\\alpha=\\theta-c\\beta\\in K(\\theta)$. This shows $K(\\alpha,\\beta)\\subseteq K(\\theta)$, so $K(\\theta)=L$."
+          "explain": "If $g$ had $\\beta$ as a multiple root, the common divisor could be $(x-\\beta)^k$ with $k\\gt1$, and we could not conclude $\\beta\\in K(\\theta)$.",
+          "hint": "Where does the proof use the common roots of two polynomials?"
         }
       ]
     },
@@ -400,38 +365,58 @@
       "title": "Splitting fields",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the degree of the splitting field of $x^3-5$ over $\\mathbb Q$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "It is $\\mathbb Q(\\sqrt[3]5,\\omega)$, and $\\omega$ is not real, so the degree is $3\\cdot2$."
+        },
+        {
           "type": "mcq",
-          "q": "The splitting field of $x^2+1$ over $\\mathbb{Q}$ is:",
+          "q": "What is the splitting field of $x^2+4$ over $\\mathbb Q$?",
           "choices": [
-            "$\\mathbb{Q}(i)$, of degree $2$",
-            "$\\mathbb{Q}$ itself",
-            "$\\mathbb{R}$",
-            "$\\mathbb{Q}(\\sqrt{2})$"
+            "$\\mathbb Q(i)$",
+            "$\\mathbb Q$",
+            "$\\mathbb C$",
+            "$\\mathbb Q(\\sqrt2)$"
           ],
           "answer": 0,
-          "explain": "$x^2+1=(x-i)(x+i)$ first splits in $\\mathbb{Q}(i)$, the smallest field over $\\mathbb{Q}$ containing all its roots; $[\\mathbb{Q}(i):\\mathbb{Q}]=2$.",
-          "hint": "Adjoin the roots $\\pm i$ to $\\mathbb{Q}$."
+          "explain": "The roots are $\\pm2i$."
         },
         {
           "type": "mcq",
-          "q": "Let $\\sqrt[3]2$ be the real cube root of $2$. How does $x^3-2$ factor over $\\mathbb{Q}(\\sqrt[3]2)$?",
+          "q": "$f\\in\\mathbb Q[x]$ has degree $4$ and four different roots. Which number cannot be the order of its Galois group?",
           "choices": [
-            "into three linear factors",
-            "It is irreducible.",
-            "into a linear factor and an irreducible quadratic",
-            "into the cube of a linear factor"
+            "$1$",
+            "$24$",
+            "$8$",
+            "$5$"
           ],
-          "answer": 2,
-          "explain": "$x^3-2=(x-\\sqrt[3]2)\\left(x^2+\\sqrt[3]2\\,x+\\sqrt[3]4\\right)$. The other two roots are not real, and $\\mathbb{Q}(\\sqrt[3]2)$ lies in $\\mathbb{R}$, so the quadratic has no root there. Adjoining one root is not enough: the splitting field also needs $\\omega=e^{2\\pi i/3}$ and has degree $6$, not $3$.",
-          "hint": "$\\mathbb{Q}(\\sqrt[3]2)$ contains only real numbers. Which roots of $x^3-2$ are real?"
-        },
+          "answer": 3,
+          "explain": "The group is a subgroup of $S_4$, so its order divides $24$."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "What is the degree over $\\mathbb{Q}$ of the splitting field of $(x^2-2)(x^2-3)(x^2-6)$?",
-          "answer": 4,
-          "tol": 0.001,
-          "explain": "The roots are $\\pm\\sqrt2$, $\\pm\\sqrt3$ and $\\pm\\sqrt6$, and $\\sqrt6=\\sqrt2\\sqrt3$. So the splitting field is $\\mathbb{Q}(\\sqrt2,\\sqrt3)$, of degree $4$, because $\\sqrt3\\notin\\mathbb{Q}(\\sqrt2)$. The third factor already splits there and adds nothing.",
-          "hint": "Is $\\sqrt6$ already in $\\mathbb{Q}(\\sqrt2,\\sqrt3)$?"
+          "q": "What is the degree of the splitting field of $x^4-1$ over $\\mathbb Q$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The roots are $1,-1,i,-i$, so the field is $\\mathbb Q(i)$. The polynomial is not irreducible.",
+          "hint": "Write down the roots."
+        },
+        {
+          "type": "mcq",
+          "q": "Over which field is $\\mathbb Q(\\sqrt[3]2,\\omega)$ the splitting field of $x^3-2$ with a Galois group of order $3$?",
+          "choices": [
+            "$\\mathbb Q$",
+            "$\\mathbb Q(\\omega)$",
+            "$\\mathbb Q(\\sqrt[3]2)$",
+            "$\\mathbb R$"
+          ],
+          "answer": 1,
+          "explain": "The degree over $\\mathbb Q$ is $6$, and $[\\mathbb Q(\\omega):\\mathbb Q]=2$. So the degree over $\\mathbb Q(\\omega)$ is $3$.",
+          "hint": "Use the tower law."
         }
       ]
     },
@@ -440,42 +425,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A polynomial over a field of characteristic $0$ is solvable by radicals if and only if its Galois group is:",
+          "q": "Which field is a radical extension of $\\mathbb Q$ that we reach in two steps, but not in one step with a square root?",
           "choices": [
-            "solvable",
-            "abelian",
-            "simple",
-            "trivial"
-          ],
-          "answer": 0,
-          "explain": "Galois's theorem: solvability by radicals corresponds exactly to the splitting field lying in a radical tower, equivalently the Galois group being solvable. Since $S_5$ (with composition factor $A_5$) is not solvable, the general quintic is not solvable by radicals.",
-          "hint": "The group-theoretic property shares its name with the conclusion about the polynomial."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is a radical tower over $\\mathbb{Q}$ whose top field contains $\\sqrt[3]{5+\\sqrt2}$?",
-          "choices": [
-            "$\\mathbb{Q}\\subset\\mathbb{Q}(\\sqrt[3]5)\\subset\\mathbb{Q}(\\sqrt[3]5,\\sqrt2)$",
-            "$\\mathbb{Q}\\subset\\mathbb{Q}(\\sqrt2)\\subset\\mathbb{Q}\\left(\\sqrt2,\\sqrt[3]{5+\\sqrt2}\\right)$",
-            "$\\mathbb{Q}\\subset\\mathbb{Q}(\\sqrt2)\\subset\\mathbb{Q}(\\sqrt2,\\sqrt[3]2)$",
-            "None: a root inside a root is not allowed in a radical tower."
+            "$\\mathbb Q(\\sqrt2)$",
+            "$\\mathbb Q(\\sqrt{1+\\sqrt2})$",
+            "$\\mathbb Q(i)$",
+            "$\\mathbb Q(\\sqrt8)$"
           ],
           "answer": 1,
-          "explain": "Each step adjoins a root of an element of the field before it. First adjoin $\\sqrt2$; then $5+\\sqrt2$ is in the field, and its cube root can be adjoined. Nested radicals are what the later steps of a tower are for. The first and third are radical towers, but a cube root of a sum is not the sum of cube roots, and neither top field contains $\\sqrt[3]{5+\\sqrt2}$.",
-          "hint": "Build the expression from the inside out."
+          "explain": "First we add $\\sqrt2$, then the square root of $1+\\sqrt2$. The other fields have the degree $2$."
+        },
+        {
+          "type": "numeric",
+          "q": "$K$ contains the fifth roots of unity, $a\\in K$, and $x^5-a$ has no root in $K$. What is $[K(\\sqrt[5]a):K]$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The group is a subgroup of $\\mathbb Z/5$, and it is not trivial. So it has $5$ elements."
         },
         {
           "type": "mcq",
-          "q": "Is $x^5-2$ solvable by radicals over $\\mathbb{Q}$?",
+          "q": "Why do we add roots of unity before we add $\\sqrt[n]a$?",
           "choices": [
-            "No, because its degree is $5$.",
-            "No, because its Galois group is $S_5$.",
-            "Yes, because its Galois group is abelian.",
-            "Yes: its roots lie at the top of $\\mathbb{Q}\\subset\\mathbb{Q}(\\zeta_5)\\subset\\mathbb{Q}(\\zeta_5,\\sqrt[5]2)$."
+            "So that the degree becomes smaller",
+            "So that $K(\\sqrt[n]a)$ contains all roots of $x^n-a$ and is a Galois extension",
+            "So that the field becomes real",
+            "Because $\\sqrt[n]a$ is a root of unity"
+          ],
+          "answer": 1,
+          "explain": "The other roots are $\\zeta^k\\sqrt[n]a$. Without $\\zeta$ the extension need not be normal, as $\\mathbb Q(\\sqrt[3]2)$ shows."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which group can be the Galois group of $K(\\sqrt[6]a)$ over $K$, if $K\\subseteq\\mathbb C$ contains the sixth roots of unity?",
+          "choices": [
+            "$\\mathbb Z/2\\times\\mathbb Z/2$",
+            "$S_3$",
+            "$\\mathbb Z/4$",
+            "$\\mathbb Z/3$"
           ],
           "answer": 3,
-          "explain": "The roots are $\\zeta_5^k\\sqrt[5]2$ with $\\zeta_5=e^{2\\pi i/5}$. The first step adjoins a fifth root of $1$ and the second a fifth root of $2$, so this is a radical tower. The Galois group has order $20$; it is solvable but not abelian. That some quintics cannot be solved by radicals does not mean that none can.",
-          "hint": "Write down the five roots."
+          "explain": "It is a subgroup of $\\mathbb Z/6$. For $a=b^2$, where $b$ is not a cube in $K$, we get $\\mathbb Z/3$.",
+          "hint": "Which subgroups does $\\mathbb Z/6$ have?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the degree of $\\mathbb Q(\\sqrt{3+2\\sqrt2})$ over $\\mathbb Q$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$(1+\\sqrt2)^2=3+2\\sqrt2$. So the field is $\\mathbb Q(\\sqrt2)$.",
+          "hint": "Is $3+2\\sqrt2$ a square in $\\mathbb Q(\\sqrt2)$?"
         }
       ]
     }

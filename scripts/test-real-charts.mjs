@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { CHAIN, GOALS, LOW, SLIDERS, best, changes, cusp, describe, level, moved, nudged, opening, ovals, pieces, pointAt, quartic, readoutTeX, rest, roots, scene, sizeOf } from '../js/figures/real-charts-scene.mjs';
+import { CHAIN, GOALS, LOW, SLIDERS, best, changes, cusp, describe, level, moved, nudged, opening, ovals, pieces, pointAt, quartic, readoutTeX, rest, roots, scene, single, sizeOf } from '../js/figures/real-charts-scene.mjs';
 
 const MODES = ['sturm', 'cusp', 'bound', 'ovals'];
 function* states(mode) {
@@ -43,9 +43,13 @@ test('the certificate is an identity, and its best bound is the smallest value',
 test('the ovals: four below the level 0, two nested ones up to 16, one above, never more than four', () => {
   for (const s of states('ovals')) {
     const o = ovals(s); if (o.crossed) continue; assert.ok(o.ovals <= 4);
-    if (s.d === 0 && s.e !== 0 && s.e !== -9 && s.e !== 16) assert.deepEqual([o.ovals, o.nested], s.e < -9 ? [0, false] : s.e < 0 ? [4, false] : s.e < 16 ? [2, true] : [1, false], `${s.e}`);
+    if (s.d === 0 && s.e !== 0 && s.e !== -9) assert.deepEqual([o.ovals, o.nested], s.e < -9 ? [0, false] : s.e < 0 ? [4, false] : s.e < 16 ? [2, true] : [1, false], `${s.e}`);
     if (s.e === -9 && s.d === 1) assert.equal(o.ovals, 3); // two of them are tiny
     for (const [p, q] of pieces(s)) assert.ok(Math.abs(level((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, s)) < 0.5);
+    // Single points are drawn: they lie on the curve, and the level next to them has one sign.
+    const lone = single(s); assert.equal(scene('ovals', s, 640, 360).strokes.some((x) => x.id === 'points' && x.d.split('M').length - 1 === lone.length), lone.length > 0);
+    for (const [x, y] of lone) { assert.ok(Math.abs(level(x, y, s)) < 1e-9); assert.equal(new Set([0, 1, 2, 3, 4, 5, 6, 7].map((k) => Math.sign(level(x + 0.05 * Math.cos((k * Math.PI) / 4), y + 0.05 * Math.sin((k * Math.PI) / 4), s)))).size, 1); }
+    if (s.d === 0) assert.equal(lone.length, s.e === -9 ? 4 : s.e === 16 ? 1 : 0);
   }
 });
 

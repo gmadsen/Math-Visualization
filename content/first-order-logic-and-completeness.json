@@ -1,31 +1,41 @@
 {
   "topic": "first-order-logic-and-completeness",
   "title": "First-order logic and completeness",
-  "hero": "<section class=\"hero\">\n  <h1>First-order logic and completeness</h1>\n  <p class=\"sub\">The grammar mathematics writes itself in: predicates, quantifiers, structures, and the bridge between syntactic proofs and semantic truth that Gödel built. By the end you'll see why compactness gives non-standard reals, why ZFC has a countable model, and why algebraically closed fields are tame.</p>\n</section>",
-  "intro": "<p>Naive set theory gives us collections to talk <em>about</em>; first-order logic gives us a language to talk <em>with</em>. A <strong>structure</strong> picks specific sets and operations to play the parts; a <strong>theory</strong> is a list of axioms; a <strong>model</strong> of the theory is any structure satisfying every axiom. Gödel's completeness theorem says: a sentence is provable from $T$ iff it is true in every model of $T$. From there flow compactness (and non-standard analysis), Löwenheim–Skolem (and Skolem's paradox), and a clean theory of <em>which</em> theories are decidable.</p>\n\n<div class=\"note\"><strong>Plan.</strong> Sections 1–3 build the apparatus — syntax, semantics, deduction. Section 4 proves Gödel's completeness theorem (Henkin's argument). Sections 5–7 unpack the consequences: compactness produces non-standard models of arithmetic, Löwenheim–Skolem produces countable models of ZFC, and quantifier elimination identifies tame theories like ACF and DLO.</p></div>",
+  "hero": "<section class=\"hero\">\n  <h1>First-order logic and completeness</h1>\n  <p class=\"sub\">A proof is a finite list of lines, and each line follows from earlier ones by a fixed rule. Truth is something else: a sentence is true or false in a structure, and there may be infinitely many structures to look at. Gödel's completeness theorem says that the two agree. A sentence has a proof exactly when no structure can refute it.</p>\n</section>",
   "sections": [
     {
       "id": "syntax",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"syntax\">\n<h2>1. Syntax: languages, terms, formulas</h2>\n\n<p>Before any of the payoffs (compactness gives non-standard reals, Skolem gives a countable model of ZFC, decidability for algebraically closed fields) we need to fix what a first-order sentence even is. The grammar is austere — three kinds of symbol, one kind of variable, two kinds of formula — and the austerity is exactly what makes the meta-theorems of §2–§7 possible.</p>\n\n<p>A <strong>first-order language</strong> $\\mathcal{L}$ is a triple of disjoint symbol sets, each labelled with an arity:</p>\n<ul>\n  <li><strong>Constants</strong> $c_1, c_2, \\ldots$ (arity $0$ — name a single element).</li>\n  <li><strong>Function symbols</strong> $f, g, \\ldots$ (arity $\\ge 1$ — take that many inputs, return one output).</li>\n  <li><strong>Relation symbols</strong> $R, P, \\ldots$ (arity $\\ge 1$ — take inputs, return true/false).</li>\n</ul>\n\n<p>To these we always add a fixed countable supply of <em>variables</em> $x, y, z, \\ldots$, the equality symbol $=$, the connectives $\\neg, \\land, \\lor, \\to, \\leftrightarrow$, the quantifiers $\\forall, \\exists$, and parentheses. <em>Terms</em> are built from variables and constants by applying function symbols; <em>formulas</em> are built from atomic relations $R(t_1,\\ldots,t_n)$ and equalities $t_1=t_2$ by Boolean connectives and quantifiers. A <em>sentence</em> is a formula with no free variables.</p>\n\n<div class=\"note\"><strong>Two languages worth keeping in mind.</strong>\n<ul style=\"margin:.3rem 0\">\n  <li>Language of arithmetic: $\\mathcal{L}_{\\mathrm{ar}} = \\{0, 1, +, \\cdot, <\\}$ — constants $0, 1$; binary functions $+, \\cdot$; binary relation $<$.</li>\n  <li>Language of groups: $\\mathcal{L}_{\\mathrm{gp}} = \\{e, \\cdot, ^{-1}\\}$ — constant $e$; binary $\\cdot$; unary $^{-1}$.</li>\n</ul>\nThe choice of language is a design decision: it fixes what counts as an atomic statement.</div>\n\n<p>The trickiest move at this level is keeping track of <strong>free</strong> versus <strong>bound</strong> variables. In $\\forall x\\,(P(x) \\to Q(x,y))$ the variable $x$ is bound by the quantifier, while $y$ remains free. Only sentences (closed formulas) can be true or false in a structure — open formulas need an assignment of values to free variables before truth makes sense.</p>\n\n<p>The widget below parses a small term and shows its tree. Toggle whether each leaf is a constant or a variable; the readout records every node's depth.</p>\n\n"
+          "html": "<section id=\"syntax\">\n<h2>1. Formulas</h2>\n<p>The sentence “every number is smaller than some number” is true for the integers. The sentence “some number is larger than every number” is false. Both use the same words, in a different order. To study such differences we first fix how sentences are written.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>first-order language</strong> $\\mathcal L$ consists of constant symbols, function symbols and relation symbols. Each function symbol and each relation symbol has a fixed number of places.</div>\n<p>Two examples are the language of arithmetic $\\{0,1,+,\\cdot,\\lt\\}$, where $+$ and $\\cdot$ are functions with two places and $\\lt$ is a relation with two places, and the language of orders, which has only the relation $\\lt$. In every language we also have variables $x,y,z,\\dots$ and the sign $=$. From these we build two kinds of expressions.</p>\n<ul>\n<li>A <strong>term</strong> names an element. Variables and constants are terms, and if $f$ has $n$ places and $t_1,\\dots,t_n$ are terms, then $f(t_1,\\dots,t_n)$ is a term. For example $x\\cdot(y+1)$ is a term.</li>\n<li>A <strong>formula</strong> says something. The smallest formulas are $t_1=t_2$ and $R(t_1,\\dots,t_n)$. From formulas $\\varphi$ and $\\psi$ we make $\\neg\\varphi$ (not), $\\varphi\\land\\psi$ (and), $\\varphi\\lor\\psi$ (or), $\\varphi\\to\\psi$ (implies), $\\forall x\\,\\varphi$ (for all $x$) and $\\exists x\\,\\varphi$ (there is an $x$).</li>\n</ul>\n<p>The signs $\\forall$ and $\\exists$ are the <strong>quantifiers</strong>. A quantifier reaches exactly the formula that it stands in front of. A variable $x$ in a formula is <strong>bound</strong> if a quantifier $\\forall x$ or $\\exists x$ reaches it, and otherwise it is <strong>free</strong>. A <strong>sentence</strong> is a formula without free variables.</p>\n<p>In the figure the horizontal lines show how far each quantifier reaches. The arcs go from the bound variables to their quantifiers. Before you begin the second goal, decide whether it can be done.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fol-term-tree",
+          "slug": "logic-planes",
           "params": {
-            "widgetId": "w-term",
-            "title": "Term-tree visualizer",
-            "hint": "click leaves to toggle constant ↔ variable; pick a tree shape",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"term-shape\">tree</label>\n    <select id=\"term-shape\">\n      <option value=\"0\">$f(c)$</option>\n      <option value=\"1\" selected>$f(g(x), c)$</option>\n      <option value=\"2\">$h(x, f(c), g(y))$</option>\n      <option value=\"3\">$f(f(f(x)))$</option>\n    </select>\n  </div>\n  <svg id=\"term-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Term tree</title></svg>\n  <div class=\"readout\" id=\"term-out\"></div>",
-            "sectionComment": "=========================== Term-tree visualizer ===========================",
-            "bodyScript": "  const svg = $('#term-svg'), out = $('#term-out'), sel = $('#term-shape');\n  // Each tree: array of nodes {label, kind ('fn'|'leaf'), children:[idx], leafKind:'const'|'var'}\n  // Position computed by a simple tree layout.\n  const trees = [\n    // 0: f(c)\n    [{label:'f', kind:'fn', children:[1]},\n     {label:'c', kind:'leaf', leafKind:'const'}],\n    // 1: f(g(x), c)\n    [{label:'f', kind:'fn', children:[1,4]},\n     {label:'g', kind:'fn', children:[2]},\n     {label:'x', kind:'leaf', leafKind:'var'},\n     null,\n     {label:'c', kind:'leaf', leafKind:'const'}],\n    // 2: h(x, f(c), g(y))\n    [{label:'h', kind:'fn', children:[1,2,4]},\n     {label:'x', kind:'leaf', leafKind:'var'},\n     {label:'f', kind:'fn', children:[3]},\n     {label:'c', kind:'leaf', leafKind:'const'},\n     {label:'g', kind:'fn', children:[5]},\n     {label:'y', kind:'leaf', leafKind:'var'}],\n    // 3: f(f(f(x)))\n    [{label:'f', kind:'fn', children:[1]},\n     {label:'f', kind:'fn', children:[2]},\n     {label:'f', kind:'fn', children:[3]},\n     {label:'x', kind:'leaf', leafKind:'var'}]\n  ];\n  // We mutate a copy per render so toggling persists per session.\n  let cur = JSON.parse(JSON.stringify(trees[1]));\n\n  function layout(tree){\n    // assign each node a depth and an x slot; leaves placed left-to-right.\n    let leafCounter = 0;\n    const xs = new Array(tree.length).fill(0);\n    const ds = new Array(tree.length).fill(0);\n    function visit(idx, d){\n      const node = tree[idx]; if(!node) return;\n      ds[idx] = d;\n      if(node.kind==='leaf'){ xs[idx] = leafCounter++; return; }\n      let sum = 0, cnt = 0;\n      for(const ci of node.children){ visit(ci, d+1); sum += xs[ci]; cnt++; }\n      xs[idx] = cnt? sum/cnt : 0;\n    }\n    visit(0, 0);\n    return {xs, ds, nLeaves: Math.max(1, leafCounter)};\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const {xs, ds, nLeaves} = layout(cur);\n    const maxDepth = Math.max(...ds);\n    const W = 620, H = 280;\n    const padX = 60, padY = 30;\n    const innerW = W - 2*padX;\n    const innerH = H - 2*padY;\n    const stepX = nLeaves > 1 ? innerW / (nLeaves - 1) : 0;\n    const stepY = maxDepth > 0 ? innerH / maxDepth : 0;\n    function px(i){ return nLeaves>1 ? padX + xs[i]*stepX : W/2; }\n    function py(i){ return padY + ds[i]*stepY; }\n    // edges first\n    for(let i=0;i<cur.length;i++){\n      const node = cur[i]; if(!node || node.kind!=='fn') continue;\n      for(const ci of node.children){\n        const p = SVG('path', {\n          d:`M${px(i)} ${py(i)+12} L ${px(ci)} ${py(ci)-18}`,\n          stroke:'var(--line)', 'stroke-width':1.5, fill:'none'\n        });\n        svg.appendChild(p);\n      }\n    }\n    // nodes\n    for(let i=0;i<cur.length;i++){\n      const node = cur[i]; if(!node) continue;\n      const x = px(i), y = py(i);\n      const isFn = node.kind==='fn';\n      const isVar = !isFn && node.leafKind==='var';\n      const fill = isFn ? 'var(--panel2)' : (isVar ? 'color-mix(in srgb, var(--cyan) 15%, transparent)' : 'color-mix(in srgb, var(--yellow) 15%, transparent)');\n      const stroke = isFn ? 'var(--violet)' : (isVar ? 'var(--cyan)' : 'var(--yellow)');\n      svg.appendChild(SVG('rect',{x:x-22, y:y-16, width:44, height:32, rx:6, ry:6,\n        fill, stroke, 'stroke-width':1.5,\n        style: isFn ? '' : 'cursor:pointer', 'data-idx': String(i)}));\n      const t = SVG('text',{x, y:y+5,'text-anchor':'middle','font-size':14,\n        fill: isFn ? 'var(--violet)' : (isVar ? 'var(--cyan)' : 'var(--yellow)'),\n        'font-style': isVar?'italic':'normal',\n        'font-weight':700, 'pointer-events':'none'});\n      t.textContent = node.label;\n      svg.appendChild(t);\n    }\n    // legend at fixed viewport coords\n    const lgY = H - 6;\n    [['var(--violet)','function'],['var(--cyan)','variable'],['var(--yellow)','constant']].forEach((p,i)=>{\n      svg.appendChild(SVG('circle',{cx:60+i*120, cy:lgY-6, r:6, fill:p[0]}));\n      const t = SVG('text',{x:72+i*120, y:lgY-2,'font-size':11, fill:'var(--mute)'});\n      t.textContent = p[1]; svg.appendChild(t);\n    });\n    renderReadout();\n  }\n  function renderReadout(){\n    function show(idx){\n      const n = cur[idx]; if(!n) return '';\n      if(n.kind==='leaf') return n.label;\n      return n.label + '(' + n.children.map(show).join(', ') + ')';\n    }\n    let kStr = `term: ${show(0)}\\n\\n`;\n    let depth = 0, vars = new Set(), consts = new Set(), fns = new Set();\n    for(let i=0;i<cur.length;i++){\n      const n = cur[i]; if(!n) continue;\n      if(n.kind==='fn') fns.add(n.label);\n      else if(n.leafKind==='var') vars.add(n.label);\n      else consts.add(n.label);\n    }\n    function maxd(idx, d){\n      const n = cur[idx]; if(!n) return d;\n      if(n.kind==='leaf') return d;\n      return Math.max(...n.children.map(c=>maxd(c, d+1)));\n    }\n    depth = maxd(0,0);\n    kStr += `nodes        : ${cur.filter(Boolean).length}\\n`;\n    kStr += `depth        : ${depth}\\n`;\n    kStr += `function syms: {${[...fns].join(',')}}\\n`;\n    kStr += `variables    : {${[...vars].join(',')}}\\n`;\n    kStr += `constants    : {${[...consts].join(',')}}\\n`;\n    kStr += `\\nclick a leaf to toggle constant ↔ variable`;\n    out.textContent = kStr;\n  }\n  svg.addEventListener('click', e => {\n    const idx = e.target && e.target.getAttribute && e.target.getAttribute('data-idx');\n    if(idx === null || idx === undefined) return;\n    const i = parseInt(idx, 10);\n    const n = cur[i]; if(!n || n.kind!=='leaf') return;\n    if(n.leafKind==='var'){\n      n.leafKind = 'const';\n      // pick a constant label not already used: c, d, e, ...\n      const used = new Set();\n      for(const m of cur){ if(m && m.kind==='leaf' && m.leafKind==='const') used.add(m.label); }\n      const candidates = ['c','d','e','b','a'];\n      n.label = candidates.find(x=>!used.has(x)) || 'c';\n    } else {\n      n.leafKind = 'var';\n      const used = new Set();\n      for(const m of cur){ if(m && m.kind==='leaf' && m.leafKind==='var') used.add(m.label); }\n      const candidates = ['x','y','z','u','v','w'];\n      n.label = candidates.find(x=>!used.has(x)) || 'x';\n    }\n    render();\n  });\n  sel.addEventListener('change', ()=>{\n    cur = JSON.parse(JSON.stringify(trees[parseInt(sel.value,10)]));\n    render();\n  });\n  render();"
+            "widgetId": "w-fol-scope",
+            "title": "Which quantifier binds which variable?",
+            "hint": "tap a variable to change it; the buttons move the brackets",
+            "figure": "scope",
+            "controls": "<div class=\"row\" id=\"sc-w\" role=\"group\" aria-label=\"The brackets\"><span class=\"small\">brackets</span><button type=\"button\" data-v=\"narrow\">$(\\forall\\,\\exists\\,R)\\to P$</button><button type=\"button\" data-v=\"wide\">$\\forall(\\exists\\,R\\to P)$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A formula with free variables is like an equation with unknowns: $x\\lt y$ is neither true nor false until we give values to $x$ and $y$. A sentence needs no values.</p>\n<p>The names of bound variables do not matter. $\\forall x\\,\\exists y\\,(x\\lt y)$ and $\\forall u\\,\\exists v\\,(u\\lt v)$ say the same. But we must be careful if we put a term $t$ in place of a free variable $x$. In $\\exists y\\,(x\\lt y)$ we may replace $x$ by $z+1$, but not by $y$: the formula $\\exists y\\,(y\\lt y)$ says something else, because the new $y$ is caught by the quantifier. We say that $t$ is <strong>free for</strong> $x$ in $\\varphi$ if this does not happen, and then we write $\\varphi(t)$ for the new formula.</p>\n<p>All quantifiers of first-order logic run over elements. “Every nonempty set of numbers has a smallest element” is not a first-order sentence in the language of arithmetic, because it speaks about all sets of numbers. We will see that this limits what the logic can express, and that it is also the reason why it works so well.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -34,7 +44,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -42,19 +60,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-term"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -63,23 +73,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"semantics\">\n<h2>2. Tarski semantics and structures</h2>\n\n<p>Syntax is just symbols on paper; <em>semantics</em> assigns meaning. An <strong>$\\mathcal{L}$-structure</strong> $\\mathfrak{A}$ consists of:</p>\n<ul>\n  <li>A non-empty <em>domain</em> (or universe) $A$.</li>\n  <li>For each constant symbol $c$, an element $c^{\\mathfrak{A}} \\in A$.</li>\n  <li>For each $n$-ary function symbol $f$, a function $f^{\\mathfrak{A}} \\colon A^n \\to A$.</li>\n  <li>For each $n$-ary relation symbol $R$, a subset $R^{\\mathfrak{A}} \\subseteq A^n$.</li>\n</ul>\n\n<p>Given an assignment $s\\colon \\mathrm{Var}\\to A$, every term $t$ denotes an element $t^{\\mathfrak{A}}[s]\\in A$ (by recursion on term structure). Then the <strong>satisfaction relation</strong> $\\mathfrak{A}\\models\\varphi[s]$ is defined recursively on formulas:</p>\n\n<table class=\"plain\">\n<thead><tr><th>formula</th><th>satisfied iff</th></tr></thead>\n<tbody>\n<tr><td>$t_1 = t_2$</td><td>$t_1^{\\mathfrak{A}}[s] = t_2^{\\mathfrak{A}}[s]$</td></tr>\n<tr><td>$R(t_1,\\ldots,t_n)$</td><td>$(t_1^{\\mathfrak{A}}[s], \\ldots, t_n^{\\mathfrak{A}}[s]) \\in R^{\\mathfrak{A}}$</td></tr>\n<tr><td>$\\neg\\varphi$</td><td>$\\mathfrak{A}\\not\\models\\varphi[s]$</td></tr>\n<tr><td>$\\varphi\\land\\psi$</td><td>$\\mathfrak{A}\\models\\varphi[s]$ and $\\mathfrak{A}\\models\\psi[s]$</td></tr>\n<tr><td>$\\forall x\\,\\varphi$</td><td>$\\mathfrak{A}\\models\\varphi[s[x\\mapsto a]]$ for every $a\\in A$</td></tr>\n<tr><td>$\\exists x\\,\\varphi$</td><td>$\\mathfrak{A}\\models\\varphi[s[x\\mapsto a]]$ for some $a\\in A$</td></tr>\n</tbody>\n</table>\n\n<p>For a sentence $\\varphi$ (no free variables) the assignment is irrelevant, and we just write $\\mathfrak{A}\\models\\varphi$. A <strong>theory</strong> $T$ is a set of sentences. We say $\\mathfrak{A}\\models T$ iff $\\mathfrak{A}$ models every sentence in $T$. Two derived notions:</p>\n\n<div class=\"ok\"><strong>Satisfiability and entailment.</strong> A theory $T$ is <em>satisfiable</em> (or <em>consistent</em>, semantically) iff some structure models it. We write $T\\models\\varphi$ to mean every model of $T$ satisfies $\\varphi$.</div>\n\n<p>The widget below lets you build small finite structures: pick a domain size, edit the binary relation $R$, and check which of a panel of standard sentences hold. It is a tiny model checker.</p>\n\n"
+          "html": "<section id=\"semantics\">\n<h2>2. Truth in a structure</h2>\n<p>What does $\\forall x\\,\\exists y\\,R(x,y)$ say? This depends on what the variables stand for and what $R$ means.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>$\\mathcal L$-structure</strong> $\\mathfrak A$ is a nonempty set $A$ together with an element of $A$ for each constant symbol, a function $A^n\\to A$ for each function symbol with $n$ places, and a subset of $A^n$ for each relation symbol with $n$ places.</div>\n<p>Let $s$ give a value in $A$ to each variable. Then every term has a value in $A$. We write $\\mathfrak A\\models\\varphi[s]$ if $\\varphi$ is true in $\\mathfrak A$ for the values $s$. This is defined along the way in which $\\varphi$ is built (Tarski):</p>\n<table class=\"plain small\" style=\"max-width:620px\">\n<thead><tr><th>formula</th><th>is true if</th></tr></thead>\n<tbody>\n<tr><th>$t_1=t_2$</th><td>both terms have the same value</td></tr>\n<tr><th>$R(t_1,\\dots,t_n)$</th><td>the values of $t_1,\\dots,t_n$ are in the relation $R$ of $\\mathfrak A$</td></tr>\n<tr><th>$\\neg\\varphi$</th><td>$\\varphi$ is not true</td></tr>\n<tr><th>$\\varphi\\land\\psi$</th><td>$\\varphi$ and $\\psi$ are both true</td></tr>\n<tr><th>$\\varphi\\to\\psi$</th><td>$\\varphi$ is false or $\\psi$ is true</td></tr>\n<tr><th>$\\forall x\\,\\varphi$</th><td>$\\varphi$ is true for every value of $x$ in $A$, with the other values as in $s$</td></tr>\n<tr><th>$\\exists x\\,\\varphi$</th><td>$\\varphi$ is true for at least one value of $x$ in $A$, with the other values as in $s$</td></tr>\n</tbody></table>\n<p>For a sentence the values $s$ do not matter, and we write $\\mathfrak A\\models\\varphi$. The figure shows a structure with three elements and one relation $R$. An arrow from $x$ to $y$ means $R(x,y)$, and a loop at $x$ means $R(x,x)$. Change the relation and compare the two sentences.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fol-model-checker",
+          "slug": "logic-planes",
           "params": {
-            "widgetId": "w-modelcheck",
-            "title": "Model checker (binary relation)",
-            "hint": "click cells of the matrix to toggle $R(i,j)$; sentences re-evaluated live",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"mc-n\">domain size $|A|$</label>\n    <select id=\"mc-n\">\n      <option value=\"2\">2</option>\n      <option value=\"3\" selected>3</option>\n      <option value=\"4\">4</option>\n    </select>\n    <button id=\"mc-clear\">empty $R$</button>\n    <button id=\"mc-full\">full $R$</button>\n    <button id=\"mc-rand\">randomize</button>\n  </div>\n  <svg id=\"mc-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>Model checker</title></svg>\n  <div class=\"readout\" id=\"mc-out\"></div>",
-            "sectionComment": "=========================== Model-checker widget ===========================",
-            "bodyScript": "  const svg=$('#mc-svg'), out=$('#mc-out'), nsel=$('#mc-n');\n  const clearBtn=$('#mc-clear'), fullBtn=$('#mc-full'), randBtn=$('#mc-rand');\n  let n = 3;\n  // R[i][j] in {0,1}\n  let R = Array.from({length:n}, ()=>Array(n).fill(0));\n\n  function reshape(){\n    R = Array.from({length:n}, (_,i)=> Array.from({length:n}, (_,j)=> i!==j && Math.random()<0.4 ? 1 : 0));\n  }\n  function setEmpty(){ R = Array.from({length:n}, ()=>Array(n).fill(0)); }\n  function setFull(){ R = Array.from({length:n}, ()=>Array(n).fill(1)); }\n\n  function render(){\n    svg.innerHTML='';\n    const W = 620, H = 240;\n    const pad = 30;\n    const cell = Math.min(28, (H - 2*pad) / (n+1));\n    const X0 = pad + 30;\n    const Y0 = pad + 30;\n    // header row indices\n    for(let j=0;j<n;j++){\n      const t = SVG('text',{x:X0 + j*cell + cell/2, y:Y0 - 8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      t.textContent = String(j); svg.appendChild(t);\n    }\n    for(let i=0;i<n;i++){\n      const t = SVG('text',{x:X0 - 10, y:Y0 + i*cell + cell/2 + 4,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n      t.textContent = String(i); svg.appendChild(t);\n    }\n    // matrix cells\n    for(let i=0;i<n;i++){\n      for(let j=0;j<n;j++){\n        const fill = R[i][j] ? 'var(--cyan)' : 'var(--panel2)';\n        svg.appendChild(SVG('rect',{x:X0 + j*cell, y:Y0 + i*cell, width:cell-2, height:cell-2,\n          fill, stroke:'var(--line)', 'stroke-width':1, rx:3,\n          style:'cursor:pointer', 'data-i':String(i), 'data-j':String(j)}));\n      }\n    }\n    // matrix label\n    // Left-aligned: centred on a small matrix, this caption ran off the left edge.\n    const lbl = SVG('text',{x:8, y:Y0 - 26,'font-size':12,fill:'var(--mute)'});\n    lbl.textContent = 'R as a matrix (row = i, col = j; cyan = R(i,j) holds)'; svg.appendChild(lbl);\n    // graph view\n    const Gx = 380, Gy = 120;\n    const radius = 70;\n    const pos = [];\n    for(let i=0;i<n;i++){\n      const ang = -Math.PI/2 + 2*Math.PI*i/n;\n      pos.push([Gx + radius*Math.cos(ang), Gy + radius*Math.sin(ang)]);\n    }\n    // edges with arrows\n    for(let i=0;i<n;i++){\n      for(let j=0;j<n;j++){\n        if(!R[i][j]) continue;\n        if(i===j){\n          // self-loop\n          const [cx,cy] = pos[i];\n          const ang = Math.atan2(cy-Gy, cx-Gx);\n          const lx = cx + 14*Math.cos(ang), ly = cy + 14*Math.sin(ang);\n          svg.appendChild(SVG('circle',{cx:lx, cy:ly, r:9, fill:'none', stroke:'var(--violet)','stroke-width':1.4}));\n          continue;\n        }\n        drawArrow(svg, pos[i], pos[j], {color:'var(--violet)', curve:14, markerId:'mc-arr', width:1.4, pad1:18, pad2:20});\n      }\n    }\n    // nodes\n    for(let i=0;i<n;i++){\n      drawNode(svg, pos[i][0], pos[i][1], String(i), {r:14, stroke:'var(--cyan)'});\n    }\n    const glabel = SVG('text',{x:Gx, y:Gy + radius + 30, 'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    glabel.textContent = 'graph view';\n    svg.appendChild(glabel);\n    renderReadout();\n  }\n\n  function check(name, predicate){\n    let yes = true, witness = null;\n    try { ({yes, witness} = predicate()); } catch(e){ yes=false; witness=String(e); }\n    return [name, yes, witness];\n  }\n\n  function renderReadout(){\n    function exists(p){\n      for(let i=0;i<n;i++) if(p(i)) return {yes:true, witness:i};\n      return {yes:false, witness:null};\n    }\n    function forAll(p){\n      for(let i=0;i<n;i++) if(!p(i)) return {yes:false, witness:i};\n      return {yes:true, witness:null};\n    }\n    // ∀x R(x,x)\n    const reflex = forAll(i => R[i][i]===1);\n    // ∀x∀y (R(x,y) → R(y,x))\n    let symW = null, sym = true;\n    for(let i=0;i<n && sym;i++) for(let j=0;j<n;j++) if(R[i][j] && !R[j][i]){ sym=false; symW=[i,j]; break; }\n    // ∀x∀y∀z (R(x,y) ∧ R(y,z) → R(x,z))\n    let trW = null, tr = true;\n    outer: for(let i=0;i<n;i++) for(let j=0;j<n;j++) for(let k=0;k<n;k++){\n      if(R[i][j] && R[j][k] && !R[i][k]){ tr=false; trW=[i,j,k]; break outer; }\n    }\n    // ∀x ∃y R(x,y)\n    let serialW=null, serial=true;\n    for(let i=0;i<n && serial;i++){\n      let hit=false; for(let j=0;j<n;j++) if(R[i][j]){ hit=true; break; }\n      if(!hit){ serial=false; serialW=i; }\n    }\n    // ∃x ∀y R(x,y) (a \"top\" element)\n    let top=false, topW=null;\n    for(let i=0;i<n;i++){\n      let all=true; for(let j=0;j<n;j++) if(!R[i][j]){ all=false; break; }\n      if(all){ top=true; topW=i; break; }\n    }\n    function tag(b){ return b ? '✓ true ' : '✗ false'; }\n    function cnt(){\n      let k=0; for(let i=0;i<n;i++) for(let j=0;j<n;j++) if(R[i][j]) k++;\n      return k;\n    }\n    const lines = [\n      `domain A = {0,..,${n-1}}    |R| = ${cnt()} ordered pairs`,\n      ``,\n      `${tag(reflex.yes)}   ∀x R(x,x)                            ${reflex.yes? '' : '— fails at x='+reflex.witness}`,\n      `${tag(sym)}   ∀x∀y (R(x,y) → R(y,x))               ${sym? '' : '— fails at (x,y)=('+symW[0]+','+symW[1]+')'}`,\n      `${tag(tr)}   ∀x∀y∀z (R(x,y)∧R(y,z) → R(x,z))      ${tr? '' : '— fails at ('+trW.join(',')+')'}`,\n      `${tag(serial)}   ∀x ∃y R(x,y)                          ${serial? '' : '— x='+serialW+' has no outgoing edge'}`,\n      `${tag(top)}   ∃x ∀y R(x,y)                          ${top? '— witness x='+topW : ''}`,\n      ``,\n      `(R is reflexive iff line 1; symmetric iff line 2; transitive iff line 3.`,\n      ` partial order ⇐ refl + antisym + trans; equivalence ⇐ refl + sym + trans.)`,\n    ];\n    out.textContent = lines.join('\\n');\n  }\n\n  svg.addEventListener('click', (e)=>{\n    const i = e.target && e.target.getAttribute && e.target.getAttribute('data-i');\n    const j = e.target && e.target.getAttribute && e.target.getAttribute('data-j');\n    if(i===null || i===undefined || j===null || j===undefined) return;\n    const ii = parseInt(i,10), jj = parseInt(j,10);\n    R[ii][jj] = R[ii][jj] ? 0 : 1;\n    render();\n  });\n  nsel.addEventListener('change', ()=>{ n = parseInt(nsel.value,10); setEmpty(); render(); });\n  clearBtn.addEventListener('click', ()=>{ setEmpty(); render(); });\n  fullBtn.addEventListener('click', ()=>{ setFull(); render(); });\n  randBtn.addEventListener('click', ()=>{ reshape(); render(); });\n  reshape(); render();"
+            "widgetId": "w-fol-relation",
+            "title": "Does the order of the quantifiers matter?",
+            "hint": "tap a cell of the table to change the relation $R$",
+            "figure": "relation"
           }
         },
         {
           "type": "raw",
-          "html": "<p>The model checker above fixes a menu of sentences and lets you vary the structure. The next widget inverts that: it fixes four small structures and lets <em>you</em> assemble the sentence one tile at a time, watching the models split into ✓ and ✗ as the formula takes shape — the two directions of the satisfaction relation $\\mathfrak{A}\\models\\varphi$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So we can read $\\forall x\\,\\exists y\\,R(x,y)$ as a game. An opponent chooses $x$, and we answer with $y$. The sentence is true if we always have an answer. In $\\exists y\\,\\forall x\\,R(x,y)$ we must choose first.</p>\n<p>The last goal has a consequence. Suppose that $R$ is a <strong>strict order</strong>: there are no loops, and $R(x,y)$ and $R(y,z)$ imply $R(x,z)$. Then a circle of arrows would give a loop. So a strict order with $\\forall x\\,\\exists y\\,R(x,y)$ has no finite model. One sentence can force a structure to be infinite.</p>\n<h3>One sentence, many structures</h3>\n<p>In the next figure the structures stay and the sentence changes. The tiles are read from left to right, and each sign stands before the formulas that it belongs to. So “$\\land$ $R(x,y)$ $R(y,x)$” means $R(x,y)\\land R(y,x)$, and no brackets are needed. Try to find a sentence that is true in exactly one of the four structures.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
@@ -89,8 +109,8 @@
             "formulaId": "bform-formula",
             "svgId": "bform-svg",
             "outputId": "bform-out",
-            "title": "Build a formula: compose a sentence, see which structures model it",
-            "hint": "click the tiles to assemble a first-order sentence about one binary relation $R$ (read $R$ as the edges of a directed graph), in <strong>prefix</strong> order — e.g. $\\forall x\\,\\exists y\\,R(x,y)$ says “every node has an out-edge.” Quantifiers and ¬ take one following subformula; ∧, ∨, → take two. (Writing each operator <em>before</em> its arguments — “prefix” order — means no parentheses are ever needed: each tile’s arity says exactly where it ends.) The engine evaluates your sentence on each structure below and marks the ones that <strong>model</strong> it ✓. Leave a variable unbound and you have built a <em>formula</em>, not a sentence — add a quantifier to bind it.",
+            "title": "Build a sentence",
+            "hint": "click the tiles from left to right; ✓ marks the structures in which your sentence is true",
             "svgTitle": "Four small directed graphs; each is marked with a check if it satisfies the first-order sentence you have built.",
             "structures": [
               {
@@ -208,7 +228,23 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>theory</strong> $T$ is a set of sentences. A <strong>model</strong> of $T$ is a structure in which all sentences of $T$ are true. $T$ is <strong>satisfiable</strong> if it has a model. We write $T\\models\\varphi$, and say that $\\varphi$ <strong>follows</strong> from $T$, if $\\varphi$ is true in every model of $T$.</div>\n<p>For example, the three axioms of a group form a theory, its models are the groups, and $T\\models\\varphi$ means that $\\varphi$ is true in all groups. To check this directly we would have to look at all groups. The next section replaces this by something finite.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-bform"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -217,27 +253,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./first-order-logic-and-completeness.html#completeness\">First-order logic and completeness</a> · Gödel's completeness theorem</div>\n    <div><a href=\"./model-theory-basics.html#elementary-equivalence\">Model theory</a> · Elementary equivalence</div>\n    <div><a href=\"./model-theory-basics.html#structures\">Model theory</a> · Structures and signatures</div>\n    <div><a href=\"./proof-theory.html#herbrand\">Proof Theory</a> · Herbrand's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-modelcheck"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bform"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -246,23 +274,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"deduction\">\n<h2>3. Deduction: proof systems and soundness</h2>\n\n<p>So far we've described what is <em>true</em> in a structure. A complementary question: what is <em>provable</em> from a list of axioms? We fix some <strong>proof system</strong> — a list of <em>logical axioms</em> (tautologies of pure logic) and <em>inference rules</em> (e.g. modus ponens). A <em>formal proof</em> from $\\Gamma$ of $\\varphi$ is a finite sequence of formulas, each either an axiom, in $\\Gamma$, or obtained from earlier lines by an inference rule, ending in $\\varphi$. We write $\\Gamma\\vdash\\varphi$.</p>\n\n<div class=\"note\"><strong>One Hilbert-style calculus.</strong> Take as logical axioms (schemes):\n\\[\n(\\mathrm{K})\\;\\;\\varphi\\to(\\psi\\to\\varphi),\\qquad (\\mathrm{S})\\;\\;(\\varphi\\to(\\psi\\to\\chi))\\to((\\varphi\\to\\psi)\\to(\\varphi\\to\\chi)),\n\\]\n\\[\n(\\mathrm{N})\\;\\;(\\neg\\psi\\to\\neg\\varphi)\\to(\\varphi\\to\\psi),\\qquad (\\forall\\mathrm{I})\\;\\;\\forall x\\,\\varphi\\to\\varphi[x:=t]\\;(t\\text{ free for }x),\n\\]\nplus the inference rules <em>modus ponens</em> ($\\varphi,\\,\\varphi\\to\\psi \\;\\Rightarrow\\; \\psi$) and <em>generalisation</em> ($\\varphi \\;\\Rightarrow\\; \\forall x\\,\\varphi$, with the side condition that $x$ is not free in any premise of $\\Gamma$). Equality has its own axioms ($t=t$ and substitution). This is barebones but complete.</div>\n\n<p>The key meta-theorems linking proofs to truth:</p>\n\n<div class=\"ok\"><strong>Soundness.</strong> If $\\Gamma\\vdash\\varphi$ then $\\Gamma\\models\\varphi$. Equivalently, every theorem is valid in every model of the premises.</div>\n\n<p>Soundness is proved by induction on proof length. The base case checks each axiom is valid in every structure; the inductive step checks each rule preserves validity (modus ponens because of the truth tables for $\\to$; generalisation because of its side condition). The hard direction — <em>completeness</em>, the converse implication — is §4.</p>\n\n<p>One useful fact provable at this stage:</p>\n\n<div class=\"ok\"><strong>Deduction theorem.</strong> $\\Gamma \\cup \\{\\varphi\\} \\vdash \\psi$ iff $\\Gamma \\vdash \\varphi \\to \\psi$ (provided no application of generalisation in the proof on the left binds a variable free in $\\varphi$). It collapses the gap between \"assume $\\varphi$, derive $\\psi$\" and \"prove $\\varphi\\to\\psi$.\"</div>\n\n<p>Below is a tiny modus-ponens engine. Pick a small set of base formulas, click pairs to derive new conclusions, and see how the closure grows. It is propositional only, but it captures the spirit.</p>\n\n"
+          "html": "<section id=\"deduction\">\n<h2>3. Proofs</h2>\n<p>A proof should be something that we can check line by line, without any idea what the symbols mean. We need some formulas that we may always write down, and rules that give new lines from old ones. The most important rule is <strong>modus ponens</strong>: from $\\varphi$ and $\\varphi\\to\\psi$ we get $\\psi$.</p>\n<p>In the figure $p$, $q$ and $r$ stand for sentences. We derive new lines from the premises. The colours show which lines are true for the truth values that we choose below.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fol-modus-ponens-closure",
+          "slug": "logic-planes",
           "params": {
-            "widgetId": "w-mp",
-            "title": "Modus-ponens closure",
-            "hint": "click two atoms; if they match $\\varphi,\\,\\varphi\\to\\psi$, the conclusion $\\psi$ is added",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"mp-reset\">reset axioms</button>\n    <button id=\"mp-auto\">auto-close (apply MP exhaustively)</button>\n  </div>\n  <svg id=\"mp-svg\" viewBox=\"0 0 620 260\" width=\"620\" height=\"260\"><title>Modus ponens closure</title></svg>\n  <div class=\"readout\" id=\"mp-out\"></div>",
-            "sectionComment": "=========================== Modus-ponens engine ===========================",
-            "bodyScript": "  const svg=$('#mp-svg'), out=$('#mp-out');\n  const resetBtn = $('#mp-reset'), autoBtn = $('#mp-auto');\n  // Tiny propositional alphabet: P, Q, R, S; formulas are strings like \"P\", \"P→Q\", \"(P→Q)→R\".\n  // We hard-code an axiom set with potential to derive lots.\n  const baseAxioms = ['P', 'P→Q', 'Q→R', 'R→S', '(P→Q)→(P→R)'];\n  let known = baseAxioms.slice();\n  let selected = []; // indices\n  let lastEvent = '';\n\n  function parseImp(s){\n    // returns [lhs, rhs] if top-level ->, else null\n    let depth = 0;\n    for(let i=0;i<s.length-1;i++){\n      const c = s[i];\n      if(c==='(') depth++;\n      else if(c===')') depth--;\n      else if(c==='→' && depth===0){\n        let lhs = s.slice(0,i), rhs = s.slice(i+1);\n        // strip outer parens if balanced\n        function strip(x){\n          if(x.length>=2 && x[0]==='(' && x[x.length-1]===')'){\n            let d=0, ok=true;\n            for(let k=0;k<x.length;k++){\n              if(x[k]==='(') d++;\n              else if(x[k]===')') d--;\n              if(d===0 && k<x.length-1){ ok=false; break; }\n            }\n            if(ok) return x.slice(1,-1);\n          }\n          return x;\n        }\n        return [strip(lhs), strip(rhs)];\n      }\n    }\n    return null;\n  }\n\n  function tryMP(aIdx, bIdx){\n    const a = known[aIdx], b = known[bIdx];\n    // Try a as antecedent, b as implication\n    function trial(prem, imp){\n      const parts = parseImp(imp);\n      if(!parts) return null;\n      if(parts[0] === prem) return parts[1];\n      return null;\n    }\n    let conc = trial(a, b);\n    if(conc===null) conc = trial(b, a);\n    return conc;\n  }\n\n  function addIfNew(c){\n    if(!known.includes(c)){ known.push(c); return true; }\n    return false;\n  }\n\n  function autoClose(){\n    let added = 0;\n    let changed = true;\n    while(changed){\n      changed = false;\n      for(let i=0;i<known.length;i++){\n        for(let j=0;j<known.length;j++){\n          if(i===j) continue;\n          const c = tryMP(i,j);\n          if(c!==null && !known.includes(c)){\n            known.push(c); added++; changed = true;\n          }\n        }\n      }\n    }\n    lastEvent = `auto-closure added ${added} new conclusions`;\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=260;\n    // arrange known formulas in a grid\n    const cols = 3;\n    const cellW = (W - 60) / cols;\n    const cellH = 40;\n    for(let i=0;i<known.length;i++){\n      const r = Math.floor(i/cols), c = i%cols;\n      const x = 30 + c*cellW + cellW/2;\n      const y = 24 + r*cellH;\n      const isSel = selected.includes(i);\n      const isAxiom = i < baseAxioms.length;\n      const fill = isSel ? 'var(--yellow)' : (isAxiom ? 'var(--panel2)' : 'color-mix(in srgb, var(--cyan) 10%, transparent)');\n      const stroke = isSel ? 'var(--yellow)' : (isAxiom ? 'var(--violet)' : 'var(--cyan)');\n      const textColor = isSel ? 'var(--on-accent)' : (isAxiom ? 'var(--ink)' : 'var(--cyan)');\n      svg.appendChild(SVG('rect',{x: x - cellW/2 + 6, y: y-14, width: cellW-12, height: 28, rx:6, ry:6,\n        fill, stroke, 'stroke-width':1.5, style:'cursor:pointer', 'data-idx':String(i)}));\n      const t = SVG('text',{x, y:y+5,'text-anchor':'middle','font-size':13,\n        fill: textColor, 'font-family':'ui-monospace, monospace', 'pointer-events':'none'});\n      t.textContent = known[i];\n      svg.appendChild(t);\n    }\n    // legend at fixed coords\n    const lgY = H - 8;\n    [['var(--violet)','axiom'],['var(--cyan)','derived'],['var(--yellow)','selected']].forEach((p,i)=>{\n      svg.appendChild(SVG('rect',{x:30+i*120, y:lgY-12, width:14, height:14, rx:3, fill:'transparent', stroke:p[0],'stroke-width':1.5}));\n      const t = SVG('text',{x:50+i*120, y:lgY-1,'font-size':11, fill:'var(--mute)'});\n      t.textContent = p[1]; svg.appendChild(t);\n    });\n    renderReadout();\n  }\n  function renderReadout(){\n    const lines = [];\n    lines.push(`known formulas (${known.length}):`);\n    known.forEach((f,i)=> lines.push(`  ${i+1}. ${f}${i<baseAxioms.length?'   (axiom)':''}`));\n    lines.push('');\n    if(selected.length===2){\n      const c = tryMP(selected[0], selected[1]);\n      if(c!==null){\n        lines.push(`MP applied: ${known[selected[0]]} , ${known[selected[1]]}  ⊢  ${c}`);\n      } else {\n        lines.push(`those two do not match the MP pattern φ, φ→ψ`);\n      }\n    } else {\n      lines.push(`select two formulas to apply MP; or click \"auto-close\" for the closure`);\n    }\n    if(lastEvent) lines.push('', '· ' + lastEvent);\n    out.textContent = lines.join('\\n');\n  }\n  svg.addEventListener('click', e => {\n    const idx = e.target && e.target.getAttribute && e.target.getAttribute('data-idx');\n    if(idx===null || idx===undefined) return;\n    const i = parseInt(idx,10);\n    if(selected.includes(i)) selected = selected.filter(x=>x!==i);\n    else selected.push(i);\n    if(selected.length===2){\n      const conc = tryMP(selected[0], selected[1]);\n      if(conc!==null){\n        const wasNew = addIfNew(conc);\n        lastEvent = wasNew ? `derived ${conc}` : `${conc} already known`;\n      } else {\n        lastEvent = 'no MP match — click two with the φ, φ→ψ pattern';\n      }\n      selected = [];\n    }\n    render();\n  });\n  resetBtn.addEventListener('click', ()=>{\n    known = baseAxioms.slice(); selected = []; lastEvent = 'reset to axioms';\n    render();\n  });\n  autoBtn.addEventListener('click', ()=>{\n    autoClose(); selected = []; render();\n  });\n  render();"
+            "widgetId": "w-fol-proof",
+            "title": "Can a derivation lead from truth to falsehood?",
+            "hint": "tap two lines to use modus ponens; tap $p$, $q$ or $r$ to change its truth value",
+            "figure": "proof",
+            "controls": "<div class=\"row\" id=\"pf-s\" role=\"group\" aria-label=\"The premises\"><span class=\"small\">premises</span><button type=\"button\" data-v=\"chain\">$p,\\ p\\to q,\\ p\\to(q\\to r)$</button><button type=\"button\" data-v=\"back\">$p\\to q,\\ q$</button></div><div class=\"row\" id=\"pf-r\" role=\"group\" aria-label=\"The derived lines\"><button type=\"button\" data-v=\"reset\">remove the derived lines</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For first-order logic we need a few more rules. There are many equivalent systems. In the one that we take here, only $\\neg$, $\\to$ and $\\forall$ are basic. The other signs are abbreviations, for example $\\exists x\\,\\varphi$ for $\\neg\\forall x\\,\\neg\\varphi$. For all formulas $\\varphi,\\psi,\\chi$ the following formulas are <strong>logical axioms</strong>:</p>\n<ul>\n<li>$\\varphi\\to(\\psi\\to\\varphi)$</li>\n<li>$(\\varphi\\to(\\psi\\to\\chi))\\to((\\varphi\\to\\psi)\\to(\\varphi\\to\\chi))$</li>\n<li>$(\\neg\\psi\\to\\neg\\varphi)\\to(\\varphi\\to\\psi)$</li>\n<li>$\\forall x\\,\\varphi\\to\\varphi(t)$, if the term $t$ is free for $x$ in $\\varphi$</li>\n<li>$\\forall x\\,(\\varphi\\to\\psi)\\to(\\varphi\\to\\forall x\\,\\psi)$, if $x$ is not free in $\\varphi$</li>\n<li>$x=x$, and $x=y\\to(\\varphi\\to\\varphi')$, where $\\varphi'$ comes from a formula $\\varphi$ without quantifiers if we replace some of the $x$ by $y$.</li>\n</ul>\n<p>There are two rules: modus ponens, and <strong>generalization</strong>, which gives $\\forall x\\,\\varphi$ from $\\varphi$.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $T$ be a theory. A <strong>formal proof</strong> of $\\varphi$ from $T$ is a finite list of formulas that ends with $\\varphi$. Each line is a logical axiom, a sentence of $T$, or comes from earlier lines by one of the two rules. If there is such a proof, we write $T\\vdash\\varphi$.</div>\n<div class=\"ok\"><strong>Theorem</strong> (soundness). If $T\\vdash\\varphi$, then $T\\models\\varphi$.</div>\n<p><strong>Proof.</strong> Let $\\mathfrak A$ be a model of $T$. We show by induction that each line of the proof is true in $\\mathfrak A$ for all values of its free variables. The logical axioms are true in every structure, and the sentences of $T$ are true in $\\mathfrak A$. If $\\varphi$ and $\\varphi\\to\\psi$ are true, then so is $\\psi$. If $\\varphi$ is true for all values, then $\\forall x\\,\\varphi$ is true. $\\square$</p>\n<p>Soundness is useful for showing that something has <em>no</em> proof. It is enough to find one model of $T$ in which $\\varphi$ is false.</p>\n<p>In practice we prove $\\varphi\\to\\psi$ by assuming $\\varphi$ and deriving $\\psi$. The <strong>deduction theorem</strong> allows this: for a sentence $\\varphi$ we have $T\\cup\\{\\varphi\\}\\vdash\\psi$ exactly when $T\\vdash\\varphi\\to\\psi$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A theory $T$ is <strong>consistent</strong> if there is no sentence $\\varphi$ with $T\\vdash\\varphi$ and $T\\vdash\\neg\\varphi$.</div>\n<p>From a contradiction we can derive everything. So $T$ is consistent exactly when at least one sentence has no proof from $T$. For a sentence $\\varphi$ it follows that $T\\nvdash\\varphi$ exactly when $T\\cup\\{\\neg\\varphi\\}$ is consistent.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -271,23 +310,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./first-order-logic-and-completeness.html#completeness\">First-order logic and completeness</a> · Gödel's completeness theorem</div>\n    <div><a href=\"./proof-theory.html#sequents\">Proof Theory</a> · Sequents and derivation trees</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mp"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -296,23 +331,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"completeness\">\n<h2>4. Gödel's completeness theorem</h2>\n\n<p>The headline theorem of first-order logic. It says that the rules of pure logic are <em>just enough</em>: every semantic consequence has a syntactic proof.</p>\n\n<div class=\"ok\"><strong>Completeness theorem (Gödel 1929).</strong> For any first-order theory $\\Gamma$ and any sentence $\\varphi$,\n$$\\Gamma \\vdash \\varphi \\;\\;\\Longleftrightarrow\\;\\; \\Gamma \\models \\varphi.$$\nEquivalently: a theory $T$ is consistent (no proof of $\\bot$) iff $T$ has a model.</div>\n\n<p>One direction ($\\Rightarrow$) is soundness, proved in §3. The substantive direction ($\\Leftarrow$) is what people mean by \"the completeness theorem.\" We sketch <strong>Henkin's proof</strong> (1949), the version every modern textbook uses.</p>\n\n<h3>Henkin's construction</h3>\n\n<p>Suppose $T$ is a consistent theory in language $\\mathcal{L}$. We will manufacture a model directly out of syntax. Three moves:</p>\n\n<ol>\n  <li><strong>Add witnesses.</strong> For every existential formula $\\exists x\\,\\psi(x)$ in $\\mathcal{L}$, introduce a fresh constant $c_{\\psi}$ and add the axiom $\\exists x\\,\\psi(x) \\to \\psi(c_{\\psi})$. The expanded language is $\\mathcal{L}^*$ and the expanded theory $T^*$ is still consistent (proof: any proof of $\\bot$ in $T^*$ uses only finitely many witnesses, and they can be discharged one at a time).</li>\n  <li><strong>Lindenbaum-extend to maximal consistency.</strong> Enumerate all $\\mathcal{L}^*$-sentences $\\varphi_0, \\varphi_1, \\ldots$. Set $T_0 = T^*$; at stage $n$, let $T_{n+1} = T_n \\cup \\{\\varphi_n\\}$ if that's consistent, else $T_n \\cup \\{\\neg\\varphi_n\\}$. The union $T^{\\mathrm{H}}$ is consistent, contains $T$, and decides every sentence — for every $\\varphi$, exactly one of $\\varphi, \\neg\\varphi$ is in $T^{\\mathrm{H}}$.</li>\n  <li><strong>Build the term model.</strong> Let $C$ be the set of closed $\\mathcal{L}^*$-terms. Define $s\\sim t$ iff $T^{\\mathrm{H}}\\vdash s=t$; this is an equivalence relation by the equality axioms. Let $A = C/{\\sim}$ be the domain. Interpret each function symbol by its syntactic action on representatives, each relation symbol by $T^{\\mathrm{H}}$'s decision. The resulting structure $\\mathfrak{A}$ satisfies the <strong>Truth Lemma</strong>: $\\mathfrak{A}\\models\\varphi$ iff $\\varphi\\in T^{\\mathrm{H}}$. In particular $\\mathfrak{A}\\models T$.</li>\n</ol>\n\n<p>The Truth Lemma is the keystone, and the witness step is what makes existential cases work: $\\mathfrak{A}\\models\\exists x\\,\\psi(x)$ iff $T^{\\mathrm{H}}$ contains $\\exists x\\,\\psi(x)$, iff $T^{\\mathrm{H}}\\vdash\\psi(c_{\\psi})$, iff $[c_{\\psi}]\\in A$ witnesses $\\psi$.</p>\n\n<div class=\"note\"><strong>Why this matters.</strong> Completeness reduces \"is $\\varphi$ a logical consequence of $T$?\" to \"can I find a finite proof?\" — a recursively enumerable question. It is the foundation of model theory and of automated theorem proving. It also implies <em>compactness</em> directly (next section), which has surprising mathematical consequences.</div>\n\n<p>The diagram below walks the three Henkin steps as a single static animation: original theory → witness extension → maximal consistent → term model. Click each step.</p>\n\n"
+          "html": "<section id=\"completeness\">\n<h2>4. The completeness theorem</h2>\n<p>By soundness, a proof is a guarantee of truth. Is the converse right? If a sentence is true in all models of $T$, is there always a proof?</p>\n<div class=\"ok\"><strong>Theorem</strong> (Gödel, 1929). For every theory $T$ and every sentence $\\varphi$ we have\n<p style=\"text-align:center\">$\\displaystyle T\\vdash\\varphi\\quad\\Longleftrightarrow\\quad T\\models\\varphi.$</p>\nEquivalently: a theory has a model exactly when it is consistent.</div>\n<p><strong>Why are the two statements equivalent?</strong> Suppose that every consistent theory has a model, and that $T\\nvdash\\varphi$. Then $T\\cup\\{\\neg\\varphi\\}$ is consistent, so it has a model. In this model of $T$ the sentence $\\varphi$ is false, so $T\\not\\models\\varphi$. The other direction is similar. $\\square$</p>\n<p>So we must build a model for a consistent theory. But we have nothing except symbols. The idea of Henkin (1949) is to use the terms themselves as elements. Two terms are the same element if the theory proves that they are equal.</p>\n<p>In the figure the language has one constant $c$ and one function $f$. The terms without variables are $c$, $f(c)$, $f^2(c)=f(f(c))$ and so on. You add one equation to the theory. The figure shows the elements that are left. With the button we can add a new constant $d$ and the sentence $f(d)=c$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fol-henkin-construction",
+          "slug": "logic-planes",
           "params": {
-            "widgetId": "w-henkin",
-            "title": "Henkin construction sketch",
-            "hint": "click a step to highlight; readout shows what that step does",
-            "bodyMarkup": "  <svg id=\"henkin-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>Henkin construction</title></svg>\n  <div class=\"readout\" id=\"henkin-out\"></div>",
-            "sectionComment": "=========================== Henkin diagram ===========================",
-            "bodyScript": "  const svg=$('#henkin-svg'), out=$('#henkin-out');\n  const STEPS = [\n    {ttl:'T (consistent)', desc:'Start: a consistent theory T in language L.', detail:\n      'consistent = no proof of ⊥.\\nby completeness, this is what we want to manufacture a model of.'},\n    {ttl:'T* (witnesses)', desc:'Add a fresh constant c_ψ for every existential ∃x ψ(x), with axiom ∃x ψ → ψ(c_ψ).',\n     detail:'why consistent: any proof of ⊥ uses finitely many witnesses;\\nthey can be discharged in turn back to T.'},\n    {ttl:'T^H (maximal)', desc:'Extend T* to a maximal consistent set deciding every L*-sentence (Lindenbaum/Zorn).',\n     detail:'for every φ, exactly one of φ, ¬φ is in T^H.\\nstill consistent at every stage.'},\n    {ttl:'A = C/~', desc:'Term model: domain = closed L*-terms modulo provable equality.',\n     detail:'truth lemma: A ⊨ φ iff φ ∈ T^H.\\nin particular A ⊨ T.   ∎'}\n  ];\n  let cur = 0;\n\n  function render(){\n    svg.innerHTML='';\n    const W = 620, H = 240;\n    const padX = 40;\n    const stepW = (W - 2*padX) / STEPS.length;\n    const cy = 90;\n    // arrow track first\n    for(let i=0;i<STEPS.length-1;i++){\n      const x1 = padX + (i+0.5)*stepW;\n      const x2 = padX + (i+1.5)*stepW;\n      drawArrow(svg, [x1, cy], [x2, cy], {color:'var(--mute)', markerId:'henkin-step', width:1.2, pad1:50, pad2:50});\n    }\n    for(let i=0;i<STEPS.length;i++){\n      const x = padX + (i+0.5)*stepW;\n      const isCur = i===cur;\n      const fill = isCur ? 'color-mix(in srgb, var(--yellow) 18%, transparent)' : 'var(--panel2)';\n      const stroke = isCur ? 'var(--yellow)' : 'var(--line)';\n      svg.appendChild(SVG('circle',{cx:x, cy, r:34, fill, stroke, 'stroke-width': isCur?2:1.2,\n        style:'cursor:pointer','data-idx':String(i)}));\n      const t = SVG('text',{x, y:cy+4,'text-anchor':'middle','font-size':14,\n        fill: isCur ? 'var(--yellow)' : 'var(--ink)', 'font-weight':700,\n        'font-family':'ui-monospace, monospace', 'pointer-events':'none'});\n      t.textContent = ['T','T*','T^H','A'][i];\n      svg.appendChild(t);\n      const lab = SVG('text',{x, y:cy+58,'text-anchor':'middle','font-size':11,\n        fill: isCur ? 'var(--yellow)' : 'var(--mute)', 'pointer-events':'none'});\n      lab.textContent = STEPS[i].ttl;\n      svg.appendChild(lab);\n    }\n    // step description on bottom\n    const w = SVG('text',{x:W/2, y:cy+110,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    w.textContent = `step ${cur+1} of ${STEPS.length}: ${STEPS[cur].desc}`;\n    svg.appendChild(w);\n    renderReadout();\n  }\n  function renderReadout(){\n    const lines = [];\n    lines.push(`step ${cur+1}: ${STEPS[cur].ttl}`);\n    lines.push('');\n    lines.push(STEPS[cur].desc);\n    lines.push('');\n    STEPS[cur].detail.split('\\n').forEach(l=>lines.push('  ' + l));\n    out.textContent = lines.join('\\n');\n  }\n  svg.addEventListener('click', e => {\n    const idx = e.target && e.target.getAttribute && e.target.getAttribute('data-idx');\n    if(idx===null || idx===undefined) return;\n    cur = parseInt(idx,10);\n    render();\n  });\n  render();"
+            "widgetId": "w-fol-terms",
+            "title": "A model made of terms",
+            "hint": "tap two terms to make them equal",
+            "figure": "terms",
+            "controls": "<div class=\"row\" id=\"te-d\" role=\"group\" aria-label=\"The witness\"><button type=\"button\" data-v=\"false\">no new constant</button><button type=\"button\" data-v=\"true\">add $d$ with $f(d)=c$</button></div><div class=\"row\" id=\"te-r\" role=\"group\" aria-label=\"The equation\"><button type=\"button\" data-v=\"reset\">remove the equation</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The second goal shows the difficulty. A theory can say that something exists without a name for it. Then the terms are too few. A second difficulty: a theory need not decide every sentence. If it proves neither $R(c)$ nor $\\neg R(c)$, what should be true in the model? Both difficulties can be removed.</p>\n<p><strong>Proof of the theorem for a countable language.</strong> Let $T$ be a consistent theory.</p>\n<ol>\n<li><strong>Witnesses.</strong> For each formula $\\psi(x)$ with one free variable we add a new constant $c_\\psi$ and the sentence $\\exists x\\,\\psi(x)\\to\\psi(c_\\psi)$. Now there are new formulas, because there are new constants. So we repeat this step infinitely often, and take the union. The new theory is still consistent: a contradiction would use only finitely many new sentences, and we can remove them one after the other.</li>\n<li><strong>Decisions.</strong> We list all sentences of the new language as $\\varphi_0,\\varphi_1,\\dots$ and go through the list. If we can add $\\varphi_n$ without a contradiction, we add it. If not, we add $\\neg\\varphi_n$, and this is possible because the theory so far then proves $\\neg\\varphi_n$. The union $T^*$ is consistent, since a proof of a contradiction would already occur at a finite stage. For each sentence $\\varphi$ it contains $\\varphi$ or $\\neg\\varphi$.</li>\n<li><strong>The model.</strong> The elements of $\\mathfrak A$ are the terms without variables. Two terms $s$ and $t$ give the same element if $s=t$ is in $T^*$. The function $f$ sends the element of $t$ to the element of $f(t)$, and $R(t)$ is true if $R(t)$ is in $T^*$. In the same way we treat symbols with more places.</li>\n</ol>\n<p>It remains to show that $\\mathfrak A\\models\\varphi$ exactly when $\\varphi\\in T^*$. This goes by induction on the number of signs $\\neg,\\land,\\lor,\\to,\\forall,\\exists$ in $\\varphi$. For $\\exists x\\,\\psi(x)$: if this sentence is in $T^*$, then $\\psi(c_\\psi)$ is in $T^*$ too, by the first step. By induction $\\psi(c_\\psi)$ is true in $\\mathfrak A$, and so is $\\exists x\\,\\psi(x)$. Conversely, if $\\exists x\\,\\psi(x)$ is true, then $\\psi(t)$ is true for some term $t$, because all elements have names. By induction $\\psi(t)$ is in $T^*$, and hence $\\exists x\\,\\psi(x)$ is as well. The other cases are easier. So $\\mathfrak A$ is a model of $T^*$, and therefore of $T$. $\\square$</p>\n<p>The theorem also holds for larger languages. In the second step we then need <a href=\"./zfc-and-ordinals.html#choice\" data-auto-inline-link=\"1\" data-concept-id=\"axiom-of-choice\" data-blurb=\"AC, Zorn&#39;s lemma, and the well-ordering theorem are equivalent over ZF. Tychonoff&#39;s product theorem, existence of a Hamel basis for $\\mathbb R/\\mathbb Q$, and a non-measurable set all need it.\">the axiom of choice</a>, or a weaker form of it.</p>\n<div class=\"note\"><strong>Two meanings of “complete”.</strong> The <em>logic</em> is complete: whatever follows from a theory can be proved from it. A <em>theory</em> $T$ is called complete if it is consistent and $T\\vdash\\varphi$ or $T\\vdash\\neg\\varphi$ for each sentence $\\varphi$. Gödel's <em>in</em>completeness theorem says that Peano arithmetic, if it is consistent, is not a complete theory. The two results do not contradict each other. A sentence that Peano arithmetic does not decide is true in some of its models and false in others.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -321,23 +367,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computability-and-decidability.html#godel\">Computability theory</a> · Gödel incompleteness — computability lens</div>\n    <div><a href=\"./first-order-logic-and-completeness.html#compactness\">First-order logic and completeness</a> · Compactness and non-standard models</div>\n    <div><a href=\"./first-order-logic-and-completeness.html#decidable\">First-order logic and completeness</a> · Decidable theories and quantifier elimination</div>\n    <div><a href=\"./first-order-logic-and-completeness.html#lowenheim-skolem\">First-order logic and completeness</a> · Löwenheim–Skolem and Skolem's paradox</div>\n    <div><a href=\"./proof-theory.html#search\">Proof Theory</a> · Proof search with sequents</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-henkin"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -346,31 +388,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"compactness\">\n<h2>5. Compactness and non-standard models</h2>\n\n<p>The first big consequence of completeness is so important it gets its own name. It says satisfiability is a \"local\" condition: if every <em>finite</em> portion of a theory is satisfiable, the whole theory is.</p>\n\n<div class=\"ok\"><strong>Compactness theorem.</strong> A set of first-order sentences $\\Sigma$ is satisfiable iff every finite subset of $\\Sigma$ is satisfiable.</div>\n\n<p>Proof: $\\Sigma$ is satisfiable iff (by completeness) consistent iff (definitionally) no proof of $\\bot$ exists. A proof is finite, so it uses only finitely many sentences from $\\Sigma$. Therefore $\\Sigma\\vdash\\bot$ iff some finite $\\Sigma_0\\subseteq\\Sigma$ has $\\Sigma_0\\vdash\\bot$. Negate.</p>\n\n<p>The applications are wonderful and somewhat surprising. Here is the prototype:</p>\n\n<div class=\"note\"><strong>Non-standard models of arithmetic.</strong> Let $\\mathrm{Th}(\\mathbb{N})$ be the (massive) set of all sentences true in the standard naturals. Add a fresh constant $c$, and consider\n$$\\Sigma \\;=\\; \\mathrm{Th}(\\mathbb{N}) \\;\\cup\\; \\{c \\neq \\overline{0},\\; c\\neq\\overline{1},\\; c\\neq\\overline{2}, \\ldots\\}$$\nwhere $\\overline{n}$ is the numeral $1+1+\\cdots+1$ ($n$ times). Every finite subset is satisfied by interpreting $c$ as a sufficiently large standard natural. By compactness, $\\Sigma$ has a model — a structure $\\mathfrak{A}$ satisfying every truth of arithmetic, with an element $c^{\\mathfrak{A}}$ that is not equal to any standard numeral. That element is \"infinite\" in $\\mathfrak{A}$, and $\\mathfrak{A}$ is a <em>non-standard model of arithmetic</em>.</div>\n\n<p>By the same recipe applied to $\\mathbb{R}$ in the language of ordered fields, one builds the <em>hyperreal numbers</em>, an extension of $\\mathbb{R}$ containing infinitesimals — the foundation of <em>non-standard analysis</em>.</p>\n\n<div class=\"ok\"><strong>Other compactness corollaries.</strong>\n<ul style=\"margin:.3rem 0\">\n  <li>If a theory has arbitrarily large finite models, it has an infinite model. (Add the axioms \"there are at least $n$ distinct elements\" for every $n$.)</li>\n  <li>If $\\varphi$ holds in every algebraically closed field of characteristic $0$, it holds in every algebraically closed field of sufficiently large prime characteristic. (Used constantly in algebraic geometry as the \"transfer principle.\")</li>\n  <li>The class of well-orderings cannot be axiomatised in first-order logic. (If it could, compactness would give an ill-ordered model — contradiction.)</li>\n</ul></div>\n\n<p>The widget below is a finite-satisfiability tester. You give it a list of clauses; it checks every finite subset (of size $\\le k$) for satisfiability. Compactness says: if every finite test passes, the whole thing is satisfiable — even when the full theory is too big to check directly.</p>\n\n"
+          "html": "<section id=\"compactness\">\n<h2>5. Compactness</h2>\n<p>A proof is finite, so it uses only finitely many sentences of the theory. With the completeness theorem this small remark becomes a statement about models.</p>\n<div class=\"ok\"><strong>Compactness theorem.</strong> A theory has a model exactly when each of its finite subsets has a model.</div>\n<p><strong>Proof.</strong> Suppose that $T$ has no model. By completeness $T$ is not consistent. A proof of a contradiction from $T$ uses only a finite subset $T_0\\subseteq T$. So $T_0$ is not consistent, and by soundness $T_0$ has no model. The other direction is clear. $\\square$</p>\n<p>We take a language with a new constant $c$ and ask for a number that is larger than all numbers: $c\\gt0$, $c\\gt1$, $c\\gt2$ and so on. The figure tests how many of these sentences are true for a place of $c$. The larger model has a second row of elements. We call one of them $\\omega$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fol-compactness-finite-sat",
+          "slug": "logic-planes",
           "params": {
-            "widgetId": "w-compact",
-            "title": "Compactness sketch (finite-satisfiability)",
-            "hint": "grow the prefix one clause at a time; each finite prefix is satisfied by a witness",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"cp-prev\">← prev</button>\n    <button id=\"cp-next\">next →</button>\n    <button id=\"cp-reset\">reset</button>\n    <span class=\"small\" id=\"cp-step\">step 0 of 8</span>\n  </div>\n  <svg id=\"cp-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Compactness sketch</title></svg>\n  <div class=\"readout\" id=\"cp-out\"></div>",
-            "sectionComment": "=========================== Compactness sketch ===========================",
-            "bodyScript": "  const svg=$('#cp-svg'), out=$('#cp-out');\n  const prev=$('#cp-prev'), next=$('#cp-next'), reset=$('#cp-reset'), stepLbl=$('#cp-step');\n  // Σ = Th(N) ∪ { c ≠ 0, c ≠ 1, ..., c ≠ 7 } illustrative prefix\n  const CLAUSES = [\n    'the axioms of PA',\n    'c ≠ 0',\n    'c ≠ 1',\n    'c ≠ 2',\n    'c ≠ 3',\n    'c ≠ 4',\n    'c ≠ 5',\n    'c ≠ 6',\n    'c ≠ 7',\n  ];\n  let step = 0; // 0..CLAUSES.length\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=280;\n    // left: list of clauses, marking which are \"active\" (in the prefix)\n    const X0 = 30;\n    const Y0 = 30;\n    const lineH = 24;\n    const t = SVG('text',{x:X0, y:Y0-8,'font-size':12,fill:'var(--mute)'});\n    t.textContent = 'theory Σ (clauses):';\n    svg.appendChild(t);\n    for(let i=0;i<CLAUSES.length;i++){\n      const active = i < step;\n      svg.appendChild(SVG('circle',{cx:X0+10, cy:Y0+i*lineH+8, r:6,\n        fill: active ? 'var(--cyan)' : 'var(--panel2)', stroke:'var(--line)','stroke-width':1}));\n      const lt = SVG('text',{x:X0+24, y:Y0+i*lineH+12,'font-size':12,\n        fill: active ? 'var(--ink)' : 'var(--mute)','font-family':'ui-monospace,monospace'});\n      lt.textContent = CLAUSES[i];\n      svg.appendChild(lt);\n    }\n    // right: a number line N showing the witness for the active prefix\n    const NX = 320, NW = 270;\n    const NY = 110;\n    svg.appendChild(SVG('line',{x1:NX, y1:NY, x2:NX+NW, y2:NY, stroke:'var(--line)','stroke-width':1.2}));\n    const ttN = SVG('text',{x:NX, y:NY-30,'font-size':12,fill:'var(--mute)'});\n    ttN.textContent = 'witness for the prefix in (ℕ, +, ·, 0, 1, <):';\n    svg.appendChild(ttN);\n    const NUMS = 12;\n    for(let i=0;i<NUMS;i++){\n      const x = NX + (NW)*(i/(NUMS-1));\n      svg.appendChild(SVG('line',{x1:x, y1:NY-3, x2:x, y2:NY+3, stroke:'var(--line)'}));\n      const t = SVG('text',{x, y:NY+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = String(i);\n      svg.appendChild(t);\n    }\n    // mark \"forbidden\" naturals (those that c must not be)\n    const forbidden = step - 1; // 0..7 once those clauses included\n    for(let i=0;i<NUMS && i<=forbidden;i++){\n      const x = NX + (NW)*(i/(NUMS-1));\n      svg.appendChild(SVG('circle',{cx:x, cy:NY, r:7, fill:'none', stroke:'var(--pink)','stroke-width':1.5}));\n      svg.appendChild(SVG('line',{x1:x-5,y1:NY-5, x2:x+5,y2:NY+5, stroke:'var(--pink)','stroke-width':1.4}));\n      svg.appendChild(SVG('line',{x1:x-5,y1:NY+5, x2:x+5,y2:NY-5, stroke:'var(--pink)','stroke-width':1.4}));\n    }\n    // pick witness = first natural not forbidden\n    if(step >= 1){\n      const witness = Math.max(0, forbidden + 1);\n      if(witness < NUMS){\n        const x = NX + (NW)*(witness/(NUMS-1));\n        svg.appendChild(SVG('circle',{cx:x, cy:NY, r:9, fill:'var(--yellow)', stroke:'var(--yellow)','stroke-width':1.5}));\n        const wt = SVG('text',{x, y:NY-12,'text-anchor':'middle','font-size':11,\n          fill:'var(--yellow)','font-weight':700});\n        wt.textContent = 'c := ' + witness;\n        svg.appendChild(wt);\n      }\n    }\n    // bottom commentary\n    const lines = step===0 ? 'no clauses yet — Σ = ∅ is trivially satisfiable.'\n      : step <= CLAUSES.length-1 ? `prefix of ${step} clauses: pick c := ${forbidden+1}; this satisfies the prefix in (ℕ, …).`\n      : `every finite prefix is satisfiable in (ℕ, …), so by compactness the full Σ is.\\nIts model has a c unequal to every standard numeral: a non-standard natural.`;\n    // The last state's commentary takes two lines; one line ran past both edges.\n    lines.split('\\n').forEach((ln, k, all) => {\n      const ct = SVG('text',{x:W/2, y:262 - 16*(all.length-1-k),'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n      ct.textContent = ln;\n      svg.appendChild(ct);\n    });\n\n    stepLbl.textContent = `step ${step} of ${CLAUSES.length}`;\n    prev.disabled = step===0;\n    next.disabled = step >= CLAUSES.length;\n    prev.style.opacity = prev.disabled ? 0.5 : 1;\n    next.style.opacity = next.disabled ? 0.5 : 1;\n    renderReadout();\n  }\n  function renderReadout(){\n    const lines = [];\n    lines.push(`prefix size: ${step}`);\n    lines.push(`clauses in current prefix:`);\n    for(let i=0;i<step;i++) lines.push('  · ' + CLAUSES[i]);\n    if(step===0) lines.push('  (none — empty theory)');\n    lines.push('');\n    if(step <= CLAUSES.length-1){\n      const witness = step===0 ? 0 : step;\n      lines.push(`witness in (N,+,·,0,1,<):  interpret  c  as  ${witness}`);\n      lines.push(`(any larger natural also works; we pick the smallest one not yet excluded.)`);\n    } else {\n      lines.push('all finite prefixes were satisfiable.');\n      lines.push('compactness ⇒ Σ as a whole is satisfiable.');\n      lines.push('the model has c distinct from every numeral 0,1,2,3,…');\n      lines.push('therefore c is non-standard.');\n    }\n    out.textContent = lines.join('\\n');\n  }\n  next.addEventListener('click', ()=>{ if(step<CLAUSES.length){ step++; render(); } });\n  prev.addEventListener('click', ()=>{ if(step>0){ step--; render(); } });\n  reset.addEventListener('click', ()=>{ step = 0; render(); });\n  render();"
+            "widgetId": "w-fol-nonstandard",
+            "title": "A number larger than all numbers",
+            "hint": "move $c$; choose how many of the sentences $c>0,\\ c>1,\\dots$ must be true",
+            "figure": "nonstandard",
+            "controls": "<div class=\"row\" id=\"ns-m\" role=\"group\" aria-label=\"The model\"><span class=\"small\">model</span><button type=\"button\" data-v=\"N\">$\\mathbb N$</button><button type=\"button\" data-v=\"big\">a larger model</button></div><div class=\"row\"><label for=\"ns-n\">sentences</label><input id=\"ns-n\" type=\"range\" min=\"1\" max=\"9\" step=\"1\" value=\"3\" aria-label=\"How many of the sentences; the last position means all\"><span id=\"ns-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Let $\\operatorname{Th}(\\mathbb N)$ be the set of all sentences in the language of arithmetic that are true in $\\mathbb N$. We add the sentences $c\\gt0$, $c\\gt1$, $c\\gt2,\\dots$, where $2$ stands for the term $1+1$, and so on. Each finite subset has a model, namely $\\mathbb N$ with a large number for $c$. So there is a model of all these sentences together. It satisfies the same sentences as $\\mathbb N$, but it contains an element that is larger than $0,1,2,\\dots$. Such a structure is called a <strong>nonstandard model</strong> of arithmetic.</p>\n<p>What does its order look like? In $\\mathbb N$ every number except $0$ has a predecessor, and this is a sentence. So $c-1$, $c-2,\\dots$ exist too, and they are all infinite. The element $c$ lies in a copy of the order of $\\mathbb Z$. The element $c+c$ lies in a later copy, and there is no last one. Between any two copies there is another one.</p>\n<p>The same method with $\\mathbb R$ in place of $\\mathbb N$ gives an ordered field with the same first-order sentences as $\\mathbb R$ that contains an infinite element $c$, and also the positive number $\\frac1c$, which is smaller than $1,\\frac12,\\frac13,\\dots$. This is the beginning of nonstandard analysis.</p>\n<h3>What first-order logic cannot say</h3>\n<ul>\n<li><strong>“The structure is finite.”</strong> If a theory $T$ has models with arbitrarily many elements, it has an infinite model. For the proof we add to $T$ the sentences “there are at least $n$ elements” for all $n$. Each finite subset has a model.</li>\n<li><strong>“The order is a well-order.”</strong> In a well-order there is no infinite descending sequence. If a theory has an infinite well-order as a model, then we add constants $c_0,c_1,\\dots$ and the sentences $c_{n+1}\\lt c_n$ for all $n$. Each finite subset has a model, but a model of all of them is not a well-order.</li>\n</ul>\n<p>There are also positive applications. The theory of algebraically closed fields of characteristic $0$ consists of the axioms of an algebraically closed field and the sentences $1+1\\ne0$, $1+1+1\\ne0,\\dots$. If a sentence $\\varphi$ follows from it, a proof uses only finitely many of the inequalities. So $\\varphi$ is true in all algebraically closed fields of characteristic $p$, if $p$ is large enough.</p>\n<p>The name comes from topology. The points of a space $X$ are the sets of all sentences that are true in some structure. For each sentence $\\varphi$ the points that contain $\\varphi$ form a basic open set. The theorem says that $X$ is <a href=\"./point-set-topology.html#compact\">compact</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./model-theory-basics.html#types\">Model theory</a> · Types and saturation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -379,19 +424,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-compact"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./model-theory-basics.html#types\">Model theory</a> · Types and saturation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -400,31 +453,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lowenheim-skolem\">\n<h2>6. Löwenheim–Skolem and Skolem's paradox</h2>\n\n<p>Compactness says first-order logic cannot pin down infinity from above. The Löwenheim–Skolem theorems say it cannot pin down infinity from <em>below</em> either.</p>\n\n<div class=\"ok\"><strong>Downward Löwenheim–Skolem.</strong> If a theory $T$ in a countable first-order language is satisfiable, then $T$ has a countable model. More generally, if $T$ has an infinite model and $|T|+\\aleph_0\\le\\kappa$, then $T$ has a model of cardinality $\\kappa$.</div>\n<div class=\"ok\"><strong>Upward Löwenheim–Skolem.</strong> If $T$ has an infinite model, then for every cardinal $\\kappa\\ge|T|+\\aleph_0$, $T$ has a model of cardinality $\\kappa$.</div>\n\n<p>Together: an infinite first-order theory in a countable language has models of <em>every</em> infinite cardinality. The cardinality of a model is invisible to first-order axioms.</p>\n\n<h3>Skolem's paradox</h3>\n\n<p>Apply the downward theorem to ZFC: ZFC is a countable theory in a countable language. If ZFC is consistent (which we believe), then by completeness it has a model; by downward LS, it has a <em>countable</em> model $M$. But ZFC proves \"$\\mathbb{R}$ is uncountable.\" So inside $M$, there is an element $\\mathbb{R}^M$ which $M$ believes to be uncountable, even though externally $|\\mathbb{R}^M|\\le|M|=\\aleph_0$.</p>\n\n<div class=\"note\"><strong>Resolution.</strong> \"Uncountable in $M$\" means: there is no element of $M$ that is a bijection $\\mathbb{N}^M\\to\\mathbb{R}^M$. The external bijection between $\\mathbb{R}^M$ and a subset of $\\mathbb{N}$ exists in our metatheory but is <em>not an element</em> of $M$. Cardinality is not absolute between models — it is a <em>second-order</em> property that first-order logic cannot fully express.</div>\n\n<p>The lesson is sharp: first-order logic captures the <em>relations between elements</em> a structure declares, not its overall size. If you want to talk about \"the\" reals, you need second-order logic or a fixed background model.</p>\n\n<p>The widget below shows what happens to a countable-model picture when you ask it for an uncountable subset. You can toggle: are we looking inside $M$ (where countability checks happen via $M$'s functions) or from outside (where they don't)?</p>\n\n"
+          "html": "<section id=\"lowenheim-skolem\">\n<h2>6. How large is a model?</h2>\n<p>A sentence can say that there are at least three elements:</p>\n<p style=\"text-align:center\">$\\displaystyle \\exists x\\,\\exists y\\,\\exists z\\,(x\\ne y\\land x\\ne z\\land y\\ne z).$</p>\n<p>Its negation says that there are at most two. So we can describe each finite size. In the figure there are four sentences. The third one uses a function $f$ and says $\\forall x\\,(f(x)\\ne x\\land f(f(x))=x)$. So the elements stand in pairs. The fourth one says that $\\lt$ is a strict order in which every element has a larger one. The numbers $\\aleph_0\\lt\\aleph_1\\lt\\aleph_2$ are the first infinite sizes: $\\aleph_0$ is the size of $\\mathbb N$, and all larger sizes are uncountable.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fol-skolem-paradox",
+          "slug": "logic-planes",
           "params": {
-            "widgetId": "w-ls",
-            "title": "Skolem's paradox: inside vs outside",
-            "hint": "toggle perspective; the same set $\\mathbb{R}^M$ looks countable or uncountable",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ls-inside\" class=\"active\">inside $M$ (uncountable)</button>\n    <button id=\"ls-outside\">outside (countable)</button>\n  </div>\n  <svg id=\"ls-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Skolem's paradox</title></svg>\n  <div class=\"readout\" id=\"ls-out\"></div>",
-            "sectionComment": "=========================== Skolem's paradox widget ===========================",
-            "bodyScript": "  const svg=$('#ls-svg'), out=$('#ls-out');\n  const inBtn=$('#ls-inside'), outBtn=$('#ls-outside');\n  let mode = 'inside';\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=280;\n    // outer rectangle = M\n    svg.appendChild(SVG('rect',{x:30, y:30, width:W-60, height:H-60, rx:14, ry:14,\n      fill:'color-mix(in srgb, var(--cyan) 4%, transparent)', stroke:'var(--cyan)','stroke-dasharray':'6 4','stroke-width':1.2}));\n    const lt = SVG('text',{x:50, y:54,'font-size':13, fill:'var(--cyan)','font-weight':700});\n    lt.textContent = 'M  (countable model of ZFC)';\n    svg.appendChild(lt);\n    // inner rectangle = R^M\n    svg.appendChild(SVG('rect',{x:80, y:90, width:W-160, height:H-180, rx:10, ry:10,\n      fill:'color-mix(in srgb, var(--yellow) 6%, transparent)', stroke:'var(--yellow)','stroke-width':1.2}));\n    const lt2 = SVG('text',{x:100, y:114,'font-size':13, fill:'var(--yellow)','font-weight':700});\n    lt2.textContent = 'R^M  (M\\'s \"real numbers\")';\n    svg.appendChild(lt2);\n    // dots inside R^M arranged in a grid (visually countable)\n    const ROWS=3, COLS=8;\n    for(let i=0;i<ROWS;i++) for(let j=0;j<COLS;j++){\n      const x = 130 + j*42;\n      const y = 140 + i*22;\n      svg.appendChild(SVG('circle',{cx:x, cy:y, r:4, fill:'var(--yellow)'}));\n    }\n    // N indicator and arrow\n    const NX = 50, NY = 230;\n    const tN = SVG('text',{x:NX, y:NY,'font-size':12, fill:'var(--mute)'});\n    tN.textContent = 'N';\n    svg.appendChild(tN);\n    if(mode==='outside'){\n      // show external bijection ℕ ↔ R^M  (a \"ghost arrow\" coming in from outside M)\n      // arrow originates outside M (from below)\n      drawArrow(svg, [NX+20, NY-2], [W/2-30, 200], {color:'var(--pink)', curve:-30, markerId:'ls-arr', dash:'5 4', width:1.6, label:'external bijection f', labelSide:1});\n      const t = SVG('text',{x:W/2, y:H-22,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});\n      t.textContent = 'f ∉ M, so M cannot witness the countability';\n      svg.appendChild(t);\n    } else {\n      // inside-M view: ask M for a bijection ℕ ↔ R^M; answer: none in M\n      const t = SVG('text',{x:W/2, y:H-22,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      t.textContent = 'M ⊨ \"no bijection N → R exists\"  ⇒  R^M is uncountable in M';\n      svg.appendChild(t);\n      // crossed-out arrow inside M\n      const cx1 = NX+30, cy1 = NY-4;\n      const cx2 = W/2-30, cy2 = 200;\n      svg.appendChild(SVG('path',{d:`M${cx1} ${cy1} Q ${(cx1+cx2)/2} ${cy1-30} ${cx2} ${cy2}`,\n        fill:'none', stroke:'var(--mute)','stroke-dasharray':'4 4', 'stroke-width':1.4}));\n      // big X\n      const mx=(cx1+cx2)/2, my=(cy1+cy2)/2-15;\n      svg.appendChild(SVG('line',{x1:mx-8,y1:my-8,x2:mx+8,y2:my+8,stroke:'var(--pink)','stroke-width':2}));\n      svg.appendChild(SVG('line',{x1:mx-8,y1:my+8,x2:mx+8,y2:my-8,stroke:'var(--pink)','stroke-width':2}));\n    }\n    inBtn.classList.toggle('active', mode==='inside');\n    outBtn.classList.toggle('active', mode==='outside');\n    renderReadout();\n  }\n  function renderReadout(){\n    if(mode==='inside'){\n      out.textContent =\n        `inside-M perspective:\\n\\n` +\n        `  M is a model of ZFC.\\n` +\n        `  Therefore M ⊨ Cantor's theorem: |R^M| > |N^M|.\\n` +\n        `  Equivalently, M ⊨ \"there is no bijection N → R.\"\\n` +\n        `  So inside M, R^M is uncountable.`;\n    } else {\n      out.textContent =\n        `outside-M perspective:\\n\\n` +\n        `  By downward Löwenheim–Skolem, M is countable.\\n` +\n        `  Hence every element of M, including R^M, is countable in our metatheory.\\n` +\n        `  There IS a bijection f: N → R^M — but f is not an element of M.\\n` +\n        `  So M cannot \"see\" the bijection. Inside M, R^M still looks uncountable.\\n\\n` +\n        `resolution: \"uncountable\" is internal — it depends on which bijections live inside M.`;\n    }\n  }\n  inBtn.addEventListener('click', ()=>{ mode='inside'; render(); });\n  outBtn.addEventListener('click', ()=>{ mode='outside'; render(); });\n  render();"
+            "widgetId": "w-fol-sizes",
+            "title": "Which sizes can a model have?",
+            "hint": "switch the sentences on and off",
+            "figure": "sizes"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#countable\">Countability</a></li>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Löwenheim and Skolem). Let $T$ be a theory in a countable language.\n<ul>\n<li>If $T$ has a model, it has a finite or countable model.</li>\n<li>If $T$ has an infinite model, it has a model of each infinite size $\\kappa$.</li>\n</ul></div>\n<p><strong>Proof.</strong> If $T$ has a model, it is consistent. The model that we built in section 4 consists of terms of a countable language, so it is at most countable. For the second part we add $\\kappa$ new constants, and for any two of them the sentence $c_i\\ne c_j$. Each finite subset of this theory is true in the infinite model of $T$, if we choose different elements for the finitely many constants. By compactness, there is a model of the whole theory, and it has at least $\\kappa$ elements. There are only $\\kappa$ terms, so the construction with terms gives a model with exactly $\\kappa$ elements. $\\square$</p>\n<p>So a theory with an infinite model never describes just one structure. $\\operatorname{Th}(\\mathbb N)$ has uncountable models, and $\\operatorname{Th}(\\mathbb R)$ has countable ones. At best, all models of one fixed size are isomorphic. Such theories are studied in <a href=\"./model-theory-basics.html\">model theory</a>.</p>\n<h3>Skolem's paradox</h3>\n<p>Set theory (ZFC) is a theory in a countable language with the single relation $\\in$. If it is consistent, it has a countable model $M$. But ZFC proves that there are uncountable sets, for example $\\mathbb R$. So $M$ contains an element $r$ of which $M$ says “this set is uncountable”. And yet $M$ has only countably many elements, so only countably many of them belong to $r$. Is this a contradiction?</p>\n<p>No. The set $r$ is uncountable in $M$ if $M$ contains no function from its natural numbers onto $r$. We see such a function from outside, but it is not an element of $M$. The word “uncountable” speaks about the functions that exist, and in $M$ there are fewer of them. The same idea is used in <a href=\"./forcing-and-independence.html#generic\">forcing</a>, where one starts with a countable model and adds missing sets to it.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./forcing-and-independence.html#generic\">Forcing and independence</a> · Generic filters and the model $M[G]$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -433,19 +488,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ls"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#countable\">Countability</a></li>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./forcing-and-independence.html#generic\">Forcing and independence</a> · Generic filters and the model $M[G]$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -454,23 +517,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"decidable\">\n<h2>7. Decidable theories and quantifier elimination</h2>\n\n<p>Completeness gives an algorithm idea: to test whether $T\\vdash\\varphi$, enumerate all proofs from $T$ in some fixed system. If $T$ is <em>complete</em> (decides every sentence) and <em>recursively axiomatised</em> (the axioms are an algorithmically enumerable set), this enumeration eventually finds a proof of $\\varphi$ or of $\\neg\\varphi$, and we know which.</p>\n\n<div class=\"ok\"><strong>Decidability.</strong> A theory $T$ is <em>decidable</em> iff there is an algorithm that, given any sentence $\\varphi$, returns whether $T\\vdash\\varphi$. <strong>Theorem:</strong> a complete, recursively axiomatised first-order theory is decidable.</div>\n\n<p>The catch is completeness in the sense of \"decides every sentence\" — distinct from Gödel's completeness theorem above. Many natural theories are <em>incomplete</em> (PA, ZFC, the theory of groups), so they don't get decidability for free. But several important ones <em>are</em> complete in the model-theoretic sense, and they admit a powerful structural feature called <strong>quantifier elimination</strong>.</p>\n\n<div class=\"note\"><strong>Quantifier elimination (QE).</strong> A theory $T$ <em>admits quantifier elimination</em> in $\\mathcal{L}$ iff every $\\mathcal{L}$-formula $\\varphi(\\bar x)$ is $T$-equivalent to a quantifier-free formula $\\psi(\\bar x)$ in the same free variables. Algorithm: replace bound quantifiers by polynomial Boolean conditions, layer by layer.</div>\n\n<p>Theories with QE in their natural language:</p>\n<table class=\"plain\">\n<thead><tr><th>theory</th><th>language</th><th>typical formula post-QE</th></tr></thead>\n<tbody>\n<tr><td>DLO (dense linear orders without endpoints)</td><td>$\\{<\\}$</td><td>Boolean combinations of $x_i &lt; x_j$</td></tr>\n<tr><td>ACF$_p$ (algebraically closed fields, char $p$)</td><td>$\\{0,1,+,\\cdot\\}$</td><td>Boolean combinations of $f(\\bar x)=0$, $f$ a polynomial</td></tr>\n<tr><td>RCF (real closed fields, e.g. $\\mathbb{R}$)</td><td>$\\{0,1,+,\\cdot,<\\}$</td><td>Boolean combinations of $f(\\bar x)\\ge 0$ (Tarski–Seidenberg)</td></tr>\n<tr><td>$(\\mathbb{Q}_p, +, \\cdot)$ ($p$-adics)</td><td>ring language $+$ predicates $P_n(x)\\equiv\\exists y\\,(y^n=x)$ for $n\\ge 2$ (Macintyre 1976)</td><td>Boolean combinations of $f(\\bar x)=0$ and $P_n(g(\\bar x))$ for polynomials $f,g$</td></tr>\n</tbody>\n</table>\n\n<p>QE has consequences far beyond decidability. For ACF, it gives <em>Chevalley's theorem</em>: the image of a constructible set under a polynomial map is constructible (since \"$\\exists y$\" of a quantifier-free condition becomes another quantifier-free condition). For RCF, it gives <em>semi-algebraic geometry</em>: projections of semi-algebraic sets are semi-algebraic. These are foundational facts of algebraic geometry and real algebraic geometry, both consequences of pure model theory.</p>\n\n<div class=\"bad\"><strong>Counter-example.</strong> True arithmetic $\\mathrm{Th}(\\mathbb{N},+,\\cdot,0,1)$ does <em>not</em> admit QE in this language and is in fact undecidable (Tarski). Multiplication interacting with addition allows enough self-reference to encode Turing computation; Gödel's incompleteness theorem and Tarski's undefinability theorem block any algorithm that decides truth.</div>\n\n<p>The widget shows quantifier elimination in DLO concretely: input a formula like $\\exists y\\,(x_1 &lt; y \\land y &lt; x_2)$; click \"eliminate ∃\" and the engine returns the equivalent quantifier-free formula $x_1 &lt; x_2$ (since DLO is dense, a witness exists exactly when the gap is non-empty).</p>\n\n"
+          "html": "<section id=\"decidable\">\n<h2>7. Theories that a computer can decide</h2>\n<p>Is there an algorithm that tells us if a sentence follows from a theory? We suppose that a computer can recognize the axioms of $T$. Then it can also check proofs, and it can list all of them, one after the other. By completeness each consequence of $T$ appears at some time in this list. But if $\\varphi$ does not follow from $T$, we may wait forever.</p>\n<div class=\"ok\"><strong>Definition.</strong> A theory $T$ is <strong>decidable</strong> if there is an algorithm that tells us, for each sentence $\\varphi$, whether $T\\vdash\\varphi$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> If $T$ is complete and a computer can recognize its axioms, then $T$ is decidable.</div>\n<p><strong>Proof.</strong> We list all proofs from $T$ until a proof of $\\varphi$ or a proof of $\\neg\\varphi$ appears. One of the two must appear, because $T$ is complete. Not both can, because $T$ is consistent. $\\square$</p>\n<p>In general there is no such algorithm. Church and Turing showed in 1936 that even for the empty theory the question is <a href=\"./computability-and-decidability.html\">undecidable</a> in general. One relation with two places is already enough, as Kalmár showed.</p>\n<h3>Quantifiers that disappear</h3>\n<p>How do we show that a theory is complete? The best method is to remove the quantifiers. We take the rational numbers with their order. Which numbers $x_1,x_2,x_3$ make the formula $\\exists y\\,(x_1\\lt y\\land y\\lt x_2\\land y\\lt x_3)$ true? The answer is a formula without $y$. The figure finds it for all conditions of this kind.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fol-dlo-quantifier-elimination",
+          "slug": "logic-planes",
           "params": {
-            "widgetId": "w-qe",
-            "title": "Quantifier elimination in DLO",
-            "hint": "choose an input formula; observe the QE rewrite",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"qe-pick\">formula</label>\n    <select id=\"qe-pick\">\n      <option value=\"0\" selected>$\\exists y\\,(x_1 &lt; y \\land y &lt; x_2)$</option>\n      <option value=\"1\">$\\exists y\\,(y &lt; x_1)$</option>\n      <option value=\"2\">$\\exists y\\,(x_1 &lt; y)$</option>\n      <option value=\"3\">$\\exists y\\,(x_1 &lt; y \\land y &lt; x_2 \\land x_3 &lt; y)$</option>\n      <option value=\"4\">$\\exists y\\,(y = x_1)$</option>\n    </select>\n    <button id=\"qe-go\">eliminate ∃</button>\n  </div>\n  <svg id=\"qe-svg\" viewBox=\"0 0 620 200\" width=\"620\" height=\"200\"><title>QE in DLO</title></svg>\n  <div class=\"readout\" id=\"qe-out\"></div>",
-            "sectionComment": "=========================== Quantifier elimination demo ===========================",
-            "bodyScript": "  const svg=$('#qe-svg'), out=$('#qe-out'), pick=$('#qe-pick'), goBtn=$('#qe-go');\n  // Each entry: input φ, QE result ψ, intuition\n  const FORMULAS = [\n    {phi:'∃y (x1 < y ∧ y < x2)',\n     psi:'x1 < x2',\n     why:'DLO is dense: between any two elements lies a third. So \"there is a y strictly between\" iff the gap is non-empty.'},\n    {phi:'∃y (y < x1)',\n     psi:'⊤  (always true)',\n     why:'DLO has no minimum — there is always something below. The quantifier eliminates trivially.'},\n    {phi:'∃y (x1 < y)',\n     psi:'⊤  (always true)',\n     why:'DLO has no maximum — there is always something above.'},\n    {phi:'∃y (x1 < y ∧ y < x2 ∧ x3 < y)',\n     psi:'(x1 < x2) ∧ (x3 < x2)',\n     why:'A witness y must be > x1, > x3 (so > max(x1,x3)) and < x2. Density gives such a y iff max(x1,x3) < x2, i.e. x1<x2 ∧ x3<x2.'},\n    {phi:'∃y (y = x1)',\n     psi:'⊤  (always true)',\n     why:'Take y := x1. The witness is the variable itself.'}\n  ];\n  let chosen = 0;\n  let revealed = false;\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=200;\n    const f = FORMULAS[chosen];\n    // input box\n    svg.appendChild(SVG('rect',{x:30, y:30, width:W-60, height:50, rx:8, ry:8,\n      fill:'var(--panel2)', stroke:'var(--violet)', 'stroke-width':1.4}));\n    const t1 = SVG('text',{x:W/2, y:60,'text-anchor':'middle','font-size':16,\n      fill:'var(--violet)','font-family':'ui-monospace, monospace'});\n    t1.textContent = f.phi;\n    svg.appendChild(t1);\n    const ttl1 = SVG('text',{x:30, y:24,'font-size':11,fill:'var(--mute)'});\n    ttl1.textContent = 'input formula  φ';\n    svg.appendChild(ttl1);\n    // arrow down\n    drawArrow(svg, [W/2, 92], [W/2, 122], {color: revealed?'var(--yellow)':'var(--mute)', markerId:'qe-arr', width:1.6, pad1:0, pad2:0, label: revealed?'QE':'', labelSide:1});\n    // output box\n    if(revealed){\n      svg.appendChild(SVG('rect',{x:30, y:130, width:W-60, height:50, rx:8, ry:8,\n        fill:'color-mix(in srgb, var(--yellow) 10%, transparent)', stroke:'var(--yellow)', 'stroke-width':1.4}));\n      const t2 = SVG('text',{x:W/2, y:160,'text-anchor':'middle','font-size':16,\n        fill:'var(--yellow)','font-family':'ui-monospace, monospace'});\n      t2.textContent = f.psi;\n      svg.appendChild(t2);\n      const ttl2 = SVG('text',{x:30, y:124,'font-size':11,fill:'var(--mute)'});\n      ttl2.textContent = 'quantifier-free equivalent  ψ';\n      svg.appendChild(ttl2);\n    } else {\n      svg.appendChild(SVG('rect',{x:30, y:130, width:W-60, height:50, rx:8, ry:8,\n        fill:'var(--panel2)', stroke:'var(--line)', 'stroke-width':1.2,'stroke-dasharray':'5 4'}));\n      const t2 = SVG('text',{x:W/2, y:160,'text-anchor':'middle','font-size':14,\n        fill:'var(--mute)'});\n      t2.textContent = '(click \"eliminate ∃\" to compute ψ)';\n      svg.appendChild(t2);\n    }\n    renderReadout();\n  }\n  function renderReadout(){\n    const f = FORMULAS[chosen];\n    const lines = [];\n    lines.push(`input  φ : ${f.phi}`);\n    if(revealed){\n      lines.push(`output ψ : ${f.psi}`);\n      lines.push('');\n      lines.push('reason: ' + f.why);\n      lines.push('');\n      lines.push('DLO admits QE in {<}: every formula reduces to a Boolean combination of x_i < x_j.');\n      lines.push('Because DLO is complete, this gives decidability — every closed formula reduces to ⊤ or ⊥.');\n    } else {\n      lines.push('');\n      lines.push('DLO admits quantifier elimination in the language {<}.');\n      lines.push('Press \"eliminate ∃\" to see the equivalent quantifier-free formula.');\n    }\n    out.textContent = lines.join('\\n');\n  }\n  pick.addEventListener('change', ()=>{ chosen = parseInt(pick.value,10); revealed = false; render(); });\n  goBtn.addEventListener('click', ()=>{ revealed = true; render(); });\n  render();"
+            "widgetId": "w-fol-dense",
+            "title": "When is there a y?",
+            "hint": "move the numbers; tap the conditions for $y$",
+            "figure": "dense",
+            "controls": "<div class=\"row\" id=\"de-o\" role=\"group\" aria-label=\"The order\"><span class=\"small\">order</span><button type=\"button\" data-v=\"Q\">$\\mathbb Q$</button><button type=\"button\" data-v=\"Z\">$\\mathbb Z$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A theory $T$ has <strong>quantifier elimination</strong> if for every formula $\\varphi$ there is a formula $\\psi$ without quantifiers and with no new free variables such that $T\\vdash\\varphi\\leftrightarrow\\psi$. (We also allow signs for “always true” and “always false” in $\\psi$.)</div>\n<p>The theory DLO of <strong>dense linear orders without ends</strong> says that $\\lt$ is a strict order in which any two elements can be compared, that between any two elements there is another one, and that there is no smallest and no largest element.</p>\n<div class=\"ok\"><strong>Theorem.</strong> DLO has quantifier elimination. It is complete and decidable.</div>\n<p><strong>Idea of the proof.</strong> It is enough to remove one quantifier $\\exists y$ in front of a formula without quantifiers, since $\\forall y$ is $\\neg\\exists y\\,\\neg$. We write this formula as an “or” of parts. $\\neg(y\\lt x)$ becomes $x=y\\lor x\\lt y$. Each part is then an “and” of conditions $x_i\\lt y$, $y\\lt x_j$, $y=x_k$ and conditions without $y$. If $y=x_k$ occurs, we put $x_k$ in place of $y$. If not, we use the rule of the figure: there is a $y$ exactly when each lower bound is smaller than each upper bound. Step by step all quantifiers disappear. From a sentence only “always true” or “always false” remains. So DLO decides each sentence. $\\square$</p>\n<p>In particular $(\\mathbb Q,\\lt)$ and $(\\mathbb R,\\lt)$ satisfy the same sentences, although one is countable and the other one is not. Other theories behave in the same way.</p>\n<table class=\"plain small\" style=\"max-width:640px\">\n<thead><tr><th>theory</th><th>language</th><th>what remains without quantifiers</th></tr></thead>\n<tbody>\n<tr><th>algebraically closed fields</th><td>$0,1,+,-,\\cdot$</td><td>polynomial equations, with “and”, “or”, “not”</td></tr>\n<tr><th>ordered fields like $\\mathbb R$ (real closed fields)</th><td>$0,1,+,-,\\cdot,\\lt$</td><td>polynomial equations and inequalities</td></tr>\n<tr><th>the integers with addition</th><td>$0,1,+,-,\\lt$ and “divisible by $n$” for each $n\\ge2$</td><td>linear inequalities and divisibility</td></tr>\n</tbody></table>\n<p>The first line has a geometric meaning. The formula $\\exists y\\,\\varphi(x,y)$ describes the shadow of a set under the projection $(x,y)\\mapsto x$. So the shadow of a set given by polynomial equations and their negations can be described in the same way. This is a theorem of Chevalley. The second line is the theorem of Tarski and Seidenberg.</p>\n<p>All three theories are decidable. If we fix the characteristic in the first one, they are also complete. The natural numbers with addition <em>and</em> multiplication are different. By Tarski and Gödel $\\operatorname{Th}(\\mathbb N)$ is not decidable. It is a complete theory, so by the theorem above no computer can recognize a list of axioms for it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -483,15 +557,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-qe"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -500,7 +570,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>8. Connections</h2>\n\n<p>First-order logic is the substrate every other formal mathematics in this notebook is built on top of. The theorems above are the moves it gives you; the bridges below are where the moves cash out.</p>\n\n<h3>Set theory and Foundations</h3>\n\n<p>ZFC is a first-order theory in the language $\\{\\in\\}$, and every metatheorem about FOL transfers — <a href=\"./zfc-and-ordinals.html\">ZFC and ordinals</a> are interpretations of the abstract machinery here. Compactness gives non-standard models of arithmetic; Löwenheim–Skolem produces countable models of set theory and exposes Skolem's paradox.</p>\n\n<h3>Model theory and stability</h3>\n\n<p><a href=\"./model-theory-basics.html\">Model theory</a> takes the semantic side and runs with it: types, saturation, Ehrenfeucht–Fraïssé, and stability theory all live one layer above completeness.</p>\n\n<h3>Computability and incompleteness</h3>\n\n<p>Gödel's first incompleteness theorem follows from compactness + arithmetisation; <a href=\"./computability-and-decidability.html\">computability</a> develops the recursive-function side. Decidable theories (presburger, dense linear orders) live one layer below.</p>\n\n<h3>Forcing and independence</h3>\n\n<p>When ZFC is too weak to decide a sentence (CH, Suslin), the meta-tool is <a href=\"./forcing-and-independence.html\">forcing</a> — a generic-extension construction interpretable as choosing a particular model of the original theory.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: nonstandard analysis (Robinson) and ultrafilter constructions; descriptive set theory and effective Borel reducibility; reverse mathematics — exactly which axioms of arithmetic / set theory are required to prove which classical theorems.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>8. Where to go next</h2>\n<p>Proofs are finite and models can be large. The completeness theorem connects the two, and its consequences go in both directions. Some ways to continue:</p>\n<ul>\n<li><strong>More about models.</strong> <a href=\"./model-theory-basics.html\">Model theory</a> asks which models a theory has, and when two structures satisfy the same sentences.</li>\n<li><strong>More about proofs.</strong> <a href=\"./proof-theory.html\">Proof theory</a> treats proofs as objects. It shows, for example, how to find a proof by a search.</li>\n<li><strong>The limits.</strong> <a href=\"./computability-and-decidability.html#godel\">Computability theory</a> explains why no computer can recognize a complete list of axioms for arithmetic.</li>\n<li><strong>The theory behind the others.</strong> <a href=\"./zfc-and-ordinals.html\">ZFC</a> is a first-order theory, and nearly all of mathematics can be written in it. <a href=\"./forcing-and-independence.html\">Forcing</a> builds models of ZFC in which the continuum hypothesis is true, and others in which it is false.</li>\n<li><strong>Another foundation.</strong> In <a href=\"./type-theory-and-hott.html\">type theory</a> proofs are terms, and a sentence is the type of its proofs.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
