@@ -1,0 +1,125 @@
+{
+  "topic": "asymptotic-methods",
+  "title": "Asymptotic methods",
+  "page": "asymptotic-methods.html",
+  "concepts": [
+    {
+      "id": "asy-compare",
+      "title": "Asymptotic expansions",
+      "anchor": "compare",
+      "prereqs": [
+        "numeric-series"
+      ],
+      "blurb": "A promise for a fixed number of terms when $x$ grows. The series itself may diverge.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-divergent",
+      "title": "Optimal truncation of a divergent series",
+      "anchor": "divergent",
+      "prereqs": [
+        "asy-compare",
+        "power-series-real"
+      ],
+      "blurb": "Stop at the smallest term. For the model integral the error is smaller than the first term left out.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-laplace",
+      "title": "Laplace’s method",
+      "anchor": "laplace",
+      "prereqs": [
+        "asy-compare",
+        "sf-gamma"
+      ],
+      "blurb": "For large $x$ the integral of $e^{-xh}$ comes from the place where $h$ is smallest. This gives Stirling’s formula.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-stationary",
+      "title": "Method of stationary phase",
+      "anchor": "stationary",
+      "prereqs": [
+        "asy-laplace",
+        "complex-numbers"
+      ],
+      "blurb": "Fast oscillation cancels, except where the phase is stationary. Such a point gives a term of the size $x^{-1/2}$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-saddle",
+      "title": "Method of steepest descent",
+      "anchor": "saddle",
+      "prereqs": [
+        "asy-stationary",
+        "cauchy-theorem"
+      ],
+      "blurb": "Move the path through a saddle, so that nothing turns any more. The Airy function as the main example.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-perturbation",
+      "title": "Regular and singular perturbation",
+      "anchor": "perturbation",
+      "prereqs": [
+        "asy-compare",
+        "ode-linear"
+      ],
+      "blurb": "Expand in a small number. The method fails if a root runs away or if a small effect adds up over time.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-layers",
+      "title": "Boundary layers and matching",
+      "anchor": "layers",
+      "prereqs": [
+        "asy-perturbation",
+        "ode-forced"
+      ],
+      "blurb": "A small number before the highest derivative makes a thin layer. An inner and an outer solution are matched.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-wkb",
+      "title": "WKB approximation",
+      "anchor": "wkb",
+      "prereqs": [
+        "asy-perturbation",
+        "asy-saddle",
+        "se-stationary"
+      ],
+      "blurb": "Waves in a slowly changing medium. At turning points the Airy function connects both sides.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "asy-beyond",
+      "title": "Stokes lines and Borel summation",
+      "anchor": "beyond",
+      "prereqs": [
+        "asy-divergent",
+        "asy-saddle",
+        "asy-wkb"
+      ],
+      "blurb": "Exponentially small terms are switched on at Stokes lines. Borel’s method gets the exact function out of a divergent series.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
