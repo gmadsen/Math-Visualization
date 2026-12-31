@@ -58,8 +58,8 @@ export const energy = (load, v) => norms([0, ...v, 0])[1] / 2 - (load === 'even'
 export const BEST = { even: [0.75, 1, 0.75], point: [0.5, 1, 0.5] };
 
 /** The box round (ox, oy), 2a wide and 2b high. @param {any} fig @param {number} cx @param {number} cy @param {number} u @param {Pt} o @param {number} a @param {number} b */
-function view(fig, cx, cy, u, [ox, oy], a, b) {
-  const P = fig.plane(cx, cy, u, a, b, true), at = (/** @type {Pt} */ z) => /** @type {Pt} */ ([z[0] - ox, z[1] - oy]), inside = (/** @type {Pt} */ z) => Math.abs(z[0] - ox) <= a + 1e-9 && Math.abs(z[1] - oy) <= b + 1e-9;
+function view(fig, cx, cy, u, [ox, oy], a, b, P = fig.plane(cx, cy, u, a, b, true)) {
+  const at = (/** @type {Pt} */ z) => /** @type {Pt} */ ([z[0] - ox, z[1] - oy]), inside = (/** @type {Pt} */ z) => Math.abs(z[0] - ox) <= a + 1e-9 && Math.abs(z[1] - oy) <= b + 1e-9;
   return {
     P, at, inside,
     frame(fill = 'var(--inset)') {
@@ -215,9 +215,9 @@ export const FIGURES = {
     height: 300, last: 232,
     desc: 'The potential of the charge 1 that is spread evenly over the ball with radius ε, along a line through the centre, and dashed the potential of a point charge. A sphere of radius r shows how much of the charge is inside.',
     draw(fig) {
-      const W = [[0, -1], [0, 1]].map((o) => view(fig, 145, 130, 50, /** @type {Pt} */ (o), 2.7, 2.2)), E = slider(fig, 'ch-e', 4, () => change()), R = slider(fig, 'ch-r', 2, () => change()); let n = 3; const change = () => { goals.update(); draw(); }, show = fig.choice('ch-n', () => n, (/** @type {string} */ v) => { n = +v; change(); }), e = () => E.v / 4, r = () => R.v / 4, O = () => potential(n, e(), r());
+      const low = view(fig, 145, 130, 50, [0, -1], 2.7, 2.2), high = view(fig, 145, 130, 50, [0, 1], 2.7, 2.2, low.P), E = slider(fig, 'ch-e', 4, () => change()), R = slider(fig, 'ch-r', 2, () => change()); let n = 3; const change = () => { goals.update(); draw(); }, show = fig.choice('ch-n', () => n, (/** @type {string} */ v) => { n = +v; change(); }), e = () => E.v / 4, r = () => R.v / 4, O = () => potential(n, e(), r());
       function draw() {
-        show(); E.show(num(e())); R.show(num(r())); fig.clear(); const V = W[+(n === 1)], lo = n === 1 ? -1.2 : -3.2, hi = lo + 4.4; V.frame(); V.region([[-e(), lo], [e(), lo], [e(), hi], [-e(), hi]], { stroke: 'none', fill: wash('yellow', 14) }); for (const x of [-r(), r()]) V.path([[x, lo], [x, hi]], { stroke: paint('green'), 'stroke-width': 2 }); if (n > 1) for (const q of [-1, 1]) V.path(range(0.05, 2.7, (x) => [q * x, potential(n, 0, x).u], 500), { stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }); else V.path(range(-2.7, 2.7, (x) => [x, Math.abs(x)], 540), { stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '5 5' });
+        show(); E.show(num(e())); R.show(num(r())); fig.clear(); const V = n === 1 ? high : low, lo = n === 1 ? -1.2 : -3.2, hi = lo + 4.4; V.frame(); V.region([[-e(), lo], [e(), lo], [e(), hi], [-e(), hi]], { stroke: 'none', fill: wash('yellow', 14) }); for (const x of [-r(), r()]) V.path([[x, lo], [x, hi]], { stroke: paint('green'), 'stroke-width': 2 }); if (n > 1) for (const q of [-1, 1]) V.path(range(0.05, 2.7, (x) => [q * x, potential(n, 0, x).u], 500), { stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }); else V.path(range(-2.7, 2.7, (x) => [x, Math.abs(x)], 540), { stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '5 5' });
         V.path(range(-2.7, 2.7, (x) => [x, potential(n, e(), Math.abs(x)).u], 540), { stroke: paint('blue'), 'stroke-width': 3 });
         const l = lines(fig, 312), o = O(), p = potential(n, 0, r()); l(40, `the ball of radius ε = ${num(e())}`, bold('yellow')); l(64, `the sphere of radius r = ${num(r())}`, bold('green')); l(106, `charge inside the sphere: ${num(o.share, 3)}`); l(148, 'at the distance r, times ω:'); l(172, `potential of the ball: ${num(o.u, 3)}`, bold('blue')); l(196, `of a point charge: ${num(p.u, 3)}`, { ...START, ...mid('mute') });
       }
