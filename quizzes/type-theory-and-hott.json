@@ -6,34 +6,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is NOT one of the four basic judgment forms of (intensional) Martin-Löf type theory?",
+          "q": "$f:A\\to B$ and $a:A$. What is the type of $f\\,a$?",
           "choices": [
-            "$A\\;\\mathsf{type}$ ($A$ is a type)",
-            "$a:A$ ($a$ is a term of type $A$)",
-            "$a\\in A$ ($a$ is a member of the set $A$)",
-            "$a\\equiv b:A$ (definitional equality of terms)"
+            "$A$",
+            "$A\\to B$",
+            "$B$",
+            "It has no type."
           ],
           "answer": 2,
-          "explain": "Type theory replaces set-theoretic membership with the typing judgment $a:A$. The four basic forms are $A\\;\\mathsf{type}$, $A\\equiv B$, $a:A$, and $a\\equiv b:A$ — all derived in a context $\\Gamma$. Membership $\\in$ has no separate role."
+          "explain": "A function from $A$ to $B$ gives a term of type $B$."
         },
         {
           "type": "mcq",
-          "q": "In the context $\\Gamma=(x:A,\\ y:B(x))$, which condition is required for $\\Gamma$ to be well-formed?",
+          "q": "Which of these is <em>not</em> a judgment of type theory?",
           "choices": [
-            "$A$ and $B(x)$ must be the same type.",
-            "$A$ is a type in the empty context, and $B(x)$ is a type in the context $(x:A)$.",
-            "$x$ and $y$ must denote the same element.",
-            "$B$ must be independent of $x$."
+            "$\\Gamma\\vdash a\\in A$",
+            "$\\Gamma\\vdash a:A$",
+            "$\\Gamma\\vdash a\\equiv b:A$",
+            "$\\Gamma\\vdash A\\ \\mathsf{type}$"
           ],
-          "answer": 1,
-          "explain": "Contexts are built left-to-right. Each new variable's type may depend on the earlier ones, but only the earlier ones — so $\\vdash A\\;\\mathsf{type}$ and then $x:A\\vdash B(x)\\;\\mathsf{type}$. Independence of $B$ from $x$ would just give a non-dependent context."
+          "answer": 0,
+          "explain": "There is no relation $\\in$ between things that already exist. A term comes with its type."
         },
         {
-          "type": "numeric",
-          "q": "How many free variables appear in the well-formed context $\\Gamma=(n:\\mathbb{N},\\ v:\\mathsf{Vec}(\\mathbb{R},n),\\ f:\\mathsf{Vec}(\\mathbb{R},n)\\to\\mathbb{R})$?",
+          "type": "mcq",
+          "q": "Which list is a context?",
+          "choices": [
+            "$v:\\mathsf{Vec}(n),\\ n:\\mathbb N$",
+            "$v:\\mathsf{Vec}(v)$",
+            "$n:\\mathsf{Vec}(n)$",
+            "$n:\\mathbb N,\\ v:\\mathsf{Vec}(n)$"
+          ],
           "answer": 3,
-          "tol": 0,
-          "explain": "Each entry of the context introduces exactly one free variable: $n$, $v$, and $f$ — three in total. Note that $\\mathbb{R}$ and $\\mathbb{N}$ are constants, not new variables."
+          "explain": "A type may use only the variables before it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$h:A\\to(B\\to C)$, $k:(A\\to B)\\to C$, $a:A$ and $f:A\\to B$. Which term has the type $C$?",
+          "choices": [
+            "$h\\,f$",
+            "$h\\,a\\,(f\\,a)$",
+            "$k\\,a$",
+            "$k\\,(f\\,a)$"
+          ],
+          "answer": 1,
+          "explain": "$h\\,a:B\\to C$ and $f\\,a:B$. Also $k\\,f$ would be right. In the others the argument has the wrong type.",
+          "hint": "Write the type of each part below it."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the type of $\\lambda x.\\,f\\,(g\\,x)$ if $f:B\\to C$ and $g:A\\to B$?",
+          "choices": [
+            "$C\\to A$",
+            "$A\\to C$",
+            "$B\\to B$",
+            "$A\\to B\\to C$"
+          ],
+          "answer": 1,
+          "explain": "$x$ must have the type $A$, since $g$ is applied to it. The value $f\\,(g\\,x)$ has the type $C$.",
+          "hint": "To what is $g$ applied?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement about $2+2\\equiv4$ is right?",
+          "choices": [
+            "It must be proved by an example.",
+            "It holds only in some contexts.",
+            "It is the same as $2+2\\in4$.",
+            "We see it by computing, without giving a proof."
+          ],
+          "answer": 3,
+          "explain": "The sign $\\equiv$ means that both sides become the same if we put in definitions and compute.",
+          "hint": "What does the sign $\\equiv$ mean?"
         }
       ]
     },
@@ -41,35 +87,76 @@
       "title": "Π and Σ types",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Under the propositions-as-types correspondence, the dependent product $\\prod_{x:A} B(x)$ corresponds to which logical statement?",
-          "choices": [
-            "$\\exists x\\in A.\\ B(x)$",
-            "$\\forall x\\in A.\\ B(x)$",
-            "$A\\Rightarrow B$ (with $B$ independent of $x$)",
-            "$A\\land B$"
-          ],
-          "answer": 1,
-          "explain": "A term of $\\prod_{x:A} B(x)$ is a function assigning, for each $a:A$, a proof of $B(a)$ — exactly the constructive content of $\\forall x.\\ B(x)$. The non-dependent special case $\\prod_{x:A} B = A\\to B$ recovers material implication."
+          "type": "numeric",
+          "q": "$A$ has three elements, and the types over them have $2$, $4$ and $5$ elements. How many elements has $\\prod_{x:A}B(x)$?",
+          "answer": 40,
+          "tol": 0.000001,
+          "explain": "We choose one element in each column: $2\\cdot4\\cdot5=40$."
         },
         {
           "type": "mcq",
-          "q": "Which expression correctly $\\beta$-reduces $(\\lambda x.\\,\\lambda y.\\, x)(a)(b)$?",
+          "q": "Which type stands for the statement “for all $x:A$, $B(x)$”?",
           "choices": [
-            "$a$",
-            "$b$",
-            "$(a,b)$",
-            "$\\lambda x.\\,a$"
+            "$\\prod_{x:A}B(x)$",
+            "$\\sum_{x:A}B(x)$",
+            "$A\\times B$",
+            "$A+B$"
           ],
           "answer": 0,
-          "explain": "$(\\lambda x.\\lambda y.x)(a)\\equiv \\lambda y.a$, and applying that to $b$ gives $a$. This is the K combinator: discard the second argument."
+          "explain": "A proof is a function that gives for each $a:A$ a proof of $B(a)$."
         },
         {
-          "type": "numeric",
-          "q": "A term of $\\Sigma_{n:\\mathbb{N}} \\mathsf{Vec}(\\mathbb{R},n)$ is a pair $(n,v)$ with $v$ a vector of length $n$. If we project the second component of $(3,(1.0,2.0,3.0))$, how many real entries does the resulting vector have?",
+          "type": "mcq",
+          "q": "What is $(\\lambda x.\\,x\\cdot x)\\,5$ by computing?",
+          "choices": [
+            "$5$",
+            "$10$",
+            "$25$",
+            "$\\lambda x.\\,5$"
+          ],
+          "answer": 2,
+          "explain": "Put $5$ in the place of $x$: $5\\cdot5\\equiv25$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is a proof of “not $P$” in type theory?",
+          "choices": [
+            "An element of the empty type",
+            "A proof that $P$ is a set",
+            "A function from $P$ to the empty type",
+            "A function from the empty type to $P$"
+          ],
+          "answer": 2,
+          "explain": "If somebody gives us a proof of $P$, this function would give an element of the empty type. A function from the empty type to $P$ always exists and says nothing.",
+          "hint": "What would follow from a proof of $P$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which term is a proof of “if $P$ and $Q$, then $Q$ and $P$”?",
+          "choices": [
+            "$\\lambda p.\\,(\\mathsf{pr}_2(p),\\mathsf{pr}_1(p))$",
+            "$(\\mathsf{pr}_2,\\mathsf{pr}_1)$",
+            "$\\lambda p.\\,(\\mathsf{pr}_1(p),\\mathsf{pr}_2(p))$",
+            "$\\lambda p.\\,\\mathsf{pr}_2(p)$"
+          ],
+          "answer": 0,
+          "explain": "It is a function from $P\\times Q$ to $Q\\times P$. It takes a pair $p$ and gives the pair in the other order.",
+          "hint": "The proof must be a function that takes a pair."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the general statement “$P$ or not $P$” have no proof here?",
+          "choices": [
+            "Because it is false for some $P$",
+            "Because “not” cannot be written as a type",
+            "Because “or” cannot be written as a type",
+            "Because a proof would have to say for each $P$ which of the two holds"
+          ],
           "answer": 3,
-          "tol": 0,
-          "explain": "$\\mathrm{pr}_2$ of a Σ-pair $(a,b)$ returns $b$, here a vector of length $n=3$. The Σ-type is the dependent generalisation of a Cartesian product: the type of the second component depends on the first."
+          "explain": "A term of $P+(P\\to\\mathbf 0)$ says which side it is on. For an arbitrary $P$ we have no way to decide this. Without further axioms the opposite cannot be proved either.",
+          "hint": "What information does a proof of “$P$ or $Q$” contain?"
         }
       ]
     },
@@ -78,34 +165,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the unique constructor of the identity type $\\mathsf{Id}_A(a,b)$?",
+          "q": "Which rule builds terms of identity types?",
           "choices": [
-            "$\\mathsf{refl}_a:\\mathsf{Id}_A(a,a)$, which inhabits $\\mathsf{Id}_A(a,b)$ only when $a$ and $b$ are the same.",
-            "Pairs $(a,b)$ such that $a=b$ in the metatheory.",
-            "A function $A\\to A$ taking $a$ to $b$.",
-            "Any term, since identity types are always inhabited."
+            "$p:a=b$ for all $a,b:A$",
+            "$\\mathsf{refl}_a:a=a$ for each $a:A$",
+            "$\\mathsf{ua}(e):a=b$ for each number $e$",
+            "$\\mathsf{pr}_1:a=b$ for each pair"
           ],
-          "answer": 0,
-          "explain": "The only point-constructor for $\\mathsf{Id}_A$ is $\\mathsf{refl}$. Crucially, $\\mathsf{refl}_a$ has type $\\mathsf{Id}_A(a,a)$ — to inhabit $\\mathsf{Id}_A(a,b)$ for distinct $a,b$ you must derive a witness through other rules (the J-eliminator or transport along earlier identifications)."
+          "answer": 1,
+          "explain": "Only $\\mathsf{refl}_a$ is given by the rules. The rest comes from path induction or from further axioms."
         },
         {
           "type": "mcq",
-          "q": "In the homotopy interpretation, an element $p:\\mathsf{Id}_A(a,b)$ is interpreted as:",
+          "q": "$p:a=b$ and $q:c=b$. Which path leads from $a$ to $c$?",
           "choices": [
-            "The number $1$ if $a=b$ and $0$ otherwise.",
-            "A continuous path from $a$ to $b$ in the space $A$.",
-            "An arbitrary function $A\\to A$.",
-            "An element of the underlying set of $A$."
+            "$p\\cdot q$",
+            "$q\\cdot p$",
+            "$p\\cdot q^{-1}$",
+            "$p^{-1}\\cdot q$"
+          ],
+          "answer": 2,
+          "explain": "First $p$ from $a$ to $b$, then $q$ backwards from $b$ to $c$."
+        },
+        {
+          "type": "mcq",
+          "q": "$B$ is a family of types over $A$, and $p:a=b$. What is transport along $p$?",
+          "choices": [
+            "A path from $B$ to $A$",
+            "A function from $B(a)$ to $B(b)$",
+            "An element of $A$",
+            "A proof that $a$ and $b$ are natural numbers"
           ],
           "answer": 1,
-          "explain": "The path interpretation is the central idea of HoTT: types are spaces, terms are points, identifications are paths, identifications between identifications are homotopies, and so on up the tower."
+          "explain": "It carries what stands over $a$ to what stands over $b$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Transport along $s:a=a$ sends some element of $B(a)$ to another one. What follows?",
+          "choices": [
+            "$a$ is not equal to $a$.",
+            "$B$ is not a family of types.",
+            "Path induction is wrong.",
+            "$s$ is not equal to $\\mathsf{refl}_a$."
+          ],
+          "answer": 3,
+          "explain": "Transport along $\\mathsf{refl}_a$ changes nothing, and equal paths give the same transport.",
+          "hint": "What does transport along $\\mathsf{refl}_a$ do?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can we not use path induction to show that each $p:a=a$ is equal to $\\mathsf{refl}_a$?",
+          "choices": [
+            "Because $\\mathsf{refl}_a$ is not a path",
+            "Because path induction needs a path whose end point is free",
+            "Because $a=a$ has no terms",
+            "Because path induction works only for numbers"
+          ],
+          "answer": 1,
+          "explain": "The statement “$p=\\mathsf{refl}_a$” makes sense only if $p$ ends in $a$. So we cannot even state it for all $b$ and all $p:a=b$.",
+          "hint": "Try to write the statement for an arbitrary $b$ in the place of the second $a$."
         },
         {
           "type": "numeric",
-          "q": "If $p:\\mathsf{Id}_A(a,b)$ and $q:\\mathsf{Id}_A(b,c)$, the concatenation $p\\cdot q$ has type $\\mathsf{Id}_A(a,?)$. What goes in the blank, given $a$ has 'index' $0$, $b$ has 'index' $1$, $c$ has 'index' $2$?",
-          "answer": 2,
-          "tol": 0,
-          "explain": "Concatenation of paths $a\\to b$ and $b\\to c$ produces a path $a\\to c$. So $p\\cdot q:\\mathsf{Id}_A(a,c)$, and the answer is the index of $c$, namely $2$."
+          "q": "In a family over a triangle of paths, one round sends $1\\mapsto2$, $2\\mapsto3$, $3\\mapsto1$. After how many rounds, at least one, is every element back at its place for the first time?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "After one round nothing is at its place, after two rounds $1$ is at $3$, and after three rounds all are back.",
+          "hint": "Follow the element $1$."
         }
       ]
     },
@@ -114,39 +242,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Univalence asserts that for types $A,B$ in a universe $\\mathcal{U}$, the canonical map\n$$\\mathsf{idtoeqv}:(A=B)\\to(A\\simeq B)$$\nis:",
+          "q": "What does the univalence axiom say?",
           "choices": [
-            "An equivalence — i.e. $(A=B)\\simeq(A\\simeq B)$.",
-            "A bijection of underlying sets only.",
-            "Always the identity function.",
-            "Surjective but not injective."
+            "The function from $A=B$ to $A\\simeq B$ is an equivalence.",
+            "Every type has exactly one element.",
+            "All types are equal.",
+            "Every function is an equivalence."
           ],
           "answer": 0,
-          "explain": "Voevodsky's univalence axiom upgrades 'identifications $\\Rightarrow$ equivalences' to a full equivalence of types. Equivalent types are then identifiable, and structure transports along this identification."
+          "explain": "So paths between types are the same as equivalences."
+        },
+        {
+          "type": "numeric",
+          "q": "How many equivalences are there from a type with exactly three elements (and without interesting paths) to itself?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "They are the permutations of three elements, $3!=6$. By univalence these are also the paths from this type to itself."
         },
         {
           "type": "mcq",
-          "q": "Which slogan best captures the practical effect of univalence?",
+          "q": "$e:A\\simeq B$. What is transport along the path $\\mathsf{ua}(e)$, for the family that sends each type to itself?",
           "choices": [
-            "Every type has at most one element.",
-            "Isomorphic structures are identical.",
-            "Every type is decidably equal to itself.",
-            "Type theory is inconsistent."
+            "The path $\\mathsf{refl}$",
+            "The function that changes nothing",
+            "The function $e$",
+            "It is not defined."
           ],
-          "answer": 1,
-          "explain": "Univalence makes 'isomorphism is identity' a theorem of the foundation, not just a working principle. Anything you can say about $A$ that's invariant under equivalence automatically transfers to any $B\\simeq A$."
+          "answer": 2,
+          "explain": "This is what univalence says: the path comes from $e$, and transport gives $e$ back."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Someone adds two axioms to type theory: univalence, and “all paths between two points are equal”. What happens?",
+          "choices": [
+            "Nothing new, the second follows from the first.",
+            "All types become sets, and everything is fine.",
+            "Only the circle disappears.",
+            "There is a contradiction."
+          ],
+          "answer": 3,
+          "explain": "The two paths from $\\mathbf 2$ to $\\mathbf 2$ would be equal, so the swap would be the function that changes nothing. But then $0=1$ in $\\mathbf 2$.",
+          "hint": "Look at the paths from $\\mathbf 2$ to $\\mathbf 2$."
         },
         {
           "type": "mcq",
-          "q": "Univalence is INCOMPATIBLE with which classical principle?",
+          "q": "We carry “and” on $\\mathbf 2$ along the path of the swap. What do we get?",
           "choices": [
-            "Function extensionality.",
-            "Uniqueness of identity proofs (UIP / axiom K).",
-            "The propositions-as-types reading of $\\forall$ as $\\Pi$.",
-            "Inductive definitions."
+            "“and”",
+            "“not and”",
+            "“or”",
+            "An operation that depends on the proof"
           ],
-          "answer": 1,
-          "explain": "UIP says every two elements of $\\mathsf{Id}_A(a,b)$ are themselves equal. But under univalence, the identity type of the universe at $(\\mathbb{B},\\mathbb{B})$ has two distinct elements — $\\mathsf{refl}$ and the swap equivalence — refuting UIP."
+          "answer": 2,
+          "explain": "$x\\circ'y$ is the swap of “(swap of $x$) and (swap of $y$)”. This is $0$ only for $x=y=0$.",
+          "hint": "Swap both inputs, take “and”, and swap the result."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement about two isomorphic groups $G$ and $H$ can fail in set theory, although the groups are isomorphic?",
+          "choices": [
+            "If the number $0$ is an element of $G$, then it is an element of $H$.",
+            "If $G$ has $6$ elements, then $H$ has.",
+            "If $G$ is commutative, then $H$ is.",
+            "If $G$ has an element of order $2$, then $H$ has."
+          ],
+          "answer": 0,
+          "explain": "This statement speaks about the names of the elements and not about the group. In type theory it cannot be made.",
+          "hint": "Which statement is not about the structure of the group?"
         }
       ]
     },
@@ -155,34 +319,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is the correct constructor list for the circle $S^1$ as a higher inductive type?",
+          "q": "Which rules define the circle?",
           "choices": [
-            "Two point constructors $\\mathsf{n},\\mathsf{s}$ and one path constructor $\\mathsf{loop}:\\mathsf{Id}(\\mathsf{n},\\mathsf{s})$.",
-            "One point constructor $\\mathsf{base}$ and one path constructor $\\mathsf{loop}:\\mathsf{Id}(\\mathsf{base},\\mathsf{base})$.",
-            "One point constructor $\\mathsf{base}$ only — paths are derived.",
-            "An infinite list of point constructors $\\mathsf{base}_n$ for $n\\in\\mathbb{Z}$."
+            "A point $\\mathsf{base}$ and a function from $\\mathbb N$",
+            "All pairs of real numbers with $x^2+y^2=1$",
+            "Two points and no path",
+            "A point $\\mathsf{base}$ and a path $\\mathsf{loop}:\\mathsf{base}=\\mathsf{base}$"
           ],
-          "answer": 1,
-          "explain": "The HoTT presentation of the circle has a single point $\\mathsf{base}:S^1$ together with a path $\\mathsf{loop}:\\mathsf{Id}_{S^1}(\\mathsf{base},\\mathsf{base})$. Iterating $\\mathsf{loop}$ produces all integer winding numbers."
-        },
-        {
-          "type": "mcq",
-          "q": "Why are higher inductive types called 'higher'?",
-          "choices": [
-            "They live in a higher universe than ordinary inductive types.",
-            "They take constructors at every dimension — points, paths, paths between paths, etc.",
-            "They require a higher-order logic to define.",
-            "They're only definable in proof assistants, not on paper."
-          ],
-          "answer": 1,
-          "explain": "Ordinary inductive types let you specify only point-level data. HITs additionally let you specify path-level identifications, and recursively higher-cell coherences — directly synthesising $n$-cells of a CW complex inside the syntax."
+          "answer": 3,
+          "explain": "Nothing else is needed. In particular no real numbers."
         },
         {
           "type": "numeric",
-          "q": "The fundamental group of the circle, computed inside HoTT, is $\\Omega(S^1)\\simeq\\mathbb{Z}$. What is the order of the path $\\mathsf{loop}^3$ in $\\pi_1(S^1)$? (Enter $0$ if it has infinite order.)",
+          "q": "In the family over the circle, transport along $\\mathsf{loop}$ adds $1$. Where does $0$ go under transport along $\\mathsf{loop}\\cdot\\mathsf{loop}\\cdot\\mathsf{loop}^{-1}\\cdot\\mathsf{loop}$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$1+1-1+1=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What do we need to define a function from $S^1$ to $X$?",
+          "choices": [
+            "A point of $X$ for each real number",
+            "A point $x:X$ and a path $x=x$",
+            "Only a point of $X$",
+            "Two points of $X$"
+          ],
+          "answer": 1,
+          "explain": "The point is the value at $\\mathsf{base}$, and the path is what happens to $\\mathsf{loop}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$X$ is a set, that is, all paths between two points are equal. Which functions from $S^1$ to $X$ are there?",
+          "choices": [
+            "None",
+            "Up to equality one for each element of $X$",
+            "One for each integer",
+            "One for each pair of elements of $X$"
+          ],
+          "answer": 1,
+          "explain": "We choose $x:X$, and for the path $x=x$ there is only $\\mathsf{refl}_x$. So the function has the same value everywhere.",
+          "hint": "How many paths $x=x$ are there?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof that $\\mathsf{loop}$ is not equal to $\\mathsf{refl}_{\\mathsf{base}}$ use univalence?",
+          "choices": [
+            "To define the circle",
+            "To show that $\\mathbb Z$ is infinite",
+            "Nowhere",
+            "To get a path $\\mathbb Z=\\mathbb Z$ that adds $1$"
+          ],
+          "answer": 3,
+          "explain": "The family over the circle needs a path in the universe for $\\mathsf{loop}$. Univalence makes it from the equivalence $n\\mapsto n+1$.",
+          "hint": "What must we give for $\\mathsf{loop}$ if we define a function from $S^1$ to $\\mathcal U$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A type is given by two points $N,S$ and three paths from $N$ to $S$. How many independent loops at $N$ does it have?",
+          "choices": [
+            "$2$",
+            "$1$",
+            "$3$",
+            "$0$"
+          ],
           "answer": 0,
-          "tol": 0,
-          "explain": "$\\pi_1(S^1)\\cong\\mathbb{Z}$ is a free abelian group on the generator $\\mathsf{loop}$. The element $\\mathsf{loop}^3$ corresponds to $3\\in\\mathbb{Z}$, which has infinite order."
+          "explain": "One path connects the two points. Each further path makes one loop with it. So it looks like a figure eight.",
+          "hint": "Go along the first path and back along another one."
         }
       ]
     },
@@ -191,39 +396,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In Voevodsky's simplicial-set model, a type is interpreted as:",
+          "q": "What does the model of Voevodsky take for a type?",
           "choices": [
-            "An arbitrary set.",
-            "A topological space up to homeomorphism.",
-            "A Kan complex (i.e. a fibrant simplicial set, an $\\infty$-groupoid).",
-            "A finite category."
+            "A space, described as a Kan complex",
+            "A set of formulas",
+            "A natural number",
+            "A computer program"
+          ],
+          "answer": 0,
+          "explain": "Terms are points, and equalities are paths."
+        },
+        {
+          "type": "mcq",
+          "q": "When is a type called a set?",
+          "choices": [
+            "If it has finitely many elements",
+            "If it has no paths at all",
+            "If any two paths between the same two points are equal",
+            "If it is an element of another set"
           ],
           "answer": 2,
-          "explain": "Types are interpreted as Kan complexes — simplicial sets satisfying the horn-filling condition — which present $\\infty$-groupoids. This is the homotopy-theoretic structure that powers identity types and univalence."
+          "explain": "There is always $\\mathsf{refl}$. But there is nothing beyond the information that two terms are equal."
         },
         {
           "type": "mcq",
-          "q": "Why does the simplicial-set model satisfy univalence?",
+          "q": "Why is a model useful?",
           "choices": [
-            "Because every Kan complex is contractible.",
-            "Because the universe of small Kan fibrations is itself fibrant and classifies equivalences.",
-            "Because every simplicial set is the nerve of a category.",
-            "Because Kan complexes are sets."
+            "It shows that all types are sets.",
+            "It makes proofs shorter.",
+            "It shows that the rules do not contradict each other, if the world of the model is free of contradictions.",
+            "It proves that set theory is wrong."
           ],
-          "answer": 1,
-          "explain": "Voevodsky constructed a univalent universe of small Kan fibrations: a Kan complex whose paths are exactly equivalences of fibres. Inside this universe, $(A=B)$ matches $(A\\simeq B)$ by construction, validating univalence."
+          "answer": 2,
+          "explain": "Every theorem of the theory is true in the model. A contradiction would be true there too."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which of these types is <em>not</em> a set?",
+          "choices": [
+            "The universe $\\mathcal U$",
+            "$\\mathbf 2$",
+            "$\\mathbb N$",
+            "The empty type $\\mathbf 0$"
+          ],
+          "answer": 0,
+          "explain": "There are two different paths from $\\mathbf 2$ to $\\mathbf 2$ in $\\mathcal U$. The empty type is a set, since there is nothing to check.",
+          "hint": "In which type have we found two different paths between the same points?"
         },
         {
           "type": "mcq",
-          "q": "What is the foundational role of producing a model of HoTT?",
+          "q": "In a type any two terms are equal. What does this type look like in the model of spaces, up to equivalence?",
           "choices": [
-            "It shows the theory has no useful applications.",
-            "It exhibits a consistent semantic interpretation, so HoTT is a coherent foundation, not just a syntactic game.",
-            "It replaces type theory with set theory.",
-            "It is required to run any proof assistant."
+            "It is always the circle.",
+            "It can have two elements.",
+            "It is always a single point.",
+            "It is empty or a single point."
+          ],
+          "answer": 3,
+          "explain": "If it is empty, the condition holds too. If it has a term, one can show that it is contractible.",
+          "hint": "Do not forget the case without terms."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the advantage of cubical type theory?",
+          "choices": [
+            "It needs no types.",
+            "Univalence can be proved in it, and terms that use it can be computed.",
+            "It makes all types sets.",
+            "It forbids univalence."
           ],
           "answer": 1,
-          "explain": "Models are how we know the theory is consistent: any contradiction in HoTT would yield a contradiction in the simplicial-set model (and hence in ZFC + inaccessibles). Models also make the homotopy-theoretic intuitions precise."
+          "explain": "With univalence as an axiom, a term of type $\\mathbb N$ may be stuck. In cubical type theory it becomes a number.",
+          "hint": "What does an axiom do if we want to compute?"
         }
       ]
     }
