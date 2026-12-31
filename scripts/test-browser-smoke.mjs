@@ -604,6 +604,19 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Three-body problem. Plane figures of js/figures/gravity-planes.mjs: two draggable starts, sliders and buttons.
+    page: 'three-body-problem.html',
+    interact: [
+      { widget: 'w-tb-trio', drag: '#w-tb-trio-board [data-key="C"]', by: [24, -24] },
+      { widget: 'w-tb-frame', drag: '#w-tb-frame-board [data-key="P"]', by: [0, -24] },
+      { widget: 'w-tb-dance', click: '#da-k [data-v="triangle"]' },
+      { widget: 'w-tb-tangle', range: '#ta-n' },
+      { widget: 'w-tb-gaps', range: '#ga-g' },
+      { widget: 'w-tb-craft', range: '#cr-v' },
+    ],
+    quiz: 'tbp-newton-equations',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

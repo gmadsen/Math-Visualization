@@ -377,7 +377,6 @@ const BOOT_ONLY = [
   'sampling-box',
   'shatter-arena',
   'simplicial-glue',
-  'three-body-launcher',
   'torus-orbit-explorer',
   'unroll-the-cover',
   'weight-ladder-sl2',
