@@ -398,14 +398,18 @@ const PAGES = [
     outcomes: ['goal w-mvt#1 met', 'goal w-implicit#1 met'],
   },
   {
-    // Combinatorics. The first chart on Observable Plot (js/figures/tournament-paths.mjs):
-    // the bars hold every tournament drawn, and a new n starts the count again.
+    // Probabilistic method. Plane figures of js/figures/chance-planes.mjs: arrows, vertices and points to tap, buttons, sliders.
     page: 'probabilistic-method.html',
     interact: [
-      { widget: 'w-existence', click: '#w-existence-one', verify: tournamentsDrawn(2) },
-      { widget: 'w-existence', click: '#w-existence-many', verify: tournamentsDrawn(202) },
-      { widget: 'w-existence', range: '#w-existence-n', verify: tournamentsDrawn(1) },
+      { widget: 'w-pm-tournament', click: '#w-pm-tournament-board [data-key="g1"]' },
+      { widget: 'w-pm-ramsey', click: '#ra-k [data-v="4"]' },
+      { widget: 'w-pm-cut', click: '#w-pm-cut-board [data-key="v0"]' },
+      { widget: 'w-pm-remove', click: '#w-pm-remove-board [data-key="v3"]' },
+      { widget: 'w-pm-local', click: '#lo-r [data-v="r"]' },
+      { widget: 'w-pm-random', click: '#rg-s [data-v="2"]' },
+      { widget: 'w-pm-coins', click: '#co-n [data-v="50"]' },
     ],
+    quiz: 'linearity-of-expectation',
   },
   {
     // Number theory. Plane figures of js/figures/dirichlet-planes.mjs, and s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
@@ -789,6 +793,93 @@ const PAGES = [
       { widget: 'w-ha-characters', range: '#ch-k' },
     ],
     quiz: 'fourier-series-circle',
+  },
+  {
+    // Combinatorial optimization. Plane figures of js/figures/optimum-planes.mjs: points to drag, vertices and edges to tap, sliders, buttons.
+    page: 'combinatorial-optimization.html',
+    interact: [
+      { widget: 'w-co-corner', drag: '#w-co-corner-board [data-key="x"]', by: [52, 0] },
+      { widget: 'w-co-prices', drag: '#w-co-prices-board [data-key="x"]', by: [46, 0] },
+      { widget: 'w-co-flow', click: '#fl-p [data-v="sbat"]' },
+      { widget: 'w-co-match', click: '#w-co-match-board [data-key="L4R2"]' },
+      { widget: 'w-co-whole', click: '#wh-k [data-v="good"]' },
+      { widget: 'w-co-cycle', click: '#w-co-cycle-board [data-key="e3"]' },
+      { widget: 'w-co-cover', click: '#w-co-cover-board [data-key="A"]' },
+      { widget: 'w-co-angle', range: '#an-t' },
+    ],
+    quiz: 'lp-simplex',
+  },
+  {
+    // Special relativity. Plane figures of js/figures/spacetime-planes.mjs: events and velocities to drag, sliders, buttons.
+    page: 'special-relativity.html',
+    interact: [
+      { widget: 'w-sr-flash', range: '#fl-v' },
+      { widget: 'w-sr-boost', drag: '#w-sr-boost-board [data-key="P"]', by: [0, -40] },
+      { widget: 'w-sr-speeds', range: '#sp-u' },
+      { widget: 'w-sr-interval', range: '#in-v' },
+      { widget: 'w-sr-turn', drag: '#w-sr-turn-board [data-key="v"]', by: [0, -38] },
+      { widget: 'w-sr-twins', drag: '#w-sr-twins-board [data-key="z"]', by: [24, 0] },
+      { widget: 'w-sr-rod', click: '#ro-k [data-v="rod"]' },
+      { widget: 'w-sr-mass', drag: '#w-sr-mass-board [data-key="p"]', by: [-32, 0] },
+      { widget: 'w-sr-order', range: '#or-v' },
+      { widget: 'w-sr-message', range: '#me-v' },
+    ],
+    quiz: 'sr-postulates',
+  },
+  {
+    // Schrödinger equation. Plane figures of js/figures/quantum-planes.mjs: sliders and buttons.
+    page: 'schrodinger-equation.html',
+    interact: [
+      { widget: 'w-sch-packet', range: '#pa-t' },
+      { widget: 'w-sch-box', click: '#bx-k [data-v="both"]' },
+      { widget: 'w-sch-shoot', range: '#so-e' },
+      { widget: 'w-sch-ladder', click: '#la-p [data-v="up"]' },
+      { widget: 'w-sch-atom', click: '#at-n [data-v="2"]' },
+      { widget: 'w-sch-wall', range: '#wa-e' },
+      { widget: 'w-sch-paths', click: '#pt-h [data-v="half"]' },
+    ],
+    quiz: 'se-time-dependent',
+  },
+  {
+    // Markov decision processes. Plane figures of js/figures/decision-planes.mjs: buttons and sliders.
+    page: 'markov-decision-processes.html',
+    interact: [
+      { widget: 'w-mdp-machine', click: '#ma-a [data-v="run"]' },
+      { widget: 'w-mdp-value', range: '#va-y' },
+      { widget: 'w-mdp-change', range: '#ch-y' },
+      { widget: 'w-mdp-steps', range: '#st-k' },
+      { widget: 'w-mdp-improve', click: '#im-go [data-v="go"]' },
+      { widget: 'w-mdp-late', range: '#la-y' },
+    ],
+    quiz: 'mdp-formulation',
+  },
+  {
+    // Klein-Gordon equation. Plane figures of js/figures/field-planes.mjs: sliders and buttons.
+    page: 'klein-gordon-equation.html',
+    interact: [
+      { widget: 'w-kg-wave', click: '#wv-m [data-v="3"]' },
+      { widget: 'w-kg-frames', range: '#fr-v' },
+      { widget: 'w-kg-packet', range: '#gr-t' },
+      { widget: 'w-kg-turn', range: '#tu-r' },
+      { widget: 'w-kg-charge', click: '#ch-w [data-v="-4"]' },
+      { widget: 'w-kg-slow', range: '#sl-k' },
+    ],
+    quiz: 'kg-derivation',
+  },
+  {
+    // Statistical mechanics. Plane figures of js/figures/ensemble-planes.mjs: a draggable distribution, sliders and buttons.
+    page: 'statistical-mechanics.html',
+    interact: [
+      { widget: 'w-sm-share', click: '#sh-s [data-v="100"]' },
+      { widget: 'w-sm-levels', range: '#lv-t' },
+      { widget: 'w-sm-mix', drag: '#w-sm-mix-board [data-key="p"]', by: [0, -57] },
+      { widget: 'w-sm-fill', click: '#fi-k [data-v="bose"]' },
+      { widget: 'w-sm-magnet', range: '#mg-t' },
+      { widget: 'w-sm-mean', range: '#mf-t' },
+      { widget: 'w-sm-flow', click: '#fl-d [data-v="1"]' },
+      { widget: 'w-sm-wells', click: '#we-n [data-v="500"]' },
+    ],
+    quiz: 'microstates-ensembles',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
@@ -1668,6 +1759,73 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Spectral graph theory. Plane figures of js/figures/spectral-planes.mjs: vertices to tap, buttons, a slider.
+    page: 'spectral-graph-theory.html',
+    interact: [
+      { widget: 'w-sgt-energy', click: '#w-sgt-energy-board [data-key="v0"]' },
+      { widget: 'w-sgt-zeros', click: '#w-sgt-zeros-board [data-key="v2"]' },
+      { widget: 'w-sgt-cut', click: '#w-sgt-cut-board [data-key="v1"]' },
+      { widget: 'w-sgt-cheeger', click: '#ch-g [data-v="cross"]' },
+      { widget: 'w-sgt-walk', click: '#wa-p [data-v="true"]' },
+      { widget: 'w-sgt-two', click: '#w-sgt-two-board [data-key="v3"]' },
+      { widget: 'w-sgt-embed', click: '#w-sgt-embed-board [data-key="v2"]' },
+    ],
+    quiz: 'cheeger-inequality',
+  },
+  {
+    // Complexity theory. Plane figures of js/figures/complexity-planes.mjs: cells and vertices to tap, buttons, a slider.
+    page: 'complexity-theory.html',
+    interact: [
+      { widget: 'w-cx-growth', click: '#gr-b [data-v="12"]' },
+      { widget: 'w-cx-witness', click: '#w-cx-witness-board [data-key="n2"]' },
+      { widget: 'w-cx-gates', click: '#w-cx-gates-board [data-key="y"]' },
+      { widget: 'w-cx-clique', click: '#cl-f [data-v="second"]' },
+      { widget: 'w-cx-game', click: '#w-cx-game-board [data-key="e2"]' },
+      { widget: 'w-cx-diagonal', click: '#w-cx-diagonal-board [data-key="c00"]' },
+    ],
+    quiz: 'cx-reductions',
+  },
+  {
+    // ZFC and ordinals. Plane figures of js/figures/zfc-planes.mjs: points and boxes to tap, buttons.
+    page: 'zfc-and-ordinals.html',
+    interact: [
+      { widget: 'w-zfc-build', click: '#bu-s [data-v="power"]' },
+      { widget: 'w-zfc-ordinals', click: '#w-zfc-ordinals-board [data-key="v0"]' },
+      { widget: 'w-zfc-sums', click: '#w-zfc-sums-board [data-key="b0"]' },
+      { widget: 'w-zfc-counting', click: '#w-zfc-counting-board [data-key="r3"]' },
+      { widget: 'w-zfc-choice', click: '#ch-r [data-v="near"]' },
+      { widget: 'w-zfc-continuum', click: '#w-zfc-continuum-board [data-key="a2"]' },
+      { widget: 'w-zfc-stages', click: '#st-a [data-v="3"]' },
+    ],
+    quiz: 'ordinal-arithmetic',
+  },
+  {
+    // Enumerative combinatorics. Plane figures of js/figures/counting-planes.mjs: places, boxes, diagonals and corners to tap, buttons.
+    page: 'enumerative-combinatorics.html',
+    interact: [
+      { widget: 'w-ec-stars', click: '#w-ec-stars-board [data-key="s1"]' },
+      { widget: 'w-ec-regions', click: '#ie-t [data-v="AB"]' },
+      { widget: 'w-ec-product', click: '#gf-a [data-v="fib"]' },
+      { widget: 'w-ec-strands', click: '#pe-s [data-v="2"]' },
+      { widget: 'w-ec-boxes', click: '#w-ec-boxes-board [data-key="c12"]' },
+      { widget: 'w-ec-hexagon', click: '#w-ec-hexagon-board [data-key="p3"]' },
+    ],
+    quiz: 'ec-partition-theory',
+  },
+  {
+    // Type theory. Plane figures of js/figures/type-planes.mjs: terms, places, tables and edges to tap, buttons.
+    page: 'type-theory-and-hott.html',
+    interact: [
+      { widget: 'w-tt-terms', click: '#w-tt-terms-board [data-key="t1"]' },
+      { widget: 'w-tt-family', click: '#w-tt-family-board [data-key="e21"]' },
+      { widget: 'w-tt-transport', click: '#tr-s [data-v="p"]' },
+      { widget: 'w-tt-carried', click: '#w-tt-carried-board [data-key="o0"]' },
+      { widget: 'w-tt-circle', click: '#ci-s [data-v="1"]' },
+      { widget: 'w-tt-space', click: '#w-tt-space-board [data-key="k2"]' },
+    ],
+    quiz: 'tt-pi-sigma',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
@@ -2142,16 +2300,6 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
       }
     }
     assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
-  };
-}
-// The histogram is drawn by Plot in the page's own type, beside the picture, and the readout counts `total` draws.
-function tournamentsDrawn(total) {
-  return async (w) => {
-    assert((await w.getAttribute('data-figure-state')) === 'live', 'w-existence: the figure is not live');
-    const readout = await w.locator('#w-existence-out').textContent();
-    assert(readout.includes(`Of ${total} drawn`), `w-existence: the readout does not say ${total} were drawn: ${readout.slice(0, 160)}`);
-    const bars = await w.locator('#w-existence-chart g[aria-label=rect] rect').evaluateAll((rs) => rs.filter((r) => +r.getAttribute('height') > 0).length);
-    assert(total === 1 ? bars === 1 : bars >= (total > 100 ? 4 : 1), `w-existence: ${bars} bars after ${total} draws`);
   };
 }
 // A live chart figure whose readout says `says`, with `charts` Plot charts drawn.
