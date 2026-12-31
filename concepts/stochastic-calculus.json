@@ -11,7 +11,7 @@
         "sp-continuous-martingales",
         "brownian-motion"
       ],
-      "blurb": "$\\int_0^TH_t\\,dB_t$ is the gain in a fair game with the stake $H_t$, which must be known at time $t$. It is a limit of sums that read $H$ at the left end of each piece. Its mean is $0$, and its variance is $\\mathbb E\\int_0^TH_t^2\\,dt$.",
+      "blurb": "$\\int_0^TH_t\\,dB_t$ is the gain in a fair game with the stake $H_t$, which must be known at time $t$. It is a limit of sums that read $H$ at the left end of each piece. If $\\mathbb E\\int_0^TH_t^2\\,dt$ is finite, this is its variance, and its mean is $0$.",
       "tags": [
         "foundation"
       ]
@@ -50,7 +50,7 @@
         "sc-ito-formula",
         "sc-sde-existence"
       ],
-      "blurb": "If each path gets the weight $Z_T=\\exp\\bigl(\\int_0^T\\theta\\,dB-\\frac12\\int_0^T\\theta^2\\,dt\\bigr)$, then under the new probabilities $B_t-\\int_0^t\\theta_s\\,ds$ is a Brownian motion. So a change of the probabilities can change the drift, but not the size of the noise.",
+      "blurb": "If each path gets the weight $Z_T=\\exp\\bigl(\\int_0^T\\theta\\,dB-\\frac12\\int_0^T\\theta^2\\,dt\\bigr)$, and if $\\theta$ is, for example, bounded, then under the new probabilities $B_t-\\int_0^t\\theta_s\\,ds$ is a Brownian motion. So a change of the probabilities can change the drift, but not the size of the noise.",
       "tags": [
         "duality"
       ]
@@ -64,7 +64,7 @@
         "sc-sde-existence",
         "pde-heat-equation"
       ],
-      "blurb": "The mean reward $u(t,x)=\\mathbb E[g(X_T)\\mid X_t=x]$ solves the equation $\\partial_tu+b\\,\\partial_xu+\\frac12\\sigma^2\\,\\partial_{xx}u=0$ with $u=g$ at the end. A loss of value at the rate $r$ gives the term $-ru$.",
+      "blurb": "A smooth solution of $\\partial_tu+b\\,\\partial_xu+\\frac12\\sigma^2\\,\\partial_{xx}u=0$ with $u=g$ at the end is the mean reward $\\mathbb E[g(X_T)\\mid X_t=x]$, if it does not grow too fast. A loss of value at the rate $r$ gives the term $-ru$.",
       "tags": [
         "duality"
       ]
