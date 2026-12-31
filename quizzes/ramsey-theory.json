@@ -5,35 +5,71 @@
       "title": "Pigeonhole & R(3,3)=6",
       "questions": [
         {
+          "type": "mcq",
+          "q": "At a point of $K_6$ there are five lines, each red or blue. What is certain?",
+          "choices": [
+            "Three of them are red.",
+            "Both colours occur.",
+            "At least three of them have the same colour.",
+            "Four of them have the same colour."
+          ],
+          "answer": 2,
+          "explain": "If both colours had at most two lines, there would be at most four."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $R(3,3)\\gt5$?",
+          "choices": [
+            "$K_5$ can be coloured without a triangle in one colour.",
+            "$K_5$ has no triangles.",
+            "$K_5$ has only five lines.",
+            "Every colouring of $K_5$ has a triangle in one colour."
+          ],
+          "answer": 0,
+          "explain": "A round trip through all five points in red, and all other lines in blue."
+        },
+        {
           "type": "numeric",
-          "q": "What is the Ramsey number $R(3,3)$ — the fewest vertices forcing a monochromatic triangle in every $2$-edge-coloring of the complete graph?",
-          "answer": 6,
-          "tol": 0,
-          "explain": "$R(3,3)=6$. The pentagon coloring of $K_5$ (a red $5$-cycle, the blue chords forming the other $5$-cycle) is triangle-free in each color, so $R(3,3)> 5$. In $K_6$ pigeonhole forces a monochromatic triangle, so $R(3,3)\\le 6$; together $R(3,3)=6$."
+          "q": "$40$ people are in a room. What is the largest number $m$ such that certainly some $m$ of them have their birthday in the same month?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$40\\gt12\\cdot3$, so some month has more than three. It may be that no month has five, since $40\\le12\\cdot4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The lines of $K_6$ are red or blue. How many triangles in one colour are there at least?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "There are always at least two, and the figure shows a colouring with exactly two.",
+          "hint": "Think of the goals in the figure."
         },
         {
           "type": "mcq",
-          "q": "In the proof that any $2$-edge-coloring of $K_6$ has a monochromatic triangle, you fix a vertex $v$ and look at its $5$ incident edges. What does the pigeonhole principle give you?",
+          "q": "We colour $K_6$ with <em>three</em> colours. Is there always a triangle in one colour?",
           "choices": [
-            "All $5$ edges have the same color",
-            "At least three of the five edges share a color",
-            "Exactly three edges are red and two are blue",
-            "The five edges alternate colors around $v$"
+            "Yes, by the same proof",
+            "Yes, since three colours are more than two",
+            "No: with three colours one can always avoid triangles.",
+            "No: at a point only two lines need to have the same colour, and one can find a colouring without such a triangle."
           ],
-          "answer": 1,
-          "explain": "Two colors split $5$ edges, so by pigeonhole some color appears at least $\\lceil 5/2\\rceil = 3$ times. Say $v$ has three red neighbors $a,b,c$. If any edge among $a,b,c$ is red it makes a red triangle with $v$; otherwise $a,b,c$ are mutually blue, a blue triangle. Either way a monochromatic triangle appears."
+          "answer": 3,
+          "explain": "For example, split the six points into two sets of three. Colour the nine lines between the sets red. The three lines inside each set get the colours blue, blue and green. For $17$ and more points three colours do not help any more.",
+          "hint": "Colour all lines between two sets of three points red."
         },
         {
           "type": "mcq",
-          "q": "Why does the $5$-cycle coloring of $K_5$ show that $R(3,3)> 5$?",
+          "q": "Each line of $K_5$ is red or blue, and there is no triangle in one colour. How many red lines end at each point?",
           "choices": [
-            "Because $K_5$ has only $5$ vertices, too few for any triangle",
-            "Because coloring the edges of one $5$-cycle red and the complementary $5$-cycle blue leaves neither color with a triangle",
-            "Because $K_5$ is not a complete graph",
-            "Because every $2$-coloring of $K_5$ has a monochromatic triangle"
+            "$0$",
+            "$2$",
+            "$3$",
+            "$1$"
           ],
           "answer": 1,
-          "explain": "Color a Hamiltonian $5$-cycle red; its complement in $K_5$ is the other $5$-cycle (the pentagram), colored blue. A $5$-cycle is triangle-free, so neither color contains a triangle. This explicit coloring of $K_5$ avoids a monochromatic triangle, witnessing $R(3,3)> 5$."
+          "explain": "Three lines of one colour at a point would give a triangle by the argument in the proof. So there are at most two of each colour, and four in all.",
+          "hint": "What happens with three red lines at a point?"
         }
       ]
     },
@@ -41,35 +77,71 @@
       "title": "Ramsey's theorem (finite)",
       "questions": [
         {
+          "type": "mcq",
+          "q": "What does $R(3,4)\\le10$ mean?",
+          "choices": [
+            "Each colouring of $K_{10}$ has a red $K_3$ and a blue $K_4$.",
+            "Each colouring of $K_{10}$ has a red $K_3$ or a blue $K_4$.",
+            "Some colouring of $K_{10}$ has a red $K_3$.",
+            "No colouring of $K_{10}$ has a red $K_3$."
+          ],
+          "answer": 1,
+          "explain": "“Or” is enough. If all lines are red, there is no blue $K_4$."
+        },
+        {
           "type": "numeric",
-          "q": "Use the Erdős–Szekeres recurrence $R(s,t)\\le R(s-1,t)+R(s,t-1)$ with base values $R(2,t)=t$ and $R(s,2)=s$. What upper bound does the recurrence itself give for $R(3,4)$?",
-          "answer": 10,
-          "tol": 0,
-          "explain": "$R(3,4)\\le R(2,4)+R(3,3)=4+6=10$. (The exact value is $R(3,4)=9$: the Greenwood–Gleason parity refinement lowers the bound by $1$ when both summands are even.)"
+          "q": "What is $R(2,7)$?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "If there is no red line, all lines of $K_7$ are blue. In $K_6$ we can colour all lines blue, and there is no blue $K_7$."
         },
         {
           "type": "mcq",
-          "q": "Iterating $R(s,t)\\le R(s-1,t)+R(s,t-1)$ from the base cases yields which closed-form upper bound?",
+          "q": "$v$ has $R(s-1,t)$ red lines. Among their other ends there is a red $K_{s-1}$. What do we do?",
           "choices": [
-            "$R(s,t)\\le s+t$",
-            "$R(s,t)\\le \\binom{s+t-2}{s-1}$",
-            "$R(s,t)\\le 2^{st}$",
-            "$R(s,t)\\le s\\cdot t$"
+            "We take another point.",
+            "We look for a blue $K_t$.",
+            "We remove $v$.",
+            "We add $v$ and get a red $K_s$."
           ],
-          "answer": 1,
-          "explain": "The recurrence $R(s,t)\\le R(s-1,t)+R(s,t-1)$ is exactly Pascal's rule for binomial coefficients, and the base cases match $\\binom{t}{1}$ and $\\binom{s}{1}$. Induction then gives $R(s,t)\\le\\binom{s+t-2}{s-1}$, which simultaneously proves that $R(s,t)$ is finite for all $s,t$."
+          "answer": 3,
+          "explain": "$v$ is joined to all these points by red lines."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "We know $R(2,5)=5$ and $R(3,4)=9$. Which bound for $R(3,5)$ does the theorem of Erdős and Szekeres give?",
+          "answer": 14,
+          "tol": 0.000001,
+          "explain": "$R(3,5)\\le R(2,5)+R(3,4)=14$. This is even the exact value.",
+          "hint": "Put $s=3$ and $t=5$ into the inequality."
         },
         {
           "type": "mcq",
-          "q": "What does the finite Ramsey theorem assert about $2$-edge-colorings of complete graphs?",
+          "q": "In a colouring of $K_9$ each point would have exactly $3$ red lines. Why is this impossible?",
           "choices": [
-            "Some $2$-coloring of every $K_n$ avoids all monochromatic cliques",
-            "For every $s,t$ there is an $N$ such that every $2$-coloring of $K_N$ contains a red $K_s$ or a blue $K_t$",
-            "Every $2$-coloring of $K_n$ contains a monochromatic Hamiltonian cycle",
-            "$R(s,t)$ is infinite whenever $s,t\\ge 3$"
+            "The number of red lines would be $\\frac{27}2$.",
+            "$9$ is not divisible by $4$.",
+            "There are not enough lines.",
+            "There would be a red $K_4$."
           ],
-          "answer": 1,
-          "explain": "Ramsey's theorem: for all $s,t$ a least integer $R(s,t)$ exists so that any red/blue coloring of the edges of $K_{R(s,t)}$ is forced to contain a red $K_s$ or a blue $K_t$. Finiteness of $R(s,t)$ is the content; the recurrence and binomial bound prove it."
+          "answer": 0,
+          "explain": "Each line has two ends, so the sum over all points is twice the number of red lines.",
+          "hint": "Add up the red lines at all points."
+        },
+        {
+          "type": "mcq",
+          "q": "Which relation between $R(s,t)$ and $R(t,s)$ is true?",
+          "choices": [
+            "$R(s,t)\\lt R(t,s)$ for $s\\lt t$",
+            "$R(s,t)=R(t,s)+1$",
+            "$R(s,t)=R(t,s)$",
+            "There is no relation."
+          ],
+          "answer": 2,
+          "explain": "Exchange the names of the two colours.",
+          "hint": "What happens if we call red blue and blue red?"
         }
       ]
     },
@@ -78,34 +150,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Erdős's probabilistic argument color the edges of $K_n$ uniformly at random. Why does it give the lower bound $R(s,s)> 2^{s/2}$?",
+          "q": "How does one show $R(4,4)\\gt17$?",
           "choices": [
-            "Because a random coloring is guaranteed to be monochromatic-free",
-            "Because the expected number of monochromatic $K_s$ is $\\binom{n}{s}2^{1-\\binom{s}{2}}$, which is below $1$ once $n\\approx 2^{s/2}$, so some coloring has none",
-            "Because $\\binom{n}{s}$ is always less than $2^{s/2}$",
-            "Because random graphs contain no cliques at all"
+            "One shows that each colouring of $K_{17}$ has a $K_4$ in one colour.",
+            "One counts the lines of $K_{17}$.",
+            "One gives a colouring of $K_{17}$ without a $K_4$ in one colour.",
+            "One colours $K_{18}$."
           ],
-          "answer": 1,
-          "explain": "Each potential $K_s$ is monochromatic with probability $2\\cdot 2^{-\\binom{s}{2}}$, so the expected count is $\\binom{n}{s}2^{1-\\binom{s}{2}}$. When $n\\le 2^{s/2}$ this expectation falls below $1$; a nonnegative integer with mean $< 1$ must be $0$ for at least one coloring, which therefore has no monochromatic $K_s$. Hence $R(s,s)> n$."
+          "answer": 2,
+          "explain": "A single colouring is enough."
         },
         {
           "type": "mcq",
-          "q": "Which statement correctly describes the known diagonal Ramsey bounds and the state of exact values?",
+          "q": "What does Erdős's argument with coins give?",
           "choices": [
-            "$R(s,s)$ is known exactly for all $s$",
-            "$2^{s/2}< R(s,s)< 4^s$, an exponential gap; $R(4,4)=18$ is known but $R(5,5)$ is only pinned to $[43,48]$",
-            "$R(s,s)$ grows polynomially in $s$",
-            "$R(5,5)$ was computed exactly in 1955"
+            "The existence of a good colouring, but no example",
+            "The exact value of $R(s,s)$",
+            "An upper bound for $R(s,s)$",
+            "A list of good colourings"
+          ],
+          "answer": 0,
+          "explain": "If the probability of a bad colouring is less than $1$, there are good ones."
+        },
+        {
+          "type": "mcq",
+          "q": "What do we know about $R(5,5)$?",
+          "choices": [
+            "It is $42$.",
+            "It is $25$.",
+            "It is infinite.",
+            "It lies between $43$ and $46$."
+          ],
+          "answer": 3,
+          "explain": "The exact value is unknown."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "On a circle with $8$ points the distances $1$ and $4$ are red. Why is there no red triangle?",
+          "choices": [
+            "There are only two red distances.",
+            "Going around a triangle, steps of $1$, $4$ and $7$ would have to add up to a multiple of $8$, and three such steps never do.",
+            "The distance $4$ occurs only once.",
+            "Each point has only two red lines."
           ],
           "answer": 1,
-          "explain": "The diagonal number satisfies the exponential bounds $2^{s/2}< R(s,s)< 4^s$, and only the lower-order factors have been improved since Erdős. Exact values are scarce: $R(3,3)=6$, $R(4,4)=18$, but $R(5,5)$ is merely known to lie in $[43,48]$ — the gap is the scarcity hook of the subject."
+          "explain": "The steps in one direction are $1$, $7$ or $4$. Three odd steps, or one odd and two steps of $4$, have an odd sum. $4+4+4=12$ is no multiple of $8$. Two odd steps and one $4$ give $4+2$, $4+8$ or $4+14$, which are no multiples of $8$ either.",
+          "hint": "Go around the triangle and add the steps, modulo $8$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement was new in 2023?",
+          "choices": [
+            "$R(s,s)$ is finite for each $s$.",
+            "There is a number smaller than $4$ whose powers are upper bounds for $R(s,s)$, for large $s$.",
+            "$R(s,s)\\gt2^{s/2}$",
+            "$R(5,5)=43$"
+          ],
+          "answer": 1,
+          "explain": "The base $4$ came from the binomial bound of 1935.",
+          "hint": "Which of the two bounds was improved?"
         },
         {
           "type": "numeric",
-          "q": "Erdős famously said that if aliens demanded the value of $R(5,5)$ we should marshal all our computers; the value is known only to lie between $43$ and $48$. Enter the exact value of $R(4,4)$, which by contrast is known.",
-          "answer": 18,
-          "tol": 0,
-          "explain": "$R(4,4)=18$ is one of the few diagonal Ramsey numbers pinned exactly. $R(5,5)$ remains open, bounded in $[43,48]$, illustrating how quickly exact Ramsey numbers slip out of reach."
+          "q": "A fixed set of $4$ points is given, and each line gets its colour by a coin. The probability that all its lines agree is $\\frac1m$. What is $m$?",
+          "answer": 32,
+          "tol": 0.000001,
+          "explain": "There are $6$ lines. The probability is $2\\cdot2^{-6}=\\frac1{32}$.",
+          "hint": "How many lines are there between four points?"
         }
       ]
     },
@@ -114,43 +227,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The infinite Ramsey theorem says that every $2$-coloring of the pairs $[\\mathbb{N}]^2$ contains:",
+          "q": "When is a set of numbers homogeneous?",
           "choices": [
-            "a finite monochromatic set of every size",
-            "an infinite set all of whose pairs receive the same color",
-            "no monochromatic pair at all",
-            "exactly one infinite monochromatic set"
+            "If all its numbers are even",
+            "If it is infinite",
+            "If it has as many red as blue pairs",
+            "If all its pairs have the same colour"
           ],
-          "answer": 1,
-          "explain": "Infinite Ramsey: any $2$-coloring of the $2$-element subsets of $\\mathbb{N}$ admits an infinite subset $H\\subseteq\\mathbb{N}$ such that every pair from $H$ has the same color. The construction builds a nested sequence of vertices, each choosing a majority color among the elements after it, then extracts a color used infinitely often."
+          "answer": 3,
+          "explain": "This is the definition."
         },
         {
           "type": "mcq",
-          "q": "How is the finite Ramsey theorem usually deduced from the infinite one?",
+          "q": "A pair is red if its sum is odd, and blue otherwise. Which set is homogeneous?",
           "choices": [
-            "By directly computing every $R(s,t)$",
-            "By a compactness / König's-lemma argument: if no finite $N$ worked, the bad finite colorings assemble into an infinite coloring with no infinite monochromatic set, contradicting infinite Ramsey",
-            "The finite version does not follow from the infinite one",
-            "By the pigeonhole principle applied once"
+            "$\\{1,3,5,7\\}$",
+            "$\\{1,2,3\\}$",
+            "$\\{1,2,4\\}$",
+            "All natural numbers"
           ],
-          "answer": 1,
-          "explain": "Suppose no finite $N$ forced the configuration. Then for arbitrarily large $n$ there are colorings of $K_n$ with no monochromatic $K_s$; König's lemma (a finitely branching infinite tree has an infinite branch) stitches a compatible chain of these into a coloring of all of $\\mathbb{N}$ with no infinite monochromatic set — contradicting infinite Ramsey. So a finite $N$ must exist."
+          "answer": 0,
+          "explain": "The sum of two odd numbers is even, so all pairs are blue."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that is true about the infinite Ramsey theorem and its relation to the finite version.",
+          "type": "mcq",
+          "q": "In the proof, what is special about $a_i$?",
           "choices": [
-            "Infinite Ramsey produces an infinite homogeneous (monochromatic) set",
-            "Infinite Ramsey implies finite Ramsey via a compactness argument",
-            "The infinite version is false for some $2$-colorings of $[\\mathbb{N}]^2$",
-            "König's lemma is the bridge used to extract a finite bound from the infinite statement"
+            "It is joined to all earlier $a_j$ in the same colour.",
+            "It is joined to all numbers in red.",
+            "It is joined to all later $a_j$ in the same colour.",
+            "It is even."
           ],
-          "answer": [
-            0,
-            1,
-            3
+          "answer": 2,
+          "explain": "After $a_i$ is chosen, we only keep numbers that are joined to it in one colour."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Suppose that there are red homogeneous sets with $n$ numbers for each $n$. Is there an infinite red one?",
+          "choices": [
+            "Yes, by Ramsey's theorem",
+            "Yes, if we unite them all",
+            "Not always: with the rule about digits there is none.",
+            "No, never"
           ],
-          "explain": "Infinite Ramsey always yields an infinite monochromatic set (true), it implies the finite theorem by compactness (true), and König's lemma is the standard bridge (true). The infinite theorem holds for every $2$-coloring of $[\\mathbb{N}]^2$ — there is no counterexample — so the third option is false."
+          "answer": 2,
+          "explain": "The theorem gives an infinite set in one of the colours, but we cannot choose which one.",
+          "hint": "Remember the first rule in the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof with Kőnig's lemma use the infinite theorem?",
+          "choices": [
+            "To show that the tree is infinite",
+            "To show that each colouring has finitely many next ones",
+            "To see that the colouring given by the path cannot exist",
+            "Nowhere"
+          ],
+          "answer": 2,
+          "explain": "The path would be a colouring of all pairs without a group of $s$ points. An infinite homogeneous set contains such a group.",
+          "hint": "What contradicts the infinite path?"
+        },
+        {
+          "type": "mcq",
+          "q": "In an infinite sequence of different real numbers we colour a pair of places red if the later number is larger, and blue if it is smaller. What does the theorem say?",
+          "choices": [
+            "The sequence has an infinite part that is increasing or decreasing.",
+            "The sequence is increasing.",
+            "The sequence has a largest number.",
+            "The sequence has a limit."
+          ],
+          "answer": 0,
+          "explain": "An infinite homogeneous set of places is such a part.",
+          "hint": "What does it mean that all pairs of places are red?"
         }
       ]
     },
@@ -159,39 +309,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Van der Waerden's theorem guarantees that for large $N$, every $r$-coloring of $\\{1,\\dots,N\\}$ contains:",
+          "q": "Which numbers form an arithmetic progression?",
           "choices": [
-            "a monochromatic geometric progression",
-            "a monochromatic arithmetic progression of length $k$",
-            "a rainbow arithmetic progression",
-            "a monochromatic subset closed under multiplication"
+            "$1,2,4$",
+            "$2,3,5$",
+            "$1,4,9$",
+            "$3,7,11$"
           ],
-          "answer": 1,
-          "explain": "Van der Waerden: for every number of colors $r$ and length $k$ there is $W(r,k)$ such that any $r$-coloring of $\\{1,\\dots,N\\}$ with $N\\ge W(r,k)$ contains a monochromatic $k$-term arithmetic progression $a, a+d, \\dots, a+(k-1)d$."
+          "answer": 3,
+          "explain": "The steps are $4$ and $4$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $W(2,3)$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "$1,\\dots,8$ can be coloured without a progression, and $1,\\dots,9$ cannot."
         },
         {
           "type": "mcq",
-          "q": "Color $\\{1,2,3,4,5,6,7,8,9\\}$ by parity: odds red, evens blue. Which is a monochromatic $3$-term arithmetic progression?",
+          "q": "$W(3,3)=27$. What does this mean for $1,\\dots,26$ and three colours?",
           "choices": [
-            "$\\{1,2,3\\}$",
-            "$\\{2,4,6\\}$",
-            "$\\{1,4,7\\}$ with mixed colors",
-            "$\\{3,5,8\\}$"
+            "Each colouring has such a progression.",
+            "Some colouring has no progression with three terms in one colour.",
+            "No colouring has such a progression.",
+            "One needs $27$ colours."
           ],
           "answer": 1,
-          "explain": "$2,4,6$ is an arithmetic progression with common difference $2$, and all three are even, hence all blue — a monochromatic $3$-AP. ($1,2,3$ is an AP but mixes colors; $1,4,7$ mixes colors; $3,5,8$ is not an arithmetic progression.) Van der Waerden guarantees such a monochromatic AP must appear once the interval is long enough."
+          "explain": "$27$ is the smallest number for which a progression is forced."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$1,2,5,6$ are red and $3,4,7,8$ are blue. Which progression appears if $9$ is red?",
+          "choices": [
+            "$7,8,9$",
+            "$1,5,9$",
+            "$3,6,9$",
+            "$2,5,9$"
+          ],
+          "answer": 1,
+          "explain": "$1$, $5$ and $9$ are red and lie in equal steps.",
+          "hint": "Look for red numbers in equal steps that end with $9$."
         },
         {
           "type": "mcq",
-          "q": "What is notable about the bounds on the Van der Waerden number $W(r,k)$ produced by the classical (combinatorial) proof?",
+          "q": "Why does the proof of $W(2,3)\\le325$ need two equal blocks among the first $33$, and not only among all $65$?",
           "choices": [
-            "They are polynomial in $k$",
-            "They grow faster than any primitive-recursive function — towering, far above exponential",
-            "$W(r,k)$ is always exactly $rk$",
-            "The bounds are linear in $r$ and $k$"
+            "There are only $32$ blocks.",
+            "The first blocks are smaller.",
+            "Then the third block, at the same distance again, is still there.",
+            "So that the blocks are neighbours"
           ],
-          "answer": 1,
-          "explain": "The original double-induction proof of Van der Waerden's theorem gives Ackermann-type (non-primitive-recursive) upper bounds on $W(r,k)$. Gowers later proved a tower-free, but still enormous, bound. Even small values like $W(2,3)=9$ and $W(2,4)=35$ already grow fast, and exact values are known only for tiny parameters."
+          "answer": 2,
+          "explain": "If the two are among the first $33$, their distance is at most $32$, so the third one has at most the number $33+32=65$.",
+          "hint": "Where does the third block lie?"
+        },
+        {
+          "type": "mcq",
+          "q": "Someone colours all natural numbers with $10$ colours. What follows from van der Waerden's theorem?",
+          "choices": [
+            "Some colour contains progressions of each finite length.",
+            "Each colour contains a progression with three terms.",
+            "Some colour contains an infinite progression.",
+            "The first colour contains a progression."
+          ],
+          "answer": 0,
+          "explain": "For each length $k$ some colour has a progression with $k$ terms. One of the ten colours occurs for infinitely many $k$, and a long progression contains the shorter ones. An infinite progression need not exist.",
+          "hint": "For each length some colour works. There are only ten colours."
         }
       ]
     },
@@ -200,43 +386,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the cube $[t]^n$ of strings of length $n$ over the alphabet $\\{1,\\dots,t\\}$, a combinatorial line is:",
+          "q": "Which three words form a line in the alphabet $1,2,3$?",
           "choices": [
-            "any straight line segment in $\\mathbb{R}^n$",
-            "the set of $t$ strings obtained by fixing some coordinates and letting the remaining (at least one) wildcard coordinates run together through $1,\\dots,t$",
-            "a single fixed string",
-            "any arithmetic progression of integers"
+            "$13,22,31$",
+            "$11,12,21$",
+            "$11,23,33$",
+            "$21,22,23$"
           ],
-          "answer": 1,
-          "explain": "A combinatorial line picks a nonempty set of wildcard coordinates and some fixed values for the rest; as the wildcards run together through $1,\\dots,t$ they trace out $t$ points of $[t]^n$. For example in $[3]^2$ the strings $11,22,33$ (both coordinates wildcard) form a combinatorial line."
+          "answer": 3,
+          "explain": "It is $2{*}$. In the first set one letter goes up and the other one down."
+        },
+        {
+          "type": "numeric",
+          "q": "How many lines does the square of words with two letters from $1,2,3$ have?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "Three rows, three columns, and one diagonal."
         },
         {
           "type": "mcq",
-          "q": "Why does the Hales–Jewett theorem imply Van der Waerden's theorem?",
+          "q": "Which words belong to $1{*}{*}$ with the letters $1$ and $2$?",
           "choices": [
-            "Because every arithmetic progression is itself a cube",
-            "Because mapping a string in $[t]^n$ to the base-$t$ value $\\sum (x_i-1)t^{i-1}$ sends a combinatorial line to a $t$-term arithmetic progression, transferring a monochromatic line to a monochromatic AP",
-            "Because $[t]^n$ has more colors than $\\{1,\\dots,N\\}$",
-            "Hales–Jewett does not imply Van der Waerden"
+            "$111,112,121,122$",
+            "$112,121$",
+            "$111,222$",
+            "$111,122$"
           ],
-          "answer": 1,
-          "explain": "Pull back an $r$-coloring of $\\{0,\\dots,t^n-1\\}$ to a coloring of $[t]^n$ via the base-$t$ digit map. A combinatorial line — wildcards moving together from $1$ to $t$ — maps to $a, a+d, \\dots$ where $d=\\sum_{i\\in W}t^{i-1}$, a $t$-term arithmetic progression. A monochromatic line therefore yields a monochromatic AP, so $HJ(t,r)$ furnishes $W(r,t)$."
+          "answer": 3,
+          "explain": "Both stars get the same letter."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does a line give an arithmetic progression?",
+          "choices": [
+            "From word to word the same digits go up by $1$, so the number grows by the same step.",
+            "All words of a line begin with the same letter.",
+            "The words of a line are neighbours.",
+            "The numbers of a line are always $1,2,3$."
+          ],
+          "answer": 0,
+          "explain": "Each star adds its own power of $t$, and these are the same in each step.",
+          "hint": "What changes between two words of a line?"
         },
         {
-          "type": "multi-select",
-          "q": "Select every true statement about the Hales–Jewett theorem.",
+          "type": "numeric",
+          "q": "How many lines are there for words with $n=3$ letters from $1,2,3$? (Each place holds a letter or a star, and there is at least one star.)",
+          "answer": 37,
+          "tol": 0.000001,
+          "explain": "$4^3-3^3=64-27=37$: four possibilities for each place, without the words that have no star.",
+          "hint": "Count all patterns, then remove those without a star."
+        },
+        {
+          "type": "mcq",
+          "q": "$HJ(3,2)=4$. Which statement follows?",
           "choices": [
-            "For every $t,r$ there is a dimension $HJ(t,r)$ so that any $r$-coloring of $[t]^n$ with $n\\ge HJ(t,r)$ has a monochromatic combinatorial line",
-            "Hales–Jewett generalizes Van der Waerden",
-            "The density Hales–Jewett theorem (DHJ) strengthens it: any positive-density subset of $[t]^n$ contains a combinatorial line for large $n$",
-            "Hales–Jewett only holds for $2$ colors"
+            "$W(2,3)=81$",
+            "$W(2,3)\\ge81$",
+            "$W(2,3)\\le81$",
+            "$W(3,2)=4$"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "Hales–Jewett holds for every alphabet size $t$ and every number of colors $r$ (so the last option is false), and it generalizes Van der Waerden via the base-$t$ map. The density version (DHJ), proved by the Polymath project, replaces 'every coloring has a monochromatic line' with 'every positive-density set contains a line' and implies Szemerédi's theorem."
+          "answer": 2,
+          "explain": "$W(2,3)\\le3^4=81$. The true value is $9$, so the bound is not good.",
+          "hint": "Use $W(r,t)\\le t^{HJ(t,r)}$."
         }
       ]
     }
