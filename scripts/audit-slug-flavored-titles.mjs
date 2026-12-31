@@ -55,6 +55,7 @@ const CONNECTING = new Set([
 // Keep small and curated.
 const WHITELIST = new Set([
   'Probabilistic number theory',
+  'Topological vector spaces',
   'Naive set theory',
   'Class field theory',
   'Conformal field theory',

@@ -212,6 +212,7 @@ const STEPS = [
   { name: 'recursion-charts-unit', script: 'test-recursion-charts.mjs', fix: false },
   { name: 'integer-charts-unit', script: 'test-integer-charts.mjs', fix: false },
   { name: 'distance-charts-unit', script: 'test-distance-charts.mjs', fix: false },
+  { name: 'seminorm-charts-unit', script: 'test-seminorm-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'group-cells-unit', script: 'test-group-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },

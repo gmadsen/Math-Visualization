@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Seminorms. The figure module js/figures/seminorm-charts.mjs: a gauge, waves, unit balls, polars.
+    page: 'topological-vector-spaces.html',
+    interact: [
+      { widget: 'w-gauge', keys: '#w-gauge-board [data-mark=x]', press: Array(5).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-waves', keys: '#w-waves-m', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-balls', keys: '#w-balls-p', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-polar', keys: '#w-polar-u', press: Array(5).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-day', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-day', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-gauge#1 met', 'goal w-waves#1 met', 'goal w-balls#1 met', 'goal w-polar#1 met', 'prediction w-day#2 correct'],
+    quiz: 'tvs-spaces',
+  },
+  {
     // Distances. The figure module js/figures/distance-charts.mjs: comparison triangles, cones, thin triangles, a circle of points.
     page: 'metric-geometry.html',
     interact: [
@@ -2415,6 +2429,7 @@ const PHONE_PAGES = [
   { page: 'difference-and-functional-equations.html', phone: true, check: phoneWidthCheck },
   { page: 'probabilistic-number-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'metric-geometry.html', phone: true, check: phoneWidthCheck },
+  { page: 'topological-vector-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

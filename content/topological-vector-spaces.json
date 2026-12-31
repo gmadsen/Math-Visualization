@@ -1,0 +1,351 @@
+{
+  "topic": "topological-vector-spaces",
+  "title": "Topological vector spaces",
+  "hero": "<section class=\"hero\">\n  <h1>Topological vector spaces: when one norm is not enough</h1>\n  <p class=\"sub\">Smooth functions, test functions and distributions have a good notion of convergence, but no norm describes it. Convex sets take over, and without convexity the theory almost falls apart.</p>\n</section>",
+  "sections": [
+    {
+      "id": "spaces",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"spaces\">\n<h2>1. Vectors that can converge</h2>\n<p>What does it mean that functions $f_1,f_2,\\dots$ tend to $f$? They can converge at each point, or uniformly, or together with all their derivatives. A <a href=\"./functional-analysis.html#hilbert\">norm</a> describes only one kind of convergence, and for some of the most important spaces no norm fits. So one starts with less.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>topological vector space</strong> is a real or complex vector space $X$ with a <a href=\"./point-set-topology.html#open\">topology</a> in which single points are closed sets and in which the addition $X\\times X\\to X$ and the multiplication by numbers are continuous.</div>\n<p>Each translation $x\\mapsto x+a$ is then a homeomorphism. So the topology is known as soon as one knows the neighbourhoods of $0$. Three examples:</p>\n<ul>\n<li>Each normed space. The balls around $0$ are the basic neighbourhoods.</li>\n<li>All functions $\\mathbb R\\to\\mathbb R$ with convergence at each point. A basic neighbourhood of $0$ asks for $|f(t_1)|\\lt\\varepsilon,\\dots,|f(t_k)|\\lt\\varepsilon$ at finitely many points.</li>\n<li>All continuous functions on $\\mathbb R$, with uniform convergence on each bounded interval.</li>\n</ul>\n<p>A set $B\\subset X$ is <strong>bounded</strong> if for each neighbourhood $U$ of $0$ there is a number $t\\gt0$ with $B\\subset tU$. This makes sense without any norm.</p>\n<div class=\"note\"><strong>Theorem</strong> (Andrey Tychonoff, 1935). Each topological vector space of the finite dimension $n$ over $\\mathbb R$ is isomorphic to $\\mathbb R^n$ with its usual topology. If a topological vector space has a <a href=\"./point-set-topology.html#compact\">compact</a> neighbourhood of $0$, then its dimension is finite.</div>\n<p>Frigyes Riesz had proved the second part for normed spaces in 1918. So the whole variety begins in infinite dimension, and there compactness is rare.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./point-set-topology.html#open\">Topological spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-vector-spaces.html#gauge\">Topological vector spaces</a> · Seminorms and locally convex spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-spaces",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-spaces\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gauge\">\n<h2>2. Convex sets measure vectors</h2>\n<p>A norm gives a unit ball. One can also go the other way and start with a convex set $C$ that contains a neighbourhood of $0$. How large is a vector $x$, measured with $C$? Blow $C$ up until it reaches $x$:</p>\n$$p_C(x)=\\inf\\{\\,t\\gt0: x\\in tC\\,\\}.$$\n<p>This is the <strong>gauge</strong> of $C$, also called its Minkowski functional. Because $C$ is convex, $p_C(x+y)\\le p_C(x)+p_C(y)$, and always $p_C(tx)=t\\,p_C(x)$ for $t\\ge0$.</p>\n<p>In the figure $C$ is a disc with the radius $1$ and the centre $(c,0)$. The small spot in the middle is $0$. The dashed line is the border of $p(x)\\cdot C$. On the right you see $p$ along the straight line through $0$ and $x$: the direction of $x$ is on the right of $0$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "seminorm-charts",
+          "params": {
+            "widgetId": "w-gauge",
+            "mode": "gauge",
+            "title": "How large is a vector?",
+            "hint": "drag $x$ and choose the centre $c$ of the disc; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>A <strong>seminorm</strong> is a map $p:X\\to[0,\\infty)$ with $p(x+y)\\le p(x)+p(y)$ and $p(tx)=|t|\\,p(x)$ for all numbers $t$. It may be $0$ for a vector $x\\ne0$. The gauge of $C$ is a seminorm if $C$ is <strong>balanced</strong>: with $x$ it contains all $tx$ with $|t|\\le1$.</p>\n<div class=\"note\"><strong>Definition.</strong> A topological vector space is <strong>locally convex</strong> if each neighbourhood of $0$ contains a convex neighbourhood of $0$.</div>\n<div class=\"note\"><strong>Theorem</strong> (John von Neumann, 1935). A topological vector space is locally convex exactly if its topology comes from a family of seminorms $p_i$: then $x_n\\to x$ means $p_i(x_n-x)\\to0$ for each $i$.</div>\n<p>All examples of section 1 are locally convex. For convergence at each point the seminorms are $|f(t)|$, one for each $t$. When is one single norm enough? Andrey Kolmogorov answered this in 1934: exactly if $0$ has a neighbourhood that is convex and bounded.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-gauge",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-gauge\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-vector-spaces.html#frechet\">Topological vector spaces</a> · Fréchet spaces</div>\n    <div><a href=\"./topological-vector-spaces.html#separate\">Topological vector spaces</a> · Separation of convex sets</div>\n    <div><a href=\"./topological-vector-spaces.html#nonconvex\">Topological vector spaces</a> · Spaces without convex neighbourhoods</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "frechet",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"frechet\">\n<h2>3. Fréchet spaces</h2>\n<p>Take all functions on $[0,\\pi]$ that have derivatives of every order. They form the space $C^\\infty[0,\\pi]$. We want $f_n\\to f$ to mean that all derivatives converge uniformly. The seminorms</p>\n$$p_m(f)=\\max_{0\\le x\\le\\pi}|f^{(m)}(x)|,\\qquad m=0,1,2,\\dots$$\n<p>say exactly this. There are countably many of them, and one can pack them into one distance:</p>\n$$d(f,g)=\\sum_{m=0}^\\infty2^{-m}\\,\\frac{p_m(f-g)}{1+p_m(f-g)}.$$\n<div class=\"note\"><strong>Definition.</strong> A <strong>Fréchet space</strong> is a locally convex space whose topology comes from countably many seminorms and which is <a href=\"./real-analysis.html#metric-completeness-baire\">complete</a>.</div>\n<p>Each Banach space is one. The smooth functions form one, and so do the <a href=\"./complex-analysis.html#holomorphic-function\">holomorphic functions</a> on a region, with <a href=\"./real-analysis.html#uniform-convergence\" data-auto-inline-link=\"1\" data-concept-id=\"uniform-convergence\" data-blurb=\"Uniform vs pointwise convergence of function sequences, Weierstrass M-test, and why uniform limits preserve continuity and integrability.\">uniform convergence</a> on compact sets. The figure shows why one needs all seminorms at once. Take the waves $f_n(x)=n^{-a}\\sin nx$. On the left you see the derivative of the order $m$ of $f_n$, and on the right the sizes $p_m(f_1),p_m(f_2),\\dots$ What leaves the frame is not drawn.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "seminorm-charts",
+          "params": {
+            "widgetId": "w-waves",
+            "mode": "waves",
+            "title": "Small waves with large derivatives",
+            "hint": "choose the power $a$, the order $m$ and the number $n$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Could some clever norm replace all the $p_m$? No. Suppose that $C^\\infty[0,\\pi]$ had a bounded convex neighbourhood $U$ of $0$. On a bounded set each derivative is bounded, so by the <a href=\"./real-analysis.html#c-space-arzela\">theorem of Arzelà and Ascoli</a> each sequence in $U$ has a subsequence whose derivatives all converge uniformly. So the closure of $U$ is compact, and by section 1 the dimension is finite. But it is not.</p>\n<p>Spaces of this kind, in which closed bounded sets are compact, are called <strong>Montel spaces</strong>. The name recalls Paul Montel’s theorem on <a href=\"./complex-analysis.html#normal-families\">normal families</a> of holomorphic functions.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#c-space-arzela\">C[a,b] & the Arzelà–Ascoli theorem</a></li>\n    <li><a href=\"./real-analysis.html#metric-completeness-baire\">Metric completeness & Baire category</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-vector-spaces.html#barrels\">Topological vector spaces</a> · Barrelled spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-frechet",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-frechet\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "nonconvex",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"nonconvex\">\n<h2>4. Life without convexity</h2>\n<p>Let $0\\lt p\\lt1$. The space $\\ell^p$ consists of the sequences for which</p>\n$$\\|x\\|_p=\\bigl(|x_1|^p+|x_2|^p+\\dots\\bigr)^{1/p}$$\n<p>is finite. For $p\\lt1$ this is not a norm, because the triangle inequality fails. But $d(x,y)=\\sum|x_i-y_i|^p$ is a metric, and $\\ell^p$ is a complete topological vector space. In the figure the left side shows the unit ball for two coordinates. Its tips are $(1,0)$ and $(0,1)$, and the pink point is their middle. The right side shows the size $\\|\\cdot\\|_p$ of the average of $n$ unit vectors $e_1,\\dots,e_n$, where $e_i$ has the entry $1$ in the place $i$ and $0$ elsewhere.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "seminorm-charts",
+          "params": {
+            "widgetId": "w-balls",
+            "mode": "balls",
+            "title": "Averages that grow",
+            "hint": "choose $p$ and the number $n$ of vectors; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $p\\lt1$ the averages of unit vectors become as large as one likes. So no ball of $\\ell^p$ contains a convex neighbourhood of $0$. This has a price. The space $L^p[0,1]$ consists of the <a href=\"./measure-theory.html#measurable\" data-auto-inline-link=\"1\" data-concept-id=\"measurable-functions\" data-blurb=\"f measurable iff preimages of Borel sets are measurable; simple functions approximate measurable functions from below.\">measurable functions</a> with a finite integral $\\int_0^1|f|^p$, where functions that agree <a href=\"./measure-theory.html#lp\">almost everywhere</a> count as equal. Its metric is $\\int_0^1|f-g|^p$. For $1\\le p$ it has very many continuous linear functionals. For $p\\lt1$ it has none at all, apart from $0$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Mahlon Day, 1940). Let $0\\lt p\\lt1$. The only convex neighbourhood of $0$ in $L^p[0,1]$ is the whole space. So each continuous linear functional on it is $0$.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-day",
+            "title": "Cut, stretch and average",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "What must be shown",
+                "body": "Let $V$ be a convex neighbourhood of $0$. It contains all $g$ with $\\int|g|^p\\lt r$ for some $r\\gt0$. Take any $f$ in $L^p[0,1]$. We show that $f$ lies in $V$, however large it is.",
+                "svgInner": "<path d=\"M12,126H232\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M20.0,126L20.0,92.4L25.0,88.8L30.0,85.4L35.0,82.5L40.0,80.1L45.0,78.5L50.0,77.5L55.0,77.4L60.0,77.9L65.0,79.2L70.0,81.0L75.0,83.3L80.0,85.9L85.0,88.6L90.0,91.3L95.0,93.9L100.0,96.1L105.0,98.0L110.0,99.5L115.0,100.5L120.0,101.1L125.0,101.4L130.0,101.4L135.0,101.2L140.0,101.0L145.0,100.9L150.0,101.0L155.0,101.3L160.0,102.0L165.0,103.0L170.0,104.4L175.0,106.0L180.0,107.9L185.0,109.8L190.0,111.7L195.0,113.3L200.0,114.7L205.0,115.5L210.0,115.8L215.0,115.4L220.0,114.3L220.0,126Z\" fill=\"color-mix(in srgb, var(--yellow) 26%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"280\" y=\"84\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">f</text>"
+              },
+              {
+                "title": "Cut the function",
+                "body": "The integral of $|f|^p$ from $0$ to $t$ grows continuously with $t$. So one can cut $[0,1]$ into $n$ intervals that all have the same share. Let $f_i$ be $f$ on the interval $i$ and $0$ elsewhere. Then $f=f_1+\\dots+f_n$ and $\\int|f_i|^p=\\tfrac1n\\int|f|^p$.",
+                "svgInner": "<path d=\"M12,126H232\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M20.0,126L20.0,92.4L21.0,91.7L22.0,91.0L23.0,90.2L24.0,89.5L25.0,88.8L26.0,88.1L27.0,87.4L28.0,86.7L29.0,86.1L30.0,85.4L31.0,84.8L32.0,84.2L33.0,83.6L34.0,83.0L35.0,82.5L36.0,82.0L37.0,81.5L38.0,81.0L39.0,80.6L40.0,80.1L41.0,79.7L42.0,79.4L43.0,79.0L44.0,78.7L45.0,78.5L46.0,78.2L47.0,78.0L48.0,77.8L49.0,77.6L50.0,77.5L51.0,77.4L52.0,77.4L53.0,77.3L54.0,77.3L55.0,77.4L56.0,77.4L57.0,77.5L58.0,77.6L59.0,77.8L60.0,77.9L60.0,126Z\" fill=\"color-mix(in srgb, var(--yellow) 26%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><path d=\"M60.0,126L60.0,77.9L61.1,78.1L62.1,78.4L63.1,78.7L64.2,79.0L65.3,79.3L66.3,79.6L67.3,80.0L68.4,80.4L69.5,80.8L70.5,81.3L71.5,81.7L72.6,82.2L73.7,82.7L74.7,83.2L75.8,83.7L76.8,84.2L77.8,84.8L78.9,85.3L79.9,85.9L81.0,86.5L82.1,87.0L83.1,87.6L84.1,88.2L85.2,88.8L86.3,89.3L87.3,89.9L88.3,90.5L89.4,91.0L90.4,91.6L91.5,92.1L92.5,92.7L93.6,93.2L94.6,93.7L95.7,94.2L96.8,94.7L97.8,95.2L98.8,95.7L99.9,96.1L100.9,96.5L102.0,96.9L102.0,126Z\" fill=\"color-mix(in srgb, var(--yellow) 26%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><path d=\"M102.0,126L102.0,96.9L103.3,97.4L104.6,97.9L105.9,98.3L107.3,98.7L108.6,99.1L109.9,99.5L111.2,99.8L112.5,100.1L113.8,100.3L115.1,100.5L116.4,100.7L117.8,100.9L119.1,101.0L120.4,101.1L121.7,101.2L123.0,101.3L124.3,101.4L125.6,101.4L126.9,101.4L128.3,101.4L129.6,101.4L130.9,101.4L132.2,101.3L133.5,101.3L134.8,101.2L136.1,101.2L137.4,101.1L138.8,101.1L140.1,101.0L141.4,101.0L142.7,100.9L144.0,100.9L145.3,100.9L146.6,100.9L147.9,100.9L149.3,100.9L150.6,101.0L151.9,101.1L153.2,101.2L154.5,101.3L154.5,126Z\" fill=\"color-mix(in srgb, var(--yellow) 26%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><path d=\"M154.5,126L154.5,101.3L156.1,101.4L157.8,101.6L159.4,101.9L161.0,102.2L162.7,102.5L164.3,102.9L166.0,103.3L167.6,103.7L169.2,104.2L170.9,104.7L172.5,105.2L174.2,105.7L175.8,106.3L177.4,106.9L179.1,107.5L180.7,108.1L182.3,108.8L184.0,109.4L185.6,110.0L187.3,110.7L188.9,111.3L190.5,111.9L192.2,112.4L193.8,113.0L195.4,113.5L197.1,113.9L198.7,114.4L200.4,114.8L202.0,115.1L203.6,115.3L205.3,115.6L206.9,115.7L208.5,115.8L210.2,115.8L211.8,115.7L213.4,115.6L215.1,115.4L216.7,115.1L218.4,114.7L220.0,114.3L220.0,126Z\" fill=\"color-mix(in srgb, var(--yellow) 26%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"280\" y=\"78\" font-size=\"14\" text-anchor=\"middle\">four pieces</text><text x=\"280\" y=\"96\" font-size=\"14\" text-anchor=\"middle\">of equal size</text>",
+                "ask": {
+                  "prompt": "How should one cut $[0,1]$ into $n$ intervals?",
+                  "options": [
+                    "into intervals of the same length",
+                    "so that $f$ has the same maximum on each",
+                    "so that $\\int|f|^p$ is the same on each"
+                  ],
+                  "answer": 2,
+                  "why": "Then all pieces are equally small in $L^p$."
+                }
+              },
+              {
+                "title": "Stretch the pieces",
+                "body": "Let $g_i=n f_i$. Then $\\int|g_i|^p=n^p\\cdot\\tfrac1n\\int|f|^p=n^{p-1}\\int|f|^p$. Since $p\\lt1$, this tends to $0$. For a large $n$ all $g_i$ lie in $V$.",
+                "svgInner": "<path d=\"M12,126H232\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M20.0,126L20.0,92.4L25.0,88.8L30.0,85.4L35.0,82.5L40.0,80.1L45.0,78.5L50.0,77.5L55.0,77.4L60.0,77.9L65.0,79.2L70.0,81.0L75.0,83.3L80.0,85.9L85.0,88.6L90.0,91.3L95.0,93.9L100.0,96.1L105.0,98.0L110.0,99.5L115.0,100.5L120.0,101.1L125.0,101.4L130.0,101.4L135.0,101.2L140.0,101.0L145.0,100.9L150.0,101.0L155.0,101.3L160.0,102.0L165.0,103.0L170.0,104.4L175.0,106.0L180.0,107.9L185.0,109.8L190.0,111.7L195.0,113.3L200.0,114.7L205.0,115.5L210.0,115.8L215.0,115.4L220.0,114.3L220.0,126Z\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><path d=\"M102.0,126L102.0,9.8L103.3,11.7L104.6,13.6L105.9,15.3L107.3,16.9L108.6,18.4L109.9,19.8L111.2,21.1L112.5,22.2L113.8,23.2L115.1,24.1L116.4,24.9L117.8,25.6L119.1,26.1L120.4,26.6L121.7,27.0L123.0,27.2L124.3,27.4L125.6,27.6L126.9,27.6L128.3,27.6L129.6,27.5L130.9,27.4L132.2,27.3L133.5,27.1L134.8,26.9L136.1,26.7L137.4,26.5L138.8,26.2L140.1,26.1L141.4,25.9L142.7,25.7L144.0,25.6L145.3,25.6L146.6,25.6L147.9,25.7L149.3,25.8L150.6,26.0L151.9,26.3L153.2,26.6L154.5,27.1L154.5,126Z\" fill=\"color-mix(in srgb, var(--pink) 26%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"280\" y=\"60\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">g₃: higher,</text><text x=\"280\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">but smaller</text><text x=\"280\" y=\"100\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">in Lᵖ</text>",
+                "ask": {
+                  "prompt": "By which factor does $\\int|g|^p$ grow if one multiplies $g$ by $n$?",
+                  "options": [
+                    "$n^p$",
+                    "$n$",
+                    "$n^{1/p}$"
+                  ],
+                  "answer": 0,
+                  "why": "$|ng|^p=n^p|g|^p$. For $p\\lt1$ this is less than $n$."
+                }
+              },
+              {
+                "title": "Average",
+                "body": "$\\tfrac1n(g_1+\\dots+g_n)=f_1+\\dots+f_n=f$. An average of points of the convex set $V$ lies in $V$. So $f\\in V$. If $\\ell$ is a continuous linear functional, then $V=\\{g:|\\ell(g)|\\lt1\\}$ is such a set. So $|\\ell|\\lt1$ everywhere, and this is possible only for $\\ell=0$. $\\square$",
+                "svgInner": "<path d=\"M12,126H232\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M20.0,126L20.0,92.4L21.0,91.7L22.0,91.0L23.0,90.2L24.0,89.5L25.0,88.8L26.0,88.1L27.0,87.4L28.0,86.7L29.0,86.1L30.0,85.4L31.0,84.8L32.0,84.2L33.0,83.6L34.0,83.0L35.0,82.5L36.0,82.0L37.0,81.5L38.0,81.0L39.0,80.6L40.0,80.1L41.0,79.7L42.0,79.4L43.0,79.0L44.0,78.7L45.0,78.5L46.0,78.2L47.0,78.0L48.0,77.8L49.0,77.6L50.0,77.5L51.0,77.4L52.0,77.4L53.0,77.3L54.0,77.3L55.0,77.4L56.0,77.4L57.0,77.5L58.0,77.6L59.0,77.8L60.0,77.9L60.0,126Z\" fill=\"color-mix(in srgb, var(--green) 26%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><path d=\"M60.0,126L60.0,77.9L61.1,78.1L62.1,78.4L63.1,78.7L64.2,79.0L65.3,79.3L66.3,79.6L67.3,80.0L68.4,80.4L69.5,80.8L70.5,81.3L71.5,81.7L72.6,82.2L73.7,82.7L74.7,83.2L75.8,83.7L76.8,84.2L77.8,84.8L78.9,85.3L79.9,85.9L81.0,86.5L82.1,87.0L83.1,87.6L84.1,88.2L85.2,88.8L86.3,89.3L87.3,89.9L88.3,90.5L89.4,91.0L90.4,91.6L91.5,92.1L92.5,92.7L93.6,93.2L94.6,93.7L95.7,94.2L96.8,94.7L97.8,95.2L98.8,95.7L99.9,96.1L100.9,96.5L102.0,96.9L102.0,126Z\" fill=\"color-mix(in srgb, var(--green) 26%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><path d=\"M102.0,126L102.0,96.9L103.3,97.4L104.6,97.9L105.9,98.3L107.3,98.7L108.6,99.1L109.9,99.5L111.2,99.8L112.5,100.1L113.8,100.3L115.1,100.5L116.4,100.7L117.8,100.9L119.1,101.0L120.4,101.1L121.7,101.2L123.0,101.3L124.3,101.4L125.6,101.4L126.9,101.4L128.3,101.4L129.6,101.4L130.9,101.4L132.2,101.3L133.5,101.3L134.8,101.2L136.1,101.2L137.4,101.1L138.8,101.1L140.1,101.0L141.4,101.0L142.7,100.9L144.0,100.9L145.3,100.9L146.6,100.9L147.9,100.9L149.3,100.9L150.6,101.0L151.9,101.1L153.2,101.2L154.5,101.3L154.5,126Z\" fill=\"color-mix(in srgb, var(--green) 26%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><path d=\"M154.5,126L154.5,101.3L156.1,101.4L157.8,101.6L159.4,101.9L161.0,102.2L162.7,102.5L164.3,102.9L166.0,103.3L167.6,103.7L169.2,104.2L170.9,104.7L172.5,105.2L174.2,105.7L175.8,106.3L177.4,106.9L179.1,107.5L180.7,108.1L182.3,108.8L184.0,109.4L185.6,110.0L187.3,110.7L188.9,111.3L190.5,111.9L192.2,112.4L193.8,113.0L195.4,113.5L197.1,113.9L198.7,114.4L200.4,114.8L202.0,115.1L203.6,115.3L205.3,115.6L206.9,115.7L208.5,115.8L210.2,115.8L211.8,115.7L213.4,115.6L215.1,115.4L216.7,115.1L218.4,114.7L220.0,114.3L220.0,126Z\" fill=\"color-mix(in srgb, var(--green) 26%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"280\" y=\"78\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">the average</text><text x=\"280\" y=\"98\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">is f again</text>",
+                "ask": {
+                  "prompt": "Which property of $V$ gives $f\\in V$?",
+                  "options": [
+                    "$V$ is open",
+                    "$V$ is convex",
+                    "$V$ is bounded"
+                  ],
+                  "answer": 1,
+                  "why": "Convex sets contain the averages of their points."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-day"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The sequence space $\\ell^p$ is less extreme: the coordinate $x\\mapsto x_1$ is a continuous linear functional on it.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-nonconvex",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-nonconvex\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "separate",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"separate\">\n<h2>5. Enough functionals</h2>\n<p>Let $X'$ be the space of the continuous linear functionals on $X$, its <strong>dual</strong>. In a locally convex space it is always rich. This is the geometric form of the <a href=\"./functional-analysis.html#bigfour\">theorem of Hahn and Banach</a>.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let $X$ be a real locally convex space, $K\\subset X$ a closed convex set that is not empty, and $x\\notin K$. Then there are $\\ell\\in X'$ and a number $s$ with $\\ell(k)\\lt s\\lt\\ell(x)$ for all $k\\in K$.</div>\n<p><strong>Idea of the proof.</strong> We may move everything so that $0\\in K$. Since $K$ is closed, some convex balanced open neighbourhood $U$ of $0$ is so small that $x+U$ and $K+U$ do not meet. Let $C=K+U$, a convex set with the gauge $p$. Then $p(x)\\ge1$. On the line through $x$ let $\\ell(tx)=t\\,p(x)$. There $\\ell\\le p$. The theorem of Hahn and Banach extends $\\ell$ to all of $X$ with $\\ell\\le p$. So $\\ell\\le1$ on $C$, and $\\ell$ is continuous, because it is bounded on $U$. Since $\\ell\\ne0$, it takes a positive value somewhere on $U$, and so $\\ell$ stays below $1$ by a fixed amount on $K$. $\\square$</p>\n<p>What does one gain?</p>\n<ul>\n<li>If $x\\ne y$, there is an $\\ell\\in X'$ with $\\ell(x)\\ne\\ell(y)$.</li>\n<li>A closed convex set is the intersection of closed half spaces. In finite dimension this is the starting point of <a href=\"./convex-optimization.html#lagrangian-duality\">duality in optimization</a>.</li>\n<li>Let $M$ be a subspace. If each $\\ell\\in X'$ that vanishes on $M$ also vanishes at $x$, then $x$ lies in the closure of $M$. Many theorems on approximation are proved like this.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#bigfour\">The big four theorems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-vector-spaces.html#polar\">Topological vector spaces</a> · Polars and the bipolar theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-separate",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-separate\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "polar",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"polar\">\n<h2>6. Weak topologies and polars</h2>\n<p>One can forget the original topology and keep only the functionals. In the <strong>weak topology</strong>, $x_n\\to x$ means $\\ell(x_n)\\to\\ell(x)$ for each $\\ell\\in X'$. It is locally convex, with the seminorms $|\\ell(x)|$. By section 5 a convex set is closed exactly if it is weakly closed. In the same way each $x\\in X$ gives the seminorm $|\\ell(x)|$ on $X'$. This is the <strong>weak-* topology</strong>.</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>polar</strong> of a set $A\\subset X$ is $A^\\circ=\\{\\ell\\in X':|\\ell(x)|\\le1\\text{ for all }x\\in A\\}$.</div>\n<p>In the plane a functional is a pair of numbers: $(s,t)$ sends $(x,y)$ to $sx+ty$. In the figure $A$ is the rectangle with the corners $(\\pm a,\\pm b)$, and the green set is its polar.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "seminorm-charts",
+          "params": {
+            "widgetId": "w-polar",
+            "mode": "polar",
+            "title": "A set and its polar",
+            "hint": "choose half the width $a$ and half the height $b$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The larger $A$, the smaller $A^\\circ$. The polar of the unit ball of a normed space is the unit ball of the dual. If one forms the polar twice, one gets back almost the same set:</p>\n<div class=\"note\"><strong>Bipolar theorem.</strong> In a locally convex space the points $x$ with $|\\ell(x)|\\le1$ for all $\\ell\\in A^\\circ$ form the smallest closed, convex and balanced set that contains $A$.</div>\n<div class=\"note\"><strong>Theorem</strong> (Leonidas Alaoglu, 1940, and Nicolas Bourbaki). If $U$ is a neighbourhood of $0$ in $X$, then its polar $U^\\circ$ is compact in the weak-* topology.</div>\n<p>The second theorem returns the compactness that was lost in section 1. For a Banach space it is the theorem of <a href=\"./functional-analysis.html#banach-alaoglu\">Banach and Alaoglu</a>.</p>\n<p>Different topologies on $X$ can have the same dual $X'$. The weak one is the weakest of them. By a theorem of George Mackey and Richard Arens (1946 and 1947) there is also a strongest one: uniform convergence on all convex, balanced and weak-* compact subsets of $X'$. For all of them, the closed convex sets are the same, and also the bounded sets.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#weak\">Weak and weak-* topologies</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-vector-spaces.html#open\">Topological vector spaces</a> · Infinite-dimensional spaces in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-polar",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-polar\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "barrels",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"barrels\">\n<h2>7. The three great theorems again</h2>\n<p>Three <a href=\"./functional-analysis.html#bigfour\">main theorems on Banach spaces</a> rest on <a href=\"./real-analysis.html#metric-completeness-baire\">Baire’s theorem</a>. It needs only a complete metric. So they hold for Fréchet spaces as well:</p>\n<ul>\n<li><strong>Open mapping.</strong> A continuous linear map of a Fréchet space <em>onto</em> a Fréchet space maps open sets to open sets.</li>\n<li><strong>Closed graph.</strong> A linear map between Fréchet spaces is continuous if its graph is closed.</li>\n<li><strong>Uniform boundedness.</strong> Let $T_i$ be continuous linear maps from a Fréchet space $X$ to a locally convex space $Y$, such that for each $x$ the set of all $T_ix$ is bounded. Then for each neighbourhood $V$ of $0$ in $Y$ there is one neighbourhood $U$ of $0$ in $X$ with $T_i(U)\\subset V$ for all $i$.</li>\n</ul>\n<p>An example for the first theorem. Let $P$ be a linear differential operator with smooth coefficients, and suppose that $Pu=f$ has a smooth solution $u$ on $[0,1]$ for each smooth $f$. Then one gets an estimate for free: for each $k$ there are $m$ and $C$ such that some solution satisfies $p_j(u)\\le C\\max(p_0(f),\\dots,p_m(f))$ for all $j\\le k$. So small right sides have small solutions.</p>\n<p>What does the third theorem really need? A <strong>barrel</strong> is a closed, convex and balanced set $B$ with $X=\\bigcup_{t\\gt0}tB$. A locally convex space is <strong>barrelled</strong> if each barrel is a neighbourhood of $0$. By Baire’s theorem each Fréchet space is barrelled: the sets $B,2B,3B,\\dots$ cover it, so one of them contains an open set.</p>\n<div class=\"note\"><strong>Theorem.</strong> The statement of uniform boundedness holds for each barrelled space $X$.</div>\n<p><strong>Proof.</strong> Let $V$ be closed, convex and balanced. Then $B=\\bigcap_iT_i^{-1}(V)$ is closed, convex and balanced. For each $x$ the set of all $T_ix$ is bounded, so it lies in $tV$ for some $t$, and $x\\in tB$. So $B$ is a barrel, hence a neighbourhood of $0$, and $T_i(B)\\subset V$ for all $i$. $\\square$</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#bigfour\">The big four theorems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-vector-spaces.html#distributions\">Topological vector spaces</a> · Test functions and the kernel theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-barrels",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-barrels\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "distributions",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"distributions\">\n<h2>8. Test functions and kernels</h2>\n<p>Laurent Schwartz needed a space of functions that vanish far away and have all derivatives. For a compact set $K\\subset\\mathbb R$ let $\\mathcal D_K$ be the smooth functions that are $0$ outside of $K$. This is a Fréchet space. The <strong>test functions</strong> $\\mathcal D$ are the union of all $\\mathcal D_K$. They get the strongest locally convex topology for which each inclusion $\\mathcal D_K\\subset\\mathcal D$ is continuous.</p>\n<ul>\n<li>$\\varphi_n\\to\\varphi$ in $\\mathcal D$ means: all $\\varphi_n$ vanish outside of one common compact set, and all derivatives converge uniformly.</li>\n<li>$\\mathcal D$ is complete, but no metric gives its topology. Otherwise Baire’s theorem would apply. But $\\mathcal D$ is the union of the countably many closed subspaces $\\mathcal D_{[-n,n]}$, and none of them contains an open set.</li>\n<li>A linear map from $\\mathcal D$ to a locally convex space is continuous exactly if it is continuous on each $\\mathcal D_K$. So $\\mathcal D$ is barrelled, too.</li>\n</ul>\n<p>The dual $\\mathcal D'$ is the space of the <a href=\"./sobolev-spaces-distributions.html#test-functions\">distributions</a>. By the third point a linear map $T:\\mathcal D\\to\\mathbb R$ is one exactly if for each $K$ there are $m$ and $C$ with $|T(\\varphi)|\\le C\\max(p_0(\\varphi),\\dots,p_m(\\varphi))$ on $\\mathcal D_K$. Uniform boundedness gives a gift: if $T_n(\\varphi)$ converges for each $\\varphi$, then the limit is a distribution again.</p>\n<div class=\"note\"><strong>Kernel theorem</strong> (Schwartz, 1952). For each continuous linear map $A$ from the test functions on $\\mathbb R$ to the distributions on $\\mathbb R$ there is exactly one distribution $k$ on $\\mathbb R^2$ with $(A\\varphi)(\\psi)=k(\\psi\\otimes\\varphi)$. Here $(\\psi\\otimes\\varphi)(x,y)=\\psi(x)\\varphi(y)$.</div>\n<p>So each such map is an infinite matrix $k(x,y)$. The identity has the kernel $\\delta(x-y)$, which is not a function. For the Hilbert space $L^2(\\mathbb R)$ nothing of this kind is true with $L^2$ kernels: these give only the <a href=\"./spectral-theory.html\">Hilbert–Schmidt operators</a>. In 1955 Alexander Grothendieck found the property that makes the kernel theorem work, and called such spaces <strong>nuclear</strong>. The spaces $C^\\infty$, $\\mathcal D$ and the holomorphic functions are nuclear. A Banach space is nuclear only if its dimension is finite.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sobolev-spaces-distributions.html#test-functions\">Test functions and the space of distributions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-vector-spaces.html#open\">Topological vector spaces</a> · Infinite-dimensional spaces in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-distributions",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-distributions\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>Three old questions about infinite-dimensional spaces, and what is known about them in December 2026:</p>\n<ul>\n<li><strong>Fixed points.</strong> Does each continuous map of a compact convex set, not empty, into itself have a fixed point? In locally convex spaces it does, by a theorem of Tychonoff (1935); see the <a href=\"./fixed-point-theorems.html#schauder\">theorem of Schauder</a>. In the Scottish Book, a collection of problems from Lwów, Juliusz Schauder asked for all topological vector spaces. A proof by Robert Cauty from 2001 turned out to have a gap. In 2021 Mohamed Ennassik and Mohamed Aziz Taoudi published another proof of the general case.</li>\n<li><strong>Separable quotients.</strong> A space is <strong>separable</strong> if a countable subset is dense in it. Can each infinite-dimensional Banach space be mapped, by a continuous linear map, <em>onto</em> a separable one of infinite dimension? In October 2026 OpenAI published a manuscript, written by an AI model, that says: the usual axioms of set theory do not decide this. If the <a href=\"./forcing-and-independence.html\">continuum hypothesis</a> holds, some space has no such quotient. If the length of subsets of $\\mathbb R$ can be extended to a measure for all subsets, then every space has one. That this second assumption is free of contradictions needs a further axiom about very large sets. The first half has a proof in the computer language Lean.</li>\n<li><strong>Invariant subspaces.</strong> Let $T$ be a continuous linear operator of an infinite-dimensional space into itself. Must there be a closed subspace, other than $0$ and the whole space, that $T$ maps into itself? Aharon Atzmon found an operator without one on a nuclear Fréchet space in 1983, and Per Enflo and Charles Read found some on Banach spaces. For the separable Hilbert space the question stayed open. On 2 December 2026 the company Anthropic published a counterexample there, too, found by its AI model Claude, with a proof in Lean. Terence Tao has written an explanation of the proof.</li>\n</ul>\n<p>How sure is this? As of December 2026 we know of no refereed version of the last two results.</p>\n<p>What remains open? A <strong>basis</strong> of a Fréchet space is a sequence $b_1,b_2,\\dots$ such that each $x$ is a convergent sum $\\sum c_ib_i$ in exactly one way. Suppose that a nuclear Fréchet space has a basis, and that it is the direct sum of two closed subspaces. Does each of the two have a basis? Aleksander Pełczyński asked this around 1970. As far as we know, nobody has answered it in general.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tvs-open",
+          "html": "<div class=\"quiz\" data-concept=\"tvs-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
