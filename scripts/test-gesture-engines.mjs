@@ -369,7 +369,6 @@ const BOOT_ONLY = [
   'complex-map-2d',
   'cup-product-grid',
   'eigenvector-explorer-2d',
-  'fold-the-polygon',
   'functional-equation-mirror',
   'grid-world-mdp',
   'knot-crossing-toggle',

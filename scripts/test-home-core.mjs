@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Unit tests for the home page's logic: the titles-index builder (scripts/lib/home-index.mjs)
-// ABOUTME: and js/home-core.js — typeahead ranking, next steps from mastery, and the lucky pick.
+// ABOUTME: and js/home-core.js — typeahead ranking, next steps from mastery, and the lucky pick — and index.html's Continue.
 //
 // js/home-core.js and js/mindmap-core.js are browser IIFEs; they are loaded
 // here under a stub window, the way test-mindmap-core.mjs does. Ranking is
@@ -9,7 +9,7 @@
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildHomeIndex, homeIndexScript } from './lib/home-index.mjs';
@@ -125,4 +125,46 @@ test('pickLucky never repeats the last pick when there is a choice', () => {
   assert.deepEqual(H.pickLucky(list, null, () => 0.9999), ['c', 'w3']);
   assert.deepEqual(H.pickLucky([['a', 'w1']], 'a#w1', () => 0.5), ['a', 'w1']);
   assert.equal(H.pickLucky([], null, () => 0), null);
+});
+
+// index.html itself in jsdom, its scripts run by hand, over a store holding
+// `progress`. Returns the Continue links ([title, href]; null when hidden),
+// how many times the saved record was read, and which scripts were asked for.
+const { JSDOM } = await import(pathToFileURL(join(repoRoot, 'scripts/node_modules/jsdom/lib/api.js')).href);
+const HOME = readFileSync(join(repoRoot, 'index.html'), 'utf8');
+const HOME_INLINE = [...HOME.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('showContinue'));
+function homeContinue(progress, topics) {
+  const w = new JSDOM(HOME.replace(/<script[\s\S]*?<\/script>/g, ''), { url: 'http://localhost/index.html', runScripts: 'outside-only' }).window;
+  w.localStorage.setItem('mvnb.progress.v1', JSON.stringify(progress));
+  let reads = 0;
+  const getItem = w.Storage.prototype.getItem;
+  w.Storage.prototype.getItem = function (k) { if (k === 'mvnb.progress.v1') reads++; return getItem.call(this, k); };
+  for (const f of ['progress.js', 'mindmap-core.js', 'home-core.js']) w.eval(readFileSync(join(repoRoot, 'js', f), 'utf8'));
+  w.eval(HOME_INLINE);
+  w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+  const asked = [...w.document.querySelectorAll('head script')];
+  w.__MVConcepts = { topics };
+  for (const s of asked) s.onload();
+  const box = w.document.getElementById('continue');
+  return { reads, asked: asked.map((s) => s.getAttribute('src')),
+    links: box.hidden ? null : [...box.querySelectorAll('.steps a')].map((a) => [a.textContent, a.getAttribute('href')]) };
+}
+
+test("the home page's Continue reads the saved record once, however long the history, and suggests the same steps", () => {
+  const chain = (t, n, first = []) => ({ title: t, page: t + '.html', concepts: Array.from({ length: n }, (_, i) =>
+    ({ id: `${t}${i}`, title: `${t} ${i}`, anchor: `s${i}`, prereqs: i ? [`${t}${i - 1}`] : first })) });
+  // `a` is started, `b` is unlocked by a0, `c` waits for a concept not yet mastered.
+  const topics = { b: chain('b', 5, ['a:a0']), a: chain('a', 1500), c: chain('c', 5, ['a1499']) };
+  for (const n of [1, 50, 500]) {
+    const progress = Object.fromEntries(Array.from({ length: n }, (_, i) => [`a${i}`, { v1: true, hard: false, expert: false, at: i }]));
+    const got = homeContinue(progress, topics);
+    assert.deepEqual(got.links, [[`a ${n}`, `./a.html#s${n}`], ['b 0', './b.html#s0']]);
+    assert.equal(got.reads, 1, `${n} saved records`);
+  }
+});
+
+test('with nothing mastered, Continue stays hidden and the concept graph is not loaded', () => {
+  for (const progress of [{}, { a0: { v1: false, hard: false, expert: false } }]) {
+    assert.deepEqual(homeContinue(progress, {}), { reads: 1, asked: [], links: null });
+  }
 });

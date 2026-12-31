@@ -88,11 +88,11 @@ Five shared parts for the moves in `docs/design-principles.md` § "Teaching patt
 
 | pattern | part | the author supplies | what the part guarantees |
 |---|---|---|---|
-| commit, then reveal | `MVTeach.commit(host, {prompt, options?, answer(), explain(answer, committed), onReveal, onHide, describe?})` | the question, the options (or a figure gesture that calls `.commit(v)`), and `answer()` computed from the figure's current state | the reveal button stays disabled until the reader commits; "just show me" reveals without one; no score is kept; options are marked "your pick" / "answer" after the reveal |
+| commit, then reveal | `MVTeach.commit(host, {prompt, options?, answer(), explain(answer, committed), onReveal, onHide, describe?, hintLast?})` | the question, the options (or a figure gesture that calls `.commit(v)`), and `answer()` computed from the figure's current state | the reveal button stays disabled until the reader commits; "just show me" reveals without one; no score is kept; options are marked "your pick" / "answer" after the reveal |
 | build to a target | `MVTeach.targets(host, {targets: [{goal, check(state) → true \| what is wrong, setup?, impossible?, why}], state()})` | goals and a check that returns `true` or one sentence naming what is still wrong | every goal offers "I think this is impossible"; conceding a possible goal is answered with a hint, not accepted; an impossible goal whose check passes throws; `onSelect` runs after the new goal's check, so a redraw shows its marks |
 | find the boundary | `MVTeach.boundary(host, {label, check(), value(), format?})` | the property's check and the value being pushed | records the last value that held and the first that failed, on the transition only, and keeps it after the reader moves back |
 | contrasting cases | `MVTeach.contrast(host, {cases, viewBox, draw(g, case, i), caption?, title?})` | one `draw` used for every pane; mark what differs with `class="mv-diff"` | panes side by side, stacked below 560 px; one control redraws all panes |
-| faded worked example | `proof-scrubber` step `ask: {prompt, options, answer, why}` | the question for a step and the reasons for its answer | the step's body and diagram are withheld, and later steps unreachable, until the reader picks or asks to be shown |
+| faded worked example | `proof-scrubber` step `ask: {prompt, options, answer, why}` | the question for a step and the reasons for its answer | the step's body and diagram are withheld, and later steps unreachable, until the reader picks or asks to be shown; play stops at the question, and answering moves focus to the feedback, with "next step" after it |
 
 `MVFinSets.figure(svg, {sets, maps, onEdit})` draws finite sets as boxes of dots and functions as arrows; an editable map is changed by tapping an element, then its new image (the target set decides which map, so several editable maps can leave one set). `fig.mark({elems, arrows})` colours what a check found wrong. Most build-to-target widgets on `category-theory` are this figure plus `MVTeach.targets`.
 
@@ -102,7 +102,7 @@ What a reader does that their history should hold is published by the runtime th
 
 | `kind` | fired by, from | when | `detail` besides `kind` |
 |---|---|---|---|
-| `quiz-answer` | `js/quiz.js`, the question | every graded "check", any question type, any tier; not a check with nothing picked | `concept`, `tier` (`v1` / `hard` / `expert`), `item` (`"<tier>:<n>"`, n = the question's 1-based position in its tier), `outcome` (`correct` / `wrong`) |
+| `quiz-answer` | `js/quiz.js`, the question | every graded "check", any question type, any tier; not a check with nothing picked, a box left blank or an entry that is not a number | `concept`, `tier` (`v1` / `hard` / `expert`), `item` (`"<tier>:<n>"`, n = the question's 1-based position in its tier), `outcome` (`correct` / `wrong`) |
 | `mastery` | `js/quiz.js`, the `.quiz` | a tier of a concept becoming mastered by passing its quiz: once, after that tier's last `quiz-answer`; not when the tier was already mastered | `concept`, `tier`, `item` (the tier), `outcome` (`mastered`) |
 | `prediction` | `MVTeach.commit`, its panel; a `proof-scrubber` `ask` step, its question box; the `mobius-invert`, `mobius-lines`, `mobius-orbit`, `mobius-order`, `mobius-period`, `mobius-torus`, `mobius-weight`, `mobius-sky` and `mobius-three-points` figures, their widgets | the reveal; the step answered or shown | `widget` (the enclosing `.widget`'s id), `item` (`"<widget>"` for a commit, `"<widget>#<step>"` for an asked step, 1-based), `outcome` (`correct` / `wrong`, or `shown` for "just show me") |
 | `goal` | `MVTeach.targets`, its panel; the `mean-value-theorem`, `mobius-sphere`, `mobius-tangent` and `mobius-modular` figures, their widgets | a goal first met, or first rightly called impossible; once per goal | `widget`, `item` (`"<widget>#<goal>"`, 1-based), `outcome` (`met`) |
@@ -229,6 +229,7 @@ Every topic page loads `js/figure-fit.js`. At viewports up to 700 px wide it mea
 
 - **A `viewBox`, and labels as SVG `<text>`** (or HTML in a `foreignObject`). Canvas text is invisible to it.
 - **A figure you drag or rotate declares `touch-action:none` on the whole SVG**, not only on its handles: call `dragSurface(svg)`, or use a drag engine or `make3DDraggable`, which do it. A touch anywhere in such a figure must not scroll the page. Without it, a drag on a phone scrolls the page or pans the figure instead of moving the point.
+- **A figure run by controls outside it** (Play, a time slider) whose change spans its width carries `data-fit="whole"` on the `<svg>`: on a phone it then opens whole, with "Zoom in" for the details. A figure that is dragged or tapped opens whole without it.
 - **Size from the `viewBox`, not from the parent's width**: the SVG's parent may be the scroll box.
 
 ## Consumers
