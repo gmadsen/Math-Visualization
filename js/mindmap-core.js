@@ -206,9 +206,12 @@
   }
 
   // Lower-case, accents folded, TeX delimiters and commands dropped, so
-  // "kahler" finds "Kähler" and "infty categories" finds "$\infty$-categories".
+  // "kahler" finds "Kähler", "sierpinski" "Sierpiński" and "infty categories" finds "$\infty$-categories".
+  // Letters that do not come apart into a base letter and an accent.
+  var LETTERS = { 'ł': 'l', 'Ł': 'L', 'ø': 'o', 'Ø': 'O', 'đ': 'd', 'Đ': 'D', 'ı': 'i', 'ß': 'ss', 'æ': 'ae', 'Æ': 'AE', 'œ': 'oe', 'Œ': 'OE' };
   function fold(s) {
     return String(s || '')
+      .replace(/[łŁøØđĐıßæÆœŒ]/g, function (c) { return LETTERS[c]; })
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/\$/g, ' ').replace(/\\([a-zA-Z]+)/g, '$1').replace(/[{}^_\\]/g, ' ')
       .toLowerCase().replace(/[^a-z0-9Ͱ-Ͽ]+/g, ' ').trim();

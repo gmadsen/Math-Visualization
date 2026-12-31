@@ -1871,6 +1871,74 @@ function focusOn(sel) {
 // rendered KaTeX on the page.
 const META_PAGES = [
   {
+    // The updates of one field: chosen, kept over a reload, and undone by Back or the button.
+    page: 'updates.html',
+    check: async (page) => {
+      const rows = () => page.locator('.ru-card').count();
+      const all = await rows();
+      await page.locator('.chip[data-section-id="analysis"]').click();
+      const some = await rows();
+      assert(some > 0 && some < all, `Analysis lists ${some} of ${all} topics`);
+      await load(page, page.url());
+      assert(await rows() === some && /field=analysis/.test(page.url()), 'the field was lost on reload');
+      await page.locator('#list-state button').click();
+      assert(await rows() === all && !/field=/.test(page.url()), 'Show all fields did not');
+      await page.goBack();
+      assert(await rows() === some && await page.locator('#field').inputValue() === 'analysis', 'Back did not return to the field');
+    },
+  },
+  {
+    // The cheatsheet's search: only sections with a match stay, here and in the rail, and a command copies itself.
+    page: 'latex-cheatsheet.html',
+    katex: true,
+    check: async (page) => {
+      const shown = () => page.evaluate(() => [...document.querySelectorAll('section.cat')].filter((s) => s.offsetParent).map((s) => s.id).join());
+      const rail = () => page.locator('aside.sidetoc a[href^="#"]:visible').count();
+      const all = await rail();
+      await page.locator('#cheat-search').fill('mathbb');
+      assert(await shown() === 'fonts' && await rail() === 1, `searching mathbb shows "${await shown()}" and ${await rail()} links in the rail`);
+      const row = await page.locator('table.macros tr:visible .copy').first().boundingBox();
+      assert(row.y > 0 && row.y < 720, `the first match is at ${Math.round(row.y)} px`);
+      await page.locator('table.macros .copy:visible').nth(1).focus();
+      await page.keyboard.press('Enter');
+      await page.locator('#cheat-said.on').filter({ hasText: '\\Bbb{R}' }).waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('Enter on a command said nothing about copying it'); });
+      await page.locator('#cheat-search').fill('zzz');
+      assert(await page.locator('main button:visible', { hasText: 'Show all' }).count() === 1, 'no match does not offer exactly one way back');
+      await page.locator('#cheat-none button').click();
+      assert((await shown()).split(',').length === 10 && await rail() === all, 'the sections did not come back');
+    },
+  },
+  {
+    // Themes: titles in full with their maths set, and the address, the open theme and the focus kept together.
+    page: 'tags.html',
+    check: async (page) => {
+      const state = () => page.evaluate(() => ({ hash: location.hash, open: document.querySelector('.tag-detail.shown #td-title')?.textContent || '',
+        pressed: [...document.querySelectorAll('.tag-card[aria-pressed="true"]')].map((c) => c.dataset.tag).join(), focus: document.activeElement.id || document.activeElement.dataset.tag || '' }));
+      const settles = async (want, when) => {
+        for (let i = 0; i < 30 && JSON.stringify(await state()) !== JSON.stringify(want); i++) await page.waitForTimeout(100);
+        assert(JSON.stringify(await state()) === JSON.stringify(want), `${when}: ${JSON.stringify(await state())}`);
+      };
+      const overview = { hash: '', open: '', pressed: '', focus: 'duality' };
+      const duality = { hash: '#duality', open: 'Duality', pressed: 'duality', focus: 'td-title' };
+      await page.locator('.tag-card[data-tag="duality"]').focus();
+      await page.keyboard.press('Enter');
+      await settles(duality, 'Enter on a theme');
+      const bad = await page.locator('.td-list .ttl').evaluateAll((ts) => ts.filter((t) => t.scrollWidth > t.clientWidth + 1 || /\$/.test(t.innerText)).map((t) => t.innerText));
+      assert(!bad.length, `cut off or with raw TeX: ${bad.slice(0, 3).join('; ')}`);
+      await page.keyboard.press('Escape');
+      await settles(overview, 'Escape');
+      await page.goForward();
+      await settles(duality, 'Forward');
+      await page.locator('.tag-card[data-tag="compactness"]').click();
+      await settles({ hash: '#compactness', open: 'Compactness', pressed: 'compactness', focus: 'td-title' }, 'another theme');
+      await page.goBack();
+      await settles(duality, 'Back');
+      await page.goBack();
+      await settles(overview, 'Back to the overview');
+    },
+  },
+  {
     // The history page: one breakthrough shown by the timeline, the globe and
     // the text together; true scale; search; a chapter with its globe; lineages.
     page: 'history.html',
@@ -1906,6 +1974,32 @@ const META_PAGES = [
         .catch(() => { throw new AssertionFailure('searching for Princeton counted no matches'); });
       await current('.hx-globe').filter({ hasText: 'Princeton' }).waitFor({ timeout: 5000 })
         .catch(() => { throw new AssertionFailure('searching for Princeton did not turn the globe there'); });
+      // Without its accents a name finds the same people here and in who's who; an event there leads here, a name
+      // here to its card there, and Back restores the search and the link that was followed.
+      await page.locator('.hx-search').fill('Godel');
+      await shows('incompleteness', 'Vienna');
+      const base = page.url().replace(/[?#].*$/, '');
+      await load(page, base.replace('history.html', 'whos-who.html'));
+      await page.locator('#who-search').fill('GODEL');
+      const names = () => page.locator('.who-card:visible .wc-name').allTextContents();
+      const found = (await names()).join();
+      assert(/Kurt Gödel/.test(found), `who's who finds "${found}" for GODEL`);
+      const entry = page.locator('#who-godel a.ev');
+      await entry.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/history\.html\?event=godels-incompleteness-theorems/);
+      await shows('incompleteness', 'Vienna');
+      await page.locator('.hx-now a.hx-who').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/whos-who\.html#who-godel/);
+      await page.waitForFunction(() => document.activeElement.id === 'who-godel', null, { timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the name did not lead to its card'); });
+      await page.goBack();
+      await page.goBack();
+      await page.waitForFunction(() => document.activeElement.matches('#who-godel a.ev'), null, { timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('Back did not return to the link that was followed'); });
+      assert((await names()).join() === found, `Back shows "${(await names()).join()}", was "${found}"`);
+      await load(page, base);
       // A chapter opens, its small figures draw, and the globe beside it follows the page.
       const chapter = page.locator('#enlightenment details.era');
       await page.locator('.sidetoc a[href="#enlightenment"]').click();
@@ -2148,6 +2242,37 @@ const META_PAGES = [
         const text = (await page.locator(id).innerText()).trim();
         assert(text.length > 20, `${id} rendered no content`);
       }
+      // A due concept's Re-quiz opens its quiz, on the screen and focused, though quizzes are hidden; passing it and
+      // following the link back leaves the queue one shorter, at the row that took its place.
+      const base = page.url().replace(/[?#].*$/, '');
+      await page.evaluate(() => {
+        const at = (days) => ({ v1: true, hard: false, expert: false, at: Date.now() - days * 864e5 });
+        localStorage.setItem('mvnb.progress.v1', JSON.stringify({ countability: at(12), 'sets-functions': at(11), 'yoneda-lemma': at(10) }));
+        localStorage.setItem('mvnb.display', JSON.stringify({ quizzesHidden: true }));
+      });
+      await load(page, base);
+      const due = () => page.locator('#due-list .rv-row').evaluateAll((rows) => rows.map((r) => r.dataset.concept).join());
+      assert(await due() === 'countability,sets-functions,yoneda-lemma', `due: ${await due()}`);
+      await page.locator('#due-list [data-concept="sets-functions"] .rv-go').click();
+      await page.waitForURL(/naive-set-theory\.html\?review=sets-functions/);
+      const arrived = () => page.evaluate(() => {
+        const q = document.activeElement, r = q.getBoundingClientRect();
+        return q.dataset.concept === 'sets-functions' && r.top > 40 && r.top < 160;
+      });
+      await page.waitForLoadState('load');
+      for (let i = 0; i < 30 && !(await arrived()); i++) await page.waitForTimeout(100);
+      await page.waitForTimeout(500);
+      assert(await arrived(), 'Re-quiz did not bring the quiz to the top of the screen with the focus on it');
+      const kept = await page.evaluate(() => { MVDisplay.setScheme('paper'); MVDisplay.setScheme('default'); return JSON.parse(localStorage.getItem('mvnb.display')).quizzesHidden; });
+      assert(kept, 'arriving from the queue and changing the colours cleared the reader\'s "hide quizzes"');
+      await answerQuiz(page, 'naive-set-theory', 'sets-functions');
+      await page.locator('.quiz[data-concept="sets-functions"] a[href*="review.html"]').click();
+      await page.waitForURL(/review\.html/);
+      await page.locator('#rv-last').filter({ hasText: 'next review in 3 days' }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the queue does not say when the passed concept is next due'); });
+      assert(await due() === 'countability,yoneda-lemma', `due after passing: ${await due()}`);
+      assert(await page.evaluate(() => document.activeElement.closest('.rv-row')?.dataset.concept) === 'yoneda-lemma', 'the reader is not back at the place in the queue');
+      await load(page, base);
     },
   },
   {
@@ -2199,6 +2324,27 @@ const META_PAGES = [
       assert(under === 'back-btn', `"All tours" is covered by "${under}"`);
       await page.locator('#tour-back .back-btn').click();
       assert(await open() === '', `"All tours" left "${await open()}" open`);
+      // By keyboard: the tour's heading takes the focus; Escape and Back return to the card, where it was, adding no history.
+      const card = page.locator('.tour-card[data-tour="sato-tate"]');
+      await card.focus();
+      const at = () => page.evaluate(() => ({ y: Math.round(scrollY), focus: document.activeElement.dataset.tour || document.activeElement.closest('section.tour')?.id || '', n: history.length }));
+      const before = await at();
+      const returned = async (how) => {
+        await page.waitForTimeout(300);
+        const now = await at();
+        assert(await open() === '' && now.focus === 'sato-tate' && Math.abs(now.y - before.y) < 3, `${how} returned to ${JSON.stringify(now)}, left from ${JSON.stringify(before)}`);
+        return now;
+      };
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      const inside = await at();
+      assert(await open() === 'sato-tate' && await page.evaluate(() => document.activeElement.tagName) === 'H2' && inside.y === 0, `Enter on a card left the focus at ${JSON.stringify(inside)}`);
+      await page.keyboard.press('Escape');
+      const after = await returned('Escape');
+      assert(after.n === inside.n, 'closing a tour added a history entry');
+      await page.goForward();
+      await page.goBack();
+      await returned('Back');
     },
   },
   {
@@ -2372,6 +2518,13 @@ const PHONE_PAGES = [
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'updates.html', phone: true, meta: true, check: async (page) => {
+    await phoneWidthCheck(page);
+    await page.locator('#field').selectOption('learning-theory-and-data-science');
+    const bottom = await page.locator('.ru-card').first().evaluate((c) => c.getBoundingClientRect().bottom + scrollY);
+    assert(bottom < PHONE_VIEWPORT.height, `the first update of a field ends at ${Math.round(bottom)} px, below the first screen`);
+  } },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'search.html', phone: true, meta: true, check: searchPhoneCheck },
   { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },

@@ -100,6 +100,10 @@ test('trimmedBox ignores far-flung outliers', () => {
 
 test('fold drops accents and TeX markup', () => {
   assert.equal(M.fold('Kähler manifolds'), 'kahler manifolds');
+  // The names of who's who and the history page, as a reader without the accents types them.
+  for (const [name, typed] of [['Kurt Gödel', 'kurt godel'], ['Paul Erdős', 'PAUL ERDOS'], ['Henri Poincaré', 'henri poincare'],
+    ['Wacław Sierpiński', 'waclaw sierpinski'], ['Muḥammad ibn Mūsā al-Khwārizmī', 'muhammad ibn musa al-khwarizmi']])
+    assert.equal(M.fold(name), M.fold(typed));
   assert.equal(M.fold('$\\infty$-categories'), 'infty categories');
   assert.equal(M.fold('  '), '');
 });
