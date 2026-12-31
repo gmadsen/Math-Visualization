@@ -124,7 +124,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [x, y],
         targets: [
-          { goal: 'Find prices that prove that no plan brings more than $12$.', setup, check: () => (!oky() ? 'the prices are too low.' : near(offer(y), 12) || `they prove the bound $${tex(offer(y))}$.`), hint: 'Go down to the border of the region on the right.', why: 'All supplies cost $12$ at these prices, and each product is worth at most the supplies that it needs. So no plan can bring more than $12$.' },
+          { goal: 'Find prices that prove that no plan brings more than $12$.', setup, check: () => (!oky() ? 'the prices are too low.' : offer(y) < 12 + 1e-9 || `they prove the bound $${tex(offer(y))}$.`), hint: 'Go down to the border of the region on the right.', why: 'All supplies cost at most $12$ at these prices, and each product is worth at most the supplies that it needs. So no plan can bring more than $12$.' },
           { goal: 'Find a plan $x$ and prices $y$ with the difference $0$.', setup, check: () => wrong() || near(offer(y), income(x)) || `the difference is $${tex(offer(y) - income(x))}$.`, hint: 'Look at the corners of both regions.', why: 'The plan $(2,2)$ brings $10$, and the prices $(1,1)$ prove that nothing brings more. So this plan is the best one, and these prices give the best bound.' },
           { goal: 'Find an allowed plan and allowed prices with a negative difference.', setup, impossible: true, check: () => wrong() || offer(y) < income(x) - 1e-9 || `the difference is $${tex(offer(y) - income(x))}$.`, why: 'Each product brings at most what its supplies cost, and the plan uses at most all supplies. So the income is never larger than the cost of all supplies.' },
         ],
@@ -252,7 +252,7 @@ export const FIGURES = {
         state: () => K.map((k) => w[k]),
         targets: [
           { goal: 'Use only $0$ and $1$. Give every edge at least $1$, with the sum $3$ of all weights.', setup, check: () => (K.some((k) => w[k] === 0.5) ? 'some weight is $\\frac12$.' : rule() || T() === 3 || now()), hint: 'The triangle needs two of its vertices. Which one also has a third edge?', why: 'For example $A$, $B$ and $D$. The triangle needs two vertices, and the edge $DE$ needs one more. So $3$ is the smallest number.' },
-          { goal: 'Give every edge at least $1$, with a sum of all weights below $3$.', setup, check: () => rule() || T() < 3 || now(), hint: 'The weight $\\frac12$ is allowed. Where does it save something?', why: 'The triangle with $\\frac12$ at each vertex needs only $\\frac32$, and $D$ takes $1$. The sum is $\\frac52$.' },
+          { goal: 'Give every edge at least $1$, with a sum of all weights below $3$.', setup, check: () => rule() || T() < 3 || now(), hint: 'The weight $\\frac12$ is allowed. Where does it save something?', why: 'The triangle with $\\frac12$ at each vertex needs only $\\frac32$, and the edge $DE$ needs $1$ more. The sum is $\\frac52$.' },
           { goal: 'Give every edge at least $1$, such that the rounded weights have more than twice the sum.', setup, impossible: true, check: () => rule() || R() > 2 * T() + 1e-9 || `the rounded sum is $${R()}$, and the sum is $${tex(T())}$.`, why: 'Rounding changes a weight of at least $\\frac12$ to $1$. So each weight at most doubles, and the small ones become $0$.' },
         ],
         onSelect: () => draw(),
@@ -277,7 +277,7 @@ export const FIGURES = {
         state: () => D(),
         targets: [
           { goal: 'Find an angle below $180°$ for which the chance is exactly what the pair counts.', setup, check: () => (D() === 180 ? 'the angle is $180°$.' : near(r(), 1) || now()), hint: 'The two curves meet there.', why: 'At $90°$ both are $\\frac12$. Below $90°$ the chance is larger, above $90°$ it is smaller.' },
-          { goal: 'Make the quotient smaller than $0.88$.', setup, check: () => r() < 0.88 || now(), hint: 'Look for the largest distance between the two curves above $90°$.', why: 'Near $134°$ the chance is only about $0.8786$ of what the pair counts. This is the worst angle.' },
+          { goal: 'Make the quotient smaller than $0.88$.', setup, check: () => r() < 0.88 || now(), hint: 'The quotient is smallest a little below $135°$, not where the curves are farthest apart.', why: 'Near $134°$ the chance is only about $0.8786$ of what the pair counts. This is the worst angle.' },
           { goal: 'Make the quotient smaller than $0.87$.', setup, impossible: true, check: () => r() < 0.87 || now(), why: 'The smallest quotient over all angles is $0.8785\\ldots$ So every pair keeps on average more than $87\\%$ of its count.' },
         ],
         onSelect: () => draw(),
