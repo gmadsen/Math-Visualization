@@ -103,7 +103,7 @@
     overflow:hidden;text-overflow:ellipsis;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .hit mark{background:color-mix(in srgb, var(--yellow) 28%, transparent);
-    color:var(--yellow);padding:0 1px;border-radius:2px}
+    color:var(--yellow-soft);padding:0 1px;border-radius:2px}
   .hit .htopic{font-size:.8rem;color:var(--mute);
     font-variant-numeric:tabular-nums;letter-spacing:.02em;flex-shrink:0}
   .empty-state{color:var(--mute);padding:1.5rem .2rem;text-align:center;font-style:italic}
@@ -751,6 +751,9 @@
   }
 
   qEl.addEventListener('keydown', (e) => {
+    // These keys act on the results of what is in the field, so a query typed
+    // or pasted a moment ago is searched first.
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter') searchTyped();
     if(e.key === 'ArrowDown'){
       e.preventDefault();
       setActive(activeIndex + 1);
@@ -769,15 +772,21 @@
       }
     } else if(e.key === 'Escape'){
       qEl.value = '';
-      search('');
+      searchTyped();
     }
   });
 
   // ── debounced input ───────────────────────────────────────────────────
   let debounceId = null;
+  // Search what is in the field now, dropping any search still waiting. With
+  // the query unchanged the results, and the one chosen, stay as they are.
+  function searchTyped(){
+    clearTimeout(debounceId);
+    if(qEl.value !== currentQuery) search(qEl.value);
+  }
   qEl.addEventListener('input', () => {
-    if(debounceId) clearTimeout(debounceId);
-    debounceId = setTimeout(() => search(qEl.value), DEBOUNCE_MS);
+    clearTimeout(debounceId);
+    debounceId = setTimeout(searchTyped, DEBOUNCE_MS);
   });
 
   qEl.setAttribute('disabled', '');
