@@ -662,6 +662,21 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Kernel methods. Plane figures of js/figures/kernel-planes.mjs.
+    page: 'kernel-methods-and-rkhs.html',
+    interact: [
+      { widget: 'w-kern-lift', click: '#lf-u [data-v="yes"]' },
+      { widget: 'w-kern-gram', drag: '#w-kern-gram-board [data-key="p0"]', by: [40, 0] },
+      { widget: 'w-kern-extra', range: '#ex-t' },
+      { widget: 'w-kern-ridge', range: '#ri-l' },
+      { widget: 'w-kern-margin', drag: '#w-kern-margin-board [data-key="l"]', by: [0, 40] },
+      { widget: 'w-kern-bend', click: '#be-k [data-v="bell"]' },
+      { widget: 'w-kern-gauss', drag: '#w-kern-gauss-board [data-key="m0"]', by: [0, -20] },
+      { widget: 'w-kern-waves', range: '#wa-d' },
+    ],
+    quiz: 'km-kernels',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
