@@ -5,13 +5,13 @@
   "concepts": [
     {
       "id": "gcgt-presentations",
-      "title": "Presentations and the word problem",
+      "title": "Letters and relations",
       "anchor": "presentations",
       "prereqs": [
         "algebraic-structures",
         "quotients-homomorphisms"
       ],
-      "blurb": "A presentation $G = \\langle S \\mid R \\rangle$ realizes $G$ as the quotient of the free group $F(S)$ by the normal closure of the relators $R$. Finitely-generated means $|S| < \\infty$, finitely-presented adds $|R| < \\infty$. Tietze transformations adjust generators and relators without changing $G$, and the word problem — decide whether a word in $S^{\\pm 1}$ equals the identity — is undecidable in general (Novikov–Boone) but linear-time for hyperbolic groups.",
+      "blurb": "A presentation $\\langle a,b\\mid r_1,r_2,\\dots\\rangle$ describes a group by letters and relations. A word is $1$ exactly if its walk in the drawing of the group is closed.",
       "tags": [
         "foundation",
         "finiteness"
@@ -19,52 +19,64 @@
     },
     {
       "id": "gcgt-cayley-graph",
-      "title": "Cayley graphs and the word metric",
+      "title": "The Cayley graph",
       "anchor": "cayley",
       "prereqs": [
-        "gcgt-presentations",
-        "subgroups-cosets-lagrange"
+        "gcgt-presentations"
       ],
-      "blurb": "Given $(G, S)$ with $S$ a symmetric generating set, the Cayley graph $\\mathrm{Cay}(G, S)$ has vertex set $G$ and edges $\\{(g, gs) : s \\in S\\}$. Left multiplication by $G$ acts by graph automorphisms — the graph is vertex-transitive — and the right action of $S$ moves along edges. The word metric $d_S(g, h) = $ length of the shortest word representing $g^{-1}h$ makes $G$ a metric space, well-defined up to bilipschitz when $S$ is changed.",
+      "blurb": "The Cayley graph joins $g$ with $gs$ for each generator $s$. The length of $g$ is the number of steps from $1$; other generators change it only up to a factor.",
       "tags": [
         "group-action"
       ]
     },
     {
       "id": "gcgt-quasi-isometry",
-      "title": "Quasi-isometry and large-scale geometry",
+      "title": "Quasi-isometry",
       "anchor": "quasi-iso",
       "prereqs": [
         "gcgt-cayley-graph",
         "metric-spaces"
       ],
-      "blurb": "A map $f: X \\to Y$ between metric spaces is a $(K, C)$-quasi-isometry when $\\tfrac{1}{K}d_X(x,x') - C \\le d_Y(f(x), f(x')) \\le K\\, d_X(x,x') + C$ and $f(X)$ is $C$-dense in $Y$. The Schwarz–Milnor lemma says any two finite generating sets of $G$ produce quasi-isometric Cayley graphs, so quasi-isometric invariants — growth, ends, hyperbolicity — are intrinsic to $G$.",
+      "blurb": "A quasi-isometry changes distances at most by a factor $K$ and a constant $C$. The fundamental group of a closed Riemannian manifold looks like its universal cover.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "gcgt-growth",
-      "title": "Growth functions and Gromov's theorem",
+      "title": "Growth",
       "anchor": "growth",
       "prereqs": [
         "gcgt-cayley-graph"
       ],
-      "blurb": "The growth function $\\beta_S(n) = \\#\\{g \\in G : d_S(e, g) \\le n\\}$ counts ball volumes in the Cayley graph. Up to quasi-isometry, $\\beta$ falls into polynomial, intermediate (Grigorchuk), or exponential growth. Gromov's theorem (1981): a finitely-generated group has polynomial growth iff it is virtually nilpotent — a deep bridge between coarse geometry and group structure.",
+      "blurb": "The ball of radius $n$ grows like $n^d$ in $\\mathbb Z^d$ and like $3^n$ in $F_2$. By Gromov's theorem growth like a power means: a nilpotent subgroup of finite index.",
       "tags": [
         "classification",
         "finiteness"
       ]
     },
     {
+      "id": "gcgt-ends",
+      "title": "Ends of a group",
+      "anchor": "ends",
+      "prereqs": [
+        "gcgt-quasi-isometry"
+      ],
+      "blurb": "Remove a large ball from the Cayley graph and count the infinite pieces. In the limit a finitely generated group has $0$, $1$, $2$ or infinitely many ends.",
+      "tags": [
+        "classification"
+      ]
+    },
+    {
       "id": "gcgt-hyperbolic-groups",
-      "title": "Gromov-hyperbolic groups",
+      "title": "Hyperbolic groups",
       "anchor": "hyperbolic",
       "prereqs": [
         "gcgt-quasi-isometry",
-        "fundamental-group"
+        "fundamental-group",
+        "hyperbolic-metric"
       ],
-      "blurb": "$G$ is $\\delta$-hyperbolic when every geodesic triangle in $\\mathrm{Cay}(G,S)$ is $\\delta$-thin: each side lies in the $\\delta$-neighborhood of the union of the other two. Equivalent to negative curvature in the large. Consequences: word and conjugacy problems solvable in linear time, finitely many conjugacy classes of torsion, a well-defined boundary $\\partial G$ at infinity, and quasi-isometric rigidity in many cases.",
+      "blurb": "A group is hyperbolic if all triangles in its Cayley graph are thin: each side stays within a fixed distance $\\delta$ of the two others. Free groups are, $\\mathbb Z^2$ is not.",
       "tags": [
         "classification",
         "compactness"
@@ -72,14 +84,13 @@
     },
     {
       "id": "gcgt-applications",
-      "title": "Applications and frontiers",
+      "title": "The word problem",
       "anchor": "applications",
       "prereqs": [
         "gcgt-hyperbolic-groups",
-        "gcgt-growth",
-        "adjacency-and-laplacian"
+        "comp-halting-problem"
       ],
-      "blurb": "Decision problems (word/conjugacy/isomorphism), Mostow rigidity for lattices in rank-one Lie groups, CAT(0) cube complexes and Agol's resolution of the virtual Haken conjecture, mapping class groups of surfaces, and expanders built from Cayley graphs of $\\mathrm{SL}_2(\\mathbb{F}_p)$ — geometric group theory now sits at the crossroads of topology, combinatorics, and theoretical computer science.",
+      "blurb": "Dehn's method decides which words are $1$ in a hyperbolic group. By Novikov and Boone no program can do this for all finitely presented groups.",
       "tags": [
         "classification",
         "group-action"
