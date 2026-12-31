@@ -822,6 +822,96 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Statistical learning theory. Plane figures of js/figures/learning-planes.mjs.
+    page: 'statistical-learning-theory.html',
+    interact: [
+      { widget: 'w-sl-gap', drag: '#w-sl-gap-board [data-key="a"]', by: [40, 0] },
+      { widget: 'w-sl-luck', click: '#lu-k [data-v="1000"]' },
+      { widget: 'w-sl-split', drag: '#w-sl-split-board [data-key="d"]', by: [0, 50] },
+      { widget: 'w-sl-grow', click: '#gr-k [data-v="half"]' },
+      { widget: 'w-sl-band', drag: '#w-sl-band-board [data-key="e"]', by: [0, -40] },
+      { widget: 'w-sl-noise', click: '#w-sl-noise-board [data-key="s2"]' },
+      { widget: 'w-sl-wiggle', click: '#wi-go [data-v="new"]' },
+      { widget: 'w-sl-shrink', drag: '#w-sl-shrink-board [data-key="z"]', by: [-40, 0] },
+    ],
+    quiz: 'slt-erm',
+  },
+  {
+    // Mathematical statistics. Plane figures of js/figures/statistics-planes.mjs.
+    page: 'mathematical-statistics.html',
+    interact: [
+      { widget: 'w-ms-aim', drag: '#w-ms-aim-board [data-key="t"]', by: [-60, 0] },
+      { widget: 'w-ms-fit', drag: '#w-ms-fit-board [data-key="m"]', by: [40, 0] },
+      { widget: 'w-ms-curve', click: '#cu-n [data-v="160"]' },
+      { widget: 'w-ms-floor', click: '#fl-k [data-v="peak"]' },
+      { widget: 'w-ms-choose', click: '#w-ms-choose-board [data-key="o5"]' },
+      { widget: 'w-ms-test', drag: '#w-ms-test-board [data-key="c"]', by: [40, 0] },
+      { widget: 'w-ms-cover', click: '#co-go [data-v="new"]' },
+      { widget: 'w-ms-agree', click: '#ag-go [data-v="t10"]' },
+      { widget: 'w-ms-delta', drag: '#w-ms-delta-board [data-key="p"]', by: [40, 0] },
+    ],
+    quiz: 'ms-estimators',
+  },
+  {
+    // Random walks. Plane figures of js/figures/walk-planes.mjs.
+    page: 'random-walks-and-mixing.html',
+    interact: [
+      { widget: 'w-rw-spread', click: '#sp-go [data-v="step"]' },
+      { widget: 'w-rw-balance', click: '#w-rw-balance-board [data-key="w2"]' },
+      { widget: 'w-rw-tell', click: '#w-rw-tell-board [data-key="n0"]' },
+      { widget: 'w-rw-lazy', range: '#la-p' },
+      { widget: 'w-rw-modes', click: '#mo-go [data-v="step"]' },
+      { widget: 'w-rw-bridge', click: '#w-rw-bridge-board [data-key="e13"]' },
+      { widget: 'w-rw-meet', click: '#me-r [data-v="turns"]' },
+      { widget: 'w-rw-cards', click: '#w-rw-cards-board [data-key="l4"]' },
+      { widget: 'w-rw-accept', range: '#ac-r' },
+    ],
+    quiz: 'rw-markov-chains',
+  },
+  {
+    // Large deviations. Plane figures of js/figures/rare-planes.mjs.
+    page: 'large-deviations.html',
+    interact: [
+      { widget: 'w-ld-tail', click: '#ta-x [data-v="0.8"]' },
+      { widget: 'w-ld-touch', drag: '#w-ld-touch-board [data-key="t"]', by: [40, 0] },
+      { widget: 'w-ld-shapes', drag: '#w-ld-shapes-board [data-key="x"]', by: [40, 0] },
+      { widget: 'w-ld-triangle', drag: '#w-ld-triangle-board [data-key="v"]', by: [-20, -40] },
+      { widget: 'w-ld-sticky', drag: '#w-ld-sticky-board [data-key="x"]', by: [-40, 0] },
+      { widget: 'w-ld-path', drag: '#w-ld-path-board [data-key="b"]', by: [0, -40] },
+      { widget: 'w-ld-escape', click: '#es-go [data-v="new"]' },
+    ],
+    quiz: 'ld-cramer-theorem',
+  },
+  {
+    // High-dimensional geometry. Plane figures of js/figures/highdim-planes.mjs.
+    page: 'high-dimensional-geometry.html',
+    interact: [
+      { widget: 'w-hd-corner', range: '#co-n' },
+      { widget: 'w-hd-shell', drag: '#w-hd-shell-board [data-key="r"]', by: [30, 0] },
+      { widget: 'w-hd-strip', drag: '#w-hd-strip-board [data-key="t"]', by: [-20, 0] },
+      { widget: 'w-hd-slice', click: '#sl-n [data-v="100"]' },
+      { widget: 'w-hd-squash', click: '#sq-n [data-v="30"]' },
+      { widget: 'w-hd-steady', click: '#sd-f [data-v="length"]' },
+      { widget: 'w-hd-grow', drag: '#w-hd-grow-board [data-key="t"]', by: [20, 0] },
+      { widget: 'w-hd-nearest', click: '#ne-n [data-v="100"]' },
+    ],
+    quiz: 'hdg-sphere-concentration',
+  },
+  {
+    // Stochastic processes and martingales. Plane figures of js/figures/martingale-planes.mjs.
+    page: 'stochastic-processes-and-martingales.html',
+    interact: [
+      { widget: 'w-sp-known', click: '#w-sp-known-board [data-key="o1"]' },
+      { widget: 'w-sp-fair', drag: '#w-sp-fair-board [data-key="HH"]', by: [0, -20] },
+      { widget: 'w-sp-rule', click: '#ru-k [data-v="first"]' },
+      { widget: 'w-sp-walls', drag: '#w-sp-walls-board [data-key="b"]', by: [0, 26] },
+      { widget: 'w-sp-drift', click: '#dr-go [data-v="up"]' },
+      { widget: 'w-sp-settle', click: '#se-k [data-v="urn"]' },
+      { widget: 'w-sp-cloud', click: '#cl-k [data-v="square"]' },
+    ],
+    quiz: 'sp-filtrations',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
