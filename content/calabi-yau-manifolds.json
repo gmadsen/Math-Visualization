@@ -1,24 +1,28 @@
 {
   "topic": "calabi-yau-manifolds",
   "title": "Calabi–Yau manifolds",
-  "hero": "<section class=\"hero\">\n  <h1>Calabi–Yau manifolds</h1>\n  <p class=\"sub\">Ricci-flat Kähler manifolds, the Hodge diamond, mirror symmetry, and what string theorists do at night.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Calabi–Yau manifolds</h1>\n  <p class=\"sub\">On a torus there is a differential form without zeros and without poles. On most complex manifolds there is none. The compact manifolds that have one are called Calabi–Yau manifolds. They carry a special metric, their shapes can be measured by integrals, and they seem to come in pairs.</p>\n</section>",
   "sections": [
     {
-      "id": "definition",
+      "id": "forms",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"definition\">\n<h2>1. Definition: Ricci-flat Kähler manifolds</h2>\n\n<p>A <strong>Calabi–Yau manifold</strong> is a compact complex Kähler manifold $X$ of complex dimension $n$ satisfying any (hence all) of the following equivalent conditions:</p>\n\n<ul>\n  <li>The first Chern class vanishes: $c_1(X) = 0 \\in H^2(X, \\mathbb{Z})$ (modulo torsion).</li>\n  <li>The canonical bundle is trivial: $K_X = \\Omega^n_X \\cong \\mathcal{O}_X$.</li>\n  <li>There is a nowhere-vanishing global holomorphic $n$-form $\\Omega \\in H^0(X, \\Omega^n_X)$.</li>\n  <li>The holonomy of the Kähler metric is contained in $\\mathrm{SU}(n)$ (rather than the larger $\\mathrm{U}(n)$).</li>\n</ul>\n\n<p>Some authors strengthen the definition by also requiring $h^{i,0}(X) = 0$ for $0 < i < n$, which excludes complex tori (so that ‘CY 3-fold’ in the strong sense means simply-connected with $\\pi_1 = 0$). We use the broad definition unless noted. <em>Torsion caveat:</em> if one only requires $c_1(X) = 0 \\in H^2(X, \\mathbb{R})$, then $K_X$ is forced to be a torsion line bundle (some power $K_X^{\\otimes m} \\cong \\mathcal{O}_X$) but need not be trivial. Enriques surfaces have $c_1 = 0 \\in H^2(X, \\mathbb{R})$ with $K_X^{\\otimes 2} \\cong \\mathcal{O}_X$ and $K_X \\not\\cong \\mathcal{O}_X$; bielliptic surfaces are similar. The four bullets above are equivalent on the nose only with the integral / mod-torsion form of the first bullet.</p>\n\n<p>The names attached to this object are not interchangeable. <em>Calabi's conjecture</em> (1954) asked whether every Kähler class on a manifold with $c_1 = 0$ contains a Ricci-flat representative. <em>Yau's theorem</em> (1976) proved it: there is a unique Ricci-flat Kähler metric in each Kähler cohomology class. The bridge from algebra ($c_1 = 0$, a topological cohomological condition) to geometry (an actual Einstein metric, $\\mathrm{Ric} = 0$) is the central fact of the subject. Note: <strong>Ricci-flat is not flat</strong> — a K3 surface has nonzero Riemann curvature, only its trace vanishes.</p>\n\n"
+          "html": "<section id=\"forms\">\n<h2>1. A form without zeros and poles</h2>\n<p>Let $X$ be a complex manifold of dimension $1$, for example the sphere $\\mathbb C\\cup\\{\\infty\\}$. In a coordinate $z$ a <em>meromorphic form</em> is $\\omega=f(z)\\,dz$ with a meromorphic function $f$. A zero of $f$ of order $k$ has the order $k$, and a pole of order $k$ has the order $-k$. The order does not depend on the coordinate. Can we find a form on the sphere without any zeros and poles?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "calabi-yau-canonical-degree",
+          "slug": "calabi-planes",
           "params": {
-            "widgetId": "w-cy-canonical",
-            "title": "Why degree $n+1$ in $\\mathbb{P}^n$?",
-            "hint": "slide $n$ to see when adjunction makes a hypersurface CY",
-            "bodyMarkup": "  <svg id=\"svg-cy-canonical\" viewBox=\"0 0 520 220\" width=\"520\" height=\"220\"><title>Adjunction formula visualizer for hypersurfaces in projective space</title></svg>\n  <div class=\"row\">\n    <label for=\"cy-n\">ambient dimension $n$</label>\n    <input type=\"range\" id=\"cy-n\" min=\"2\" max=\"6\" step=\"1\" value=\"4\">\n    <span class=\"small\" id=\"cy-n-val\">n = 4</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"cy-d\">degree $d$</label>\n    <input type=\"range\" id=\"cy-d\" min=\"1\" max=\"10\" step=\"1\" value=\"5\">\n    <span class=\"small\" id=\"cy-d-val\">d = 5</span>\n  </div>\n  <div class=\"readout\" id=\"out-cy-canonical\"></div>",
-            "bodyScript": "  const svg = $(\"#svg-cy-canonical\");\n  const out = $(\"#out-cy-canonical\");\n  const nEl = $(\"#cy-n\"), dEl = $(\"#cy-d\");\n  const nValEl = $(\"#cy-n-val\"), dValEl = $(\"#cy-d-val\");\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const n = +nEl.value, d = +dEl.value;\n    nValEl.textContent = \"n = \" + n;\n    dValEl.textContent = \"d = \" + d;\n    const k = d - n - 1; // K_X = O(d-n-1)|_X\n\n    // axis showing K_X bundle line\n    const cx = 60, cy = 110, w = 420;\n    svg.appendChild(SVG(\"line\",{x1:cx,y1:cy,x2:cx+w,y2:cy,stroke:\"var(--line)\",\"stroke-width\":1}));\n    // tick marks for k = -5..5\n    for(let t=-5;t<=5;t++){\n      const x = cx + w/2 + t*32;\n      svg.appendChild(SVG(\"line\",{x1:x,y1:cy-5,x2:x,y2:cy+5,stroke:\"var(--mute)\",\"stroke-width\":1}));\n      const tx = SVG(\"text\",{x:x,y:cy+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      tx.textContent = t;\n      svg.appendChild(tx);\n    }\n    const lbl = SVG(\"text\",{x:cx+w/2,y:cy-32,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"twist k of K_X = O(k)|_X\";\n    svg.appendChild(lbl);\n    // colored zones\n    svg.appendChild(SVG(\"rect\",{x:cx,y:cy-12,width:w/2 - 16,height:24,fill:\"var(--cyan)\",\"fill-opacity\":0.15}));\n    svg.appendChild(SVG(\"rect\",{x:cx+w/2+16,y:cy-12,width:w/2 - 16,height:24,fill:\"var(--pink)\",\"fill-opacity\":0.15}));\n    const tFano = SVG(\"text\",{x:cx+w/4,y:cy-50,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--cyan)\"});\n    tFano.textContent = \"Fano (k < 0)\";\n    svg.appendChild(tFano);\n    const tGT = SVG(\"text\",{x:cx+3*w/4,y:cy-50,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--pink)\"});\n    tGT.textContent = \"general type (k > 0)\";\n    svg.appendChild(tGT);\n    const tCY = SVG(\"text\",{x:cx+w/2,y:cy-50,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--yellow)\"});\n    tCY.textContent = \"CY\";\n    svg.appendChild(tCY);\n\n    // marker for current k\n    const mx = cx + w/2 + Math.max(-5, Math.min(5, k))*32;\n    svg.appendChild(SVG(\"circle\",{cx:mx,cy:cy,r:8,fill:k===0?\"var(--yellow)\":(k<0?\"var(--cyan)\":\"var(--pink)\"),stroke:\"var(--ink)\",\"stroke-width\":1.5}));\n\n    // verdict\n    let verdict;\n    if(k === 0) verdict = \"CY: K_X trivial, holomorphic n-form Ω exists.\";\n    else if(k < 0) verdict = \"Fano: K_X^{-1} ample, X positively curved on average.\";\n    else verdict = \"general type: K_X ample, X is hyperbolic-ish.\";\n\n    out.textContent = `Smooth degree-${d} hypersurface X in P^${n} (dim X = ${n-1}).\\n` +\n      `Adjunction: K_X = O(d - n - 1)|_X = O(${k})|_X.\\n` +\n      `${verdict}`;\n  }\n  nEl.oninput = draw; dEl.oninput = draw;\n  draw();"
+            "widgetId": "w-cy-poles",
+            "title": "Zeros and poles of a form",
+            "hint": "choose the exponents $a$ and $b$ in $\\omega=z^a(z-1)^b\\,dz$",
+            "figure": "poles",
+            "controls": "<div class=\"row\"><label for=\"cy-a\">$a$</label><input id=\"cy-a\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The exponent a\"><span id=\"cy-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cy-b\">$b$</label><input id=\"cy-b\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The exponent b\"><span id=\"cy-b-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -26,20 +30,29 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-cy-canonical"
+          "type": "raw",
+          "html": "<p>We cannot. Near $\\infty$ we use the coordinate $u=1/z$, and then $dz=-u^{-2}\\,du$. So $z^a(z-1)^b\\,dz$ has the order $-a-b-2$ at $\\infty$, and the sum of all orders is $-2$. The same is true for each meromorphic form on the sphere, since two forms differ by a function, and a meromorphic function has as many zeros as poles.</p>\n<p>Now take a torus $\\mathbb C/\\Lambda$, where $\\Lambda$ is a lattice. The form $dz$ does not change if we add an element of $\\Lambda$ to $z$. So it is a form on the torus, and it has no zeros and no poles! On a compact Riemann surface of <strong>genus</strong> $g$, that is, with $g$ holes, the sum of the orders is always $2g-2$ (<a href=\"./riemann-surfaces.html#divisors\">canonical degree</a>). So a form without zeros and poles is only possible for $g=1$.</p>\n<p>In this chapter we look for such forms in higher dimensions.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The widget above is the entire content of the adjunction formula for hypersurfaces: a smooth degree-$d$ hypersurface in $\\mathbb{P}^n$ has $K_X = \\mathcal{O}(d - n - 1)|_X$, and CY corresponds to the single equality $d = n+1$. This narrow window is why the cubic in $\\mathbb{P}^2$ (genus 1), the quartic in $\\mathbb{P}^3$ (K3), and the quintic in $\\mathbb{P}^4$ (the canonical CY 3-fold) appear together — they are the Calabi–Yau hypersurfaces of dimensions 1, 2, 3.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\">Kähler differentials $\\Omega^1_{X/k}$</a></li>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "definition",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"definition\">\n<h2>2. What is a Calabi–Yau manifold?</h2>\n<p>Let $X$ be a compact complex manifold of dimension $n$. In coordinates $z_1,\\dots,z_n$ a <strong>holomorphic $n$-form</strong> is</p>\n<p style=\"text-align:center\">$\\displaystyle \\Omega=f(z)\\,dz_1\\wedge\\dots\\wedge dz_n$</p>\n<p>with a holomorphic function $f$. If we change the coordinates, then $f$ is multiplied by <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of the derivative. So these forms are the sections of a line bundle, the <strong>canonical bundle</strong> $K_X$. If there is a form $\\Omega$ without zeros, then each other form is a function times $\\Omega$. This means that $K_X$ is trivial.</p>\n<p>We also need a metric that fits to the complex structure. A <strong>Kähler metric</strong> is given by a positive matrix $g_{j\\bar k}$ in coordinates, such that the 2-form $\\omega=i\\sum g_{j\\bar k}\\,dz_j\\wedge d\\bar z_k$ is closed. Each submanifold of a projective space has such a metric. Its class $[\\omega]$ in $H^2(X;\\mathbb R)$ is the <strong>Kähler class</strong>. It is not $0$, because the integral of $\\omega^n$ is a positive multiple of the volume.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Calabi–Yau manifold</strong> is a compact complex manifold that has a Kähler metric and a holomorphic $n$-form without zeros.</div>\n<p>Some authors ask in addition that $X$ is simply connected, or that there are no holomorphic $p$-forms except $0$ for $0\\lt p\\lt n$. Then the torus is excluded. We say <em>strict</em> Calabi–Yau manifold if the second condition holds and $n\\ge2$.</p>\n<p><strong>The topological condition.</strong> The <a href=\"./characteristic-classes.html#chern\">first Chern class</a> of $X$ is $c_1(X)=-c_1(K_X)$. So on a Calabi–Yau manifold $c_1(X)=0$. The converse is not quite true. If a Kähler manifold has $c_1(X)=0$ in $H^2(X;\\mathbb R)$, then some power $K_X^{m}$ is trivial, but perhaps not $K_X$ itself. An example is an <em>Enriques surface</em>, the quotient of a certain Calabi–Yau surface by a map without fixed points that sends $\\Omega$ to $-\\Omega$. If $X$ is simply connected, then the converse is true.</p>\n<p><strong>The metric.</strong> The <a href=\"./riemannian-geometry.html#ricci\">Ricci curvature</a> says how volumes change along geodesics. For a Kähler metric it is given by the 2-form</p>\n<p style=\"text-align:center\">$\\displaystyle \\rho=-i\\,\\partial\\bar\\partial\\log\\det(g_{j\\bar k}) .$</p>\n<p>This form is closed, and its class is always $2\\pi c_1(X)$, for each Kähler metric. So if there is a metric with $\\rho=0$, then $c_1(X)=0$ in $H^2(X;\\mathbb R)$. Calabi asked in 1954 whether the converse holds.</p>\n<div class=\"ok\"><strong>Theorem (Yau, 1977).</strong> Let $X$ be a compact Kähler manifold with $c_1(X)=0$ in $H^2(X;\\mathbb R)$. Then each Kähler class contains exactly one metric with Ricci curvature $0$.</div>\n<p><strong>What must be solved?</strong> Let $\\Omega$ be a form without zeros. In coordinates $\\Omega=f\\,dz_1\\wedge\\dots\\wedge dz_n$. If the volume form $\\omega^n$ is a constant multiple of $\\pm i^{n}\\,\\Omega\\wedge\\bar\\Omega$, with the sign that makes it positive, then $\\det(g_{j\\bar k})=c\\,|f|^2$. Since $f$ is holomorphic without zeros, $\\partial\\bar\\partial\\log|f|^2=0$, and so $\\rho=0$. Each metric in the class of $\\omega$ has the form $\\omega+i\\partial\\bar\\partial\\varphi$ with a real function $\\varphi$. So we look for $\\varphi$ with</p>\n<p style=\"text-align:center\">$\\displaystyle (\\omega+i\\,\\partial\\bar\\partial\\varphi)^n=e^F\\omega^n ,$</p>\n<p>where the function $F$ is given and the total volumes agree. This is a nonlinear partial differential equation. Calabi proved that there is at most one solution, up to a constant. Yau proved that there is one. For $n=1$ the equation is linear, and it is easy to solve.</p>\n<p>Ricci curvature $0$ does not mean that the metric is flat. A compact flat manifold is covered by a torus, so its Euler characteristic is $0$. In section 5 we meet Calabi–Yau manifolds with other Euler characteristics. No simple formula is known for the metric on such a manifold, if it is strict. For some K3 surfaces a <a href=\"https://arxiv.org/abs/2610.11077\">preprint of October 2026</a> writes the metric as an infinite series.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#examples\">Calabi–Yau manifolds</a> · Examples: elliptic curves, K3, the quintic</div>\n    <div><a href=\"./calabi-yau-manifolds.html#hodge\">Calabi–Yau manifolds</a> · The Hodge diamond</div>\n    <div><a href=\"./donaldson-thomas-and-gw-invariants.html#moduli-ideal-sheaves\">Donaldson–Thomas &amp; Gromov–Witten invariants</a> · Moduli of ideal sheaves on a Calabi–Yau threefold</div>\n    <div><a href=\"./kahler-geometry.html#calabi-yau\">Kähler geometry</a> · Ricci-flat Kähler and the Calabi conjecture</div>\n    <div><a href=\"./mirror-symmetry.html#gw\">Mirror symmetry</a> · A-model: Gromov–Witten invariants</div>\n    <div><a href=\"./mirror-symmetry.html#syz\">Mirror symmetry</a> · Strominger–Yau–Zaslow fibrations</div>\n    <div class=\"more\">… and 2 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -48,7 +61,67 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\">Kähler differentials $\\Omega^1_{X/k}$</a></li>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#examples\">Calabi–Yau manifolds</a> · Examples: elliptic curves, K3, the quintic</div>\n    <div><a href=\"./calabi-yau-manifolds.html#hodge\">Calabi–Yau manifolds</a> · The Hodge diamond</div>\n    <div><a href=\"./donaldson-thomas-and-gw-invariants.html#moduli-ideal-sheaves\">Donaldson–Thomas &amp; Gromov–Witten invariants</a> · Moduli of ideal sheaves on a Calabi–Yau threefold</div>\n    <div><a href=\"./kahler-geometry.html#calabi-yau\">Kähler geometry</a> · Ricci-flat Kähler and the Calabi conjecture</div>\n    <div><a href=\"./mirror-symmetry.html#gw\">Mirror symmetry</a> · A-model: Gromov–Witten invariants</div>\n    <div><a href=\"./mirror-symmetry.html#syz\">Mirror symmetry</a> · Strominger–Yau–Zaslow fibrations</div>\n    <div class=\"more\">… and 2 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "adjunction",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"adjunction\">\n<h2>3. Equations in projective space</h2>\n<p>Where do we find examples? Let $X$ be the set of zeros of a homogeneous polynomial $F$ of degree $d$ in $\\mathbb P^N$, and let $X$ be smooth. Then $X$ has the dimension $N-1$. We construct a form on it.</p>\n<p>In the part $\\mathbb C^N$ of $\\mathbb P^N$ with coordinates $x_1,\\dots,x_N$ the manifold is given by $f(x_1,\\dots,x_N)=0$. Where $\\partial f/\\partial x_N\\ne0$, we can use $x_1,\\dots,x_{N-1}$ as coordinates on $X$. There we take</p>\n<p style=\"text-align:center\">$\\displaystyle \\Omega=\\frac{dx_1\\wedge\\dots\\wedge dx_{N-1}}{\\partial f/\\partial x_N} .$</p>\n<p>On $X$ we have $\\sum\\frac{\\partial f}{\\partial x_j}\\,dx_j=0$. Therefore we get the same form, up to a sign, if we leave out another coordinate $x_j$ and divide by $\\partial f/\\partial x_j$. Since $X$ is smooth, at each point one of these derivatives is not $0$. So $\\Omega$ has neither zeros nor poles in $\\mathbb C^N$.</p>\n<p>What happens at infinity? As in section 1 we use $u=1/x_1$ and $v_j=x_j/x_1$. The numerator $dx_1\\wedge\\dots\\wedge dx_{N-1}$ gets the factor $u^{-N}$, and the derivative of $f$ has the degree $d-1$, so it gets the factor $u^{-(d-1)}$. Together this is $u^{d-1-N}$: the form has the order $d-N-1$ at infinity.</p>\n<div class=\"ok\"><strong>Adjunction formula.</strong> For a smooth hypersurface $X$ of degree $d$ in $\\mathbb P^N$\n<p style=\"text-align:center\">$\\displaystyle K_X\\cong\\mathcal O(d-N-1)|_X .$</p></div>\n<p>Here $\\mathcal O(k)$ is the line bundle whose sections are the homogeneous polynomials of degree $k$, if $k\\ge0$. For $k\\lt0$ it has no sections except $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "calabi-planes",
+          "params": {
+            "widgetId": "w-cy-degree",
+            "title": "The degree decides",
+            "hint": "choose the projective space $\\mathbb P^N$ and the degree $d$; each cell contains $d-N-1$",
+            "figure": "degree",
+            "controls": "<div class=\"row\"><label for=\"cy-n\">$N$</label><input id=\"cy-n\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The dimension N\"><span id=\"cy-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cy-d\">$d$</label><input id=\"cy-d\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The degree d\"><span id=\"cy-d-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a smooth hypersurface is a Calabi–Yau manifold exactly if $d=N+1$. The first cases are the cubic curves in $\\mathbb P^2$, the quartic surfaces in $\\mathbb P^3$ and the quintic threefolds in $\\mathbb P^4$.</p>\n<p>Compare the neighbours. If $d\\le N$, then $K_X$ is negative, and there is no holomorphic form of top degree except $0$. For example a conic in the plane is a sphere. If $d\\ge N+2$, then $K_X$ is positive. There are $\\binom{d-1}N$ independent forms: we can multiply $\\Omega$ by each polynomial of degree $\\le d-N-1$ in $x_1,\\dots,x_N$. But each of these forms has zeros. Between the two worlds there is only one degree. The three cases also have different metrics: positive, zero and negative Ricci curvature.</p>\n<p><strong>Several equations.</strong> If $X$ is given by $k$ equations of degrees $d_1,\\dots,d_k$ in $\\mathbb P^N$ and is smooth of dimension $N-k$, then $K_X=\\mathcal O(d_1+\\dots+d_k-N-1)|_X$. For example two cubics in $\\mathbb P^5$ give a Calabi–Yau threefold.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,17 +130,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hodge\">\n<h2>2. The Hodge diamond</h2>\n\n<p>The cohomology of any compact Kähler manifold decomposes (Hodge decomposition) as $H^k(X, \\mathbb{C}) = \\bigoplus_{p+q=k} H^{p,q}(X)$, with $H^{p,q}(X) = H^q(X, \\Omega^p_X)$. The numbers $h^{p,q} = \\dim H^{p,q}$ form the <strong>Hodge diamond</strong>, displayed as a square rotated $45°$ with $h^{p,q}$ at position $(p, q)$. Two general symmetries hold for any Kähler manifold:</p>\n\n<ul>\n  <li><strong>Hodge symmetry</strong>: $h^{p,q} = h^{q,p}$ (complex conjugation swaps the two summands).</li>\n  <li><strong>Serre duality</strong>: $h^{p,q} = h^{n-p, n-q}$ (pair via $\\wedge \\Omega$ on a CY, or via $K_X$ in general).</li>\n</ul>\n\n<p>For a CY $n$-fold, triviality of $K_X$ collapses Serre duality to the symmetry of the diamond about its centre. In addition, $h^{n,0} = h^{0,0} = 1$ (the holomorphic volume form $\\Omega$ generates $H^0(K_X)$, and <a href=\"./point-set-topology.html#connected\" data-auto-inline-link=\"1\" data-concept-id=\"connectedness\" data-blurb=\"No separation into disjoint nonempty opens; path-connected implies connected; components partition the space.\">connectedness</a> gives $h^{0,0} = 1$). <a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">Compactness</a> plus connectedness force the corners. For a strict (simply-connected) CY 3-fold the diamond looks like:</p>\n\n"
+          "html": "<section id=\"hodge\">\n<h2>4. The Hodge diamond</h2>\n<p>On a compact Kähler manifold each class in $H^k(X;\\mathbb C)$ can be split into parts with $p$ factors $dz$ and $q$ factors $d\\bar z$, where $p+q=k$. This is the <a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Hodge decomposition</a>. The dimension of the part of type $(p,q)$ is the <strong>Hodge number</strong> $h^{p,q}$. So the Betti numbers are</p>\n<p style=\"text-align:center\">$\\displaystyle b_k=\\sum_{p+q=k}h^{p,q} .$</p>\n<p>The number $h^{p,0}$ is the dimension of the space of holomorphic $p$-forms. We write the Hodge numbers as a diamond, with one row for each $k$. On each compact Kähler manifold there are two symmetries:</p>\n<ul>\n<li>$h^{p,q}=h^{q,p}$, by complex conjugation;</li>\n<li>$h^{p,q}=h^{n-p,n-q}$, by Poincaré duality.</li>\n</ul>\n<p><strong>What is special for Calabi–Yau manifolds?</strong> First, $h^{n,0}=1$: each holomorphic $n$-form is a holomorphic function times $\\Omega$, and on a compact connected manifold this function is constant. Second, $h^{p,0}=h^{n-p,0}$. By <a href=\"./sheaf-cohomology.html#serre\">Serre duality</a> the space $H^q(X,\\mathcal O)$ is dual to $H^{n-q}(X,K_X)$, and here $K_X=\\mathcal O$.</p>\n<p>Let $X$ be a strict Calabi–Yau threefold. Then $h^{1,0}=h^{2,0}=0$, and only two numbers remain free, $h^{1,1}$ and $h^{2,1}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "calabi-yau-hodge-diamond",
+          "slug": "calabi-planes",
           "params": {
-            "widgetId": "w-hodge-diamond",
-            "title": "Hodge diamond explorer",
-            "hint": "click an example, or move sliders to set $h^{1,1}$ / $h^{2,1}$",
-            "bodyMarkup": "  <svg id=\"svg-hodge-diamond\" viewBox=\"0 0 520 360\" width=\"520\" height=\"360\"><title>Calabi–Yau Hodge diamond visualizer</title></svg>\n  <div class=\"row\">\n    <button data-ex=\"quintic\" class=\"active\">Quintic 3-fold</button>\n    <button data-ex=\"mirror\">Mirror quintic</button>\n    <button data-ex=\"K3\">K3 (n=2)</button>\n    <button data-ex=\"elliptic\">Elliptic curve (n=1)</button>\n  </div>\n  <div class=\"row\">\n    <label for=\"hd-n\">complex dim $n$</label>\n    <input type=\"range\" id=\"hd-n\" min=\"1\" max=\"3\" step=\"1\" value=\"3\">\n    <span class=\"small\" id=\"hd-n-val\">n = 3</span>\n  </div>\n  <div class=\"row\" id=\"hd-row-h11\">\n    <label for=\"hd-h11\">$h^{1,1}$</label>\n    <input type=\"range\" id=\"hd-h11\" min=\"1\" max=\"200\" step=\"1\" value=\"1\">\n    <span class=\"small\" id=\"hd-h11-val\">1</span>\n  </div>\n  <div class=\"row\" id=\"hd-row-h21\">\n    <label for=\"hd-h21\">$h^{2,1}$</label>\n    <input type=\"range\" id=\"hd-h21\" min=\"0\" max=\"200\" step=\"1\" value=\"101\">\n    <span class=\"small\" id=\"hd-h21-val\">101</span>\n  </div>\n  <div class=\"readout\" id=\"out-hodge\"></div>",
-            "bodyScript": "  const svg = $(\"#svg-hodge-diamond\");\n  const out = $(\"#out-hodge\");\n  const nEl = $(\"#hd-n\"), h11El = $(\"#hd-h11\"), h21El = $(\"#hd-h21\");\n  const nValEl = $(\"#hd-n-val\"), h11ValEl = $(\"#hd-h11-val\"), h21ValEl = $(\"#hd-h21-val\");\n  const row11 = $(\"#hd-row-h11\"), row21 = $(\"#hd-row-h21\");\n  const exBtns = $$(\"[data-ex]\", $(\"#w-hodge-diamond\"));\n\n  function diamond(n, h11, h21){\n    // returns h[p][q] for 0<=p,q<=n\n    const h = Array.from({length:n+1}, ()=>Array(n+1).fill(0));\n    // corners\n    h[0][0] = h[n][n] = 1;\n    h[n][0] = h[0][n] = 1;\n    if(n === 1){\n      // elliptic curve: 1, 1, 1, 1\n      h[0][0]=1; h[1][1]=1; h[1][0]=1; h[0][1]=1;\n    } else if(n === 2){\n      // K3: 1; 0,0; 1,20,1; 0,0; 1\n      // sliders interpret h11\n      h[0][0]=1; h[2][2]=1; h[2][0]=1; h[0][2]=1;\n      h[1][0]=0; h[0][1]=0; h[2][1]=0; h[1][2]=0;\n      h[1][1]=h11;\n    } else if(n === 3){\n      h[0][0]=1; h[3][3]=1; h[3][0]=1; h[0][3]=1;\n      h[1][0]=0; h[0][1]=0; h[3][2]=0; h[2][3]=0;\n      h[2][0]=0; h[0][2]=0; h[3][1]=0; h[1][3]=0;\n      h[1][1]=h11; h[2][2]=h11;\n      h[2][1]=h21; h[1][2]=h21;\n    }\n    return h;\n  }\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const n = +nEl.value, h11 = +h11El.value, h21 = +h21El.value;\n    nValEl.textContent = \"n = \" + n;\n    h11ValEl.textContent = h11;\n    h21ValEl.textContent = h21;\n    row21.style.display = (n === 3) ? \"\" : \"none\";\n    row11.style.display = (n >= 2) ? \"\" : \"none\";\n\n    const h = diamond(n, h11, h21);\n    const cx = 260, cy = 180;\n    const step = 56;\n    // draw grid: each entry at (p-q, p+q) rotated 45°\n    for(let p=0;p<=n;p++){\n      for(let q=0;q<=n;q++){\n        // diamond coordinates: x = (p-q)*step/2, y = ((p+q) - n)*step  (down = increasing degree)\n        const x = cx + (p - q) * step;\n        const y = cy + ((p + q) - n) * step / 1.2;\n        const isCorner = (p===0&&q===0)||(p===n&&q===n)||(p===n&&q===0)||(p===0&&q===n);\n        const isCentre = (p===Math.floor(n/2)&&q===Math.ceil(n/2)) || (p===Math.ceil(n/2)&&q===Math.floor(n/2));\n        const fill = h[p][q]===0?\"var(--panel2)\":(isCorner?\"var(--yellow)\":(isCentre?\"var(--violet)\":\"var(--cyan)\"));\n        const op = h[p][q]===0?0.3:1;\n        const c = SVG(\"circle\",{cx:x,cy:y,r:18,fill,\"fill-opacity\":op,stroke:\"var(--line)\",\"stroke-width\":1});\n        svg.appendChild(c);\n        const t = SVG(\"text\",{x:x,y:y+5,\"text-anchor\":\"middle\",\"font-size\":13,\"font-weight\":600,fill:h[p][q]===0?\"var(--mute)\":\"var(--on-accent)\"});\n        t.textContent = h[p][q];\n        svg.appendChild(t);\n        // small superscript label (p,q)\n        const lab = SVG(\"text\",{x:x,y:y-22,\"text-anchor\":\"middle\",\"font-size\":9,fill:\"var(--mute)\"});\n        lab.textContent = `(${p},${q})`;\n        svg.appendChild(lab);\n      }\n    }\n\n    // Euler characteristic\n    let chi = 0;\n    for(let p=0;p<=n;p++) for(let q=0;q<=n;q++) chi += ((p+q)%2===0?1:-1)*h[p][q];\n    let bs = [];\n    for(let k=0;k<=2*n;k++){\n      let b = 0;\n      for(let p=Math.max(0,k-n); p<=Math.min(n,k); p++) b += h[p][k-p];\n      bs.push(b);\n    }\n    out.textContent = `n = ${n}. Betti numbers b_k for k=0..${2*n}: ${bs.join(\", \")}.\\n` +\n      `Euler characteristic χ = ${chi}` +\n      (n===3?` = 2(h¹¹ − h²¹) = 2(${h11} − ${h21}) = ${2*(h11-h21)}.`:\".\");\n  }\n\n  function applyEx(name){\n    if(name === \"quintic\"){ nEl.value = 3; h11El.value = 1; h21El.value = 101; }\n    else if(name === \"mirror\"){ nEl.value = 3; h11El.value = 101; h21El.value = 1; }\n    else if(name === \"K3\"){ nEl.value = 2; h11El.value = 20; h21El.value = 0; }\n    else if(name === \"elliptic\"){ nEl.value = 1; h11El.value = 1; h21El.value = 0; }\n    exBtns.forEach(b => b.classList.toggle(\"active\", b.dataset.ex === name));\n    draw();\n  }\n\n  exBtns.forEach(b => b.onclick = () => applyEx(b.dataset.ex));\n  nEl.oninput = h11El.oninput = h21El.oninput = () => { exBtns.forEach(b => b.classList.remove(\"active\")); draw(); };\n  draw();"
+            "widgetId": "w-cy-diamond",
+            "title": "The diamond of a threefold",
+            "hint": "choose $h^{1,1}$ and $h^{2,1}$; tap a number to see which others are equal to it by symmetry",
+            "figure": "diamond",
+            "controls": "<div class=\"row\"><label for=\"cy-ha\">$h^{1,1}$</label><input id=\"cy-ha\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number h 1,1\"><span id=\"cy-ha-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cy-hb\">$h^{2,1}$</label><input id=\"cy-hb\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number h 2,1\"><span id=\"cy-hb-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -75,20 +152,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-hodge-diamond"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> A strict Calabi–Yau threefold has the Betti numbers $1,\\,0,\\,h^{1,1},\\,2+2h^{2,1},\\,h^{1,1},\\,0,\\,1$, and\n<p style=\"text-align:center\">$\\displaystyle \\chi(X)=2\\,(h^{1,1}-h^{2,1}) .$</p></div>\n<p>Both numbers have a geometric meaning.</p>\n<ul>\n<li>The Kähler classes form an open set in the real part of $H^{1,1}$. So $h^{1,1}$ is the number of parameters for the <strong>size</strong> of $X$: the volumes of curves and surfaces in it.</li>\n<li>The number $h^{2,1}$ is the number of complex parameters for the <strong>shape</strong> of $X$, the complex structure. Here is the reason. Small changes of the complex structure are described by $H^1(X,T_X)$, where $T_X$ is the tangent bundle. If we insert a vector into $\\Omega$, we get a form of degree $n-1$. Since $\\Omega$ has no zeros, this gives an isomorphism of $T_X$ with the bundle of the holomorphic $(n-1)$-forms. So $\\dim H^1(X,T_X)=h^{n-1,1}$, and this is $h^{2,1}$ for $n=3$.</li>\n</ul>\n<p>For general manifolds not every direction in $H^1(X,T_X)$ comes from a family. For Calabi–Yau manifolds it always does. This was proved by Bogomolov, Tian and Todorov.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Move the sliders to read off Betti numbers and Euler characteristic. The most loaded fact: for a CY 3-fold the diamond is determined by just two integers $h^{1,1}$ and $h^{2,1}$, with $\\chi(X) = 2(h^{1,1} - h^{2,1})$. The mirror-pair button flips them — we will return to this in §5.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Hodge numbers $h^{p,q}(X)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#mirror\">Calabi–Yau manifolds</a> · Mirror symmetry: swapping the diamond</div>\n    <div><a href=\"./calabi-yau-manifolds.html#period\">Calabi–Yau manifolds</a> · Periods and Picard–Fuchs</div>\n    <div><a href=\"./mirror-symmetry.html#statement\">Mirror symmetry</a> · The mirror pair statement</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -97,7 +166,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Hodge numbers $h^{p,q}(X)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#mirror\">Calabi–Yau manifolds</a> · Mirror symmetry: swapping the diamond</div>\n    <div><a href=\"./calabi-yau-manifolds.html#period\">Calabi–Yau manifolds</a> · Periods and Picard–Fuchs</div>\n    <div><a href=\"./mirror-symmetry.html#statement\">Mirror symmetry</a> · The mirror pair statement</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -106,17 +195,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"examples\">\n<h2>3. Examples: elliptic curves, K3, the quintic</h2>\n\n<p>The Calabi–Yau condition is restrictive enough that the early examples are isolated landmarks rather than a continuum.</p>\n\n<h3>Dimension 1: elliptic curves</h3>\n<p>A smooth projective curve has trivial canonical bundle iff $\\deg K_C = 2g-2 = 0$, i.e. $g = 1$. Over $\\mathbb{C}$ every such curve is a complex torus $\\mathbb{C}/\\Lambda$ — the simplest CY. There is a 1-parameter family parametrised by $\\tau \\in \\mathbb{H}/\\mathrm{SL}_2(\\mathbb{Z})$, the moduli space of complex structures. See <a href=\"./elliptic-curves.html#complex\">elliptic curves</a>.</p>\n\n<h3>Dimension 2: K3 surfaces</h3>\n<p>The name is Kummer–Kähler–Kodaira (with a nod to the mountain). A <strong>K3 surface</strong> is a simply-connected compact complex surface with $K_X \\cong \\mathcal{O}_X$. The standard projective example is a smooth quartic in $\\mathbb{P}^3$ — adjunction gives $K_X = \\mathcal{O}(4-3-1) = \\mathcal{O}$. All K3 surfaces are diffeomorphic; the Hodge diamond is fixed:</p>\n<pre style=\"font-family:ui-monospace,monospace;font-size:.95rem;color:var(--cyan);text-align:center;line-height:1.6;background:var(--inset);padding:.6rem;border-radius:6px;\">\n            1\n          0   0\n        1  20  1\n          0   0\n            1\n</pre>\n<p>and $\\chi = 24$, $b_2 = 22$ (with intersection form $E_8(-1)^2 \\oplus U^3$, the famous K3 lattice). Unlike elliptic curves, K3s come in a 20-dimensional moduli space of complex structures.</p>\n\n<h3>Dimension 3: the quintic and its zoo</h3>\n<p>The <strong>quintic 3-fold</strong> $\\{f_5(x_0,\\ldots,x_4) = 0\\} \\subset \\mathbb{P}^4$ is the prototypical CY 3-fold, with Hodge numbers $(h^{1,1}, h^{2,1}) = (1, 101)$, hence $\\chi = -200$. The 101-dimensional space of complex structures on the quintic is parameterised, modulo $\\mathrm{PGL}_5$ action on the equation, by a $101$-dimensional variety. Other complete-intersection CY 3-folds in products of projective spaces give thousands of distinct Hodge-number pairs; even more come from hypersurfaces in toric Fano 4-folds (Batyrev–Borisov), whose enumeration produced the famous Kreuzer–Skarke list of $\\sim 473$ million reflexive 4D polytopes.</p>\n\n"
+          "html": "<section id=\"examples\">\n<h2>5. The first examples</h2>\n<p>To calculate the Hodge numbers of a hypersurface, we first need its Euler characteristic. By the <a href=\"./characteristic-classes.html#chern\">theory of Chern classes</a> it is the number $\\int_Xc_{\\dim X}(X)$. Let $h$ be the class of a hyperplane. The total Chern class of $\\mathbb P^N$ is $(1+h)^{N+1}$. The normal bundle of $X$ is $\\mathcal O(d)|_X$ with the class $1+dh$. So</p>\n<p style=\"text-align:center\">$\\displaystyle c(X)=1+c_1(X)+c_2(X)+\\dots=\\frac{(1+h)^{N+1}}{1+dh} ,$</p>\n<p>where we expand $\\frac1{1+dh}=1-dh+d^2h^2-\\dots$. Finally $\\int_Xh^{N-1}=d$, because a line meets $X$ in $d$ points.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "calabi-yau-hypersurface-zoo",
+          "slug": "calabi-planes",
           "params": {
-            "widgetId": "w-cy-zoo",
-            "title": "CY hypersurface zoo",
-            "hint": "click a tile to see its Hodge data",
-            "bodyMarkup": "  <svg id=\"svg-cy-zoo\" viewBox=\"0 0 520 280\" width=\"520\" height=\"280\"><title>Calabi–Yau hypersurface examples table</title></svg>\n  <div class=\"readout\" id=\"out-cy-zoo\"></div>",
-            "bodyScript": "  const svg = $(\"#svg-cy-zoo\");\n  const out = $(\"#out-cy-zoo\");\n  const examples = [\n    { id:\"E\", name:\"Elliptic curve\", eq:\"cubic in P²\", n:1, h:[[1,1],[1,1]], chi:0, mod:\"j-invariant (1-dim)\" },\n    { id:\"K3\", name:\"K3 surface\", eq:\"quartic in P³\", n:2, h11:20, chi:24, mod:\"20-dim complex structures\" },\n    { id:\"Q\", name:\"Quintic 3-fold\", eq:\"deg 5 in P⁴\", n:3, h11:1, h21:101, chi:-200, mod:\"101-dim complex structures\" },\n    { id:\"M\", name:\"Mirror quintic\", eq:\"orbifold of quintic\", n:3, h11:101, h21:1, chi:200, mod:\"1-dim complex structures\" },\n    { id:\"CICY\", name:\"Complete intersection\", eq:\"e.g. (3,3) in P⁵\", n:3, h11:1, h21:73, chi:-144, mod:\"73-dim\" },\n    { id:\"T\", name:\"Tian–Yau 3-fold\", eq:\"non-simply-connected\", n:3, h11:14, h21:23, chi:-18, mod:\"non-toric\" }\n  ];\n  const cols = 3, rows = 2, w = 160, h = 110;\n  let active = \"Q\";\n\n  function draw(){\n    svg.innerHTML = \"\";\n    examples.forEach((ex, i) => {\n      const r = Math.floor(i/cols), c = i%cols;\n      const x = 20 + c * (w+10), y = 20 + r * (h+10);\n      const sel = ex.id === active;\n      const rect = SVG(\"rect\",{x,y,width:w,height:h,rx:8,\n        fill: sel ? \"var(--violet)\" : \"var(--panel2)\",\n        \"fill-opacity\": sel ? 0.35 : 1,\n        stroke: sel ? \"var(--violet)\" : \"var(--line)\",\n        \"stroke-width\": sel ? 2 : 1});\n      rect.style.cursor = \"pointer\";\n      rect.onclick = () => { active = ex.id; draw(); };\n      svg.appendChild(rect);\n      const t1 = SVG(\"text\",{x:x+w/2,y:y+22,\"text-anchor\":\"middle\",\"font-size\":13,\"font-weight\":600,fill:\"var(--ink)\"});\n      t1.textContent = ex.name;\n      svg.appendChild(t1);\n      const t2 = SVG(\"text\",{x:x+w/2,y:y+42,\"text-anchor\":\"middle\",\"font-size\":11,fill:sel ? \"var(--ink)\" : \"var(--mute)\"});\n      t2.textContent = ex.eq;\n      svg.appendChild(t2);\n      const t3 = SVG(\"text\",{x:x+w/2,y:y+66,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--ink)\"});\n      t3.textContent = \"complex dim \" + ex.n;\n      svg.appendChild(t3);\n      let bottom = \"\";\n      if(ex.n === 3) bottom = \"(h¹¹, h²¹) = (\" + ex.h11 + \", \" + ex.h21 + \")\";\n      else if(ex.n === 2) bottom = \"h¹¹ = \" + ex.h11 + \", χ = \" + ex.chi;\n      else bottom = \"torus C/Λ\";\n      const t4 = SVG(\"text\",{x:x+w/2,y:y+88,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\"});\n      t4.textContent = bottom;\n      svg.appendChild(t4);\n    });\n    const ex = examples.find(e => e.id === active);\n    if(ex.n === 3){\n      out.textContent = `${ex.name} — ${ex.eq}.\\n(h¹¹, h²¹) = (${ex.h11}, ${ex.h21}), χ = ${ex.chi}.\\nModuli of complex structures: ${ex.mod}.`;\n    } else if(ex.n === 2){\n      out.textContent = `${ex.name} — ${ex.eq}.\\nh¹¹ = ${ex.h11}, χ = ${ex.chi}, b₂ = 22.\\nModuli: ${ex.mod}.`;\n    } else {\n      out.textContent = `${ex.name} — ${ex.eq}.\\nDiamond: 1; 1, 1; 1. χ = 0. Moduli: ${ex.mod}.`;\n    }\n  }\n  draw();"
+            "widgetId": "w-cy-chern",
+            "title": "Calculate the Euler characteristic",
+            "hint": "choose $N$ and $d$; the boxes contain the coefficients of $1,h,h^2,\\dots$",
+            "figure": "chern",
+            "controls": "<div class=\"row\"><label for=\"cy-cn\">$N$</label><input id=\"cy-cn\" type=\"range\" min=\"2\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The dimension N\"><span id=\"cy-cn-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cy-cd\">$d$</label><input id=\"cy-cd\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The degree d\"><span id=\"cy-cd-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -124,16 +217,35 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-cy-zoo"
+          "type": "raw",
+          "html": "<p><strong>Dimension 1.</strong> A Calabi–Yau curve has $2g-2=0$, so it is a torus $\\mathbb C/\\Lambda$. All of them can be written as cubic curves (<a href=\"./elliptic-curves.html#complex\">elliptic curves</a>).</p>\n<p><strong>Dimension 2.</strong> Let $X$ be a smooth quartic in $\\mathbb P^3$. A theorem of Lefschetz says that a smooth hypersurface has the same cohomology as $\\mathbb P^N$ in all degrees below its dimension. So $b_1=0$. From $\\chi=24$ we get $b_2=22$, and with $h^{2,0}=h^{0,2}=1$ there remains $h^{1,1}=20$. A compact complex surface with $b_1=0$ and trivial $K_X$ is called a <strong>K3 surface</strong>. All K3 surfaces are diffeomorphic. As complex manifolds they form a family with $20$ parameters.</p>\n<p>How many of them are quartics? A polynomial of degree $4$ in four variables has $35$ coefficients. The invertible $4\\times4$ matrices act on them, and this group has the dimension $16$. So quartics have only $35-16=19$ parameters. One is missing: a general K3 surface does not lie in a projective space at all.</p>\n<p><strong>Dimension 3.</strong> Let $X$ be a smooth quintic in $\\mathbb P^4$. By Lefschetz's theorem $b_1=0$ and $b_2=1$, so $h^{1,1}=1$. From $\\chi=-200=2(1-h^{2,1})$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle h^{1,1}=1,\\qquad h^{2,1}=101 .$</p>\n<p>Let us check this by counting. A polynomial of degree $5$ in five variables has $\\binom94=126$ coefficients, and the invertible $5\\times5$ matrices have the dimension $25$. The difference is $126-25=101$. It agrees!</p>\n<p><strong>A construction from a torus.</strong> Let $T=\\mathbb C^2/\\Lambda$ be a complex torus of dimension $2$. The map $z\\mapsto-z$ has $16$ fixed points, the points with $2z=0$. The form $dz_1\\wedge dz_2$ does not change under this map, because there are two signs. So it gives a form on the quotient. But at the $16$ points the quotient is singular. There it looks like the cone $uv=w^2$, with $u=z_1^2$, $v=z_2^2$, $w=z_1z_2$. We can replace the top of the cone by a sphere, whose points are the directions $z_2/z_1$ in $\\mathbb C^2$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The pattern continues: in every dimension, hypersurfaces of degree $n+1$ in $\\mathbb{P}^n$ give CY $(n-1)$-folds, and complete intersections of multidegrees $(d_1, \\ldots, d_k)$ in $\\mathbb{P}^{n}$ are CY iff $\\sum d_i = n+1$. Toric methods extend this further. What is striking — and largely <em>conjectural</em> — is whether the list of distinct CY 3-folds is finite (Yau's finiteness conjecture). At present several hundred million reflexive polytope examples are known with no obvious upper bound.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "calabi-planes",
+          "params": {
+            "widgetId": "w-cy-kummer",
+            "title": "Repair sixteen points",
+            "hint": "tap a point to replace it by a sphere, or use the buttons",
+            "figure": "kummer",
+            "controls": "<div class=\"row\" id=\"cy-all\" role=\"group\" aria-label=\"Change all points\"><span class=\"small\">all points</span><button type=\"button\" data-v=\"all\">replace by spheres</button><button type=\"button\" data-v=\"none\">back to points</button></div>"
+          }
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bezout.html#higherdim\">Bézout in higher dimensions</a></li>\n    <li><a href=\"./riemann-surfaces.html#intro\">Riemann surfaces as 1D complex manifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>The Euler characteristic.</strong> The torus has $\\chi=0$. Without the $16$ points it has $\\chi=-16$, and each point of the quotient comes from two points, which gives $-8$. With $16$ spheres we get $-8+16\\cdot2=24$.</p>\n<p><strong>Does the form have zeros on the spheres?</strong> Near a sphere we use the coordinates $s=z_1^2$ and $t=z_2/z_1$. Then $z_2=tz_1$ and</p>\n<p style=\"text-align:center\">$\\displaystyle dz_1\\wedge dz_2=z_1\\,dz_1\\wedge dt=\\tfrac12\\,ds\\wedge dt .$</p>\n<p>So there are no zeros. The result is a K3 surface, called a <strong>Kummer surface</strong>. It also shows how the metric looks if the spheres are small: nearly flat, except near $16$ points.</p>\n<p><strong>The same in dimension 3.</strong> Take the product of three copies of the torus that has a symmetry of order $3$, and divide by the rotation of all three factors by $120^\\circ$. The form $dz_1\\wedge dz_2\\wedge dz_3$ is multiplied by $(e^{2\\pi i/3})^3=1$. There are $27$ fixed points, and each one is replaced by a $\\mathbb P^2$. So $\\chi=\\frac{0-27}3+27\\cdot3=72$. This manifold, which we call $Z$, has $h^{1,1}=36$ and $h^{2,1}=0$. Its complex structure cannot be changed by small steps.</p>\n<p><strong>How many are there?</strong> Equations in more general spaces, the <a href=\"./toric-varieties.html#mirror\">toric varieties</a>, give a very long list. Kreuzer and Skarke found $473\\,800\\,776$ polytopes, and each of them leads to Calabi–Yau threefolds. In this list there are $30\\,108$ different pairs $(h^{1,1},h^{2,1})$. It is not known whether the number of topological types of Calabi–Yau threefolds is finite.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -142,7 +254,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bezout.html#higherdim\">Bézout in higher dimensions</a></li>\n    <li><a href=\"./riemann-surfaces.html#intro\">Riemann surfaces as 1D complex manifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -151,17 +275,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"period\">\n<h2>4. Periods and Picard–Fuchs</h2>\n\n<p>Fix a CY $n$-fold $X_0$ and deform it through a family $\\pi: \\mathcal{X} \\to S$ over a base $S$ (a disc $\\Delta$ for now). Each fibre $X_t$ has a holomorphic $n$-form $\\Omega_t$, well-defined up to scale, depending holomorphically on $t$. Pick a basis $\\{\\gamma_i\\}$ of $H_n(X_0, \\mathbb{Z})$ and parallel-transport it (using the Gauss–Manin connection on the local system $R^n\\pi_* \\mathbb{Z}$). The <strong>periods</strong></p>\n\n<p style=\"text-align:center\">$\\Pi_i(t) = \\displaystyle\\int_{\\gamma_i(t)} \\Omega_t$</p>\n\n<p>are multivalued <a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">holomorphic functions</a> on $S \\setminus (\\text{discriminant})$. Differentiating $\\Omega_t$ enough times against the connection produces a linear relation:</p>\n\n<p style=\"text-align:center\">$\\mathcal{L} \\Pi(t) = 0, \\qquad \\mathcal{L} = \\displaystyle\\sum_{k=0}^N a_k(t) \\partial_t^k$.</p>\n\n<p>This is the <strong>Picard–Fuchs equation</strong>. For the mirror quintic, written in a coordinate $z = (5\\psi)^{-5}$, it is the order-$4$ hypergeometric operator</p>\n\n<p style=\"text-align:center\">$\\mathcal{L} = \\theta^4 - 5z(5\\theta + 1)(5\\theta + 2)(5\\theta + 3)(5\\theta + 4), \\qquad \\theta = z\\partial_z$,</p>\n\n<p>and its four solutions encode the prepotential of the mirror $A$-model — the genus-$0$ Gromov–Witten generating function of the original quintic.</p>\n\n"
+          "html": "<section id=\"period\">\n<h2>6. Periods</h2>\n<p>How can we recognize the shape of $X$, that is, its complex structure? The idea is old: integrate the form $\\Omega$ over cycles.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\gamma_1,\\dots,\\gamma_r$ be a basis of $H_n(X;\\mathbb Z)$ modulo torsion. The numbers $\\int_{\\gamma_i}\\Omega$ are the <strong>periods</strong> of $X$.</div>\n<p>They are defined up to a common factor, because we can multiply $\\Omega$ by a constant.</p>\n<p><strong>Dimension 1.</strong> Consider the curve $y^2=x(x-1)(x-\\lambda)$ with $\\Omega=\\frac{dx}y$. There are two loops $\\gamma_1,\\gamma_2$, and two periods $\\omega_1,\\omega_2$. The curve is the torus $\\mathbb C/(\\mathbb Z\\omega_1+\\mathbb Z\\omega_2)$. So the quotient $\\tau=\\omega_2/\\omega_1$ determines it. We choose the order of the loops so that $\\tau$ lies in the upper half-plane.</p>\n<p>Now let $\\lambda$ move on a closed path. The curve comes back to itself. Does $\\tau$ come back too?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "calabi-yau-periods",
+          "slug": "calabi-planes",
           "params": {
-            "widgetId": "w-period",
-            "title": "Periods of a 1-parameter family",
-            "hint": "drag slider — see periods $\\int_A \\Omega$, $\\int_B \\Omega$ as $\\tau$ varies",
-            "bodyMarkup": "  <svg id=\"svg-period\" viewBox=\"0 0 520 280\" width=\"520\" height=\"280\"><title>Period integrals over A and B cycles of an elliptic family</title></svg>\n  <div class=\"row\">\n    <label for=\"pd-tau\">parameter $\\tau$ (im part)</label>\n    <input type=\"range\" id=\"pd-tau\" min=\"20\" max=\"300\" step=\"1\" value=\"100\">\n    <span class=\"small\" id=\"pd-tau-val\">τ = 1.00 i</span>\n  </div>\n  <div class=\"readout\" id=\"out-period\"></div>",
-            "bodyScript": "  const svg = $(\"#svg-period\");\n  const out = $(\"#out-period\");\n  const tauEl = $(\"#pd-tau\"), tauValEl = $(\"#pd-tau-val\");\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const tau = +tauEl.value / 100; // 0.2 to 3.0\n    tauValEl.textContent = `τ = ${tau.toFixed(2)} i`;\n\n    // Draw a torus = parallelogram lattice with A, B cycles\n    const cx = 110, cy = 150;\n    const ax = 120, ay = 0;       // A-cycle: real direction\n    const bx = 0,   by = -ax * tau / 1.5;  // B-cycle: scaled by tau\n\n    // parallelogram outline\n    const pts = [\n      [cx, cy],\n      [cx + ax, cy + ay],\n      [cx + ax + bx, cy + ay + by],\n      [cx + bx, cy + by]\n    ];\n    const poly = SVG(\"polygon\",{points: pts.map(p => p.join(\",\")).join(\" \"),\n      fill:\"var(--cyan)\",\"fill-opacity\":0.10,stroke:\"var(--cyan)\",\"stroke-width\":1.5});\n    svg.appendChild(poly);\n\n    // A cycle (bottom edge) — yellow\n    const aEdge = SVG(\"line\",{x1:cx,y1:cy,x2:cx+ax,y2:cy+ay,stroke:\"var(--yellow)\",\"stroke-width\":3});\n    svg.appendChild(aEdge);\n    const tA = SVG(\"text\",{x:cx+ax/2,y:cy+18,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--yellow)\"});\n    tA.textContent = \"A\";\n    svg.appendChild(tA);\n\n    // B cycle (left edge) — pink\n    const bEdge = SVG(\"line\",{x1:cx,y1:cy,x2:cx+bx,y2:cy+by,stroke:\"var(--pink)\",\"stroke-width\":3});\n    svg.appendChild(bEdge);\n    const tB = SVG(\"text\",{x:cx+bx-14,y:cy+by/2,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--pink)\"});\n    tB.textContent = \"B\";\n    svg.appendChild(tB);\n\n    // Now draw the period vector (Pi_A, Pi_B) in C\n    // For an elliptic curve C/(Z + tau Z), Omega = dz, integrals:\n    //   int_A dz = 1, int_B dz = tau\n    const px = 350, py = 80, scale = 60;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:px-80,y1:py+90,x2:px+150,y2:py+90,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:px,y1:py-30,x2:px,y2:py+180,stroke:\"var(--line)\"}));\n    const axL = SVG(\"text\",{x:px+155,y:py+95,\"font-size\":11,fill:\"var(--mute)\"});\n    axL.textContent = \"Re\";\n    svg.appendChild(axL);\n    const ayL = SVG(\"text\",{x:px+5,y:py-30,\"font-size\":11,fill:\"var(--mute)\"});\n    ayL.textContent = \"Im\";\n    svg.appendChild(ayL);\n\n    // origin\n    svg.appendChild(SVG(\"circle\",{cx:px,cy:py+90,r:3,fill:\"var(--mute)\"}));\n\n    // Pi_A = 1\n    const aend = [px + scale * 1, py + 90 - 0];\n    drawArrow(svg, [px, py+90], aend, {color:\"var(--yellow)\", label:\"∫_A Ω = 1\", markerId:\"pd-arr-y\"});\n\n    // Pi_B = tau (pure imaginary)\n    const bend = [px + 0, py + 90 - scale * tau];\n    drawArrow(svg, [px, py+90], bend, {color:\"var(--pink)\", label:\"∫_B Ω = τ\", markerId:\"pd-arr-p\", labelSide:0});\n\n    // Picard-Fuchs note\n    const tNote = SVG(\"text\",{x:px-80,y:py+176,\"font-size\":11,fill:\"var(--mute)\"});\n    tNote.textContent = \"PF: τ̇ = 0 (trivial here)\";\n    svg.appendChild(tNote);\n\n    out.textContent = `Holomorphic 1-form Ω = dz on C/(Z + τZ).\\n` +\n      `Periods: ∫_A Ω = 1, ∫_B Ω = τ = ${tau.toFixed(3)}i.\\n` +\n      `The pair (∫_A, ∫_B) varies holomorphically with τ — the Picard–Fuchs equation here is just dτ/dτ = 1.\\n` +\n      `For the quintic family, the analogous 4 periods satisfy a hypergeometric ODE of order 4.`;\n  }\n  tauEl.oninput = draw;\n  draw();"
+            "widgetId": "w-cy-period",
+            "title": "Go around a singular curve",
+            "hint": "choose the point $0$ or $1$, and move $\\lambda$ on the circle around it; right: $\\tau$ in the upper half-plane, with marks at the integers",
+            "figure": "period",
+            "controls": "<div class=\"row\" id=\"cy-o\" role=\"group\" aria-label=\"The centre of the circle\"><span class=\"small\">around</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\"><label for=\"cy-w\">turns</label><input id=\"cy-w\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The angle of λ in eighths of a turn\"><span id=\"cy-w-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -169,20 +297,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-period"
+          "type": "raw",
+          "html": "<p>On the way each loop on the curve is moved continuously. At the end it is a loop on the same curve, but perhaps in another class. This gives a map $H_1(X)\\to H_1(X)$, the <strong>monodromy</strong>. For $\\lambda=0$ two of the zeros $0,1,\\lambda$ come together and the curve becomes singular. This is the reason for the change.</p>\n<p><strong>A differential equation.</strong> The derivatives $\\Omega,\\partial_\\lambda\\Omega,\\partial_\\lambda^2\\Omega$ give classes in $H^1(X;\\mathbb C)$. This space has the dimension $2$, so there is a linear relation between them, with coefficients that depend on $\\lambda$. If we integrate it over a loop, we get the same equation for all periods. It is called the <strong>Picard–Fuchs equation</strong>. Here it is</p>\n<p style=\"text-align:center\">$\\displaystyle \\lambda(1-\\lambda)f''+(1-2\\lambda)f'-\\tfrac14f=0 .$</p>\n<p>One solution is a power series, $f_0=\\sum_{k\\ge0}\\binom{2k}k^2\\bigl(\\frac\\lambda{16}\\bigr)^k$. The second one contains $\\log\\lambda$, and so it is not the same after a loop around $0$.</p>\n<p><strong>Dimension 3.</strong> For a strict threefold $H^3(X;\\mathbb C)$ has the dimension $2+2h^{2,1}$. If $h^{2,1}=1$, then the family has one parameter, there are four periods, and we expect an equation of order $4$. The most famous example is the family of the solutions of</p>\n<p style=\"text-align:center\">$\\displaystyle x_1+x_2+x_3+x_4+\\frac z{x_1x_2x_3x_4}=1\\qquad(x_i\\in\\mathbb C,\\ x_i\\ne0),$</p>\n<p>which can be completed to a compact Calabi–Yau threefold $Y_z$. One period is an integral around the point $0$ in all four variables. We expand $\\frac1{1-(x_1+\\dots)}$ into a geometric series, and the integral picks out the terms without $x$. Such a term arises only from the power $5k$, when each of the five summands is chosen $k$ times. So</p>\n<p style=\"text-align:center\">$\\displaystyle f_0(z)=\\sum_{k=0}^\\infty\\frac{(5k)!}{(k!)^5}\\,z^k=1+120z+113400z^2+\\dots$</p>\n<p>Let $a_k$ be the coefficients. Then $(k+1)^4a_{k+1}=5(5k+1)(5k+2)(5k+3)(5k+4)\\,a_k$. With $\\theta=z\\frac d{dz}$, which multiplies $z^k$ by $k$, this is a differential equation:</p>\n<p style=\"text-align:center\">$\\displaystyle \\theta^4f=5z\\,(5\\theta+1)(5\\theta+2)(5\\theta+3)(5\\theta+4)f .$</p>\n<p>It has the order $4$, as we expected. It is singular at $z=0$, $z=5^{-5}$ and $z=\\infty$. Near $z=0$ the other solutions contain $\\log z$, $(\\log z)^2$ and $(\\log z)^3$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The picture above is the genus-1 cartoon: as $\\tau$ varies on the right, the elliptic curve on the left changes shape, and the period $\\int_B \\Omega = \\tau$ encodes that shape. For a CY 3-fold the analogous picture is 4-dimensional (one $\\Omega$, four cycles), the Picard–Fuchs ODE is order 4, and its monodromy at the discriminant punctures of moduli encodes the entire variation of Hodge structure — and through mirror symmetry, all of the curve-counting on the mirror.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">The algebraic de Rham complex $\\Omega^\\bullet_{X/k}$</a></li>\n    <li><a href=\"./sheaf-cohomology.html#cech\">Čech cocycles and cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#mirror\">Calabi–Yau manifolds</a> · Mirror symmetry: swapping the diamond</div>\n    <div><a href=\"./mirror-symmetry.html#periods\">Mirror symmetry</a> · B-model: periods and Picard–Fuchs</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -191,7 +311,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">The algebraic de Rham complex $\\Omega^\\bullet_{X/k}$</a></li>\n    <li><a href=\"./sheaf-cohomology.html#cech\">Čech cocycles and cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#mirror\">Calabi–Yau manifolds</a> · Mirror symmetry: swapping the diamond</div>\n    <div><a href=\"./mirror-symmetry.html#periods\">Mirror symmetry</a> · B-model: periods and Picard–Fuchs</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -200,17 +340,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mirror\">\n<h2>5. Mirror symmetry: swapping the diamond</h2>\n\n<p><strong>Mirror symmetry</strong> is the conjecture (now theorem in many cases) that CY 3-folds come in pairs $(X, Y)$ such that</p>\n<p style=\"text-align:center\">$h^{1,1}(X) = h^{2,1}(Y), \\qquad h^{2,1}(X) = h^{1,1}(Y)$,</p>\n<p>and physical / mathematical structures on $X$ are interchanged with structures on $Y$:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>$A$-model on $X$</th><th>$\\leftrightarrow$</th><th>$B$-model on $Y$</th></tr></thead>\n  <tbody>\n    <tr><td>Kähler moduli ($h^{1,1}$ many)</td><td>=</td><td>complex-structure moduli ($h^{2,1}$ many)</td></tr>\n    <tr><td>Symplectic structure</td><td>=</td><td>Complex structure</td></tr>\n    <tr><td>Gromov–Witten invariants (curve counts)</td><td>=</td><td>Periods of $\\Omega$</td></tr>\n    <tr><td>Quantum cohomology</td><td>=</td><td>Variation of Hodge structure</td></tr>\n    <tr><td>Type IIA superstring on $X$</td><td>=</td><td>Type IIB superstring on $Y$</td></tr>\n  </tbody>\n</table>\n\n<p>Historically: in 1991 Candelas, de la Ossa, Green, and Parkes computed the prepotential of the mirror quintic from periods of the hypergeometric Picard–Fuchs equation, expanded the answer near the large-volume limit, and read off predictions for the number $n_d$ of rational curves of each degree on a generic quintic 3-fold:</p>\n\n<p style=\"text-align:center;font-family:ui-monospace,monospace;font-size:.95rem\">$n_1 = 2{,}875, \\quad n_2 = 609{,}250, \\quad n_3 = 317{,}206{,}375, \\quad n_4 = 242{,}467{,}530{,}000, \\ldots$</p>\n\n<p>The case $n_1 = 2{,}875$ matched a 19th-century enumerative calculation of Schubert. The case $n_2 = 609{,}250$ corrected an algebraic-geometry computation that had stood since the 1980s. Higher $n_d$ were unprovable by any then-existing method. Givental and Lian–Liu–Yau later proved the predictions rigorously.</p>\n\n"
+          "html": "<section id=\"mirror\">\n<h2>7. Mirror pairs</h2>\n<p>Around 1990 physicists drew a chart of all Calabi–Yau threefolds that they knew. To the right they put the Euler characteristic, and upwards the sum $h^{1,1}+h^{2,1}$. The chart was almost symmetric! In the figure we show a few of these manifolds. The manifold $S$ is made of two families of cubic curves over the same sphere, and $Z$ is the manifold from section 5.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "calabi-yau-mirror-swap",
+          "slug": "calabi-planes",
           "params": {
-            "widgetId": "w-mirror",
-            "title": "Mirror swap: drag the diamond reflection",
-            "hint": "slider sweeps mirror map; numbers swap continuously for visual effect",
-            "bodyMarkup": "  <svg id=\"svg-mirror\" viewBox=\"0 0 520 280\" width=\"520\" height=\"280\"><title>Mirror symmetry diamond swap visualization</title></svg>\n  <div class=\"row\">\n    <label for=\"mr-t\">mirror map $t$</label>\n    <input type=\"range\" id=\"mr-t\" min=\"0\" max=\"100\" step=\"1\" value=\"0\">\n    <span class=\"small\" id=\"mr-t-val\">t = 0 (X)</span>\n  </div>\n  <div class=\"readout\" id=\"out-mirror\"></div>",
-            "bodyScript": "  const svg = $(\"#svg-mirror\");\n  const out = $(\"#out-mirror\");\n  const tEl = $(\"#mr-t\"), tValEl = $(\"#mr-t-val\");\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const t = +tEl.value / 100;\n    tValEl.textContent = t === 0 ? \"t = 0 (X = quintic)\" : (t === 1 ? \"t = 1 (Y = mirror)\" : `t = ${t.toFixed(2)}`);\n\n    // Two diamonds, X on left, Y on right, with the central row interpolating\n    function diamondAt(cx, cy, h11, h21, label, color){\n      const step = 28;\n      // Positions for CY 3-fold diamond (n=3)\n      const positions = [\n        // [p, q, value]\n        [0,0,1], [1,0,0], [2,0,0], [3,0,1],\n        [0,1,0], [1,1,h11], [2,1,h21],\n        [0,2,0], [1,2,h21], [2,2,h11],\n        [0,3,1], [3,1,0], [3,2,0], [3,3,1], [1,3,0], [2,3,0]\n      ];\n      positions.forEach(([p,q,v]) => {\n        const x = cx + (p - q) * step;\n        const y = cy + ((p + q) - 3) * step;\n        const isCorner = (v === 1 && (p === 0 || p === 3));\n        const fill = v === 0 ? \"var(--panel2)\" : (isCorner ? \"var(--yellow)\" : color);\n        const op = v === 0 ? 0.3 : 0.85;\n        svg.appendChild(SVG(\"circle\",{cx:x,cy:y,r:14,fill,\"fill-opacity\":op,stroke:\"var(--line)\"}));\n        const tx = SVG(\"text\",{x,y:y+4,\"text-anchor\":\"middle\",\"font-size\":11,\"font-weight\":600,fill:v===0?\"var(--mute)\":\"var(--on-accent)\"});\n        tx.textContent = v;\n        svg.appendChild(tx);\n      });\n      const lab = SVG(\"text\",{x:cx,y:cy+90,\"text-anchor\":\"middle\",\"font-size\":13,\"font-weight\":600,fill:\"var(--ink)\",class:\"halo\"});\n      lab.textContent = label;\n      svg.appendChild(lab);\n    }\n\n    // Interpolate h11 / h21 across the diamond pair\n    const xH11 = Math.round(1 + 100 * t);     // 1 -> 101\n    const xH21 = Math.round(101 - 100 * t);   // 101 -> 1\n    diamondAt(140, 110, xH11, xH21, t < 0.5 ? \"X (quintic)\" : \"→ becoming mirror Y\", \"var(--cyan)\");\n    diamondAt(380, 110, 101 - Math.round(100*t), 1 + Math.round(100*t), t < 0.5 ? \"Y (mirror quintic)\" : \"→ becoming X\", \"var(--violet)\");\n\n    // Big arrow between\n    drawArrow(svg, [220, 110], [300, 110], {color:\"var(--yellow)\", curve: 18, label:\"mirror\", markerId:\"mr-arr-1\"});\n    drawArrow(svg, [300, 130], [220, 130], {color:\"var(--yellow)\", curve: 18, label:\"map\", markerId:\"mr-arr-2\", labelSide:0});\n\n    out.textContent = `Mirror swap of (h¹¹, h²¹).\\n` +\n      `Currently rendering X with (${xH11}, ${xH21}); Y with (${101 - Math.round(100*t)}, ${1 + Math.round(100*t)}).\\n` +\n      `χ(X) = 2(h¹¹ − h²¹) = ${2*(xH11 - xH21)}; χ(Y) = ${2*((101-Math.round(100*t))-(1+Math.round(100*t)))}.\\n` +\n      `So χ(X) = −χ(Y), as it must under mirror symmetry.`;\n  }\n  tEl.oninput = draw;\n  draw();"
+            "widgetId": "w-cy-mirror",
+            "title": "Reflect the chart",
+            "hint": "choose a manifold, and then its mirror",
+            "figure": "mirror",
+            "controls": "<div class=\"row\" id=\"cy-z\" role=\"group\" aria-label=\"The manifold\"><span class=\"small\">manifold</span><button type=\"button\" data-v=\"q\">quintic</button><button type=\"button\" data-v=\"u\">$(2,4)$</button><button type=\"button\" data-v=\"v\">$(3,3)$</button><button type=\"button\" data-v=\"w\">$(2,2,2,2)$</button><button type=\"button\" data-v=\"s\">$S$</button><button type=\"button\" data-v=\"z\">$Z$</button></div><div class=\"row\" id=\"cy-m\" role=\"group\" aria-label=\"The manifold or its mirror\"><span class=\"small\">show</span><button type=\"button\" data-v=\"0\">manifold</button><button type=\"button\" data-v=\"1\">mirror</button></div>"
           }
         },
         {
@@ -218,12 +362,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-mirror"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Mirror pairs.</strong> Two Calabi–Yau threefolds $X$ and $Y$ whose Hodge numbers satisfy\n<p style=\"text-align:center\">$\\displaystyle h^{1,1}(X)=h^{2,1}(Y),\\qquad h^{2,1}(X)=h^{1,1}(Y)$</p>\ncan be a <strong>mirror pair</strong>. Mirror symmetry is the expectation that much more is exchanged: the geometry of the <em>sizes</em> of $X$ corresponds to the geometry of the <em>shapes</em> of $Y$, and the other way round.</div>\n<p>Equal numbers alone are not enough. For hypersurfaces in toric varieties Batyrev found a rule that produces the mirror: a polytope is replaced by its dual. The mirror of the quintic is the family $Y_z$ from section 6. It has $h^{1,1}=101$ and $h^{2,1}=1$, so $\\chi(Y)=200$.</p>\n<p><strong>What can we do with it?</strong> In 1991 Candelas, de la Ossa, Green and Parkes used the periods of $Y$ to count curves on $X$. We follow the first step. Let $f_0$ be the period from above, and $f_1=f_0\\log z+770z+\\dots$ the solution with one logarithm. We introduce a new parameter $q$ by</p>\n<p style=\"text-align:center\">$\\displaystyle q=\\exp\\Bigl(\\frac{f_1}{f_0}\\Bigr)=z+770z^2+\\dots$</p>\n<p>On the side of $Y$ there is a function that we get from the third derivative of $\\Omega$:</p>\n<p style=\"text-align:center\">$\\displaystyle C(q)=\\frac5{(1-5^5z)\\,f_0(z)^2}\\Bigl(\\frac qz\\frac{dz}{dq}\\Bigr)^3 .$</p>\n<p>On the side of $X$ the same function should count curves. If $n_d$ is the number of rational curves of degree $d$ on a general quintic, then</p>\n<p style=\"text-align:center\">$\\displaystyle C(q)=5+\\sum_{d\\ge1}n_d\\,d^3\\,\\frac{q^d}{1-q^d}=5+n_1q+(n_1+8n_2)\\,q^2+\\dots$</p>\n<p>Now we compare the coefficients of $q$. The three factors on the side of $Y$ are $1+3125z$, $1-240z$ and $(1-770z)^3$, up to higher powers. So</p>\n<p style=\"text-align:center\">$\\displaystyle n_1=5\\,(3125-240-3\\cdot770)=5\\cdot575=2875 .$</p>\n<p>This is the number of lines on a general quintic, which Schubert had found in the 19th century! The next coefficients give</p>\n<p style=\"text-align:center\">$\\displaystyle n_2=609\\,250,\\qquad n_3=317\\,206\\,375 .$</p>\n<p>The number of conics was known since 1986. For cubics two mathematicians had calculated a different number with a computer. They found a mistake in their program, and then the results agreed. The formula was proved by Givental and by Lian, Liu and Yau in 1996 and 1997. For large $d$ the numbers $n_d$ are defined by the expansion of $C$, since it is not clear that a quintic has only finitely many rational curves of each degree.</p>\n<p><strong>A deeper form.</strong> Kontsevich proposed in 1994 that mirror symmetry is an equivalence of two categories: one is made from the complex geometry of one manifold (<a href=\"./derived-categories.html\">the derived category</a> of coherent sheaves), the other one from the symplectic geometry of its mirror. This is proved for the quintic and in many other cases. The page on <a href=\"./mirror-symmetry.html\">mirror symmetry</a> continues here.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Kontsevich's <strong>homological mirror symmetry</strong> proposal upgrades the Hodge-number swap to an equivalence of categories: $D^b \\mathrm{Coh}(X) \\simeq D^\\pi \\mathrm{Fuk}(Y)$, the bounded derived category of coherent sheaves on $X$ matches the (split-closed) derived Fukaya category on $Y$. This has been proved for many examples (Seidel for the genus-2 surface and quartic surface; Polishchuk–Zaslow for elliptic curves; Sheridan for Fano hypersurfaces and CY hypersurfaces in projective space).</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -232,11 +376,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#applications\">Calabi–Yau manifolds</a> · String compactifications, DT, SYZ</div>\n    <div><a href=\"./donaldson-thomas-and-gw-invariants.html#dt-invariants\">Donaldson–Thomas &amp; Gromov–Witten invariants</a> · Donaldson–Thomas invariants</div>\n    <div><a href=\"./mirror-symmetry.html#statement\">Mirror symmetry</a> · The mirror pair statement</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -245,17 +397,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. String compactifications, DT, SYZ</h2>\n\n<h3>String theory</h3>\n<p>The original motivation: superstring theory wants a 10-dimensional spacetime, but only 4 are observed. The compactification $\\mathbb{R}^{1,3} \\times X^6$ preserves $\\mathcal{N} = 1$ supersymmetry in the effective 4D theory iff the Killing spinor equation $\\nabla \\xi = 0$ admits a covariantly constant spinor on $X$ — equivalently, $X$ has special holonomy contained in $\\mathrm{SU}(3) \\subset \\mathrm{SO}(6)$. That is exactly the CY condition. Moduli of the CY (its $h^{1,1} + h^{2,1}$ shape parameters) become massless scalar fields (\"moduli fields\") in 4D, and engineering models of particle physics from CY compactification is a major industry — the <strong>string landscape</strong>.</p>\n\n<h3>Donaldson–Thomas invariants</h3>\n<p>For a CY 3-fold $X$, the moduli space of stable ideal sheaves $\\mathcal{I}$ with fixed <a href=\"./k-theory.html#chern-character\" data-auto-inline-link=\"1\" data-concept-id=\"k-chern-character\" data-blurb=\"The Chern character $\\mathrm{ch}\\colon K^0(X)\\to H^{\\text{even}}(X;\\mathbb{Q})$, $\\mathrm{ch}(E)=\\sum_i e^{x_i}$ on Chern roots, is a ring homomorphism — additive on $\\oplus$ and multiplicative on $\\otimes$. After tensoring with $\\mathbb{Q}$ it becomes an iso $K^0(X)\\otimes\\mathbb{Q}\\xrightarrow{\\sim} H^{\\text{even}}(X;\\mathbb{Q})$ for finite CW $X$. Rationally K-theory carries no information beyond ordinary cohomology; the integral torsion is the new invariant.\">Chern character</a> carries a perfect obstruction theory of virtual dimension 0; integrating $1$ against <a href=\"./donaldson-thomas-and-gw-invariants.html#virtual-class\" data-auto-inline-link=\"1\" data-concept-id=\"dtgw-virtual-fundamental-class\" data-blurb=\"When a moduli space $M$ is not smooth — or has the wrong dimension — Behrend–Fantechi&#39;s virtual fundamental class $[M]^{\\mathrm{vir}} \\in A_{\\mathrm{vd}}(M)$ replaces $[M]$. The construction needs a perfect obstruction theory: a 2-term complex $E^\\bullet \\to \\mathbb{L}_M$ on $M$ whose hypercohomology computes deformations and obstructions. The virtual dimension $\\mathrm{vd} = \\mathrm{rk}(E^\\bullet)$ matches the expected dimension predicted by deformation theory. For CY3 ideal-sheaf moduli the obstruction theory is Serre-dual to the tangent complex, forcing $\\mathrm{vd} = 0$ — DT invariants are integers.\">the virtual fundamental class</a> gives an integer, the <strong>Donaldson–Thomas invariant</strong> $\\mathrm{DT}(X, \\beta, n)$. The MNOP conjecture (Maulik–Nekrasov–Okounkov–Pandharipande, partly proved) says these are equivalent to <a href=\"./donaldson-thomas-and-gw-invariants.html#gw-invariants\" data-auto-inline-link=\"1\" data-concept-id=\"dtgw-gw-invariants\" data-blurb=\"The Gromov–Witten invariant counts stable maps $f\\colon (C, p_1,\\ldots,p_n) \\to X$ from a genus-$g$ nodal curve with $n$ marked points, representing a homology class $\\beta \\in H_2(X,\\mathbb{Z})$. The moduli space $\\overline{\\mathcal{M}}_{g,n}(X,\\beta)$ carries a virtual class of dimension $\\int_\\beta c_1(X) + (\\dim X - 3)(1-g) + n$; on a CY3 with $n=0$ this is $0$, giving integer-looking but rational invariants $\\mathrm{GW}_{g,\\beta}(X) = \\int_{[\\overline{\\mathcal{M}}_{g,0}(X,\\beta)]^{\\mathrm{vir}}} 1 \\in \\mathbb{Q}$. The full generating function $Z_{\\mathrm{GW}}(X;u,Q) = \\sum_{g,\\beta} \\mathrm{GW}_{g,\\beta}\\, u^{2g-2} Q^\\beta$ packages every genus.\">Gromov–Witten invariants</a> of $X$ via an explicit generating-function identity, exhibiting a stable-pairs / curve-counting correspondence. Under mirror symmetry, DT on $X$ corresponds to GW on $Y$.</p>\n\n<h3>Strominger–Yau–Zaslow</h3>\n<p>The geometric explanation for why mirror pairs exist at all: <strong>SYZ</strong> (1996) conjectures that a CY 3-fold $X$ near a maximally-unipotent boundary point of moduli admits a special-Lagrangian $T^3$-fibration $X \\to B$ over a 3-base with codimension-2 discriminant locus. The mirror $Y$ is obtained by dualising the torus fibres ($T$-duality on each $T^3$). Any local fibrewise calculation on $X$ can be transported to a calculation on $Y$ — the swap of $h^{1,1}$ and $h^{2,1}$ comes from swapping the cohomology of the base with the cohomology of the fibre (via the Leray spectral sequence). SYZ has been established near the large-complex-structure limit by Gross–Wilson and developed rigorously in the toric/tropical setting by Gross–Siebert.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>8. Dual circles, strings and counting</h2>\n<p><strong>Why do mirrors exist?</strong> Strominger, Yau and Zaslow gave a geometric idea in 1996. In dimension $1$ we can see it completely. A torus with a flat metric is a family of circles over another circle, the base. We replace each circle of length $r$ by the <strong>dual circle</strong> of length $1/r$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "calabi-yau-syz-fibration",
+          "slug": "calabi-planes",
           "params": {
-            "widgetId": "w-syz",
-            "title": "SYZ: a CY as a torus fibration",
-            "hint": "drag slider — fibre torus $T^n$ over base $B$",
-            "bodyMarkup": "  <svg id=\"svg-syz\" viewBox=\"0 0 520 300\" width=\"520\" height=\"300\"><title>SYZ torus fibration of a Calabi–Yau over a base</title></svg>\n  <div class=\"row\">\n    <label for=\"syz-b\">base point along $B$</label>\n    <input type=\"range\" id=\"syz-b\" min=\"0\" max=\"100\" step=\"1\" value=\"50\">\n    <span class=\"small\" id=\"syz-b-val\">b = 0.50</span>\n  </div>\n  <div class=\"readout\" id=\"out-syz\"></div>",
-            "bodyScript": "  const svg = $(\"#svg-syz\");\n  const out = $(\"#out-syz\");\n  const bEl = $(\"#syz-b\"), bValEl = $(\"#syz-b-val\");\n\n  function torus(cx, cy, scale, color, fill){\n    const g = SVG(\"g\");\n    // Outer ellipse\n    const outer = SVG(\"ellipse\",{cx,cy,rx:scale*1.2,ry:scale*0.55,fill,\"fill-opacity\":0.18,stroke:color,\"stroke-width\":1.5});\n    g.appendChild(outer);\n    // Inner ellipse (hole)\n    const inner = SVG(\"ellipse\",{cx,cy,rx:scale*0.55,ry:scale*0.20,fill:\"var(--bg)\",stroke:color,\"stroke-width\":1.2});\n    g.appendChild(inner);\n    return g;\n  }\n\n  function draw(){\n    svg.innerHTML = \"\";\n    const b = +bEl.value / 100;\n    bValEl.textContent = `b = ${b.toFixed(2)}`;\n\n    // Base interval B from x=60 to x=460, y=240\n    const baseY = 240;\n    const x0 = 60, x1 = 460;\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:baseY,x2:x1,y2:baseY,stroke:\"var(--blue)\",\"stroke-width\":2}));\n    const tBase = SVG(\"text\",{x:x1+10,y:baseY+4,\"font-size\":12,fill:\"var(--blue)\"});\n    tBase.textContent = \"B\";\n    svg.appendChild(tBase);\n\n    // Discriminant points (where torus fibre degenerates)\n    const discPts = [0.20, 0.55, 0.85];\n    discPts.forEach(d => {\n      const x = x0 + d*(x1-x0);\n      svg.appendChild(SVG(\"circle\",{cx:x,cy:baseY,r:5,fill:\"var(--pink)\",stroke:\"var(--ink)\",\"stroke-width\":1}));\n    });\n    const tDisc = SVG(\"text\",{x:(x0+x1)/2,y:baseY+24,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--pink)\"});\n    tDisc.textContent = \"discriminant locus (singular fibres)\";\n    svg.appendChild(tDisc);\n\n    // Currently selected base point\n    const xb = x0 + b*(x1-x0);\n    svg.appendChild(SVG(\"circle\",{cx:xb,cy:baseY,r:7,fill:\"var(--yellow)\",stroke:\"var(--ink)\",\"stroke-width\":2}));\n\n    // Determine if near discriminant\n    const minDist = Math.min(...discPts.map(d => Math.abs(b - d)));\n    const isSingular = minDist < 0.04;\n\n    // Draw fibre torus floating above\n    const fcx = xb, fcy = 110;\n    const scale = 50;\n    if(isSingular){\n      // pinched torus - draw circle with X\n      const c = SVG(\"circle\",{cx:fcx,cy:fcy,r:scale*0.6,fill:\"var(--pink)\",\"fill-opacity\":0.18,stroke:\"var(--pink)\",\"stroke-width\":2});\n      svg.appendChild(c);\n      const x1p = SVG(\"line\",{x1:fcx-scale*0.4,y1:fcy-scale*0.4,x2:fcx+scale*0.4,y2:fcy+scale*0.4,stroke:\"var(--pink)\",\"stroke-width\":2});\n      svg.appendChild(x1p);\n      const x2p = SVG(\"line\",{x1:fcx+scale*0.4,y1:fcy-scale*0.4,x2:fcx-scale*0.4,y2:fcy+scale*0.4,stroke:\"var(--pink)\",\"stroke-width\":2});\n      svg.appendChild(x2p);\n      const tF = SVG(\"text\",{x:fcx,y:fcy-scale-10,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--pink)\"});\n      tF.textContent = \"singular fibre (pinched T³)\";\n      svg.appendChild(tF);\n    } else {\n      // healthy T^3 — draw two stacked tori suggestion\n      svg.appendChild(torus(fcx, fcy + 20, scale*0.9, \"var(--cyan)\", \"var(--cyan)\"));\n      svg.appendChild(torus(fcx, fcy - 5, scale*0.7, \"var(--cyan)\", \"var(--cyan)\"));\n      const tF = SVG(\"text\",{x:fcx,y:fcy-scale-12,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--cyan)\"});\n      tF.textContent = \"fibre T³ (smooth)\";\n      svg.appendChild(tF);\n    }\n\n    // dashed line from base to fibre\n    svg.appendChild(SVG(\"line\",{x1:xb,y1:baseY-8,x2:fcx,y2:fcy+scale*0.6,stroke:\"var(--mute)\",\"stroke-width\":1,\"stroke-dasharray\":\"4,3\"}));\n\n    out.textContent = `CY 3-fold X → B is a special-Lagrangian T³-fibration.\\n` +\n      `Base point b = ${b.toFixed(2)}: ${isSingular ? \"near discriminant — fibre degenerates (pinched T³).\" : \"smooth fibre T³ = R³/Z³.\"}\\n` +\n      `Mirror Y is obtained by dualising each T³ fibrewise (T-duality).`;\n  }\n  bEl.oninput = draw;\n  draw();"
+            "widgetId": "w-cy-torus",
+            "title": "Replace the circles",
+            "hint": "choose the length of the base and of the circles; blue: $X$, green: $Y$ with the dual circles",
+            "figure": "torus",
+            "controls": "<div class=\"row\"><label for=\"cy-ta\">base</label><input id=\"cy-ta\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The length of the base\"><span id=\"cy-ta-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cy-tb\">circles</label><input id=\"cy-tb\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The length of the circles\"><span id=\"cy-tb-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -263,12 +419,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-syz"
+          "type": "raw",
+          "html": "<p>Area and shape are exchanged. The area belongs to the Kähler class, and the shape to the complex structure. This is exactly the exchange of a mirror pair.</p>\n<p><strong>The SYZ conjecture.</strong> Let $X$ and $Y$ be a mirror pair of threefolds, close to a suitable limit. Then $X$ should be a family of tori $T^3$ over a space $B$ of dimension $3$. On these tori the Kähler form $\\omega$ and the imaginary part of $\\Omega$ vanish, after a suitable choice of the constant factor of $\\Omega$. And $Y$ should be the family of the dual tori. Over some points of $B$ the tori are singular, and this makes the problem difficult. In general it is open.</p>\n<p><strong>String theory.</strong> The theory of superstrings needs a spacetime of dimension $10$, but we see only $4$. One solution is a product of our spacetime with a very small space $X$ of dimension $6$. If a part of the supersymmetry shall survive, then there must be a spinor on $X$ that is constant with respect to the metric. For a simply connected $X$ this means: parallel transport around loops lies in the group $\\operatorname{SU}(3)$. Such an $X$ is a Calabi–Yau threefold with the metric of Yau's theorem. In 1985 Candelas, Horowitz, Strominger and Witten found this connection. In the simplest version of their model the number of families of elementary particles is $\\frac12|\\chi(X)|$. For the quintic this is $100$, but we observe $3$.</p>\n<p><strong>Smaller numbers.</strong> The quintic $x_0^5+\\dots+x_4^5=0$ has a symmetry group with $25$ elements that moves each point: it is generated by the cyclic exchange of the coordinates and by the multiplication of $x_j$ with $\\zeta^j$, where $\\zeta=e^{2\\pi i/5}$. The quotient is a Calabi–Yau threefold with $\\chi=-200/25=-8$, which gives $4$ families.</p>\n<p><strong>Counting problems.</strong> Curves of genus $g$ in a manifold $X$ of dimension $n$ are expected to form a family of the dimension</p>\n<p style=\"text-align:center\">$\\displaystyle (n-3)(1-g)+\\int_Cc_1(X) .$</p>\n<p>For a Calabi–Yau threefold this is $0$ for each curve and each genus. So we expect finitely many curves in each class, and we can count them. This is the reason why threefolds are so special here. There are several ways to count precisely, and the conjectures and theorems about them are the subject of <a href=\"./donaldson-thomas-and-gw-invariants.html\">the page on Donaldson–Thomas and Gromov–Witten invariants</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -277,7 +433,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -286,7 +446,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Calabi–Yau geometry has been central to algebraic and differential geometry since Yau's 1976 proof, and central to physics since the 1985 paper of Candelas–Horowitz–Strominger–Witten on string compactification. The open frontiers are still vast: classification of CY 3-folds (Yau's finiteness conjecture remains open), homological mirror symmetry beyond the Fano / hypersurface cases, the SYZ programme over a generic base, and the role of CY $n$-folds for $n \\geq 4$ in F-theory.</p>\n\n<ul>\n  <li><a href=\"./differential-forms.html\">Differential forms — Kähler differentials</a> — the holomorphic $n$-form $\\Omega$ that defines a CY lives in $H^0(X, \\Omega^n_X)$.</li>\n  <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Algebraic de Rham — Hodge numbers</a> — the Hodge diamond of §2 and Serre duality are special cases of the Hodge / Lefschetz package.</li>\n  <li><a href=\"./elliptic-curves.html#complex\">Elliptic curves</a> — the dimension-1 case, where the period $\\tau$ already exhibits the modular features that generalise to higher-dimensional CY.</li>\n  <li><a href=\"./moduli-spaces.html\">Moduli spaces</a> — the $h^{1,1}$ Kähler moduli and $h^{2,1}$ complex-structure moduli are tangent directions to families of CY, and their global geometry is largely uncharted.</li>\n  <li><a href=\"./mirror-symmetry.html\">Mirror symmetry</a> — the dedicated topic that picks up where §5 leaves off, including homological mirror symmetry and the SYZ programme.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>9. Where to go next</h2>\n<ul>\n<li><a href=\"./mirror-symmetry.html\">Mirror symmetry</a>: both sides of a mirror pair in detail.</li>\n<li><a href=\"./kahler-geometry.html#calabi-yau\">Kähler geometry</a>: more about the metric and Yau's theorem.</li>\n<li><a href=\"./hodge-theory.html\">Hodge theory</a>: why the cohomology splits into the parts of type $(p,q)$.</li>\n<li><a href=\"./string-theory.html\">String theory</a>: why the dimension must be $10$.</li>\n<li><a href=\"./modular-forms.html\">Modular forms</a>: functions of $\\tau$ that behave well under the changes that we saw in section 6.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

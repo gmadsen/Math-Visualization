@@ -5,61 +5,66 @@
       "title": "Intersection multiplicity",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the intersection multiplicity of $y=0$ and $y=x^3$ at the origin?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "If $y=0$ and $y=x^3$, then $x^3=0$. The functions $1,x,x^2$ remain."
+        },
+        {
           "type": "mcq",
-          "q": "The intersection multiplicity $I_P(f,g)$ at a point $P$ is defined as:",
+          "q": "When is $I_P(f,g)=1$?",
           "choices": [
-            "the number of real solutions of $f=g=0$ near $P$",
-            "$\\dim_k\\bigl(\\mathcal{O}_{P,\\mathbb{A}^2}/(f,g)\\bigr)$",
-            "$\\deg f \\cdot \\deg g$",
-            "the order of vanishing of $f$ at $P$"
+            "If both curves go through $P$",
+            "If both curves are smooth at $P$ and have different tangents there",
+            "If one of the curves is a line",
+            "If $P$ is a singular point of both curves"
           ],
           "answer": 1,
-          "explain": "The algebraic definition is $I_P(f,g)=\\dim_k\\bigl(\\mathcal{O}_{P,\\mathbb{A}^2}/(f,g)\\bigr)$ — the $k$-vector space dimension of the local-ring quotient. It captures fatness of the intersection, not just its set-theoretic size."
+          "explain": "This is the third rule. A line can touch a curve, and then the multiplicity is larger."
         },
         {
-          "type": "numeric",
-          "q": "Compute $I_{(0,0)}(x, y)$ for the two coordinate axes meeting transversely at the origin.",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$\\mathcal{O}_{(0,0)}/(x,y)=k$, which has $k$-dimension $1$. Transverse smooth crossings always contribute multiplicity $1$."
-        },
-        {
-          "type": "numeric",
-          "q": "Compute $I_{(0,0)}(y, y-x^2)$ — the $x$-axis and a parabola tangent to it at the origin.",
+          "type": "mcq",
+          "q": "The point $P$ lies on $f=0$ but not on $g=0$. What is $I_P(f,g)$?",
+          "choices": [
+            "$\\infty$",
+            "$1$",
+            "$0$",
+            "It depends on $f$"
+          ],
           "answer": 2,
-          "tol": 0.000001,
-          "explain": "In $\\mathcal{O}_{(0,0)}$ the ideal $(y, y-x^2)=(y, x^2)$, and $\\mathcal{O}/(y,x^2)$ has basis $\\{1, x\\}$ over $k$, so the dimension is $2$. A simple tangency contributes multiplicity $2$."
+          "explain": "Near $P$ the function $g$ is invertible. So $(f,g)$ is the whole local ring, and nothing remains."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "Compute $I_{(0,0)}(y^2 - x^3,\\, y)$: the cuspidal cubic $y^2=x^3$ and the $x$-axis at the origin.",
-          "answer": 3,
+          "q": "What is $I_P(y^2-x^3,\\,y)+I_P(y^2-x^3,\\,x)$ at the origin?",
+          "answer": 5,
           "tol": 0.000001,
-          "hint": "Set $y=0$ and compute the order of vanishing of $-x^3$.",
-          "explain": "Substitute $y=0$ into $y^2-x^3$: the ideal becomes $(x^3, y)$ in $\\mathcal{O}_{(0,0)}$, so the quotient has basis $\\{1, x, x^2\\}$ over $k$, giving dimension $3$. A cusp creates higher-order contact."
-        },
-        {
-          "type": "mcq",
-          "q": "Which step in the proof that $I_P(f,g)=I_P(g,f)$ is essential?",
-          "choices": [
-            "Both ideals $(f,g)$ and $(g,f)$ in $\\mathcal{O}_P$ are the same ideal, so the quotient is identical",
-            "The resultant is symmetric in $f$ and $g$",
-            "Over $\\mathbb{C}$ multiplicity is always even",
-            "Commutativity of $k$ forces $\\deg f = \\deg g$"
-          ],
-          "answer": 0,
-          "hint": "Symmetry is a statement about the local ring $\\mathcal{O}_P / (f, g)$.",
-          "explain": "$(f,g)=(g,f)$ as ideals in any commutative ring. Since $\\mathcal{O}_P/(f,g)$ and $\\mathcal{O}_P/(g,f)$ are the same quotient, their $k$-dimensions are equal — symmetry is immediate from the definition."
+          "explain": "With $y=0$ we get $x^3=0$, so the multiplicity is $3$. With $x=0$ we get $y^2=0$, so it is $2$. By the second rule the sum is $I_P(y^2-x^3,xy)$.",
+          "hint": "Insert $y=0$ and then $x=0$."
         },
         {
           "type": "numeric",
-          "q": "Using the additivity property $I_P(f_1 f_2,\\, g) = I_P(f_1,g)+I_P(f_2,g)$, compute $I_{(0,0)}(x(x-y),\\, y)$ — the union of the two lines $x=0$ and $x=y$ meeting the $x$-axis.",
-          "answer": 2,
+          "q": "What is the multiplicity of $y^2=x^3$ and $y^2=x^5$ at the origin?",
+          "answer": 6,
           "tol": 0.000001,
-          "hint": "Split into $x$ and $x - y$, then sum the local indices.",
-          "explain": "$I_{(0,0)}(x,y)=1$ (transverse crossing) and $I_{(0,0)}(x-y,y)=I_{(0,0)}(x,y)=1$ after substituting $y=0$ in $x-y$. Additivity gives $1+1=2$."
+          "explain": "The difference of the equations is $x^5-x^3=x^3(x^2-1)$. The factor $x^2-1$ is not $0$ at the origin, so we need $I_P(y^2-x^3,x^3)=3\\,I_P(y^2,x)=3\\cdot2=6$.",
+          "hint": "Subtract the two equations."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $f=y-x^2$ and $g=y-x^2+x^5$. How do the two curves meet at the origin?",
+          "choices": [
+            "They meet with the multiplicity $5$",
+            "They meet with the multiplicity $2$",
+            "They cross with different tangents",
+            "They have infinitely many common points near the origin"
+          ],
+          "answer": 0,
+          "explain": "$g-f=x^5$, so $I_P(f,g)=I_P(y-x^2,x^5)=5$. The two curves are almost equal near the origin.",
+          "hint": "Replace $g$ by $g-f$."
         }
       ]
     },
@@ -67,66 +72,66 @@
       "title": "Resultants and elimination",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For two polynomials $f,g\\in k[Y]$ of degrees $m,n$, the resultant $\\mathrm{Res}_Y(f,g)$ vanishes iff:",
-          "choices": [
-            "$f$ and $g$ are equal up to scalar",
-            "$f$ and $g$ share a common root (in $\\overline{k}$), or both leading coefficients vanish",
-            "$\\deg f = \\deg g$",
-            "$f$ or $g$ is identically zero"
-          ],
-          "answer": 1,
-          "explain": "The resultant vanishes exactly when $f,g$ have a common root over the algebraic closure, or when their leading coefficients both vanish (roots at infinity). This is the core fact underlying elimination."
-        },
-        {
           "type": "numeric",
-          "q": "Compute $\\mathrm{Res}_Y(Y-1, Y-2)$ for the two linear polynomials $f=Y-1, g=Y-2$.",
-          "answer": -1,
+          "q": "Let $f=y-3$ and $g=y^2-9$. What is the resultant?",
+          "answer": 0,
           "tol": 0.000001,
-          "explain": "For two monic linear polynomials $Y-\\alpha, Y-\\beta$, the resultant is $\\alpha-\\beta$. Here $\\alpha=1,\\beta=2$, so $\\mathrm{Res}=1-2=-1$. It is nonzero because $1\\neq 2$."
+          "explain": "Both polynomials have the zero $y=3$, so the resultant is $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does $\\operatorname{Res}(f,g)=0$ tell us, for polynomials in one variable with leading coefficients $\\ne0$?",
+          "choices": [
+            "$f=g$",
+            "$f$ has a double zero",
+            "$f$ and $g$ have a common zero in $\\mathbb R$",
+            "$f$ and $g$ have a common zero in $\\mathbb C$"
+          ],
+          "answer": 3,
+          "explain": "The common zero can be a complex number. For example $f=y^2+1$ and $g=y^4-1$ have the common zeros $\\pm i$."
         },
         {
           "type": "numeric",
-          "q": "If $C$ and $D$ are projective plane curves of degrees $d=3$ and $e=4$ with no common component, what is $\\deg \\mathrm{Res}_Y(F,G)(X,Z)$ as a form in $(X,Z)$?",
+          "q": "Two forms have the degrees $3$ and $4$ and contain $Y^3$ and $Y^4$. What is the degree of the resultant in $X$ and $Z$?",
           "answer": 12,
           "tol": 0.000001,
-          "explain": "The degree of the resultant as a form in the remaining variables is $de=3\\cdot 4 = 12$, which is precisely why Bézout's count gives $de$ intersections."
+          "explain": "It is a form of degree $3\\cdot4=12$: one factor for each pair of zeros."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The Sylvester matrix of $f=a_2 Y^2+a_1 Y+a_0$ and $g=b_1 Y+b_0$ is $3\\times 3$. Which entry appears at position $(1,3)$ (row 1, column 3)?",
-          "choices": [
-            "$a_2$",
-            "$a_0$",
-            "$b_1$",
-            "$b_0$"
-          ],
-          "answer": 1,
-          "hint": "Sylvester staggers rows for $f$ above $g$; row $1$ column $3$ gives $a_0$.",
-          "explain": "The Sylvester matrix places $f$'s coefficients left-aligned in $\\deg g = 1$ consecutive rows, and $g$'s coefficients in $\\deg f = 2$ rows. Row 1 is $(a_2, a_1, a_0)$, so column 3 gives $a_0$."
-        },
-        {
           "type": "numeric",
-          "q": "Compute $\\mathrm{Res}_Y(Y^2 - 1,\\, Y^2 - 4)$ using the fact that for $f=\\prod(Y-\\alpha_i)$ and $g$, $\\mathrm{Res}(f,g)=\\prod_i g(\\alpha_i)$.",
-          "answer": 9,
+          "q": "What is the resultant of $f=y^2-x$ and $g=y-1$ with respect to $y$, at $x=5$?",
+          "answer": -4,
           "tol": 0.000001,
-          "hint": "Evaluate $g$ at the roots $\\pm 1$ of $f$: $(1-4)(1-4)$.",
-          "explain": "Roots of $f=Y^2-1$ are $\\pm 1$. Then $\\mathrm{Res}=g(1)\\cdot g(-1)=(1-4)(1-4)=(-3)(-3)=9$. Both polynomials have no common root, consistent with $\\mathrm{Res}\\neq 0$."
+          "explain": "By the formula it is $a_2b_0^2-a_1b_0b_1+a_0b_1^2=1-x$. At $x=5$ this is $-4$. The zero $x=1$ belongs to the common point $(1,1)$.",
+          "hint": "Use the determinant for $d=2$ and $e=1$ with $a_2=1$, $a_1=0$, $a_0=-x$, $b_1=1$, $b_0=-1$."
         },
         {
           "type": "mcq",
-          "q": "The resultant $\\mathrm{Res}_Y(f,g)$ lives in the ring generated by the coefficients of $f$ and $g$. What is the key reason that computing $\\mathrm{Res}_X(F,G)\\in k[Y,Z]$ gives the $Y$-coordinates of $C\\cap D$ in the projective proof of Bézout?",
+          "q": "We eliminate $y$ from the circles with the centres $(0,1)$ and $(0,-1)$ and the radius $2$. What is $R(x)$, up to a constant factor?",
           "choices": [
-            "Because the resultant is always a square polynomial",
-            "Because a value $y_0$ is a root of $\\mathrm{Res}_X(F,G)(y_0,1)$ iff $F$ and $G$ share a common root in $X$ over the fiber $Y=y_0 Z$, i.e., iff the line $Y=y_0 Z$ meets $C\\cap D$",
-            "Because degrees are additive under resultants",
-            "Because $F$ and $G$ have no common factor by hypothesis"
+            "$x^2+3$",
+            "$x^2-3$",
+            "$x$",
+            "$(x^2-3)^2$"
           ],
           "answer": 1,
-          "hint": "Coefficients generate the ring because the resultant is a polynomial expression.",
-          "explain": "The resultant vanishes at $y_0$ iff $F(X,y_0,1)$ and $G(X,y_0,1)$ share a common root in $X$, i.e., the vertical line $Y=y_0 Z$ passes through an intersection point. This is elimination theory: the resultant projects $C\\cap D$ onto the $Y$-axis, encoding all $x$-coordinates of intersections as roots of the fiber polynomials."
+          "explain": "The difference of the equations is $4y=0$, so $y=0$ and $x^2=3$. The circles cross at $(\\pm\\sqrt3,0)$, and the zeros are simple. The form $R(X,Z)$ has the degree $4$: its other two zeros are at $Z=0$, because the circles also meet at infinity.",
+          "hint": "Subtract the two equations of the circles."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we assume that the coefficients of $y^d$ and $y^e$ are constants $\\ne0$?",
+          "choices": [
+            "Otherwise the determinant is not defined",
+            "Otherwise a zero of $R(x)$ could belong to a common point at infinity",
+            "Otherwise $R$ has complex coefficients",
+            "Otherwise there are no common points"
+          ],
+          "answer": 1,
+          "explain": "Take $xy-1$ and $xy-2$. The determinant is a constant times $x$, with the zero $x=0$. But the curves have no common point in the plane: they meet at infinity, in the direction of the $y$-axis.",
+          "hint": "Try $xy=1$ and $xy=2$."
         }
       ]
     },
@@ -134,64 +139,71 @@
       "title": "Bézout's theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Bézout's theorem states that for projective plane curves $C,D$ of degrees $d,e$ with no common component over an algebraically closed field:",
-          "choices": [
-            "$|C\\cap D| = d+e$",
-            "$\\sum_{P\\in C\\cap D} I_P(C,D) = de$",
-            "$|C\\cap D|\\le \\max(d,e)$",
-            "$C\\cap D$ is always empty"
-          ],
-          "answer": 1,
-          "explain": "The theorem: $\\sum_{P\\in C\\cap D} I_P(C,D) = de$. The three essential ingredients are working in $\\mathbb{P}^2$, over $\\overline{k}$, and counting with multiplicity."
-        },
-        {
           "type": "numeric",
-          "q": "Two smooth conics in $\\mathbb{P}^2_{\\mathbb{C}}$ with no common component meet in how many points, counted with multiplicity?",
-          "answer": 4,
+          "q": "How many common points do a cubic and a curve of degree $4$ have, with multiplicity, if they have no common component?",
+          "answer": 12,
           "tol": 0.000001,
-          "explain": "$d=e=2$, so Bézout gives $de=4$. Real pictures can show 0, 1, 2, 3, or 4 real points, but over $\\mathbb{C}$ and with multiplicity the count is always $4$."
+          "explain": "$3\\cdot4=12$."
         },
         {
-          "type": "complex",
-          "q": "The line $L: y=x$ (i.e. $x-y=0$) meets the circle $C: x^2+y^2=1$ in two points over $\\mathbb{C}$. Give the one with $x>0$ as $a+bi$ (here $b=0$ because both intersection points are real).",
-          "answer": [
-            0.7071067811865476,
-            0
+          "type": "mcq",
+          "q": "The parallel lines $y=0$ and $y=1$ have no common point in the plane. What does Bézout say?",
+          "choices": [
+            "The theorem does not hold for lines",
+            "They have a common point with the multiplicity $0$",
+            "They have a complex common point in the plane",
+            "They have one common point at infinity"
           ],
-          "tol": 0.001,
-          "explain": "Substituting $y=x$ into $x^2+y^2=1$ gives $2x^2=1$, so $x=\\pm 1/\\sqrt{2}$. The positive solution is $1/\\sqrt{2}\\approx 0.7071$, purely real. Bézout's count $1\\cdot 2 = 2$ matches."
+          "answer": 3,
+          "explain": "In homogeneous coordinates the lines are $Y=0$ and $Y=Z$. They meet in $[1:0:0]$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two conics have five common points. What follows?",
+          "choices": [
+            "They have a common component",
+            "This is impossible",
+            "One of the points has the multiplicity $5$",
+            "They touch each other"
+          ],
+          "answer": 0,
+          "explain": "Without a common component there are at most $2\\cdot2=4$ points. With a common line they have infinitely many common points."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "All circles go through the points $[1:i:0]$ and $[1:-i:0]$. In how many points outside of the line at infinity can two different circles meet at most?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Together there are $4$ points, and two of them are at infinity. So at most $2$ remain.",
+          "hint": "Subtract the points at infinity from $2\\cdot2$."
+        },
+        {
           "type": "mcq",
-          "q": "A degree-$d$ curve $C$ and a degree-$e$ curve $D$ in $\\mathbb{P}^2_{\\mathbb{C}}$ share a common irreducible component of degree $r$. Which statement about $\\sum_P I_P(C,D)$ is correct?",
+          "q": "For the proof we choose coordinates such that no common point lies on $Z=0$. Where do we use this?",
           "choices": [
-            "It equals $de$ as usual",
-            "It is infinite (the intersection is not zero-dimensional)",
-            "It equals $de - r^2$",
-            "It equals $(d-r)(e-r)$"
+            "To know that $F$ and $G$ have no common factor",
+            "To know that $s(m)$ is positive",
+            "To know that $F(X,Y,0)$ and $G(X,Y,0)$ have no common factor",
+            "To know that the curves are smooth"
           ],
-          "answer": 1,
-          "hint": "Common components cause the naive Bezout sum to be infinite.",
-          "explain": "When $C$ and $D$ share a component, their intersection contains a positive-dimensional variety (that component), so the multiplicity sum is infinite — Bézout's theorem requires the 'no common component' hypothesis to produce a finite, zero-dimensional intersection."
+          "answer": 2,
+          "explain": "A common factor of the two forms in $X$ and $Y$ would have a zero $[X:Y]$, and $[X:Y:0]$ would be a common point.",
+          "hint": "What happens to the equation $ZH=AF+BG$ for $Z=0$?"
         },
         {
-          "type": "numeric",
-          "q": "Over $\\mathbb{R}$ the conic $x^2+y^2+1=0$ has no real points, yet Bézout says it meets every line in $\\mathbb{P}^2_{\\mathbb{C}}$ in $1\\cdot 2=2$ points counted with multiplicity. How many of those points are real?",
-          "answer": 0,
-          "tol": 0.000001,
-          "hint": "Complex points always exist by the fundamental theorem of algebra.",
-          "explain": "The equation $x^2+y^2=-1$ has no real solutions; all intersections occur in complex-conjugate pairs. Bézout counts over $\\mathbb{C}$ and guarantees $2$ points there, but zero are defined over $\\mathbb{R}$. This is why algebraic closure is essential."
-        },
-        {
-          "type": "numeric",
-          "q": "A line $L$ is tangent to a smooth cubic $C$ at a flex point $P$ (an inflection point). What is $I_P(L, C)$?",
-          "answer": 3,
-          "tol": 0.000001,
-          "hint": "Flex tangents have intersection multiplicity $3$ with the cubic.",
-          "explain": "At a flex, the tangent line has third-order contact: locally $C$ looks like $y=x^3$, so $(y, y-x^3)$ gives quotient with basis $\\{1,x,x^2\\}$, dimension $3$. Bézout says $L\\cdot C = 3$ total, all concentrated at $P$, confirming $P$ is the only intersection."
+          "type": "mcq",
+          "q": "Two real cubics meet in nine different points over $\\mathbb C$. How many of them can be real?",
+          "choices": [
+            "Each number from $0$ to $9$",
+            "Only $9$",
+            "Only odd numbers: $1,3,5,7$ or $9$",
+            "Only even numbers"
+          ],
+          "answer": 2,
+          "explain": "Points that are not real come in pairs of conjugate points. So their number is even, and $9$ minus an even number is odd.",
+          "hint": "What happens to a common point if we conjugate its coordinates?"
         }
       ]
     },
@@ -200,65 +212,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Two smooth cubics in $\\mathbb{P}^2$ with no common component meet in how many points, counted with multiplicity?",
-          "answer": 9,
+          "q": "How many coefficients does a form of degree $3$ in three variables have?",
+          "answer": 10,
           "tol": 0.000001,
-          "explain": "By Bézout, $d\\cdot e = 3\\cdot 3 = 9$. Cayley–Bacharach says those nine points are so rigid that any cubic through eight of them passes through the ninth."
-        },
-        {
-          "type": "numeric",
-          "q": "The projective space of plane cubics $\\{[F]\\ :\\ F \\text{ homogeneous degree }3\\}$ has projective dimension $\\binom{3+2}{2}-1$. Compute this number.",
-          "answer": 9,
-          "tol": 0.000001,
-          "explain": "$\\binom{5}{2}-1 = 10-1 = 9$. Eight points generically impose eight independent linear conditions, leaving a $\\mathbb{P}^1$-pencil of cubics through them — inside which the Bézout ninth point lies automatically."
+          "explain": "$s(3)=\\frac{4\\cdot5}2=10$. So the cubics through nine given points are the solutions of nine linear equations for ten unknowns."
         },
         {
           "type": "mcq",
-          "q": "Why does Cayley–Bacharach force the chord–tangent group law on a smooth cubic to be associative?",
+          "q": "Two cubics meet in nine different points. A third cubic goes through eight of them. What do we know?",
           "choices": [
-            "Because every plane cubic is abelian by construction",
-            "Because associativity $(P+Q)+R = P+(Q+R)$ can be phrased as the ninth point of a pair of cubic-triples containing eight common points",
-            "Because the identity element is always unique",
-            "Because projective space is compact"
+            "It is one of the two cubics",
+            "It goes through the ninth point",
+            "It is singular",
+            "It meets the first cubic in only eight points"
           ],
           "answer": 1,
-          "explain": "The chord–tangent construction builds $P+Q$ as the third intersection of line $\\overline{PQ}$ with $E$, reflected through $O$. Associativity becomes an equality of two points computable from two triples of lines — nine points total, eight already constrained, and Cayley–Bacharach supplies the ninth."
+          "explain": "This is the theorem. The third cubic is a combination $\\alpha F+\\beta G$ of the first two."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can no four of the nine points lie on a line?",
+          "choices": [
+            "Because the line would meet each of the two cubics in more than $3$ points and would be a component of both",
+            "Because the points are chosen at random",
+            "Because the cubics are smooth",
+            "Because three points never lie on a line"
+          ],
+          "answer": 0,
+          "explain": "A line and a cubic have at most $1\\cdot3=3$ common points, if the line is not a part of the cubic. In the figure there are many lines with three points."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In the Cayley–Bacharach proof of associativity, two cubics are the unions of three lines: $C_1 = L_1 L_2 L_3$ and $C_2 = M_1 M_2 M_3$. Which set of nine points forms the base locus?",
+          "q": "Which law of the addition on an elliptic curve follows from this theorem?",
           "choices": [
-            "The nine flex points of $E$",
-            "The nine pairwise intersections $L_i \\cap M_j$ for $i,j\\in\\{1,2,3\\}$",
-            "The nine intersection points of $E$ with itself",
-            "The nine points where the tangent lines to $E$ meet"
+            "$P+Q=Q+P$",
+            "$P+O=P$",
+            "$P+(-P)=O$",
+            "$(P+Q)+R=P+(Q+R)$"
           ],
-          "answer": 1,
-          "hint": "The two line-triples share nine intersection points, constraining a third cubic.",
-          "explain": "Each $L_i$ and $M_j$ is a line (degree 1), so $C_1$ and $C_2$ are cubics. Their $3\\cdot 3=9$ intersection points are the $L_i\\cap M_j$. These nine points encode the group-law computation: eight of them fix the ninth via Cayley–Bacharach, giving the associativity identity."
-        },
-        {
-          "type": "numeric",
-          "q": "The Cayley–Bacharach theorem generalizes: any curve of degree $2d-3$ through $d^2-1$ of the $d^2$ intersections of two degree-$d$ curves passes through the remaining one. For $d=4$, what is $2d-3$?",
-          "answer": 5,
-          "tol": 0.000001,
-          "hint": "Count constraints: a degree-$(2d-3)$ curve has one missing condition from the $d^2$ points.",
-          "explain": "$2(4)-3 = 5$. So for two quartics (meeting in $16$ points), any quintic through $15$ of those points passes through the $16$th — a direct generalization of the cubic case."
+          "answer": 3,
+          "explain": "The other laws follow directly from the construction with lines. The associative law needs the ninth point.",
+          "hint": "Which law is not visible from the lines alone?"
         },
         {
           "type": "mcq",
-          "q": "Suppose two smooth cubics $C_1, C_2$ meet in nine points $P_1,\\dots,P_9$ and a third cubic $C_3$ contains all nine. What does Cayley–Bacharach say about $C_3$?",
+          "q": "Nine points are given at random. How many cubics go through all of them?",
           "choices": [
-            "It cannot exist — no cubic can pass through all nine",
-            "It is a member of the pencil $\\lambda C_1 + \\mu C_2$",
-            "It must be smooth",
-            "It must equal $C_1$ or $C_2$"
+            "None",
+            "Exactly one, in general",
+            "Always infinitely many",
+            "Exactly nine"
           ],
           "answer": 1,
-          "hint": "Passing through eight of the nine forces through the ninth.",
-          "explain": "The pencil $\\{\\lambda C_1+\\mu C_2\\}$ is the unique $\\mathbb{P}^1$-family of cubics through all nine base points. Cayley–Bacharach (or a direct dimension count: nine points impose nine conditions on a $\\mathbb{P}^9$ of cubics, cutting down to a $\\mathbb{P}^0$-family with a one-dimensional family inside the pencil) forces $C_3$ to lie in this pencil."
+          "explain": "Nine independent linear conditions for ten coefficients leave a space of dimension $1$, that is, one curve. The nine common points of two cubics are special: there the conditions are not independent.",
+          "hint": "Compare the number of conditions with the number of coefficients."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the dimension of the space of forms of degree $3$ that vanish at eight of the nine common points of two cubics?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "It consists of the combinations $\\alpha F+\\beta G$. The eight conditions are independent: $10-8=2$.",
+          "hint": "Which forms did we find in the proof?"
         }
       ]
     },
@@ -267,60 +284,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Three generic quadric surfaces in $\\mathbb{P}^3_{\\mathbb{C}}$ meet in how many points, counted with multiplicity?",
-          "answer": 8,
+          "q": "Three surfaces of the degrees $2,3,4$ in $\\mathbb P^3$ have only finitely many common points. How many are there, with multiplicity?",
+          "answer": 24,
           "tol": 0.000001,
-          "explain": "Bézout in $\\mathbb{P}^3$: $d_1 d_2 d_3 = 2\\cdot 2\\cdot 2 = 8$."
+          "explain": "$2\\cdot3\\cdot4=24$."
         },
         {
           "type": "numeric",
-          "q": "Four generic hypersurfaces of degrees $2,3,3,5$ in $\\mathbb{P}^4$ meet in how many points?",
-          "answer": 90,
+          "q": "What is the degree of the twisted cubic $(t,t^2,t^3)$?",
+          "answer": 3,
           "tol": 0.000001,
-          "explain": "$2\\cdot 3\\cdot 3\\cdot 5 = 90$. The Chow-ring computation $(2H)(3H)(3H)(5H) = 90 H^4 = 90\\cdot[\\mathrm{pt}]$ in $A^{\\ast}(\\mathbb{P}^4)=\\mathbb{Z}[H]/(H^5)$."
+          "explain": "A plane gives an equation of degree $3$ for $t$."
         },
         {
           "type": "mcq",
-          "q": "Which hypothesis in higher-dimensional Bézout is the one that most frequently fails (beyond the usual 'algebraically closed' and 'count multiplicities')?",
+          "q": "Three surfaces of degree $2$ all contain the twisted cubic. Why is this no contradiction to Bézout?",
           "choices": [
-            "the ambient space being projective",
-            "the intersection being zero-dimensional (equivalently, the hypersurfaces meeting properly)",
-            "the degrees being coprime",
-            "the hypersurfaces being smooth"
+            "Because the surfaces are singular",
+            "Because the theorem needs finitely many common points",
+            "Because the theorem is only true in the plane",
+            "Because the curve has only $8$ points"
           ],
           "answer": 1,
-          "explain": "If any two hypersurfaces share a positive-dimensional component, $\\sum \\mathrm{length}$ is infinite. 'Proper intersection' / 'zero-dimensional intersection' is the substantive hypothesis in $\\mathbb{P}^n$ for $n\\ge 3$. Fulton–MacPherson intersection theory handles the non-proper case via excess intersection."
+          "explain": "Here all points of the curve are common points. The condition of the theorem is not satisfied."
         }
       ],
       "hard": [
         {
+          "type": "mcq",
+          "q": "Two surfaces of degree $2$ contain the twisted cubic and have no common component. What else do they have in common?",
+          "choices": [
+            "Nothing",
+            "A line",
+            "A second twisted cubic",
+            "A conic"
+          ],
+          "answer": 1,
+          "explain": "Together they meet in a curve of degree $2\\cdot2=4$. The rest has the degree $4-3=1$, so it is a line.",
+          "hint": "Compare the degrees."
+        },
+        {
           "type": "numeric",
-          "q": "In $\\mathbb{P}^n$, the Chow ring is $\\mathbb{Z}[H]/(H^{n+1})$ where $H$ is the hyperplane class. A hypersurface of degree $d$ represents $dH$. Compute the degree of the zero-cycle $(2H)(2H)(2H)(2H)$ in $A^*(\\mathbb{P}^4)$, i.e., the number of intersection points of four generic quadrics in $\\mathbb{P}^4$.",
-          "answer": 16,
+          "q": "In how many points does the twisted cubic meet a surface of degree $5$ that does not contain it, with multiplicity and with the point at infinity?",
+          "answer": 15,
           "tol": 0.000001,
-          "hint": "Multiplying degrees in the Chow ring corresponds to intersecting hypersurfaces.",
-          "explain": "$(2H)^4 = 2^4 H^4 = 16 H^4$. In $\\mathbb{P}^4$, $H^4=[\\mathrm{pt}]$ is the class of a point, so the product represents $16$ points. Bézout: $2^4=16$."
+          "explain": "We insert $[1:t:t^2:t^3]$ into a form of degree $5$ and get a polynomial of degree at most $15$ in $t$. If the degree is smaller, the missing zeros are at $t=\\infty$. So there are $3\\cdot5=15$.",
+          "hint": "What is the degree in $t$ after we insert the curve?"
         },
         {
           "type": "mcq",
-          "q": "Two quadric surfaces in $\\mathbb{P}^3$ with no common component meet in a curve $\\Gamma$. Why does higher-dimensional Bézout NOT directly give a point count here?",
+          "q": "Let $H$ be the class of a hyperplane in $\\mathbb P^4$. Which product counts the common points of four hypersurfaces of the degrees $2,2,3,5$?",
           "choices": [
-            "Because degrees must be coprime for Bézout to apply",
-            "Because the intersection is one-dimensional, not zero-dimensional — Bézout in $\\mathbb{P}^3$ requires $n=3$ hypersurfaces to get a finite point set",
-            "Because quadric surfaces are never smooth",
-            "Because $\\mathbb{P}^3$ is not algebraically closed"
+            "$(2+2+3+5)H=12H$",
+            "$60H$",
+            "$H^{12}$",
+            "$2H\\cdot2H\\cdot3H\\cdot5H=60H^4$"
           ],
-          "answer": 1,
-          "hint": "Bezout gives the degree of the intersection curve, not a point count.",
-          "explain": "In $\\mathbb{P}^3$, two hypersurfaces generically meet in a curve, not a finite set; Bézout's point-count formula requires as many hypersurfaces as the ambient dimension ($n$ hypersurfaces in $\\mathbb{P}^n$). For the curve $\\Gamma$ one instead computes its degree as $d_1 d_2 = 4$ via intersection theory."
-        },
-        {
-          "type": "numeric",
-          "q": "A complete intersection of hypersurfaces of degrees $d_1,\\dots,d_n$ in $\\mathbb{P}^n$ is a single point when $\\prod d_i = 1$. What is the only way this can happen with all $d_i\\ge 1$ and $n\\ge 2$?",
-          "answer": 1,
-          "tol": 0.000001,
-          "hint": "Each factor is one, so only hyperplanes of degree one intersect in a single point.",
-          "explain": "Each $d_i\\ge 1$ and $\\prod d_i=1$ forces all $d_i=1$; every hypersurface must be a hyperplane. Then $n$ hyperplanes in general position in $\\mathbb{P}^n$ meet in exactly $1$ point. The answer $1$ is the product $1^n=1$."
+          "answer": 3,
+          "explain": "Classes are multiplied when we intersect. $H^4$ is the class of a point, so there are $60$ points.",
+          "hint": "Each hypersurface of degree $d$ has the class $dH$."
         }
       ]
     }

@@ -1,0 +1,342 @@
+{
+  "topic": "thermodynamics",
+  "quizzes": {
+    "thd-states": {
+      "title": "Equilibrium states and temperature",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "An ideal gas has the volume $2$ and the temperature $300$. We heat it to $600$ and press it to the volume $1$. By which factor does the pressure grow?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$p=\\frac TV$ (with $nR=1$). It goes from $150$ to $600$.",
+          "hint": "Compute $\\frac TV$ before and after."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these is a function of state?",
+          "choices": [
+            "the heat that the gas took in during the last hour",
+            "the temperature of the gas",
+            "the work that the gas has done since yesterday"
+          ],
+          "answer": 1,
+          "explain": "The temperature depends only on the present state. Heat and work depend on the way in which the gas came there.",
+          "hint": "Which number can one read off now, without knowing the past?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which law makes temperature possible?",
+          "choices": [
+            "Each body tends to the temperature of its surroundings.",
+            "The pressure of a gas grows with its volume.",
+            "Two bodies in equilibrium with a third one are in equilibrium with each other."
+          ],
+          "answer": 2,
+          "explain": "So the bodies fall into classes, and the temperature is the label of a class.",
+          "hint": "What must be true for an equivalence relation?"
+        }
+      ]
+    },
+    "thd-energy": {
+      "title": "The first law of thermodynamics",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A gas takes in the heat $50$ and does the work $20$. By how much does its energy grow?",
+          "answer": 30,
+          "tol": 0.000001,
+          "explain": "$\\Delta U=50-20$.",
+          "hint": "Use the first law."
+        },
+        {
+          "type": "mcq",
+          "q": "A gas runs once through a closed path. What is certain?",
+          "choices": [
+            "Its energy is the same as before.",
+            "It has done no work.",
+            "It has taken in no heat."
+          ],
+          "answer": 0,
+          "explain": "$U$ is a function of state. Work and heat of a round are equal to each other, but usually not $0$.",
+          "hint": "Which of the three is a function of state?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we write $\\delta Q$ and not $dQ$?",
+          "choices": [
+            "Because the heat is always very small.",
+            "Because heat is measured in other units than work.",
+            "Because the heat form is not the differential of a function."
+          ],
+          "answer": 2,
+          "explain": "Its integral over a closed path is usually not $0$.",
+          "hint": "What is the integral of $df$ over a closed path?"
+        }
+      ]
+    },
+    "thd-carnot": {
+      "title": "Carnot’s engine and the second law",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A reversible engine works between $500$ and $300$ kelvin and takes in $1000$ joules. How many joules of work does it do?",
+          "answer": 400,
+          "tol": 0.000001,
+          "explain": "The share is $1-\\frac{300}{500}=\\frac25$.",
+          "hint": "Compute $1-\\frac{T_c}{T_h}$ first."
+        },
+        {
+          "type": "mcq",
+          "q": "An engine works between $600$ and $300$ kelvin. What helps more?",
+          "choices": [
+            "to make the hot store $100$ kelvin hotter",
+            "to make the cold store $100$ kelvin colder",
+            "Both help equally."
+          ],
+          "answer": 1,
+          "explain": "$1-\\frac{200}{600}\\approx67\\,\\%$, but $1-\\frac{300}{700}\\approx57\\,\\%$.",
+          "hint": "Compute both shares."
+        },
+        {
+          "type": "mcq",
+          "q": "What is wrong with a ship that takes its energy from the heat of the sea alone?",
+          "choices": [
+            "It would have a store with one temperature only.",
+            "It would create energy from nothing.",
+            "The sea does not contain enough heat."
+          ],
+          "answer": 0,
+          "explain": "The first law allows this ship. The second one forbids it: an engine needs a colder place for the rest of the heat.",
+          "hint": "Which of the two laws does it violate?"
+        }
+      ]
+    },
+    "thd-proof": {
+      "title": "Carnot’s theorem on reversible engines",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that $R$ is reversible?",
+          "choices": [
+            "It computes the work of $R$ with the law of the ideal gas.",
+            "It assumes that $R$ is slower than $X$.",
+            "It lets $R$ run backwards."
+          ],
+          "answer": 2,
+          "explain": "Then $R$ can use the work of $X$ and bring heat to the hot store.",
+          "hint": "What does “reversible” allow?"
+        },
+        {
+          "type": "numeric",
+          "q": "$X$ has the share $\\frac12$, and $R$ has the share $\\frac25$. $X$ delivers the work $20$ to $R$, which runs backwards. How much heat does the hot store gain?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$X$ takes $Q=40$, and $R$ gives back $Q'=50$.",
+          "hint": "Compute $Q=\\frac W{1/2}$ and $Q'=\\frac W{2/5}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What follows for an engine with another gas in place of air?",
+          "choices": [
+            "If it is reversible, it has the same share as with air.",
+            "It has a larger share if the gas is lighter.",
+            "It can beat Carnot’s share if it runs fast enough."
+          ],
+          "answer": 0,
+          "explain": "All reversible engines between the same temperatures have the same share. The proof used no property of the gas.",
+          "hint": "Did the proof speak about the gas?"
+        }
+      ]
+    },
+    "thd-entropy": {
+      "title": "Clausius’s entropy as a function of state",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$600$ joules of heat flow from a body with $300$ kelvin to one with $200$ kelvin. Both are so large that their temperatures do not change. By how many joules per kelvin does the total entropy grow?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$-\\frac{600}{300}+\\frac{600}{200}=1$.",
+          "hint": "One body loses $\\frac Q{T_h}$, the other gains $\\frac Q{T_c}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the division by $T$ do to the heat form?",
+          "choices": [
+            "It makes all its values positive.",
+            "It turns it into the differential of a function.",
+            "It makes it independent of the volume."
+          ],
+          "answer": 1,
+          "explain": "$\\frac{\\delta Q}T=dS$ for reversible changes.",
+          "hint": "Compare $\\oint\\delta Q$ and $\\oint\\frac{\\delta Q}T$."
+        },
+        {
+          "type": "mcq",
+          "q": "A refrigerator makes its inside colder, so the entropy inside falls. Does this contradict the second law?",
+          "choices": [
+            "Yes, but the effect is too small to be noticed.",
+            "No, since the second law holds for gases only.",
+            "No, since the entropy of the kitchen grows by at least as much."
+          ],
+          "answer": 2,
+          "explain": "Only in a closed system the entropy cannot fall. The refrigerator uses work and heats the kitchen.",
+          "hint": "Is the inside of the refrigerator closed off from the rest of the world?"
+        }
+      ]
+    },
+    "thd-potentials": {
+      "title": "Free energy and Maxwell’s relations",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does one get from $F(T,V)$ by differentiating with respect to $V$?",
+          "choices": [
+            "the pressure, up to the sign",
+            "the entropy, up to the sign",
+            "the energy"
+          ],
+          "answer": 0,
+          "explain": "$dF=-S\\,dT-p\\,dV$.",
+          "hint": "Look at the formula for $dF$."
+        },
+        {
+          "type": "numeric",
+          "q": "A gas satisfies $p=\\frac{T}{V-1}$. What is $\\frac{\\partial S}{\\partial V}\\big|_T$ at $V=3$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "By Maxwell’s relation it is $\\frac{\\partial p}{\\partial T}\\big|_V=\\frac1{V-1}=\\frac12$.",
+          "hint": "Replace it by a derivative of the pressure."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does one use $F$ in place of $U$ in the laboratory?",
+          "choices": [
+            "Because $F$ is always larger than $U$.",
+            "Because $F$ does not depend on the temperature.",
+            "Because one can control $T$ easily, but not $S$."
+          ],
+          "answer": 2,
+          "explain": "$F$ has the variables $T$ and $V$, and $U$ the variables $S$ and $V$.",
+          "hint": "Which variables belong to which function?"
+        }
+      ]
+    },
+    "thd-phases": {
+      "title": "Van der Waals’s gas and Maxwell’s equal areas",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What happens to a substance for $T\\gt1$, above the critical point, if one presses it together slowly?",
+          "choices": [
+            "It becomes denser without any jump.",
+            "It boils at a constant pressure.",
+            "It splits into a liquid and a vapour."
+          ],
+          "answer": 0,
+          "explain": "The pressure curve has no wave, so there is no level with two ends.",
+          "hint": "How does the curve look for $T\\gt1$?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the pressure of van der Waals’s law at $V=1$, $T=2$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$\\frac{16}{2}-3=5$.",
+          "hint": "Put the numbers into the formula."
+        },
+        {
+          "type": "mcq",
+          "q": "In the figure the pink area above the level is larger than the green one. What must one do?",
+          "choices": [
+            "move the level down",
+            "move the level up",
+            "choose a higher temperature"
+          ],
+          "answer": 1,
+          "explain": "Then the pink area shrinks, and the green one grows.",
+          "hint": "How do the two areas change with the level?"
+        }
+      ]
+    },
+    "thd-conduction": {
+      "title": "Heat conduction and growing entropy",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "One quarter of a rod starts with the temperature $9$, the rest with $1$. No heat is lost. Which temperature does it have in the long run?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac14\\cdot9+\\frac34\\cdot1=3$.",
+          "hint": "Compute the mean."
+        },
+        {
+          "type": "mcq",
+          "q": "Which part of the start disappears first?",
+          "choices": [
+            "the mean temperature",
+            "the wave $\\cos(\\pi x)$",
+            "the wave $\\cos(5\\pi x)$"
+          ],
+          "answer": 2,
+          "explain": "Its factor is $e^{-25\\pi^2t}$, and that of $\\cos(\\pi x)$ is $e^{-\\pi^2t}$. The mean does not change at all.",
+          "hint": "Compare the factors $e^{-n^2\\pi^2t}$."
+        },
+        {
+          "type": "mcq",
+          "q": "When does the entropy of the rod stop growing?",
+          "choices": [
+            "when the temperature is the same everywhere",
+            "when half of the heat has been used up",
+            "never, even if the temperature is the same everywhere"
+          ],
+          "answer": 0,
+          "explain": "$S'(t)$ is the integral of $(u_x/u)^2$. It is $0$ only if $u_x=0$ everywhere.",
+          "hint": "When is the integral of a square $0$?"
+        }
+      ]
+    },
+    "thd-atoms": {
+      "title": "Deriving the laws of heat from atoms",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the difficulty in deriving the second law from Newton’s laws?",
+          "choices": [
+            "Newton’s laws hold for large bodies only.",
+            "Newton’s laws can also run backwards, but the entropy only grows.",
+            "Newton’s laws do not conserve the energy."
+          ],
+          "answer": 1,
+          "explain": "So the direction of time must come from somewhere else. In the proofs for thin gases it comes from the start, where the balls are independent.",
+          "hint": "What happens if one runs a film of colliding balls backwards?"
+        },
+        {
+          "type": "mcq",
+          "q": "What did Deng, Hani and Ma add to the theorem of Lanford?",
+          "choices": [
+            "a proof for solid bodies",
+            "a new equation in place of Boltzmann’s",
+            "a proof for much longer times"
+          ],
+          "answer": 2,
+          "explain": "Lanford’s proof works only for a time shorter than the mean time between two collisions.",
+          "hint": "What was the limit of Lanford’s result?"
+        },
+        {
+          "type": "mcq",
+          "q": "How does heat travel in a chain of atoms with exactly linear springs?",
+          "choices": [
+            "It runs through like a sound wave.",
+            "It follows the law of Fourier.",
+            "It does not travel at all."
+          ],
+          "answer": 0,
+          "explain": "Rieder, Lebowitz and Lieb showed that the flow does not become smaller in a longer chain. So the law of Fourier is false there.",
+          "hint": "What did Rieder, Lebowitz and Lieb show?"
+        }
+      ]
+    }
+  }
+}

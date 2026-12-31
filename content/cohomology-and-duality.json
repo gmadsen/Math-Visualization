@@ -1,99 +1,122 @@
 {
   "topic": "cohomology-and-duality",
   "title": "Cohomology and duality",
-  "hero": "<section class=\"hero\">\n  <h1>Cohomology and duality</h1>\n  <p class=\"sub\">From the cup product on singular cochains to Poincaré duality, the de Rham theorem, and a first reading of <a href=\"./spectral-sequences.html#fibrations\" data-auto-inline-link=\"1\" data-concept-id=\"ssq-fibrations\" data-blurb=\"From the homology of base and fibre to that of the total space. Circle bundles over projective spaces give lens spaces.\">the Serre spectral sequence</a> — the half of algebraic topology that powers algebraic geometry, modular forms, and higher categories.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Cohomology and duality</h1>\n  <p class=\"sub\">Homology collects the loops and surfaces in a space. Cohomology collects the ways to measure them. A measurement can be multiplied with another one, and on a manifold something surprising happens: measuring and cutting turn out to be the same. This is Poincaré duality.</p>\n</section>",
   "intro": "<p class=\"small\"><em>Reader's note.</em> This page picks up where <a href=\"./algebraic-topology.html#chi\">Algebraic topology §7</a> left off (where cohomology, the cup product, and Poincaré duality were sketched in a single paragraph). We assume comfort with singular homology and chain complexes, and treat cohomology as a refinement carrying ring structure and powerful duality theorems.</p>",
   "sections": [
+    {
+      "id": "cuts",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cuts\">\n<h2>1. How often does a loop cross a cut?</h2>\n<p>We make a torus from a square by gluing opposite sides. How can we describe a loop on it by numbers? One way is to draw a circle on the torus, a <em>cut</em>, and to count how often the loop crosses it. A crossing to the right counts $+1$, and a crossing to the left counts $-1$. For the horizontal cut, up is $+1$ and down is $-1$.</p>\n<p>Change the loop in the figure. Which of the counts depend on its exact shape?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "duality-planes",
+          "params": {
+            "widgetId": "w-du-cuts",
+            "title": "Cross two cuts",
+            "hint": "choose how often the loop goes to the right ($p$) and up ($q$), and the size $w$ of its wave",
+            "figure": "cuts",
+            "controls": "<div class=\"row\"><label for=\"du-p\">$p$</label><input id=\"du-p\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number p\"><span id=\"du-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"du-q\">$q$</label><input id=\"du-q\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number q\"><span id=\"du-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"du-w\">$w$</label><input id=\"du-w\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The wave w\"><span id=\"du-w-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The number of crossings changes with the wave. The <strong>signed number</strong> does not. It depends only on the class of the loop in the <a href=\"./algebraic-topology.html#homology\">homology group</a> $H_1(T^2)=\\mathbb Z^2$. If two loops together are the boundary of a piece of the surface, then the cut enters this piece as often as it leaves it.</p>\n<p>So each cut gives a function $H_1(T^2)\\to\\mathbb Z$ that is compatible with addition. Two objects that look different have come together: a <em>circle</em> on the surface, and a <em>function</em> on loops. The second kind of object is cohomology. The connection between the two is the subject of this page.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "cochains",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cochains\">\n<h2>2. Numbers on the edges</h2>\n<p>Let $X$ be a space that is built from simplices: corners, edges, triangles and so on. Recall that $C_n(X)$ is the group of the <a href=\"./homological.html#complexes\">chains</a>, the integer combinations of $n$-simplices, and $\\partial\\colon C_n(X)\\to C_{n-1}(X)$ is the boundary. Now we consider functions on simplices instead.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>$n$-cochain</strong> with values in $\\mathbb Z$ is a homomorphism $\\varphi\\colon C_n(X)\\to\\mathbb Z$. It is given by one integer for each $n$-simplex. Its <strong>coboundary</strong> $\\delta\\varphi$ is the $(n+1)$-cochain\n<p style=\"text-align:center\">$\\displaystyle (\\delta\\varphi)(c)=\\varphi(\\partial c) .$</p>\nA cochain with $\\delta\\varphi=0$ is called <strong>closed</strong>, or a cocycle. The <strong>cohomology group</strong> $H^n(X;\\mathbb Z)$ is the group of the closed $n$-cochains modulo the coboundaries $\\delta\\psi$ of $(n-1)$-cochains.</div>\n<p>From $\\partial\\partial=0$ we get $\\delta\\delta=0$, so each coboundary is closed. A function $f$ on the corners gives the coboundary $\\delta f$. Its value on an edge is the <strong>difference</strong> of $f$ between the end and the start. A function $\\varphi$ on the edges is closed if its sum around each triangle is $0$, where an edge in the opposite direction counts with the sign $-1$.</p>\n<p>In the figure a square with a diagonal is glued to a surface in three ways. It has the edges $a$, $b$, $c$ and two triangles.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "duality-planes",
+          "params": {
+            "widgetId": "w-du-numbers",
+            "title": "Numbers on the edges",
+            "hint": "choose the surface, the kind of numbers and the values on the edges; green triangles: the sum is $0$",
+            "figure": "numbers",
+            "controls": "<div class=\"row\" id=\"du-s\" role=\"group\" aria-label=\"The surface\"><span class=\"small\">surface</span><button type=\"button\" data-v=\"T\">torus</button><button type=\"button\" data-v=\"K\">Klein bottle</button><button type=\"button\" data-v=\"P\">projective plane</button></div><div class=\"row\" id=\"du-r\" role=\"group\" aria-label=\"The kind of numbers\"><span class=\"small\">numbers</span><button type=\"button\" data-v=\"Z\">integers</button><button type=\"button\" data-v=\"2\">modulo 2</button></div><div class=\"row\"><label for=\"du-ea\">$a$</label><input id=\"du-ea\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number on a\"><span id=\"du-ea-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"du-eb\">$b$</label><input id=\"du-eb\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number on b\"><span id=\"du-eb-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"du-ec\">$c$</label><input id=\"du-ec\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number on c\"><span id=\"du-ec-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We can use any abelian group $A$ in place of $\\mathbb Z$, for example $\\mathbb Z/2$ or a field, and write $H^n(X;A)$. For an arbitrary space we use the singular simplices, that is, all continuous maps from the standard simplex to $X$. For a space built from simplices the result is the same.</p>\n<p>A continuous map $g\\colon X\\to Y$ sends the chains of $X$ to chains of $Y$. So a cochain on $Y$ gives a cochain on $X$, and we get $g^*\\colon H^n(Y)\\to H^n(X)$. The arrow has turned around, as always for functions.</p>\n<p><strong>What is new?</strong> A closed cochain has the same value on two homologous cycles, because their difference is a boundary. So a class in $H^n(X;\\mathbb Z)$ gives a homomorphism $H_n(X)\\to\\mathbb Z$. Is this all?</p>\n<div class=\"ok\"><strong>Universal coefficient theorem.</strong> Each homomorphism $H_n(X)\\to\\mathbb Z$ comes from a class in $H^n(X;\\mathbb Z)$. The classes that give the zero homomorphism form the group $\\operatorname{Ext}(H_{n-1}(X),\\mathbb Z)$. If $k$ is a field, then $H^n(X;k)$ is exactly the space of the linear maps $H_n(X;k)\\to k$.</div>\n<p>If $H_{n-1}(X)$ is finitely generated, the <a href=\"./homological.html#derived\">group Ext</a> is isomorphic to its subgroup of elements of finite order. For the projective plane $H_1=\\mathbb Z/2$ and $H_2=0$, so $H^1(\\mathbb{RP}^2;\\mathbb Z)=0$ and $H^2(\\mathbb{RP}^2;\\mathbb Z)=\\mathbb Z/2$. The <strong>Betti number</strong> $b_n$ is the rank of $H_n$, and it is also the rank of $H^n$, if all groups are finitely generated.</p>\n<p>So as groups cohomology and homology contain the same information. The gain is something else: functions can be multiplied.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "cohomology-cup",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cohomology-cup\">\n<h2>1. Singular cohomology and the cup product</h2>\n<p>Given a topological space $X$, recall the singular chain complex $(C_\\bullet(X;\\mathbb{Z}),\\partial)$ generated by continuous maps $\\sigma\\colon\\Delta^n\\to X$. The <strong>singular cochain complex</strong> is its $\\mathbb{Z}$-linear dual:</p>\n<p style=\"text-align:center\">$C^n(X;\\mathbb{Z}) = \\Hom_{\\mathbb{Z}}(C_n(X;\\mathbb{Z}),\\mathbb{Z}),\\qquad (\\delta\\varphi)(\\sigma) = \\varphi(\\partial\\sigma).$</p>\n<p>Then $\\delta^2 = 0$ from $\\partial^2 = 0$, and we set</p>\n<p style=\"text-align:center\">$H^n(X;\\mathbb{Z}) \\;=\\; \\dfrac{\\ker\\bigl(\\delta\\colon C^n\\to C^{n+1}\\bigr)}{\\operatorname{im}\\bigl(\\delta\\colon C^{n-1}\\to C^n\\bigr)}.$</p>\n\n<h3>Why bother dualizing?</h3>\n<p>Three reasons. First, cohomology is <em>contravariant</em>: $f\\colon X\\to Y$ induces $f^*\\colon H^n(Y)\\to H^n(X)$. This matches what geometric objects (forms, cocycles, characteristic classes) actually do under pullback. Second, cohomology has finer torsion behavior than homology — the <strong>universal coefficient theorem</strong> packs both into one short exact sequence. Third — and this is the important one — cohomology carries a <em>graded-commutative ring structure</em>, the cup product, while homology only has a coalgebra structure that is much harder to use.</p>\n\n<h3>The Alexander–Whitney diagonal and the cup product</h3>\n<p>Given $\\varphi\\in C^p(X)$ and $\\psi\\in C^q(X)$, define $\\varphi\\smile\\psi\\in C^{p+q}(X)$ by</p>\n<p style=\"text-align:center\">$(\\varphi\\smile\\psi)(\\sigma) = \\varphi(\\sigma\\!\\restriction_{[v_0,\\ldots,v_p]})\\cdot\\psi(\\sigma\\!\\restriction_{[v_p,\\ldots,v_{p+q}]}).$</p>\n<p>The simplex $\\sigma\\colon\\Delta^{p+q}\\to X$ is restricted to its <em>front $p$-face</em> and its <em>back $q$-face</em>; the values are multiplied in $\\mathbb{Z}$. The Leibniz rule</p>\n<p style=\"text-align:center\">$\\delta(\\varphi\\smile\\psi) = (\\delta\\varphi)\\smile\\psi + (-1)^{p}\\,\\varphi\\smile(\\delta\\psi)$</p>\n<p>then ensures that $\\smile$ descends to a well-defined operation $\\smile\\colon H^p(X)\\otimes H^q(X)\\to H^{p+q}(X)$. On cohomology classes this product is associative, unital (the unit is $1\\in H^0(X)\\cong\\mathbb{Z}^{\\#\\pi_0}$), and graded-commutative: $[\\varphi]\\smile[\\psi] = (-1)^{pq}[\\psi]\\smile[\\varphi]$.</p>\n\n<div class=\"note\"><strong>Why \"cup\"?</strong> The notation $\\smile$ appears in Lefschetz; the operation pairs cocycles by chopping a simplex into a front piece and a back piece, then evaluating. The asymmetry of \"front vs. back\" is what produces the $(-1)^{pq}$ — it is not present at the cochain level, only in cohomology.</div>\n\n<h3>Worked example: $H^*(T^2)$</h3>\n<p>The torus $T^2 = S^1\\times S^1$ has CW-structure with one $0$-cell, two $1$-cells $a,b$, and one $2$-cell. Direct computation (or the Künneth theorem of §2) gives</p>\n<p style=\"text-align:center\">$H^0(T^2;\\mathbb{Z}) = \\mathbb{Z},\\quad H^1(T^2;\\mathbb{Z}) = \\mathbb{Z}\\alpha\\oplus\\mathbb{Z}\\beta,\\quad H^2(T^2;\\mathbb{Z}) = \\mathbb{Z}(\\alpha\\smile\\beta).$</p>\n<p>Graded-commutativity forces $\\alpha\\smile\\alpha = -\\alpha\\smile\\alpha$, hence $2\\alpha\\smile\\alpha = 0$ and (since $H^2$ is torsion-free) $\\alpha\\smile\\alpha = 0$; similarly $\\beta\\smile\\beta = 0$ and $\\beta\\smile\\alpha = -\\alpha\\smile\\beta$. The whole ring is</p>\n<p style=\"text-align:center\">$H^*(T^2;\\mathbb{Z}) \\;\\cong\\; \\Lambda_{\\mathbb{Z}}[\\alpha,\\beta] = \\mathbb{Z}[\\alpha,\\beta]/(\\alpha^2,\\beta^2,\\alpha\\beta+\\beta\\alpha),$</p>\n<p>the exterior algebra on two degree-1 generators. The class $\\alpha\\smile\\beta$ is detected by integrating over the fundamental $2$-cell: a single non-trivial pairing.</p>\n\n"
+          "html": "<section id=\"cohomology-cup\">\n<h2>3. The cup product</h2>\n<p>Let $\\varphi$ be a $p$-cochain and $\\psi$ a $q$-cochain. A $(p+q)$-simplex with the ordered corners $v_0,\\dots,v_{p+q}$ has a front part of dimension $p$ and a back part of dimension $q$. We evaluate $\\varphi$ on the first and $\\psi$ on the second:</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>cup product</strong> $\\varphi\\smile\\psi$ is the $(p+q)$-cochain\n<p style=\"text-align:center\">$\\displaystyle (\\varphi\\smile\\psi)[v_0,\\dots,v_{p+q}]=\\varphi[v_0,\\dots,v_p]\\cdot\\psi[v_p,\\dots,v_{p+q}] .$</p></div>\n<p>A direct calculation gives the product rule</p>\n<p style=\"text-align:center\">$\\displaystyle \\delta(\\varphi\\smile\\psi)=\\delta\\varphi\\smile\\psi+(-1)^p\\,\\varphi\\smile\\delta\\psi .$</p>\n<p>So the product of closed cochains is closed. If one of them is also a coboundary, then the product is a coboundary. Hence we get a product of classes $H^p(X)\\times H^q(X)\\to H^{p+q}(X)$. It is associative, and the class of the constant function $1$ is the unit. It is also commutative up to a sign, which is harder to see from the formula:</p>\n<p style=\"text-align:center\">$\\displaystyle \\alpha\\smile\\beta=(-1)^{pq}\\,\\beta\\smile\\alpha\\qquad(\\alpha\\in H^p(X),\\ \\beta\\in H^q(X)) .$</p>\n<p><strong>The torus.</strong> We calculate with the square of section 2. The lower triangle has the edges $a$, then $b$, and the upper one $b$, then $a$. The whole torus is the 2-cycle $[T]=\\text{lower}-\\text{upper}$, because the order of the corners goes around the two triangles in opposite directions. For closed 1-cochains $\\varphi$ and $\\psi$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle (\\varphi\\smile\\psi)[T]=\\varphi(a)\\psi(b)-\\varphi(b)\\psi(a) .$</p>\n<p>This is a determinant. Now let $v=(p,q)$ be a loop, and let $\\varphi_v$ be the function that sends a loop $w=(r,s)$ to the signed number of its crossings with $v$. This number is $ps-qr$, and we write it as $v\\cdot w$. It is called the <strong>intersection number</strong>. Then $\\varphi_v(a)=-q$ and $\\varphi_v(b)=p$, and the formula gives</p>\n<p style=\"text-align:center\">$\\displaystyle (\\varphi_v\\smile\\varphi_w)[T]=ps-qr=v\\cdot w .$</p>\n<p>So the product of two functions counts the common points of the two cuts!</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "duality-planes",
           "params": {
-            "widgetId": "w-cup",
-            "title": "Cup product on $T^2$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "cup-svg",
-                "viewBox": "0 0 620 280",
-                "width": 620,
-                "height": 280,
-                "titleText": "Cup product on T²"
-              },
-              {
-                "kind": "readout",
-                "id": "cup-out",
-                "content": "click a class to start…"
-              },
-              {
-                "kind": "row",
-                "children": [
-                  {
-                    "kind": "button",
-                    "id": "cup-reset",
-                    "label": "reset"
-                  },
-                  {
-                    "kind": "span",
-                    "attrs": " class=\"small\"",
-                    "content": "classes shown: $1\\in H^0$, $\\alpha,\\beta\\in H^1$, $\\alpha\\smile\\beta\\in H^2$. Try $\\alpha\\smile\\alpha$ and $\\beta\\smile\\alpha$."
-                  }
-                ]
-              }
-            ],
-            "hint": "click two classes to multiply them",
-            "bodyScript": "  const svg = $('#cup-svg'), out = $('#cup-out'), resetBtn = $('#cup-reset');\n  if (!svg || !out || !resetBtn) {\n    console.warn('w-cup: missing DOM ids — skipping init');\n    return;\n  }\n  // classes: id → {label, deg}\n  const CLASSES = [\n    {id:'one', label:'1',  deg:0, x: 60, y:140},\n    {id:'a',   label:'α',  deg:1, x:200, y: 80},\n    {id:'b',   label:'β',  deg:1, x:200, y:200},\n    {id:'ab',  label:'α∪β',deg:2, x:380, y:140},\n  ];\n  const POS = Object.fromEntries(CLASSES.map(c=>[c.id,c]));\n  // multiplication table on the (free) part of H*(T^2;Z)\n  // we work modulo αα = ββ = 0, βα = -αβ. We display product as a string.\n  function prod(a,b){\n    if(a==='one') return {label: POS[b].label, id:b};\n    if(b==='one') return {label: POS[a].label, id:a};\n    if(a==='a' && b==='a') return {label:'0',  id:null};\n    if(a==='b' && b==='b') return {label:'0',  id:null};\n    if(a==='a' && b==='b') return {label:'α∪β',id:'ab'};\n    if(a==='b' && b==='a') return {label:'−α∪β',id:'ab',neg:true};\n    if(a==='ab' || b==='ab') return {label:'0', id:null}; // top-degree × anything else = 0 in H*(T^2)\n    return {label:'?', id:null};\n  }\n  let picks = [];\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axis hints by degree column\n    for(let d=0; d<=2; d++){\n      const xCol = 60 + 160*d;\n      const t = SVG('text',{x:xCol+30, y:32, 'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      t.textContent = `H^${d}`;\n      svg.appendChild(t);\n      svg.appendChild(SVG('line',{x1:xCol-12,y1:46,x2:xCol-12,y2:260,stroke:'var(--line)','stroke-dasharray':'3 4'}));\n    }\n    for(const c of CLASSES){\n      const highlight = picks.includes(c.id);\n      const fill = highlight ? 'var(--yellow)' : (c.deg===2 ? 'var(--bg)' : 'var(--panel2)');\n      const stroke = highlight ? 'var(--yellow)' : (c.deg===0 ? 'var(--green)' : c.deg===1 ? 'var(--blue)' : 'var(--pink)');\n      const r = 26;\n      const circ = SVG('circle',{cx:c.x,cy:c.y,r,fill,stroke,'stroke-width':1.8,\n        style:'cursor:pointer','data-id':c.id});\n      svg.appendChild(circ);\n      const t = SVG('text',{x:c.x,y:c.y+5,'text-anchor':'middle','font-size':16,fill:'var(--ink)','font-weight':700,'pointer-events':'none'});\n      t.textContent = c.label;\n      svg.appendChild(t);\n      const dt = SVG('text',{x:c.x,y:c.y+r+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)','pointer-events':'none'});\n      dt.textContent = `deg ${c.deg}`;\n      svg.appendChild(dt);\n    }\n    // if exactly two picked, draw an arrow indicating the product\n    if(picks.length===2){\n      const a = POS[picks[0]], b = POS[picks[1]];\n      const r = prod(picks[0], picks[1]);\n      // draw a curved tag at the bottom\n      const cap = SVG('text',{x:540,y:140,'text-anchor':'middle','font-size':18,fill:'var(--cyan)','font-weight':700});\n      cap.textContent = `${a.label} ∪ ${b.label} = ${r.label}`;\n      svg.appendChild(cap);\n    }\n  }\n  function update(){\n    if(picks.length===0){\n      out.textContent = 'click a class to start. Two clicks multiply them under the cup product.';\n    } else if(picks.length===1){\n      out.textContent = `picked ${POS[picks[0]].label} (degree ${POS[picks[0]].deg}). pick another to compute its cup product.`;\n    } else if(picks.length===2){\n      const a = POS[picks[0]], b = POS[picks[1]];\n      const r = prod(picks[0], picks[1]);\n      let msg = `${a.label} ∪ ${b.label}  =  ${r.label}\\n`;\n      msg += `degrees: ${a.deg} + ${b.deg} = ${a.deg+b.deg}\\n`;\n      msg += `graded-commutativity: ${a.label} ∪ ${b.label} = (-1)^{${a.deg}·${b.deg}} ${b.label} ∪ ${a.label}`;\n      out.textContent = msg;\n    }\n    render();\n  }\n  svg.addEventListener('click', e=>{\n    const id = e.target && e.target.getAttribute && e.target.getAttribute('data-id');\n    if(!id) return;\n    if(picks.length>=2) picks = [];\n    picks.push(id);\n    update();\n  });\n  resetBtn.addEventListener('click', ()=>{ picks = []; update(); });\n  update();",
-            "sectionComment": "Section 1 widget — cup product table on T²"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "cup-product-grid",
-          "params": {
-            "widgetId": "w-cup-grid",
-            "gridId": "cup-grid-table",
-            "outputId": "cup-grid-out",
-            "selectId": "cup-grid-sel",
-            "title": "The cup product is a multiplication: read off the cohomology ring",
-            "hint": "pick a space, then <strong>click a cell</strong> to read off the cup product $\\alpha\\smile\\beta$ of two basis classes. The degrees <strong>add</strong> ($H^p\\times H^q\\to H^{p+q}$); products land at $0$ once they pass the top dimension ($x^4=0$ on $\\mathbb{CP}^3$, $a^2=0$ on the torus); and the <strong>graded-commutativity sign</strong> $\\alpha\\smile\\beta=(-1)^{pq}\\beta\\smile\\alpha$ shows up — on $T^2$ the odd-degree classes <em>anti</em>commute ($ab=-ba$), but on $S^2\\times S^2$ the even-degree classes commute outright.",
-            "cases": [
-              {
-                "label": "ℂP³  (truncated polynomial)",
-                "ringLabel": "H*(ℂP³) = ℤ[x]/(x⁴), |x| = 2"
-              },
-              {
-                "label": "T²  (exterior algebra)",
-                "ringLabel": "H*(T²) = Λ(a, b), |a| = |b| = 1"
-              },
-              {
-                "label": "S²×S²  (even generators)",
-                "ringLabel": "H*(S²×S²) = ℤ[α,β]/(α², β²), |α| = |β| = 2"
-              }
-            ],
-            "bodyScript": "function ring(ci){\n  if(ci===0) return { basis:[{name:'1',deg:0},{name:'x',deg:2},{name:'x\\u00b2',deg:4},{name:'x\\u00b3',deg:6}], prod:function(i,j){ return (i+j<=3)?{c:1,k:i+j}:null; } };\n  if(ci===1) return { basis:[{name:'1',deg:0},{name:'a',deg:1},{name:'b',deg:1},{name:'ab',deg:2}], prod:function(i,j){ if(i===0)return{c:1,k:j}; if(j===0)return{c:1,k:i}; if(i===1&&j===2)return{c:1,k:3}; if(i===2&&j===1)return{c:-1,k:3}; return null; } };\n  return { basis:[{name:'1',deg:0},{name:'\\u03b1',deg:2},{name:'\\u03b2',deg:2},{name:'\\u03b1\\u03b2',deg:4}], prod:function(i,j){ if(i===0)return{c:1,k:j}; if(j===0)return{c:1,k:i}; if((i===1&&j===2)||(i===2&&j===1))return{c:1,k:3}; return null; } };\n}"
+            "widgetId": "w-du-pair",
+            "title": "Two loops on the torus",
+            "hint": "drag the ends of $v$ and $w$; the numbers say how often each loop goes to the right and up",
+            "figure": "pair",
+            "controls": "<div class=\"row\" id=\"du-o\" role=\"group\" aria-label=\"The orientation\"><span class=\"small\">orientation</span><button type=\"button\" data-v=\"1\">first</button><button type=\"button\" data-v=\"-1\">reversed</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cup"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cup-grid"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>Take-away.</strong> The cup product turns the additive cohomology groups $H^n(X;\\mathbb{Z})$ into a graded ring $H^*(X;\\mathbb{Z})$. Computing this ring is what cohomology calculations <em>are</em> — bare ranks rarely tell topological spaces apart, but ring structures do.</div>\n\n<p>The next two sections give you tools to compute these rings.</p>\n\n"
+          "html": "<p>Let $\\alpha$ and $\\beta$ be the classes with $\\alpha(a)=1$, $\\alpha(b)=0$ and $\\beta(a)=0$, $\\beta(b)=1$. Then $\\alpha\\smile\\beta$ generates $H^2(T^2)=\\mathbb Z$, and</p>\n<p style=\"text-align:center\">$\\displaystyle \\alpha\\smile\\alpha=0,\\qquad\\beta\\smile\\beta=0,\\qquad\\beta\\smile\\alpha=-\\alpha\\smile\\beta .$</p>\n<p>We write the numbers $v\\cdot w$ for the two basis loops as a matrix: $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$. Its determinant is $1$. If we reverse the orientation, that is, replace $[T]$ by $-[T]$, then all entries change their sign.</p>\n<p><strong>What the product can see.</strong> Take a sphere and attach two circles to it at one point. This space has the same homology and cohomology groups as the torus. But here the product of two classes in $H^1$ is always $0$: these classes come from the two circles alone, and the circles have no $H^2$. On the torus the product is not $0$. So the two spaces are different, and not even homotopy equivalent, although all their groups agree.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -102,7 +125,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n    <li><a href=\"./homological.html#exact\">Exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -110,7 +141,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -119,46 +154,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mayer-vietoris\">\n<h2>2. Mayer–Vietoris and Künneth</h2>\n<p>Two ways to compute cohomology by decomposition: cut a space along an open cover (Mayer–Vietoris), or cross two known spaces (Künneth).</p>\n\n<h3>The cohomology Mayer–Vietoris sequence</h3>\n<p>Suppose $X = U\\cup V$ is an open cover. The short exact sequence of cochain complexes</p>\n<p style=\"text-align:center\">$0\\to C^*(X) \\xrightarrow{} C^*(U)\\oplus C^*(V) \\xrightarrow{} C^*(U\\cap V)\\to 0$</p>\n<p>induces, by <a href=\"./homological.html#snake\" data-auto-inline-link=\"1\" data-concept-id=\"snake-lemma\" data-blurb=\"A commutative diagram with exact rows yields a connecting map δ:ker γ → coker α and a six-term exact sequence linking kernels to cokernels.\">the snake lemma</a>, a <a href=\"./sheaf-cohomology.html#les\" data-auto-inline-link=\"1\" data-concept-id=\"long-exact-sequence-cohomology\" data-blurb=\"A short exact sequence of sheaves induces a long exact sequence of cohomology groups, with a connecting homomorphism $\\delta$ that measures obstructions to lifting sections.\">long exact sequence in cohomology</a>:</p>\n<p style=\"text-align:center\">$\\cdots\\to H^{n-1}(U\\cap V)\\xrightarrow{\\delta}H^n(X)\\xrightarrow{(i_U^*,i_V^*)}H^n(U)\\oplus H^n(V)\\xrightarrow{j_U^*-j_V^*}H^n(U\\cap V)\\xrightarrow{\\delta}H^{n+1}(X)\\to\\cdots$</p>\n<p>The connecting homomorphism $\\delta$ raises degree by 1 — opposite to the homological version, where it lowers degree.</p>\n\n<div class=\"note\"><strong>Worked example: $H^*(\\mathbb{CP}^n)$ by induction.</strong> Cover $\\mathbb{CP}^n$ by $U = \\mathbb{CP}^n\\setminus\\{[0:\\cdots:0:1]\\}$ (deformation retracts onto $\\mathbb{CP}^{n-1}$) and $V$ a small open ball around $[0:\\cdots:0:1]$ (contractible), with $U\\cap V \\simeq S^{2n-1}$. The Mayer–Vietoris long exact sequence in cohomology, combined with $H^*(S^{2n-1}) = \\mathbb{Z}$ in degrees $0, 2n-1$, lets you solve inductively for\n$$H^k(\\mathbb{CP}^n;\\mathbb{Z}) = \\begin{cases}\\mathbb{Z} & 0\\le k\\le 2n,\\;k\\text{ even}\\\\ 0 & \\text{otherwise}.\\end{cases}$$\nThe cup product turns this into $H^*(\\mathbb{CP}^n;\\mathbb{Z}) \\cong \\mathbb{Z}[x]/(x^{n+1})$ with $|x| = 2$.</div>\n\n<h3>Künneth</h3>\n<p>For two spaces $X$ and $Y$ with finitely-generated cohomology, the <strong>Künneth theorem</strong> over a field $k$ says</p>\n<p style=\"text-align:center\">$H^n(X\\times Y;k) \\;\\cong\\; \\bigoplus_{p+q=n}\\,H^p(X;k)\\otimes_k H^q(Y;k),$</p>\n<p>and the isomorphism is induced by the cross product $\\alpha\\times\\beta = \\pi_X^*\\alpha\\smile\\pi_Y^*\\beta$. Over $\\mathbb{Z}$, there is a short exact sequence with a Tor correction:</p>\n<p style=\"text-align:center\">$0 \\to \\!\\!\\!\\!\\bigoplus_{p+q=n}\\!\\!H^p(X)\\!\\otimes\\!H^q(Y)\\to H^n(X\\times Y)\\to\\!\\!\\!\\!\\bigoplus_{p+q=n+1}\\!\\!\\mathrm{Tor}_1^{\\mathbb{Z}}(H^p(X),H^q(Y))\\to 0,$</p>\n<p>which splits (non-canonically). Tor measures the failure of $\\otimes$ to preserve injections — it vanishes when one factor is torsion-free.</p>\n\n<div class=\"ok\"><strong>Worked example.</strong> For the torus $T^n = (S^1)^n$,\n$$H^*(T^n;\\mathbb{Z}) \\;\\cong\\; \\Lambda_{\\mathbb{Z}}[\\alpha_1,\\ldots,\\alpha_n],$$\nthe exterior algebra on $n$ degree-1 generators (one per circle factor). $\\dim_{\\mathbb{Q}} H^k(T^n;\\mathbb{Q}) = \\binom{n}{k}$. Compare to direct cell-counting: $T^n$ has $\\binom{n}{k}$ cells in dimension $k$ — the Künneth and cell decompositions agree as they must.</div>\n\n"
+          "html": "<section id=\"mayer-vietoris\">\n<h2>4. Two ways to calculate</h2>\n<p><strong>Cut the space into two parts.</strong> Let $X=U\\cup V$ with open sets $U$ and $V$. As for <a href=\"./algebraic-topology.html#mv\">homology</a> there is a long exact sequence, but now the arrows go from the whole to the parts, and the connecting map $\\delta$ <em>raises</em> the degree:</p>\n<p style=\"text-align:center\">$\\displaystyle \\cdots\\to H^{n-1}(U\\cap V)\\xrightarrow{\\ \\delta\\ }H^n(X)\\to H^n(U)\\oplus H^n(V)\\to H^n(U\\cap V)\\xrightarrow{\\ \\delta\\ }H^{n+1}(X)\\to\\cdots$</p>\n<p>The first map restricts a class to $U$ and to $V$. The second one sends $(\\xi,\\eta)$ to the difference $\\xi|_{U\\cap V}-\\eta|_{U\\cap V}$. This is the <strong>Mayer–Vietoris sequence</strong>.</p>\n<p><strong>Example: the complex projective spaces.</strong> Let $U$ be $\\mathbb{CP}^n$ without a point, and $V$ a small ball around this point. The set $U$ can be contracted to a $\\mathbb{CP}^{n-1}$, and $U\\cap V$ to a sphere $S^{2n-1}$. The sphere has cohomology only in the degrees $0$ and $2n-1$. So for $0\\lt k\\lt2n-1$ the sequence gives $H^k(\\mathbb{CP}^n)=H^k(\\mathbb{CP}^{n-1})$. At the end we get $H^{2n-1}(\\mathbb{CP}^n)=0$ and $H^{2n}(\\mathbb{CP}^n)=H^{2n-1}(S^{2n-1})=\\mathbb Z$. By induction</p>\n<p style=\"text-align:center\">$\\displaystyle H^k(\\mathbb{CP}^n)=\\mathbb Z\\ \\text{ for }k=0,2,4,\\dots,2n,\\qquad H^k(\\mathbb{CP}^n)=0\\ \\text{ otherwise.}$</p>\n<p><strong>Multiply two spaces.</strong> Let $\\pi_X$ and $\\pi_Y$ be the projections of $X\\times Y$. For $\\xi\\in H^p(X)$ and $\\eta\\in H^q(Y)$ the class $\\xi\\times\\eta=\\pi_X^*\\xi\\smile\\pi_Y^*\\eta$ lies in $H^{p+q}(X\\times Y)$. In the figure we count these products.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "duality-planes",
           "params": {
-            "widgetId": "w-kunneth",
-            "title": "Künneth: $H^*(X\\times Y)$ from $H^*(X)$ and $H^*(Y)$",
-            "hint": "choose factors · view tensor table",
-            "controls": [
-              {
-                "type": "select",
-                "id": "kn-x",
-                "label": "$X$:",
-                "optionsHtml": "\n      <option value=\"pt\">point</option>\n      <option value=\"s1\" selected>$S^1$</option>\n      <option value=\"s2\">$S^2$</option>\n      <option value=\"t2\">$T^2$</option>\n      <option value=\"cp1\">$\\mathbb{CP}^1$</option>\n    "
-              },
-              {
-                "type": "select",
-                "id": "kn-y",
-                "label": "$Y$:",
-                "optionsHtml": "\n      <option value=\"pt\">point</option>\n      <option value=\"s1\" selected>$S^1$</option>\n      <option value=\"s2\">$S^2$</option>\n      <option value=\"t2\">$T^2$</option>\n      <option value=\"cp1\">$\\mathbb{CP}^1$</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "kn-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Künneth tensor table"
-            },
-            "readout": {
-              "id": "kn-out"
-            },
-            "bodyScript": "\n\n<script>\n/* Section 2 widget — Künneth tensor table over Q */\n(function(){\n  const xS = $('#kn-x'), yS = $('#kn-y'), svg = $('#kn-svg'), out = $('#kn-out');\n  if (!xS || !yS || !svg || !out) {\n    console.warn('w-kunneth: missing DOM ids — skipping init');\n    return;\n  }\n  // each space: array of Betti numbers, indexed by degree\n  const SPACES = {\n    pt:  {label:'pt',  b:[1]},\n    s1:  {label:'S^1', b:[1,1]},\n    s2:  {label:'S^2', b:[1,0,1]},\n    t2:  {label:'T^2', b:[1,2,1]},\n    cp1: {label:'CP^1',b:[1,0,1]},\n  };\n  function compute(){\n    const X = SPACES[xS.value], Y = SPACES[yS.value];\n    // tensor table: T[p][q] = b_p(X) * b_q(Y)\n    const T = X.b.map(bp => Y.b.map(bq => bp*bq));\n    // total cohomology: B[n] = sum over p+q=n of T[p][q]\n    const N = X.b.length + Y.b.length - 1;\n    const B = new Array(N).fill(0);\n    for(let p=0;p<X.b.length;p++) for(let q=0;q<Y.b.length;q++) B[p+q]+=T[p][q];\n    // render table\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cell = 38, ox = 100, oy = 60;\n    // headers\n    svg.appendChild(textT(ox-50, oy+cell*Math.max(1,X.b.length)/2+5, X.label, 'var(--blue)'));\n    svg.appendChild(textT(ox+cell*Y.b.length/2, oy-30, Y.label, 'var(--violet)'));\n    svg.appendChild(textT(ox+cell*Y.b.length/2, oy-12, '(degrees q →)', 'var(--mute)', 11));\n    // q-axis labels\n    for(let q=0;q<Y.b.length;q++){\n      svg.appendChild(textT(ox+cell*(q+0.5), oy-2, 'q='+q, 'var(--mute)', 11));\n    }\n    for(let p=0;p<X.b.length;p++){\n      svg.appendChild(textT(ox-22, oy+cell*(p+0.5)+5, 'p='+p, 'var(--mute)', 11));\n      for(let q=0;q<Y.b.length;q++){\n        const v = T[p][q];\n        const x = ox+cell*q, y=oy+cell*p;\n        svg.appendChild(SVG('rect',{x,y,width:cell-2,height:cell-2,\n          fill: v===0 ? 'var(--panel)' : 'var(--panel2)',\n          stroke: v===0 ? 'var(--line)' : 'var(--cyan)','stroke-width':1.2}));\n        svg.appendChild(textT(x+cell/2-1, y+cell/2+4, String(v),\n          v===0?'var(--mute)':'var(--ink)', 14, v>0));\n      }\n    }\n    // Right side: total Betti b_n(X×Y) along antidiagonals\n    const tx = ox + cell*Y.b.length + 60;\n    svg.appendChild(textT(tx+50, oy-30, 'b_n(X×Y) = Σ_{p+q=n} b_p(X)·b_q(Y)', 'var(--yellow)', 12));\n    for(let n=0;n<B.length;n++){\n      svg.appendChild(textT(tx, oy+cell*(n+0.5), 'n='+n, 'var(--mute)', 11));\n      // sum decomposition\n      const parts = [];\n      for(let p=0;p<X.b.length;p++) {\n        const q = n - p;\n        if(q>=0 && q<Y.b.length) parts.push(`${T[p][q]}`);\n      }\n      svg.appendChild(textT(tx+50, oy+cell*(n+0.5)+5, parts.join(' + ') + ' = ' + B[n],\n        B[n]===0?'var(--mute)':'var(--yellow)', 13, B[n]>0));\n    }\n    // readout\n    let msg = `H^*(${X.label} × ${Y.label}; Q):\\n`;\n    for(let n=0;n<B.length;n++) msg += `   b_${n} = ${B[n]}\\n`;\n    msg += `   χ = ${B.reduce((a,b,i)=>a+(i%2?-b:b),0)}    (= χ(${X.label})·χ(${Y.label}))`;\n    out.textContent = msg;\n  }\n  function textT(x,y,s,fill,size=13,bold=false){\n    const t = SVG('text',{x,y,'text-anchor':'middle','font-size':size,fill,\n      ...(bold?{'font-weight':600}:{})});\n    t.textContent = s; return t;\n  }\n  xS.addEventListener('change',compute);\n  yS.addEventListener('change',compute);\n  compute();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-du-product",
+            "title": "The Betti numbers of a product",
+            "hint": "choose the spaces $X$ and $Y$ and the degree $n$; yellow: the cells of the degree $n$",
+            "figure": "product",
+            "controls": "<div class=\"row\" id=\"du-x\" role=\"group\" aria-label=\"The space X\"><span class=\"small\">$X$</span><button type=\"button\" data-v=\"S1\">$S^1$</button><button type=\"button\" data-v=\"S2\">$S^2$</button><button type=\"button\" data-v=\"T2\">$T^2$</button><button type=\"button\" data-v=\"C2\">$\\mathbb{CP}^2$</button></div><div class=\"row\" id=\"du-y\" role=\"group\" aria-label=\"The space Y\"><span class=\"small\">$Y$</span><button type=\"button\" data-v=\"S1\">$S^1$</button><button type=\"button\" data-v=\"S2\">$S^2$</button><button type=\"button\" data-v=\"T2\">$T^2$</button><button type=\"button\" data-v=\"C2\">$\\mathbb{CP}^2$</button></div><div class=\"row\"><label for=\"du-n\">$n$</label><input id=\"du-n\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The degree n\"><span id=\"du-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-kunneth"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Künneth's theorem.</strong> Let $k$ be a field, and let the cohomology of $Y$ be finite-dimensional in each degree. Choose bases of $H^*(X;k)$ and $H^*(Y;k)$. Then the products $\\xi\\times\\eta$ of the basis elements form a basis of $H^*(X\\times Y;k)$. In other words\n<p style=\"text-align:center\">$\\displaystyle H^n(X\\times Y;k)\\cong\\bigoplus_{p+q=n}H^p(X;k)\\otimes_kH^q(Y;k) .$</p></div>\n<p>With integers the same is true if the groups $H^q(Y;\\mathbb Z)$ are free and finitely generated. In general there is an additional part, which is made of <a href=\"./homological.html#derived\">Tor groups</a>. The product of $\\xi\\times\\eta$ and $\\xi'\\times\\eta'$ is $\\pm(\\xi\\smile\\xi')\\times(\\eta\\smile\\eta')$, so we know the whole ring.</p>\n<p><strong>Example.</strong> The torus $T^n=(S^1)^n$ has classes $\\alpha_1,\\dots,\\alpha_n$ of degree $1$, one for each circle. A basis of $H^k(T^n)$ consists of the products $\\alpha_{i_1}\\smile\\dots\\smile\\alpha_{i_k}$ with $i_1\\lt\\dots\\lt i_k$. So $b_k=\\binom nk$. The ring is the exterior algebra on $\\alpha_1,\\dots,\\alpha_n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-mayer-vietoris-kunneth",
+          "html": "<div class=\"quiz\" data-concept=\"cd-mayer-vietoris-kunneth\"></div>"
         },
         {
           "type": "raw",
@@ -170,20 +198,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cohomology-and-duality.html#spectral-sequences\">Cohomology and duality</a> · Spectral sequences (introduction)</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "cd-mayer-vietoris-kunneth",
-          "html": "<div class=\"quiz\" data-concept=\"cd-mayer-vietoris-kunneth\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -192,44 +219,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"poincare-duality\">\n<h2>3. Poincaré duality</h2>\n<p>Poincaré duality is the deepest \"for free\" statement in algebraic topology: a closed oriented manifold satisfies a perfect pairing between cohomology and homology in complementary degrees.</p>\n\n<h3>Statement</h3>\n<p>Let $M$ be a closed (compact, no boundary), connected, oriented $n$-manifold. The orientation determines a <strong>fundamental class</strong> $[M]\\in H_n(M;\\mathbb{Z})$, the unique generator that restricts to the local orientation at each point. The <em>cap product</em></p>\n<p style=\"text-align:center\">$\\frown\\colon H^k(M;\\mathbb{Z})\\otimes H_n(M;\\mathbb{Z})\\longrightarrow H_{n-k}(M;\\mathbb{Z})$</p>\n<p>(an evaluation-then-front/back-cut, dual to the cup product) gives, on capping with $[M]$,</p>\n<p style=\"text-align:center\">$PD\\colon H^k(M;\\mathbb{Z})\\xrightarrow{\\;\\;\\sim\\;\\;}H_{n-k}(M;\\mathbb{Z}),\\qquad \\alpha\\mapsto\\alpha\\frown[M].$</p>\n<p>Combined with the universal coefficients theorem, this gives a perfect pairing</p>\n<p style=\"text-align:center\">$H^k(M;\\mathbb{Q})\\otimes H^{n-k}(M;\\mathbb{Q}) \\xrightarrow{\\smile}H^n(M;\\mathbb{Q})\\xrightarrow{\\int_{[M]}}\\mathbb{Q},$</p>\n<p>i.e. the cup product followed by integration is non-degenerate. In dimensions where $H^k$ is free, $b_k(M) = b_{n-k}(M)$ (the Betti numbers are <em>palindromic</em>).</p>\n\n<div class=\"note\"><strong>What \"orientation\" is doing.</strong> Without orientation the fundamental class lives in $H_n(M;\\mathbb{Z}/2)$ and you only get $\\mathbb{Z}/2$-coefficient duality. $\\mathbb{RP}^2$ is the canonical obstruction: it is a closed non-orientable surface with no integral fundamental class, but $\\mathbb{Z}/2$-duality always holds. <strong>Lefschetz duality</strong> handles manifolds with boundary (e.g. the Möbius band, which has $\\partial\\ne\\emptyset$ so plain PD does not apply): $H^k(M,\\partial M)\\cong H_{n-k}(M)$ — relative cohomology pairs with absolute homology.</div>\n\n<h3>Worked example: a closed oriented surface</h3>\n<p>Let $\\Sigma_g$ be the closed orientable surface of genus $g$. Cell-decompose with one $0$-cell, $2g$ one-cells $a_1,b_1,\\ldots,a_g,b_g$, and one $2$-cell. Then:</p>\n<table class=\"plain\">\n<thead><tr><th>$k$</th><th>$H_k(\\Sigma_g;\\mathbb{Z})$</th><th>$H^k(\\Sigma_g;\\mathbb{Z})$</th><th>$b_k$</th></tr></thead>\n<tbody>\n<tr><td>$0$</td><td>$\\mathbb{Z}$</td><td>$\\mathbb{Z}$</td><td>$1$</td></tr>\n<tr><td>$1$</td><td>$\\mathbb{Z}^{2g}$</td><td>$\\mathbb{Z}^{2g}$</td><td>$2g$</td></tr>\n<tr><td>$2$</td><td>$\\mathbb{Z}$</td><td>$\\mathbb{Z}$</td><td>$1$</td></tr>\n</tbody>\n</table>\n<p>Poincaré duality: $b_0 = b_2 = 1$ and $b_1 = b_{n-1} = 2g$ (with $n=2$). The cup product pairing $H^1\\otimes H^1\\to H^2$ is the <a href=\"./symplectic-manifolds.html#form\" data-auto-inline-link=\"1\" data-concept-id=\"sm-symplectic-form\" data-blurb=\"A symplectic form $\\omega$ is a closed two-form for which no vector except $0$ is invisible. It adds signed areas in the planes $(q_i,p_i)$. The dimension must be even, and $\\omega^n$ is a volume form.\">symplectic form</a>: $\\alpha_i\\smile\\beta_j = \\delta_{ij}\\cdot[\\Sigma_g]^*$, $\\alpha_i\\smile\\alpha_j = 0$, $\\beta_i\\smile\\beta_j = 0$. By graded commutativity in degree 1, $\\beta\\smile\\alpha = -\\alpha\\smile\\beta$, so the pairing is <em>antisymmetric</em>: it is a non-degenerate alternating form, i.e. a symplectic form on $H^1(\\Sigma_g;\\mathbb{Z})\\cong\\mathbb{Z}^{2g}$ (signature is not defined for alternating forms). For 4-manifolds the cup product on $H^2\\otimes H^2\\to H^4$ instead gives an integral, symmetric, unimodular form (since classes are now in even degree), whose signature is a deep invariant — the start of the <a href=\"./characteristic-classes.html#signature\" data-auto-inline-link=\"1\" data-concept-id=\"cc-signature-theorem\" data-blurb=\"The signature of the cup product form of a closed oriented $4$-manifold is $\\frac13\\int p_1$. In dimension $4k$ it is the integral of a polynomial $L$ in the Pontryagin classes.\">Hirzebruch signature theorem</a> story.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-pd",
-            "title": "Palindromic Betti numbers",
-            "hint": "pick a closed oriented manifold",
-            "controls": [
-              {
-                "type": "select",
-                "id": "pd-pick",
-                "label": "manifold:",
-                "optionsHtml": "\n      <option value=\"s1\">$S^1$ (n=1)</option>\n      <option value=\"s2\">$S^2$ (n=2)</option>\n      <option value=\"s3\">$S^3$ (n=3)</option>\n      <option value=\"t2\" selected>$T^2$ (n=2)</option>\n      <option value=\"t3\">$T^3$ (n=3)</option>\n      <option value=\"g2\">genus-2 surface (n=2)</option>\n      <option value=\"cp2\">$\\mathbb{CP}^2$ (n=4)</option>\n      <option value=\"cp3\">$\\mathbb{CP}^3$ (n=6)</option>\n      <option value=\"s2xs2\">$S^2\\times S^2$ (n=4)</option>\n      <option value=\"hopf\">$S^3$ as Hopf-fibred over $S^2$ (n=3)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "pd-svg",
-              "viewBox": "0 0 720 240",
-              "width": 720,
-              "height": 240,
-              "title": "Poincaré duality bar chart"
-            },
-            "readout": {
-              "id": "pd-out"
-            },
-            "bodyScript": "\n\n<script>\n/* Section 3 widget — palindromic Betti */\n(function(){\n  const pick = $('#pd-pick'), out = $('#pd-out'), svg = $('#pd-svg');\n  if (!pick || !out || !svg) {\n    console.warn('w-pd: missing DOM ids — skipping init');\n    return;\n  }\n  const M = {\n    s1:  {label:'S^1',          n:1, b:[1,1]},\n    s2:  {label:'S^2',          n:2, b:[1,0,1]},\n    s3:  {label:'S^3',          n:3, b:[1,0,0,1]},\n    t2:  {label:'T^2',          n:2, b:[1,2,1]},\n    t3:  {label:'T^3',          n:3, b:[1,3,3,1]},\n    g2:  {label:'Σ_2 (genus 2)',n:2, b:[1,4,1]},\n    cp2: {label:'CP^2',         n:4, b:[1,0,1,0,1]},\n    cp3: {label:'CP^3',         n:6, b:[1,0,1,0,1,0,1]},\n    s2xs2:{label:'S^2 × S^2',   n:4, b:[1,0,2,0,1]},\n    hopf:{label:'S^3 (Hopf)',   n:3, b:[1,0,0,1]},\n  };\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = pick.value, S = M[k];\n    const N = S.b.length, n = S.n;\n    const W = 720, H = 240;\n    const ox = 60, oy = 200, bw = Math.min(64, (W-2*ox)/N);\n    const max = Math.max(...S.b, 1);\n    const sc = 130/max;\n    // axis\n    svg.appendChild(SVG('line',{x1:ox-10,y1:oy,x2:ox + N*bw + 10,y2:oy,stroke:'var(--line)'}));\n    // title\n    const tt = SVG('text',{x:W/2,y:30,'text-anchor':'middle','font-size':14,fill:'var(--cyan)','font-weight':600});\n    tt.textContent = `b_k of ${S.label} (palindromic ⇒ b_k = b_{${n}−k})`;\n    svg.appendChild(tt);\n    for(let k=0;k<N;k++){\n      const v = S.b[k];\n      const bx = ox + k*bw + 4, bh = v*sc;\n      const dual = S.b[n-k];\n      const matched = (v === dual);\n      // fill: cyan if matched (Poincaré duality holds and is visible), pink otherwise\n      svg.appendChild(SVG('rect',{x:bx,y:oy-bh,width:bw-8,height:bh,\n        fill: v===0 ? 'var(--panel)' : (matched?'var(--cyan)':'var(--pink)'),\n        'fill-opacity':0.7,\n        stroke: v===0 ? 'var(--line)' : (matched?'var(--cyan)':'var(--pink)'),'stroke-width':1.4}));\n      svg.appendChild(textTT(bx+(bw-8)/2, oy+18, 'k='+k, 'var(--mute)', 11));\n      svg.appendChild(textTT(bx+(bw-8)/2, oy-bh-6, String(v), v===0?'var(--mute)':'var(--ink)', 12, true));\n    }\n    // arc connecting k and n-k for all valid pairs\n    for(let k=0;k<=n/2;k++){\n      const k2 = n-k;\n      if(k===k2) continue;\n      const x1 = ox + k*bw + bw/2, x2 = ox + k2*bw + bw/2;\n      const yArc = 50;\n      svg.appendChild(SVG('path',{d:`M ${x1} ${oy-S.b[k]*sc-12} Q ${(x1+x2)/2} ${yArc} ${x2} ${oy-S.b[k2]*sc-12}`,\n        fill:'none',stroke:'var(--violet)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    }\n    // readout\n    let msg = `${S.label}, dim n = ${n}\\n  Betti numbers: ${S.b.join(', ')}\\n`;\n    msg += `  χ = ${S.b.reduce((a,b,i)=>a+(i%2?-b:b),0)}\\n`;\n    msg += `  Poincaré duality check b_k = b_{n−k}:\\n`;\n    for(let k=0;k<=n;k++){\n      const ok = S.b[k]===S.b[n-k];\n      msg += `    k=${k}: b_${k}=${S.b[k]}, b_${n-k}=${S.b[n-k]}   ${ok?'✓':'✗'}\\n`;\n    }\n    out.textContent = msg;\n  }\n  function textTT(x,y,s,fill,size=13,bold=false){\n    const t = SVG('text',{x,y,'text-anchor':'middle','font-size':size,fill,\n      ...(bold?{'font-weight':600}:{})});\n    t.textContent = s; return t;\n  }\n  pick.addEventListener('change',draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pd"
+          "html": "<section id=\"poincare-duality\">\n<h2>5. Poincaré duality</h2>\n<p>In section 1 a circle gave a function on loops. Can we go back from a function to a circle? We work modulo $2$, so a function on the edges is just a set of <em>marked</em> edges. Across each marked edge we draw a piece of a green path that joins the two squares on its sides. Here we use squares instead of triangles; the definitions are the same.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>Slogan.</strong> \"Closed oriented $n$-manifold\" is exactly what you need to make the cup product pairing into a perfect duality. The data is \"manifold\" + \"orientation\"; the conclusion is a structural symmetry of the ring $H^*$.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "duality-planes",
+          "params": {
+            "widgetId": "w-du-dual",
+            "title": "From a function to a path",
+            "hint": "tap edges to mark them; opposite sides of the large square are glued; pink: squares with an odd number of marked edges",
+            "figure": "dual"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The function is closed if each square has an even number of marked edges. This means exactly that the green path has no ends. So a closed cochain has become a cycle! And a coboundary has become a boundary.</p>\n<p>The same works in each dimension. Let $M$ be a closed manifold of dimension $n$, that is, compact and without boundary, with a triangulation. Each $k$-simplex $\\sigma$ has a <strong>dual cell</strong> $\\sigma^*$ of dimension $n-k$ that crosses it in one point. The dual cell of an edge of a surface is a green piece, and the dual cell of a corner is the region around it. If $\\sigma$ is a side of the $(k+1)$-simplex $\\tau$, then $\\tau^*$ is a part of the boundary of $\\sigma^*$. So under $\\sigma\\mapsto\\sigma^*$ the coboundary $\\delta$ becomes the boundary $\\partial$. This is the idea of the proof of the main theorem.</p>\n<p>For integers we need signs, and they can be chosen consistently if $M$ is <a href=\"./smooth-manifolds.html#orientation\">oriented</a>. Then all $n$-simplices of $M$ together, with their signs, form a cycle. Its class $[M]\\in H_n(M;\\mathbb Z)$ is the <strong>fundamental class</strong>. For a connected $M$ it generates $H_n(M;\\mathbb Z)=\\mathbb Z$.</p>\n<div class=\"ok\"><strong>Poincaré duality.</strong> Let $M$ be a closed oriented manifold of dimension $n$. Then for each $k$ there is an isomorphism\n<p style=\"text-align:center\">$\\displaystyle D\\colon H^k(M;\\mathbb Z)\\to H_{n-k}(M;\\mathbb Z) .$</p>\nFor each closed manifold, orientable or not, there is such an isomorphism with values in $\\mathbb Z/2$.</div>\n<p>The map $D$ has a formula with the fundamental class, $D(\\varphi)=[M]\\frown\\varphi$. The <strong>cap product</strong> $\\frown$ evaluates $\\varphi$ on the front part of each simplex of $[M]$ and keeps the back part. We say that $\\varphi$ and $D(\\varphi)$ are <strong>dual</strong> to each other. If two oriented submanifolds $A$ and $B$ of $M$ cross each other in general position, then the product of their dual classes is dual to $A\\cap B$, up to a sign. On the torus we saw this for two loops.</p>\n<p><strong>Betti numbers.</strong> Together with the universal coefficient theorem we get</p>\n<p style=\"text-align:center\">$\\displaystyle b_k(M)=b_{n-k}(M) .$</p>\n<p>If $n$ is odd, then in the Euler characteristic $\\sum(-1)^kb_k$ the terms for $k$ and $n-k$ cancel. So <strong>each closed manifold of odd dimension has the Euler characteristic $0$</strong>. For a manifold that is not orientable we take the Betti numbers modulo $2$, which give the same Euler characteristic.</p>\n<p><strong>The pairing.</strong> Let $\\alpha\\in H^k(M;\\mathbb Q)$ and $\\beta\\in H^{n-k}(M;\\mathbb Q)$. The number $(\\alpha\\smile\\beta)[M]$ is linear in both classes, and duality says that nothing is lost: for each $\\alpha\\ne0$ there is a $\\beta$ for which the number is not $0$. With integers, modulo elements of finite order, the matrix of this pairing has <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> $\\pm1$.</p>\n<ul>\n<li><strong>A surface of genus $g$</strong> has $b_1=2g$. There are loops $a_1,b_1,\\dots,a_g,b_g$ for which $a_i$ meets $b_i$ once, and all other pairs do not meet. The matrix consists of $g$ blocks $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$. A form with $v\\cdot w=-w\\cdot v$ and determinant $\\ne0$ is called <a href=\"./symplectic-manifolds.html#form\">symplectic</a>.</li>\n<li><strong>In dimension $4$</strong> the pairing on $H^2$ is symmetric. Its number of positive squares minus the number of negative squares is the <a href=\"./characteristic-classes.html#signature\">signature</a> of the manifold.</li>\n<li><strong>The ring of $\\mathbb{CP}^n$.</strong> Let $h$ generate $H^2(\\mathbb{CP}^n;\\mathbb Z)$. Then $h^k$ generates $H^{2k}$ for each $k\\le n$. Suppose that we know this for $\\mathbb{CP}^{n-1}$. By section 4 the restriction to $\\mathbb{CP}^{n-1}$ is an isomorphism in the degrees up to $2n-2$, so $h^{n-1}$ generates $H^{2n-2}(\\mathbb{CP}^n)$. The pairing of $H^2$ and $H^{2n-2}$ has the determinant $\\pm1$, so $h\\smile h^{n-1}$ generates $H^{2n}$. Hence $H^*(\\mathbb{CP}^n;\\mathbb Z)=\\mathbb Z[h]/(h^{n+1})$.</li>\n</ul>\n<p>The class $h$ is dual to a hyperplane. So $h^n$ is dual to the common points of $n$ hyperplanes, and this is one point. This is the topological side of the <a href=\"./bezout.html#higherdim\">theorem of Bézout</a>: $(d_1h)\\cdots(d_nh)=d_1\\cdots d_n\\,h^n$.</p>\n<p><strong>The condition is needed.</strong> The projective plane is not orientable, and $H^0(\\mathbb{RP}^2;\\mathbb Z)=\\mathbb Z$, but $H_2(\\mathbb{RP}^2;\\mathbb Z)=0$. Modulo $2$ the Betti numbers are $1,1,1$, and this is symmetric. For a compact oriented manifold with boundary there is a version with cochains that vanish on the boundary: $H^k(M,\\partial M)\\cong H_{n-k}(M)$. This is <strong>Lefschetz duality</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -238,7 +254,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#orientation\">Orientation of manifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -246,7 +270,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -255,56 +283,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"de-rham\">\n<h2>4. De Rham cohomology and the de Rham theorem</h2>\n<p>On a smooth manifold $M$ we have the differential-form complex $(\\Omega^\\bullet(M), d)$. The <strong>de Rham cohomology</strong> $H^k_{\\mathrm{dR}}(M)$ is the quotient closed forms / exact forms.</p>\n\n<h3>The de Rham theorem</h3>\n<p>For any smooth manifold $M$, there is a natural isomorphism of graded $\\mathbb{R}$-algebras</p>\n<p style=\"text-align:center\">$\\int\\colon H^*_{\\mathrm{dR}}(M;\\mathbb{R})\\xrightarrow{\\;\\;\\sim\\;\\;}H^*(M;\\mathbb{R}),$</p>\n<p>under which the wedge product on forms corresponds to the cup product on singular cochains. Concretely: a closed $k$-form $\\omega$ pairs with a smooth $k$-simplex $\\sigma$ via $\\int_\\sigma\\omega$, and Stokes's theorem says this descends to a pairing of cohomology with homology.</p>\n\n<p>Why this is striking: $H^*_{\\mathrm{dR}}$ is defined using PDE-theoretic data (smooth forms, the <a href=\"./differential-forms.html#d\" data-auto-inline-link=\"1\" data-concept-id=\"exterior-derivative\" data-blurb=\"The exterior derivative $d$ extends gradient/curl/divergence and satisfies $d^2=0$.\">exterior derivative</a>), $H^*$ singular is defined using purely combinatorial data (simplices, cochains). They agree.</p>\n\n<div class=\"note\"><strong>Sketch of proof.</strong> Both sides are $\\delta$-functors satisfying the Eilenberg–Steenrod axioms (Mayer–Vietoris, dimension axiom for a point, homotopy invariance), and they agree on convex open sets in $\\mathbb{R}^n$ (where both are concentrated in degree 0 by the Poincaré lemma). So they agree on every smooth manifold — for instance via the Čech–de Rham double complex applied to a good cover. This is the same machinery that powers the comparison between sheaf cohomology and Čech cohomology on Leray covers (see <a href=\"./sheaf-cohomology.html#leray\">Sheaf cohomology §5</a>).</div>\n\n<h3>Worked example: $H^1_{\\mathrm{dR}}(S^1)=\\mathbb{R}$</h3>\n<p>Parametrize $S^1$ by $\\theta\\in\\mathbb{R}/2\\pi\\mathbb{Z}$ and consider the 1-form $d\\theta$. It is well-defined (the differential of the multi-valued function $\\theta$ patches together because $d$ kills constants), closed (every top-form on a 1-manifold is closed), and not exact: if $d\\theta = df$ globally, then by Stokes\n$$0 = \\int_{\\partial S^1} f = \\int_{S^1} df = \\int_{S^1} d\\theta = 2\\pi,$$\na contradiction. So $[d\\theta]\\ne 0\\in H^1_{\\mathrm{dR}}(S^1)$, and integration $\\int_{S^1}\\colon H^1_{\\mathrm{dR}}(S^1)\\to\\mathbb{R}$ is an isomorphism (its inverse sends $r\\in\\mathbb{R}$ to $[(r/2\\pi)\\,d\\theta]$). The corresponding singular cohomology class evaluates to 1 on the fundamental cycle; the de Rham pairing matches.</p>\n\n"
+          "html": "<section id=\"de-rham\">\n<h2>6. Measure with differential forms</h2>\n<p>On a smooth manifold there is another way to measure loops: we integrate a <a href=\"./differential-forms.html#one\">differential form</a>. A closed $k$-form $\\omega$ gives the cochain $\\sigma\\mapsto\\int_\\sigma\\omega$ on smooth $k$-simplices. By the <a href=\"./differential-forms.html#stokes\">theorem of Stokes</a></p>\n<p style=\"text-align:center\">$\\displaystyle \\int_{\\partial c}\\omega=\\int_cd\\omega,$</p>\n<p>so the <a href=\"./differential-forms.html#d\" data-auto-inline-link=\"1\" data-concept-id=\"exterior-derivative\" data-blurb=\"The exterior derivative $d$ extends gradient/curl/divergence and satisfies $d^2=0$.\">exterior derivative</a> $d$ becomes the coboundary $\\delta$. Closed forms give closed cochains, and exact forms $d\\eta$ give coboundaries.</p>\n<p>Can we find a form that counts the crossings with a cut? On the torus we take $\\eta=\\rho(x)\\,dx$. Here $\\rho$ is a function with period $1$ that is zero outside of a narrow strip around the cut $x=0$, and its integral over one period is $1$. In the figure we see the torus unrolled to the plane.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "duality-planes",
           "params": {
-            "widgetId": "w-derham",
-            "title": "Integration pairing on $S^1$",
-            "hint": "pick a 1-form, integrate over the loop",
-            "controls": [
-              {
-                "type": "select",
-                "id": "dr-form",
-                "label": "$\\omega = $",
-                "optionsHtml": "\n      <option value=\"dtheta\" selected>$d\\theta$ — closed, not exact</option>\n      <option value=\"cosdtheta\">$\\cos\\theta\\,d\\theta$ — closed AND exact ($d(\\sin\\theta)$)</option>\n      <option value=\"sindtheta\">$\\sin\\theta\\,d\\theta$ — exact ($d(-\\cos\\theta)$)</option>\n      <option value=\"2dtheta\">$2\\,d\\theta$ — twice the generator</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "dr-svg",
-              "viewBox": "0 0 620 240",
-              "width": 620,
-              "height": 240,
-              "title": "Integration of forms on S¹"
-            },
-            "readout": {
-              "id": "dr-out"
-            },
-            "bodyScript": "\n\n<script>\n/* Section 4 widget — integrate 1-forms on S^1 */\n(function(){\n  const sel = $('#dr-form'), svg = $('#dr-svg'), out = $('#dr-out');\n  if (!sel || !svg || !out) {\n    console.warn('w-derham: missing DOM ids — skipping init');\n    return;\n  }\n  // each form: function f(θ) such that ω = f(θ) dθ.\n  const FORMS = {\n    dtheta:    {label:'dθ',          f: θ=>1,             cls:'closed, not exact (generator of H^1_dR)'},\n    cosdtheta: {label:'cos(θ) dθ',   f: θ=>Math.cos(θ),   cls:'exact: ω = d(sinθ)'},\n    sindtheta: {label:'sin(θ) dθ',   f: θ=>Math.sin(θ),   cls:'exact: ω = d(−cosθ)'},\n    '2dtheta': {label:'2 dθ',        f: θ=>2,             cls:'twice the generator: ∫=4π'},\n  };\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const F = FORMS[sel.value];\n    const W = 620, H = 240;\n    // left half: S^1 with form values shown as colored ticks; right half: graph of f(θ) and integral\n    const cx = 150, cy = 120, R = 80;\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--line)','stroke-width':1.5}));\n    // ticks colored by sign/magnitude of f(θ)\n    const NT = 64;\n    let maxAbs = 0;\n    for(let i=0;i<NT;i++){\n      const θ = 2*Math.PI*i/NT;\n      maxAbs = Math.max(maxAbs, Math.abs(F.f(θ)));\n    }\n    if(maxAbs<1e-9) maxAbs = 1;\n    for(let i=0;i<NT;i++){\n      const θ = 2*Math.PI*i/NT;\n      const v = F.f(θ);\n      const r0 = R, r1 = R + 4 + (v/maxAbs)*16;\n      const x0 = cx + r0*Math.cos(θ), y0 = cy - r0*Math.sin(θ);\n      const x1 = cx + r1*Math.cos(θ), y1 = cy - r1*Math.sin(θ);\n      const col = v>0 ? 'var(--cyan)' : (v<0 ? 'var(--pink)' : 'var(--mute)');\n      svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:col,'stroke-width':1.5}));\n    }\n    svg.appendChild(textT(cx, cy+R+34, 'S^1 (color = sign of f(θ))', 'var(--mute)', 11));\n    svg.appendChild(textT(cx, 22, F.label, 'var(--cyan)', 14, true));\n\n    // right half: f(θ) as a graph from 0 to 2π\n    const gx = 290, gy = 50, gw = 290, gh = 140;\n    svg.appendChild(SVG('rect',{x:gx,y:gy,width:gw,height:gh,fill:'var(--bg)',stroke:'var(--line)'}));\n    const N = 200;\n    let pathPos = '', pathNeg = '';\n    for(let i=0;i<=N;i++){\n      const θ = 2*Math.PI*i/N;\n      const v = F.f(θ);\n      const x = gx + (i/N)*gw;\n      const y = gy + gh/2 - (v/maxAbs)*(gh/2 - 8);\n      pathPos += (i===0?'M':'L') + x + ' ' + y + ' ';\n    }\n    svg.appendChild(SVG('path',{d:pathPos,fill:'none',stroke:'var(--cyan)','stroke-width':1.8}));\n    // axis line\n    svg.appendChild(SVG('line',{x1:gx,y1:gy+gh/2,x2:gx+gw,y2:gy+gh/2,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    svg.appendChild(textT(gx+gw/2, gy-6, 'graph of f(θ) on [0, 2π]', 'var(--mute)', 11));\n\n    // numerical integral\n    let I = 0;\n    const Nint = 4000;\n    for(let i=0;i<Nint;i++){\n      const θ = 2*Math.PI*(i+0.5)/Nint;\n      I += F.f(θ) * (2*Math.PI/Nint);\n    }\n    let msg = `ω = ${F.label}\\n`;\n    msg += `  ∮_{S^1} ω = ${I.toFixed(6)}\\n`;\n    msg += `  ${F.cls}\\n`;\n    if(Math.abs(I)<1e-6) msg += `\\nω is exact (integral over closed loop = 0). [ω] = 0 in H^1_dR.`;\n    else msg += `\\nω is closed but ∮ ≠ 0 ⇒ ω is NOT exact. [ω] generates a non-trivial class in H^1_dR(S^1) ≅ R.`;\n    out.textContent = msg;\n  }\n  function textT(x,y,s,fill,size=13,bold=false){\n    const t = SVG('text',{x,y,'text-anchor':'middle','font-size':size,fill,\n      ...(bold?{'font-weight':600}:{})});\n    t.textContent = s; return t;\n  }\n  sel.addEventListener('change',draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-du-strip",
+            "title": "A form that counts crossings",
+            "hint": "drag the ends $A$ and $B$ and choose the half width $d$ of the blue strips; right: the integral of $\\eta$ from the left",
+            "figure": "strip",
+            "controls": "<div class=\"row\"><label for=\"du-d\">$d$</label><input id=\"du-d\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The half width d\"><span id=\"du-d-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-derham"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>How de Rham meets Poincaré duality</h3>\n<p>For a closed oriented $n$-manifold $M$, the de Rham version of Poincaré duality is the statement that the pairing</p>\n<p style=\"text-align:center\">$H^k_{\\mathrm{dR}}(M)\\otimes H^{n-k}_{\\mathrm{dR}}(M)\\to\\mathbb{R},\\qquad ([\\omega],[\\eta])\\mapsto\\int_M\\omega\\wedge\\eta$</p>\n<p>is non-degenerate. Wedge product on forms corresponds to cup product on cohomology, and the integral is integration of the top-form against the fundamental class. With a Riemannian metric one upgrades this to <strong>Hodge theory</strong>: every cohomology class has a unique <em>harmonic</em> representative ($\\Delta\\omega = 0$), and the duality becomes an honest inner product.</p>\n\n"
+          "html": "<p>The integral of $\\eta$ over a closed path is its signed number of crossings with the cut. The width of the strip does not matter: two such functions $\\rho$ differ by a function with period $1$ and integral $0$, and this is the derivative of a function with period $1$. So the two forms differ by an exact form, and they have the same class. If the strip becomes narrower and narrower, the form turns into the cut.</p>\n<div class=\"ok\"><strong>Definition and theorem of de Rham.</strong> For a smooth manifold $M$ let $H^k_{\\mathrm{dR}}(M)$ be the space of the closed $k$-forms modulo the exact ones. Integration gives an isomorphism\n<p style=\"text-align:center\">$\\displaystyle H^k_{\\mathrm{dR}}(M)\\to H^k(M;\\mathbb R),\\qquad[\\omega]\\mapsto\\Bigl(\\sigma\\mapsto\\int_\\sigma\\omega\\Bigr),$</p>\nand the wedge product of forms becomes the cup product.</div>\n<p><strong>Idea of the proof.</strong> For a convex open set in $\\mathbb R^n$ both sides are $\\mathbb R$ in degree $0$ and zero in the other degrees; for forms this is the <a href=\"./differential-forms.html#deRham\">lemma of Poincaré</a>. Both sides have a Mayer–Vietoris sequence, and integration maps one sequence to the other. If the theorem is true for $U$, $V$ and $U\\cap V$, then by the <a href=\"./homological.html#five\">five lemma</a> it is true for $U\\cup V$. A compact manifold can be built in finitely many such steps. How to calculate the numbers from a form, one overlap after the other, is shown on the page on <a href=\"./sheaf-cohomology.html#cech-de-rham\">sheaf cohomology</a>.</p>\n<p><strong>Duality with forms.</strong> For a closed oriented manifold of dimension $n$ the pairing of section 5 is</p>\n<p style=\"text-align:center\">$\\displaystyle ([\\omega],[\\theta])\\mapsto\\int_M\\omega\\wedge\\theta .$</p>\n<p>Take our form $\\eta$ and a closed 1-form $\\omega$ on the torus. The integral of $\\omega$ over the vertical circle at $x$ does not depend on $x$, and so</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_{T^2}\\eta\\wedge\\omega=\\int_0^1\\rho(x)\\Bigl(\\int_{\\{x\\}\\times S^1}\\omega\\Bigr)dx=\\int_{\\{0\\}\\times S^1}\\omega .$</p>\n<p>The wedge product with $\\eta$ is the same as integration over the cut. This is what it means that $\\eta$ is dual to the cut. On a compact oriented manifold with a metric each class contains exactly one <em>harmonic</em> form, and on the flat torus these are the forms $s\\,dx+t\\,dy$ with constants $s$ and $t$. This is the start of <a href=\"./hodge-theory.html\">Hodge theory</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#deRham\">Differential forms — closed vs. exact, the angle form</a></li>\n    <li><a href=\"./differential-forms.html#stokes\">Differential forms — Stokes's theorem</a></li>\n    <li><a href=\"./sheaf-cohomology.html#leray\">Sheaf cohomology — Čech-de Rham comparison</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cohomology-and-duality.html#characteristic-classes\">Cohomology and duality</a> · Characteristic classes preview</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -313,7 +319,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#deRham\">Differential forms — closed vs. exact, the angle form</a></li>\n    <li><a href=\"./differential-forms.html#stokes\">Differential forms — Stokes's theorem</a></li>\n    <li><a href=\"./sheaf-cohomology.html#leray\">Sheaf cohomology — Čech-de Rham comparison</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cohomology-and-duality.html#characteristic-classes\">Cohomology and duality</a> · Characteristic classes preview</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -322,76 +348,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral-sequences\">\n<h2>5. Spectral sequences (an introduction)</h2>\n<p>So far we computed cohomology by short exact sequences (Mayer–Vietoris, the LES of a pair) or by tensor products (Künneth). When the geometric input is a fibration $F\\to E\\to B$ — neither a cover nor a product — there is a third tool.</p>\n\n<h3>The general shape</h3>\n<p>A <strong>spectral sequence</strong> is a sequence of bigraded pages $(E_r^{p,q}, d_r)$ for $r=1,2,\\ldots$, with</p>\n<ul>\n  <li>each $d_r\\colon E_r^{p,q}\\to E_r^{p+r,\\,q-r+1}$ a differential ($d_r^2=0$);</li>\n  <li>$E_{r+1}^{p,q} = H(E_r^{p,q},d_r)$ — the next page is the cohomology of the previous;</li>\n  <li>under finiteness (e.g. boundedness in each total degree), the sequence <em>converges</em> to a graded object $E_\\infty^{p,q}$ which is the associated graded of a filtration on the cohomology you wanted.</li>\n</ul>\n<p>The clearest mental picture is a $(p,q)$-grid; differentials are arrows of slope $(r, 1-r)$. On the second page they go right by 2, down by 1; on the third, right by 3, down by 2; etc. A class survives to $E_\\infty$ iff every $d_r$ entering and leaving it is zero from some page on.</p>\n\n<h3>The Serre spectral sequence</h3>\n<p>For a fibration $F\\hookrightarrow E\\xrightarrow{\\pi}B$ with $B$ simply connected, there is a cohomology spectral sequence with</p>\n<p style=\"text-align:center\">$E_2^{p,q} = H^p(B;H^q(F))\\;\\Longrightarrow\\; H^{p+q}(E).$</p>\n<p>This is the topological cousin of the Leray spectral sequence in sheaf cohomology — the Leray spectral sequence is \"Serre for the sheaf of cohomologies along the fibers\" (see <a href=\"./sheaf-cohomology.html#derived\">Sheaf cohomology §4</a>). When $B$ is not simply connected one needs cohomology with coefficients in a local system $\\mathcal{H}^q(F)$, but the rough shape is the same.</p>\n\n<h3>Worked example: the Hopf fibration</h3>\n<p>The Hopf fibration is $S^1\\hookrightarrow S^3\\to S^2$. The base $S^2$ is simply connected, so</p>\n<p style=\"text-align:center\">$E_2^{p,q} = H^p(S^2)\\otimes H^q(S^1).$</p>\n<p>Only four entries are non-zero: $(p,q)\\in\\{(0,0),(0,1),(2,0),(2,1)\\}$, each $=\\mathbb{Z}$. The only differential of bidegree $(2,-1)$ that can hit anything non-zero is</p>\n<p style=\"text-align:center\">$d_2\\colon E_2^{0,1}\\to E_2^{2,0},$</p>\n<p>and it must be an isomorphism (sending the generator of $H^1(S^1)$ to the <a href=\"./characteristic-classes.html#euler\" data-auto-inline-link=\"1\" data-concept-id=\"cc-euler-class\" data-blurb=\"The class $e(E)\\in H^n(X;\\mathbb Z)$ of an oriented bundle of rank $n$ is $0$ if there is a section without zeros. For the tangent bundle it gives the Euler characteristic, which is the sum of the indices of a vector field.\">Euler class</a> of the Hopf bundle, which generates $H^2(S^2)$). After taking cohomology, $E_3^{0,1} = E_3^{2,0} = 0$, while $E_3^{0,0} = E_3^{2,1} = \\mathbb{Z}$ survive. No further differentials hit, so $E_\\infty = E_3$, and the abutment gives</p>\n<p style=\"text-align:center\">$H^0(S^3) = \\mathbb{Z},\\quad H^1(S^3) = H^2(S^3) = 0,\\quad H^3(S^3) = \\mathbb{Z},$</p>\n<p>which we already knew. The spectral sequence packages this calculation into an algebraic mechanism that <em>also</em> tells you the Hopf bundle has Euler number 1 — the same number that detects the bundle's non-triviality.</p>\n\n"
+          "html": "<section id=\"spectral-sequences\">\n<h2>7. Twisted products</h2>\n<p>Künneth's theorem calculates the cohomology of a product. Many spaces are only <em>locally</em> products. A map $E\\to B$ is a <strong>fibre bundle</strong> with the fibre $F$ if each point of $B$ has a neighbourhood $U$ over which $E$ looks like $U\\times F$. For example, a point of the sphere $S^3\\subset\\mathbb C^2$ is a pair $(z,w)$, and we send it to the point $[z:w]$ of $\\mathbb{CP}^1=S^2$. The fibres are circles. This is the <strong>Hopf bundle</strong> $S^3\\to S^2$. The product $S^2\\times S^1$ is another bundle with the same base and the same fibre, but it has the group $H^1=\\mathbb Z$, and $S^3$ has not.</p>\n<p>So the products of classes of $B$ and $F$ are only a first approximation, and there are corrections. A spectral sequence organizes them.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>spectral sequence</strong> consists of pages $E_2,E_3,\\dots$ Each page is a table of groups $E_r^{p,q}$ with maps\n<p style=\"text-align:center\">$\\displaystyle d_r\\colon E_r^{p,q}\\to E_r^{p+r,\\,q-r+1},\\qquad d_r\\circ d_r=0 .$</p>\nThe next page is the cohomology of this one: $E_{r+1}^{p,q}$ is the kernel of the map that starts at the place $(p,q)$ modulo the image of the map that ends there.</div>\n<p>In a table with finitely many rows the maps leave the table after some pages, and then nothing changes any more. This last page is called $E_\\infty$.</p>\n<div class=\"ok\"><strong>Theorem of Serre.</strong> Let $E\\to B$ be a fibre bundle with the fibre $F$, and let $B$ be simply connected. There is a spectral sequence with\n<p style=\"text-align:center\">$\\displaystyle E_2^{p,q}=H^p\\bigl(B;H^q(F)\\bigr) .$</p>\nThe groups $E_\\infty^{p,q}$ with $p+q=n$ are the quotients of consecutive steps in a chain of subgroups of $H^n(E)$.</div>\n<p>For a bundle of circles only the rows $q=0$ and $q=1$ are not zero, so only $d_2$ matters. It is the product with a class $e\\in H^2(B)$, the <strong><a href=\"./characteristic-classes.html#euler\" data-auto-inline-link=\"1\" data-concept-id=\"cc-euler-class\" data-blurb=\"The class $e(E)\\in H^n(X;\\mathbb Z)$ of an oriented bundle of rank $n$ is $0$ if there is a section without zeros. For the tangent bundle it gives the Euler characteristic, which is the sum of the indices of a vector field.\">Euler class</a></strong> of the bundle. For $B=S^2$ or $B=\\mathbb{CP}^2$ this class is $n$ times the generator, for an integer $n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "duality-planes",
           "params": {
-            "widgetId": "w-ss",
-            "title": "$E_2$ page of the Serre spectral sequence — Hopf fibration",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "ss-svg",
-                "viewBox": "0 0 560 360",
-                "width": 560,
-                "height": 360,
-                "titleText": "Hopf fibration Serre SS"
-              },
-              {
-                "kind": "row",
-                "children": [
-                  {
-                    "kind": "button",
-                    "id": "ss-prev",
-                    "label": "← back"
-                  },
-                  {
-                    "kind": "button",
-                    "id": "ss-next",
-                    "label": "advance →"
-                  },
-                  {
-                    "kind": "span",
-                    "attrs": " class=\"small\" id=\"ss-page\"",
-                    "content": "page E_2"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "ss-out"
-              }
-            ],
-            "hint": "click \"advance\" to turn the page",
-            "bodyScript": "  const svg = $('#ss-svg'), out = $('#ss-out'), prev = $('#ss-prev'), next = $('#ss-next'), pageLab = $('#ss-page');\n  if (!svg || !out || !prev || !next || !pageLab) {\n    console.warn('w-ss: missing DOM ids — skipping init');\n    return;\n  }\n  // grid: p horizontal 0..3, q vertical 0..2. pages 2, 3 (=∞ for this fibration).\n  const PAGES = [\n    { // E_2\n      r:2,\n      vals:{ '0,0':1, '0,1':1, '2,0':1, '2,1':1 },\n      diff:{ from:'0,1', to:'2,0' },  // d_2 of bidegree (2,-1)\n      note:'E_2^{p,q} = H^p(S^2;H^q(S^1)) = H^p(S^2)⊗H^q(S^1). Only 4 entries. d_2 hits.',\n    },\n    { // E_3 = E_∞\n      r:3,\n      vals:{ '0,0':1, '2,1':1 },\n      diff:null,\n      note:'After d_2: E_2^{0,1} and E_2^{2,0} both kill each other. Only (0,0) and (2,1) survive. E_3 = E_∞.',\n    },\n  ];\n  let page = 0;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=560, H=360;\n    const ox = 80, oy = 280;  // origin (p=0, q=0)\n    const cell = 70;\n    // axes\n    svg.appendChild(SVG('line',{x1:ox-10,y1:oy+10,x2:ox+4*cell,y2:oy+10,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:ox-10,y1:oy+10,x2:ox-10,y2:oy+10-3.5*cell,stroke:'var(--line)'}));\n    for(let p=0;p<=3;p++) svg.appendChild(textT(ox+p*cell, oy+30, 'p='+p, 'var(--mute)', 11));\n    for(let q=0;q<=2;q++) svg.appendChild(textT(ox-30, oy+10-q*cell, 'q='+q, 'var(--mute)', 11));\n    // grid cells\n    const P = PAGES[page];\n    for(let p=0;p<=3;p++){\n      for(let q=0;q<=2;q++){\n        const key = p+','+q;\n        const v = P.vals[key] || 0;\n        const x = ox+p*cell - cell/2 + 8, y = oy + 10 - q*cell - cell/2 - 4;\n        svg.appendChild(SVG('rect',{x,y,width:cell-16,height:cell-16,\n          fill: v===0 ? 'var(--panel)' : 'var(--panel2)',\n          stroke: v===0 ? 'var(--line)' : 'var(--cyan)','stroke-width':1.4}));\n        svg.appendChild(textT(ox+p*cell, oy+10-q*cell, v===0?'0':'ℤ', v===0?'var(--mute)':'var(--ink)', 14, v>0));\n      }\n    }\n    // differential arrow if any\n    if(P.diff){\n      const [p1q1] = [P.diff.from.split(',').map(Number)];\n      const [p2q2] = [P.diff.to.split(',').map(Number)];\n      const [p1,q1] = p1q1, [p2,q2] = p2q2;\n      const x1 = ox+p1*cell + 14, y1 = oy + 10 - q1*cell - 4;\n      const x2 = ox+p2*cell - 14, y2 = oy + 10 - q2*cell - 4;\n      ensureArrow(svg, 'ssarr', 'var(--yellow)');\n      svg.appendChild(SVG('path',{d:`M ${x1} ${y1} Q ${(x1+x2)/2} ${y1-30} ${x2} ${y2}`,\n        fill:'none',stroke:'var(--yellow)','stroke-width':1.8,'marker-end':'url(#ssarr)'}));\n      svg.appendChild(textT((x1+x2)/2, y1-46, 'd_'+P.r+' (iso)', 'var(--yellow)', 12, true));\n    }\n    // page label\n    svg.appendChild(textT(W/2, 30, `page E_${P.r}${P.r>=3?'  =  E_∞':''}`, 'var(--cyan)', 14, true));\n\n    pageLab.textContent = `page E_${P.r}${P.r>=3?' = E_∞':''}`;\n    // total cohomology by total degree n = p+q (only meaningful at E_∞)\n    let tot = '';\n    if(P.r>=3){\n      const totals = {};\n      for(const k of Object.keys(P.vals)){\n        const [p,q] = k.split(',').map(Number);\n        totals[p+q] = (totals[p+q]||0) + P.vals[k];\n      }\n      const ks = Object.keys(totals).map(Number).sort((a,b)=>a-b);\n      tot = '\\nabutment: ' + ks.map(k=>`H^${k}(S^3)=${totals[k]>0?'ℤ'+(totals[k]>1?'^'+totals[k]:''):'0'}`).join(', ');\n    }\n    out.textContent = P.note + tot;\n  }\n  function textT(x,y,s,fill,size=13,bold=false){\n    const t = SVG('text',{x,y,'text-anchor':'middle','font-size':size,fill,\n      ...(bold?{'font-weight':600}:{})});\n    t.textContent = s; return t;\n  }\n  prev.addEventListener('click', ()=>{ page = Math.max(0, page-1); draw(); });\n  next.addEventListener('click', ()=>{ page = Math.min(PAGES.length-1, page+1); draw(); });\n  draw();",
-            "sectionComment": "Section 5 widget — Hopf SS pages"
+            "widgetId": "w-du-pages",
+            "title": "A bundle of circles",
+            "hint": "choose the base, the number $n$ and the page; blue and yellow: groups that are not $0$",
+            "figure": "pages",
+            "controls": "<div class=\"row\" id=\"du-b\" role=\"group\" aria-label=\"The base\"><span class=\"small\">base</span><button type=\"button\" data-v=\"2\">$S^2$</button><button type=\"button\" data-v=\"4\">$\\mathbb{CP}^2$</button></div><div class=\"row\"><label for=\"du-m\">$n$</label><input id=\"du-m\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number n\"><span id=\"du-m-v\" class=\"small\"></span></div><div class=\"row\" id=\"du-g\" role=\"group\" aria-label=\"The page\"><span class=\"small\">page</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ss"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why spectral sequences feel hard.</strong> Three sources of friction. (1) The data is not a single complex but a tower of them, and convergence is a separate axiom you check (boundedness suffices). (2) Differentials $d_r$ for $r\\ge 2$ are typically not described by a closed formula — you compute them by reasoning from what they must do (degrees, naturality, multiplicativity). (3) The associated graded $E_\\infty$ recovers $H^*$ only up to extensions; resolving the extension problem is a separate task. Despite these caveats, spectral sequences are how 80% of explicit cohomology calculations actually get done in modern algebraic topology, sheaf theory, and arithmetic geometry.</div>\n\n"
+          "html": "<p><strong>We check this for $S^2$</strong> with the Mayer–Vietoris sequence. Over each half of the sphere the bundle is $D^2\\times S^1$, where $D^2$ is a disk. The two parts meet in a torus. Its group $H^1$ has the basis $\\alpha$, $\\beta$, where $\\alpha$ belongs to the equator and $\\beta$ to the fibre. The generator for the first half restricts to $\\beta$, the generator for the second half to $\\beta+n\\alpha$, because the bundle turns $n$ times along the equator. So the map $H^1(U)\\oplus H^1(V)\\to H^1(U\\cap V)$ is</p>\n<p style=\"text-align:center\">$\\displaystyle (s,t)\\mapsto s\\beta-t(\\beta+n\\alpha)=(s-t)\\beta-tn\\,\\alpha .$</p>\n<p>For $n\\ne0$ its kernel is $0$ and its quotient is $\\mathbb Z/n$. So $H^1(E)=0$ and $H^2(E)=\\mathbb Z/n$, as in the figure.</p>\n<p>For the Hopf bundle the total space is $S^3$, so $H^2=0$ and $n=\\pm1$. This shows without any further calculation that the Hopf bundle is not a product, and that its Euler class generates $H^2(S^2)$.</p>\n<p>In general there are three difficulties: there may be many maps $d_r$ and no formula for them; one often finds them only from what one knows about the result; and $E_\\infty$ gives the group $H^n(E)$ only in pieces. The algebra behind this is on the page on <a href=\"./homological.html#spectral\">homological algebra</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#spectral\">Homological algebra — spectral sequences (general theory)</a></li>\n    <li><a href=\"./sheaf-cohomology.html#derived\">Sheaf cohomology — Leray spectral sequence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./homotopy-theory.html#hopf-rational\">Homotopy theory</a> · Hopf fibration and rational homotopy</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -400,7 +384,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#spectral\">Homological algebra — spectral sequences (general theory)</a></li>\n    <li><a href=\"./sheaf-cohomology.html#derived\">Sheaf cohomology — Leray spectral sequence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./homotopy-theory.html#hopf-rational\">Homotopy theory</a> · Hopf fibration and rational homotopy</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -409,15 +413,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"characteristic-classes\">\n<h2>6. Characteristic classes preview</h2>\n<p>One of the main consumers of cup products and Poincaré duality is the theory of <strong>characteristic classes</strong> of <a href=\"./characteristic-classes.html#vector-bundles\" data-auto-inline-link=\"1\" data-concept-id=\"cc-vector-bundles\" data-blurb=\"A vector bundle has a vector space over each point of $X$, and locally it is a product $U\\times\\mathbb R^n$. Transition functions $g_{ij}$ say how the pieces are glued. Over the circle there are exactly two real line bundles.\">vector bundles</a>.</p>\n\n<h3>The slogan</h3>\n<p>A real (resp. complex) rank-$n$ vector bundle $\\xi\\to B$ has cohomology classes</p>\n<p style=\"text-align:center\">$w_i(\\xi)\\in H^i(B;\\mathbb{Z}/2)\\quad(\\text{Stiefel–Whitney}),\\qquad c_i(\\xi)\\in H^{2i}(B;\\mathbb{Z})\\quad(\\text{Chern}),$</p>\n<p>natural under bundle pullback ($w_i(f^*\\xi) = f^* w_i(\\xi)$, similarly $c_i$). The classes <em>obstruct triviality</em>: $\\xi$ is stably trivial only if all $w_i$ (resp. $c_i$) for $i\\ge 1$ vanish. The total class $w(\\xi) = 1 + w_1 + w_2 + \\cdots$ is multiplicative under direct sum:</p>\n<p style=\"text-align:center\">$w(\\xi\\oplus\\eta) = w(\\xi)\\smile w(\\eta),\\qquad c(\\xi\\oplus\\eta) = c(\\xi)\\smile c(\\eta).$</p>\n<p>This <em>Whitney sum formula</em> is one of the few honest applications of the cup product in introductory topology.</p>\n\n<h3>Worked example: $c_1$ of the tautological bundle on $\\mathbb{CP}^n$</h3>\n<p>The tautological line bundle $\\gamma\\to\\mathbb{CP}^n$ has fiber over $[\\ell]$ equal to the line $\\ell\\subset\\mathbb{C}^{n+1}$ itself. Its first Chern class $c_1(\\gamma)$ generates $H^2(\\mathbb{CP}^n;\\mathbb{Z}) = \\mathbb{Z}$. Cup powers $c_1(\\gamma)^k$ generate $H^{2k}$, and the top power $c_1(\\gamma)^n$ generates $H^{2n}\\cong\\mathbb{Z}$ — Poincaré-dual to a point. The whole ring is</p>\n<p style=\"text-align:center\">$H^*(\\mathbb{CP}^n;\\mathbb{Z}) \\;\\cong\\; \\mathbb{Z}[c_1(\\gamma)]/(c_1(\\gamma)^{n+1}),$</p>\n<p>so cohomology, cup product, and <a href=\"./characteristic-classes.html#chern\" data-concept-id=\"cc-chern-classes\" data-blurb=\"A complex rank-$n$ bundle $E \\to X$ has Chern classes $c_i(E) \\in H^{2i}(X; \\mathbb{Z})$, characterised by naturality, the Whitney sum $c(E\\oplus F) = c(E)\\smile c(F)$, and $c_1(\\mathcal{O}(1)) = $ generator of $H^2(\\mathbb{CP}^\\infty;\\mathbb{Z})$. The splitting principle reduces every computation to formal sums of line bundles, and the top Chern class $c_n(E)$ equals the Euler class of the underlying oriented real bundle.\">Chern classes</a> all line up into a single statement.</p>\n\n<p>Where this leads: the page <a href=\"./characteristic-classes.html\">Characteristic classes</a> develops Stiefel–Whitney, Chern, Pontryagin, and Euler classes, computes them via classifying spaces, and connects them to integration and the <a href=\"./atiyah-singer-index-theorem.html\">Atiyah–Singer index theorem</a>.</p>\n\n"
+          "html": "<section id=\"characteristic-classes\">\n<h2>8. A circle that meets itself</h2>\n<p>On the torus each loop has the intersection number $v\\cdot v=0$ with itself. We can see why: push the loop a little to one side. The copy does not meet the loop. Does this work on each surface?</p>\n<p>The projective plane is a disk whose opposite boundary points are glued. A line through the centre is a closed curve, since its two ends are the same point. We push it a little.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "cohomology-stiefel-whitney-rpn",
+          "slug": "duality-planes",
           "params": {
-            "widgetId": "w-cd-sw",
-            "title": "Stiefel–Whitney classes of ℝPⁿ via the Whitney sum formula",
-            "hint": "slide $n$; $w(T\\mathbb{RP}^n)=(1+a)^{n+1}$, so $w_i=\\binom{n+1}{i}\\bmod 2$"
+            "widgetId": "w-du-push",
+            "title": "Push a circle off itself",
+            "hint": "drag the three yellow points; blue: the circle; pink: common points",
+            "figure": "push",
+            "controls": "<div class=\"row\" id=\"du-k\" role=\"group\" aria-label=\"The surface\"><span class=\"small\">surface</span><button type=\"button\" data-v=\"P\">projective plane</button><button type=\"button\" data-v=\"T\">torus</button></div>"
           }
         },
         {
@@ -425,12 +435,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-cd-sw"
+          "type": "raw",
+          "html": "<p>So modulo $2$ a line in the projective plane has the intersection number $1$ with itself. Let $x\\in H^1(\\mathbb{RP}^2;\\mathbb Z/2)$ be the class that is dual to a line. Then $x\\smile x\\ne0$, and</p>\n<p style=\"text-align:center\">$\\displaystyle H^*(\\mathbb{RP}^2;\\mathbb Z/2)=\\mathbb F_2[x]/(x^3) .$</p>\n<p>There is a second way to say this. The strip around the line is a <strong>Möbius band</strong>. A copy of the line in it is a <em>section</em> of the band: for each point of the circle we choose a height, positive or negative. The heights form a line over each point, and all these lines together form a <a href=\"./characteristic-classes.html#vector-bundles\">vector bundle</a> of rank $1$. In a Möbius band each section has a zero. In the band around a loop on the torus there is a section without zeros.</p>\n<div class=\"ok\"><strong>The zeros of a section.</strong> Let $L\\to M$ be a real vector bundle of rank $1$ over a closed manifold. The zeros of a general section form a submanifold of codimension $1$. Its dual class $w_1(L)\\in H^1(M;\\mathbb Z/2)$ does not depend on the section. For a complex bundle of rank $1$ over an oriented $M$ the zeros have the codimension $2$, and we count them with signs. Their dual class is $c_1(L)\\in H^2(M;\\mathbb Z)$.</div>\n<p>The class $w_1$ is the first <strong>Stiefel–Whitney class</strong>, and $c_1$ is the first <strong>Chern class</strong>. If there is a section without zeros, then the class is $0$. For rank $1$ the converse is true too: the class is $0$ exactly if the bundle is a product. That the class does not depend on the section is easy to see. If we deform one section into another one, then their zeros together are the boundary of the zeros in between.</p>\n<p><strong>Example.</strong> The points of $\\mathbb{CP}^n$ are the lines through $0$ in $\\mathbb C^{n+1}$. A linear form such as $X_0$ gives a number on each of these lines, that is, a section of the bundle $\\gamma^*$ of the linear functions on the lines. It is zero at the points of the hyperplane $X_0=0$. So $c_1(\\gamma^*)=h$, the class of section 5. A form of degree $d$ is a section of another bundle, whose class is $dh$.</p>\n<p>For bundles of higher rank there are classes $w_i\\in H^i(M;\\mathbb Z/2)$ and $c_i\\in H^{2i}(M;\\mathbb Z)$. For the sum of two bundles we use the cup product. With $w=1+w_1+w_2+\\cdots$ and $c=1+c_1+c_2+\\cdots$ we have</p>\n<p style=\"text-align:center\">$\\displaystyle w(V\\oplus W)=w(V)\\smile w(W),\\qquad c(V\\oplus W)=c(V)\\smile c(W) .$</p>\n<p>The page on <a href=\"./characteristic-classes.html\">characteristic classes</a> continues from here.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -439,7 +449,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -448,7 +462,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Cohomology and duality are not \"settled\" so much as \"the lingua franca\": every modern theory of invariants — étale cohomology of schemes, Floer cohomology of symplectic manifolds, motivic cohomology, sheaf cohomology of constructible sheaves, equivariant cohomology — is a variation on the themes here, paired with its own duality theorem (Verdier, Grothendieck, Serre, Poincaré–Lefschetz, Atiyah). The frontier is not \"what is the cohomology of $X$?\" but \"for an exotic class of objects, what is the right cohomology, and what duality does it satisfy?\"</p>\n\n<ul>\n  <li><a href=\"./characteristic-classes.html#chern\">Characteristic classes — Chern classes</a> — built from the cup-product structure surveyed in §6, the workhorses of bundle topology.</li>\n  <li><a href=\"./atiyah-singer-index-theorem.html\">Atiyah–Singer index theorem</a> — pairs characteristic classes against the fundamental class of a manifold (Poincaré duality at work) to compute analytic indices of elliptic operators.</li>\n  <li><a href=\"./sheaf-cohomology.html#leray\">Sheaf cohomology — Leray spectral sequence</a> — the Serre spectral sequence of §5 has a sheaf-theoretic cousin that drives almost every derived-functor cohomology calculation.</li>\n  <li><a href=\"./hodge-theory.html\">Hodge theory</a> — refines the de Rham theorem of §4 by decomposing $H^k(X;\\mathbb{C})$ of a Kähler manifold into a $(p,q)$-bigrading; Poincaré duality gets enriched to Serre duality and Hodge symmetry.</li>\n  <li><a href=\"./etale-cohomology.html\">Étale cohomology</a> — the algebraic-geometry analog: Poincaré duality survives (as Poincaré–Lefschetz–Verdier duality), and the Künneth and Leray spectral sequences power Weil-conjecture and Langlands calculations.</li>\n  <li><a href=\"./infinity-categories.html\">∞-categories</a> — the modern home for \"cohomology theories\" as functors out of stable ∞-categories; spectral sequences and duality become structural rather than ad hoc.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>9. Where to go next</h2>\n<p>There are many other theories with the same pattern: groups, a product, and a duality.</p>\n<ul>\n<li><a href=\"./sheaf-cohomology.html#serre\">Serre duality</a> pairs the functions and the differential forms on a complex curve.</li>\n<li><a href=\"./etale-cohomology.html\">Étale cohomology</a> works for algebraic varieties over any field. There Poincaré duality leads to the symmetry of the zeta function of a variety over a finite field.</li>\n<li><a href=\"./hodge-theory.html\">Hodge theory</a> divides the cohomology of a complex projective manifold into finer pieces, with one more symmetry.</li>\n<li><a href=\"./homotopy-theory.html#eilenberg-maclane\">Homotopy theory</a> describes a cohomology class as a map to a special space.</li>\n<li><a href=\"./atiyah-singer-index-theorem.html\">The index theorem</a> evaluates characteristic classes on the fundamental class, and gets the number of independent solutions of a differential equation minus the number of conditions on its right side.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

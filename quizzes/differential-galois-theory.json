@@ -1,0 +1,342 @@
+{
+  "topic": "differential-galois-theory",
+  "quizzes": {
+    "dgt-fields": {
+      "title": "Differential fields and elementary functions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which set of functions is a differential field?",
+          "choices": [
+            "all polynomials in $x$",
+            "all quotients of polynomials in $x$ and $e^x$",
+            "all numbers times $e^x$"
+          ],
+          "answer": 1,
+          "explain": "Quotients of polynomials in $x$ and $e^x$ can be added, multiplied, divided and differentiated. A polynomial has no inverse among the polynomials, and $e^x\\cdot e^x$ is not a number times $e^x$.",
+          "hint": "One must be able to divide."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $\\sin x$ count as elementary?",
+          "choices": [
+            "Because its series has infinitely many terms.",
+            "Because it is a root of a polynomial over $\\mathbb C(x)$.",
+            "Because it can be written with $e^{ix}$ and $e^{-ix}$."
+          ],
+          "answer": 2,
+          "explain": "$\\sin x=\\frac1{2i}(e^{ix}-e^{-ix})$, and $ix$ lies in $\\mathbb C(x)$.",
+          "hint": "Which of the three steps leads to it?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does it mean that $\\int e^{x^2}dx$ has no formula?",
+          "choices": [
+            "No chain of roots, exponentials and logarithms reaches it.",
+            "The area below the curve is infinite on each interval.",
+            "It cannot be computed to more than a few digits."
+          ],
+          "answer": 0,
+          "explain": "The integral exists and can be computed as precisely as one likes. It only lies in no field that one builds in these steps.",
+          "hint": "Recall the definition of elementary functions."
+        }
+      ]
+    },
+    "dgt-picard-vessiot": {
+      "title": "The Picard–Vessiot field of a linear equation",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the dimension over $\\mathbb C$ of the space of solutions of $y'''=xy$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The order of the equation is $3$.",
+          "hint": "What is the order of the equation?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the Picard–Vessiot field of $y''=y$?",
+          "choices": [
+            "$\\mathbb C(x)$",
+            "$\\mathbb C(x,e^x,\\log x)$",
+            "$\\mathbb C(x,e^x)$"
+          ],
+          "answer": 2,
+          "explain": "The solutions are the combinations of $e^x$ and $e^{-x}=\\frac1{e^x}$.",
+          "hint": "Find two independent solutions."
+        },
+        {
+          "type": "mcq",
+          "q": "Which object of ordinary Galois theory corresponds to the Picard–Vessiot field?",
+          "choices": [
+            "the splitting field of a polynomial",
+            "the group of the permutations of the roots",
+            "the degree of the polynomial"
+          ],
+          "answer": 0,
+          "explain": "The splitting field is the smallest field with all roots, and here we take the smallest differential field with all solutions.",
+          "hint": "Replace “solutions” by “roots”."
+        }
+      ]
+    },
+    "dgt-group": {
+      "title": "The differential Galois group",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many elements does the differential Galois group of $y'=\\frac6{8x}y$ over $\\mathbb C(x)$ have?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\frac68=\\frac34$, and the denominator in lowest terms is $4$.",
+          "hint": "Write the fraction in lowest terms."
+        },
+        {
+          "type": "mcq",
+          "q": "What can an element of the group do with $\\log x$?",
+          "choices": [
+            "multiply it by a number",
+            "add a number to it",
+            "replace it by $\\log(2x)\\cdot x$"
+          ],
+          "answer": 1,
+          "explain": "The derivative $\\frac1x$ must stay the same, so the difference $\\sigma(\\log x)-\\log x$ is a constant.",
+          "hint": "Which functions have the derivative $\\frac1x$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\sigma(y)$ again a solution, if $y$ is one?",
+          "choices": [
+            "Because $\\sigma$ maps each function to a multiple of itself.",
+            "Because each function in $K$ is a solution.",
+            "Because $\\sigma$ respects derivatives and leaves the coefficients where they are."
+          ],
+          "answer": 2,
+          "explain": "Apply $\\sigma$ to the equation. The coefficients lie in $F$.",
+          "hint": "Write the equation, and apply $\\sigma$ to both sides."
+        }
+      ]
+    },
+    "dgt-correspondence": {
+      "title": "The differential Galois correspondence",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the dimension of the group that belongs to $e^x$, $e^{3x}$ and $e^{5x}$ together?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "All three are powers of $e^x$, so the group is $\\mathbb C^\\times$.",
+          "hint": "Are they independent?"
+        },
+        {
+          "type": "mcq",
+          "q": "An element of $K$ is left where it is by the whole group $G$. What is it?",
+          "choices": [
+            "a rational function",
+            "a complex number",
+            "a solution of the equation"
+          ],
+          "answer": 0,
+          "explain": "By the correspondence the elements that all of $G$ fixes form the field $F=\\mathbb C(x)$.",
+          "hint": "Which field belongs to the largest subgroup?"
+        },
+        {
+          "type": "mcq",
+          "q": "All solutions of an equation are roots of polynomials over $\\mathbb C(x)$. What do we know about $G$?",
+          "choices": [
+            "It is $\\mathbb C^\\times$.",
+            "It is finite.",
+            "It has the dimension $1$."
+          ],
+          "answer": 1,
+          "explain": "The dimension is $0$, and a group given by polynomials with the dimension $0$ is finite.",
+          "hint": "How many independent elements does $K$ have?"
+        }
+      ]
+    },
+    "dgt-liouvillian": {
+      "title": "Liouvillian solutions and solvable groups",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "The group of an equation is $\\mathrm{SL}_2(\\mathbb C)$. What follows?",
+          "choices": [
+            "All solutions are roots of polynomials.",
+            "The equation has no solution.",
+            "There is no formula for the solutions."
+          ],
+          "answer": 2,
+          "explain": "$\\mathrm{SL}_2(\\mathbb C)$ is connected and not solvable. This is the case for Airy’s equation.",
+          "hint": "Is this group solvable?"
+        },
+        {
+          "type": "numeric",
+          "q": "For which $c$ is $e^{x^2/2}$ a solution of $y''=(x^2+c)\\,y$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$y'=x\\,e^{x^2/2}$ and $y''=(1+x^2)\\,e^{x^2/2}$.",
+          "hint": "Differentiate twice."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function is Liouvillian but not elementary?",
+          "choices": [
+            "$\\int e^{x^2}dx$",
+            "$\\sqrt{1+e^x}$",
+            "a nonzero solution of $y''=xy$"
+          ],
+          "answer": 0,
+          "explain": "It is an integral of an elementary function. $\\sqrt{1+e^x}$ is elementary, and Airy’s functions are not Liouvillian.",
+          "hint": "Which step is allowed for Liouvillian functions only?"
+        }
+      ]
+    },
+    "dgt-liouville": {
+      "title": "Liouville’s theorem on elementary integrals",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which integral is elementary?",
+          "choices": [
+            "$\\int e^{x^2}dx$",
+            "$\\int(1+2x^2)\\,e^{x^2}dx$",
+            "$\\int\\frac{e^x}x\\,dx$"
+          ],
+          "answer": 1,
+          "explain": "$R=x$ solves $R'+2xR=1+2x^2$. So the integral is $x\\,e^{x^2}$.",
+          "hint": "Look for a rational $R$ with $R'+h'R=g$."
+        },
+        {
+          "type": "numeric",
+          "q": "$R$ has a pole of the order $3$ at a point. What is the order of the pole of $R'$ there?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The derivative of $(x-a)^{-3}$ is $-3(x-a)^{-4}$.",
+          "hint": "Differentiate $(x-a)^{-3}$."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\int x^n e^{x^2}dx$ with a whole number $n\\ge0$: when is it elementary?",
+          "choices": [
+            "for even $n$",
+            "for all $n\\ge1$",
+            "for odd $n$"
+          ],
+          "answer": 2,
+          "explain": "For odd $n$ take $u=x^2$. For even $n$ integration by parts leads back to $\\int e^{x^2}dx$.",
+          "hint": "Try $n=1$ and $n=2$."
+        }
+      ]
+    },
+    "dgt-integration": {
+      "title": "Chebyshev’s rule and Risch’s algorithm",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which integral is elementary?",
+          "choices": [
+            "$\\int\\sqrt[3]x\\,\\sqrt[3]{(1-x)^2}\\,dx$",
+            "$\\int\\sqrt[3]x\\,\\sqrt[3]{1-x}\\,dx$",
+            "$\\int\\sqrt x\\,\\sqrt[3]{1-x}\\,dx$"
+          ],
+          "answer": 0,
+          "explain": "$\\frac13+\\frac23=1$ is a whole number. In the other two $p+q$ is $\\frac23$ or $\\frac56$.",
+          "hint": "Compute $p$, $q$ and $p+q$."
+        },
+        {
+          "type": "numeric",
+          "q": "In $\\int x^{1/4}(1-x)^q\\,dx$ let $0\\lt q\\lt1$. For which $q$ is the integral elementary?",
+          "answer": 0.75,
+          "tol": 0.000001,
+          "explain": "Only $p+q$ can be a whole number, and it must be $1$.",
+          "hint": "Which of the three numbers can be whole?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does Risch’s method give if it finds no elementary integral?",
+          "choices": [
+            "a longer list of functions to try",
+            "a proof that there is none",
+            "an approximate value of the integral"
+          ],
+          "answer": 1,
+          "explain": "The method decides the question; it does not only search.",
+          "hint": "It is more than a table of integrals."
+        }
+      ]
+    },
+    "dgt-monodromy": {
+      "title": "Monodromy groups and Schwarz’s triangles",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why does the monodromy group say so little about $y'=y$?",
+          "choices": [
+            "The equation has infinitely many singular points.",
+            "$e^x$ is a root of a polynomial over $\\mathbb C(x)$.",
+            "The singular point $\\infty$ is not regular."
+          ],
+          "answer": 2,
+          "explain": "$e^x$ grows faster than each power. It comes back after each closed path, but $G=\\mathbb C^\\times$.",
+          "hint": "Which condition does the theorem of Schlesinger need?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements does the group of the triangle with the angles $\\frac\\pi2,\\frac\\pi3,\\frac\\pi4$ have?",
+          "answer": 24,
+          "tol": 0.000001,
+          "explain": "It is the group of the rotations of a cube. You can read it off in the figure.",
+          "hint": "Set $l=2$, $m=3$, $n=4$ in the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "Which triangle gives an infinite group?",
+          "choices": [
+            "angles $\\frac\\pi2,\\frac\\pi4,\\frac\\pi4$",
+            "angles $\\frac\\pi2,\\frac\\pi2,\\frac\\pi7$",
+            "angles $\\frac\\pi2,\\frac\\pi3,\\frac\\pi3$"
+          ],
+          "answer": 0,
+          "explain": "$\\frac12+\\frac14+\\frac14=1$, so this triangle lies in the plane. In the other two cases the sum is larger than $1$.",
+          "hint": "Add the fractions."
+        }
+      ]
+    },
+    "dgt-open": {
+      "title": "The inverse problem and the $p$-curvature conjecture",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which groups occur as differential Galois groups over $\\mathbb C(x)$?",
+          "choices": [
+            "only the solvable ones",
+            "all linear algebraic groups over $\\mathbb C$",
+            "only the finite ones"
+          ],
+          "answer": 1,
+          "explain": "This is the theorem of Carol and Marvin Tretkoff.",
+          "hint": "Which year is given in the text, and for which result?"
+        },
+        {
+          "type": "numeric",
+          "q": "Modulo $7$ the number $\\frac13$ is a whole number $k$ with $0\\le k\\le6$. Which one?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$3\\cdot5=15$ has the remainder $1$. So $x^5$ solves $y'=\\frac1{3x}y$ modulo $7$.",
+          "hint": "Solve $3k=1$ modulo $7$."
+        },
+        {
+          "type": "mcq",
+          "q": "What would the conjecture of Grothendieck and Katz give us?",
+          "choices": [
+            "a list of all prime numbers",
+            "a formula for each linear equation",
+            "a sign, seen modulo primes, that all solutions are algebraic"
+          ],
+          "answer": 2,
+          "explain": "If the $p$-curvature is $0$ for almost all $p$, then all solutions would be roots of polynomials over $\\mathbb C(x)$.",
+          "hint": "What is assumed, and what follows?"
+        }
+      ]
+    }
+  }
+}

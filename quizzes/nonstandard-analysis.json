@@ -1,0 +1,354 @@
+{
+  "topic": "nonstandard-analysis",
+  "quizzes": {
+    "nsa-infinitesimals": {
+      "title": "Infinitesimal numbers and the standard part",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $\\varepsilon\\ne0$ be infinitesimal. What is the standard part of $\\dfrac{(3+\\varepsilon)^2-9}\\varepsilon$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The quotient is $6+\\varepsilon$.",
+          "hint": "Multiply out the square."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $N$ be unlimited. Which number is finite but not infinitesimal?",
+          "choices": [
+            "$\\frac1N$",
+            "$\\frac{N+1}N$",
+            "$\\frac{N^2}{N+1}$"
+          ],
+          "answer": 1,
+          "explain": "$\\frac{N+1}N=1+\\frac1N$ has the standard part $1$. The number $\\frac{N^2}{N+1}$ is unlimited, and $\\frac1N$ is infinitesimal.",
+          "hint": "Divide by the highest power of $N$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which real numbers are infinitesimal?",
+          "choices": [
+            "only $0$",
+            "all numbers below $10^{-100}$",
+            "none"
+          ],
+          "answer": 0,
+          "explain": "A real $x\\ne0$ is not smaller than the real number $\\frac{|x|}2$.",
+          "hint": "Compare $|x|$ with $\\frac{|x|}2$."
+        }
+      ]
+    },
+    "nsa-microscope": {
+      "title": "Derivatives under the infinitesimal microscope",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why has $|x|$ no derivative at $0$?",
+          "choices": [
+            "Because $|\\varepsilon|$ is not infinitesimal for all $\\varepsilon\\approx0$.",
+            "Because the quotient $\\frac{|\\varepsilon|}\\varepsilon$ is unlimited.",
+            "Because $\\frac{|\\varepsilon|}\\varepsilon$ is $1$ for some $\\varepsilon\\approx0$ and $-1$ for others."
+          ],
+          "answer": 2,
+          "explain": "The standard part must be the same for all infinitesimal $\\varepsilon\\ne0$.",
+          "hint": "Try a positive and a negative $\\varepsilon$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the standard part of $\\dfrac{\\sqrt{4+\\varepsilon}-2}\\varepsilon$ for an infinitesimal $\\varepsilon\\ne0$?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "It is $\\frac1{\\sqrt{4+\\varepsilon}+2}\\approx\\frac14$, the derivative of $\\sqrt x$ at $4$.",
+          "hint": "Multiply above and below by $\\sqrt{4+\\varepsilon}+2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which pair of infinitely near numbers shows that $x^2$ is not uniformly continuous on $\\mathbb R$?",
+          "choices": [
+            "$1$ and $1+\\frac1N$",
+            "$N$ and $N+\\frac1N$",
+            "$0$ and $\\frac1N$"
+          ],
+          "answer": 1,
+          "explain": "Their squares differ by $2+\\frac1{N^2}$. For the other two pairs the squares are infinitely near.",
+          "hint": "At real points $x^2$ is continuous. Where can it go wrong?"
+        }
+      ]
+    },
+    "nsa-sequences": {
+      "title": "Hyperreal numbers from sequences",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is $[\\frac{2n+1}n]$?",
+          "choices": [
+            "the real number $2$",
+            "an unlimited number",
+            "a number infinitely near to $2$"
+          ],
+          "answer": 2,
+          "explain": "It is $2+[\\frac1n]$, and $[\\frac1n]\\ne0$.",
+          "hint": "Divide term by term."
+        },
+        {
+          "type": "mcq",
+          "q": "Which number is the smallest?",
+          "choices": [
+            "$[\\frac1n]$",
+            "$[\\frac1{2^n}]$",
+            "$[\\frac1{n^2}]$"
+          ],
+          "answer": 1,
+          "explain": "$2^n\\gt n^2$ for all $n\\ge5$, so all but finitely many terms are smaller.",
+          "hint": "Compare the terms for large $n$."
+        },
+        {
+          "type": "mcq",
+          "q": "One changes the first million terms of a sequence. What happens to its number $[x_n]$?",
+          "choices": [
+            "It does not change.",
+            "It changes by an infinitesimal amount.",
+            "Its standard part can change."
+          ],
+          "answer": 0,
+          "explain": "The two sequences are equal for all but finitely many $n$, and this set is large.",
+          "hint": "When do two sequences give the same number?"
+        }
+      ]
+    },
+    "nsa-ultrafilter": {
+      "title": "Free ultrafilters on the natural numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $A$ be the set of the even numbers. What do we know about a free ultrafilter?",
+          "choices": [
+            "$A$ is large.",
+            "Neither $A$ nor its complement is large.",
+            "Exactly one of $A$ and its complement is large."
+          ],
+          "answer": 2,
+          "explain": "Which of the two it is depends on the ultrafilter.",
+          "hint": "Read the third property."
+        },
+        {
+          "type": "numeric",
+          "q": "A sequence takes the values $2,5,9,2,5,9,\\dots$, and the set of all $n$ that are divisible by $3$ is large. The sequence starts with $n=1$. What is $[x_n]$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "For $n=3,6,9,\\dots$ the value is $9$.",
+          "hint": "What are the values for $n=3,6,9$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Can two large sets have no common element?",
+          "choices": [
+            "Yes, if both are infinite.",
+            "No, since their intersection must be large.",
+            "Yes, if they are complements."
+          ],
+          "answer": 1,
+          "explain": "The empty set is finite and so not large.",
+          "hint": "Use the first and the last property."
+        }
+      ]
+    },
+    "nsa-transfer": {
+      "title": "The transfer principle of Łoś and Robinson",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which sentence may one transfer in this form?",
+          "choices": [
+            "For each $x$ there is a $y$ with $y^3=x$.",
+            "Each bounded set of numbers has a least upper bound.",
+            "Each set of natural numbers is finite or infinite."
+          ],
+          "answer": 0,
+          "explain": "It speaks of numbers only. The other two speak of all sets of numbers.",
+          "hint": "Look for “all sets”."
+        },
+        {
+          "type": "mcq",
+          "q": "An internal set $A\\subset{}^*\\mathbb N$ contains each ordinary natural number. What follows?",
+          "choices": [
+            "$A={}^*\\mathbb N$",
+            "$A$ contains an unlimited number.",
+            "$A=\\mathbb N$"
+          ],
+          "answer": 1,
+          "explain": "This is overspill. For example, $A$ can be the set of all $k\\le N$ for an unlimited $N$.",
+          "hint": "Is $\\mathbb N$ internal?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the least upper bound of the infinitesimal numbers in $^*\\mathbb R$?",
+          "choices": [
+            "$0$",
+            "the smallest positive real number",
+            "There is none."
+          ],
+          "answer": 2,
+          "explain": "If $s$ were one, then either $2s$ would be infinitesimal and larger, or $\\frac s2$ would be a smaller upper bound.",
+          "hint": "Suppose there is one, and look at its double and its half."
+        }
+      ]
+    },
+    "nsa-proofs": {
+      "title": "Bolzano’s theorem on an infinitely fine grid",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that $f$ is continuous?",
+          "choices": [
+            "It uses it to go from $f(\\frac KN)$ to $f(c)$.",
+            "It uses it to find the smallest $K$.",
+            "It uses it to show that $\\frac KN$ is finite."
+          ],
+          "answer": 0,
+          "explain": "$\\frac KN\\approx c$ gives $f(\\frac KN)\\approx f(c)$. The smallest $K$ exists for each function.",
+          "hint": "What does continuity say about numbers that are infinitely near?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which set is not compact, and which number shows it?",
+          "choices": [
+            "$[0,1]$, by the number $1-\\frac1N$",
+            "$\\{0,1,2\\}$, by the number $\\frac1N$",
+            "$(0,1]$, by the number $\\frac1N$"
+          ],
+          "answer": 2,
+          "explain": "$\\frac1N$ lies in the extension of $(0,1]$, and the only real number near to it is $0$, which is missing.",
+          "hint": "The number must lie in the extension of the set."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=x^2-2$ on $[0,2]$, with the grid $\\frac{2k}N$ for an unlimited $N$. The proof finds a $c$ with $f(c)=0$. What is $c$, to two decimals?",
+          "answer": 1.41,
+          "tol": 0.006,
+          "explain": "$c=\\sqrt2$.",
+          "hint": "Solve $c^2=2$."
+        }
+      ]
+    },
+    "nsa-sums": {
+      "title": "Hyperfinite sums and Loeb measure",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $N$ be unlimited. What is the standard part of $\\frac1{N^2}(1+2+\\dots+N)$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The sum is $\\frac{N(N+1)}2$, so the number is $\\frac12+\\frac1{2N}$. It is $\\int_0^1x\\,dx$.",
+          "hint": "Use the formula for the sum."
+        },
+        {
+          "type": "mcq",
+          "q": "Which step makes the typical end of a walk with $N$ steps equal to $1$?",
+          "choices": [
+            "$\\frac1N$",
+            "$\\frac1{\\sqrt N}$",
+            "$\\frac1{N^2}$"
+          ],
+          "answer": 1,
+          "explain": "The mean square of the end is $N$ times the square of the step.",
+          "hint": "Add the squares of the steps."
+        },
+        {
+          "type": "mcq",
+          "q": "How does one measure an internal set $A$ of grid points in Loeb’s way?",
+          "choices": [
+            "One adds up the distances of neighbouring points in $A$.",
+            "One takes the largest interval that lies in $A$.",
+            "One counts its points, divides by $N$ and takes the standard part."
+          ],
+          "answer": 2,
+          "explain": "So measuring becomes counting.",
+          "hint": "Which number does one give to $A$?"
+        }
+      ]
+    },
+    "nsa-use": {
+      "title": "Uses of ultraproducts and of Nelson’s axioms",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A theorem about ordinary real numbers was proved with $^*\\mathbb R$. What do we know?",
+          "choices": [
+            "It can also be proved without $^*\\mathbb R$.",
+            "It holds only if we accept new axioms.",
+            "It holds only for infinitely small numbers."
+          ],
+          "answer": 0,
+          "explain": "$^*\\mathbb R$ is built within the usual set theory, so the whole proof is one in this theory.",
+          "hint": "From which axioms did we build $^*\\mathbb R$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does one gain from an ultraproduct of finite graphs?",
+          "choices": [
+            "a list of all finite graphs",
+            "a finite graph that contains all the others",
+            "one infinite graph that shows what large ones have in common"
+          ],
+          "answer": 2,
+          "explain": "A sentence of first-order logic holds in it exactly if it holds in the graphs of a large set.",
+          "hint": "What did we get from a sequence of real numbers?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where are the infinitesimal numbers in Nelson’s theory?",
+          "choices": [
+            "outside of $\\mathbb R$, in a larger field",
+            "in $\\mathbb R$ itself, but not standard",
+            "nowhere, since he forbids them"
+          ],
+          "answer": 1,
+          "explain": "He adds the word “standard” and no new numbers.",
+          "hint": "What did Nelson add?"
+        }
+      ]
+    },
+    "nsa-choice": {
+      "title": "Uniqueness of the hyperreal numbers and choice",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "When are all fields $^*\\mathbb R$ built with free ultrafilters on $\\mathbb N$ isomorphic?",
+          "choices": [
+            "always",
+            "exactly if the continuum hypothesis holds",
+            "never"
+          ],
+          "answer": 1,
+          "explain": "So the usual axioms of set theory do not decide it.",
+          "hint": "Read the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Sierpiński get from a free ultrafilter?",
+          "choices": [
+            "a set that is not Lebesgue measurable",
+            "a proof of the continuum hypothesis",
+            "a list of all real numbers"
+          ],
+          "answer": 0,
+          "explain": "Together with Solovay’s result this shows that one cannot prove without the axiom of choice that there is a free ultrafilter.",
+          "hint": "Why is a free ultrafilter called a wild object?"
+        },
+        {
+          "type": "mcq",
+          "q": "What do we learn from the theory SPOT?",
+          "choices": [
+            "Free ultrafilters exist without the axiom of choice.",
+            "Infinitesimal numbers contradict the axiom of choice.",
+            "Calculus with infinitesimal numbers needs no axiom of choice."
+          ],
+          "answer": 2,
+          "explain": "SPOT gives no theorem about ordinary sets that one could not prove without choice, and it does not need a free ultrafilter.",
+          "hint": "What did Hrbacek and Katz prove about their theory?"
+        }
+      ]
+    }
+  }
+}
