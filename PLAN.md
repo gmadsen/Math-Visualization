@@ -162,7 +162,7 @@ Candidate uses, by engine. They are inputs to a page's rework (§ "Design-langua
 - `algorithm-stepper` → Gaussian elimination, Gram–Schmidt, simplex, Dijkstra, Buchberger, RSK.
 - `sampling-box` → Buffon's needle, Monte-Carlo π.
 - `eigenvector-explorer-2d` → quadratic-form principal axes, PCA/covariance, linearization invariant directions.
-- The 5 concepts with no representation in their own span (see Corpus snapshot): most likely a dictionary or table of correspondences (P3). `surface-3d` (5 instances) is there for 3D landscapes.
+- The 5 concepts with no representation in their own span (see Corpus snapshot): most likely a dictionary or table of correspondences (P3).
 
 ## Pyodide (long-running)
 
@@ -187,7 +187,7 @@ Unscheduled future-pilot candidates consolidated here so GitHub Issues stays foc
 
 Items the user has explicitly de-prioritized. **Don't suggest these as "what next" without prompting.**
 
-- **Hard-tier quiz authoring** (910 concepts lack hard tier).
+- **Hard-tier quiz authoring** (891 concepts lack hard tier).
 - **Expert-tier authoring** (13 questions corpus-wide).
 
 These are real coverage gaps but not where the user wants to spend time: lowest-leverage direction; structural/architectural improvements come first.

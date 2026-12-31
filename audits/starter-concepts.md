@@ -14,9 +14,9 @@ reach into upstream foundations or stay within their own cluster.
 | Logic & Foundations | 76 | 108 | 15 | 32 | 0.197 |
 | Algebra & homological | 202 | 310 | 29 | 157 | 0.144 |
 | Higher categories & toposes | 57 | 83 | 30 | 5 | 0.526 |
-| Analysis | 333 | 571 | 83 | 129 | 0.249 |
+| Analysis | 335 | 567 | 83 | 129 | 0.248 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 213 | 340 | 52 | 120 | 0.244 |
+| Geometry & topology | 217 | 344 | 52 | 120 | 0.240 |
 | Number theory | 174 | 231 | 76 | 46 | 0.437 |
 | Modular forms & L-functions | 118 | 178 | 67 | 39 | 0.568 |
 | Algebraic geometry | 240 | 362 | 85 | 40 | 0.354 |
@@ -39,7 +39,7 @@ at brand-new progress alongside genuine entry points like
 | advanced-complex-analysis | `aca-overview` | The graduate landscape |
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
 | continued-fractions | `cf-expansion` | Continued fractions |
-| convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
+| convex-geometry | `cg-convex-bodies` | Convex bodies and supporting hyperplanes |
 | differential-geometry | `curve-curvature` | Curvature of a curve |
 | discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
 | discrete-geometry | `dg-tilings` | Aperiodic tilings |
