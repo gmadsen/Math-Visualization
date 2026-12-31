@@ -121,14 +121,14 @@ export const FIGURES = {
         targets: [
           { goal: 'Find compatible positions with $1$ on the cover with $4$ sheets and $3$ on the cover with $6$ sheets.', setup: start, check: () => (S.v !== 1 || T.v !== 3 ? 'the positions $1$ and $3$ are not chosen.' : all() || 'the position on $12$ sheets does not fit.'), why: 'The position on $12$ sheets must be $9$. The two smaller covers together determine it.' },
           { goal: 'Find compatible positions with $0$ on the cover with $4$ sheets, but not all of them $0$.', setup: start, check: () => (S.v ? 'the position on $4$ sheets is not $0$.' : !all() ? 'the positions are not compatible.' : U.v !== 0 || 'all of them are $0$.'), why: 'For example $4$ and $8$ on the cover with $12$ sheets. They have the positions $4$ and $2$ on the cover with $6$ sheets.' },
-          { goal: 'Find compatible positions with $1$ on $4$ sheets and $2$ on $6$ sheets.', setup: start, impossible: true, check: () => (S.v !== 1 || T.v !== 2 ? 'the positions $1$ and $2$ are not chosen.' : 'no position on $12$ sheets fits to both.'), why: 'Both covers lie above the cover with $2$ sheets. There the first position gives $1$ and the second gives $0$.' },
+          { goal: 'Find compatible positions with $1$ on $4$ sheets and $2$ on $6$ sheets.', setup: start, impossible: true, check: () => (S.v !== 1 || T.v !== 2 ? 'the positions $1$ and $2$ are not chosen.' : 'no position on $12$ sheets fits both.'), why: 'Both covers lie above the cover with $2$ sheets. There the first position gives $1$ and the second gives $0$.' },
         ],
         onSelect: () => draw(),
       });
       draw();
     },
   },
-  // Which symmetries have the roots?
+  // Which symmetries do the roots have?
   square: {
     height: 300, last: 250,
     desc: 'The four roots of a polynomial on a circle, with labels that move.',
@@ -175,14 +175,14 @@ export const FIGURES = {
       draw();
     },
   },
-  // Which covers has a torus?
+  // Which covers does a torus have?
   lattice: {
     height: 300, last: 250,
     desc: 'A grid of points with a smaller grid in it.',
     draw(fig) {
       const P = fig.plane(152, 140, 1, 142, 126, true), S = slider(fig, 'fg-x', 1, () => change()), T = slider(fig, 'fg-y', 1, () => change()), U = slider(fig, 'fg-z', 0, () => change()); const change = () => { goals.update(); draw(); }, a = () => S.v + 1, b = () => Math.min(T.v, a() - 1), d = () => U.v + 1, L = () => sub(a(), b(), d()), group = () => (L().g === 1 ? `Z/${L().h}` : `Z/${L().g} × Z/${L().h}`);
       function draw() {
-        T.max = a() - 1; S.show(String(a())); T.show(String(b())); U.show(String(d())); fig.clear(); frame(P, 142, 126); const u = 23, X = (/** @type {number} */ x, /** @type {number} */ y) => /** @type {Pt} */ ([u * x, u * y]), s = L(); P.path([X(0, 0), X(a(), 0), X(a() + b(), d()), X(b(), d())], { close: 1, fill: wash('yellow', 20), stroke: paint('yellow'), 'stroke-width': 1.8 });
+        T.max = a() - 1; S.show(String(a())); T.show(String(b())); U.show(String(d())); fig.clear(); frame(P, 142, 126); const u = 23, X = (/** @type {number} */ x, /** @type {number} */ y) => /** @type {Pt} */ ([u * x, u * y]), s = L(); P.path([X(-a(), 0), X(0, 0), X(b(), d()), X(b() - a(), d())], { close: 1, fill: wash('yellow', 20), stroke: paint('yellow'), 'stroke-width': 1.8 });
         for (const x of range(-5, 5)) for (const y of range(-5, 5)) { const on = s.has(x, y); P.dot(X(x, y), on ? 5 : 2.4, paint(on ? 'blue' : 'mute')); if (x % s.n === 0 && y % s.n === 0) P.dot(X(x, y), 9, 'none', { stroke: paint('orange'), 'stroke-width': 2 }); }
         const l = lines(fig, 312); l(48, `spanned by (${a()}, 0) and (${b()}, ${d()})`, bold('blue')); l(84, `sheets: ${a()} · ${d()} = ${s.n}`, bold('yellow')); l(120, s.n === 1 ? 'the group: trivial' : `the group: ${group()}`, BOLD);
       }
