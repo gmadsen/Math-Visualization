@@ -4,31 +4,27 @@
   "page": "atiyah-singer-index-theorem.html",
   "concepts": [
     {
-      "id": "atiyah-singer-statement",
-      "title": "The index theorem",
-      "anchor": "statement",
+      "id": "as-index",
+      "title": "The index of an operator",
+      "anchor": "index",
       "prereqs": [
-        "k-applications",
-        "k-chern-character",
-        "cc-chern-weil"
+        "compact-operators"
       ],
-      "blurb": "For an elliptic differential operator $D\\colon\\Gamma(E)\\to\\Gamma(F)$ on a closed manifold $M$, the analytic index $\\ind(D)=\\dim\\ker D-\\dim\\mathrm{coker}\\,D$ is finite and equals a topological invariant determined by the symbol class $[\\sigma(D)]\\in K^0(T^*M)$ alone. The theorem unifies Hirzebruch–Riemann–Roch, Gauss–Bonnet–Chern, and the signature theorem as instances of one cohomological pairing.",
+      "blurb": "The index of an operator is the dimension of its kernel minus that of its cokernel. Both can jump, but for Fredholm operators the difference is constant under small and compact changes.",
       "tags": [
-        "duality",
-        "cohomology",
-        "classification"
+        "foundation",
+        "compactness"
       ]
     },
     {
       "id": "as-elliptic-operators",
-      "title": "Elliptic operators and Fredholm property",
+      "title": "Elliptic operators",
       "anchor": "elliptic",
       "prereqs": [
-        "pde-classification",
-        "pde-existence-and-regularity",
-        "st-spectral-theorem-bounded"
+        "as-index",
+        "pde-classification"
       ],
-      "blurb": "A linear differential operator $D=\\sum_{|\\alpha|\\le m}a_\\alpha(x)\\partial^\\alpha$ has principal symbol $\\sigma_m(D)(x,\\xi)=\\sum_{|\\alpha|=m}a_\\alpha(x)(i\\xi)^\\alpha$, a bundle map $\\pi^*E\\to\\pi^*F$ on $T^*M$; ellipticity demands $\\sigma_m(D)(x,\\xi)$ invertible for $\\xi\\ne 0$. On a closed manifold, ellipticity plus elliptic regularity give a Fredholm extension between Sobolev spaces $H^s\\to H^{s-m}$ with finite-dimensional kernel and cokernel.",
+      "blurb": "An operator is elliptic if its principal symbol is invertible in all directions $(\\xi,\\eta)\\ne0$. On a closed manifold such an operator has a finite-dimensional kernel and cokernel.",
       "tags": [
         "compactness",
         "classification",
@@ -37,16 +33,14 @@
     },
     {
       "id": "as-topological-side",
-      "title": "The topological index via $\\mathrm{ch}\\cdot\\mathrm{Td}$",
+      "title": "The topological index",
       "anchor": "topological",
       "prereqs": [
-        "k-vector-bundles",
-        "k-grothendieck-group",
+        "as-elliptic-operators",
         "k-bott-periodicity",
-        "cc-chern-classes",
-        "cc-pontryagin"
+        "k-chern-character"
       ],
-      "blurb": "The symbol of an elliptic operator defines a compactly supported K-class $[\\sigma(D)]\\in K^0(T^*M)$. The topological index is $\\ind_{\\mathrm{top}}(D)=\\bigl\\langle\\mathrm{ch}([\\sigma(D)])\\smile\\mathrm{Td}(TM\\otimes\\mathbb{C}),\\,[T^*M]\\bigr\\rangle$, where the Todd class $\\mathrm{Td}=\\prod x_i/(1-e^{-x_i})$ corrects for the non-triviality of $T^*M$ as a K-orientation. Atiyah–Singer asserts $\\ind(D)=\\ind_{\\mathrm{top}}(D)$.",
+      "blurb": "The symbol gives a class in $K^0_c(T^*M)$. Bott periodicity turns it into a whole number, the topological index, which is the integral of $\\operatorname{ch}([\\sigma(D)])\\operatorname{Td}(TM\\otimes\\mathbb C)$.",
       "tags": [
         "cohomology",
         "duality",
@@ -54,14 +48,30 @@
       ]
     },
     {
+      "id": "atiyah-singer-statement",
+      "title": "The index theorem",
+      "anchor": "statement",
+      "prereqs": [
+        "as-topological-side",
+        "riemann-roch-curves"
+      ],
+      "blurb": "For an elliptic operator on a closed manifold, $\\dim\\ker D-\\dim\\operatorname{coker}D$ is the topological index. For line bundles on a curve this is Riemann–Roch: $d+1-g$.",
+      "tags": [
+        "duality",
+        "cohomology",
+        "classification"
+      ]
+    },
+    {
       "id": "as-special-cases",
-      "title": "Classical specialisations",
+      "title": "Old theorems as special cases",
       "anchor": "cases",
       "prereqs": [
         "atiyah-singer-statement",
+        "harmonic-representatives",
         "cc-euler-class"
       ],
-      "blurb": "Three flagship special cases: Gauss–Bonnet–Chern picks $D=d+d^*$ on even-vs-odd forms, computes $\\ind(D)=\\chi(M)=\\int_M e(TM)$; Hirzebruch signature picks $D$ on self-dual vs anti-self-dual forms, gives $\\sigma(M)=\\int_M L(TM)$ via the Hirzebruch $L$-genus; Hirzebruch–Riemann–Roch picks $D=\\bar\\partial$ on a holomorphic bundle $E\\to X$ over a complex manifold, yielding $\\chi(X,E)=\\int_X\\mathrm{ch}(E)\\cdot\\mathrm{Td}(TX)$.",
+      "blurb": "The operator $d+d^*$ gives the Euler characteristic and Gauss–Bonnet, $\\bar\\partial$ gives Hirzebruch–Riemann–Roch, and another splitting of the forms gives the signature theorem.",
       "tags": [
         "classification",
         "cohomology"
@@ -69,13 +79,13 @@
     },
     {
       "id": "as-dirac-operators",
-      "title": "Dirac operators and the $\\hat A$-genus",
+      "title": "The Dirac operator",
       "anchor": "dirac",
       "prereqs": [
-        "atiyah-singer-statement",
+        "as-special-cases",
         "cc-pontryagin"
       ],
-      "blurb": "On a spin manifold $M^{2n}$ the spin bundle splits $S=S^+\\oplus S^-$ and the Dirac operator $D\\colon\\Gamma(S^+)\\to\\Gamma(S^-)$ is elliptic. The index theorem reads $\\ind(D)=\\int_M\\hat A(TM)$, with the $\\hat A$-genus $\\hat A=\\prod (x_i/2)/\\sinh(x_i/2)$. Lichnerowicz: positive scalar curvature forces $\\ker D=0$ and hence $\\hat A(M)=0$; integrality of $\\hat A$ on spin manifolds is the first obstruction it produces.",
+      "blurb": "The Dirac operator is a square root of the Laplacian on manifolds with a spin structure. Its index is $\\int\\hat A(TM)$, in dimension $4$ equal to $-\\sigma/8$, and it vanishes for positive scalar curvature.",
       "tags": [
         "duality",
         "classification",
@@ -84,13 +94,13 @@
     },
     {
       "id": "as-applications",
-      "title": "Heat kernel, families, equivariant, anomalies",
+      "title": "The proof with heat",
       "anchor": "applications",
       "prereqs": [
         "as-dirac-operators",
-        "as-special-cases"
+        "pde-heat-equation"
       ],
-      "blurb": "The McKean–Singer formula $\\ind(D)=\\tr(e^{-tD^*D})-\\tr(e^{-tDD^*})$ is independent of $t>0$; the small-$t$ asymptotics of the heat kernel produce the index density locally, giving a proof that requires no K-theory. The families version replaces an integer by a class in $K^0(B)$ when $D$ varies over a base; the equivariant version refines $\\ind(D)$ to a virtual character of a compact Lie group action; in physics, the chiral anomaly and instanton number are direct readings of Dirac indices on curved or gauged backgrounds.",
+      "blurb": "$D^*D$ and $DD^*$ have the same eigenvalues different from $0$. So the difference of their heat sums is the index for each time, and for short times it becomes an integral of curvatures.",
       "tags": [
         "duality",
         "cohomology",

@@ -1587,6 +1587,62 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Mapping class groups, on the teaching patterns.
+    page: 'mapping-class-groups.html',
+    interact: [
+      { widget: 'w-mg-curve', drag: '#w-mg-curve-board [data-key="v"]', by: [0, -36] },
+      { widget: 'w-mg-twist', click: '#mg-t [data-v="a"]' },
+      { widget: 'w-mg-steps', range: '#mg-n' },
+      { widget: 'w-mg-shape', click: '#mg-g [data-v="s"]' },
+      { widget: 'w-mg-values', click: '#mg-q [data-v="h"]' },
+      { widget: 'w-mg-blocks', range: '#mg-e' },
+      { widget: 'w-mg-casson', range: '#mg-c' },
+    ],
+    quiz: 'mcg-dehn',
+  },
+  {
+    // Geometric group theory, on the teaching patterns.
+    page: 'geometric-and-combinatorial-group-theory.html',
+    interact: [
+      { widget: 'w-gg-word', click: '#gg-w [data-v="a"]' },
+      { widget: 'w-gg-length', range: '#gg-n' },
+      { widget: 'w-gg-quasi', range: '#gg-k' },
+      { widget: 'w-gg-growth', range: '#gg-r' },
+      { widget: 'w-gg-ends', range: '#gg-b' },
+      { widget: 'w-gg-thin', drag: '#w-gg-thin-board [data-key="t0"]', by: [20, -20] },
+      { widget: 'w-gg-dehn', range: '#gg-s' },
+    ],
+    quiz: 'gcgt-cayley-graph',
+  },
+  {
+    // Deformation theory, on the teaching patterns.
+    page: 'deformation-theory.html',
+    interact: [
+      { widget: 'w-dn-dual', drag: '#w-dn-dual-board [data-key="v"]', by: [20, 20] },
+      { widget: 'w-dn-mono', click: '#dn-s [data-v="c"]' },
+      { widget: 'w-dn-glue', range: '#dn-k' },
+      { widget: 'w-dn-lift', range: '#dn-b' },
+      { widget: 'w-dn-count', range: '#dn-n' },
+      { widget: 'w-dn-two', range: '#dn-t' },
+      { widget: 'w-dn-genus', range: '#dn-g' },
+    ],
+    quiz: 'first-order-deformation',
+  },
+  {
+    // The index theorem, on the teaching patterns.
+    page: 'atiyah-singer-index-theorem.html',
+    interact: [
+      { widget: 'w-ix-jump', range: '#ix-a' },
+      { widget: 'w-ix-symbol', drag: '#w-ix-symbol-board [data-key="v"]', by: [20, 20] },
+      { widget: 'w-ix-turn', range: '#ix-t' },
+      { widget: 'w-ix-both', range: '#ix-d' },
+      { widget: 'w-ix-count', range: '#ix-h' },
+      { widget: 'w-ix-spin', range: '#ix-k' },
+      { widget: 'w-ix-heat', range: '#ix-u' },
+    ],
+    quiz: 'as-index',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

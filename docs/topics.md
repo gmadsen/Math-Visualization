@@ -41,7 +41,7 @@
 - [Galois cohomology and Brauer groups](https://gmadsen.github.io/Math-Visualization/galois-cohomology-and-brauer.html) — $H^1$ cocycles, Brauer $\mathrm{Br}(k)$, Skolem–Noether, central simple algebras
 - [Quaternions, octonions, and division algebras](https://gmadsen.github.io/Math-Visualization/quaternions-octonions-and-division-algebras.html) — $\mathbb{H}$, $\mathbb{O}$, Hurwitz's theorem, composition algebras
 - [Quantum groups](https://gmadsen.github.io/Math-Visualization/quantum-groups.html) — Drinfeld–Jimbo $U_q(\mathfrak{g})$, $R$-matrices, $q$-Yang–Baxter, ribbon categories
-- [Geometric and combinatorial group theory](https://gmadsen.github.io/Math-Visualization/geometric-and-combinatorial-group-theory.html) — Cayley graphs, growth, hyperbolic groups, ends, quasi-isometry
+- [Geometric and combinatorial group theory](https://gmadsen.github.io/Math-Visualization/geometric-and-combinatorial-group-theory.html) — letters and relations, Cayley graphs, quasi-isometry, growth, ends, hyperbolic groups, the word problem
 - [Cluster algebras](https://gmadsen.github.io/Math-Visualization/cluster-algebras.html) — quivers and seeds, mutation and the exchange relation, the Laurent phenomenon, ADE classification of finite type, cluster categories and τ-tilting, applications to Grassmannians and Teichmüller theory
 
 ### Higher categories & toposes
@@ -134,7 +134,7 @@
 - [Knot polynomials](https://gmadsen.github.io/Math-Visualization/knot-polynomials.html) — Reidemeister moves, three colours, the bracket of Kauffman, Jones, Seifert surfaces and Alexander, HOMFLY, Yang–Baxter equation, invariants of finite order, Khovanov homology
 - [Khovanov homology](https://gmadsen.github.io/Math-Visualization/khovanov-homology.html) — a categorification of the Jones polynomial: each cube-of-resolutions vertex becomes a Frobenius-algebra tensor, edges become module maps, and the bigraded chain complex recovers $V_K(q)$ as Euler characteristic — plus the Rasmussen slice-genus bound.
 - [Ricci flow](https://gmadsen.github.io/Math-Visualization/ricci-flow.html) — Hamilton's equation, neckpinches, Perelman entropy, geometrization
-- [Atiyah–Singer index theorem](https://gmadsen.github.io/Math-Visualization/atiyah-singer-index-theorem.html) — Dirac operators, analytic vs topological index, heat-kernel proof
+- [Atiyah–Singer index theorem](https://gmadsen.github.io/Math-Visualization/atiyah-singer-index-theorem.html) — the index of an operator, elliptic symbols, the topological index, Riemann–Roch and Gauss–Bonnet as cases, the Dirac operator, the proof with heat
 - [Noncommutative geometry](https://gmadsen.github.io/Math-Visualization/noncommutative-geometry.html) — C*-algebras as spaces, bad quotients, the noncommutative torus and Hofstadter's butterfly, irrational traces, cyclic cohomology, spectral triples, Weyl's law and the Dixmier trace, the Baum–Connes conjecture and the counterexamples of 2026
 - [Mostow rigidity](https://gmadsen.github.io/Math-Visualization/mostow-rigidity.html) — hyperbolic $n\ge 3$ lattices are rigid; quasiconformal maps on the boundary
 - [Cohomology and duality](https://gmadsen.github.io/Math-Visualization/cohomology-and-duality.html) — singular cohomology, cup product, Mayer–Vietoris, Künneth, Poincaré duality, de Rham, spectral sequences
@@ -142,7 +142,7 @@
 - [Cobordism](https://gmadsen.github.io/Math-Visualization/cobordism.html) — cobordism as equivalence relation, Stiefel–Whitney/Pontryagin numbers, Thom spectrum $MO$, $\Omega_*^{SO}$, surgery, $h$-cobordism, TQFT
 - [Homotopy theory](https://gmadsen.github.io/Math-Visualization/homotopy-theory.html) — higher homotopy groups, degree, the Hopf map, fibrations, Hurewicz and Whitehead, Eilenberg–MacLane spaces, stable groups and spectra, Sullivan's models, loop spaces and Bott periodicity
 - [Kähler geometry](https://gmadsen.github.io/Math-Visualization/kahler-geometry.html) — almost complex structures, Hermitian metrics, Kähler identities and Hodge decomposition, hard Lefschetz, Calabi conjecture, K-stability
-- [Mapping class groups & 4-manifolds](https://gmadsen.github.io/Math-Visualization/mapping-class-groups.html) — $\mathrm{Mod}(S)$ and Dehn twists, Nielsen–Thurston classification, Teichmüller space and Fenchel–Nielsen coordinates, smooth vs topological 4-manifolds and intersection forms, Casson invariant
+- [Mapping class groups & 4-manifolds](https://gmadsen.github.io/Math-Visualization/mapping-class-groups.html) — closed curves on the torus, Dehn twists, the three kinds of maps, the space of shapes, intersection forms, smooth 4-manifolds, Casson's number
 - [Teichmüller theory](https://gmadsen.github.io/Math-Visualization/teichmueller-theory.html) — conformal shapes of tori, markings and moduli, quasiconformal maps, Grötzsch's problem, Teichmüller's theorem, pants and Fenchel–Nielsen coordinates, the collar lemma, mapping classes as isometries, Weil–Petersson volumes
 - [Surgery theory](https://gmadsen.github.io/Math-Visualization/surgery-theory.html) — cut out a solid torus and glue it back via a different diffeomorphism: the surgery exact sequence + Wall obstructions classify smooth/PL/TOP manifold structures, with Casson, Browder–Quinn, and the Kirby calculus at the technical core.
 - [Heegaard Floer homology](https://gmadsen.github.io/Math-Visualization/heegaard-floer.html) — cut a 3-manifold along a Heegaard surface, count holomorphic disks between two Lagrangian tori in the symmetric product, and out drops $\widehat{HF}$, $HF^\pm$, the $d$-invariant, and a smooth slice-genus bound for knots.
@@ -216,7 +216,7 @@
 - [Intersection theory & Chow groups](https://gmadsen.github.io/Math-Visualization/intersection-theory-chow.html) — cycles modulo rational equivalence, Chow ring of $\mathbb{P}^n$, Chern classes, GRR
 - [Group schemes](https://gmadsen.github.io/Math-Visualization/group-schemes.html) — $\mathbb{G}_a, \mathbb{G}_m, \mu_n, \alpha_p$, Hopf algebras, étale-vs-connected, $\mathrm{Lie}(G)$, torsors
 - [The étale fundamental group](https://gmadsen.github.io/Math-Visualization/etale-fundamental-group.html) — finite étale covers, fiber functor, $\pi_1^{\acute{e}t}(\mathrm{Spec}\,k) = \mathrm{Gal}(\bar{k}/k)$
-- [Deformation theory](https://gmadsen.github.io/Math-Visualization/deformation-theory.html) — first-order $H^1(T)$, obstructions $H^2(T)$, Schlessinger, cotangent complex
+- [Deformation theory](https://gmadsen.github.io/Math-Visualization/deformation-theory.html) — dual numbers, deformations of singular points, gluing and $H^1(T)$, obstructions, small rings and Schlessinger, the cotangent complex, counting curves
 - [Étale cohomology](https://gmadsen.github.io/Math-Visualization/etale-cohomology.html) — étale morphisms, $\ell$-adic cohomology, the Weil conjectures
 - [Calabi–Yau manifolds](https://gmadsen.github.io/Math-Visualization/calabi-yau-manifolds.html) — Ricci-flat Kähler, holonomy $\mathrm{SU}(n)$, mirror pairs, string compactifications
 - [Mirror symmetry](https://gmadsen.github.io/Math-Visualization/mirror-symmetry.html) — Dual polygons, counting curves on the quintic, periods and the mirror map, homological mirror symmetry, dual tori
