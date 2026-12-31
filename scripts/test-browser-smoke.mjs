@@ -970,6 +970,21 @@ const PAGES = [
     quiz: 'hecke-operator-tp',
   },
   {
+    // Harmonic functions, on the teaching patterns.
+    page: 'harmonic-functions.html',
+    interact: [
+      { widget: 'w-hf-bend', range: '#be-c' },
+      { widget: 'w-hf-loop', drag: '#w-hf-loop-board [data-key="c"]', by: [-42, 0] },
+      { widget: 'w-hf-mean', click: '#me-k [data-v="log"]' },
+      { widget: 'w-hf-peak', drag: '#w-hf-peak-board [data-key="z"]', by: [-46, 0] },
+      { widget: 'w-hf-kernel', range: '#ke-b' },
+      { widget: 'w-hf-harnack', range: '#ha-a' },
+      { widget: 'w-hf-lift', click: '#w-hf-lift-board [data-key="c7"]' },
+      { widget: 'w-hf-hole', range: '#ho-k' },
+    ],
+    quiz: 'hf-laplace-equation',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
