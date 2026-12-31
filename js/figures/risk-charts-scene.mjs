@@ -243,7 +243,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
         for (const o of done) room = Math.min(room, Math.max(Math.abs(x - o.x - o.w / 2) - (a + o.w) / 2, Math.abs(y - o.y - o.h / 2) - (b + o.h) / 2));
         const score = Math.min(room, 4) - far / 20; if (score > most) { most = score; cx = x; cy = y; }
       }
-      const box = { x: cx - a / 2, y: cy - b / 2, w: a, h: b }; done.push(box); out.labels.push({ id, text, color: 'ink', cx, cy, box });
+      const box = { x: cx - a / 2, y: cy - b / 2, w: a, h: b }; done.push(box); out.labels.push({ id, text, color: 'ink', cx, cy, box, ok: true });
     }
   }
   return out;

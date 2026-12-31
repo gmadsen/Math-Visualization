@@ -281,7 +281,7 @@ const half = (/** @type {number} */ i, /** @type {number} */ from) => range(20).
   }
   if (mode === 'triple') for (const [i, id, color] of /** @type {const} */ ([[0, 'a', 'yellow'], [1, 'b', 'pink'], [2, 'c', 'cyan']])) mark(id, id, color, 0, [placeOf(at0(s), i)]);
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t) => /** @type {[number, number]} */ ([8 * t.length, 17]));
-  for (const { id, text, color, at } of said) { const [cx, cy] = px(0, at), [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b } }); }
+  for (const { id, text, color, at } of said) { const [cx, cy] = px(0, at), [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b }, ok: true }); }
   if (mode === 'triple') {
     // The names a, b, c stand beside their points, clear of the lines, the elements and the other points.
     const L = LATTICES[s.l - 1], at = L.at.map((z) => px(0, z)), dots = [0, 1, 2].map((i) => px(0, placeOf(at0(s), i))), done = /** @type {V[]} */ ([]);

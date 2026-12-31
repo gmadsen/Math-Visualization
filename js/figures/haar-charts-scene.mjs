@@ -240,7 +240,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
         for (const q of Object.values(polys)) q.forEach((v, k) => { const e = q[(k + 1) % 4]; for (let t = 0; t <= 1.0001; t += 0.02) room = Math.min(room, Math.max(Math.abs(v[0] + (e[0] - v[0]) * t - x) - a / 2, Math.abs(v[1] + (e[1] - v[1]) * t - y) - b / 2)); });
         const score = Math.min(room, 3) - (i === 2 ? 0 : 0.3) - (side === -1 ? 0 : 0.2) - Math.abs(u - 0.5) * 0.2; if (score > best) { best = score; cx = x; cy = y; }
       } });
-      const box = { x: cx - a / 2, y: cy - b / 2, w: a, h: b }; done.push(box); out.labels.push({ id, text, color, cx, cy, box });
+      const box = { x: cx - a / 2, y: cy - b / 2, w: a, h: b }; done.push(box); out.labels.push({ id, text, color, cx, cy, box, ok: true });
     }
   }
   if (mode === 'border') for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // a picture, not a plot: no axes
