@@ -157,7 +157,7 @@ export const FIGURES = {
         state: () => [c.charCodeAt(0), X.v],
         targets: [
           { goal: 'Find a curve and a limit for which each bar differs by less than $0.02$ from the law.', setup: start, check: () => (off() < 0.02 || `the largest difference is $${dec(off(), 3)}$.`), hint: 'More primes help. The two curves are not equally good.', why: 'The theorem says that all differences go to $0$ for each such curve. It does not say how fast.' },
-          { goal: 'Take $y^2=x^3+x+1$. Find a limit up to which no prime at all has an angle between $60$ and $80$ degrees.', setup: start, check: () => (c !== 'g' ? 'take the curve $y^2=x^3+x+1$.' : H()[3] === 0 || 'the fourth bar is not empty.'), hint: 'This is the fourth bar.', why: 'The law gives about $16$ percent for this bar. With so few primes chance is still strong. Up to $2000$ the bar is even a little too high.' },
+          { goal: 'Take $y^2=x^3+x+1$. Find a limit up to which no prime at all has an angle between $60$ and $80$ degrees.', setup: start, check: () => (c !== 'g' ? 'take the curve $y^2=x^3+x+1$.' : H()[3] === 0 || 'the fourth bar is not empty.'), hint: 'This is the fourth bar.', why: 'The law gives about $19$ percent for this bar. With so few primes chance is still strong. Up to $2000$ the bar is even a little too high.' },
           { goal: 'Find a limit for which all bars agree exactly with the law.', setup: start, impossible: true, check: () => `the largest difference is $${dec(off(), 3)}$.`, why: 'The height of a bar is a quotient of two whole numbers. For the bar in the middle the law gives $\\frac19+\\frac1\\pi\\sin20^\\circ$, and this number is not such a quotient.' },
         ],
         onSelect: () => draw(),
