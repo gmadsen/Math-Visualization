@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Algebra. The figure module js/figures/ring-charts.mjs: squares of matrices, blocks, the Weyl algebra, words.
+    page: 'noncommutative-rings.html',
+    interact: [
+      { widget: 'w-square', keys: '#w-square-i', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-blocks', keys: '#w-blocks-a', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-swap', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-swap', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-weyl', keys: '#w-weyl-m', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-words', keys: '#w-words-g', press: ['ArrowRight', 'ArrowRight'], verify: goalState('open') },
+    ],
+    outcomes: ['goal w-square#1 met', 'goal w-blocks#1 met', 'prediction w-swap#2 correct', 'goal w-weyl#1 met'],
+    quiz: 'ncr-one-side',
+  },
+  {
     // Analysis. The figure module js/figures/limit-charts.mjs: a divergent series, two hills, a spiral, a boundary layer.
     page: 'asymptotic-methods.html',
     interact: [
@@ -2338,6 +2352,7 @@ const PHONE_PAGES = [
   { page: 'survival-analysis.html', phone: true, check: phoneWidthCheck },
   { page: 'arithmetic-dynamics.html', phone: true, check: phoneWidthCheck },
   { page: 'asymptotic-methods.html', phone: true, check: phoneWidthCheck },
+  { page: 'noncommutative-rings.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

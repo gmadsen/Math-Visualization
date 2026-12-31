@@ -1,0 +1,331 @@
+{
+  "topic": "noncommutative-rings",
+  "title": "Noncommutative rings",
+  "hero": "<section class=\"hero\">\n  <h1>Noncommutative rings: algebra in which the order counts</h1>\n  <p class=\"sub\">Matrices, differential operators and group algebras do not care for $ab=ba$. What is left of the theory of rings? A surprising amount: a perfect description of the good ones, a radical that collects the rest, and old questions that fell in 2026.</p>\n</section>",
+  "sections": [
+    {
+      "id": "one-side",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"one-side\">\n<h2>1. When the order counts</h2>\n<p>First put on your socks, then your shoes. The other order gives another result. In mathematics this happens for almost all operations that <em>do</em> something: for matrices, for functions, for derivatives. A <strong>ring</strong> is a set with an addition and a multiplication that satisfy the usual rules. On this page we do not assume $ab=ba$, but there is always a $1$.</p>\n<table class=\"plain\"><thead><tr><th>Ring</th><th>What does not commute</th></tr></thead><tbody>\n<tr><td>$M_n(K)$: the $n\\times n$ matrices over a field $K$</td><td>almost all pairs, if $n\\ge2$</td></tr>\n<tr><td>$\\mathbb H$: the <a href=\"./quaternions-octonions-and-division-algebras.html#quaternions\">quaternions</a></td><td>$ij=k$, but $ji=-k$</td></tr>\n<tr><td>$K[G]$: sums of elements of a group $G$ with numbers in front, the <strong>group algebra</strong></td><td>as in the group</td></tr>\n<tr><td>$A_1$: polynomials in $x$ and $\\partial=\\tfrac d{dx}$</td><td>$\\partial x-x\\partial=1$</td></tr>\n<tr><td>$K\\langle x,y\\rangle$: sums of words in $x$ and $y$</td><td>$xy$ and $yx$ are different words</td></tr>\n</tbody></table>\n<p>Some things that we take for granted fail. A product can be $0$ although no factor is. And an inverse may work on one side only. Let $R$ be the ring of linear maps on the sequences $(a_1,a_2,\\dots)$. Let $S$ push a sequence to the right, $(0,a_1,a_2,\\dots)$, and let $T$ push it to the left, $(a_2,a_3,\\dots)$. Then $TS=1$, but $ST\\ne1$, because $ST$ destroys $a_1$.</p>\n<p>In the figure $A$ is a $2\\times2$ matrix that sends one direction to $0$ (blue, dashed). All images lie on the yellow line. You see the unit circle, its image under $A$ in yellow, and the image of that image, under $A^2$, in pink. You choose the angles of both lines. Such an $A$ has no inverse, but what can $A^2$ be?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ring-charts",
+          "params": {
+            "widgetId": "w-square",
+            "mode": "square",
+            "title": "Matrices without an inverse",
+            "hint": "choose the direction that goes to $0$ and the direction of the images; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>An element $a$ is <strong>nilpotent</strong> if $a^n=0$ for some $n$. It is <strong>idempotent</strong> if $a^2=a$. In a <a href=\"./commutative-algebra.html#radicals\">commutative ring</a> the nilpotent elements form an ideal. Here not even a sum of two of them must be nilpotent: $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}+\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ has the square $1$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#ideals\">Ideals and quotient rings</a></li>\n    <li><a href=\"./linear-algebra.html#maps\">Linear maps and matrices</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-rings.html#ideals\">Noncommutative rings</a> · One-sided ideals and modules</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-one-side",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-one-side\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "ideals",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"ideals\">\n<h2>2. Left ideals, right ideals, modules</h2>\n<p>In a commutative ring an ideal can be multiplied by everything. Now there are three kinds. A subset $I$ that is closed under addition and subtraction is</p>\n<ul>\n<li>a <strong>left ideal</strong> if $rI\\subseteq I$ for all $r$,</li>\n<li>a <strong>right ideal</strong> if $Ir\\subseteq I$ for all $r$,</li>\n<li>a <strong>two-sided ideal</strong> if both hold. Only then is $R/I$ a ring.</li>\n</ul>\n<p>In $M_n(K)$ all this can be seen. The matrices that send a fixed subspace to $0$ form a left ideal: if $Av=0$, then $BAv=0$. The matrices whose images lie in a fixed subspace form a right ideal. Every left and every right ideal has this form. So there are many of them. But the only two-sided ideals are $0$ and $M_n(K)$. A ring with this property (and $1\\ne0$) is called <strong>simple</strong>.</p>\n<p>The ideals matter less than what the ring acts on. A <strong>left module</strong> over $R$ is an abelian group $M$ on which the elements of $R$ act, with $(rs)m=r(sm)$. For $K[G]$ the modules are the <a href=\"./representation-theory.html#def\">representations</a> of $G$. For $A_1$ they are the systems of differential equations, see <a href=\"./d-modules.html\">D-modules</a>. A module is <strong>simple</strong> if it is not $0$ and has no submodules except $0$ and itself. Each simple left module has the form $R/L$ with a maximal left ideal $L$.</p>\n<div class=\"note\"><strong>Schur’s lemma.</strong> If $M$ is a simple module, then each $R$-linear map $M\\to M$ is $0$ or has an inverse. So these maps form a <strong>division ring</strong>: a ring in which each element except $0$ has an inverse.</div>\n<p>The proof is one line: kernel and image are submodules, so each of them is $0$ or $M$. Division rings are the “fields” of this theory. The quaternions are one of them. Joseph Wedderburn proved in 1905 that a <em>finite</em> division ring is always commutative.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-ideals",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-ideals\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-rings.html#semisimple\">Noncommutative rings</a> · The Wedderburn–Artin theorem</div>\n    <div><a href=\"./noncommutative-rings.html#weyl\">Noncommutative rings</a> · The Weyl algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "semisimple",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"semisimple\">\n<h2>3. The rings that fall into matrix rings</h2>\n<p>Which rings are as good as matrix rings? The ones over which every module can be split into simple pieces. Such a ring is called <strong>semisimple</strong>.</p>\n<div class=\"note\"><strong>Theorem</strong> (Joseph Wedderburn 1907, Emil Artin 1927). A ring $R$ is semisimple exactly if it is a finite product of matrix rings over division rings:\n$$R\\cong M_{n_1}(D_1)\\times\\dots\\times M_{n_r}(D_r).$$\nThe numbers $r$, $n_i$ and the division rings $D_i$ (up to isomorphism) are determined by $R$, except for the order.</div>\n<p>The idea is short. Split $R$ itself, as a left module, into simple pieces, $R\\cong S_1^{n_1}\\oplus\\dots\\oplus S_r^{n_r}$. Now the $R$-linear maps from $R$ to $R$ are exactly the multiplications from the right. So $R$ is, with the order of products turned around, the ring of these maps. By Schur’s lemma there are no maps between different $S_i$ except $0$, and the maps from $S_i^{n_i}$ to itself are matrices over a division ring.</p>\n<p><strong>Example: groups.</strong> By <a href=\"./representation-theory.html#maschke\">Maschke’s theorem</a> $\\mathbb C[G]$ is semisimple for every finite group. The only division ring of finite dimension over $\\mathbb C$ is $\\mathbb C$. So</p>\n$$\\mathbb C[G]\\cong M_{n_1}(\\mathbb C)\\times\\dots\\times M_{n_r}(\\mathbb C),\\qquad |G|=n_1^2+\\dots+n_r^2,$$\n<p>and the $n_i$ are the dimensions of the irreducible representations. For the group $S_3$ of the permutations of three things, $6=1^2+1^2+2^2$. The number $r$ is the number of conjugacy classes.</p>\n<p>Over other fields division rings do appear. For the group $\\{\\pm1,\\pm i,\\pm j,\\pm k\\}$ one gets $\\mathbb R[G]\\cong\\mathbb R^4\\times\\mathbb H$. Which division rings have the centre $K$ and finite dimension over it? This is the question of the <a href=\"./galois-cohomology-and-brauer.html#brauer\">Brauer group</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./representation-theory.html#maschke\">Maschke's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-rings.html#radical\">Noncommutative rings</a> · Jacobson radical of a ring</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-semisimple",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-semisimple\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "radical",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"radical\">\n<h2>4. What stands in the way: the radical</h2>\n<p>Triangular matrices are not semisimple. Which part of a ring must one remove? Nathan Jacobson gave the answer in 1945.</p>\n<div class=\"note\"><strong>Definition and theorem.</strong> The <strong>Jacobson radical</strong> $J(R)$ is the intersection of all maximal left ideals. It is the same as each of the following:\n<ul>\n<li>the set of all $x$ that act as $0$ on every simple left module,</li>\n<li>the set of all $x$ for which $1-ax$ has an inverse for every $a\\in R$,</li>\n<li>the same sets with “right” in place of “left”.</li>\n</ul>\nSo $J(R)$ is a two-sided ideal, and $R/J(R)$ has the radical $0$.</div>\n<p>In the figure the ring consists of $6\\times6$ matrices. In the yellow and pink squares any number may stand, and all other entries are $0$. The yellow blocks are on the diagonal. Then the pink part is the radical, and without it a product of matrix rings remains.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ring-charts",
+          "params": {
+            "widgetId": "w-blocks",
+            "mode": "blocks",
+            "title": "Blocks and the radical",
+            "hint": "choose the sizes of the first two blocks; the third one takes the rest; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why is the radical the same from both sides? The reason is a small and useful fact.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-swap",
+            "title": "If 1 − ab has an inverse, so has 1 − ba",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 132",
+            "steps": [
+              {
+                "title": "Look at a series",
+                "body": "Let $c$ be the inverse of $1-ab$. For a moment we pretend that the geometric series $1+ba+baba+\\dots$ makes sense. It should be the inverse of $1-ba$.",
+                "svgInner": "<rect x=\"8\" y=\"40\" width=\"28\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"22\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">1</text><rect x=\"60\" y=\"40\" width=\"40\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"80\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">ba</text><rect x=\"124\" y=\"40\" width=\"62\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"155\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">baba</text><rect x=\"210\" y=\"40\" width=\"84\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"252\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">bababa</text><text x=\"48\" y=\"64\" fill=\"var(--ink)\" font-size=\"17\" text-anchor=\"middle\" font-style=\"italic\">+</text><text x=\"112\" y=\"64\" fill=\"var(--ink)\" font-size=\"17\" text-anchor=\"middle\" font-style=\"italic\">+</text><text x=\"198\" y=\"64\" fill=\"var(--ink)\" font-size=\"17\" text-anchor=\"middle\" font-style=\"italic\">+</text><text x=\"312\" y=\"64\" fill=\"var(--ink)\" font-size=\"17\" text-anchor=\"middle\" font-style=\"italic\">+ …</text><text x=\"165\" y=\"122\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a series as a guide</text>"
+              },
+              {
+                "title": "Find $c$ in it",
+                "body": "Take $b$ out on the left and $a$ on the right: $1+b\\,(1+ab+abab+\\dots)\\,a$. In the brackets stands the series for $c$. So our candidate is $1+b\\,c\\,a$. This has a meaning without any series.",
+                "svgInner": "<rect x=\"60\" y=\"40\" width=\"40\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"80\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">1</text><text x=\"116\" y=\"64\" fill=\"var(--ink)\" font-size=\"17\" text-anchor=\"middle\" font-style=\"italic\">+</text><rect x=\"132\" y=\"40\" width=\"40\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"152\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">b</text><rect x=\"180\" y=\"40\" width=\"40\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--yellow) 14%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"1.6\"/><text x=\"200\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">c</text><rect x=\"228\" y=\"40\" width=\"40\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"248\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"165\" y=\"122\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">c stands in the middle</text>",
+                "ask": {
+                  "prompt": "How can one write $ba+baba+bababa+\\dots$?",
+                  "options": [
+                    "$b\\,(1+ab+abab+\\dots)\\,a$",
+                    "$a\\,(1+ab+abab+\\dots)\\,b$",
+                    "$ba\\,(1+ab+abab+\\dots)$"
+                  ],
+                  "answer": 0,
+                  "why": "Each summand begins with $b$ and ends with $a$. Between them stand powers of $ab$."
+                }
+              },
+              {
+                "title": "Multiply",
+                "body": "$(1-ba)(1+bca)=1-ba+bca-babca=1-ba+b\\,(1-ab)\\,c\\,a$.",
+                "svgInner": "<rect x=\"40\" y=\"40\" width=\"96\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--pink) 14%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"1.6\"/><text x=\"88\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">1 − ba</text><text x=\"152\" y=\"64\" fill=\"var(--ink)\" font-size=\"17\" text-anchor=\"middle\" font-style=\"italic\">·</text><rect x=\"168\" y=\"40\" width=\"124\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"230\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">1 + b c a</text><text x=\"165\" y=\"122\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">multiply</text>",
+                "ask": {
+                  "prompt": "What is $bca-babca$?",
+                  "options": [
+                    "$0$",
+                    "$b\\,c\\,(1-ab)\\,b$",
+                    "$b\\,(1-ab)\\,c\\,a$"
+                  ],
+                  "answer": 2,
+                  "why": "Take $b$ out on the left and $ca$ on the right."
+                }
+              },
+              {
+                "title": "Everything cancels",
+                "body": "Since $(1-ab)\\,c=1$, the last term is $ba$, and the sum is $1$. In the same way $(1+bca)(1-ba)=1$. So $1-ba$ has the inverse $1+bca$.",
+                "svgInner": "<rect x=\"24\" y=\"40\" width=\"40\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--green) 14%, transparent)\" stroke=\"var(--green)\" stroke-width=\"1.6\"/><text x=\"44\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">1</text><rect x=\"80\" y=\"40\" width=\"52\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--pink) 14%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"1.6\"/><text x=\"106\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">− ba</text><rect x=\"148\" y=\"40\" width=\"156\" height=\"34\" rx=\"6\" fill=\"color-mix(in srgb, var(--yellow) 14%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"1.6\"/><text x=\"226\" y=\"63\" fill=\"var(--ink)\" font-size=\"16\" text-anchor=\"middle\" font-style=\"italic\">+ b (1 − ab) c a</text><path d=\"M106,82C120,104 210,104 226,82\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"165\" y=\"122\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">everything cancels</text>",
+                "ask": {
+                  "prompt": "Which fact do we use now?",
+                  "options": [
+                    "$ab=ba$",
+                    "$(1-ab)\\,c=1$",
+                    "$ca=ac$"
+                  ],
+                  "answer": 1,
+                  "why": "This is what $c$ was chosen for. We never change the order of two elements."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-swap"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If $R$ is an algebra of finite dimension over a field, then $J(R)$ is <strong>nilpotent</strong>: there is an $n$ such that every product of $n$ elements of $J(R)$ is $0$. And $R/J(R)$ is semisimple. So the theory of such an algebra has two parts: the matrix rings of section 3, and how the radical glues them together. The page on <a href=\"./quiver-representations.html#path-algebra\">quivers</a> shows this at work.</p>\n<p>The radical can be ignored in many questions. This is <strong>Nakayama’s lemma</strong>: if $M$ is a finitely generated left module with $J(R)M=M$, then $M=0$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-radical",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-radical\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-rings.html#chains\">Noncommutative rings</a> · Chain conditions for one-sided ideals</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "chains",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"chains\">\n<h2>5. Chain conditions</h2>\n<p>Emmy Noether and Emil Artin showed how far one gets with one simple demand. A ring is <strong>left noetherian</strong> if there is no infinite strictly rising chain of left ideals $L_1\\subsetneq L_2\\subsetneq\\dots$. It is <strong>left artinian</strong> if there is no infinite strictly falling one.</p>\n<ul>\n<li>Left noetherian means the same as: every left ideal is finitely generated.</li>\n<li>A left artinian ring is left noetherian. This was proved in 1939 by Charles Hopkins and Jakob Levitzki. (For modules it is false.)</li>\n<li>The semisimple rings are exactly the left artinian rings with $J(R)=0$.</li>\n</ul>\n<p>The two sides can behave differently. The matrices $\\begin{pmatrix}a&b\\\\0&c\\end{pmatrix}$ with $a\\in\\mathbb Z$ and $b,c\\in\\mathbb Q$ form a ring that is right noetherian, but not left noetherian. The reason is that in a left ideal the entry $b$ is multiplied by whole numbers only, and $\\mathbb Q$ is not finitely generated over $\\mathbb Z$.</p>\n<p>A set is called <strong>nil</strong> if each of its elements is nilpotent. This is weaker than nilpotent: the exponent may grow without a bound from element to element. Is there a difference for ideals?</p>\n<div class=\"note\"><strong>Theorem</strong> (Levitzki). In a left noetherian ring each nil left ideal and each nil right ideal is nilpotent.</div>\n<p>In general there is a difference. Then a hard question appears, to which we return in section 9: is the sum of two nil left ideals nil?</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./commutative-algebra.html#noetherian\">Noetherian rings and Hilbert basis</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-rings.html#fractions\">Noncommutative rings</a> · Ore’s condition for fractions</div>\n    <div><a href=\"./noncommutative-rings.html#open\">Noncommutative rings</a> · Questions of Köthe, Jacobson and Kaplansky</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-chains",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-chains\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "weyl",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"weyl\">\n<h2>6. Differentiate and multiply</h2>\n<p>Let $K$ be a field of characteristic $0$. The <strong>Weyl algebra</strong> $A_1$ consists of the differential operators with polynomials as coefficients, such as $x^2\\partial^2+3x$. The product rule $(xf)'=f+xf'$ says</p>\n$$\\partial x=x\\partial+1.$$\n<p>With this rule each product can be ordered, so that all $x$ stand on the left. The figure shows the numbers in</p>\n$$\\partial^mx^n=\\sum_{j\\ge0}j!\\binom mj\\binom nj\\,x^{n-j}\\,\\partial^{m-j}.$$\n<p>Each bar stands at the power of $x$ and shows the share of its number in the sum of all numbers. The blue bar belongs to the term $x^n\\partial^m$, which would be alone if the two commuted. For large $m$ and $n$ it is so low that one can hardly see it.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ring-charts",
+          "params": {
+            "widgetId": "w-weyl",
+            "mode": "weyl",
+            "title": "What the order costs",
+            "hint": "choose the powers of $\\partial$ and $x$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>In quantum mechanics position and momentum satisfy the same rule, up to a constant. Can one find matrices $X$ and $D$ of finite size with $DX-XD=1$? No: the trace of the left side is $0$, and that of the unit matrix is $n$. So $A_1$ has no module of finite dimension except $0$. This also follows from the next fact.</p>\n<div class=\"note\"><strong>Theorem.</strong> $A_1$ has no zero divisors, is left and right noetherian, and is simple. But it is not a matrix ring over a division ring: it is not artinian.</div>\n<p>Why simple? Take $a\\ne0$ in a two-sided ideal. Then $ax-xa$ lies in it, too. This operation acts on $a$ as the derivative with respect to $\\partial$, and $\\partial a-a\\partial$ acts as the derivative with respect to $x$. After some steps only a number is left that is not $0$. So the ideal contains $1$. In characteristic $p$ this fails, because there $x^p$ commutes with everything.</p>\n<p>The order can also be disturbed in another way: $yx=q\\,xy$ with a number $q\\ne0$. This is the <strong>quantum plane</strong>. Both examples belong to the <strong>skew polynomial rings</strong> of Øystein Ore, for which <a href=\"./commutative-algebra.html#noetherian\">Hilbert’s basis theorem</a> still holds.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-weyl",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-weyl\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-rings.html#growth\">Noncommutative rings</a> · Growth of algebras</div>\n    <div><a href=\"./noncommutative-rings.html#fractions\">Noncommutative rings</a> · Ore’s condition for fractions</div>\n    <div><a href=\"./noncommutative-rings.html#open\">Noncommutative rings</a> · Questions of Köthe, Jacobson and Kaplansky</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fractions",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fractions\">\n<h2>7. Fractions</h2>\n<p>From the whole numbers one makes the fractions. Does it work for each ring without zero divisors? A left fraction is written $s^{-1}a$. To add two of them we need a common denominator, and to multiply $s^{-1}a\\cdot t^{-1}b$ we must bring $a\\,t^{-1}$ into the form $u^{-1}c$. This means $ua=ct$: the elements $a$ and $t$ need a common left multiple.</p>\n<div class=\"note\"><strong>Theorem</strong> (Øystein Ore, 1931). Let $R$ be a ring without zero divisors. The left fractions $s^{-1}a$ with $s\\ne0$ form a division ring exactly if any two elements $a,t\\ne0$ have a common left multiple that is not $0$: $Ra\\cap Rt\\ne0$.</div>\n<p>Every left noetherian ring without zero divisors satisfies this condition. If $Ra\\cap Rt=0$ held, then $a,\\ at,\\ at^2,\\ \\dots$ would give left ideals $Ra$, $Ra+Rat$, $Ra+Rat+Rat^2$, …, and this chain would rise for ever. So the Weyl algebra has a division ring of fractions.</p>\n<p>The free algebra $K\\langle x,y\\rangle$ does not satisfy it: no word ends with $x$ and with $y$ at the same time, so $Rx\\cap Ry=0$. Nevertheless it lies in a division ring, but not as fractions of this simple kind. Anatoly Malcev showed in 1937 that there are rings without zero divisors that do not lie in any division ring.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-fractions",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-fractions\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"growth\">\n<h2>8. How fast does an algebra grow?</h2>\n<p>Let an algebra be generated by $x$ and $y$. How many linearly independent elements can one make from words of the length at most $n$? For the free algebra all $1+2+4+\\dots+2^n$. For polynomials in two commuting variables $\\tfrac{(n+1)(n+2)}2$. If this number grows like $n^d$, then $d$ is called the <strong>Gelfand–Kirillov dimension</strong>. It is $2$ for the commuting polynomials and also for the Weyl algebra. (In general one takes the upper limit of $\\log(\\text{number})/\\log n$. For the free algebra it is infinite.)</p>\n<p>The simplest algebras are given by forbidden words: each word that contains one of them counts as $0$. A basis are the words that are left. The figure counts them for each length. A bar with an arrow is higher than the frame.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ring-charts",
+          "params": {
+            "widgetId": "w-words",
+            "mode": "words",
+            "title": "Forbidden words",
+            "hint": "choose up to two forbidden words; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Is each number a possible dimension? No. George Bergman showed in 1978 that there is a gap: no algebra has a dimension strictly between $1$ and $2$. Below $1$ only $0$ is possible. Every number from $2$ on occurs.</p>\n<p>How many relations does one need to make an algebra finite-dimensional? Evgeny Golod and Igor Shafarevich found in 1964 that few relations never suffice. For example, let an algebra have $g$ generators and at most $\\tfrac{g^2}4$ relations, each a sum of products of the length $2$ or more, all of the same length within one relation. Then it has an infinite dimension. With this Golod built a nil algebra with finitely many generators and an infinite dimension. From it one also gets an infinite group with finitely many generators in which each element has a finite order. This answered a question of William Burnside from 1902.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-growth",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-growth\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>For decades noncommutative algebra had a small list of famous questions. In 2026 most of them were answered or are said to be answered, and nearly always with the help of AI models. (As of December 2026. We say in each case how far the proof has been checked.)</p>\n<table class=\"plain\"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>\n<tr><td><strong>Gottfried Köthe, 1930.</strong> Is the sum of two nil left ideals nil?</td><td>In general no</td></tr>\n<tr><td><strong>Nathan Jacobson, 1956.</strong> If $R$ is noetherian on both sides, is the intersection of all powers $J(R)^n$ equal to $0$?</td><td>No, by two preprints</td></tr>\n<tr><td><strong>Irving Kaplansky.</strong> If a group $G$ has no element of finite order except $1$, has $K[G]$ no zero divisors?</td><td>Not for all fields</td></tr>\n<tr><td><strong>Jacques Dixmier, 1968.</strong> Is each algebra map $A_1\\to A_1$ bijective?</td><td>For $A_1$ a proof is proposed; for more variables no</td></tr>\n</tbody></table>\n<ul>\n<li><strong>Köthe.</strong> On 3 September 2026 Tom Adamczewski published a counterexample that an AI model had found by itself, with a proof in the computer language Lean. Later in the same month Be’eri Greenfeld, Beren King and Leandro Vendramin gave a second one with another method. In December Pace Nielsen and Manuel Reyes published a proof for human readers: over each countable field, and more generally, there is such an algebra with three generators. Over uncountable fields the answer is yes, as Shimshon Amitsur had shown in the 1950s. These papers are preprints.</li>\n<li><strong>Jacobson.</strong> In December 2026 Jason Fang and Jason Bell gave a counterexample over the complex numbers, and Alex Gu another one in characteristic $5$. Both are preprints, and we know of no proof in Lean. For commutative rings the answer is yes. This is a theorem of Wolfgang Krull.</li>\n<li><strong>Kaplansky.</strong> In October 2026 OpenAI published a group without elements of finite order (except $1$) whose algebra over the field with two elements has zero divisors. The proof is checked in Lean. Others have extended it to each prime characteristic. In characteristic $0$ the question is open. In 2021 Giles Gardam had already found units in such an algebra that nobody expected.</li>\n<li><strong>Dixmier.</strong> The question is close to the <strong>Jacobian conjecture</strong>: if a polynomial map $\\mathbb C^n\\to\\mathbb C^n$ has a constant Jacobian determinant other than $0$, has it an inverse? In July 2026 Levent Alpöge announced a counterexample for $n=3$, found with the AI model Claude. It is a concrete formula that anybody can check: the determinant is $-2$, but three points have the same image. It follows that Dixmier’s question has the answer no for the Weyl algebras with three or more pairs $x_i,\\partial_i$. A preprint of December 2026 says the same for two pairs. For one pair Alexander Zheglov proposed a proof of “yes” in 2024. The Jacobian conjecture for $n=2$ is open.</li>\n</ul>\n<p>And one more: must a division ring in which each element satisfies a polynomial equation over the centre be finite-dimensional, if it is generated by finitely many elements over the centre? This is a question of Alexander Kurosh from 1941. OpenAI published a counterexample in October 2026, but this proof has not been checked in Lean as far as we know.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncr-open",
+          "html": "<div class=\"quiz\" data-concept=\"ncr-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
