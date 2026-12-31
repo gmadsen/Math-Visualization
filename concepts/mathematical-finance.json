@@ -11,7 +11,7 @@
         "sc-sde-existence",
         "brownian-motion"
       ],
-      "blurb": "Asset prices follow geometric Brownian motion $dS_t=\\mu S_t\\,dt+\\sigma S_t\\,dB_t$; under no-arbitrage and constant volatility a European call has the closed-form price $C(S,t)=S\\Phi(d_1)-Ke^{-r(T-t)}\\Phi(d_2)$ with $d_{1,2}$ depending only on $S/K$, $r$, $\\sigma$, $T-t$ — not on the unknown drift $\\mu$.",
+      "blurb": "A contract costs as much as its copy with shares and cash, or somebody could make a sure gain. For $dS=\\mu S\\,dt+\\sigma S\\,dB$ this gives the price $S\\,\\Phi(d_1)-Ke^{-rT}\\Phi(d_2)$ of a call. The drift does not matter.",
       "tags": [
         "foundation"
       ]
@@ -25,7 +25,7 @@
         "sc-ito-formula",
         "pde-heat-equation"
       ],
-      "blurb": "Delta-hedging a derivative against the underlying yields a riskless portfolio; matching its growth to the bond rate gives $\\partial_t V+\\tfrac{1}{2}\\sigma^2 S^2\\partial_{SS}V+rS\\partial_S V-rV=0$ with terminal condition $V(T,S)=\\max(S-K,0)$ — a backward parabolic PDE that reduces to the heat equation under $S=Ke^x$, $\\tau=T-t$.",
+      "blurb": "The price $V(t,S)$ satisfies $V_t+\\frac12\\sigma^2S^2V_{SS}+rSV_S-rV=0$, and the copy holds $V_S$ shares. In other variables this is the heat equation.",
       "tags": [
         "duality"
       ]
@@ -38,7 +38,7 @@
         "mf-black-scholes-model",
         "sc-girsanov"
       ],
-      "blurb": "Girsanov's theorem absorbs the drift $\\mu-r$ into a change of measure $\\mathbb{Q}$ under which the discounted asset $e^{-rt}S_t$ is a martingale; the price of any contingent claim is $V_0=e^{-rT}\\mathbb{E}^{\\mathbb{Q}}[\\text{payoff}]$, and the first fundamental theorem of asset pricing identifies no-arbitrage with the existence of such a measure.",
+      "blurb": "Without arbitrage there are chances for which each share is a fair game, and prices are means with these chances. A contract has only one fair price exactly if it has a copy.",
       "tags": [
         "duality"
       ]
@@ -51,7 +51,7 @@
         "mf-black-scholes-model",
         "sc-ito-formula"
       ],
-      "blurb": "An investor with CRRA utility $u(c)=c^{1-\\gamma}/(1-\\gamma)$ choosing consumption $c_t$ and portfolio weight $\\pi_t$ in a single risky asset solves $\\max\\mathbb{E}\\int_0^T e^{-\\rho t}u(c_t)\\,dt$; the closed-form Merton fraction $\\pi^*=(\\mu-r)/(\\gamma\\sigma^2)$ trades expected excess return against risk-aversion-weighted volatility, independent of wealth.",
+      "blurb": "An investor with the use $\\frac{w^{1-\\gamma}}{1-\\gamma}$ of the money $w$ should hold the part $\\pi^*=\\frac{\\mu-r}{\\gamma\\sigma^2}$ in shares, whatever the time and the wealth.",
       "tags": []
     },
     {
@@ -62,7 +62,7 @@
         "mf-merton-portfolio",
         "sc-feynman-kac"
       ],
-      "blurb": "Dynamic programming for a controlled diffusion $dX_t=b(t,X_t,u_t)\\,dt+\\sigma(t,X_t,u_t)\\,dB_t$ with running cost $f$ gives the value function $V(t,x)$ satisfying $\\partial_t V+\\sup_u\\{\\mathcal{L}^uV+f\\}=0$; the supremum over admissible controls collapses the curse of dimensionality into a nonlinear PDE, and Merton's problem is its prototypical closed-form instance.",
+      "blurb": "The best mean $V(t,x)$ of a reward at the end satisfies $V_t+\\max_a(bV_x+\\frac12s^2V_{xx})=0$. On a tree this means: decide from the end to the start. A smooth solution is always the best mean.",
       "tags": [
         "duality"
       ]
@@ -75,7 +75,7 @@
         "mf-bs-pde",
         "sc-ito-integral"
       ],
-      "blurb": "Local martingales and quadratic variation underwrite the no-arbitrage skeleton: the Itô isometry quantifies hedging-error variance, the Itô–Doeblin formula turns $f(S_t)$ into $f'(S_t)\\,dS_t+\\tfrac{1}{2}f''(S_t)\\,d\\langle S\\rangle_t$, and the resulting hedging argument is the bridge from a position in the underlying to a self-financing replication of a derivative payoff."
+      "blurb": "The squares of the small changes of a path of Brown add up to the time, $(dB)^2=dt$. This gives the second term in the formula of Itô and says what it costs to copy a contract with a wrong volatility."
     },
     {
       "id": "mf-beyond-bs",
@@ -85,7 +85,7 @@
         "mf-risk-neutral",
         "mf-bs-pde"
       ],
-      "blurb": "Empirical option prices show a volatility smile that constant-$\\sigma$ Black–Scholes cannot fit; Heston's stochastic-volatility SDE, Merton's jump-diffusion, and Dupire's local-volatility surface $\\sigma_{\\mathrm{loc}}(K,T)$ each enlarge the model class while preserving the risk-neutral pricing skeleton, at the price of incomplete markets and additional calibration."
+      "blurb": "The implied volatility is not the same for all strikes. This smile shows that large changes are more frequent than in the model. Models with random volatility or jumps explain it, but then many contracts have no copy."
     }
   ]
 }

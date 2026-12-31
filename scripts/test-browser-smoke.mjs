@@ -631,6 +631,21 @@ const PAGES = [
     quiz: 'cycles-and-equivalence',
   },
   {
+    // Mathematical finance. Plane figures of js/figures/finance-planes.mjs: buttons, sliders and a tree to press.
+    page: 'mathematical-finance.html',
+    interact: [
+      { widget: 'w-mf-copy', range: '#cp-s' },
+      { widget: 'w-mf-price', range: '#pr-v' },
+      { widget: 'w-mf-hedge', click: '#he-m [data-v="20"]' },
+      { widget: 'w-mf-fair', click: '#fa-k [data-v="put"]' },
+      { widget: 'w-mf-share', range: '#sh-p' },
+      { widget: 'w-mf-tree', click: '#w-mf-tree-board [data-key="n2"]' },
+      { widget: 'w-mf-rough', click: '#ro-k [data-v="smooth"]' },
+      { widget: 'w-mf-smile', range: '#sm-s' },
+    ],
+    quiz: 'mf-black-scholes-model',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
