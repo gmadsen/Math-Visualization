@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as HYPERBOLIC, act, angle, cayley, detour, distance, inTile, segment, semicircle } from '../js/figures/hyperbolic-planes-scene.mjs';
 import { FANO, FIGURES as PROJECTIVE, chord, collinear, crossRatio, meetings, triples } from '../js/figures/projective-planes-scene.mjs';
 import { FIGURES as INFORMATION, channel, divergence, entropy, fisher, kraft, typical, wrong } from '../js/figures/information-planes-scene.mjs';
 import { FIGURES as RIEMANNIAN, apart, boxArea, carried, ricci, segment, spread, triangle } from '../js/figures/riemannian-planes-scene.mjs';
@@ -34,7 +35,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'hyperbolic-planes': HYPERBOLIC, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -379,6 +380,23 @@ for (const [page, figures] of Object.entries(PAGES)) {
     });
   }
 }
+
+test('upper half-plane: distances, lines, angles, the disk and the tile', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), Z = /** @type {[number, number][]} */ ([[0, 1], [2, 2], [-1, 0.5], [3, 1], [0.5, 4]]);
+  near(distance([1, 2], [1, 6]), Math.log(3)); near(Math.cosh(distance([0, 1], [2, 1])), 3); assert.deepEqual(semicircle([-1, 1], [2, 2]), { c: 1, r: Math.sqrt(5) }); assert.equal(semicircle([1, 1], [1, 2]), null);
+  for (const z of Z) for (const w of Z) {
+    if (z === w) continue; const d = distance(z, w);
+    for (const g of [[0, -1, 1, 0], [2, 1, 1, 1], [1, -3, 0, 1]]) near(distance(act(g, z), act(g, w)), d, 1e-7);
+    // The path between them, added up from short steps, has the length d.
+    const s = semicircle(z, w); if (s) { const a = Math.atan2(z[1], z[0] - s.c), b = Math.atan2(w[1], w[0] - s.c), n = 20000; let L = 0; for (let i = 0; i < n; i++) L += Math.abs(b - a) / n / Math.sin(a + ((b - a) * (i + 0.5)) / n); near(L, d, 1e-5); for (const p of segment(z, w)) near(Math.hypot(p[0] - s.c, p[1]), s.r); }
+    const u = cayley(z), v = cayley(w), r = Math.hypot(...cayley(z)); assert.ok(r < 1); near(distance(z, [0, 1]), Math.log((1 + r) / (1 - r)), 1e-7);
+    near(Math.cosh(d), 1 + (2 * ((u[0] - v[0]) ** 2 + (u[1] - v[1]) ** 2)) / ((1 - u[0] ** 2 - u[1] ** 2) * (1 - v[0] ** 2 - v[1] ** 2)), 1e-7);
+  }
+  // The area under the two vertical sides of the triangle with corners i, 1 + i, i·50 agrees with π minus the angles.
+  const T = /** @type {[number, number][]} */ ([[0, 1], [1, 1], [0, 3]]), area = Math.PI - T.reduce((t, p, i) => t + angle(p, T[(i + 1) % 3], T[(i + 2) % 3]), 0); let sum = 0; const lo = semicircle(T[0], T[1]), hi = semicircle(T[1], T[2]); assert.ok(lo && hi);
+  for (let i = 0, n = 20000; i < n; i++) { const x = (i + 0.5) / n; sum += (1 / Math.sqrt(lo.r ** 2 - (x - lo.c) ** 2) - 1 / Math.sqrt(hi.r ** 2 - (x - hi.c) ** 2)) / n; } near(sum, area, 1e-6);
+  assert.equal(Array.from({ length: 11 }, (_, i) => 1 + i / 2).sort((a, b) => detour(a) - detour(b))[0], 2); assert.ok(detour(2) > distance([-2, 1], [2, 1])); assert.ok(inTile([0.5, 1]) && !inTile([0.4, 0.8]));
+});
 
 test('projective plane: chords, cross-ratios, the plane with seven points, a line and a hyperbola', () => {
   const near = (/** @type {number} */ x, /** @type {number} */ y) => assert.ok(Math.abs(x - y) < 1e-9, `${x} is not ${y}`);

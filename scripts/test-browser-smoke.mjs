@@ -1103,6 +1103,20 @@ const PAGES = [
     interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
+    // The upper half-plane, on the teaching patterns.
+    page: 'upper-half-plane-hyperbolic.html',
+    interact: [
+      { widget: 'w-uhp-parallel', range: '#pa-c' },
+      { widget: 'w-uhp-ruler', range: '#ru-h' },
+      { widget: 'w-uhp-inversion', drag: '#w-uhp-inversion-board [data-key="P"]', by: [40, 0] },
+      { widget: 'w-uhp-types', range: '#ty-t' },
+      { widget: 'w-uhp-triangle', drag: '#w-uhp-triangle-board [data-key="A"]', by: [-40, 0] },
+      { widget: 'w-uhp-tile', click: '#ti-m [data-v="S"]' },
+      { widget: 'w-uhp-tile', click: '#ti-m [data-v="R"]' },
+    ],
+    quiz: 'upper-half-plane-model',
+  },
+  {
     // The projective plane, on the teaching patterns.
     page: 'projective-plane.html',
     interact: [
