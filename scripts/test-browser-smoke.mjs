@@ -1643,6 +1643,15 @@ const PAGES = [
     quiz: 'as-index',
   },
   {
+    // Moonshine, on the teaching patterns.
+    page: 'moonshine.html',
+    interact: [
+      { widget: 'w-mn-grow', range: '#mn-n' },
+      { widget: 'w-mn-ogg', range: '#mn-o' },
+    ],
+    quiz: 'j-invariant-q-expansion',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
