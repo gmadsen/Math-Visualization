@@ -1,0 +1,351 @@
+{
+  "topic": "linear-algebraic-groups",
+  "title": "Linear algebraic groups",
+  "hero": "<section class=\"hero\">\n  <h1>Linear algebraic groups: symmetry given by equations</h1>\n  <p class=\"sub\">Matrices whose entries satisfy polynomial equations form groups with a rigid structure. Follow it from a single matrix to orbits, tori and flags, and see how a few angles in a plane lead to the complete list of simple groups.</p>\n</section>",
+  "sections": [
+    {
+      "id": "groups",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"groups\">\n<h2>1. Groups given by equations</h2>\n<p>Many groups of matrices are given by equations between the entries. The matrices with $\\det g=1$ form the group $SL_n$. The matrices with $g^{\\mathsf T}g=1$ form the orthogonal group $O_n$. Equations bring algebraic geometry into the theory of groups, and this has large consequences.</p>\n<p>In this page $K$ is an algebraically closed field, for example $\\mathbb C$, except where we say something else.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>linear algebraic group</strong> is a subgroup of $GL_n(K)$ that is the set of all common zeros in $GL_n(K)$ of some polynomials in the entries.</div>\n<p>Examples:</p>\n<ul>\n<li>$\\mathbb G_m=GL_1$, the group $K\\setminus\\{0\\}$ with multiplication.</li>\n<li>$\\mathbb G_a$, the group $K$ with addition. As matrices these are $\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix}$.</li>\n<li>The group $B_n$ of invertible upper triangular matrices, and its subgroup $U_n$ with ones on the diagonal.</li>\n<li>Every finite group, as a group of permutation matrices.</li>\n</ul>\n<p>The set of common zeros of polynomials is called <strong>closed</strong>. This is the <a href=\"./commutative-algebra.html#zariski\">Zariski topology</a>. It is coarse: a closed subset of a line is finite or the whole line. So $\\mathbb Z\\subset\\mathbb G_a$ is not an algebraic group for $K=\\mathbb C$. A polynomial that vanishes on $\\mathbb Z$ is $0$.</p>\n<p>A linear algebraic group has finitely many connected components in this topology. The component $G^\\circ$ of the identity is a normal subgroup, and the others are its cosets. For example, $O_n$ has two components for $K=\\mathbb C$, and $SO_n$ is the one with the identity.</p>\n<p>Why is this better than a <a href=\"./lie-groups.html#intro\">Lie group</a>? The definition works over every field, also in the characteristic $p$. And images are well behaved: if $f:G\\to H$ is a homomorphism given by polynomials (and the inverse of the determinant), then $f(G)$ is closed. For Lie groups this is false. The line $\\mathbb R$ can wind densely around a torus.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#quotients-iso\">Quotient groups and isomorphism theorems</a></li>\n    <li><a href=\"./commutative-algebra.html#zariski\">Spec and Zariski topology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#orbits\">Linear algebraic groups</a> · Orbits of algebraic groups</div>\n    <div><a href=\"./linear-algebraic-groups.html#jordan\">Linear algebraic groups</a> · Semisimple and unipotent parts</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-groups",
+          "html": "<div class=\"quiz\" data-concept=\"lag-groups\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "jordan",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"jordan\">\n<h2>2. Two parts of a matrix</h2>\n<p>Look at one element $g$ first. Which lines through $0$ does $g$ keep? These are the lines of its <a href=\"./linear-algebra.html#eigen\">eigenvectors</a>. In the figure the columns $u$ and $v$ of a real matrix $g$ are the images of $(1,0)$ and $(0,1)$. The lines that $g$ keeps are green.</p>\n<p>A matrix is <strong>semisimple</strong> if it can be made diagonal over $K$. It is <strong>unipotent</strong> if $1$ is its only eigenvalue.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "borel-charts",
+          "params": {
+            "widgetId": "w-matrix",
+            "mode": "matrix",
+            "title": "How many lines does a matrix keep?",
+            "hint": "drag the columns $u$ and $v$, or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Jordan decomposition). Every $g\\in GL_n(K)$ is in exactly one way a product $g=su=us$ with $s$ semisimple and $u$ unipotent. If $g$ lies in a linear algebraic group $G$, then $s$ and $u$ lie in $G$, too.</div>\n<p>For example,</p>\n$$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}=\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}\\begin{pmatrix}1&\\tfrac12\\\\0&1\\end{pmatrix}.$$\n<p>The first sentence follows from the <a href=\"./linear-algebra.html#jordan\">Jordan normal form</a>. The second one is the surprise, and it needs that $G$ is given by equations. It makes the two kinds of elements independent of the matrices. If $f:G\\to H$ is a homomorphism of linear algebraic groups, then $f(s)$ is semisimple and $f(u)$ is unipotent. So one can say that an element of an abstract linear algebraic group is unipotent, without a choice of matrices.</p>\n<p>In $\\mathbb G_m$ all elements are semisimple, and in $\\mathbb G_a$ all are unipotent. So every homomorphism from $\\mathbb G_a$ to $\\mathbb G_m$ is trivial, and also every one in the other direction. The exponential function is not given by polynomials.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#jordan\">Generalized eigenvectors and the Jordan form</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#tori\">Linear algebraic groups</a> · Algebraic tori and their characters</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-jordan",
+          "html": "<div class=\"quiz\" data-concept=\"lag-jordan\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "orbits",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"orbits\">\n<h2>3. Orbits and their borders</h2>\n<p>Groups show what they are when they <a href=\"./algebra.html#orbits\">act</a>. Let $G$ act on a closed set $X$ by polynomials. What do the orbits look like? The smallest interesting example is $\\mathbb G_m$ on the plane, by</p>\n$$t\\cdot(x,y)=(t^ax,\\,t^by)$$\n<p>with two whole numbers $a$ and $b$. The figure shows the points $t\\cdot z$ for all real numbers $t\\ne0$. The <strong>closure</strong> of an orbit is the smallest closed set that contains it. If a point appears in the limit that is not in the orbit, it is marked with a pink ring.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "borel-charts",
+          "params": {
+            "widgetId": "w-orbit",
+            "mode": "orbit",
+            "title": "What is missing in an orbit?",
+            "hint": "drag $z$ and choose the exponents; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem.</strong> Every orbit is open in its closure. The rest of the closure consists of orbits of smaller dimension. So orbits of the smallest dimension are closed, and there is always a closed orbit.</div>\n<p>The reason is a fact of algebraic geometry, due to Claude Chevalley: the image of a map given by polynomials contains a non-empty open subset of its closure. The group moves this open piece around, and so the whole orbit is open.</p>\n<p>The theorem fails for groups that are not algebraic. An irrational rotation has a dense orbit on the circle that contains no open piece.</p>\n<p>One important use: let $G$ act on itself by $g\\cdot x=gxg^{-1}$. The orbits are the conjugacy classes. For $GL_n$ the closure of a class contains the class of the semisimple part, and the closed classes are exactly the semisimple ones. How to make a good space out of orbits is the subject of <a href=\"./geometric-invariant-theory.html#git-quotient\">geometric invariant theory</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#orbits\">Group actions, orbits, and Burnside</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#tori\">Linear algebraic groups</a> · Algebraic tori and their characters</div>\n    <div><a href=\"./linear-algebraic-groups.html#borel\">Linear algebraic groups</a> · Borel’s fixed point theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-orbits",
+          "html": "<div class=\"quiz\" data-concept=\"lag-orbits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "tori",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tori\">\n<h2>4. Tori and weights</h2>\n<p>The simplest connected groups are products of copies of $\\mathbb G_m$. A group that is isomorphic to $\\mathbb G_m^r$ is called a <strong>torus</strong>, and $r$ is its rank. An example is the group $D_n$ of invertible diagonal matrices, of the rank $n$.</p>\n<p>A <strong>character</strong> of a torus $T$ is a homomorphism $\\chi:T\\to\\mathbb G_m$. For $T=\\mathbb G_m$ these are the maps $t\\mapsto t^a$ with $a\\in\\mathbb Z$, and no others. So the characters of $\\mathbb G_m^r$ form the group $\\mathbb Z^r$: a <a href=\"./geometry-of-numbers.html#lattice\">lattice</a> comes out of an algebraic group.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let a torus $T$ act linearly on a vector space $V$ of finite dimension. Then $V$ is the direct sum of the spaces\n$$V_\\chi=\\{v\\in V:\\ t\\cdot v=\\chi(t)\\,v\\text{ for all }t\\in T\\}.$$</div>\n<p>The characters $\\chi$ with $V_\\chi\\ne0$ are the <strong>weights</strong> of the action. In the last figure they were the numbers $a$ and $b$. Why is the theorem true? The elements of finite order whose order is not divisible by the characteristic form a dense subset of $T$. They commute, and each of them is semisimple. So they can be made diagonal together, and then the closure $T$ is diagonal as well.</p>\n<p>Tori are <strong>rigid</strong>. A torus cannot be deformed within a group, except by conjugation, because its characters are whole numbers and cannot change a little. In every linear algebraic group all maximal tori are conjugate. Their common rank is the <strong>rank</strong> of the group. The rank of $GL_n$ is $n$, and the rank of $SL_n$ is $n-1$.</p>\n<p>From tori alone one builds a whole branch of algebraic geometry, the <a href=\"./toric-varieties.html#fans\">toric varieties</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-tori",
+          "html": "<div class=\"quiz\" data-concept=\"lag-tori\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#roots\">Linear algebraic groups</a> · Roots and the Weyl group</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "borel",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"borel\">\n<h2>5. Borel’s fixed point theorem</h2>\n<p>Now go one step up from tori. A group is <a href=\"./algebra.html#solvable-groups\">solvable</a> if one can build it in finitely many steps from abelian groups. The upper triangular matrices $B_n$ are the main example.</p>\n<div class=\"note\"><strong>Theorem</strong> (Armand Borel, 1956). A connected solvable linear algebraic group that acts on a non-empty projective variety has a fixed point.</div>\n<p>A <strong>projective variety</strong> is given by equations in a <a href=\"./projective-plane.html\">projective space</a>. It is complete: nothing is missing at the border. This is what the proof uses. For $\\mathbb G_m$ and $\\mathbb G_a$ take any point $x$ and let $t$ go to infinity. The limit exists in a complete variety, and it is a fixed point. The other groups follow in small steps.</p>\n<p>All three conditions are needed. The two maps $x\\mapsto-x$ and $x\\mapsto\\tfrac1x$ generate a group of order $4$ on the projective line. It is solvable but not connected, and it has no common fixed point (if the characteristic is not $2$). $SL_2$ moves all points of the projective line, but it is not solvable. And $\\mathbb G_a$ moves all points of a plane by shifts, but the plane is not complete.</p>\n<p><strong>Consequence</strong> (theorem of Lie and Kolchin). A connected solvable subgroup of $GL_n(K)$ is conjugate to a group of upper triangular matrices. To see this, look at all <strong>flags</strong>, the chains</p>\n$$0\\subset V_1\\subset V_2\\subset\\dots\\subset V_n=K^n,\\qquad\\dim V_i=i.$$\n<p>They form a projective variety. A fixed flag gives a basis in which all matrices of the group are upper triangular.</p>\n<p>A maximal connected solvable subgroup of $G$ is called a <strong>Borel subgroup</strong>. The theorem shows at once that all of them are conjugate: let one act on $G/B$, where $B$ is another one of the largest possible dimension. In $GL_n$ they are exactly the groups that fix a flag, and $G/B$ is the variety of all flags. So the Borel subgroups of $GL_n$ correspond to flags. A Borel subgroup is its own normalizer, and every element of a connected $G$ lies in one of them.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#solvable-groups\">Solvable groups</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#bruhat\">Linear algebraic groups</a> · The Bruhat decomposition</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-borel",
+          "html": "<div class=\"quiz\" data-concept=\"lag-borel\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "bruhat",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bruhat\">\n<h2>6. How two flags lie</h2>\n<p>Take $GL_3$. A flag in $K^3$ is a line in a plane. In the projective plane this is a point on a line. So we can draw it. In the figure the first flag is blue: the point $p$ on the line $\\ell$. It stays where it is. The second flag is the yellow point $q$ on the green line $m$. In how many ways can the second flag lie to the first one? The <strong>dimension</strong> in the readout says how many free numbers one has for flags of the same type.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "borel-charts",
+          "params": {
+            "widgetId": "w-flags",
+            "mode": "flags",
+            "title": "Two flags in the plane",
+            "hint": "drag $q$, or the green point to turn $m$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>There are six types, with the dimensions $0,1,1,2,2,3$. The group that keeps the first flag is a Borel subgroup $B$, and the types are its orbits on the flags. The same is true for every $n$: there is one type for each permutation of $n$ things.</p>\n<div class=\"note\"><strong>Bruhat decomposition</strong> for $GL_n$. Let $B$ be the group of upper triangular matrices. Then $GL_n(K)$ is the union of the sets $BwB$, where $w$ runs through the $n!$ permutation matrices. No two of them have a common element.</div>\n<p>The first sentence is Gauss’s elimination in another form:</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-gauss",
+            "title": "Every invertible matrix lies in some BwB",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "The allowed moves",
+                "body": "Multiply $g$ from the left by an upper triangular matrix: this adds a row to a row <em>above</em> it, or scales a row. From the right it adds a column to a column to its <em>right</em>, or scales a column. These moves do not change $BgB$.",
+                "svgInner": "<path d=\"M22,8H14V114H22M138,8H146V114H138\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"42\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"80\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">3</text><text x=\"118\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"42\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"80\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"118\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"42\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"118\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">2</text><text x=\"172\" y=\"56\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">rows may go up,</text><text x=\"172\" y=\"77\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">columns to the right</text>"
+              },
+              {
+                "title": "Choose a pivot",
+                "body": "Look at the first column, and take its <em>lowest</em> entry that is not $0$. Here it is the $1$ in the second row.",
+                "svgInner": "<path d=\"M22,8H14V114H22M138,8H146V114H138\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><rect x=\"27\" y=\"48\" width=\"30\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"42\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"80\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">3</text><text x=\"118\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"42\" y=\"67\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">1</text><text x=\"80\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"118\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"42\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"118\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">2</text><text x=\"172\" y=\"56\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the lowest entry</text><text x=\"172\" y=\"77\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">of the first column</text>",
+                "ask": {
+                  "prompt": "Which entry of the first column should we use to clear the others?",
+                  "options": [
+                    "the highest entry that is not $0$",
+                    "the lowest entry that is not $0$",
+                    "the largest entry"
+                  ],
+                  "answer": 1,
+                  "why": "We may add a row only to rows above it. So everything below the chosen entry must already be $0$."
+                }
+              },
+              {
+                "title": "Clear its row and column",
+                "body": "Subtract the second row from the first one. Then subtract the first column from the other two. Now the pivot is alone in its row and in its column.",
+                "svgInner": "<path d=\"M22,8H14V114H22M138,8H146V114H138\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><rect x=\"27\" y=\"48\" width=\"30\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"42\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">2</text><text x=\"118\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">−1</text><text x=\"42\" y=\"67\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">1</text><text x=\"80\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"118\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"42\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"118\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">2</text><text x=\"172\" y=\"56\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">its row and column</text><text x=\"172\" y=\"77\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">are clear</text>",
+                "ask": {
+                  "prompt": "How do we clear the rest of the pivot’s <em>row</em>?",
+                  "options": [
+                    "Subtract the first column from the columns to its right.",
+                    "Subtract the first row from the second one.",
+                    "Exchange two columns."
+                  ],
+                  "answer": 0,
+                  "why": "Column moves go to the right, and the pivot is in the first column. A row may not be subtracted from a row below it, and an exchange is not allowed."
+                }
+              },
+              {
+                "title": "Go on to the end",
+                "body": "Do the same with the second column and then with the third one. Scale the pivots to $1$. There is one pivot in each row and in each column. So the result is a permutation matrix $w$, and $g$ lies in $BwB$.",
+                "svgInner": "<path d=\"M22,8H14V114H22M138,8H146V114H138\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><rect x=\"103\" y=\"16\" width=\"30\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><rect x=\"27\" y=\"48\" width=\"30\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><rect x=\"65\" y=\"80\" width=\"30\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"42\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"118\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">1</text><text x=\"42\" y=\"67\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">1</text><text x=\"80\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"118\" y=\"67\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"42\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"80\" y=\"99\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">1</text><text x=\"118\" y=\"99\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"172\" y=\"56\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a permutation</text><text x=\"172\" y=\"77\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">matrix w</text>",
+                "ask": {
+                  "prompt": "Why does each row get exactly one pivot?",
+                  "options": [
+                    "because the pivots are $1$",
+                    "because $B$ is solvable",
+                    "because $g$ is invertible, so no column gets $0$"
+                  ],
+                  "answer": 2,
+                  "why": "A used row is $0$ in the later columns. If a column had no entry left, the determinant would be $0$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-gauss"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The set $BwB/B$ is an affine space. Its dimension is the number of pairs that the permutation $w$ puts in the wrong order. So over the field with $q$ elements we can count the flags. For $n=3$ there are $1+2q+2q^2+q^3=(1+q)(1+q+q^2)$ of them. The closures of these sets are the <strong>Schubert varieties</strong>. Their order by inclusion is the <strong>Bruhat order</strong>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-bruhat",
+          "html": "<div class=\"quiz\" data-concept=\"lag-bruhat\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#roots\">Linear algebraic groups</a> · Roots and the Weyl group</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "roots",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"roots\">\n<h2>7. Roots</h2>\n<p>What replaces the permutations in other groups? Fix a maximal torus $T$ in a connected group $G$. It acts by conjugation on the <a href=\"./lie-groups.html#algebra\">Lie algebra</a> $\\mathfrak g$ of $G$. The weights that are not $0$ are the <strong>roots</strong>. For $GL_n$ and a diagonal matrix $t$ with the entries $t_1,\\dots,t_n$, the matrix with a single $1$ at the place $(i,j)$ is multiplied by $t_i/t_j$. So the roots are the characters $t_i/t_j$ with $i\\ne j$.</p>\n<p>The <strong>Weyl group</strong> $W=N(T)/T$ consists of the ways in which $G$ can permute $T$ by conjugation. For $GL_n$ it is the group $S_n$ of permutations. In the space spanned by the characters, choose a scalar product that $W$ keeps. For the groups of the next section, the reductive ones, each root $\\alpha$ gives a reflection in $W$, and $W$ is generated by these reflections. For two roots $\\alpha,\\beta$ the numbers</p>\n$$\\frac{2(\\alpha,\\beta)}{(\\alpha,\\alpha)}\\quad\\text{and}\\quad\\frac{2(\\alpha,\\beta)}{(\\beta,\\beta)}$$\n<p>are integers, because the reflections take characters to characters by whole multiples of the root. In the figure $\\alpha$ is blue, and you move $\\beta$, a yellow vector. The dashed lines are the mirrors. When both numbers are integers, the vectors that arise by reflections are green.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "borel-charts",
+          "params": {
+            "widgetId": "w-roots",
+            "mode": "roots",
+            "title": "Which angles are possible?",
+            "hint": "drag the end of $\\beta$, or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The product of the two numbers is $4\\cos^2\\theta$, where $\\theta$ is the angle between the roots. An integer of this form is $0$, $1$, $2$, $3$ or $4$, and $4$ means that the roots are parallel. So only the angles $90$, $60$, $120$, $45$, $135$, $30$ and $150$ degrees remain. Such a <strong>root system</strong> is a finite set of vectors with very little freedom.</p>\n<p>One can choose <strong>simple roots</strong>, a basis in which every root has only coefficients $\\ge0$ or only coefficients $\\le0$. This is the same as the choice of a Borel subgroup that contains $T$. Two simple roots have an angle of at least $90$ degrees. Draw a point for each simple root, and join two points by $0$, $1$, $2$ or $3$ lines, according to the product of the two numbers. This is the <strong>Dynkin diagram</strong>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#algebra\">Lie algebra as tangent space at the identity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#classification\">Linear algebraic groups</a> · Chevalley’s classification of semisimple groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-roots",
+          "html": "<div class=\"quiz\" data-concept=\"lag-roots\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "classification",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"classification\">\n<h2>8. The list of simple groups</h2>\n<p>Which groups can we hope to classify? Unipotent groups are too many: already the closed subgroups of $U_n$ cannot be listed in a reasonable way. So one removes them. The <strong>unipotent radical</strong> of $G$ is its largest connected normal subgroup that consists of unipotent elements. A connected group is <strong>reductive</strong> if this subgroup is trivial, and <strong>semisimple</strong> if it even has no connected normal solvable subgroup except $\\{1\\}$. $GL_n$ is reductive, and $SL_n$ is semisimple for $n\\ge2$. $B_2$ is neither: its unipotent radical is $U_2$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Chevalley, seminar of 1956–58). The connected semisimple groups over $K$ are classified by their root systems, together with a lattice between the one of the roots and the one of the weights. The answer does not depend on $K$, not even on its characteristic.</div>\n<p>The root systems that do not split into two perpendicular parts are these:</p>\n<table class=\"plain\"><thead><tr><th>Type</th><th>Group</th><th>Dimension</th></tr></thead><tbody>\n<tr><td>$A_n$</td><td>$SL_{n+1}$</td><td>$n(n+2)$</td></tr>\n<tr><td>$B_n$</td><td>$SO_{2n+1}$</td><td>$n(2n+1)$</td></tr>\n<tr><td>$C_n$</td><td>$Sp_{2n}$</td><td>$n(2n+1)$</td></tr>\n<tr><td>$D_n$</td><td>$SO_{2n}$</td><td>$n(2n-1)$</td></tr>\n<tr><td>$G_2,F_4,E_6,E_7,E_8$</td><td>five exceptional types</td><td>$14,52,78,133,248$</td></tr>\n</tbody></table>\n<p>The dimension is the rank plus the number of roots. For $G_2$ this is $2+12=14$, with the twelve vectors that you found in the last figure. The lattice decides between groups like $SL_2$ and $PGL_2=SL_2/\\{\\pm1\\}$, which have the same root system.</p>\n<p>Over $\\mathbb C$ this is the same list as for the <a href=\"./lie-algebras.html#classification\">simple Lie algebras</a>. But the theorem holds in the characteristic $p$ as well, where the Lie algebra knows less. Reductive groups have a second special property in the characteristic $0$: each of their <a href=\"./representation-theory.html#def\">representations</a> of finite dimension splits into irreducible ones. In the characteristic $p$ this is false. There a weaker theorem of William Haboush from 1975 is enough for <a href=\"./geometric-invariant-theory.html#reductive\">invariants</a>.</p>\n<p>The list has a famous echo. Take these groups over a finite field, with some twisted versions. Up to small changes this gives all <a href=\"./permutation-groups.html#simple\">finite simple groups</a> except the cyclic groups, the alternating groups and the $26$ sporadic ones.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-classification",
+          "html": "<div class=\"quiz\" data-concept=\"lag-classification\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-algebraic-groups.html#fields\">Linear algebraic groups</a> · Algebraic groups over other fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fields\">\n<h2>9. Other fields, and the year 2026</h2>\n<p>Over a field $k$ that is not algebraically closed, one type has several forms. Over $\\mathbb R$ the groups $SL_2$ and $SU_2$ become the same over $\\mathbb C$. The first one contains the torus $\\mathbb G_m$ over $\\mathbb R$, and it is called <strong>isotropic</strong>. The second one contains no such torus, and it is <strong>anisotropic</strong>. The forms are counted by <a href=\"./galois-cohomology-and-brauer.html#torsors\">Galois cohomology</a>. This is the state of some questions on 31 December 2026:</p>\n<ul>\n<li><strong>Generators.</strong> Let $G$ be simple, simply connected and isotropic over $k$. The unipotent subgroups of its parabolic subgroups generate a normal subgroup $G(k)^+$ of $G(k)$. Is it everything? This is the <strong>Kneser–Tits problem</strong>. For $SL_n(k)$ the answer is yes, by Gauss’s elimination. Vladimir Platonov showed in 1975 that it is no for some fields. In November 2026 Kęstutis Česnavičius published a preprint that proves yes for all fields of cohomological dimension at most $2$, as Philippe Gille had conjectured.</li>\n<li><strong>Normal subgroups.</strong> For anisotropic groups over number fields, the conjecture of Platonov and Grigory Margulis describes all normal subgroups of $G(k)$. In October 2026 OpenAI published manuscripts that claim a proof over all number fields and all global function fields. We know of no refereed version.</li>\n<li><strong>Families of groups.</strong> The conjecture of Jean-Pierre Serre and Alexander Grothendieck from 1958 says: if a principal bundle for a reductive group over a regular local ring is trivial over the field of fractions, then it is trivial. It is proved for rings that contain a field. A preprint of Fei Liu from September 2026 claims a large part of the remaining case, the unramified rings. In general it is open.</li>\n<li><strong>Flags and orders.</strong> The singularities of Schubert varieties are measured by the polynomials of David Kazhdan and George Lusztig. George Lusztig and Matthew Dyer asked in the 1980s whether such a polynomial depends only on the order of the elements between the two given ones. Another manuscript that OpenAI published in October 2026 says yes. It comes with a proof that a computer has checked.</li>\n</ul>\n<p>Serre also conjectured in 1962 that a simply connected semisimple group has only trivial torsors over a perfect field of cohomological dimension at most $2$. This is known for the classical groups and for many others. The hardest case is $E_8$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-cohomology-and-brauer.html#torsors\">$H^1$ classifies torsors and twisted forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lag-fields",
+          "html": "<div class=\"quiz\" data-concept=\"lag-fields\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

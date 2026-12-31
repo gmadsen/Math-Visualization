@@ -749,6 +749,24 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Algebra. The figure module js/figures/borel-charts.mjs: kept lines, orbits of a torus, two flags, two roots.
+    page: 'linear-algebraic-groups.html',
+    interact: [
+      { widget: 'w-matrix', keys: '[data-mark="u"]', press: ['ArrowDown'] },
+      { widget: 'w-matrix', keys: '[data-mark="v"]', press: ['ArrowRight', 'ArrowLeft'] },
+      { widget: 'w-matrix', keys: '[data-mark="u"]', press: ['ArrowLeft', 'ArrowRight'] },
+      { widget: 'w-matrix', keys: '[data-mark="v"]', press: ['ArrowUp', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-orbit', keys: '#w-orbit-a', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-gauss', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-gauss', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-flags', keys: '[data-mark="q"]', press: Array(3).fill('ArrowDown') },
+      { widget: 'w-flags', keys: '[data-mark="r"]', press: ['ArrowDown'], verify: goalState('met') },
+      { widget: 'w-roots', keys: '[data-mark="b"]', press: ['ArrowDown', 'ArrowRight'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-matrix#1 met', 'goal w-orbit#1 met', 'prediction w-gauss#2 correct', 'goal w-flags#1 met', 'goal w-roots#1 met'],
+    quiz: 'lag-groups',
+  },
+  {
     // Combinatorics. The figure module js/figures/point-charts.mjs: Sylvester–Gallai, convex quadrilaterals, unit distances, seven colours.
     page: 'discrete-geometry.html',
     interact: [
@@ -2208,6 +2226,7 @@ const PHONE_PAGES = [
   { page: 'noncommutative-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-butterfly', 'at'], ['w-slope', 'f3']], 'w-slope') },
   { page: 'geometry-of-numbers.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-basis', 'u'], ['w-pack', 'z']], 'w-basis') },
   { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
+  { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
