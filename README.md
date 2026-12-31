@@ -235,7 +235,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Singular cubics & reduction](https://gmadsen.github.io/Math-Visualization/singular-cubics-reduction.html) — nodal/cuspidal degenerations, Hasse counting
 - [Moduli spaces](https://gmadsen.github.io/Math-Visualization/moduli-spaces.html) — $j$-line, stable curves, Deligne–Mumford compactification
 - [Sheaf cohomology](https://gmadsen.github.io/Math-Visualization/sheaf-cohomology.html) — Čech cohomology, $H^i(\mathbb{P}^n,\mathcal{O}(d))$, $\mathrm{Pic}(\mathbb{P}^n)=\mathbb{Z}$
-- [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — groupoid-valued functors, $BG$, $\mathcal{M}_{1,1}$
+- [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — Orbits with symmetries, gluing families, $BG$, quotient stacks, $\mathcal{M}_{1,1}$ and its weighted count
 - [Étale cohomology](https://gmadsen.github.io/Math-Visualization/etale-cohomology.html) — étale morphisms, $\ell$-adic cohomology, the Weil conjectures
 - [Algebraic spaces](https://gmadsen.github.io/Math-Visualization/algebraic-spaces.html) — étale equivalence relations, the rung between schemes and DM stacks
 - [Intersection theory & Chow groups](https://gmadsen.github.io/Math-Visualization/intersection-theory-chow.html) — cycles modulo rational equivalence, Chow ring of $\mathbb{P}^n$, Chern classes, GRR

@@ -1,88 +1,61 @@
 {
   "topic": "stacks",
   "title": "Stacks — groupoids, descent, and moduli",
-  "helpers": "function drawLoop(svg, cx, cy, label, color, markerId){\n  ensureArrow(svg, markerId, color);\n  const d = `M ${cx-10} ${cy-22} C ${cx-38} ${cy-72}, ${cx+38} ${cy-72}, ${cx+10} ${cy-22}`;\n  svg.appendChild(SVG('path',{d,fill:'none',stroke:color,'stroke-width':1.5,'marker-end':`url(#${markerId})`}));\n  if(label){\n    const t = SVG('text',{x:cx, y:cy-58,'text-anchor':'middle','font-size':11,fill:color,'font-style':'italic'});\n    t.textContent = label;\n    svg.appendChild(t);\n  }\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Stacks: groupoids, descent, and moduli</h1>\n  <p class=\"sub\">A moduli problem wants a fine space. When objects have automorphisms, no scheme can do the job honestly. Stacks fix the deficit by remembering not just isomorphism classes but the automorphisms themselves. This page builds the Deligne–Mumford level of the theory: groupoid-valued functors, the descent condition, the classifying stack $BG$, and $\\mathcal{M}_{1,1}$ as the first truly stacky example.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Stacks</h1>\n  <p class=\"sub\">When we classify objects, we usually put isomorphic ones together and forget the rest. But many objects have symmetries, and then a space of classes loses too much: two different families can look the same at each point. A stack remembers the symmetries. We begin by colouring a square, and at the end we count all elliptic curves modulo $7$ in one line.</p>\n</section>",
   "sections": [
     {
-      "id": "recap",
+      "id": "count",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"recap\">\n<h2>1. Recap: the moduli problem</h2>\n<p>A <strong>moduli problem</strong> asks for a space whose points parameterise some class of geometric objects — elliptic curves, <a href=\"./characteristic-classes.html#vector-bundles\" data-auto-inline-link=\"1\" data-concept-id=\"cc-vector-bundles\" data-blurb=\"A vector bundle has a vector space over each point of $X$, and locally it is a product $U\\times\\mathbb R^n$. Transition functions $g_{ij}$ say how the pieces are glued. Over the circle there are exactly two real line bundles.\">vector bundles</a>, stable maps, and so on. The naive formulation is a functor</p>\n$$ \\mathcal{M}: \\mathrm{Sch}^{\\mathrm{op}} \\to \\mathrm{Set}, \\qquad R \\longmapsto \\{\\text{objects over } \\Spec\\, R\\}/\\cong. $$\n<p>If this functor is representable by a scheme $M$, we call $M$ a <strong>fine moduli space</strong>. For elliptic curves the functor is <em>not</em> representable: the culprit is the non-trivial automorphism $[-1]$ on every elliptic curve, and the extra automorphisms $\\mu_4$ at $j=1728$, $\\mu_6$ at $j=0$. See the <a href=\"./elliptic-curves.html\">elliptic-curves</a>, <a href=\"./moduli-spaces.html\">moduli-spaces</a>, and <a href=\"./functor-of-points.html\">functor-of-points</a> pages for the obstruction in detail.</p>\n<div class=\"note\"><strong>The diagnostic.</strong> Take a family $\\mathcal{E}\\to B$ and an automorphism $\\sigma$ of a fibre. If the representing object ignored $\\sigma$, twisting $\\mathcal{E}$ along a cover by $\\sigma$ would give an inequivalent family with the <em>same</em> classifying map. Representability fails because distinct families produce the same classifying morphism.</div>\n<p>The standard move — pass to the coarse moduli space (here, the $j$-line $\\mathbb{A}^1_j$) — discards the automorphism data entirely. Coarse moduli is a bijection on points but forgets the $\\mathrm{Aut}$-groups that made the problem interesting in the first place.</p>\n<p><strong>Forward-pointing question.</strong> What if, instead of throwing the automorphisms away, we keep them as part of the moduli object?</p>\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "grpd",
-      "blocks": [
+          "html": "<section id=\"count\">\n<h2>1. Count with symmetries</h2>\n<p>Colour each corner of a square yellow or leave it empty. There are $2^4=16$ colourings. Two of them count as the same if a turn takes one to the other. How many are there now? The answer $\\frac{16}4=4$ is wrong, because some colourings do not change under a turn. In the figure you see a colouring and its four turned pictures.</p>"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"grpd\">\n<h2>2. Groupoids, not sets</h2>\n<p>A <strong>groupoid</strong> is a category in which every morphism is an isomorphism. Groupoids are the right replacement for sets whenever your objects come with automorphisms you do not want to forget.</p>\n<p>If $\\mathcal{C}$ is any category (say, elliptic curves over a fixed ring $R$ with isomorphisms of elliptic curves as the only morphisms), its <strong>underlying groupoid</strong> $\\mathcal{C}^{\\cong}$ throws away non-invertible arrows but keeps everything else. The <em>set of isomorphism classes</em> $\\pi_0(\\mathcal{C}^{\\cong})$ is the skeletal shadow of this groupoid.</p>\n<p>Collapsing a groupoid to its $\\pi_0$ is a lossy operation: you recover the number of components but lose the automorphism group $\\mathrm{Aut}(x)$ at each object $x$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-grpd",
-          "slug": "button-stepper",
+          "slug": "quotient-planes",
           "params": {
-            "widgetId": "w-grpd",
-            "title": "W1 · Groupoid vs. set",
-            "hint": "toggle between the full groupoid and its $\\pi_0$",
-            "svgId": "grpd-svg",
-            "viewBox": "0 0 620 280",
-            "readoutId": "grpd-out",
-            "buttons": [
-              {
-                "label": "groupoid view",
-                "id": "grpd-full",
-                "className": "active"
-              },
-              {
-                "label": "set view ($\\pi_0$)",
-                "id": "grpd-pi0"
-              }
-            ],
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "grpd-svg",
-                "viewBox": "0 0 620 280",
-                "width": 620,
-                "height": 280
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "label": "groupoid view",
-                    "id": "grpd-full",
-                    "className": "active"
-                  },
-                  {
-                    "label": "set view ($\\pi_0$)",
-                    "id": "grpd-pi0"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "grpd-out"
-              }
-            ],
-            "bodyScript": "  const svg = $('#grpd-svg'), out = $('#grpd-out');\n  const bFull = $('#grpd-full'), bPi0 = $('#grpd-pi0');\n  let mode = 'full';\n  function render(){\n    svg.innerHTML = '';\n    if(mode === 'full'){\n      // three isomorphic objects with automorphisms\n      const pts = [{x:160,y:150,label:'E_1',aut:'Z/2'},{x:310,y:150,label:'E_2',aut:'Z/2'},{x:460,y:150,label:'E_3',aut:'Z/2'}];\n      // iso arrows between pairs (curved, both directions)\n      drawArrow(svg,[pts[0].x,pts[0].y],[pts[1].x,pts[1].y],{curve:-30,label:'φ',color:'var(--cyan)',markerId:'gg1'});\n      drawArrow(svg,[pts[1].x,pts[1].y],[pts[0].x,pts[0].y],{curve:-30,label:'φ⁻¹',color:'var(--cyan)',markerId:'gg1b'});\n      drawArrow(svg,[pts[1].x,pts[1].y],[pts[2].x,pts[2].y],{curve:-30,label:'ψ',color:'var(--cyan)',markerId:'gg2'});\n      drawArrow(svg,[pts[2].x,pts[2].y],[pts[1].x,pts[1].y],{curve:-30,label:'ψ⁻¹',color:'var(--cyan)',markerId:'gg2b'});\n      drawArrow(svg,[pts[0].x,pts[0].y],[pts[2].x,pts[2].y],{curve:80,label:'ψ∘φ',color:'var(--blue)',markerId:'gg3'});\n      // automorphism loops\n      for(const p of pts){\n        drawLoop(svg, p.x, p.y, '[-1]', 'var(--yellow)', 'gg-l-'+p.label);\n      }\n      for(const p of pts){ drawNode(svg, p.x, p.y, p.label, {r:22, stroke:'var(--blue)'}); }\n      out.textContent = 'groupoid: 3 objects, each with Aut = Z/2, all connected by isomorphisms.\\niso classes π₀ = 1, but automorphism data persists at every object.';\n    } else {\n      // collapsed to single dot\n      drawNode(svg, 310, 150, '[E]', {r:26, stroke:'var(--green)', textColor:'var(--ink)'});\n      const t = SVG('text',{x:310, y:210,'text-anchor':'middle','font-size':13, fill:'var(--mute)'});\n      t.textContent = 'π₀ = { [E] }  — automorphism info lost';\n      svg.appendChild(t);\n      out.textContent = 'set view: a single iso class. The Z/2 automorphism at [E] has been forgotten.\\nThis is what a moduli functor to Sets records.';\n    }\n  }\n  bFull.addEventListener('click',()=>{ mode='full'; bFull.classList.add('active'); bPi0.classList.remove('active'); render(); });\n  bPi0.addEventListener('click',()=>{ mode='pi0'; bPi0.classList.add('active'); bFull.classList.remove('active'); render(); });\n  render();"
+            "widgetId": "w-sk-orbits",
+            "title": "Turn a coloured square",
+            "hint": "tap the corners",
+            "figure": "orbits"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-grpd"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The slogan: <em>Schemes are to sets as stacks are to groupoids.</em> To keep automorphism data, redefine the moduli functor to land in groupoids.</p>\n</section>\n\n"
+          "html": "<p>In general a group $G$ acts on a set $X$. The <strong>orbit</strong> of $x$ consists of all points $gx$. The <strong>stabilizer</strong> $G_x$ consists of all $g$ with $gx=x$. If $G$ is finite, then</p>\n<p style=\"text-align:center\">$\\displaystyle |\\text{orbit of }x|\\cdot|G_x|=|G| .$</p>\n<p>There are $6$ orbits of colourings, not $4$. But the number $4$ has a meaning too. Count each orbit with the weight $\\frac1{|G_x|}$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac14+\\frac14+\\frac12+1+1+1=4 .$</p>\n<div class=\"ok\"><strong>Theorem.</strong> If a finite group $G$ acts on a finite set $X$, then the sum of $\\frac1{|G_x|}$ over all orbits is $\\frac{|X|}{|G|}$.</div>\n<p><strong>Proof.</strong> The orbit of $x$ has $\\frac{|G|}{|G_x|}$ elements. So $\\frac1{|G_x|}$ is the size of the orbit divided by $|G|$. The sizes of all orbits add up to $|X|$. $\\square$</p>\n<p>So a simple formula appears as soon as we keep the symmetries. The structure that keeps them is a <strong>groupoid</strong>: a category in which each arrow is an isomorphism. For a group action the objects are the points of $X$, and an arrow $x\\to y$ is an element $g$ with $gx=y$. The arrows from $x$ to itself form the group $G_x$. We call this the <strong>action groupoid</strong>.</p>\n<p>The set of orbits forgets the arrows. The groupoid remembers them. In the same way all finite sets, all vector spaces or all elliptic curves, each with their isomorphisms, form a groupoid.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#orbits\">Group actions, orbits, and Burnside</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#fib\">Stacks</a> · Families with symmetries</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "action-groupoid",
+          "html": "<div class=\"quiz\" data-concept=\"action-groupoid\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -91,42 +64,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fib\">\n<h2>3. Fibered categories and groupoid-valued functors</h2>\n<p>Repackage the moduli problem as</p>\n$$ \\mathcal{M}: \\mathrm{Sch}^{\\mathrm{op}} \\to \\mathrm{Grpd}, \\qquad R \\longmapsto \\mathcal{M}(R), $$\n<p>where $\\mathcal{M}(R)$ is the <em>groupoid</em> whose objects are families $X\\to\\Spec\\,R$ of the desired type and whose arrows are isomorphisms of families over $\\Spec\\,R$. For a ring map $R\\to S$, pullback sends a family over $R$ to a family over $S$ and gives the restriction functor $\\mathcal{M}(R)\\to\\mathcal{M}(S)$.</p>\n\n<div class=\"note\"><strong>Subtlety.</strong> Pullback is only defined up to canonical isomorphism, not on the nose — $f^*(g^*X)$ and $(gf)^*X$ are canonically isomorphic but not equal. The honest way to handle this is a <strong>fibered category</strong> $\\mathcal{M}\\to\\mathrm{Sch}$: one single category sitting over $\\mathrm{Sch}$, with a prescribed notion of pullback via cartesian arrows. A groupoid-valued pseudo-functor and a category fibered in groupoids carry the same information; use whichever feels lighter.</div>\n\n"
+          "html": "<section id=\"fib\">\n<h2>2. Families with the same fibres</h2>\n<p>Why is a space of classes not enough? Let us classify triangles with only one shape, an equilateral triangle, whose symmetries are the turns by $0^\\circ$, $120^\\circ$ and $240^\\circ$. There is only one class. So a space that classifies them should have only one point.</p>\n<p>Now take a <strong>family</strong>: over each point of a circle we put such a triangle, and it changes continuously. We can make one from an interval by gluing the ends, and at this place we may turn the triangle. The figure shows the family. The pink line is the place where we glue.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "quotient-planes",
           "params": {
-            "widgetId": "w-fib",
-            "title": "W·A · Fibered category",
-            "hint": "a category sitting over $\\mathrm{Sch}$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "fib-svg",
-                "viewBox": "0 0 620 340",
-                "width": 620,
-                "height": 340
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"fib-out\">Top row: the total category $\\mathcal{M}$. Bottom row: the base $\\mathrm{Sch}$.\nCartesian squares upstairs project to commuting squares downstairs — \"pullback of a family along a ring map\".</div>"
-              }
-            ],
-            "bodyScript": "  const svg = $('#fib-svg');\n  // upstairs: families; downstairs: spec R\n  const up = [\n    {x:120,y:90,label:'X_R'},\n    {x:320,y:90,label:'X_S'},\n    {x:520,y:90,label:'X_T'},\n  ];\n  const dn = [\n    {x:120,y:250,label:'Spec R'},\n    {x:320,y:250,label:'Spec S'},\n    {x:520,y:250,label:'Spec T'},\n  ];\n  // horizontal cartesian arrows upstairs (right-to-left: pullback direction)\n  drawArrow(svg,[up[1].x,up[1].y],[up[0].x,up[0].y],{color:'var(--yellow)',markerId:'fu1',label:'f*'});\n  drawArrow(svg,[up[2].x,up[2].y],[up[1].x,up[1].y],{color:'var(--yellow)',markerId:'fu2',label:'g*'});\n  // downstairs arrows (left-to-right: spec map direction)\n  drawArrow(svg,[dn[0].x,dn[0].y],[dn[1].x,dn[1].y],{color:'var(--blue)',markerId:'fd1',label:'f'});\n  drawArrow(svg,[dn[1].x,dn[1].y],[dn[2].x,dn[2].y],{color:'var(--blue)',markerId:'fd2',label:'g'});\n  // projection arrows (vertical)\n  for(let i=0;i<3;i++){\n    drawArrow(svg,[up[i].x,up[i].y],[dn[i].x,dn[i].y],{color:'var(--mute)',markerId:'fp'+i,dash:'4 3'});\n  }\n  // label projection\n  const pr = SVG('text',{x:580,y:170,'text-anchor':'middle','font-size':13,fill:'var(--mute)','font-style':'italic'});\n  pr.textContent = 'π';\n  svg.appendChild(pr);\n  // nodes\n  for(const p of up) drawNode(svg,p.x,p.y,p.label,{r:26,stroke:'var(--yellow)'});\n  for(const p of dn) drawNode(svg,p.x,p.y,p.label,{r:28,stroke:'var(--blue)'});\n  // side labels\n  const lu = SVG('text',{x:30,y:95,'font-size':13,fill:'var(--mute)'}); lu.textContent = 'ℳ'; svg.appendChild(lu);\n  const ld = SVG('text',{x:30,y:255,'font-size':13,fill:'var(--mute)'}); ld.textContent = 'Sch'; svg.appendChild(ld);"
+            "widgetId": "w-sk-twist",
+            "title": "Glue the ends of a family",
+            "hint": "choose the turn at the pink line, and go around the circle",
+            "figure": "twist",
+            "controls": "<div class=\"row\"><label for=\"sk-g\">turn</label><input id=\"sk-g\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The turn at the pink line\"><span id=\"sk-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sk-w\">trips</label><input id=\"sk-w\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number of trips\"><span id=\"sk-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fib"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Either way, a moduli problem is now a functor (or fibered category) valued in groupoids. That is still not a stack — we need one more condition.</p>\n\n"
+          "html": "<p>So there are different families whose fibres are all the same. For a classifying space this is fatal.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Suppose that $M$ is a space such that families over $S$, up to isomorphism, are the same as maps $S\\to M$, also after pullback. Let $S$ be a space on which a map is determined by its values at the points. Then each family over $S$ whose fibres are all isomorphic is constant.</div>\n<p><strong>Proof.</strong> The map $S\\to M$ of the family sends a point $s$ to the class of the fibre over $s$. If all fibres are isomorphic, this is a constant map. The constant family has the same map. So the two are isomorphic. $\\square$ In algebraic geometry the condition on $S$ is true for all reduced schemes.</p>\n<p>For our triangles this is false. The same happens for <a href=\"./moduli-spaces.html#whyfail\">elliptic curves</a>: each has the symmetry $P\\mapsto-P$, and with it we can twist a family. Such a problem has no classifying space of this kind, which is called a <em>fine moduli space</em>.</p>\n<p>The way out is to change the question. For each $S$ we do not take the set of classes, but the whole groupoid $\\mathcal M(S)$. Its objects are the families over $S$, and its arrows are the isomorphisms of families. For a map $f:S'\\to S$ each family over $S$ can be pulled back to $S'$, and this gives a functor $\\mathcal M(S)\\to\\mathcal M(S')$.</p>\n<p>There is one technical point. For two maps $f,g$ the pullback along the composition is not <em>equal</em> to pulling back twice, only isomorphic in a natural way. The precise language for this is a <strong>category fibered in groupoids</strong>. We may think of a rule that gives a groupoid for each $S$ and a pullback for each map.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "groupoids-and-descent",
+          "html": "<div class=\"quiz\" data-concept=\"groupoids-and-descent\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -138,20 +112,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#bg\">Stacks</a> · Classifying stacks BG</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#descent\">Stacks</a> · The definition of a stack</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "groupoids-and-descent",
-          "html": "<div class=\"quiz\" data-concept=\"groupoids-and-descent\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -160,78 +129,54 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"descent\">\n<h2>4. The descent (sheaf) condition</h2>\n<p>A presheaf of sets is a <em>sheaf</em> if local data glue uniquely. The groupoid analog has two layers: objects must glue (up to iso), and isomorphisms must glue on the nose.</p>\n\n<div class=\"note\"><strong>Stack.</strong> A fibered category $\\mathcal{X}\\to\\mathrm{Sch}$ is a <strong>stack</strong> (for a chosen Grothendieck topology, typically étale or fppf) when for every cover $\\{U_i\\to U\\}$:\n<ol>\n  <li><strong>Isomorphisms are a sheaf.</strong> For any two objects $x,y\\in\\mathcal{X}(U)$, the presheaf $V\\mapsto \\mathrm{Iso}_{\\mathcal{X}(V)}(x|_V, y|_V)$ is a sheaf on $U$.</li>\n  <li><strong>Descent for objects.</strong> Given local objects $x_i\\in\\mathcal{X}(U_i)$ with transition isomorphisms $\\varphi_{ij}:x_j|_{U_{ij}}\\xrightarrow{\\sim} x_i|_{U_{ij}}$ satisfying the cocycle $\\varphi_{ik}=\\varphi_{ij}\\circ\\varphi_{jk}$ on triple overlaps, there is an object $x\\in\\mathcal{X}(U)$ (unique up to unique iso) with $x|_{U_i}\\cong x_i$ compatibly.</li>\n</ol></div>\n\n<p>The first condition says \"being isomorphic is a local property\". The second says \"you can glue families\". Both were invisible in the set-valued theory because sets have no non-trivial automorphisms.</p>\n\n"
+          "html": "<section id=\"descent\">\n<h2>3. Gluing</h2>\n<p>Functions on a space can be given on small patches. If they agree on the overlaps, they form one function. This is the <a href=\"./sheaves.html#sheaves\">property of a sheaf</a>. Families have the same property, but the word \"agree\" has to change. Two families on an overlap are not equal. They are <em>isomorphic</em>, and we must say by which isomorphism.</p>\n<p>In the figure three patches cover a disc. Over each patch we have the constant family with our triangle. On each overlap a yellow angle tells how to glue. All three patches meet in the middle, and there we can go from patch $3$ to patch $1$ in two ways.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-descent",
-          "slug": "button-stepper",
+          "slug": "quotient-planes",
           "params": {
-            "widgetId": "w-descent",
-            "title": "W2 · Descent / gluing",
-            "hint": "glue local objects along a two-open cover",
-            "svgId": "descent-svg",
-            "viewBox": "0 0 620 300",
-            "readoutId": "descent-out",
-            "buttons": [
-              {
-                "label": "glue",
-                "id": "descent-glue"
-              },
-              {
-                "label": "reset",
-                "id": "descent-reset"
-              },
-              {
-                "label": "triple-overlap cocycle",
-                "id": "descent-cocycle"
-              }
-            ],
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "descent-svg",
-                "viewBox": "0 0 620 300",
-                "width": 620,
-                "height": 300
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "label": "glue",
-                    "id": "descent-glue"
-                  },
-                  {
-                    "label": "reset",
-                    "id": "descent-reset"
-                  },
-                  {
-                    "label": "triple-overlap cocycle",
-                    "id": "descent-cocycle"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "descent-out",
-                "content": "Two local families on $U$ and $V$, with a transition iso $\\varphi$ on $U\\cap V$. Click \"glue\"."
-              }
-            ],
-            "bodyScript": "  const svg = $('#descent-svg'), out = $('#descent-out');\n  const bGlue = $('#descent-glue'), bReset = $('#descent-reset'), bCoc = $('#descent-cocycle');\n  let state = 'local';\n  function render(){\n    svg.innerHTML='';\n    if(state === 'local' || state === 'glued'){\n      // base: U (left oval), V (right oval), overlap in middle\n      const uC = [180,200], vC = [440,200];\n      svg.appendChild(SVG('ellipse',{cx:uC[0],cy:uC[1],rx:150,ry:60,fill:'none',stroke:'var(--blue)','stroke-width':1.5}));\n      svg.appendChild(SVG('ellipse',{cx:vC[0],cy:vC[1],rx:150,ry:60,fill:'none',stroke:'var(--green)','stroke-width':1.5}));\n      const lU = SVG('text',{x:80,y:200,'font-size':14,fill:'var(--blue)','font-weight':600}); lU.textContent='U'; svg.appendChild(lU);\n      const lV = SVG('text',{x:540,y:200,'font-size':14,fill:'var(--green)','font-weight':600}); lV.textContent='V'; svg.appendChild(lV);\n      const lUV = SVG('text',{x:310,y:275,'text-anchor':'middle','font-size':12,fill:'var(--mute)','font-style':'italic'}); lUV.textContent='U ∩ V'; svg.appendChild(lUV);\n      // local families above\n      if(state === 'local'){\n        drawNode(svg, 180, 80, 'x_U', {r:22, stroke:'var(--blue)'});\n        drawNode(svg, 440, 80, 'x_V', {r:22, stroke:'var(--green)'});\n        drawArrow(svg,[202,80],[418,80],{label:'φ on U∩V',color:'var(--yellow)',markerId:'dc1',curve:-20});\n        // restriction dashed arrows down to the overlap region\n        drawArrow(svg,[180,102],[310,195],{color:'var(--mute)',dash:'4 3',markerId:'ddU'});\n        drawArrow(svg,[440,102],[310,195],{color:'var(--mute)',dash:'4 3',markerId:'ddV'});\n        out.textContent = 'Local data: x_U on U, x_V on V, transition iso φ : x_V|U∩V → x_U|U∩V.\\nIf the stack condition holds, this glues.';\n      } else {\n        drawNode(svg, 310, 80, 'x  on  U ∪ V', {r:38, stroke:'var(--yellow)', fontSize:13});\n        drawArrow(svg,[285,100],[180,180],{color:'var(--mute)',dash:'4 3',markerId:'dgU',label:'|_U'});\n        drawArrow(svg,[335,100],[440,180],{color:'var(--mute)',dash:'4 3',markerId:'dgV',label:'|_V'});\n        out.textContent = 'Glued! The descent datum (x_U, x_V, φ) produces a global x on U ∪ V, unique up to unique iso.\\nThis is what the stack axiom guarantees.';\n      }\n    } else if(state === 'cocycle'){\n      // Three circles representing U_i, U_j, U_k and their triple overlap\n      // Centred 60 higher than first drawn: U_k's circle and label ran below the frame.\n      const C = [{x:200,y:110,r:90,lab:'Uᵢ',col:'var(--blue)'},\n                 {x:340,y:110,r:90,lab:'Uⱼ',col:'var(--green)'},\n                 {x:270,y:200,r:90,lab:'Uₖ',col:'var(--pink)'}];\n      for(const c of C) svg.appendChild(SVG('circle',{cx:c.x,cy:c.y,r:c.r,fill:'none',stroke:c.col,'stroke-width':1.3,opacity:0.7}));\n      // labels\n      svg.appendChild(Object.assign(SVG('text',{x:122,y:40,'font-size':13,fill:'var(--blue)','font-weight':600}),{textContent:'Uᵢ'}));\n      svg.appendChild(Object.assign(SVG('text',{x:404,y:40,'font-size':13,fill:'var(--green)','font-weight':600}),{textContent:'Uⱼ'}));\n      svg.appendChild(Object.assign(SVG('text',{x:350,y:252,'font-size':13,fill:'var(--pink)','font-weight':600}),{textContent:'Uₖ'}));\n      // cocycle triangle at the triple overlap\n      const a=[230,140], b=[310,140], c=[270,180];\n      drawArrow(svg,a,b,{label:'φᵢⱼ',color:'var(--yellow)',markerId:'c1',pad1:2,pad2:2});\n      drawArrow(svg,b,c,{label:'φⱼₖ',color:'var(--yellow)',markerId:'c2',pad1:2,pad2:2});\n      drawArrow(svg,a,c,{label:'φᵢₖ',color:'var(--cyan)',markerId:'c3',pad1:2,pad2:2,curve:30});\n      const eq = SVG('text',{x:380,y:294,'font-size':13,fill:'var(--ink)'});\n      eq.textContent = 'cocycle:  φᵢₖ = φᵢⱼ ∘ φⱼₖ';\n      svg.appendChild(eq);\n      out.textContent = 'On triple overlaps Uᵢ ∩ Uⱼ ∩ Uₖ, the transition isomorphisms must compose consistently.\\nThis cocycle condition is automatic for presheaves of sets but essential for groupoids.';\n    }\n  }\n  bGlue.addEventListener('click',()=>{ state='glued'; render(); });\n  bReset.addEventListener('click',()=>{ state='local'; render(); });\n  bCoc.addEventListener('click',()=>{ state='cocycle'; render(); });\n  render();"
+            "widgetId": "w-sk-cocycle",
+            "title": "Do the gluings fit?",
+            "hint": "tap a yellow box to change a gluing, or $1$, $2$, $3$ to turn a whole patch",
+            "figure": "cocycle"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-descent"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Grothendieck topology choice matters. The Zariski topology is too coarse to make moduli functors into stacks; the <strong>étale</strong> or <strong>fppf</strong> topologies are the workhorses. All reasonable moduli problems are stacks in the étale or fppf topology.</p>\n</section>\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A category fibered in groupoids $\\mathcal M$ is a <strong>stack</strong> if for each covering of $S$ by patches $S_i$:\n<ul>\n<li><strong>Isomorphisms glue.</strong> Let $x,y$ be families over $S$. Isomorphisms $x\\to y$ over the patches that agree on the overlaps come from exactly one isomorphism over $S$.</li>\n<li><strong>Families glue.</strong> Let $x_i$ be a family over $S_i$ for each $i$, with isomorphisms $\\varphi_{ij}:x_j\\to x_i$ on the overlaps. If $\\varphi_{ik}=\\varphi_{ij}\\varphi_{jk}$ wherever three patches meet, then they come from a family over $S$.</li>\n</ul></div>\n<p>The condition $\\varphi_{ik}=\\varphi_{ij}\\varphi_{jk}$ is the <strong>cocycle condition</strong>. In the figure it is $c=a+b$. The family over $S$ is then determined up to a unique isomorphism that respects the gluings.</p>\n<p>In algebraic geometry the patches are not only open subsets. The open sets of the Zariski topology are too large: a family of the kind of section 2 is often not constant on any of them. So we also allow <a href=\"./etale-cohomology.html#etale\">étale maps</a> $S_i\\to S$ as patches, the algebraic version of small open sets, and the overlap of two patches is $S_i\\times_SS_j$. This is a <a href=\"./grothendieck-topologies-sites.html#grothendieck-topology\">Grothendieck topology</a>. With it, elliptic curves, <a href=\"./characteristic-classes.html#vector-bundles\" data-auto-inline-link=\"1\" data-concept-id=\"cc-vector-bundles\" data-blurb=\"A vector bundle has a vector space over each point of $X$, and locally it is a product $U\\times\\mathbb R^n$. Transition functions $g_{ij}$ say how the pieces are glued. Over the circle there are exactly two real line bundles.\">vector bundles</a> and most other families that one wants to classify form a stack.</p>\n<p>Each space $M$ is also a stack. Its groupoid over $S$ is the set of maps $S\\to M$, and the only arrows are identities.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./grothendieck-topologies-sites.html#grothendieck-topology\">Grothendieck topology axioms</a></li>\n    <li><a href=\"./sheaves.html#sheaves\">Presheaves and sheaf condition</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#bg\">Stacks</a> · Torsors and the classifying stack $BG$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "stack-descent",
+          "html": "<div class=\"quiz\" data-concept=\"stack-descent\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -240,39 +185,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bg\">\n<h2>5. Example: $BG$, the classifying stack</h2>\n<p>Fix a finite group $G$. The <strong>classifying stack</strong> $BG$ is defined by</p>\n$$ BG(R) \\;=\\; \\text{groupoid of } G\\text{-torsors on } \\Spec\\,R. $$\n<p>A $G$-torsor on $\\Spec\\,R$ is an $R$-scheme $P\\to\\Spec\\,R$ with a free $G$-action, étale-locally isomorphic to $G\\times\\Spec\\,R$. For $R$ a field, the set of iso classes is $H^1(\\Spec\\,R, G)$, and the automorphism group of any torsor is a form of $G$; for the trivial torsor it is literally $G$ acting by translation.</p>\n\n<div class=\"note\"><strong>$BG$ is not a scheme.</strong> Its unique geometric point $\\Spec\\,\\overline{k}\\to BG$ (the trivial torsor) has automorphism group $G$. A scheme cannot have non-trivial automorphisms at a geometric point, because its functor of points lands in sets. So $BG$ is the simplest genuinely-stacky stack.</div>\n\n"
+          "html": "<section id=\"bg\">\n<h2>4. One point with a group</h2>\n<p>The simplest stack with symmetries has only one point. Let $G$ be a finite group. A <strong>$G$-torsor</strong> over $S$ is a space $P\\to S$ on which $G$ acts, and which looks like $S\\times G$ on small patches. So each fibre is a copy of $G$, but no point in it is distinguished. The three families of section 2 are the torsors over a circle for the group with $3$ elements: take the three corners of each triangle.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>classifying stack</strong> $BG$ gives for each $S$ the groupoid of all $G$-torsors over $S$.</div>\n<p>In arithmetic already a single point can have interesting torsors. Take $S=\\operatorname{Spec}\\mathbb Q$ and $G=\\{1,-1\\}$. For a rational number $a\\ne0$ the equation $x^2=a$ has two solutions $\\pm x$ in the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>, and $G$ exchanges them. This is a torsor. It is <strong>trivial</strong>, that is, isomorphic to $G$ itself, exactly if there is a solution in $\\mathbb Q$. When do two numbers $a$ and $b$ give isomorphic torsors?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-bg",
-          "slug": "clickable-diagram",
+          "slug": "quotient-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-bg",
-            "title": "W3 · $BG$ torsors",
-            "hint": "count $G$-torsors over $\\Spec\\,R$",
-            "svgId": "bg-svg",
-            "svgViewBox": "0 0 620 260",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "260",
-            "svgTitle": "W3 · $BG$ torsors",
-            "outputId": "bg-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"bg-grp\">group $G$:</label>\n    <select id=\"bg-grp\">\n      <option value=\"Z2\">ℤ/2</option>\n      <option value=\"Z3\">ℤ/3</option>\n      <option value=\"S3\">S_3</option>\n    </select>\n    <label for=\"bg-ring\">base ring $R$:</label>\n    <select id=\"bg-ring\">\n      <option value=\"F2\">𝔽₂</option>\n      <option value=\"F3\">𝔽₃</option>\n      <option value=\"F7\">𝔽₇</option>\n      <option value=\"R\">ℝ</option>\n    </select>",
-            "scriptBodyLiteral": "(function(){\n  const svg = $('#bg-svg'), out = $('#bg-out');\n  const selG = $('#bg-grp'), selR = $('#bg-ring');\n  // For cyclic G = Z/n, |H^1(Spec F_q, G)| = gcd(n, q-1) when we use étale cohomology with constant sheaf?\n  // Actually |Hom(Gal(F_q), Z/n)| = #(Z/n whose order divides... the absolute Galois group of F_q is Ẑ, so Hom(Ẑ, Z/n) = Z/n as a set.\n  // So |H^1(Spec F_q, Z/n)_et| = n for any finite field. Simpler: Z/n-torsors on Spec F_q correspond to Z/n-covers, i.e. étale Z/n extensions of F_q, which is unique of each degree dividing n; total count = n.\n  // For S_3 over F_q: H^1(Gal, S_3) (non-abelian) = conjugacy classes of homs from Ẑ to S_3 = conjugacy classes of elements of S_3 = 3 (id, transposition, 3-cycle).\n  // For R: Gal(C/R) = Z/2. Hom(Z/2, Z/n) = elements of order dividing 2, so 2 if n even, 1 if n odd. For S_3: elts of order ≤2 up to conjugacy = 2 (id and transposition).\n  function data(G, R){\n    if(R === 'R'){\n      if(G === 'Z2') return {n:2, classes:['trivial','sign: x²=-1'], aut:['Z/2','Z/2']};\n      if(G === 'Z3') return {n:1, classes:['trivial'], aut:['Z/3']};\n      if(G === 'S3') return {n:2, classes:['trivial','transposition'], aut:['S_3','Z/2']};\n    }\n    // finite field case: Galois group is Ẑ, so Hom to a finite group classified by conjugacy classes of elts (for non-abelian) or all elts (abelian)\n    if(G === 'Z2') return {n:2, classes:['trivial','unique nontrivial Z/2-cover'], aut:['Z/2','Z/2']};\n    if(G === 'Z3') return {n:3, classes:['trivial','Z/3-cover A','Z/3-cover B'], aut:['Z/3','Z/3','Z/3']};\n    if(G === 'S3') return {n:3, classes:['trivial','transposition-type','3-cycle-type'], aut:['S_3','Z/2','Z/3']};\n    return {n:1, classes:['?'], aut:['?']};\n  }\n  function render(){\n    svg.innerHTML='';\n    const d = data(selG.value, selR.value);\n    const n = d.n;\n    const W = 620, cy=100;\n    for(let i=0;i<n;i++){\n      const x = (W/(n+1))*(i+1);\n      drawNode(svg, x, cy, `P_${i+1}`, {r:22, stroke:'var(--yellow)'});\n      // automorphism loop\n      drawLoop(svg, x, cy, 'Aut = '+d.aut[i], 'var(--cyan)', 'bg-l-'+i);\n      // label underneath\n      const t = SVG('text',{x, y:cy+55,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent = d.classes[i];\n      svg.appendChild(t);\n    }\n    const title = SVG('text',{x:310, y:210,'text-anchor':'middle','font-size':13,fill:'var(--ink)'});\n    title.textContent = `iso classes of ${selG.options[selG.selectedIndex].text}-torsors over Spec ${selR.options[selR.selectedIndex].text}: ${n}`;\n    svg.appendChild(title);\n    out.textContent = `π₀(BG(R)) has ${n} element${n===1?'':'s'}. At every object the automorphism group is a form of G.\\nFor G abelian, π₀ = H¹(Spec R, G); for non-abelian G, it is the pointed set of 1-cocycles mod coboundary.`;\n  }\n  selG.addEventListener('change', render);\n  selR.addEventListener('change', render);\n  render();\n})();"
+            "widgetId": "w-sk-squares",
+            "title": "Compare two torsors",
+            "hint": "choose $a$ and $b$; a box is filled if $-1$ or the prime occurs with an odd exponent",
+            "figure": "squares",
+            "controls": "<div class=\"row\"><label for=\"sk-a\">$a$</label><input id=\"sk-a\" type=\"range\" min=\"0\" max=\"19\" step=\"1\" value=\"7\" aria-label=\"The number a\"><span id=\"sk-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sk-b\">$b$</label><input id=\"sk-b\" type=\"range\" min=\"0\" max=\"19\" step=\"1\" value=\"8\" aria-label=\"The number b\"><span id=\"sk-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bg"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>$BG$ has a universal property: maps $T\\to BG$ from a scheme $T$ correspond to $G$-torsors on $T$. In particular $\\Spec\\,k\\to BG$ classifies the trivial torsor and is itself a <strong>smooth surjection</strong> — this will be our model for \"atlas\" in a moment.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $k$ be a field in which $2\\ne0$. Let $a,b\\ne0$ be in $k$. The torsors $x^2=a$ and $y^2=b$ for $\\{1,-1\\}$ are isomorphic exactly if $\\frac ba$ is a square in $k$. Each torsor for this group has this form.</div>\n<p><strong>Proof of the first part.</strong> If $b=ac^2$, then $y=cx$ is an isomorphism. In the other direction an isomorphism sends $\\sqrt a$ to one of the numbers $\\pm\\sqrt b$ and commutes with the change of sign. It also commutes with all symmetries of the algebraic numbers over $k$. So the quotient $c=\\frac{\\sqrt b}{\\sqrt a}$ is fixed by all of them, and it lies in $k$ (we use that $\\sqrt a$ and $\\sqrt b$ are separable). $\\square$</p>\n<p>So the classes of objects of $BG(k)$ are the group $k^*/(k^*)^2$, the numbers modulo squares. And each torsor has exactly two automorphisms, $x\\mapsto x$ and $x\\mapsto-x$. For $k=\\mathbb C$ all numbers are squares. There is one class, with the symmetry group $G$. This is why we say that $BG$ is a point with the group $G$.</p>\n<p>For the field with $p$ elements, $p$ odd, there are two classes, the squares and the non-squares. The weighted number is $\\frac12+\\frac12=1$. With weights $BG$ again has one point!</p>\n<p>Maps from a space $S$ to $BG$ are, by definition, torsors over $S$. This is the classifying space that we could not find in section 2, but now as a stack.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -285,11 +225,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#quotient\">Stacks</a> · Quotient stack [X/G]</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./group-schemes.html#torsors\">$G$-torsors and $H^1(X, G)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#quotient\">Stacks</a> · Quotient stacks $[X/G]$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -298,28 +246,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"quotient\">\n<h2>6. Quotient stacks $[X/G]$</h2>\n<p>Generalise $BG$ by letting a group $G$ act on a scheme $X$ (not just a point). The <strong>quotient stack</strong> $[X/G]$ is defined, like $BG$, through its groupoid of families:</p>\n$$ [X/G](T) \\;=\\; \\Bigl\\{ \\text{pairs } (P \\to T,\\ P \\xrightarrow{\\phi} X) \\;:\\; P \\to T \\text{ is a } G\\text{-torsor},\\ \\phi \\text{ is } G\\text{-equivariant}\\Bigr\\}. $$\n<p>When $X=\\Spec\\,k$ is a point, the $G$-equivariant map $\\phi$ carries no information and we recover $BG(T)=\\{G\\text{-torsors on }T\\}$. When $G$ is the trivial group, a $\\{e\\}$-torsor is just a map $T\\to T$, the equivariant map to $X$ is any morphism $T\\to X$, so $[X/\\{e\\}]=X$ (the stack of maps to $X$). The quotient stack interpolates between these two extremes.</p>\n<div class=\"note\"><strong>Two concrete facts.</strong>\n<ul>\n  <li>If $G$ acts <em>freely</em> on $X$, the quotient stack $[X/G]$ is equivalent to the quotient scheme $X/G$ — no stacky enhancement is needed. Stabilisers only appear when the action has fixed points.</li>\n  <li>The geometric point corresponding to $x\\in X(\\overline{k})$ sits above the image $\\overline{x}\\in (X/G)(\\overline{k})$ with automorphism group equal to the <em>stabiliser</em> $\\mathrm{Stab}_G(x)$. So $[X/G]$ is \"$X/G$ with stabiliser groups re-attached at every orbit\".</li>\n</ul></div>\n<p>A universal-property reading: $X\\to [X/G]$ is itself a $G$-torsor, so $[X/G]$ is the universal target classifying $G$-torsors equipped with an equivariant map to $X$. In particular $[X/G]$ has an atlas given by $X$ itself, and the groupoid presentation is the action groupoid</p>\n$$ G\\times X \\;\\rightrightarrows\\; X, \\qquad (g,x)\\mapsto x \\text{ and } (g,x)\\mapsto g\\cdot x. $$\n<p>Every DM (or Artin) stack is <em>locally</em> of this form: étale-locally on the atlas, a stack looks like $[U/\\Gamma]$ for a finite group $\\Gamma$. So quotient stacks are the building blocks — understand these and you can reason by pulling back to charts. Example: the coarse shape of $\\mathcal{M}_{1,1}$ near $j=0$ is $[\\mathbb{A}^1/\\mu_3]$, and near $j=1728$ it is $[\\mathbb{A}^1/\\mu_2]$.</p>\n"
+          "html": "<section id=\"quotient\">\n<h2>5. Quotients that remember</h2>\n<p>Let the group with $n$ elements act on the plane $\\mathbb C$ by turns: $z\\mapsto\\zeta z$ with $\\zeta^n=1$. The function $w=z^n$ does not change, and two points $z$ have the same $w$ exactly if they lie in one orbit. So the space of orbits is again a plane, with the coordinate $w$. It has no special point at all. But at $z=0$ something is different. In the figure let $w$ go around $0$ and watch $z$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stacks-quotient-stack",
+          "slug": "quotient-planes",
           "params": {
-            "widgetId": "w-quotstack",
-            "title": "The action groupoid: points of [X/G] are orbits, automorphisms are stabilizers",
-            "hint": "pick a G-action; orbits become points, fixed points become stacky"
+            "widgetId": "w-sk-turns",
+            "title": "Walk around the special point",
+            "hint": "choose $n$, the way of $w$ and the distance of $z$ from $0$; the path of $w$ is drawn as a spiral, so that you can count the trips",
+            "figure": "turns",
+            "controls": "<div class=\"row\" id=\"sk-n\" role=\"group\" aria-label=\"The number n of turns in the group\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button></div><div class=\"row\"><label for=\"sk-t\">way</label><input id=\"sk-t\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"2\" aria-label=\"The way of w, in quarter trips\"><span id=\"sk-t-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sk-r\">distance</label><input id=\"sk-r\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The distance of z\"><span id=\"sk-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-quotstack"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The space of orbits does not know that a path around $w=0$ ends at another point of the orbit. We want a quotient that knows it.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $G$ act on $X$. The <strong>quotient stack</strong> $[X/G]$ gives for each $S$ the following groupoid. An object is a $G$-torsor $P\\to S$ together with a map $P\\to X$ that is compatible with the actions of $G$. An arrow is an isomorphism of torsors that is compatible with the maps to $X$.</div>\n<p>This looks strange at first. Here is the idea. A map $S\\to[X/G]$ should give an orbit for each point $s$. The fibre $P_s$ is a copy of $G$, and it is mapped to $X$ onto an orbit. We do not have to choose a point in the orbit.</p>\n<ul>\n  <li>If $X$ is one point, the map $P\\to X$ contains no information. So $[\\text{point}/G]=BG$.</li>\n  <li>Over an algebraically closed field each torsor over a point is trivial, and we get an orbit $Gx$. Its symmetry group is the stabilizer $G_x$.</li>\n  <li>If $G$ acts <em>freely</em>, so that all stabilizers are trivial also in families, there are no symmetries. Then $[X/G]$ is an ordinary quotient $X/G$, in general an <a href=\"./algebraic-spaces.html#definition\">algebraic space</a>.</li>\n</ul>\n<p>The map $X\\to[X/G]$ is itself a $G$-torsor. So $[X/G]$ always looks like a quotient by a free action, even if the action on $X$ has fixed points. In particular, if $X$ is smooth, then we also call $[X/G]$ smooth. And its dimension is $\\dim X-\\dim G$. For a finite $G$ the dimension of $BG$ is $0$. For the multiplicative group $\\mathbb G_m$ of all numbers $t\\ne0$ the dimension of $B\\mathbb G_m$ is $-1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -332,83 +286,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#git-quotient\">Geometric invariant theory</a> · GIT quotients and stability</div>\n    <div><a href=\"./stacks.html#artin\">Stacks</a> · Deligne–Mumford vs. Artin stacks</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#git-quotient\">Geometric invariant theory</a> · GIT quotients and stability</div>\n    <div><a href=\"./stacks.html#artin\">Stacks</a> · Deligne–Mumford stacks and Artin stacks</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "dm",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"dm\">\n<h2>7. Deligne–Mumford stacks</h2>\n<p>Not every stack is geometrically tractable. The <strong>Deligne–Mumford</strong> condition isolates the ones that behave like schemes with finite automorphism groups.</p>\n\n<div class=\"note\"><strong>Operational definition.</strong> A stack $\\mathcal{X}$ (over $\\mathrm{Sch}/S$, say) is a <strong>Deligne–Mumford stack</strong> if\n<ol>\n  <li>the diagonal $\\Delta:\\mathcal{X}\\to\\mathcal{X}\\times_S\\mathcal{X}$ is representable, quasi-compact, and unramified — equivalently, automorphism schemes of objects are finite and unramified;</li>\n  <li>there exists a scheme $X$ and an <em>étale surjection</em> $X\\to\\mathcal{X}$. We call such an $X\\to\\mathcal{X}$ an <strong>étale atlas</strong>.</li>\n</ol>\nIf instead you only have a <em>smooth</em> surjection from a scheme, you get an <strong>Artin</strong> (= algebraic) stack — a larger class that includes $BG$ for positive-dimensional $G$ and is not treated here.</div>\n\n<p>The étale atlas $X\\to\\mathcal{X}$ and its fiber product $X\\times_{\\mathcal{X}} X$ together form a <strong>groupoid in schemes</strong></p>\n$$ X \\times_{\\mathcal{X}} X \\;\\rightrightarrows\\; X, $$\n<p>whose two maps are \"first projection\" and \"second projection\" and whose composition records how patches overlap. A DM stack <em>is</em> such an étale groupoid object, up to Morita equivalence.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-atlas",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-atlas",
-            "title": "W4 · Étale atlas $X \\to \\mathcal{X}$",
-            "hint": "click to reveal the groupoid of overlaps",
-            "svgId": "atlas-svg",
-            "viewBox": "0 0 620 320",
-            "readoutId": "atlas-out",
-            "buttons": [
-              {
-                "label": "show fiber product",
-                "id": "atlas-toggle"
-              },
-              {
-                "label": "reset",
-                "id": "atlas-reset"
-              }
-            ],
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "atlas-svg",
-                "viewBox": "0 0 620 320",
-                "width": 620,
-                "height": 320
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "label": "show fiber product",
-                    "id": "atlas-toggle"
-                  },
-                  {
-                    "label": "reset",
-                    "id": "atlas-reset"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "atlas-out",
-                "content": "A scheme $X$ covering a stack $\\mathcal{X}$ by an étale surjection."
-              }
-            ],
-            "bodyScript": "  const svg = $('#atlas-svg'), out = $('#atlas-out');\n  const bT = $('#atlas-toggle'), bR = $('#atlas-reset');\n  let show = false;\n  function render(){\n    svg.innerHTML='';\n    // stack at bottom as fuzzy oval\n    svg.appendChild(SVG('ellipse',{cx:310,cy:240,rx:180,ry:40,fill:'none',stroke:'var(--violet)','stroke-width':1.5,'stroke-dasharray':'5 3'}));\n    const lX = SVG('text',{x:500,y:245,'font-size':14,fill:'var(--violet)','font-weight':600}); lX.textContent='𝒳'; svg.appendChild(lX);\n    // atlas scheme at top\n    svg.appendChild(SVG('rect',{x:220,y:40,width:180,height:50,rx:6,fill:'none',stroke:'var(--yellow)','stroke-width':1.5}));\n    const lSc = SVG('text',{x:310,y:72,'text-anchor':'middle','font-size':14,fill:'var(--yellow)','font-weight':600}); lSc.textContent='X (scheme)'; svg.appendChild(lSc);\n    drawArrow(svg,[310,92],[310,200],{label:'étale surj.',color:'var(--yellow)',markerId:'at1'});\n    if(show){\n      // fiber product on upper-left\n      svg.appendChild(SVG('rect',{x:40,y:130,width:130,height:45,rx:6,fill:'none',stroke:'var(--cyan)','stroke-width':1.5}));\n      const lF = SVG('text',{x:105,y:158,'text-anchor':'middle','font-size':13,fill:'var(--cyan)','font-weight':600}); lF.textContent='X ×_𝒳 X'; svg.appendChild(lF);\n      // two arrows to X\n      drawArrow(svg,[170,145],[240,70],{label:'pr_1',color:'var(--cyan)',markerId:'at2'});\n      drawArrow(svg,[170,165],[240,78],{label:'pr_2',color:'var(--cyan)',markerId:'at3',curve:-20});\n      // note about automorphisms\n      const note = SVG('text',{x:105,y:210,'text-anchor':'middle','font-size':11,fill:'var(--mute)','font-style':'italic'});\n      note.textContent = 'points = pairs (x,y,φ:π(x)≅π(y))';\n      svg.appendChild(note);\n      out.textContent = 'The fiber product X ×_𝒳 X parametrises pairs of points in X with an isomorphism of their images in 𝒳.\\nFor x = y, these are the automorphisms. For x ≠ y, these record overlap.\\n(X ×_𝒳 X ⇒ X) is the groupoid object presenting 𝒳.';\n    } else {\n      out.textContent = 'A scheme X with an étale surjection to the stack 𝒳. This is an atlas.\\nClick \"show fiber product\" to see the groupoid of overlaps.';\n    }\n  }\n  bT.addEventListener('click',()=>{ show = !show; bT.textContent = show?'hide fiber product':'show fiber product'; render(); });\n  bR.addEventListener('click',()=>{ show = false; bT.textContent = 'show fiber product'; render(); });\n  render();"
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-atlas"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Because the cover is étale, geometric points of $\\mathcal{X}$ have étale-locally trivial automorphism action, i.e. finite automorphism groups. This is exactly the tractability you want.</p>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -417,28 +303,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"artin\">\n<h2>8. Deligne–Mumford vs. Artin</h2>\n<p>What changes if we only insist on a <em>smooth</em> atlas rather than an étale one? We get the broader class of <strong>Artin</strong> (a.k.a. <strong>algebraic</strong>) <strong>stacks</strong>. Every DM stack is Artin; the converse fails precisely when automorphism groups are positive-dimensional.</p>\n<div class=\"note\"><strong>Definitions side by side.</strong>\n<ul>\n  <li><strong>Artin stack.</strong> Diagonal $\\Delta:\\mathcal{X}\\to\\mathcal{X}\\times\\mathcal{X}$ is representable and quasi-compact; there exists a scheme $X$ with a <em>smooth surjection</em> $X\\to\\mathcal{X}$.</li>\n  <li><strong>Deligne–Mumford stack.</strong> Additionally, the diagonal is <em>unramified</em>; equivalently, one can find an <em>étale surjection</em> $X\\to\\mathcal{X}$. This forces automorphism schemes to be <em>finite and unramified</em>, hence $0$-dimensional.</li>\n</ul>\nA one-line slogan: DM ⇔ Artin with $\\dim \\mathrm{Aut}(x) = 0$ at every geometric point $x$.</div>\n<p>Examples clarify the gap.</p>\n<ul>\n  <li>$B\\mu_n$ (finite cyclic group) is DM: the automorphism group $\\mu_n$ is finite.</li>\n  <li>$B\\mathbb{G}_m$ is Artin but not DM: the automorphism group is $\\mathbb{G}_m$, which is one-dimensional. Its coarse space is a point, but its stacky structure encodes every line bundle on the base.</li>\n  <li>The stack of vector bundles $\\mathrm{Bun}_n(C)$ on a smooth projective curve $C$ is Artin (smooth, of dimension $n^2(g-1)$) but not DM: every vector bundle has at least the scalar automorphisms $\\mathbb{G}_m$.</li>\n</ul>\n<p>Formally, Artin stacks sit one rung above DM stacks in a tower that continues upward — $\\infty$-stacks, derived stacks — each step admitting richer automorphism phenomena and more relaxed smoothness data. For this page the takeaway is operational:</p>\n<div class=\"ok\"><strong>When to pick which.</strong> If your moduli problem has finite automorphism groups (stable curves, elliptic curves away from char $2,3$, finite group torsors), aim for DM — you inherit étale-local machinery, coarse moduli spaces, and clean intersection theory. If automorphisms are positive-dimensional (vector bundles, $G$-bundles, quotients by non-free actions of reductive groups), you must be Artin, and you must work with smooth (not étale) atlases throughout.</div>\n"
+          "html": "<section id=\"artin\">\n<h2>6. Two kinds of stacks</h2>\n<p>To do geometry on a stack we need charts. A chart, or <strong>atlas</strong>, is a scheme $U$ with a surjective map $U\\to\\mathcal X$ that is smooth or even étale. Étale means: locally it is an isomorphism in the sense of complex geometry. Smooth allows in addition that the fibres have a positive dimension.</p>\n<div class=\"ok\"><strong>Definition.</strong> A stack $\\mathcal X$ whose diagonal $\\mathcal X\\to\\mathcal X\\times\\mathcal X$ is representable (by algebraic spaces) is\n<ul>\n<li>an <strong>algebraic stack</strong> or <strong>Artin stack</strong> if it has a smooth atlas,</li>\n<li>a <strong>Deligne–Mumford stack</strong> if it has an étale atlas.</li>\n</ul></div>\n<p>The condition on the diagonal says that the isomorphisms between two families form a space. For $[X/G]$ the map $X\\to[X/G]$ is an atlas. Its fibres are copies of $G$. So it is étale if $G$ is finite (as an abstract group), and smooth if $G$ is a smooth group such as $\\mathbb G_m$ or $\\mathrm{GL}_n$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Over an algebraically closed field a quotient stack $[X/G]$ with a smooth group $G$ is a Deligne–Mumford stack exactly if all stabilizers are finite and reduced.</div>\n<p><em>Reduced</em> is a condition only in characteristic $p$. There the group $\\mu_p$ of solutions of $t^p=1$ has only one point, but it is not the trivial group.</p>\n<p>So a group of positive dimension can also give a Deligne–Mumford stack. Let $\\mathbb G_m$ act on the pairs $(x,y)\\ne(0,0)$ by $t\\cdot(x,y)=(t^ax,t^by)$ with whole numbers $a,b\\ge1$, over $\\mathbb C$. The quotient stack is the <strong>weighted projective line</strong> $\\mathbb P(a,b)$. It has three kinds of points. The figure shows how many symmetries they have over $\\mathbb C$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stacks-dm-vs-artin",
+          "slug": "quotient-planes",
           "params": {
-            "widgetId": "w-dmartin",
-            "title": "Deligne–Mumford vs. Artin: it’s the dimension of the automorphism groups",
-            "hint": "pick a stack; finite Aut → DM (étale atlas), positive-dimensional → Artin only"
+            "widgetId": "w-sk-weights",
+            "title": "Choose two weights",
+            "hint": "choose $a$ and $b$",
+            "figure": "weights",
+            "controls": "<div class=\"row\"><label for=\"sk-u\">$a$</label><input id=\"sk-u\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The weight a\"><span id=\"sk-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sk-v\">$b$</label><input id=\"sk-v\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The weight b\"><span id=\"sk-v-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dmartin"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>And here are stacks that are Artin stacks but not Deligne–Mumford stacks.</p>\n<ul>\n  <li>$B\\mathbb G_m$. A torsor for $\\mathbb G_m$ is the same as a line bundle without its zero section. So a map $S\\to B\\mathbb G_m$ is a line bundle on $S$.</li>\n  <li>$[\\mathbb A^1/\\mathbb G_m]$ with the action by multiplication. There are only two orbits, $0$ and everything else. The point $0$ has the symmetry group $\\mathbb G_m$, and the other point has none. A map from $S$ to this stack is a line bundle on $S$ <em>with a section</em>.</li>\n  <li>The stack of all vector bundles of rank $n$ on a curve of genus $g$. Each bundle has at least the automorphisms $v\\mapsto tv$. This stack is smooth and has the dimension $n^2(g-1)$.</li>\n</ul>\n<p>A Deligne–Mumford stack is close to a scheme. If its diagonal is finite, then near each point, on an étale neighbourhood in its coarse space (section 8), it looks like $[U/\\Gamma]$. Here $\\Gamma$ is the finite symmetry group of the point, and $U$ is a scheme that is finite over this neighbourhood.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -451,11 +343,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#coarse\">Stacks</a> · Deligne–Mumford stacks and coarse spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#m11\">Stacks</a> · The stack of elliptic curves</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -464,43 +360,55 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"m11\">\n<h2>9. $\\mathcal{M}_{1,1}$ as a DM stack</h2>\n<p>Finally we can describe the moduli of elliptic curves honestly. $\\mathcal{M}_{1,1}$ is the stack whose $R$-points are the groupoid of elliptic curves $E\\to\\Spec\\,R$ with their isomorphisms. It is a DM stack.</p>\n\n<p>An atlas: fix $N\\ge 3$ prime to the characteristics in sight. The functor \"elliptic curve with full level-$N$ structure\" $\\mathcal{M}_{1,1}(N)$ is already representable by a scheme $Y(N)$ because level-$N$ structure rigidifies (no non-trivial automorphism fixes a level-3 structure). The forgetful map</p>\n$$ Y(N) \\to \\mathcal{M}_{1,1} $$\n<p>is étale and surjective, i.e. an étale atlas, over a base where $N$ is invertible. It is a torsor under $\\mathrm{GL}_2(\\mathbb{Z}/N)$: this group changes the level structure.</p>\n\n<div class=\"note\"><strong>Coarse shadow.</strong> The coarse moduli space of $\\mathcal{M}_{1,1}$ is the $j$-line $\\mathbb{A}^1_j$. Generic points have automorphism group $\\mu_2 = \\{\\pm1\\}$ (the $[-1]$ involution on every elliptic curve). Two points are <em>stacky</em> in the sense that their automorphism group is larger:\n<ul>\n  <li>$j=1728$: $E: y^2=x^3+x$ has $\\mathrm{Aut}(E)=\\mu_4$ (complex multiplication by $\\mathbb{Z}[i]$);</li>\n  <li>$j=0$: $E: y^2=x^3+1$ has $\\mathrm{Aut}(E)=\\mu_6$ (CM by $\\mathbb{Z}[\\zeta_3]$).</li>\n</ul>\nAfter quotienting by the generic $\\mu_2$ you see residual $\\mu_2$ at $j=1728$ and residual $\\mu_3$ at $j=0$: locally $\\mathcal{M}_{1,1}$ looks like $[\\mathbb{A}^1/\\mu_2]$ near $j=1728$ and $[\\mathbb{A}^1/\\mu_3]$ near $j=0$.</div>\n\n"
+          "html": "<section id=\"m11\">\n<h2>7. All elliptic curves</h2>\n<p>Now we can describe the best known example. Let $2$ and $3$ be invertible. Each elliptic curve over a field has an equation $y^2=x^3+ax+b$ with $4a^3+27b^2\\ne0$. Two equations give isomorphic curves exactly if there is a number $u\\ne0$ with</p>\n<p style=\"text-align:center\">$\\displaystyle a'=u^4a,\\qquad b'=u^6b .$</p>\n<p>The isomorphism is $(x,y)\\mapsto(u^2x,u^3y)$. This is an action of $\\mathbb G_m$ with the weights $4$ and $6$! The stabilizer of $(a,b)$ is the group of automorphisms of the curve. Let us count over the field with $p$ elements. The figure has one cell for each pair $(a,b)$. Crossed cells do not give elliptic curves.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "quotient-planes",
           "params": {
-            "widgetId": "w-jline",
-            "title": "W5 · $j$-line with stacky points",
-            "hint": "hover a point to see its automorphism group",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "jline-svg",
-                "viewBox": "0 0 620 200",
-                "width": 620,
-                "height": 200
-              },
-              {
-                "kind": "readout",
-                "id": "jline-out",
-                "content": "The coarse moduli $\\mathbb{A}^1_j$ with the automorphism-group decoration coming from $\\mathcal{M}_{1,1}$."
-              }
-            ],
-            "bodyScript": "  const svg = $('#jline-svg'), out = $('#jline-out');\n  // horizontal line\n  svg.appendChild(SVG('line',{x1:40,y1:110,x2:580,y2:110,stroke:'var(--line)','stroke-width':1.5}));\n  // axis label\n  const axl = SVG('text',{x:600,y:114,'font-size':13,fill:'var(--mute)','font-style':'italic'}); axl.textContent='j'; svg.appendChild(axl);\n  // generic tick marks with Z/2 decoration\n  const ticks = [130,230,330,430,530];\n  for(const x of ticks){\n    svg.appendChild(SVG('circle',{cx:x,cy:110,r:3,fill:'var(--mute)'}));\n  }\n  // stacky point j = 0\n  const p0 = {x:170, y:110, j:'0', aut:'μ_6 (residual μ_3)', col:'var(--pink)'};\n  const p1728 = {x:450, y:110, j:'1728', aut:'μ_4 (residual μ_2)', col:'var(--cyan)'};\n  for(const p of [p0,p1728]){\n    // stacky thickening: dashed small circle\n    svg.appendChild(SVG('circle',{cx:p.x,cy:p.y,r:16,fill:'none',stroke:p.col,'stroke-width':1.5,'stroke-dasharray':'3 2'}));\n    svg.appendChild(SVG('circle',{cx:p.x,cy:p.y,r:5,fill:p.col}));\n    const lab = SVG('text',{x:p.x,y:p.y-24,'text-anchor':'middle','font-size':12,fill:p.col,'font-weight':600});\n    lab.textContent = 'j = '+p.j;\n    svg.appendChild(lab);\n    // hover area\n    const hit = SVG('circle',{cx:p.x,cy:p.y,r:22,fill:'transparent',style:'cursor:pointer'});\n    hit.addEventListener('mouseenter',()=>{ out.textContent = `stacky point j = ${p.j}:  Aut(E) = ${p.aut}.\\nThe stack looks like [A¹/μ_k] locally around this point.`; });\n    hit.addEventListener('mouseleave',()=>{ out.textContent = 'The coarse moduli A¹_j with the automorphism-group decoration coming from ℳ_{1,1}.'; });\n    svg.appendChild(hit);\n  }\n  // generic legend\n  const gen = SVG('text',{x:310,y:170,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n  gen.textContent = 'generic j: Aut = μ₂ (the [−1] map)   —   stacky j=0, j=1728';\n  svg.appendChild(gen);"
+            "widgetId": "w-sk-curves",
+            "title": "Count elliptic curves",
+            "hint": "choose $p$ and tap a cell",
+            "figure": "curves",
+            "controls": "<div class=\"row\" id=\"sk-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-jline"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>All this works over $\\Spec\\,\\mathbb{Z}$: $\\mathcal{M}_{1,1}$ is a Deligne–Mumford stack in every characteristic, because the automorphism group scheme of an elliptic curve over a field is always finite and étale. For an atlas over all of $\\Spec\\,\\mathbb{Z}$ take $Y(3)$ over $\\mathbb{Z}[1/3]$ together with $Y(4)$ over $\\mathbb{Z}[1/2]$. What does change in characteristic $2$ and $3$ are the groups: there $0=1728$, and the curve with this $j$-invariant has $24$ automorphisms in characteristic $2$ and $12$ in characteristic $3$ (over an algebraically closed field). The list above is for all other characteristics.</p>\n</section>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $p\\ge5$ be a prime. The sum of $\\frac1{|\\mathrm{Aut}(E)|}$ over all classes of elliptic curves over the field with $p$ elements is exactly $p$.</div>\n<p><strong>Proof.</strong> The group of all $u\\ne0$ has $p-1$ elements and acts on the pairs. By section 1 the sum is the number of allowed pairs divided by $p-1$. The pairs with $4a^3+27b^2=0$ are $(-3s^2,2s^3)$, one for each number $s$. So there are $p$ of them. We get $\\frac{p^2-p}{p-1}=p$. $\\square$</p>\n<p>Without weights the number of classes is $2p+6$, $2p+2$, $2p+4$ or $2p$, if $p$ has the remainder $1$, $5$, $7$ or $11$ modulo $12$. So there is no single formula.</p>\n<p>In the language of stacks, where $2$ and $3$ are invertible:</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathcal M_{1,1}=\\bigl[\\{(a,b):4a^3+27b^2\\ne0\\}\\,/\\,\\mathbb G_m\\bigr]\\ \\subset\\ \\mathbb P(4,6) .$</p>\n<p>$\\mathcal M_{1,1}$ is the <strong>stack of elliptic curves</strong>. Its dimension is $2-1=1$. The weighted projective line $\\mathbb P(4,6)$ has one more point, the class of $(-3,2)$, and it belongs to a cubic curve with a double point. Over an algebraically closed field the symmetry groups are:</p>\n<ul>\n  <li>$4$ elements if $b=0$, the curve $y^2=x^3+x$ with $j=1728$,</li>\n  <li>$6$ elements if $a=0$, the curve $y^2=x^3+1$ with $j=0$,</li>\n  <li>$2$ elements for all others.</li>\n</ul>\n<p>Over a smaller field some of them may be missing. In the figure with $p=7$ the curves with $b=0$ have only $2$ automorphisms, because $u^4=1$ has only the solutions $\\pm1$ modulo $7$.</p>\n<p>All stabilizers are finite and reduced, and so $\\mathcal M_{1,1}$ is a Deligne–Mumford stack. This is also true where $2$ or $3$ is not invertible, but then one needs other equations. An étale atlas comes from <a href=\"./moduli-spaces.html#level\">level structures</a>: elliptic curves together with a basis of their points of order $N$, for $N\\ge3$ and where $N$ is invertible. Such a pair has no symmetry except the identity.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#j\">The j-invariant and isomorphism classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stacks.html#coarse\">Stacks</a> · Coarse spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "stack-of-elliptic-curves",
+          "html": "<div class=\"quiz\" data-concept=\"stack-of-elliptic-curves\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -509,70 +417,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coarse\">\n<h2>10. Coarse moduli map</h2>\n<p>Even though $\\mathcal{M}_{1,1}$ is not a scheme, it has a best-possible scheme approximation. This is a general fact:</p>\n\n<div class=\"note\"><strong>Keel–Mori (for DM stacks of finite type).</strong> For a DM stack $\\mathcal{X}$ of finite type with finite inertia over a locally Noetherian base $S$, there is a scheme $X$ (the <strong>coarse moduli space</strong>) and a morphism $\\pi:\\mathcal{X}\\to X$ such that:\n<ol>\n  <li>$\\pi$ induces a bijection on geometric points;</li>\n  <li>any map $\\mathcal{X}\\to Y$ to a scheme $Y$ factors uniquely through $\\pi$.</li>\n</ol></div>\n\n<p>For $\\mathcal{X} = \\mathcal{M}_{1,1}$ the coarse moduli is $X = \\mathbb{A}^1_j$. For $\\mathcal{X} = BG$ over a field $k$ the coarse moduli is just $\\Spec\\,k$: a single point with all automorphism data discarded. The coarse map is the mechanism that turns the \"naive\" moduli functor-to-sets back on, and it is why people got so far with coarse spaces before stacks were invented — you are allowed to use them, you just know they are lossy.</p>\n\n"
+          "html": "<section id=\"coarse\">\n<h2>8. What the coarse space forgets</h2>\n<p>Sometimes we want an ordinary space after all. For a stack $\\mathcal X$ the best one is the <strong>coarse space</strong>: a space $X$ with a map $\\pi:\\mathcal X\\to X$ such that</p>\n<ul>\n  <li>over an algebraically closed field the points of $X$ are the classes of points of $\\mathcal X$,</li>\n  <li>each map from $\\mathcal X$ to a space goes through $X$ in exactly one way.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem (Keel and Mori, 1997).</strong> If all symmetry groups of an algebraic stack (locally of finite presentation) form a finite family, then it has a coarse space. In general this is an algebraic space.</div>\n<p>For $\\mathcal M_{1,1}$ the coarse space is a line, with the coordinate</p>\n<p style=\"text-align:center\">$\\displaystyle j=1728\\cdot\\frac{4a^3}{4a^3+27b^2} .$</p>\n<p>It does not change if we replace $a$ by $u^4a$ and $b$ by $u^6b$. For $BG$ it is one point, and for $[\\mathbb C/\\text{turns}]$ it is the plane of $w$. In the figure we see three points of a stack and their images. Change the symmetries.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-coarse",
-          "slug": "button-stepper",
+          "slug": "quotient-planes",
           "params": {
-            "widgetId": "w-coarse",
-            "title": "W6 · Coarse moduli universal property",
-            "hint": "click to factor a scheme-map through the coarse space",
-            "svgId": "coarse-svg",
-            "viewBox": "0 0 620 280",
-            "readoutId": "coarse-out",
-            "buttons": [
-              {
-                "label": "send map through π",
-                "id": "coarse-go"
-              },
-              {
-                "label": "reset",
-                "id": "coarse-reset"
-              }
-            ],
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "coarse-svg",
-                "viewBox": "0 0 620 280",
-                "width": 620,
-                "height": 280
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "label": "send map through π",
-                    "id": "coarse-go"
-                  },
-                  {
-                    "label": "reset",
-                    "id": "coarse-reset"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "coarse-out",
-                "content": "A sample scheme morphism $f:\\mathcal{M}_{1,1}\\to Y$. Since $Y$ is a scheme, $f$ factors uniquely through the coarse space."
-              }
-            ],
-            "bodyScript": "  const svg = $('#coarse-svg'), out = $('#coarse-out');\n  const bGo = $('#coarse-go'), bR = $('#coarse-reset');\n  let step = 0;\n  function render(){\n    svg.innerHTML='';\n    // nodes\n    const mx = {x:140, y:100};\n    const X  = {x:140, y:220};\n    const Y  = {x:460, y:160};\n    // stack\n    svg.appendChild(SVG('ellipse',{cx:mx.x,cy:mx.y,rx:80,ry:28,fill:'none',stroke:'var(--violet)','stroke-width':1.5,'stroke-dasharray':'5 3'}));\n    const lM = SVG('text',{x:mx.x,y:mx.y+5,'text-anchor':'middle','font-size':14,fill:'var(--violet)','font-weight':600}); lM.textContent='ℳ_{1,1}'; svg.appendChild(lM);\n    // coarse\n    svg.appendChild(SVG('rect',{x:mx.x-80,y:X.y-24,width:160,height:48,rx:6,fill:'none',stroke:'var(--yellow)','stroke-width':1.5}));\n    const lX = SVG('text',{x:X.x,y:X.y+5,'text-anchor':'middle','font-size':14,fill:'var(--yellow)','font-weight':600}); lX.textContent='A¹_j'; svg.appendChild(lX);\n    // scheme Y\n    svg.appendChild(SVG('rect',{x:Y.x-50,y:Y.y-24,width:100,height:48,rx:6,fill:'none',stroke:'var(--blue)','stroke-width':1.5}));\n    const lY = SVG('text',{x:Y.x,y:Y.y+5,'text-anchor':'middle','font-size':14,fill:'var(--blue)','font-weight':600}); lY.textContent='Y'; svg.appendChild(lY);\n    // π always\n    drawArrow(svg,[mx.x,mx.y+28],[X.x,X.y-24],{label:'π',color:'var(--green)',markerId:'co1'});\n    // f always\n    drawArrow(svg,[mx.x+80,mx.y],[Y.x-50,Y.y],{label:'f',color:'var(--pink)',markerId:'co2'});\n    if(step >= 1){\n      // factorization\n      drawArrow(svg,[X.x+80,X.y],[Y.x-50,Y.y+10],{label:'∃! f̄',color:'var(--cyan)',markerId:'co3',dash:'6 3'});\n      out.textContent = 'Unique factorization: f = f̄ ∘ π. On points, f̄ sends j ↦ f(any elliptic curve with that j-invariant).';\n    }\n  }\n  bGo.addEventListener('click',()=>{ step = 1; render(); });\n  bR.addEventListener('click',()=>{ step = 0; render(); });\n  render();"
+            "widgetId": "w-sk-forget",
+            "title": "What does the coarse space see?",
+            "hint": "tap a point to change its number of symmetries",
+            "figure": "forget"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-coarse"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two cautions. First, the map $\\pi$ is <em>not</em> globally an isomorphism — over the stacky locus it is a (residual) gerbe whose fiber is the classifying stack $B\\mathrm{Aut}$, so the coarse space forgets the automorphism data even though it agrees with $\\mathcal{X}$ away from that locus. Second, Chow groups, cohomology, and intersection theory of $\\mathcal{X}$ and of its coarse space $X$ differ in a controlled way: for $\\mathcal{M}_{1,1}$ (which is $1$-dimensional, so $\\mathrm{CH}^k=0$ for $k\\ge 2$) the integer Chow ring is $\\mathrm{CH}^*(\\mathcal{M}_{1,1})_{\\mathbb{Z}}=\\mathbb{Z}\\oplus(\\mathbb{Z}/12)\\cdot\\lambda$, equivalently $\\mathbb{Z}[t]/(12t,\\,t^2)$ with $t=\\lambda$ in degree $1$ — not the Chow ring of $\\mathbb{A}^1$.</p>\n\n"
+          "html": "<p>What do we lose? Here are two examples for $\\mathcal M_{1,1}$ over the complex numbers.</p>\n<ul>\n  <li><strong>Line bundles.</strong> On the coarse space, a line, each line bundle is trivial. On $\\mathcal M_{1,1}$ there is a line bundle $\\lambda$ whose fibre at $E$ is the space of holomorphic forms on $E$. It is not trivial. The function $4a^3+27b^2$ has the weight $12$ and no zeros, and it shows that $\\lambda^{12}$ is trivial. Mumford proved that the line bundles on $\\mathcal M_{1,1}$ form exactly the group $\\mathbb Z/12$.</li>\n  <li><strong>Degrees.</strong> A point with $n$ symmetries counts as $\\frac1n$ of a point. On $\\mathbb P(4,6)$ the bundle $\\lambda^{12}$ has the section $a^3$. It is zero with the order $3$ at the point $a=0$, which has $6$ symmetries. So the degree of $\\lambda^{12}$ is $\\frac36=\\frac12$, and the degree of $\\lambda$ is $\\frac1{24}$. The section $b^2$ gives the same: $\\frac24=\\frac12$.</li>\n</ul>\n<p>If we use rational coefficients, much of the difference disappears. If the symmetry groups form a finite family, as in the theorem above, then cohomology with coefficients in $\\mathbb Q$ is the same for $\\mathcal X$ and for its coarse space. This is why people could work with coarse spaces for a long time before stacks were known.</p>\n<p>The idea of this page can be continued. A groupoid has objects and arrows. If there are also arrows between arrows, one gets higher stacks, and one uses <a href=\"./infinity-categories.html\">∞-categories</a> to describe them.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -581,20 +452,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-curves-higher-genus.html#moduli-of-curves-genus-g\">Algebraic curves: higher genus</a> · Moduli of higher-genus curves $\\mathcal{M}_g$</div>\n    <div><a href=\"./algebraic-spaces.html#between-schemes-and-stacks\">Algebraic spaces</a> · Algebraic spaces sit between schemes and DM stacks</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "take",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"take\">\n<h2>11. Takeaways</h2>\n<ul>\n  <li><strong>Slogan.</strong> Schemes : Sets :: Stacks : Groupoids. A stack is a sheaf of groupoids on the étale (or fppf) site.</li>\n  <li><strong>Why they exist.</strong> Moduli problems with non-trivial automorphisms cannot have fine moduli schemes; stacks are the smallest enlargement of $\\mathrm{Sch}$ that admits them.</li>\n  <li><strong>DM stacks.</strong> Automorphism groups are finite; there is an étale atlas $X\\to\\mathcal{X}$. They behave like schemes for most practical purposes — you can do cohomology, Chow theory, deformation theory, intersection numbers.</li>\n  <li><strong>$BG$ and $\\mathcal{M}_{1,1}$.</strong> The two canonical examples. $BG$ is pure automorphism with no moduli; $\\mathcal{M}_{1,1}$ is generic moduli with residual automorphism at two points.</li>\n  <li><strong>Coarse moduli.</strong> Always there (Keel–Mori), always a scheme, always a bijection on points, always lossy about automorphisms.</li>\n  <li><strong>What comes next.</strong> Artin (algebraic) stacks drop \"étale atlas\" to \"smooth atlas\" and accommodate $BG$ for positive-dimensional $G$, $[X/G]$ for non-free actions, and moduli of sheaves. The theory of $\\infty$-stacks pushes the groupoid target to simplicial sets / $\\infty$-groupoids and is the setting for derived algebraic geometry.</li>\n</ul>\n\n<div class=\"ok\"><strong>Mental model.</strong> A DM stack is \"a scheme together with a finite automorphism group attached to each geometric point, glued étale-locally so the gluing data is just the automorphism groupoid of the cover.\" Everything you want to do with schemes still works — you just carry a finite group along at each point.</div>\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     }

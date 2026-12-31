@@ -4,55 +4,102 @@
   "page": "stacks.html",
   "concepts": [
     {
+      "id": "action-groupoid",
+      "title": "Orbits, stabilizers and groupoids",
+      "anchor": "count",
+      "prereqs": [
+        "group-actions-burnside"
+      ],
+      "blurb": "For a group action, orbit times stabilizer is the order of the group. If each orbit counts $\\frac1{|G_x|}$, the total is $\\frac{|X|}{|G|}$. The action groupoid keeps the stabilizers that the set of orbits forgets."
+    },
+    {
       "id": "groupoids-and-descent",
-      "title": "Groupoids, fibered categories, descent",
+      "title": "Families with symmetries",
       "anchor": "fib",
       "prereqs": [
-        "stacky-obstructions",
-        "presheaf-sheaf-axioms"
+        "action-groupoid",
+        "stacky-obstructions"
       ],
-      "blurb": "Stacks encode objects with automorphisms while preserving gluing across covers.",
-      "tags": ["descent", "moduli", "fibration"]
+      "blurb": "If objects have symmetries, families with the same fibres can be different. So one uses the groupoid of families over $S$ and not the set of classes.",
+      "tags": [
+        "descent",
+        "moduli",
+        "fibration"
+      ]
+    },
+    {
+      "id": "stack-descent",
+      "title": "The definition of a stack",
+      "anchor": "descent",
+      "prereqs": [
+        "groupoids-and-descent",
+        "presheaf-sheaf-axioms",
+        "grothendieck-topology"
+      ],
+      "blurb": "A stack is a category fibered in groupoids in which isomorphisms and families can be glued. On triple overlaps the gluings must satisfy $\\varphi_{ik}=\\varphi_{ij}\\varphi_{jk}$."
     },
     {
       "id": "classifying-stacks",
-      "title": "Classifying stacks BG",
+      "title": "Torsors and the classifying stack $BG$",
       "anchor": "bg",
       "prereqs": [
-        "groupoids-and-descent"
+        "stack-descent",
+        "torsors-and-cohomology"
       ],
-      "blurb": "BG packages principal G-bundles functorially and acts as a universal quotient object.",
-      "tags": ["moduli", "group-action", "fibration"]
+      "blurb": "$BG$ gives for each $S$ the groupoid of $G$-torsors over $S$. It is one point with the symmetry group $G$. Over $\\mathbb Q$ the torsors for $\\{1,-1\\}$ are the numbers modulo squares.",
+      "tags": [
+        "moduli",
+        "group-action",
+        "fibration"
+      ]
     },
     {
       "id": "quotient-stack",
-      "title": "Quotient stack [X/G]",
+      "title": "Quotient stacks $[X/G]$",
       "anchor": "quotient",
       "prereqs": [
         "classifying-stacks"
       ],
-      "blurb": "The stack [X/G] records a G-action on X while remembering stabilisers; BG is the case X = point.",
-      "tags": ["group-action", "moduli"]
+      "blurb": "A map $S\\to[X/G]$ is a $G$-torsor $P\\to S$ with a compatible map $P\\to X$. The symmetry group at an orbit is its stabilizer, and the dimension is $\\dim X-\\dim G$.",
+      "tags": [
+        "group-action",
+        "moduli"
+      ]
     },
     {
       "id": "deligne-mumford-vs-artin",
-      "title": "Deligne–Mumford vs. Artin stacks",
+      "title": "Deligne–Mumford stacks and Artin stacks",
       "anchor": "artin",
       "prereqs": [
         "quotient-stack"
       ],
-      "blurb": "Dropping 'étale atlas' to 'smooth atlas' enlarges DM stacks to Artin stacks, accommodating positive-dimensional automorphisms.",
-      "tags": ["classification"]
+      "blurb": "An Artin stack has a smooth atlas, a Deligne–Mumford stack an étale one. For a smooth group $G$, $[X/G]$ is of the second kind exactly if all stabilizers at points over algebraically closed fields are finite and reduced. Example: $\\mathbb P(a,b)$, but not $B\\mathbb G_m$.",
+      "tags": [
+        "classification"
+      ]
+    },
+    {
+      "id": "stack-of-elliptic-curves",
+      "title": "The stack of elliptic curves",
+      "anchor": "m11",
+      "prereqs": [
+        "deligne-mumford-vs-artin",
+        "j-invariant-classification"
+      ],
+      "blurb": "$\\mathcal M_{1,1}$ is the quotient of $\\{4a^3+27b^2\\ne0\\}$ by $\\mathbb G_m$ with the weights $4$ and $6$. Over the field with $p\\ge5$ elements the classes, weighted with $\\frac1{|\\mathrm{Aut}|}$, add up to $p$."
     },
     {
       "id": "dm-stacks-coarse-space",
-      "title": "Deligne–Mumford stacks and coarse spaces",
+      "title": "Coarse spaces",
       "anchor": "coarse",
       "prereqs": [
-        "deligne-mumford-vs-artin"
+        "stack-of-elliptic-curves"
       ],
-      "blurb": "DM stacks model orbifold-like moduli with étale atlases and coarse moduli maps.",
-      "tags": ["moduli", "group-action"]
+      "blurb": "The coarse space keeps the classes of points and forgets the symmetries (Keel and Mori). For $\\mathcal M_{1,1}$ it is the $j$-line. It does not see the line bundle $\\lambda$ or the degree $\\frac1{24}$.",
+      "tags": [
+        "moduli",
+        "group-action"
+      ]
     }
   ]
 }
