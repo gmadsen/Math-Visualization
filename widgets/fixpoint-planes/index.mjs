@@ -1,4 +1,4 @@
-// ABOUTME: Renderer for the algebraic de Rham cohomology page's figures; the figures are in js/figures/fixpoint-planes-scene.mjs.
+// ABOUTME: Renderer for the figures of the page fixed-point-theorems on JSXGraph; they are drawn in js/figures/fixpoint-planes-scene.mjs.
 //
 // No script: the template loads js/figures/fixpoint-planes.mjs on the page (it
 // finds the widgets by data-figure), so renderScript is empty.

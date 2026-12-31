@@ -1,4 +1,4 @@
-// ABOUTME: Renderer for the moduli spaces page's figures; the figures are in js/figures/moduli-planes-scene.mjs.
+// ABOUTME: Renderer for the moduli spaces page's figures on JSXGraph; they are drawn in js/figures/moduli-planes-scene.mjs.
 //
 // No script: the template loads js/figures/moduli-planes.mjs on the page (it
 // finds the widgets by data-figure), so renderScript is empty.

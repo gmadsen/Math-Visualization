@@ -1,4 +1,4 @@
-// ABOUTME: Renderer for the intersection theory page's figures; the figures are in js/figures/chow-planes-scene.mjs.
+// ABOUTME: Renderer for the intersection theory page's figures on JSXGraph; they are drawn in js/figures/chow-planes-scene.mjs.
 //
 // No script: the template loads js/figures/chow-planes.mjs on the page (it
 // finds the widgets by data-figure), so renderScript is empty.
