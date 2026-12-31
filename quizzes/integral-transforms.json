@@ -1,0 +1,330 @@
+{
+  "topic": "integral-transforms",
+  "quizzes": {
+    "kr-kernel": {
+      "title": "Kernels as continuous matrices",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $K(s,t)=st$ and $f(t)=3t$ on $[0,1]$. What is $F(2)=\\int_0^1K(2,t)f(t)\\,dt$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$\\int_0^12t\\cdot3t\\,dt=6\\cdot\\tfrac13=2$.",
+          "hint": "Put $s=2$ into the kernel."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do exponential kernels fit to differential equations?",
+          "choices": [
+            "They are always positive.",
+            "Their integrals are easy.",
+            "Exponential functions are eigenfunctions of the derivative."
+          ],
+          "answer": 2,
+          "explain": "So the derivative becomes a multiplication by a number.",
+          "hint": "What does the derivative do with $e^{st}$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the Mellin transform make easy?",
+          "choices": [
+            "the operation $f(t)\\mapsto f(t+1)$",
+            "the operation $f(t)\\mapsto f(t)^2$",
+            "the operation $f(t)\\mapsto t\\,f'(t)$"
+          ],
+          "answer": 2,
+          "explain": "$t^{-s}$ is an eigenfunction of $t\\tfrac d{dt}$. Shifts belong to Fourier and Laplace.",
+          "hint": "Which operation takes $t^a$ to a multiple of itself?"
+        }
+      ]
+    },
+    "kr-laplace": {
+      "title": "Laplace transform of a function",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the Laplace transform of $e^{2t}$ at $s=7$?",
+          "answer": 0.2,
+          "tol": 1e-06,
+          "explain": "$\\tfrac1{7-2}=\\tfrac15$.",
+          "hint": "The formula is $\\tfrac1{s-a}$."
+        },
+        {
+          "type": "mcq",
+          "q": "A function has the transform $F(s)$ and $f(0)=3$. What is the transform of $f'$?",
+          "choices": [
+            "$s\\,F(s)-3$",
+            "$s\\,F(s)$",
+            "$\\tfrac{F(s)}s$"
+          ],
+          "answer": 0,
+          "explain": "Integration by parts gives the term $-f(0)$.",
+          "hint": "The start value must appear."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function has the transform $\\tfrac1{s(s+1)}$?",
+          "choices": [
+            "$e^{-t}$",
+            "$1-e^{-t}$",
+            "$t\\,e^{-t}$"
+          ],
+          "answer": 1,
+          "explain": "$\\tfrac1{s(s+1)}=\\tfrac1s-\\tfrac1{s+1}$.",
+          "hint": "Split the fraction into two."
+        }
+      ]
+    },
+    "kr-inverse": {
+      "title": "Inversion of the Laplace transform",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "The poles of $F$, a fraction of polynomials, are all simple and lie at $-1$ and at $-3\\pm5i$. What does $f(t)$ look like for large $t$?",
+          "choices": [
+            "It behaves like a multiple of $e^{-t}$.",
+            "It swings with the frequency $5$ and does not fade.",
+            "It grows."
+          ],
+          "answer": 0,
+          "explain": "The part from $-3\\pm5i$ fades like $e^{-3t}$, which is faster.",
+          "hint": "Which pole is farthest to the right?"
+        },
+        {
+          "type": "numeric",
+          "q": "A function starts with $f(t)=4+t+\\cdots$ near $0$. To which number does $s\\,F(s)$ go for $s\\to\\infty$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "By Watson’s lemma $F(s)\\sim\\tfrac4s$.",
+          "hint": "Look at the first term."
+        },
+        {
+          "type": "mcq",
+          "q": "Two continuous functions have the same Laplace transform for all $s>10$. What follows?",
+          "choices": [
+            "They are equal for $t>10$.",
+            "Nothing.",
+            "They are equal."
+          ],
+          "answer": 2,
+          "explain": "This is Lerch’s theorem. Large $s$ is enough.",
+          "hint": "Can one read the table from right to left?"
+        }
+      ]
+    },
+    "kr-mellin": {
+      "title": "Mellin transform and scaling",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The Mellin transform of $f$ at $s=3$ is $16$. What is the Mellin transform of $f(2t)$ at $s=3$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$2^{-3}\\cdot16=2$.",
+          "hint": "Use the factor $a^{-s}$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\int_0^\\infty t^3e^{-t}\\,dt$?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "It is $\\Gamma(4)=3!$.",
+          "hint": "Which $s$ belongs to $t^{s-1}=t^3$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does a pole of $\\mathcal Mf$ at $s=-2$ tell us, if $f$ falls quickly for large $t$ and has a power series at $0$?",
+          "choices": [
+            "$f$ has a zero at $t=2$.",
+            "The power series of $f$ contains $t^2$.",
+            "$f$ grows like $e^{2t}$."
+          ],
+          "answer": 1,
+          "explain": "The residue is the coefficient $a_2$.",
+          "hint": "Compute $\\int_0^1t^{s-1}\\,t^2\\,dt$."
+        }
+      ]
+    },
+    "kr-radon": {
+      "title": "Radon transform and the slice theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does one shadow of $f$, in one direction, determine?",
+          "choices": [
+            "$f$ on one line",
+            "the whole function $f$",
+            "the Fourier transform of $f$ on one line through the origin"
+          ],
+          "answer": 2,
+          "explain": "This is the slice theorem. For the whole function one needs all directions.",
+          "hint": "Read the slice theorem."
+        },
+        {
+          "type": "numeric",
+          "q": "A disc has the radius $5$, and $f=1$ on it and $0$ outside. How long is the shadow integral along a line at the distance $3$ from the center?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "The line cuts the disc in a chord of the length $2\\sqrt{25-9}=8$.",
+          "hint": "Use Pythagoras."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the formula for the inverse contain the factor $|r|$?",
+          "choices": [
+            "It comes from the area element in polar coordinates.",
+            "It makes the integral converge.",
+            "It removes the errors of measurement."
+          ],
+          "answer": 0,
+          "explain": "$du\\,dv=|r|\\,dr\\,d\\theta$. It makes errors with fast ripples even larger.",
+          "hint": "Write $\\int\\int du\\,dv$ in polar coordinates."
+        }
+      ]
+    },
+    "kr-volterra": {
+      "title": "Volterra equations of the second kind",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which function solves $x(t)=1+\\int_0^tx(s)\\,ds$?",
+          "choices": [
+            "$1+t$",
+            "$e^t$",
+            "$\\tfrac1{1-t}$"
+          ],
+          "answer": 1,
+          "explain": "The equation says $x'=x$ and $x(0)=1$. The steps give the series $1+t+\\tfrac{t^2}2+\\cdots$",
+          "hint": "Take the derivative."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $M=2$, $t=1$ and $D=3$. What is the bound $D\\,\\tfrac{(Mt)^n}{n!}$ for $n=3$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$3\\cdot\\tfrac86=4$.",
+          "hint": "$2^3=8$ and $3!=6$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do the steps converge on every interval, however long?",
+          "choices": [
+            "The bound contains $n!$ in the denominator.",
+            "The kernel is small.",
+            "The function $f$ is $0$."
+          ],
+          "answer": 0,
+          "explain": "A factorial wins against every power. The kernel may be large.",
+          "hint": "Look at the bound after $n$ steps."
+        }
+      ]
+    },
+    "kr-fredholm": {
+      "title": "Fredholm equations and their alternative",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "For $K(t,s)=1$ on $[0,1]$, for which $\\lambda$ does $x(t)=\\lambda\\int_0^1x(s)\\,ds$ have a solution that is not $0$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$x$ must be a constant $c$ with $c=\\lambda c$.",
+          "hint": "The right side does not depend on $t$."
+        },
+        {
+          "type": "mcq",
+          "q": "The equation with $f=0$ has only the solution $0$. What follows for the equation with an arbitrary continuous $f$?",
+          "choices": [
+            "It has exactly one solution.",
+            "It may have no solution.",
+            "It has infinitely many solutions."
+          ],
+          "answer": 0,
+          "explain": "This is the alternative. Uniqueness implies existence, as for square matrices.",
+          "hint": "Think of $n$ linear equations with $n$ unknowns."
+        },
+        {
+          "type": "mcq",
+          "q": "For a certain $\\lambda\\ne3$ in the figure the steps move away. What does this say about the equation?",
+          "choices": [
+            "It has no solution.",
+            "Nothing: it still has exactly one solution.",
+            "It has several solutions."
+          ],
+          "answer": 1,
+          "explain": "Only the method fails. One can solve for the number $m=\\int_0^1s\\,x(s)\\,ds$ directly.",
+          "hint": "Look at the blue line in the figure."
+        }
+      ]
+    },
+    "kr-symmetric": {
+      "title": "Symmetric kernels and Green functions",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $K(t,s)=ts$ on $[0,1]$. It has one eigenvalue that is not $0$. What is it? Give a decimal number.",
+          "answer": 0.3333,
+          "tol": 0.001,
+          "explain": "$\\int_0^1ts\\cdot s\\,ds=\\tfrac13t$. The trace $\\int_0^1t^2\\,dt=\\tfrac13$ agrees.",
+          "hint": "Try the function $\\varphi(s)=s$."
+        },
+        {
+          "type": "mcq",
+          "q": "The Green function $G$ of a string is the kernel of which operation?",
+          "choices": [
+            "the second derivative",
+            "the inverse of $-\\tfrac{d^2}{dt^2}$ with fixed ends",
+            "the Fourier transform"
+          ],
+          "answer": 1,
+          "explain": "From the force it gives the shape.",
+          "hint": "What goes in, and what comes out?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the largest eigenvalue of the integral operator with the Green function on $[0,\\pi]$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "They are $\\tfrac1{n^2}$, and $n=1$ gives the largest one.",
+          "hint": "The eigenvalues of $-\\tfrac{d^2}{dt^2}$ are $n^2$."
+        }
+      ]
+    },
+    "kr-first-kind": {
+      "title": "Ill-posed equations of the first kind",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The data $g$ have the error $0.01\\sin200t$. By how much can the answer $x=g'$ be wrong?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "The derivative of the error is $2\\cos200t$.",
+          "hint": "Take the derivative of the error."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a larger $\\alpha$ do in Tikhonov’s method?",
+          "choices": [
+            "The answer fits the data better.",
+            "The answer does not change.",
+            "The answer becomes calmer, but fits the data less well."
+          ],
+          "answer": 2,
+          "explain": "The term $\\alpha\\int x^2$ then weighs more.",
+          "hint": "Which of the two parts becomes more important?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is an equation of the first kind harder than one of the second kind?",
+          "choices": [
+            "The integral nearly deletes fast ripples, and the way back must make them large again.",
+            "It is not linear.",
+            "It never has a solution."
+          ],
+          "answer": 0,
+          "explain": "In an equation of the second kind the unknown also stands alone, outside of the integral.",
+          "hint": "What does an integral do with $\\sin\\omega t$ for large $\\omega$?"
+        }
+      ]
+    }
+  }
+}

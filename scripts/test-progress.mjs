@@ -84,4 +84,35 @@ test('masteredSet agrees with isMastered per id (the equivalence callers rely on
   }
 });
 
+// What the store holds for `id`, as stored (undefined when absent).
+const stored = (mv, id) => mv.load()[id];
+
+test('undoing a change puts back the exact record, whatever its shape, and nothing else', () => {
+  const befores = [undefined, true, { at: 5 }, { v1: true, hard: false, expert: false, at: 5 },
+    { v1: true, hard: true, expert: false, at: 5 }, { v1: true, hard: true, expert: true, at: 5 }];
+  for (const before of befores) {
+    for (const value of [true, false]) {
+      const mv = load(before === undefined ? { other: { v1: true, at: 1 } } : { c: before, other: { v1: true, at: 1 } });
+      const undo = mv.setMastered('c', 'v1', value);
+      assert.equal(mv.isMastered('c', 'v1'), value);
+      mv.setMastered('later', 'hard', true);
+      const later = stored(mv, 'later');
+      assert.equal(undo(), true);
+      assert.deepEqual(stored(mv, 'c'), before);
+      assert.equal('c' in mv.load(), before !== undefined);
+      assert.deepEqual(stored(mv, 'other'), { v1: true, at: 1 });
+      assert.deepEqual(stored(mv, 'later'), later);
+    }
+  }
+});
+
+test('undo leaves a record that has changed since', () => {
+  const mv = load({ c: { v1: true, hard: true, expert: true, at: 5 } });
+  const undo = mv.setMastered('c', 'v1', false);
+  const newer = { v1: true, hard: false, expert: false, at: 9 };
+  mv.save({ ...mv.load(), c: newer });
+  assert.equal(undo(), false);
+  assert.deepEqual(stored(mv, 'c'), newer);
+});
+
 console.log('test-progress: all suites passed');
