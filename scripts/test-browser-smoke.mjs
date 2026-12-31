@@ -174,6 +174,18 @@ const PAGES = [
     quiz: 'regulator',
   },
   {
+    // K-theory, on the teaching patterns.
+    page: 'k-theory.html',
+    interact: [
+      { widget: 'w-kt-glue', drag: '#w-kt-glue-board [data-key="w"]', by: [0, -80] },
+      { widget: 'w-kt-pairs', drag: '#w-kt-pairs-board [data-key="E"]', by: [30, 0] },
+      { widget: 'w-kt-twist', range: '#kt-r' },
+      { widget: 'w-kt-chern', range: '#kt-h' },
+      { widget: 'w-kt-winding', range: '#kt-m' },
+    ],
+    quiz: 'k-vector-bundles',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
