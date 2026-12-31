@@ -1033,13 +1033,24 @@ const PAGES = [
     ],
   },
   {
-    // Analysis / dynamics. vector-field-flow-2d (click releases a particle)
-    // and recurrence-plotter.
+    // Dynamical systems, on the teaching patterns.
     page: 'dynamical-systems.html',
     interact: [
-      { widget: 'w-phase-flow', clickAt: 'svg', at: [0.3, 0.35] },
-      { widget: 'w-logistic-chaos', range: 'input[type=range]' },
+      { widget: 'w-ds-flow', drag: '#w-ds-flow-board [data-key="p"]', by: [32, 0] },
+      { widget: 'w-ds-linear', range: '#li-a' },
+      { widget: 'w-ds-trace', drag: '#w-ds-trace-board [data-key="z"]', by: [-38, 0] },
+      { widget: 'w-ds-cycle', range: '#cy-m' },
+      { widget: 'w-ds-cobweb', range: '#co-r' },
+      { widget: 'w-ds-second', range: '#se-r' },
+      { widget: 'w-ds-bifurcation', click: '#bi-k [data-v="fork"]' },
+      { widget: 'w-ds-chaos', range: '#ch-k' },
+      { widget: 'w-ds-area', range: '#ar-t' },
+      { widget: 'w-ds-section', drag: '#w-ds-section-board [data-key="r"]', by: [30, 0] },
+      { widget: 'w-ds-words', click: '#w-ds-words-board [data-key="d0"]' },
+      { widget: 'w-ds-rotation', click: '#er-k [data-v="golden"]' },
+      { widget: 'w-ds-lorenz', range: '#lo-t' },
     ],
+    quiz: 'dyn-orbits-flows',
   },
   {
     // Level buttons read their level from data-n (HTML lowercases attribute
