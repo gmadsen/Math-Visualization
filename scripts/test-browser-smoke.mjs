@@ -149,6 +149,20 @@ const PAGES = [
     ],
   },
   {
+    // Riemann surfaces. Plane figures of js/figures/riemann-planes.mjs: points to drag, tapped sides and cells, buttons, a slider.
+    page: 'riemann-surfaces.html',
+    interact: [
+      { widget: 'w-rs-charts', click: '#ch-m [data-v="conj"]' },
+      { widget: 'w-sphere', drag: '#w-sphere-board [data-key="B"]', by: [-30, 0] },
+      { widget: 'w-branch', drag: '#w-branch-board [data-key="z"]', by: [0, -28] },
+      { widget: 'w-fold', click: '#w-fold-board [data-key="s2"]' },
+      { widget: 'w-rh', click: '#w-rh-board [data-key="c2"]' },
+      { widget: 'w-uniform', range: '#di-r' },
+      { widget: 'w-div', drag: '#w-div-board [data-key="A"]', by: [30, 0] },
+      { widget: 'w-gaps', click: '#w-gaps-board [data-key="n3"]' },
+    ],
+  },
+  {
     // Lie groups. Plane figures of js/figures/lie-planes.mjs: points to drag, tapped entries, buttons, sliders.
     page: 'lie-groups.html',
     interact: [

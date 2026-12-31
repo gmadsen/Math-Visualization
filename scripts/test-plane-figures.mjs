@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
 import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
 import { EQUATIONS, FIGURES as RINGS, NONZERO, PLANE_CURVES, above, away, bezout, colength, components, depth5, factors, fibreDim, minimal, primes as primeFactors, quotient, times, val } from '../js/figures/ring-planes-scene.mjs';
 import { FIGURES as SCHEMES, TILES, chainOf, cubic, fibre, meet, primesOf, valueAt } from '../js/figures/scheme-planes-scene.mjs';
@@ -25,7 +26,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -156,6 +157,24 @@ test('Galois theory: permutations, automorphisms, fixed fields, derived series, 
   for (const [name, sizes] of Object.entries(CLASSES)) { const G = GROUPS[name], seen = new Set(), out = []; for (const a of G) { if (seen.has(key(a))) continue; const c = new Set(G.map((g) => key(then(then(g, a), inverse(g))))); c.forEach((x) => seen.add(x)); out.push(c.size); } assert.deepEqual(out.sort((a, b) => a - b), sizes); }
   assert.deepEqual([0, 2, 4, 6, 8, 10].map((a) => realRoots(a).length), [1, 1, 3, 3, 3, 3]);
   assert.deepEqual(Array.from({ length: 58 }, (_, i) => i + 3).filter((n) => powerOfTwo(phi(n))), [3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60]); assert.equal(factored(60), '2^2 · 3 · 5');
+});
+
+test('Riemann surfaces: charts, continuation, covers, gluings, hyperbolic polygons, divisors', () => {
+  const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), h = 1e-6;
+  // The arms are the directions of the derivative, by differences.
+  for (const { f, arms } of Object.values(CHANGES)) for (const z of [[1, 0.5], [-0.5, 1], [0, -1.5]]) arms(z).forEach((d, i) => { const a = f(z), b = f(i ? [z[0], z[1] + h] : [z[0] + h, z[1]]); near((b[0] - a[0]) / h, d[0], 1e-4); near((b[1] - a[1]) / h, d[1], 1e-4); });
+  near(angle(...CHANGES.inv.arms([1, 0.5])), 90); near(angle(...CHANGES.conj.arms([1, 0.5])), -90);
+  nearest([1, 1], [1, -1]).forEach((x, i) => near(x, [1, 0][i])); nearest([0, 1], [1, 0]).forEach((x) => near(x, 0.5));
+  // Around a circle of radius r about c, w comes back with the sign (−1)^(roots inside).
+  for (const [roots, c, r, sign] of [[[0], 0, 1, -1], [[1, -1], 0, 2, 1], [[1, -1], 1, 1, -1], [[1, 0, -1], 0, 2, -1], [[1, 0, -1], 0.5, 1, 1]]) { const at = (k) => [c + r * Math.cos((k * Math.PI) / 40), r * Math.sin((k * Math.PI) / 40)], w0 = sheet(at(0), roots); let w = w0; for (let k = 0; k < 80; k++) w = follow(w, at(k), at(k + 1), roots); near(w[0], sign * w0[0]); near(w[1], sign * w0[1]); }
+  assert.equal(hurwitz(2, Array(6).fill([2])), 2); assert.equal(hurwitz(3, [[3], [3], [3]]), 0); assert.equal(hurwitz(4, [[2, 2], [2, 2], [3, 1]]), -2);
+  const kind = (/** @type {string} */ w, /** @type {string} */ b) => { const g = glued(w, [...b].map((x) => x === '1')); return [g.V, g.chi, g.oriented]; };
+  assert.deepEqual(kind('abab', '0011'), [1, 0, true]); assert.deepEqual(kind('abab', '0000'), [2, 1, false]); assert.deepEqual(kind('abab', '0010'), [1, 0, false]); assert.deepEqual(kind('ababcdcd', '00110011'), [1, -2, true]); assert.deepEqual(kind('abcabc', '000111'), [2, 0, true]);
+  // The angle against the angle between two circles perpendicular to the unit circle.
+  for (const [n, r] of [[4, 0.5], [8, 0.84], [12, 0.93]]) { const t = Math.PI / n, d = (1 + r * r) / (2 * r * Math.cos(t)), p = [r, 0], c = [d * Math.cos(t), d * Math.sin(t)], u = [p[0] - c[0], p[1] - c[1]], cos = (u[0] ** 2 - u[1] ** 2) / (u[0] ** 2 + u[1] ** 2); near((Math.acos(-cos) * 180) / Math.PI, corner(n, r), 1e-6); }
+  near(corner(8, 2 ** -0.25) * 8, 360);
+  assert.ok(exists([[2, 5], [5, 0]], [[1, 2], [6, 3]]) && !exists([[2, 5]], [[1, 5]]) && !exists([[2, 5]], []));
+  assert.deepEqual(missing([true, false, true, true, false]), [2, 2]); assert.equal(missing([true, false, false, true, true, false]), null);
 });
 
 test('Lie groups: products, rotations, exponentials, commutators, conjugation, reflections', () => {
