@@ -4,25 +4,47 @@
   "page": "differential-geometry.html",
   "concepts": [
     {
+      "id": "curve-curvature",
+      "title": "Curvature of a curve",
+      "anchor": "curves",
+      "prereqs": [],
+      "blurb": "The curvature $\\kappa$ of a curve is $\\frac1r$ for the circle that fits best. With speed $1$ it tells how fast the direction turns: $T'=\\kappa N$. In space the torsion is needed as well.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "turning-number",
+      "title": "The total turn of a closed curve",
+      "anchor": "turning",
+      "prereqs": [
+        "curve-curvature"
+      ],
+      "blurb": "The integral of the curvature of a closed plane curve is $2\\pi$ times a whole number. For a curve without crossings, driven against the clock, this number is $1$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
       "id": "curves-surfaces-dg",
-      "title": "Curves and surfaces in R^3",
+      "title": "Surfaces and tangent planes",
       "anchor": "surfaces",
       "prereqs": [
         "submanifolds-immersions"
       ],
-      "blurb": "A regular surface $S\\subset\\mathbb{R}^3$ carries local parametrizations $\\mathbf{x}(u,v)$ with linearly independent $\\mathbf{x}_u,\\mathbf{x}_v$, a tangent plane $T_pS$, and a unit normal $\\mathbf{n}$; orientability asks whether $\\mathbf{n}$ can be chosen globally.",
+      "blurb": "A regular surface is described near each point by a smooth map $x(u,v)$ for which $x_u$ and $x_v$ point in different directions. These two vectors span the tangent plane.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "first-second-fundamental",
-      "title": "First/second fundamental forms",
+      "title": "The first fundamental form",
       "anchor": "first",
       "prereqs": [
         "curves-surfaces-dg"
       ],
-      "blurb": "The first form $I = E\\,du^2 + 2F\\,du\\,dv + G\\,dv^2$ records intrinsic length and area; the second form $II$ and its self-adjoint shape operator $S_p = -dN_p$ record how $S$ curves extrinsically in $\\mathbb{R}^3$.",
+      "blurb": "The functions $E=x_u\\cdot x_u$, $F=x_u\\cdot x_v$, $G=x_v\\cdot x_v$ give all lengths, angles and areas on a surface. What depends only on them is called intrinsic.",
       "tags": [
         "foundation",
         "classification"
@@ -30,25 +52,38 @@
     },
     {
       "id": "gauss-map",
-      "title": "Gauss map and shape operator",
+      "title": "Gauss map and Gaussian curvature",
       "anchor": "gauss",
       "prereqs": [
-        "first-second-fundamental"
+        "first-second-fundamental",
+        "curve-curvature"
       ],
-      "blurb": "The unit-normal map n: S → S^2 has differential dN_p = −S_p, the self-adjoint shape operator whose eigenvalues are the principal curvatures and whose determinant is the Gaussian curvature.",
+      "blurb": "The Gauss map sends a point to the unit normal. Its derivative, with a minus sign, is a symmetric map with the principal curvatures $\\kappa_1,\\kappa_2$ as eigenvalues. The Gaussian curvature is $K=\\kappa_1\\kappa_2$.",
       "tags": [
         "foundation",
         "functoriality"
       ]
     },
     {
+      "id": "theorema-egregium",
+      "title": "Theorema Egregium",
+      "anchor": "egregium",
+      "prereqs": [
+        "gauss-map"
+      ],
+      "blurb": "The Gaussian curvature depends only on the lengths on the surface. It does not change if we bend the surface without stretching. So no map of a part of the sphere shows all lengths correctly.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
       "id": "gauss-curvature-geodesics",
-      "title": "Gaussian curvature and geodesics",
+      "title": "Geodesics on a surface",
       "anchor": "geodesics",
       "prereqs": [
         "first-second-fundamental"
       ],
-      "blurb": "Gaussian curvature $K = \\det S_p$ is intrinsic (Theorema Egregium); geodesics satisfy $\\ddot\\gamma^k + \\Gamma^k_{ij}\\dot\\gamma^i\\dot\\gamma^j = 0$ with Christoffel symbols built from $I$, modelling shortest paths on $S$.",
+      "blurb": "A geodesic turns neither to the left nor to the right on the surface. Its equation contains only $E,F,G$ and their derivatives. Shortest paths are geodesics, and short geodesics are shortest paths.",
       "tags": [
         "foundation",
         "classification"
@@ -56,15 +91,41 @@
     },
     {
       "id": "gauss-bonnet",
-      "title": "Gauss–Bonnet theorem",
+      "title": "Triangles and holonomy",
       "anchor": "gaussbonnet",
       "prereqs": [
         "gauss-curvature-geodesics",
         "gauss-map"
       ],
-      "blurb": "Total Gaussian curvature of a closed oriented surface is 2πχ(S): curvature is pinned to topology, with a local version tying K, geodesic curvature, and exterior angles to 2π.",
+      "blurb": "In a triangle with geodesic sides the sum of the angles minus $\\pi$ is the integral of $K$. An arrow that is carried parallel around it comes back turned by this angle.",
       "tags": [
         "compactness"
+      ]
+    },
+    {
+      "id": "total-curvature",
+      "title": "Total curvature and the Euler characteristic",
+      "anchor": "total",
+      "prereqs": [
+        "gauss-bonnet"
+      ],
+      "blurb": "For a closed oriented surface $\\int K\\,dA=2\\pi\\chi$. So the total curvature depends only on the number of holes. For bodies with flat faces the curvature sits at the corners.",
+      "tags": [
+        "classification"
+      ]
+    },
+    {
+      "id": "abstract-metrics",
+      "title": "Riemannian metrics",
+      "anchor": "riemann",
+      "prereqs": [
+        "theorema-egregium",
+        "gauss-bonnet",
+        "tangent-bundle"
+      ],
+      "blurb": "A Riemannian metric is an inner product on each tangent space of a manifold that varies smoothly. The hyperbolic plane has such a metric with $K=-1$, and it is not a surface in our space.",
+      "tags": [
+        "foundation"
       ]
     }
   ]

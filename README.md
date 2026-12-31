@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1924-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1929-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -150,7 +150,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Algebraic topology](https://gmadsen.github.io/Math-Visualization/algebraic-topology.html) — fundamental groups, covers, homology
 - [Smooth manifolds](https://gmadsen.github.io/Math-Visualization/smooth-manifolds.html) — charts, tangent spaces, Lie brackets
 - [Differential forms](https://gmadsen.github.io/Math-Visualization/differential-forms.html) — $k$-forms, wedge, Stokes
-- [Differential geometry](https://gmadsen.github.io/Math-Visualization/differential-geometry.html) — curves, surfaces, Gauss–Bonnet
+- [Differential geometry](https://gmadsen.github.io/Math-Visualization/differential-geometry.html) — curvature and total turn of curves, tangent planes, first fundamental form, Gauss map, Theorema Egregium, geodesics, angles of triangles, holonomy, Gauss–Bonnet, the hyperbolic plane
 - [Riemannian geometry](https://gmadsen.github.io/Math-Visualization/riemannian-geometry.html) — metric, connection, curvature, geodesics
 - [Metric geometry](https://gmadsen.github.io/Math-Visualization/metric-geometry.html) — length spaces and shortest paths, curvature through comparison triangles, cones and polyhedra, fixed points in CAT(0) spaces, thin triangles, Gromov–Hausdorff distance, Lipschitz maps and embeddings
 - [Lie groups & algebras](https://gmadsen.github.io/Math-Visualization/lie-groups.html) — matrix groups, exponential map, root systems

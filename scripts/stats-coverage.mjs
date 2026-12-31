@@ -121,11 +121,8 @@ for (const slug of widgetMeta.keys()) {
 // registry meta gesture.
 //
 // We key strictly on `controls[].type` and only the slider-svg-2d vocabulary
-// (slider/select/numinput/button). `surface-viewer` also carries a `controls`
-// array but keys each entry as `.kind` (orbit/zoom/…), so its entries yield
-// `undefined` here and fall through to its meta gesture ("drag") by design — the
-// unrecognised-type fall-through is what keeps this scoped to slider-svg-2d
-// without hard-coding the slug.
+// (slider/select/numinput/button). Entries of another kind
+// yield `undefined` here and fall through to the slug's meta gesture.
 // Coarse interaction MODE above the fine gesture vocabulary. The fine gesture
 // (slider / click / drag / edit-grid / …) is what a widget literally is; the
 // mode is how the reader's hand moves:

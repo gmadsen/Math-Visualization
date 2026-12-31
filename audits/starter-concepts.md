@@ -16,7 +16,7 @@ reach into upstream foundations or stay within their own cluster.
 | Higher categories & toposes | 54 | 79 | 30 | 5 | 0.556 |
 | Analysis | 333 | 571 | 83 | 129 | 0.249 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
+| Geometry & topology | 211 | 340 | 54 | 120 | 0.256 |
 | Number theory | 172 | 231 | 76 | 43 | 0.442 |
 | Modular forms & L-functions | 116 | 174 | 63 | 39 | 0.543 |
 | Algebraic geometry | 236 | 357 | 85 | 39 | 0.360 |
@@ -25,7 +25,7 @@ reach into upstream foundations or stay within their own cluster.
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
 | Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
-## EMPTY — concepts with no prereqs (9)
+## EMPTY — concepts with no prereqs (10)
 
 Concepts whose `prereqs` field is `[]` and whose owning topic is *not*
 a foundation/prereq topic. Almost always indicates a missing cross-
@@ -39,6 +39,7 @@ at brand-new progress alongside genuine entry points like
 | advanced-complex-analysis | `aca-overview` | The graduate landscape |
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
 | convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
+| differential-geometry | `curve-curvature` | Curvature of a curve |
 | discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
 | discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
