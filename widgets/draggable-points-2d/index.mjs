@@ -83,7 +83,7 @@ export function renderScript(params) {
     `      for(const k in a) h.setAttribute(k,a[k]);\n` +
     `      h.addEventListener('keydown',function(ev){ onKey(ev,p); }); }\n` +
     `    HL.appendChild(h);\n` +
-    `    if(!pinned){ ring=SVG('circle',{'class':'drag-ring',cx:p.x,cy:p.y,r:r+4}); HL.appendChild(ring); }\n` +
+    `    if(!pinned){ ring=SVG('circle',{'class':'drag-ring',fill:'none',cx:p.x,cy:p.y,r:r+4}); HL.appendChild(ring); }\n` +
     `    let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }\n` +
     `    handles.push({h:h,ring:ring,lab:lab,p:p,r:r});\n` +
     `    // The press takes focus, so the arrow keys carry on from the drag.\n` +
