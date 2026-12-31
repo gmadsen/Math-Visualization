@@ -14,7 +14,7 @@ reach into upstream foundations or stay within their own cluster.
 | Logic & Foundations | 76 | 108 | 15 | 32 | 0.197 |
 | Algebra & homological | 202 | 310 | 29 | 159 | 0.144 |
 | Higher categories & toposes | 54 | 79 | 30 | 5 | 0.556 |
-| Analysis | 333 | 571 | 83 | 129 | 0.249 |
+| Analysis | 335 | 567 | 83 | 129 | 0.248 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
 | Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
 | Number theory | 174 | 231 | 76 | 46 | 0.437 |

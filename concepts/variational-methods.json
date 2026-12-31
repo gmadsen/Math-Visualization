@@ -5,83 +5,101 @@
   "concepts": [
     {
       "id": "vm-functional-derivative",
-      "title": "Functional derivative",
+      "title": "The first variation",
       "anchor": "functional-derivative",
       "prereqs": [
-        "banach-hilbert-spaces",
-        "bounded-operators-fa",
-        "lp-spaces"
+        "banach-hilbert-spaces"
       ],
-      "blurb": "$\\delta J/\\delta u$ measures the linear response of a functional to a perturbation; the Gateaux directional derivative $\\lim_{\\varepsilon\\to 0}(J(u+\\varepsilon h)-J(u))/\\varepsilon$ upgrades to a Fréchet derivative when the linear part dominates uniformly in $h$.",
+      "blurb": "A functional gives a number for each function. Its first variation $J'(u)[h]$ is the derivative of $J(u+\\varepsilon h)$ at $\\varepsilon=0$. If it is $0$ for all allowed $h$, then $u$ is stationary. Each minimum is stationary.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "vm-euler-lagrange",
-      "title": "Euler–Lagrange equations",
+      "title": "The Euler–Lagrange equation",
       "anchor": "euler-lagrange",
       "prereqs": [
-        "vm-functional-derivative",
-        "lp-spaces"
+        "vm-functional-derivative"
       ],
-      "blurb": "Stationarity of $J(u)=\\int L(x,u,u')\\,dx$ against compactly-supported variations forces $\\frac{d}{dx}\\partial_{u'}L = \\partial_u L$; the necessary condition every classical minimiser must satisfy.",
+      "blurb": "For $J(u)=\\int L(x,u,u')\\,dx$ the stationary functions are the solutions of $\\frac{d}{dx}L_{u'}=L_u$. If $L$ does not depend on $x$, then $u'L_{u'}-L$ is constant.",
       "tags": [
         "universal-property"
       ]
     },
     {
+      "id": "vm-second-variation",
+      "title": "The second variation",
+      "anchor": "second-variation",
+      "prereqs": [
+        "vm-euler-lagrange"
+      ],
+      "blurb": "At a minimum the second variation $J''(u)[h,h]$ is not negative in any direction. For $L_{u'u'}>0$ it stays positive up to the first conjugate point, where neighbouring solutions meet again.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
       "id": "vm-direct-method",
-      "title": "Direct method (Tonelli)",
+      "title": "The direct method",
       "anchor": "direct-method",
       "prereqs": [
-        "vm-functional-derivative",
-        "convergence-theorems",
-        "banach-hilbert-spaces",
-        "pde-weak-solutions"
+        "vm-euler-lagrange",
+        "weak-topology",
+        "sobolev-spaces-wkp"
       ],
-      "blurb": "Coercivity bounds a minimising sequence in a reflexive space; weak compactness extracts a subsequential limit; weak lower-semicontinuity ($J(u)\\le\\liminf J(u_k)$) certifies it as a minimiser. The blueprint behind every modern existence theorem in calculus of variations.",
+      "blurb": "A minimum exists if $L$ is convex in $u'$ and grows faster than linearly in $u'$: take functions with smaller and smaller values, and pass to a weak limit. Without convexity a minimum can be missing.",
+      "tags": [
+        "compactness"
+      ]
+    },
+    {
+      "id": "vm-gamma-convergence",
+      "title": "Gamma-convergence",
+      "anchor": "gamma-convergence",
+      "prereqs": [
+        "vm-direct-method"
+      ],
+      "blurb": "$F_\\varepsilon$ $\\Gamma$-converges to $F$ if no approximation of $u$ is cheaper than $F(u)$ in the limit, and some approximation reaches it. Then limits of minima are minima of $F$.",
       "tags": [
         "compactness"
       ]
     },
     {
       "id": "vm-mountain-pass",
-      "title": "Mountain-pass theorem",
+      "title": "The mountain pass theorem",
       "anchor": "mountain-pass",
       "prereqs": [
-        "vm-functional-derivative",
-        "vm-direct-method",
-        "bounded-operators-fa"
+        "vm-second-variation",
+        "vm-direct-method"
       ],
-      "blurb": "Ambrosetti–Rabinowitz: if $J$ has a local min at the origin and dips below it at some far point, the saddle-height $c=\\inf_\\gamma\\max_t J(\\gamma(t))$ over connecting paths is a critical value — provided the Palais–Smale compactness condition holds.",
+      "blurb": "Between two valleys of a functional there is a stationary point at the height of the lowest possible path, if the condition of Palais and Smale holds. It is in general not a minimum.",
       "tags": [
         "compactness"
       ]
     },
     {
       "id": "vm-isoperimetric",
-      "title": "Isoperimetric inequality",
+      "title": "The isoperimetric inequality",
       "anchor": "isoperimetric",
       "prereqs": [
         "vm-direct-method",
         "vm-euler-lagrange"
       ],
-      "blurb": "Among planar regions of fixed perimeter $L$, the disk uniquely maximises area: $4\\pi A\\le L^2$. The Euler–Lagrange analysis gives constant geodesic curvature, and a calibration argument certifies the disk as the global optimum — the soap-bubble principle.",
+      "blurb": "A closed curve of length $\\ell$ surrounds at most the area $\\frac{\\ell^2}{4\\pi}$, and only the circle reaches it. Steiner's hinge shows that other curves can be improved.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "vm-applications",
-      "title": "Applications: geodesics, minimal surfaces, gauge theory",
+      "title": "Soap films and minimal surfaces",
       "anchor": "applications",
       "prereqs": [
-        "vm-euler-lagrange",
-        "vm-direct-method",
-        "pde-existence-and-regularity"
+        "vm-second-variation",
+        "vm-gamma-convergence"
       ],
-      "blurb": "Geodesics minimise arc-length and satisfy $\\nabla_{\\dot\\gamma}\\dot\\gamma=0$; Plateau's problem produces minimal surfaces with $H=0$; thin elastic plates minimise bending energy $\\int|\\Delta u|^2$; Yang–Mills connections are critical points of $\\int|F_A|^2$. All of physics is a stationarity condition.",
+      "blurb": "Minimal surfaces, geodesics, harmonic functions and Yang–Mills fields are stationary for a functional. Between two rings there are two films, or none if the rings are too far apart.",
       "tags": [
         "universal-property"
       ]
