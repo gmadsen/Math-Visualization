@@ -1093,6 +1093,56 @@ const PAGES = [
     quiz: 'worldsheet-action',
   },
   {
+    // Spectral theory, on the teaching patterns.
+    page: 'spectral-theory.html',
+    interact: [
+      { widget: 'w-sp-almost', drag: '#w-sp-almost-board [data-key="c"]', by: [40, 0] },
+      { widget: 'w-sp-disk', drag: '#w-sp-disk-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-sp-terms', range: '#sc-n' },
+      { widget: 'w-sp-share', drag: '#w-sp-share-board [data-key="e1"]', by: [22, 0] },
+      { widget: 'w-sp-phase', range: '#se-t' },
+      { widget: 'w-sp-index', drag: '#w-sp-index-board [data-key="z"]', by: [-50, 0] },
+      { widget: 'w-sp-sums', range: '#sg-a' },
+      { widget: 'w-sp-drum', click: '#sh-k [data-v="2"]' },
+      { widget: 'w-sp-box', range: '#si-t' },
+    ],
+    quiz: 'st-self-adjoint-spectrum',
+  },
+  {
+    // Heights in arithmetic geometry, on the teaching patterns.
+    page: 'heights-arithmetic-geometry.html',
+    interact: [
+      { widget: 'w-ht-local', range: '#ha-i' },
+      { widget: 'w-ht-list', click: '#hb-d [data-v="1"]' },
+      { widget: 'w-ht-map', range: '#hc-a' },
+      { widget: 'w-ht-tate', click: '#hd-p [data-v="t"]' },
+      { widget: 'w-ht-roots', range: '#he-b' },
+      { widget: 'w-ht-count', click: '#hf-c [data-v="e"]' },
+      { widget: 'w-ht-metric', drag: '#w-ht-metric-board [data-key="s"]', by: [40, 0] },
+      { widget: 'w-ht-descent', click: '#hh-q [data-v="10"]' },
+      { widget: 'w-ht-abc', range: '#hi-c' },
+      { widget: 'w-ht-orbit', range: '#hj-n' },
+    ],
+    quiz: 'logarithmic-height-northcott',
+  },
+  {
+    // Quadratic reciprocity, on the teaching patterns.
+    page: 'quadratic-reciprocity.html',
+    interact: [
+      { widget: 'w-qr-rows', click: '#qa-m [data-v="20"]' },
+      { widget: 'w-qr-wheel', range: '#qb-g' },
+      { widget: 'w-qr-squares', drag: '#w-qr-squares-board [data-key="a"]', by: [0, -40] },
+      { widget: 'w-qr-roots', range: '#qd-x' },
+      { widget: 'w-qr-half', click: '#qe-p [data-v="17"]' },
+      { widget: 'w-qr-rect', range: '#qf-p' },
+      { widget: 'w-qr-circle', click: '#qg-a [data-v="-3"]' },
+      { widget: 'w-qr-grid', drag: '#w-qr-grid-board [data-key="a"]', by: [40, 0] },
+      { widget: 'w-qr-machine', click: '#qi-r [data-v="flip"]' },
+      { widget: 'w-qr-sum', range: '#qj-p' },
+    ],
+    quiz: 'legendre-symbol',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -1212,6 +1262,67 @@ const PAGES = [
       { widget: 'w-sp-cloud', click: '#cl-k [data-v="square"]' },
     ],
     quiz: 'sp-filtrations',
+  },
+  {
+    // Random matrix theory. Plane figures of js/figures/eigen-planes.mjs.
+    page: 'random-matrix-theory.html',
+    interact: [
+      { widget: 'w-rm-pair', drag: '#w-rm-pair-board [data-key="z"]', by: [30, 0] },
+      { widget: 'w-rm-surmise', click: '#su-b [data-v="2"]' },
+      { widget: 'w-rm-semi', click: '#se-k [data-v="sign"]' },
+      { widget: 'w-rm-data', range: '#da-n' },
+      { widget: 'w-rm-edge', drag: '#w-rm-edge-board [data-key="s"]', by: [-40, 0] },
+      { widget: 'w-rm-climb', click: '#w-rm-climb-board [data-key="p2"]' },
+      { widget: 'w-rm-free', click: '#fr-k [data-v="turned"]' },
+      { widget: 'w-rm-gaps', click: '#ga-k [data-v="sign"]' },
+      { widget: 'w-rm-zeros', click: '#ze-k [data-v="zeta"]' },
+    ],
+    quiz: 'rmt-ensembles',
+  },
+  {
+    // Mathematical biology. Plane figures of js/figures/life-planes.mjs.
+    page: 'mathematical-biology.html',
+    interact: [
+      { widget: 'w-life-drift', range: '#dr-n' },
+      { widget: 'w-life-moran', range: '#mo-r' },
+      { widget: 'w-life-limit', range: '#li-n' },
+      { widget: 'w-life-tree', click: '#tr-go [data-v="new"]' },
+      { widget: 'w-life-web', click: '#we-go [data-v="go"]' },
+      { widget: 'w-life-crowd', range: '#cr-e' },
+      { widget: 'w-life-game', drag: '#w-life-game-board [data-key="p"]', by: [20, -10] },
+      { widget: 'w-life-load', drag: '#w-life-load-board [data-key="q"]', by: [0, -40] },
+    ],
+    quiz: 'mb-wright-fisher',
+  },
+  {
+    // Kernel methods. Plane figures of js/figures/kernel-planes.mjs.
+    page: 'kernel-methods-and-rkhs.html',
+    interact: [
+      { widget: 'w-kern-lift', click: '#lf-u [data-v="yes"]' },
+      { widget: 'w-kern-gram', drag: '#w-kern-gram-board [data-key="p0"]', by: [40, 0] },
+      { widget: 'w-kern-extra', range: '#ex-t' },
+      { widget: 'w-kern-ridge', range: '#ri-l' },
+      { widget: 'w-kern-margin', drag: '#w-kern-margin-board [data-key="l"]', by: [0, 40] },
+      { widget: 'w-kern-bend', click: '#be-k [data-v="bell"]' },
+      { widget: 'w-kern-gauss', drag: '#w-kern-gauss-board [data-key="m0"]', by: [0, -20] },
+      { widget: 'w-kern-waves', range: '#wa-d' },
+    ],
+    quiz: 'km-kernels',
+  },
+  {
+    // Graphical models. Plane figures of js/figures/graph-planes.mjs.
+    page: 'probabilistic-graphical-models.html',
+    interact: [
+      { widget: 'w-pgm-middle', click: '#mi-m [data-v="yes"]' },
+      { widget: 'w-pgm-paths', click: '#w-pgm-paths-board [data-key="n2"]' },
+      { widget: 'w-pgm-grid', range: '#gr-w' },
+      { widget: 'w-pgm-order', click: '#w-pgm-order-board [data-key="n1"]' },
+      { widget: 'w-pgm-messages', range: '#me-t' },
+      { widget: 'w-pgm-bound', drag: '#w-pgm-bound-board [data-key="q"]', by: [-60, 0] },
+      { widget: 'w-pgm-tilt', range: '#ti-r' },
+      { widget: 'w-pgm-runs', click: '#ru-d [data-v="d"]' },
+    ],
+    quiz: 'pgm-bayes-nets',
   },
   {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
