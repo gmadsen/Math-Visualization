@@ -5,38 +5,61 @@
       "title": "Cramér's theorem",
       "questions": [
         {
+          "type": "numeric",
+          "q": "The rate at $x$ is $I(x)=0.05$. How large must $n$ be so that the bound $e^{-n\\,I(x)}$ is $e^{-10}$?",
+          "answer": 200,
+          "tol": 0.000001,
+          "explain": "$0.05\\cdot200=10$."
+        },
+        {
           "type": "mcq",
-          "q": "For i.i.d. $X_i$ with $\\Lambda(\\theta)=\\log\\mathbb{E}[e^{\\theta X_1}]$, Cramér's theorem says the rate function is:",
+          "q": "What does Cramér's theorem describe?",
           "choices": [
-            "$I(x)=\\Lambda(x)$",
-            "$I(x)=\\sup_{\\theta}\\{\\theta x-\\Lambda(\\theta)\\}$",
-            "$I(x)=\\Lambda(x)-x$",
-            "$I(x)=\\inf_{\\theta}\\{\\theta x+\\Lambda(\\theta)\\}$"
+            "The most probable value of the mean",
+            "The probability that a single value is large",
+            "How fast the probability of a rare mean goes to $0$",
+            "How many data are normal"
           ],
-          "answer": 1,
-          "hint": "It is the Legendre–Fenchel transform of $\\Lambda$.",
-          "explain": "Cramér's theorem states $\\frac{1}{n}\\log\\mathbb{P}(\\bar X_n\\ge x)\\to -I(x)$ where $I(x)=\\Lambda^*(x)=\\sup_\\theta\\{\\theta x-\\Lambda(\\theta)\\}$ is the Legendre transform of the log-MGF."
+          "answer": 2,
+          "explain": "The probability that $\\bar X_n$ is at least $x\\gt\\mu$ falls like $e^{-n\\,I(x)}$."
         },
         {
           "type": "numeric",
-          "q": "Let $X_i\\sim\\mathcal{N}(0,1)$. Compute the Cramér rate function at $x=2$, i.e. $I(2)$.",
-          "answer": 2.0,
-          "tol": 0.01,
-          "hint": "For the standard normal, $\\Lambda(\\theta)=\\theta^2/2$, so $I(x)=x^2/2$.",
-          "explain": "$\\Lambda(\\theta)=\\log\\mathbb{E}[e^{\\theta X}]=\\theta^2/2$. Maximising $\\theta x-\\theta^2/2$ in $\\theta$ gives $\\theta^*=x$ and $I(x)=x^2/2$. At $x=2$: $I(2)=2$."
+          "q": "$X$ is normal with the mean $0$ and the variance $4$, so $\\Lambda(\\theta)=2\\theta^2$. What is $I(2)$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "$2\\theta-2\\theta^2$ is largest for $\\theta=\\frac12$, with the value $\\frac12$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A fair coin shows $0$ or $1$. What is $I(1)$, to three decimals?",
+          "answer": 0.693,
+          "tol": 0.0006,
+          "explain": "$n$ heads in $n$ throws have the probability $2^{-n}=e^{-n\\ln2}$.",
+          "hint": "What is the probability that all $n$ throws show heads?"
         },
         {
           "type": "mcq",
-          "q": "Cramér's theorem requires which condition on the distribution of $X_1$?",
+          "q": "Why does the proof of the lower bound use the tilted distribution?",
           "choices": [
-            "Bounded support",
-            "Finite variance",
-            "$\\Lambda(\\theta)<\\infty$ in a neighbourhood of $0$",
-            "Symmetric density"
+            "Under it the mean $x$ is normal and no longer rare.",
+            "It makes all values equally probable.",
+            "It has a smaller variance.",
+            "It has no large values."
           ],
-          "answer": 2,
-          "hint": "We need exponential moments to even define the Legendre transform.",
-          "explain": "The classical statement requires the log-MGF $\\Lambda(\\theta)$ to be finite in an open neighbourhood of the origin (the so-called Cramér condition). Heavy-tailed laws like Cauchy fail this and have no Cramér-style LDP."
+          "answer": 0,
+          "explain": "The tilted distribution has the mean $x$. So the event is easy, and the change of the probabilities gives the factor $e^{-n\\,I(x)}$.",
+          "hint": "What is the mean of the tilted distribution?"
+        },
+        {
+          "type": "numeric",
+          "q": "The variable $X$ is $1$ or $-1$, each with the probability $\\frac12$. For which $\\theta$ is $\\theta x-\\Lambda(\\theta)$ largest if $x=0.6$, to three decimals? (Here $\\Lambda'(\\theta)=\\frac{e^\\theta-e^{-\\theta}}{e^\\theta+e^{-\\theta}}$.)",
+          "answer": 0.693,
+          "tol": 0.0006,
+          "explain": "$\\frac{u^2-1}{u^2+1}=0.6$ with $u=e^\\theta$ gives $u^2=4$, so $\\theta=\\ln2$.",
+          "hint": "Put $u=e^\\theta$ and solve $\\Lambda'(\\theta)=0.6$."
         }
       ]
     },
@@ -45,37 +68,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A rate function $I$ produced as a Legendre transform of a convex log-MGF must be:",
+          "q": "Where is the rate function $0$, if $\\Lambda$ is finite around $0$?",
           "choices": [
-            "Concave",
-            "Convex and lower semicontinuous",
-            "Bounded",
-            "Differentiable everywhere"
+            "Everywhere near the mean",
+            "Only at $x=0$",
+            "At the largest value of $X$",
+            "Only at the mean"
           ],
-          "answer": 1,
-          "hint": "Legendre transforms of convex functions are convex; the sup of affine functions is lsc.",
-          "explain": "Since $\\Lambda(\\theta)$ is convex, its Legendre transform $I=\\Lambda^*$ is the supremum of affine functions $\\theta\\mapsto\\theta x-\\Lambda(\\theta)$ — hence convex and lower semicontinuous. It need not be bounded or differentiable."
+          "answer": 3,
+          "explain": "By the law of large numbers the mean of the data is near $\\mu$. All other values become exponentially rare."
         },
         {
           "type": "numeric",
-          "q": "For $X_i\\sim\\text{Bernoulli}(1/2)$, the rate function is $I(x)=x\\log(2x)+(1-x)\\log(2(1-x))$ on $[0,1]$. Compute $I(0.75)$ in nats (round to 3 decimals).",
-          "answer": 0.13,
-          "tol": 0.01,
-          "hint": "$I(x)$ is the KL divergence $H(\\text{Ber}(x)\\,\\|\\,\\text{Ber}(1/2))$. Plug $x=0.75$.",
-          "explain": "$I(0.75)=0.75\\log(1.5)+0.25\\log(0.5)=0.75\\cdot 0.4055-0.25\\cdot 0.6931\\approx 0.3041-0.1733\\approx 0.1308$ nats."
+          "q": "For waiting times $I(x)=x-1-\\ln x$. What is $I(3)$, to three decimals? ($\\ln3\\approx1.0986$)",
+          "answer": 0.901,
+          "tol": 0.0006,
+          "explain": "$2-1.0986=0.9014$."
         },
         {
           "type": "mcq",
-          "q": "At which point does a rate function $I$ for the empirical mean of i.i.d. $X_i$ with mean $\\mu$ vanish?",
+          "q": "What does $I(x)=\\infty$ mean for a coin and $x=1.2$?",
           "choices": [
-            "$x=0$",
-            "$x=\\mu$",
-            "$x=\\mathbb{E}[X^2]$",
-            "Nowhere — $I>0$ always"
+            "The mean $1.2$ is very probable.",
+            "The mean of the data can never be $1.2$ or more.",
+            "The formula is not correct there.",
+            "The variance is infinite."
           ],
           "answer": 1,
-          "hint": "The LLN says $\\bar X_n\\to\\mu$ — so deviations from $\\mu$ are not large.",
-          "explain": "By the law of large numbers $\\bar X_n\\to\\mu$ a.s., so $\\mathbb{P}(\\bar X_n\\approx\\mu)\\to 1$ and the exponential rate vanishes. Equivalently, $\\theta=0$ achieves the sup in $\\theta\\mu-\\Lambda(\\theta)$ since $\\Lambda'(0)=\\mu$."
+          "explain": "All values are $0$ or $1$, so the mean is at most $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Close to its mean a rate function is about $2(x-\\mu)^2$. What is the variance of $X$?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "$\\frac1{2\\sigma^2}=2$, so $\\sigma^2=\\frac14$. This is the fair coin.",
+          "hint": "Compare with $\\frac{(x-\\mu)^2}{2\\sigma^2}$."
+        },
+        {
+          "type": "numeric",
+          "q": "For normal data with the mean $0$ and the variance $1$, what is the rate of the event that $\\bar X_n\\le-1$ or $\\bar X_n\\ge2$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The smallest value of $\\frac{x^2}2$ on this set is at $x=-1$. The other part is much less probable.",
+          "hint": "Only the smallest value of $I$ on the set counts."
+        },
+        {
+          "type": "mcq",
+          "q": "$Y_n$ has the rate function $I(y)=\\frac{y^2}2$ on $\\mathbb R$. What is the rate function of $Y_n^2$ at $z\\ge0$?",
+          "choices": [
+            "$\\frac{z^2}2$",
+            "$\\frac z2$",
+            "$\\frac{z^4}2$",
+            "$z$"
+          ],
+          "answer": 1,
+          "explain": "$y^2=z$ for $y=\\pm\\sqrt z$, and both have $I(y)=\\frac z2$.",
+          "hint": "Which $y$ have $y^2=z$?"
         }
       ]
     },
@@ -84,37 +135,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Sanov's theorem identifies the rate function for the empirical distribution $L_n$ of i.i.d. samples from $\\mu$ as:",
+          "q": "What is $L_n$ in Sanov's theorem?",
           "choices": [
-            "Total variation $\\|\\nu-\\mu\\|_{TV}$",
-            "Wasserstein distance $W_2(\\nu,\\mu)$",
-            "KL divergence $H(\\nu\\,\\|\\,\\mu)=\\int\\log(d\\nu/d\\mu)\\,d\\nu$",
-            "Hellinger distance"
+            "The mean of the data",
+            "The shares of the values among the first $n$ data",
+            "The most probable value",
+            "The logarithm of the probability"
           ],
-          "answer": 2,
-          "hint": "The exponential family / Gibbs heuristic.",
-          "explain": "Sanov: $\\mathbb{P}(L_n\\in A)\\asymp e^{-n\\inf_{\\nu\\in A}H(\\nu\\,\\|\\,\\mu)}$. Relative entropy / KL divergence is the unique rate function consistent with i.i.d. exponential families."
+          "answer": 1,
+          "explain": "$L_n$ is a distribution that depends on the data. For many data it is close to $\\mu$."
         },
         {
           "type": "numeric",
-          "q": "Let $\\mu=\\text{Ber}(1/2)$ and $\\nu=\\text{Ber}(0.9)$. Compute the KL divergence $H(\\nu\\,\\|\\,\\mu)$ in nats (round to 3 decimals).",
-          "answer": 0.368,
-          "tol": 0.01,
-          "hint": "$H(\\nu\\,\\|\\,\\mu)=0.9\\log(0.9/0.5)+0.1\\log(0.1/0.5)$.",
-          "explain": "$H=0.9\\log(1.8)+0.1\\log(0.2)=0.9\\cdot 0.5878+0.1\\cdot(-1.6094)\\approx 0.5290-0.1609\\approx 0.368$ nats."
+          "q": "$\\mu$ gives two elements the probability $\\frac12$ each, and $\\nu$ gives the first one the probability $1$. What is $H(\\nu\\|\\mu)$, to three decimals?",
+          "answer": 0.693,
+          "tol": 0.0006,
+          "explain": "$1\\cdot\\ln\\frac1{1/2}=\\ln2$."
         },
         {
           "type": "mcq",
-          "q": "Cramér's theorem can be recovered from Sanov's by which mechanism?",
+          "q": "A rare event for the shares has happened. What do the shares probably look like?",
           "choices": [
-            "Taking a Fourier transform",
-            "The contraction principle applied to $\\nu\\mapsto\\int x\\,d\\nu$",
-            "Differentiating the rate function",
-            "Setting $n=1$"
+            "They are close to $\\mu$.",
+            "They are close to the uniform distribution in each case.",
+            "All distributions in the event are equally probable.",
+            "They are close to the distribution in the event with the smallest relative entropy."
           ],
-          "answer": 1,
-          "hint": "The empirical mean is a continuous functional of the empirical measure.",
-          "explain": "The contraction principle: if $L_n$ satisfies an LDP with rate $J$ and $f$ is continuous, then $f(L_n)$ satisfies an LDP with rate $I(y)=\\inf\\{J(\\nu):f(\\nu)=y\\}$. Applying $f(\\nu)=\\int x\\,d\\nu$ to Sanov recovers Cramér."
+          "answer": 3,
+          "explain": "All other distributions in the event are exponentially less probable."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A die has the numbers $1$ to $6$, all equally probable. What is the rate of the event that $6$ never comes in $n$ throws, to three decimals?",
+          "answer": 0.182,
+          "tol": 0.0006,
+          "explain": "The probability is $\\bigl(\\frac56\\bigr)^n$, so the rate is $\\ln\\frac65\\approx0.1823$. This is also the smallest $H$ for $\\nu(6)=0$.",
+          "hint": "Compute the probability directly."
+        },
+        {
+          "type": "mcq",
+          "q": "A fair die is thrown very often, and the mean is $4.5$. Which shares of $1,\\dots,6$ do we expect?",
+          "choices": [
+            "Growing from $1$ to $6$, each by the same factor",
+            "Half of the throws show $4$ and half show $5$.",
+            "All equal to $\\frac16$",
+            "Only the $6$ comes more often, the others are equal."
+          ],
+          "answer": 0,
+          "explain": "The tilted distribution has the shares $c\\,e^{\\theta a}$ with $\\theta\\gt0$. From one number to the next they grow by the factor $e^\\theta$.",
+          "hint": "What does the tilted distribution look like?"
+        },
+        {
+          "type": "numeric",
+          "q": "There are $k=2$ elements and $n=9$ throws. How many values can $L_n$ have?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "The first element can come $0,1,\\dots,9$ times. The bound $(n+1)^k=100$ in the proof is generous, but good enough.",
+          "hint": "How often can the first element come?"
         }
       ]
     },
@@ -123,37 +202,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Gärtner–Ellis theorem extends Cramér by replacing the i.i.d. log-MGF with:",
+          "q": "What is the advantage of the theorem of Gärtner and Ellis?",
           "choices": [
-            "The Fourier transform",
-            "$\\Lambda(\\theta)=\\lim_n\\tfrac{1}{n}\\log\\mathbb{E}[e^{n\\theta\\bar X_n}]$",
-            "The variance",
-            "The cumulant of order $4$"
+            "It gives exact probabilities for small $n$.",
+            "It needs no random variables.",
+            "The random variables need not be independent.",
+            "It works for each sequence of random variables."
           ],
-          "answer": 1,
-          "hint": "It is a scaled limit of log-MGFs.",
-          "explain": "Gärtner–Ellis assumes the limiting log-MGF $\\Lambda(\\theta)=\\lim_n\\tfrac{1}{n}\\log\\mathbb{E}[e^{n\\theta\\bar X_n}]$ exists, is finite, and is essentially smooth — then the LDP holds with rate $I=\\Lambda^*$. Cramér is the i.i.d. special case."
+          "answer": 2,
+          "explain": "It needs only that $\\frac1n\\ln\\mathbb E[e^{n\\theta Y_n}]$ has a limit that is finite and has a derivative."
         },
         {
           "type": "mcq",
-          "q": "An additional regularity hypothesis Gärtner–Ellis requires (beyond existence of $\\Lambda$) is:",
+          "q": "A coin keeps its side with the probability $0.9$. How does the rate of the share $0.8$ compare with that of independent throws?",
           "choices": [
-            "$\\Lambda$ is bounded",
-            "$\\Lambda$ is essentially smooth (steep at the boundary of its effective domain)",
-            "$\\Lambda$ is monotone",
-            "$\\Lambda$ has compact support"
+            "It is the same.",
+            "It is larger.",
+            "It is smaller.",
+            "It is $0$."
           ],
-          "answer": 1,
-          "hint": "Without steepness the lower bound can fail — exposed points become inaccessible.",
-          "explain": "Essential smoothness: $\\Lambda$ is differentiable in the interior of its effective domain and $|\\Lambda'(\\theta)|\\to\\infty$ as $\\theta$ approaches the boundary. This guarantees every point in the relevant range is exposed and the lower LDP bound holds."
+          "answer": 2,
+          "explain": "Long runs of the same side make large shares less improbable."
         },
         {
           "type": "numeric",
-          "q": "For a stationary AR(1) chain $X_n=\\rho X_{n-1}+\\xi_n$ with $\\xi_n\\sim\\mathcal{N}(0,1)$ i.i.d. and $\\rho\\in(-1,1)$, the limiting $\\Lambda(\\theta)$ for $\\bar X_n$ equals $\\theta^2/(2(1-\\rho)^2)$. With $\\rho=0.5$, compute $I(1)$.",
-          "answer": 0.125,
-          "tol": 0.005,
-          "hint": "$I=\\Lambda^*$, so $I(x)=x^2/2 \\cdot (1-\\rho)^2$.",
-          "explain": "$\\Lambda(\\theta)=\\theta^2/(2(1-\\rho)^2)$ is quadratic, so $I(x)=\\tfrac{1}{2}(1-\\rho)^2 x^2$. With $\\rho=0.5$, $I(1)=\\tfrac{1}{2}\\cdot 0.25=0.125$."
+          "q": "For $Y_n$ the limit is $\\Lambda(\\theta)=2\\theta^2$. What is $I(4)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$4\\theta-2\\theta^2$ is largest for $\\theta=1$, with the value $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A coin keeps its side with the probability $s=0.8$. What is the rate of the event that all $n$ throws show heads, to three decimals?",
+          "answer": 0.223,
+          "tol": 0.0006,
+          "explain": "The probability is $\\frac12\\cdot0.8^{n-1}$, so the rate is $-\\ln0.8\\approx0.2231$.",
+          "hint": "Compute the probability of $n$ heads directly."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $X_k=0.5\\,X_{k-1}+Z_k$ with independent normal $Z_k$ (mean $0$, variance $1$). What is $I(2)$ for the mean $\\bar X_n$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "$\\frac{(1-\\rho)^2x^2}2=\\frac{0.25\\cdot4}2$. For independent data it would be $2$.",
+          "hint": "Use the example with $\\rho$."
+        },
+        {
+          "type": "mcq",
+          "q": "We choose one of two coins once and throw it $n$ times. Why does the formula with $\\Lambda$ not give the right rate for the shares between the two?",
+          "choices": [
+            "The throws of a single coin are not independent.",
+            "$\\Lambda$ is infinite for large $\\theta$.",
+            "$\\Lambda$ has a corner, so the slopes between the two never occur.",
+            "The limit $\\Lambda$ does not exist."
+          ],
+          "answer": 2,
+          "explain": "A tilted distribution always has a mean near $0.2$ or below, or near $0.8$ or above. No tilting makes a share of $0.5$ normal.",
+          "hint": "Which slopes does $\\Lambda$ have?"
         }
       ]
     },
@@ -161,43 +268,61 @@
       "title": "Applications",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Schilder's theorem gives an LDP for $\\sqrt{\\varepsilon}\\,W$ (scaled Brownian motion) on path space with rate function:",
-          "choices": [
-            "$I(\\phi)=\\sup_t|\\phi(t)|$",
-            "$I(\\phi)=\\tfrac{1}{2}\\int_0^T|\\dot\\phi(t)|^2\\,dt$ for absolutely continuous $\\phi$ with $\\phi(0)=0$",
-            "$I(\\phi)=\\int_0^T\\phi(t)\\,dt$",
-            "$I(\\phi)=\\|\\phi\\|_\\infty^2$"
-          ],
-          "answer": 1,
-          "hint": "It is the Cameron–Martin / Dirichlet energy of the path.",
-          "explain": "Schilder: $\\mathbb{P}(\\sqrt\\varepsilon W\\in\\cdot)$ satisfies an LDP at speed $1/\\varepsilon$ with rate $I(\\phi)=\\tfrac{1}{2}\\int_0^T|\\dot\\phi|^2 dt$ on the Cameron–Martin space (and $+\\infty$ otherwise). Most-likely paths minimise kinetic energy."
+          "type": "numeric",
+          "q": "What is the cost $\\frac12\\int_0^1\\varphi'^2\\,dt$ of the path $\\varphi(t)=3t$?",
+          "answer": 4.5,
+          "tol": 0.000001,
+          "explain": "$\\frac12\\cdot9$."
         },
         {
           "type": "mcq",
-          "q": "Freidlin–Wentzell theory studies the small-noise SDE $dX^\\varepsilon_t=b(X^\\varepsilon_t)\\,dt+\\sqrt\\varepsilon\\,dW_t$. The most-likely exit path from a basin minimises:",
+          "q": "A path $\\sqrt\\varepsilon\\,W$ has reached the height $1$ at the time $1$, although $\\varepsilon$ is very small. How did it probably get there?",
           "choices": [
-            "The travel time alone",
-            "The action $S(\\phi)=\\tfrac{1}{2}\\int_0^T|\\dot\\phi-b(\\phi)|^2\\,dt$",
-            "The Euclidean length",
-            "The supremum norm"
+            "It stayed near $0$ and jumped at the end.",
+            "It went up in an almost straight line.",
+            "It went up at once and then stayed there.",
+            "It went far below $0$ first."
           ],
           "answer": 1,
-          "hint": "Replace $\\dot\\phi$ in Schilder's rate by the deviation from the deterministic flow.",
-          "explain": "Freidlin–Wentzell: the rate function is $S(\\phi)=\\tfrac{1}{2}\\int|\\dot\\phi-b(\\phi)|^2\\,dt$. Mean exit times grow like $\\exp(V/\\varepsilon)$ where $V$ is the quasi-potential — the action minimum over paths from the attractor to the boundary."
+          "explain": "The straight line has the smallest cost. A quick run at the start or at the end costs more."
+        },
+        {
+          "type": "numeric",
+          "q": "A particle with small random forces of the strength $\\varepsilon$ must climb out of a valley with the height $U=2$. What is the limit of $\\varepsilon\\ln\\tau$ for the mean time $\\tau$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "It is $2U=4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the smallest cost of a path on $[0,1]$ from $0$ that is at the height $1$ at the time $\\frac14$? (After that it may go where it wants.)",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "It goes straight up with the slope $4$ and then stays: $\\frac12\\cdot\\frac14\\cdot16=2$.",
+          "hint": "After the time $\\frac14$ the path can rest without cost."
         },
         {
           "type": "mcq",
-          "q": "Boltzmann's entropy formula $S=k\\log W$ is recovered from large deviations as:",
+          "q": "The random forces become half as strong: $\\varepsilon$ becomes $\\frac\\varepsilon2$. How does the mean time $\\tau$ until the particle leaves the valley change, roughly?",
           "choices": [
-            "The CLT correction term",
-            "Sanov's theorem applied to the empirical occupation distribution of an ideal gas — entropy is $-H(\\nu\\,\\|\\,\\mu)$",
-            "A Fourier coefficient of the partition function",
-            "The variance of the energy"
+            "It is squared.",
+            "It becomes twice as large.",
+            "It does not change.",
+            "It becomes four times as large."
           ],
-          "answer": 1,
-          "hint": "The Gibbs measure is the minimiser of free energy = energy minus entropy.",
-          "explain": "Sanov's rate $H(\\nu\\,\\|\\,\\mu)$ is — up to sign and the Boltzmann constant — Boltzmann–Gibbs entropy. The most likely macrostate maximises entropy subject to energy constraints, recovering the canonical ensemble. This is the rigorous probabilistic foundation of statistical mechanics."
+          "answer": 0,
+          "explain": "$\\tau\\approx e^{2U/\\varepsilon}$, and $e^{4U/\\varepsilon}$ is the square of this.",
+          "hint": "Put $\\frac\\varepsilon2$ into $e^{2U/\\varepsilon}$."
+        },
+        {
+          "type": "numeric",
+          "q": "Particles have the energies $0$ and $1$. In the Gibbs distribution one quarter of them has the energy $1$. What is $\\beta$, to three decimals?",
+          "answer": 1.099,
+          "tol": 0.0006,
+          "explain": "$e^{-\\beta}=\\frac{1/4}{3/4}=\\frac13$, so $\\beta=\\ln3$.",
+          "hint": "What is the quotient of the two shares?"
         }
       ]
     }

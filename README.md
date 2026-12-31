@@ -124,7 +124,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Queueing theory](https://gmadsen.github.io/Math-Visualization/queueing-theory.html) — Lindley's recursion, Little's law, Poisson arrivals and the bus paradox, M/M/1 and M/M/c, Erlang's loss formula, Pollaczek–Khinchine, shortest job first, Burke's and Jackson's theorems
 - [Extreme value theory](https://gmadsen.github.io/Math-Visualization/extreme-value-theory.html) — the law of a maximum, records, the Gumbel limit, the Fisher–Tippett–Gnedenko theorem, domains of attraction, return periods, peaks over a threshold, one big jump, the extremal index
 - [Information theory](https://gmadsen.github.io/Math-Visualization/information-theory.html) — entropy, KL divergence, mutual information, Shannon coding, AEP, Fisher–Cramér–Rao
-- [Large deviations](https://gmadsen.github.io/Math-Visualization/large-deviations.html) — Cramér, Sanov, Varadhan's lemma, rate functions
+- [Large deviations](https://gmadsen.github.io/Math-Visualization/large-deviations.html) — Cramér, Sanov, Gärtner–Ellis, rate functions, rare paths
 - [Mathematical statistics](https://gmadsen.github.io/Math-Visualization/mathematical-statistics.html) — sufficiency, MLE, Cramér–Rao, asymptotic normality, hypothesis tests
 - [Linear models and the design of experiments](https://gmadsen.github.io/Math-Visualization/linear-models.html) — least squares as a projection, the Gauss–Markov theorem, error bars, several predictors, leverage, analysis of variance, shrinkage, planning experiments
 - [High-dimensional geometry](https://gmadsen.github.io/Math-Visualization/high-dimensional-geometry.html) — concentration of measure, Johnson–Lindenstrauss, isoperimetry, random projections

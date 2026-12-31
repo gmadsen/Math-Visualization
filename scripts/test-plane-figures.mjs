@@ -18,6 +18,7 @@ import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, 
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { FIGURES as RARE, LAWS, cost as pathCost, entropy as relativeEntropy, exitTime, logTail, pressure as chainLog, shares as shareOf, spot, sticky, wander } from '../js/figures/rare-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -31,7 +32,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'rare-planes': RARE, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -443,3 +444,20 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('large deviations: tails, rates, the triangle of distributions, a coin with memory, costs, exit times', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), choose = (/** @type {number} */ n, /** @type {number} */ k) => { let c = 1; for (let i = 1; i <= k; i++) c = (c * (n - i + 1)) / i; return c; };
+  for (const [n, k] of [[10, 7], [20, 14], [30, 18]]) { let s = 0; for (let i = k; i <= n; i++) s += choose(n, i); near(Math.exp(logTail(n, k)), s / 2 ** n, 1e-12); }
+  for (const x of [0.6, 0.7, 0.8]) { const I = LAWS.coin.rate(x); for (let n = 10; n <= 300; n += 10) assert.ok(logTail(n, Math.round(x * n)) < -n * I); near(Math.exp(logTail(300, Math.round(300 * x)) + 300 * I) * Math.sqrt(300), x / ((2 * x - 1) * Math.sqrt(2 * Math.PI * x * (1 - x))), x < 0.65 ? 0.35 : 0.03); }
+  // Each rate is the largest value of θx − Λ(θ).
+  for (const [k, xs] of /** @type {[string, number[]][]} */ ([['normal', [-1, 0.5, 2]], ['coin', [0.1, 0.5, 0.8]], ['wait', [0.3, 1, 4]]])) for (const x of xs) { const law = /** @type {any} */ (LAWS)[k]; let top = -Infinity; for (let t = -8; t < Math.min(8, law.top); t += 0.0005) top = Math.max(top, t * x - law.log(t)); near(top, law.rate(x), 1e-6); }
+  near(relativeEntropy([1 / 3, 1 / 3, 1 / 3]), 0); near(relativeEntropy([0.5, 0.5, 0]), Math.log(1.5)); for (const v of [[0.2, 0.3, 0.5], [1, 0, 0]]) shareOf(spot(v)).forEach((x, i) => near(x, v[i]));
+  let low = 9; for (let a = 0; a <= 1; a += 0.002) for (let c = 0; c <= 1 - a; c += 0.002) if (2 - a + c >= 2.5 - 1e-9) low = Math.min(low, relativeEntropy([a, Math.max(0, 1 - a - c), c])); near(low, 0.1974, 5e-4); near(relativeEntropy([0.1162, 0.2676, 0.6162]), 0.1974, 1e-4);
+  // The coin with memory: the logarithm of the mean of e^{θ·heads}, step by step, and exact probabilities of a share of 0.8.
+  for (const s of [0.3, 0.5, 0.9]) { for (const t of [-1, 0.7]) { const u = Math.exp(t); let v = [0.5, 0.5 * u], L = 0; for (let i = 1; i < 4000; i++) { v = [v[0] * s + v[1] * (1 - s), (v[0] * (1 - s) + v[1] * s) * u]; const m = v[0] + v[1]; L += Math.log(m); v = v.map((x) => x / m); } near(L / 4000, chainLog(s, t), 1e-3); }
+    const n = 1000; let A = [[1, 0].concat(Array(n - 1).fill(0)), [0, 1].concat(Array(n - 1).fill(0))].map((r) => r.map((x) => x / 2)); for (let i = 1; i < n; i++) A = [A[0].map((x, k) => x * s + A[1][k] * (1 - s)), A[0].map((_, k) => (k ? A[0][k - 1] * (1 - s) + A[1][k - 1] * s : 0))]; near(-Math.log(A[0][800] + A[1][800]) / n, sticky(s, 0.8), 0.006); }
+  near(sticky(0.5, 0.8), LAWS.coin.rate(0.8), 1e-9); near(sticky(0.8, 1), -Math.log(0.8)); assert.ok(sticky(0.8, 0.8) < 0.05 && sticky(0.7, 0.8) > 0.05 && sticky(0.3, 0.8) > 2 * sticky(0.5, 0.8));
+  near(pathCost([0, 0.25, 0.5, 0.75, 1]), 0.5); near(pathCost([0, -0.25, -0.5, 0.25, 1]), 2.5);
+  // The mean exit time solves (ε/2)u″ − xu′ = −1; its logarithm times ε grows to 1. Paths give the same mean.
+  let sum = 0; for (let i = 1; i <= 400; i++) { const p = wander(1, i); sum += p[p.length - 1][0]; } near(sum / 400, exitTime(1), 0.3); let last = 0; for (const e of [0.5, 0.2, 0.1, 0.05, 0.03]) { const v = e * Math.log(exitTime(e)); assert.ok(v > last && v < 1); last = v; } assert.ok(exitTime(0.1) > 1000 && exitTime(0.2) > 60);
+});

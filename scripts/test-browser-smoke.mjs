@@ -635,6 +635,20 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Large deviations. Plane figures of js/figures/rare-planes.mjs.
+    page: 'large-deviations.html',
+    interact: [
+      { widget: 'w-ld-tail', click: '#ta-x [data-v="0.8"]' },
+      { widget: 'w-ld-touch', drag: '#w-ld-touch-board [data-key="t"]', by: [40, 0] },
+      { widget: 'w-ld-shapes', drag: '#w-ld-shapes-board [data-key="x"]', by: [40, 0] },
+      { widget: 'w-ld-triangle', drag: '#w-ld-triangle-board [data-key="v"]', by: [-20, -40] },
+      { widget: 'w-ld-sticky', drag: '#w-ld-sticky-board [data-key="x"]', by: [-40, 0] },
+      { widget: 'w-ld-path', drag: '#w-ld-path-board [data-key="b"]', by: [0, -40] },
+      { widget: 'w-ld-escape', click: '#es-go [data-v="new"]' },
+    ],
+    quiz: 'ld-cramer-theorem',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
