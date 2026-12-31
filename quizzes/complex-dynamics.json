@@ -1,0 +1,346 @@
+{
+  "topic": "complex-dynamics",
+  "quizzes": {
+    "cd-orbits": {
+      "title": "Orbits and the filled Julia set",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Under $z^2-1$, what does the orbit of $0$ do?",
+          "choices": [
+            "It runs away.",
+            "It jumps between $0$ and $-1$.",
+            "It goes to a fixed point."
+          ],
+          "answer": 1,
+          "explain": "$0\\to-1\\to(-1)^2-1=0$.",
+          "hint": "Compute two steps."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the filled Julia set of $z^2-2$?",
+          "choices": [
+            "the disc $|z|\\le2$",
+            "the interval $[-2,2]$",
+            "the circle $|z|=2$"
+          ],
+          "answer": 1,
+          "explain": "With $z=w+\\tfrac1w$ the map squares $w$. The orbit is bounded for $|w|=1$, and then $z=2\\cos t$.",
+          "hint": "Write $z=w+\\tfrac1w$."
+        },
+        {
+          "type": "mcq",
+          "q": "For $z^2+i$ an orbit reaches the value $3$. What follows?",
+          "choices": [
+            "It may still come back.",
+            "It goes to a fixed point.",
+            "It runs away."
+          ],
+          "answer": 2,
+          "explain": "$3>2$ and $3\\ge|i|$, so the escape rule applies.",
+          "hint": "Use the escape rule."
+        }
+      ]
+    },
+    "cd-fixed": {
+      "title": "Multipliers of fixed points and cycles",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The map $z^2+0.24$ has the fixed points $0.4$ and $0.6$. What is the multiplier of the attracting one?",
+          "answer": 0.8,
+          "tol": 1e-06,
+          "explain": "$f'(z)=2z$, which is $0.8$ at $0.4$ and $1.2$ at $0.6$.",
+          "hint": "The multiplier is $f'(p)$."
+        },
+        {
+          "type": "mcq",
+          "q": "A fixed point has the multiplier $\\tfrac i2$. How do nearby orbits move?",
+          "choices": [
+            "away from it, in a straight line",
+            "toward it, with a quarter turn in each step",
+            "around it, always at the same distance"
+          ],
+          "answer": 1,
+          "explain": "$|\\tfrac i2|=\\tfrac12\\lt1$, and $i$ turns by $90°$.",
+          "hint": "Size and angle of the multiplier have different jobs."
+        },
+        {
+          "type": "numeric",
+          "q": "A cycle of $z^2+c$ consists of $p_1$ and $p_2$ with $p_1p_2=\\tfrac18$. What is its multiplier?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "$2p_1\\cdot2p_2=4\\cdot\\tfrac18$.",
+          "hint": "Use the chain rule."
+        }
+      ]
+    },
+    "cd-fatou-julia": {
+      "title": "The Fatou set and the Julia set",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where does a repelling fixed point lie?",
+          "choices": [
+            "always in the Fatou set",
+            "always in the Julia set",
+            "it depends on the map"
+          ],
+          "answer": 1,
+          "explain": "The derivatives $\\lambda^n$ of $f^n$ grow without bound, so no subsequence converges near the point.",
+          "hint": "What are the derivatives of $f^n$ there?"
+        },
+        {
+          "type": "mcq",
+          "q": "A small disc $U$ meets the Julia set of a rational map. What do its images $f^n(U)$ cover together?",
+          "choices": [
+            "the whole sphere, except for at most two points",
+            "the Julia set and nothing else",
+            "a disc with twice the radius"
+          ],
+          "answer": 0,
+          "explain": "If they missed three points, the family would be normal on $U$ by Montel’s theorem.",
+          "hint": "What does Montel’s theorem forbid?"
+        },
+        {
+          "type": "mcq",
+          "q": "Can the Julia set of a rational map be the whole sphere?",
+          "choices": [
+            "Yes, there are such maps.",
+            "No, it never contains an open set.",
+            "No, there is always an attracting cycle."
+          ],
+          "answer": 0,
+          "explain": "The example of Lattès comes from doubling points on an elliptic curve.",
+          "hint": "Remember the last example of the section."
+        }
+      ]
+    },
+    "cd-critical": {
+      "title": "Critical points find the attracting cycles",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many attracting cycles can $z^5+c$ have in the plane, at most?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "The only critical point in the plane is $0$, since $f'=5z^4$.",
+          "hint": "Where is $f'(z)=0$?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many attracting cycles can a rational map of degree $4$ have, at most?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "It has at most $2\\cdot4-2=6$ critical points.",
+          "hint": "Count the critical points on the sphere."
+        },
+        {
+          "type": "mcq",
+          "q": "The orbit of $0$ under $z^2+c$ runs away. What do we know about attracting cycles in the plane?",
+          "choices": [
+            "There is exactly one.",
+            "There may be several, but $0$ misses them.",
+            "There is none."
+          ],
+          "answer": 2,
+          "explain": "An attracting cycle would have the critical point $0$ in its basin.",
+          "hint": "Which point must lie in the basin?"
+        }
+      ]
+    },
+    "cd-connected": {
+      "title": "Connected Julia sets and dust",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Is the filled Julia set of $z^2+1$ connected?",
+          "choices": [
+            "Yes, since it contains $0$.",
+            "No, it is a Cantor set.",
+            "Yes, every filled Julia set is."
+          ],
+          "answer": 1,
+          "explain": "$0\\to1\\to2\\to5\\to26$ runs away.",
+          "hint": "Follow the orbit of $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "A loop goes once around $c$. What is its preimage under $z^2+c$?",
+          "choices": [
+            "two separate loops",
+            "a figure eight",
+            "one loop around $0$"
+          ],
+          "answer": 2,
+          "explain": "After one turn around $c$ the square root has changed its sign. So the two halves join to one loop.",
+          "hint": "What does $\\sqrt w$ do when $w$ goes once around $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Under $f$, what happens to the list of discs that describes a point of the dust?",
+          "choices": [
+            "It is reversed.",
+            "It stays the same.",
+            "It loses its first letter."
+          ],
+          "answer": 2,
+          "explain": "The orbit of $f(z)$ is the orbit of $z$ without its first point.",
+          "hint": "Compare the orbits of $z$ and of $f(z)$."
+        }
+      ]
+    },
+    "cd-mandelbrot": {
+      "title": "The Mandelbrot set",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which of these numbers is in the Mandelbrot set?",
+          "choices": [
+            "$c=1$",
+            "$c=i$",
+            "$c=\\tfrac12$"
+          ],
+          "answer": 1,
+          "explain": "$0\\to i\\to-1+i\\to-i\\to-1+i$ stays bounded. For $1$ and $\\tfrac12$ the orbit of $0$ grows.",
+          "hint": "Compute the first few steps."
+        },
+        {
+          "type": "numeric",
+          "q": "For which $c$ does $z^2+c$ have a fixed point with the multiplier $-1$?",
+          "answer": -0.75,
+          "tol": 1e-06,
+          "explain": "$\\tfrac\\lambda2-\\tfrac{\\lambda^2}4=-\\tfrac12-\\tfrac14$. This is where the disc touches the heart.",
+          "hint": "Use $c=\\tfrac\\lambda2-\\tfrac{\\lambda^2}4$."
+        },
+        {
+          "type": "numeric",
+          "q": "At the point of the cardioid with $\\lambda=e^{2\\pi i\\cdot2/5}$ a bulb is attached. How long is its attracting cycle?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "The denominator of the fraction gives the length.",
+          "hint": "Which part of the fraction counts?"
+        }
+      ]
+    },
+    "cd-components": {
+      "title": "The Fatou components",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which kind of component never occurs for a polynomial?",
+          "choices": [
+            "the Herman ring",
+            "the Siegel disc",
+            "the parabolic basin"
+          ],
+          "answer": 0,
+          "explain": "By the maximum principle the hole of the ring would belong to the Fatou set too.",
+          "hint": "Which of them has a hole?"
+        },
+        {
+          "type": "mcq",
+          "q": "What did Sullivan prove about the Fatou components of rational maps?",
+          "choices": [
+            "Each of them ends in a cycle of components.",
+            "There are only finitely many.",
+            "Each of them contains a fixed point."
+          ],
+          "answer": 0,
+          "explain": "There can be infinitely many, but none of them wanders forever.",
+          "hint": "Can a component wander?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it hard to find a rotation coordinate at a fixed point with $\\lambda=e^{2\\pi i\\alpha}$, $\\alpha$ irrational?",
+          "choices": [
+            "Some of the numbers $\\lambda^n-1$ are $0$.",
+            "$|\\lambda|$ is not exactly $1$.",
+            "Some of the numbers $\\lambda^n-1$ are very small."
+          ],
+          "answer": 2,
+          "explain": "They stand in the denominators of the power series.",
+          "hint": "What stands in the denominators?"
+        }
+      ]
+    },
+    "cd-newton": {
+      "title": "The dynamics of Newton’s method",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $N$ be Newton’s method for $z^2-3$. What is $N(1)$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$1-\\tfrac{1-3}{2}=2$.",
+          "hint": "$N(z)=z-\\tfrac{P(z)}{P'(z)}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Four basins of attracting fixed points of one rational map are coloured. How many of the colours come near a point of the Julia set?",
+          "choices": [
+            "all four",
+            "two",
+            "it depends on the point"
+          ],
+          "answer": 0,
+          "explain": "The boundary of each basin is the whole Julia set.",
+          "hint": "What is the boundary of one basin?"
+        },
+        {
+          "type": "mcq",
+          "q": "For a cubic $P$, which start shows whether Newton’s method has an attracting cycle besides the zeros?",
+          "choices": [
+            "the zero of $P''$",
+            "the zero of $P'$ with the smaller size",
+            "$0$, for every $P$"
+          ],
+          "answer": 0,
+          "explain": "The critical points of $N$ are the simple zeros of $P$ and the zeros of $P''$. An attracting cycle must attract one of them.",
+          "hint": "Where is $N'=0$?"
+        }
+      ]
+    },
+    "cd-open": {
+      "title": "Hyperbolic maps and local connectivity",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which $c$ are hyperbolic?",
+          "choices": [
+            "the $c$ outside of $M$, and those with an attracting cycle in the plane",
+            "all $c$ in $M$",
+            "the $c$ on the boundary of $M$"
+          ],
+          "answer": 0,
+          "explain": "For these the orbit of $0$ goes to an attracting cycle or to $\\infty$.",
+          "hint": "For which $c$ do we know where $0$ goes?"
+        },
+        {
+          "type": "mcq",
+          "q": "What would follow if $M$ is locally connected?",
+          "choices": [
+            "$M$ is connected.",
+            "The hyperbolic $c$ are dense.",
+            "The boundary of $M$ has the area $0$."
+          ],
+          "answer": 1,
+          "explain": "Douady and Hubbard showed this. That $M$ is connected they proved without any conjecture.",
+          "hint": "Which of the other statements was proved in section 6?"
+        },
+        {
+          "type": "mcq",
+          "q": "Can a Julia set of $z^2+c$ have a positive area although it contains no open set?",
+          "choices": [
+            "No, for no $c$.",
+            "Yes, for every $c$.",
+            "Yes, for some $c$."
+          ],
+          "answer": 2,
+          "explain": "Buff and Chéritat found such $c$. For $c=0$ the Julia set is a circle, with the area $0$.",
+          "hint": "Think of the circle, and then of the last result of the section."
+        }
+      ]
+    }
+  }
+}
