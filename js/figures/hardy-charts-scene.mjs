@@ -69,7 +69,7 @@ const TOP = 5;
 const CHARTS = {
   means: [{ x: [-Math.PI, Math.PI], y: [0, TOP], title: 'size on the circle', every: { x: 2, y: 1 } }, { x: [0, 1], y: [0, TOP], title: 'mean for each r', every: { x: 0.5, y: 1 } }],
   zeros: [{ x: [-1.12, 1.12], y: [-1.12, 1.12], square: true, title: 'the disc' }, { x: [0, 1.04], y: [0, 2.1], title: 'turns of B', every: { x: 0.5, y: 1 } }],
-  inverse: [{ x: [-1.75, 1.75], y: [-1.75, 1.75], square: true, title: 'the zero c' }, { x: [-8.8, 8.8], y: [0, 1.15], title: 'sizes for each n', every: { x: 4, y: 1 } }],
+  inverse: [{ x: [-1.5, 1.5], y: [-1.5, 1.5], square: true, title: 'the zero c' }, { x: [-8.8, 8.8], y: [0, 1.15], title: 'sizes for each n', every: { x: 4, y: 1 } }],
   spread: [{ x: [-1.12, 1.12], y: [-1.12, 1.12], square: true, title: 'the points' }, { x: [0, 10.9], y: [0, 1.05], title: 'products', every: { x: 2, y: 0.5 } }],
 };
 /** The size the build draws each mode at. @param {Mode} _mode @returns {[number, number]} */
@@ -93,9 +93,9 @@ const near = (/** @type {number} */ v) => Math.round(v * 10) / 10 + 0;
 /** The point of the grid nearest to z that is at most `far` from 0. @param {V} z @param {number} far @returns {V} */
 function onGrid(z, far) { const m = Math.hypot(...z), t = m > far ? far / m : 1; let w = /** @type {V} */ ([near(z[0] * t), near(z[1] * t)]); while (Math.hypot(...w) > far + 1e-9) w = Math.abs(w[0]) > Math.abs(w[1]) ? [near(w[0] - Math.sign(w[0]) / 10), w[1]] : [w[0], near(w[1] - Math.sign(w[1]) / 10)]; return w; }
 /** The state after a point was moved to z; the zeros of B stay inside the disc. @param {Mode} mode @param {State} s @param {string} id @param {V} z @returns {State} */
-export function moved(mode, s, id, z) { if (mode === 'zeros' && (id === 'u' || id === 'v')) return { ...s, [id]: onGrid(z, 0.9) }; if (mode === 'inverse' && id === 'c') return { ...s, c: onGrid(z, 1.6) }; return s; }
+export function moved(mode, s, id, z) { if (mode === 'zeros' && (id === 'u' || id === 'v')) return { ...s, [id]: onGrid(z, 0.9) }; if (mode === 'inverse' && id === 'c') return { ...s, c: onGrid(z, 1.4) }; return s; }
 /** @param {Mode} mode @param {State} s @param {string} id @param {number} by @param {number} up @returns {State} */
-export function nudged(mode, s, id, by, up) { const z = id === 'u' ? s.u : id === 'v' ? s.v : s.c, w = /** @type {V} */ ([near(z[0] + by / 10), near(z[1] + up / 10)]); return Math.hypot(...w) > (mode === 'zeros' ? 0.9 : 1.6) + 1e-9 ? s : moved(mode, s, id, w); }
+export function nudged(mode, s, id, by, up) { const z = id === 'u' ? s.u : id === 'v' ? s.v : s.c, w = /** @type {V} */ ([near(z[0] + by / 10), near(z[1] + up / 10)]); return Math.hypot(...w) > (mode === 'zeros' ? 0.9 : 1.4) + 1e-9 ? s : moved(mode, s, id, w); }
 /** The point of the first chart under a pixel. @param {Mode} mode @param {ReturnType<typeof scene>} sc @param {V} at @returns {V} */
 export function pointAt(mode, sc, [x, y]) { const f = sc.charts[0], c = CHARTS[mode][0]; return [c.x[0] + (x - f.plot.x) / f.kx, c.y[1] - (y - f.plot.y) / f.ky]; }
 
@@ -238,7 +238,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     mark('u', 'a', 'pink', 0, [s.u]); mark('v', 'b', 'blue', 0, [s.v]);
     curve('even', 1, [[0, 0], [1, 2]], flat, false); curve('turns', 1, range(200).map((u) => /** @type {V} */ ([u, turns(s, 2 * Math.PI * u)])), bold);
   } else if (mode === 'inverse') {
-    curve('circle', 0, ring, bold); dots('origin', 0, [[0, 0]], 'ink', 6); mark('c', 'c', 'pink', 0, [s.c]);
+    curve('circle', 0, ring, bold); dots('origin', 0, [[0, 0]], 'ink', 6); curve('clear', 0, [[-0.12, 0], [0.12, 0]], 'stroke:none'); mark('c', 'c', 'pink', 0, [s.c]);
     const all = onCircle(s.c) ? [] : Array.from({ length: 17 }, (_, i) => i - 8).map((n) => /** @type {V} */ ([n, coefficient(s.c, n)])); pieces('sizes', 1, all.filter((z) => z[1] > 0).map(([n, y]) => [[n, 0], [n, y]]), 'stroke:var(--blue);stroke-width:4.5');
   } else {
     curve('circle', 0, ring, thin); dots('points', 0, Array.from({ length: 10 }, (_, i) => /** @type {V} */ ([1 - s.q ** (i + 1), 0])), 'pink', 8); dots('origin', 0, [[0, 0]], 'ink', 5);

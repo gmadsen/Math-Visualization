@@ -12,7 +12,7 @@ function* states(mode) {
   let all = [opening(mode)]; const spots = [[0, 0], [0.5, 0], [-0.5, 0], [0.3, 0.4], [0.9, 0], [-0.6, -0.6], [0, -0.9], [0.1, 0.7]];
   for (const { key, min, max, step } of SLIDERS[mode]) all = all.flatMap((s) => Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => set(mode, s, key, +(min + i * step).toFixed(2))));
   if (mode === 'zeros') all = spots.flatMap((u) => spots.map((v) => ({ ...opening(mode), u, v })));
-  if (mode === 'inverse') all = [...spots, [1, 0], [0.6, 0.8], [0, -1], [1.5, 0], [1.1, 1.1], [-1.6, 0], [0.9, -1.2], [1, 0.1]].map((c) => ({ ...opening(mode), c }));
+  if (mode === 'inverse') all = [...spots, [1, 0], [0.6, 0.8], [0, -1], [1.4, 0], [0.9, 0.9], [-1.4, 0], [0.8, -1.1], [1, 0.1]].map((c) => ({ ...opening(mode), c }));
   yield opening(mode); yield* all;
 }
 const near = (a, b, e = 1e-7) => assert.ok(Math.abs(a - b) <= e * (1 + Math.abs(b)), `${a} ${b}`);
@@ -44,7 +44,7 @@ test('spread: distances from the definition, and the limit of the products', () 
 });
 
 test('points keep to the grid and to their disc', () => {
-  const s = opening('zeros'); for (let i = 0; i < 60; i++) { const z = [2 * Math.cos(i), 2 * Math.sin(i)]; assert.ok(Math.hypot(...moved('zeros', s, 'u', z).u) <= 0.9 + 1e-9); assert.ok(Math.hypot(...moved('inverse', s, 'c', z).c) <= 1.6 + 1e-9); }
+  const s = opening('zeros'); for (let i = 0; i < 60; i++) { const z = [2 * Math.cos(i), 2 * Math.sin(i)]; assert.ok(Math.hypot(...moved('zeros', s, 'u', z).u) <= 0.9 + 1e-9); assert.ok(Math.hypot(...moved('inverse', s, 'c', z).c) <= 1.4 + 1e-9); }
   assert.deepEqual(nudged('zeros', s, 'v', -1, 0).v, [-0.6, 0]); assert.equal(nudged('zeros', { ...s, v: [0.9, 0] }, 'v', 0, 1).v[1], 0);
 });
 
