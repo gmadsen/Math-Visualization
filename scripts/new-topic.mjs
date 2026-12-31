@@ -740,11 +740,12 @@ console.log(`     with real entries (id, title, anchor, prereqs, blurb) and its 
 console.log(`     question in quizzes/${slug}.json with the matching quiz banks.`);
 console.log(`     The topic's level in concepts/index.json is "${NEW_TOPIC_LEVEL}"; change it if needed.`);
 console.log('  4. If this is a capstone, add an entry (with "section") to concepts/capstones.json.');
-console.log('  5. Run:  node scripts/rebuild.mjs');
+console.log(`  5. Add the topic's subject codes to "topics" in concepts/subjects.json, e.g. "${slug}": ["14F"].`);
+console.log('  6. Run:  node scripts/rebuild.mjs');
 console.log('     (bundles + validates + audits + smoke-tests everything.) Its last step,');
 console.log('     audit-doc-drift, names the hand-written concept counts in README.md and');
 console.log('     PLAN.md that the new concepts changed; update them to the values it prints.');
-console.log(`  6. Commit content/${slug}.json, concepts/, quizzes/${slug}.json, topics.html and README.md.`);
+console.log(`  7. Commit content/${slug}.json, concepts/, quizzes/${slug}.json, topics.html and README.md.`);
 console.log(`     ${relative(repoRoot, htmlPath)} is a build output: git ignores it and every rebuild re-renders it.`);
 
 // Non-fatal warning prefix on stderr for the skip case so it's visible in CI
