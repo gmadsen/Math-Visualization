@@ -44,6 +44,7 @@ test('the ovals: four below the level 0, two nested ones up to 16, one above, ne
   for (const s of states('ovals')) {
     const o = ovals(s); if (o.crossed) continue; assert.ok(o.ovals <= 4);
     if (s.d === 0 && s.e !== 0 && s.e !== -9 && s.e !== 16) assert.deepEqual([o.ovals, o.nested], s.e < -9 ? [0, false] : s.e < 0 ? [4, false] : s.e < 16 ? [2, true] : [1, false], `${s.e}`);
+    if (s.e === -9 && s.d === 1) assert.equal(o.ovals, 3); // two of them are tiny
     for (const [p, q] of pieces(s)) assert.ok(Math.abs(level((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, s)) < 0.5);
   }
 });
