@@ -1089,6 +1089,23 @@ const PAGES = [
     interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
   },
   {
+    // Symplectic manifolds, on the teaching patterns.
+    page: 'symplectic-manifolds.html',
+    interact: [
+      { widget: 'w-sy-area', drag: '#w-sy-area-board [data-key="v"]', by: [-40, 0] },
+      { widget: 'w-sy-fourmap', range: '#fm-b' },
+      { widget: 'w-sy-band', drag: '#w-sy-band-board [data-key="a"]', by: [0, -25] },
+      { widget: 'w-sy-flow', click: '#fl-h [data-v="pendulum"]' },
+      { widget: 'w-sy-blob', range: '#bl-t' },
+      { widget: 'w-sy-bracket', drag: '#w-sy-bracket-board [data-key="z"]', by: [-40, 0] },
+      { widget: 'w-sy-noether', click: '#no-f [data-v="narrow"]' },
+      { widget: 'w-sy-graph', range: '#gr-b' },
+      { widget: 'w-sy-shadow', range: '#sh-s' },
+      { widget: 'w-sy-section', range: '#se-b' },
+    ],
+    quiz: 'sm-symplectic-form',
+  },
+  {
     // Convex optimization, on the teaching patterns.
     page: 'convex-optimization.html',
     interact: [

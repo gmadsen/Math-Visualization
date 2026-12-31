@@ -12,7 +12,7 @@
         "exterior-derivative",
         "smooth-manifold-definition"
       ],
-      "blurb": "A symplectic form on $M^{2n}$ is a closed ($d\\omega=0$) non-degenerate 2-form $\\omega$. Non-degeneracy forces even dimension; the top power $\\omega^n$ is a nowhere-vanishing volume form, so symplectic manifolds are canonically oriented. The pair $(M,\\omega)$ is the geometric stage on which Hamiltonian mechanics lives.",
+      "blurb": "A symplectic form $\\omega$ is a closed two-form for which no vector except $0$ is invisible. It adds signed areas in the planes $(q_i,p_i)$. The dimension must be even, and $\\omega^n$ is a volume form.",
       "tags": ["foundation"]
     },
     {
@@ -23,7 +23,7 @@
         "sm-symplectic-form",
         "tangent-space-manifolds"
       ],
-      "blurb": "Around any point of $(M^{2n},\\omega)$ there is a chart $(p_1,\\dots,p_n,q_1,\\dots,q_n)$ in which $\\omega = \\sum_i dp_i\\wedge dq_i$. So symplectic manifolds have no local invariants — every Darboux chart looks like every other. All the geometry is global.",
+      "blurb": "Near every point there are coordinates with $\\omega=\\sum_idq_i\\wedge dp_i$. So a symplectic manifold has no curvature or other local property: small pieces of the same dimension all look the same.",
       "tags": ["classification"]
     },
     {
@@ -34,7 +34,7 @@
         "sm-symplectic-form",
         "vector-field-flows"
       ],
-      "blurb": "A smooth $H\\colon M\\to\\mathbb{R}$ defines its Hamiltonian vector field $X_H$ by $\\iota_{X_H}\\omega = dH$ (non-degeneracy makes this unique). The flow of $X_H$ preserves $\\omega$ ($\\mathcal{L}_{X_H}\\omega = 0$) and conserves $H$ along trajectories — energy conservation is geometry, not a separate axiom.",
+      "blurb": "A function $H$ gives a vector field $X_H$ by $\\iota_{X_H}\\omega=dH$. In coordinates these are the equations of Hamilton. The flow preserves $H$, the form $\\omega$ and the volume.",
       "tags": ["functoriality"]
     },
     {
@@ -44,7 +44,7 @@
       "prereqs": [
         "sm-hamiltonian-flow"
       ],
-      "blurb": "The Poisson bracket $\\{f,g\\} = \\omega(X_f,X_g)$ makes $C^\\infty(M)$ into a Lie algebra, and the assignment $f\\mapsto X_f$ is a Lie-algebra homomorphism into vector fields. Quantisation replaces $\\{f,g\\}$ by $[\\hat A,\\hat B]/(i\\hbar)$ — the bracket is the classical shadow of the commutator.",
+      "blurb": "The bracket $\\{f,g\\}=\\omega(X_f,X_g)$ is the speed with which $f$ changes along the motion of $g$. If $\\{f,H\\}=0$, then $f$ is conserved, and the motion of $f$ is a symmetry of $H$.",
       "tags": ["foundation"]
     },
     {
@@ -55,7 +55,7 @@
         "sm-symplectic-form",
         "tangent-space-manifolds"
       ],
-      "blurb": "A submanifold $L\\subset M^{2n}$ is Lagrangian when $\\dim L = n$ and $\\omega|_L=0$. The graph of a closed 1-form on $N$ sits in $T^*N$ as a Lagrangian; canonical relations are Lagrangians in $(M_1\\times M_2,\\omega_1\\ominus\\omega_2)$, and generating functions are how symplectomorphisms package as Lagrangian graphs. \"Everything is Lagrangian\" (Weinstein).",
+      "blurb": "A Lagrangian submanifold has half of the dimension, and $\\omega$ is $0$ on it. The graph of a one-form is Lagrangian exactly if the form is closed, and the graph of a map exactly if the map is a symplectomorphism.",
       "tags": ["classification", "duality"]
     },
     {
@@ -67,7 +67,7 @@
         "sm-lagrangian-submanifolds",
         "mt-morse-functions"
       ],
-      "blurb": "Floer's idea: do Morse theory on the symplectic action functional defined on the free loop space (Hamiltonian Floer) or on a path space between two Lagrangians (Lagrangian Floer). Critical points are 1-periodic Hamiltonian orbits, or intersections of two Lagrangians; gradient-flow lines are pseudo-holomorphic cylinders/strips. The resulting $HF_*$ proved the Arnold conjecture.",
+      "blurb": "A Hamiltonian flow cannot move the zero section of $T^*N$ away from itself, and a flow on a compact manifold has at least as many orbits of period $1$ as the sum of the Betti numbers, if they are non-degenerate. Floer proved such statements with Morse theory on the space of closed curves.",
       "tags": ["cohomology"]
     }
   ]
