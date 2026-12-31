@@ -33,8 +33,11 @@ export function mountDmlCoins(widget) {
   const id = widget.id;
   const el = (/** @type {string} */ part) => /** @type {any} */ (document.getElementById(`${id}-${part}`));
   const board = /** @type {HTMLElement} */ (el('board'));
-  const sceneGroup = /** @type {SVGGElement} */ (board.querySelector('.mv-dml-scene'));
-  const descEl = /** @type {SVGDescElement | null} */ (board.querySelector('desc'));
+  const drawings = [...board.querySelectorAll('.mv-dml-svg')].map((svg) => ({
+    layout: /** @type {import('./dml-coins-scene.mjs').LayoutName} */ (/** @type {SVGElement} */ (svg).dataset.layout),
+    scene: /** @type {SVGGElement} */ (svg.querySelector('.mv-dml-scene')),
+    desc: /** @type {SVGDescElement} */ (svg.querySelector('desc')),
+  }));
   const prevBtn = /** @type {HTMLButtonElement} */ (el('prev'));
   const playBtn = /** @type {HTMLButtonElement} */ (el('play'));
   const nextBtn = /** @type {HTMLButtonElement} */ (el('next'));
@@ -65,18 +68,18 @@ export function mountDmlCoins(widget) {
     nextBtn.disabled = state.n >= N_MAX;
     playBtn.textContent = playing ? 'Pause' : (state.n >= N_MAX ? 'Play again' : 'Play');
     playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    pinBtn.textContent = state.refN === state.n ? `Pinned n₀ = ${state.n}` : `Pin n = ${state.n}`;
+    pinBtn.textContent = state.refN === state.n ? `Pinned n = ${state.n}` : `Pin n = ${state.n}`;
     pinBtn.disabled = state.refN === state.n;
     unpinBtn.hidden = state.refN === null;
     unpinBtn.disabled = state.refN === null;
   }
 
   function draw() {
-    sceneGroup.innerHTML = drawSvgInner(state);
-    if (descEl) {
-      descEl.textContent = state.refN !== null
-        ? `Standardized Binomial(${state.n}, 1/2) bars compared with pinned Binomial(${state.refN}, 1/2) dashed outline and fixed standard normal density on z from -4 to 4.`
-        : `Standardized Binomial(${state.n}, 1/2) bars against the fixed standard normal density curve on z from -4 to 4.`;
+    const pinned = state.refN === null ? '' : `, the outline for ${state.refN} flips`;
+    const text = `Bars for the scaled number of heads in ${state.n} fair flips${pinned}, and the normal density, on the axis from -4 to 4.`;
+    for (const { layout, scene, desc } of drawings) {
+      scene.innerHTML = drawSvgInner(state, layout);
+      desc.textContent = text;
     }
     syncControls();
     setReadout(outEl, readoutTeX(state));
@@ -154,7 +157,7 @@ export function mountDmlCoins(widget) {
   let predictor = null;
   if (MVTeach && teachHost) {
     predictor = MVTeach.commit(teachHost, {
-      prompt: 'Starting from $n=4$ flips, as $n$ grows to $40$, which change is easiest to see in the bars while the normal curve stays fixed?',
+      prompt: 'The number of flips grows from $n=4$ to $n=40$. What happens to the bars?',
       options: PREDICTIONS,
       answer: () => predictionAnswer(),
       explain: () => predictionWhy({ n: STATIC_STATE.n, refN: START.n }),

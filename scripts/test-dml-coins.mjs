@@ -58,8 +58,18 @@ test('stepping back restores identical SVG bars and readout; pinned reference ov
   const pinned = D.drawSvgInner({ n: 32, refN: 4 });
   assert.match(pinned, /data-layer="ref" data-ref-n="4"/);
   assert.match(pinned, /stroke-dasharray="6 4"/);
-  assert.match(pinned, /pinned \(n₀ = 4\)/);
-  assert.match(D.readoutTeX({ n: 32, refN: 4 }), /pinned \$n_0 = 4\$/);
+  assert.match(pinned, /pinned: 4 flips/);
+  assert.match(D.readoutTeX({ n: 32, refN: 4 }), /Pinned, \$n=4\$/);
+});
+
+test('the narrow drawing for phones keeps its text readable, and the right answer is not the longest or the first', () => {
+  const [, narrow] = D.renderSvg(D.STATIC_STATE, { title: 't', desc: 'd' }).split('data-layout="narrow"');
+  const width = Number(/viewBox="0 0 (\d+)/.exec(narrow)?.[1]);
+  // On a screen of 360 px the drawing is about 270 px wide.
+  for (const [, size] of narrow.matchAll(/font-size="(\d+)"/g)) assert.ok((Number(size) * 270) / width >= 11, `text of ${size}`);
+  const right = D.PREDICTIONS.findIndex((p) => p.value === D.predictionAnswer());
+  assert.ok(right > 0);
+  assert.ok(D.PREDICTIONS.some((p, i) => i !== right && p.label.length >= D.PREDICTIONS[right].label.length));
 });
 
 test('static renderMarkup includes comparison SVG, data-fit=whole, controls, and MVTeach host', () => {
@@ -197,11 +207,11 @@ test('live dml-coins controller supports prediction, stepping, pinning, scrub-pa
     pinBtn.click();
     assert.match(widget.innerHTML, /data-ref-n="40"/);
     const choices = document.querySelectorAll('#w-dml-teach .mv-choice');
-    /** @type {HTMLButtonElement} */ (choices[0]).click();
+    /** @type {HTMLButtonElement} */ (choices[2]).click();
     /** @type {HTMLButtonElement} */ (document.querySelector('#w-dml-teach .mv-commit-reveal')).click();
     assert.equal(scrub.value, '40');
     assert.match(widget.innerHTML, /data-ref-n="4"/);
-    assert.match(document.querySelector('#w-dml-teach .mv-commit-out')?.textContent || '', /from \$4\$ to \$40\$/);
+    assert.match(document.querySelector('#w-dml-teach .mv-commit-out')?.textContent || '', /for \$n=4\$ and \$0\.32\$ for \$n=40\$/);
 
     // Reduced-motion play toggles instant still comparison without starting rAF.
     resetBtn.click();

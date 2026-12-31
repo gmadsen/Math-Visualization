@@ -4434,7 +4434,7 @@ const PHONE_PAGES = [
 // leaves the state its controls reached.
 async function phoneWholeCheck(page, { widget, slider, press, reset }) {
   await phoneWidthCheck(page);
-  const svg = page.locator(`#${widget} svg[data-fit=whole]`), readout = page.locator(`#${widget} .readout`);
+  const svg = page.locator(`#${widget} svg[data-fit=whole]:visible`), readout = page.locator(`#${widget} .readout`);
   const whole = async (when) => {
     await page.waitForTimeout(150);
     const cut = await svg.evaluate((el) => {
