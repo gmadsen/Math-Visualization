@@ -2213,7 +2213,10 @@ const PHONE_PAGES = [
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'mobius-transformations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']], 'w-rigid') },
-  { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
+  { page: 'linear-algebra.html', phone: true, check: async (page) => { await phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det'); await phoneVerdictCheck(page); } },
+  // Figures run by controls outside them, whose two ends have to be seen together.
+  { page: 'probability-theory.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-dml', slider: 'w-dml-scrub', press: 'w-dml-play' }) },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-surgery', slider: 'sg-t', press: 'sg-cut', reset: 'sg-reset' }) },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
@@ -2248,6 +2251,98 @@ const PHONE_PAGES = [
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
   { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
+
+// The figure is on screen from edge to edge on first view, while its slider
+// and button change it, and with the phone on its side; zooming in or out
+// leaves the state its controls reached.
+async function phoneWholeCheck(page, { widget, slider, press, reset }) {
+  await phoneWidthCheck(page);
+  const svg = page.locator(`#${widget} svg[data-fit=whole]`), readout = page.locator(`#${widget} .readout`);
+  const whole = async (when) => {
+    await page.waitForTimeout(150);
+    const cut = await svg.evaluate((el) => {
+      const r = el.getBoundingClientRect(), b = (el.closest('.fig-fit-scroll') || el.closest('.widget')).getBoundingClientRect();
+      return r.left < b.left - 1 || r.right > b.right + 1 || r.right > innerWidth;
+    });
+    assert(!cut, `${widget}: part of the figure is out of view ${when}`);
+  };
+  await whole('on first view');
+  await page.locator(`#${slider}`).fill('30');
+  await whole('after moving the slider');
+  await page.locator(`#${press}`).tap();
+  await whole(`after pressing ${press}`);
+  if (/-play$/.test(press)) await page.locator(`#${press}`).tap();
+  const toggle = page.locator(`#${widget} .fig-fit-toggle`);
+  if (await toggle.count()) {
+    const said = await readout.textContent();
+    await toggle.tap();
+    assert(await svg.evaluate((el) => el.getBoundingClientRect().width > el.closest('.fig-fit-scroll').clientWidth + 1), `${widget}: "Zoom in" did not enlarge the figure`);
+    await toggle.tap();
+    await whole('after zooming in and out');
+    assert(await readout.textContent() === said, `${widget}: zooming changed the figure's state`);
+  }
+  await page.setViewportSize({ width: PHONE_VIEWPORT.height, height: PHONE_VIEWPORT.width });
+  await whole('with the phone on its side');
+  await page.setViewportSize(PHONE_VIEWPORT);
+  await whole('with the phone upright again');
+  if (reset) {
+    await page.locator(`#${reset}`).tap();
+    await whole('after a reset');
+    assert(await page.locator(`#${slider}`).inputValue() === '0', `${widget}: reset left the slider where it was`);
+  }
+}
+
+// The guess, the point it is compared with and the verdict are on screen
+// together below the top bar, by touch and by keyboard, on a small phone; the
+// answer never moves the page, and the button pressed hands its focus on.
+async function phoneVerdictCheck(page) {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const g = page.locator('#w-map-board [data-handle=g]'), at = (cls) => page.locator(`#w-map ${cls}`);
+  const together = async (how, verdict) => {
+    await page.waitForTimeout(150);
+    const said = await at('.mv-commit-out').textContent();
+    assert(verdict ? said.startsWith(verdict) : !/predict/.test(said), `w-map: ${how} said "${said}"`);
+    const out = await page.evaluate(() => {
+      const top = document.querySelector('nav.toc').getBoundingClientRect().bottom, w = document.getElementById('w-map');
+      return [['the guess', '[data-handle=g]'], ['the image', '[data-mark=y]'], ['the verdict', '.mv-commit-out']].filter(([, q]) => {
+        const r = w.querySelector(q).getBoundingClientRect();
+        return r.top < top || r.bottom > innerHeight;
+      }).map(([name]) => name);
+    });
+    assert(!out.length, `w-map: after ${how}, ${out.join(' and ')} out of view`);
+  };
+  const act = async (button, key) => {
+    const y = await page.evaluate(() => scrollY);
+    if (key) { await button.focus(); await page.keyboard.press('Enter'); } else await button.tap();
+    await page.waitForTimeout(100);
+    const now = await page.evaluate(() => ({ y: scrollY, in: !!document.activeElement.closest('#w-map .mv-commit') }));
+    assert(now.y === y, `w-map: the page scrolled ${now.y - y}px on an answer`);
+    assert(!key || now.in, 'w-map: pressing a button by keyboard lost the focus');
+  };
+  await page.locator('#w-map-reset').click();
+  await at('.mv-commit').evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  for (const key of [false, true]) {
+    const how = key ? 'by keyboard' : 'by touch';
+    await g.focus();
+    await page.keyboard.press('ArrowRight');
+    await act(at('.mv-commit-reveal'), key);
+    await together(`a wrong guess ${how}`, 'Not what you predicted.');
+    await act(at('.mv-commit-again'), key);
+    await act(at('.mv-linkbtn:visible').first(), key);
+    await together(`"just show me" ${how}`, '');
+    await act(at('.mv-commit-again'), key);
+  }
+  // From wherever G stands to Tx = (1, -1), half a unit at a time.
+  const place = async () => (await g.getAttribute('aria-label')).replace(/\u2212/g, '-').match(/\((-?[\d.]+), (-?[\d.]+)\)/).slice(1).map(Number);
+  await g.focus();
+  for (let i = 0; i < 20; i++) {
+    const [x, y] = await place();
+    if (x === 1 && y === -1) break;
+    await page.keyboard.press(x < 1 ? 'ArrowRight' : x > 1 ? 'ArrowLeft' : y > -1 ? 'ArrowDown' : 'ArrowUp');
+  }
+  await act(at('.mv-commit-reveal'), true);
+  await together('a correct guess', 'Your prediction holds.');
+}
 
 // A finger that lands on a figure's point moves the point, not the page. Sent
 // as raw touches: Playwright's tap has no drag, and a synthetic DOM event
