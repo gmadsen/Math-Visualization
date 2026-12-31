@@ -32,6 +32,14 @@ test('congruences: closed under the map, and no smaller partition with u ~ v is'
   for (let v = 1; v < 12; v++) { const gcd = (a, b) => (b ? gcd(b, a % b) : a); assert.equal(classes({ ...opening('glue'), v }).length, gcd(12, v)); }
 });
 
+test('classes in the picture: each one with two or more elements has a line through all of them', () => {
+  const s = { ...opening('glue'), a: 1, b: 6, u: 0, v: 1 }; assert.ok(classes(s).some((c) => c.length === 2 && c.join() === '0,1'));
+  for (const t of [s, ...states('glue')]) {
+    const drawn = scene('glue', t, 640, 512).strokes.filter((x) => /^c\d+$/.test(x.id)).map((x) => [...x.d.matchAll(/[ML]/g)].length);
+    assert.deepEqual(drawn, classes(t).filter((c) => c.length > 1).map((c) => c.length), JSON.stringify(t));
+  }
+});
+
 test('lattices: meet and join, the distributive cube, the modular diamond, the pentagon', () => {
   for (let l = 0; l < 3; l++) { const n = LATTICES[l].names.length; for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) { assert.ok(meet(l, x, y) !== undefined && join(l, x, y) !== undefined); assert.equal(meet(l, x, join(l, x, y)), x); assert.equal(join(l, x, meet(l, x, y)), x); assert.equal(below(l, x, y), meet(l, x, y) === x); } }
   let broken = [0, 0, 0], modular = [0, 0, 0]; for (const s of states('triple')) { const l = s.l - 1, [p, q] = sides({ ...s, l }); if (p !== q) { broken[l]++; if (below(l, s.z[2], s.z[0])) modular[l]++; } }

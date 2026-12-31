@@ -244,8 +244,8 @@ export function scene(mode, s, w, h, { measure } = {}) {
   const spots = (id, at, color, size) => strokes.push({ id, chart: 0, css: `stroke:var(--${color});stroke-width:${size};stroke-linecap:round`, d: at.map((z) => { const p = px(0, z); return `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${(p[0] + 0.1).toFixed(1)},${p[1].toFixed(1)}`; }).join('') });
   /** Many separate lines as one stroke. @param {string} id @param {[V, V][]} pairs @param {string} css */
   const lines = (id, pairs, css) => strokes.push({ id, chart: 0, css, d: pairs.map(([a, b]) => { const p = px(0, a), q = px(0, b); return `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${q[0].toFixed(1)},${q[1].toFixed(1)}`; }).join('') });
-  /** Closed polygons as one stroke. @param {string} id @param {V[][]} all @param {string} css */
-  const loops = (id, all, css) => strokes.push({ id, chart: 0, css, d: all.filter((zs) => zs.length > 2).map((zs) => `${zs.map((z, i) => { const p = px(0, z); return `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`; }).join('')}Z`).join('') });
+  /** Closed polygons as one stroke; two points give the line between them. @param {string} id @param {V[][]} all @param {string} css */
+  const loops = (id, all, css) => strokes.push({ id, chart: 0, css, d: all.filter((zs) => zs.length > 1).map((zs) => `${zs.map((z, i) => { const p = px(0, z); return `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`; }).join('')}Z`).join('') });
   /** @type {{ id: string, text: string, color: string, at: V }[]} */
   const said = [];
   /** A filled cell. @param {number} x @param {number} y @param {number} w @param {number} [pad] @returns {V[]} */
