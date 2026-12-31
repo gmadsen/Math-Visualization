@@ -160,6 +160,20 @@ const PAGES = [
     quiz: 'cy-hodge-numbers',
   },
   {
+    // Birch and Swinnerton-Dyer, on the teaching patterns.
+    page: 'bsd.html',
+    interact: [
+      { widget: 'w-bs-points', range: '#bs-n' },
+      { widget: 'w-bs-counts', range: '#bs-p' },
+      { widget: 'w-bs-product', range: '#bs-k' },
+      { widget: 'w-bs-order', range: '#bs-o' },
+      { widget: 'w-bs-lattice', drag: '#w-bs-lattice-board [data-key="v"]', by: [60, 0] },
+      { widget: 'w-bs-local', range: '#bs-q' },
+      { widget: 'w-bs-formula', range: '#bs-m' },
+    ],
+    quiz: 'regulator',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
