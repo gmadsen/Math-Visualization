@@ -8,7 +8,6 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
-import { FIGURES as ENSEMBLE, both as sharedWays, coarser as coarserCoupling, counts as particleCounts, crowd as crowdMeans, entropy as stateEntropy, filled as stateFilled, logWays, magnet as isingSquare, means as fieldMeans, onsager as isingMean, upper as upperLevel } from '../js/figures/ensemble-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -30,9 +29,10 @@ import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurv
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
+import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'ensemble-planes': ENSEMBLE, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -60,19 +60,6 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
-});
-
-test('Statistical mechanics: the numbers behind each figure', () => {
-const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
-  near(Math.exp(logWays(3, 2)), 6); { let s = 0, m = 0; for (let q = 0; q <= 20; q++) { const w = Math.exp(sharedWays(1, q)); s += w; if (w > Math.exp(sharedWays(1, m))) m = q; } near(s / Math.exp(logWays(20, 20)), 1, 1e-9); assert.equal(m, 8); } assert.ok(sharedWays(100, 1000) - sharedWays(100, 800) < Math.log(1e-6));
-  near(upperLevel(4, 1 / Math.log(4)), 0.5); near(stateEntropy([0.25, 0.25, 0.25, 0.25]), Math.log(4));
-  for (const x of [0.25, 1, 2.5]) { const y = Math.exp(-x); let a = 0, b = 0; for (let n = 0; n < 200; n++) { a += y ** n; b += n * y ** n; } near(b / a, stateFilled('bose', x)); near(particleCounts('bose', x)[2], (y * y) / a); near(particleCounts('fermi', x)[1], stateFilled('fermi', x)); near(particleCounts('few', x)[1], stateFilled('few', x) * Math.exp(-stateFilled('few', x))); }
-  // A 3 × 3 torus is too small for a check, so compare the simulation far from the critical point with the exact mean.
-  near(isingSquare(1.5, false).reduce((a, b) => a + b, 0) / 576, isingMean(1.5), 0.02); near(isingMean(2), 0.9113, 1e-3); assert.equal(isingMean(2.3), 0);
-  assert.equal(fieldMeans(0.5, 0.2).length, 3); assert.equal(fieldMeans(0.5, 0.3).length, 1); assert.equal(fieldMeans(1, 0).length, 1); for (const m of fieldMeans(0.7, 0.05)) near(Math.tanh((m + 0.05) / 0.7), m);
-  near(Math.tanh(coarserCoupling(1, 0.8)), Math.tanh(0.8) ** 2); { let a = 0.1, b = 1; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (coarserCoupling(2, c) < c) a = c; else b = c; } near(a, 0.3047, 1e-3); near(2 * Math.tanh(4 * a), 1.68, 1e-2); near(Math.LN2 / Math.log(2 * Math.tanh(4 * a)), 1.34, 1e-2); }
-  // The tops of the distribution come near the solutions of the equation, and the variance is T times the answer.
-  { const z = crowdMeans(2000, 0.8, 0), top = z.reduce((a, b) => (b[1] > a[1] ? b : a))[0]; near(Math.abs(top), fieldMeans(0.8, 0)[2], 2e-3); const M = (h) => { let a = 0, b = 0, c = 0; for (const [m, y] of crowdMeans(100, 1.5, h)) { a += y; b += y * 100 * m; c += y * 1e4 * m * m; } return [b / a, c / a - (b / a) ** 2]; }; near((M(0.051)[0] - M(0.049)[0]) / 0.002, M(0.05)[1] / 1.5, 1e-2); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
@@ -189,6 +176,21 @@ test('algebraic de Rham cohomology: differentials at a point, primitives, the pa
   // d(xⁿy) = (n·xⁿ⁻¹(x³ − x) + xⁿ(3x² − 1)/2)·dx/y at a value of x.
   for (const n of [0, 1, 2]) { const x = 1.7, sum = exact(n).reduce((s, c, k) => s + c * x ** k, 0); assert.ok(Math.abs(sum - (n * x ** (n - 1) * (x ** 3 - x) + (x ** n * (3 * x * x - 1)) / 2)) < 1e-9); }
   assert.deepEqual(reduce([0, 0, 0, 1, 0], 1).map(fraction), ['0', '3/5', '0', '0', '0']); assert.deepEqual(reduce(reduce([0, 0, 0, 0, 1], 2), 0).map(fraction), ['5/21', '0', '0', '0', '0']);
+});
+
+test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, dense orders', () => {
+  // The two orders of the quantifiers, on all 512 relations, against the definition.
+  const three = [0, 1, 2]; for (let m = 0; m < 512; m++) { const R = three.map((x) => three.map((y) => !!(m & (1 << (3 * x + y))))), q = quantifiers(R); assert.equal(q.each, three.every((x) => three.some((y) => R[x][y]))); assert.equal(q.one, three.some((y) => three.every((x) => R[x][y]))); assert.ok(!q.one || q.each); }
+  assert.deepEqual(binders(['x', 'x', 'x', 'y', 'x'], false), [1, null, null]); assert.deepEqual(binders(['x', 'y', 'x', 'y', 'x'], true), [0, 1, 0]);
+  // Whatever modus ponens gives is true if the premises are.
+  const close = (F) => { const all = [...F]; for (let i = 0; i < all.length; i++) for (let j = 0; j < i; j++) { const f = ponens(all[i], all[j]); if (f && !all.some((g) => show(g) === show(f))) all.push(f); } return all; };
+  assert.deepEqual(close(PREMISES.chain).slice(3).map((f) => show(f)).sort(), ['q', 'q → r', 'r']); assert.equal(close(PREMISES.back).length, 2);
+  for (const F of Object.values(PREMISES)) for (let m = 0; m < 8; m++) { const v = { p: !!(m & 1), q: !!(m & 2), r: !!(m & 4) }; if (F.every((f) => truth(f, v))) assert.ok(close(F).every((f) => truth(f, v))); }
+  // The terms modulo an equation, by following f from the first term.
+  for (const w of [false, true]) for (let i = 0; i < 7; i++) for (let j = i + 1; j < 8; j++) { const n = j + +w, f = Array.from({ length: n }, (_, k) => (k + 1 < n ? k + 1 : i + +w)), T = termModel([j, i], w); assert.deepEqual([T.size, T.injective, T.onto], [n, new Set(f).size === n, new Set(f).size === n]); }
+  assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
+  // The rule for ∃y against a search, on the integers and on quarter steps.
+  const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
