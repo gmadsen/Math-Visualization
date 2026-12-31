@@ -139,7 +139,7 @@ export const GOALS = {
     {
       goal: 'Find a $\\lambda$ whose group has exactly $5$ elements.',
       check: (s) => order(s) === 5 || `the group has $${order(s)}$ ${order(s) === 1 ? 'element' : 'elements'}.`,
-      why: 'In lowest terms $\\lambda$ has the denominator $5$. Then $w=z^\\lambda$ is a root of the equation $w^5=z^a$.',
+      why: 'In lowest terms $\\lambda$ has the denominator $5$. Then $w=z^\\lambda$ is a root of the equation $w^5=z^a$, where $a$ is the numerator in lowest terms.',
       hint: 'Which denominator makes $5\\lambda$ a whole number?',
     },
     {
