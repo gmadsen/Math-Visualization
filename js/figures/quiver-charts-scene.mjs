@@ -135,7 +135,7 @@ export const GOALS = {
     {
       goal: 'Make the representation fall apart into only three bars.',
       check: (s) => bars(s).length === 3 || `it has $${bars(s).length}$ bars.`,
-      why: 'All ranks are as large as possible. $V_2$ has the dimension $3$, so at least three bars must pass through it.',
+      why: 'The maps $f$ and $g$ have the largest possible rank. The rank of $gf$ does not matter here. $V_2$ has the dimension $3$, so at least three bars must pass through it.',
       hint: 'Long bars need large ranks.',
     },
     {
