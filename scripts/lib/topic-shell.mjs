@@ -302,6 +302,9 @@ function katexLoader(doc) {
     .map(([name, value]) => `  ${jsString(name)}:${jsString(value)}`)
     .join(',\n');
   // MVKatexMacros is also what js/katex-select.js renders option labels with.
+  // The wrapped renderMathInElement gives a widget that typesets a readout with
+  // options of its own the page's macros too: a formula with \Spec in it stayed
+  // raw TeX in every runtime that did not pass them.
   // ignoredClasses: the pass skips maths already typeset (at build time, or
   // by a widget before the pass ran). Inside it the only text left to find is
   // the TeX annotation, where a `\\text{… $x$ …}` would be typeset again.
@@ -312,6 +315,10 @@ ${macros}
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
+    var typeset=window.renderMathInElement;
+    window.renderMathInElement=function(el,o){
+      return typeset(el,Object.assign({throwOnError:false,macros:window.MVKatexMacros},o));
+    };
     renderMathInElement(document.body,{
       delimiters:[
         {left:'$$',right:'$$',display:true},
