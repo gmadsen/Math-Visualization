@@ -136,7 +136,16 @@ const PAGES = [
     interact: [
       { widget: 'w-space', drag: 'svg', by: [160, 50] },
       { widget: 'w-defect', range: '#df-lat' },
+      // The sphere's sliders, by mouse and by keyboard; no angle before the end; 180° has one right answer; at 90° a full turn.
+      { widget: 'w-hol', range: '#w-hol-t', verify: holonomy(/^Progress(?!.*(?:Δ|Ω))/) },
+      { widget: 'w-hol', keys: '#w-hol-t', press: ['End'], verify: holonomy(/^Loop complete.*90/) },
+      { widget: 'w-hol', select: '#w-hol-loop', value: 'latitude' },
+      { widget: 'w-hol', click: '.mv-choice >> nth=2' },
+      { widget: 'w-hol', click: '.mv-commit-reveal', expect: 'Your prediction holds' },
+      { widget: 'w-hol', keys: '#w-hol-theta', press: ['End'], verify: async (w) => assert(await w.locator('#w-hol-theta').inputValue() === '90' && await w.locator('#w-hol-theta-v').textContent() === '90°', 'the angle slider did not move to 90°') },
+      { widget: 'w-hol', click: '#w-hol-play', verify: async (w) => { await w.locator('#w-hol-play').click(); await w.locator('#w-hol-t').press('End'); await holonomy(/points the same way as.*one full turn/)(w); } },
     ],
+    outcomes: ['prediction w-hol correct'],
   },
   {
     // Analysis. Points moved in the plane by keys and by the mouse, a goal
@@ -1041,6 +1050,20 @@ const PAGES = [
       { widget: 'w-cf-conductor', click: '#cc-k [data-v="even"]' },
     ],
     quiz: 'idele-class-groups',
+  },
+  {
+    // Theta functions, on the teaching patterns.
+    page: 'theta-functions.html',
+    interact: [
+      { widget: 'w-th-path', range: '#th-x' },
+      { widget: 'w-th-period', range: '#th-s' },
+      { widget: 'w-th-cut', click: '#th-f [data-v="0"]' },
+      { widget: 'w-th-circle', range: '#th-m' },
+      { widget: 'w-th-beads', click: '[data-key="b4"]' },
+      { widget: 'w-th-powers', range: '#th-k' },
+      { widget: 'w-th-lattice', click: '#th-g [data-v="h"]' },
+    ],
+    quiz: 'theta-series-lattice',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
@@ -2347,6 +2370,12 @@ const PAGES = [
 ];
 
 // Figure-state checks for the category-theory teaching patterns.
+function holonomy(want) {
+  return async (w) => {
+    const said = (await w.locator('#w-hol-out').textContent()).trim();
+    assert(want.test(said), `the line below the sphere reads "${said}", expected ${want}`);
+  };
+}
 function goalState(state) {
   return async (w) => {
     const got = await w.locator('.mv-targets').getAttribute('data-state');
@@ -2717,6 +2746,21 @@ const META_PAGES = [
       await settles(duality, 'Back');
       await page.goBack();
       await settles(overview, 'Back to the overview');
+      // Escape in the open Collections menu closes the menu alone; a lesson names the theme it was opened from and leads back to it.
+      await page.goForward();
+      await settles(duality, 'Forward again');
+      await page.locator('.mv-col-trigger').click();
+      await page.keyboard.press('Escape');
+      assert(await page.locator('#mv-col-panel').isHidden() && (await state()).open === 'Duality', 'Escape in the Collections menu closed the theme');
+      const lesson = page.locator('.td-list a').last(), href = await lesson.getAttribute('href');
+      await lesson.click();
+      const back = page.locator('.mv-return-link', { hasText: 'Back to the Duality theme' });
+      await back.waitFor({ timeout: NAV_TIMEOUT_MS }).catch(() => { throw new AssertionFailure('the lesson offers no way back to the theme'); });
+      await back.click();
+      await page.waitForFunction((h) => { const a = document.activeElement, r = a?.getBoundingClientRect(); return !!a && a.getAttribute('href') === h && r.top > 40 && r.bottom < innerHeight; }, href, { timeout: 5000 })
+        .catch(async () => { throw new AssertionFailure(`the way back did not return to the link that was followed: ${JSON.stringify(await state())}`); });
+      await page.waitForTimeout(300);
+      assert(await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top > 40 && r.bottom < innerHeight; }), 'the link that was followed did not stay on the screen');
     },
   },
   {
@@ -2860,6 +2904,22 @@ const META_PAGES = [
       await input.click();
       await page.keyboard.type('galois');
       await options.first().waitFor({ timeout: 5000 });
+    },
+  },
+  {
+    // The third link to the Millennium story leads there and back to itself.
+    page: 'open-problems.html',
+    katex: true,
+    check: async (page) => {
+      const row = () => page.evaluate(() => [...document.querySelectorAll('main a[href*="capstone-millennium"]')].indexOf(document.activeElement));
+      await page.locator('main a[href*="capstone-millennium"]').nth(2).click();
+      await page.locator('.mv-return-link', { hasText: 'Back to Open problems' }).click({ timeout: NAV_TIMEOUT_MS })
+        .catch(() => { throw new AssertionFailure('the Millennium story offers no way back to Open problems'); });
+      await page.waitForURL(/open-problems\.html/);
+      for (let i = 0; i < 30 && await row() !== 2; i++) await page.waitForTimeout(100);
+      assert(await row() === 2, `the way back put the focus on link ${await row()} to the story, not on 2`);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(400);
     },
   },
   {
