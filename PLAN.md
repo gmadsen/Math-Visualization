@@ -187,7 +187,7 @@ Unscheduled future-pilot candidates consolidated here so GitHub Issues stays foc
 
 Items the user has explicitly de-prioritized. **Don't suggest these as "what next" without prompting.**
 
-- **Hard-tier quiz authoring** (921 concepts lack hard tier).
+- **Hard-tier quiz authoring** (918 concepts lack hard tier).
 - **Expert-tier authoring** (13 questions corpus-wide).
 
 These are real coverage gaps but not where the user wants to spend time: lowest-leverage direction; structural/architectural improvements come first.
