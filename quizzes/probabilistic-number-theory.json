@@ -1,0 +1,342 @@
+{
+  "topic": "probabilistic-number-theory",
+  "quizzes": {
+    "png-chance": {
+      "title": "Density of a set of numbers",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the density of the numbers that are divisible by $2$ and by $3$?",
+          "answer": 0.16666666666666666,
+          "tol": 0.002,
+          "explain": "These are the multiples of $6$.",
+          "hint": "Which number must divide $n$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which set has the density $0$?",
+          "choices": [
+            "the odd numbers",
+            "the square numbers",
+            "the multiples of $100$"
+          ],
+          "answer": 1,
+          "explain": "Up to $N$ there are about $\\sqrt N$ squares, and $\\tfrac{\\sqrt N}N\\to0$.",
+          "hint": "Count the members up to $N$ and divide by $N$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the density not a probability measure?",
+          "choices": [
+            "It can be larger than $1$.",
+            "It is defined for finite sets only.",
+            "It does not add up over infinitely many sets."
+          ],
+          "answer": 2,
+          "explain": "Each single number has the density $0$, but all together have the density $1$.",
+          "hint": "Think of sets with one element."
+        }
+      ]
+    },
+    "png-sight": {
+      "title": "Pairs of coprime numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which pair is seen from $(0,0)$?",
+          "choices": [
+            "$(9,10)$",
+            "$(6,9)$",
+            "$(4,10)$"
+          ],
+          "answer": 0,
+          "explain": "$9$ and $10$ have no common factor. The point $(2,3)$ hides $(6,9)$, and $(2,5)$ hides $(4,10)$.",
+          "hint": "Look for common factors."
+        },
+        {
+          "type": "numeric",
+          "q": "Test only the prime $2$. Which share of the pairs remains for even $N$?",
+          "answer": 0.75,
+          "tol": 0.000001,
+          "explain": "$1-\\tfrac14$: only the pairs of two even numbers fall out.",
+          "hint": "How likely is it that both numbers are even?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the hard step in the proof?",
+          "choices": [
+            "to find the sum of all $\\tfrac1{p^2}$",
+            "to control the infinitely many large primes",
+            "to see that $2$ and $3$ are independent"
+          ],
+          "answer": 1,
+          "explain": "For finitely many primes the independence is exact on a whole period.",
+          "hint": "What is left after the primes up to $z$?"
+        }
+      ]
+    },
+    "png-typical": {
+      "title": "The theorem of Hardy and Ramanujan",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $\\omega(360)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$360=2^3\\cdot3^2\\cdot5$. Only the different primes count.",
+          "hint": "Factor the number."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $\\log\\log x$ for $x=10^{100}$?",
+          "choices": [
+            "about $230$",
+            "about $100$",
+            "about $5.4$"
+          ],
+          "answer": 2,
+          "explain": "$\\log x\\approx230$ and $\\log230\\approx5.4$.",
+          "hint": "Take the logarithm twice."
+        },
+        {
+          "type": "mcq",
+          "q": "Which mean did Turán estimate?",
+          "choices": [
+            "that of $(\\omega(n)-S)^2$",
+            "that of $\\log n$",
+            "that of $\\omega(n)\\,\\omega(n+1)$"
+          ],
+          "answer": 0,
+          "explain": "It is at most $3S$, and so few numbers are far from $S$.",
+          "hint": "Which quantity measures the distance from the centre?"
+        }
+      ]
+    },
+    "png-bell": {
+      "title": "The theorem of Erdős and Kac",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why do the bars of the figure fit the bell curve badly?",
+          "choices": [
+            "The theorem is false for $x\\lt10^6$ only by chance.",
+            "The width $\\sqrt{\\log\\log x}$ is still very small.",
+            "The computer has counted some numbers twice."
+          ],
+          "answer": 1,
+          "explain": "The theorem describes the limit $x\\to\\infty$, and $\\log\\log x$ grows extremely slowly.",
+          "hint": "How wide is the bell for a million?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which function is additive in the sense of this section?",
+          "choices": [
+            "$f(n)=\\log n$",
+            "$f(n)=n^2$",
+            "$f(n)=n+1$"
+          ],
+          "answer": 0,
+          "explain": "$\\log(mn)=\\log m+\\log n$.",
+          "hint": "Try $f(mn)=f(m)+f(n)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the mean of $d(n)$ larger than its typical value?",
+          "choices": [
+            "Most numbers are primes.",
+            "The mean counts only even numbers.",
+            "A few numbers have very many divisors."
+          ],
+          "answer": 2,
+          "explain": "They raise the mean, but they do not change what is typical.",
+          "hint": "Think of incomes."
+        }
+      ]
+    },
+    "png-smooth": {
+      "title": "Smooth numbers and Dickman’s function",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $\\rho(2)$, to two decimals?",
+          "answer": 0.31,
+          "tol": 0.006,
+          "explain": "$1-\\log2\\approx0.307$.",
+          "hint": "For $1\\le u\\le2$ there is a formula."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $x=10^6$ and $u=3$. Which prime factors are allowed?",
+          "choices": [
+            "those up to $3$",
+            "those up to $1000$",
+            "those up to $100$"
+          ],
+          "answer": 2,
+          "explain": "$x^{1/3}=100$.",
+          "hint": "Compute $x^{1/u}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What corresponds to the prime factors of a random number?",
+          "choices": [
+            "the cycles of a random permutation",
+            "the digits of a random number",
+            "the edges of a random graph"
+          ],
+          "answer": 0,
+          "explain": "Their lengths, divided by the number of cards, follow the same law.",
+          "hint": "Read the last paragraph."
+        }
+      ]
+    },
+    "png-digits": {
+      "title": "Uniform distribution modulo one",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "For which $\\alpha$ is $n\\alpha$ uniformly distributed modulo $1$?",
+          "choices": [
+            "$\\alpha=\\tfrac{22}7$",
+            "$\\alpha=\\sqrt2$",
+            "$\\alpha=0.123$"
+          ],
+          "answer": 1,
+          "explain": "It must be irrational. For a fraction the parts after the point repeat.",
+          "hint": "Which one is irrational?"
+        },
+        {
+          "type": "numeric",
+          "q": "Which share of the powers of $2$ begins with the digit $1$, to two decimals?",
+          "answer": 0.3,
+          "tol": 0.006,
+          "explain": "$\\log_{10}2\\approx0.301$.",
+          "hint": "Put $d=1$ into the law."
+        },
+        {
+          "type": "mcq",
+          "q": "Which powers do not follow the law?",
+          "choices": [
+            "those of $3$",
+            "those of $5$",
+            "those of $100$"
+          ],
+          "answer": 2,
+          "explain": "They all begin with $1$, since $\\log_{10}100=2$ is rational.",
+          "hint": "When is $\\log_{10}b$ rational?"
+        }
+      ]
+    },
+    "png-normal": {
+      "title": "Normal numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What did Borel prove?",
+          "choices": [
+            "The number $\\pi$ is normal.",
+            "Each irrational number is normal.",
+            "Almost each real number is normal."
+          ],
+          "answer": 2,
+          "explain": "The exceptions form a set of the measure $0$. The proof names no normal number.",
+          "hint": "Read the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "Is $\\tfrac13=0.333\\dots$ normal in base $10$?",
+          "choices": [
+            "No, only one digit appears.",
+            "Yes, because its digits go on for ever.",
+            "Nobody knows the answer."
+          ],
+          "answer": 0,
+          "explain": "No fraction is normal, because its digits repeat.",
+          "hint": "Which share does the digit $5$ have?"
+        },
+        {
+          "type": "numeric",
+          "q": "Which share does the block $77$ have in a number that is normal in base $10$?",
+          "answer": 0.01,
+          "tol": 0.000001,
+          "explain": "$10^{-2}$.",
+          "hint": "How many blocks of two digits are there?"
+        }
+      ]
+    },
+    "png-models": {
+      "title": "Random models for the primes",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which probability does Cramér’s model give to the number $n$?",
+          "choices": [
+            "$\\tfrac1{\\log n}$",
+            "$\\tfrac1n$",
+            "$\\tfrac12$"
+          ],
+          "answer": 0,
+          "explain": "This is the share of the primes near $n$.",
+          "hint": "What does the prime number theorem say?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the plain model get badly wrong?",
+          "choices": [
+            "the number of primes up to $x$",
+            "pairs $n,n+1$ of large primes",
+            "that there are infinitely many primes"
+          ],
+          "answer": 1,
+          "explain": "One of the two is even. The model does not know this.",
+          "hint": "The model forgets the small primes."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\lambda(12)$?",
+          "answer": -1,
+          "tol": 0.000001,
+          "explain": "$12=2\\cdot2\\cdot3$ has three prime factors, counted with multiplicity.",
+          "hint": "Count the prime factors with multiplicity."
+        }
+      ]
+    },
+    "png-open": {
+      "title": "Independence of neighbouring numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the conjecture of Chowla say for neighbours?",
+          "choices": [
+            "$\\lambda(n)$ and $\\lambda(n+1)$ are always equal.",
+            "Two neighbours are never both prime.",
+            "The mean of $\\lambda(n)\\lambda(n+1)$ tends to $0$."
+          ],
+          "answer": 2,
+          "explain": "So equal and different signs are equally frequent in the limit.",
+          "hint": "What would two independent coins do?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the density of the $n$ with $P(n)\\lt P(n+1)$, by the manuscript of 2026?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The two are independent in the limit and follow the same law. So neither has an advantage.",
+          "hint": "Is there a reason why one should be larger more often?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which question is still open in December 2026?",
+          "choices": [
+            "whether $\\sqrt2$ is normal in some base",
+            "whether almost all numbers are normal",
+            "whether $\\omega(n)$ follows a bell curve"
+          ],
+          "answer": 0,
+          "explain": "Borel answered the second one in 1909, and Erdős and Kac the third one in 1940.",
+          "hint": "Look at the last list."
+        }
+      ]
+    }
+  }
+}

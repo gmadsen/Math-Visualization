@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/ring-charts/schema.json",
+  "title": "ring-charts widget params",
+  "description": "Four charts about noncommutative rings. A figure module (js/figures/ring-charts.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/ring-charts-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "square",
+        "blocks",
+        "weyl",
+        "words"
+      ],
+      "description": "square: a matrix of rank one and its square. blocks: block triangular matrices and the radical. weyl: the ordered form of a product in the Weyl algebra. words: how many words avoid two given ones. Each has three goals, one of them impossible."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}
