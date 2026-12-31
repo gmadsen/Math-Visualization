@@ -822,6 +822,20 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Deep learning theory. Plane figures of js/figures/net-planes.mjs.
+    page: 'deep-learning-theory.html',
+    interact: [
+      { widget: 'w-net-fit', drag: '#w-net-fit-board [data-key="p0"]', by: [0, -60] },
+      { widget: 'w-net-regions', click: '#w-net-regions-board [data-key="r1"]' },
+      { widget: 'w-net-fold', range: '#fo-n' },
+      { widget: 'w-net-tangent', range: '#ta-m' },
+      { widget: 'w-net-valley', click: '#va-s [data-v="0.2"]' },
+      { widget: 'w-net-peak', drag: '#w-net-peak-board [data-key="p"]', by: [60, 0] },
+      { widget: 'w-net-least', drag: '#w-net-least-board [data-key="z"]', by: [40, 0] },
+    ],
+    quiz: 'dlt-universal-approximation',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
