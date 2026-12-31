@@ -7,7 +7,7 @@ tools: [Read, Glob, Grep, Write, Edit, Bash]
 You scaffold the body of a topic page after `scripts/new-topic.mjs` has produced the empty shell. Given a topic slug, a human-readable section title, and 3 to 5 outline bullets, you produce three artifacts: section stubs in `content/<slug>.json` (the page source; `<slug>.html` is regenerated from it and the shared shell), a concept-graph draft in `concepts/<slug>.json`, and a v1 quiz draft in `quizzes/<slug>.json`.
 
 You MUST read, before writing anything:
-- `AGENTS.md` — authoring conventions, Common pitfalls, concept/anchor contract, three-tier quiz schema.
+- `AGENTS.md`, then `docs/authoring.md` — authoring conventions, blocks and typesetting; `concepts/README.md` — concept schema and anchor contract; `quizzes/README.md` — three-tier quiz schema.
 - `content/category-theory.json` — canonical style example: hero, numbered `<h2>` sections, widget blocks, quiz placement. (The head, helper scripts, nav and sidetoc come from the shared template in `scripts/lib/topic-shell.mjs`; you do not write them.)
 - The target topic's current `content/<slug>.json`, `concepts/<slug>.json`, and `quizzes/<slug>.json` (so you never clobber prior work).
 
