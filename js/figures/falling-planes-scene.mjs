@@ -50,7 +50,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); show(); qo.textContent = num(T()); V.frame();
         for (const [r, c] of /** @type {[number[][], string][]} */ ([[A(), 'yellow'], [B(), 'green']])) { const s = seen(r); V.path(s, { stroke: paint(c), 'stroke-width': 2.5 }); for (let i = 10; i < s.length; i += 10) if (V.inside(s[i])) V.dot(s[i], 2.5, c); const e = s[s.length - 1]; if (c === 'yellow') { V.dot([0, 0], 7, c, { fill: 'none', stroke: paint(c), 'stroke-width': 1.5 }); } if (V.inside(e)) V.dot(e, 7, c); }
-        V.drag('B', 'the start of the green ball', z, { step: 0.5, c: 'green', ok: (/** @type {Pt} */ w) => Math.abs(w[0]) <= 4 && w[1] >= -2 && w[1] <= 3 && Math.hypot(...w) > 0.1 }, (/** @type {Pt} */ w) => { z = w; change(); });
+        V.drag('B', 'the start of the green ball', z, { step: 0.5, c: 'green', ok: (/** @type {Pt} */ w) => Math.abs(w[0]) <= 4 && w[1] >= -0.5 && w[1] <= 3 && Math.hypot(...w) > 0.1 }, (/** @type {Pt} */ w) => { z = w; change(); });
         const l = lines(fig, 312); l(46, 'yellow ball: starts at (0, 0)', bold('yellow')); l(70, `green ball: starts at ${pair(z)}`, bold('green')); l(118, `time ${num(T())}, in this laboratory`); l(142, `yellow has moved by ${num(moved(seen(A())))}`, bold('yellow')); l(166, `green has moved by ${num(moved(seen(B())))}`, bold('green')); l(214, `distance at the start: ${num(Math.hypot(...z))}`); l(238, `distance now: ${num(gap())}`, bold('ink'));
       }
       const start = (/** @type {string} */ a, /** @type {Pt} */ b, /** @type {number} */ c) => () => { k = a; z = b; q.value = c; };
@@ -110,7 +110,7 @@ export const FIGURES = {
         state: () => [R(), Q()],
         targets: [
           { goal: 'Start at $r=4M$. Steer so that the ship stays at this distance.', setup: start(16, 50), check: () => (R() !== 4 ? 'this is another start.' : Math.abs(end()[0] - 4) < 1e-6 || (end()[0] < 4 ? 'the ship comes nearer.' : 'the ship goes away.')), hint: 'The change of $r$ at the start must be $0$.', why: 'The ship needs its engine to stay there. The nearer the horizon, the nearer to the outer light ray it must steer. At $r=2M$ only light itself could stay.' },
-          { goal: 'Start outside, at $r=2.25M$, and get away from the hole.', setup: start(9, 50), check: () => (R() !== 2.25 ? 'this is another start.' : end()[0] > 2.25 || (end()[0] === 0 ? 'the ship falls into the hole.' : 'the ship does not get farther away.')), hint: 'Steer nearly as steep as the outer light ray.', why: 'Just outside of the horizon the way out is still open, but only for a ship that is nearly as fast as light. Even light leaves this region slowly.' },
+          { goal: 'Start outside, at $r=2.25M$, and get away from the hole.', setup: start(9, 50), check: () => (R() !== 2.25 ? 'this is another start.' : end()[0] > 2.25 || (end()[0] === 0 ? 'the ship falls into the hole.' : 'the ship does not get farther away.')), hint: 'Steer nearly as steep as the outer light ray.', why: 'Just outside of the horizon the way out is still open. But the ship needs a very strong engine and must steer nearly like the outer light ray. Even light leaves this region slowly.' },
           { goal: 'Start inside, with $r\\lt2M$, and come out.', setup: start(7, 90), impossible: true, check: () => (R() >= 2 ? 'this start is not inside.' : end()[0] >= 2 || 'the ship ends at $r=0$.'), why: 'Inside, both light rays go to smaller $r$, and the ship is always between them. So $r$ becomes smaller for everything, as time goes on for us. To stay at the same $r$ is as impossible as to stop the time.' },
         ],
         onSelect: () => draw(),
@@ -190,7 +190,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Find a wave that the detector does not notice.', setup: start(4, 0), check: () => (p() === 0 && c() === 0 ? 'there is no wave.' : p() === 0 || `the difference of the arms is $${tex(p())}$.`), hint: 'Both arms must keep the same length. Use the other number.', why: 'This wave stretches along the diagonal. Both arms then have the same length. So several detectors with other directions are needed, and there are some in the USA, in Italy and in Japan.' },
           { goal: 'Make the ring longest at $22.5^\\circ$.', setup: start(4, 0), check: () => (p() === 0 && c() === 0 ? 'there is no wave.' : near(deg(), 22.5, 1e-6) || `it is longest at $${tex(deg(), 1)}^\\circ$.`), hint: 'This is half of $45^\\circ$. Mix both numbers.', why: 'If both numbers are equal, the angle is in the middle. In general it is half of the angle of the point $(h_+,h_\\times)$. If we turn the wave by $180^\\circ$, it looks the same.' },
-          { goal: 'Make the ring longer in all directions.', setup: start(1, 1), impossible: true, check: () => ring(p(), c()).size < 0 || 'it is shorter in one direction.', why: 'The wave runs through empty space, so the sum of the tides is $0$, as in section 2. If one direction gets longer, another one gets shorter.' },
+          { goal: 'Make the ring longer in all directions.', setup: start(1, 1), impossible: true, check: () => ring(p(), c()).size < 0 || 'it does not get longer in all directions.', why: 'The wave runs through empty space, so the sum of the tides is $0$, as in section 2. If one direction gets longer, another one gets shorter.' },
         ],
         onSelect: () => draw(),
       });

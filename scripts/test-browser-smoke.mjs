@@ -631,6 +631,19 @@ const PAGES = [
     quiz: 'cycles-and-equivalence',
   },
   {
+    // General relativity. Plane figures of js/figures/falling-planes.mjs: a ball to drag, buttons and sliders.
+    page: 'general-relativity.html',
+    interact: [
+      { widget: 'w-gr-fall', drag: '#w-gr-fall-board [data-key="B"]', by: [40, 0] },
+      { widget: 'w-gr-cloud', range: '#cl-x' },
+      { widget: 'w-gr-hole', range: '#ho-r' },
+      { widget: 'w-gr-spin', range: '#sp-w' },
+      { widget: 'w-gr-cosmos', range: '#co-m' },
+      { widget: 'w-gr-wave', range: '#wv-c' },
+    ],
+    quiz: 'gr-spacetime',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
