@@ -1506,6 +1506,20 @@ const PAGES = [
     quiz: 'kp-knots-and-links',
   },
   {
+    // Mapping class groups, on the teaching patterns.
+    page: 'mapping-class-groups.html',
+    interact: [
+      { widget: 'w-mg-curve', drag: '#w-mg-curve-board [data-key="v"]', by: [0, -36] },
+      { widget: 'w-mg-twist', click: '#mg-t [data-v="a"]' },
+      { widget: 'w-mg-steps', range: '#mg-n' },
+      { widget: 'w-mg-shape', click: '#mg-g [data-v="s"]' },
+      { widget: 'w-mg-values', click: '#mg-q [data-v="h"]' },
+      { widget: 'w-mg-blocks', range: '#mg-e' },
+      { widget: 'w-mg-casson', range: '#mg-c' },
+    ],
+    quiz: 'mcg-dehn',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
