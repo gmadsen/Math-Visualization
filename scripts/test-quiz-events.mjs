@@ -226,3 +226,11 @@ test('a construction question draws its background, and a marker sized to its vi
   assert.equal(usual.querySelector('[data-role="cons-marker"]').getAttribute('r'), '3.5');
   assert.equal(usual.querySelector('[data-role="cons-bg"]').childElementCount, 0);
 });
+
+test('a hint taken from the explanation ends with a sentence, not inside a formula', async () => {
+  const { w } = await boot();
+  const cut = w.MVQuiz._firstSentence;
+  assert.equal(cut('The bound is $x^3/3! \\le 1$ here. So it is small.'), 'The bound is $x^3/3! \\le 1$ here.');
+  assert.equal(cut('It costs \\$5. That is a lot of money.'), '');
+  assert.equal(cut('A sentence with $x$ in it. And more.'), 'A sentence with $x$ in it.');
+});

@@ -126,7 +126,7 @@ The target is coverage of whole fields up to the research frontier — an order 
 The 2026-06-11 meta-layer audit program (defer-race fixes, validate-meta-pages gate, mastery-awareness on every meta page, who's-who, open-problems, tags theme bars) shipped in full over #512–#519 — `git log` is the record. The explicit open queue, roughly in value order:
 
 1. **Meta-page candidates (not yet greenlit — ask before building):** syllabus builder (pathway copy-plan grown into a self-checking checklist page), exam mode (timed mixed quiz over mastered concepts — check review.html's role first).
-2. **Maths a widget writes at run time is checked only where a browser test loads it.** The `katex-mathml` step typesets every formula in content and quiz banks with the pinned KaTeX and fails on one it cannot typeset; a formula a widget script builds is seen only by `test-browser-smoke.mjs`, as loaded, which fails on an error badge or a command drawn in red.
+2. **Maths a widget writes at run time is checked only where a browser test loads it.** The `katex-mathml` step typesets every formula in content and quiz banks with the pinned KaTeX and fails on one it cannot typeset; a formula a widget script builds is seen only by `test-browser-smoke.mjs`, as loaded, which fails on an error badge or a command drawn in red. What appears only after a slider or button moves is found by hand with `scripts/sweep-widget-formulas.mjs` (all pages in about ten minutes); run it after a change to a shared widget runtime.
 
 ## Missing-topic candidates
 
