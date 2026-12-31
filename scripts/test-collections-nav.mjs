@@ -168,6 +168,54 @@ test('delayed async collection render restores focus and scroll via MutationObse
   assert.deepEqual(scrollCalls, [[0, 420]], 'scrollY restored after delayed render');
 });
 
+test('Escape in the open menu stays there even when the page listens after it, as Themes and Tours do', () => {
+  const dom = bootPage('https://example.test/tags.html#duality', '<section class="hero"><h1>Themes</h1></section>');
+  const { document, KeyboardEvent } = dom.window;
+  let closed = 0;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !document.querySelector('.mv-col-trigger[aria-expanded="true"]')) closed++;
+  }, true);
+  const escape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  document.querySelector('.mv-col-trigger').click();
+  escape();
+  assert.equal(document.getElementById('mv-col-panel').hidden, true);
+  assert.equal(closed, 0, 'Escape closed the menu and the theme behind it');
+  escape();
+  assert.equal(closed, 1);
+});
+
+test('a lesson opened in a new tab or window leaves no way back for a later visit', () => {
+  for (const key of ['ctrlKey', 'metaKey', 'shiftKey']) {
+    const dom = bootPage('https://example.test/search.html?q=prime', '<a href="./galois.html#main">Galois</a>');
+    const a = dom.window.document.querySelector('main > a');
+    a.addEventListener('click', (e) => e.preventDefault());
+    a.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true, [key]: true }));
+    assert.equal(dom.window.sessionStorage.getItem('mvnb.collectionHandoff'), null, key);
+  }
+});
+
+test('the way back from a theme names it', () => {
+  const label = (shown) => {
+    const dom = bootPage('https://example.test/tags.html#duality',
+      `<section class="tag-detail${shown ? ' shown' : ''}"><h2 id="td-title">Duality</h2><a href="./galois.html#main">Galois</a></section>`);
+    const a = dom.window.document.querySelector('.tag-detail a');
+    a.addEventListener('click', (e) => e.preventDefault());
+    a.click();
+    return JSON.parse(dom.window.sessionStorage.getItem('mvnb.collectionHandoff')).label;
+  };
+  assert.equal(label(true), 'Back to the Duality theme');
+  assert.equal(label(false), 'Back to Themes');
+  assert.match(readFileSync(join(repoRoot, 'tags.html'), 'utf8'), /class="tag-detail"[^>]*>[\s\S]*id="td-title"/);
+});
+
+test('every story a collection links to can show the way back', () => {
+  for (const page of COLLECTION_PAGES.filter((p) => p !== 'tours.html')) {
+    for (const [, story] of readFileSync(join(repoRoot, page), 'utf8').matchAll(/href="\.\/(capstone-[a-z-]+\.html)/g)) {
+      assert.match(readFileSync(join(repoRoot, story), 'utf8'), /js\/collections-nav\.js/, `${page} links to ${story}`);
+    }
+  }
+});
+
 test('tags.html Escape handler does not close selected theme while Collections menu is open', () => {
   const tagsHtml = readFileSync(join(repoRoot, 'tags.html'), 'utf8');
   assert.ok(

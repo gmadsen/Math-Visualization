@@ -11,7 +11,7 @@
         "lie-algebra-and-exp",
         "tangent-space-manifolds"
       ],
-      "blurb": "A principal $G$-bundle $P\\to M$ is a smooth fiber bundle with free transitive right $G$-action. A connection is a $\\mathfrak{g}$-valued 1-form $A\\in\\Omega^1(P;\\mathfrak{g})$ on the total space, equivariant ($R_g^* A = \\mathrm{Ad}(g^{-1})A$) and reproducing the fundamental vertical fields, splitting $TP$ into vertical and horizontal subspaces.",
+      "blurb": "A connection is a rule that carries arrows along paths. In frames it is given by matrices $A_i$, and $\\dot w=-A(\\dot\\gamma)w$. For two paths one after the other the matrices are multiplied.",
       "tags": [
         "foundation",
         "fibration"
@@ -19,13 +19,13 @@
     },
     {
       "id": "curvature-yang-mills",
-      "title": "Curvature and the Yang-Mills action",
+      "title": "Curvature and the action of Yang and Mills",
       "anchor": "curvature-yang-mills",
       "prereqs": [
         "principal-bundles-connections",
         "exterior-derivative"
       ],
-      "blurb": "Curvature $F = dA + \\tfrac{1}{2}[A\\wedge A]$ measures the failure of horizontal subspaces to integrate. It satisfies the Bianchi identity $dF + [A, F] = 0$ automatically; the Yang-Mills action $S_{YM} = \\tfrac{1}{2}\\int_M \\langle F\\wedge *F\\rangle$ has Euler-Lagrange equations $d_A^* F = 0$ — the nonlinear generalization of Maxwell.",
+      "blurb": "A small square changes an arrow by $1-\\varepsilon^2F_{12}$ with $F_{12}=\\partial_1A_2-\\partial_2A_1+[A_1,A_2]$. The action is the integral of $|F|^2$. For $U(1)$ this gives the equations of Maxwell.",
       "tags": [
         "foundation"
       ]
@@ -37,7 +37,7 @@
       "prereqs": [
         "principal-bundles-connections"
       ],
-      "blurb": "The gauge group $\\mathcal{G} = \\Gamma(P\\times_{\\mathrm{Ad}} G)$ acts on connections by $A\\mapsto g^{-1}Ag + g^{-1}dg$. Parallel transport around a loop $\\gamma$ defines holonomy $\\mathrm{Hol}_A(\\gamma)\\in G$, conjugation-equivariant under $\\mathcal{G}$; Wilson loops $W_R(\\gamma) = \\tr_R\\mathrm{Hol}_A(\\gamma)$ are the gauge-invariant observables.",
+      "blurb": "At each point the frame can be chosen freely. Then $A$ becomes $g^{-1}Ag+g^{-1}dg$. The matrix of a loop changes only to $g^{-1}Ug$, so its trace does not depend on the frames.",
       "tags": [
         "group-action",
         "duality"
@@ -45,12 +45,12 @@
     },
     {
       "id": "instantons-selfdual",
-      "title": "Self-dual connections and instantons",
+      "title": "Self-dual fields and instantons",
       "anchor": "instantons-selfdual",
       "prereqs": [
         "curvature-yang-mills"
       ],
-      "blurb": "On an oriented Riemannian 4-manifold, the Hodge star $*\\colon\\Omega^2\\to\\Omega^2$ squares to $1$, splitting $F = F^+ + F^-$. (Anti-)self-dual connections ($*F = \\pm F$) automatically solve Yang-Mills and minimize the action in their topological class; the BPST instanton on $S^4$ realizes charge $1$ in $SU(2)$ gauge theory.",
+      "blurb": "In dimension four the action is at least $8\\pi^2|k|$, where the charge $k$ is a whole number. It is reached exactly by fields with $*F=\\pm F$. The simplest ones are the instantons.",
       "tags": [
         "duality",
         "classification"
@@ -58,13 +58,13 @@
     },
     {
       "id": "chern-simons",
-      "title": "Chern-Simons theory",
+      "title": "The action of Chern and Simons",
       "anchor": "chern-simons",
       "prereqs": [
         "curvature-yang-mills",
         "cc-chern-weil"
       ],
-      "blurb": "On a 3-manifold the Chern-Simons functional $S_{CS}(A) = \\tfrac{k}{4\\pi}\\int_M \\tr(A\\wedge dA + \\tfrac{2}{3}A\\wedge A\\wedge A)$ is gauge-invariant only modulo $2\\pi k\\mathbb{Z}$, forcing the level $k$ to be an integer. Wilson loops in $S_{CS}$ at level $k$ for $SU(2)$ produce the Jones polynomial of knots — Witten's 1989 topological-quantum-field-theory bridge.",
+      "blurb": "In dimension three there is an action without lengths and angles. Its constant $k$ must be a whole number. In quantum theory it gives linking numbers and the polynomial of Jones.",
       "tags": [
         "cohomology",
         "duality"
@@ -72,25 +72,25 @@
     },
     {
       "id": "lattice-gauge",
-      "title": "Lattice gauge theory",
+      "title": "Gauge fields on a grid",
       "anchor": "lattice-gauge",
       "prereqs": [
         "gauge-transformations-holonomy"
       ],
-      "blurb": "Discretize spacetime to a hypercubic lattice and place link variables $U_{xy}\\in G$ on edges, interpreted as parallel transports. The Wilson plaquette action $S_W = \\beta\\sum_p \\mathrm{Re}\\tr(1 - U_p)$ recovers Yang-Mills as $a\\to 0$. Wilson loops obey an area law $\\langle W(\\gamma)\\rangle \\sim e^{-\\sigma A(\\gamma)}$ in the strong-coupling regime — the order parameter for confinement.",
+      "blurb": "On a grid each edge carries a matrix. In the plane the mean of a loop for the group $\\{1,-1\\}$ is $w^n$ for $n$ cells inside. Such an area law means that particles cannot be pulled apart.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "donaldson-sw-invariants",
-      "title": "Donaldson and Seiberg-Witten invariants",
+      "title": "Fields and spaces of dimension four",
       "anchor": "donaldson-sw-invariants",
       "prereqs": [
         "instantons-selfdual",
         "cc-chern-classes"
       ],
-      "blurb": "Donaldson (1983) extracts smooth-4-manifold invariants from intersection numbers on the moduli space of anti-self-dual $SU(2)$ connections; Seiberg-Witten (1994) abelianizes the construction, replacing the unstable nonlinear instanton problem with coupled monopole equations. Together they distinguish exotic smooth structures on $\\mathbb{R}^4$ and pin down the Donaldson-Floer / SW correspondence at the heart of geometric Langlands.",
+      "blurb": "The form of a closed space of dimension four counts how surfaces cross. Donaldson showed with instantons: if the space is smooth and the form is definite, it is a sum of squares, up to the sign.",
       "tags": [
         "classification",
         "cohomology",
