@@ -34,7 +34,7 @@ function question(mode, now) {
       describe: () => `Your guess is $G=${vec(now().g)}$.`,
       answer: () => apply(now().cols, now().x),
       same: (/** @type {V} */ a, /** @type {V} */ b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01,
-      explain: (/** @type {V} */ y) => { const { x } = now(); return `$Tx=${combination(x, 'Te_1', 'Te_2')}=${vec(y)}$: the dashed steps use the same coefficients as $x$ does.`; },
+      explain: (/** @type {V} */ y) => { const { x } = now(); return `$Tx=${vec(y)}$, the green point.<br>The dashed steps use the same coefficients as $x$ does: $Tx=${combination(x, 'Te_1', 'Te_2')}$.`; },
     };
   }
   if (mode === 'eigen') {
@@ -262,6 +262,7 @@ function mount(widget) {
   if (q) {
     ask = MVTeach.commit(teach, {
       ...q,
+      hintLast: true,
       onReveal: () => { state = { ...state, revealed: true }; draw(); },
       onHide: () => { if (state.revealed) { state = { ...state, revealed: false }; draw(); } },
     });
