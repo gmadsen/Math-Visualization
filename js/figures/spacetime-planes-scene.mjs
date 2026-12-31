@@ -26,7 +26,7 @@ export function push([a, b]) {
   return [[g, g * a, g * b], [g * a, 1 + k * a * a, k * a * b], [g * b, k * a * b, 1 + k * b * b]];
 }
 export const times = (/** @type {number[][]} */ A, /** @type {number[][]} */ B) => A.map((r) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0)));
-/** The boost by v and then by u is one boost with the velocity w after a rotation by `turn`. @param {Pt} u @param {Pt} v @returns {{ w: Pt, turn: number }} */
+/** A ship gets the velocity u and then the velocity v, measured in the ship. The matrix is push(u) · push(v). It is one boost with the velocity w after a rotation by `turn`. @param {Pt} u @param {Pt} v @returns {{ w: Pt, turn: number }} */
 export function chain(u, v) {
   const L = times(push(u), push(v)), w = /** @type {Pt} */ ([L[1][0] / L[0][0], L[2][0] / L[0][0]]), R = times(push([-w[0], -w[1]]), L);
   return { w, turn: Math.atan2(R[2][1], R[1][1]) };
@@ -151,7 +151,7 @@ export const FIGURES = {
         state: () => [z, v()],
         targets: [
           { goal: 'Take the event $x=3$, $t=5$. Find the speed for which $t\'$ is as small as possible.', setup: start([3, 5], 0), check: () => (z[0] !== 3 || z[1] !== 5 ? 'this is another event.' : near(v(), 0.6) || `$t'=${tex(w()[1], 3)}$ is not the smallest value.`), hint: 'Where is the lowest point of the blue curve?', why: 'For $v=\\frac35$ we have $x\'=0$ and $t\'=4$. This is the frame of a body that is at both events, and $4=\\sqrt{25-9}$ is the time that its own clock shows.' },
-          { goal: 'Find an event with $x^2-t^2=0$, not $0$, and a speed for which $t\'$ is less than half of $t$.', setup: start([3, 5], 0), check: () => (z[0] === 0 && z[1] === 0 ? 'this is the event $0$.' : !near(q(), 0) ? `$x^2-t^2=${tex(q())}$.` : Math.abs(w()[1]) < Math.abs(z[1]) / 2 - 1e-9 || `$t'=${tex(w()[1], 3)}$ and $t=${z[1]}$.`), hint: 'Follow the light with a high speed.', why: 'The green point slides along the line of light. For $x=t$ and $v=0.8$ both coordinates become a third. For light there is no smallest time, and no frame in which it rests.' },
+          { goal: 'Find an event with $x^2-t^2=0$, not $0$, and a speed for which $|t\'|$ is less than half of $|t|$.', setup: start([3, 5], 0), check: () => (z[0] === 0 && z[1] === 0 ? 'this is the event $0$.' : !near(q(), 0) ? `$x^2-t^2=${tex(q())}$.` : Math.abs(w()[1]) < Math.abs(z[1]) / 2 - 1e-9 || `$|t'|=${tex(Math.abs(w()[1]), 3)}$ and $|t|=${Math.abs(z[1])}$.`), hint: 'Follow the light with a high speed.', why: 'The green point slides along the line of light. For $x=t$ and $v=0.8$ both coordinates become a third. For light there is no smallest time, and no frame in which it rests.' },
           { goal: 'Find an event with $x^2-t^2\\lt0$ and a speed for which $t\'=0$.', setup: start([3, 5], 0), impossible: true, check: () => (q() >= 0 ? `$x^2-t^2=${tex(q())}$.` : near(w()[1], 0) || `$t'=${tex(w()[1], 3)}$.`), why: 'If $t\'=0$, then $x\'^2-t\'^2=x\'^2\\ge0$. But this number is the same in both frames.' },
         ],
         onSelect: () => draw(),
@@ -171,7 +171,7 @@ export const FIGURES = {
         const ok = (/** @type {Pt} */ z) => len(z) < 0.95; V.drag('u', 'the velocity u', u, { step, ok }, (/** @type {Pt} */ z) => { u = z; change(); }); V.drag('v', 'the velocity v', v, { c: 'blue', step, ok }, (/** @type {Pt} */ z) => { v = z; change(); });
         const rot = (/** @type {Pt} */ [x, y], /** @type {number} */ t) => /** @type {Pt} */ ([x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]), S = /** @type {Pt[]} */ ([[-1, -1], [1, -1], [1, 1], [-1, 1]]);
         W.region(S, { fill: 'none', stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }); W.region(S.map((z) => rot(z, a.turn)), { fill: wash('green', 25), stroke: paint('green'), 'stroke-width': 2.5 }); W.arrow([0, 0], rot([1, 0], a.turn), 'green');
-        fig.write(290, 258, `first v, then u: speed ${num(len(a.w), 3)}`, mid('green')); fig.write(290, 282, `first u, then v: speed ${num(len(b.w), 3)}`, mid('violet')); fig.write(290, 306, `the green frame is turned by ${num(deg(), 1)}°`);
+        fig.write(290, 258, `v, then u seen from the ship: speed ${num(len(a.w), 3)}`, mid('green')); fig.write(290, 282, `u, then v seen from the ship: speed ${num(len(b.w), 3)}`, mid('violet')); fig.write(290, 306, `the green frame is turned by ${num(deg(), 1)}°`);
       }
       const start = () => { u = [0.6, 0]; v = [0.2, 0.4]; }, zero = () => (len(u) < 1e-9 || len(v) < 1e-9 ? 'one of the velocities is $0$.' : ''), now = () => `the turn is $${tex(deg(), 1)}°$.`;
       const goals = fig.goals({
