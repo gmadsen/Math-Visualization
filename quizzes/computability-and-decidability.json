@@ -6,34 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A configuration of a Turing machine consists of which triple?",
+          "q": "On what does the next step of a Turing machine depend?",
           "choices": [
-            "(state, head position, transition function)",
-            "(state, tape contents, head position)",
-            "(input alphabet, tape alphabet, transition function)",
-            "(start state, accept state, reject state)"
+            "On the whole tape",
+            "On the number of steps so far",
+            "On the state and the sign under the head",
+            "Only on the input"
           ],
-          "answer": 1,
-          "explain": "A snapshot of a running TM is exactly (current state, full tape contents, head index). The transition function and the alphabets are part of the machine's static description, not its runtime configuration."
-        },
-        {
-          "type": "mcq",
-          "q": "Why are multitape Turing machines no more powerful than single-tape machines?",
-          "choices": [
-            "They have the same number of states.",
-            "They are simulated with at most polynomial slowdown by interleaving tracks on one tape.",
-            "Multitape machines cannot read from more than one tape per step.",
-            "They are restricted to deterministic transitions."
-          ],
-          "answer": 1,
-          "explain": "Encode $k$ tapes as $k$ tracks of one tape, plus marker symbols for each head. One step of the multitape machine becomes a sweep across the simulated tape — quadratic overhead, but still computable."
+          "answer": 2,
+          "explain": "The rules use nothing else. All other information must be stored on the tape or in the state."
         },
         {
           "type": "numeric",
-          "q": "A binary-alphabet TM has $|Q|=4$ states (including accept and reject) and tape alphabet $\\{0,1,\\sqcup\\}$. How many distinct $(q,a)$ input pairs does its transition function $\\delta$ need to specify?",
-          "answer": 12,
-          "tol": 0,
-          "explain": "$|Q|\\times|\\Gamma| = 4\\times 3 = 12$. Each pair $(q,a)$ gets one row in the transition table."
+          "q": "The machine of the figure begins with $10011$. After how many steps does it stop?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Two digits $1$ become $0$, then the next $0$ becomes $1$, and it stops."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the Church–Turing thesis say?",
+          "choices": [
+            "What can be computed by fixed rules can be computed by a Turing machine.",
+            "Turing machines are as fast as computers.",
+            "Every program stops.",
+            "Every function is computable."
+          ],
+          "answer": 0,
+          "explain": "It is about what can be computed at all, and not about time."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the Church–Turing thesis not a theorem?",
+          "choices": [
+            "Because there is an example against it",
+            "Because Turing machines need too much time",
+            "Because it is false for real numbers",
+            "Because “computed by fixed rules” is not defined in mathematics"
+          ],
+          "answer": 3,
+          "explain": "One side of the statement is an idea from daily life. We can only collect evidence, for example that all known models give the same functions.",
+          "hint": "Can both sides of the statement be written in mathematical terms?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why are most functions from $\\mathbb N$ to $\\mathbb N$ not computable?",
+          "choices": [
+            "Because most functions grow too fast",
+            "Because there are only countably many programs, but uncountably many functions",
+            "Because a tape is finite",
+            "Because most functions are partial"
+          ],
+          "answer": 1,
+          "explain": "Each program is a finite text, so the programs can be put into a list. The functions cannot.",
+          "hint": "Compare the two infinities."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a universal program do?",
+          "choices": [
+            "It decides which programs stop.",
+            "It takes a program and an input and does what this program does.",
+            "It computes every function.",
+            "It is the shortest program."
+          ],
+          "answer": 1,
+          "explain": "It simulates. If the given program never stops, then the universal program does not stop either.",
+          "hint": "Think of a computer that can load any program."
         }
       ]
     },
@@ -42,34 +83,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which closure operator distinguishes the partial-recursive functions from the primitive-recursive functions?",
+          "q": "Which of the two ways to build functions can give a function without a value for some input?",
           "choices": [
-            "Composition",
             "Primitive recursion",
-            "Unbounded minimisation ($\\mu$-operator)",
-            "Projection"
+            "Neither",
+            "Both",
+            "Search"
           ],
-          "answer": 2,
-          "explain": "Composition, primitive recursion, and the basic functions yield the primitive-recursive class — every member is total. Adding the $\\mu$-operator (least $y$ with $g(\\vec x,y)=0$, possibly undefined) produces partiality and matches Turing-computability."
-        },
-        {
-          "type": "mcq",
-          "q": "Ackermann's function is total but not primitive-recursive. What does this show?",
-          "choices": [
-            "Some computable functions grow faster than every primitive-recursive function.",
-            "The Church–Turing thesis is false.",
-            "Primitive recursion is equivalent to $\\mu$-recursion.",
-            "Ackermann's function is not Turing-computable."
-          ],
-          "answer": 0,
-          "explain": "Ackermann diagonalises against any fixed level of nested recursion, so its growth rate dominates every primitive-recursive function. It is still computable — by a Turing machine, or equivalently a $\\mu$-recursive scheme — confirming the proper inclusion PR ⊊ partial-recursive."
+          "answer": 3,
+          "explain": "The search goes on forever if no $y$ is right. A primitive recursion of total functions makes $n$ rounds and stops."
         },
         {
           "type": "numeric",
-          "q": "Define $f$ by primitive recursion: $f(0)=2$, $f(n+1)=f(n)+3$. Compute $f(4)$.",
-          "answer": 14,
-          "tol": 0,
-          "explain": "$f$ is the arithmetic progression $2,5,8,11,14,\\ldots$, so $f(4)=2+4\\cdot 3=14$. Primitive recursion is exactly this kind of step-by-step build-up from a base case."
+          "q": "What is $\\mu y\\,[(y+1)^2\\ge30]$, the least $y$ with this property?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$5^2=25$ is too small, $6^2=36$ is enough, so $y+1=6$."
+        },
+        {
+          "type": "mcq",
+          "q": "$f(0)=1$ and $f(n+1)=2\\cdot f(n)$. Which function is this?",
+          "choices": [
+            "$f(n)=2^n$",
+            "$f(n)=n^2$",
+            "$f(n)=n+1$",
+            "$f(n)=2n$"
+          ],
+          "answer": 0,
+          "explain": "Each round doubles the value, and we begin with $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which of these functions is computable and total, but not primitive recursive?",
+          "choices": [
+            "$n\\mapsto2^n$",
+            "$n\\mapsto n!$",
+            "The function of Ackermann",
+            "$n\\mapsto$ the $n$-th prime"
+          ],
+          "answer": 2,
+          "explain": "It grows faster than each primitive recursive function. For the $n$-th prime a search with a known limit is enough.",
+          "hint": "Which one is known for its enormous growth?"
+        },
+        {
+          "type": "mcq",
+          "q": "A search has checked $1000$ numbers without success. What do we know?",
+          "choices": [
+            "The answer will come soon.",
+            "There is no answer.",
+            "If there is an answer, it is not among these $1000$ numbers.",
+            "The function is not computable."
+          ],
+          "answer": 2,
+          "explain": "Nothing else follows. To know that there is no answer we need a proof.",
+          "hint": "What exactly have we seen so far?"
+        },
+        {
+          "type": "mcq",
+          "q": "We search for the least $y$ with $y^2=n$ and want a total function. What can we do?",
+          "choices": [
+            "Stop the search at $y=n$ and say “no” if nothing was found",
+            "Wait longer",
+            "Use a faster machine",
+            "Nothing, the function is partial."
+          ],
+          "answer": 0,
+          "explain": "If $y^2=n$, then $y\\le n$. So a limit is known in advance, and we do not need a search without a limit.",
+          "hint": "How large can $y$ be at most?"
         }
       ]
     },
@@ -78,39 +160,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the diagonal machine $D$ in the halting-problem proof do on input $\\langle M\\rangle$?",
+          "q": "What does the theorem of Turing say?",
           "choices": [
-            "Simulates $M$ on $\\langle M\\rangle$ directly.",
-            "Asks the supposed decider $h$ whether $M$ halts on $\\langle M\\rangle$, and does the opposite.",
-            "Halts iff $M$ halts on the empty string.",
-            "Counts the states of $M$ and halts iff that count is even."
+            "No program ever stops.",
+            "For each program we cannot know whether it stops.",
+            "Every program that runs for a long time runs forever.",
+            "No program answers the question “does it stop?” rightly for all programs and inputs."
           ],
-          "answer": 1,
-          "explain": "If $h(\\langle M,\\langle M\\rangle\\rangle)=$ \"halts\", $D$ enters an infinite loop; otherwise $D$ halts. Running $D$ on its own code yields the contradiction \"$D$ halts iff $D$ doesn't halt\"."
+          "answer": 3,
+          "explain": "For single programs we often know the answer. There is no method for all."
         },
         {
           "type": "mcq",
-          "q": "Why is countability of Turing machines essential to the diagonal argument?",
+          "q": "In the proof, what does $D$ do on input $j$ if program $j$ stops on input $j$?",
           "choices": [
-            "It guarantees the tape alphabet is finite.",
-            "It lets us list all TMs $M_0, M_1, M_2, \\ldots$ and define $D$ by diagonalising over that list.",
-            "It implies every language is recognisable.",
-            "It ensures every TM halts on a countable input."
+            "It stops.",
+            "It runs forever.",
+            "It does the same as program $j$.",
+            "It says “yes”."
           ],
           "answer": 1,
-          "explain": "Each TM has a finite description, so the set of TMs is countable. Cantor's diagonal construction of $D$ depends on enumerating the candidates and disagreeing with each at one diagonal coordinate."
+          "explain": "$D$ does the opposite of what $\\mathsf{stops}$ says about program $j$ on input $j$."
         },
         {
           "type": "mcq",
-          "q": "Which problem is computationally equivalent to the halting problem?",
+          "q": "Why does $D$ differ from program $7$?",
           "choices": [
-            "Deciding whether a given TM has at least 5 states.",
-            "Deciding whether a given DFA accepts the empty string.",
-            "Deciding whether two given TMs accept the same language.",
-            "Deciding whether the input length of a TM is even."
+            "Because $D$ is longer",
+            "Because on input $7$ exactly one of them stops",
+            "Because $D$ never stops",
+            "Because $7$ is a prime"
           ],
-          "answer": 2,
-          "explain": "TM-equivalence is undecidable — Rice's theorem and a direct halting reduction both show it. The other three options are decidable: state count is computable, DFA emptiness is graph reachability, parity of input length is trivial."
+          "answer": 1,
+          "explain": "In the column $7$ the program $D$ does the opposite of program $7$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that $\\mathsf{stops}$ is a program and not only a function?",
+          "choices": [
+            "Nowhere",
+            "To show that the table is infinite",
+            "To number the inputs",
+            "To make $D$ a program, so that it has a row in the table"
+          ],
+          "answer": 3,
+          "explain": "The function “does it stop?” exists. If it were computable, then $D$ would be a program too, and this is the contradiction.",
+          "hint": "Why must $D$ be in the table?"
+        },
+        {
+          "type": "mcq",
+          "q": "Someone sells a program that says “stops”, “runs forever” or “I do not know”, and is never wrong. What does the theorem say about it?",
+          "choices": [
+            "Such a program cannot exist.",
+            "It must say “I do not know” for some program and input.",
+            "It must be wrong sometimes.",
+            "It must run forever."
+          ],
+          "answer": 1,
+          "explain": "If it always gave one of the first two answers, it would solve the halting problem. With a third answer there is no contradiction.",
+          "hint": "Which promise is too much?"
+        },
+        {
+          "type": "mcq",
+          "q": "Is there a program that answers this question in all cases? “Does the given program stop on the given input within $k$ steps?”",
+          "choices": [
+            "Yes",
+            "Only for small $k$",
+            "No, because of Turing’s theorem",
+            "This is not known."
+          ],
+          "answer": 0,
+          "explain": "We run the program for $k$ steps and look. The difficulty of the halting problem is that there is no limit.",
+          "hint": "How long must we wait at most?"
         }
       ]
     },
@@ -119,39 +242,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A set $A$ is recursive iff:",
+          "q": "A program stops exactly for the numbers in $A$, and runs forever for the others. What is $A$ in any case?",
           "choices": [
-            "$A$ is recursively enumerable.",
-            "Both $A$ and its complement are recursively enumerable.",
-            "$A$ is finite.",
-            "$A$ is the language of some non-deterministic TM."
-          ],
-          "answer": 1,
-          "explain": "If $A$ and $\\mathbb{N}\\setminus A$ both have semi-deciders, run them in parallel — exactly one halts on each input, giving a decider for $A$. Conversely a decider trivially yields semi-deciders for both."
-        },
-        {
-          "type": "mcq",
-          "q": "The halting set $H$ is:",
-          "choices": [
-            "Recursive.",
-            "r.e. but not recursive.",
-            "Neither r.e. nor co-r.e.",
-            "Co-r.e. but not r.e."
-          ],
-          "answer": 1,
-          "explain": "Simulating $M$ on $w$ is a semi-decider for $H$ (halt iff $M$ halts), so $H$ is r.e. The diagonal proof rules out a decider, so $H$ is not recursive. Its complement is not r.e. — that's a separate diagonal."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is an example of a semi-decidable but not decidable property?",
-          "choices": [
-            "The set of TMs with exactly 7 states.",
-            "The set of polynomials with integer coefficients.",
-            "The set $\\{\\langle M\\rangle : M \\text{ accepts at least one input}\\}$.",
-            "The set of even natural numbers."
+            "Finite",
+            "Decidable",
+            "Semidecidable",
+            "Not computable at all"
           ],
           "answer": 2,
-          "explain": "Dovetail $M$ on $0,1,2,\\ldots$; if any branch accepts, halt. That's a semi-decider. By Rice's theorem the property is undecidable, so it is r.e. but not recursive. The other three are recursive (decided by inspecting the description or input directly)."
+          "explain": "This is the definition. It may also be decidable, but this does not follow."
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ and its complement are both semidecidable. What follows?",
+          "choices": [
+            "$A$ is finite.",
+            "$A$ is the halting problem.",
+            "$A$ is decidable.",
+            "$A$ is not decidable."
+          ],
+          "answer": 2,
+          "explain": "Run both programs in turns. One of them stops and gives the answer."
+        },
+        {
+          "type": "mcq",
+          "q": "A program has run for a million steps, and no situation has come twice. What do we know?",
+          "choices": [
+            "Only that it needs more than a million steps, if it stops at all",
+            "It will stop.",
+            "It will never stop.",
+            "It has an error."
+          ],
+          "answer": 0,
+          "explain": "Only stopping, or a repeated situation, gives a verdict by running alone."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why must the two programs in the proof of Post’s theorem run in turns?",
+          "choices": [
+            "Because it is faster",
+            "Because the first one may run forever, and then the second one would never get its turn",
+            "Because they use the same tape",
+            "Because both stop at the same time"
+          ],
+          "answer": 1,
+          "explain": "For $n\\notin A$ the first program never stops. If we waited for it, we would never see the second one stop.",
+          "hint": "What happens if we run the first one to its end?"
+        },
+        {
+          "type": "mcq",
+          "q": "A program lists the elements of an infinite set in growing order. What follows?",
+          "choices": [
+            "The set contains all numbers.",
+            "The set is not decidable.",
+            "The set is the halting problem.",
+            "The set is decidable."
+          ],
+          "answer": 3,
+          "explain": "To decide $n$, wait until a number at least $n$ is listed. If $n$ has not come by then, it will never come. Without the growing order this would not work.",
+          "hint": "When can you stop waiting for $n$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which set is <em>not</em> semidecidable?",
+          "choices": [
+            "The pairs of a program and an input for which it stops",
+            "The pairs of a program and an input for which it never stops",
+            "The sentences that can be proved in Peano arithmetic",
+            "The prime numbers"
+          ],
+          "answer": 1,
+          "explain": "If it were semidecidable, then by Post’s theorem the halting problem would be decidable.",
+          "hint": "For which one would we need a sure “runs forever” in finite time?"
         }
       ]
     },
@@ -160,39 +324,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "$A\\le_m B$ means:",
-          "choices": [
-            "$A\\subseteq B$.",
-            "There is a computable $f$ with $x\\in A \\iff f(x)\\in B$.",
-            "$A$ and $B$ are both r.e.",
-            "Every TM for $B$ also decides $A$."
-          ],
-          "answer": 1,
-          "explain": "Many-one reduction wraps each instance of $A$ as an instance of $B$ via a total computable map $f$. A decider for $B$ then composes with $f$ to decide $A$ — so undecidability of $A$ propagates upward to $B$."
-        },
-        {
-          "type": "mcq",
-          "q": "Rice's theorem says, in one line:",
-          "choices": [
-            "Every property of TM <em>codes</em> is undecidable.",
-            "Every non-trivial property of the <em>language</em> recognised by a TM is undecidable.",
-            "Every TM has an undecidable halting problem.",
-            "No TM can simulate another."
-          ],
-          "answer": 1,
-          "explain": "Rice rules out semantic decidability — anything that depends only on $L(M)$, that is non-trivial (some TM has it, some doesn't), is undecidable. Syntactic properties of the description (\"has 7 states\") are unaffected."
-        },
-        {
-          "type": "mcq",
-          "q": "Suppose $H\\le_m B$ (halting reduces to $B$). What can you conclude?",
+          "q": "$A\\le_mB$, and $A$ is undecidable. What follows?",
           "choices": [
             "$B$ is decidable.",
             "$B$ is undecidable.",
-            "$B$ is finite.",
-            "$B$ is r.e. but not recursive."
+            "$A=B$",
+            "Nothing about $B$"
           ],
           "answer": 1,
-          "explain": "Reductions transfer hardness upward. If $B$ were decidable, composition with the reduction would decide halting — a contradiction. We can't conclude anything sharper without more information about $B$."
+          "explain": "A program that decides $B$ would, after the translation, decide $A$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which question about a program can be decided?",
+          "choices": [
+            "Does it stop on input $0$?",
+            "Does it compute a total function?",
+            "Does it compute the function $n\\mapsto2n$?",
+            "Does its text have more than $100$ lines?"
+          ],
+          "answer": 3,
+          "explain": "This is a question about the text. The others are about what the program does, and for these there is no method."
+        },
+        {
+          "type": "mcq",
+          "q": "A set has only the two tiles $ab$ over $a$ and $b$ over $bb$. Which row gives the same text above and below?",
+          "choices": [
+            "The first tile, then the second one",
+            "The second tile, then the first one",
+            "The first tile twice",
+            "No row at all"
+          ],
+          "answer": 0,
+          "explain": "Above: $ab\\cdot b=abb$. Below: $a\\cdot bb=abb$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We want to prove that a new problem $B$ is undecidable. What must we do?",
+          "choices": [
+            "Translate the halting problem into $B$",
+            "Try many programs for $B$",
+            "Translate $B$ into the halting problem",
+            "Show that $B$ has infinitely many cases"
+          ],
+          "answer": 0,
+          "explain": "If $B$ could be decided, the halting problem could be too. The other direction would only show that $B$ is not harder than the halting problem.",
+          "hint": "Which problem do we already know to be undecidable?"
+        },
+        {
+          "type": "mcq",
+          "q": "$A\\le_mB$, and $B$ is semidecidable. What follows for $A$?",
+          "choices": [
+            "$A$ is decidable.",
+            "$A$ is undecidable.",
+            "$A$ is semidecidable.",
+            "Nothing"
+          ],
+          "answer": 2,
+          "explain": "To check $n\\in A$, compute $f(n)$ and run the program for $B$ on it. It stops exactly if $n\\in A$.",
+          "hint": "Put the two programs one after the other."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can Rice’s theorem not be used for the property “the program stops after at most $10$ steps on input $0$”?",
+          "choices": [
+            "Because all programs have this property",
+            "Because no program has this property",
+            "Because it is a property of the program and not of the function that it computes",
+            "Because $10$ is too small"
+          ],
+          "answer": 2,
+          "explain": "Two programs can compute the same function, one in $5$ steps and one in $50$. And in fact this property is easy to decide.",
+          "hint": "Can two programs for the same function differ in this point?"
         }
       ]
     },
@@ -200,40 +405,76 @@
       "title": "Gödel incompleteness",
       "questions": [
         {
-          "type": "mcq",
-          "q": "How does the halting problem give Gödel's first incompleteness theorem?",
-          "choices": [
-            "Halting is decidable, so arithmetic must be too.",
-            "If a sound, recursively axiomatised $T$ proved every true halting fact, halting would be decidable — contradiction.",
-            "Gödel's theorem implies halting is decidable.",
-            "Every TM has a Gödel number, so every theorem is provable."
-          ],
-          "answer": 1,
-          "explain": "\"$M$ halts on $w$\" is $\\Sigma_1$, so a complete sound recursive $T$ would let us search for proofs of either it or its negation, deciding halting. Halting is undecidable, hence $T$ is incomplete: some true $\\Sigma_1$ sentence is unprovable."
+          "type": "numeric",
+          "q": "The signs $0$, $S$, $=$, $+$ have the numbers $1,2,3,4$. What is the number of the row $S0$?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "$2^2\\cdot3^1=12$."
         },
         {
           "type": "mcq",
-          "q": "What does Rosser's refinement contribute?",
+          "q": "Why can a program list all provable sentences of a theory whose axioms it can recognize?",
           "choices": [
-            "It removes the assumption of $\\omega$-consistency, requiring only plain consistency.",
-            "It strengthens the conclusion to \"$T$ is unsound\".",
-            "It makes the proof constructive only over PA.",
-            "It eliminates the need for Gödel numbering."
+            "Because a proof is a finite text that can be checked, and all texts can be listed",
+            "Because all true sentences are provable",
+            "Because the theory is complete",
+            "Because there are only finitely many"
           ],
           "answer": 0,
-          "explain": "Gödel's original proof needed $\\omega$-consistency; Rosser's modified self-referential sentence (\"for every proof of me there is a shorter refutation\") only needs $T$ to be consistent."
+          "explain": "Go through all texts, check each one, and write down what the correct ones prove."
         },
         {
           "type": "mcq",
-          "q": "Gödel's <em>second</em> incompleteness theorem says:",
+          "q": "Which true sentence can be unprovable by our proof?",
           "choices": [
-            "Every consistent theory is decidable.",
-            "A consistent, recursively axiomatised $T$ extending enough arithmetic cannot prove its own consistency $\\mathrm{Con}(T)$.",
-            "Arithmetic has a complete extension.",
-            "Halting is provable in PA."
+            "“There are infinitely many programs.”",
+            "“This program stops on this input.”",
+            "“$2+2=4$.”",
+            "“This program never stops on this input.”"
+          ],
+          "answer": 3,
+          "explain": "If a program stops, the whole run is a proof. That it never stops may have no proof in the theory."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$M$ never stops on $w$, and $T$ cannot prove it. We add “$M$ never stops on $w$” to the axioms of $T$. What about the new theory?",
+          "choices": [
+            "It is complete.",
+            "It is incomplete again, with another program.",
+            "It has a contradiction.",
+            "A program cannot recognize its axioms any more."
           ],
           "answer": 1,
-          "explain": "Formalise the first-theorem proof inside $T$: from $\\mathrm{Con}(T)$, $T$ derives the unprovability of its Gödel sentence $G$, hence $G$ itself — contradicting $T\\not\\vdash G$. So $T\\not\\vdash\\mathrm{Con}(T)$."
+          "explain": "The new theory satisfies the same conditions. So the theorem gives another program for it.",
+          "hint": "Check the conditions of the theorem for the new theory."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof we assume that $T$ proves only true sentences about stopping. Where do we need this?",
+          "choices": [
+            "To list the proofs",
+            "To trust the answer if we find a proof of “never stops”",
+            "To run the program $M$",
+            "To translate programs into numbers"
+          ],
+          "answer": 1,
+          "explain": "Without it, $T$ could “prove” something false, and our decision would be wrong.",
+          "hint": "Which of the two searches could give a wrong answer?"
+        },
+        {
+          "type": "mcq",
+          "q": "The completeness theorem and the incompleteness theorem are both by Gödel. Why do they not contradict each other?",
+          "choices": [
+            "Completeness holds only for finite theories.",
+            "One of them is wrong.",
+            "They speak about different rules of proof.",
+            "Completeness speaks about sentences that are true in all models, and the unprovable sentence is false in some model."
+          ],
+          "answer": 3,
+          "explain": "The sentence is true in the usual natural numbers, but there are other models of $T$.",
+          "hint": "True where?"
         }
       ]
     }

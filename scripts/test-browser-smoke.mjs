@@ -1147,6 +1147,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Computability. Plane figures of js/figures/machine-planes.mjs: digits, cells and tiles to tap, buttons, a slider.
+    page: 'computability-and-decidability.html',
+    interact: [
+      { widget: 'w-co-tape', click: '#tu-s [data-v="s"]' },
+      { widget: 'w-co-search', click: '#mu-s [data-v="s"]' },
+      { widget: 'w-co-table', click: '#w-co-table-board [data-key="c00"]' },
+      { widget: 'w-co-wait', click: '#wa-s [data-v="B"]' },
+      { widget: 'w-co-tiles', click: '#w-co-tiles-board [data-key="t1"]' },
+      { widget: 'w-co-numbers', click: '#go-s [data-v="3"]' },
+    ],
+    quiz: 'comp-halting-problem',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

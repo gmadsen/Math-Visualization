@@ -10,7 +10,7 @@
       "prereqs": [
         "sets-functions"
       ],
-      "blurb": "A Turing machine is a finite-state controller scanning a two-way infinite tape. A configuration is a triple (state, tape contents, head position); the transition function $\\delta\\colon Q\\times\\Sigma\\to Q\\times\\Sigma\\times\\{L,R\\}$ rewrites a cell, moves the head, and updates state. Acceptance is by halting in a designated accept state. Variants — multitape, nondeterministic, two-counter — all simulate one another with at most polynomial overhead, which is the empirical content of the Church–Turing thesis.",
+      "blurb": "A Turing machine has a tape, a head, finitely many states and finitely many rules. Each step depends only on the state and the sign under the head. All known models of computing give the same functions, and by the Church–Turing thesis these are all functions that can be computed by fixed rules.",
       "tags": [
         "foundation"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "comp-turing-machines"
       ],
-      "blurb": "Build $\\mathbb{N}^k\\to\\mathbb{N}$ functions from three primitives — zero, successor, projection — closed under composition, primitive recursion (define $f(n+1)$ from $f(n)$), and the unbounded $\\mu$-operator (least $y$ with $g(\\vec x,y)=0$). Without $\\mu$ you get the primitive-recursive functions (every total, including Ackermann's exception); with $\\mu$ you get the partial-recursive functions, which Turing showed coincide exactly with Turing-computable. The Church–Turing thesis asserts this is the right notion of \"effectively computable\".",
+      "blurb": "Computable functions can be built from simple ones with primitive recursion, which is a loop of known length, and with search, which may go on forever. Together they give exactly the partial functions that Turing machines compute.",
       "tags": [
         "foundation"
       ]
@@ -35,7 +35,7 @@
         "comp-turing-machines",
         "countability"
       ],
-      "blurb": "Let $H = \\{ \\langle M,w\\rangle : M \\text{ halts on } w\\}$. Suppose $h$ decides $H$. Build $D(\\langle M\\rangle)$ which runs $h$ on $\\langle M, \\langle M\\rangle\\rangle$ and loops if $h$ says \"halts\", halts otherwise. Then $D$ on its own code halts iff it doesn't — contradiction. The argument is Cantor's diagonal applied to the countable list of Turing machines. Halting is the prototype undecidable problem; everything else reduces to it.",
+      "blurb": "No program can decide for all programs and inputs whether they stop. If there were one, we could write a program $D$ that does the opposite of each program on its own number, and $D$ would differ from every program in the list.",
       "tags": [
         "foundation"
       ]
@@ -47,7 +47,7 @@
       "prereqs": [
         "comp-halting-problem"
       ],
-      "blurb": "A set $A\\subseteq\\mathbb{N}$ is <em>recursive</em> (decidable) if its characteristic function is computable; <em>recursively enumerable</em> (semi-decidable, Σ⁰₁) if there is a TM that halts exactly on inputs in $A$. Theorem: $A$ is recursive iff both $A$ and $\\mathbb{N}\\setminus A$ are r.e. The halting set $H$ is r.e. but not recursive; its complement is not even r.e. The r.e. sets sit one level above the recursive sets in the arithmetical hierarchy.",
+      "blurb": "A set is decidable if a program always answers yes or no, and semidecidable if a program stops exactly for its elements. The halting problem is semidecidable, but not decidable. A set is decidable exactly if the set and its complement are both semidecidable.",
       "tags": [
         "classification"
       ]
@@ -60,7 +60,7 @@
         "comp-halting-problem",
         "comp-rec-vs-re"
       ],
-      "blurb": "$A\\le_m B$ (many-one reducible) means there is a computable $f$ with $x\\in A \\iff f(x)\\in B$. If $A$ is undecidable and $A\\le_m B$ then $B$ is undecidable. <strong>Rice's theorem</strong>: every non-trivial property of the languages recognized by Turing machines is undecidable. Reductions from halting kill emptiness, equivalence, totality, regularity for TMs — and via further reductions, Hilbert's tenth problem, the word problem for groups, and the Post correspondence problem.",
+      "blurb": "If questions about $A$ can be translated by a program into questions about $B$, and $A$ is undecidable, then $B$ is too. In this way tiles, equations in integers and word problems turn out to be undecidable, and by Rice’s theorem every question about what a program computes, unless the answer is always the same.",
       "tags": [
         "classification"
       ]
@@ -73,7 +73,7 @@
         "comp-halting-problem",
         "fol-completeness"
       ],
-      "blurb": "Any consistent, recursively axiomatised theory $T$ extending Robinson arithmetic can express \"$M$ halts on $w$\" as a $\\Sigma_1$ formula. If $T$ proved every true halting fact and refuted every false one, halting would be decidable — contradicting the halting theorem. So $T$ is incomplete: some true $\\Sigma_1$ sentence is unprovable. Strengthening from <em>ω-consistency</em> to plain consistency (Rosser's trick) gives Gödel's first theorem; the second theorem ($T\\not\\vdash\\mathrm{Con}(T)$) follows by formalising the proof inside $T$.",
+      "blurb": "Texts and proofs can be written as numbers, so a theory of numbers can speak about programs. If it could prove “this program never stops” whenever this is true, the halting problem would be decidable. So some true sentence of this kind has no proof.",
       "tags": [
         "foundation"
       ]

@@ -31,9 +31,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as MACHINE from '../js/figures/machine-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'machine-planes': MACHINE.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -212,6 +213,17 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('computability: adding one, the diagonal, four programs, tiles, signs as numbers', () => {
+  const { PROGRAMS, START, TILES, code, decode, other, step, trace, words } = MACHINE;
+  for (let n = 0; n < 16; n++) { let r = START(n.toString(2).padStart(4, '0')); while (!r.done) r = step(r); assert.equal(parseInt(r.tape.join(''), 2), n + 1); assert.ok(r.steps <= 5); assert.equal(r.steps, 1 + [...n.toString(2).padStart(4, '0').matchAll(/1+$/g)].join('').length); }
+  for (let q = 0; q < 200; q++) { const T = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => (((q + 3) * (5 * i + j + 7) * 7919) >> 4) % 2 === 1)), D = other(T); T.forEach((r, i) => assert.notEqual(D[i], r[i])); }
+  assert.deepEqual(trace(0, 9).l, [8, 4, 2, 1]); assert.ok(trace(0, 3).end && trace(3, 7).end && !trace(3, 6).end); assert.ok(trace(1, 3).again && !trace(1, 2).again); const c = trace(2, 30); assert.ok(!c.end && !c.again && c.l.every((x) => x % 2 === 0)); assert.equal(PROGRAMS.length, 4);
+  // All rows of tiles with at most 12 letters in each line.
+  const found = {}; for (const set in TILES) { found[set] = []; const go = (row) => { const [u, l] = words(set, row); if (Math.max(u.length, l.length) > 12) return; if (row.length && u === l) found[set].push(row.join('')); const m = Math.min(u.length, l.length); if (u.slice(0, m) === l.slice(0, m)) TILES[set].forEach((_, i) => go([...row, i])); }; go([]); } assert.deepEqual(found, { one: ['10213'], two: [], three: ['1002'] }); for (const [u, l] of TILES.two) assert.ok(u.length > l.length);
+  // Different rows have different numbers, and decode is the way back.
+  const seen = new Set(), rec = (l) => { if (l.length) { const n = code(l); assert.ok(!seen.has(n)); seen.add(n); assert.deepEqual(decode(n), l); } if (l.length < 4) for (const s of [1, 2, 3, 4]) rec([...l, s]); }; rec([]); assert.equal(code([1, 3, 1]), 270); assert.deepEqual(decode(360), [3, 2, 1]); assert.equal(decode(100), null);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
