@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { CUBICS as REP_CUBICS, CURVES as REP_CURVES, FIGURES as GALOIS_REP, GROUPS as INERTIA, PRIMES as FIRST_PRIMES, average, fixedVectors, inBasis, points as pointsModulo, powerTrace, roots as rootsOfCubic } from '../js/figures/galois-rep-planes-scene.mjs';
 import { FIGURES as HYPERBOLIC, act, angle as cornerAngle, cayley, detour, distance, inTile, segment as arc, semicircle } from '../js/figures/hyperbolic-planes-scene.mjs';
 import { FANO, FIGURES as PROJECTIVE, chord, collinear, crossRatio, meetings, triples } from '../js/figures/projective-planes-scene.mjs';
 import { FIGURES as INFORMATION, channel, divergence, entropy, fisher, kraft, typical, wrong } from '../js/figures/information-planes-scene.mjs';
@@ -35,7 +36,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'hyperbolic-planes': HYPERBOLIC, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'hyperbolic-planes': HYPERBOLIC, 'galois-rep-planes': GALOIS_REP, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -380,6 +381,24 @@ for (const [page, figures] of Object.entries(PAGES)) {
     });
   }
 }
+
+test('Galois representations: roots, traces, fixed vectors and numbers of points', () => {
+  // The coefficients of a product of factors (1 − q^(k·n))^e, times q.
+  const product = (/** @type {[number, number][]} */ factors, size = 64) => { let c = Array(size).fill(0); c[1] = 1; for (const [k, e] of factors) for (let j = 0; j < e; j++) for (let n = k; n < size; n += k) c = c.map((x, i) => x - (i >= n ? c[i - n] : 0)); return c; };
+  const weight1 = product([[1, 1], [23, 1]]), weight2 = product([[1, 2], [11, 2]]);
+  for (const p of FIRST_PRIMES) {
+    for (const f in REP_CUBICS) if (!REP_CUBICS[f].bad.includes(p)) assert.notEqual(rootsOfCubic(f, p).length, 2);
+    if (p !== 23) assert.equal(rootsOfCubic('s', p).length - 1, weight1[p]);
+    if (p !== 11) assert.equal(p + 1 - pointsModulo('11', p), weight2[p]);
+    for (const c in REP_CURVES) if (!REP_CURVES[c].bad.includes(p)) assert.ok((p + 1 - pointsModulo(c, p)) ** 2 < 4 * p);
+    if (p % 4 === 3) assert.equal(pointsModulo('32', p), p + 1);
+    if (p !== 11) assert.equal(pointsModulo('11', p) % 5, 0); if (p !== 2 && p !== 7) assert.equal(pointsModulo('14', p) % 6, 0);
+  }
+  for (const [u, v] of /** @type {[[number, number], [number, number]][]} */ ([[[1, 0], [0, 2]], [[1, 1], [1, -1]], [[2, 1], [-1, 1]]])) { const m = inBasis([0, -1, 1, -1], u, v); assert.ok(Math.abs(m[0] + m[3] + 1) < 1e-9 && Math.abs(m[0] * m[3] - m[1] * m[2] - 1) < 1e-9); }
+  for (let i = 0; i < 81; i++) { const m = [0, 1, 2, 3].map((k) => Math.floor(i / 3 ** k) % 3), n = fixedVectors(m).length, d = (((1 - m[0]) * (1 - m[3]) - m[1] * m[2]) % 3 + 3) % 3; assert.equal(n > 1, d === 0); }
+  assert.deepEqual([1, 2, 3, 4].map((k) => powerTrace(-2, 2, k)), [-2, 0, 4, -8]); for (const a of [-2, -1, 0, 1, 2]) for (let k = 1; k < 9; k++) assert.equal((2 ** k + 1 - powerTrace(a, 2, k)) % (3 - a), 0);
+  for (const g in INERTIA) { let t = 0; for (const f of INERTIA[g].maps) t += f([1, 0])[0] + f([0, 1])[1]; assert.ok(Math.abs(t / INERTIA[g].maps.length - INERTIA[g].dim) < 1e-9); const v = average(g, [0.5, 0.8]); for (const f of INERTIA[g].maps) assert.ok(Math.hypot(f(v)[0] - v[0], f(v)[1] - v[1]) < 1e-9); }
+});
 
 test('upper half-plane: distances, lines, angles, the disk and the tile', () => {
   const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), Z = /** @type {[number, number][]} */ ([[0, 1], [2, 2], [-1, 0.5], [3, 1], [0.5, 4]]);

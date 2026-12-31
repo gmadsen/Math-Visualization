@@ -1290,50 +1290,22 @@ const PAGES = [
     quiz: 'open-sets',
   },
   {
-    // Modular forms & L-functions. Readouts rewritten through setMathHTML must
-    // come out typeset (a hand-rolled TeX-to-text helper once printed
-    // "mathbbQ" here); the semisimplification slider moves the matrix but
-    // not the trace.
+    // Galois representations, on the teaching patterns.
     page: 'galois-representations.html',
     interact: [
-      { widget: 'w-profinite', click: 'button[data-pf="abelian"]', verify: typesetReadout('#pf-text') },
-      { widget: 'w-profinite', click: 'button[data-pf="cyclo"]', verify: typesetReadout('#pf-text') },
-      { widget: 'w-profinite', click: 'button[data-pf="all"]', verify: typesetReadout('#pf-text') },
-      {
-        widget: 'w-ssrep', range: 'input[type=range]',
-        capture: (w) => texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']),
-        verify: async (w, [mat, trace]) => {
-          const [mat2, trace2] = await texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']);
-          assert(trace2 === trace, `trace/det changed with b: "${trace}" → "${trace2}"`);
-          assert(mat2 !== mat, `matrix did not change with b: "${mat}"`);
-        },
-      },
+      { widget: 'w-gr-cubic', range: '#cu-p' },
+      { widget: 'w-gr-basis', drag: '#w-gr-basis-board [data-key="v"]', by: [60, 0] },
+      { widget: 'w-gr-clock', range: '#cl-p' },
+      { widget: 'w-gr-torsion', click: '#to-m [data-v="0"]' },
+      { widget: 'w-gr-hasse', click: '#ha-c [data-v="37"]' },
+      { widget: 'w-gr-block', drag: '#w-gr-block-board [data-key="w"]', by: [-40, 0] },
+      { widget: 'w-gr-powers', range: '#pw-k' },
+      { widget: 'w-gr-inertia', click: '#in-g [data-v="three"]' },
+      { widget: 'w-gr-congruence', range: '#co-m' },
     ],
+    quiz: 'galois-rep-definition',
   },
 ];
-
-// TeX source of the first typeset formula in each of `sels` (inside widget w).
-function texOf(w, sels) {
-  return Promise.all(sels.map((sel) => w.locator(`${sel} .katex annotation`).first().textContent()));
-}
-
-// The readout `sel` shows typeset maths and none of the words a TeX command
-// leaves behind when its backslash is stripped.
-function typesetReadout(sel) {
-  return async (w) => {
-    const r = w.locator(sel);
-    assert((await r.locator('.katex').count()) > 0, `${sel} has no typeset maths`);
-    const visible = await r.evaluate((el) => {
-      const c = el.cloneNode(true);
-      c.querySelectorAll('.katex').forEach((k) => k.remove());
-      return c.textContent;
-    });
-    // The command words are glued to what followed them ("mathbbQ"), so no
-    // trailing word boundary; frac and text only count before a capital or brace.
-    const leak = visible.match(/\$|\\[a-zA-Z]+|\b(mathbb|mathrm|mathcal|mathfrak|operatorname|widehat)|\b(frac|text)(?=[A-Z{])/);
-    assert(!leak, `${sel} shows raw TeX "${leak && leak[0]}": ${visible.trim().slice(0, 120)}`);
-  };
-}
 
 // Figure-state checks for the category-theory teaching patterns.
 function goalState(state) {
