@@ -11,7 +11,7 @@
         "sp-continuous-martingales",
         "brownian-motion"
       ],
-      "blurb": "For predictable $H$ with $\\mathbb{E}\\int_0^T H_s^2\\,ds<\\infty$, the Itô integral $\\int_0^t H_s\\,dB_s$ is built as the $L^2$ limit of left-endpoint Riemann sums on simple processes; the resulting process is a continuous $L^2$-martingale and the choice of evaluation point is what distinguishes Itô from Stratonovich.",
+      "blurb": "$\\int_0^TH_t\\,dB_t$ is the gain in a fair game with the stake $H_t$, which must be known at time $t$. It is a limit of sums that read $H$ at the left end of each piece. Its mean is $0$, and its variance is $\\mathbb E\\int_0^TH_t^2\\,dt$.",
       "tags": [
         "foundation"
       ]
@@ -24,7 +24,7 @@
         "sc-ito-integral",
         "sp-doob-decomposition"
       ],
-      "blurb": "For $C^2$ functions and Itô process $X_t$, $df(X_t)=f'(X_t)\\,dX_t+\\tfrac{1}{2}f''(X_t)\\,(dX_t)^2$ — the chain rule corrected by the quadratic-variation term that classical calculus misses; equivalently $f(B_t)=f(0)+\\int_0^t f'(B_s)\\,dB_s+\\tfrac{1}{2}\\int_0^t f''(B_s)\\,ds$.",
+      "blurb": "$df(B_t)=f'(B_t)\\,dB_t+\\frac12f''(B_t)\\,dt$. The second term is new: the squares of the steps of a Brownian path do not disappear in the limit, they add up to the time.",
       "tags": [
         "foundation"
       ]
@@ -37,7 +37,7 @@
         "sc-ito-integral",
         "sc-ito-formula"
       ],
-      "blurb": "For Lipschitz coefficients $b,\\sigma$, the SDE $dX_t=b(X_t)\\,dt+\\sigma(X_t)\\,dB_t$ has a unique strong solution by Picard iteration; weak solutions match a target law without fixing the driving Brownian motion, and geometric Brownian motion $dX_t=\\mu X_t\\,dt+\\sigma X_t\\,dB_t$ is the canonical multiplicative example.",
+      "blurb": "$dX_t=b(X_t)\\,dt+\\sigma(X_t)\\,dB_t$ has exactly one solution if $|b(x)-b(y)|+|\\sigma(x)-\\sigma(y)|\\le K|x-y|$. Two examples are growth with noise, $x_0e^{(\\mu-\\sigma^2/2)t+\\sigma B_t}$, and a pull towards $0$ with noise.",
       "tags": [
         "foundation"
       ]
@@ -50,7 +50,7 @@
         "sc-ito-formula",
         "sc-sde-existence"
       ],
-      "blurb": "The exponential martingale $Z_t=\\exp(\\int_0^t\\theta_s\\,dB_s-\\tfrac{1}{2}\\int_0^t\\theta_s^2\\,ds)$ defines a measure $\\mathbb{Q}=Z_T\\,d\\mathbb{P}$ under which $\\tilde B_t=B_t-\\int_0^t\\theta_s\\,ds$ is Brownian — drifts are absorbed into the measure, the workhorse behind risk-neutral pricing.",
+      "blurb": "If each path gets the weight $Z_T=\\exp\\bigl(\\int_0^T\\theta\\,dB-\\frac12\\int_0^T\\theta^2\\,dt\\bigr)$, then under the new probabilities $B_t-\\int_0^t\\theta_s\\,ds$ is a Brownian motion. So a change of the probabilities can change the drift, but not the size of the noise.",
       "tags": [
         "duality"
       ]
@@ -64,7 +64,7 @@
         "sc-sde-existence",
         "pde-heat-equation"
       ],
-      "blurb": "The solution of the heat-type PDE $\\partial_t u+\\tfrac{1}{2}\\sigma^2\\partial_{xx}u+b\\,\\partial_x u-ru=0$ with terminal data $u(T,x)=g(x)$ equals $\\mathbb{E}[e^{-r(T-t)}g(X_T)\\mid X_t=x]$ — Brownian expectations solve linear parabolic PDEs and conversely.",
+      "blurb": "The mean reward $u(t,x)=\\mathbb E[g(X_T)\\mid X_t=x]$ solves the equation $\\partial_tu+b\\,\\partial_xu+\\frac12\\sigma^2\\,\\partial_{xx}u=0$ with $u=g$ at the end. A loss of value at the rate $r$ gives the term $-ru$.",
       "tags": [
         "duality"
       ]
@@ -77,7 +77,7 @@
         "sc-girsanov",
         "sc-feynman-kac"
       ],
-      "blurb": "Risk-neutral pricing turns Black–Scholes into a Feynman–Kac integral; the Kalman filter is the conditional-expectation projection for a linear-Gaussian state-space SDE; American option pricing is an optimal-stopping problem and free-boundary PDE."
+      "blurb": "An option is copied by shares and cash, so its price does not depend on how fast the share grows. The same calculus says when to stop an American option, and it gives the Kalman–Bucy filter for a signal hidden in noise."
     }
   ]
 }
