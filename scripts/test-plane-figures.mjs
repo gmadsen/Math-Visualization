@@ -30,6 +30,7 @@ import { FIGURES as CONVEX, PAIRS, PRICES, RULES, bent, center as centralPoint, 
 import { FIGURES as SYMPLECTIC, FLOWS, FORCES, PAIRS as BRACKETS, area as signedArea, follow as flowPath, omega, section as cylinderCurve, shadow, spin, zeros as cylinderZeros } from '../js/figures/symplectic-planes-scene.mjs';
 import { FIGURES as ALGEBRAIC, OFFSETS, double as doubleCover, ell, forbidden, meet as meetQuartic, monomial, orders, oval, pinch, planeGenus, poly, quartic, zerosOf } from '../js/figures/curve-planes-scene.mjs';
 import { FIGURES as MORPHISMS, cubicZeros, limits as arcLimits, over as fiberOver, overS, pairs as samePairs } from '../js/figures/morphism-planes-scene.mjs';
+import { BEST, FIGURES as SOBOLEV, bump as smoothBump, energy as stringEnergy, inclusion, integral, norms as lineNorms, potential, power as powerIn, slope as bumpSlope, smoothed } from '../js/figures/sobolev-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -45,7 +46,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'sobolev-planes': SOBOLEV, 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -650,4 +651,21 @@ test('morphisms and fiber products: zeros, pairs, fibers and limits', () => {
   assert.deepEqual([overS(1, 1).length, overS(2, 1).length, overS(0, 1).length, overS(0, 0).length], [2, 4, 0, 1]);
   for (const p of [2, 3, 5, 7, 11]) for (let a = 0; a < 7; a++) { const n = Array.from({ length: p }, (_, x) => x).filter((x) => (x * x - a) % p === 0).length; assert.equal(n, { two: 2, one: 0, double: 1 }[fiberOver(p, a)]); }
   assert.deepEqual([-1, 0, 1].map((n) => ['line', 'two', 'proj'].map((s) => arcLimits(s, n))), [[0, 0, 1], [1, 1, 1], [1, 2, 1]]);
+});
+
+test('Sobolev spaces: integration by parts, powers, inclusions, potentials and energies', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-4) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  for (const x of [-0.7, 0.1, 0.5]) near((smoothBump(x + 1e-5) - smoothBump(x - 1e-5)) / 2e-5, bumpSlope(x));
+  // Without a jump the two integrals agree; for the step the first one is the value at 0.
+  for (const a of [0, 0.3, -0.5, 1]) for (const [k, e] of /** @type {[string, number][]} */ ([['abs', 0], ['abs', 0.25], ['step', 0.25], ['step', 0]])) { const { f, d } = smoothed(k, e), left = -integral((x) => f(x) * bumpSlope(x - a), a - 1, a + 1), right = integral((x) => d(x) * smoothBump(x - a), a - 1, a + 1); near(left, k === 'step' && !e ? smoothBump(a) : right, 1e-3); }
+  // |x|^α lies in W^{1,p} exactly if (α − 1)p > −n.
+  for (let a = -4; a <= 4; a++) for (const p of [1, 2, 3, 4]) for (const n of [1, 2, 3]) if (a) { const R = powerIn(a / 4, p, n); assert.equal(R.u && R.du, (a / 4 - 1) * p > -n); }
+  assert.deepEqual([inclusion(3, 3, 1, 1, 0), inclusion(3, 3, 1, 2, 0), inclusion(2, 3, 1, 1, 0), inclusion(3, 6, 1, 3, 0), inclusion(3, 3, 1, 3, 1), inclusion(3, 3, 1, 4, 1), inclusion(1, 1, 0, 6, 1)], ['edge', 'compact', 'compact', 'no', 'same', 'edge', 'no']);
+  // The value at the end is bounded by both integrals.
+  for (const v of [[1, 1, 1], [0, 0, 0], [0.7, 0.5, 0.2], [0.4, 0.1, 0]]) { const [a, b] = lineNorms([1, ...v, 0]); assert.ok(4 * a * b >= 1); }
+  near(lineNorms([1, 0.75, 0.5, 0.25, 0])[0], 1 / 3); near(lineNorms([1, 0.75, 0.5, 0.25, 0])[1], 1);
+  // The slope of the potential times the area factor is the charge inside.
+  for (const n of [1, 2, 3]) for (const [e, r] of [[1, 0.5], [0.5, 1], [2, 1.5]]) near(((potential(n, e, r + 1e-5).u - potential(n, e, r - 1e-5).u) / 2e-5) * r ** (n - 1), potential(n, e, r).share);
+  // No broken line on the grid beats the solution.
+  const G = Array.from({ length: 9 }, (_, i) => i / 4); for (const k of ['even', 'point']) { const all = G.flatMap((a) => G.flatMap((b) => G.map((c) => stringEnergy(k, [a, b, c])))); near(Math.min(...all), stringEnergy(k, BEST[k])); } assert.deepEqual([stringEnergy('even', BEST.even), stringEnergy('point', BEST.point)], [-2.5, -2]);
 });

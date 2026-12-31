@@ -734,6 +734,20 @@ const PAGES = [
     quiz: 'scheme-morphisms',
   },
   {
+    // Sobolev spaces and distributions, on the teaching patterns.
+    page: 'sobolev-spaces-distributions.html',
+    interact: [
+      { widget: 'w-so-pair', click: '#pa-k [data-v="point"]' },
+      { widget: 'w-so-weak', click: '#we-k [data-v="step"]' },
+      { widget: 'w-so-power', range: '#po-a' },
+      { widget: 'w-so-embed', drag: '#w-so-embed-board [data-key="t"]', by: [-34, 0] },
+      { widget: 'w-so-trace', drag: '#w-so-trace-board [data-key="v0"]', by: [0, 60] },
+      { widget: 'w-so-charge', range: '#ch-r' },
+      { widget: 'w-so-energy', click: '#en-k [data-v="point"]' },
+    ],
+    quiz: 'test-functions-distributions',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
