@@ -5,13 +5,13 @@
   "concepts": [
     {
       "id": "places-and-local-fields",
-      "title": "Places and local fields",
+      "title": "Places and the product formula",
       "anchor": "places",
       "prereqs": [
         "padic-norm-completion",
         "number-fields-integers"
       ],
-      "blurb": "A place of $\\mathbb{Q}$ is an equivalence class of absolute values: the archimedean place $v_\\infty$ giving $\\mathbb{R}$, and for each prime $p$ the $p$-adic place $v_p$ giving $\\mathbb{Q}_p$. Each completion is a local field — locally compact with a non-discrete topology.",
+      "blurb": "A place of $\\mathbb Q$ is the ordinary size or the size at a prime $p$, up to equivalence. The completions are $\\mathbb R$ and the fields $\\mathbb Q_p$. For $q\\ne0$ the product of all sizes is $1$.",
       "tags": [
         "completion"
       ]
@@ -23,9 +23,21 @@
       "prereqs": [
         "places-and-local-fields"
       ],
-      "blurb": "The adèle ring $\\mathbb{A}_\\mathbb{Q} = \\mathbb{R} \\times {\\prod_p}' \\mathbb{Q}_p$ is the restricted direct product over all places: tuples with $x_p \\in \\mathbb{Z}_p$ for almost all $p$. It is locally compact, and $\\mathbb{Q}$ embeds as a discrete cocompact subring.",
+      "blurb": "An adèle is a tuple with one number for each place that is integral at all but finitely many primes. The adèles form a locally compact ring that contains $\\mathbb Q$.",
       "tags": [
         "completion",
+        "compactness"
+      ]
+    },
+    {
+      "id": "ae-rational-lattice",
+      "title": "The rational numbers as a lattice",
+      "anchor": "lattice",
+      "prereqs": [
+        "adele-ring"
+      ],
+      "blurb": "$\\mathbb Q$ is discrete in the ring of adèles, and the quotient is compact. Each adèle can be moved into a box by exactly one rational number.",
+      "tags": [
         "compactness"
       ]
     },
@@ -36,7 +48,7 @@
       "prereqs": [
         "adele-ring"
       ],
-      "blurb": "The idèles $\\mathbb{A}_\\mathbb{Q}^\\times$ are invertible adèles with the restricted-product topology on units; the idèle class group $C_\\mathbb{Q} = \\mathbb{A}_\\mathbb{Q}^\\times/\\mathbb{Q}^\\times$ packages archimedean and $p$-adic data globally.",
+      "blurb": "The idèles are the adèles with an inverse. For $\\mathbb Q$, the quotient by the rational numbers is $\\mathbb R_{>0}\\times\\prod_p\\mathbb Z_p^\\times$.",
       "tags": [
         "group-action",
         "foundation"
@@ -49,22 +61,23 @@
       "prereqs": [
         "adele-ring"
       ],
-      "blurb": "Strong approximation: the diagonal image of $\\mathbb{Q}$ is dense in the finite adèles $\\mathbb{A}_\\mathbb{Q}^\\infty$, repackaging the Chinese Remainder Theorem and simultaneous Diophantine approximation as one topological density statement.",
+      "blurb": "Without the real place, $\\mathbb Q$ is dense in the adèles: a rational number can be near to given numbers at finitely many primes and integral at all others.",
       "tags": [
         "descent"
       ]
     },
     {
       "id": "tate-thesis-sketch",
-      "title": "Tate's thesis sketch",
+      "title": "Tate's integral",
       "anchor": "tate",
       "prereqs": [
         "idele-class-group",
+        "ae-rational-lattice",
         "dirichlet-series-basics",
         "analytic-continuation",
         "poisson-summation"
       ],
-      "blurb": "Tate's 1950 thesis recovers the analytic continuation and functional equation of $\\zeta(s)$ by integrating a Schwartz–Bruhat function on $\\mathbb{A}_\\mathbb{Q}$ against a character of $C_\\mathbb{Q}$; Poisson summation on $\\mathbb{A}_\\mathbb{Q}/\\mathbb{Q}$ yields the symmetry.",
+      "blurb": "The completed zeta function is one integral over the idèles, with one factor for each place. Poisson's formula for the lattice $\\mathbb Q$ gives the symmetry $s\\mapsto1-s$.",
       "tags": [
         "duality"
       ]

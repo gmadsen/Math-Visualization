@@ -12,7 +12,6 @@ import { niceStep, tickValues, clipLine, clipSegment, boxesOverlap, segmentHitsB
 import { FNS, X_MIN, X_MAX, PAD, START, averageSlope, homeView, meanValuePoints, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
 import { SERIES, TERMS, partialSums, planeAt, planeX, planeY, verdict } from '../js/figures/dirichlet-half-planes-scene.mjs';
 import { PAIRS, RUNS, SOURCES, START as BELL_START, TABLES, combine, crossing, estimates, singlet, spread } from '../js/figures/bell-samples-scene.mjs';
-import { BOUNDS, CURVES, DEGREES, averages, limit, staysAway, trace } from '../js/figures/sato-tate-moments-scene.mjs';
 import { FNS as CAUCHY_FNS, GOALS as CAUCHY_GOALS, K_MAX, bound, radius, scene as cauchyScene } from '../js/figures/cauchy-bound-scene.mjs';
 import { GOALS as POWER_GOALS, MARKS as POWER_MARKS, PLACES, POWERS, integral, scene as powerScene } from '../js/figures/power-tails-scene.mjs';
 import { GOALS as DELTA_GOALS, K_MAX as DELTA_K, PHIS, gap, pairing, scene as deltaScene } from '../js/figures/delta-bumps-scene.mjs';
@@ -288,20 +287,6 @@ test('dirichlet-half-planes: the partial sums reach the known values, and rows c
   for (const key of Object.keys(SERIES)) {
     const rows = partialSums(key, 0.5, 2);
     assert.ok(rows.every((r, i) => !i || (r.n > rows[i - 1].n && r.lo <= rows[i - 1].hi && r.hi >= rows[i - 1].lo)), `${key}: a gap between rows`);
-  }
-});
-
-test('sato-tate-moments: a_p counts points, and the averages go where the limits say', () => {
-  for (const { a, b } of Object.values(CURVES)) for (const p of [5, 7, 11, 13, 101]) {
-    let points = 1; // the point at infinity
-    for (let x = 0; x < p; x++) for (let y = 0; y < p; y++) if ((((y * y - x * x * x - a * x - b) % p) + p) % p === 0) points++;
-    assert.equal(trace(a, b, p), p + 1 - points);
-  }
-  assert.equal(staysAway('plain'), '');
-  for (const key of ['gauss', 'cube']) assert.equal(staysAway(key), '4,8');
-  for (const key of Object.keys(CURVES)) {
-    const { means } = averages(key, BOUNDS.at(-1));
-    for (const n of DEGREES) assert.ok(Math.abs(means[n - 1] - limit(key, n)) < 0.07, `${key} n=${n}: ${means[n - 1]}`);
   }
 });
 

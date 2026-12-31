@@ -1,56 +1,29 @@
 {
   "topic": "adeles-and-ideles",
   "title": "Adèles and idèles — the restricted product of local fields",
-  "css": "  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}\n  @media(max-width:640px){.twocol{grid-template-columns:1fr}}",
-  "hero": "<section class=\"hero\">\n  <h1>Adèles and idèles</h1>\n  <p class=\"sub\">Number theory has a fundamental tension: a rational number lives simultaneously at every prime and at the real place. The adèle ring $\\mathbb{A}_\\mathbb{Q}$ resolves this tension by packaging all completions of $\\mathbb{Q}$ into a single locally compact ring — a stage on which the diagonal copy of $\\mathbb{Q}$ sits discretely, and harmonic analysis (Fourier theory, Poisson summation) can be applied to prove deep arithmetic theorems.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Adèles and idèles</h1>\n  <p class=\"sub\">A fraction like $\\frac{12}5$ has many sizes: one as a real number, and one for each prime. Each of these sizes leads to its own number system. We put all these systems together into one ring, the ring of adèles, and find the rational numbers inside it, as a lattice like the whole numbers in the real line. Then we can do analysis with all primes at the same time.</p>\n</section>",
   "sections": [
     {
       "id": "places",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"places\">\n<h2>1. Places and local fields</h2>\n\n<p>By <strong>Ostrowski's theorem</strong>, every non-trivial absolute value on $\\mathbb{Q}$ is equivalent to one of:</p>\n<ul>\n  <li>The <em>archimedean place</em> $v_\\infty$: the usual real absolute value $|x|_\\infty = |x|$, whose completion is $\\mathbb{R}$.</li>\n  <li>A <em>$p$-adic place</em> $v_p$ for a prime $p$: the $p$-adic absolute value $|x|_p = p^{-v_p(x)}$, where $v_p(x)$ is the exponent of $p$ in $x$. Its completion is $\\mathbb{Q}_p$.</li>\n</ul>\n\n<p>We write $v$ for a place (archimedean or non-archimedean) and $\\mathbb{Q}_v$ for the corresponding completion. Each $\\mathbb{Q}_v$ is a <strong>local field</strong>: locally compact, non-discrete, and complete with respect to $|\\cdot|_v$.</p>\n\n<div class=\"note\">\n  <strong>$p$-adic absolute value.</strong> For $x = p^k \\cdot (a/b)$ with $p \\nmid a, p \\nmid b$, we set $|x|_p = p^{-k}$. Large powers of $p$ are <em>small</em> $p$-adically; the ring $\\mathbb{Z}_p = \\{x : |x|_p \\le 1\\}$ is the closed unit ball, a compact open subring of $\\mathbb{Q}_p$.\n</div>\n\n<h3>The product formula</h3>\n<p>These absolute values are not independent. For any $q \\in \\mathbb{Q}^\\times$, the <strong>product formula</strong> holds:\n$$\\prod_{v} |q|_v \\;=\\; 1,$$\nwhere the product runs over all places $v$ (the archimedean place and all $v_p$). For example, $|12|_\\infty \\cdot |12|_2 \\cdot |12|_3 = 12 \\cdot \\tfrac14 \\cdot \\tfrac13 = 1.$ This is the global constraint that ties all local fields together.</p>\n\n"
+          "html": "<section id=\"places\">\n<h2>1. All sizes of a number</h2>\n<p>For a prime $p$ we write a rational number $q\\ne0$ as $q=p^k\\frac ab$, where $p$ divides neither $a$ nor $b$. Its <strong>size at $p$</strong> is $|q|_p=p^{-k}$. So a number is small at $p$ if it is divisible by a high power of $p$. We also have the ordinary size $|q|_\\infty$. We call it the size at the real place.</p>\n<p>How do these sizes belong together? Take a number that is made of the primes $2$, $3$ and $5$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "adele-planes",
           "params": {
-            "widgetId": "w-places",
-            "title": "$p$-adic absolute value explorer",
-            "hint": "enter an integer; see its valuation and absolute value at each small prime",
-            "svgId": "padic-svg",
-            "viewBox": "0 0 620 260",
-            "readoutId": "padic-out",
-            "hdHtml": "\n    <div class=\"ttl\">$p$-adic absolute value explorer</div>\n    <div class=\"hint\">enter an integer; see its valuation and absolute value at each small prime</div>\n  ",
-            "sectionComment": "===== Section 1: p-adic absolute value widget =====",
-            "bodyScript": "  const ni = $('#padic-n'), go = $('#padic-go');\n  const svg = $('#padic-svg'), out = $('#padic-out');\n  const primes = [2,3,5,7,11,13,17,19,23,29];\n\n  function vp(n, p){\n    if(n === 0) return Infinity;\n    let k = 0;\n    // work with integer factoring only\n    n = Math.abs(Math.round(n));\n    while(n % p === 0){ n = n/p; k++; }\n    return k;\n  }\n\n  function draw(n){\n    svg.innerHTML = '';\n    n = Math.abs(Math.round(parseFloat(ni.value)||1));\n    if(n < 1) n = 1;\n    ni.value = n;\n\n    const W=620, H=260, pad=48, barW=40, gap=14;\n    const maxVal = Math.log2(n)+1||1;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:pad,y1:H-40,x2:W-10,y2:H-40,stroke:'var(--line)','stroke-width':1}));\n\n    let infoLines = [`n = ${n}  (factored: ${factorStr(n)})`,'','Place     v_p(n)     |n|_p'];\n    let productLog = Math.log(n); // log|n|_inf\n\n    primes.forEach((p,i)=>{\n      const k = vp(n, p);\n      const absVal = Math.pow(p,-k);\n      productLog -= k * Math.log(p);\n      const barH = k === 0 ? 4 : Math.min(160, k * 28);\n      const x = pad + i*(barW+gap);\n      const y = H-40-barH;\n      const col = k===0 ? 'var(--mute)' : 'var(--yellow)';\n      svg.appendChild(SVG('rect',{x,y,width:barW,height:barH,fill:col,rx:3,opacity:0.85}));\n      // label below\n      const lbl = SVG('text',{x:x+barW/2,y:H-24,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      lbl.textContent = 'p='+p;\n      svg.appendChild(lbl);\n      const klbl = SVG('text',{x:x+barW/2,y:Math.max(y-5,14),'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n      if(k>0) klbl.textContent = 'v='+k;\n      svg.appendChild(klbl);\n      infoLines.push(`  v_${p}      ${k}          ${absVal.toFixed(6)}`);\n    });\n\n    // title\n    const ttl = SVG('text',{x:pad,y:18,'font-size':13,fill:'var(--mute)'});\n    ttl.textContent = 'Bar height = v_p(n); yellow = non-trivial valuation';\n    svg.appendChild(ttl);\n\n    // product formula check\n    const prodCheck = Math.exp(-productLog);\n    infoLines.push('');\n    infoLines.push(`|n|_∞ = ${n}`);\n    infoLines.push(`Product ∏|n|_v over all primes shown: ${prodCheck.toFixed(6)}`);\n    infoLines.push(`(should equal 1 when all primes are included)`);\n    out.textContent = infoLines.join('\\n');\n  }\n\n  function factorStr(n){\n    if(n <= 1) return String(n);\n    const facts = [];\n    let m = n;\n    for(const p of primes){\n      let k=0;\n      while(m%p===0){m=m/p;k++;}\n      if(k>0) facts.push(k>1?`${p}^${k}`:String(p));\n      if(m===1) break;\n    }\n    if(m>1) facts.push(String(m));\n    return facts.join(' · ');\n  }\n\n  go.addEventListener('click', ()=>draw(parseFloat(ni.value)));\n  ni.addEventListener('keydown', e=>{ if(e.key==='Enter') draw(parseFloat(ni.value)); });\n  draw(360);",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"padic-n\">$n$ =</label>\n    <input type=\"number\" id=\"padic-n\" value=\"360\" style=\"width:120px\">\n    <button id=\"padic-go\">Compute</button>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "padic-svg",
-                "viewBox": "0 0 620 260",
-                "width": 620,
-                "height": 260
-              },
-              {
-                "kind": "readout",
-                "id": "padic-out",
-                "content": "&nbsp;"
-              }
-            ]
+            "widgetId": "w-ae-product",
+            "title": "Four sizes of one number",
+            "hint": "choose the three exponents; a bar up means that the size is larger than $1$, a bar down that it is smaller; the heights are logarithms",
+            "figure": "product",
+            "controls": "<div class=\"row\"><label for=\"ae-a\">exponent of $2$</label><input id=\"ae-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"5\" aria-label=\"The exponent of 2\"><span id=\"ae-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-b\">exponent of $3$</label><input id=\"ae-b\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The exponent of 3\"><span id=\"ae-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-c\">exponent of $5$</label><input id=\"ae-c\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The exponent of 5\"><span id=\"ae-c-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Number fields and rings of integers</a></li>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -58,11 +31,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#adeles\">Adèles and idèles</a> · The adèle ring</div>\n    <div><a href=\"./automorphic-forms-adelic.html#gl2-adelic\">Automorphic forms (adelic)</a> · $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q})$ as a restricted product</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Product formula.</strong> For each rational number $q\\ne0$ the product of all its sizes is $1$: <p style=\"text-align:center\">$\\displaystyle |q|_\\infty\\cdot\\prod_p|q|_p=1 .$</p></div>\n<p><strong>Proof.</strong> Only finitely many factors are different from $1$. All sizes are multiplicative. So we only have to look at $-1$, which has the size $1$ everywhere, and at a prime $\\ell$. Its real size is $\\ell$, its size at $\\ell$ is $\\frac1\\ell$, and all other sizes are $1$. $\\square$</p>\n<p>If we fill the gaps in $\\mathbb Q$ for the real size, we get the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> $\\mathbb R$. With the size at $p$ we get the <strong>$p$-adic numbers</strong> $\\mathbb Q_p$. The page about <a href=\"./p-adic-numbers.html#qp\">$p$-adic numbers</a> explains them. The numbers of size at most $1$ in $\\mathbb Q_p$ are the <strong>integral</strong> ones. They form a ring $\\mathbb Z_p$. The numbers of size exactly $1$ are the units of this ring.</p>\n<div class=\"ok\"><strong>Theorem (Ostrowski).</strong> Up to equivalence, these are the only absolute values on $\\mathbb Q$, besides the one that is $1$ for all $q\\ne0$.</div>\n<p>So the systems $\\mathbb R,\\mathbb Q_2,\\mathbb Q_3,\\mathbb Q_5,\\dots$ are all completions of $\\mathbb Q$. We call the real one and each prime a <strong>place</strong> of $\\mathbb Q$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -71,19 +44,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-places"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- ======================================================= -->\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Number fields and rings of integers</a></li>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#adeles\">Adèles and idèles</a> · The adèle ring</div>\n    <div><a href=\"./automorphic-forms-adelic.html#gl2-adelic\">Automorphic forms (adelic)</a> · $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q})$ as a restricted product</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -92,34 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"adeles\">\n<h2>2. The adèle ring</h2>\n\n<p>The naïve product $\\mathbb{R} \\times \\prod_p \\mathbb{Q}_p$ is too large: it is not locally compact. The fix is the <strong>restricted direct product</strong>.</p>\n\n<p>For each prime $p$ we have the compact open subring $\\mathbb{Z}_p \\subset \\mathbb{Q}_p$. The <strong>adèle ring</strong> is\n$$\\mathbb{A}_\\mathbb{Q} \\;=\\; \\mathbb{R} \\times {\\prod_p}' \\mathbb{Q}_p \\;:=\\; \\left\\{ (x_\\infty, x_2, x_3, x_5, \\ldots) \\;\\Big|\\; x_p \\in \\mathbb{Z}_p \\text{ for all but finitely many } p \\right\\}.$$\nTopologically, a basic open set looks like $U_\\infty \\times \\prod_{p \\in S} U_p \\times \\prod_{p \\notin S} \\mathbb{Z}_p$ for a finite set $S$ of primes and open sets $U_v \\subset \\mathbb{Q}_v$. With this topology, $\\mathbb{A}_\\mathbb{Q}$ is <strong>locally compact</strong>.</p>\n\n<div class=\"note\">\n  <strong>Key structural facts.</strong>\n  (1) The diagonal embedding $\\iota\\colon \\mathbb{Q} \\hookrightarrow \\mathbb{A}_\\mathbb{Q}$, $q \\mapsto (q, q, q, \\ldots)$, is well-defined because any $q \\in \\mathbb{Q}$ satisfies $|q|_p \\le 1$ (i.e. $q \\in \\mathbb{Z}_p$) for all but finitely many $p$.\n  (2) The image $\\iota(\\mathbb{Q})$ is <em>discrete</em> in $\\mathbb{A}_\\mathbb{Q}$.\n  (3) The quotient $\\mathbb{A}_\\mathbb{Q}/\\mathbb{Q}$ is <em>compact</em> — analogous to $\\mathbb{R}/\\mathbb{Z}$.\n</div>\n\n<h3>The finite adèles and $\\hat{\\mathbb{Z}}$</h3>\n<p>The <strong>finite adèles</strong> (omitting the archimedean place) are $\\mathbb{A}_\\mathbb{Q}^\\infty = {\\prod_p}' \\mathbb{Q}_p$. The compact open subring $\\hat{\\mathbb{Z}} = \\prod_p \\mathbb{Z}_p$ (full product) sits inside as the \"integral finite adèles\" and equals the profinite completion $\\varprojlim \\mathbb{Z}/n\\mathbb{Z}$. We have\n$$\\mathbb{A}_\\mathbb{Q}^\\infty \\;\\cong\\; \\hat{\\mathbb{Z}} \\otimes_\\mathbb{Z} \\mathbb{Q},$$\nthe localisation of $\\hat{\\mathbb{Z}}$ at all primes simultaneously.</p>\n\n"
+          "html": "<section id=\"adeles\">\n<h2>2. One ring for all places</h2>\n<p>We want to look at all places at once. So we take tuples $x=(x_\\infty,x_2,x_3,x_5,\\dots)$ with $x_\\infty\\in\\mathbb R$ and $x_p\\in\\mathbb Q_p$. If we allow all tuples, the space is too large. A closed ball in each $\\mathbb Q_p$ is compact, but a product of infinitely many spaces that are not compact is not even locally compact, and then there is no good integral. The rational numbers show what to do: the denominator of $q$ has only finitely many primes, so $q$ is integral at all others.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>adèle</strong> is a tuple $x$ with $x_p\\in\\mathbb Z_p$ for all but finitely many primes $p$. The adèles form a ring $\\mathbb A$, with addition and multiplication at each place.</div>\n<p>In the figure a tuple has the numbers that you see, and the later primes follow one rule. We leave out the real number, because it can be anything.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-adele",
-          "slug": "clickable-graph",
+          "slug": "adele-planes",
           "params": {
-            "widgetId": "w-adele",
-            "svgId": "adele-svg",
-            "viewBox": "0 0 620 320",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "320",
-            "title": "Adèle lattice diagram",
-            "clickAction": "highlight",
-            "readoutId": "adele-out",
-            "initialReadoutHtml": "Click a prime node to see its local component.",
-            "hdHtml": "\n    <div class=\"ttl\">Adèle lattice diagram</div>\n    <div class=\"hint\">click a prime node to highlight the local factor</div>\n  ",
-            "sectionComment": "/* ===== Section 2: adele lattice widget ===== */",
-            "bodyScript": "\n  const svg = $('#adele-svg'), out = $('#adele-out');\n  const primes = [2,3,5,7,11,13];\n  const W=620, H=320;\n  const centerX=310, centerY=160;\n  const ringR=120;\n  let selected = null;\n\n  const descriptions = {\n    'inf': 'Archimedean place v_∞: completion is ℝ. Open sets are the usual open intervals.',\n    2:   'p=2 (dyadic): ℚ₂ with 2-adic metric. The compact open subring ℤ₂ is the 2-adic completion of ℤ (the inverse limit lim ℤ/2ⁿℤ); ℤ ⊂ ℤ₂ densely. A number like 1/3 is in ℤ₂ since |1/3|₂ = 1.',\n    3:   'p=3: ℚ₃ with 3-adic metric. ℤ₃ = {x : |x|₃ ≤ 1}. The series 1+3+9+27+⋯ = -1/2 converges 3-adically!',\n    5:   'p=5: ℚ₅. Note that √(-1) exists in ℚ₅ (since -1 ≡ 4 = 2² mod 5, and Hensel lifting works).',\n    7:   'p=7: ℚ₇. ℤ₇ is open and compact; every element has a unique 7-adic expansion Σaₙ·7ⁿ, aₙ ∈ {0,...,6}.',\n    11:  'p=11: ℚ₁₁. The residue field is ℤ/11ℤ = 𝔽₁₁.',\n    13:  'p=13: ℚ₁₃. For all p shown, the adèle ring stipulates: the component at p must lie in ℤₚ for all but finitely many p.',\n  };\n\n  function draw(sel){\n    svg.innerHTML = '';\n\n    // central node: A_Q\n    svg.appendChild(SVG('circle',{cx:centerX,cy:centerY,r:38,fill:'var(--panel2)',stroke:'var(--yellow)','stroke-width':2}));\n    const ct = SVG('text',{x:centerX,y:centerY-6,'text-anchor':'middle','font-size':14,fill:'var(--yellow)','font-weight':'bold'});\n    ct.textContent = 'A_Q'; svg.appendChild(ct);\n    const ct2 = SVG('text',{x:centerX,y:centerY+12,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n    ct2.textContent = 'adèle ring'; svg.appendChild(ct2);\n\n    // archimedean node\n    const ax = centerX, ay = centerY - ringR - 20;\n    const archimedeanSel = sel === 'inf';\n    const acol = archimedeanSel ? 'var(--cyan)' : 'var(--blue)';\n    svg.appendChild(SVG('line',{x1:centerX,y1:centerY-38,x2:ax,y2:ay+22,stroke:'var(--line)','stroke-width':1.5}));\n    svg.appendChild(SVG('ellipse',{cx:ax,cy:ay,rx:42,ry:22,fill:archimedeanSel?'color-mix(in srgb, var(--cyan) 15%, transparent)':'var(--panel2)',stroke:acol,'stroke-width':1.8}));\n    const at = SVG('text',{x:ax,y:ay-4,'text-anchor':'middle','font-size':13,fill:acol,'font-weight':'bold'});\n    at.textContent = 'ℝ'; svg.appendChild(at);\n    const at2 = SVG('text',{x:ax,y:ay+11,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n    at2.textContent = 'v_∞'; svg.appendChild(at2);\n\n    // clickable overlay for archimedean\n    const aHit = SVG('ellipse',{cx:ax,cy:ay,rx:42,ry:22,fill:'transparent',style:'cursor:pointer'});\n    aHit.addEventListener('click',()=>{ selected = selected==='inf'?null:'inf'; draw(selected); out.textContent = selected ? descriptions['inf'] : 'Click a node to see details.'; });\n    svg.appendChild(aHit);\n\n    // prime nodes arranged in a semicircle at bottom\n    primes.forEach((p,i)=>{\n      const angle = Math.PI * (0.1 + 0.8*i/(primes.length-1));\n      const px = centerX + (ringR+10)*Math.cos(Math.PI + angle);\n      const py = centerY + (ringR-10)*Math.sin(angle);\n      const isSel = sel===p;\n      const col = isSel ? 'var(--pink)' : 'var(--violet)';\n\n      svg.appendChild(SVG('line',{x1:centerX,y1:centerY+38,x2:px,y2:py-18,stroke:'var(--line)','stroke-width':1}));\n\n      svg.appendChild(SVG('ellipse',{cx:px,cy:py,rx:34,ry:19,fill:isSel?'color-mix(in srgb, var(--pink) 15%, transparent)':'var(--panel2)',stroke:col,'stroke-width':1.8}));\n      const pt = SVG('text',{x:px,y:py-3,'text-anchor':'middle','font-size':13,fill:col,'font-weight':'bold'});\n      pt.textContent = `ℚ${p}`; svg.appendChild(pt);\n      const pt2 = SVG('text',{x:px,y:py+11,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n      pt2.textContent = `v_${p}`; svg.appendChild(pt2);\n\n      // ℤ_p compact subring indicator\n      if(!isSel){\n        const zi = SVG('text',{x:px,y:py+22,'text-anchor':'middle','font-size':8,fill:'var(--violet)'});\n        zi.textContent = `⊃ℤ${p}`; svg.appendChild(zi);\n      }\n\n      const hit = SVG('ellipse',{cx:px,cy:py,rx:34,ry:19,fill:'transparent',style:'cursor:pointer'});\n      hit.addEventListener('click',()=>{\n        selected = selected===p?null:p;\n        draw(selected);\n        out.textContent = selected ? descriptions[selected] : 'Click a node to see details.';\n      });\n      svg.appendChild(hit);\n    });\n\n    // label: restricted product condition\n    const lbl = SVG('text',{x:centerX,y:H-10,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    lbl.textContent = 'Admissibility: x_p ∈ ℤ_p for all but finitely many p';\n    svg.appendChild(lbl);\n  }\n\n  draw(null);\n"
+            "widgetId": "w-ae-tuple",
+            "title": "Is it an adèle?",
+            "hint": "click a cell of the upper row to change it; the dashed cells show the rule for all later primes; pink: not integral",
+            "figure": "tuple",
+            "controls": "<div class=\"row\" id=\"ae-t\" role=\"group\" aria-label=\"The rule for the later primes\"><span class=\"small\">later primes</span><button type=\"button\" data-v=\"u\">always 1</button><button type=\"button\" data-v=\"p\">always p</button><button type=\"button\" data-v=\"i\">always 1/p</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#strong-approx\">Adèles and idèles</a> · Strong approximation</div>\n    <div><a href=\"./adeles-and-ideles.html#ideles\">Adèles and idèles</a> · The idèle class group</div>\n    <div><a href=\"./automorphic-forms-adelic.html#gl2-adelic\">Automorphic forms (adelic)</a> · $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q})$ as a restricted product</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "<p>Two adèles are near to each other if they are near at the real place and at finitely many primes, and their difference is integral at all other primes. With this topology $\\mathbb A$ is <a href=\"./locally-compact-groups.html#haar\">locally compact</a>. This construction is called a <strong>restricted product</strong>.</p>\n<p>Each rational number $q$ gives the adèle $(q,q,q,\\dots)$. In this way $\\mathbb Q$ is a part of $\\mathbb A$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -128,19 +109,72 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-adele"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- ======================================================= -->\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#strong-approx\">Adèles and idèles</a> · Strong approximation</div>\n    <div><a href=\"./adeles-and-ideles.html#ideles\">Adèles and idèles</a> · The idèle class group</div>\n    <div><a href=\"./adeles-and-ideles.html#lattice\">Adèles and idèles</a> · The rational numbers as a lattice</div>\n    <div><a href=\"./automorphic-forms-adelic.html#gl2-adelic\">Automorphic forms (adelic)</a> · $\\mathrm{GL}_2(\\mathbb{A}_\\mathbb{Q})$ as a restricted product</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "lattice",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lattice\">\n<h2>3. The rational numbers as a lattice</h2>\n<p>In $\\mathbb R$ the rational numbers are everywhere. But they lie in $\\mathbb A$ like the whole numbers in $\\mathbb R$: far apart from each other, and yet near to every point. How can this be?</p>\n<p>Two different rational numbers can be near at the real place. But then their difference has a large denominator, and they are far apart at some prime. Now we take an adèle, and look for a rational number near to it. We start with</p>\n<p style=\"text-align:center\">$\\displaystyle x_\\infty=3.35,\\quad x_2=\\tfrac34,\\quad x_3=\\tfrac13,\\quad x_5=\\tfrac25,\\quad x_p=0\\ \\text{ for all other }p .$</p>\n<p>We take away a rational number $q$ of the form $\\frac a4+\\frac b3+\\frac c5+n$, the same one at all places.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "adele-planes",
+          "params": {
+            "widgetId": "w-ae-lattice",
+            "title": "Into the box",
+            "hint": "choose the four parts of $q$; green: integral at this prime; the real part is wanted in the green piece from $0$ to $1$",
+            "figure": "lattice",
+            "controls": "<div class=\"row\"><label for=\"ae-la\">$\\frac a4$</label><input id=\"ae-la\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The part with the denominator 4\"><span id=\"ae-la-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-lb\">$\\frac b3$</label><input id=\"ae-lb\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The part with the denominator 3\"><span id=\"ae-lb-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-lc\">$\\frac c5$</label><input id=\"ae-lc\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The part with the denominator 5\"><span id=\"ae-lc-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-ln\">$n$</label><input id=\"ae-ln\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The whole part\"><span id=\"ae-ln-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For each adèle $x$ there is exactly one $q\\in\\mathbb Q$ for which $x-q$ lies in the box: $0\\le x_\\infty-q\\lt1$, and $x_p-q\\in\\mathbb Z_p$ for all $p$.</div>\n<p><strong>Proof.</strong> Only finitely many $x_p$ are not integral. For each of them there is a fraction $\\frac{a}{p^k}$ with $x_p-\\frac a{p^k}\\in\\mathbb Z_p$, and this fraction is integral at all other primes. We take away the sum of these fractions. Then a whole number moves the real part into the box, and does not disturb the primes. If $q$ and $q'$ both work, then $q-q'$ is integral at all primes, so it is a whole number. Its real size is below $1$. So it is $0$. $\\square$</p>\n<p>It follows that $\\mathbb Q$ is <strong>discrete</strong> in $\\mathbb A$: the adèles with $|x_\\infty|\\lt1$ and $x_p\\in\\mathbb Z_p$ form an open set that contains only one rational number, the $0$. And the quotient $\\mathbb A/\\mathbb Q$ is <strong>compact</strong>, because the closed box is compact and reaches every class. For $\\mathbb Z$ in $\\mathbb R$ it is the same, with the circle $\\mathbb R/\\mathbb Z$ as quotient.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ae-rational-lattice",
+          "html": "<div class=\"quiz\" data-concept=\"ae-rational-lattice\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#tate\">Adèles and idèles</a> · Tate's integral</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -149,39 +183,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ideles\">\n<h2>3. The idèle class group</h2>\n\n<p>The multiplicative group $\\mathbb{A}_\\mathbb{Q}^\\times$ of invertible adèles is the <strong>idèle group</strong>. An adèle $(x_v)$ is an idèle iff each $x_v \\ne 0$ and $x_p \\in \\mathbb{Z}_p^\\times$ for all but finitely many $p$. The idèle group carries a topology <em>strictly finer</em> than the subspace topology from $\\mathbb{A}_\\mathbb{Q}$: a basic open set at the $p$-th factor requires $x_p \\in \\mathbb{Z}_p^\\times$ (units), not just $\\mathbb{Z}_p$.</p>\n\n<h3>The idèlic norm and the product formula</h3>\n<p>The <strong>idèlic norm</strong> (or content) is\n$$\\|\\mathbf{x}\\| \\;=\\; \\prod_v |x_v|_v \\;\\in\\; \\mathbb{R}_{>0}.$$\nThis is a continuous homomorphism $\\mathbb{A}_\\mathbb{Q}^\\times \\to \\mathbb{R}_{>0}$. By the product formula, $\\|q\\| = 1$ for every $q \\in \\mathbb{Q}^\\times$.</p>\n\n<h3>The idèle class group</h3>\n<p>The <strong>idèle class group</strong> is the quotient\n$$C_\\mathbb{Q} \\;=\\; \\mathbb{A}_\\mathbb{Q}^\\times / \\mathbb{Q}^\\times.$$\nIt is a locally compact abelian group. Its connected component $C_\\mathbb{Q}^0$ is isomorphic to $\\mathbb{R}_{>0}$; the quotient $C_\\mathbb{Q}/C_\\mathbb{Q}^0 \\cong \\hat{\\mathbb{Z}}^\\times$ captures the totally-disconnected (non-archimedean) part.</p>\n\n<p>The <strong>norm-1 subgroup</strong> $C_\\mathbb{Q}^1 = \\ker(\\|\\cdot\\|) / \\mathbb{Q}^\\times$ is <strong>compact</strong>. For $\\mathbb{Q}$ this follows from $\\mathbb{A}_\\mathbb{Q}^1 / \\mathbb{Q}$ being compact (analogous to $\\mathbb{R}/\\mathbb{Z}$).</p>\n\n<div class=\"note\">\n  <strong>Connection to class field theory.</strong> Global class field theory provides the <em>Artin map</em>: a canonical surjective homomorphism\n  $$C_\\mathbb{Q} \\;\\twoheadrightarrow\\; \\Gal(\\mathbb{Q}^{\\mathrm{ab}}/\\mathbb{Q}),$$\n  whose kernel is the connected component $C_\\mathbb{Q}^0 \\cong \\mathbb{R}_{>0}$. For $\\mathbb{Q}$, the Artin map identifies $\\hat{\\mathbb{Z}}^\\times \\cong \\prod_p \\mathbb{Z}_p^\\times$ with $\\Gal(\\mathbb{Q}^{\\mathrm{ab}}/\\mathbb{Q})$, recovering the Kronecker–Weber theorem: every abelian extension of $\\mathbb{Q}$ is contained in a cyclotomic field.\n</div>\n\n"
+          "html": "<section id=\"ideles\">\n<h2>4. Idèles</h2>\n<p>Which adèles have an inverse? Each $x_v$ must be different from $0$. But this is not enough. The tuple with $x_p=p$ for all primes is an adèle, but its inverse with $\\frac1p$ is not.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>idèle</strong> is a tuple of numbers $x_v\\ne0$ for which $x_p$ is a unit of $\\mathbb Z_p$ for all but finitely many $p$. The idèles form a group $\\mathbb A^\\times$ under multiplication. The <strong>norm</strong> of an idèle is $\\|x\\|=\\prod_v|x_v|_v$.</div>\n<p>The product is finite, because units have the size $1$. Each rational number $q\\ne0$ is an idèle, and by the product formula its norm is $1$. How simple can we make an idèle if we multiply it by a rational number? We start with $-10$ at the real place, $4$ times a unit at $2$, $\\frac13$ times a unit at $3$, $5$ times a unit at $5$, and units at all other primes.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "adele-planes",
           "params": {
-            "widgetId": "w-idele",
-            "title": "Idèlic norm calculator",
-            "hint": "enter a rational number; verify the product formula",
-            "readoutId": "idele-out",
-            "hdHtml": "\n    <div class=\"ttl\">Idèlic norm calculator</div>\n    <div class=\"hint\">enter a rational number; verify the product formula</div>\n  ",
-            "sectionComment": "===== Section 3: idèlic norm calculator =====",
-            "bodyScript": "  const inp = $('#idele-q'), out = $('#idele-out');\n  const PRIMES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];\n\n  function gcd(a,b){ a=Math.abs(a);b=Math.abs(b); while(b){let t=b;b=a%b;a=t;} return a; }\n\n  function parseRational(s){\n    s = s.trim();\n    if(s.includes('/')){\n      const [a,b] = s.split('/').map(x=>parseInt(x.trim(),10));\n      if(isNaN(a)||isNaN(b)||b===0) return null;\n      const g = gcd(Math.abs(a),Math.abs(b));\n      return {num:a/g, den:b/g};\n    }\n    const n = parseInt(s,10);\n    if(isNaN(n)) return null;\n    return {num:n, den:1};\n  }\n\n  function vp(n,p){ let k=0; n=Math.abs(n); while(n>0&&n%p===0){n=n/p;k++;} return k; }\n\n  function compute(){\n    const q = parseRational(inp.value);\n    if(!q){ out.textContent = 'Could not parse input. Use integer or a/b form.'; return; }\n    const {num, den} = q;\n    if(num===0){ out.textContent = '0 is not an idèle (not invertible).'; return; }\n\n    const lines = [`q = ${num}/${den}  (simplified)\\n`];\n    lines.push('Place      v_p(q)      |q|_p');\n    lines.push('-'.repeat(40));\n\n    let logProduct = Math.log(Math.abs(num/den)); // |q|_∞\n    lines.push(`  v_∞       —          ${Math.abs(num/den).toFixed(6)}  (|q|_∞)`);\n\n    for(const p of PRIMES){\n      const kNum = vp(num, p), kDen = vp(den, p);\n      const k = kNum - kDen;\n      const absVal = Math.pow(p, -k);\n      logProduct -= k * Math.log(p);\n      if(k !== 0){\n        lines.push(`  v_${p}${p<10?' ':''}       ${k>=0?'+':''}${k}          ${absVal.toFixed(6)}`);\n      }\n    }\n\n    lines.push('-'.repeat(40));\n    const product = Math.exp(logProduct);\n    lines.push(`\\n∏_v |q|_v ≈ ${product.toFixed(8)}  (should be 1 by product formula)`);\n    const ok = Math.abs(product - 1) < 1e-8;\n    lines.push(ok ? '✓ Product formula verified!' : '(rounding; more primes needed for full verification)');\n    out.textContent = lines.join('\\n');\n  }\n\n  inp.addEventListener('input', compute);\n  compute();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"idele-q\">$q$ = (rational, e.g. 2/15)</label>\n    <input type=\"text\" id=\"idele-q\" value=\"2/15\" style=\"width:120px\">\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "idele-out",
-                "content": "&nbsp;"
-              }
-            ]
+            "widgetId": "w-ae-idele",
+            "title": "Can we make it simple?",
+            "hint": "choose the sign and the three exponents of the rational factor; green: a unit, or a positive real number",
+            "figure": "idele",
+            "controls": "<div class=\"row\" id=\"ae-g\" role=\"group\" aria-label=\"The sign of the factor\"><span class=\"small\">sign</span><button type=\"button\" data-v=\"p\">+</button><button type=\"button\" data-v=\"m\">−</button></div><div class=\"row\"><label for=\"ae-m0\">exponent of $2$</label><input id=\"ae-m0\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The exponent of 2\"><span id=\"ae-m0-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-m1\">exponent of $3$</label><input id=\"ae-m1\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The exponent of 3\"><span id=\"ae-m1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-m2\">exponent of $5$</label><input id=\"ae-m2\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The exponent of 5\"><span id=\"ae-m2-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#tate\">Adèles and idèles</a> · Tate's thesis sketch</div>\n    <div><a href=\"./class-field-theory.html#existence\">Class field theory</a> · Takagi existence theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Each idèle is in exactly one way a product of a rational number, a positive real number at the real place, and a unit at each prime. So the <strong>idèle class group</strong> is <p style=\"text-align:center\">$\\displaystyle \\mathbb A^\\times/\\mathbb Q^\\times\\cong\\mathbb R_{\\gt0}\\times\\prod_p\\mathbb Z_p^\\times .$</p></div>\n<p><strong>Proof.</strong> At each prime the size of $x_p$ is a power of $p$, and it is different from $1$ only finitely often. So one positive rational number cancels all these powers, and a sign makes the real number positive. If there are two ways, the quotient of the two rational numbers is positive and a unit at each prime. So it is $1$. $\\square$</p>\n<p>The classes of norm $1$ are the units $\\prod_p\\mathbb Z_p^\\times$, and this group is compact. For the rational numbers all this is easy, because the ring $\\mathbb Z$ has unique factorization. For other number fields there is no unique factorization in general. Then the idèles that we cannot make simple are counted by the <a href=\"./algebraic-number-theory.html#class\">class group</a>.</p>\n<p>Why is this group important? <a href=\"./class-field-theory.html#artin\">Class field theory</a> says that it knows all finite extensions of $\\mathbb Q$ with a commutative Galois group. For $\\mathbb Q$ these are the fields inside the fields of roots of unity. And $\\prod_p\\mathbb Z_p^\\times$ is the Galois group of the field with all roots of unity.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -190,19 +219,19 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-idele"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- ======================================================= -->\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#tate\">Adèles and idèles</a> · Tate's integral</div>\n    <div><a href=\"./class-field-theory.html#existence\">Class field theory</a> · Takagi existence theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -211,44 +240,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"strong-approx\">\n<h2>4. Strong approximation</h2>\n\n<p>The diagonal $\\mathbb{Q} \\hookrightarrow \\mathbb{A}_\\mathbb{Q}$ is discrete and cocompact. What about the finite adèles alone?</p>\n\n<p><strong>Strong approximation theorem.</strong> The diagonal image of $\\mathbb{Q}$ is <em>dense</em> in the finite adèles $\\mathbb{A}_\\mathbb{Q}^\\infty = {\\prod_p}' \\mathbb{Q}_p$. Equivalently, $\\mathbb{Z}$ is dense in $\\hat{\\mathbb{Z}} = \\prod_p \\mathbb{Z}_p$.</p>\n\n<p>This is a profound generalization of the <strong>Chinese Remainder Theorem</strong>. CRT says: given pairwise coprime moduli $m_1, \\ldots, m_k$ and arbitrary residues, there is a simultaneous solution. Strong approximation says: given <em>any finite collection</em> of $p$-adic neighborhoods (one at each prime in a finite set $S$), there is a rational number hitting all of them simultaneously — with the archimedean coordinate unconstrained.</p>\n\n<div class=\"ok\">\n  <strong>CRT inside strong approximation.</strong> To find $n \\in \\mathbb{Z}$ with $n \\equiv a_i \\pmod{p_i^{k_i}}$ for $i = 1, \\ldots, r$, we are asking for $n$ to lie in $a_i + p_i^{k_i} \\mathbb{Z}_{p_i}$ (a $p_i$-adic open ball) for each $i$. By strong approximation, $\\mathbb{Z}$ (or $\\mathbb{Q}$) hits every such finite intersection, so a solution always exists. The classical CRT is exactly the non-emptiness statement.\n</div>\n\n<h3>Geometric picture: $\\mathbb{A}_\\mathbb{Q}/\\mathbb{Q}$ is compact</h3>\n<p>Because $\\mathbb{Q}$ is discrete and $\\mathbb{A}_\\mathbb{Q}/\\mathbb{Q}$ is compact, $\\mathbb{Q}$ is a <em>lattice</em> in $\\mathbb{A}_\\mathbb{Q}$ — precisely as $\\mathbb{Z}$ is a lattice in $\\mathbb{R}$. Summing over the lattice and Fourier-expanding on the compact quotient is the engine behind Tate's thesis.</p>\n\n"
+          "html": "<section id=\"strong-approx\">\n<h2>5. Leaving out one place</h2>\n<p>With all places $\\mathbb Q$ is discrete. What happens if we forget the real place? Then a rational number no longer has to pay for being near at many primes. In the figure we use only whole numbers $n$ and only two primes. We want to be near to $\\frac13$ in $\\mathbb Q_2$, and near to $\\frac12$ in $\\mathbb Q_3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "adele-planes",
           "params": {
-            "widgetId": "w-crt",
-            "title": "CRT / strong approximation toy",
-            "hint": "choose residues mod 2, 3, 5; find the smallest positive solution",
-            "svgId": "crt-svg",
-            "viewBox": "0 0 620 180",
-            "readoutId": "crt-out",
-            "hdHtml": "\n    <div class=\"ttl\">CRT / strong approximation toy</div>\n    <div class=\"hint\">choose residues mod 2, 3, 5; find the smallest positive solution</div>\n  ",
-            "sectionComment": "===== Section 4: CRT widget =====",
-            "bodyScript": "  const r2=$('#crt-r2'), r3=$('#crt-r3'), r5=$('#crt-r5');\n  const goBtn=$('#crt-go'), svg=$('#crt-svg'), out=$('#crt-out');\n\n  function solve(){\n    const a2=parseInt(r2.value), a3=parseInt(r3.value), a5=parseInt(r5.value);\n    // brute force mod 30\n    let sol = -1;\n    for(let n=0;n<30;n++){\n      if(n%2===a2 && n%3===a3 && n%5===a5){ sol=n; break; }\n    }\n\n    svg.innerHTML='';\n    const W=620, H=180, rowH=50, startY=30, labelW=60;\n    const mods=[2,3,5], residues=[a2,a3,a5], cols=['var(--blue)','var(--yellow)','var(--pink)'];\n\n    mods.forEach((m,i)=>{\n      const y=startY+i*rowH;\n      const cellW = (W-labelW-20)/m;\n      // label\n      const lbl=SVG('text',{x:10,y:y+16,'font-size':13,fill:cols[i]});\n      lbl.textContent=`mod ${m}:`; svg.appendChild(lbl);\n      for(let k=0;k<m;k++){\n        const x=labelW+k*cellW;\n        const isRes=k===residues[i];\n        svg.appendChild(SVG('rect',{x:x+2,y:y,width:cellW-4,height:30,rx:4,\n          fill:isRes?cols[i]:'var(--panel2)',stroke:cols[i],'stroke-width':1,opacity:isRes?0.9:0.4}));\n        const nt=SVG('text',{x:x+cellW/2,y:y+19,'text-anchor':'middle','font-size':14,\n          fill:isRes?'var(--on-accent)':cols[i],'font-weight':isRes?'bold':'normal'});\n        nt.textContent=String(k); svg.appendChild(nt);\n      }\n    });\n\n    if(sol>=0){\n      out.textContent = `Solution: n ≡ ${sol} (mod 30)\\nThe smallest positive n = ${sol||30}.\\n\\n` +\n        `Adèlic view: we find q ∈ ℚ in the open set\\n` +\n        `  {x : |x-${a2}|₂ < 1} ∩ {x : |x-${a3}|₃ < 1} ∩ {x : |x-${a5}|₅ < 1}.\\n` +\n        `Strong approximation guarantees such q exists; CRT gives it explicitly: q = ${sol||30}.`;\n    } else {\n      out.textContent = 'No solution exists (check residues — this unexpected for mod 2, 3, 5 which are pairwise coprime).';\n    }\n  }\n\n  goBtn.addEventListener('click', solve);\n  solve();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"crt-r2\">$n \\bmod 2$:</label>\n    <select id=\"crt-r2\"><option>0</option><option selected>1</option></select>\n    <label for=\"crt-r3\" style=\"margin-left:.8rem\">$n \\bmod 3$:</label>\n    <select id=\"crt-r3\"><option>0</option><option selected>1</option><option>2</option></select>\n    <label for=\"crt-r5\" style=\"margin-left:.8rem\">$n \\bmod 5$:</label>\n    <select id=\"crt-r5\"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select>\n    <button id=\"crt-go\" style=\"margin-left:.8rem\">Solve</button>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "crt-svg",
-                "viewBox": "0 0 620 180",
-                "width": 620,
-                "height": 180
-              },
-              {
-                "kind": "readout",
-                "id": "crt-out",
-                "content": "&nbsp;"
-              }
-            ]
+            "widgetId": "w-ae-near",
+            "title": "Near to two numbers at once",
+            "hint": "move $n$; the yellow point lies in a smaller ring if the distance to the center is smaller; the innermost ring means at least $6$ factors $2$, or $4$ factors $3$",
+            "figure": "near",
+            "controls": "<div class=\"row\"><label for=\"ae-n\">$n$</label><input id=\"ae-n\" type=\"range\" min=\"0\" max=\"80\" step=\"1\" value=\"1\" aria-label=\"The whole number n\"><span id=\"ae-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Strong approximation.</strong> Let $S$ be a finite set of primes, let $a_p\\in\\mathbb Q_p$ for $p\\in S$, and let $\\varepsilon\\gt0$. There is a rational number $q$ with $|q-a_p|_p\\lt\\varepsilon$ for all $p\\in S$ that is integral at all primes outside of $S$.</div>\n<p><strong>Proof.</strong> We multiply everything by a whole number, a product of powers of the primes in $S$, so that all $a_p$ become integral. We make $\\varepsilon$ smaller to pay for this. Now each condition says that $q$ has a given remainder modulo a power of $p$. The <a href=\"./computational-number-theory.html#mod-arith\">Chinese remainder theorem</a> gives a whole number with all these remainders. We divide again. $\\square$</p>\n<p>In other words, $\\mathbb Q$ is <strong>dense</strong> in the ring of adèles without the real place. One can also leave out another place in place of the real one. But one place must be left out: with all of them, $\\mathbb Q$ is discrete.</p>\n<p>For groups of matrices this question is more interesting. For matrices with determinant $1$ strong approximation holds, if we leave out the real place. This makes it possible to see <a href=\"./automorphic-forms-adelic.html#dictionary\">modular forms as functions on an adelic group</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -257,23 +276,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./automorphic-forms-adelic.html#strong-approx\">Automorphic forms (adelic)</a> · Strong approximation and $\\Gamma_0(N) \\backslash \\mathbb{H}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-crt"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- ======================================================= -->\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -282,52 +297,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tate\">\n<h2>5. Tate's thesis — a sketch</h2>\n\n<p>John Tate's 1950 Princeton thesis reproves the analytic continuation and functional equation of all Hecke $L$-functions using harmonic analysis on $\\mathbb{A}_\\mathbb{Q}$. We sketch the argument for $\\zeta(s)$.</p>\n\n<h3>Local and global zeta integrals</h3>\n<p>Choose a <strong>Schwartz–Bruhat function</strong> $f = f_\\infty \\otimes \\bigotimes_p f_p$ on $\\mathbb{A}_\\mathbb{Q}$, where $f_\\infty(x) = e^{-\\pi x^2}$ and $f_p = \\mathbf{1}_{\\mathbb{Z}_p}$ (the indicator of $\\mathbb{Z}_p$) for every prime $p$. Define the <strong>global zeta integral</strong>:\n$$Z(f, s) \\;=\\; \\int_{\\mathbb{A}_\\mathbb{Q}^\\times} f(x)\\, |x|^s \\, d^\\times x,$$\nwhere $d^\\times x = \\prod_v d^\\times x_v$ is the <a href=\"./locally-compact-groups.html#haar\" data-auto-inline-link=\"1\" data-concept-id=\"ha-haar\" data-blurb=\"Each locally compact group has a left invariant measure, and only one up to a factor.\">Haar measure</a> on $\\mathbb{A}_\\mathbb{Q}^\\times$ (product of local Haar measures). This integral factors over places:\n$$Z(f, s) \\;=\\; Z_\\infty(f_\\infty, s) \\cdot \\prod_p Z_p(f_p, s).$$</p>\n\n<h3>Local computations</h3>\n<p>Each local integral is easy to compute:\n$$Z_\\infty(f_\\infty, s) = \\int_{\\mathbb{R}^\\times} e^{-\\pi x^2} |x|^s \\frac{dx}{|x|} = \\pi^{-s/2}\\Gamma(s/2),$$\n$$Z_p(f_p, s) = \\int_{\\bigsqcup_{n\\ge 0} p^n \\mathbb{Z}_p^\\times} \\mathbf{1}_{\\mathbb{Z}_p}(x)\\, |x|_p^s\\, d^\\times x = \\frac{1}{1 - p^{-s}}.$$\nTherefore\n$$Z(f, s) \\;=\\; \\pi^{-s/2}\\Gamma(s/2) \\cdot \\prod_p \\frac{1}{1-p^{-s}} \\;=\\; \\pi^{-s/2}\\Gamma(s/2)\\,\\zeta(s).$$\nThis is the completed zeta function $\\xi(s)$ (up to the factors $\\tfrac12 s(s-1)$ that come from boundary terms at $x=0$ and $x=\\infty$).</p>\n\n<h3>The functional equation from Poisson summation</h3>\n<p>The key move is Poisson summation on $\\mathbb{A}_\\mathbb{Q}/\\mathbb{Q}$: for $f \\in \\mathcal{S}(\\mathbb{A}_\\mathbb{Q})$,\n$$\\sum_{q \\in \\mathbb{Q}} f(q) \\;=\\; \\sum_{q \\in \\mathbb{Q}} \\hat{f}(q),$$\nwhere $\\hat{f}$ is the Fourier transform on $\\mathbb{A}_\\mathbb{Q}$ (product of local Fourier transforms). Inserting this into the global zeta integral and splitting at $\\|x\\|=1$ yields:\n$$Z(f,s) + \\text{(boundary)} \\;=\\; Z(\\hat{f}, 1-s) + \\text{(boundary)},$$\nwhich is exactly the functional equation $\\xi(s) = \\xi(1-s)$. The same argument works for any Hecke $L$-function $L(s, \\chi)$ by inserting a Hecke character $\\chi$ of $C_\\mathbb{Q}$.</p>\n\n<div class=\"note\">\n  <strong>Why is this better than Riemann's original proof?</strong> Riemann's proof uses the Mellin transform and the theta transformation $\\theta(1/x) = \\sqrt{x}\\,\\theta(x)$ — a non-trivial identity. Tate's proof uses Poisson summation on a locally compact group, which is a general theorem whose proof is automatic once we set up the right measure theory. The adèlic language also generalizes cleanly to arbitrary number fields $K/\\mathbb{Q}$ and Hecke Grössencharacters, unifying infinitely many functional equations into a single framework.\n</div>\n\n"
+          "html": "<section id=\"tate\">\n<h2>6. Tate's integral</h2>\n<p>John Tate used the adèles in his thesis of 1950 to give a new proof of an old theorem of Riemann. We want to understand the function</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(s)=\\pi^{-s/2}\\,\\Gamma\\bigl(\\tfrac s2\\bigr)\\,\\zeta(s)=\\pi^{-s/2}\\,\\Gamma\\bigl(\\tfrac s2\\bigr)\\prod_p\\frac1{1-p^{-s}} .$</p>\n<p>Here $\\zeta(s)=\\sum n^{-s}$, and the product runs over all primes. There is one factor for each prime. And the first factor looks as if it belonged to the real place. Can we get all of them from one rule?</p>\n<p>The rule is an integral over the numbers $x\\ne0$ at one place. We use a measure that does not change under multiplication, and give the units $\\mathbb Z_p^\\times$ the measure $1$. We integrate $|x|_p^s$ over the integral numbers. They consist of shells: the units, $p$ times the units, $p^2$ times the units, and so on. On the shell number $k$, counted from $0$, the size is $p^{-k}$. Each shell has the measure $1$ too, because it is a multiple of the units.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "adele-planes",
           "params": {
-            "widgetId": "w-tate",
-            "title": "Local Euler factor visualizer",
-            "hint": "slider controls $\\sigma = \\mathrm{Re}(s)$; see how local factors $|1-p^{-s}|^{-1}$ contribute to $|\\zeta(\\sigma)|$",
-            "svgId": "tate-svg",
-            "viewBox": "0 0 620 280",
-            "readoutId": "tate-out",
-            "hdHtml": "\n    <div class=\"ttl\">Local Euler factor visualizer</div>\n    <div class=\"hint\">slider controls $\\sigma = \\mathrm{Re}(s)$; see how local factors $|1-p^{-s}|^{-1}$ contribute to $|\\zeta(\\sigma)|$</div>\n  ",
-            "sectionComment": "===== Section 5: Euler factor visualizer =====",
-            "bodyScript": "  const sld=$('#tate-sigma'), sldo=$('#tate-sigma-out');\n  const svg=$('#tate-svg'), out=$('#tate-out');\n  const PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];\n\n  function drawBars(sigma){\n    svg.innerHTML='';\n    const W=620, H=280, pad=50, barW=28, gap=8;\n    const maxLog = Math.log(1/(1-Math.pow(2,-sigma)));\n\n    // axes\n    svg.appendChild(SVG('line',{x1:pad,y1:H-50,x2:W-10,y2:H-50,stroke:'var(--line)','stroke-width':1}));\n\n    let partialProduct=1;\n    const lines=[];\n\n    PRIMES.forEach((p,i)=>{\n      const factor = 1/(1-Math.pow(p,-sigma));\n      partialProduct *= factor;\n      const logFactor = Math.log(factor);\n      const barH = Math.min(180, (logFactor/maxLog)*160+2);\n      const x=pad+i*(barW+gap);\n      const y=H-50-barH;\n      const col = i<5?'var(--yellow)':i<10?'var(--cyan)':'var(--violet)';\n      svg.appendChild(SVG('rect',{x,y,width:barW,height:barH,fill:col,rx:3,opacity:0.8}));\n      const lbl=SVG('text',{x:x+barW/2,y:H-35,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      lbl.textContent=String(p); svg.appendChild(lbl);\n      lines.push(`p=${p}: (1-p^{-σ})^{-1} = ${factor.toFixed(5)}`);\n    });\n\n    // partial product line\n    const ppY = H-50 - Math.min(180,(Math.log(partialProduct)/maxLog)*160);\n    svg.appendChild(SVG('line',{x1:pad,y1:ppY,x2:W-10,y2:ppY,stroke:'var(--pink)','stroke-width':1.5,'stroke-dasharray':'5,4',opacity:0.6}));\n    const plbl=SVG('text',{x:W-12,y:ppY-4,'text-anchor':'end','font-size':11,fill:'var(--pink)'});\n    plbl.textContent='log ζ_partial'; svg.appendChild(plbl);\n\n    // gamma factor\n    // Stirling approx for Γ(σ/2): just show the value\n    const halfS=sigma/2;\n    // Use actual calculation via Lanczos approximation won't parse well; use simple recursion\n    function lgamma(z){\n      // simple Lanczos\n      const g=7, c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];\n      if(z<0.5) return Math.log(Math.PI/Math.sin(Math.PI*z))-lgamma(1-z);\n      z-=1;let x=c[0];for(let i=1;i<g+2;i++)x+=c[i]/(z+i);\n      const t=z+g+0.5;\n      return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);\n    }\n    const gammaVal = Math.exp(lgamma(halfS));\n    const piS2 = Math.pow(Math.PI,-sigma/2);\n    const xiLocal = piS2*gammaVal*partialProduct;\n\n    sldo.textContent=`σ = ${sigma.toFixed(2)}`;\n    out.textContent =\n      `σ = ${sigma.toFixed(2)}\\n` +\n      `π^{-σ/2} = ${piS2.toFixed(6)}   (archimedean gamma factor)\\n` +\n      `Γ(σ/2) ≈ ${gammaVal.toFixed(6)}\\n` +\n      `∏_{p≤47}(1-p^{-σ})^{-1} ≈ ${partialProduct.toFixed(6)}   (partial Euler product)\\n` +\n      `π^{-σ/2}·Γ(σ/2)·∏_p(1-p^{-σ})^{-1} ≈ ${xiLocal.toFixed(6)}\\n\\n` +\n      `(For reference: ζ(2) = π²/6 ≈ 1.6449, so π^{-1}·Γ(1)·ζ(2) = π^{-1}·1·1.6449 ≈ 0.5236 = ξ̃(2))`;\n  }\n\n  sld.addEventListener('input',()=>drawBars(parseFloat(sld.value)));\n  drawBars(2);",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"tate-sigma\">$\\sigma = \\mathrm{Re}(s)$:</label>\n    <input type=\"range\" id=\"tate-sigma\" min=\"1.05\" max=\"4\" step=\"0.05\" value=\"2\">\n    <span class=\"small\" id=\"tate-sigma-out\">σ = 2.00</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "tate-svg",
-                "viewBox": "0 0 620 280",
-                "width": 620,
-                "height": 280
-              },
-              {
-                "kind": "readout",
-                "id": "tate-out",
-                "content": "&nbsp;"
-              }
-            ]
+            "widgetId": "w-ae-shell",
+            "title": "One factor from one prime",
+            "hint": "each bar is one shell; its height is its part of the integral; dashed: the whole integral",
+            "figure": "shell",
+            "controls": "<div class=\"row\" id=\"ae-p\" role=\"group\" aria-label=\"The prime\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"2\">2</button><button type=\"button\" data-v=\"3\">3</button><button type=\"button\" data-v=\"5\">5</button></div><div class=\"row\"><label for=\"ae-s\">$s$</label><input id=\"ae-s\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The number s\"><span id=\"ae-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ae-k\">shells</label><input id=\"ae-k\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"0\" aria-label=\"The number of shells\"><span id=\"ae-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#series\">Dirichlet series basics</a></li>\n    <li><a href=\"./harmonic-analysis-fourier.html#poisson\">Poisson summation</a></li>\n    <li><a href=\"./complex-analysis.html#analytic-continuation\">Analytic continuation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So the integral at $p$ is $\\sum p^{-ks}=\\frac1{1-p^{-s}}$. At the real place we take the function $e^{-\\pi x^2}$ and the measure $\\frac{dx}{|x|}$. This gives $\\int e^{-\\pi x^2}|x|^s\\frac{dx}{|x|}=\\pi^{-s/2}\\,\\Gamma(\\frac s2)$. Now we put all places together. Let $f(x)$ be $e^{-\\pi x_\\infty^2}$ if $x$ is integral at all primes, and $0$ if not. Then</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(s)=\\int_{\\mathbb A^\\times}f(x)\\,\\|x\\|^s\\,d^\\times x\\qquad\\text{for }\\operatorname{Re}s\\gt1 .$</p>\n<div class=\"ok\"><strong>Theorem (Riemann, Hecke, Tate).</strong> $\\Lambda$ has a continuation to the whole plane, with poles only at $0$ and $1$, and $\\Lambda(s)=\\Lambda(1-s)$.</div>\n<p><strong>Idea of the proof.</strong> $\\mathbb Q$ is a lattice in $\\mathbb A$, so we have the <a href=\"./harmonic-analysis-fourier.html#poisson\">summation formula of Poisson</a>. It holds for this lattice in the same way as for $\\mathbb Z$ in $\\mathbb R$. The function $f$ is its own Fourier transform, and the formula becomes <p style=\"text-align:center\">$\\displaystyle \\sum_{q\\in\\mathbb Q}f(qx)=\\frac1{\\|x\\|}\\sum_{q\\in\\mathbb Q}f\\Bigl(\\frac qx\\Bigr).$</p> We cut the integral at $\\|x\\|=1$, and use this formula to turn the part with $\\|x\\|\\lt1$ into an integral over $\\|x\\|\\gt1$. There everything converges for all $s$. The two terms with $q=0$ give the poles. $\\square$</p>\n<p>The page about <a href=\"./analytic-continuation.html#zeta\">analytic continuation</a> has the same proof without adèles. What do we gain? The proof works for all number fields and for many other <a href=\"./L-functions.html#unified\">$L$-functions</a> with almost no change, and it explains the factor $\\pi^{-s/2}\\Gamma(\\frac s2)$. Tate's work was the start of the use of <a href=\"./automorphic-forms-adelic.html#gl2-adelic\">larger groups over the adèles</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#analytic-continuation\">Analytic continuation</a></li>\n    <li><a href=\"./dirichlet-series-euler-products.html#series\">Dirichlet series basics</a></li>\n    <li><a href=\"./harmonic-analysis-fourier.html#poisson\">Poisson summation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -336,19 +337,15 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tate"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- ======================================================= -->\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -357,7 +354,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coda\">\n<h3>Coda: adèles for general number fields</h3>\n<p>Everything above generalizes to an arbitrary number field $K/\\mathbb{Q}$. A place $v$ of $K$ is an equivalence class of absolute values; there are finitely many archimedean places (corresponding to real and complex embeddings $K \\hookrightarrow \\mathbb{R}$ or $\\mathbb{C}$) and one non-archimedean place $v_\\mathfrak{p}$ for each prime ideal $\\mathfrak{p}$ of $\\mathcal{O}_K$. The adèle ring $\\mathbb{A}_K$ is again a restricted direct product over all places; the idèle class group $C_K = \\mathbb{A}_K^\\times / K^\\times$ classifies abelian extensions of $K$ via the global Artin map. Tate's thesis extends verbatim, replacing $\\mathbb{Q}$ by $K$ and summing over the lattice $K \\subset \\mathbb{A}_K$.</p>\n</section>\n\n"
+          "html": "<section id=\"coda\">\n<h2>7. Other number fields</h2>\n<p>For a number field $K$ there is a place for each prime ideal, and finitely many places with $\\mathbb R$ or $\\mathbb C$. The adèles $\\mathbb A_K$ are defined in the same way, $K$ is again a discrete part of them, and $\\mathbb A_K/K$ is compact. The classes of idèles of norm $1$ form a compact group too. This single statement contains two classical theorems: the class group is finite, and the units have the rank that <a href=\"./dirichlet-unit-theorem.html#statement\">Dirichlet</a> found.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

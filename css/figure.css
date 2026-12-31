@@ -260,3 +260,16 @@
 .mv-step-term[data-step="2"].is-active { border-color: var(--violet); }
 .mv-step-term[data-step="3"].is-active { border-color: var(--green); }
 
+/* Coordinated Fourier partial sum + rotating phasors showcase (js/figures/fourier-harmonics.mjs, #846). */
+.mv-fourier-board { max-width: 680px; width: 100%; margin: 0 auto .35rem; }
+.mv-fourier-svg { display: block; width: 100%; height: auto; }
+.mv-fourier-svg text { user-select: none; }
+.mv-harm-expr { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .35rem; margin: .25rem 0 .45rem; }
+.mv-harm-op { color: var(--mute); font-weight: 700; padding: 0 .1rem; }
+.mv-harm-term { font-family: inherit; font-size: .88rem; padding: .24rem .5rem; border-radius: 6px; border: 1.5px solid var(--line); background: var(--inset); color: var(--ink); cursor: pointer; }
+.mv-harm-term.is-selected { border-color: var(--pink); border-width: 2px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.mv-harm-term.is-muted { border-style: dashed; color: var(--mute); text-decoration: line-through; }
+.mv-harm-term.is-selected.is-muted { text-decoration: underline line-through; }
+.widget[data-figure="fourier-harmonics"] .mv-teach { flex: 1 1 100%; min-width: 0; }
+.widget[data-figure="fourier-harmonics"] .mv-slider > span { min-width: 4.8em; }
+

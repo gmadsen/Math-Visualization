@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/fourier-harmonics/schema.json",
+  "title": "fourier-harmonics widget params",
+  "description": "Interactive Fourier partial-sum showcase (harmonic-analysis-fourier w-ha-series): selectable and mutable harmonic terms with non-colour cues, coordinated waveform + rotating phasor + coefficient spectrum, phase scrubbing/playback, cutoff handling, and MVTeach prediction.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "timeline",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; board, expression, teach, control and readout ids are derived from it."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths."
+    }
+  }
+}

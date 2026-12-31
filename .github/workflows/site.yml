@@ -1,4 +1,4 @@
-# ABOUTME: Builds, validates, browser-tests and packages the site on every PR and push to main, then — on main
+# ABOUTME: Builds, validates, browser-tests and packages the site on PRs beyond Markdown and pushes to main, then — on main
 # ABOUTME: only — deploys to GitHub Pages exactly the artifact that passed those checks.
 name: site
 
@@ -37,6 +37,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    paths-ignore: ['**/*.md']
   workflow_dispatch:
 
 permissions:

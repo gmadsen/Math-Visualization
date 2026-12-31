@@ -41,13 +41,14 @@ test('the files: each field in its own, the first of each on the opening view', 
   const gallery = list([fig('a', 'w'), fig('b', 'v')]);
   const pictures = new Map([['a#w', '<svg id="1"/>'], ['b#v', '<svg id="2"/>'], ['c#w', '<svg id="3"/>']]);
   const files = galleryFiles({ gallery, sections, titleOf: (t) => t.toUpperCase(), pictures });
-  assert.deepEqual([...files.keys()], ['start.js', 'one.js', 'two.js']);
+  assert.deepEqual([...files.keys()], ['start.js', 'featured.js', 'one.js', 'two.js']);
   const window = {};
   // In any order: the opening view may load after a field's own file.
-  for (const name of ['two.js', 'start.js', 'one.js']) new Function('window', files.get(name))(window);
+  for (const name of ['two.js', 'featured.js', 'start.js', 'one.js']) new Function('window', files.get(name))(window);
   const g = window.__MV_GALLERY;
   assert.deepEqual(g.fields, [['one', 'One & only', 'b', 2], ['two', 'Two', 'y', 1]]);
   assert.deepEqual(g.start.map((f) => f[0]), ['a', 'c']);
+  assert.deepEqual(g.featured, ['a', 'w', 'A name', 'Do this.', 'A', '<svg id="1"/>']);
   assert.deepEqual(g.byField.one[1], ['b', 'v', 'A name', 'Do this.', 'B', '<svg id="2"/>']);
 });
 
