@@ -41,9 +41,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as DESIGN from '../js/figures/design-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'design-planes': DESIGN.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -222,6 +223,22 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('designs: the missing block, the inequality of Fisher, the plane of order 3, orthogonal squares, codewords, four days', () => {
+  const { DAYS, LINES, PLANE, different, dot, latin, line, nim, pairs, square, together } = DESIGN; const seven = [1, 2, 3, 4, 5, 6, 7], triples = seven.flatMap((a) => seven.flatMap((b) => seven.filter((c) => a < b && b < c).map((c) => [a, b, c])));
+  const fair = (B, v) => pairs(v).every(([x, y]) => together(B, x, y) === 1); assert.ok(fair(LINES, seven)); assert.ok(LINES.every((l) => nim(l) === 0));
+  for (const skip of [3, 6]) assert.deepEqual(triples.filter((t) => fair([...LINES.filter((_, i) => i !== skip), t], seven)), [[...LINES[skip]].sort()]); assert.ok(!triples.some((t) => fair([...LINES.filter((_, i) => i !== 3 && i !== 6), t], seven))); assert.ok(pairs([1, 2, 4]).every(([x, y]) => together(LINES.slice(0, 6), x, y) === 1));
+  // Fisher for four points: three blocks are not enough, four are.
+  const table = (b) => { let n = 0; for (let m = 0; m < 1 << (4 * b); m++) { const N = [0, 1, 2, 3].map((i) => Array.from({ length: b }, (_, j) => (m >> (i * b + j)) & 1)), c = pairs(N).map(([x, y]) => dot(x, y)), r = N.map((x) => dot(x, x)); if (c[0] && c.every((x) => x === c[0]) && r.every((x) => x === r[0]) && r[0] > c[0]) n++; } return n; }; assert.equal(table(3), 0); assert.ok(table(4) > 0);
+  // The plane of order 3.
+  const P = Array.from({ length: 13 }, (_, i) => i); assert.equal(PLANE.length, 13); assert.ok(fair(PLANE, P)); assert.ok(pairs(PLANE).every(([a, b]) => a.filter((x) => b.includes(x)).length === 1)); assert.ok(PLANE.every((l) => l.length === 4)); assert.deepEqual(line(0, 4), [0, 4, 8, 10]); assert.deepEqual(line(3, 1), [3, 1, 8, 11]);
+  // Squares.
+  for (let a = 1; a < 5; a++) for (let b = 1; b < 5; b++) { assert.ok(latin(square(5, a))); assert.equal(different(square(5, a), square(5, b)), a === b ? 5 : 25); } for (let a = 1; a < 6; a++) for (let b = 1; b < 6; b++) if (latin(square(4, a)) && latin(square(4, b))) { assert.ok(a % 2 && b % 2); assert.equal(different(square(4, a), square(4, b)), Math.abs(a - b) === 2 ? 8 : 4); } assert.deepEqual([1, 2, 3, 4, 5].filter((a) => latin(square(6, a))), [1, 5]);
+  // Codewords by their number of points.
+  const w = Array(8).fill(0); for (let m = 0; m < 128; m++) { const S = seven.filter((i) => (m >> (i - 1)) & 1); if (!nim(S)) w[S.length]++; } assert.deepEqual(w, [1, 0, 0, 7, 7, 0, 0, 1]); assert.equal(nim([1, 2, 3, 7]), 7);
+  // Four days for nine people; after two days the groups of the third have one person in each row and column.
+  assert.ok(fair(DAYS.flat(), [0, 1, 2, 3, 4, 5, 6, 7, 8])); assert.ok(DAYS.every((d) => new Set(d.flat()).size === 9));
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

@@ -5,35 +5,66 @@
       "title": "Balanced incomplete block designs",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A $(v, k, \\lambda) = (7, 3, 1)$-BIBD has $b$ blocks and replication $r$. What are $b$ and $r$?",
-          "choices": [
-            "$b = 7$, $r = 3$",
-            "$b = 21$, $r = 9$",
-            "$b = 14$, $r = 6$",
-            "$b = 7$, $r = 1$"
-          ],
-          "answer": 0,
-          "explain": "From $\\lambda(v-1) = r(k-1)$ we get $1 \\cdot 6 = r \\cdot 2$, so $r = 3$. Then $bk = vr$ gives $3b = 7 \\cdot 3 = 21$, so $b = 7$. This is the Fano plane: $7$ points, $7$ lines, each line through $3$ points, each point on $3$ lines."
+          "type": "numeric",
+          "q": "A design has the parameters $(9,3,1)$. In how many blocks does each point lie?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$r\\cdot2=1\\cdot8$."
         },
         {
           "type": "mcq",
-          "q": "Which of these parameter triples $(v, k, \\lambda)$ satisfies the necessary divisibility conditions for a BIBD to exist?",
+          "q": "What does $\\lambda$ count?",
           "choices": [
-            "$(v, k, \\lambda) = (8, 3, 1)$",
-            "$(v, k, \\lambda) = (9, 3, 1)$",
-            "$(v, k, \\lambda) = (10, 4, 1)$",
-            "$(v, k, \\lambda) = (11, 5, 1)$"
+            "The blocks",
+            "The points of a block",
+            "The blocks that contain two given points",
+            "The blocks that contain a given point"
           ],
-          "answer": 1,
-          "explain": "Need $\\lambda(v-1) \\equiv 0 \\pmod{k-1}$ and $\\lambda v(v-1) \\equiv 0 \\pmod{k(k-1)}$. For $(9,3,1)$: $8 \\equiv 0 \\pmod 2$ and $9 \\cdot 8 = 72 \\equiv 0 \\pmod 6$. The other triples fail one or both. (And indeed, the affine plane $\\mathrm{AG}(2,3)$ realizes $(9,3,1)$.)"
+          "answer": 2,
+          "explain": "It is the same number for each pair of points."
         },
         {
           "type": "numeric",
-          "q": "In a $(v, k, \\lambda) = (13, 4, 1)$-BIBD, how many blocks $b$ are there?",
+          "q": "A design has $v=13$, $k=4$ and $r=4$. How many blocks does it have?",
           "answer": 13,
-          "tol": 0.01,
-          "explain": "$r(k-1) = \\lambda(v-1) \\Rightarrow 3r = 12 \\Rightarrow r = 4$. Then $bk = vr \\Rightarrow 4b = 13 \\cdot 4 \\Rightarrow b = 13$. This is $\\mathrm{PG}(2,3)$: a symmetric $2$-design with $b = v$."
+          "tol": 0.000001,
+          "explain": "$b\\cdot4=13\\cdot4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is there no design with the parameters $(8,3,1)$?",
+          "choices": [
+            "Each point would lie in $\\frac72$ blocks.",
+            "$b$ would be too large.",
+            "$8$ is even.",
+            "There are too few pairs."
+          ],
+          "answer": 0,
+          "explain": "$2r=7$ has no integer solution.",
+          "hint": "Calculate $r$."
+        },
+        {
+          "type": "mcq",
+          "q": "$(6,3,1)$: here $2r=5$. And $(6,3,2)$?",
+          "choices": [
+            "$r=10$ and $b=5$",
+            "$r=5$, but $b$ is not an integer.",
+            "$r$ is not an integer.",
+            "$r=5$ and $b=10$, so the equations allow it."
+          ],
+          "answer": 3,
+          "explain": "$2r=2\\cdot5$ and $3b=6\\cdot5$. Such a design does exist.",
+          "hint": "Calculate $r$ and then $b$."
+        },
+        {
+          "type": "numeric",
+          "q": "Take all sets of $3$ points from $5$ points as blocks. This is a design. What is $\\lambda$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "A pair can be completed by any of the $3$ other points.",
+          "hint": "How many blocks contain the points $1$ and $2$?"
         }
       ]
     },
@@ -42,39 +73,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Fisher's inequality says: in any non-trivial $2$-$(v,k,\\lambda)$ design,",
+          "q": "What does the scalar product of two rows of the table count?",
           "choices": [
-            "$b \\ge v$",
-            "$b \\le v$",
-            "$b = v$",
-            "$\\lambda \\ge k$"
-          ],
-          "answer": 0,
-          "explain": "Fisher's inequality is $b \\ge v$. Equality $b = v$ defines a symmetric design (e.g. projective planes). The bound comes from the incidence matrix $N$ having $\\mathrm{rank}(N) = v$ over $\\mathbb{R}$."
-        },
-        {
-          "type": "mcq",
-          "q": "The key linear-algebra step in Fisher's proof shows that for the $v \\times b$ incidence matrix $N$,",
-          "choices": [
-            "$NN^\\top = rI$",
-            "$NN^\\top = \\lambda J$",
-            "$NN^\\top = (r-\\lambda)I + \\lambda J$",
-            "$N^\\top N = vI$"
-          ],
-          "answer": 2,
-          "explain": "$(NN^\\top)_{ii} = r$ (replication count) and $(NN^\\top)_{ij} = \\lambda$ for $i \\ne j$ (pair-coverage count). So $NN^\\top = (r-\\lambda)I + \\lambda J$. Its eigenvalues are $r - \\lambda$ (with multiplicity $v-1$) and $r + (v-1)\\lambda = rk$ (multiplicity $1$); for non-trivial designs both are positive, so the matrix is invertible and $\\mathrm{rank}(N) = v \\le b$."
-        },
-        {
-          "type": "mcq",
-          "q": "A symmetric $2$-design is one with $b = v$. Which is the most familiar example?",
-          "choices": [
-            "A complete graph $K_n$",
-            "A projective plane of order $q$",
-            "The empty design",
-            "A Latin square"
+            "The points in a block",
+            "The blocks that contain both points",
+            "All blocks",
+            "The blocks that contain neither point"
           ],
           "answer": 1,
-          "explain": "A projective plane of order $q$ has $v = b = q^2+q+1$, $k = r = q+1$, $\\lambda = 1$. Symmetric designs are the equality case of Fisher and enjoy a dual design (swap blocks and points)."
+          "explain": "Only columns with a $1$ in both rows contribute."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement is Fisher’s inequality?",
+          "choices": [
+            "$r\\ge\\lambda$",
+            "$b\\ge v$",
+            "$k\\ge\\lambda$",
+            "$v\\ge b$"
+          ],
+          "answer": 1,
+          "explain": "There are at least as many blocks as points."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof use $k\\lt v$?",
+          "choices": [
+            "It is not used.",
+            "To get $b=v$",
+            "To see that the rows have $b$ entries",
+            "To get $r\\gt\\lambda$"
+          ],
+          "answer": 3,
+          "explain": "From $r(k-1)=\\lambda(v-1)$ and $k-1\\lt v-1$ we get $r\\gt\\lambda$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Could there be a design with the parameters $(21,6,1)$?",
+          "choices": [
+            "No, since $b=14$ is smaller than $v=21$",
+            "No, since $r$ is not an integer",
+            "No, since $b$ is not an integer",
+            "Yes, since $r=4$ and $b=14$ are integers"
+          ],
+          "answer": 0,
+          "explain": "$r=\\frac{20}5=4$ and $b=\\frac{21\\cdot4}6=14$. Fisher’s inequality fails.",
+          "hint": "Calculate $b$ and compare it with $v$."
+        },
+        {
+          "type": "numeric",
+          "q": "In a symmetric design with $k=5$ and $\\lambda=2$: how many points are there?",
+          "answer": 11,
+          "tol": 0.000001,
+          "explain": "$r=k=5$, so $5\\cdot4=2(v-1)$ and $v=11$.",
+          "hint": "Use $r=k$ in the first equation."
+        },
+        {
+          "type": "mcq",
+          "q": "Three rows of a table have the scalar products $r=2$ with themselves and $\\lambda=1$ with each other. What follows?",
+          "choices": [
+            "Two rows are equal.",
+            "The table has exactly two columns.",
+            "The table has at least three columns.",
+            "The sum of the rows is $0$."
+          ],
+          "answer": 2,
+          "explain": "The rows are linearly independent, so they need at least three entries.",
+          "hint": "Are the rows linearly independent?"
         }
       ]
     },
@@ -83,34 +150,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "How many points does a projective plane of order $q = 4$ have?",
+          "q": "How many points does a projective plane of order $4$ have?",
           "answer": 21,
-          "tol": 0.01,
-          "explain": "$q^2 + q + 1 = 16 + 4 + 1 = 21$. Each line carries $q + 1 = 5$ points, and each point lies on $5$ lines."
+          "tol": 0.000001,
+          "explain": "$16+4+1$."
         },
         {
           "type": "mcq",
-          "q": "By the Bruck–Ryser–Chowla theorem, a projective plane of order $q$ with $q \\equiv 1$ or $2 \\pmod 4$ exists only if",
+          "q": "Two different lines in the figure do not meet in the square. Where do they meet?",
           "choices": [
-            "$q$ is a prime",
-            "$q$ is a sum of two integer squares",
-            "$q$ is even",
-            "$q + 1$ is prime"
+            "Nowhere",
+            "In two points",
+            "In one of the four points at infinity",
+            "In the point $00$"
           ],
-          "answer": 1,
-          "explain": "BRC: if $q \\equiv 1,2 \\pmod 4$ then $q$ must be expressible as $a^2 + b^2$. This rules out $q = 6$ (= 2·3, not a sum of two squares) and $q = 14, 21, 22, \\ldots$. The case $q = 10$ ($= 1^2 + 3^2$) survived BRC and was eventually killed by a 1989 computer search."
+          "answer": 2,
+          "explain": "They have the same direction, and each direction has one point at infinity."
         },
         {
           "type": "mcq",
-          "q": "The Fano plane is the projective plane of order $q = 2$. It is the unique $(v,k,\\lambda) = $",
+          "q": "For which orders do finite fields give a projective plane?",
           "choices": [
-            "$(7, 3, 1)$ design",
-            "$(7, 2, 1)$ design",
-            "$(8, 3, 1)$ design",
-            "$(7, 3, 2)$ design"
+            "For prime powers",
+            "For prime numbers only",
+            "For all orders",
+            "For even numbers"
           ],
           "answer": 0,
-          "explain": "$v = q^2+q+1 = 7$, $k = q+1 = 3$, $\\lambda = 1$ (any two points lie on exactly one line). Up to isomorphism it is the unique Steiner triple system on $7$ points."
+          "explain": "There is a field with $q$ elements exactly if $q$ is a prime power."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Does the theorem of Bruck and Ryser exclude a plane of order $22$?",
+          "choices": [
+            "The theorem does not apply to $22$.",
+            "No, since $22=9+13$",
+            "No, since $22$ is even",
+            "Yes: $22$ has the remainder $2$ and is not a sum of two squares."
+          ],
+          "answer": 3,
+          "explain": "$22-0,1,4,9,16$ gives $22,21,18,13,6$, and none of them is a square.",
+          "hint": "What is the remainder of $22$ after division by $4$? Try all squares up to $22$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the theorem say nothing about the order $12$?",
+          "choices": [
+            "$12$ is a prime power.",
+            "$12$ has the remainder $0$ after division by $4$.",
+            "$12$ is a sum of two squares.",
+            "$12$ is too large."
+          ],
+          "answer": 1,
+          "explain": "The theorem is only about the remainders $1$ and $2$.",
+          "hint": "Look at the assumption of the theorem."
+        },
+        {
+          "type": "numeric",
+          "q": "A line of the plane of order $3$ goes through $(0,1)$ and $(1,0)$. What is the $y$-coordinate of its point with $x=2$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$y=2x+1$ modulo $3$: $y(0)=1$, $y(1)=3\\equiv0$, $y(2)=5\\equiv2$.",
+          "hint": "$y$ goes from $1$ to $0$, that is, down by $1$. Go down once more, modulo $3$."
         }
       ]
     },
@@ -118,35 +221,76 @@
       "title": "Latin squares & MOLS",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Two Latin squares $L_1, L_2$ of order $n$ are orthogonal if",
-          "choices": [
-            "$L_1 = L_2^\\top$",
-            "Their superposition contains every pair $(a, b) \\in [n] \\times [n]$ exactly once",
-            "Their entrywise product is a Latin square",
-            "$L_1 + L_2$ is constant"
-          ],
-          "answer": 1,
-          "explain": "Pair-up cell $(i,j)$ as $(L_1(i,j), L_2(i,j))$; orthogonality requires every one of the $n^2$ ordered pairs to appear exactly once. A complete set of $n-1$ mutually orthogonal Latin squares (MOLS) exists iff a projective plane of order $n$ exists."
-        },
-        {
           "type": "numeric",
-          "q": "The maximum number of mutually orthogonal Latin squares of order $n = 5$ is $n - 1 = ?$",
-          "answer": 4,
-          "tol": 0.01,
-          "explain": "Order $5$ is a prime, so a projective plane $\\mathrm{PG}(2,5)$ exists, and a complete set of $n - 1 = 4$ MOLS can be built by labelling cells with $\\mathbb{F}_5$ and using $L_a(i,j) = i + a j \\pmod 5$ for $a = 1, 2, 3, 4$."
+          "q": "How many different pairs occur if we put two orthogonal Latin squares of size $7$ on top of each other?",
+          "answer": 49,
+          "tol": 0.000001,
+          "explain": "All $7^2$ pairs occur."
         },
         {
           "type": "mcq",
-          "q": "Euler's $36$-officers problem asks for two orthogonal Latin squares of order $6$. The answer (Tarry, 1900) is:",
+          "q": "What is the largest possible number of Latin squares of size $5$ of which any two are orthogonal?",
           "choices": [
-            "Yes, they exist.",
-            "No, no such pair exists.",
-            "They exist only over $\\mathbb{F}_6$.",
-            "The question is undecidable."
+            "$5$",
+            "$4$",
+            "$2$",
+            "$25$"
           ],
           "answer": 1,
-          "explain": "Tarry's exhaustive 1900 enumeration showed no pair of orthogonal Latin squares of order $6$ exists. This is the only $n > 2$ for which MOLS pairs fail; the full Bose–Shrikhande–Parker theorem (1959) confirmed pairs exist for every other $n \\ne 2, 6$."
+          "explain": "At most $n-1$, and for the prime number $5$ this is reached."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sizes have no pair of orthogonal Latin squares?",
+          "choices": [
+            "All even sizes",
+            "$6$, $10$, $14$ and so on",
+            "Only $6$ and $10$",
+            "Only $2$ and $6$"
+          ],
+          "answer": 3,
+          "explain": "Bose, Shrikhande and Parker proved this in 1960. Size $1$ is not interesting."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Size $6$ with the entry $i+aj$ modulo $6$. For which $a$ from $1$ to $5$ is the square Latin?",
+          "choices": [
+            "For $a=1$ and $a=5$",
+            "For all $a$",
+            "For $a=1,3,5$",
+            "For no $a$"
+          ],
+          "answer": 0,
+          "explain": "In a row the values $aj$ must all be different, so $a$ must have no common divisor with $6$.",
+          "hint": "Write down the first row for $a=2$ and $a=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can two orthogonal squares with the first row $0,1,\\dots,n-1$ not have the same symbol in the first cell of the second row?",
+          "choices": [
+            "Because the symbol would stand twice in the first column",
+            "Because it would be $0$",
+            "Because the pair of two equal symbols already occurs in the first row",
+            "Because the squares would be equal"
+          ],
+          "answer": 2,
+          "explain": "The first row contains all pairs $(s,s)$.",
+          "hint": "Which pairs does the first row give?"
+        },
+        {
+          "type": "mcq",
+          "q": "There is no pair of orthogonal Latin squares of size $6$. What follows for planes?",
+          "choices": [
+            "There is no projective plane of order $6$.",
+            "Nothing",
+            "There is no projective plane of order $36$.",
+            "There is exactly one projective plane of order $6$."
+          ],
+          "answer": 0,
+          "explain": "A plane of order $6$ would give five squares, any two of them orthogonal.",
+          "hint": "How many squares would a plane of order $6$ give?"
         }
       ]
     },
@@ -155,39 +299,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The supports of weight-$3$ codewords in the binary Hamming $[7,4,3]$ code form the blocks of which design?",
+          "q": "Which points form a codeword?",
           "choices": [
-            "The Fano plane $\\mathrm{PG}(2,2)$",
-            "The affine plane $\\mathrm{AG}(2,3)$",
-            "The Steiner system $S(5,6,12)$",
-            "A complete bipartite design"
+            "$001$ and $110$",
+            "$001$, $010$ and $100$",
+            "$001$, $010$ and $011$",
+            "$111$ alone"
           ],
-          "answer": 0,
-          "explain": "The Hamming $[7,4,3]$ code's $7$ minimum-weight codewords have weight-$3$ supports that are exactly the $7$ lines of the Fano plane — the Steiner triple system $S(2,3,7)$."
+          "answer": 2,
+          "explain": "$001+010=011$, and $011+011=000$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many codewords of the Hamming code have exactly three ones?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "One for each line of the Fano plane."
         },
         {
           "type": "mcq",
-          "q": "A Steiner system $S(t, k, v)$ is a collection of $k$-subsets (blocks) of a $v$-set such that",
+          "q": "A word arrives, and the sum of its points is $101$. One digit is wrong. Which one?",
           "choices": [
-            "Every $t$-subset of points is contained in exactly one block",
-            "Every block contains exactly $t$ points",
-            "Every pair of blocks meets in $t$ points",
-            "Each point lies in exactly $t$ blocks"
+            "The first",
+            "The third",
+            "The fifth",
+            "The last"
           ],
-          "answer": 0,
-          "explain": "$S(t,k,v)$ is a $t$-design with $\\lambda = 1$: every $t$-set lies in a unique block. $S(2,3,7)$ is the Fano plane; $S(5,8,24)$ is the famous Witt design built from the binary Golay code."
+          "answer": 2,
+          "explain": "$101$ is $5$ in the binary system."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The word $1110001$ arrives, with one error. How many ones does the corrected word have?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The points are $001,010,011,111$ with the sum $111$. So the last digit is wrong, and the correct word is $1110000$.",
+          "hint": "Which points have a $1$? Add them."
         },
         {
           "type": "mcq",
-          "q": "The Assmus–Mattson theorem says that under mild conditions, the supports of weight-$w$ codewords in a code $C$ form",
+          "q": "Why does no codeword have exactly two ones?",
           "choices": [
-            "A Latin square",
-            "A $t$-design for some $t$ depending on the dual distance",
-            "A finite projective plane",
-            "An MDS code"
+            "Two ones are too few for a line.",
+            "The number of ones must be odd.",
+            "The sum of two different points is never $000$.",
+            "The Fano plane has seven points."
           ],
-          "answer": 1,
-          "explain": "Assmus–Mattson (1969): for a self-dual or otherwise nicely structured code $C$, the supports of weight-$w$ codewords (for each $w$ in a certain range) form $t$-designs, with $t$ governed by the minimum weight of $C^\\perp$. This is the bridge yielding $S(5,8,24)$ from the Golay code $G_{24}$."
+          "answer": 2,
+          "explain": "A sum $x+y=000$ means $x=y$.",
+          "hint": "When is $x+y=000$?"
+        },
+        {
+          "type": "numeric",
+          "q": "Among all $2^7=128$ words of seven digits, how many differ from a given codeword in at most one digit?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "The codeword itself and seven others. And $16\\cdot8=128$: so each word belongs to exactly one codeword.",
+          "hint": "Count the codeword itself and the words with one wrong digit."
         }
       ]
     },
@@ -196,39 +366,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why did R. A. Fisher introduce balanced incomplete block designs in agriculture?",
+          "q": "Nine people walk in groups of three so that nobody meets a person twice. How many days are possible at most?",
           "choices": [
-            "To minimize the cost of seed",
-            "So every pair of treatments is compared on equally many plots, equalizing variance",
-            "To avoid Latin squares",
-            "To ensure plots are spatially adjacent"
+            "$4$",
+            "$3$",
+            "$8$",
+            "$9$"
           ],
-          "answer": 1,
-          "explain": "BIBDs equalize the precision with which any pair of treatments is compared: every pair appears together in exactly $\\lambda$ blocks, so paired-comparison variance is the same across all pairs."
+          "answer": 0,
+          "explain": "Each person has eight others and meets two on each day."
         },
         {
           "type": "mcq",
-          "q": "In combinatorial software testing, an orthogonal array of strength $t$ guarantees",
+          "q": "Why is the Fano plane a good plan for comparing seven kinds of wheat on fields with room for three?",
           "choices": [
-            "Every individual parameter takes every value",
-            "Every $t$-tuple of parameter values appears in some test row",
-            "Every test row is unique",
-            "The number of tests is $\\le t$"
+            "Each kind grows on each field.",
+            "It needs only three fields.",
+            "The fields are all equally good.",
+            "Any two kinds grow together on exactly one field."
+          ],
+          "answer": 3,
+          "explain": "So each pair is compared directly and equally often."
+        },
+        {
+          "type": "numeric",
+          "q": "Fifteen girls walk in groups of three. After how many days has each girl walked with all others exactly once?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "$14$ others, two on each day."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For which of these $v$ is there a Steiner triple system?",
+          "choices": [
+            "$v=11$",
+            "$v=13$",
+            "$v=14$",
+            "$v=12$"
           ],
           "answer": 1,
-          "explain": "Strength-$t$ orthogonal arrays — close cousins of MOLS — promise that every choice of $t$ parameter columns covers every value combination. Pairwise ($t = 2$) testing finds most bugs that depend on at most two parameter interactions, with vastly fewer than $\\prod n_i$ runs."
+          "explain": "$13$ has the remainder $1$ after division by $6$.",
+          "hint": "Which remainders after division by $6$ are allowed?"
         },
         {
           "type": "mcq",
-          "q": "A round-robin tournament for $7$ teams where each pair meets exactly once corresponds to",
+          "q": "Why can a Steiner triple system with $13$ points not be divided into days on which all points walk?",
           "choices": [
-            "A Steiner triple system $S(2,3,7)$",
-            "The complete graph $K_7$ as a $1$-factorization",
-            "A Latin square of order $7$",
-            "An affine plane $\\mathrm{AG}(2,7)$"
+            "$13$ is a prime number.",
+            "$13$ is not divisible by $3$.",
+            "There are too few blocks.",
+            "It can be divided."
           ],
           "answer": 1,
-          "explain": "Scheduling $K_7$ as a sequence of perfect-matching rounds is the classic $1$-factorization problem; it splits into Steiner-style rounds for odd $n$ via a 'circle method'. The pairing-once-each constraint is exactly $\\lambda = 1$ for pairs, the BIBD signature."
+          "explain": "On each day the groups of three would have to contain each point once.",
+          "hint": "How many groups would there be on one day?"
+        },
+        {
+          "type": "numeric",
+          "q": "A program has $6$ settings with $5$ values each. A plan from orthogonal Latin squares of size $5$ tests all pairs of values of any two settings. How many tests does it need?",
+          "answer": 25,
+          "tol": 0.000001,
+          "explain": "One test for each cell: the row, the column and the symbols of four squares give six settings.",
+          "hint": "What belongs to one cell?"
         }
       ]
     }

@@ -1278,6 +1278,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Designs. Plane figures of js/figures/design-planes.mjs: points, cells and people to tap, buttons, sliders.
+    page: 'designs.html',
+    interact: [
+      { widget: 'w-ds-missing', click: '#w-ds-missing-board [data-key="p6"]' },
+      { widget: 'w-ds-matrix', click: '#w-ds-matrix-board [data-key="c3F"]' },
+      { widget: 'w-ds-plane', click: '#w-ds-plane-board [data-key="p4"]' },
+      { widget: 'w-ds-squares', range: '#dq-a' },
+      { widget: 'w-ds-words', click: '#w-ds-words-board [data-key="p3"]' },
+      { widget: 'w-ds-days', click: '#w-ds-days-board [data-key="p1"]' },
+    ],
+    quiz: 'd-block-designs',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
