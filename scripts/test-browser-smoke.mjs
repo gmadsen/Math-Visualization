@@ -1147,6 +1147,20 @@ const PAGES = [
     quiz: 'tr-algebraic',
   },
   {
+    // First-order logic. Plane figures of js/figures/logic-planes.mjs: tapped cells, points to drag, buttons.
+    page: 'first-order-logic-and-completeness.html',
+    interact: [
+      { widget: 'w-fol-scope', click: '#w-fol-scope-board [data-key="v1"]' },
+      { widget: 'w-fol-relation', click: '#w-fol-relation-board [data-key="r10"]' },
+      { widget: 'w-fol-proof', click: '#pf-s [data-v="back"]' },
+      { widget: 'w-fol-terms', click: '#te-d [data-v="true"]' },
+      { widget: 'w-fol-nonstandard', click: '#ns-m [data-v="big"]' },
+      { widget: 'w-fol-sizes', click: '#w-fol-sizes-board [data-key="top"]' },
+      { widget: 'w-fol-dense', drag: '#w-fol-dense-board [data-key="x1"]', by: [80, 0] },
+    ],
+    quiz: 'fol-semantics',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

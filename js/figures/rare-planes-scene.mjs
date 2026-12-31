@@ -185,7 +185,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [s.get(), x],
         targets: [
-          { goal: 'Take the share $0.8$, and bring the rate below $0.05$.', setup, check: () => (!near(x, 0.8) ? 'take the share $0.8$.' : R() < 0.05 || `the rate is $${num(R(), 4)}$.`), hint: 'Let the coin keep its side more often.', why: 'If the coin keeps its side often, one long run of heads is enough for a large share. So this is no longer very improbable.' },
+          { goal: 'Take the share $0.8$, and bring the rate below $0.05$.', setup, check: () => (!near(x, 0.8) ? 'take the share $0.8$.' : R() < 0.05 || `the rate is $${num(R(), 4)}$.`), hint: 'Let the coin keep its side more often.', why: 'If the coin keeps its side often, all runs are long. It is enough that the runs of heads are somewhat longer than usual. So the probability falls much more slowly.' },
           { goal: 'Take the share $0.8$, and make the rate more than twice as large as for independent throws.', setup, check: () => (!near(x, 0.8) ? 'take the share $0.8$.' : R() > 2 * free() || `the rate is $${num(R(), 4)}$, and for independent throws it is $${num(free(), 4)}$.`), hint: 'What happens if the coin likes to change its side?', why: 'A coin that changes its side often shows almost exactly one half of heads. A share of $0.8$ needs many exceptions.' },
           { goal: 'Find an $s$ for which the rate is $0$ at another share than $0.5$.', setup, impossible: true, check: () => (near(x, 0.5) ? 'this is the share $0.5$.' : `here the rate is $${num(R(), 4)}$.`), why: 'The two sides play the same role, and the coin forgets its start. So for each $s$ here the share goes to $\\frac12$. The memory changes only how fast.' },
         ],
@@ -233,7 +233,7 @@ export const FIGURES = {
         state: () => [s.get(), seed],
         targets: [
           { goal: 'Make the mean time larger than $1000$.', setup, check: () => exitTime(E()) > 1000 || `it is $${num(exitTime(E()), 1)}$.`, hint: 'Make the random forces weaker.', why: 'The particle must now be lucky for a long time against the pull. The mean time grows roughly like $e^{1/\\varepsilon}$.' },
-          { goal: 'Find a path that leaves before the time $40$, although the mean time is larger than $60$.', setup, check: () => (exitTime(E()) <= 60 ? `the mean time is only $${num(exitTime(E()), 1)}$.` : out(P()) || 'this path does not leave.'), hint: 'Take new paths until one is lucky.', why: 'Look at the end of the path. It stays near $0$ for a long time, and then it leaves in one quick run. Such a run is the cheapest way out.' },
+          { goal: 'Find a path that leaves before the time $40$, although the mean time is larger than $60$.', setup, check: () => (exitTime(E()) <= 60 ? `the mean time is only $${num(exitTime(E()), 1)}$.` : out(P()) || 'this path does not leave.'), hint: 'Take new paths until one is lucky.', why: 'Look at the end of the path. However long the particle has waited, the last run from near $0$ to the edge is quick. Such a run is the cheapest way out.' },
           { goal: 'Choose $\\varepsilon$ so that the mean time is infinite.', setup, impossible: true, check: () => `the mean time is finite: about $${exitTime(E()) > 1e5 ? 'e^{' + num(Math.log(exitTime(E())), 1) + '}' : num(exitTime(E()), 0)}$.`, why: 'For each $\\varepsilon\\gt0$ there is a positive probability to leave in the next unit of time, wherever the particle is. So it leaves at some time.' },
         ],
         onSelect: () => draw(),
