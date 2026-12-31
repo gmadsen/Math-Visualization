@@ -14,6 +14,9 @@ import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, 
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
+import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
+import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
 import { EQUATIONS, FIGURES as RINGS, NONZERO, PLANE_CURVES, above, away, bezout, colength, components, depth5, factors, fibreDim, minimal, primes as primeFactors, quotient, times, val } from '../js/figures/ring-planes-scene.mjs';
 import { FIGURES as SCHEMES, TILES, chainOf, cubic, fibre, meet, primesOf, valueAt } from '../js/figures/scheme-planes-scene.mjs';
 import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
@@ -23,7 +26,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -136,6 +139,58 @@ test('L-functions: factors, point counts against forms, the functional equation,
   }
   assert.deepEqual(FIELDS.map(classNumber), [1, 1, 1, 1, 1, 2, 1, 2, 3, 2, 1]);
   for (const d of FIELDS) { let x = 0; for (let n = 1; n <= 20000; n++) x += kronecker(d, n) / n; assert.ok(Math.abs(x - atOne(d)) < 0.002, `${d}`); }
+});
+
+test('Galois theory: permutations, automorphisms, fixed fields, derived series, classes, polygons', () => {
+  const perms = (n) => (n ? perms(n - 1).flatMap((p) => Array.from({ length: n }, (_, i) => [...p.slice(0, i), n - 1, ...p.slice(i)])) : [[]]), then = (p, q) => q.map((i) => p[i]), key = (p) => p.join();
+  assert.equal(perms(4).filter((p) => keptRelations(p).every(Boolean)).length, 4); assert.equal(ROOTS4.length, 4);
+  for (const n of [3, 4]) { const G = [0, 1].flatMap((f) => Array.from({ length: n }, (_, k) => auto(n, k, !!f))), S = new Set(G.map(key)); assert.equal(S.size, 2 * n); for (const p of G) for (const q of G) assert.ok(S.has(key(then(p, q)))); }
+  assert.ok([0, 1, 2, 3].every((k) => [true, false].every((f) => auto(4, k, f).filter((x, i) => x === i).length !== 1))); assert.equal(orderOf(auto(3, 1, false)), 3);
+  for (const c of [ADJOINED.cos]) for (const [x] of c.roots) assert.ok(Math.abs(x ** 3 - 3 * x + 1) < 1e-9 && c.roots.some(([y]) => Math.abs(x * x - 2 - y) < 1e-9));
+  for (let c = -9; c <= 9; c++) assert.equal(conjugates(c).length, Math.abs(c) === 1 ? 2 : 4);
+  for (let k = 0; k < 8; k++) { const H = generated(['s', 't', 'st'].filter((_, i) => k & (1 << i))); assert.equal(H.length * fixed(H).length, 4); for (const a of H) for (const b of H) assert.ok(H.some((h) => SIGNS[h].every((x, i) => x === SIGNS[a][i] * SIGNS[b][i]))); }
+  // Derived series and conjugacy classes, from the permutations themselves.
+  const even = (p) => p.reduce((s, x, i) => s + p.slice(i).filter((y) => y < x).length, 0) % 2 === 0, inverse = (p) => p.map((_, i) => p.indexOf(i));
+  const closure = (gens, n) => { const S = new Map([[key(perms(n).find((p) => p.every((x, i) => x === i))), Array.from({ length: n }, (_, i) => i)]]); for (const p of S.values()) for (const g of gens) { const q = then(p, g); if (!S.has(key(q))) S.set(key(q), q); } return [...S.values()]; };
+  const GROUPS = { S3: perms(3), A4: perms(4).filter(even), S4: perms(4), A5: perms(5).filter(even), S5: perms(5), D4: [0, 1].flatMap((f) => [0, 1, 2, 3].map((k) => auto(4, k, !!f))) };
+  for (const [name, orders] of Object.entries(SERIES)) { let G = GROUPS[name]; for (const o of orders) { assert.equal(G.length, o, name); const C = new Map(); for (const a of G) for (const b of G) { const c = then(then(a, b), then(inverse(a), inverse(b))); C.set(key(c), c); } G = closure([...C.values()], G[0].length); } assert.equal(G.length, orders.at(-1)); }
+  for (const [name, sizes] of Object.entries(CLASSES)) { const G = GROUPS[name], seen = new Set(), out = []; for (const a of G) { if (seen.has(key(a))) continue; const c = new Set(G.map((g) => key(then(then(g, a), inverse(g))))); c.forEach((x) => seen.add(x)); out.push(c.size); } assert.deepEqual(out.sort((a, b) => a - b), sizes); }
+  assert.deepEqual([0, 2, 4, 6, 8, 10].map((a) => realRoots(a).length), [1, 1, 3, 3, 3, 3]);
+  assert.deepEqual(Array.from({ length: 58 }, (_, i) => i + 3).filter((n) => powerOfTwo(phi(n))), [3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60]); assert.equal(factored(60), '2^2 · 3 · 5');
+});
+
+test('Riemann surfaces: charts, continuation, covers, gluings, hyperbolic polygons, divisors', () => {
+  const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), h = 1e-6;
+  // The arms are the directions of the derivative, by differences.
+  for (const { f, arms } of Object.values(CHANGES)) for (const z of [[1, 0.5], [-0.5, 1], [0, -1.5]]) arms(z).forEach((d, i) => { const a = f(z), b = f(i ? [z[0], z[1] + h] : [z[0] + h, z[1]]); near((b[0] - a[0]) / h, d[0], 1e-4); near((b[1] - a[1]) / h, d[1], 1e-4); });
+  near(angle(...CHANGES.inv.arms([1, 0.5])), 90); near(angle(...CHANGES.conj.arms([1, 0.5])), -90);
+  nearest([1, 1], [1, -1]).forEach((x, i) => near(x, [1, 0][i])); nearest([0, 1], [1, 0]).forEach((x) => near(x, 0.5));
+  // Around a circle of radius r about c, w comes back with the sign (−1)^(roots inside).
+  for (const [roots, c, r, sign] of [[[0], 0, 1, -1], [[1, -1], 0, 2, 1], [[1, -1], 1, 1, -1], [[1, 0, -1], 0, 2, -1], [[1, 0, -1], 0.5, 1, 1]]) { const at = (k) => [c + r * Math.cos((k * Math.PI) / 40), r * Math.sin((k * Math.PI) / 40)], w0 = sheet(at(0), roots); let w = w0; for (let k = 0; k < 80; k++) w = follow(w, at(k), at(k + 1), roots); near(w[0], sign * w0[0]); near(w[1], sign * w0[1]); }
+  assert.equal(hurwitz(2, Array(6).fill([2])), 2); assert.equal(hurwitz(3, [[3], [3], [3]]), 0); assert.equal(hurwitz(4, [[2, 2], [2, 2], [3, 1]]), -2);
+  const kind = (/** @type {string} */ w, /** @type {string} */ b) => { const g = glued(w, [...b].map((x) => x === '1')); return [g.V, g.chi, g.oriented]; };
+  assert.deepEqual(kind('abab', '0011'), [1, 0, true]); assert.deepEqual(kind('abab', '0000'), [2, 1, false]); assert.deepEqual(kind('abab', '0010'), [1, 0, false]); assert.deepEqual(kind('ababcdcd', '00110011'), [1, -2, true]); assert.deepEqual(kind('abcabc', '000111'), [2, 0, true]);
+  // The angle against the angle between two circles perpendicular to the unit circle.
+  for (const [n, r] of [[4, 0.5], [8, 0.84], [12, 0.93]]) { const t = Math.PI / n, d = (1 + r * r) / (2 * r * Math.cos(t)), p = [r, 0], c = [d * Math.cos(t), d * Math.sin(t)], u = [p[0] - c[0], p[1] - c[1]], cos = (u[0] ** 2 - u[1] ** 2) / (u[0] ** 2 + u[1] ** 2); near((Math.acos(-cos) * 180) / Math.PI, corner(n, r), 1e-6); }
+  near(corner(8, 2 ** -0.25) * 8, 360);
+  assert.ok(exists([[2, 5], [5, 0]], [[1, 2], [6, 3]]) && !exists([[2, 5]], [[1, 5]]) && !exists([[2, 5]], []));
+  assert.deepEqual(missing([true, false, true, true, false]), [2, 2]); assert.equal(missing([true, false, false, true, true, false]), null);
+});
+
+test('Lie groups: products, rotations, exponentials, commutators, conjugation, reflections', () => {
+  const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), times = (a, b) => a.map((r) => b[0].map((_, j) => r.reduce((s, x, k) => s + x * b[k][j], 0))), same = (a, b, e = 1e-9) => a.forEach((r, i) => r.forEach((x, j) => near(x, b[i][j], e)));
+  const exp = (X) => { let S = X.map((r, i) => r.map((_, j) => +(i === j))), T = S; for (let k = 1; k < 60; k++) { T = times(T, X).map((r) => r.map((x) => x / k)); S = S.map((r, i) => r.map((x, j) => x + T[i][j])); } return S; };
+  assert.deepEqual(after([1, 2], [-0.5, 0.5]), [0, 1]); assert.deepEqual(after([1, 2], [1, 3]), [3, 6]);
+  for (const v of [[0, 0, 0], [1, 2, -0.5], [Math.PI, 0, 0], [0, -4, 1]]) { const [x, y, z] = v; same(rotation(v), exp([[0, -z, y], [z, 0, -x], [-y, x, 0]]), 1e-7); }
+  assert.ok(equal(rotation([Math.PI / 2, 0, 0]), rotation([-1.5 * Math.PI, 0, 0])) && !equal(rotation([1, 0, 0]), rotation([0, 1, 0])));
+  for (const [b, c] of [[2, 2], [-3, 3], [0, 4], [1, -4], [4, 4]]) { const E = exp([[0, b], [c, 0]]); near(E[0][0] + E[1][1], traceExp(b * c), 1e-7); assert.ok(traceExp(b * c) >= -2); }
+  // The four moves of the car, as matrices, and their leading term.
+  const go = (s) => [[1, 0, s], [0, 1, 0], [0, 0, 1]], turn = (t) => [[Math.cos(t), -Math.sin(t), 0], [Math.sin(t), Math.cos(t), 0], [0, 0, 1]];
+  for (const [s, t] of [[1, 0.5], [2, 1.5]]) { const M = [go(s), turn(t), go(-s), turn(-t)].reduce(times), p = parked(s, t); same(M, [[1, 0, p[0]], [0, 1, p[1]], [0, 0, 1]]); near(Math.hypot(...p), 2 * s * Math.sin(t / 2)); }
+  for (const q of [0.5, 2]) { const [u, v] = [1.5, 0.5], [a, b] = conjugated([u, v], q), r = Math.sqrt(q); same(times(times([[r, 0], [0, 1 / r]], [[0, u + v], [u - v, 0]]), [[1 / r, 0], [0, r]]), [[0, a + b], [a - b, 0]]); near(a * a - b * b, u * u - v * v); }
+  assert.deepEqual(kinds([0, -1, 1, 0]), { skew: true, traceless: true }); assert.deepEqual(kinds([1, 0, 0, -1]), { skew: false, traceless: true });
+  const count = (d, r) => closure([1, 0], [Math.sqrt(r) * Math.cos((d * Math.PI) / 180), Math.sqrt(r) * Math.sin((d * Math.PI) / 180)]).length;
+  assert.deepEqual([[90, 1], [120, 1], [135, 2], [150, 3], [144, 1], [120, 2], [144, 2]].map(([d, r]) => count(d, r)), [4, 6, 8, 12, 10, 12, 20]);
 });
 
 test('commutative algebra: quotients, fractions, monomial ideals, digits, curves, components, valuations', () => {

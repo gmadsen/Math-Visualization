@@ -35,3 +35,32 @@ export function arrow(P, p, v, color, at = (z) => z, w = 3) {
   P.path([a, foot], { stroke: color, 'stroke-width': w });
   P.path([b, add(foot, o), sub(foot, o)], { close: 1, fill: color, stroke: color, 'stroke-width': 1 });
 }
+
+const PLACES = [[0, -13], [0, 23], [18, 5], [-18, 5], [16, -9], [-16, -9], [16, 19], [-16, 19], [0, -30], [0, 40]];
+const FARTHER = [[24, 5], [-24, 5], [20, -14], [-20, -14], [20, 25], [-20, 25], [30, -20], [-30, -20], [30, 32], [-30, 32]];
+/** Does the segment from p to q meet the box round (x, y) with the half sizes w and h? @param {Pt} p @param {Pt} q @param {number} x @param {number} y @param {number} w @param {number} h */
+function meets(p, q, x, y, w, h) {
+  let a = 0, b = 1;
+  for (const [s, d, m, r] of [[p[0], q[0] - p[0], x, w], [p[1], q[1] - p[1], y, h]]) {
+    if (Math.abs(d) < 1e-9) { if (Math.abs(s - m) >= r) return false; } else { const t = [(m - r - s) / d, (m + r - s) / d].sort((u, v) => u - v); a = Math.max(a, t[0]); b = Math.min(b, t[1]); }
+  }
+  return a < b;
+}
+/**
+ * Names beside dots: each stands at the first place where it covers no dot and no other name, is not crossed by one of the `lines` and stays in the frame, on a wide and on a narrow board. Where every place is crossed by a line, a name crossed by one is still drawn; one without a free place at all is left out.
+ * @param {any} P a plane @param {number} a half width in units @param {number} b half height in units @param {[Pt, number][]} dots the dots with their radius in pixels @param {[Pt, string, any][]} names @param {Pt[][]} [lines] in units
+ */
+export function nameDots(P, a, b, dots, names, lines = []) {
+  /** @type {{ z: Pt, dx: number, dy: number, w: number }[]} */ const set = [];
+  for (const [z, s, style] of names) {
+    const w = 4.5 * s.length + 1, spots = [...PLACES, ...(lines.length ? FARTHER : [])].map(([dx, dy]) => [dx ? Math.sign(dx) * (Math.abs(dx) + w - 5) : 0, dy]);
+    const open = (/** @type {number[]} */ [dx, dy], /** @type {boolean} */ clear) => [1, 0.57].every((k) => {
+      const u = k * P.u, x = u * z[0] + dx, y = u * z[1] - dy + 5;
+      return Math.abs(x) + w < u * a && Math.abs(y) + 6 < u * b && dots.every(([q, r]) => Math.hypot(Math.max(0, Math.abs(x - u * q[0]) - w), Math.max(0, Math.abs(y - u * q[1]) - 6)) > r) && set.every((t) => Math.abs(x - u * t.z[0] - t.dx) > w + t.w || Math.abs(y - u * t.z[1] + t.dy - 5) > 13)
+        && (!clear || lines.every((l) => l.every((q, i) => !i || !meets([u * l[i - 1][0], u * l[i - 1][1]], [u * q[0], u * q[1]], x, y, w, 8))));
+    });
+    const free = spots.find((o) => open(o, true)) ?? (lines.length ? spots.find((o) => open(o, false)) : undefined);
+    if (!free) continue;
+    set.push({ z, dx: free[0], dy: free[1], w }); P.text(z, s, style, free[0], free[1]);
+  }
+}
