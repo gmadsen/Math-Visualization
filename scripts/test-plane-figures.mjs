@@ -33,9 +33,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as SIMPLEX from '../js/figures/simplex-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'simplex-planes': SIMPLEX.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -214,6 +215,29 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('simplicial complexes: closed lists, h-vectors, one edge at a time, nerves of discs, shellings, monomials, bars', () => {
+  const { RING, SETS, SEVEN, SQUARE, alive, allowed, bars, betti, common, differences, facets, lacking, meets, monomials, nerve, shape, size } = SIMPLEX;
+  const subsets = (n) => Array.from({ length: 2 ** n }, (_, m) => Array.from({ length: n }, (__, i) => i).filter((i) => (m >> i) & 1)), binom = (n, k) => (k < 0 || k > n ? 0 : k ? (binom(n - 1, k - 1) * n) / k : 1);
+  // All lists of subsets of four points: two triangles need five edges, and without 12 there are at most 11 sets.
+  let two = Infinity, most = 0; const big = SETS.filter((m) => size(m) > 1), one = SETS.filter((m) => size(m) === 1);
+  for (const s of subsets(11)) { const F = [...one, ...s.map((i) => big[i])]; if (lacking(F).length) continue; const e = F.filter((m) => size(m) === 2).length; if (F.filter((m) => size(m) === 3).length === 2) two = Math.min(two, e); if (!F.includes(3)) most = Math.max(most, F.length); if (facets(F).join() === '8,7') assert.equal(F.length, 8); } assert.deepEqual([two, most], [5, 11]);
+  // The scheme of differences is the definition of h.
+  for (let a = 3; a < 9; a++) for (let b = 3; b < 19; b++) for (let c = 1; c < 13; c++) { const f = [1, a, b, c], h = differences([a, b, c])[4]; for (let k = 0; k < 4; k++) assert.equal(h[k], [0, 1, 2, 3].reduce((s, i) => s + (i > k ? 0 : (-1) ** (k - i) * binom(3 - i, k - i) * f[i]), 0)); if (h[0] === h[3] && h[1] === h[2]) assert.equal(c % 2, 0); if (h.join() === '1,0,0,0') assert.deepEqual([a, b, c], [3, 3, 1]); }
+  assert.deepEqual(differences([6, 12, 8])[4], [1, 3, 3, 1]); assert.deepEqual(differences([5, 6, 2])[4], [1, 2, -1, 0]); assert.deepEqual(differences([3, 3])[3], [1, 1, 1]);
+  // A square with its centre: each edge joins two pieces or makes a hole, each triangle fills one.
+  for (const s of subsets(8)) { const E = s.map((i) => SQUARE.E[i]), ok = SQUARE.T.filter((t) => [[0, 1], [0, 2], [1, 2]].every(([i, j]) => E.some((e) => e[0] === t[i] && e[1] === t[j]))); for (const u of subsets(ok.length)) { const T = u.map((i) => ok[i]), [p, q] = shape(E, T); assert.equal(p - q, 5 - E.length + T.length); for (const e of SQUARE.E) if (!E.includes(e)) { const [x, y] = shape([...E, e], T); assert.ok((x === p - 1 && y === q) || (x === p && y === q + 1)); } for (const t of ok) if (!T.includes(t)) assert.deepEqual(shape(E, [...T, t]), [p, q - 1]); } }
+  assert.deepEqual(betti(subsets(4).filter((s) => s.length && s.length < 4)), [1, 0, 1]);
+  // Discs: Helly for many places, and the two rings that the goals ask for.
+  let seed = 7; const next = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; }; for (let i = 0; i < 4000; i++) { const N = nerve(Array.from({ length: 4 }, () => [next(9) / 4 - 1, next(9) / 4 - 1])); if (N.filter((s) => s.length === 3).length === 4) assert.equal(N.filter((s) => s.length === 4).length, 1); }
+  assert.ok(!common([[-0.75, -0.75], [0.75, -0.75], [0, 1]])); assert.ok(common([[-0.5, 0], [0.5, 0], [0, 0.5]])); assert.deepEqual(betti(nerve([[-0.75, -0.75], [0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]])), [1, 1]);
+  // All shellings of the seven triangles: the same numbers each time, never the inner triangle last, never stuck.
+  let count = 0; const go = (o) => { if (o.length === 7) { count++; assert.notEqual(o[6], 6); assert.deepEqual([0, 1, 2, 3].map((k) => o.filter((t, i) => meets(o.slice(0, i), t).edges === k).length), [1, 3, 3, 0]); return; } const can = [0, 1, 2, 3, 4, 5, 6].filter((t) => !o.includes(t) && allowed(o, t)); assert.ok(can.length); for (const t of can) go([...o, t]); }; go([]); assert.equal(count, 528); const edges = new Set(SEVEN.T.flatMap(([a, b, c]) => [[a, b], [a, c], [b, c]].map(String))); assert.deepEqual(differences([6, edges.size, 7])[4], [1, 3, 3, 0]);
+  // Monomials.
+  for (const F of [[], [[0, 1]], [[0, 1], [1, 2]], [[0, 1], [0, 2], [1, 2]], [[0, 1], [0, 2], [1, 2], [0, 1, 2]]]) { const e = F.filter((s) => s.length === 2).length, t = F.length - e; for (let m = 1; m < 7; m++) assert.equal(monomials(m).filter((a) => alive(F, a)).length, 3 + e * (m - 1) + t * binom(m - 1, 2)); }
+  // The hexagon and a free point at each place of the grid: no hole lasts longer than √3 − 1, and only the centre has none.
+  const none = []; for (let x = -12; x < 13; x++) for (let y = 0; y < 9; y++) { const B = bars([...RING, [x / 4, y / 4]])[1]; if (!B.length) none.push([x / 4, y / 4]); for (const [a, b] of B) assert.ok(b - a < Math.sqrt(3) - 1 + 1e-6); } assert.deepEqual(none, [[0, 1]]); const [A, B] = bars([...RING, [2.5, 1]]); assert.equal(A.length, 7); assert.equal(B.length, 1); assert.ok(Math.abs(B[0][0] - 1) < 1e-9 && Math.abs(B[0][1] - Math.sqrt(3)) < 1e-9); assert.deepEqual(bars([[0, 0], [1, 0], [1, 1], [0, 1]])[1].map((b) => b.map((x) => x.toFixed(4))), [['1.0000', '1.4142']]);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
