@@ -246,7 +246,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [f.charCodeAt(0), S.v],
         targets: [
-          { goal: 'Find a function and a radius for which the curve lies more than $0.4$ below the chord.', setup: start, check: () => (gap() > 0.4 || `the difference is $${gap().toFixed(3)}$.`), why: 'For $z+\\frac1z$ the maximum $r+\\frac1r$ is small in the middle and large at both ends.' },
+          { goal: 'Find a function and a radius for which the curve lies more than $0.4$ below the chord.', setup: start, check: () => (gap() > 0.4 || `the difference is $${gap().toFixed(3)}$.`), why: 'For $z+\\frac1z$ the maximum $r+\\frac1r$ is small in the middle and large at both ends. For $e^z$ the curve $r=e^{\\log r}$ also lies far below its chord.' },
           { goal: 'Take $1+z$, and find a radius with a difference larger than $0.1$.', setup: start, check: () => (f !== 'l' ? 'take $1+z$.' : gap() > 0.1 || `the difference is $${gap().toFixed(3)}$.`), why: '$M(r)=1+r$. In the middle, at $r=1$, the difference is largest.' },
           { goal: 'Find a function and a radius for which the curve lies above the chord.', setup: start, impossible: true, check: () => (f === 'q' ? 'here the curve is the chord.' : 'the curve lies below the chord, or on it.'), why: 'The theorem below says that this is impossible, for each holomorphic function on a ring.' },
         ],
