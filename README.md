@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1704-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1713-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -81,6 +81,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Simplicial sets and the nerve](https://gmadsen.github.io/Math-Visualization/simplicial-sets-and-nerve.html) — $\Delta$, geometric realization, nerve $N(C)$, Kan complexes, inner-horn filling
 - [∞-categories (quasi-categories)](https://gmadsen.github.io/Math-Visualization/infinity-categories.html) — Joyal's model, $h(\mathcal{C})$, ∞-functors / limits / adjunctions / Kan extensions
 - [Cocartesian fibrations & the Grothendieck construction](https://gmadsen.github.io/Math-Visualization/cocartesian-fibrations.html) — left/right/cocartesian fibrations, straightening ↔ functors $\mathcal{B} \to \mathrm{Cat}_\infty$
+- [Operads](https://gmadsen.github.io/Math-Visualization/operads.html) — partial compositions, algebras over an operad, free operads and trees, associahedra and A-infinity structures, the Eckmann–Hilton argument, little discs and loop spaces, Koszul duality, homotopy transfer, the Grothendieck–Teichmüller group
 - [∞-topoi (Lurie)](https://gmadsen.github.io/Math-Visualization/infinity-topoi.html) — accessible left-exact localization, ∞-Giraud, hypercompletion, internal HoTT — capstone
 
 ### Analysis

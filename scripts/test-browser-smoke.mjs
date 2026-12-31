@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Higher categories. The figure module js/figures/operad-charts.mjs: grafting, the pentagon of trees, two little discs, partner operads.
+    page: 'operads.html',
+    interact: [
+      { widget: 'w-graft', keys: '#w-graft-m', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-pentagon', keys: '[data-mark="at"]', press: [...Array(14).fill('ArrowDown'), ...Array(8).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-tiles', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-tiles', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-swap', keys: '[data-mark="two"]', press: [...Array(6).fill('ArrowUp'), ...Array(4).fill('ArrowLeft'), ...Array(4).fill('ArrowUp'), ...Array(12).fill('ArrowLeft'), ...Array(4).fill('ArrowDown'), ...Array(4).fill('ArrowLeft'), ...Array(6).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-mirror', keys: '#w-mirror-q', press: ['ArrowLeft'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-graft#1 met', 'goal w-pentagon#1 met', 'prediction w-tiles#2 correct', 'goal w-swap#1 met', 'goal w-mirror#1 met'],
+    quiz: 'opd-operations',
+  },
+  {
     // Geometry and topology. The figure module js/figures/germ-charts.mjs: levels, a Newton polygon, a ball in a landscape, light in a cup, monodromy.
     page: 'singularity-theory.html',
     interact: [
@@ -2116,6 +2130,7 @@ const PHONE_PAGES = [
   { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
   { page: 'elasticity.html', phone: true, check: phoneWidthCheck },
   { page: 'singularity-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-newton', 'pq'], ['w-valley', 'ab'], ['w-cup', 'P']], 'w-cup') },
+  { page: 'operads.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pentagon', 'at'], ['w-swap', 'two']], 'w-swap') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
