@@ -100,7 +100,7 @@ function branches(f, E, end, k) {
   return X.slice(1).flatMap((b, i) => { const a = X[i]; if (b - a < 1e-9 || f((a + b) / 2) <= 0) return []; const half = range(-Math.PI / 2, Math.PI / 2, (t) => { const x = (a + b) / 2 + ((b - a) / 2) * Math.sin(t); return [x, k * Math.sqrt(Math.max(0, f(x)))]; }, 90), low = half.map(([x, y]) => /** @type {Pt} */ ([x, -y])).reverse(); return Math.abs(a) === end ? [half, low] : [b === end ? [...low, ...half] : [...half, ...low]]; });
 }
 const POWER = ['', '', '²', '³', '⁴', '⁵'], LINE = { stroke: paint('blue'), 'stroke-width': 2.5 };
-const word = (/** @type {number} */ i, /** @type {number} */ j) => (i ? 'x' + POWER[i] : '') + (j ? 'y' : '') || '1';
+const word = (/** @type {number} */ i, /** @type {number} */ j) => (i ? 'x' + POWER[i] : '') + (j ? 'y' + POWER[j] : '') || '1';
 
 export const FIGURES = {
   // The genus of a plane curve, counted with monomials.
@@ -138,9 +138,9 @@ export const FIGURES = {
         fig.clear(); V.frame(); for (const Z of branches(f, [-2, ...r, 2], 3.2, 0.32)) V.path(Z, LINE); if (kind() === 'point') V.dot([r[1], 0], 5, 'blue');
         for (const x of [-2, 2]) V.dot([x, 0], 5, 'mute');
         ['a', 'b', 'c'].forEach((k, i) => V.drag(k, `the root ${k}`, [r[i], 0], { flat: true, step: 0.5, c: ['yellow', 'green', 'pink'][i], r: 9 - i, ok: (/** @type {Pt} */ z) => (i ? z[0] >= r[i - 1] : z[0] >= -1.5) && (i < 2 ? z[0] <= r[i + 1] : z[0] <= 1.5), say: (/** @type {Pt} */ z) => `x = ${num(z[0])}` }, (/** @type {Pt} */ z) => { r = r.map((x, j) => (j === i ? z[0] : x)); change(); }));
-        const l = lines(fig, 312), k = kind(); l(40, `a = ${num(r[0])}`, bold('yellow')); l(64, `b = ${num(r[1])}`, bold('green')); l(88, `c = ${num(r[2])}`, bold('pink')); l(130, k ? 'not smooth:' : 'smooth, genus 2', bold(k ? 'pink' : 'green')); if (k) { l(154, { cusp: 'a cusp', cross: 'a node, where the curve', point: 'a node, seen as' }[k], bold('pink')); if (k !== 'cusp') l(178, k === 'cross' ? 'crosses itself' : 'a single real point', bold('pink')); l(210, `without it: genus ${k === 'cusp' || same() === 2 ? 1 : 2}`); }
+        const l = lines(fig, 312), k = kind(); l(40, `a = ${num(r[0])}`, bold('yellow')); l(64, `b = ${num(r[1])}`, bold('green')); l(88, `c = ${num(r[2])}`, bold('pink')); l(130, k ? 'not smooth:' : 'smooth', bold(k ? 'pink' : 'green')); if (k) l(154, { cusp: 'the curve has a sharp point', cross: 'the curve crosses itself', point: 'it has a single real point' }[k], bold('pink'));
       }
-      const setup = () => { r = [-1, 0, 1]; }, now = () => (kind() ? { cusp: 'the curve has a cusp.', cross: 'the curve crosses itself.', point: 'the curve has a single real point.' }[kind()] : 'the curve is smooth.');
+      const setup = () => { r = [-1, 0, 1]; }, now = () => (kind() ? { cusp: 'the curve has a sharp point.', cross: 'the curve crosses itself.', point: 'the curve has a single real point.' }[kind()] : 'the curve is smooth.');
       const goals = fig.goals({
         state: () => r,
         targets: [
@@ -237,7 +237,7 @@ export const FIGURES = {
       const change = () => { goals.update(); draw(); }, b = () => { const i = +B.value; return Math.sign(i) * OFFSETS[way][Math.abs(i)]; }, M = () => meet(way, b()), k = () => M().reduce((s, p) => s + p.m, 0), show = fig.choice('qu-w', () => way, (/** @type {string} */ v) => { way = v; change(); }); B.addEventListener('input', change);
       function draw() {
         show(); fig.clear(); ob.textContent = num(b()); V.frame(); for (const Z of turned) V.path(Z, LINE); V.line(way === 'flat' ? [0, 1] : [-1, 1], b(), { stroke: paint('yellow'), 'stroke-width': 2.5 }); for (const { z, m } of M()) V.dot(z, m > 1 ? 8 : 5.5, m > 1 ? 'green' : 'pink');
-        const l = lines(fig, 312), two = M().filter((p) => p.m === 2).length; l(46, way === 'flat' ? `y = ${num(b())}` : `y = x ${b() < 0 ? '−' : '+'} ${num(Math.abs(b()))}`, bold('yellow')); l(94, `real points: ${M().length}`); if (two) l(118, `of these ${two} count twice`, bold('green')); l(154, `not real: ${4 - k()}`, bold('mute')); l(178, 'together always 4');
+        const l = lines(fig, 312), two = M().filter((p) => p.m === 2).length; l(46, way === 'flat' ? `y = ${num(b())}` : `y = x ${b() < 0 ? '−' : '+'} ${num(Math.abs(b()))}`, bold('yellow')); l(94, `real points: ${M().length}`); if (two) l(118, M().length === 1 ? 'it counts twice' : two === M().length ? 'each of them counts twice' : `of these ${two} count${two === 1 ? 's' : ''} twice`, bold('green')); l(154, `not real: ${4 - k()}`, bold('mute')); l(178, 'together always 4');
       }
       const setup = () => { way = 'flat'; B.value = 5; }, now = () => `there ${M().length === 1 ? 'is $1$ real common point' : `are $${M().length}$ real common points`}.`;
       const goals = fig.goals({
@@ -279,13 +279,13 @@ export const FIGURES = {
   // y² = f(x) near infinity.
   infinity: {
     height: 290, last: 238,
-    desc: 'Left: the real points of y² = f(x), where f has n different real roots. Right: the same curve near infinity, in the coordinates u = 1/x and v.',
+    desc: 'Left: the real points of y² = f(x), where f has n different real roots. Right: the same curve near infinity, in the coordinates u = 1/x and v, for u between −1/2 and 1/2. This part is stretched.',
     draw(fig) {
       const A = view(fig, 74, 120, 25, [0, 0], 2.7, 3.6), C = view(fig, 220, 120, 45, [0, 0], 1.5, 2), N = fig.control('in-n', 3), on = fig.control('in-n-v'), n = () => +N.value, E = () => Array.from({ length: n() }, (_, i) => -2 + (4 * i) / (n() - 1)), change = () => { goals.update(); draw(); }, T = () => double(n()); N.addEventListener('input', change);
       function draw() {
         fig.clear(); on.textContent = n(); const e = E(), odd = n() % 2, f = (/** @type {number} */ x) => poly(x, e); let top = 0; for (let x = -2; x <= 2; x += 0.02) top = Math.max(top, f(x)); A.frame(); for (const Z of branches(f, e, 2.7, 2.2 / Math.sqrt(top))) A.path(Z, LINE); for (const x of e) A.dot([x, 0], 4.5, 'yellow');
         C.frame(); const h = (/** @type {number} */ u) => e.reduce((v, r) => v * (1 - (r * u) / 3), odd ? u : 1); if (odd) C.path([...range(0, 1, (t) => [1.5 * t * t, -Math.sqrt(Math.max(0, h(1.5 * t * t)))], 90).reverse(), ...range(0, 1, (t) => [1.5 * t * t, Math.sqrt(Math.max(0, h(1.5 * t * t)))], 90)], LINE); else for (const s of [-1, 1]) C.path(range(-1.5, 1.5, (u) => [u, s * Math.sqrt(h(u))]), LINE); for (const v of odd ? [0] : [-1, 1]) C.dot([0, v], 7, odd ? 'yellow' : 'green');
-        A.P.text([0, -3.6], 'the curve', mid('mute'), 0, 18); C.P.text([0, -2], 'near infinity', mid('mute'), 0, 18); const l = lines(fig, 312), t = T(); l(40, `degree of f: ${n()}`); l(76, `over infinity: ${t.over} ${t.over === 1 ? 'point' : 'points'}`, bold(odd ? 'yellow' : 'green')); l(118, `branch points: ${n()}${odd ? ' + 1' : ''} = ${t.all}`, bold('yellow')); l(142, odd ? 'infinity is one of them' : 'infinity is none of them'); l(184, `genus ${t.all}/2 − 1 = ${t.g}`, BOLD);
+        A.P.text([0, -3.6], 'the curve', mid('mute'), 0, 18); C.P.text([0, -2], '|u| ≤ 1/2, stretched', mid('mute'), 0, 18); const l = lines(fig, 312), t = T(); l(40, `degree of f: ${n()}`); l(76, `over infinity: ${t.over} ${t.over === 1 ? 'point' : 'points'}`, bold(odd ? 'yellow' : 'green')); l(118, `branch points: ${n()}${odd ? ' + 1' : ''} = ${t.all}`, bold('yellow')); l(142, odd ? 'infinity is one of them' : 'infinity is none of them'); l(184, `genus ${t.all}/2 − 1 = ${t.g}`, BOLD);
       }
       const setup = () => { N.value = 3; }, now = () => `the genus is $${T().g}$, with $${T().over}$ ${T().over === 1 ? 'point' : 'points'} at infinity.`;
       const goals = fig.goals({
@@ -323,7 +323,7 @@ export const FIGURES = {
         state: () => cut,
         targets: [
           { goal: 'Make two pieces of genus $1$ and $2$ that meet in one point.', setup, check: () => (T().nodes.length === 1 && T().pieces.length === 2) || now(), hint: 'Which curve cuts the surface into two parts?', why: 'The curve between two holes separates the surface. The genus of the two pieces adds up to $3$.' },
-          { goal: 'Make a single piece of genus $0$.', setup, check: () => (T().pieces.length === 1 && T().pieces[0].g === 0) || now(), hint: 'Each hole must disappear, but the surface must not fall apart.', why: 'Three nodes, one for each hole. The normalisation is a sphere on which three pairs of points are glued.' },
+          { goal: 'Make a single piece of genus $0$.', setup, check: () => (T().pieces.length === 1 && T().pieces[0].g === 0) || now(), hint: 'Each hole must disappear, but the surface must not fall apart.', why: 'Three nodes, one for each hole. If we pull them apart, we get a sphere. So the piece is a sphere on which three pairs of points are glued together.' },
           { goal: 'Make all pieces have the genus $0$ with fewer than three nodes.', setup, impossible: true, check: () => now(), why: 'The genus is the sum of the genera of the pieces and the number of closed ways in the graph: $3=\\sum g_i+\\delta-\\nu+1$ for $\\delta$ nodes and $\\nu$ pieces. If all $g_i$ are $0$, then $\\delta=\\nu+2\\ge3$.' },
         ],
         onSelect: () => draw(),
