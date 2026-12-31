@@ -543,7 +543,7 @@ const PAGES = [
       { widget: 'w-torus', drag: '#w-torus-board [data-mark=tau]', by: [-60, 20], verify: figureSays('is the same point') },
       { widget: 'w-torus', range: '#w-torus-glue', verify: figureSays('is the same point') },
       { widget: 'w-torus', click: '#w-torus-next', verify: figureSays('z=−0.3+1.6τ') },
-      { widget: 'w-torus', keys: '#w-torus-board [data-mark=G]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowUp')], verify: figureSays('is your guess') },
+      { widget: 'w-torus', keys: '#w-torus-board [data-mark=G]', press: [...Array(4).fill('ArrowRight'), ...Array(4).fill('ArrowUp')], verify: figureSays('is your guess') },
       { widget: 'w-torus', click: '#w-torus-check', verify: figureSays('is the same point', { themes: true }) },
       { widget: 'w-torus', click: '#w-torus-reset', verify: figureSays('z=1.6+0.7τ') },
       // Modular invariance: a wrong move and its undoing, the way in, the fixed point i, the keyboard.
