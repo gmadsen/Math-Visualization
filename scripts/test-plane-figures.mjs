@@ -41,9 +41,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as POLYTOPE from '../js/figures/polytope-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'polytope-planes': POLYTOPE.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -222,6 +223,22 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('polytopes: regions, cut cubes, the formula of Pick, enlarged polygons, negative factors, the rows of the series', () => {
+  const { HALVES, SHAPES, bounded, covers, ehrhart, lattice, region, scaled, table } = POLYTOPE;
+  const sets = Array.from({ length: 64 }, (_, m) => [0, 1, 2, 3, 4, 5].filter((i) => (m >> i) & 1)), size = (S) => new Set(region(S).map((p) => p.map((x) => x.toFixed(6)).join())).size;
+  for (const S of sets) { assert.equal(region(S).length, size(S)); for (const p of region(S)) for (const i of S) assert.ok(HALVES[i].h[0] * p[0] + HALVES[i].h[1] * p[1] <= HALVES[i].h[2] + 1e-9); }
+  const has = (n, c) => sets.some((S) => S.length === n && bounded(S) && region(S).length === c); assert.ok(has(5, 5)); assert.ok(has(3, 3)); assert.ok(!has(3, 4)); assert.ok(!sets.some((S) => S.length < 5 && bounded(S) && region(S).length === 5)); assert.ok(!sets.some((S) => S.length < 3 && bounded(S)));
+  // All lattice triangles of the figure, up to translation of one corner class: Pick's formula, and the goals.
+  const Z = Array.from({ length: 35 }, (_, i) => [(i % 7) - 3, Math.floor(i / 7) - 2]); const seen = new Set(); for (let i = 0; i < 35; i++) for (let j = i + 1; j < 35; j++) for (let l = j + 1; l < 35; l++) { const L = lattice([Z[i], Z[j], Z[l]]); if (!L.two) continue; assert.equal(L.two, 2 * L.I + L.B - 2); if (L.I === 0 && L.B === 3) assert.equal(L.two, 1); seen.add(L.I + ',' + L.B); } assert.ok(seen.has('1,3')); assert.ok(seen.has('0,8'));
+  // Enlarged polygons and the points inside.
+  for (const k of Object.keys(SHAPES)) for (let t = 1; t < 7; t++) { const l = lattice(scaled(k, t)); assert.equal(l.I + l.B, ehrhart(k, t)); assert.equal(l.I, ehrhart(k, -t)); let n = 0; for (let x = -1; x < 14; x++) for (let y = -1; y < 14; y++) if (covers(scaled(k, t), [x, y])) n++; assert.equal(n, l.I + l.B); }
+  const at = (k) => [1, 2, 3, 4, 5, 6].map((t) => ehrhart(k, t)); assert.deepEqual(at('a'), [3, 6, 10, 15, 21, 28]); assert.deepEqual(at('b'), at('c')); assert.equal(at('b')[4], 36); assert.ok([-4, -3, -2, -1, 0, 1, 2, 3, 4].every((t) => ehrhart('d', t) > 0)); assert.equal(ehrhart('d', -3), 10); assert.equal(ehrhart('a', -2), 0);
+  // The series: h* = (1, I + B − 3, I).
+  const P5 = lattice([[1, 0], [1, 1], [0, 1], [-1, 0], [0, -1]]); assert.deepEqual([P5.two, P5.I, P5.B], [5, 1, 5]); for (const k of Object.keys(SHAPES)) { const l = lattice(SHAPES[k].Q); assert.deepEqual(table(l.I + l.B - 3, l.I).sum, [0, 1, 2, 3, 4].map((t) => ehrhart(k, t))); }
+  // Reeve's tetrahedra for t = 1 and 2.
+  for (const r of [1, 2, 3, 7, 13]) for (const t of [1, 2, 3]) { let n = 0; for (let z = 0; z <= r * t; z++) for (let x = 0; x <= t; x++) for (let y = 0; y <= t; y++) { const c = z / r; if (x - c >= -1e-9 && y - c >= -1e-9 && x - c + (y - c) + c <= t + 1e-9) n++; } assert.equal(n, Math.round((r * t ** 3) / 6 + t * t + ((12 - r) * t) / 6 + 1)); }
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

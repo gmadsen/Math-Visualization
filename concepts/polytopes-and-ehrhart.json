@@ -8,42 +8,42 @@
       "title": "Convex polytopes: V- and H-representations",
       "anchor": "polytopes",
       "prereqs": ["polyhedral"],
-      "blurb": "A convex polytope is at once the convex hull of finitely many vertices (V-representation) and a bounded intersection of half-spaces (H-representation); the Minkowski–Weyl theorem says these two descriptions coincide, and the faces of a polytope organize into the face lattice."
+      "blurb": "A polytope is the convex hull of finitely many points. By the theorem of Minkowski and Weyl it is the same as a bounded common part of finitely many half-spaces. Its faces are where the border of a half-space touches it."
     },
     {
       "id": "pe-faces-euler",
       "title": "Faces & the Euler relation",
       "anchor": "euler",
       "prereqs": ["pe-polytopes", "gtf-planarity"],
-      "blurb": "The f-vector records how many faces a polytope has in each dimension, and the Euler–Poincaré relation Σ(−1)ⁱ fᵢ = 1−(−1)ᵈ ties these counts together — specializing to V−E+F = 2 for 3-dimensional polytopes."
+      "blurb": "A polytope of dimension $3$ with $V$ corners, $E$ edges and $F$ faces satisfies $V-E+F=2$. In dimension $d$ the alternating sum of the numbers of faces is $1-(-1)^d$."
     },
     {
       "id": "pe-pick",
       "title": "Pick's theorem",
       "anchor": "pick",
       "prereqs": ["pe-polytopes"],
-      "blurb": "For a lattice polygon, Pick's theorem computes the area as I + B/2 − 1 from the interior and boundary lattice-point counts — a self-contained two-dimensional miracle that turns out to be the d = 2 case of Ehrhart theory."
+      "blurb": "The area of a polygon with lattice points as corners is $I+\\frac B2-1$, where $I$ lattice points lie inside and $B$ on the boundary. In space there is no such formula."
     },
     {
       "id": "pe-ehrhart",
       "title": "The Ehrhart polynomial",
       "anchor": "ehrhart",
       "prereqs": ["pe-pick"],
-      "blurb": "For a lattice d-polytope P, the lattice-point count L_P(t) = #(tP ∩ ℤᵈ) of the t-fold dilate is a degree-d polynomial in t, with leading coefficient the volume of P and constant term 1."
+      "blurb": "Enlarge a polytope with lattice points as corners by the factor $t$. The number of lattice points in it is a polynomial in $t$. Its degree is the dimension, its first coefficient is the volume, and its constant term is $1$."
     },
     {
       "id": "pe-reciprocity",
       "title": "Ehrhart–Macdonald reciprocity",
       "anchor": "reciprocity",
       "prereqs": ["pe-ehrhart"],
-      "blurb": "Evaluating the Ehrhart polynomial at negative integers counts interior lattice points: (−1)ᵈ L_P(−t) = L_{P°}(t), Macdonald's reciprocity law relating the closed polytope to its interior."
+      "blurb": "The Ehrhart polynomial at $-t$ gives, up to the sign $(-1)^d$, the number of lattice points strictly inside of the polytope with the factor $t$."
     },
     {
       "id": "pe-ehrhart-series",
       "title": "The Ehrhart series & h*-vector",
       "anchor": "series",
       "prereqs": ["pe-ehrhart", "ec-recurrences-and-gen-fun"],
-      "blurb": "Packaging the Ehrhart polynomial into a generating function gives Σ L_P(t) zᵗ = h*(z)/(1−z)^{d+1}; Stanley's nonnegativity theorem makes the h*-vector a sequence of nonnegative integers summing to the normalized volume d!·vol(P)."
+      "blurb": "The generating function of the numbers $L_P(t)$ is $h^*(z)/(1-z)^{d+1}$. The coefficients of $h^*$ are nonnegative integers with the sum $d!$ times the volume. For a simplex they count lattice points in a box."
     }
   ]
 }

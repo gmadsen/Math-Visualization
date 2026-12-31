@@ -1262,6 +1262,18 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Polytopes and Ehrhart theory. Plane figures of js/figures/polytope-planes.mjs: conditions and corners to tap, points to move, buttons, sliders.
+    page: 'polytopes-and-ehrhart.html',
+    interact: [
+      { widget: 'w-pe-halves', click: '#w-pe-halves-board [data-key="h2"]' },
+      { widget: 'w-pe-cut', click: '#w-pe-cut-board [data-key="v4"]' },
+      { widget: 'w-pe-grow', range: '#gr-t' },
+      { widget: 'w-pe-mirror', range: '#mi-t' },
+      { widget: 'w-pe-star', range: '#st-a' },
+    ],
+    quiz: 'pe-polytopes',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
