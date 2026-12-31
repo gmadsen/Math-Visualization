@@ -4,8 +4,7 @@
 //   renderMarkup(params)  -> <div class="widget" id="..."> ... </div>
 //   renderScript(params)  -> <script> ... </script>
 //
-// The companion grid-world-mdp widget KNOWS the transition model and solves the
-// Bellman optimality equation by value iteration. This agent knows nothing: it
+// This agent does not know the transition model: it
 // LEARNS Q(s,a) from sampled experience, one episode at a time, with the
 // off-policy TD update
 //     Q(s,a) <- Q(s,a) + alpha[ r + gamma max_a' Q(s',a') - Q(s,a) ]

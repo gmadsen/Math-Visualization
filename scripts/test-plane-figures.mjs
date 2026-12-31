@@ -9,7 +9,17 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
-import { FIGURES as REWARD, cliff as cliffPath, factor as growFactor, journeys as journeyMeans, machines as machineWins, ride as rideValues } from '../js/figures/reward-planes-scene.mjs';
+import { FIGURES as OPTIMUM, MAKE, NET, PAIRS as JOBS, PRICE, SHAPE, SYSTEM, TOWNS, best as bestValue, chance, corners as cornersOf, counted, cutSize, holds as allowed, income, isMatching, offer, open as openEdges, send as sendUnit, short as shortEdges, value as flowValue, whole as isWhole } from '../js/figures/optimum-planes-scene.mjs';
+import { FIGURES as SPACETIME, answer as answerBack, boost as lorentzBoost, both as addSpeeds, chain as boostChain, energy as shellEnergy, gamma as lorentzFactor, hits as lampHits, mass as pairMass, places as rodPlaces, push as boostMatrix, square as intervalOf, times as matrixTimes, years as twinYears } from '../js/figures/spacetime-planes-scene.mjs';
+import { FIGURES as QUANTUM, all as allPaths, chain as pathChain, density as boxDensity, distance as atomDistance, hermite as oscillatorState, left as boxLeft, packet as freePacket, radial as atomRadial, scatter as wallScatter, shoot as shootRight, width as packetWidth, zeros as shootZeros } from '../js/figures/quantum-planes-scene.mjs';
+import { FIGURES as DECISIONS, backup as bestStep, best as bestValues, errors as stepErrors, improve as improvePolicy, values as policyValues, worth as actionWorth } from '../js/figures/decision-planes-scene.mjs';
+import { FIGURES as FIELD, bundle as fieldBundle, charge as fieldCharge, moved as waveSeen, omega as waveOmega, parts as turnParts } from '../js/figures/field-planes-scene.mjs';
+import { FIGURES as ENSEMBLE, both as sharedWays, coarser as coarserCoupling, counts as particleCounts, crowd as crowdMeans, entropy as stateEntropy, filled as stateFilled, logWays, magnet as isingSquare, means as fieldMeans, onsager as isingMean, upper as upperLevel } from '../js/figures/ensemble-planes-scene.mjs';
+import { FIGURES as GRAVITY, ROUND as danceRound, L2 as hillPoint, away as tangleCurve, crossings, danceRun, drift as hillMotion, drop as frameDrop, energy as trioEnergy, fly as trioFly, euler as eulerPoints, hill as framePotential, known as knownDance, pull as trioPull, rest as gapsRest, spin as trioSpin, step as tangleStep, strength as gapStrength } from '../js/figures/gravity-planes-scene.mjs';
+import { FIGURES as SPINOR, MASS as spinorMass, apply as spinorApply, commute as lettersCommute, energy as seaEnergy, flow as spinorFlow, level as spinLevel, vector as spinorVector } from '../js/figures/spinor-planes-scene.mjs';
+import { FIGURES as FALLING, fall as fallTo, history as worldHistory, outward as outwardLight, ring as waveRing, spins as holeSpins, voyage as holeVoyage } from '../js/figures/falling-planes-scene.mjs';
+import { FIGURES as STEERING, CELLS as roadCells, bend as pathBend, best as bestGain, bill as gainBill, dice as diceChances, drive as driveCar, mean as diceMean, park as parkCar, reach as carReach, rest as roadRest, toll as pathToll } from '../js/figures/steering-planes-scene.mjs';
+import { FIGURES as PAYOFF, GAME as gameTable, GROUPS as gameGroups, KICK as gameKick, SQUARE as gameSquare, floor as kickFloor, gain as bidGain, pay as gamePay, regret as gameRegret, roof as kickRoof, shapley as gameShapley, worse as gameWorse } from '../js/figures/payoff-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -29,7 +39,26 @@ import { FIGURES as HYPERBOLIC, act, angle as cornerAngle, cayley, detour, dista
 import { CUBICS as REP_CUBICS, CURVES as REP_CURVES, FIGURES as GALOIS_REP, GROUPS as INERTIA, PRIMES as FIRST_PRIMES, average, fixedVectors, inBasis, points as pointsModulo, powerTrace, roots as rootsOfCubic } from '../js/figures/galois-rep-planes-scene.mjs';
 import { FIGURES as CONVEX, PAIRS, PRICES, RULES, bent, center as centralPoint, chordGap, descent, gap as setGap, nearest as nearestInTriangle, noisy, psd, shrink, slopes as slopesAt, spans } from '../js/figures/convex-planes-scene.mjs';
 import { FIGURES as SYMPLECTIC, FLOWS, FORCES, PAIRS as BRACKETS, area as signedArea, follow as flowPath, omega, section as cylinderCurve, shadow, spin, zeros as cylinderZeros } from '../js/figures/symplectic-planes-scene.mjs';
+import { FIGURES as ALGEBRAIC, OFFSETS, double as doubleCover, ell, forbidden, meet as meetQuartic, monomial, orders, oval, pinch, planeGenus, poly, quartic, zerosOf } from '../js/figures/curve-planes-scene.mjs';
+import { FIGURES as MORPHISMS, cubicZeros, limits as arcLimits, over as fiberOver, overS, pairs as samePairs } from '../js/figures/morphism-planes-scene.mjs';
+import { BEST, FIGURES as SOBOLEV, bump as smoothBump, energy as stringEnergy, inclusion, integral, norms as lineNorms, potential, power as powerIn, slope as bumpSlope, smoothed } from '../js/figures/sobolev-planes-scene.mjs';
+import { FIGURES as FROBENIUS, POLY, PRIMES as SMALL, TYPES, above as idealsAbove, classes as splitClasses, eta as etaForm, factors as factorsMod, form as quadraticForm, moves, orbit as frobeniusOrbit, primesTo, roots as splitRoots, shape, shares } from '../js/figures/frobenius-planes-scene.mjs';
+import { FIGURES as LIEALG, GRID as DIAGONAL, PAIR as TWO_FLOWS, RANK2, SIX as ROOTS_SL3, ad, bracket as commutator, cartan, det as armsDet, killing, series as twoSeries, split as intoParts, spot, type as armsType, way } from '../js/figures/liealg-planes-scene.mjs';
+import { BUMPS, DECAY, FIGURES as HARMONIC, PERIODIC, SPREAD, erf, heat as warmth, overlap, peak, theta as thetaSums, tops, values as characterValues } from '../js/figures/harmonic-planes-scene.mjs';
+import { FIGURES as HECKE, FORMS as QSERIES, MOVES, PRIMES as RAMANUJAN, TAU as TAUS, apply as heckeList, built, chains as chainCount, defect, distinct, down as stepDown, hecke, holds as holdsPoint, points as heckePoints, reduce as toDomain, share as barHeight, sigma as powerSum, skew, sublattices, twelve } from '../js/figures/hecke-planes-scene.mjs';
+import { FIGURES as DYNAMICS, TURNS as FLOW_TURNS, apart as flowGap, back, blob, cycle as loopOf, energy, exponent, kind as linearKind, arrives as hitsFixedPoint, limit as mapLimit, linear as linearFlow, logistic, lorenz, orbit as flowOrbit, pair, radius, share, sides as sideChanges, stable as restStable, vdp, word as binaryWord } from '../js/figures/dynamics-planes-scene.mjs';
+import { BOARD, FIELDS as POTENTIALS, FIGURES as POTENTIAL_FIGURES, INNER, TERMS as ADDED, between as potentialBetween, caught, hill, kernel as poissonKernel, lift as liftCell, mean as circleMean, round as onceRound, warm } from '../js/figures/potential-planes-scene.mjs';
+import { FIGURES as DERIVED, cohomology as pieceCohomology, cone as coneDims, cut as cutComplex, gcd as commonFactor, line as lineCohomology, times as timesModulo } from '../js/figures/derived-planes-scene.mjs';
+import { FIGURES as SITES, closure as coveredOpens, glue as glueSections, inside as openInside, pull as pullSieve, push as pushForward, roots as unityRoots, seen as rationalRoots, sieve as sieveOf, union as unionOf } from '../js/figures/site-planes-scene.mjs';
+import { FIGURES as BUNDLES, curvature as bandCurvature, field as planeField, parts as fixedParts, profile as surfaceProfile, signature as formSignature, signs as jointSigns, turns as fieldTurns, whitney as whitneyClasses } from '../js/figures/class-planes-scene.mjs';
+import { FIGURES as CLASSFIELD, PLUS as quadraticPlus, conductors as characterConductors, factors as primeExponents, forms as reducedForms, generated as unitSubgroup, mirror as mirrorLattice, paths as unitPaths, ray as rayClass, square5, tower as classTower, units as unitsModulo } from '../js/figures/classfield-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { EDGES, FIGURES as WALK, HILLS, HOUSE, TELL, apart as apartWalk, bottleneck, eigenvalues, gap, law, lift as toTop, metropolis, only, ring as ringWalk, unmet, walk } from '../js/figures/walk-planes-scene.mjs';
+import { FIGURES as STATISTICS, LEVELS, SPREADS, TURNS, TWO as HYPOTHESES, below as normalBelow, bell as normalBell, draws, error, errors, exact as exactSpread, hump, loglik, relative } from '../js/figures/statistics-planes-scene.mjs';
+import { FIGURES as LEARNING, CUTS, GROWTH, agree as agreement, best as bestCut, boxOf, complexity, dice, guesses, halfPlane, labelings, parts as errorParts, risk as cutRisk, rules as signRules, sample as examples, share as errorShare, shrink as shrinkLearning } from '../js/figures/learning-planes-scene.mjs';
+import { FIGURES as RARE, LAWS, cost as pathCost, entropy as relativeEntropy, exitTime, logTail, pressure as chainLog, shares as shareOf, spot as spotRare, sticky, wander } from '../js/figures/rare-planes-scene.mjs';
+import { FIGURES as HIGHDIM, RULES as rules, SETS as growing, ball as ballVolume, below as normalBelowHighdim, distances, inside as insideOf, samples, slice as cubeSlice, spread as spreadOf, squash, strip as beltShare } from '../js/figures/highdim-planes-scene.mjs';
+import { FIGURES as MARTINGALE, MADE as made, between as untilWall, chances as chancesOf, decided as decidedAt, gain as winChance, mean as meanOf, motion as brownPath, split as trendAndRest, stopped, wander as gamePath } from '../js/figures/martingale-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -42,9 +71,21 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as SPECTRAL from '../js/figures/spectral-planes-scene.mjs';
+import * as GRAPHS from '../js/figures/graph-kit.mjs';
+import * as COMPLEXITY from '../js/figures/complexity-planes-scene.mjs';
+import * as ZFC from '../js/figures/zfc-planes-scene.mjs';
+import * as CHANCE from '../js/figures/chance-planes-scene.mjs';
+import * as COUNTING from '../js/figures/counting-planes-scene.mjs';
+import * as TYPE from '../js/figures/type-planes-scene.mjs';
+import * as MACHINE from '../js/figures/machine-planes-scene.mjs';
+import * as NETWORK from '../js/figures/network-planes-scene.mjs';
+import * as ORDER from '../js/figures/order-planes-scene.mjs';
+import * as FORBIDDEN from '../js/figures/forbidden-planes-scene.mjs';
+import * as SIMPLEX from '../js/figures/simplex-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'reward-planes': REWARD, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'payoff-planes': PAYOFF, 'steering-planes': STEERING, 'falling-planes': FALLING, 'spinor-planes': SPINOR, 'gravity-planes': GRAVITY, 'spectral-planes': SPECTRAL.FIGURES, 'complexity-planes': COMPLEXITY.FIGURES, 'zfc-planes': ZFC.FIGURES, 'chance-planes': CHANCE.FIGURES, 'counting-planes': COUNTING.FIGURES, 'type-planes': TYPE.FIGURES, 'ensemble-planes': ENSEMBLE, 'field-planes': FIELD, 'decision-planes': DECISIONS, 'quantum-planes': QUANTUM, 'spacetime-planes': SPACETIME, 'optimum-planes': OPTIMUM, 'walk-planes': WALK, 'statistics-planes': STATISTICS, 'learning-planes': LEARNING, 'rare-planes': RARE, 'highdim-planes': HIGHDIM, 'martingale-planes': MARTINGALE, 'harmonic-planes': HARMONIC, 'liealg-planes': LIEALG, 'frobenius-planes': FROBENIUS, 'sobolev-planes': SOBOLEV, 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'machine-planes': MACHINE.FIGURES, 'network-planes': NETWORK.FIGURES, 'order-planes': ORDER.FIGURES, 'forbidden-planes': FORBIDDEN.FIGURES, 'simplex-planes': SIMPLEX.FIGURES, 'functional-planes': FUNCTIONAL, 'classfield-planes': CLASSFIELD, 'class-planes': BUNDLES, 'site-planes': SITES, 'derived-planes': DERIVED, 'potential-planes': POTENTIAL_FIGURES, 'dynamics-planes': DYNAMICS, 'hecke-planes': HECKE };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -94,13 +135,163 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
 });
 
-test('reinforcement learning: the numbers behind each figure', () => {
+test('combinatorial optimization: the numbers behind each figure', () => {
+assert.equal(cornersOf(SHAPE).length, 5); assert.equal(bestValue(SHAPE, [2, 1]), 7);
+  // The best plan and the best prices have the same value, and no plan is above any price.
+  assert.equal(bestValue(MAKE, [3, 2]), 10); const G = Array.from({ length: 81 }, (_, i) => [(i % 9) / 2, Math.floor(i / 9) / 2]), X = G.filter((z) => allowed(MAKE, z)), Y = G.filter((z) => allowed(PRICE, z)); assert.equal(Math.min(...Y.map(offer)), 10); for (const x of X) for (const y of Y) assert.ok(income(x) <= offer(y));
+  // All flows with whole numbers: the largest is the smallest cut.
+  let most = 0; for (let i = 0; i < 4 ** 5; i++) { const f = NET.map((_, k) => Math.floor(i / 4 ** k) % 4); if (f.every((x, k) => x <= NET[k][2]) && f[0] === f[2] + f[3] && f[1] + f[2] === f[4]) most = Math.max(most, flowValue(f)); }
+  assert.equal(most, 4); assert.equal(Math.min(...[['s'], ['s', 'a'], ['s', 'b'], ['s', 'a', 'b']].map(cutSize)), 4); for (const p of ['sat', 'sbt', 'sabt']) assert.equal(sendUnit([3, 0, 2, 1, 2], p), null); assert.deepEqual(sendUnit([3, 0, 2, 1, 2], 'sbat'), [3, 1, 1, 2, 2]);
+  // The largest matching has as many edges as the smallest cover has vertices.
+  const subsets = (A) => Array.from({ length: 2 ** A.length }, (_, i) => A.filter((_, k) => (i >> k) & 1)); assert.equal(Math.max(...subsets(JOBS).filter(isMatching).map((M) => M.length)), 3); assert.equal(Math.min(...subsets(['L1', 'L2', 'L3', 'L4', 'R1', 'R2', 'R3', 'R4']).filter((C) => !openEdges(C).length).map((C) => C.length)), 3);
+  for (let p = 1; p <= 5; p++) for (let q = 0; q <= 4; q++) { assert.ok(cornersOf(SYSTEM.good([p, q])).every(isWhole)); assert.equal(cornersOf(SYSTEM.bad([p, q])).every(isWhole), q >= p || (p + q) % 2 === 0); }
+  // Weights on the vertices: the smallest sum is 5/2, with whole numbers 3.
+  const W = Array.from({ length: 3 ** 5 }, (_, i) => Object.fromEntries([...'ABCDE'].map((k, j) => [k, (Math.floor(i / 3 ** j) % 3) / 2]))).filter((w) => !shortEdges(w).length), sum = (w) => Object.values(w).reduce((s, x) => s + x, 0); assert.equal(TOWNS.length, 5); assert.equal(Math.min(...W.map(sum)), 2.5); assert.equal(Math.min(...W.filter((w) => Object.values(w).every(Number.isInteger)).map(sum)), 3);
+  let least = 1; for (let i = 1; i <= 100000; i++) { const t = (i * Math.PI) / 100000; least = Math.min(least, chance(t) / counted(t)); } assert.ok(Math.abs(least - 0.8785672) < 1e-6);
+});
+
+test('special relativity: the numbers behind each figure', () => {
 const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
-  { const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length; assert.ok(mean(machineWins(0.1)) > 0.65); assert.ok(mean(machineWins(0).slice(400)) < 0.6); near(mean(machineWins(1)), 0.5, 0.01); }
-  journeyMeans(1000).forEach((x, i) => near(x, (i + 1) / 6, 0.05)); assert.ok(journeyMeans(1).every((x) => x === undefined || x === 0 || x === 1));
-  assert.deepEqual(rideValues(5), [[0.5, 0.5, 0.5, 0.5, 0.75], [0.5, 0.5, 0.75, 0.75, 0.75]]); assert.ok(rideValues(10)[0][2] === 0.5 && rideValues(11)[0][2] > 0.5);
-  for (let i = 1; i <= 8; i++) { const [q, a] = cliffPath('q', i / 20), [s, b] = cliffPath('s', i / 20); assert.equal(q.length, 8); assert.equal(s.length, 10); assert.ok(b > a); }
-  for (let c = 0; c < 1; c += 0.05) assert.ok(growFactor(0.5, c) < 1); assert.ok(growFactor(1, 0.9) > 1); near(growFactor(1, 0.5), 1);
+  // The arrivals of the light are at the ends of the carriage, and the lamp at a = v makes them simultaneous.
+  for (const [a, v] of [[0, 0.3], [0.5, 0.5], [-0.4, 0.2]]) { const [r, l] = lampHits(a, v); near(a + r, 1 + v * r); near(a - l, -1 + v * l); } near(...lampHits(0.6, 0.6));
+  for (const v of [-0.8, 0.3, 0.6]) for (const z of [[2, 1], [1, 2], [-3, 5]]) { near(intervalOf(lorentzBoost(v, z)), intervalOf(z)); const back = lorentzBoost(-v, lorentzBoost(v, z)); near(back[0], z[0]); near(back[1], z[1]); }
+  for (const [u, v] of [[0.5, 0.5], [0.3, 0.8]]) { const a = lorentzBoost(u, lorentzBoost(v, [2, 1])), b = lorentzBoost(addSpeeds(u, v), [2, 1]); near(a[0], b[0]); near(a[1], b[1]); }
+  // The matrices preserve the form diag(−1, 1, 1); two boosts at a right angle leave the known angle; the order does not change the speed.
+  const eta = [[-1, 0, 0], [0, 1, 0], [0, 0, 1]], flip = (A) => A[0].map((_, j) => A.map((r) => r[j]));
+  for (const w of [[0.6, 0], [0.2, -0.8]]) matrixTimes(flip(boostMatrix(w)), matrixTimes(eta, boostMatrix(w))).forEach((r, i) => r.forEach((x, j) => near(x, eta[i][j])));
+  for (const [a, b] of [[0.6, 0.8], [0.2, 0.4]]) { const g = lorentzFactor(a), h = lorentzFactor(b), { w, turn } = boostChain([a, 0], [0, b]), o = boostChain([0, b], [a, 0]).w; near(Math.cos(turn), (g + h) / (1 + g * h)); near(Math.hypot(...w), Math.hypot(...o)); } near(boostChain([0.2, 0.4], [-0.4, -0.8]).turn, 0);
+  near(twinYears([3, 5]), 8); near(twinYears([0, 4]), 10);
+  // The events "left end enters" and "right end leaves" have the same coordinates after a boost.
+  { const v = 0.8, g = lorentzFactor(v), P = rodPlaces('ground', v, 0); near(P.rod[1] - P.rod[0], 5 / g); near(rodPlaces('rod', v, 0).shed[1], 1.5 / g); const enter = (from, sign) => { let lo = -20, hi = 20; const f = (t) => { const { shed, rod } = rodPlaces(from, v, t); return sign < 0 ? rod[0] - shed[0] : rod[1] - shed[1]; }; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; } return lo; }; for (const s of [-1, 1]) { const t = enter('ground', s), z = lorentzBoost(v, [s * 1.5, t]); near(z[1], enter('rod', s), 1e-6); near(z[0], s * 2.5, 1e-6); } }
+  near(pairMass(0.75, -0.75), 2.5); near(pairMass(1, 1), 2); near(shellEnergy(0.75), 1.25);
+  // The answer has the speed −u in the frame of the friend.
+  for (const [u, v] of [[2, 0.8], [3, 0.8], [1, 0.4]]) { const { at, back } = answerBack(u, v), p = lorentzBoost(v, at), q = lorentzBoost(v, [0, back]); near(at[0], u * at[1]); near(at[0], 1 + v * at[1]); near((q[0] - p[0]) / (q[1] - p[1]), -u, 1e-6); } near(answerBack(2, 0.8).back, 0); assert.ok(answerBack(3, 0.8).back < 0);
+});
+
+test('Schrödinger equation: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), sum = (f, a, b, n = 4000) => { const h = (b - a) / n; let s = 0; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h) * h; return s; };
+  // The packet solves iψ_t = −ψ'' and has the area 1, the middle 2kt and the width of the formula.
+  { const [s, k, t] = [0.75, 1.5, 0.5], h = 1e-3; for (const x of [0, 1.2, 2.5]) { const D = (i) => (freePacket(s, k, t + h, x)[i] - freePacket(s, k, t - h, x)[i]) / (2 * h), Q = (i) => (freePacket(s, k, t, x + h)[i] - 2 * freePacket(s, k, t, x)[i] + freePacket(s, k, t, x - h)[i]) / (h * h); near(D(0), -Q(1), 1e-3); near(D(1), Q(0), 1e-3); } const d = (x) => { const [a, b] = freePacket(s, k, t, x); return a * a + b * b; }; near(sum(d, -20, 25), 1); near(sum((x) => x * d(x), -20, 25), 2 * k * t); near(Math.sqrt(sum((x) => (x - 2 * k * t) ** 2 * d(x), -20, 25)), packetWidth(s, t)); }
+  near(boxLeft([1, 2], 0), 0.5 + 4 / (3 * Math.PI)); near(boxLeft([1, 2], Math.PI / 3), 0.5 - 4 / (3 * Math.PI)); near(boxLeft([1, 3], 0.7), 0.5); near(boxDensity([1, 3], Math.PI / 4, 1), boxDensity([1, 3], 0, 1));
+  for (const [E, z] of [[1, 0], [3, 1], [5, 2], [7, 3]]) { const zs = shootRight(E); assert.ok(Math.abs(zs[1000][1]) < 0.01); assert.equal(shootZeros(zs), z); } assert.ok(shootRight(0.75)[1000][1] > 10); assert.ok(shootRight(1.25)[1000][1] < -10); assert.ok(shootRight(4)[1000][1] > 10);
+  for (let n = 0; n < 6; n++) { near(sum((x) => oscillatorState(n, x) ** 2, -9, 9), 1); near(sum((x) => oscillatorState(n, x) * oscillatorState(n + 1, x) * x, -9, 9), Math.sqrt((n + 1) / 2)); }
+  for (const [n, l] of [[1, 0], [2, 0], [3, 1], [4, 1], [4, 3]]) { const f = (r) => atomRadial(n, l, r), h = 1e-3; near(sum((r) => f(r) ** 2, 0, 120), 1, 1e-4); near(sum((r) => r * f(r) ** 2, 0, 120), atomDistance(n, l), 1e-2); for (const r of [1, 4.5]) near(-(f(r + h) - 2 * f(r) + f(r - h)) / (h * h) + ((l * (l + 1)) / (r * r) - 2 / r) * f(r), -f(r) / (n * n), 1e-4); }
+  // At both ends of the wall the values and the slopes fit, also with different speeds; R + T = 1; the closed formula.
+  for (const [E, a, U] of [[2, 1, 0], [3, 0.2, 2], [4, 1, 0], [8, 1.6, 0], [1, 0.5, 2]]) { const f = wallScatter(E, a, U), h = 1e-5; near(f.R + f.T, 1); for (const x of [0, a]) for (const i of [0, 1]) { const g = (y) => f.wave(y)[i]; near(g(x + 1e-9), g(x - 1e-9)); near((g(x + 2 * h) - g(x + h)) / h, (g(x - h) - g(x - 2 * h)) / h, 1e-2); } }
+  near(wallScatter(2, 1, 0).T, 1 / (1 + (16 * Math.sinh(Math.SQRT2) ** 2) / 16)); near(wallScatter(4 + Math.PI ** 2, 1, 0).T, 1); { const k = Math.sqrt(3); near(wallScatter(3, 0, 2).tt, (2 * k / (k + 1)) ** 2); }
+  { const z = pathChain(1, 30, 0.002).at(-1); near(Math.hypot(...z), allPaths(1), 0.04); let m = 0; for (let a = 0.02; a < 5; a += 0.02) m = Math.max(m, Math.hypot(...pathChain(1, a).at(-1))); near(m / allPaths(1), 1.342, 0.001); }
+});
+
+test('Markov decision processes: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), policies = ['run', 'rest'].flatMap((g) => ['run', 'repair'].map((w) => ({ g, w })));
+  // The values satisfy the linear equations, for every policy, factor and cost.
+  for (const p of policies) for (const y of [0, 0.3, 0.5, 0.95]) for (const d of [1, 5, 12]) { const V = policyValues(p, y, d); near(actionWorth('g', p.g, V, y, d), V.g); near(actionWorth('w', p.w, V, y, d), V.w); near(actionWorth('b', 'repair', V, y, d), V.b); }
+  assert.deepEqual(policyValues({ g: 'run', w: 'repair' }, 0.5), { g: 6, w: 2, b: -2 }); near(policyValues({ g: 'run', w: 'run' }, 0.5).w, 2);
+  // The best of the four policies solves the equation with the maximum; the switch is at one half.
+  for (const y of [0.2, 0.45, 0.55, 0.9]) { const V = bestValues(y), W = bestStep(V, y); for (const k of 'gwb') near(V[k], W[k]); for (const p of policies) for (const k of 'gwb') assert.ok(policyValues(p, y)[k] <= V[k] + 1e-9); let q = policies[1]; for (let i = 0; i < 5; i++) q = improvePolicy(q, y); assert.equal(q.w, y > 0.5 ? 'repair' : 'run'); assert.equal(q.g, 'run'); }
+  { const F = (d) => policyValues({ g: 'run', w: 'repair' }, 0.4, d).w - policyValues({ g: 'run', w: 'run' }, 0.4, d).w; assert.ok(F(7) < 0 && F(8) > 0); }
+  for (const [y, c] of [[0.9, 0], [0.9, 30], [0.5, 0], [0.5, 30]]) { const e = stepErrors(y, c, 20); e.forEach((v, k) => { assert.ok(v <= y ** k * e[0] + 1e-9); if (k) assert.ok(v <= y * e[k - 1] + 1e-9); }); } near(stepErrors(0.9, 0, 1)[1], 0.9 * stepErrors(0.9, 0, 1)[0]); assert.ok(stepErrors(0.9, 0, 20)[14] > 5 && stepErrors(0.9, 0, 20)[15] < 5);
+  // The averages in the long run.
+  near(0.0001 * policyValues({ g: 'run', w: 'repair' }, 0.9999).w, 7 / 3, 1e-3); near(0.0001 * policyValues({ g: 'run', w: 'run' }, 0.9999).w, 7 / 5, 1e-3);
+});
+
+test('Klein-Gordon equation: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  assert.equal(waveOmega(3, 4), 5); for (const [v, w, k] of [[0.5, Math.sqrt(3), 0], [0.8, 2, -1]]) { const z = waveSeen(2, 1, v); near(z[0], w); near(z[1], k); }
+  // The packet solves φ_tt = φ_xx − 9φ, starts as exp(−x²/4 + ikx), and its middle moves about with k/ω.
+  { const h = 1e-3, [k, t] = [4, 1.5]; for (const x of [0, 1.3]) for (const i of [0, 1]) { const f = (s, y) => fieldBundle(k, 3, s, y)[i], c = f(t, x); near((f(t + h, x) - 2 * c + f(t - h, x)) / (h * h), (f(t, x + h) - 2 * c + f(t, x - h)) / (h * h) - 9 * c, 1e-3); } near(fieldBundle(4, 3, 0, 1)[0], Math.exp(-0.25) * Math.cos(4), 1e-3); let a = 0, b = 0; for (let x = -10; x < 20; x += 0.02) { const s = Math.hypot(...fieldBundle(4, 3, 5, x)) ** 2; a += s; b += s * x; } near(b / a, 4, 0.12); }
+  for (const r of [-2, 0, 0.6, 1]) { const [a, b] = turnParts(r); near(a + b, 1); near(a - b, r); near(a * a - b * b, r); }
+  // The density is i(φ̄φ_t − φφ̄_t)/2 = −Im(φ̄φ_t).
+  for (const [b, w] of [[0.5, 4], [0.7, -4]]) { const [x, t] = [0.4, 0.9], K = Math.sqrt(15), p = K * x - w * t, re = Math.cos(t) + b * Math.cos(p), im = -Math.sin(t) + b * Math.sin(p), dr = -Math.sin(t) + w * b * Math.sin(p), di = -Math.cos(t) - w * b * Math.cos(p); near(fieldCharge(b, w, x, t), -(re * di - im * dr)); }
+  near(Math.min(...Array.from({ length: 4000 }, (_, i) => fieldCharge(0.625, 4, i / 1000, 0))), (1 - 0.625) * (1 - 2.5), 1e-3);
+});
+
+test('Statistical mechanics: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  near(Math.exp(logWays(3, 2)), 6); { let s = 0, m = 0; for (let q = 0; q <= 20; q++) { const w = Math.exp(sharedWays(1, q)); s += w; if (w > Math.exp(sharedWays(1, m))) m = q; } near(s / Math.exp(logWays(20, 20)), 1, 1e-9); assert.equal(m, 8); } assert.ok(sharedWays(100, 1000) - sharedWays(100, 800) < Math.log(1e-6));
+  near(upperLevel(4, 1 / Math.log(4)), 0.5); near(stateEntropy([0.25, 0.25, 0.25, 0.25]), Math.log(4));
+  for (const x of [0.25, 1, 2.5]) { const y = Math.exp(-x); let a = 0, b = 0; for (let n = 0; n < 200; n++) { a += y ** n; b += n * y ** n; } near(b / a, stateFilled('bose', x)); near(particleCounts('bose', x)[2], (y * y) / a); near(particleCounts('fermi', x)[1], stateFilled('fermi', x)); near(particleCounts('few', x)[1], stateFilled('few', x) * Math.exp(-stateFilled('few', x))); }
+  // A 3 × 3 torus is too small for a check, so compare the simulation far from the critical point with the exact mean.
+  near(isingSquare(1.5, false).reduce((a, b) => a + b, 0) / 576, isingMean(1.5), 0.02); near(isingMean(2), 0.9113, 1e-3); assert.equal(isingMean(2.3), 0);
+  assert.equal(fieldMeans(0.5, 0.2).length, 3); assert.equal(fieldMeans(0.5, 0.3).length, 1); assert.equal(fieldMeans(1, 0).length, 1); for (const m of fieldMeans(0.7, 0.05)) near(Math.tanh((m + 0.05) / 0.7), m);
+  near(Math.tanh(coarserCoupling(1, 0.8)), Math.tanh(0.8) ** 2); { let a = 0.1, b = 1; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (coarserCoupling(2, c) < c) a = c; else b = c; } near(a, 0.3047, 1e-3); near(2 * Math.tanh(4 * a), 1.68, 1e-2); near(Math.LN2 / Math.log(2 * Math.tanh(4 * a)), 1.34, 1e-2); }
+  // The tops of the distribution come near the solutions of the equation, and the variance is T times the answer.
+  { const z = crowdMeans(2000, 0.8, 0), top = z.reduce((a, b) => (b[1] > a[1] ? b : a))[0]; near(Math.abs(top), fieldMeans(0.8, 0)[2], 2e-3); const M = (h) => { let a = 0, b = 0, c = 0; for (const [m, y] of crowdMeans(100, 1.5, h)) { a += y; b += y * 100 * m; c += y * 1e4 * m * m; } return [b / a, c / a - (b / a) ** 2]; }; near((M(0.051)[0] - M(0.049)[0]) / 0.002, M(0.05)[1] / 1.5, 1e-2); }
+});
+
+test('Three-body problem: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), run = (f, x, t, n) => { const h = t / n, go = (a, b, k) => a.map((y, i) => y + k * b[i]); for (let i = 0; i < n; i++) { const a = f(x), b = f(go(x, a, h / 2)), c = f(go(x, b, h / 2)), d = f(go(x, c, h)); x = x.map((y, j) => y + (h * (a[j] + 2 * b[j] + 2 * c[j] + d[j])) / 6); } return x; };
+  // A changed triangle has close meetings: the energy must stay the same through them.
+  { const a = knownDance('triangle', 0.01), z = danceRun(a, danceRound.triangle); assert.equal(z.length, 49); for (const x of z) { near(trioEnergy(x), trioEnergy(a), 1e-5); near(trioSpin(x), trioSpin(a), 1e-6); } }
+  // Both dances come back after a round, keep energy and turning, and in the eight each body takes the next place after a third.
+  for (const k of ['eight', 'triangle']) { const a = knownDance(k, 0), b = run(trioPull, a, danceRound[k], 4000); a.forEach((x, i) => near(b[i], x, 1e-4)); near(trioEnergy(b), trioEnergy(a)); near(trioSpin(b), trioSpin(a)); } near(trioSpin(knownDance('eight', 0)), 0); near(trioEnergy(knownDance('triangle', 0)), -1.5);
+  { const a = knownDance('eight', 0), b = run(trioPull, a, danceRound.eight / 3, 2000); for (const i of [0, 2, 4]) assert.ok([0, 2, 4].some((j) => j !== i && Math.hypot(b[i] - a[j], b[i + 1] - a[j + 1]) < 1e-4)); }
+  // With short steps the energy stays, also when bodies come close, and shorter steps give the same places.
+  { const x = [-1, 0, 1, 0, 0.5, 1.5, 0, -0.5, 0, 0.5, 0, 0], a = trioFly(x, 0.01, 8), b = trioFly(x, 0.005, 8), c = trioFly(x, 0.3, 8), e = trioEnergy(x), l = (z) => z[z.length - 1]; near(trioEnergy(l(a)), e, 1e-3); assert.ok(Math.abs(trioEnergy(l(c)) - e) > 1); l(a).slice(0, 6).forEach((v, i) => near(v, l(b)[i], 0.01)); }
+  // The points of rest, the constant of Jacobi, and the border of stability of the triangle.
+  for (const m of [0.012, 0.1]) { const h = 1e-5, g = (x, y) => [(framePotential(m, [x + h, y]) - framePotential(m, [x - h, y])) / (2 * h), (framePotential(m, [x, y + h]) - framePotential(m, [x, y - h])) / (2 * h)]; for (const z of [...eulerPoints(m).map((x) => [x, 0]), [0.5 - m, Math.sqrt(3) / 2]]) for (const d of g(...z)) near(d, 0, 1e-5); const p = frameDrop(m, [0.6, 0.6], 6); for (const [x, y, a, b] of p) near((a * a + b * b) / 2 + framePotential(m, [x, y]), framePotential(m, [0.6, 0.6]), 2e-3); }
+  // The map keeps areas, its mirror is its inverse, and crossings appear only after the first loop.
+  { const k = 1.5, z = [0.3, 0.7], [a, b] = tangleStep(k, z), [c, d] = tangleStep(k, [b, a]); near(c, z[1]); near(d, z[0]); for (const [n, c0] of [[6, 0], [7, 1], [9, 9]]) { const y = tangleCurve(k, n); assert.equal(crossings(y, y.map(([u, v]) => [v, u])), c0); assert.equal(crossings(y, y, true), 0); } }
+  near(gapStrength((Math.sqrt(5) - 1) / 2), 0.381966); near(gapStrength(0.4), 0); assert.ok(gapsRest(0.025) > 1 - 2.74 * 0.025); assert.ok(gapsRest(0.025) < 0.94);
+  // At rest at the second point nothing moves, and small errors grow with the exponent sqrt(1 + 2 sqrt 7).
+  for (const v of hillMotion([hillPoint, 0, 0, 0])) near(v, 0); { const l = Math.sqrt(1 + 2 * Math.sqrt(7)); near(l ** 4 - 2 * l * l - 27, 0); near(58.13 / l, 23.2, 0.1); }
+});
+
+test('Dirac equation: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // H has the square k² + m², and the two vectors belong to the frequencies 5 and −5.
+  for (const k of [0, 1.5, 4]) for (const u of [[1, 0], [0.5, -2]]) spinorApply(k, spinorApply(k, u)).forEach((v, i) => near(v, (k * k + spinorMass ** 2) * u[i])); for (const w of [5, -5]) { const u = spinorVector(w); near(Math.hypot(...u), 1); spinorApply(4, u).forEach((v, i) => near(v, w * u[i])); }
+  // The rule for two letters agrees with the real 4 × 4 matrices.
+  { const c = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], O = [0, 0], E = [1, 0], P = { 1: [[E, O], [O, E]], X: [[O, E], [E, O]], Y: [[O, [0, -1]], [[0, 1], O]], Z: [[E, O], [O, [-1, 0]]] }, big = (s) => [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => c(P[s[0]][i >> 1][j >> 1], P[s[1]][i & 1][j & 1]))), mul = (a, b) => a.map((r) => b[0].map((_, j) => r.reduce((t, v, l) => { const z = c(v, b[l][j]); return [t[0] + z[0], t[1] + z[1]]; }, O))), all = [...'1XYZ'].flatMap((a) => [...'1XYZ'].map((b) => a + b));
+    for (const a of all) { mul(big(a), big(a)).forEach((r, i) => r.forEach((v, j) => near(Math.hypot(v[0] - (i === j ? 1 : 0), v[1]), 0))); for (const b of all) { const s = lettersCommute(a, b) ? 1 : -1, y = mul(big(b), big(a)); mul(big(a), big(b)).forEach((r, i) => r.forEach((v, j) => near(Math.hypot(v[0] - s * y[i][j][0], v[1] - s * y[i][j][1]), 0))); } }
+    const F = ['XX', 'XY', 'XZ', 'Z1', 'Y1']; for (const a of F) for (const b of F) assert.equal(lettersCommute(a, b), a === b); let most = 0; const grow = (S, i) => { most = Math.max(most, S.length); for (let j = i; j < 16; j++) if (S.every((s) => !lettersCommute(s, all[j]))) grow([...S, all[j]], j + 1); }; grow([], 0); assert.equal(most, 5); }
+  // The current stays between −ρ and ρ, one wave alone has the speed k/ω, and the pair of levels for g = 2.
+  for (const w of [5, -5]) for (const b of [0, 0.75, 1.5]) for (let x = 0; x < 1.6; x += 0.1) { const [r, j] = spinorFlow(w, b, x); assert.ok(r > 0 && Math.abs(j) <= r + 1e-12); } { const [r, j] = spinorFlow(5, 1e6, 0.3); near(j / r, 0.8, 1e-5); }
+  near(seaEnergy(4), 5); for (const n of [0, 1, 4]) near(spinLevel(1.5, 2, 1, n + 1), spinLevel(1.5, 2, -1, n)); near(spinLevel(3, 2, 1, 0), 0);
+});
+
+test('General relativity: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The tide 1/10 sideways and 2/10 upwards for small distances and times, and the energy of a falling ball.
+  { const A = fallTo([0, 0]), S = fallTo([0.01, 0]), U = fallTo([0, 0.01]), i = 8, t = 0.2; near((S[i][0] / 0.01 - 1) / (t * t / 2), -0.1, 1e-3); near(((U[i][1] - A[i][1]) / 0.01 - 1) / (t * t / 2), 0.2, 2e-3); const [x, y, a, b] = A.at(-1); near((a * a + b * b) / 2 - 100 / Math.hypot(x, y + 10), -10, 1e-6); }
+  // Light away from the hole: r + 2 ln|r − 2| ·2 grows with s, and inside every ship ends at r = 0.
+  { const zs = holeVoyage(3, 1), F = (r) => r + 4 * Math.log(Math.abs(r - 2)); for (const [r, s] of zs) near(F(r) - F(3), s, 2e-3); for (const r of [0.5, 1, 1.75]) for (const p of [0, 0.5, 1]) assert.equal(holeVoyage(r, p).at(-1)[0], 0); near(holeVoyage(4, 0.75).at(-1)[0], 4); assert.equal(outwardLight(2), 0); }
+  // The limits of the angular speed are the zeros of h, and both are positive in the ergosphere.
+  for (const a of [0.3, 0.9]) for (const r of [2, 1.96, 3, 5]) { const b = holeSpins(a, r); for (const w of b) near(1 - 2 / r + (4 * a * w) / r - (r * r + a * a + (2 * a * a) / r) * w * w, 0, 1e-9); assert.ok(r < 2 ? b[0] > 0 : b[0] <= 1e-12); } assert.equal(holeSpins(0.9, 1.1), null);
+  // Known ages: 2/3 with matter alone, 0.964 for our universe, and the end of a universe with much matter.
+  near(worldHistory(1, 0).age, 2 / 3, 1e-3); near(worldHistory(0.3, 0.7).age, 0.9641, 1e-3); near(worldHistory(0, 0).age, 1, 2e-3); assert.equal(worldHistory(0, 1).age, Infinity); { const { age, end, zs } = worldHistory(2, 0); near(age + end, 2 * Math.PI, 5e-3); near(Math.max(...zs.map((z) => z[1])), 2, 1e-3); }
+  for (let m = 0; m <= 20; m++) for (let l = 0; l <= 10; l++) assert.equal(worldHistory(m / 10, l / 10).age === Infinity, m === 0 && l === 10, `${m} ${l}`); for (let m = 0; m <= 20; m++) assert.equal(worldHistory(m / 10, 0).end < Infinity, m > 10);
+  near(waveRing(0.3, 0.3).turn, 22.5); near(waveRing(0, 0.4).turn, 45); near(waveRing(0.3, 0.4).size, 0.25);
+});
+
+test('Optimal control: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The car reaches the mark exactly if |x + 3v| ≤ 3, and from rest it can stop there only from |x| ≤ 2.
+  for (let x = -8; x <= 8; x++) for (let v = -4; v <= 4; v++) { assert.equal(carReach([x, v]) > 0, Math.abs(x + 3 * v) <= 3); if (!v) assert.equal(carReach([x, 0]) === 2, Math.abs(x) <= 2); } assert.deepEqual(driveCar([-2, 0], [1, 0, -1]).at(-1), [0, 0]);
+  // The formula for the cost of a path agrees with the integral.
+  for (const [e, b, s] of [[0.65, 0, 0], [0.3, 0.4, 4], [1, -0.5, 1]]) { let J = (s * e * e) / 2; const N = 4000; for (let i = 0; i < N; i++) { const t = (i + 0.5) / N, h = 1e-4; J += (pathBend(e, b, t) ** 2 + ((pathBend(e, b, t + h) - pathBend(e, b, t - h)) / (2 * h)) ** 2) / (2 * N); } near(J, pathToll(e, b, s), 1e-5); }
+  // Parking: the known times, and no start on a grid is faster than the bound for a rest at 0.
+  near(parkCar([-4, 0], 1, 2).stop, 0); near(parkCar([-4, 0], 1, 2).time, 4); near(parkCar([-0.5, -1], 1, 2).stop, 0); near(parkCar([-0.5, -1], 1, 2).time, 3); assert.equal(parkCar([0, 1], 1, 0).time, 1); assert.equal(parkCar([0, 1], -1, 0).stop, null);
+  // The best gain: no other one on a fine grid is cheaper, and the cost agrees with r·k.
+  for (const [r, k] of [[0.2, 5], [1, 3], [2.4, 2.5]]) { near(bestGain(r), k); near(gainBill(k, r), r * k); for (let q = 1.05; q < 9; q += 0.05) assert.ok(gainBill(q, r) >= gainBill(k, r) - 1e-12); }
+  // The road: the values from the end agree with all ways, and the greedy way costs 9.
+  { let low = Infinity; const walk = (c, r, s) => { if (c === 3) { low = Math.min(low, s); return; } for (const q of [r - 1, r, r + 1]) if (q >= 0 && q < 3) walk(c + 1, q, s + roadCells[c + 1][q]); }; for (let r = 0; r < 3; r++) walk(0, r, roadCells[0][r]); assert.equal(low, 7); assert.equal(Math.min(...[0, 1, 2].map((r) => roadCells[0][r] + roadRest(0, r))), 7); let r = 0, s = 1; for (let c = 1; c < 4; c++) { r = [r - 1, r, r + 1].filter((q) => q >= 0 && q < 3).sort((a, b) => roadCells[c][a] - roadCells[c][b])[0]; s += roadCells[c][r]; } assert.equal(s, 9); }
+  // The die: the chances add up to 1, and the best rules have the means 4.25 and 14/3.
+  { let two = 0, three = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { near(diceChances(3, a, b).reduce((x, y) => x + y), 1); two = Math.max(two, diceMean(diceChances(2, a, b))); three = Math.max(three, diceMean(diceChances(3, a, b))); } near(two, 4.25); near(three, 14 / 3); near(diceMean(diceChances(3, 5, 4)), 14 / 3); }
+});
+
+test('Game theory: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // Every order of striking out ends in row 2 with column B, the only cell of best answers.
+  { const ends = new Set(), go = (G) => { const next = [...'123ABC'].filter((k) => !G.includes(k) && gameWorse(G, k)); if (!next.length) ends.add([...'123ABC'].filter((k) => !G.includes(k)).join('')); for (const k of next) go([...G, k]); }; go([]); assert.deepEqual([...ends], ['2B']); const best = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (gameTable.every((r) => r[j][0] <= gameTable[i][j][0]) && gameTable[i].every((c) => c[1] <= gameTable[i][j][1])) best.push([i, j]); assert.deepEqual(best, [[1, 1]]); }
+  // The equilibria of the three games on the grid of tenths.
+  { const find = (g) => { const out = []; for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) if (gameRegret(g, i / 10, j / 10).every((x) => x < 1e-9)) out.push([i, j]); return out; }; assert.deepEqual(find('date'), [[0, 0], [6, 4], [10, 10]]); assert.deepEqual(find('coins'), [[5, 5]]); assert.deepEqual(find('crime'), [[0, 0]]); near(gamePay(gameSquare.date[0], 0.6, 0.4), 1.2); near(gamePay(gameSquare.date[1], 0.6, 0.4), 1.2); }
+  // The penalty: the best floor and the best roof are 67.
+  { const xs = Array.from({ length: 1001 }, (_, i) => i / 1000); near(Math.max(...xs.map(kickFloor)), 67); near(Math.min(...xs.map(kickRoof)), 67); near(kickFloor(0.4), 67); near(kickRoof(0.3), 67); assert.equal(kickFloor(1), gameKick[0]); assert.equal(kickRoof(0), gameKick[1]); }
+  gameShapley(gameGroups.band).forEach((x, i) => near(x, [5, 4, 3][i])); gameShapley(gameGroups.gloves).forEach((x, i) => near(x, [2, 2, 8][i])); gameShapley(gameGroups.vote).forEach((x) => near(x, 4));
+  // Which splits in whole coins no group wants to leave: several, one and none.
+  { const core = (g) => { let n = 0; const v = gameGroups[g]; for (let a = 0; a <= 12; a++) for (let b = 0; a + b <= 12; b++) { const c = 12 - a - b; if ([a, b, c, a + b, a + c, b + c].every((x, i) => x >= v[i])) n++; } return n; }; assert.ok(core('band') > 3); assert.equal(core('gloves'), 1); assert.equal(core('vote'), 0); }
+  for (let b = 0; b <= 10; b++) for (let r = 0; r <= 10; r++) assert.ok(bidGain('second', b, r) <= bidGain('second', 6, r)); assert.equal(bidGain('own', 4, 3), 2);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
@@ -232,6 +423,204 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('spectral graph theory: eigenvalues, cuts, walks, groups', () => {
+  const { fiedler, CUBIC, TRIPLE, WALKS, apart, applied, best, embedding, energy, groups, pace, ratio, steady, walk } = SPECTRAL, { complete, cycle, degrees, eigen, laplacian, pieces, sides } = GRAPHS;
+  const near = (a, b, e = 1e-8) => assert.ok(Math.abs(a - b) < e, a + ' ' + b);
+  // Known spectra, and eigenvectors that are orthonormal.
+  for (const n of [3, 5, 6, 8]) { eigen(laplacian(n, cycle([...Array(n).keys()]))).values.forEach((v, i) => near(v, Array.from({ length: n }, (_, k) => 2 - 2 * Math.cos((2 * Math.PI * k) / n)).sort((a, b) => a - b)[i])); eigen(laplacian(n, complete([...Array(n).keys()]))).values.forEach((v, i) => near(v, i ? n : 0)); }
+  const graphs = Array.from({ length: 80 }, (_, s) => complete([0, 1, 2, 3, 4, 5]).filter((__, i) => ((s * 7919 + 13) * (i + 3) * 31) % 97 < 40 + (s % 30)));
+  for (const E of graphs) {
+    const M = laplacian(6, E), { values, vectors } = eigen(M), f = [1, 3, 0, 2, 2, 1];
+    vectors.forEach((u, i) => { M.forEach((r, k) => near(r.reduce((s, x, j) => s + x * u[j], 0), values[i] * u[k], 1e-6)); vectors.forEach((w, j) => near(u.reduce((s, x, k) => s + x * w[k], 0), +(i === j), 1e-6)); });
+    // Zeros count components; Lf and the energy; the largest eigenvalue 2 needs two sides.
+    assert.equal(values.filter((v) => v < 1e-7).length, pieces(6, E)); near(applied(f, E).reduce((s, x, i) => s + x * f[i], 0), energy(f, E)); assert.equal(applied(f, E).reduce((s, x) => s + x, 0), 0);
+    const nu = eigen(laplacian(6, E, true)).values; if (pieces(6, E) === 1) assert.equal(Math.abs(nu[5] - 2) < 1e-7, sides(6, E) !== null); assert.ok(nu[5] < 2 + 1e-9);
+    if (pieces(6, E) === 1) assert.ok(values[1] / 2 <= best(6, E) + 1e-9);
+  }
+  // Cheeger's inequality on the two cubic graphs, and the lower bound 1 for the second one.
+  for (const E of Object.values(CUBIC)) { const l = eigen(laplacian(8, E)).values[1], h = best(8, E); assert.ok(l / 2 <= h + 1e-9 && h <= Math.sqrt(6 * l)); assert.ok(degrees(8, E).every((x) => x === 3)); }
+  near(best(8, CUBIC.neck), 0.5); near(best(8, CUBIC.cross), 1); near(ratio(8, CUBIC.neck, (i) => i < 4), 0.5);
+  // Walks: the steady distribution stays, the bound of the theorem holds, and the cycle of six never gets below 1/2.
+  for (const { n, E } of Object.values(WALKS)) for (const p of [false, true]) for (let t = 0; t <= 20; t++) { const pi = steady(n, E), d = apart(walk(n, E, t, p), pi); near(walk(n, E, t, p).reduce((s, x) => s + x, 0), 1); assert.ok(d <= pace(n, E, p) ** t / (2 * Math.sqrt(pi[0])) + 1e-9); if (n === 6 && E.length === 6 && !p) assert.ok(d >= 0.5 - 1e-9); }
+  // Two components: the Fiedler vector has the sum 0 and one sign on each of them.
+  { const { values, vectors } = fiedler(6, [...complete([0, 1, 2]), ...complete([3, 4, 5])]); near(values[1], 0); near(vectors[1].reduce((t, x) => t + x, 0), 0); assert.ok(vectors[1][0] * vectors[1][5] < -1e-3); }
+  // Three triangles are found, and without the edges between them each one is a point.
+  const g = groups(embedding(9, TRIPLE).at); assert.deepEqual(g.map((x, i) => x === g[3 * Math.floor(i / 3)]), Array(9).fill(true)); assert.equal(new Set(g).size, 3);
+  const z = embedding(9, TRIPLE.slice(0, 9)); assert.ok(z.values[2] < 1e-9 && z.values[3] > 1); for (const i of [1, 2, 4, 5, 7, 8]) near(Math.hypot(z.at[i][0] - z.at[3 * Math.floor(i / 3)][0], z.at[i][1] - z.at[3 * Math.floor(i / 3)][1]), 0, 1e-7);
+});
+
+test('complexity theory: growth, witnesses, clauses for gates, cliques, a game, the diagonal', () => {
+  const { FORMULAS, GATES, NUMBERS, TIMES, bits, clauseGraph, flipped, game, holds, total } = COMPLEXITY, yes = (m, k) => !!((m >> k) & 1);
+  for (let n = 10; n <= 60; n++) assert.ok(TIMES.power(n) > TIMES.cube(n)); assert.ok(TIMES.power(9) < TIMES.cube(9)); assert.ok(2 ** 29 <= 1e9 && 2 ** 30 > 1e9 && 2 ** 39 <= 1e12 && 2 ** 40 > 1e12);
+  const sums = Array.from({ length: 64 }, (_, m) => total(NUMBERS.map((__, i) => yes(m, i)))); assert.equal(sums.filter((s) => s === 38).length, 2); assert.ok(!sums.includes(39)); assert.equal(NUMBERS.reduce((s, x) => s + bits(x), 0) + bits(38), 31); assert.equal(bits(39), bits(38));
+  // The clauses are true exactly for correct computations.
+  for (let m = 0; m < 64; m++) { const v = Object.fromEntries([...'xyzgho'].map((s, i) => [s, yes(m, i)])); assert.equal(GATES.every((c) => holds(c, v)), v.g === (v.x && v.y) && v.h === !v.z && v.o === (v.g && v.h)); }
+  // The largest clique is the largest number of clauses that are true together.
+  for (const F of Object.values(FORMULAS)) {
+    const { at, E } = clauseGraph(F), n = at.length; let clique = 0, most = 0;
+    for (let m = 0; m < 2 ** n; m++) { const S = at.map((_, i) => i).filter((i) => yes(m, i)); if (S.every((i, k) => S.slice(k + 1).every((j) => E.some(([p, q]) => p === i && q === j)))) clique = Math.max(clique, S.length); }
+    for (let m = 0; m < 8; m++) { const v = { a: yes(m, 0), b: yes(m, 1), c: yes(m, 2) }; most = Math.max(most, F.filter((c) => holds(c, v)).length); }
+    assert.equal(clique, most);
+  }
+  assert.deepEqual(Object.values(FORMULAS).map((F) => F.length), [3, 4]);
+  // The game: at least two ends for a win, at most four without one.
+  let few = 8, many = 0; for (let m = 0; m < 256; m++) { const L = Array.from({ length: 8 }, (_, i) => yes(m, i)), k = L.filter(Boolean).length; assert.equal(game(L).top, [0, 1].some((a) => [0, 1].every((b) => [0, 1].some((c) => L[4 * a + 2 * b + c])))); if (game(L).top) few = Math.min(few, k); else many = Math.max(many, k); } assert.deepEqual([few, many], [2, 4]);
+  for (let m = 0; m < 512; m++) { const T = [0, 1, 2].map((i) => [0, 1, 2].map((j) => yes(m, 3 * i + j))), D = flipped(T); assert.ok(T.every((r) => r.some((q, j) => q !== D[j]))); }
+});
+
+test('ZFC: finite sets, ordinals, sums, rules for counting and choosing, axioms below a height', () => {
+  const { ALEPHS, FAMILIES, FIVE, RULES, STAGES, STEPS, axioms, elements, leaves, make, ordinal, rank, rule, sum, written } = ZFC, bit = (m, i) => !!((m >> i) & 1);
+  assert.deepEqual(FIVE.map((s) => elements(s).length), [0, 1, 2, 3, 1]); assert.equal(STEPS.power(FIVE[1]), FIVE[2]); assert.equal(elements(STEPS.power(FIVE[2])).length, 4); assert.ok(elements(STEPS.power(FIVE[2])).includes(FIVE[4])); assert.equal(STEPS.union(FIVE[3]), FIVE[2]); assert.equal(STEPS.union(FIVE[0]), FIVE[0]); assert.equal(make([FIVE[1], FIVE[0], FIVE[1]]), FIVE[2]); assert.deepEqual([rank(FIVE[3]), leaves(FIVE[3])], [3, 4]);
+  // Of the 32 sets only 0, 1, 2, 3 and 4 are ordinals, and none of them contains {1}.
+  const good = Array.from({ length: 32 }, (_, m) => FIVE.map((__, i) => bit(m, i))).filter((on) => { const r = ordinal(on); return r.transitive && r.ordered; }); assert.deepEqual(good.map((on) => on.map(Number).join('')).sort(), ['00000', '10000', '11000', '11100', '11110']);
+  const w = Infinity; assert.equal(written(sum([1, 2, w])), 'ω'); assert.equal(written(sum([w, 1, 2])), 'ω + 3'); assert.equal(written(sum([w, 1, w])), 'ω·2'); assert.equal(written(sum([0, 0, 0])), '0'); for (const a of [0, 1, 2, w]) for (const b of [0, 1, 2, w]) assert.notEqual(written(sum([a, b, 1])), 'ω');
+  // The rules that are bijections, by the residues.
+  const all = [1, 2, 3].flatMap((a) => [0, 1, 2].flatMap((b) => [1, 2, 3].flatMap((c) => [0, 1, 2].map((d) => [a, b, c, d])))); assert.deepEqual(all.filter((r) => rule(r).twice === undefined && rule(r).missed === undefined), [[2, 0, 2, 1], [2, 1, 2, 0]]);
+  for (const r of all) if (rule(r).twice === undefined) assert.ok(r[0] === r[2] && r[0] > 1);
+  const works = (f, q) => FAMILIES[f].filter((s) => RULES[q](s) !== null).length; assert.deepEqual(['natural', 'whole', 'real'].map((f) => ['least', 'near', 'middle'].map((q) => works(f, q))), [[3, 3, 0], [1, 3, 0], [0, 1, 2]]);
+  assert.equal(ALEPHS.filter((a) => a.limit).length, 1); assert.deepEqual(STAGES.map((_, i) => Object.values(axioms(i)).filter((x) => !x).length), [4, 1, 3, 1, 0]);
+});
+
+test('probabilistic method: good orders, one-coloured sets, cuts, faults, a circle of sets, a growing graph, tails', () => {
+  const { NET, PETERSEN, SETS, alike, below, coins, expected, lines, numbers, plain, tails, triangles, within } = CHANCE, bit = (m, i) => !!((m >> i) & 1), { components } = GRAPHS;
+  const orders = Array.from({ length: 64 }, (_, m) => lines([0, 1, 2, 3, 4, 5].map((i) => bit(m, i))).length); assert.equal(orders.reduce((s, x) => s + x, 0) / 64, 3); assert.deepEqual([...new Set(orders)].sort(), [1, 3, 5]);
+  assert.deepEqual([3, 4, 5, 6].map((k) => { let n = 3; while (alike(n + 1, k) < 1) n++; return n; }), [3, 6, 11, 17]); assert.equal(alike(5, 3), 2.5); assert.equal(alike(11, 5), 462 / 512);
+  // The expected cut is the mean over all ways to place the free vertices, and one side never makes it smaller.
+  const cuts = Array.from({ length: 64 }, (_, m) => expected([0, 1, 2, 3, 4, 5].map((i) => +bit(m, i)))); assert.equal(cuts.reduce((s, x) => s + x, 0) / 64, NET.length / 2); assert.equal(Math.max(...cuts), 6); assert.ok(cuts.includes(2));
+  for (let q = 0; q < 729; q++) { const S = [0, 1, 2, 3, 4, 5].map((i) => [0, 1, null][Math.floor(q / 3 ** i) % 3]), E = expected(S); S.forEach((x, i) => { if (x === null) { const [a, b] = [0, 1].map((s) => expected(S.map((y, k) => (k === i ? s : y)))); assert.equal((a + b) / 2, E); } }); }
+  assert.equal(PETERSEN.length, 15); let top = 0; for (let m = 0; m < 1024; m++) { const S = Array.from({ length: 10 }, (_, i) => i).filter((i) => bit(m, i)); top = Math.max(top, S.length - within(S).length); } assert.equal(top, 4);
+  // A set of the circle shares points with two others; the least number of yellow points without a bad set is 2; A yellow and B blue never happens.
+  assert.deepEqual(SETS.map((s) => SETS.filter((r) => r !== s && r.some((i) => s.includes(i))).length), [2, 2, 2, 2]); let few = 12, bad = 0; for (let m = 0; m < 4096; m++) { const c = Array.from({ length: 12 }, (_, i) => bit(m, i)), b = plain(c); if (b[0]) bad++; if (!b.some(Boolean)) few = Math.min(few, c.filter(Boolean).length); assert.ok(!(SETS[0].every((i) => c[i]) && SETS[1].every((i) => !c[i]))); } assert.equal(few, 2); assert.equal(bad / 4096, 1 / 16);
+  // More edges for a larger p, and the goals can be met.
+  for (const s of [1, 2, 3]) { const U = numbers(s); assert.equal(U.length, 190); let last = 0; for (let q = 0; q <= 30; q++) { const t = triangles(below(U, q / 100)).length; assert.ok(t >= last); last = t; } assert.equal(new Set(components(20, below(U, 0.3))).size, 1); } { const E = below(numbers(2), 0.09); assert.ok(E.length >= 15 && !triangles(E).length); }
+  for (const n of [20, 50, 100]) { let all = 0; for (let k = 0; k <= n; k++) all += coins(n, k); assert.ok(Math.abs(all - 1) < 1e-9); for (let t = 1; t <= 20; t++) { const r = tails(n, t); assert.ok(r.exact <= r.chebyshev + 1e-12 && r.exact <= r.hoeffding); } } assert.ok(tails(100, 14).hoeffding < 0.05 && tails(100, 13).hoeffding > 0.05); assert.ok(tails(100, 7).chebyshev < tails(100, 7).hoeffding);
+});
+
+test('enumerative combinatorics: stars and bars, regions, inverse series, swaps, mirror images, triangulations and paths', () => {
+  const { SERIES, TERMS, counted, cycles, descents, flip, heights, inversions, mirror, parts, product, toDiagonals, toPath, touch, triangles, turn, turns } = COUNTING, bits = (m, n) => Array.from({ length: n }, (_, i) => !!((m >> i) & 1));
+  const rows = Array.from({ length: 64 }, (_, m) => parts(bits(m, 6))); assert.equal(new Set(rows.map(String)).size, 64); assert.equal(rows.filter((p) => p.length === 3).length, 15); assert.equal(rows.filter((p) => p.length === 4).length, 20); for (const p of rows) assert.equal(p.reduce((a, b) => a + b, 0) + p.length - 1, 6);
+  // The only sums of terms that count each region once, or only the outer region of A.
+  const pow = (n, k, f) => { for (let q = 0; q < k ** n; q++) f(Array.from({ length: n }, (_, i) => Math.floor(q / k ** i) % k)); }, once = [], outer = []; pow(7, 3, (t) => { const k = t.map((x) => x - 1), r = counted(k); if (r.every((x) => x === 1)) once.push(k); if (r.every((x, i) => x === (i ? 0 : 1))) outer.push(k); }); assert.deepEqual(once, [[1, 1, 1, -1, -1, -1, 1]]); assert.deepEqual(outer, [[1, 0, 0, -1, -1, 0, 1]]); assert.equal(TERMS.length, 7);
+  const good = { one: [], fib: [], late: [] }; pow(4, 5, (t) => { const b = t.map((x) => x - 2); for (const a in good) if (product(SERIES[a], b).every((x, i) => x === (i ? 0 : 1))) good[a].push(b.join()); }); assert.deepEqual(good, { one: ['1,-1,0,0'], fib: ['1,-1,-1,0'], late: [] });
+  // The product formulas for inversions and cycles, the Eulerian numbers, and what a swap changes.
+  const perms = (a) => (a.length < 2 ? [a] : a.flatMap((x, i) => perms(a.filter((_, k) => k !== i)).map((p) => [x, ...p]))), S4 = perms([1, 2, 3, 4]), tally = (f, n) => Array.from({ length: n }, (_, k) => S4.filter((p) => f(p) === k).length); assert.deepEqual(tally(inversions, 7), [1, 3, 5, 6, 5, 3, 1]); assert.deepEqual(tally((p) => cycles(p).length, 5), [0, 6, 11, 6, 1]); assert.deepEqual(tally(descents, 4), [1, 11, 11, 1]);
+  for (const p of S4) for (let i = 0; i < 3; i++) { const q = p.map((x, k) => (k === i ? p[i + 1] : k === i + 1 ? p[i] : x)); assert.equal(Math.abs(inversions(q) - inversions(p)), 1); assert.equal(Math.abs(cycles(q).length - cycles(p).length), 1); }
+  // Partitions in the box of 5 × 5: a tap keeps the shape, the mirror image twice leads back.
+  const seen = new Set(['']), todo = [[]]; while (todo.length) { const l = todo.pop(); assert.deepEqual(mirror(mirror(l)), l); assert.ok(l.every((x, i) => !i || l[i - 1] >= x)); for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const m = touch(l, r, c); assert.equal((m[r] ?? 0) > c, !((l[r] ?? 0) > c)); if (!seen.has(m.join())) { seen.add(m.join()); todo.push(m); } } } assert.equal(seen.size, 252);
+  // Both round trips, for all 14 triangulations and paths, and a change on either side stays inside.
+  const words = Array.from({ length: 256 }, (_, m) => bits(m, 8).map((b) => (b ? 'U' : 'D')).join('')).filter((w) => heights(w).every((h) => h >= 0) && heights(w)[8] === 0); assert.equal(words.length, 14); const all = words.map((w) => toDiagonals(w)); assert.equal(new Set(all.map((D) => [...D].sort().join())).size, 14);
+  words.forEach((w, i) => { const D = all[i], inner = new Set(D.join('')).size === 3, zeros = heights(w).slice(1, 8).filter((h) => !h).length; assert.equal(D.length, 3); assert.equal(toPath(D), w); assert.equal(triangles(D).length, 4); assert.ok(!(inner && zeros === 3)); assert.equal(D.filter((d) => d.includes('5')).length, zeros); if (zeros === 3) assert.ok(D.every((d) => d.includes('5'))); if (w.startsWith('UUUU')) assert.ok(D.every((d) => d.includes('0'))); for (const d of D) { const E = flip(D, d); assert.ok(words.includes(toPath(E))); assert.equal(toPath(flip(E, E.find((x) => !D.includes(x)))), w); } for (let k = 1; k < 8; k++) if (turns(w, k)) assert.ok(words.includes(turn(w, k))); });
+  assert.equal(all.filter((D) => new Set(D.join('')).size === 3).length, 2);
+});
+
+test('type theory: terms, sizes of Π and Σ, transport, the swap of two names, open loops', () => {
+  const { EDGES, GIVEN, PATHS, apply, carry, shape, sizes, swapped, typeName } = TYPE;
+  // All terms that can be built in four rounds: none has type A, and C and g (g (f a)) are reached.
+  let all = GIVEN.slice(); for (let i = 0; i < 4; i++) { const more = all.flatMap((x) => all.map((y) => apply(x, y)).filter(Boolean)); all = [...new Map([...all, ...more].map((x) => [x.s, x])).values()].slice(0, 400); } assert.deepEqual(all.filter((x) => x.t === 'A').map((x) => x.s), ['a']); assert.ok(all.some((x) => x.t === 'C' && x.s === 'h a (f a)')); assert.ok(all.some((x) => x.t === 'B' && x.s === 'g (g (f a))')); assert.equal(typeName(GIVEN[3].t), 'A → B → C');
+  const six = new Set(); for (let q = 0; q < 125; q++) { const n = [q % 5, Math.floor(q / 5) % 5, Math.floor(q / 25)], { pi, sigma } = sizes(n); assert.ok(!(pi && !sigma)); if (pi === 6 && sigma === 6) six.add([...n].sort().join()); } assert.deepEqual([...six], ['1,2,3']);
+  // Back along a path undoes it; without r the point over a never changes; one round adds one.
+  for (const s in PATHS) for (let x = 0; x < 3; x++) assert.deepEqual(carry(carry([PATHS[s].from, x], s), s + '-'), [PATHS[s].from, x]); const near = new Set(), todo = [[0, 0]]; while (todo.length) { const z = todo.pop(); if (near.has(z.join())) continue; near.add(z.join()); for (const s of ['p', 'q', 'p-', 'q-']) { const w = carry(z, s); if (w) todo.push(w); } } assert.deepEqual([...near].sort(), ['0,0', '1,0', '2,0']); assert.deepEqual(['p', 'q', 'r'].reduce(carry, [0, 0]), [0, 1]); assert.deepEqual(['r-', 'q-', 'p-'].reduce(carry, [0, 0]), [0, 2]);
+  let same = 0; for (let q = 0; q < 16; q++) { const t = [0, 1, 2, 3].map((i) => (q >> i) & 1), u = swapped(t); assert.deepEqual(swapped(u), t); assert.equal(t[1] === t[2], u[1] === u[2]); if (t[0] === 1 && t.join() === u.join()) { same++; assert.ok(t[3] === 0 && t[1] !== t[2]); } } assert.equal(same, 2); assert.deepEqual(swapped([0, 0, 0, 1]), [0, 1, 1, 1]);
+  for (let q = 0; q < 32; q++) for (const full of [false, true]) { const E = [0, 1, 2, 3, 4].map((i) => !!((q >> i) & 1)); if (full && !(E[0] && E[1] && E[2])) continue; const s = shape(E, full); assert.ok(s.loops >= 0 && s.pieces >= 1); if (q === 31) assert.equal(s.loops, full ? 1 : 2); if (E.filter(Boolean).length === 4 && s.pieces === 1 && full) assert.equal(s.loops, 0); } assert.equal(EDGES.length, 5);
+});
+
+test('computability: adding one, the diagonal, four programs, tiles, signs as numbers', () => {
+  const { PROGRAMS, START, TILES, code, decode, other, step, trace, words } = MACHINE;
+  for (let n = 0; n < 16; n++) { let r = START(n.toString(2).padStart(4, '0')); while (!r.done) r = step(r); assert.equal(parseInt(r.tape.join(''), 2), n + 1); assert.ok(r.steps <= 5); assert.equal(r.steps, 1 + [...n.toString(2).padStart(4, '0').matchAll(/1+$/g)].join('').length); }
+  for (let q = 0; q < 200; q++) { const T = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => (((q + 3) * (5 * i + j + 7) * 7919) >> 4) % 2 === 1)), D = other(T); T.forEach((r, i) => assert.notEqual(D[i], r[i])); }
+  assert.deepEqual(trace(0, 9).l, [8, 4, 2, 1]); assert.ok(trace(0, 3).end && trace(3, 7).end && !trace(3, 6).end); assert.ok(trace(1, 3).again && !trace(1, 2).again); const c = trace(2, 30); assert.ok(!c.end && !c.again && c.l.every((x) => x % 2 === 0)); assert.equal(PROGRAMS.length, 4);
+  // All rows of tiles with at most 12 letters in each line.
+  const found = {}; for (const set in TILES) { found[set] = []; const go = (row) => { const [u, l] = words(set, row); if (Math.max(u.length, l.length) > 12) return; if (row.length && u === l) found[set].push(row.join('')); const m = Math.min(u.length, l.length); if (u.slice(0, m) === l.slice(0, m)) TILES[set].forEach((_, i) => go([...row, i])); }; go([]); } assert.deepEqual(found, { one: ['10213'], two: [], three: ['1002'] }); for (const [u, l] of TILES.two) assert.ok(u.length > l.length);
+  // Different rows have different numbers, and decode is the way back.
+  const seen = new Set(), rec = (l) => { if (l.length) { const n = code(l); assert.ok(!seen.has(n)); seen.add(n); assert.deepEqual(decode(n), l); } if (l.length < 4) for (const s of [1, 2, 3, 4]) rec([...l, s]); }; rec([]); assert.equal(code([1, 3, 1]), 270); assert.deepEqual(decode(360), [3, 2, 1]); assert.equal(decode(100), null);
+});
+
+test('graph theory: pairs of graphs, roads, codes of trees, the house, crossings, greedy colouring, jobs', () => {
+  const { CROWN, DRAWN, HOUSE, PAIRS, ROADS, TEAMS, agree, crossings, greedy, jobs, onCycle, treeOf, used } = NETWORK, { complete, components, cycle, degrees, edge, joined, neighbours, pieces } = GRAPHS;
+  const orders = (l) => (l.length ? l.flatMap((x, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])) : [[]]), all = (n) => orders(Array.from({ length: n }, (_, i) => i));
+  // The first and the third pair are isomorphic, the second is not; no pair agrees at the beginning.
+  for (const [set, same] of [['one', true], ['two', false], ['three', true]]) { const { E, F, at, to } = PAIRS[set], n = at.length; assert.equal(to.length, n); assert.equal(E.length, F.length); assert.deepEqual(degrees(n, E).sort(), degrees(n, F).sort()); assert.ok(agree(E, F, all(n)[0]) < F.length); assert.equal(all(n).some((p) => agree(E, F, p) === F.length), same); }
+  // Six vertices: how many graphs with the degrees of the goals.
+  const six = complete([0, 1, 2, 3, 4, 5]); let two = 0, list = 0; for (let m = 0; m < 2 ** 15; m++) { const E = six.filter((_, i) => (m >> i) & 1), d = degrees(6, E); assert.equal(d.filter((x) => x % 2).length % 2, 0); if (d.every((x) => x === 2) && pieces(6, E) === 2) two++; if ([...d].sort().join('') === '122333') list++; } assert.equal(two, 10); assert.ok(list > 0);
+  // The roads: one bridge; at least five are needed, and five never keep a cycle.
+  assert.deepEqual(ROADS.filter((e) => !onCycle(6, ROADS, e)), [[4, 5]]); for (let m = 0; m < 256; m++) { const E = ROADS.filter((_, i) => (m >> i) & 1); if (E.length && pieces(6, E) === 1) { assert.ok(E.length >= 5); assert.equal(E.length > 5, E.some((e) => onCycle(6, E, e))); } }
+  // Each code gives another tree, and the degree is one more than the number of times in the code.
+  const trees = new Set(); for (let m = 0; m < 125; m++) { const c = [m % 5, Math.floor(m / 5) % 5, Math.floor(m / 25)], E = treeOf(c); assert.equal(E.length, 4); assert.equal(pieces(5, E), 1); degrees(5, E).forEach((x, i) => assert.equal(x, 1 + c.filter((y) => y === i).length)); trees.add(E.map(String).sort().join(' ')); } assert.equal(trees.size, 125); assert.deepEqual(treeOf([2, 2, 3]).map(String).sort(), ['0,2', '1,2', '2,3', '3,4']);
+  // The house: 88 trails with a given direction, all between a and b; it has a Hamilton cycle.
+  let trails = 0; const go = (w) => { if (used(w).length === 8) { trails++; assert.deepEqual([w[0], w[8]].sort(), [0, 1]); return; } for (const j of neighbours(5, HOUSE)[w[w.length - 1]]) if (!joined(used(w), w[w.length - 1], j)) go([...w, j]); }; for (let i = 0; i < 5; i++) go([i]); assert.equal(trails, 88);
+  // Good drawings of the cube and of K5 without an edge; K3,3 always has a crossing (random places).
+  assert.equal(crossings([[-2, -1.5], [2, -1.5], [2, 1.5], [-2, 1.5], [-1, -0.5], [1, -0.5], [1, 0.5], [-1, 0.5]], DRAWN.cube.E).length, 0); assert.equal(crossings([[0, -0.25], [0, 1.75], [-2, -1.5], [2, -1.5], [0, 0.5]], DRAWN.five.E).length, 0); for (const g of Object.values(DRAWN)) assert.ok(crossings(g.at, g.E).length > 0);
+  let r = 7; const rand = (n) => { r = (r * 48271) % 2147483647; return r % n; }; for (let q = 0; q < 3000; q++) assert.ok(crossings(Array.from({ length: 6 }, () => [rand(23) / 4 - 2.75, rand(15) / 4 - 1.75]), DRAWN.three.E).length > 0); assert.equal(crossings([[0, 0], [1, 0], [2, 0]], [[0, 1], [0, 2]]).length, 1); assert.equal(crossings([[0, 0], [2, 0], [1, 0], [1, 1]], [[0, 1], [2, 3]]).length, 1);
+  // All orders of the two rows need 2, 3 or 4 colours, and neighbours always differ.
+  const seen = new Set(); for (const o of all(8)) { const c = greedy(8, CROWN, o); seen.add(Math.max(...c)); } assert.deepEqual([...seen].sort(), [2, 3, 4]); assert.ok(CROWN.every(([i, j]) => { const c = greedy(8, CROWN, [0, 4, 1, 5, 2, 6, 3, 7]); return c[i] !== c[j]; }));
+  // The first team can be served, the second not, and there only one group is larger than its set of jobs.
+  const best = (can) => Math.max(...all(4).map((p) => p.filter((j, i) => can[i].includes(j)).length)), short = (can) => Array.from({ length: 16 }, (_, m) => [0, 1, 2, 3].filter((i) => (m >> i) & 1)).filter((g) => jobs(can, g).length < g.length); assert.equal(best(TEAMS.first), 4); assert.equal(best(TEAMS.second), 3); assert.deepEqual(short(TEAMS.first), []); assert.deepEqual(short(TEAMS.second), [[0, 1, 3]]);
+  assert.equal(components(5, cycle([0, 1, 2])).length, 5); assert.deepEqual(edge(3, 1), [1, 3]);
+});
+
+test('order theory: divisors, joins, the distributive law, chains that cover, subsets, Möbius values, fixed points', () => {
+  const { POSETS, SETS, antichain, chain, climb, fixed, join, loose, meet, moebius, monotone, needless, order, size, sums, through, uppers } = ORDER;
+  const subsets = (n) => Array.from({ length: 2 ** n }, (_, m) => Array.from({ length: n }, (__, i) => i).filter((i) => (m >> i) & 1)), L = Object.fromEntries(Object.entries(POSETS).map(([k, p]) => [k, order(p.names.length, p.up)]));
+  // The order of the divisors is divisibility, meets are gcd and joins lcm, and the pictures have no needless line and always go up.
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a); for (const k of ['sixty', 'thirty', 'twelve']) { const v = POSETS[k].names.map(Number); v.forEach((a, i) => v.forEach((b, j) => { assert.equal(L[k][i][j], b % a === 0); assert.equal(v[meet(L[k], i, j)], gcd(a, b)); assert.equal(v[join(L[k], i, j)], (a * b) / gcd(a, b)); })); } for (const p of Object.values(POSETS)) { assert.deepEqual(needless(p.names.length, p.up), []); for (const [i, j] of p.up) assert.ok(p.at[i][1] < p.at[j][1]); }
+  const S = subsets(12); assert.equal(Math.max(...S.filter((s) => chain(L.sixty, s)).map((s) => s.length)), 5); assert.equal(Math.max(...S.filter((s) => antichain(L.sixty, s)).map((s) => s.length)), 4); assert.equal(S.filter((s) => s.length === 4 && antichain(L.sixty, s)).length, 1);
+  // Six points in four rows: all sets of lines.
+  const level = [0, 1, 1, 2, 2, 3], lines = level.flatMap((a, i) => level.flatMap((b, j) => (a < b ? [[i, j]] : []))), full = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 5], [4, 5]], pairs = level.flatMap((_, i) => level.map((__, j) => [i, j])); assert.equal(lines.length, 13);
+  const lattice = (T) => pairs.every(([i, j]) => join(T, i, j) >= 0 && meet(T, i, j) >= 0); assert.equal(full.filter((e) => lattice(order(6, full.filter((f) => f !== e)))).length, 4); assert.ok(!lattice(order(6, full)));
+  for (const s of subsets(13)) { const T = order(6, s.map((i) => lines[i])), two = uppers(T, 1, 2).length > 1; if (two) assert.ok(s.length >= 4); if (T.every((r) => r[5]) && pairs.every(([i, j]) => meet(T, i, j) >= 0)) assert.ok(lattice(T)); }
+  // The distributive law.
+  for (const [k, n] of [['thirty', 0], ['diamond', 6], ['pentagon', 2]]) { const T = L[k], I = T.map((_, i) => i); assert.equal(I.flatMap((x) => I.flatMap((y) => I.filter((z) => meet(T, x, join(T, y, z)) !== join(T, meet(T, x, y), meet(T, x, z))))).length, n); }
+  // Eight elements: three chains and four antichains are enough, and the longest chain is a bad beginning.
+  const least = (good, all) => { const parts = subsets(8).filter((s) => s.length && good(L.rows, s)); const go = (rest) => { if (!rest.length) return 0; let b = 9; for (const p of parts) if (p.includes(rest[0]) && p.every((x) => rest.includes(x))) b = Math.min(b, 1 + go(rest.filter((x) => !p.includes(x)))); return b; }; return go(all); }, eight = [0, 1, 2, 3, 4, 5, 6, 7];
+  assert.equal(least(chain, eight), 3); assert.equal(least(antichain, eight), 4); const long = subsets(8).filter((s) => s.length === 4 && chain(L.rows, s)); assert.deepEqual(long, [[0, 1, 4, 5]]); assert.equal(least(chain, eight.filter((i) => !long[0].includes(i))), 3); assert.ok(antichain(L.rows, [0, 3, 6]));
+  // Families of subsets of a set with four elements: every antichain.
+  let most = 0, mixed = 0; const grow = (F, k) => { if (F.length) { most = Math.max(most, F.length); const t = F.reduce((s, m) => s + through(m), 0); assert.ok(t <= 24); if (new Set(F.map(size)).size > 1) { mixed = Math.max(mixed, F.length); if (F.length === 4) assert.equal(t, 18); } } for (let i = k; i < 16; i++) if (loose([...F, SETS[i]])) grow([...F, SETS[i]], i + 1); }; grow([], 0); assert.deepEqual([most, mixed], [6, 4]); assert.deepEqual([0, 1, 3, 7, 15].map(through), [24, 6, 4, 6, 24]);
+  assert.deepEqual(moebius(L.twelve).map((x) => x + 0), [1, -1, -1, 0, 1, 0]); assert.deepEqual(moebius(L.diamond), [1, -1, -1, -1, 2]); for (const k of ['twelve', 'diamond', 'thirty', 'sixty']) assert.ok(sums(L[k], moebius(L[k])).every((x, i) => x === (i ? 0 : 1)));
+  // All maps on six numbers.
+  for (let m = 0; m < 6 ** 6; m++) { const f = Array.from({ length: 6 }, (_, i) => Math.floor(m / 6 ** i) % 6); if (monotone(f)) { const F = fixed(f), l = climb(f); assert.ok(F.length > 0); assert.equal(l[l.length - 1], F[0]); } }
+});
+
+test('extremal combinatorics: triangles, groups, rectangles, colourings, families, removal', () => {
+  const { CLOSED, PATTERNS, SETS, SEVEN, between, fits, full, inside, loose, pairs, rectangle, schur, size, triangles } = FORBIDDEN, { complete, joined } = GRAPHS;
+  // All graphs with six vertices.
+  assert.ok(SEVEN.length === 7 && full(6, SEVEN) && !triangles(6, SEVEN).length); const six = complete([0, 1, 2, 3, 4, 5]); let most = 0, small = 0; for (let m = 0; m < 2 ** 15; m++) { const E = six.filter((_, i) => (m >> i) & 1); if (E.length < 5 || triangles(6, E).length) continue; most = Math.max(most, E.length); if (E.length === 5 && full(6, E)) { small++; assert.ok([0, 1, 2, 3, 4, 5].some((v) => E.every((e) => e.includes(v)))); } } assert.equal(most, 9); assert.equal(small, 6);
+  // Eight vertices in groups.
+  const best = [0, 0, 0, 0, 0]; for (let m = 0; m < 4 ** 7; m++) { const g = [1]; for (let q = m, i = 1; i < 8; i++) { g.push((q % 4) + 1); q = Math.floor(q / 4); } const u = new Set(g).size; best[u] = Math.max(best[u], between(g).length); } assert.deepEqual(best, [0, 0, 16, 21, 24]);
+  // All tables with four rows and four columns.
+  let ones = 0, blocked = 99; for (let m = 0; m < 2 ** 16; m++) { const M = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => (m >> (4 * i + j)) & 1)); if (rectangle(M)) continue; const n = M.flat().reduce((a, b) => a + b, 0); ones = Math.max(ones, n); assert.ok(M.reduce((s, r) => s + pairs(r.reduce((a, b) => a + b, 0)), 0) <= 6); if (n < blocked && M.every((r, i) => r.every((x, j) => x || rectangle(M.map((q, a) => q.map((y, b) => (a === i && b === j ? 1 : y))))))) blocked = n; } assert.deepEqual([ones, blocked], [9, 7]);
+  // How many groups the three graphs need.
+  const need = (E, n) => { for (let k = 1; ; k++) for (let m = 0; m < k ** n; m++) { const g = Array.from({ length: n }, (_, i) => (Math.floor(m / k ** i) % k) + 1); if (!inside(E, g).length) return k; } }; assert.deepEqual(['octa', 'five', 'wheel'].map((k) => need(PATTERNS[k].E, PATTERNS[k].at.length)), [3, 3, 4]);
+  // Colourings without a sum in one colour.
+  const colourings = (n, k) => { let c = [[]]; for (let i = 0; i < n; i++) c = c.flatMap((x) => Array.from({ length: k }, (_, j) => [...x, j + 1]).filter((y) => !schur(y))); return c.length; }; assert.deepEqual([colourings(4, 2), colourings(5, 2), colourings(13, 3), colourings(14, 3)], [2, 0, 18, 0]); assert.deepEqual(schur([1, 1]), [1, 1, 2]);
+  // Families that cannot grow: with one, two, three, four or six sets.
+  const sizes = new Set(); const grow = (F, k) => { if (F.length && !fits(F).length) { sizes.add(F.length); if (F.length === 2) assert.deepEqual(F.map(size).sort(), [1, 3]); } for (let i = k; i < 16; i++) if (loose([...F, SETS[i]])) grow([...F, SETS[i]], i + 1); }; grow([], 0); assert.deepEqual([...sizes].sort(), [1, 2, 3, 4, 6]);
+  // The fewest edges to destroy all triangles.
+  const fewest = (E) => { let b = 99; for (let m = 0; m < 2 ** E.length; m++) { const R = E.filter((_, i) => (m >> i) & 1); if (E.length - R.length < b && !triangles(6, R).length) b = E.length - R.length; } return b; }; assert.equal(triangles(6, CLOSED.book.E).length, 4); assert.equal(triangles(6, CLOSED.octa.E).length, 8); assert.deepEqual([fewest(CLOSED.book.E), fewest(CLOSED.octa.E)], [1, 4]); assert.ok(joined(CLOSED.book.E, 0, 1));
+});
+
+test('simplicial complexes: closed lists, h-vectors, one edge at a time, nerves of discs, shellings, monomials, bars', () => {
+  const { RING, SETS, SEVEN, SQUARE, alive, allowed, bars, betti, common, differences, facets, lacking, meets, monomials, nerve, shape, size } = SIMPLEX;
+  const subsets = (n) => Array.from({ length: 2 ** n }, (_, m) => Array.from({ length: n }, (__, i) => i).filter((i) => (m >> i) & 1)), binom = (n, k) => (k < 0 || k > n ? 0 : k ? (binom(n - 1, k - 1) * n) / k : 1);
+  // All lists of subsets of four points: two triangles need five edges, and without 12 there are at most 11 sets.
+  let two = Infinity, most = 0; const big = SETS.filter((m) => size(m) > 1), one = SETS.filter((m) => size(m) === 1);
+  for (const s of subsets(11)) { const F = [...one, ...s.map((i) => big[i])]; if (lacking(F).length) continue; const e = F.filter((m) => size(m) === 2).length; if (F.filter((m) => size(m) === 3).length === 2) two = Math.min(two, e); if (!F.includes(3)) most = Math.max(most, F.length); if (facets(F).join() === '8,7') assert.equal(F.length, 8); } assert.deepEqual([two, most], [5, 11]);
+  // The scheme of differences is the definition of h.
+  for (let a = 3; a < 9; a++) for (let b = 3; b < 19; b++) for (let c = 1; c < 13; c++) { const f = [1, a, b, c], h = differences([a, b, c])[4]; for (let k = 0; k < 4; k++) assert.equal(h[k], [0, 1, 2, 3].reduce((s, i) => s + (i > k ? 0 : (-1) ** (k - i) * binom(3 - i, k - i) * f[i]), 0)); if (h[0] === h[3] && h[1] === h[2]) assert.equal(c % 2, 0); if (h.join() === '1,0,0,0') assert.deepEqual([a, b, c], [3, 3, 1]); }
+  assert.deepEqual(differences([6, 12, 8])[4], [1, 3, 3, 1]); assert.deepEqual(differences([5, 6, 2])[4], [1, 2, -1, 0]); assert.deepEqual(differences([3, 3])[3], [1, 1, 1]);
+  // A square with its centre: each edge joins two pieces or makes a hole, each triangle fills one.
+  for (const s of subsets(8)) { const E = s.map((i) => SQUARE.E[i]), ok = SQUARE.T.filter((t) => [[0, 1], [0, 2], [1, 2]].every(([i, j]) => E.some((e) => e[0] === t[i] && e[1] === t[j]))); for (const u of subsets(ok.length)) { const T = u.map((i) => ok[i]), [p, q] = shape(E, T); assert.equal(p - q, 5 - E.length + T.length); for (const e of SQUARE.E) if (!E.includes(e)) { const [x, y] = shape([...E, e], T); assert.ok((x === p - 1 && y === q) || (x === p && y === q + 1)); } for (const t of ok) if (!T.includes(t)) assert.deepEqual(shape(E, [...T, t]), [p, q - 1]); } }
+  assert.deepEqual(betti(subsets(4).filter((s) => s.length && s.length < 4)), [1, 0, 1]);
+  // Discs: Helly for many places, and the two rings that the goals ask for.
+  let seed = 7; const next = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; }; for (let i = 0; i < 4000; i++) { const N = nerve(Array.from({ length: 4 }, () => [next(9) / 4 - 1, next(9) / 4 - 1])); if (N.filter((s) => s.length === 3).length === 4) assert.equal(N.filter((s) => s.length === 4).length, 1); }
+  assert.ok(!common([[-0.75, -0.75], [0.75, -0.75], [0, 1]])); assert.ok(common([[-0.5, 0], [0.5, 0], [0, 0.5]])); assert.deepEqual(betti(nerve([[-0.75, -0.75], [0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]])), [1, 1]);
+  // All shellings of the seven triangles: the same numbers each time, never the inner triangle last, never stuck.
+  let count = 0; const go = (o) => { if (o.length === 7) { count++; assert.notEqual(o[6], 6); assert.deepEqual([0, 1, 2, 3].map((k) => o.filter((t, i) => meets(o.slice(0, i), t).edges === k).length), [1, 3, 3, 0]); return; } const can = [0, 1, 2, 3, 4, 5, 6].filter((t) => !o.includes(t) && allowed(o, t)); assert.ok(can.length); for (const t of can) go([...o, t]); }; go([]); assert.equal(count, 528); const edges = new Set(SEVEN.T.flatMap(([a, b, c]) => [[a, b], [a, c], [b, c]].map(String))); assert.deepEqual(differences([6, edges.size, 7])[4], [1, 3, 3, 0]);
+  // Monomials.
+  for (const F of [[], [[0, 1]], [[0, 1], [1, 2]], [[0, 1], [0, 2], [1, 2]], [[0, 1], [0, 2], [1, 2], [0, 1, 2]]]) { const e = F.filter((s) => s.length === 2).length, t = F.length - e; for (let m = 1; m < 7; m++) assert.equal(monomials(m).filter((a) => alive(F, a)).length, 3 + e * (m - 1) + t * binom(m - 1, 2)); }
+  // The hexagon and a free point at each place of the grid: no hole lasts longer than √3 − 1, and only the centre has none.
+  const none = []; for (let x = -12; x < 13; x++) for (let y = 0; y < 9; y++) { const B = bars([...RING, [x / 4, y / 4]])[1]; if (!B.length) none.push([x / 4, y / 4]); for (const [a, b] of B) assert.ok(b - a < Math.sqrt(3) - 1 + 1e-6); } assert.deepEqual(none, [[0, 1]]); const [A, B] = bars([...RING, [2.5, 1]]); assert.equal(A.length, 7); assert.equal(B.length, 1); assert.ok(Math.abs(B[0][0] - 1) < 1e-9 && Math.abs(B[0][1] - Math.sqrt(3)) < 1e-9); assert.deepEqual(bars([[0, 0], [1, 0], [1, 1], [0, 1]])[1].map((b) => b.map((x) => x.toFixed(4))), [['1.0000', '1.4142']]);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
@@ -627,4 +1016,319 @@ test('symplectic manifolds: flows, brackets, shadows and common points', () => {
   // The shadow of a ball under a linear map from the two rows of its matrix; the symplectic one never gets smaller.
   for (const s of [0.5, 1, 2]) for (const k of [0, 0.5, 1]) { const rows = [[s, 0, s * k, 0], [0, 1 / s, 0, 0]], len = rows.map((r) => Math.hypot(...r)), got = shadow('symplectic', s, k); near(got[0], len[0]); near(got[1], len[1]); assert.ok(got[0] * got[1] >= 1 - 1e-12); const flat = shadow('volume', s, k); near(flat[0], Math.hypot(s, s * k)); near(flat[1], s); }
   for (const a of [-1, 0, 0.5, 1]) for (const b of [-1, 0, 0.5, 1]) for (const c of [-1, 0, 0.75, 1]) { if (!a && !b && !c) continue; const f = cylinderCurve(a, b, c), { q, clean } = cylinderZeros(a, b, c); for (const x of q) near(f(x), 0); if (clean) { let n = 0; for (let i = 0; i < 4000; i++) if (f(((i + 0.5) * Math.PI) / 2000) * f(((i + 1.5) * Math.PI) / 2000) < 0) n++; assert.equal(n, q.length); } if (!c) assert.ok(q.length >= 2); }
+});
+
+test('algebraic curves: genus, orders, lines, covers and pinched surfaces', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(planeGenus), [0, 0, 1, 3, 6, 10]);
+  // A function has as many zeros as poles, and y² = f gives the orders of f.
+  for (const k of [[1, 0, 0, 0], [0, -1, 1, 1], [1, 1, -1, -1]]) assert.equal(orders(k).reduce((s, x) => s + x, 0), 0);
+  assert.deepEqual(orders([0, 0, 0, 2]), orders([1, 1, 1, 0]).map((x, i) => x + (i < 2 ? 2 : i === 5 ? -4 : 0)));
+  // Exactly g orders are missing, all below 2g, and Riemann-Roch holds above 2g - 2 and with K = (2g - 2)P.
+  for (let g = 1; g <= 4; g++) { const gaps = Array.from({ length: 30 }, (_, n) => n).filter((n) => !monomial(g, n)); assert.equal(gaps.length, g); assert.ok(gaps.every((n) => n < 2 * g)); for (let n = 0; n <= 2 * g - 2; n++) assert.equal(ell(g, n) - ell(g, 2 * g - 2 - n), n + 1 - g); for (let n = 2 * g - 1; n < 20; n++) assert.equal(ell(g, n), n + 1 - g); for (let n = 0; n <= 2 * g - 2; n++) assert.equal(forbidden(g, n, ell(g, n)), ''); }
+  assert.equal(forbidden(4, 2, 3), 'clifford'); assert.equal(forbidden(4, 6, 2), 'partner'); assert.equal(forbidden(4, 0, 2), 'zero');
+  // The common points of the lines lie on the quartic, and on a bitangent the quartic keeps its sign.
+  for (const z of oval()) near(quartic(z), 0, 1e-9);
+  for (const way of ['flat', 'slope']) { let two = 0; for (const b of OFFSETS[way]) { const at = (/** @type {number} */ x) => quartic([x, way === 'flat' ? b : x + b]), M = meetQuartic(way, b); let turns = 0; for (let i = 0; i < 6000; i++) if (at(-1.5 + i / 2000 + 1e-5) * at(-1.5 + (i + 1) / 2000 + 1e-5) < 0) turns++; assert.equal(M.filter((p) => p.m === 1).length, turns); for (const p of M) near(quartic(p.z), 0, 1e-8); if (M.length === 2 && M.every((p) => p.m === 2)) two++; } assert.equal(two, 2); }
+  for (const [r, s] of [[-1.5, 0.5], [1, 1], [0, 2], [0.5, 0.5]]) assert.equal(zerosOf(r, s, [-3, -2, -1, 0, 1, 2, 3]).reduce((n, p) => n + p.points * p.order, 0), 4);
+  for (let n = 3; n <= 9; n++) { const { all, over, g } = doubleCover(n); assert.equal(all, n + 2 - over); assert.equal(2 * g - 2, -4 + all); }
+  near(poly(3, [1, 2]), 2);
+  // The genus of the pieces, the nodes and the closed ways of the graph give 3, and every piece is stable.
+  for (let m = 0; m < 64; m++) { const { pieces, nodes } = pinch(Array.from({ length: 6 }, (_, i) => !!(m & (1 << i)))); assert.equal(pieces.reduce((s, p) => s + p.g, 0) + nodes.length - pieces.length + 1, 3); for (const p of pieces) assert.ok(Number.isInteger(p.g) && p.g >= 0 && 2 * p.g - 2 + p.holes > 0); }
+});
+
+test('morphisms and fiber products: zeros, pairs, fibers and limits', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The zeros of t^3 - m t^2 - c: they are zeros, and at t = 0 the order is never 1.
+  for (let m = -1.5; m <= 1.5; m += 0.5) for (let c = -1; c <= 1; c += 0.5) { const Z = cubicZeros(m, c), n = Z.reduce((s, z) => s + z.k, 0); assert.ok(n === 1 || n === 3); for (const { t, k } of Z) { near(t ** 3 - m * t * t - c, 0); near(3 * t * t - 2 * m * t, k > 1 ? 0 : 3 * t * t - 2 * m * t); if (Math.abs(t) < 1e-9) assert.ok(k >= 2); } assert.equal(Z.some((z) => Math.abs(z.t) < 1e-9), c === 0); }
+  // Three points on each side: seven and eight pairs never occur.
+  const T = [0, 1, 2].flatMap((a) => [0, 1, 2].flatMap((b) => [0, 1, 2].map((c) => [a, b, c]))), seen = new Set(T.flatMap((X) => T.map((Y) => samePairs(X, Y)))); assert.deepEqual([...seen].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 9]);
+  for (const c of [-1, 0, 1.5]) for (const s of [-1, 0, 1, 1.5, 4]) for (const [x, y] of overS(s, c)) { near(x * x, s); near(y * y + c, s); }
+  assert.deepEqual([overS(1, 1).length, overS(2, 1).length, overS(0, 1).length, overS(0, 0).length], [2, 4, 0, 1]);
+  for (const p of [2, 3, 5, 7, 11]) for (let a = 0; a < 7; a++) { const n = Array.from({ length: p }, (_, x) => x).filter((x) => (x * x - a) % p === 0).length; assert.equal(n, { two: 2, one: 0, double: 1 }[fiberOver(p, a)]); }
+  assert.deepEqual([-1, 0, 1].map((n) => ['line', 'two', 'proj'].map((s) => arcLimits(s, n))), [[0, 0, 1], [1, 1, 1], [1, 2, 1]]);
+});
+
+test('Sobolev spaces: integration by parts, powers, inclusions, potentials and energies', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-4) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  for (const x of [-0.7, 0.1, 0.5]) near((smoothBump(x + 1e-5) - smoothBump(x - 1e-5)) / 2e-5, bumpSlope(x));
+  // Without a jump the two integrals agree; for the step the first one is the value at 0.
+  for (const a of [0, 0.3, -0.5, 1]) for (const [k, e] of /** @type {[string, number][]} */ ([['abs', 0], ['abs', 0.25], ['step', 0.25], ['step', 0]])) { const { f, d } = smoothed(k, e), left = -integral((x) => f(x) * bumpSlope(x - a), a - 1, a + 1), right = integral((x) => d(x) * smoothBump(x - a), a - 1, a + 1); near(left, k === 'step' && !e ? smoothBump(a) : right, 1e-3); }
+  // |x|^α lies in W^{1,p} exactly if (α − 1)p > −n.
+  for (let a = -4; a <= 4; a++) for (const p of [1, 2, 3, 4]) for (const n of [1, 2, 3]) if (a) { const R = powerIn(a / 4, p, n); assert.equal(R.u && R.du, (a / 4 - 1) * p > -n); }
+  assert.deepEqual([inclusion(3, 3, 1, 1, 0), inclusion(3, 3, 1, 2, 0), inclusion(2, 3, 1, 1, 0), inclusion(3, 6, 1, 3, 0), inclusion(3, 3, 1, 3, 1), inclusion(3, 3, 1, 4, 1), inclusion(1, 1, 0, 6, 1)], ['edge', 'compact', 'compact', 'no', 'same', 'edge', 'no']);
+  // The value at the end is bounded by both integrals.
+  for (const v of [[1, 1, 1], [0, 0, 0], [0.7, 0.5, 0.2], [0.4, 0.1, 0]]) { const [a, b] = lineNorms([1, ...v, 0]); assert.ok(4 * a * b >= 1); }
+  near(lineNorms([1, 0.75, 0.5, 0.25, 0])[0], 1 / 3); near(lineNorms([1, 0.75, 0.5, 0.25, 0])[1], 1);
+  // The slope of the potential times the area factor is the charge inside.
+  for (const n of [1, 2, 3]) for (const [e, r] of [[1, 0.5], [0.5, 1], [2, 1.5]]) near(((potential(n, e, r + 1e-5).u - potential(n, e, r - 1e-5).u) / 2e-5) * r ** (n - 1), potential(n, e, r).share);
+  // No broken line on the grid beats the solution.
+  const G = Array.from({ length: 9 }, (_, i) => i / 4); for (const k of ['even', 'point']) { const all = G.flatMap((a) => G.flatMap((b) => G.map((c) => stringEnergy(k, [a, b, c])))); near(Math.min(...all), stringEnergy(k, BEST[k])); } assert.deepEqual([stringEnergy('even', BEST.even), stringEnergy('point', BEST.point)], [-2.5, -2]);
+});
+
+test('Frobenius: factors modulo p, prime ideals, classes and the cubic of discriminant -23', () => {
+  // The types from the Frobenius map agree with the factors that a search finds, and the factors multiply to the polynomial.
+  for (const k of Object.keys(POLY)) for (const p of SMALL) { const F = factorsMod(k, p), prod = F.reduce((a, b) => { const c = Array.from({ length: a.length + b.length - 1 }, () => 0); a.forEach((x, i) => b.forEach((y, j) => { c[i + j] = (c[i + j] + x * y) % p; })); return c; }, [1]); assert.deepEqual(prod, [...POLY[k].low, 1].map((c) => (((c % p) + p) % p) + 0)); if (!POLY[k].bad.includes(p)) assert.deepEqual(F.map((f) => f.length - 1).sort(), shape(k, p)); }
+  for (const p of SMALL) { assert.notEqual(factorsMod('eighth', p).length, 1); for (const [k, n] of /** @type {[string, number][]} */ ([['cubic', 6], ['radical', 6], ['eighth', 4]])) { const { e, f, r } = idealsAbove(k, p); assert.equal(e * f * r, n); if (k === 'cubic') assert.ok(r > 1); } }
+  assert.deepEqual([frobeniusOrbit(16, 2, 1), frobeniusOrbit(16, 2, 5), frobeniusOrbit(16, 2, 0), frobeniusOrbit(9, 3, 1)], [[1, 2, 4, 8], [5, 10], [0], [1, 3]]);
+  assert.deepEqual([moves(5, 'c'), moves(7, 'a'), moves(7, 'r'), moves(2, 'r')], [[0, 2, 1], [1, 0], [0, 1], [0]]); for (const s of ['a', 'b', 'c', 'r', 's']) assert.ok(moves(31, s).every((j, i) => i !== j));
+  // The shares come close to the shares in the group.
+  for (const k of Object.keys(TYPES)) shares(k, 5000).forEach((h, i) => assert.ok(Math.abs(h - TYPES[k][i][1]) < 0.02)); assert.equal(shares('eighth', 5000)[2], 0); assert.equal(shares('cubic', 50)[0], 0);
+  const good = (/** @type {string} */ k) => Array.from({ length: 22 }, (_, i) => i + 3).filter((m) => splitClasses(k, m).every(([, s]) => s !== 'some')); assert.deepEqual([good('five'), good('two'), good('cubic')], [[5, 10, 15, 20], [8, 16, 24], []]);
+  // The number of roots, the coefficients of the eta product and the two forms agree.
+  const a = etaForm(300); for (const p of primesTo(300)) { if (p === 23) continue; assert.equal(splitRoots(p), 1 + a[p]); const by = (/** @type {string} */ k) => Array.from({ length: 51 * 31 }, (_, i) => [(i % 51) - 25, Math.floor(i / 51) - 15]).some(([x, y]) => quadraticForm(k, x, y) === p); assert.equal(by('main'), splitRoots(p) === 3); assert.equal(by('other'), splitRoots(p) === 0); }
+});
+
+test('Lie algebras: the loop, ad and the Killing form, the two series, roots, weights and diagrams', () => {
+  // The gap of the loop is t² [X, Y]p plus terms with t³: half the time, at least a third less error.
+  for (const k of Object.keys(TWO_FLOWS)) { const p = /** @type {[number, number]} */ ([1, -0.5]), [a, b, c, d] = commutator(TWO_FLOWS[k].X, TWO_FLOWS[k].Y), off = (/** @type {number} */ t) => { const w = way(k, t, p); return Math.hypot((w[4][0] - p[0]) / t ** 2 - a * p[0] - b * p[1], (w[4][1] - p[1]) / t ** 2 - c * p[0] - d * p[1]); }; assert.ok(off(0.05) <= 0.66 * off(0.1) + 1e-9); assert.ok(off(0.01) < 0.05); }
+  // ad [x, y] = ad x ad y − ad y ad x, and B(x, x) = 8(b² + ac).
+  const mult = (/** @type {number[][]} */ m, /** @type {number[][]} */ n) => m.map((r) => [0, 1, 2].map((j) => r.reduce((s, x, i) => s + x * n[i][j], 0))), apply = (/** @type {number[][]} */ m, /** @type {number[]} */ v) => m.map((r) => r.reduce((s, x, i) => s + x * v[i], 0));
+  for (const x of [[1, 0, 0], [2, -1, 1], [0, 1, -2]]) for (const y of [[0, 0, 1], [1, 1, 1]]) { const A = ad(x[0], x[1], x[2]), B = ad(y[0], y[1], y[2]), z = apply(A, y), P = mult(A, B), Q = mult(B, A); assert.deepEqual(ad(z[0], z[1], z[2]), P.map((r, i) => r.map((v, j) => v - Q[i][j] + 0))); assert.equal(killing(x[0], x[1], x[2]), 8 * (x[1] ** 2 + x[0] * x[2])); }
+  // Triangular matrices, and a choice that is not closed.
+  const strict = twoSeries([1, 2, 5]), upper = twoSeries([0, 1, 2, 4, 5, 8]), open = twoSeries([1, 5]); assert.deepEqual([strict.derived, strict.central], [[3, 1, 0], [3, 1, 0]]); assert.deepEqual([upper.derived, upper.central], [[6, 3, 1, 0], [6, 3, 3]]); assert.deepEqual([open.closed, open.missing], [false, [2]]);
+  // The value of a root is the scalar product of its arrow with h, and 0, 2 or 6 roots vanish at a point.
+  assert.equal(DIAGONAL.length, 19); for (const h of DIAGONAL) { const zeros = ROOTS_SL3.filter(([i, j]) => { const a = spot([0, 1, 2].map((q) => +(q === i) - +(q === j))), z = spot(h); assert.ok(Math.abs(a[0] * z[0] + a[1] * z[1] - (h[i] - h[j])) < 1e-9); return h[i] === h[j]; }).length; assert.ok([0, 2, 6].includes(zeros)); }
+  assert.deepEqual([intoParts([0, 0, 1, 0, 2, 0, 1, 0, 0]), intoParts([0, 1, 0, 0, 0, 0, 0, 1, 0]), intoParts([1, 0, 1, 0, 1, 0, 1, 0, 1])], [[1, 0, 1, 0, 0], null, [0, 0, 0, 0, 1]]);
+  // The three root systems: whole numbers, products below 4, and every reflection keeps the set.
+  for (const R of Object.values(RANK2)) for (const a of R) for (const b of R) { const n = cartan(b, a), m = [b[0] - n * a[0], b[1] - n * a[1]]; assert.ok(Number.isInteger(n)); assert.ok(R.some((c) => Math.hypot(c[0] - m[0], c[1] - m[1]) < 1e-6)); assert.ok(n * cartan(a, b) < 4 || Math.abs(a[0] * b[1] - a[1] * b[0]) < 1e-9); }
+  // The determinant of the Cartan matrix with three arms, by elimination, is positive exactly for the listed types.
+  for (let p = 1; p < 5; p++) for (let q = 1; q < 7; q++) for (let r = 1; r < 4; r++) { const n = p + q + r - 2, M = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 2 : 0))); let at = 1; for (const k of [p, q, r]) for (let j = 1, last = 0; j < k; j++, last = at++) M[at][last] = M[last][at] = -1; let D = 1; for (let i = n - 1; i >= 0; i--) { D *= M[i][i]; for (let j = 0; j < i; j++) { const f = M[j][i] / M[i][i]; for (let c = 0; c < n; c++) M[j][c] -= f * M[i][c]; } } assert.ok(Math.abs(D - armsDet([p, q, r])) < 1e-6 * (1 + Math.abs(D))); assert.equal(armsDet([p, q, r]) > 0, armsType([p, q, r]) !== ''); }
+  assert.deepEqual([[2, 3, 5], [2, 2, 3], [1, 2, 2]].map((k) => armsType(k)), ['E_8', 'D_5', 'A_3']);
+});
+
+test('Harmonic analysis: partial sums, transforms, convolutions, spreads, Poisson, heat and characters', () => {
+  const integral = (/** @type {(x: number) => number} */ f, /** @type {number} */ a, /** @type {number} */ b, n = 4000) => { let s = 0; for (let i = 0; i < n; i++) s += f(a + ((i + 0.5) * (b - a)) / n); return (s * (b - a)) / n; };
+  // The first maximum of the sum near the jump, and its height above 2/π times the sine integral of π.
+  for (let m = 1; m < 13; m++) { const { x, y } = peak(m), at = (/** @type {number} */ u) => PERIODIC.jump.sum(u, m); assert.ok(y >= at(x - 1e-4) && y >= at(x + 1e-4) && y > 1.1789); for (let i = 1; i < 20; i++) assert.ok(at((x * i) / 20) < y); }
+  // The transforms by integration, and the rule for a convolution.
+  for (const B of Object.values(BUMPS)) for (const a of [0.5, 1, 1.5]) for (const s of [0, 0.25, 1, 2.5]) assert.ok(Math.abs(B.hat(s, a) - integral((x) => B.f(x, a) * Math.cos(2 * Math.PI * s * x), -a, a)) < 1e-3);
+  for (const x of [-1.5, 0, 0.5, 2]) assert.ok(Math.abs(overlap(x, 1, 3) - integral((y) => +(Math.abs(y) <= 0.5) * +(Math.abs(x - y) <= 1.5), -3, 3)) < 5e-3);
+  assert.ok(Math.abs(DECAY.corner.hat(0.7) - integral((x) => 2 * Math.exp(-2 * Math.PI * x) * Math.cos(1.4 * Math.PI * x), 0, 6)) < 1e-4);
+  // The spreads by integration; the product is never below 1/4π.
+  for (const F of Object.values(SPREAD)) { const n = integral((x) => F.f(x) ** 2, -8, 8), d = Math.sqrt(integral((x) => x * x * F.f(x) ** 2, -8, 8) / n); assert.ok(Math.abs(d - F.dx) < 1e-3); assert.ok(4 * Math.PI * F.dx * F.ds > 1 - 1e-9); }
+  for (const k of ['gauss', 'wave']) { const F = SPREAD[k], n = integral((x) => F.hat(x) ** 2, -8, 8); assert.ok(Math.abs(Math.sqrt(integral((x) => x * x * F.hat(x) ** 2, -8, 8) / n) - F.ds) < 1e-3); }
+  assert.ok(Math.abs(SPREAD.tent.ds ** 2 - integral((x) => 1, -1, 1) / (4 * Math.PI ** 2) / integral((x) => SPREAD.tent.f(x) ** 2, -1, 1)) < 1e-4);
+  for (const t of [0.25, 0.5, 1, 2, 4]) { const [a, b] = thetaSums(t); assert.ok(Math.abs(a - b) < 1e-12); }
+  assert.ok(Math.abs(erf(1) - 0.8427007929) < 1e-9 && Math.abs(erf(3) - 0.9999779095) < 1e-9 && Math.abs(erf(2.5) - erf(2.5000001)) < 1e-7);
+  // Heat: the total stays 2, the temperature is positive everywhere, and two hills become one.
+  for (const k of ['one', 'two']) for (const t of [0.125, 1, 2]) { assert.ok(Math.abs(integral((x) => warmth(k, x, t), -20, 20) - 2) < 1e-6); assert.ok(warmth(k, 4, t) > 0); } assert.deepEqual([tops('one', 1), tops('two', 0.125), tops('two', 2)], [1, 2, 1]); assert.ok(warmth('one', 0, 1) > 0.5 && warmth('one', 0, 1.125) < 0.5);
+  for (let n = 2; n < 9; n++) for (let k = 0; k < n; k++) { let s = 0; for (let j = 0; j < n; j++) s += Math.cos((2 * Math.PI * j * k) / n); assert.ok(Math.abs(s - (k ? 0 : n)) < 1e-9); assert.equal(n % characterValues(n, k).length, 0); }
+});
+
+test('random walks: laws, distances, eigenvalues, bottlenecks, couplings, the rule of Metropolis', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), same = (/** @type {number[]} */ a, /** @type {number[]} */ b) => a.forEach((x, i) => near(x, b[i]));
+  const W = walk(5, HOUSE); same(law([0.2, 0.2, 0.3, 0.2, 0.1], W, 1)[1], [0.2, 0.2, 0.3, 0.2, 0.1]); near(law(only(5, 3), W, 3)[3][4], 1 / 3); assert.ok(law(only(5, 0), W, 3)[3].every((x) => x > 0));
+  // The distance is the best difference over all sets.
+  let best = 0; for (let s = 0; s < 64; s++) best = Math.max(best, TELL[0].reduce((t, x, i) => t + ((s >> i) & 1 ? x - TELL[1][i] : 0), 0)); near(best, 0.35); near(apartWalk(TELL[0], TELL[1]), 0.35);
+  // Without rest the walk on a ring of 6 keeps the distance 1/2; of the rests in tenths only 0.2 is below 0.005 after 10 steps.
+  const d = (/** @type {number} */ n, /** @type {number} */ p, /** @type {number} */ t) => apartWalk(law(only(n, 0), ringWalk(n, p), t)[t], Array(n).fill(1 / n)); for (const t of [3, 10, 41]) near(d(6, 0, t), 0.5); assert.ok(d(5, 0, 40) < 0.01);
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((p) => d(6, p / 10, 10) < 0.005), [2]);
+  same(eigenvalues(ringWalk(8, 0.5)), [0, 1, 1, 2, 2, 3, 3, 4].map((k) => (1 + Math.cos((Math.PI * k) / 4)) / 2));
+  // The two groups: all bridges, one bridge between stars, and Cheeger's inequality for every graph without a lonely point.
+  near(gap(8, EDGES), 0.25); near(gap(8, EDGES.filter((_, i) => [0, 1, 2, 6, 7, 8, 12].includes(i))), 0.125); assert.ok(gap(8, EDGES.slice(0, 13)) < 0.06);
+  for (let s = 1; s < 1 << 16; s += 97) { const E = EDGES.filter((_, i) => (s >> i) & 1); if (new Set(E.flat()).size < 8) continue; const g = gap(8, E), [phi] = bottleneck(8, E); assert.ok(g <= 2 * phi + 1e-9 && g >= (phi * phi) / 2 - 1e-9); }
+  // Walkers who have not met bound the distance, for each rule.
+  const R = ringWalk(8, 0.5); for (const k of [1, 2, 4]) { const x = law(only(8, 0), R, 40), y = law(only(8, k), R, 40); for (const rule of ['alone', 'turns', 'same']) unmet(8, k, rule, 40).forEach((u, t) => assert.ok(u >= apartWalk(x[t], y[t]) - 1e-9)); near(unmet(8, k, 'turns', 2000).reduce((a, u) => a + u, 0), k * (8 - k), 1e-6); }
+  // Two decks in opposite order need five different cards.
+  const up = [1, 2, 3, 4, 5, 6], down = [6, 5, 4, 3, 2, 1], moved = (/** @type {number[]} */ deck, /** @type {number[]} */ cs) => cs.reduce(toTop, deck); assert.deepEqual(moved(up, [1, 2, 3, 4, 5]), moved(down, [1, 2, 3, 4, 5])); assert.notDeepEqual(moved(up, [1, 2, 3, 4]), moved(down, [1, 2, 3, 4]));
+  const Z = HILLS.reduce((a, b) => a + b, 0), goal = HILLS.map((x) => x / Z), far = (/** @type {number} */ r, /** @type {number} */ t) => apartWalk(law(only(12, 2), metropolis(HILLS, r), t)[t], goal); for (let r = 1; r < 12; r++) same(law(goal, metropolis(HILLS, r), 1)[1], goal);
+  assert.ok(far(1, 100) > 0.3 && far(2, 100) < 0.3 && far(7, 20) < 0.01 && far(6, 20) > 0.01);
+});
+
+test('mathematical statistics: errors, likelihoods, variances, tests, intervals, posteriors, the delta method', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), h = 1e-4, inside = (/** @type {(x: number) => number} */ f, /** @type {number} */ a, /** @type {number} */ b, n = 4000) => { let s = 0; for (let i = 0; i < n; i++) s += f(a + ((i + 0.5) * (b - a)) / n); return (s * (b - a)) / n; };
+  near(error(1, 4, 1.7), 0.25); near(error(0.5, 1, 1), 0.5); for (const t of [-2, 0, 1]) assert.ok(error(1.1, 4, t) > 0.25);
+  // The best bell has the mean of the data and the mean square of the distances from it.
+  for (const s of [0.5, 1, 2]) for (const m of [0.9, 1.1]) assert.ok(loglik(m, s) < loglik(1, s)); const top = loglik(1, Math.sqrt(2.3)); assert.ok(top < -9.1 && loglik(1, 1.5) > -9.2 && loglik(1, 1.4) < top && loglik(1, 1.6) < top);
+  near(relative(0.7, 40), 1); near(relative(0.5, 10), (0.5 / 0.7) ** 7 * (0.5 / 0.3) ** 3); assert.ok(Math.abs(relative(0.86, 10) - relative(0.5, 10)) < 0.02 && relative(0.6, 160) < 0.1 && relative(0.6, 40) > 0.1);
+  // The variances of the mean, the median and the middle, integrated from the density of the order statistics.
+  const F = { normal: [normalBell, normalBelow, 8], peak: [(/** @type {number} */ x) => Math.exp(-Math.abs(x)) / 2, (/** @type {number} */ x) => (x < 0 ? Math.exp(x) / 2 : 1 - Math.exp(-x) / 2), 30], flat: [(/** @type {number} */ x) => (Math.abs(x) < 1 ? 0.5 : 0), (/** @type {number} */ x) => Math.max(0, Math.min(1, (x + 1) / 2)), 1] };
+  for (const k in F) { const [f, G, L] = /** @type {any} */ (F)[k]; for (const n of [5, 25, 101]) { const v = /** @type {any} */ (SPREADS)[k].of[n], m = (n - 1) / 2; let c = n; for (let i = 1; i <= m; i++) c *= (m + i) / i;
+    near(v[0], inside((x) => x * x * f(x), -L, L), 1e-3); near(v[1], n * inside((x) => x * x * f(x) * c * (G(x) * (1 - G(x))) ** m, -L, L), 2e-3);
+    if (n === 5) near(v[2], n * inside((x) => inside((y) => ((x + y) / 2) ** 2 * n * (n - 1) * (G(y) - G(x)) ** (n - 2) * f(x) * f(y), x, L, 200), -L, L, 400), 0.03); } }
+  // No set of outcomes with a false alarm of at most 0.1 has more than the power 0.5.
+  for (let s = 0; s < 64; s++) { const of = HYPOTHESES.map((p) => p.reduce((t, x, i) => t + ((s >> i) & 1 ? x : 0), 0)); assert.ok(of[0] > 0.1 + 1e-9 || of[1] < 0.5 + 1e-9); }
+  near(errors(0.5, 16)[0], normalBelow(-2)); near(errors(0.5, 16)[1], normalBelow(-2)); for (let c = -0.5; c < 1.5; c += 0.05) assert.ok(Math.max(...errors(c, 9)) > 0.05); assert.ok(errors(0.85, 4)[0] < 0.05 && errors(0.85, 4)[1] < 0.4);
+  for (const k in LEVELS) { const z = /** @type {any} */ (LEVELS)[k]; near(2 * normalBelow(z) - 1, +k / 100, 1e-5); let miss = 0; for (let s = 1; s <= 200; s++) miss += draws(s).filter((x) => Math.abs(x) > z).length; near(miss / 4000, 1 - +k / 100, 0.02); }
+  near(hump(8, 2, 7 / 8), 1); near(hump(3, 5, 0.6) / hump(3, 5, 0.2), (0.6 / 0.2) ** 2 * (0.4 / 0.8) ** 4);
+  for (const k in TURNS) { const { g, slope } = /** @type {any} */ (TURNS)[k]; for (const p of [0.1, 0.4, 0.9]) { near((g(p + h) - g(p - h)) / (2 * h), slope(p), 1e-5); near(exactSpread(g, p), (slope(p) * Math.sqrt(p * (1 - p))) / 10, 0.003); } }
+});
+
+test('statistical learning: risks, lucky rules, labelings, growth, random signs, bias and variance, prices for weights', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  const S = examples(3, 40000); for (const a of [0.1, 0.5, 0.8]) near(errorShare(S, a), cutRisk(a), 0.01); for (let s = 1; s <= 5; s++) { const T = examples(s, 10), b = bestCut(T); for (const a of CUTS) assert.ok(errorShare(T, a) >= b.low - 1e-9 && Math.abs(errorShare(T, a) - cutRisk(a)) <= b.off + 1e-9); assert.ok(cutRisk(b.at) <= 0.2 + 2 * b.off + 1e-9); }
+  for (let s = 1; s <= 8; s++) { const g = guesses(s, 1000, 500); assert.ok(Math.min(...g) >= 0.4 && Math.max(...g) <= 0.6 && Math.min(...guesses(s, 1000, 20)) <= 0.2); near(g.reduce((t, x) => t + x, 0) / 1000, 0.5, 0.01); }
+  // Four points: a half-plane found by trying many directions exists exactly where halfPlane() finds one, and never for all labelings.
+  const r = dice(5); for (let k = 0; k < 40; k++) { const ps = Array.from({ length: 4 }, () => /** @type {[number, number]} */ ([Math.round(r() * 20 - 10) / 4, Math.round(r() * 20 - 10) / 4])); if (new Set(ps.map(String)).size < 4) continue; let n = 0;
+    for (let b = 0; b < 16; b++) { const on = ps.map((_, i) => Boolean((b >> i) & 1)); let open = false; for (let t = 0; t < 1440 && !open; t++) { const c = Math.cos((t + 0.37) * Math.PI / 720), s = Math.sin((t + 0.37) * Math.PI / 720), v = ps.map((p) => c * p[0] + s * p[1]); open = Math.min(...v.filter((_, i) => on[i])) > Math.max(...v.filter((_, i) => !on[i])); } const h = halfPlane(ps, on); if (open) n++; assert.equal(Boolean(h), open); if (h) ps.forEach((p, i) => assert.equal(h.n[0] * p[0] + h.n[1] * p[1] > h.t, on[i])); }
+    assert.ok(n < 16); assert.equal(labelings(ps, halfPlane), n); }
+  assert.equal(labelings([[-2, 0], [2, 0], [0, 2], [0, -2]], boxOf), 16); assert.equal(labelings([[-2, -2], [2, -2], [-2, 2], [2, 2]], boxOf), 10);
+  // The numbers of labelings, counted on points in general position.
+  for (let m = 1; m <= 7; m++) { const line = Array.from({ length: m }, (_, i) => i), sets = new Set(); for (let a = 0; a <= m; a++) for (let b = a; b <= m; b++) sets.add(line.map((x) => +(x >= a && x < b)).join('')); assert.equal(sets.size, GROWTH.interval.of(m)); assert.equal(GROWTH.ray.of(m), m + 1); const round = line.map((x) => /** @type {[number, number]} */ ([3 * Math.cos((x * 2 * Math.PI) / m + 0.1), 3 * Math.sin((x * 2 * Math.PI) / m + 0.1)])); assert.equal(labelings(round, halfPlane), GROWTH.half.of(m)); }
+  assert.equal(GROWTH.half.of(15), 212); assert.ok(GROWTH.half.of(14) / 2 ** 14 > 0.01); assert.equal(GROWTH.half.of(10000), 99990002);
+  // Random signs.
+  near(complexity('const', 8), 70 * 8 / 2 ** 11); let full = 0, low = 1; for (const s of signRules('all', 8)) { const v = agreement(signRules('step', 8), s).v; if (v > 1 - 1e-9) full++; low = Math.min(low, v); } assert.equal(full, 16); near(low, 0.25); assert.equal(signRules('step', 8).length, 16); near(agreement(signRules('step', 8), [1, -1, 1, -1, 1, -1, 1, -1]).v, 0.25);
+  // Bias and variance: least squares on the 15 places, solved here with normal equations for a line.
+  const xs = Array.from({ length: 15 }, (_, i) => (i + 0.5) / 15), f = xs.map((x) => Math.sin(2 * Math.PI * x)), mx = 0.5, my = f.reduce((t, y) => t + y, 0) / 15, k = xs.reduce((t, x, i) => t + (x - mx) * (f[i] - my), 0) / xs.reduce((t, x) => t + (x - mx) ** 2, 0); near(errorParts(1).bias, xs.reduce((t, x, i) => t + (f[i] - my - k * (x - mx)) ** 2, 0) / 15); near(errorParts(1).variance, 0.012);
+  const sum = (/** @type {number} */ d) => errorParts(d).bias + errorParts(d).variance; for (let d = 0; d < 10; d++) if (d !== 3) assert.ok(sum(d) > sum(3) && !(errorParts(d).bias < errorParts(3).bias - 1e-12 && errorParts(d).variance < errorParts(3).variance));
+  for (const [kind, price] of /** @type {[string, (w: number) => number][]} */ ([['square', (w) => w * w], ['abs', Math.abs]])) for (const z of [-2, 0.5, 3]) for (const l of [0, 1, 3]) { const w = shrinkLearning(kind, l, z), v = (/** @type {number} */ x) => (x - z) ** 2 + l * price(x); for (let x = -4; x <= 4; x += 0.05) assert.ok(v(x) >= v(w) - 1e-9); }
+});
+
+test('large deviations: tails, rates, the triangle of distributions, a coin with memory, costs, exit times', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), choose = (/** @type {number} */ n, /** @type {number} */ k) => { let c = 1; for (let i = 1; i <= k; i++) c = (c * (n - i + 1)) / i; return c; };
+  for (const [n, k] of [[10, 7], [20, 14], [30, 18]]) { let s = 0; for (let i = k; i <= n; i++) s += choose(n, i); near(Math.exp(logTail(n, k)), s / 2 ** n, 1e-12); }
+  for (const x of [0.6, 0.7, 0.8]) { const I = LAWS.coin.rate(x); for (let n = 10; n <= 300; n += 10) assert.ok(logTail(n, Math.round(x * n)) < -n * I); near(Math.exp(logTail(300, Math.round(300 * x)) + 300 * I) * Math.sqrt(300), x / ((2 * x - 1) * Math.sqrt(2 * Math.PI * x * (1 - x))), x < 0.65 ? 0.35 : 0.03); }
+  // Each rate is the largest value of θx − Λ(θ).
+  for (const [k, xs] of /** @type {[string, number[]][]} */ ([['normal', [-1, 0.5, 2]], ['coin', [0.1, 0.5, 0.8]], ['wait', [0.3, 1, 4]]])) for (const x of xs) { const law = /** @type {any} */ (LAWS)[k]; let top = -Infinity; for (let t = -8; t < Math.min(8, law.top); t += 0.0005) top = Math.max(top, t * x - law.log(t)); near(top, law.rate(x), 1e-6); }
+  near(relativeEntropy([1 / 3, 1 / 3, 1 / 3]), 0); near(relativeEntropy([0.5, 0.5, 0]), Math.log(1.5)); for (const v of [[0.2, 0.3, 0.5], [1, 0, 0]]) shareOf(spotRare(v)).forEach((x, i) => near(x, v[i]));
+  let low = 9; for (let a = 0; a <= 1; a += 0.002) for (let c = 0; c <= 1 - a; c += 0.002) if (2 - a + c >= 2.5 - 1e-9) low = Math.min(low, relativeEntropy([a, Math.max(0, 1 - a - c), c])); near(low, 0.1974, 5e-4); near(relativeEntropy([0.1162, 0.2676, 0.6162]), 0.1974, 1e-4);
+  // The coin with memory: the logarithm of the mean of e^{θ·heads}, step by step, and exact probabilities of a share of 0.8.
+  for (const s of [0.3, 0.5, 0.9]) { for (const t of [-1, 0.7]) { const u = Math.exp(t); let v = [0.5, 0.5 * u], L = 0; for (let i = 1; i < 4000; i++) { v = [v[0] * s + v[1] * (1 - s), (v[0] * (1 - s) + v[1] * s) * u]; const m = v[0] + v[1]; L += Math.log(m); v = v.map((x) => x / m); } near(L / 4000, chainLog(s, t), 1e-3); }
+    const n = 1000; let A = [[1, 0].concat(Array(n - 1).fill(0)), [0, 1].concat(Array(n - 1).fill(0))].map((r) => r.map((x) => x / 2)); for (let i = 1; i < n; i++) A = [A[0].map((x, k) => x * s + A[1][k] * (1 - s)), A[0].map((_, k) => (k ? A[0][k - 1] * (1 - s) + A[1][k - 1] * s : 0))]; near(-Math.log(A[0][800] + A[1][800]) / n, sticky(s, 0.8), 0.006); }
+  near(sticky(0.5, 0.8), LAWS.coin.rate(0.8), 1e-9); near(sticky(0.8, 1), -Math.log(0.8)); assert.ok(sticky(0.8, 0.8) < 0.05 && sticky(0.7, 0.8) > 0.05 && sticky(0.3, 0.8) > 2 * sticky(0.5, 0.8));
+  near(pathCost([0, 0.25, 0.5, 0.75, 1]), 0.5); near(pathCost([0, -0.25, -0.5, 0.25, 1]), 2.5);
+  // The mean exit time solves (ε/2)u″ − xu′ = −1; its logarithm times ε grows to 1. Paths give the same mean.
+  let sum = 0; for (let i = 1; i <= 400; i++) { const p = wander(1, i); sum += p[p.length - 1][0]; } near(sum / 400, exitTime(1), 0.3); let last = 0; for (const e of [0.5, 0.2, 0.1, 0.05, 0.03]) { const v = e * Math.log(exitTime(e)); assert.ok(v > last && v < 1); last = v; } assert.ok(exitTime(0.1) > 1000 && exitTime(0.2) > 60);
+});
+
+test('high-dimensional geometry: volumes, belts, slices, projections, spreads and sets that grow', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  near(ballVolume(2, 0.5), Math.PI / 4); near(ballVolume(3, 1), (4 * Math.PI) / 3); near(ballVolume(9, 0.5), 0.00644, 1e-5); assert.ok(ballVolume(8, 0.5) > 0.01);
+  near(insideOf('ball', 20, 0.5 ** (1 / 20)), 0.5); near(insideOf('normal', 2, 1), 1 - Math.exp(-1), 1e-4); near(insideOf('normal', 1, 1), 2 * normalBelowHighdim(1) - 1, 1e-3); assert.ok(insideOf('normal', 200, 0.9) < 0.03 && insideOf('normal', 100, 0.9) > 0.03 && insideOf('normal', 200, 1.1) > 0.97);
+  for (const n of [3, 10, 30, 100, 300, 1000]) for (let t = 0.02; t <= 1; t += 0.02) assert.ok(1 - beltShare(n, t) <= 2 * Math.exp((-n * t * t) / 2) + 1e-9, `${n} ${t}`);
+  for (const t of [0.1, 0.5, 0.9]) near(beltShare(3, t), t, 1e-5); assert.ok(beltShare(1000, 0.1) > 0.99 && beltShare(300, 0.1) < 0.99);
+  // A slice contains the unit disc, and for n = 3 its quotient of radii lies between 1/cos 30° and √3.
+  for (let s = 1; s <= 60; s++) { const p = cubeSlice(3, s), q = Math.max(...p) / Math.min(...p); assert.ok(Math.min(...p) >= 1 - 1e-9 && q > 1 / Math.cos(Math.PI / 6) - 1e-3 && Math.max(...p) <= Math.sqrt(3) + 1e-9); }
+  assert.ok([1, 2, 3, 4, 5].some((s) => { const p = cubeSlice(1000, s); return Math.max(...p) / Math.min(...p) < 1.3; }));
+  const v = squash(100, 500, 1); assert.equal(v.length, 4950); assert.ok(Math.min(...v) > 0.8 && Math.max(...v) < 1.2); { const w = squash(100, 10, 3).map((x) => x * x), s = spreadOf(w); near(s.m, 1, 0.05); near(s.s ** 2, 0.2, 0.05); }
+  // Exact means: n/2, n/(n + 1); and the spreads √(n/12) and about √(1/15).
+  for (const n of [10, 100, 1000]) { const w = samples(n, 1); near(spreadOf(w.sum).m, rules.sum.at(n), 4 * Math.sqrt(n / 12000)); near(spreadOf(w.sum).s, Math.sqrt(n / 12), 0.1 * Math.sqrt(n / 12)); near(spreadOf(w.length).s, Math.sqrt(1 / 15), 0.03); near(spreadOf(w.max).m, rules.max.at(n), 0.01); }
+  for (const s of Object.values(growing)) { near(s.of(0), 0.5, 1e-6); for (let t = 0.05; t <= 2; t += 0.05) assert.ok(s.of(t) >= growing.half.of(t) - 1e-9 && s.of(t) >= 1 - Math.exp((-t * t) / 2) / 2 - 1e-9); }
+  for (const n of [100, 1000]) near(spreadOf(distances(n, 2)).m, Math.sqrt(n / 6), 0.06 * Math.sqrt(n / 6)); assert.ok([1, 2, 3].every((s) => Math.max(...distances(100, s)) < 6));
+});
+
+test('stochastic processes: decided events, rules to stop, walls, trends, urns, martingales of Brownian motion', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), all = Array.from({ length: 256 }, (_, m) => Array.from({ length: 8 }, (_, i) => !!(m & (1 << i))));
+  // 2, 4, 16 and 256 events are decided at the times 0 to 3, and none with three outcomes at time 2.
+  for (const [n, c] of [[0, 2], [1, 4], [2, 16], [3, 256]]) assert.equal(all.filter((A) => decidedAt(A) <= n).length, c); assert.ok(all.every((A) => decidedAt(A) > 2 || A.filter(Boolean).length % 2 === 0)); assert.equal(all.filter((A) => chancesOf(A, 2).every((c) => c === 0.5)).length, 16);
+  // Each rule against all 2^n walks.
+  for (const n of [1, 5, 10]) for (const rule of ['end', 'first', 'top']) { const seen = new Map(); for (let m = 0; m < 2 ** n; m++) { let S = 0, top = 0, end = NaN; for (let i = 0; i < n; i++) { S += m & (1 << i) ? 1 : -1; top = Math.max(top, S); if (S === 1 && Number.isNaN(end)) end = 1; } const v = rule === 'end' ? S : rule === 'top' ? top : Number.isNaN(end) ? S : end; seen.set(v, (seen.get(v) ?? 0) + 1 / 2 ** n); } const d = stopped(rule, n); assert.equal(d.size, seen.size); for (const [k, p] of seen) near(d.get(k) ?? 0, p); }
+  for (let n = 1; n <= 40; n++) { near(meanOf(stopped('first', n)), 0); near(meanOf(stopped('end', n)), 0); assert.ok(meanOf(stopped('top', n)) > 0); } assert.ok(winChance(stopped('first', 40)) > 0.85 && meanOf(stopped('top', 24)) > 3);
+  for (const [a, b] of [[-6, 2], [-2, 6], [-4, 4]]) { let up = 0, time = 0; for (let s = 1; s <= 4000; s++) { const w = untilWall(a, b, s), e = w[w.length - 1]; assert.ok(e === a || e === b); up += +(e === b); time += w.length - 1; } near(up / 4000, -a / (b - a), 0.03); near(time / 4000 / (-a * b), 1, 0.06); }
+  // The rest X − A is fair: over both next steps its mean does not change.
+  for (const k of ['square', 'abs', 'tilt']) for (const s of [[], [1], [1, -1], [1, 1, -1, 1]]) { const p = k === 'tilt' ? 0.7 : 0.5, m = (/** @type {number[]} */ q) => { const { X, A } = trendAndRest(k, q); return X[q.length] - A[q.length]; }; near(p * m([...s, 1]) + (1 - p) * m([...s, -1]), m(s)); }
+  { const ends = Array.from({ length: 4000 }, (_, i) => gamePath('urn', 9, i + 1)[9] * 11); for (let k = 1; k <= 10; k++) near(ends.filter((x) => Math.abs(x - k) < 1e-6).length / 4000, 0.1, 0.02); assert.ok([1, 2, 3].some((s) => Array.from({ length: 8 }, (_, i) => gamePath('double', 20, 100 * s + i)).every((p) => p[20] === 0))); }
+  { const W = Array.from({ length: 4000 }, (_, i) => brownPath(i + 1)); near(W.reduce((s, w) => s + w[100] ** 2, 0) / 4000, 2, 0.12); near(W.filter((w) => made.square.at(2, w[100]) > 0).length / 4000, made.square.up(), 0.03); near(W.filter((w) => made.exp.at(2, w[100], 1) > 1).length / 4000, made.exp.up(2, 1), 0.03); near(W.reduce((s, w) => s + made.exp.at(2, w[100], 0.5), 0) / 4000, 1, 0.05); }
+});
+
+test('Hecke operators: coefficients, sublattices, points, chains and eigenvectors', () => {
+  const close = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e * Math.max(1, Math.abs(b)), `${a} ${b}`);
+  // τ(n) from the product of (1 − qⁿ)²⁴, and E₄³ from its two eigenforms.
+  { let P = [1, ...Array(48).fill(0)]; for (let n = 1; n <= 48; n++) for (let e = 0; e < 24; e++) for (let i = 48; i >= n; i--) P[i] -= P[i - n]; assert.deepEqual(TAUS, [0, ...P.slice(0, 10)]); for (const [p, t] of RAMANUJAN) assert.equal(P[p - 1], t); }
+  QSERIES.cube.a.forEach((a, n) => { if (n) close(a, (65520 * powerSum(11, n)) / 691 + (432000 * TAUS[n]) / 691); });
+  // Eigenforms: cₙ = a_p aₙ / a₁ for E₄ and Δ, not for E₄³.
+  for (const f of ['eis', 'delta', 'cube']) { const { k, a } = QSERIES[f]; let bad = 0; for (const p of [2, 3, 5]) for (let n = 1; p * n <= 10; n++) bad += +(Math.abs((hecke(a, k, p, n) ?? 0) * a[1] - a[p] * a[n]) > 1e-9 * Math.abs(a[p] * a[n])); assert.equal(bad > 0, f === 'cube'); assert.equal(hecke(a, k, 2, 6), null); assert.equal(hecke(a, k, 3, 0), (1 + 3 ** (k - 1)) * a[0]); }
+  assert.equal(defect(0), 0); assert.equal(defect(1), 0); for (const t of [-1, 0.25, 0.5, 2]) close(defect(t), -t * (1 - t) * 2073 * 176896);
+  // T_m T_n against the sum over the common divisors, for any list.
+  { const a = Array.from({ length: 72 }, (_, i) => (i * i * 7 + 3) % 11); for (const k of [2, 4]) { assert.deepEqual(heckeList(heckeList(a, k, 2), k, 3), heckeList(a, k, 6)); assert.deepEqual(heckeList(heckeList(a, k, 4), k, 6), heckeList(heckeList(a, k, 6), k, 4)); const two = heckeList(heckeList(a, k, 2), k, 2), four = heckeList(a, k, 4); two.forEach((x, i) => assert.equal(x, four[i] + 2 ** (k - 1) * a[i])); } }
+  // Each point outside pΛ lies in one sublattice, and the p + 1 sublattices have the index p.
+  for (const p of [2, 3, 5]) for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) assert.equal(sublattices(p, [x, y]).length, x % p || y % p ? 1 : p + 1);
+  // The points of T_p, moved into the fundamental domain, do not depend on the choice of τ in its orbit.
+  for (const p of [2, 3]) for (let i = -4; i <= 4; i++) for (let j = 2; j <= 6; j++) { const z = /** @type {[number, number]} */ ([i / 4, j / 4]), key = (/** @type {[number, number]} */ w) => distinct(heckePoints(p, w).map(toDomain)).map(([x, y]) => `${x.toFixed(6)} ${y.toFixed(6)}`.replace('-0.000000', '0.000000').replace('-0.500000', '0.500000')).sort().join(); for (const g of ['shift', 'turn']) assert.equal(key(MOVES[g](z)), key(z)); }
+  { let one = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const n = chainCount(i, j); assert.ok(n === 1 || n === 3); one += +(n === 1); } assert.equal(one, 6); const B = stepDown([[0, 1], [1, 0]], 1); assert.ok(holdsPoint(B, [1, 1]) && !holdsPoint(B, [1, 0])); }
+  assert.deepEqual(twelve(2, [1, -1]), [2049, -2049]); assert.deepEqual(twelve(3, [0, 1]), [0, 252]);
+  assert.deepEqual([4, 6, 8, 9, 10, 12, 15, 16].map((n) => built([-2, -1, 1], n)), [2, 2, 0, -2, -2, -2, -1, -4]);
+  { const a = skew(45, [1, 1]), b = skew(45, [1, 0]); close(a[0], -1); close(a[1], -1); assert.deepEqual(b.map((x) => x || 0), [2, 0]); }
+  RAMANUJAN.forEach(([p, t], i) => { close(barHeight(i, 1), t / p ** 5.5); close(barHeight(i, 2), (t * t - p ** 11) / p ** 11); });
+});
+
+test('Dynamical systems: flows, cycles, maps, areas, words and shares', () => {
+  const close = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), end = (/** @type {any} */ f, /** @type {number[]} */ z, /** @type {number} */ t, h = 0.01) => /** @type {number[]} */ (flowOrbit(f, z, t, h).at(-1));
+  // A pendulum keeps its energy; the closed formulas agree with numerical solutions.
+  close(energy(end((/** @type {number[]} */ [x, y]) => [y, -Math.sin(x)], [-1, 2.5], 8)), energy([-1, 2.5]));
+  for (const [a, c, r] of [[0.5, -1, 0.3], [-0.25, 1, 0.4], [0, -1, 1], [0.25, 0, 0.3], [-0.5, 1, 0.5]]) close(radius(a, c, r, 1), end((/** @type {number[]} */ [s]) => [a * s + c * s ** 3], [r], 1, 0.001)[0], 1e-6);
+  assert.equal(radius(0.5, 1, 1, 5), Infinity);
+  // The flow of a matrix has the right determinant and trace: areas grow by exp(Tt), and the eigenvalues solve the equation.
+  for (const [T, D] of [[1, 2], [-3, 2], [2, 1], [0, 1], [0, -1], [-1, 0], [0, 0]]) { const e = 1e-5, p = linearFlow(T, D, [1, 0], e), q = linearFlow(T, D, [0, 1], e), A = [(p[0] - 1) / e, q[0] / e, p[1] / e, (q[1] - 1) / e]; close(A[0] + A[3], T, 1e-3); close(A[0] * A[3] - A[1] * A[2], D, 1e-3); }
+  assert.deepEqual([[1, -1], [0, 1], [-1, 1], [3, 1], [-2, 1], [1, 0]].map(([T, D]) => linearKind(T, D)), ['saddle', 'centre', 'stable spiral', 'unstable node', 'stable node', 'degenerate']);
+  close(loopOf(1).period, 6.6633, 1e-3); close(loopOf(3).period, 8.8591, 1e-3); { const { loop, period } = loopOf(2), z = end(vdp(2), loop[0], period, period / 1000); close(z[0], loop[0][0], 1e-3); close(z[1], loop[0][1], 1e-3); }
+  // The logistic map.
+  for (const r of [0.5, 1.5, 2.5, 2.9]) for (const s of [0.05, 0.35, 0.9]) { let x = s; const f = logistic(r); for (let i = 0; i < 3000; i++) x = f(x); close(x, mapLimit(r, s) ?? NaN); } assert.equal(mapLimit(3.4, 0.2), null); assert.equal(mapLimit(4, 0.5), 0); assert.equal(mapLimit(2.5, 1), 0); assert.deepEqual([[2.5, 0.2], [2.5, 0.8], [2.5, 0.4], [2.5, 0.25], [2.1, 0.2], [2.8, 0.2]].map(([r, s]) => hitsFixedPoint(r, s)), [true, true, true, false, false, false]);
+  for (const r of [3.1, 3.4, 3.6]) { const { p, q, m } = pair(r), f = logistic(r); close(f(p), q); close(f(q), p); close(r * (1 - 2 * p) * r * (1 - 2 * q), m); } close(pair(1 + Math.sqrt(6)).m, -1); close(exponent(4), Math.log(2), 0.02); for (let r = 32; r <= 40; r++) assert.equal(exponent(r / 10) > 0, r > 35); for (let k = 3; k < 11; k++) assert.ok(flowGap(4, k, 45) > 0); assert.ok(flowGap(4, 3, 45) < 12); assert.equal(flowGap(3.5, 3, 45), 0);
+  assert.ok(restStable('fold', 1, 1) && !restStable('fold', -1, 1) && !restStable('cross', 0, 0) && restStable('fork', 0, 0) && !restStable('fork', 0, 1));
+  // Liouville: the area of the image is π/4 · exp(−ct).
+  const area = (/** @type {[number, number][]} */ Z) => Math.abs(Z.reduce((s, z, i) => { const w = Z[(i + 1) % Z.length]; return s + z[0] * w[1] - w[0] * z[1]; }, 0)) / 2; for (const [c, t] of [[0, 3], [0, 10], [0.3, 4]]) close(area(blob(c, t, 1200)), (Math.PI / 4) * Math.exp(-c * t), 1e-3);
+  close(back(0.05, 0.4), radius(0.05, -0.05, 0.4, 2 * Math.PI)); close((back(0.05, 1.0001) - back(0.05, 0.9999)) / 0.0002, Math.exp(-0.2 * Math.PI), 1e-4);
+  // Words: the shift of the word is the double of the number.
+  for (let k = 0; k < 64; k++) { const w = [...k.toString(2).padStart(6, '0')].map(Number), o = binaryWord(w); let x = k, d = 0; do { x = (2 * x) % 63; d++; } while (x !== k % 63); assert.equal(o.period, d); assert.equal(o.top, k); }
+  for (let i = 0; i < 24; i++) { assert.ok(Math.abs(share('golden', i / 24, 200) - 0.25) < 0.00999); for (const n of [50, 100, 200]) assert.ok(share('golden', i / 24, n) > 0); } assert.equal(share('third', 7 / 24, 100), 0); close(FLOW_TURNS.golden ** 2 + FLOW_TURNS.golden, 1);
+  { const Z = flowOrbit(lorenz(28), [5, 5, 5], 20, 0.01); assert.ok(sideChanges(Z) >= 5 && Z.every((z) => Math.abs(z[0]) < 22 && z[2] < 50)); const e = end(lorenz(10), [5, 5, 5], 10); close(e[2], 9, 0.05); }
+});
+
+test('Harmonic functions: second derivatives, circles, the Poisson kernel, lifts and holes', () => {
+  /** @typedef {[number, number]} Z */
+  const close = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), h = 1e-3;
+  const laplace = (/** @type {(z: Z) => number} */ u, /** @type {Z} */ [x, y]) => (u([x + h, y]) + u([x - h, y]) + u([x, y + h]) + u([x, y - h]) - 4 * u([x, y])) / (h * h);
+  for (const t of Object.values(ADDED)) for (const z of /** @type {Z[]} */ ([[0.5, -1], [1, 0.3]])) { close((t.u([z[0] + h, z[1]]) + t.u([z[0] - h, z[1]]) - 2 * t.u(z)) / (h * h), t.xx(z), 1e-4); close(laplace(t.u, z), t.xx(z) + t.yy(z), 1e-4); }
+  for (const [k, f] of Object.entries(POTENTIALS)) for (const z of /** @type {Z[]} */ ([[0.8, 0.7], [-0.3, 0.9]])) { close(laplace(f.u, z), k === 'bowl' ? 4 : 0, 1e-3); close((f.u([z[0] + h, z[1]]) - f.u([z[0] - h, z[1]])) / (2 * h), f.grad(z)[0], 1e-4); close((f.u([z[0], z[1] + h]) - f.u([z[0], z[1] - h])) / (2 * h), f.grad(z)[1], 1e-4); }
+  // The mean value is the value at the centre if no missing point lies in the disk, and v closes up then.
+  for (const k of ['saddle', 'log', 'two']) for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const r of [0.75, 1.25, 1.75]) { const c = /** @type {Z} */ ([i / 2, j / 2]), n = caught(k, c, r), turn = onceRound(k, c, r) / (2 * Math.PI); close(turn, Math.round(turn), 1e-4); if (!n) { close(circleMean(POTENTIALS[k].u, c, r), POTENTIALS[k].u(c)); close(turn, 0, 1e-4); } if (k === 'log') close(turn, n, 1e-4); if (k === 'two' && n === 2) close(turn, 0, 1e-4); }
+  close(circleMean(POTENTIALS.bowl.u, [1, 0.5], 1.25) - 1.25, 1.25 ** 2); close(laplace(hill, [0.2, 0.3]), 0, 1e-3);
+  // The kernel has the mean value 1; the closed formula for an arc is its integral.
+  for (const z of /** @type {Z[]} */ ([[0, 0], [0.5, 0.5], [-0.75, 0], [0, -0.75]])) { let all = 0; for (let i = 0; i < 2000; i++) all += poissonKernel(z, (2 * Math.PI * i) / 2000) / 2000; close(all, 1); for (const b of [0.5, Math.PI / 2, 2.6]) { const n = 4000; let s = 0; for (let i = 0; i < n; i++) s += poissonKernel(z, -b + (2 * b * (i + 0.5)) / n); close((s * 2 * b) / n / (2 * Math.PI), warm(z, b), 1e-5); } }
+  { let v = [...BOARD]; for (let n = 0; n < 100; n++) for (const i of INNER) { const w = liftCell(v, i); assert.ok(w[i] >= v[i] - 1e-12); v = w; } close(v[12], 2); for (const i of INNER) close(v[i], (v[i - 1] + v[i + 1] + v[i - 5] + v[i + 5]) / 4); assert.equal(liftCell(liftCell(liftCell(BOARD, 7), 12), 17)[17], 0.125); }
+  close(laplace((z) => potentialBetween('plane', 0.01, Math.hypot(...z)), [0.4, 0.3]), 0, 1e-3); close(potentialBetween('space', 0.1, 0.5), 1 / 9); close(potentialBetween('plane', 0.1, 1), 0);
+});
+
+test('Derived categories: pieces, cones, Tor, cuts and line bundles', () => {
+  const sum = (/** @type {number[]} */ v) => v.reduce((a, b) => a + b, 0), alt = (/** @type {number[]} */ v) => sum(v.map((x, i) => (i % 2 ? -x : x)));
+  for (const on of [[], [-1], [0, 1], [-1, 0, 1]]) assert.deepEqual(pieceCohomology(1, on), pieceCohomology(1, []));
+  assert.deepEqual(pieceCohomology(3, [1]), [{ rank: 0, torsion: [] }, { rank: 0, torsion: [] }, { rank: 0, torsion: [2] }, { rank: 0, torsion: [3] }]);
+  assert.deepEqual(pieceCohomology(0, [0]).map((h) => h.rank), [0, 1, 1, 0]);
+  // The long exact sequence: X and Y have the same alternating sum, so the cone has 0.
+  for (const a of [0, 1, 2]) for (const b of [0, 1, 2]) { const h = coneDims(a, b); assert.equal(alt(h), 0); assert.equal(h.every((x) => !x), a === 2 && b === 2); assert.ok(!(h[1] && !h[0] && !h[2])); }
+  for (let n = 1; n < 9; n++) for (let m = 2; m < 9; m++) { const t = timesModulo(n, m); assert.equal(t.kernel.length, commonFactor(n, m)); assert.equal(m / t.image.length, commonFactor(n, m)); }
+  // The two parts of a complex: exact in total, and each has its share of the cohomology.
+  for (let n = -2; n < 2; n++) for (let k = 0; k < 32; k++) { const h = [0, 1, 2, 3, 4].map((i) => (k >> i) & 1), t = cutComplex(h, n), low = h.map((x, i) => (i - 2 <= n ? x : 0)); assert.equal(alt(t.whole), alt(h)); assert.equal(alt(t.low), alt(low)); assert.equal(alt(t.high), alt(h) - alt(low)); assert.equal(sum(t.whole) - sum(t.low) - sum(t.high), 2); t.whole.forEach((x, i) => assert.ok(t.low[i] + t.high[i] <= x)); }
+  for (let d = -6; d < 7; d++) { const [p, q] = lineCohomology(d); assert.equal(p - q, d + 1); assert.equal(p * q, 0); assert.equal(q, lineCohomology(-d - 2)[0]); }
+});
+
+test('Grothendieck topologies: sieves, roots of unity, gluing, images', () => {
+  const all = new Map(Array.from({ length: 256 }, (_, k) => sieveOf([0, 1, 2, 3, 4, 5, 6, 7].filter((i) => (k >> i) & 1))).map((s) => [s.join(), s])), S = [...all.values()];
+  assert.equal(S.length, 20); // the down-closed families of subsets of a set with three elements
+  for (const s of S) {
+    for (const w of s) for (let v = 0; v < 8; v++) if (openInside(v, w)) assert.ok(s.includes(v));
+    if (unionOf(s) === 7) for (let v = 0; v < 8; v++) assert.equal(unionOf(pullSieve(s, v)), v);
+    const c = coveredOpens(s); assert.deepEqual(coveredOpens(c), c); assert.equal(c.length, 2 ** [1, 2, 4].filter((b) => unionOf(s) & b).length);
+  }
+  // Count the solutions in the prime field directly, and compare with gcd(n, q − 1) in the larger ones.
+  for (const p of [2, 3, 5, 7]) for (let n = 2; n < 9; n++) { let k = 0; for (let x = 1; x < p; x++) if (Array.from({ length: n }).reduce((/** @type {number} */ a) => (a * x) % p, 1) === 1) k++; assert.equal(rationalRoots(p, n, 1).length, k); const { m, k: r } = unityRoots(p, n); assert.equal(m * r, n); for (let d = 1; d < 7; d++) { let a = n, b = p ** d - 1; while (b) [a, b] = [b, a % b]; assert.equal(rationalRoots(p, n, d).length, a); } }
+  assert.deepEqual(glueSections({ 1: 0, 2: 1 }, { 2: 1, 3: 0 }, 'all').whole, { 1: 0, 2: 1, 3: 0 }); assert.deepEqual(glueSections({ 1: 0 }, { 2: 1 }, 'const'), { match: true, whole: null }); assert.equal(glueSections({ 1: 0, 2: 1 }, { 2: 0 }, 'all').match, false);
+  for (let k = 0; k < 81; k++) { const t = pushForward([0, 1, 2, 3].map((i) => Math.floor(k / 3 ** i) % 3)); assert.equal(t.left, t.right); assert.equal(t.direct.reduce((a, b) => a * b, 1), 12); }
+});
+
+test('characteristic classes: signs, Pascal mod 2, turns, curvature, signature, localisation', () => {
+  const pm = [1, -1], all = pm.flatMap((a) => pm.flatMap((b) => pm.map((c) => [a, b, c])));
+  for (const t of all) for (const f of all) assert.equal(jointSigns(f, t).reduce((a, b) => a * b, 1), t[0] * t[1] * t[2]);
+  let row = [1]; for (let k = 1; k < 9; k++) { row = [1, ...row.slice(1).map((x, i) => x + row[i]), 1]; for (let n = 1; n < 8; n++) assert.deepEqual(whitneyClasses(k, n), row.map((x, i) => (x % 2 && i > 0 && i <= n ? i : 0)).filter(Boolean)); }
+  for (const k of [[1, 1], [1, -1], [-1, -1], [0, 1], [0, 0]]) assert.equal(fieldTurns((t) => planeField([[-1, 0.5], [2, -1]], k)([9 * Math.cos(t), 9 * Math.sin(t)])), k[0] + k[1]);
+  for (let s = -3; s < 7; s++) for (let t = 0; t < 5; t++) for (const kind of ['sphere', 'torus']) assert.ok(Math.abs(bandCurvature(surfaceProfile(kind, s / 10, t / 10), kind === 'torus').reduce((a, b) => a + b, 0) - (kind === 'torus' ? 0 : 2)) < 1e-9);
+  for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) for (let c = -2; c < 3; c++) { const r = Math.sqrt((a - c) ** 2 + 4 * b * b), e = [(a + c + r) / 2, (a + c - r) / 2]; assert.equal(formSignature(a, b, c), e.some((x) => Math.abs(x) < 1e-9) ? null : Math.sign(e[0]) + Math.sign(e[1])); }
+  for (const t of [[-1, 1, 2], [4, -3, 0], [1, 2, 3]]) [0, 0, 1, t[0] + t[1] + t[2]].forEach((want, m) => assert.ok(Math.abs(fixedParts(t, m).reduce((a, b) => a + b, 0) - want) < 1e-9));
+});
+
+test('class field theory: paths, forms, the tower, the Artin map, ray classes, subgroups, conductors', () => {
+  const primes = Array.from({ length: 200 }, (_, i) => i + 2).filter((p) => { for (let q = 2; q * q <= p; q++) if (p % q === 0) return false; return true; }), has = (/** @type {number} */ d, /** @type {number} */ p) => Array.from({ length: p }, (_, x) => (((x * x - d) % p) + p) % p).filter((r) => r === 0).length;
+  for (const n of [5, 7, 8, 11, 12]) for (const p of primes) if (n % p) { let f = 1; for (let x = p % n; x !== 1; x = (x * p) % n) f++; const c = unitPaths(n, p); assert.ok(c.every((v) => v.length === f)); assert.equal(c.length * f, unitsModulo(n).length); }
+  // Class numbers by Dirichlet's formula: h = −(w / 2d) Σ χ(k) k with the Kronecker symbol χ.
+  const chi = (/** @type {number} */ d, /** @type {number} */ k) => { let s = 1; for (let p = 2; k > 1; p++) while (k % p === 0) { k /= p; s *= p === 2 ? (d % 2 ? (((-d % 8) + 8) % 8 === 1 ? 1 : -1) : 0) : (d % p ? (has(-d, p) ? 1 : -1) : 0); } return s; };
+  for (const d of [3, 4, 7, 8, 11, 15, 19, 20, 23, 24, 31, 35, 39, 40, 43, 47]) { const w = d === 3 ? 6 : d === 4 ? 4 : 2; let s = 0; for (let k = 1; k < d; k++) s += chi(d, k) * k; assert.equal(reducedForms(d).length, (-w * s) / (2 * d)); assert.ok(mirrorLattice(reducedForms(d)[0])); if (primes.includes(d)) assert.equal(reducedForms(d).filter(mirrorLattice).length, 1); }
+  for (const p of primes) if (p !== 2 && p !== 5) { const T = classTower(p), i = has(-1, p) > 0, r = has(5, p) > 0, k = has(-5, p) > 0; assert.equal(T.k, k ? 2 : 1); assert.equal(T.h, i && r ? 4 : 2); if (k) assert.equal(T.good, square5(p) !== null); [i, r, k].forEach((v, j) => assert.equal(quadraticPlus['irk'[j]].includes(p % 20), v)); }
+  assert.deepEqual([classTower(2).h, classTower(5).h], [1, 2]);
+  for (const [m, g, h] of [[[2, 1], [1, 0], 1], [[3, 0], [1, 1], 2], [[3, 2], [1, 1], 3], [[5, 0], [1, 1], 4]]) { const seen = new Set(); for (let a = -5; a < 6; a++) for (let b = -5; b < 6; b++) { const c = rayClass([a, b], m, g), e = rayClass([a - b, a + b], m, g); if (c < 0) continue; seen.add(c); if (h > 1) assert.equal(e, (c + 1) % h); } assert.equal(seen.size, h); }
+  assert.deepEqual(unitSubgroup(12, [5, 7]), [1, 5, 7, 11]); assert.deepEqual(unitSubgroup(7, [2]), [1, 2, 4]);
+  // |disc| of the n-th cyclotomic field is n^φ(n) / Π p^(φ(n)/(p − 1)); for n = 2m with m odd it is that of m.
+  for (let n = 3; n < 17; n++) { const m = n % 4 === 2 ? n / 2 : n, f = unitsModulo(m).length, want = primeExponents(Array(f).fill(m)).map(([p, e]) => [p, e - f / (p - 1)]).filter(([, e]) => e); assert.deepEqual(primeExponents(characterConductors(n, false)), want); assert.equal(characterConductors(n, true).length * 2, f); }
+  assert.deepEqual(characterConductors(7, true), [1, 7, 7]);
 });

@@ -6,70 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The idèle group $\\mathbb{A}_K^\\times$ of a number field $K$ is defined as:",
+          "q": "When are two ideals $\\mathfrak a$ and $\\mathfrak b$ in the same class?",
           "choices": [
-            "the direct product $\\prod_v K_v^\\times$ over all places",
-            "the restricted product $\\prod'_v K_v^\\times$, with $x_v\\in\\mathcal{O}_v^\\times$ for almost all finite $v$",
-            "the completion of $K^\\times$ at a single prime",
-            "the additive adele ring $\\mathbb{A}_K$"
+            "If they have the same norm",
+            "If one contains the other",
+            "If $\\mathfrak b=\\alpha\\mathfrak a$ for a number $\\alpha\\in K^\\times$",
+            "If both are prime ideals"
           ],
-          "answer": 1,
-          "explain": "The idèle group is the restricted product of the local multiplicative groups $K_v^\\times$ with respect to the compact subgroups $\\mathcal{O}_v^\\times$ — almost every component must be a local unit."
+          "answer": 2,
+          "explain": "The quotient $I_K/P_K$ identifies ideals that differ by a principal ideal $(\\alpha)$."
         },
         {
           "type": "mcq",
-          "q": "The idèle class group is:",
+          "q": "What does the class number $1$ mean?",
           "choices": [
-            "$C_K = \\mathbb{A}_K^\\times / K^\\times$, with $K^\\times$ embedded diagonally",
-            "$C_K = \\mathbb{A}_K^\\times / \\mathcal{O}_K^\\times$",
-            "$C_K = K^\\times / \\mathcal{O}_K^\\times$",
-            "$C_K = \\widehat{\\mathbb{Z}}^\\times$"
+            "Every ideal is principal",
+            "There is only one ideal",
+            "$K=\\mathbb Q$",
+            "Every ideal is prime"
           ],
           "answer": 0,
-          "explain": "By definition $C_K = \\mathbb{A}_K^\\times / K^\\times$, the quotient of the idèles by the diagonally embedded global units $K^\\times$."
+          "explain": "Then $I_K=P_K$. This holds for $\\mathbb Q$, but also for example for $\\mathbb Q(i)$."
         },
         {
-          "type": "numeric",
-          "q": "For $K=\\mathbb{Q}(\\sqrt{-5})$, the class number is $h_K=2$. What is the order of $\\operatorname{Cl}(K)$?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "The order of the ideal class group is exactly the class number, so $|\\operatorname{Cl}(K)|=h_K=2$."
+          "type": "mcq",
+          "q": "The lattice of an ideal is its own mirror image. What do we know about its class?",
+          "choices": [
+            "It is the class of $(1)$",
+            "It has the order $3$",
+            "It contains no prime ideal",
+            "It is its own inverse"
+          ],
+          "answer": 3,
+          "explain": "The mirror image belongs to the inverse class. For example the class of $(2,1+\\sqrt{-5})$ is its own inverse, and it is not the class of $(1)$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Let $\\alpha=(\\alpha_v)\\in\\mathbb{A}_K^\\times$. The idèle $\\alpha$ represents a principal idèle (i.e., lies in the image of $K^\\times\\hookrightarrow\\mathbb{A}_K^\\times$) if and only if:",
-          "choices": [
-            "$\\alpha_v\\in\\mathcal{O}_v^\\times$ for every finite place $v$",
-            "$\\alpha_v=\\alpha_w$ for all pairs of finite places $v,w$",
-            "there exists $x\\in K^\\times$ with $\\alpha_v=x$ for all places $v$",
-            "$v(\\alpha_v)=0$ for all but finitely many $v$"
-          ],
-          "answer": 2,
-          "hint": "Principal ideles are diagonal embeddings of elements of $K^\\times$.",
-          "explain": "The diagonal embedding sends $x\\in K^\\times$ to the idèle with every component equal to $x$. The last condition is merely the restricted-product condition satisfied by every idèle, not a characterisation of principal idèles."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement about $C_K=\\mathbb{A}_K^\\times/K^\\times$ is FALSE for a number field $K$?",
-          "choices": [
-            "There is a surjective homomorphism $C_K\\to\\operatorname{Cl}(K)$ with compact kernel",
-            "The connected component $C_K^0$ of the identity in $C_K$ is compact",
-            "$C_K$ is locally compact",
-            "$C_K$ is compact"
-          ],
-          "answer": 3,
-          "hint": "One statement claims something false about connected components.",
-          "explain": "$C_K$ is locally compact but NOT compact — it surjects onto $\\mathbb{R}_{>0}$ via the idèlic norm $\\|\\cdot\\|$. Only the norm-1 subgroup $C_K^1=\\ker\\|\\cdot\\|$ is compact (Fujisaki's lemma), and that compactness encodes the unit theorem and finiteness of class number."
-        },
-        {
           "type": "numeric",
-          "q": "For $K=\\mathbb{Q}(\\sqrt{-23})$ the class number is $h_K=3$. The Hilbert class field $H/K$ has degree $[H:K]=h_K$. What is $[H:\\mathbb{Q}]$?",
-          "answer": 6,
+          "q": "How many ideal classes does $\\mathbb Q(\\sqrt{-6})$ have? Its discriminant is $D=-24$.",
+          "answer": 2,
           "tol": 0.000001,
-          "hint": "Multiply $[H:K]$ by $[K:\\mathbb{Q}]$.",
-          "explain": "$[H:\\mathbb{Q}]=[H:K]\\cdot[K:\\mathbb{Q}]=3\\cdot 2=6$."
+          "explain": "We need $3a^2\\le24$, so $a\\le2$. The triples are $(1,0,6)$ and $(2,0,3)$. For $a=2$ and $b=2$ we would need $8c=28$.",
+          "hint": "Look for all $(a,b,c)$ with $b^2-4ac=-24$ and $-a\\lt b\\le a\\le c$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the ideal $(3,1+\\sqrt{-5})$ of $\\mathbb Z[\\sqrt{-5}]$ not principal?",
+          "choices": [
+            "$3$ is a prime number",
+            "Its norm is $3$, and $x^2+5y^2=3$ has no solution",
+            "Its square is not principal",
+            "It contains the number $1$"
+          ],
+          "answer": 1,
+          "explain": "A generator $x+y\\sqrt{-5}$ would have the norm $x^2+5y^2=3$.",
+          "hint": "What would be the norm of a generator?"
+        },
+        {
+          "type": "mcq",
+          "q": "$K$ is an imaginary quadratic field with the discriminant $-p$ for a prime $p$. Which class number is impossible?",
+          "choices": [
+            "$1$",
+            "$4$",
+            "$3$",
+            "$5$"
+          ],
+          "answer": 1,
+          "explain": "The class number is odd in this case, because only the class of $(1)$ is its own inverse.",
+          "hint": "Which classes are their own inverse?"
         }
       ]
     },
@@ -78,70 +83,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Hilbert class field $H$ of a number field $K$ is characterised as:",
+          "q": "What is the Hilbert class field of $K$?",
           "choices": [
-            "the smallest extension of $K$ in which every prime splits completely",
-            "the maximal abelian extension of $K$ unramified at every finite and infinite place",
-            "the maximal totally ramified abelian extension of $K$",
-            "the compositum of all cyclotomic extensions of $K$"
+            "The field $K(i)$",
+            "The largest abelian extension of $K$",
+            "The smallest field that contains all ideals",
+            "The largest unramified abelian extension of $K$"
           ],
-          "answer": 1,
-          "explain": "By definition $H$ is the maximal abelian extension of $K$ in which every prime (finite and infinite) is unramified. The Artin map then gives $\\operatorname{Gal}(H/K)\\cong\\operatorname{Cl}(K)$."
-        },
-        {
-          "type": "numeric",
-          "q": "For $K=\\mathbb{Q}(\\sqrt{-14})$, which has class number $h_K=4$, what is the degree $[H:K]$ of the Hilbert class field over $K$?",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "The Artin isomorphism $\\operatorname{Gal}(H/K)\\cong\\operatorname{Cl}(K)$ forces $[H:K]=|\\operatorname{Cl}(K)|=h_K$. Here $h_K=4$, so $[H:K]=4$."
+          "answer": 3,
+          "explain": "Its Galois group is the ideal class group, and so it is finite over $K$."
         },
         {
           "type": "mcq",
-          "q": "The principal ideal theorem says that for any ideal $\\mathfrak{a}\\subset\\mathcal{O}_K$:",
+          "q": "Which prime ideals of $K$ split completely in the Hilbert class field?",
           "choices": [
-            "$\\mathfrak{a}$ is already principal in $\\mathcal{O}_K$",
-            "$\\mathfrak{a}\\mathcal{O}_H$ is principal in $\\mathcal{O}_H$",
-            "$\\mathfrak{a}$ becomes trivial in $\\operatorname{Cl}(H)$ only if $h_K=1$",
-            "$\\mathfrak{a}$ ramifies in $H/K$"
+            "The principal ones",
+            "The ramified ones",
+            "All",
+            "Those with a norm that is $1$ modulo $4$"
           ],
-          "answer": 1,
-          "explain": "Furtwängler's principal ideal theorem: every ideal of $\\mathcal{O}_K$ becomes principal when lifted to $\\mathcal{O}_H$. Ideal classes of $K$ capitulate in the Hilbert class field."
+          "answer": 0,
+          "explain": "The class of $\\mathfrak p$ has the order $1$ exactly if $\\mathfrak p$ is principal."
+        },
+        {
+          "type": "numeric",
+          "q": "$K$ has the class number $6$. The class of $\\mathfrak p$ has the order $3$. How many prime ideals of the Hilbert class field lie over $\\mathfrak p$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "There are $h_K/f=6/3=2$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "An odd rational prime $p$ splits completely in the Hilbert class field $H$ of $K$ if and only if:",
+          "q": "Which of these prime numbers has the form $x^2+5y^2$?",
           "choices": [
-            "$p$ is totally ramified in $K/\\mathbb{Q}$",
-            "$(p)$ is principal in $\\mathcal{O}_K$ (as an ideal of $K$)",
-            "the Frobenius at $p$ in $\\operatorname{Gal}(K/\\mathbb{Q})$ is trivial",
-            "$p\\mid\\operatorname{disc}(K)$"
+            "$23$",
+            "$43$",
+            "$89$",
+            "$67$"
           ],
-          "answer": 1,
-          "hint": "Complete splitting in $H/K$ means the Frobenius lies in the identity class.",
-          "explain": "By Artin reciprocity, $\\operatorname{Frob}_\\mathfrak{P}\\in\\operatorname{Gal}(H/K)\\cong\\operatorname{Cl}(K)$ is trivial iff the ideal class of $\\mathfrak{P}\\mid p$ is the identity, i.e., $\\mathfrak{P}$ (and hence $(p)$) is principal. Thus $p$ splits completely in $H/K$ iff every prime of $K$ above $p$ is principal."
+          "answer": 2,
+          "explain": "We need the remainder $1$ or $9$ modulo $20$. $89\\equiv9$, and $89=3^2+5\\cdot4^2$. The others have the remainders $3$, $3$ and $7$.",
+          "hint": "Use the remainder modulo $20$."
         },
         {
           "type": "mcq",
-          "q": "The class field tower of $K$ is the sequence $K=K_0\\subset K_1\\subset K_2\\subset\\cdots$ where $K_{n+1}$ is the Hilbert class field of $K_n$. This tower is known to be:",
+          "q": "$K$ has the class number $1$. What is its Hilbert class field?",
           "choices": [
-            "always infinite (Golod–Shafarevich)",
-            "always finite, terminating when some $K_n$ has $h_{K_n}=1$",
-            "sometimes infinite (Golod–Shafarevich) and sometimes finite, depending on $K$",
-            "always of height exactly $2$"
+            "It does not exist",
+            "A quadratic extension of $K$",
+            "$K$ itself",
+            "$\\mathbb Q$"
           ],
           "answer": 2,
-          "hint": "Golod-Shafarevich gave infinite towers; finite termination is the open question historically resolved negatively.",
-          "explain": "Golod–Shafarevich (1964) produced the first examples of infinite class field towers (e.g., $K=\\mathbb{Q}(\\sqrt{-3\\cdot5\\cdot7\\cdot11\\cdot13\\cdot17})$). But many fields, like $K=\\mathbb{Q}(\\sqrt{-5})$, have finite towers terminating at the first Hilbert class field."
+          "explain": "$[H:K]=h_K=1$. So $K$ has no unramified abelian extension except $K$ itself.",
+          "hint": "What is the degree $[H:K]$?"
         },
         {
-          "type": "numeric",
-          "q": "Let $K=\\mathbb{Q}(\\sqrt{-5})$, $h_K=2$, $H=$ Hilbert class field of $K$, $h_H=1$. How many steps does the class field tower take before reaching a field with class number $1$?",
-          "answer": 1,
-          "tol": 0.000001,
-          "hint": "If $h_H = 1$, the tower stops immediately at $H$.",
-          "explain": "The tower is $K\\subset H$ with $h_H=1$, so $H_1=H$ already has trivial class group. The tower stabilises after $1$ step."
+          "type": "mcq",
+          "q": "What does the ideal $(2,1+\\sqrt{-5})$ of $K=\\mathbb Q(\\sqrt{-5})$ become in $H=K(i)$?",
+          "choices": [
+            "It becomes $(1+i)$",
+            "It stays an ideal that is not principal",
+            "It becomes $(2)$",
+            "It becomes $(1)$"
+          ],
+          "answer": 0,
+          "explain": "Its square is $(2)=(1+i)^2$, and ideals have a unique factorisation.",
+          "hint": "Compare the square of the ideal with $(1+i)^2$."
         }
       ]
     },
@@ -150,71 +160,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For the cyclotomic extension $\\mathbb{Q}(\\zeta_n)/\\mathbb{Q}$, the Artin map sends an unramified prime $p\\nmid n$ to the Galois element:",
+          "q": "What does $\\operatorname{Frob}_{\\mathfrak p}=1$ mean?",
           "choices": [
-            "$\\sigma_p:\\zeta_n\\mapsto\\zeta_n^{-1}$",
-            "$\\sigma_p:\\zeta_n\\mapsto\\zeta_n^p$",
-            "$\\sigma_p:\\zeta_n\\mapsto\\zeta_n+1$",
-            "the identity, always"
+            "$\\mathfrak p$ is ramified",
+            "$\\mathfrak p$ stays prime in $L$",
+            "$\\mathfrak p$ is principal",
+            "$\\mathfrak p$ splits completely in $L$"
           ],
-          "answer": 1,
-          "explain": "Cyclotomic reciprocity: $\\operatorname{Frob}_p(\\zeta_n)=\\zeta_n^p$ for $p\\nmid n$. This identifies $\\operatorname{Gal}(\\mathbb{Q}(\\zeta_n)/\\mathbb{Q})$ with $(\\mathbb{Z}/n)^\\times$ via $\\sigma_p\\leftrightarrow p\\bmod n$."
-        },
-        {
-          "type": "numeric",
-          "q": "Take $L=\\mathbb{Q}(\\zeta_{12})/\\mathbb{Q}$, so $\\operatorname{Gal}(L/\\mathbb{Q})\\cong(\\mathbb{Z}/12)^\\times$. The Frobenius at $p=13$ corresponds to $13\\bmod 12$. Enter that residue.",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$13 = 12+1$, so $13\\equiv 1\\pmod{12}$. The Frobenius at $p=13$ is the identity, reflecting that $13$ splits completely in $\\mathbb{Q}(\\zeta_{12})$."
+          "answer": 3,
+          "explain": "There are $[L:K]/f$ prime ideals over $\\mathfrak p$, where $f$ is the order of the Frobenius element. For $f=1$ this is the largest possible number."
         },
         {
           "type": "mcq",
-          "q": "For a finite abelian $L/K$ of conductor $\\mathfrak{m}$, Artin reciprocity asserts that the Artin map induces a surjection",
+          "q": "What is $\\operatorname{Frob}_p$ in $\\mathbb Q(\\zeta_n)$ for a prime $p$ that does not divide $n$?",
           "choices": [
-            "$\\operatorname{Cl}_\\mathfrak{m}(K)\\twoheadrightarrow\\operatorname{Gal}(L/K)$ whose kernel is generated by primes that split completely in $L$",
-            "$\\operatorname{Gal}(L/K)\\twoheadrightarrow\\operatorname{Cl}_\\mathfrak{m}(K)$ with trivial kernel",
-            "$K^\\times\\twoheadrightarrow\\operatorname{Gal}(L/K)$ directly",
-            "$\\mathbb{Z}\\twoheadrightarrow\\operatorname{Gal}(L/K)$"
+            "$\\zeta_n\\mapsto p\\,\\zeta_n$",
+            "$\\zeta_n\\mapsto\\zeta_n^p$",
+            "$\\zeta_n\\mapsto\\zeta_n^n$",
+            "$\\zeta_n\\mapsto\\zeta_n^{-1}$"
           ],
-          "answer": 0,
-          "hint": "The Artin map sends a prime to its Frobenius. Which primes have trivial Frobenius in $\\operatorname{Gal}(L/K)$?",
-          "explain": "The main theorem: the Artin map factors through the ray class group $\\operatorname{Cl}_\\mathfrak{m}(K)$ and is surjective onto $\\operatorname{Gal}(L/K)$, with kernel generated by the classes of primes splitting completely in $L$."
+          "answer": 1,
+          "explain": "This automorphism is $x\\mapsto x^p$ modulo each prime ideal over $p$."
+        },
+        {
+          "type": "mcq",
+          "q": "The primes $p$ and $q$ stay prime in a quadratic field. Where does the Artin map send the ideal $(pq)$?",
+          "choices": [
+            "To $-1$",
+            "To $+1$",
+            "It is not defined there",
+            "It depends on $p$ and $q$"
+          ],
+          "answer": 1,
+          "explain": "The map is a homomorphism: $(-1)(-1)=+1$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Put the following steps of the proof that the Artin map is well-defined on ideal classes in the correct logical order.\n(I) Show $\\operatorname{Frob}_\\mathfrak{p}$ depends only on the ideal $(\\pi)$, not on the choice of uniformiser $\\pi$.\n(II) Extend the Frobenius symbol multiplicatively to fractional ideals coprime to $\\mathfrak{m}$.\n(III) Verify that principal ideals $(\\alpha)$ with $\\alpha\\equiv 1\\pmod{\\mathfrak{m}}$ lie in the kernel (the reciprocity law).\n(IV) Conclude the map descends to $\\operatorname{Cl}_\\mathfrak{m}(K)$.",
-          "choices": [
-            "I, II, IV, III",
-            "II, I, III, IV",
-            "I, II, III, IV",
-            "III, I, II, IV"
-          ],
-          "answer": 2,
-          "hint": "Unramified primes come first; then principal ideals; finally invariance on classes.",
-          "explain": "First pin down $\\operatorname{Frob}_\\mathfrak{p}$ intrinsically (I), then extend to all fractional ideals by multiplicativity (II), then prove the key reciprocity kernel claim (III), and finally descend to the ray class group (IV)."
-        },
-        {
           "type": "numeric",
-          "q": "In $\\mathbb{Q}(\\zeta_7)/\\mathbb{Q}$, the prime $p=2$ is unramified (since $2\\nmid 7$). The Frobenius $\\operatorname{Frob}_2$ acts as $\\zeta_7\\mapsto\\zeta_7^2$, so $\\operatorname{Frob}_2$ has order equal to the multiplicative order of $2$ modulo $7$. What is that order?",
+          "q": "What is the order of $\\operatorname{Frob}_2$ in $\\operatorname{Gal}(\\mathbb Q(\\zeta_7)/\\mathbb Q)$?",
           "answer": 3,
           "tol": 0.000001,
-          "hint": "Frobenius at $2$ in $\\mathbb{Q}(\\zeta_7)$ corresponds to $2 \\bmod 7$.",
-          "explain": "$2^1=2,\\; 2^2=4,\\; 2^3=8\\equiv 1\\pmod 7$. So $\\operatorname{ord}_7(2)=3$, meaning $p=2$ splits into $\\varphi(7)/3=2$ primes in $\\mathbb{Q}(\\zeta_7)$."
+          "explain": "$2^3=8\\equiv1$ modulo $7$, and $2$ and $4$ are not $1$. So there are $6/3=2$ prime ideals over $2$.",
+          "hint": "Compute the powers of $2$ modulo $7$."
         },
         {
           "type": "mcq",
-          "q": "Which is a correct counterexample showing the Artin map need NOT be injective as a map from fractional ideals (before passing to the class group)?",
+          "q": "What does Artin's law say for $K=\\mathbb Q$ and an abelian field $L$?",
           "choices": [
-            "Any principal ideal $(\\alpha)$ with $\\alpha\\equiv 1\\pmod{\\mathfrak{m}}$ maps to the identity in $\\operatorname{Gal}(L/K)$, yet $(\\alpha)$ may be non-trivial as a fractional ideal.",
-            "The Artin map is always injective on fractional ideals.",
-            "The Frobenius symbol is only defined for prime ideals, so the map never extends to fractional ideals.",
-            "Principal ideals always have trivial Frobenius regardless of the conductor."
+            "Every prime number splits completely in $L$",
+            "$L$ is a quadratic field",
+            "The Artin map is injective",
+            "There is an $n$ such that $\\operatorname{Frob}_p$ depends only on $p$ modulo $n$"
+          ],
+          "answer": 3,
+          "explain": "If $p\\equiv q$ modulo $n$, choose $r$ with $rp\\equiv1$. Then $(rp)$ and $(rq)$ both go to $1$.",
+          "hint": "Which ideals go to $1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$K$ has no real embeddings, and we can take $\\mathfrak m=(1)$ for $L/K$. What follows?",
+          "choices": [
+            "The Artin map is defined on the ideal class group of $K$",
+            "$L=K$",
+            "Every ideal of $K$ is principal",
+            "$L$ is ramified over $K$"
           ],
           "answer": 0,
-          "hint": "Distinct primes of the same residue class can share a Frobenius.",
-          "explain": "The Artin map kills the subgroup of principal ideals $\\{(\\alpha):\\alpha\\equiv 1\\pmod{\\mathfrak{m}}\\}$, which is non-trivial whenever there are units or non-trivial principal ideals satisfying the congruence. Injectivity on the quotient (the ray class group) is what the theory gives."
+          "explain": "Every $\\alpha$ satisfies $\\alpha\\equiv1$ modulo $(1)$. So all principal ideals go to $1$, and $L$ lies in the Hilbert class field.",
+          "hint": "What does $\\alpha\\equiv1$ modulo $(1)$ demand?"
         }
       ]
     },
@@ -223,72 +237,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For $K=\\mathbb{Q}$ and modulus $\\mathfrak{m}=(n)\\cdot\\infty$, the ray class field $K(\\mathfrak{m})$ equals:",
+          "q": "What is the ray class group of $\\mathbb Q$ for the ideal $(n)$ together with the real embedding?",
           "choices": [
-            "$\\mathbb{Q}$ itself",
-            "$\\mathbb{Q}(\\sqrt{n})$",
-            "$\\mathbb{Q}(\\zeta_n)$, the $n$-th cyclotomic field",
-            "the Hilbert class field of $\\mathbb{Q}$"
+            "$\\mathbb Z/n$",
+            "$\\{\\pm1\\}$",
+            "$(\\mathbb Z/n)^\\times$",
+            "The trivial group"
           ],
           "answer": 2,
-          "hint": "For $K=\\mathbb{Q}$, which familiar field has Galois group $(\\mathbb{Z}/n)^\\times\\cong\\operatorname{Cl}_{n\\infty}(\\mathbb{Q})$?",
-          "explain": "Kronecker–Weber in class-field-theoretic form: the ray class field of $\\mathbb{Q}$ with conductor $n\\cdot\\infty$ is exactly $\\mathbb{Q}(\\zeta_n)$, and $\\operatorname{Cl}_{n\\infty}(\\mathbb{Q})=(\\mathbb{Z}/n)^\\times\\cong\\operatorname{Gal}(\\mathbb{Q}(\\zeta_n)/\\mathbb{Q})$."
-        },
-        {
-          "type": "numeric",
-          "q": "For $K=\\mathbb{Q}$, the order of the ray class group $\\operatorname{Cl}_{12\\infty}(\\mathbb{Q})=(\\mathbb{Z}/12)^\\times$ is:",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "$\\varphi(12)=\\varphi(4)\\varphi(3)=2\\cdot 2=4$, so $(\\mathbb{Z}/12)^\\times$ has order $4$. Equivalently $[\\mathbb{Q}(\\zeta_{12}):\\mathbb{Q}]=4$."
+          "explain": "Each ideal has exactly one positive generator, and its remainder modulo $n$ is its class."
         },
         {
           "type": "mcq",
-          "q": "The idelic Artin reciprocity map $\\theta_K:C_K\\twoheadrightarrow\\operatorname{Gal}(K^{\\mathrm{ab}}/K)$ has:",
+          "q": "When does the ideal $(z)$ of $\\mathbb Z[i]$ lie in the trivial ray class modulo $m$?",
           "choices": [
-            "trivial kernel",
-            "kernel equal to the connected component of the identity in $C_K$",
-            "kernel equal to all of $C_K$",
-            "kernel equal to $K^\\times$"
+            "If the norm of $z$ is a prime number",
+            "If $m$ divides $z$",
+            "If one of $z,iz,-z,-iz$ has the remainder $1$ modulo $m$",
+            "If $z$ has the remainder $0$ modulo $m$"
           ],
-          "answer": 1,
-          "hint": "A Galois group is profinite, so totally disconnected. Which part of $C_K$ must a continuous map to it send to $1$?",
-          "explain": "The kernel of the global reciprocity map is exactly the connected component of $1$ in $C_K$; finite abelian extensions $L/K$ correspond to finite-index open subgroups of $C_K$ containing this connected component."
+          "answer": 2,
+          "explain": "These four numbers are all generators of the ideal."
+        },
+        {
+          "type": "mcq",
+          "q": "Which prime ideals divide the conductor of an abelian extension $L/K$?",
+          "choices": [
+            "Those that ramify in $L$",
+            "All",
+            "Those that split completely",
+            "The principal ones"
+          ],
+          "answer": 0,
+          "explain": "This is a part of the theorem on ray class fields. The unramified extensions without a condition at the real embeddings have the conductor $(1)$."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "How many ray classes does $\\mathbb Q(i)$ have modulo $7$? The ring $\\mathbb Z[i]/(7)$ is a field with $49$ elements.",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "There are $48$ remainders that are prime to $7$. The four units have different remainders, so there are $48/4=12$ classes.",
+          "hint": "Count the remainders that are not $0$, and divide by the number of units."
+        },
+        {
           "type": "mcq",
-          "q": "Local class field theory gives an Artin map $\\theta_v: K_v^\\times \\to \\operatorname{Gal}(K_v^{\\mathrm{ab}}/K_v)$. For an unramified local extension $L_v/K_v$, the map $\\theta_v$ sends a uniformiser $\\pi_v$ to:",
+          "q": "What is the difference between the ray class groups of $\\mathbb Q$ for $(n)$ with and without the real embedding?",
           "choices": [
-            "the identity element",
-            "the arithmetic Frobenius $\\operatorname{Frob}_v$ (the canonical generator of $\\operatorname{Gal}(L_v/K_v)$)",
-            "the geometric Frobenius $\\operatorname{Frob}_v^{-1}$",
-            "an element of order $2$ regardless of the residue field"
+            "There is none",
+            "With it, only prime numbers count",
+            "Without it, the group is infinite",
+            "Without it, $a$ and $-a$ lie in the same class"
+          ],
+          "answer": 3,
+          "explain": "Without the condition of being positive, $(a)=(-a)$ has two generators with equal rights. We get $(\\mathbb Z/n)^\\times/\\{\\pm1\\}$ and the real field $\\mathbb Q(\\cos\\frac{2\\pi}n)$.",
+          "hint": "How many generators does an ideal of $\\mathbb Z$ have?"
+        },
+        {
+          "type": "mcq",
+          "q": "$E$ is a finite abelian extension of a $p$-adic field $F$. When is $E/F$ unramified?",
+          "choices": [
+            "If $E=F$ only",
+            "If every unit of $F$ is a norm from $E$",
+            "If $F^\\times$ is compact",
+            "If no unit of $F$ is a norm"
           ],
           "answer": 1,
-          "hint": "Unramified uniformizers land on Frobenius under the local Artin map.",
-          "explain": "By local reciprocity, $\\theta_v(\\pi_v)=\\operatorname{Frob}_v$, the arithmetic Frobenius ($x\\mapsto x^{|\\mathbf{k}_v|}$ on residue fields). The geometric Frobenius convention differs by inversion and appears in $\\ell$-adic cohomology."
-        },
-        {
-          "type": "mcq",
-          "q": "The local-global compatibility of Artin maps states that for each place $v$ of $K$ there is a commutative square. Which arrow correctly describes the local-to-global map on the Galois side?",
-          "choices": [
-            "The restriction $\\operatorname{Gal}(K^{\\mathrm{ab}}/K)\\to\\operatorname{Gal}(K_v^{\\mathrm{ab}}/K_v)$ given by choosing a decomposition group",
-            "A surjection from $\\operatorname{Gal}(K_v^{\\mathrm{ab}}/K_v)$ onto $\\operatorname{Gal}(K^{\\mathrm{ab}}/K)$",
-            "An isomorphism $\\operatorname{Gal}(K^{\\mathrm{ab}}/K)\\cong\\operatorname{Gal}(K_v^{\\mathrm{ab}}/K_v)$",
-            "The zero map"
-          ],
-          "answer": 0,
-          "hint": "The global Artin map restricts to local ones via the place-$v$ inclusion.",
-          "explain": "Fixing an embedding $\\bar{K}\\hookrightarrow\\bar{K}_v$ determines a decomposition group $D_v\\hookrightarrow\\operatorname{Gal}(K^{\\mathrm{ab}}/K)$, and its image in the maximal abelian quotient maps to $\\operatorname{Gal}(K_v^{\\mathrm{ab}}/K_v)$. The local Artin map for $K_v^\\times$ then commutes with the global one via the inclusion $K_v^\\times\\hookrightarrow\\mathbb{A}_K^\\times$."
-        },
-        {
-          "type": "numeric",
-          "q": "The ray class group $\\operatorname{Cl}_{8\\infty}(\\mathbb{Q})=(\\mathbb{Z}/8)^\\times$. Compute its order $\\varphi(8)$.",
-          "answer": 4,
-          "tol": 0.000001,
-          "hint": "Apply $\\varphi(8) = 8(1 - 1/2)$.",
-          "explain": "$(\\mathbb{Z}/8)^\\times=\\{1,3,5,7\\}$ has order $4=\\varphi(8)=8\\cdot(1-1/2)=4$. Thus $[\\mathbb{Q}(\\zeta_8):\\mathbb{Q}]=4$."
+          "explain": "The units go to the inertia group, and it is trivial exactly if the extension is unramified.",
+          "hint": "To which part of the Galois group do the units go?"
         }
       ]
     },
@@ -297,71 +314,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Takagi's existence theorem (idelic form) states that finite abelian extensions $L/K$ correspond bijectively to:",
+          "q": "What does the existence theorem say?",
           "choices": [
-            "arbitrary subgroups of $K^\\times$",
-            "finite-index open subgroups $N\\subset C_K$",
-            "ideals of $\\mathcal{O}_K$",
-            "finite subgroups of $\\operatorname{Gal}(\\overline{K}/K)$"
+            "Every number field has class number $1$",
+            "For each subgroup of a ray class group there is an abelian extension with this kernel",
+            "Every extension of $K$ is abelian",
+            "There are only finitely many abelian extensions of $K$"
           ],
           "answer": 1,
-          "explain": "Every finite-index open subgroup $N\\subset C_K$ is the kernel of the Artin map for a unique finite abelian extension $L/K$, and vice versa. This is the class-field bijection."
+          "explain": "This is the converse of the reciprocity law, which gives a subgroup for each extension."
         },
         {
           "type": "mcq",
-          "q": "Under the bijection $L\\leftrightarrow N_L\\subset C_K$, the inclusion of abelian extensions $L\\subseteq L'$ corresponds to:",
+          "q": "$U\\subseteq V$ are two subgroups of $\\operatorname{Cl}_{\\mathfrak m}(K)$. What do we know about their fields $L_U$ and $L_V$?",
           "choices": [
-            "$N_L\\subseteq N_{L'}$",
-            "$N_L\\supseteq N_{L'}$",
-            "$N_L\\cap N_{L'}=0$",
-            "$N_L\\cdot N_{L'}=C_K$"
+            "$L_U\\subseteq L_V$",
+            "$L_U=L_V$",
+            "Nothing",
+            "$L_V\\subseteq L_U$"
           ],
-          "answer": 1,
-          "explain": "The correspondence is order-reversing: a bigger field $L'$ has a smaller kernel $N_{L'}$. Equivalently, $L=(K^{\\mathrm{ab}})^{N_L}$, so inclusions of fields flip to reverse inclusions of subgroups."
+          "answer": 3,
+          "explain": "A larger subgroup has a smaller index, and its field is fixed by more automorphisms."
         },
         {
           "type": "numeric",
-          "q": "For $K=\\mathbb{Q}$, Kronecker–Weber plus Takagi existence says every finite abelian $L/\\mathbb{Q}$ sits in some $\\mathbb{Q}(\\zeta_n)$. Take $L=\\mathbb{Q}(i,\\sqrt{5})$. The smallest $n$ for which $L\\subseteq\\mathbb{Q}(\\zeta_n)$ is $n = ?$",
-          "answer": 20,
+          "q": "A subgroup of $\\operatorname{Cl}_{\\mathfrak m}(K)$ has $4$ elements, and $\\operatorname{Cl}_{\\mathfrak m}(K)$ has $20$. What is the degree $[L:K]$ of its field?",
+          "answer": 5,
           "tol": 0.000001,
-          "hint": "Find the conductors of $\\mathbb{Q}(i)$ and $\\mathbb{Q}(\\sqrt{5})$ first. How does the conductor of a compositum depend on the two?",
-          "explain": "The conductor of $\\mathbb{Q}(i)$ is $4$ and of $\\mathbb{Q}(\\sqrt{5})$ is $5$; by the conductor-discriminant/Takagi existence correspondence the conductor of their compositum is $\\operatorname{lcm}(4,5)=20$, so $\\mathbb{Q}(i,\\sqrt{5})\\subset\\mathbb{Q}(\\zeta_{20})$ and no smaller $n$ works."
+          "explain": "$\\operatorname{Gal}(L/K)\\cong\\operatorname{Cl}_{\\mathfrak m}(K)/U$ has $20/4=5$ elements."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Arrange the key steps of Takagi's existence theorem proof in logical order.\n(I) Use the norm-index inequality $[G:N_{L/K}(C_L)]\\le[L:K]$ from class field axioms.\n(II) Show the Artin map is surjective onto $\\operatorname{Gal}(L/K)$ via the splitting density argument.\n(III) Combine steps (I) and (II) to conclude the Artin map is an isomorphism $C_K/N_{L/K}(C_L)\\xrightarrow{\\sim}\\operatorname{Gal}(L/K)$.\n(IV) Deduce every finite-index open $N\\subset C_K$ arises as a norm group.",
+          "q": "Which field belongs to the subgroup $\\{1,3\\}$ of $(\\mathbb Z/8)^\\times$?",
           "choices": [
-            "II, I, III, IV",
-            "I, II, III, IV",
-            "IV, I, II, III",
-            "I, IV, II, III"
+            "$\\mathbb Q(\\sqrt{-2})$",
+            "$\\mathbb Q(\\sqrt2)$",
+            "$\\mathbb Q(i)$",
+            "$\\mathbb Q(\\sqrt3)$"
           ],
-          "answer": 1,
-          "hint": "Inequality first, reciprocity second, then surjectivity onto the open subgroup.",
-          "explain": "The norm-index inequality (I) bounds the index from above; surjectivity (II) implies the index equals $[L:K]$; together they force the Artin isomorphism (III); then one constructs the required extensions for all open subgroups (IV)."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement is a correct consequence of Takagi's existence theorem but would be FALSE without it?",
-          "choices": [
-            "Every abelian extension $L/K$ has a conductor.",
-            "For every finite-index open $N\\subset C_K$ there exists a finite abelian extension $L/K$ with $N=N_{L/K}(C_L)$.",
-            "The Artin map $C_K\\to\\operatorname{Gal}(L/K)$ is a group homomorphism.",
-            "The Frobenius element at a prime $\\mathfrak{p}$ is well-defined up to conjugacy."
-          ],
-          "answer": 1,
-          "hint": "Existence gives the converse: every suitable subgroup comes from an abelian extension.",
-          "explain": "The hard half of the existence theorem is precisely the surjectivity: every open finite-index subgroup is a norm group, i.e., every such $N$ arises as $N_{L/K}(C_L)$ for some $L$. The other statements are either formal or do not require this surjectivity."
+          "answer": 0,
+          "explain": "$-1\\equiv7$ is not in the subgroup, so the field is not real. And $5$ splits in $\\mathbb Q(i)$, but $5$ is not in the subgroup. So it is not $\\mathbb Q(i)$.",
+          "hint": "Is $-1$ in the subgroup? How does $5$ decompose in $\\mathbb Q(i)$?"
         },
         {
           "type": "numeric",
-          "q": "For $K=\\mathbb{Q}$, the abelian extension $L=\\mathbb{Q}(\\sqrt{2},\\sqrt{3})$ has Galois group $\\operatorname{Gal}(L/\\mathbb{Q})\\cong(\\mathbb{Z}/2)^2$. The conductors of $\\mathbb{Q}(\\sqrt{2})$, $\\mathbb{Q}(\\sqrt{3})$, and $\\mathbb{Q}(\\sqrt{6})$ are $8$, $12$, and $24$ respectively. The conductor of $L$ is $\\operatorname{lcm}(8,12)$. Compute that value.",
-          "answer": 24,
+          "q": "How many quadratic fields lie in $\\mathbb Q(\\zeta_{15})$?",
+          "answer": 3,
           "tol": 0.000001,
-          "hint": "Its Galois group is a product of two copies of $\\mathbb{Z}/2\\mathbb{Z}$.",
-          "explain": "$\\operatorname{lcm}(8,12)=24$. Thus $L\\subseteq\\mathbb{Q}(\\zeta_{24})$ and the conductor of $L/\\mathbb{Q}$ is $24$."
+          "explain": "$(\\mathbb Z/15)^\\times\\cong\\mathbb Z/2\\times\\mathbb Z/4$ has three subgroups of index $2$. The fields are $\\mathbb Q(\\sqrt{-3})$, $\\mathbb Q(\\sqrt5)$ and $\\mathbb Q(\\sqrt{-15})$.",
+          "hint": "Count the subgroups of index $2$ in $\\mathbb Z/2\\times\\mathbb Z/4$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which numbers generate the ray class fields of an imaginary quadratic field?",
+          "choices": [
+            "Only roots of unity",
+            "Square roots of whole numbers",
+            "Values of $j$ and coordinates of points of finite order on elliptic curves",
+            "No such numbers are known"
+          ],
+          "answer": 2,
+          "explain": "This is the theory of complex multiplication. Roots of unity are enough only for $\\mathbb Q$.",
+          "hint": "Which theory takes the place of the roots of unity?"
         }
       ]
     },
@@ -370,71 +386,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The conductor-discriminant formula expresses the discriminant of a finite abelian extension $L/K$ as:",
+          "q": "What is the conductor of the trivial character modulo $n$?",
           "choices": [
-            "$\\mathfrak{d}_{L/K}=\\mathfrak{f}(L/K)^{[L:K]}$",
-            "$\\mathfrak{d}_{L/K}=\\prod_{\\chi\\in\\widehat{\\operatorname{Gal}(L/K)}}\\mathfrak{f}(\\chi)$",
-            "$\\mathfrak{d}_{L/K}=\\gcd_\\chi\\mathfrak{f}(\\chi)$",
-            "$\\mathfrak{d}_{L/K}=\\mathcal{O}_K$ whenever $L/K$ is abelian"
+            "$n$",
+            "$0$",
+            "$1$",
+            "It has none"
           ],
-          "answer": 1,
-          "explain": "Hasse's Führerdiskriminantenproduktformel: the relative discriminant of an abelian $L/K$ factors as the product of the Artin conductors of its 1-dimensional characters."
+          "answer": 2,
+          "explain": "It has the value $1$ everywhere. So it does not depend on any remainder."
         },
         {
           "type": "numeric",
-          "q": "For $L=\\mathbb{Q}(\\zeta_5)/\\mathbb{Q}$, the four characters of $\\operatorname{Gal}(L/\\mathbb{Q})\\cong(\\mathbb{Z}/5)^\\times$ have conductors $1,5,5,5$ (the trivial character has conductor $1$; the three non-trivial characters all have conductor $5$). Compute the absolute discriminant $|\\operatorname{disc}(\\mathbb{Q}(\\zeta_5))|=1\\cdot 5\\cdot 5\\cdot 5$.",
+          "q": "The characters of an abelian field have the conductors $1,5,5,5$. What is the absolute value of its discriminant?",
           "answer": 125,
           "tol": 0.000001,
-          "hint": "By the conductor-discriminant formula, $|\\operatorname{disc}|$ is the product of the conductors of the characters of $(\\mathbb{Z}/5)^\\times$. How many characters are there, and what is the conductor of each?",
-          "explain": "By the conductor-discriminant formula $|\\operatorname{disc}(\\mathbb{Q}(\\zeta_5))|=\\prod_\\chi \\mathfrak{f}(\\chi)=1\\cdot 5\\cdot 5\\cdot 5 = 125$, matching the classical value $\\operatorname{disc}(\\mathbb{Q}(\\zeta_5))=5^3$."
+          "explain": "$1\\cdot5\\cdot5\\cdot5=125$. This is the field $\\mathbb Q(\\zeta_5)$."
         },
         {
           "type": "mcq",
-          "q": "A prime $\\mathfrak{p}$ of $K$ is unramified in the abelian extension $L/K$ if and only if:",
+          "q": "An abelian field $L$ has the discriminant $49$. Which prime numbers are ramified in $L$?",
           "choices": [
-            "$\\mathfrak{p}$ divides $\\mathfrak{f}(\\chi)$ for every character $\\chi$",
-            "$\\mathfrak{p}$ divides $\\mathfrak{f}(\\chi)$ for no non-trivial character $\\chi$",
-            "$\\mathfrak{p}$ is principal in $\\mathcal{O}_K$",
-            "$\\chi(\\operatorname{Frob}_\\mathfrak{p})=1$ for every $\\chi$"
+            "Only $7$",
+            "All except $7$",
+            "$7$ and $49$",
+            "None"
           ],
-          "answer": 1,
-          "explain": "A prime ramifies in $L$ iff some character $\\chi$ of $\\operatorname{Gal}(L/K)$ is non-trivial on its inertia subgroup, iff $\\mathfrak{p}\\mid\\mathfrak{f}(\\chi)$ for some non-trivial $\\chi$. Unramified primes appear in no conductor and hence contribute nothing to the discriminant."
+          "answer": 0,
+          "explain": "A prime number is ramified exactly if it divides a conductor, and the product of the conductors is $49$."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "For $L=\\mathbb{Q}(\\zeta_8)/\\mathbb{Q}$, we have $\\operatorname{Gal}(L/\\mathbb{Q})\\cong(\\mathbb{Z}/8)^\\times\\cong(\\mathbb{Z}/2)^2$, with four characters each of conductor dividing $8$. The trivial character has conductor $1$; the three non-trivial characters each have conductor $8$. Compute $|\\operatorname{disc}(\\mathbb{Q}(\\zeta_8))|=1\\cdot 8\\cdot 8\\cdot 8$.",
-          "answer": 512,
+          "q": "What is the smallest $n$ such that $\\mathbb Q(\\sqrt3)$ lies in $\\mathbb Q(\\zeta_n)$?",
+          "answer": 12,
           "tol": 0.000001,
-          "hint": "For $(\\mathbb{Z}/2)^2$ the conductors of the three nontrivial characters add up.",
-          "explain": "$|\\operatorname{disc}(\\mathbb{Q}(\\zeta_8))|=1\\cdot 8^3=512$. Alternatively: $\\mathbb{Q}(\\zeta_8)=\\mathbb{Q}(\\sqrt{2},i)$ has discriminant $2^9=512$ over $\\mathbb{Q}$."
+          "explain": "The discriminant of $\\mathbb Q(\\sqrt3)$ is $12$, and this is the conductor of its nontrivial character.",
+          "hint": "Use the discriminant of $\\mathbb Q(\\sqrt3)$. Note that $3\\equiv3$ modulo $4$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many characters modulo $9$ have the conductor $9$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "There are $6$ characters modulo $9$. Those with a conductor that divides $3$ are the $2$ characters modulo $3$. So $6-2=4$ remain.",
+          "hint": "First count the characters that depend only on the remainder modulo $3$."
         },
         {
           "type": "mcq",
-          "q": "Let $L/K$ be abelian with $\\operatorname{Gal}(L/K)\\cong\\mathbb{Z}/p\\mathbb{Z}$ for a prime $p$. The conductor-discriminant formula gives $\\mathfrak{d}_{L/K}=\\prod_{\\chi\\neq\\chi_0}\\mathfrak{f}(\\chi)$. If all non-trivial characters share the same conductor $\\mathfrak{f}$, how many non-trivial characters are there?",
+          "q": "Why is there no character with the conductor $6$?",
           "choices": [
-            "$p$",
-            "$p-1$",
-            "$p+1$",
-            "$2$"
+            "$6$ is not a prime number",
+            "Its values would not be real",
+            "There is no character modulo $6$ at all",
+            "The numbers prime to $6$ are determined modulo $6$ by their remainder modulo $3$"
           ],
-          "answer": 1,
-          "hint": "For a cyclic degree-$p$ extension the discriminant exponent is $p-1$ times the conductor.",
-          "explain": "$|\\operatorname{Gal}(L/K)|=p$, so its character group also has order $p$; subtracting the trivial character leaves $p-1$ non-trivial characters. The discriminant is $\\mathfrak{f}^{p-1}$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is a correct chain of implications linking the conductor-discriminant formula back to the Artin map?\n(I) Unramified $\\mathfrak{p}$ $\\Rightarrow$ $\\mathfrak{p}\\nmid\\mathfrak{f}(\\chi)$ for all non-trivial $\\chi$.\n(II) $\\mathfrak{p}\\nmid\\mathfrak{d}_{L/K}$ $\\Leftrightarrow$ $\\mathfrak{p}$ unramified in $L/K$.\n(III) The Artin map is well-defined at $\\mathfrak{p}$ $\\Leftrightarrow$ $\\mathfrak{p}$ unramified.",
-          "choices": [
-            "III $\\Rightarrow$ I $\\Rightarrow$ II (and their converses tie together)",
-            "I $\\Rightarrow$ II $\\Rightarrow$ III, forming a chain linking character conductors to the Artin map",
-            "II is independent of I and III",
-            "I and III are equivalent but II is unrelated"
-          ],
-          "answer": 1,
-          "hint": "Unramifiedness of a character is exactly trivial inertia action.",
-          "explain": "The standard chain: (I) gives that unramified primes avoid all character conductors; (II) rephrases this via the product formula for the discriminant; (III) notes the Frobenius/Artin symbol is only defined at unramified primes. The implication flows I $\\Rightarrow$ II $\\Rightarrow$ III with matching converses."
+          "answer": 3,
+          "explain": "A number that is prime to $6$ is odd. So its remainder modulo $3$ decides its remainder modulo $6$, and every character modulo $6$ comes from one modulo $3$.",
+          "hint": "Compare $(\\mathbb Z/6)^\\times$ and $(\\mathbb Z/3)^\\times$."
         }
       ]
     }

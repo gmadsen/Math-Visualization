@@ -11,7 +11,7 @@
         "algebraic-structures",
         "lie-group-definition"
       ],
-      "blurb": "A Lie algebra is a vector space with a skew-symmetric bracket $[\\cdot,\\cdot]$ satisfying the Jacobi identity $[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0$. Standard families: $\\mathfrak{gl}_n$ (all matrices), $\\mathfrak{sl}_n$ (traceless), $\\mathfrak{so}_n$ (skew-symmetric), $\\mathfrak{sp}_{2n}$ (symplectic).",
+      "blurb": "A Lie algebra is a vector space with a bilinear bracket such that $[x,x]=0$ and the Jacobi identity holds. For matrices $[x,y]=xy-yx$ measures how much two motions fail to commute. Examples: $\\mathfrak{gl}_n$, $\\mathfrak{sl}_n$, $\\mathfrak{so}_n$, $\\mathfrak{sp}_{2n}$.",
       "tags": ["foundation"]
     },
     {
@@ -22,7 +22,7 @@
         "la-axioms",
         "lie-bracket-bch"
       ],
-      "blurb": "The adjoint $\\ad(x)=[x,-]$ makes every $x\\in\\mathfrak g$ act as a derivation of the bracket; the Killing form $B(x,y)=\\tr(\\ad(x)\\ad(y))$ is the canonical $\\mathfrak g$-invariant symmetric bilinear form.",
+      "blurb": "The map $\\operatorname{ad}x=[x,\\cdot]$ is a derivation of $\\mathfrak g$, and $\\operatorname{ad}$ is a representation of $\\mathfrak g$ on itself. The Killing form $B(x,y)=\\operatorname{tr}(\\operatorname{ad}x\\operatorname{ad}y)$ is symmetric and invariant.",
       "tags": ["group-action", "duality"]
     },
     {
@@ -34,7 +34,7 @@
         "quotients-homomorphisms",
         "lin-jordan-form"
       ],
-      "blurb": "The derived series $\\mathfrak g\\supseteq[\\mathfrak g,\\mathfrak g]\\supseteq\\cdots$ measures solvability; the lower-central series measures nilpotence. Engel: $\\ad\\,x$ nilpotent for every $x$ iff $\\mathfrak g$ is nilpotent. Lie: every solvable rep over $\\mathbb C$ is upper-triangularizable.",
+      "blurb": "$\\mathfrak g$ is solvable if the derived series reaches $0$, and nilpotent if the central series does. Engel: $\\mathfrak g$ is nilpotent exactly if every $\\operatorname{ad}x$ is. Lie: solvable Lie algebras of matrices over $\\mathbb C$ are upper triangular in a suitable basis.",
       "tags": ["classification"]
     },
     {
@@ -45,7 +45,7 @@
         "la-derivations-and-adjoint",
         "la-solvable-and-nilpotent"
       ],
-      "blurb": "Cartan's criterion: $\\mathfrak g$ is semisimple iff its Killing form is nondegenerate. A Cartan subalgebra $\\mathfrak h$ diagonalizes $\\ad$ and yields a root system $\\Phi\\subset\\mathfrak h^*$, encoded combinatorially by a Dynkin diagram.",
+      "blurb": "$\\mathfrak g$ is semisimple exactly if its Killing form is not degenerate. Then the elements of a Cartan subalgebra have common eigenvectors on $\\mathfrak g$, and the eigenvalues are linear functions, the roots. The dimension is the rank plus the number of roots.",
       "tags": ["classification", "duality"]
     },
     {
@@ -56,7 +56,7 @@
         "la-cartan-killing-classification",
         "highest-weight-theorem"
       ],
-      "blurb": "Each root $\\alpha\\in\\Phi$ gives an $\\mathfrak{sl}_2$-triple $(e_\\alpha,h_\\alpha,f_\\alpha)$; finite-dimensional irreps of $\\mathfrak{sl}_2$ are weight diagrams $V_n$ with weights $n,n-2,\\dots,-n$, and every semisimple representation decomposes into such weight strings.",
+      "blurb": "For each $n\\ge0$ the algebra $\\mathfrak{sl}_2$ has one irreducible representation $V_n$, with the weights $n,n-2,\\dots,-n$. Each root of a semisimple Lie algebra gives a copy of $\\mathfrak{sl}_2$, and so the numbers $n(\\beta,\\alpha)$ are whole.",
       "tags": ["classification"]
     },
     {
@@ -66,7 +66,7 @@
       "prereqs": [
         "la-sl2-and-roots"
       ],
-      "blurb": "Over $\\mathbb C$ the simple Lie algebras are exactly the four classical series $A_n=\\mathfrak{sl}_{n+1}$, $B_n=\\mathfrak{so}_{2n+1}$, $C_n=\\mathfrak{sp}_{2n}$, $D_n=\\mathfrak{so}_{2n}$ together with five exceptions $E_6,E_7,E_8,F_4,G_2$ — read off from connected Dynkin diagrams.",
+      "blurb": "The simple Lie algebras over $\\mathbb C$ correspond to the connected Dynkin diagrams: the families $A_n=\\mathfrak{sl}_{n+1}$, $B_n=\\mathfrak{so}_{2n+1}$, $C_n=\\mathfrak{sp}_{2n}$, $D_n=\\mathfrak{so}_{2n}$ and the five exceptions $E_6,E_7,E_8,F_4,G_2$.",
       "tags": ["classification"]
     }
   ]
