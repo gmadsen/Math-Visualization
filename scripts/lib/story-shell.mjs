@@ -16,9 +16,22 @@
 // input and a local preview and typeset their maths in the browser, and the
 // site's own build (app/src/pages/stories/[slug].astro), which typesets it
 // beforehand and asks for the parts without that script (`runtimeMath: false`).
+//
+// A `widget` block is a registry widget, as on a topic page (widgets/README.md):
+// the story then also loads what its widgets need, and KaTeX in the browser,
+// since a figure writes maths while the reader works with it. The renderers are
+// loaded with require(), which keeps this template synchronous.
 
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { labelFigures } from './figure-a11y.mjs';
 import { joinRanges } from './render-doc.mjs';
-import { escapeAttr, escapeText, katexLoader, katexMacrosScript, renderSiteBar } from './topic-shell.mjs';
+import { escapeAttr, escapeText, katexLoader, katexMacrosScript, readWidgetRuntimes, renderSiteBar, widgetHead } from './topic-shell.mjs';
+
+const require = createRequire(import.meta.url);
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+let runtimes = null;
 
 // Where a story page finds the site root: the site serves stories/<slug>.html.
 // The one place that says so: links in the data are written from the root
@@ -34,13 +47,14 @@ export const STORY_MARKUP_FIELDS = ['subtitle', 'contextHtml', 'intro', 'closing
 /** The accents css/story.css defines; <body data-c> names one. */
 export const STORY_ACCENTS = ['yellow', 'blue', 'cyan', 'green', 'orange', 'pink', 'violet'];
 
-function renderHead(doc, runtimeMath) {
+// `widgets` is the markup of the story's widget blocks, '' without any.
+function renderHead(doc, runtimeMath, widgets) {
   return [
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width,initial-scale=1" />',
     `<title>${escapeText(doc.title)}</title>`,
     '<link rel="stylesheet" href="./vendor/katex/katex.min.css">',
-    ...(runtimeMath ? [
+    ...(runtimeMath || widgets ? [
       '<script defer src="./vendor/katex/katex.min.js"></script>',
       '<script defer src="./vendor/katex/contrib/auto-render.min.js"></script>',
       katexLoader(doc),
@@ -57,8 +71,11 @@ function renderHead(doc, runtimeMath) {
     '<script src="./js/display-prefs.js"></script>',
     '<script src="./js/progress.js"></script>',
     '<script src="./js/sidetoc.js"></script>',
-    // What an inline concept link shows on hover: its title and mastery.
+    ...(widgets ? [...widgetHead(widgets, (runtimes ??= readWidgetRuntimes(repoRoot))), '<script src="./js/figure-fit.js" defer></script>'] : []),
+    // What an inline concept link shows on hover, its title and mastery, and
+    // the concepts of the story's topics for the line on the reader's progress.
     '<script src="./concepts/bundle.js" defer></script>',
+    '<script src="./js/story-readiness.js" defer></script>',
     '<script src="./js/glossary-popover.js" defer></script>',
     // No-op on direct visits; the way back when arriving from a collection.
     '<script src="./js/collections-nav.js" defer></script>',
@@ -75,15 +92,31 @@ function renderBlock(block) {
     const svg = block.plate ? `<div class="fig-plate">\n${block.svg}\n</div>` : block.svg;
     return `<figure>\n${svg}\n<figcaption>${block.caption}</figcaption>\n</figure>\n`;
   }
+  if (block.type === 'widget') {
+    const { renderMarkup, renderScript } = require(`../../widgets/${block.slug}/index.mjs`);
+    const script = renderScript(block.params);
+    return `${labelFigures(renderMarkup(block.params), { script })}\n${script}`;
+  }
   throw new Error(`unknown block type "${block.type}"`);
 }
 
+function renderSteps({ prev, next }) {
+  const step = (story, side, label) => (story
+    ? `\n<a class="${side}" rel="${side}" href="./stories/${story.slug}.html"><span class="step-label">${label}</span><span class="step-title">${escapeText(story.heading)}</span></a>`
+    : '');
+  return `<nav class="page-steps" aria-label="Previous and next story">${step(prev, 'prev', 'Previous story')}${step(next, 'next', 'Next story')}\n</nav>\n`;
+}
+
 // What <head> holds, and the contents of <body> in ranges, with links as the data writes them.
-function storyParts(doc, { runtimeMath = true, barExtra = '' }) {
+// `neighbours` is story-index.mjs's storyNeighbours(): without it the page ends with no way on, which is what a
+// reader of one story's own words (its history, its links) wants.
+function storyParts(doc, { runtimeMath = true, barExtra = '', neighbours = null }) {
+  const blocks = doc.sections.map((s) => s.blocks.map((block) => ({ kind: 'block', block, render: renderBlock(block) })));
+  const widgets = blocks.flat().filter((b) => b.block.type === 'widget').map((b) => b.render).join('\n');
   const shell = (content) => ({ kind: 'shell', content });
   const field = (name) => ({ kind: 'field', field: name, content: doc[name] });
   const parts = [
-    shell(`${renderSiteBar({ contents: true, here: 'Story', toc: renderToc(doc), extra: barExtra })}
+    shell(`${widgets ? '<script src="./js/page-helpers.js"></script>\n' : ''}${renderSiteBar({ contents: true, here: 'Story', toc: renderToc(doc), extra: barExtra })}
 
 <aside class="sidetoc" id="sidetoc-aside" aria-label="Contents" data-title="${escapeAttr(doc.heading)}"></aside>
 
@@ -96,21 +129,24 @@ function storyParts(doc, { runtimeMath = true, barExtra = '' }) {
     field('subtitle'),
     shell('</p>\n</section>\n\n<div class="page-context">\n'),
     field('contextHtml'),
-    shell('</div>\n\n'),
+    // js/story-readiness.js fills it for a reader with some progress.
+    shell(`<p class="ctx-row story-readiness" data-topics="${doc.relatedTopics.join(' ')}" hidden></p>\n</div>\n\n`),
   ];
   if (doc.intro) parts.push(field('intro'), shell('\n'));
   doc.sections.forEach((section, i) => {
     parts.push(shell(`<section id="${section.id}">\n<h2><span class="num">§${i + 1}.</span> ${escapeText(section.heading)}</h2>\n\n`));
-    for (const block of section.blocks) parts.push({ kind: 'block', block, render: renderBlock(block) }, shell('\n'));
+    for (const block of blocks[i]) parts.push(block, shell('\n'));
     parts.push(shell('</section>\n\n'));
   });
   if (doc.closing) parts.push(field('closing'), shell('\n'));
   parts.push(shell(`</main>
 
-<script src="./changelogs/${storyChangelog(doc.slug)}.js"></script>
+<footer class="page-end">
+${neighbours ? renderSteps(neighbours) : ''}<script src="./changelogs/${storyChangelog(doc.slug)}.js"></script>
 <script src="./js/changelog.js"></script>
+</footer>
 `));
-  return { head: renderHead(doc, runtimeMath), parts };
+  return { head: renderHead(doc, runtimeMath, widgets), parts };
 }
 
 const rebaser = (basePath) => (html) => (basePath === './' ? html : html.replace(/(\s(?:href|src|action)=")\.\//g, (_, attr) => attr + basePath));
@@ -148,11 +184,12 @@ export function renderStory(doc, options) {
 /**
  * The contents of a story page's <head> and <body> at the address the site
  * gives it, without the script that typesets maths in the browser: what the
- * Astro build puts together. `barExtra` goes in the top bar's panel.
+ * Astro build puts together. `barExtra` goes in the top bar's panel. A story
+ * with a widget keeps the script, for the maths the widget writes later.
  */
-export function renderStoryPage(doc, { barExtra = '' } = {}) {
+export function renderStoryPage(doc, { barExtra = '', neighbours = null } = {}) {
   const rebase = rebaser(STORY_BASE_PATH);
-  const { head, parts } = storyParts(doc, { runtimeMath: false, barExtra });
+  const { head, parts } = storyParts(doc, { runtimeMath: false, barExtra, neighbours });
   return { head: rebase(head), body: rebase(parts.map((p) => p.content ?? p.render).join('')) };
 }
 

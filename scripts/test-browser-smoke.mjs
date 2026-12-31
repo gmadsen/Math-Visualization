@@ -64,6 +64,7 @@ import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
 import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { storyPages } from './lib/site-files.mjs';
+import { storyIndex, storyNeighbours } from './lib/story-index.mjs';
 import { servedPages, startStaticServer } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -5387,11 +5388,28 @@ async function storyCheck(page, slug) {
   assert(phone.bar < 64, `top bar is ${phone.bar}px tall at 375px, expected under 64`);
   await page.setViewportSize(VIEWPORT);
 
-  if (await page.evaluate(() => typeof window.renderMathInElement === 'function' && !!document.querySelector('script[src*="auto-render"][defer]'))) return;
-  for (const width of [1280, 375]) {
+  await storyProgressCheck(page);
+  const figures = page.locator('.widget[data-figure]');
+  const live = await figures.count();
+  if (live) await page.waitForFunction(() => [...document.querySelectorAll('.widget[data-figure]')].every((w) => w.dataset.figureState === 'live'), null, { timeout: 8000 })
+    .catch(() => { throw new AssertionFailure('a figure of the story did not come alive'); });
+  const steps = await page.locator('.page-steps a').evaluateAll((els) => els.map((a) => a.pathname.split('/').pop().slice(0, -5)));
+  const { prev, next } = storyNeighbours(storyIndex(repoRoot), slug);
+  assert(steps.join() === [prev, next].filter(Boolean).map((s) => s.slug).join(), `the story leads on to ${steps.join(', ')}`);
+  await page.locator('.page-steps a').last().focus();
+  assert(await page.locator('.page-steps a').last().evaluate((a) => a.matches(':focus-visible') && getComputedStyle(a).outlineStyle !== 'none'), 'the link to the next story does not show the keyboard focus');
+
+  // Only the site's build marks its pages so: a checkout's page typesets itself.
+  const built = await page.locator('.mv-service-mark').count() > 0;
+  for (const width of built || live ? [1280, 375] : []) {
     await withoutScripts(page, { width, height: 812 }, async (plain) => {
       await plain.goto(page.url(), { waitUntil: 'load', timeout: NAV_TIMEOUT_MS });
       const at = `without JavaScript at ${width}px, `;
+      for (const w of await plain.locator('.widget[data-figure]').all()) {
+        assert(await w.locator('svg.mv-static').isVisible(), `${at}a figure has no still picture`);
+        assert(await w.locator('.mv-static-only').isVisible() && !(await w.locator('.mv-live-only:visible').count()), `${at}a figure shows controls that do nothing`);
+      }
+      if (!built) return;
       const leaks = await rawTexLeaks(plain);
       assert(!leaks.length, `${at}raw TeX in ${leaks.length} place(s): ${leaks.slice(0, 3).join(' | ')}`);
       assert(await plain.locator('main .katex .katex-mathml math').count() > 0, `${at}${slug} has no typeset maths`);
@@ -5400,6 +5418,33 @@ async function storyCheck(page, slug) {
       const w = await plain.evaluate(wide);
       assert(w.sw <= w.cw, `${at}the page is ${w.sw}px wide`);
     });
+  }
+}
+
+// The line on the reader's progress: not there for a new reader, exact for one with some progress.
+async function storyProgressCheck(page) {
+  const row = page.locator('.story-readiness');
+  assert(!(await row.isVisible()), 'the story speaks of progress to a reader who has none');
+  const topics = await page.evaluate(() => {
+    const topics = document.querySelector('.story-readiness').dataset.topics.split(' ').map((slug) => window.__MVConcepts.topics[slug]);
+    const done = {};
+    // The first topic whole, the second but for one concept.
+    for (const c of [...topics[0].concepts, ...topics[1].concepts.slice(1)]) done[c.id] = { v1: true, at: 1 };
+    localStorage.setItem('mvnb.progress.v1', JSON.stringify(done));
+    // Topics may share no concept, but the count is read from the data all the same.
+    return topics.map((t) => ({ page: t.page, open: !t.concepts.every((c) => done[c.id]) }));
+  });
+  try {
+    await load(page, page.url());
+    const open = topics.filter((t) => t.open);
+    const says = await row.locator('.ctx-value').innerText();
+    assert(says.startsWith(`You have mastered ${topics.length - open.length} of ${topics.length} topics in this story.`), `the story's progress line says "${says}"`);
+    const links = await row.locator('a').evaluateAll((els) => els.map((a) => a.pathname.split('/').pop()));
+    assert(links.join() === open.map((t) => t.page.replace('./', '')).join(), `the progress line links ${links.join(', ')}`);
+    const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => /stor(y|ies)/i.test(k)));
+    assert(!keys.length, `the story stored ${keys.join(', ')}`);
+  } finally {
+    await page.evaluate(() => localStorage.removeItem('mvnb.progress.v1'));
   }
 }
 

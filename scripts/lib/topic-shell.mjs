@@ -187,7 +187,7 @@ function readTourStops(repoRoot) {
 // Widget runtime libraries: every js/widget-*.js that publishes a
 // `window.MVSomething` global. A page loads one exactly when its sections
 // mention that global (that is how widget scripts call into it).
-function readWidgetRuntimes(repoRoot) {
+export function readWidgetRuntimes(repoRoot) {
   const out = [];
   for (const f of readdirSync(join(repoRoot, 'js')).sort()) {
     if (!/^widget-.*\.js$/.test(f)) continue;
@@ -203,6 +203,23 @@ function readWidgetRuntimes(repoRoot) {
 /** The figure modules a page's widgets name in data-figure="…", sorted, once each. */
 export function figureModules(bodyText) {
   return [...new Set([...bodyText.matchAll(/\bdata-figure="([a-z0-9-]+)"/g)].map((m) => m[1]))].sort();
+}
+
+/** The <head> lines the widgets in `bodyText` need; `runtimes` is readWidgetRuntimes()'s. */
+export function widgetHead(bodyText, runtimes) {
+  const figures = figureModules(bodyText);
+  return [
+    ...runtimes.filter((r) => r.re.test(bodyText)).flatMap((r) => [
+      ...(r.css ? [`<link rel="stylesheet" href="./css/${r.css}">`] : []),
+      `<script src="./js/${r.file}"></script>`,
+    ]),
+    // Figure modules (js/figures/, widgets/_shared/static-figure.mjs): each
+    // finds its widgets by data-figure and replaces their static form. A
+    // module script is deferred, and a browser refuses it from file://, where
+    // the static form stays.
+    ...(figures.length ? ['<link rel="stylesheet" href="./css/figure.css">'] : []),
+    ...figures.map((f) => `<script type="module" src="./js/figures/${f}.mjs"></script>`),
+  ];
 }
 
 // ---------------------------------------------------------------------------
@@ -352,8 +369,6 @@ ${macrosAssignment(doc)}
 //     at parse time.
 // The contents of <head>, without the tags around them.
 function renderHead(doc, ctx, bodyText, isTourStop) {
-  const runtimes = ctx.widgetRuntimes.filter((r) => r.re.test(bodyText));
-  const figures = figureModules(bodyText);
   const lines = [
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width,initial-scale=1" />',
@@ -388,16 +403,7 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     // <option>s with `$…$` labels at runtime, which a static scan can't see.
     // It only touches selects whose options contain math.
     '<script src="./js/katex-select.js"></script>',
-    ...runtimes.flatMap((r) => [
-      ...(r.css ? [`<link rel="stylesheet" href="./css/${r.css}">`] : []),
-      `<script src="./js/${r.file}"></script>`,
-    ]),
-    // Figure modules (js/figures/, widgets/_shared/static-figure.mjs): each
-    // finds its widgets by data-figure and replaces their static form. A
-    // module script is deferred, and a browser refuses it from file://, where
-    // the static form stays.
-    ...(figures.length ? ['<link rel="stylesheet" href="./css/figure.css">'] : []),
-    ...figures.map((f) => `<script type="module" src="./js/figures/${f}.mjs"></script>`),
+    ...widgetHead(bodyText, ctx.widgetRuntimes),
     `<script src="./quizzes/${doc.topic}.js"></script>`,
     '<script src="./js/sidetoc.js"></script>',
     // No-op unless the reader arrived through a tour; only stop pages need it.

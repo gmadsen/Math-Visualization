@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // JSON-schema validation for widget/widget-script params in structured content.
 //
-// Walks every content/<topic>.json, iterates sections[].blocks[], and for each
+// Walks every content/<topic>.json and stories/<slug>.json, iterates sections[].blocks[], and for each
 // block with type in {widget, widget-script} and a `slug`, loads
 // widgets/<slug>/schema.json and validates block.params against it with Ajv
 // (draft 2020-12). Compiled validators are cached by slug.
@@ -19,16 +19,16 @@
 //
 // Usage: node scripts/validate-widget-params.mjs
 
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { makeAjv } from './lib/ajv.mjs';
+import { storySlugs, topicSlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const scriptsDir = dirname(__filename);
 const repoRoot = resolve(scriptsDir, '..');
-const contentDir = join(repoRoot, 'content');
 const widgetsDir = join(repoRoot, 'widgets');
 
 const errors = [];
@@ -99,13 +99,6 @@ function formatBlockError(fileRel, sectionId, block, ajvErr) {
   return bits.join(' | ');
 }
 
-function listJsonFiles(dir) {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
-    .sort();
-}
-
 // XSS-via-contributor-HTML lint helpers (used inside the per-block loop below).
 // Several widget renderers (branching-proof-scrubber, diagram-editor) accept
 // contributor-supplied HTML in params like `nodes[*].prompt` and pipe them
@@ -155,13 +148,15 @@ function collectXssHits(value, pathParts = []) {
   return hits;
 }
 
-const contentFiles = listJsonFiles(contentDir);
+const contentFiles = [
+  ...topicSlugs(repoRoot).map((slug) => `content/${slug}.json`),
+  ...storySlugs(repoRoot).map((slug) => `stories/${slug}.json`),
+];
 const slugsSeen = new Set();
 let validations = 0;
 
-for (const f of contentFiles) {
-  const abs = join(contentDir, f);
-  const fileRel = `content/${f}`;
+for (const fileRel of contentFiles) {
+  const abs = join(repoRoot, fileRel);
   let data;
   try {
     data = readJson(abs);

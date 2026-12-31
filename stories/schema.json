@@ -56,6 +56,16 @@
             "caption": { "$ref": "#/$defs/markup" },
             "plate": { "type": "boolean", "description": "Set the drawing on a framed panel." }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "slug", "params"],
+          "properties": {
+            "type": { "const": "widget" },
+            "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "A widget of the registry, widgets/<slug>/." },
+            "params": { "type": "object", "description": "What widgets/<slug>/schema.json asks for (scripts/validate-widget-params.mjs checks it)." }
+          }
         }
       ]
     }
