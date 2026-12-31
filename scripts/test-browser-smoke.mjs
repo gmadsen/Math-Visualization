@@ -882,18 +882,70 @@ const PAGES = [
     quiz: 'microstates-ensembles',
   },
   {
-    // String theory. Plane figures of js/figures/string-planes.mjs: buttons, sliders, columns to press and points to drag.
-    page: 'string-theory.html',
+    // Three-body problem. Plane figures of js/figures/gravity-planes.mjs: two draggable starts, sliders and buttons.
+    page: 'three-body-problem.html',
     interact: [
-      { widget: 'w-st-rod', click: '#ro-k [data-v="round"]' },
-      { widget: 'w-st-tones', click: '#w-st-tones-board [data-key="c1"]' },
-      { widget: 'w-st-masses', range: '#ma-d' },
-      { widget: 'w-st-match', click: '#mt-k [data-v="half"]' },
-      { widget: 'w-st-hidden', range: '#hi-r' },
-      { widget: 'w-st-dual', range: '#du-n' },
-      { widget: 'w-st-branes', drag: '#w-st-branes-board [data-key="b1"]', by: [34, 0] },
+      { widget: 'w-tb-trio', drag: '#w-tb-trio-board [data-key="C"]', by: [24, -24] },
+      { widget: 'w-tb-frame', drag: '#w-tb-frame-board [data-key="P"]', by: [0, -24] },
+      { widget: 'w-tb-dance', click: '#da-k [data-v="triangle"]' },
+      { widget: 'w-tb-tangle', range: '#ta-n' },
+      { widget: 'w-tb-gaps', range: '#ga-g' },
+      { widget: 'w-tb-craft', range: '#cr-v' },
     ],
-    quiz: 'worldsheet-action',
+    quiz: 'tbp-newton-equations',
+  },
+  {
+    // Dirac equation. Plane figures of js/figures/spinor-planes.mjs: a draggable arrow, matrices to press, sliders and buttons.
+    page: 'dirac-equation.html',
+    interact: [
+      { widget: 'w-dir-wave', drag: '#w-dir-wave-board [data-key="u"]', by: [18, 0] },
+      { widget: 'w-dir-pairs', click: '#w-dir-pairs-board [data-key="XX"]' },
+      { widget: 'w-dir-turn', range: '#tu-a' },
+      { widget: 'w-dir-current', click: '#cu-w [data-v="-5"]' },
+      { widget: 'w-dir-sea', range: '#se-h' },
+      { widget: 'w-dir-levels', range: '#le-g' },
+    ],
+    quiz: 'dirac-derivation',
+  },
+  {
+    // General relativity. Plane figures of js/figures/falling-planes.mjs: a ball to drag, buttons and sliders.
+    page: 'general-relativity.html',
+    interact: [
+      { widget: 'w-gr-fall', drag: '#w-gr-fall-board [data-key="B"]', by: [40, 0] },
+      { widget: 'w-gr-cloud', range: '#cl-x' },
+      { widget: 'w-gr-hole', range: '#ho-r' },
+      { widget: 'w-gr-spin', range: '#sp-w' },
+      { widget: 'w-gr-cosmos', range: '#co-m' },
+      { widget: 'w-gr-wave', range: '#wv-c' },
+    ],
+    quiz: 'gr-spacetime',
+  },
+  {
+    // Optimal control. Plane figures of js/figures/steering-planes.mjs: starts to drag, cells to press, buttons and sliders.
+    page: 'optimal-control-and-dynamic-programming.html',
+    interact: [
+      { widget: 'w-oc-push', drag: '#w-oc-push-board [data-key="z"]', by: [30, 0] },
+      { widget: 'w-oc-path', range: '#pa-e' },
+      { widget: 'w-oc-switch', range: '#sw-t' },
+      { widget: 'w-oc-value', range: '#va-x' },
+      { widget: 'w-oc-gain', click: '#ga-r [data-v="0.2"]' },
+      { widget: 'w-oc-road', click: '#w-oc-road-board [data-key="c01"]' },
+      { widget: 'w-oc-dice', range: '#di-a' },
+    ],
+    quiz: 'oc-problem',
+  },
+  {
+    // Game theory. Plane figures of js/figures/payoff-planes.mjs: rows to press, a point to drag, buttons and sliders.
+    page: 'game-theory.html',
+    interact: [
+      { widget: 'w-gt-strike', click: '#w-gt-strike-board [data-key="3"]' },
+      { widget: 'w-gt-square', drag: '#w-gt-square-board [data-key="z"]', by: [50, 0] },
+      { widget: 'w-gt-kick', range: '#ki-p' },
+      { widget: 'w-gt-bridge', range: '#br-p' },
+      { widget: 'w-gt-share', click: '#sh-g [data-v="vote"]' },
+      { widget: 'w-gt-bid', range: '#bi-b' },
+    ],
+    quiz: 'gt-normal-form',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
