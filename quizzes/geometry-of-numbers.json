@@ -16,11 +16,11 @@
           "type": "mcq",
           "q": "Which pair is a basis of $\\mathbb Z^2$?",
           "choices": [
-            "$(3,1)$ and $(1,3)$",
             "$(7,5)$ and $(4,3)$",
+            "$(3,1)$ and $(1,3)$",
             "$(2,0)$ and $(0,2)$"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "$7\\cdot3-5\\cdot4=1$. The other two determinants are $8$ and $4$.",
           "hint": "The determinant must be $\\pm1$."
         },
@@ -28,11 +28,11 @@
           "type": "mcq",
           "q": "Two vectors $u,v$ of a lattice span a parallelogram with the area of three cells. What do we know?",
           "choices": [
-            "The integer combinations of $u$ and $v$ are one third of the lattice.",
             "One of the vectors is three times as long as it should be.",
+            "The integer combinations of $u$ and $v$ are one third of the lattice.",
             "$u$ and $v$ lie on one line."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "They form a lattice with cells three times as large, so the points are three times as rare.",
           "hint": "How rare are the points that $u$ and $v$ reach?"
         }
@@ -53,11 +53,11 @@
           "type": "mcq",
           "q": "A long strip runs between two rows of lattice points and contains none. Why is this no contradiction to the theorem?",
           "choices": [
-            "It is not symmetric about $0$.",
             "It is not convex.",
-            "It is not large enough."
+            "It is not large enough.",
+            "It is not symmetric about $0$."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "A symmetric set that is convex and not empty contains $0$. This strip does not.",
           "hint": "Which condition does it violate?"
         },
@@ -82,11 +82,11 @@
           "type": "mcq",
           "q": "Which of these primes is a sum of two squares?",
           "choices": [
+            "$29$",
             "$23$",
-            "$31$",
-            "$29$"
+            "$31$"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "$29=4\\cdot7+1=25+4$. The others leave the remainder $3$.",
           "hint": "Divide by $4$."
         },
@@ -94,11 +94,11 @@
           "type": "mcq",
           "q": "In the proof the area of the disc must be larger than $4p$. Which fact do we use?",
           "choices": [
-            "$2\\pi\\gt4$",
             "$p\\gt4$",
+            "$2\\pi\\gt4$",
             "$u^2\\lt p$"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "The disc has the area $2\\pi p$, because its radius is $\\sqrt{2p}$.",
           "hint": "Compute the area of the disc."
         },
@@ -127,11 +127,11 @@
           "type": "mcq",
           "q": "A lattice in the plane has the determinant $1$ and a vector of the length $\\tfrac1{100}$. What follows for $\\lambda_2$?",
           "choices": [
-            "It is smaller than $1$.",
             "It is at least $\\tfrac{200}\\pi$.",
+            "It is smaller than $1$.",
             "Nothing."
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "$\\lambda_1\\lambda_2\\pi\\ge2$ and $\\lambda_1\\le\\tfrac1{100}$.",
           "hint": "Use the lower bound of the second theorem for the unit disc."
         },
@@ -139,11 +139,11 @@
           "type": "mcq",
           "q": "What does the example in dimension $5$ show?",
           "choices": [
-            "Vectors that realize the successive minima need not be a basis.",
             "The second theorem is false there.",
+            "Vectors that realize the successive minima need not be a basis.",
             "There are lattices without a basis."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "The unit vectors span only a part of the lattice, the integer points.",
           "hint": "Which points do the unit vectors reach?"
         }
@@ -165,10 +165,10 @@
           "q": "What does LLL give in high dimensions?",
           "choices": [
             "always a shortest vector",
-            "a vector that is at most $2^{(n-1)/2}$ times too long",
-            "a basis of orthogonal vectors"
+            "a basis of orthogonal vectors",
+            "a vector that is at most $2^{(n-1)/2}$ times too long"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "The bound grows with $n$, but the algorithm is fast.",
           "hint": "Read the theorem again."
         },
@@ -213,11 +213,11 @@
           "type": "mcq",
           "q": "What is known about the densest lattice in the dimension $100$?",
           "choices": [
+            "It is unknown.",
             "It is a product of copies of $E_8$ and others.",
-            "It has the density $2^{-100}$.",
-            "It is unknown."
+            "It has the density $2^{-100}$."
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "There are only bounds from both sides.",
           "hint": "For which dimensions is the answer known?"
         }
@@ -267,11 +267,11 @@
           "type": "mcq",
           "q": "A sequence of lattices with the determinant $1$ leaves every compact set. What happens to its shortest vectors?",
           "choices": [
+            "Their lengths go to $0$.",
             "They get arbitrarily long.",
-            "They stay bounded away from $0$.",
-            "Their lengths go to $0$."
+            "They stay bounded away from $0$."
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "This is Mahler’s theorem. They cannot get long, because of the Hermite constant.",
           "hint": "Which sets are compact by Mahler’s theorem?"
         },
@@ -287,11 +287,11 @@
           "type": "mcq",
           "q": "For which $\\alpha$ does the lattice in the last figure go to infinity and never come back?",
           "choices": [
-            "for rational $\\alpha$",
             "for badly approximable $\\alpha$",
+            "for rational $\\alpha$",
             "for all irrational $\\alpha$"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "For $\\alpha=\\tfrac pq$ the point $(q,0)$ of the lattice moves to $0$. For irrational $\\alpha$ each short vector gets long again.",
           "hint": "Which lattices contain a point on the first axis?"
         }
@@ -321,15 +321,11 @@
           "hint": "Count by the distance from $0$."
         },
         {
-          "type": "mcq",
-          "q": "What is the status of Minkowski’s conjecture in the dimensions $11$ to $42$?",
-          "choices": [
-            "It is proved.",
-            "A draft claims it, but its authors have not checked it.",
-            "Counterexamples are known."
-          ],
-          "answer": 1,
-          "explain": "The draft says itself that it has not been checked.",
+          "type": "numeric",
+          "q": "Up to which dimension was Minkowski’s conjecture proved in journals before 2026?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "Minkowski proved it for the dimension $2$, McMullen for $6$, and others reached $10$ step by step.",
           "hint": "Read the last point of the list again."
         }
       ]
