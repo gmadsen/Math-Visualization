@@ -214,7 +214,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => at,
         targets: [
-          { goal: 'Place three of the discs so that any two of them meet, but the three have no common point.', setup, check: () => ring(nerve(at)) || now(), hint: 'Leave a small gap in the middle.', why: 'The nerve has three edges, but the triangle is not filled. Around the gap the three discs form a ring, and the nerve has a hole too.' },
+          { goal: 'Place three of the discs so that any two of them meet, but the three have no common point, and the fourth disc does not cover the gap.', setup, check: () => { const N = nerve(at); return ring(N) ? betti(N)[1] > 0 || 'the fourth disc covers the gap.' : now(); }, hint: 'Leave a small gap in the middle.', why: 'The nerve has three edges, but the triangle is not filled. Around the gap the three discs form a ring, and the nerve has a hole too.' },
           { goal: 'Make the nerve a loop with exactly $4$ edges and no triangle.', setup, check: () => { const N = nerve(at); return (count(N, 2) === 4 && !count(N, 3) && [0, 1, 2, 3].every((i) => N.filter((s) => s.length === 2 && s.includes(i)).length === 2)) || now(); }, hint: 'Put the centres at the corners of a square, so that opposite discs do not meet.', why: 'The union of the discs is a ring with one hole, and the loop has one hole.' },
           { goal: 'Let any three of the discs have a common point, but not all four.', setup, impossible: true, check: () => now(), why: 'For discs in the plane this cannot happen, by a theorem of Helly. The proof is below the figure. So this nerve is never the empty surface of a tetrahedron.' },
         ],
@@ -301,7 +301,7 @@ export const FIGURES = {
         state: () => [z, s],
         targets: [
           { goal: 'Find a scale with two pieces and one hole.', setup, check: () => { const [A, B] = bars(pts()); return (live(A) === 2 && live(B) === 1) || now(); }, hint: 'The free point must still be alone, but the hexagon must be closed.', why: 'The bars show it: the yellow line meets two blue bars and one pink bar.' },
-          { goal: 'Make the longest hole last longer than at the beginning.', setup, impossible: true, check: () => now(), why: 'At the beginning it lasts from $1$ to $\\sqrt3$. A loop through the free point needs two corners of the hexagon that are not joined yet. If it appears before $1$, then not before $\\frac12$, and it is filled at $1$. If it appears between $1$ and $\\sqrt3$, it is filled at $\\sqrt3$ at the latest. After that it is filled at $2$, when all corners are joined.' },
+          { goal: 'Make the longest hole last longer than at the beginning.', setup, impossible: true, check: () => now(), why: 'Before the scale $1$ no two corners are joined, so there is no loop. At $\\sqrt3$ every loop is filled. So no hole lasts longer than from $1$ to $\\sqrt3$, and this is what we have at the beginning.' },
           { goal: 'Place the free point so that no scale has a hole.', setup, check: () => !bars(pts())[1].length || now(), hint: 'Which place has the same distance from all six corners?', why: 'In the centre the free point has the distance $1$ from each corner. So at $s=1$ all six triangles around it appear together with the hexagon.' },
         ],
         onSelect: () => draw(),
