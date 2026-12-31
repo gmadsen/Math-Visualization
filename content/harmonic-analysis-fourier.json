@@ -8,7 +8,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fourier-series\">\n<h2>1. A sum of waves near a jump</h2>\n<p>A function of period $1$ is the same as a function on the circle $\\mathbb T=\\mathbb R/\\mathbb Z$. The simplest ones are the waves $\\sin(2\\pi kx)$ and $\\cos(2\\pi kx)$ with a whole number $k$. Can we build every periodic function from them? We try it with a function that is $1$ for $0\\lt x\\lt\\frac12$ and $-1$ for $-\\frac12\\lt x\\lt0$, and with a tent:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac4\\pi\\Bigl(\\sin2\\pi x+\\tfrac13\\sin6\\pi x+\\tfrac15\\sin10\\pi x+\\dots\\Bigr),$</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac8{\\pi^2}\\Bigl(\\cos2\\pi x+\\tfrac19\\cos6\\pi x+\\tfrac1{25}\\cos10\\pi x+\\dots\\Bigr).$</p>\n<p>We add the first $m$ terms. The mean square error is the integral of the square of the difference over one period.</p>"
+          "html": "<section id=\"fourier-series\">\n<h2>1. A sum of waves near a jump</h2>\n<p>A function of period $1$ is the same as a function on the circle $\\mathbb T=\\mathbb R/\\mathbb Z$. The simplest ones are the waves $\\sin(2\\pi kx)$ and $\\cos(2\\pi kx)$ with a whole number $k$. Can we build every periodic function from them? We try it with a function that is $1$ for $0\\lt x\\lt\\frac12$ and $-1$ for $-\\frac12\\lt x\\lt0$, and with a tent:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac4\\pi\\Bigl(\\sin2\\pi x+\\tfrac13\\sin6\\pi x+\\tfrac15\\sin10\\pi x+\\dots\\Bigr),$</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac8{\\pi^2}\\Bigl(\\cos2\\pi x+\\tfrac19\\cos6\\pi x+\\tfrac1{25}\\cos10\\pi x+\\dots\\Bigr).$</p>\n<p>We add the first $m$ terms. The term with the number $k$ is a wave $c_k\\sin(2\\pi kx)$ or $c_k\\cos(2\\pi kx)$. We can see it as an arrow of length $c_k$ that makes $k$ full turns while $x$ runs through one period: the height of its tip is the value of the term at $x$. If we put the arrows end to end, then the last tip is as high as the sum. To <em>mute</em> a term means to leave it out. The mean square error is the integral of the square of the difference between the function and the sum over one period.</p>"
         },
         {
           "type": "raw",
@@ -19,8 +19,31 @@
           "slug": "fourier-harmonics",
           "params": {
             "widgetId": "w-ha-series",
-            "title": "Build a wave one harmonic at a time",
-            "hint": "select any harmonic term to highlight its coefficient, wave, and rotating vector, then mute it or scrub phase $x$ to compare with the full sum"
+            "title": "Build a wave one term at a time",
+            "hint": "move $x$, choose a term to see its wave and its arrow, and mute it"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Next to the jump, the sum rises above the height $1$ of the function. Does this peak go away when we add more terms?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "harmonic-planes",
+          "params": {
+            "widgetId": "w-ha-peak",
+            "title": "Height and width of a peak",
+            "hint": "choose the function and the number $m$ of terms",
+            "figure": "series",
+            "controls": "<div class=\"row\" id=\"se-k\" role=\"group\" aria-label=\"The function\"><button type=\"button\" data-v=\"jump\">a jump</button><button type=\"button\" data-v=\"tent\">a tent</button></div><div class=\"row\"><label for=\"se-m\">$m$</label><input id=\"se-m\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"1\" aria-label=\"The number of terms\"><span id=\"se-m-v\" class=\"small\"></span></div>"
           }
         },
         {
