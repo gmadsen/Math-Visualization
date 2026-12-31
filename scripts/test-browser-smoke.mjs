@@ -1473,6 +1473,22 @@ const PAGES = [
     quiz: 'yoneda-functor-points',
   },
   {
+    // Heyting algebras and toposes, on the teaching patterns.
+    page: 'heyting-algebras-toposes.html',
+    interact: [
+      { widget: 'w-hy-line', click: '#hy-m [data-v="s"]' },
+      { widget: 'w-hy-arrow', drag: '[data-key="V0"]', by: [-40, 0] },
+      { widget: 'w-hy-worlds', click: '[data-key="p1"]' },
+      { widget: 'w-hy-time', range: '#hy-p' },
+      { widget: 'w-hy-function', drag: '[data-key="h2"]', by: [0, -30] },
+      { widget: 'w-hy-root', range: '#hy-l' },
+      { widget: 'w-hy-rooms', click: '[data-key="r1"]' },
+      { widget: 'w-hy-pull', drag: '[data-key="h2"]', by: [0, -30] },
+      { widget: 'w-hy-choice', click: '#hy-c [data-v="1"]' },
+    ],
+    quiz: 'heyting-algebra',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

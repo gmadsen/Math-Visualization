@@ -81,7 +81,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 
 ### Higher categories & toposes
 - [Elementary topos theory](https://gmadsen.github.io/Math-Visualization/elementary-topos-theory.html) — finitely complete cartesian closed + subobject classifier $\Omega$
-- [Heyting algebras and toposes](https://gmadsen.github.io/Math-Visualization/heyting-algebras-toposes.html) — internal language, Kripke–Joyal forcing, double-negation
+- [Heyting algebras and toposes](https://gmadsen.github.io/Math-Visualization/heyting-algebras-toposes.html) — open sets as truth values, worlds of Kripke, the object of truth values, internal language, Kripke–Joyal rules, double negation, geometric formulas, choice and excluded middle
 - [Grothendieck topologies and sites](https://gmadsen.github.io/Math-Visualization/grothendieck-topologies-sites.html) — sieves, sheafification, Giraud
 - [Simplicial sets and the nerve](https://gmadsen.github.io/Math-Visualization/simplicial-sets-and-nerve.html) — $\Delta$, geometric realization, nerve $N(C)$, Kan complexes, inner-horn filling
 - [∞-categories (quasi-categories)](https://gmadsen.github.io/Math-Visualization/infinity-categories.html) — Joyal's model, $h(\mathcal{C})$, ∞-functors / limits / adjunctions / Kan extensions
