@@ -5,35 +5,58 @@
       "title": "Functional derivative",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $J(u)=\\tfrac12\\int_0^1 (u'(x))^2\\,dx$ on $H^1_0(0,1)$. The Gateaux derivative $\\langle J'(u),h\\rangle$ equals which expression?",
-          "choices": [
-            "$\\int_0^1 u(x)\\,h(x)\\,dx$",
-            "$\\int_0^1 u'(x)\\,h'(x)\\,dx$",
-            "$\\int_0^1 (u'(x))^2\\,h(x)\\,dx$",
-            "$u(1)\\,h(1) - u(0)\\,h(0)$"
-          ],
-          "answer": 1,
-          "explain": "Expand $J(u+\\varepsilon h)=\\tfrac12\\int(u'+\\varepsilon h')^2 = J(u)+\\varepsilon\\int u'h' + O(\\varepsilon^2)$. The linear coefficient is the Gateaux derivative. After integrating by parts and using $h\\in H^1_0$, this also equals $-\\int u''h$, which is how the Euler-Lagrange equation $-u''=0$ pops out."
+          "type": "numeric",
+          "q": "Three neighbouring points of a string have the heights $0$, $u$ and $4$. There is no weight. The energy is $\\frac12(u-0)^2+\\frac12(4-u)^2$. For which $u$ is it smallest?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The derivative is $u-(4-u)=2u-4$. A point without weight lies at the mean of its neighbours."
         },
         {
           "type": "mcq",
-          "q": "Which is the correct distinction between Gateaux and Fréchet derivatives?",
+          "q": "$J(u)=\\int_0^1u^2\\,dx$. What is the first variation $J'(u)[h]$?",
           "choices": [
-            "Gateaux requires linearity in $h$; Fréchet does not",
-            "Fréchet additionally requires the remainder to be $o(\\|h\\|)$ uniformly in the direction",
-            "Fréchet works only in finite dimensions",
-            "They coincide on every Banach space"
+            "$\\int_0^1h^2\\,dx$",
+            "$2\\int_0^1uh\\,dx$",
+            "$\\int_0^1u^2h\\,dx$",
+            "$2u$"
           ],
           "answer": 1,
-          "explain": "Gateaux differentiability gives a directional derivative for each fixed $h$ but allows the remainder to depend non-uniformly on direction. Fréchet upgrades this: $J(u+h)=J(u)+\\langle J'(u),h\\rangle+o(\\|h\\|)$ uniformly in $h$, recovering classical differential calculus and chain rule."
+          "explain": "$\\int(u+\\varepsilon h)^2dx=\\int u^2dx+2\\varepsilon\\int uh\\,dx+\\varepsilon^2\\int h^2dx$. We need the coefficient of $\\varepsilon$."
+        },
+        {
+          "type": "mcq",
+          "q": "The ends of $u$ are fixed. Which functions $h$ may we use for the first variation?",
+          "choices": [
+            "Those that are $0$ at both ends",
+            "Only positive ones",
+            "All functions",
+            "Only those with the integral $0$"
+          ],
+          "answer": 0,
+          "explain": "Then $u+\\varepsilon h$ has the same values at the ends as $u$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why must a minimum be stationary?",
+          "choices": [
+            "Because $J''$ is $0$ there",
+            "Because each functional is convex",
+            "If $J'(u)[h]\\ne0$, a small step along $h$ or $-h$ lowers the value",
+            "Because $J(u)=0$ there"
+          ],
+          "answer": 2,
+          "explain": "For small $\\varepsilon$ we have $J(u+\\varepsilon h)\\approx J(u)+\\varepsilon J'(u)[h]$. We can choose the sign of $\\varepsilon$.",
+          "hint": "Think of a function of one variable."
         },
         {
           "type": "numeric",
-          "q": "For $J(u)=\\int_0^1 u(x)^3\\,dx$, compute $\\langle J'(u),h\\rangle / \\int_0^1 h\\,dx$ when $u\\equiv 2$ and $h$ is any test function with $\\int h = 1$.",
-          "answer": 12,
-          "tol": 0.0001,
-          "explain": "$\\delta J/\\delta u = 3u^2$, so at $u=2$ the functional derivative is the constant $12$. Hence $\\langle J'(u),h\\rangle = \\int 12\\,h = 12\\int h$, and the ratio is $12$."
+          "q": "$J(u)=\\int_0^1\\bigl(\\frac12u'^2+2u\\bigr)dx$ with $u(0)=u(1)=0$. The stationary function satisfies $u''=2$. What is $u\\bigl(\\frac12\\bigr)$?",
+          "answer": -0.25,
+          "tol": 0.001,
+          "explain": "$u=x^2-x$, because $u''=2$ and $u(0)=u(1)=0$. So $u\\bigl(\\frac12\\bigr)=\\frac14-\\frac12$.",
+          "hint": "Find a polynomial of degree $2$ with these properties."
         }
       ]
     },
@@ -42,34 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Euler–Lagrange equation for the brachistochrone Lagrangian $L = \\sqrt{1+(y')^2}/\\sqrt{2gy}$ has which conserved quantity?",
+          "q": "$L=\\frac12u'^2-V(u)$. What is the Euler–Lagrange equation?",
           "choices": [
-            "$L$ itself",
-            "$y'\\,\\partial_{y'}L - L$ (the Hamiltonian / Beltrami identity)",
-            "$\\partial_x L$",
-            "Nothing — no symmetry available"
+            "$u''=-V'(u)$",
+            "$u''=V'(u)$",
+            "$u''=0$",
+            "$u'=V(u)$"
           ],
-          "answer": 1,
-          "explain": "Because $L$ does not depend on $x$ explicitly, the Beltrami identity $L - y'\\partial_{y'}L = C$ (a first integral) holds. Solving it for the brachistochrone gives the cycloid $x = r(\\theta-\\sin\\theta)$, $y=r(1-\\cos\\theta)$ — Bernoulli's celebrated 1697 answer."
+          "answer": 0,
+          "explain": "$L_{u'}=u'$ and $L_u=-V'(u)$. This is Newton's law for a body with the mass $1$."
         },
         {
           "type": "mcq",
-          "q": "For $J(u)=\\int_a^b L(x,u,u')\\,dx$ with $u(a),u(b)$ fixed, the Euler–Lagrange equation is",
+          "q": "$L=\\sqrt{1+u'^2}$ gives the length of a graph. Which functions are stationary?",
           "choices": [
-            "$\\partial_u L = 0$",
-            "$\\partial_{u'} L = 0$",
-            "$\\frac{d}{dx}\\partial_{u'}L = \\partial_u L$",
-            "$\\partial_u L + \\partial_{u'} L = 0$"
+            "The parabolas",
+            "The arcs of circles",
+            "The cycloids",
+            "The functions with a constant slope"
           ],
-          "answer": 2,
-          "explain": "Setting $\\frac{d}{d\\varepsilon}J(u+\\varepsilon h)|_{\\varepsilon=0}=0$ for every $h$ vanishing at the endpoints, integrating $\\partial_{u'}L\\cdot h'$ by parts (boundary terms drop because $h(a)=h(b)=0$), and applying the fundamental lemma of the calculus of variations yields the Euler–Lagrange equation."
+          "answer": 3,
+          "explain": "$L_u=0$, so $L_{u'}=\\frac{u'}{\\sqrt{1+u'^2}}$ is constant. Then $u'$ is constant too."
+        },
+        {
+          "type": "mcq",
+          "q": "When is $u'L_{u'}-L$ constant for each solution?",
+          "choices": [
+            "If $L$ does not depend on $u$",
+            "If $L$ does not depend on $x$",
+            "Always",
+            "If $L$ does not depend on $u'$"
+          ],
+          "answer": 1,
+          "explain": "Its derivative is $-L_x$ for each solution. So it is constant if $L$ does not contain $x$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that $h$ is $0$ at both ends?",
+          "choices": [
+            "To know that $L$ is smooth",
+            "To remove the terms at the ends after the integration by parts",
+            "To choose the bump",
+            "To see that $u$ is a minimum"
+          ],
+          "answer": 1,
+          "explain": "The integration by parts gives the extra term $L_{u'}h$ at $a$ and $b$, and it is $0$.",
+          "hint": "Look at the integration by parts."
         },
         {
           "type": "numeric",
-          "q": "Minimise $J(u)=\\int_0^1 ((u')^2 + u^2)\\,dx$ with $u(0)=0,\\,u(1)=1$. The Euler–Lagrange equation is $u''=u$. Compute $u(1/2)$ to 3 decimals.",
-          "answer": 0.443,
-          "tol": 0.005,
-          "explain": "$u''=u$ with $u(0)=0$, $u(1)=1$ has solution $u(x)=\\sinh(x)/\\sinh(1)$. Then $u(1/2)=\\sinh(0.5)/\\sinh(1) \\approx 0.5211/1.1752 \\approx 0.443$. Strictly less than the linear interpolant $0.5$ — the quadratic penalty $\\int u^2$ pulls the curve down toward zero."
+          "q": "For the cycloid with $r=1$ the body falls from the height $0$ to the depth $y=1-\\cos t$. What is the largest depth that it reaches?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$\\cos t$ has the smallest value $-1$, at $t=\\pi$. This is the diameter of the wheel.",
+          "hint": "What is the smallest value of $\\cos t$?"
         }
       ]
     },
@@ -78,39 +129,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The direct method requires three ingredients on the energy $J\\colon X\\to\\mathbb{R}$. Which is NOT one of them?",
+          "q": "Why does $\\int_0^1\\bigl((u'^2-1)^2+u^2\\bigr)dx$ have no minimum for $u(0)=u(1)=0$?",
           "choices": [
-            "Coercivity: $J(u)\\to\\infty$ as $\\|u\\|\\to\\infty$",
-            "Reflexivity of $X$ (so weak compactness applies)",
-            "Weak lower-semicontinuity: $u_k\\rightharpoonup u\\Rightarrow J(u)\\le\\liminf J(u_k)$",
-            "Strict convexity (so the minimiser is unique)"
+            "The function $u=0$ is not allowed",
+            "The values are not bounded below",
+            "There is no stationary function",
+            "The values come near to $0$, but no function has the value $0$"
           ],
           "answer": 3,
-          "explain": "Strict convexity gives uniqueness, but Tonelli's existence proof needs only coercivity (to bound a minimising sequence), reflexivity (Banach–Alaoglu gives a weakly convergent subsequence), and weak lower-semicontinuity (so the weak limit attains the infimum)."
+          "explain": "The value $0$ needs $u=0$ and $u'=\\pm1$ at the same time."
         },
         {
           "type": "mcq",
-          "q": "Why does coercivity fail for $J(u)=\\int_0^1 (u'(x))^2\\,dx$ on the full $H^1(0,1)$ without boundary conditions?",
+          "q": "Which function of $p$ is convex?",
           "choices": [
-            "$J$ is not bounded below",
-            "Constants $u\\equiv c$ have $J(c)=0$ but $\\|c\\|_{H^1}\\to\\infty$ as $|c|\\to\\infty$",
-            "$J$ is not convex",
-            "Weak limits don't exist in $H^1$"
+            "$(p^2-1)^2$",
+            "$-p^2$",
+            "$\\cos p$",
+            "$p^2-p$"
           ],
-          "answer": 1,
-          "explain": "Adding an arbitrary constant doesn't change $u'$, so $J$ is invariant under $u\\mapsto u+c$. The norm $\\|u\\|_{H^1}^2 = \\|u\\|_{L^2}^2 + \\|u'\\|_{L^2}^2$ blows up while $J$ stays put — hence not coercive. Imposing $u(0)=0$ (the Poincaré inequality) restores coercivity."
+          "answer": 3,
+          "explain": "Its second derivative is $2$. For $(p^2-1)^2$ the value at $0$ is $1$, but it is $0$ at $1$ and $-1$."
         },
         {
           "type": "mcq",
-          "q": "Which functional FAILS to be weakly lower-semicontinuous on $H^1(0,1)$?",
+          "q": "What does the direct method show?",
           "choices": [
-            "$J(u)=\\int (u')^2$",
-            "$J(u)=\\int u^2$",
-            "$J(u)=-\\int (u')^2$",
-            "$J(u)=\\int (1+(u')^2)^{1/2}$ (length functional)"
+            "That a minimum exists",
+            "That each stationary function is a minimum",
+            "That the minimum is smooth",
+            "That there is only one minimum"
+          ],
+          "answer": 0,
+          "explain": "It takes the limit of functions with smaller and smaller values. The other questions need other arguments."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A zigzag with the slopes $1$ and $-1$ and $n$ teeth on $[0,1]$ has $\\int u^2dx=\\frac1{12n^2}$. What is the value of the functional with both parts for $n=5$? Give four digits after the point.",
+          "answer": 0.0033,
+          "tol": 0.0001,
+          "explain": "The slope part is $0$, and $\\frac1{12\\cdot25}=\\frac1{300}\\approx0.0033$.",
+          "hint": "What is the slope part for the slope $1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$u_k\\to u$, and the derivatives converge on average. For which $L(u')$ do we always have $J(u)\\le\\liminf J(u_k)$?",
+          "choices": [
+            "For no $L$",
+            "For each smooth $L$",
+            "For $L=u'^2$",
+            "For $L=-u'^2$"
           ],
           "answer": 2,
-          "explain": "Convex continuous functionals on a reflexive space are automatically weakly lower-semicontinuous. The first two are convex; the fourth is convex (concave-up integrand in $u'$). The third is concave in $u'$, hence its negative is convex — so $-\\int(u')^2$ is weakly upper-semicontinuous, the wrong direction."
+          "explain": "$p^2$ is convex, so an average does not cost more than its parts. For $-u'^2$ zigzags have smaller values than their limit.",
+          "hint": "Which of the functions is convex?"
         }
       ]
     },
@@ -119,39 +193,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The mountain-pass geometry requires that $J$ has a local min at $0$, AND",
+          "q": "What is the number $c$ in the mountain pass theorem?",
           "choices": [
-            "$J$ is bounded below",
-            "There exists $u_*\\ne 0$ with $J(u_*)\\le J(0)$",
-            "$J$ is convex",
-            "$J$ is everywhere differentiable"
+            "The height of the lower valley",
+            "The height of the highest mountain",
+            "The smallest possible height of the highest point of a path between the two points",
+            "The length of the shortest path"
           ],
+          "answer": 2,
+          "explain": "For each path we take its highest point. Then we take the infimum over all paths."
+        },
+        {
+          "type": "mcq",
+          "q": "$J(x,y)=x^2-y^2$. What kind of point is $(0,0)$?",
+          "choices": [
+            "A stationary point that is neither a minimum nor a maximum",
+            "A minimum",
+            "A maximum",
+            "Not a stationary point"
+          ],
+          "answer": 0,
+          "explain": "The value rises in the direction $x$ and falls in the direction $y$, like at a pass."
+        },
+        {
+          "type": "numeric",
+          "q": "$J(x)=x^2(x-2)^2$ on the line has the two valleys $x=0$ and $x=2$. What is the height of the pass between them?",
           "answer": 1,
-          "explain": "The picture: $0$ is a valley, $u_*$ is a far point at or below the valley floor. Any path from $0$ to $u_*$ must climb over a ridge; the lowest such ridge-height is the mountain-pass critical value. Without the second valley there's no mountain to cross."
+          "tol": 0.001,
+          "explain": "On the line each path from $0$ to $2$ passes through $x=1$, and there $J=1$. This is the largest value between $0$ and $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What does the condition of Palais and Smale prevent?",
+          "choices": [
+            "That there are several passes",
+            "That both valleys have the same height",
+            "That the functional is negative",
+            "That the pass runs away to infinity"
+          ],
+          "answer": 3,
+          "explain": "Points that are almost stationary at the height $c$ then have a limit, and the limit is stationary.",
+          "hint": "What can happen with a sequence of almost stationary points?"
         },
         {
           "type": "mcq",
-          "q": "The Palais–Smale compactness condition $(PS)$ says that every sequence with $J(u_k)$ bounded and $J'(u_k)\\to 0$",
+          "q": "$J(u)=\\int\\bigl(\\frac12|\\nabla u|^2-\\frac14u^4\\bigr)$, and $v\\ne0$ is a fixed function. What happens with $J(tv)$ for $t\\to\\infty$?",
           "choices": [
-            "Is bounded in norm",
-            "Converges weakly",
-            "Has a strongly convergent subsequence",
-            "Has a Cauchy subsequence in the metric of $J$"
+            "It tends to $+\\infty$",
+            "It tends to $0$",
+            "It stays bounded",
+            "It tends to $-\\infty$"
           ],
-          "answer": 2,
-          "explain": "(PS) demands strong convergence of a subsequence — this is what lets you pass from approximate critical points to genuine ones. On bounded domains with subcritical growth (Sobolev embedding compact) this is standard; at the critical Sobolev exponent, $(PS)$ can fail and concentration-compactness must replace it."
-        },
-        {
-          "type": "mcq",
-          "q": "The mountain-pass theorem produces a critical point at the saddle-height. This critical point",
-          "choices": [
-            "Is necessarily a minimum",
-            "Is necessarily a maximum",
-            "Is a saddle (Morse index $\\ge 1$)",
-            "Need not be a critical point at all"
-          ],
-          "answer": 2,
-          "explain": "By construction the critical value $c = \\inf_\\gamma\\max_t J(\\gamma(t))$ exceeds $J(0)$ but is bounded above on connecting paths — neither a global minimum nor a maximum. The Morse-theoretic interpretation: the topology of sublevel sets changes at $c$, forcing a critical point of index at least $1$."
+          "answer": 3,
+          "explain": "$J(tv)=at^2-bt^4$ with $a,b\\gt0$. The fourth power wins.",
+          "hint": "Which power of $t$ belongs to each part?"
         }
       ]
     },
@@ -159,35 +256,53 @@
       "title": "Isoperimetric inequality",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A closed curve has the length $2\\pi$. What is the largest area that it can surround? Give two digits after the point.",
+          "answer": 3.14,
+          "tol": 0.01,
+          "explain": "$A\\le\\frac{\\ell^2}{4\\pi}=\\pi$. This is the disk with radius $1$."
+        },
+        {
           "type": "mcq",
-          "q": "The classical planar isoperimetric inequality reads",
+          "q": "A curve has the largest area for its length, and we cut it at two points into parts of equal length. What do we know?",
           "choices": [
-            "$L \\le 2\\pi A$",
-            "$4\\pi A \\le L^2$",
-            "$A \\le L^2$",
-            "$A^2 \\le \\pi L$"
+            "Both parts are straight",
+            "Both parts have the same area",
+            "The parts meet at right angles",
+            "The two parts have different areas"
           ],
           "answer": 1,
-          "explain": "Among simple closed curves in the plane bounding area $A$ with perimeter $L$, $4\\pi A \\le L^2$ with equality iff the curve is a circle. Equivalently, fixing $L$ maximises $A$ at $L^2/(4\\pi)$ — the disk — and fixing $A$ minimises $L$ at $2\\sqrt{\\pi A}$."
+          "explain": "Otherwise the part with more area and its mirror image would give a better curve."
         },
         {
           "type": "numeric",
-          "q": "A region in the plane has perimeter $L=10$. What is the maximum possible area?",
-          "answer": 7.9577,
-          "tol": 0.005,
-          "explain": "By isoperimetry the disk maximises: $A_{\\mathrm{max}} = L^2/(4\\pi) = 100/(4\\pi) \\approx 7.958$. The maximiser is realised by the disk of circumference $10$, radius $r=10/(2\\pi)\\approx 1.59$."
-        },
+          "q": "Two sides of a triangle have the lengths $6$ and $8$. What is its largest possible area?",
+          "answer": 24,
+          "tol": 0.001,
+          "explain": "The area is $\\frac12\\cdot6\\cdot8\\cdot\\sin\\alpha$, and the largest value belongs to the right angle."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "Why is the Euler–Lagrange equation for the isoperimetric problem (maximise area at fixed perimeter) $\\kappa = \\text{const}$?",
+          "q": "What was missing in the argument of Steiner?",
           "choices": [
-            "The Lagrange multiplier $\\lambda$ for the perimeter constraint forces constant geodesic curvature",
-            "Because $\\partial_x L = 0$",
-            "By Noether's theorem applied to rotations",
-            "It's the Bonnet–Myers theorem"
+            "The theorem of Thales",
+            "That a best curve exists",
+            "That the circle has constant curvature",
+            "That mirror images have the same area"
           ],
-          "answer": 0,
-          "explain": "Constrained variation: at a critical point of $A$ subject to fixed $L$, $\\delta A = \\lambda\\,\\delta L$. The first variation of area is $\\int h\\,ds$ along normal perturbation $h$; the first variation of length is $\\int \\kappa\\, h\\,ds$. Equality for all $h$ forces $\\kappa\\equiv\\lambda$ — constant curvature, hence a circle."
+          "answer": 1,
+          "explain": "He showed that every other curve can be improved. This alone does not show that the circle is the best one.",
+          "hint": "Compare with the zigzags in section 4."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\frac{4\\pi A}{\\ell^2}$ for a square? Give two digits after the point.",
+          "answer": 0.785,
+          "tol": 0.006,
+          "explain": "With the side $s$ it is $\\frac{4\\pi s^2}{16s^2}=\\frac\\pi4\\approx0.785$. For the circle it is $1$.",
+          "hint": "Use $A=s^2$ and $\\ell=4s$."
         }
       ]
     },
@@ -196,39 +311,175 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A geodesic on a Riemannian manifold satisfies $\\nabla_{\\dot\\gamma}\\dot\\gamma=0$. This is the Euler–Lagrange equation for which functional?",
+          "q": "What does the equation for the area of a surface say?",
           "choices": [
-            "Energy $E(\\gamma)=\\tfrac12\\int g(\\dot\\gamma,\\dot\\gamma)\\,dt$",
-            "Volume $V(\\gamma)=\\int 1\\,dt$",
-            "Curvature $K(\\gamma)=\\int|\\nabla_{\\dot\\gamma}\\dot\\gamma|^2\\,dt$",
-            "Mean curvature $H(\\gamma)$"
+            "The Gauss curvature is $0$",
+            "The surface is closed",
+            "The surface is flat",
+            "The mean curvature is $0$"
+          ],
+          "answer": 3,
+          "explain": "These are the minimal surfaces. The catenoid is one of them, and it is not flat."
+        },
+        {
+          "type": "mcq",
+          "q": "The distance of the two rings is $1.5$. What do we find?",
+          "choices": [
+            "A wide and a narrow film",
+            "Exactly one film",
+            "No film from ring to ring",
+            "Infinitely many films"
+          ],
+          "answer": 2,
+          "explain": "For a distance above about $1.33$ the equation $c\\cosh\\frac d{2c}=1$ has no solution."
+        },
+        {
+          "type": "numeric",
+          "q": "Two rings have the radius $1$. For the film we compare with the two disks in the rings. What is their area together, divided by $\\pi$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "Each disk has the area $\\pi$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "At the distance $1.2$ the wide film has the area $2.23\\,\\pi$. What does this mean?",
+          "choices": [
+            "It is the best among its neighbours, but the two disks are better",
+            "It is the surface of least area",
+            "The narrow film is better",
+            "It is not stationary"
           ],
           "answer": 0,
-          "explain": "Critical points of the energy functional (with parametrisation fixed) are exactly geodesics. The arc-length functional $L(\\gamma)=\\int|\\dot\\gamma|\\,dt$ has the same minimisers but is reparametrisation-invariant — using $E$ instead pins the parametrisation to constant speed and avoids the degeneracy."
+          "explain": "The disks have the area $2\\pi$. The narrow film is worse, with $2.29\\,\\pi$.",
+          "hint": "Compare with the two disks."
+        },
+        {
+          "type": "numeric",
+          "q": "A film has the neck $c=0.8$. What is its radius at the distance $x=0.8$ from the middle? Give two digits after the point. Use $\\cosh1\\approx1.543$.",
+          "answer": 1.234,
+          "tol": 0.006,
+          "explain": "$r=c\\cosh\\frac xc=0.8\\cdot\\cosh1\\approx1.234$.",
+          "hint": "Use $r=c\\cosh\\frac xc$."
+        }
+      ]
+    },
+    "vm-second-variation": {
+      "title": "The second variation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "At a stationary function the second variation is negative in one direction. What follows?",
+          "choices": [
+            "It is a maximum",
+            "It is not a minimum",
+            "It is a minimum",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "A small step in this direction lowers the value. In other directions the value can still rise."
+        },
+        {
+          "type": "numeric",
+          "q": "The first factor of the action is $\\frac1l-l$ for $T=l\\pi$. For which $l\\gt0$ is it $0$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$\\frac1l=l$ gives $l^2=1$. So the change happens at $T=\\pi$."
         },
         {
           "type": "mcq",
-          "q": "Plateau's problem asks for a surface of least area spanning a given closed curve in $\\mathbb{R}^3$. The Euler–Lagrange equation is",
+          "q": "Which arc of a great circle on the sphere is the shortest path between its ends?",
           "choices": [
-            "Gauss curvature $K=0$",
-            "Mean curvature $H=0$ (the minimal-surface equation)",
-            "Constant scalar curvature",
-            "$\\Delta f = 0$ for the height function"
+            "Each one",
+            "None",
+            "One that is not longer than half of the circle",
+            "One that is longer than half of the circle"
           ],
-          "answer": 1,
-          "explain": "Stationarity of area against normal variations forces $H=0$ pointwise — the trace of the second fundamental form vanishes. Locally over a graph $z=f(x,y)$ this is $\\nabla\\cdot(\\nabla f/\\sqrt{1+|\\nabla f|^2})=0$, the minimal-surface equation. Soap films model this physically."
+          "answer": 2,
+          "explain": "A longer arc passes the opposite point of its start, and the other way around the sphere is shorter."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "In the direction $\\sin\\frac{k\\pi t}T$ the factor is $\\frac{k^2}l-l$ for $T=l\\pi$. For $l=2.5$, how many of the directions $k=1,2,3,\\dots$ have a negative factor?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The factor is negative for $k\\lt l=2.5$, so for $k=1$ and $k=2$.",
+          "hint": "When is $k^2\\lt l^2$?"
         },
         {
           "type": "mcq",
-          "q": "The Yang–Mills functional is $YM(A) = \\int_M |F_A|^2\\,d\\mathrm{vol}$. Its critical points satisfy",
+          "q": "What happens at a conjugate point?",
           "choices": [
-            "$dA = 0$",
-            "$d^*F_A = 0$ (the Yang–Mills equation)",
-            "$F_A = 0$ (flat connection)",
-            "$\\nabla A = 0$"
+            "The solution ends",
+            "The Lagrangian is $0$",
+            "Neighbouring solutions with the same start meet the solution again, at first order",
+            "The solution has a corner"
           ],
-          "answer": 1,
-          "explain": "Computing the first variation in the connection $A$ gives $\\delta YM = 2\\int\\langle F_A, d_A(\\delta A)\\rangle = 2\\int\\langle d_A^* F_A,\\delta A\\rangle$ (Bianchi gives $d_A F_A = 0$ automatically). Stationarity is $d_A^* F_A = 0$. Self-dual instantons $F_A = *F_A$ are a privileged class of solutions — the bridge to Donaldson theory."
+          "answer": 2,
+          "explain": "For the spring all paths $a\\sin t$ meet at the time $\\pi$.",
+          "hint": "Think of great circles that start at the north pole."
+        }
+      ]
+    },
+    "vm-gamma-convergence": {
+      "title": "Gamma-convergence",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A function jumps from $-1$ to $1$, back to $-1$ and again to $1$. What is the value of the limit $F$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "There are $3$ jumps, and each costs $\\frac83$."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\varepsilon$ becomes half as large. What happens with the best width of the change?",
+          "choices": [
+            "It becomes twice as large",
+            "It stays the same",
+            "It becomes half as large",
+            "It becomes a quarter"
+          ],
+          "answer": 2,
+          "explain": "The best width is a fixed multiple of $\\varepsilon$. For the straight piece it is about $2.7\\,\\varepsilon$."
+        },
+        {
+          "type": "mcq",
+          "q": "Minima $u_\\varepsilon$ of $F_\\varepsilon$ converge to $u$, and $F_\\varepsilon$ $\\Gamma$-converges to $F$. What do we know about $u$?",
+          "choices": [
+            "It is a minimum of $F$",
+            "It is $0$",
+            "Nothing",
+            "It is smooth"
+          ],
+          "answer": 0,
+          "explain": "Each other function $v$ is the limit of some $v_\\varepsilon$ with $F_\\varepsilon(v_\\varepsilon)\\to F(v)$. And $F(u)\\le\\liminf F_\\varepsilon(u_\\varepsilon)\\le\\lim F_\\varepsilon(v_\\varepsilon)=F(v)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For a straight piece of width $w$ the energy is $\\frac{4\\varepsilon}w+\\frac{8w}{15\\varepsilon}$. What is it for $w=3\\varepsilon$? Give two digits after the point.",
+          "answer": 2.93,
+          "tol": 0.01,
+          "explain": "$\\frac43+\\frac{24}{15}\\approx1.33+1.60$.",
+          "hint": "Put in $w=3\\varepsilon$. The number $\\varepsilon$ cancels."
+        },
+        {
+          "type": "mcq",
+          "q": "Which inequality gives the lower bound $\\frac83$?",
+          "choices": [
+            "$p+q\\ge2$",
+            "$\\varepsilon p^2\\ge\\frac1\\varepsilon q^2$",
+            "$p^2\\ge q^2$",
+            "$\\varepsilon p^2+\\frac1\\varepsilon q^2\\ge2pq$"
+          ],
+          "answer": 3,
+          "explain": "It says that $\\bigl(\\sqrt\\varepsilon\\,p-\\frac1{\\sqrt\\varepsilon}q\\bigr)^2\\ge0$.",
+          "hint": "Expand a square."
         }
       ]
     }
