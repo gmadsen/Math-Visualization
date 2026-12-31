@@ -52,13 +52,46 @@ test('cutoff normalization clamps selectedK and reports muted terms that fall ou
   assert.deepEqual(norm.droppedMuted, [7, 9]);
 });
 
-test('SVG includes non-colour selection/mute cues and distinct full vs. muted curves', () => {
+test('every reachable N <= 8 phasor chain stays inside the phasor plotFrame with unclamped affine vertical scale', () => {
+  const { wave, phasor } = F.plotFrames();
+  const pp = phasor.plot;
+  const wp = wave.plot;
+
+  // Worst-case horizontal reach: jump wave with N=8 at x=0 (all cos(2πk·0) = +1, reach ≈ 2.574).
+  for (const target of /** @type {const} */ (['jump', 'tent'])) {
+    for (const phase of [-0.5, -0.25, 0, 0.125, 0.25, 0.5]) {
+      const state = { target, nTerms: F.N_MAX, selectedK: 1, mutedKs: [], phase };
+      const { segs, tip } = F.phasorChain(state);
+      for (const pt of [...segs.flatMap((s) => [s.from, s.to]), tip]) {
+        const [px, py] = F.phasorPointPx(pt[0], pt[1]);
+        assert.ok(px >= pp.x && px <= pp.x + pp.w, `${target} phase=${phase}: px=${px} outside [${pp.x}, ${pp.x + pp.w}]`);
+        assert.ok(py >= pp.y && py <= pp.y + pp.h, `${target} phase=${phase}: py=${py} outside [${pp.y}, ${pp.y + pp.h}]`);
+      }
+    }
+  }
+
+  // Unclamped affine check: N=8, x=0.25, harmonics 3,7,11,15 muted -> active sum ≈ 1.7673 > 1.5.
+  const highState = { target: /** @type {const} */ ('jump'), nTerms: 8, selectedK: 1, mutedKs: [3, 7, 11, 15], phase: 0.25 };
+  const val = F.activeSum(highState, 0.25);
+  assert.ok(val > 1.75, `expected active sum > 1.75, got ${val}`);
+  const [, y15] = F.wavePointPx(0.25, 1.5);
+  const [, yVal] = F.wavePointPx(0.25, val);
+  const [, pVal] = F.phasorPointPx(0, val);
+  assert.ok(yVal < y15 - 5, `yVal (${yVal}) must be strictly above y(1.5) (${y15}) with no clamping`);
+  assert.ok(yVal >= wp.y && yVal <= wp.y + wp.h, `yVal (${yVal}) must remain inside waveform plot`);
+  assert.ok(Math.abs(yVal - pVal) < 1e-9, 'waveform y and phasor y must share exact affine scale');
+});
+
+test('SVG includes non-colour selection/mute cues, distinct full vs. muted curves, and mean-square error readout label', () => {
   const svgMuted = F.drawSvgInner({ target: 'jump', nTerms: 4, selectedK: 3, mutedKs: [3], phase: 0.25 });
   assert.match(svgMuted, /data-layer="full-sum"/);
   assert.match(svgMuted, /data-layer="active-sum"/);
   assert.match(svgMuted, /data-layer="sync-guide"/);
   assert.match(svgMuted, /data-layer="phasor-tip"/);
   assert.match(svgMuted, /▲× k=3/);
+
+  assert.match(F.readoutTeX({ target: 'jump', nTerms: 4, selectedK: 1, mutedKs: [], phase: 0.25 }), /mean-square error/);
+  assert.match(F.readoutTeX({ target: 'jump', nTerms: 4, selectedK: 1, mutedKs: [1], phase: 0.25 }), /mean-square error/);
 
   const html = renderMarkup({
     widgetId: 'w-ha-series',

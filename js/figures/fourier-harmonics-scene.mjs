@@ -2,6 +2,8 @@
 // ABOUTME: partial sums, harmonic selection & muting, tip-to-tail rotating phasors, and coefficient bars on fixed axes.
 // @ts-check
 
+import { plotFrame } from './layout.mjs';
+
 /** @typedef {'jump' | 'tent'} TargetKind */
 /** @typedef {{ target: TargetKind, nTerms: number, selectedK: number, mutedKs: number[], phase: number }} State */
 /** @typedef {{ k: number, coeff: number, value: number, vec: [number, number], muted: boolean, selected: boolean }} HarmonicTerm */
@@ -10,6 +12,8 @@ export const N_MIN = 1;
 export const N_MAX = 8;
 export const VIEW_W = 680;
 export const VIEW_H = 390;
+/** Shared unclamped half-range exceeding the max reachable N=8 phasor chain reach (sum c_k ≈ 2.574). */
+export const Y_HALF = 2.7;
 
 const PI = Math.PI;
 const TAU = 2 * PI;
@@ -258,36 +262,56 @@ export function readoutTeX(rawState, cutoffNote = '') {
   const muted = state.mutedKs.includes(k);
   const note = cutoffNote ? ` ${cutoffNote}` : '';
   if (state.mutedKs.length > 0) {
-    return `Selected $k=${k}$ (${muted ? 'muted' : 'active'}, $c_{${k}}=${c.toFixed(3)}$, value $${contrib.toFixed(2)}$ at $x=${state.phase.toFixed(2)}$): active sum $${act.toFixed(2)}$ vs. full $${full.toFixed(2)}$, $L^2$ error $${mse.toFixed(3)}$.${note}`;
+    return `Selected $k=${k}$ (${muted ? 'muted' : 'active'}, $c_{${k}}=${c.toFixed(3)}$, value $${contrib.toFixed(2)}$ at $x=${state.phase.toFixed(2)}$): active sum $${act.toFixed(2)}$ vs. full $${full.toFixed(2)}$, mean-square error $${mse.toFixed(3)}$.${note}`;
   }
-  return `Selected $k=${k}$ ($c_{${k}}=${c.toFixed(3)}$, term $${contrib.toFixed(2)}$ at $x=${state.phase.toFixed(2)}$): partial sum $S_{${state.nTerms}}(x)=${full.toFixed(2)}$, $L^2$ error $${mse.toFixed(3)}$.${note}`;
+  return `Selected $k=${k}$ ($c_{${k}}=${c.toFixed(3)}$, term $${contrib.toFixed(2)}$ at $x=${state.phase.toFixed(2)}$): partial sum $S_{${state.nTerms}}(x)=${full.toFixed(2)}$, mean-square error $${mse.toFixed(3)}$.${note}`;
 }
 
 /** @param {number} v */
 const f1 = (v) => v.toFixed(1);
 
-// Plot geometry inside 680x390 viewBox:
-// Top-left: waveform on x in [-0.5, 0.5], y in [-1.5, 1.5]
-// Top-right: rotating phasor plane on [-1.5, 1.5] x [-1.5, 1.5] sharing the EXACT SAME y-scale!
-// Bottom strip: harmonic coefficient bar chart for k = 1, 3, ..., 2N-1.
-const WAVE = { x0: 54, x1: 422, y0: 46, y1: 256, yMin: -1.5, yMax: 1.5 };
-const PHASOR = { cx: 562, cy: (WAVE.y0 + WAVE.y1) / 2, rPx: (WAVE.y1 - WAVE.y0) / 2, scale: (WAVE.y1 - WAVE.y0) / 3 };
-const SPEC = { x0: 54, x1: 656, y0: 294, y1: 362 };
+const SPEC = { x0: 54, x1: 660, y0: 294, y1: 362 };
 
-/** @param {number} x */
-function waveX(x) {
-  return WAVE.x0 + (x + 0.5) * (WAVE.x1 - WAVE.x0);
+/** @param {string} t @param {number} px @returns {[number, number]} */
+const estimateSize = (t, px) => [t.length * px * 0.62, px];
+
+/**
+ * Shared plotFrame instances (from layout.mjs) for the waveform and 1:1 rotating phasor plane.
+ * Both share identical top/bottom padding and y ∈ [-Y_HALF, Y_HALF] with zero clamping so
+ * horizontal sync is exact and every reachable N <= 8 phasor chain stays inside its frame.
+ */
+export function plotFrames() {
+  const wave = plotFrame({
+    w: VIEW_W,
+    h: VIEW_H,
+    pad: { left: 54, right: 274, top: 46, bottom: 134 },
+    x: [-0.5, 0.5],
+    y: [-Y_HALF, Y_HALF],
+    tickPx: 12,
+    measure: estimateSize,
+  });
+  const phasor = plotFrame({
+    w: VIEW_W,
+    h: VIEW_H,
+    pad: { left: 450, right: 20, top: 46, bottom: 134 },
+    x: [-Y_HALF, Y_HALF],
+    y: [-Y_HALF, Y_HALF],
+    tickPx: 12,
+    measure: estimateSize,
+  });
+  return { wave, phasor };
 }
 
-/** Shared vertical coordinate for BOTH waveform y and phasor y so horizontal alignment is exact! @param {number} y */
-function sharedY(y) {
-  const clamped = Math.max(WAVE.yMin, Math.min(WAVE.yMax, y));
-  return WAVE.y1 - ((clamped - WAVE.yMin) / (WAVE.yMax - WAVE.yMin)) * (WAVE.y1 - WAVE.y0);
+const FRAMES = plotFrames();
+
+/** Pure affine pixel coordinate on the waveform plot (no value clamping). @param {number} x @param {number} y @returns {[number, number]} */
+export function wavePointPx(x, y) {
+  return FRAMES.wave.px(x, y);
 }
 
-/** @param {number} vx @param {number} vy @returns {[number, number]} */
-function phasorPt(vx, vy) {
-  return [PHASOR.cx + vx * PHASOR.scale, sharedY(vy)];
+/** Pure affine pixel coordinate on the 1:1 rotating phasor plot (no value clamping). @param {number} vx @param {number} vy @returns {[number, number]} */
+export function phasorPointPx(vx, vy) {
+  return FRAMES.phasor.px(vx, vy);
 }
 
 /** @param {(x: number) => number} fn @param {number} [a] @param {number} [b] @param {number} [steps] */
@@ -295,9 +319,25 @@ function curvePath(fn, a = -0.5, b = 0.5, steps = 220) {
   const pts = [];
   for (let i = 0; i <= steps; i++) {
     const x = a + ((b - a) * i) / steps;
-    pts.push(`${i === 0 ? 'M' : 'L'}${f1(waveX(x))},${f1(sharedY(fn(x)))}`);
+    const [px, py] = wavePointPx(x, fn(x));
+    pts.push(`${i === 0 ? 'M' : 'L'}${f1(px)},${f1(py)}`);
   }
   return pts.join(' ');
+}
+
+/** Renders a plotFrame's spines, ticks, and tick labels cleanly with theme tokens. @param {ReturnType<typeof plotFrame>} frame */
+function renderPlotFrameAxes(frame) {
+  const parts = [];
+  for (const [a, b] of frame.spines) {
+    parts.push(`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="var(--mute)" stroke-width="1"/>`);
+  }
+  for (const [a, b] of frame.ticks) {
+    parts.push(`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="var(--mute)" stroke-width="1"/>`);
+  }
+  for (const t of frame.tickLabels) {
+    parts.push(`<text x="${f1(t.cx)}" y="${f1(t.cy + 4)}" text-anchor="middle" font-size="12" fill="var(--mute)">${t.text}</text>`);
+  }
+  return parts.join('');
 }
 
 /**
@@ -309,39 +349,43 @@ export function drawSvgInner(rawState) {
   const { state } = normalizeState(rawState);
   const terms = termsAt(state, state.phase);
   const hasMuted = state.mutedKs.length > 0;
+  const { wave, phasor } = FRAMES;
+  const wp = wave.plot;
+  const pp = phasor.plot;
+  const phasorCx = pp.x + pp.w / 2;
   const out = [];
 
   // 1. Top legend band inside viewBox (fits phone cleanly).
   const legY = 22;
   out.push(`<g data-layer="legend" font-size="13" fill="var(--ink)">`);
-  out.push(`<line x1="${WAVE.x0}" y1="${legY - 4}" x2="${WAVE.x0 + 20}" y2="${legY - 4}" stroke="var(--blue)" stroke-width="2.6"/>`);
-  out.push(`<text x="${WAVE.x0 + 26}" y="${legY}">${hasMuted ? 'muted sum' : 'partial sum'}</text>`);
+  out.push(`<line x1="${wp.x}" y1="${legY - 4}" x2="${wp.x + 20}" y2="${legY - 4}" stroke="var(--blue)" stroke-width="2.6"/>`);
+  out.push(`<text x="${wp.x + 26}" y="${legY}">${hasMuted ? 'muted sum' : 'partial sum'}</text>`);
   if (hasMuted) {
     out.push(`<line x1="176" y1="${legY - 4}" x2="196" y2="${legY - 4}" stroke="var(--violet)" stroke-width="2" stroke-dasharray="6 4"/>`);
     out.push(`<text x="202" y="${legY}">full sum</text>`);
   }
-  const selLegX = hasMuted ? 286 : 186;
+  const selLegX = hasMuted ? 280 : 186;
   out.push(`<line x1="${selLegX}" y1="${legY - 4}" x2="${selLegX + 20}" y2="${legY - 4}" stroke="var(--pink)" stroke-width="2.2" stroke-dasharray="4 3"/>`);
   out.push(`<text x="${selLegX + 26}" y="${legY}">selected k = ${state.selectedK}</text>`);
-  out.push(`<text x="${PHASOR.cx}" y="${legY}" text-anchor="middle" fill="var(--mute)">rotating phasors (y = sum)</text>`);
+  out.push(`<text x="${f1(phasorCx)}" y="${legY}" text-anchor="middle" fill="var(--mute)">rotating phasors (y = sum)</text>`);
   out.push('</g>');
 
-  // 2. Waveform frame & gridlines.
-  out.push(`<rect x="${WAVE.x0}" y="${WAVE.y0}" width="${WAVE.x1 - WAVE.x0}" height="${WAVE.y1 - WAVE.y0}" fill="var(--inset)" stroke="var(--line)" stroke-width="1"/>`);
-  for (const y of [-1, 0, 1]) {
-    const py = sharedY(y);
-    out.push(`<line x1="${WAVE.x0}" y1="${f1(py)}" x2="${WAVE.x1}" y2="${f1(py)}" stroke="var(--${y === 0 ? 'mute' : 'line'})" stroke-width="${y === 0 ? 1 : 0.8}"${y === 0 ? '' : ' stroke-dasharray="3 4"'}/>`);
-    out.push(`<text x="${WAVE.x0 - 8}" y="${f1(py + 4)}" text-anchor="end" font-size="12" fill="var(--mute)">${y < 0 ? '−1' : String(y)}</text>`);
+  // 2. Waveform frame & gridlines from shared plotFrame.
+  out.push(`<rect x="${f1(wp.x)}" y="${f1(wp.y)}" width="${f1(wp.w)}" height="${f1(wp.h)}" fill="var(--inset)" stroke="var(--line)" stroke-width="1"/>`);
+  for (const y of [-2, -1, 0, 1, 2]) {
+    const [, py] = wavePointPx(0, y);
+    out.push(`<line x1="${f1(wp.x)}" y1="${f1(py)}" x2="${f1(wp.x + wp.w)}" y2="${f1(py)}" stroke="var(--${y === 0 ? 'mute' : 'line'})" stroke-width="${y === 0 ? 1 : 0.75}"${y === 0 ? '' : ' stroke-dasharray="3 4"'}/>`);
   }
-  for (const x of [-0.5, 0, 0.5]) {
-    const px = waveX(x);
-    out.push(`<line x1="${f1(px)}" y1="${WAVE.y0}" x2="${f1(px)}" y2="${WAVE.y1}" stroke="var(--${x === 0 ? 'mute' : 'line'})" stroke-width="${x === 0 ? 0.9 : 0.7}"/>`);
-    out.push(`<text x="${f1(px)}" y="${WAVE.y1 + 16}" text-anchor="middle" font-size="12" fill="var(--mute)">${x < 0 ? '−0.5' : String(x)}</text>`);
-  }
+  const [xZero] = wavePointPx(0, 0);
+  out.push(`<line x1="${f1(xZero)}" y1="${f1(wp.y)}" x2="${f1(xZero)}" y2="${f1(wp.y + wp.h)}" stroke="var(--line)" stroke-width="0.9"/>`);
+  out.push(renderPlotFrameAxes(wave));
 
   // Target function reference curve f(x).
   if (state.target === 'jump') {
-    out.push(`<path data-layer="target" d="M${f1(waveX(-0.5))},${f1(sharedY(-1))} L${f1(waveX(0))},${f1(sharedY(-1))} M${f1(waveX(0))},${f1(sharedY(1))} L${f1(waveX(0.5))},${f1(sharedY(1))}" fill="none" stroke="var(--mute)" stroke-width="2" opacity="0.55"/>`);
+    const [xl, yNeg] = wavePointPx(-0.5, -1);
+    const [xm, yPos] = wavePointPx(0, 1);
+    const [xr] = wavePointPx(0.5, 1);
+    out.push(`<path data-layer="target" d="M${f1(xl)},${f1(yNeg)} L${f1(xm)},${f1(yNeg)} M${f1(xm)},${f1(yPos)} L${f1(xr)},${f1(yPos)}" fill="none" stroke="var(--mute)" stroke-width="2" opacity="0.55"/>`);
   } else {
     out.push(`<path data-layer="target" d="${curvePath((x) => targetValue('tent', x), -0.5, 0.5, 120)}" fill="none" stroke="var(--mute)" stroke-width="2" opacity="0.55"/>`);
   }
@@ -359,28 +403,29 @@ export function drawSvgInner(rawState) {
   out.push(`<path data-layer="active-sum" d="${curvePath((x) => activeSum(state, x))}" fill="none" stroke="var(--blue)" stroke-width="2.6"/>`);
 
   // Phase cursor & coordinated markers.
-  const pxPhase = waveX(state.phase);
-  const yAct = sharedY(activeSum(state, state.phase));
-  const ySel = sharedY(harmonicValue(state.target, state.selectedK, state.phase));
+  const [pxPhase, yAct] = wavePointPx(state.phase, activeSum(state, state.phase));
+  const [, ySel] = wavePointPx(state.phase, harmonicValue(state.target, state.selectedK, state.phase));
   const { segs, tip } = phasorChain(state);
-  const [tipX, tipY] = phasorPt(tip[0], tip[1]);
+  const [tipX, tipY] = phasorPointPx(tip[0], tip[1]);
 
-  out.push(`<line data-layer="phase-line" x1="${f1(pxPhase)}" y1="${WAVE.y0}" x2="${f1(pxPhase)}" y2="${WAVE.y1}" stroke="var(--yellow)" stroke-width="1.6" stroke-dasharray="4 3"/>`);
-  // Horizontal alignment link connecting waveform marker to phasor chain tip (same y!).
+  out.push(`<line data-layer="phase-line" x1="${f1(pxPhase)}" y1="${f1(wp.y)}" x2="${f1(pxPhase)}" y2="${f1(wp.y + wp.h)}" stroke="var(--yellow)" stroke-width="1.6" stroke-dasharray="4 3"/>`);
+  // Horizontal alignment link connecting waveform marker to phasor chain tip (same affine y!).
   out.push(`<line data-layer="sync-guide" x1="${f1(pxPhase)}" y1="${f1(yAct)}" x2="${f1(tipX)}" y2="${f1(tipY)}" stroke="var(--yellow)" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>`);
   out.push(`<circle data-layer="selected-marker" cx="${f1(pxPhase)}" cy="${f1(ySel)}" r="4.5" fill="var(--panel)" stroke="var(--pink)" stroke-width="2.2"/>`);
   out.push(`<circle data-layer="sum-marker" cx="${f1(pxPhase)}" cy="${f1(yAct)}" r="5.5" fill="var(--yellow)" stroke="var(--panel)" stroke-width="1.6"/>`);
 
-  // 3. Rotating phasor panel (right side, sharing vertical y-scale).
-  out.push(`<rect x="${PHASOR.cx - PHASOR.rPx}" y="${WAVE.y0}" width="${PHASOR.rPx * 2}" height="${WAVE.y1 - WAVE.y0}" fill="var(--inset)" stroke="var(--line)" stroke-width="1"/>`);
-  out.push(`<line x1="${PHASOR.cx - PHASOR.rPx}" y1="${f1(PHASOR.cy)}" x2="${PHASOR.cx + PHASOR.rPx}" y2="${f1(PHASOR.cy)}" stroke="var(--line)" stroke-width="0.9"/>`);
-  out.push(`<line x1="${f1(PHASOR.cx)}" y1="${WAVE.y0}" x2="${f1(PHASOR.cx)}" y2="${WAVE.y1}" stroke="var(--line)" stroke-width="0.9"/>`);
+  // 3. Rotating phasor panel (right side, 1:1 scale from shared plotFrame).
+  const [pOriginX, pOriginY] = phasorPointPx(0, 0);
+  out.push(`<rect x="${f1(pp.x)}" y="${f1(pp.y)}" width="${f1(pp.w)}" height="${f1(pp.h)}" fill="var(--inset)" stroke="var(--line)" stroke-width="1"/>`);
+  out.push(`<line x1="${f1(pp.x)}" y1="${f1(pOriginY)}" x2="${f1(pp.x + pp.w)}" y2="${f1(pOriginY)}" stroke="var(--line)" stroke-width="0.9"/>`);
+  out.push(`<line x1="${f1(pOriginX)}" y1="${f1(pp.y)}" x2="${f1(pOriginX)}" y2="${f1(pp.y + pp.h)}" stroke="var(--line)" stroke-width="0.9"/>`);
+  out.push(renderPlotFrameAxes(phasor));
 
   const phasorOut = [];
   for (const s of segs) {
-    const [x1, y1] = phasorPt(s.from[0], s.from[1]);
-    const [x2, y2] = phasorPt(s.to[0], s.to[1]);
-    const r = s.coeff * PHASOR.scale;
+    const [x1, y1] = phasorPointPx(s.from[0], s.from[1]);
+    const [x2, y2] = phasorPointPx(s.to[0], s.to[1]);
+    const r = s.coeff * phasor.kx;
     const stroke = s.selected ? 'var(--pink)' : 'var(--blue)';
     const dash = s.muted ? ' stroke-dasharray="4 3"' : '';
     const op = s.muted ? '0.5' : (s.selected ? '1' : '0.78');
