@@ -106,7 +106,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [c.charCodeAt(0), ...m],
         targets: [
-          { goal: 'Take the cusp $y^2=x^3$. Find an essential term different from $1$.', setup: start, check: () => (c !== 'c' ? 'take the cusp.' : !m[0] && !m[1] ? 'take a term different from $1$.' : yes() || 'this term gives only new coordinates.'), why: 'The curves $y^2=x^3-\\varepsilon x$ have another shape than the cusp. The term $x^2$ is not essential, because $x\\mapsto x-\\frac\\varepsilon3$ removes it.' },
+          { goal: 'Take the cusp $y^2=x^3$. Find an essential term different from $1$.', setup: start, check: () => (c !== 'c' ? 'take the cusp.' : !m[0] && !m[1] ? 'take a term different from $1$.' : yes() || 'this term gives only new coordinates.'), why: 'The curves $y^2=x^3-\\varepsilon x$ have another shape than the cusp. The term $x^2$ is not essential, because $x\\mapsto x+\\frac\\varepsilon3$ removes it.' },
           { goal: 'Find a curve for which $x^2$ is an essential term.', setup: start, check: () => (m[0] !== 2 || m[1] ? 'choose the term $x^2$.' : yes() || 'here $x^2$ gives only new coordinates.'), why: 'For $y^2=x^4$ the derivative by $x$ is $-4x^3$. So only $x^3$ and higher powers can be removed.' },
           { goal: 'Take the parabola, and find an essential term.', setup: start, impossible: true, check: () => (c !== 's' ? 'take the parabola.' : 'this term gives only new coordinates.'), why: 'The parabola has no singular point. The derivative of $y-x^2$ by $y$ is $1$, so $y\\mapsto y-\\varepsilon g$ removes each term $g$.' },
         ],
@@ -177,7 +177,7 @@ export const FIGURES = {
         state: () => [R.charCodeAt(0), p, N.v],
         targets: [
           { goal: 'Take the line. Find a prime and an $n$ with exactly $27$ solutions.', setup: start, check: () => (R !== 'l' ? 'take the line.' : c() === 27 || `the number of solutions is $${c()}$.`), why: '$x=a_1t+a_2t^2+a_3t^3$ with three free coefficients in $\\mathbb F_3$ gives $27$ solutions.' },
-          { goal: 'Find an equation and an $n\\ge2$ for which the number of solutions is the same as for $n-1$.', setup: start, check: () => (n() < 2 ? 'take $n\\ge2$.' : c() === c(n() - 1) || `the numbers are $${c(n() - 1)}$ and $${c()}$.`), why: 'For $x^2=0$ and odd $n$ the new coefficient does not make up for the solutions that cannot be continued.' },
+          { goal: 'Find an equation and an $n\\ge2$ for which the number of solutions is the same as for $n-1$.', setup: start, check: () => (n() < 2 ? 'take $n\\ge2$.' : c() === c(n() - 1) || `the numbers are $${c(n() - 1)}$ and $${c()}$.`), why: 'For $x^2=0$ and odd $n$ only one in $p$ solutions can be continued, but each of these in $p$ ways. So the number stays the same.' },
           { goal: 'Take the line. Find an $n\\ge2$ for which the quotient is not equal to the prime $p$.', setup: start, impossible: true, check: () => (R !== 'l' ? 'take the line.' : n() < 2 ? 'take $n\\ge2$.' : `the quotient is $${p}$.`), why: 'On the line there is no condition. Each solution can be continued, and there are $p$ choices for the new coefficient.' },
         ],
         onSelect: () => draw(),
