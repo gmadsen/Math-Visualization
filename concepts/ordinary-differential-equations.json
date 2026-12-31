@@ -1,0 +1,126 @@
+{
+  "topic": "ordinary-differential-equations",
+  "title": "Ordinary differential equations",
+  "page": "ordinary-differential-equations.html",
+  "concepts": [
+    {
+      "id": "ode-fields",
+      "title": "Slope fields and initial value problems",
+      "anchor": "fields",
+      "prereqs": [
+        "real-differentiation"
+      ],
+      "blurb": "An equation $x'=f(t,x)$ gives a slope at every point. A solution follows the slopes, and a start value picks one. Equations of higher order become systems.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-unique",
+      "title": "Existence and uniqueness of solutions",
+      "anchor": "unique",
+      "prereqs": [
+        "ode-fields",
+        "real-continuity"
+      ],
+      "blurb": "If $f$ is continuous, a solution exists for a short time. With a Lipschitz condition in $x$ there is only one, and solutions never meet.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-picard",
+      "title": "Picard iteration",
+      "anchor": "picard",
+      "prereqs": [
+        "ode-unique",
+        "fpt-banach",
+        "uniform-convergence",
+        "ftc-both-parts"
+      ],
+      "blurb": "The equation becomes a fixed point problem $x=x_0+\\int f(s,x)\\,ds$. On a short interval putting in a function makes distances smaller, so the steps converge.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-continue",
+      "title": "Blow-up and Gronwall’s lemma",
+      "anchor": "continue",
+      "prereqs": [
+        "ode-unique"
+      ],
+      "blurb": "A maximal solution that ends in finite time goes to infinity. Gronwall’s lemma bounds growth and shows that solutions depend continuously on the start value.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-linear",
+      "title": "Matrix exponential and Wronskian",
+      "anchor": "linear",
+      "prereqs": [
+        "ode-continue",
+        "lin-jordan-form",
+        "lin-determinant"
+      ],
+      "blurb": "The solutions of $x'=Ax$ form a vector space of dimension $n$. For constant $A$ they are $e^{tA}x(0)$, and the volume they span obeys Liouville’s formula.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-forced",
+      "title": "Variation of constants and resonance",
+      "anchor": "forced",
+      "prereqs": [
+        "ode-linear"
+      ],
+      "blurb": "A force is a sum of small pushes, each of which then moves freely. A periodic force near the frequency of the system gives a large answer.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-sturm",
+      "title": "Sturm–Liouville problems",
+      "anchor": "sturm",
+      "prereqs": [
+        "ode-linear",
+        "st-spectral-theorem-compact",
+        "fourier-series-circle"
+      ],
+      "blurb": "With a condition at both ends only certain $\\lambda$ work. The $n$-th eigenfunction has $n-1$ zeros inside, and the eigenfunctions form an orthogonal basis.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-series",
+      "title": "Series solutions at regular singular points",
+      "anchor": "series",
+      "prereqs": [
+        "ode-linear",
+        "power-series-real"
+      ],
+      "blurb": "The coefficients of a solution follow from a recurrence. At a regular singular point one starts with $t^r$, where $r$ solves the indicial equation.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ode-complex",
+      "title": "Monodromy of a linear equation",
+      "anchor": "complex",
+      "prereqs": [
+        "ode-series",
+        "continuation-along-path",
+        "fundamental-group"
+      ],
+      "blurb": "Along a closed path around a singular point, the solutions of a linear equation go through a linear map. It depends only on the class of the path.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

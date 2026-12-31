@@ -174,6 +174,7 @@ const PAGES = [
       { widget: 'w-rad', click: '#w-rad-board [data-key="a6"]' },
       { widget: 'w-tens', range: '#te-m' },
       { widget: 'w-noeth', click: '#w-noeth-board [data-key="m11"]' },
+      { widget: 'w-noeth', click: '#mo-r button' },
       { widget: 'w-loc', range: '#lo-s' },
       { widget: 'w-commutative-algebra-completion', click: '#w-commutative-algebra-completion-board [data-key="d02"]', verify: goalState('open') },
       { widget: 'w-flat', click: '#fa-f [data-v="extra"]' },
@@ -743,6 +744,40 @@ const PAGES = [
     ],
     outcomes: ['goal w-leader#3 met', 'prediction w-descent#2 correct', 'goal w-commit#1 met', 'prediction w-race correct'],
     quiz: 'ol-regret',
+  },
+  {
+    // Analysis. The figure modules js/figures/function-charts.mjs and hyper-cells.mjs: Gamma, Legendre, a rule with two nodes, a multipole series, Bessel, Gauss's series.
+    page: 'special-functions.html',
+    interact: [
+      { widget: 'w-gamma', keys: '#w-gamma-s', press: Array(2).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-product', keys: '#w-product-m', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-zeros', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-zeros', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-nodes', keys: '#w-nodes-board [data-mark=b]', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-multipole', keys: '#w-multipole-l', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-bessel', keys: '#w-bessel-board [data-mark=x]', press: ['PageUp', ...Array(8).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-hyper', click: '[data-cell="13"]' },
+      { widget: 'w-hyper', click: '[data-cell="33"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-gamma#1 met', 'goal w-product#1 met', 'prediction w-zeros#2 correct', 'goal w-nodes#1 met', 'goal w-multipole#1 met', 'goal w-bessel#1 met', 'goal w-hyper#1 met'],
+    quiz: 'sf-gamma',
+  },
+  {
+    // Analysis. The figure modules js/figures/ode-charts.mjs and series-cells.mjs: a slope field, Picard steps, resonance, a string, Hermite's equation.
+    page: 'ordinary-differential-equations.html',
+    interact: [
+      { widget: 'w-slope', keys: '#w-slope-board [data-mark=p]', press: Array(10).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-wait', keys: '#w-wait-board [data-mark=c]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-iterate', keys: '#w-iterate-n', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-contract', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-contract', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-resonance', keys: '#w-resonance-g', press: Array(4).fill('ArrowLeft') },
+      { widget: 'w-resonance', keys: '#w-resonance-board [data-mark=w]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-shoot', keys: '#w-shoot-l', press: Array(16).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-series', click: '[data-cell="14"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-slope#1 met', 'goal w-wait#1 met', 'goal w-iterate#1 met', 'prediction w-contract#2 correct', 'goal w-resonance#1 met', 'goal w-shoot#1 met', 'goal w-series#1 met'],
+    quiz: 'ode-fields',
   },
   {
     // Algebraic geometry. The figure modules js/figures/root-charts.mjs and digit-cells.mjs: digits, roots of 2, powers, ramification.
@@ -1956,6 +1991,8 @@ const PHONE_PAGES = [
   { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
   { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cross', 'z']], 'w-ring') },
   { page: 'perfectoid-spaces.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-values', 'x']], 'w-values') },
+  { page: 'ordinary-differential-equations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-slope', 'p']], 'w-slope') },
+  { page: 'special-functions.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-nodes', 'b']], 'w-nodes') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
