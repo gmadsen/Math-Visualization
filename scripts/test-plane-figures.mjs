@@ -29,9 +29,11 @@ import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurv
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
+import * as CHANCE from '../js/figures/chance-planes-scene.mjs';
+import * as GRAPHS from '../js/figures/graph-kit.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'chance-planes': CHANCE.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -175,6 +177,21 @@ test('algebraic de Rham cohomology: differentials at a point, primitives, the pa
   // d(xⁿy) = (n·xⁿ⁻¹(x³ − x) + xⁿ(3x² − 1)/2)·dx/y at a value of x.
   for (const n of [0, 1, 2]) { const x = 1.7, sum = exact(n).reduce((s, c, k) => s + c * x ** k, 0); assert.ok(Math.abs(sum - (n * x ** (n - 1) * (x ** 3 - x) + (x ** n * (3 * x * x - 1)) / 2)) < 1e-9); }
   assert.deepEqual(reduce([0, 0, 0, 1, 0], 1).map(fraction), ['0', '3/5', '0', '0', '0']); assert.deepEqual(reduce(reduce([0, 0, 0, 0, 1], 2), 0).map(fraction), ['5/21', '0', '0', '0', '0']);
+});
+
+test('probabilistic method: good orders, one-coloured sets, cuts, faults, a circle of sets, a growing graph, tails', () => {
+  const { NET, PETERSEN, SETS, alike, below, coins, expected, lines, numbers, plain, tails, triangles, within } = CHANCE, bit = (m, i) => !!((m >> i) & 1), { components } = GRAPHS;
+  const orders = Array.from({ length: 64 }, (_, m) => lines([0, 1, 2, 3, 4, 5].map((i) => bit(m, i))).length); assert.equal(orders.reduce((s, x) => s + x, 0) / 64, 3); assert.deepEqual([...new Set(orders)].sort(), [1, 3, 5]);
+  assert.deepEqual([3, 4, 5, 6].map((k) => { let n = 3; while (alike(n + 1, k) < 1) n++; return n; }), [3, 6, 11, 17]); assert.equal(alike(5, 3), 2.5); assert.equal(alike(11, 5), 462 / 512);
+  // The expected cut is the mean over all ways to place the free vertices, and one side never makes it smaller.
+  const cuts = Array.from({ length: 64 }, (_, m) => expected([0, 1, 2, 3, 4, 5].map((i) => +bit(m, i)))); assert.equal(cuts.reduce((s, x) => s + x, 0) / 64, NET.length / 2); assert.equal(Math.max(...cuts), 6); assert.ok(cuts.includes(2));
+  for (let q = 0; q < 729; q++) { const S = [0, 1, 2, 3, 4, 5].map((i) => [0, 1, null][Math.floor(q / 3 ** i) % 3]), E = expected(S); S.forEach((x, i) => { if (x === null) { const [a, b] = [0, 1].map((s) => expected(S.map((y, k) => (k === i ? s : y)))); assert.equal((a + b) / 2, E); } }); }
+  assert.equal(PETERSEN.length, 15); let top = 0; for (let m = 0; m < 1024; m++) { const S = Array.from({ length: 10 }, (_, i) => i).filter((i) => bit(m, i)); top = Math.max(top, S.length - within(S).length); } assert.equal(top, 4);
+  // A set of the circle shares points with two others; the least number of yellow points without a bad set is 2; A yellow and B blue never happens.
+  assert.deepEqual(SETS.map((s) => SETS.filter((r) => r !== s && r.some((i) => s.includes(i))).length), [2, 2, 2, 2]); let few = 12, bad = 0; for (let m = 0; m < 4096; m++) { const c = Array.from({ length: 12 }, (_, i) => bit(m, i)), b = plain(c); if (b[0]) bad++; if (!b.some(Boolean)) few = Math.min(few, c.filter(Boolean).length); assert.ok(!(SETS[0].every((i) => c[i]) && SETS[1].every((i) => !c[i]))); } assert.equal(few, 2); assert.equal(bad / 4096, 1 / 16);
+  // More edges for a larger p, and the goals can be met.
+  for (const s of [1, 2, 3]) { const U = numbers(s); assert.equal(U.length, 190); let last = 0; for (let q = 0; q <= 30; q++) { const t = triangles(below(U, q / 100)).length; assert.ok(t >= last); last = t; } assert.equal(new Set(components(20, below(U, 0.3))).size, 1); } { const E = below(numbers(2), 0.09); assert.ok(E.length >= 15 && !triangles(E).length); }
+  for (const n of [20, 50, 100]) { let all = 0; for (let k = 0; k <= n; k++) all += coins(n, k); assert.ok(Math.abs(all - 1) < 1e-9); for (let t = 1; t <= 20; t++) { const r = tails(n, t); assert.ok(r.exact <= r.chebyshev + 1e-12 && r.exact <= r.hoeffding); } } assert.ok(tails(100, 14).hoeffding < 0.05 && tails(100, 13).hoeffding > 0.05); assert.ok(tails(100, 7).chebyshev < tails(100, 7).hoeffding);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

@@ -10,7 +10,7 @@
       "prereqs": [
         "expectation-moments"
       ],
-      "blurb": "Erdős's principle: if a random object satisfies $\\mathbb{P}(P) > 0$ then a deterministic object with $P$ exists. Equivalently $\\exists\\,\\omega\\colon X(\\omega)\\ge\\mathbb{E}[X]$ — averaging trumps construction. Szele's tournament with $n!/2^{n-1}$ Hamilton paths was the first instance.",
+      "blurb": "A random variable takes a value that is at least its mean, and an event with positive probability happens in some case. So we can prove that an object exists without showing it. For example some tournament with $n$ players has at least $n!/2^{n-1}$ good orders.",
       "tags": [
         "foundation"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "existence-by-expectation"
       ],
-      "blurb": "A uniformly random $2$-edge-colouring of $K_n$ has expected number of monochromatic $K_k$ at most $\\binom{n}{k}\\,2^{1-\\binom{k}{2}}$. When this drops below $1$ a colouring with no monochromatic $K_k$ exists, giving $R(k,k) > \\lfloor 2^{k/2}\\rfloor$ — the gap to $4^k$ is wide open.",
+      "blurb": "If each edge of $K_n$ is coloured with a coin, the expected number of one-coloured sets of $k$ points is $\\binom nk2^{1-\\binom k2}$. If this is smaller than $1$, then $R(k,k)\\gt n$. It follows that $R(k,k)\\gt2^{k/2}$ for $k\\ge3$.",
       "tags": [
         "classification"
       ]
@@ -35,7 +35,7 @@
         "existence-by-expectation",
         "expectation-moments"
       ],
-      "blurb": "$\\mathbb{E}[X_1+\\cdots+X_m]=\\mathbb{E}[X_1]+\\cdots+\\mathbb{E}[X_m]$ holds without independence. It bounds $\\alpha(G(n,1/2)) \\le 2\\log_2 n$ via $\\mathbb{E}[\\#\\{k\\text{-indep sets}\\}]=\\binom{n}{k}2^{-\\binom{k}{2}}$, and is the engine of Erdős's high-girth high-chromatic-number theorem.",
+      "blurb": "$\\mathbb E[X_1+\\dots+X_m]=\\mathbb E[X_1]+\\dots+\\mathbb E[X_m]$, also without independence. So every graph with $m$ edges has a cut with at least $m/2$ edges, and conditional expected values turn this proof into an algorithm.",
       "tags": [
         "foundation"
       ]
@@ -47,7 +47,7 @@
       "prereqs": [
         "linearity-of-expectation"
       ],
-      "blurb": "Sample a random object that is almost good, then locally repair. Delete one vertex per short cycle to force girth $\\ge g$ while preserving the chromatic-number bound; sample-then-delete recovers the Turán bound $\\alpha(G)\\ge \\sum 1/(d_v+1)$ from $\\mathbb{E}[|S|-e(S)]$.",
+      "blurb": "Choose an object at random and then remove its faults. This gives an independent set with at least $n^2/4m$ vertices in a graph with $n$ vertices and $m\\ge n/2$ edges, and graphs without short cycles that need many colours.",
       "tags": [
         "foundation"
       ]
@@ -59,7 +59,7 @@
       "prereqs": [
         "existence-by-expectation"
       ],
-      "blurb": "If each bad event $A_i$ has probability $\\le p$ and depends on at most $d$ others, then $e\\,p\\,(d+1)\\le 1$ implies $\\mathbb{P}(\\bigcap \\bar A_i) > 0$ — exponentially better than the union bound. Yields $k$-CNF satisfiability up to $2^k/(ek)$ occurrences per variable; Moser–Tardos made the proof a polynomial-time algorithm.",
+      "blurb": "If each bad event has probability at most $p$ and is independent of all others together except for at most $d$, and $e\\,p\\,(d+1)\\le1$, then with positive probability none of them happens. The number of events does not matter.",
       "tags": [
         "foundation"
       ]
@@ -72,7 +72,7 @@
         "linearity-of-expectation",
         "expectation-moments"
       ],
-      "blurb": "First-moment $\\mathbb{P}(X\\ge 1)\\le\\mathbb{E}[X]$ kills sub-structures below threshold; second-moment $\\mathbb{P}(X=0)\\le\\operatorname{Var}(X)/\\mathbb{E}[X]^2$ produces them above. Triangles appear at $p_c=1/n$ as $\\mathrm{Pois}((np)^3/6)$; connectivity and Hamiltonicity at $\\log n / n$.",
+      "blurb": "In the random graph $G(n,p)$ triangles appear when $p$ is about $1/n$. Markov’s inequality shows that there are none below, and Chebyshev’s inequality that there are some above. Connected graphs have the threshold $\\ln n/n$.",
       "tags": [
         "classification",
         "density"
@@ -86,7 +86,7 @@
         "expectation-moments",
         "martingales"
       ],
-      "blurb": "Tail bounds from one moment (Markov), two (Chebyshev), the MGF (Chernoff–Hoeffding), and martingale differences (Azuma). Shamir–Spencer: vertex-exposure martingale on $\\chi(G(n,p))$ has bounded differences $\\le 1$, giving $\\mathbb{P}(|\\chi-\\mathbb{E}\\chi|\\ge t)\\le 2e^{-t^2/(2n)}$.",
+      "blurb": "Bounds for the chance that a random variable is far from its mean: Chebyshev uses the variance, Hoeffding gives $2e^{-2t^2/n}$ for $n$ coins. If each of $n$ independent choices changes $X$ by at most $c$, then $X$ is within a few times $c\\sqrt n$ of its mean.",
       "tags": [
         "classification"
       ]
