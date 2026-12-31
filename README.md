@@ -128,7 +128,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Mathematical statistics](https://gmadsen.github.io/Math-Visualization/mathematical-statistics.html) — sufficiency, MLE, Cramér–Rao, asymptotic normality, hypothesis tests
 - [Linear models and the design of experiments](https://gmadsen.github.io/Math-Visualization/linear-models.html) — least squares as a projection, the Gauss–Markov theorem, error bars, several predictors, leverage, analysis of variance, shrinkage, planning experiments
 - [High-dimensional geometry](https://gmadsen.github.io/Math-Visualization/high-dimensional-geometry.html) — concentration of measure, Johnson–Lindenstrauss, isoperimetry, random projections
-- [Random matrix theory](https://gmadsen.github.io/Math-Visualization/random-matrix-theory.html) — eigenvalue statistics of large random matrices: Wigner's semicircle, Marchenko–Pastur, Tracy–Widom universality, Voiculescu's free probability, and the Katz–Sarnak dictionary between $L$-function families and random-matrix ensembles.
+- [Random matrix theory](https://gmadsen.github.io/Math-Visualization/random-matrix-theory.html) — why eigenvalues keep their distance, the semicircle, patterns in pure noise, the largest eigenvalue, free probability, and the zeros of the zeta function
 - [Computational molecular biology](https://gmadsen.github.io/Math-Visualization/computational-molecular-biology.html) — sequence alignment (Needleman–Wunsch, Smith–Waterman), suffix arrays and the Burrows–Wheeler transform, HMMs and Viterbi, phylogenetic inference (UPGMA, neighbor-joining, Felsenstein pruning), the coalescent in inference, RNA secondary-structure DP, and protein contact maps
 
 ### Geometry & topology

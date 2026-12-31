@@ -19,6 +19,7 @@ import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, 
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { FIGURES as EIGEN, GAPS as gapLaws, LARGEST, LINES as pointLines, ZEROS, added, covariance as noiseCovariance, eigen, gapsOf, half as semicircle, halfBelow, longest, miss as semicircleError, noise as pastur, shuffle, wigner } from '../js/figures/eigen-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -33,7 +34,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'eigen-planes': EIGEN, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -480,3 +481,18 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('random matrices: eigenvalues, the semicircle, noise, the largest eigenvalue, chains, sums, gaps, zeros', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), row = (/** @type {number[][]} */ m) => m.map((r) => Float64Array.from(r)), add = (/** @type {(x: number) => number} */ f, /** @type {number} */ a, /** @type {number} */ b, n = 20000) => { let s = 0; for (let i = 0; i < n; i++) s += f(a + ((i + 0.5) * (b - a)) / n); return (s * (b - a)) / n; };
+  // The path matrix has the eigenvalues 2 cos(kπ/(n + 1)); a matrix of ones n and 0; and traces for random ones.
+  for (const n of [1, 2, 7, 30]) eigen(row(Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => +(Math.abs(i - j) === 1))))).forEach((x, i) => near(x, 2 * Math.cos(((n - i) * Math.PI) / (n + 1)), 1e-10)); eigen(row(Array.from({ length: 9 }, () => Array(9).fill(1)))).forEach((x, i) => near(x, i === 8 ? 9 : 0, 1e-10));
+  for (const N of [2, 5, 50]) near(wigner('sign', N, 7).reduce((s, x) => s + x * x, 0), N, 1e-9); for (let k = 0; k < 4; k++) near(add((x) => x ** (2 * k) * semicircle(x), -2, 2), [1, 1, 2, 5][k], 1e-4); near(add(semicircle, -2, 0.7), halfBelow(0.7), 1e-4); for (const k of ['normal', 'sign', 'flat']) assert.ok(semicircleError(wigner(k, 150, 2)) < 0.03);
+  for (const c of [0.1, 0.25, 1, 2]) near(add((x) => pastur(c, x), 1e-9, 7, 400000), Math.min(1, 1 / c), c === 1 ? 5e-3 : 1e-4); { const v = noiseCovariance(240, 1); near(v.reduce((s, x) => s + x, 0) / 60, 1, 0.03); assert.ok(v[59] < 2.4 && v[59] > 1.9); assert.equal(noiseCovariance(30, 2).filter((x) => x === 0).length, 30); }
+  // The means and variances of the laws of Tracy and Widom, from the tables of M. Prähofer and H. Spohn.
+  for (const [k, m, v] of /** @type {[string, number, number][]} */ ([['complex', -1.77108, 0.81319], ['real', -1.20653, 1.60778]])) { const L = /** @type {any} */ (LARGEST)[k]; let a = 0, b = 0; for (let s = -6; s < 6; s += 0.01) { const p = L.below(s + 0.01) - L.below(s); a += p * (s + 0.005); b += p * (s + 0.005) ** 2; } near(a, m, 1e-3); near(b - a * a, v, 2e-3); } near(LARGEST.complex.below(0), 0.96937, 1e-4); near(LARGEST.real.below(0), 0.83191, 1e-4);
+  assert.equal(longest([3, 1, 4, 2, 5]), 3); assert.equal(longest([4, 3, 2, 1]), 1); for (let s = 1; s <= 40; s++) { const v = shuffle(14, s); assert.deepEqual([...v].sort((a, b) => a - b), Array.from({ length: 14 }, (_, i) => i + 1)); assert.ok(Math.max(longest(v), longest([...v].reverse())) >= 4 && longest(v) <= 9); }
+  for (const N of [2, 10, 80]) for (const k of ['mixed', 'turned']) { const v = added(k, N, 1); near(v.reduce((s, x) => s + x, 0), 0, 1e-9); assert.ok(v.every((x) => Math.abs(x) < 2 + 1e-9)); } near(added('turned', 80, 1).reduce((s, x) => s + x ** 4, 0) / 80, 6, 0.3);
+  for (const b of [0, 1, 2]) { const G = /** @type {any} */ (gapLaws)[b]; near(add(G.density, 0, 30), 1, 1e-6); near(add((x) => x * G.density(x), 0, 40), 1, 1e-6); near(add(G.density, 0, 0.6), G.below(0.6), 1e-6); }
+  for (let s = 1; s <= 30; s++) for (const k of ['normal', 'sign', 'flat']) assert.ok(Math.max(...gapsOf(k, s)) < 4.5);
+  assert.equal(ZEROS.length, 240); near(ZEROS[0], 14.135, 1e-3); near(ZEROS[99], 236.524, 1e-3); near(ZEROS[199], 396.382, 1e-3); pointLines.zeta().forEach((x, i) => near(x, i + 0.5, 0.7)); for (const k of ['matrix', 'free']) { const v = pointLines[k](); near((v[v.length - 1] - v[0]) / (v.length - 1), 1, 0.05); }
+});

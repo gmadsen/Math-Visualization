@@ -635,6 +635,22 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Random matrix theory. Plane figures of js/figures/eigen-planes.mjs.
+    page: 'random-matrix-theory.html',
+    interact: [
+      { widget: 'w-rm-pair', drag: '#w-rm-pair-board [data-key="z"]', by: [30, 0] },
+      { widget: 'w-rm-surmise', click: '#su-b [data-v="2"]' },
+      { widget: 'w-rm-semi', click: '#se-k [data-v="sign"]' },
+      { widget: 'w-rm-data', range: '#da-n' },
+      { widget: 'w-rm-edge', drag: '#w-rm-edge-board [data-key="s"]', by: [-40, 0] },
+      { widget: 'w-rm-climb', click: '#w-rm-climb-board [data-key="p2"]' },
+      { widget: 'w-rm-free', click: '#fr-k [data-v="turned"]' },
+      { widget: 'w-rm-gaps', click: '#ga-k [data-v="sign"]' },
+      { widget: 'w-rm-zeros', click: '#ze-k [data-v="zeta"]' },
+    ],
+    quiz: 'rmt-ensembles',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
