@@ -124,7 +124,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Make all nine clauses true.', setup, check: () => !wrong() || `$${wrong()}$ ${wrong() === 1 ? 'clause is' : 'clauses are'} false.`, hint: 'Which inputs give the output $1$?', why: 'The inputs $x=1,y=1,z=0$ give the output $1$. The clauses are all true exactly when the values describe a correct computation with this output.' },
           { goal: 'Make the first eight clauses true, but let a gate have a wrong output.', setup, impossible: true, check: () => { const good = v.g === (v.x && v.y) && v.h === !v.z && v.o === (v.g && v.h); return right() ? 'the clauses are true, but all gates are right.' : good ? 'all gates are right.' : 'a gate is wrong, but a clause is false.'; }, why: 'Three clauses say exactly that $g$ is “$x$ and $y$”: if $g$ is $1$, then so are $x$ and $y$, and if both are $1$, then so is $g$. It is the same for the other gates.' },
-          { goal: 'Let $x=0$, and make all clauses except one true.', setup, check: () => (v.x ? '$x$ is $1$.' : wrong() === 1 || `$${wrong()}$ clauses are false.`), hint: 'Let all gates be right.', why: 'With $x=0$ the output is $0$, so the last clause is false. If we change a value to repair it, another clause becomes false.' },
+          { goal: 'Let $x=0$, and make all clauses except one true.', setup, check: () => (v.x ? '$x$ is $1$.' : wrong() === 1 || `$${wrong()}$ clauses are false.`), hint: 'Let all gates be right.', why: 'If all gates are right, $x=0$ gives the output $0$, and the last clause is false. If we change a value to repair it, a clause of a gate becomes false.' },
         ],
         onSelect: () => draw(),
       });
