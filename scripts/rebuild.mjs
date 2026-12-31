@@ -195,6 +195,7 @@ const STEPS = [
   { name: 'solid-charts-unit', script: 'test-solid-charts.mjs', fix: false },
   { name: 'germ-charts-unit', script: 'test-germ-charts.mjs', fix: false },
   { name: 'operad-charts-unit', script: 'test-operad-charts.mjs', fix: false },
+  { name: 'quiver-charts-unit', script: 'test-quiver-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'group-cells-unit', script: 'test-group-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },

@@ -1,0 +1,334 @@
+{
+  "topic": "quiver-representations",
+  "quizzes": {
+    "qr-quivers": {
+      "title": "Quivers and their representations",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is a representation of the quiver with one vertex and two loops?",
+          "choices": [
+            "a linear map between two spaces",
+            "two linear maps $V\\to V$ on the same space",
+            "two spaces without maps"
+          ],
+          "answer": 1,
+          "explain": "There is one space, and each loop gives a map from it to itself.",
+          "hint": "How many vertices are there, and how many arrows?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many indecomposable representations does the quiver $1\\to2$ have?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "They are $k\\to0$, $0\\to k$ and the identity $k\\to k$. The rank of a map tells how often the last one occurs.",
+          "hint": "Bring a matrix of rank $r$ into its simplest form."
+        },
+        {
+          "type": "mcq",
+          "q": "When are two representations isomorphic?",
+          "choices": [
+            "if they have the same dimension vector",
+            "if they differ by a change of the bases on the vertices",
+            "if all their maps have the same ranks"
+          ],
+          "answer": 1,
+          "explain": "For a loop, matrices of the same size and rank can have different Jordan forms.",
+          "hint": "Think of the quiver with one loop."
+        }
+      ]
+    },
+    "qr-intervals": {
+      "title": "Interval decomposition of a chain",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many bars $[a,b]$ are there for the chain with $6$ vertices?",
+          "answer": 21,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{6\\cdot7}2=21$.",
+          "hint": "Use $\\tfrac{n(n+1)}2$."
+        },
+        {
+          "type": "numeric",
+          "q": "A representation of $1\\to2\\to3$ has the ranks $4$ for $f$, $3$ for $g$ and $2$ for $gf$. How many bars $[1,2]$ does it have?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "The rank of $f$ counts the bars $[1,2]$ and $[1,3]$, and the rank of $gf$ only the bars $[1,3]$. So $4-2$.",
+          "hint": "Which bars does the rank of $f$ count?"
+        },
+        {
+          "type": "mcq",
+          "q": "A long bar in the barcode of a cloud of points means a feature that",
+          "choices": [
+            "survives over many scales.",
+            "is seen by many points.",
+            "has a high dimension."
+          ],
+          "answer": 0,
+          "explain": "A bar begins where the feature is born and ends where it disappears.",
+          "hint": "What are the vertices of the chain here?"
+        }
+      ]
+    },
+    "qr-path-algebra": {
+      "title": "Path algebras",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the dimension of the path algebra of $1\\to2\\to3$?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "There are three paths of the length $0$, two arrows and one path of the length $2$.",
+          "hint": "Count all paths, also those of the length $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which quiver does the path algebra have infinite dimension?",
+          "choices": [
+            "$1\\to2\\leftarrow3$",
+            "one vertex with a loop",
+            "three arrows from $1$ to $2$"
+          ],
+          "answer": 1,
+          "explain": "One can run through the loop any number of times.",
+          "hint": "When are there infinitely many paths?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does $\\operatorname{Ext}^1(V,W)=0$ say?",
+          "choices": [
+            "There is no map from $V$ to $W$ except $0$.",
+            "If $W$ lies in $E$ and $E/W=V$, then $E=V\\oplus W$ up to isomorphism.",
+            "$V$ and $W$ are isomorphic."
+          ],
+          "answer": 1,
+          "explain": "The space describes the ways to put the two parts together.",
+          "hint": "Which space counts maps, and which one counts extensions?"
+        }
+      ]
+    },
+    "qr-form": {
+      "title": "The Tits form of a quiver",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The quiver has two vertices and three arrows from $1$ to $2$. What is $q(2,2)$?",
+          "answer": -4,
+          "tol": 1e-06,
+          "explain": "$4+4-3\\cdot4=-4$.",
+          "hint": "$q(x,y)=x^2+y^2-3xy$."
+        },
+        {
+          "type": "mcq",
+          "q": "$q(d)$ is negative. What follows?",
+          "choices": [
+            "There are infinitely many classes with the dimension vector $d$.",
+            "There is no representation with the dimension vector $d$.",
+            "All representations with the dimension vector $d$ are isomorphic."
+          ],
+          "answer": 0,
+          "explain": "Each orbit is smaller than the space, so finitely many of them cannot fill it.",
+          "hint": "Compare the group with the space."
+        },
+        {
+          "type": "mcq",
+          "q": "One turns an arrow around. What happens to $q$?",
+          "choices": [
+            "It changes its sign.",
+            "It grows by $1$.",
+            "It stays the same."
+          ],
+          "answer": 2,
+          "explain": "The arrow contributes $-d_sd_t$, and this does not depend on the direction.",
+          "hint": "Look at the formula."
+        }
+      ]
+    },
+    "qr-gabriel": {
+      "title": "Gabriel’s theorem on finite type",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which quiver has finite type?",
+          "choices": [
+            "a chain with ten vertices and arrows in mixed directions",
+            "a middle vertex with four neighbours",
+            "two arrows from $1$ to $2$"
+          ],
+          "answer": 0,
+          "explain": "Its graph is $A_{10}$. The directions do not matter.",
+          "hint": "Which of the graphs is a Dynkin diagram?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $d$ have $2$ on the middle vertex of $D_4$ and $1$ on its three neighbours. What is $q(d)$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$4+3-3\\cdot2=1$. So $d$ is a positive root.",
+          "hint": "Add the squares and subtract one product per arrow."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does an orbit have at most the dimension $\\dim\\operatorname{GL}_d-1$?",
+          "choices": [
+            "The group is not connected.",
+            "The group has a determinant.",
+            "The common scalars change no matrix."
+          ],
+          "answer": 2,
+          "explain": "They form a subgroup of the dimension $1$ that acts trivially.",
+          "hint": "Which base changes have no effect?"
+        }
+      ]
+    },
+    "qr-reflections": {
+      "title": "Reflection functors",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The sink $i$ has the dimension $1$ and three neighbours with the dimensions $1$, $2$ and $2$. Which dimension does it have after the reflection?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$1+2+2-1=4$.",
+          "hint": "Use $\\sum_sd_s-d_i$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the reflection of the simple representation $S_i$ at its own sink $i$?",
+          "choices": [
+            "$0$",
+            "$S_i$ again",
+            "$P_i$"
+          ],
+          "answer": 0,
+          "explain": "All neighbours have the space $0$. So the kernel is $0$ as well. This is why $S_i$ is excluded in the theorem.",
+          "hint": "Compute the kernel."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the process of reflections end for a Dynkin diagram?",
+          "choices": [
+            "It has no oriented cycle.",
+            "Its Weyl group is finite.",
+            "Its Tits form is not symmetric."
+          ],
+          "answer": 1,
+          "explain": "A positive vector cannot stay positive under all the reflections if there are only finitely many images. For other diagrams it can go on forever.",
+          "hint": "Which property do only the Dynkin diagrams have?"
+        }
+      ]
+    },
+    "qr-ar": {
+      "title": "Auslander–Reiten quivers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is $\\tau[2,3]$ for the chain with five vertices?",
+          "choices": [
+            "$[1,2]$",
+            "$[2,4]$",
+            "$[3,4]$"
+          ],
+          "answer": 2,
+          "explain": "Both ends move by one to larger numbers.",
+          "hint": "$\\tau[a,b]=[a+1,b+1]$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does it mean that $M$ is projective, in terms of $\\tau$?",
+          "choices": [
+            "$\\tau M$ does not exist, and $\\operatorname{Ext}^1(M,N)=0$ for all $N$.",
+            "$\\tau M=M$",
+            "$\\tau M$ is simple."
+          ],
+          "answer": 0,
+          "explain": "A projective representation is not the right end of an almost split sequence, because each sequence that ends in it splits.",
+          "hint": "Which points of the figure had no green ring?"
+        },
+        {
+          "type": "numeric",
+          "q": "$\\tau M$ has the dimension vector $(0,1,1)$, and $M$ has $(1,1,0)$. What is the sum of all entries of the dimension vector of $E$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$E$ is as large as both together: $(1,2,1)$.",
+          "hint": "Use the exact sequence."
+        }
+      ]
+    },
+    "qr-tame": {
+      "title": "Tame and wild quivers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why is a classification of four lines in a plane harder than that of three?",
+          "choices": [
+            "A linear map cannot move four lines at all.",
+            "Four lines never form an indecomposable representation.",
+            "After three lines have been moved to fixed places, the fourth one still has a free parameter."
+          ],
+          "answer": 2,
+          "explain": "The parameter is the cross-ratio.",
+          "hint": "How many lines can one move to chosen places?"
+        },
+        {
+          "type": "numeric",
+          "q": "A quiver has $q(d)=-2$ for a dimension vector $d$ of indecomposable representations. How many parameters do they have, by Kac’s theorem?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$1-q(d)=3$.",
+          "hint": "Use $1-q(d)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two arrows from $1$ to $2$: for which $d$ are there infinitely many indecomposable representations?",
+          "choices": [
+            "$(2,3)$",
+            "$(3,3)$",
+            "$(1,3)$"
+          ],
+          "answer": 1,
+          "explain": "For $(n,n)$ there is one for each point of the projective line. For $(2,3)$ there is exactly one, and for $(1,3)$ none, because $q=4$.",
+          "hint": "Where is $(x-y)^2=0$?"
+        }
+      ]
+    },
+    "qr-open": {
+      "title": "The finitistic dimension conjecture",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the finitistic dimension conjecture say about a finite-dimensional algebra?",
+          "choices": [
+            "The finite projective dimensions of its modules have a common bound.",
+            "All its modules have a finite projective dimension.",
+            "It has only finitely many indecomposable modules."
+          ],
+          "answer": 0,
+          "explain": "Modules with an infinite projective dimension are allowed.",
+          "hint": "Which modules does the question look at?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the largest projective dimension of a representation of a quiver without relations and without oriented cycles?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "This is what the resolution of section 3 shows, if there is at least one arrow.",
+          "hint": "How long is the resolution in section 3?"
+        },
+        {
+          "type": "mcq",
+          "q": "What was published in October 2026?",
+          "choices": [
+            "a proof of the conjecture for all algebras",
+            "a proof that the question cannot be decided",
+            "an algebra for which there is no bound"
+          ],
+          "answer": 2,
+          "explain": "Over this algebra there are finitely generated modules of arbitrarily large finite projective dimension.",
+          "hint": "Was the expected answer right?"
+        }
+      ]
+    }
+  }
+}

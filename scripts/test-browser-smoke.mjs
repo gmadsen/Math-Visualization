@@ -749,6 +749,23 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Algebra. The figure module js/figures/quiver-charts.mjs: bars of a chain, the Tits form, an Auslander-Reiten quiver, four lines.
+    page: 'quiver-representations.html',
+    interact: [
+      { widget: 'w-bars', keys: '#w-bars-r', press: ['ArrowRight'] },
+      { widget: 'w-bars', keys: '#w-bars-s', press: ['ArrowRight'] },
+      { widget: 'w-bars', keys: '#w-bars-c', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-form', keys: '#w-form-m', press: ['ArrowRight'] },
+      { widget: 'w-form', keys: '[data-mark="d"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-count', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-count', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-knit', keys: '[data-mark="N"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-lines', keys: '#w-lines-t', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-bars#1 met', 'goal w-form#1 met', 'prediction w-count#2 correct', 'goal w-knit#1 met', 'goal w-lines#1 met'],
+    quiz: 'qr-quivers',
+  },
+  {
     // Higher categories. The figure module js/figures/operad-charts.mjs: grafting, the pentagon of trees, two little discs, partner operads.
     page: 'operads.html',
     interact: [
@@ -2131,6 +2148,7 @@ const PHONE_PAGES = [
   { page: 'elasticity.html', phone: true, check: phoneWidthCheck },
   { page: 'singularity-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-newton', 'pq'], ['w-valley', 'ab'], ['w-cup', 'P']], 'w-cup') },
   { page: 'operads.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pentagon', 'at'], ['w-swap', 'two']], 'w-swap') },
+  { page: 'quiver-representations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-form', 'd'], ['w-knit', 'N']], 'w-form') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
