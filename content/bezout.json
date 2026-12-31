@@ -1,45 +1,45 @@
 {
   "topic": "bezout",
   "title": "Bézout's theorem — counting intersections the right way",
-  "hero": "<section class=\"hero\">\n  <h1>Bézout's theorem: counting plane-curve intersections</h1>\n  <p class=\"sub\">Two plane curves of degrees $d$ and $e$ should meet in $de$ points. Getting this to be <em>literally true</em> takes three conceptual moves: closing the field, projectivizing, and counting with multiplicity. Once you make those moves, the chord–tangent construction on a cubic becomes lawful and you can do geometry with it.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Bézout's theorem</h1>\n  <p class=\"sub\">Two lines meet in one point, a line and a circle in two, two ellipses in four. Is there a rule? Two curves of the degrees $d$ and $e$ should meet in $de$ points. Pictures seem to contradict this: some points are missing. The theorem of Bézout says that the rule is always right, if we look for the points in the right place and count them correctly.</p>\n</section>",
   "sections": [
     {
       "id": "naive",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"naive\">\n<h2>1. The naive count vs. the real count</h2>\n<p>Pick two conics in the real affine plane $\\mathbb{R}^2$. Generically they meet in four points — and that already matches the naive expectation of $2\\cdot 2=4$. But push them around and the count collapses: ellipses that barely kiss yield two points, tangent pairs yield just one, and parallel parabolas can miss each other entirely. Any honest theorem on intersection numbers has to explain <em>why</em> the count seems to fluctuate and <em>which</em> count is the invariant one.</p>\n\n<p>Here is the toy case: the unit circle $x^2+y^2=1$ and a horizontal line $y=t$. Slide $t$ through the interval $(-1,1)$ and you get two intersection points; at $t=\\pm 1$ they collide; outside you see none at all. Naively the count is \"two, one, or zero.\" The right count is always <em>two</em>, but only after we agree to work over $\\mathbb{C}$ and count the collision as a <em>double</em> point.</p>\n\n"
+          "html": "<section id=\"naive\">\n<h2>1. A line and a circle</h2>\n<p>A plane curve is given by a polynomial equation $f(x,y)=0$, and its <strong>degree</strong> is the degree of $f$. A line has the degree $1$, and the circle $x^2+y^2=1$ has the degree $2$. How many points do they have in common?</p>\n<p>We insert $y=mx+t$ into the equation of the circle and get a quadratic equation for $x$:</p>\n<p style=\"text-align:center\">$\\displaystyle (1+m^2)x^2+2mt\\,x+t^2-1=0 .$</p>\n<p>Move the line in the figure. How does the number of common points change?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "bezout-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-linecircle",
-            "title": "Line meets circle",
-            "hint": "slide $t$; watch intersection points merge at tangency",
-            "svgId": "lc-svg",
-            "svgViewBox": "0 0 620 320",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "320",
-            "svgTitle": "Line meets circle",
-            "outputId": "lc-out",
-            "layout": "svg-first",
-            "controlsLiteral": "    <label for=\"lc-t\">height $t$ =</label>\n    <input id=\"lc-t\" type=\"range\" min=\"-1.4\" max=\"1.4\" step=\"0.01\" value=\"0.3\">\n    <span id=\"lc-tval\" class=\"small\"></span>",
-            "scriptBodyLiteral": "(function(){\n  const svg=$('#lc-svg'), slider=$('#lc-t'), tval=$('#lc-tval'), out=$('#lc-out');\n  const W=620,H=320,cx=310,cy=160,R=120;\n  function draw(){\n    svg.innerHTML='';\n    const t = parseFloat(slider.value);\n    // axes\n    svg.appendChild(SVG('line',{x1:40,y1:cy,x2:W-40,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    // circle\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--blue)','stroke-width':2}));\n    // line y = t  (world y)  mapped to pixel y = cy - R*t\n    const py = cy - R*t;\n    svg.appendChild(SVG('line',{x1:40,y1:py,x2:W-40,y2:py,stroke:'var(--yellow)','stroke-width':2}));\n    // intersections: x = ±sqrt(1-t^2)\n    const disc = 1 - t*t;\n    let points=[];\n    let msg='';\n    if(disc > 1e-6){\n      const xr = Math.sqrt(disc);\n      points.push([xr,t],[-xr,t]);\n      msg = `two real points: (${xr.toFixed(3)}, ${t.toFixed(3)})  and  (${(-xr).toFixed(3)}, ${t.toFixed(3)})\\n`\n          + `intersection count: 2  (matches 1 · 2 = 2)`;\n    } else if(Math.abs(disc) < 1e-6){\n      points.push([0,t]);\n      msg = `tangent: one real point (0, ${t.toFixed(3)}) — but counted with multiplicity 2.\\n`\n          + `the line and circle share the tangent direction here.`;\n    } else {\n      const c1 = Math.sqrt(-disc);\n      msg = `no real intersection.\\n`\n          + `over ℂ: two points at  x = ±${c1.toFixed(3)}i, y = ${t.toFixed(3)}.\\n`\n          + `intersection count (in ℂ): 2.`;\n    }\n    for(const [x,y] of points){\n      const px = cx + R*x, pyy = cy - R*y;\n      const col = (Math.abs(disc) < 1e-6) ? 'var(--pink)' : 'var(--green)';\n      svg.appendChild(SVG('circle',{cx:px,cy:pyy,r:6,fill:col,stroke:'var(--ink)','stroke-width':1.2}));\n      if(Math.abs(disc) < 1e-6){\n        const t2=SVG('text',{x:px+10,y:pyy-8,'font-size':11,fill:'var(--pink)'});\n        t2.textContent='mult 2';\n        svg.appendChild(t2);\n      }\n    }\n    tval.textContent = `t = ${t.toFixed(2)}`;\n    out.textContent = msg;\n  }\n  slider.addEventListener('input',draw);\n  draw();\n})();"
+            "widgetId": "w-bz-line",
+            "title": "Move a line through a circle",
+            "hint": "drag the point $(0,t)$ and choose the slope $m$; pink: common points with real coordinates",
+            "figure": "line",
+            "controls": "<div class=\"row\"><label for=\"ba-m\">$m$</label><input id=\"ba-m\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The slope m\"><span id=\"ba-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-linecircle"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two behaviours drive everything that follows:</p>\n<ul>\n  <li><strong>Points escape into $\\mathbb{C}$.</strong> When $|t|>1$ the two intersection points are still there — they are just complex conjugate. Counting over $\\mathbb{R}$ undercounts; counting over $\\mathbb{C}$ (or any algebraically closed field) is invariant.</li>\n  <li><strong>Points escape to infinity.</strong> Two parallel lines in $\\mathbb{R}^2$ meet nowhere, yet we want $1\\cdot 1=1$ intersection. The missing point lives \"at infinity\" in the direction the lines share. The cure is to work in the <a href=\"./projective-plane.html\">projective plane</a> $\\mathbb{P}^2$.</li>\n</ul>\n\n<p>And a third, subtler issue appears already above: when the line is tangent to the circle, two <em>distinct</em> points have collapsed into one <em>fat</em> point. The count should record fatness. That is the <strong>intersection multiplicity</strong>.</p>\n</section>\n\n"
+          "html": "<p>In the picture there are two points, one point or none. But the quadratic equation always has two solutions, if we do two things:</p>\n<ul>\n<li>We allow <strong>complex</strong> coordinates. If the line misses the circle, then the two solutions are complex numbers that are conjugate to each other.</li>\n<li>We count <strong>multiplicities</strong>. If the line touches the circle, then the two solutions have come together, and we count the point twice.</li>\n</ul>\n<p>A curve of degree $2$ is called a <strong>conic</strong>, and a curve of degree $3$ is called a <strong>cubic</strong>. From now on all coordinates are <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>, and we only draw the real points. Everything on this page works in the same way over each algebraically closed field.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -48,40 +48,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"refine\">\n<h2>2. Three refinements</h2>\n<p>To turn \"$de$ intersections\" into a theorem we make three conceptual moves, each one closing a way the naive count can fail.</p>\n\n<h3>(a) Algebraically closed ground field</h3>\n<p>Real plane curves miss the <em>non-real</em> common zeros of their defining polynomials. The fix: do the algebra over $\\overline{k}$, the algebraic closure. For $k=\\mathbb{R}$ that is $\\mathbb{C}$. Counting intersections means counting solutions in $\\overline{k}^{\\,2}$ (or rather, in $\\mathbb{P}^2_{\\overline{k}}$). See <a href=\"./galois.html\">Galois theory</a> for what \"algebraic closure\" means as a field extension.</p>\n\n<h3>(b) Projective completion</h3>\n<p>An affine curve $C\\subset\\mathbb{A}^2$ cut out by $f(x,y)=0$ has a natural projective closure $\\overline{C}\\subset\\mathbb{P}^2$ cut out by the <strong>homogenization</strong> $F(X,Y,Z)=Z^{\\deg f}\\,f(X/Z,Y/Z)$. Points at infinity are the zeros of $F(X,Y,0)$ — the \"leading form\" of $f$. Two lines meet once <em>projectively</em>, even if they are parallel affinely.</p>\n\n"
+          "html": "<section id=\"refine\">\n<h2>2. A point at infinity</h2>\n<p>One more thing can go wrong. We turn a line around the point $(0,-1)$, so its equation is $x=s(y+1)$, and look at its common points with the parabola $y=x^2$. We get $sx^2-x+s=0$. For $s=0$ this equation has only the degree $1$. One solution is missing. Where has it gone?</p>\n<p>To find it, we use the <a href=\"./projective-plane.html#homog\">homogeneous coordinates</a> $[X:Y:Z]$ of the projective plane $\\mathbb P^2$. The point $(x,y)$ is $[x:y:1]$, and the points $[X:Y:0]$ are the points at infinity. The equation for $x=\\frac XZ$ becomes $sX^2-XZ+sZ^2=0$. The figure shows the values $[X:Z]$ on a circle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "bezout-planes",
           "params": {
-            "widgetId": "w-homog",
-            "title": "Homogenize to $\\mathbb{P}^2$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"hm-pick\">pick a curve:</label>\n    <select id=\"hm-pick\">\n      <option value=\"line\">line:  $x + y - 1 = 0$</option>\n      <option value=\"par\" selected>parabola:  $y - x^2 = 0$</option>\n      <option value=\"circ\">circle:  $x^2 + y^2 - 1 = 0$</option>\n      <option value=\"cub\">cubic:  $y^2 - x^3 - 1 = 0$</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "hm-out"
-              }
-            ],
-            "bodyScript": "  const sel=$('#hm-pick'), out=$('#hm-out');\n  const DATA = {\n    line: {\n      f:'f(x,y) = x + y - 1',\n      F:'F(X,Y,Z) = X + Y - Z',\n      deg:1,\n      infPoly:'F(X,Y,0) = X + Y',\n      infZeros:'[-1 : 1 : 0]   — one point at infinity (the direction (1,-1))',\n    },\n    par: {\n      f:'f(x,y) = y - x^2',\n      F:'F(X,Y,Z) = YZ - X^2',\n      deg:2,\n      infPoly:'F(X,Y,0) = -X^2',\n      infZeros:'[0 : 1 : 0]   — one point, but as a DOUBLE zero of -X^2 (multiplicity 2 at infinity)',\n    },\n    circ: {\n      f:'f(x,y) = x^2 + y^2 - 1',\n      F:'F(X,Y,Z) = X^2 + Y^2 - Z^2',\n      deg:2,\n      infPoly:'F(X,Y,0) = X^2 + Y^2',\n      infZeros:'[1 : i : 0]  and  [1 : -i : 0]   — the \"circular points\" (complex conjugate)',\n    },\n    cub: {\n      f:'f(x,y) = y^2 - x^3 - 1',\n      F:'F(X,Y,Z) = Y^2 Z - X^3 - Z^3',\n      deg:3,\n      infPoly:'F(X,Y,0) = -X^3',\n      infZeros:'[0 : 1 : 0]   — single point but as a triple zero (inflection at infinity on the cubic)',\n    }\n  };\n  function update(){\n    const d = DATA[sel.value];\n    out.textContent =\n      `affine:   ${d.f}\\n`+\n      `homogenize (degree ${d.deg}):\\n   ${d.F}\\n\\n`+\n      `points at infinity  (set Z = 0):\\n   ${d.infPoly}\\n   zeros: ${d.infZeros}`;\n  }\n  sel.addEventListener('change',update); update();",
-            "hint": "where do the points at infinity live?",
-            "readoutId": "hm-out"
+            "widgetId": "w-bz-escape",
+            "title": "Follow a point to infinity",
+            "hint": "choose $s$; left: the line $x=s(y+1)$ and the parabola; right: all values of $x$ on a circle, with $\\infty$ at the top",
+            "figure": "escape",
+            "controls": "<div class=\"row\"><label for=\"bb-s\">$s$</label><input id=\"bb-s\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"3\" aria-label=\"The number s\"><span id=\"bb-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-homog"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>(c) Counting with multiplicity</h3>\n<p>Even over $\\mathbb{C}$ and in $\\mathbb{P}^2$, two curves that share a tangent line at a point still meet there \"more than once.\" A useful count must record the higher-order contact. This is the <strong>intersection multiplicity</strong> $I_P(f,g)$, defined algebraically in §3.</p>\n\n<div class=\"note\"><strong>Slogan.</strong> The three refinements are not ad hoc — they are the three directions in which a commutative algebra student should instinctively complete the picture: close the field (so every polynomial factors), projectivize (so the structure sheaf has no \"missing charts\"), and replace elements by their local ring (so multiplicities appear as $\\dim_k$).</div>\n</section>\n\n"
+          "html": "<p>In the projective plane nothing is missing. For $s=0$ the second point is $[0:1:0]$, the point at infinity of the vertical line. It lies on the parabola too: with homogeneous coordinates the parabola is $YZ=X^2$.</p>\n<p>In general we replace $f(x,y)$ of the degree $d$ by the <strong>form</strong> $F(X,Y,Z)=Z^df\\bigl(\\frac XZ,\\frac YZ\\bigr)$, in which each term has the degree $d$. For example $y-x^2$ becomes $YZ-X^2$. A projective curve is the set of zeros of a form in $\\mathbb P^2$. Two parallel lines such as $Y=0$ and $Y=Z$ now meet in the point $[1:0:0]$.</p>\n<p>A form of degree $d$ in only two variables $X,Z$ is a product of $d$ linear forms over $\\mathbb C$. So it has exactly $d$ zeros $[X:Z]$, counted with multiplicity. This is the <a href=\"./complex-analysis.html#fta\" data-auto-inline-link=\"1\" data-concept-id=\"fta\" data-blurb=\"Every non-constant polynomial over $\\mathbb{C}$ has a root; Liouville&#39;s argument applied to $1/p(z)$ makes this a corollary of complex boundedness.\">fundamental theorem of algebra</a>, with $\\infty$ included. The theorem of Bézout is its generalization to two equations.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -90,31 +88,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mult\">\n<h2>3. Intersection multiplicity</h2>\n<p>Let $P\\in\\mathbb{A}^2$ (or more generally in $\\mathbb{P}^2$) and let $f,g\\in k[x,y]$ be polynomials both vanishing at $P$. The <strong>intersection multiplicity</strong> of $f$ and $g$ at $P$ is</p>\n$$I_P(f,g) \\;=\\; \\dim_k \\bigl(\\mathcal{O}_{\\mathbb{A}^2,P} \\,/\\, (f,g)\\bigr).$$\n<p>Here $\\mathcal{O}_{\\mathbb{A}^2,P}=k[x,y]_{\\mathfrak{m}_P}$ is the local ring at $P$ — the ring of rational functions regular at $P$ — and $(f,g)$ is the ideal they generate inside it. The quotient is a finite-dimensional $k$-vector space iff $P$ is an isolated common zero; its dimension is the multiplicity.</p>\n\n<p>Three concrete properties determine it uniquely, and together give a hands-on recipe:</p>\n<ul>\n  <li><strong>Transversality.</strong> If $f(x,y)=x$ and $g(x,y)=y$ (the coordinate axes crossing at the origin), then $I_P(f,g)=1$.</li>\n  <li><strong>Bilinearity under products.</strong> $I_P(f,gh)=I_P(f,g)+I_P(f,h)$.</li>\n  <li><strong>Invariance under row-reduction.</strong> $I_P(f,g)=I_P(f,g+hf)$ for any polynomial $h$.</li>\n</ul>\n<p>Together they let you compute $I_P(f,g)$ by elementary manipulations; the widget below does that for three canonical examples.</p>\n\n"
+          "html": "<section id=\"mult\">\n<h2>3. The multiplicity of a common point</h2>\n<p>How often should we count a common point of two curves? First let one of them be a line. We put its equation into the other one and get a polynomial in one variable. The multiplicity of the point is the multiplicity of the zero. In the figure the line $y=mx$ always goes through the origin.</p>\n<p>A point of the curve $f=0$ is called <strong>singular</strong> if both partial derivatives of $f$ are $0$ there. At all other points the curve is <strong>smooth</strong> and has one tangent. The last two curves in the figure are singular at the origin.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-multcalc",
-          "slug": "clickable-diagram",
+          "slug": "bezout-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-multcalc",
-            "title": "Intersection multiplicity at the origin",
-            "hint": "pick two curves through $(0,0)$",
-            "svgId": "mc-svg",
-            "svgViewBox": "0 0 620 320",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "320",
-            "svgTitle": "Intersection multiplicity at the origin",
-            "outputId": "mc-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"mc-f\">$f = $</label>\n    <select id=\"mc-f\">\n      <option value=\"x\">x</option>\n      <option value=\"y\" selected>y</option>\n      <option value=\"y-x\">y - x</option>\n      <option value=\"y-x2\">y - x^2</option>\n      <option value=\"y2-x3\">y^2 - x^3</option>\n    </select>\n    <label for=\"mc-g\">$g = $</label>\n    <select id=\"mc-g\">\n      <option value=\"y-x2\" selected>y - x^2</option>\n      <option value=\"y\">y</option>\n      <option value=\"x\">x</option>\n      <option value=\"y-x\">y - x</option>\n      <option value=\"y+x2\">y + x^2</option>\n      <option value=\"y2-x3\">y^2 - x^3</option>\n      <option value=\"x2-y3\">x^2 - y^3</option>\n    </select>",
-            "scriptBodyLiteral": "(function(){\n  const fSel=$('#mc-f'), gSel=$('#mc-g'), svg=$('#mc-svg'), out=$('#mc-out');\n  const W=620,H=320,cx=310,cy=160,S=80; // pixels per unit\n\n  // evaluator for a small set of curves\n  const FNS = {\n    'x':        (x,y)=>x,\n    'y':        (x,y)=>y,\n    'y-x':      (x,y)=>y-x,\n    'y-x2':     (x,y)=>y-x*x,\n    'y+x2':     (x,y)=>y+x*x,\n    'y2-x3':    (x,y)=>y*y - x*x*x,\n    'x2-y3':    (x,y)=>x*x - y*y*y,\n  };\n  const LABEL = {\n    'x':'x','y':'y','y-x':'y - x','y-x2':'y - x^2','y+x2':'y + x^2',\n    'y2-x3':'y^2 - x^3','x2-y3':'x^2 - y^3',\n  };\n  // precomputed multiplicities at origin; each entry keyed by sorted \"f|g\"\n  const MULT = {\n    'x|y':     {I:1, note:'transverse crossing of the two coordinate axes.'},\n    'x|y-x':   {I:1, note:'two lines meeting transversally through 0.'},\n    'y|y-x':   {I:1, note:'two distinct lines through 0, transverse.'},\n    'y|y-x2':  {I:2, note:'the x-axis is TANGENT to the parabola at 0 — multiplicity 2.'},\n    'x|y-x2':  {I:1, note:'the y-axis cuts the parabola transversally.'},\n    'y-x|y-x2':{I:1, note:'the line y=x hits the parabola at 0 and at (1,1). Each is simple.'},\n    'y|y+x2':  {I:2, note:'tangent of opposite curvature — still double contact.'},\n    'y|y2-x3': {I:3, note:'the x-axis meets the cusp y^2 = x^3 with multiplicity 3 — triple contact.'},\n    'x|y2-x3': {I:2, note:'the y-axis meets the cusp in a double point (the cusp itself).'},\n    'y-x|y2-x3':{I:2, note:'the line y=x meets the cusp y^2=x^3 with multiplicity 2 at origin (any line through the cusp has I≥mult_O=2).'},\n    'y-x2|y2-x3':{I:3, note:'parabola vs. cusp: parametrize cusp by (t^2,t^3), substitute into y-x^2 to get t^3-t^4 — order 3 at the origin.'},\n    'y-x2|y+x2':{I:2, note:'two parabolas sharing a tangent line (the x-axis).'},\n    'y2-x3|x2-y3':{I:4, note:'two cusps with a common tangent axis — complicated local contact.'},\n    'y-x2|x2-y3':{I:2, note:'contact of order 2 at origin.'},\n  };\n\n  function key(a,b){ return [a,b].sort().join('|'); }\n\n  function draw(){\n    svg.innerHTML='';\n    // axes\n    svg.appendChild(SVG('line',{x1:20,y1:cy,x2:W-20,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    // plot f=0 and g=0 using marching-squares-ish sampling (rough but adequate)\n    const f = FNS[fSel.value], g = FNS[gSel.value];\n    plotCurve(f,'var(--blue)');\n    plotCurve(g,'var(--yellow)');\n    // highlight origin\n    svg.appendChild(SVG('circle',{cx,cy,r:7,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1.2}));\n    const t = SVG('text',{x:cx+10,y:cy-10,'font-size':11,fill:'var(--pink)'});\n    t.textContent='P = (0,0)';\n    svg.appendChild(t);\n\n    const k = key(fSel.value, gSel.value);\n    const data = MULT[k];\n    let msg;\n    if(fSel.value === gSel.value){\n      msg = `f = g = ${LABEL[fSel.value]}: not in general position (common component); Bezout doesn't apply.`;\n    } else if(data){\n      msg = `f = ${LABEL[fSel.value]}\\n`+\n            `g = ${LABEL[gSel.value]}\\n\\n`+\n            `I_P(f,g) = ${data.I}\\n`+\n            `${data.note}`;\n    } else {\n      msg = `f = ${LABEL[fSel.value]}\\n`+\n            `g = ${LABEL[gSel.value]}\\n\\n`+\n            `(mult not tabulated for this pair — pick another)`;\n    }\n    out.textContent = msg;\n  }\n\n  function plotCurve(fn,color){\n    const N=180, step=0.03;\n    const pts=[];\n    for(let i=-N;i<=N;i++){\n      for(let j=-N;j<=N;j++){\n        const x=i*step, y=j*step;\n        const v = fn(x,y);\n        if(Math.abs(v) < 0.018 + 0.02*(Math.abs(x)+Math.abs(y))){\n          pts.push([cx+x*S, cy-y*S]);\n        }\n      }\n    }\n    for(const [px,py] of pts){\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:1.4,fill:color,opacity:0.7}));\n    }\n  }\n\n  fSel.addEventListener('change',draw);\n  gSel.addEventListener('change',draw);\n  draw();\n})();"
+            "widgetId": "w-bz-contact",
+            "title": "How often does a line meet a curve at one point?",
+            "hint": "choose a curve and the slope $m$ of the line; pink: the origin; green: the other common point",
+            "figure": "contact",
+            "controls": "<div class=\"row\" id=\"bc-c\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">curve</span><button type=\"button\" data-v=\"p\">$y=x^2$</button><button type=\"button\" data-v=\"c\">$y^2=x^3$</button><button type=\"button\" data-v=\"n\">$y^2=x^3+x^2$</button></div><div class=\"row\"><label for=\"bc-m\">$m$</label><input id=\"bc-m\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The slope m\"><span id=\"bc-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For two arbitrary curves we need a definition that does not need a formula for one of them. Let $P$ be a point of the plane, and let $\\mathcal O_P$ be the <a href=\"./commutative-algebra.html#localize\">local ring</a> of $P$: it consists of the fractions $\\frac uv$ of polynomials in $x,y$ with $v(P)\\ne0$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>intersection multiplicity</strong> of the curves $f=0$ and $g=0$ at $P$ is\n<p style=\"text-align:center\">$\\displaystyle I_P(f,g)=\\dim_{\\mathbb C}\\mathcal O_P/(f,g) .$</p></div>\n<p>In words: we consider functions near $P$, and two functions are equal for us if their difference is a combination of $f$ and $g$. The multiplicity is the number of independent functions that remain. If $P$ does not lie on both curves, then $f$ or $g$ is invertible in $\\mathcal O_P$, and $I_P=0$.</p>\n<p><strong>Example.</strong> Let $f=y$ and $g=y-x^2$ at the origin. If $f=0$ and $g=0$, then $y=0$ and $x^2=0$. The functions $1$ and $x$ remain, so $I_P=2$. For $f=y$ and $g=y^2-x^3$ the functions $1,x,x^2$ remain, and $I_P=3$. This agrees with the figure for $m=0$.</p>\n<div class=\"ok\"><strong>Rules.</strong>\n<ol>\n<li>$I_P(f,g)=I_P(g,f)$, and $I_P(f,g)=I_P(f,g+hf)$ for each polynomial $h$.</li>\n<li>$I_P(f,gh)=I_P(f,g)+I_P(f,h)$.</li>\n<li>$I_P(f,g)=1$ exactly if both curves are smooth at $P$ and have different tangents.</li>\n<li>$I_P(f,g)$ is finite exactly if $f$ and $g$ have no common factor that vanishes at $P$.</li>\n</ol></div>\n<p>The first rule is clear, because the ideal $(f,g)$ does not change. We use the others without proof. With them we can calculate every multiplicity.</p>\n<p><strong>Example.</strong> Let $f=y^2-x^3$ and $g=y-x^2$ at the origin. Modulo $g$ we may replace $y$ by $x^2$, so $I_P(f,g)=I_P(x^4-x^3,g)=I_P(x^3,g)+I_P(x-1,g)$. The last term is $0$, because $x-1$ does not vanish at the origin. And $I_P(x^3,g)=3\\,I_P(x,y-x^2)=3\\,I_P(x,y)=3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "intersection-multiplicity",
+          "html": "<div class=\"quiz\" data-concept=\"intersection-multiplicity\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -130,24 +140,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "intersection-multiplicity",
-          "html": "<div class=\"quiz\" data-concept=\"intersection-multiplicity\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-multcalc"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<h3>Worked sample: tangent vs. transverse</h3>\n<p>Take $f=y$, $g=y-x^2$ at $P=(0,0)$. In the local ring, $(f,g)=(y,\\,y-x^2)=(y,\\,x^2)$ — the second generator is $g-f$, which already eliminates the $y$ term. The quotient $\\mathcal{O}_{P}/(y,x^2)$ is spanned by $\\{1,x\\}$ as a $k$-vector space, so $I_P(f,g)=2$. That matches the geometric picture: the $x$-axis is tangent to the parabola at the origin.</p>\n\n<p>Take instead $f=y$, $g=y^2-x^3$. Now $(f,g)=(y,x^3)$, the quotient has $k$-basis $\\{1,x,x^2\\}$, and $I_P=3$. The $x$-axis is an <em>inflectional tangent</em> of the cuspidal cubic — triple contact.</p>\n\n<div class=\"note\"><strong>Why this is the right definition.</strong> The local ring $\\mathcal{O}_{\\mathbb{P}^2,P}$ is exactly the ring you need in order to talk about the behaviour of $f$ and $g$ \"near $P$\" without contamination from any other common zero. Quotienting by $(f,g)$ says: identify polynomials that differ by something in the ideal of the common vanishing locus. The <a href=\"./commutative-algebra.html\">dimension of this quotient</a> is a finite, additive, local invariant — exactly the three axioms it ought to satisfy.</div>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -156,47 +153,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"resultant\">\n<h2>4. Resultants — a computational tool</h2>\n<p>Intersection multiplicities via local rings are beautiful but not always easy to compute. The <strong>resultant</strong> is a determinantal gadget that, for two polynomials in one variable, packages \"do they share a root?\" as a single number.</p>\n\n<p>Given $f(Y) = a_d Y^d + \\cdots + a_0$ and $g(Y) = b_e Y^e + \\cdots + b_0$ with $a_d,b_e\\neq 0$, the Sylvester resultant is <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of the $(d+e)\\times(d+e)$ matrix</p>\n$$\\mathrm{Res}(f,g) \\;=\\; \\det\\!\\begin{pmatrix}\na_d & a_{d-1} & \\cdots & a_0 &        &        \\\\\n    & a_d & a_{d-1} & \\cdots & a_0 &        \\\\\n    &     & \\ddots  &        &     &        \\\\\nb_e & b_{e-1} & \\cdots & b_0 &        &        \\\\\n    & b_e & b_{e-1} & \\cdots & b_0 &        \\\\\n    &     & \\ddots  &        &     &\n\\end{pmatrix}$$\n<p>($e$ rows of $a$-coefficients and $d$ rows of $b$-coefficients; zeros fill the rest.) Its key property:</p>\n\n<div class=\"ok\"><strong>Theorem (resultant = common-root detector).</strong> $\\mathrm{Res}(f,g)=0$ if and only if $f$ and $g$ share a root in $\\overline{k}$.</div>\n\n<p>For bivariate $f(x,y), g(x,y)$, fix $y$ as a parameter: form $\\mathrm{Res}_x(f,g)$, a polynomial in $y$ alone. Its roots are <em>exactly</em> the $y$-coordinates of the common zeros of $f$ and $g$ (up to points at infinity or $y$-axis-direction common zeros, which one handles by going projective). Moreover, the multiplicity of a root $y_0$ in $\\mathrm{Res}_x(f,g)$ equals the total intersection multiplicity of $f=0,g=0$ along the line $y=y_0$. This connects the algebraic count to the analytic one.</p>\n\n"
+          "html": "<section id=\"resultant\">\n<h2>4. Eliminate one variable</h2>\n<p>How do we find the common points of two curves? The classical way is to eliminate $y$. For the circle $x^2+y^2=4$ and the parabola $y=x^2-c$ this is easy: we insert $y$ and get a polynomial $R(x)$ of degree $4$. In the figure its zeros lie exactly below or above the common points.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-res",
-          "slug": "clickable-diagram",
+          "slug": "bezout-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-res",
-            "title": "Resultant explorer (in $y$, with $x$ fixed parameter)",
-            "hint": "compare sample univariate pairs",
-            "svgId": "rs-svg",
-            "svgViewBox": "0 0 620 250",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "250",
-            "svgTitle": "Resultant explorer (in $y$, with $x$ fixed parameter)",
-            "outputId": "rs-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"rs-ex\">example:</label>\n    <select id=\"rs-ex\">\n      <option value=\"A\" selected>$f = y - 1,\\ g = y - x$</option>\n      <option value=\"B\">$f = y^2 - x,\\ g = y - x$</option>\n      <option value=\"C\">$f = y^2 - x,\\ g = y^2 + x$</option>\n      <option value=\"D\">$f = y^3 - x,\\ g = y - x^2$</option>\n    </select>",
-            "scriptBodyLiteral": "(function(){\n  const sel=$('#rs-ex'), svg=$('#rs-svg'), out=$('#rs-out');\n  const DATA = {\n    A: {\n      f:'f(y) = y - 1',\n      g:'g(y) = y - x',\n      res:'Res_y(f,g) = -1 + x = x - 1',\n      roots:'x = 1',\n      note:'f and g share a root in y iff x = 1. Geometrically: two horizontal lines; they meet only at x=1 where both equal y=1.'\n    },\n    B: {\n      f:'f(y) = y^2 - x',\n      g:'g(y) = y - x',\n      res:'Res_y(f,g) = x^2 - x = x(x-1)',\n      roots:'x = 0, x = 1',\n      note:'parabola y = sqrt(x) meets line y = x at (0,0) and (1,1). Each is simple.'\n    },\n    C: {\n      f:'f(y) = y^2 - x',\n      g:'g(y) = y^2 + x',\n      res:'Res_y(f,g) = (2x)^2 = 4x^2',\n      roots:'x = 0 (double)',\n      note:'two parabolas meeting at origin — x=0 appears with MULTIPLICITY 2 in the resultant, reflecting I_P = 2.'\n    },\n    D: {\n      f:'f(y) = y^3 - x',\n      g:'g(y) = y - x^2',\n      res:'Res_y(f,g) = x^6 - x',\n      roots:'x = 0 and x^5 = 1 (five 5th roots of unity)',\n      note:'cubic vs. parabola: one root at x=0, five roots coming from a Mobius-style degree count. 1·3 + ... = 6 total.'\n    },\n  };\n  function draw(){\n    svg.innerHTML='';\n    const d = DATA[sel.value];\n    // visualise the resultant-polynomial roots on an x-axis\n    svg.appendChild(SVG('line',{x1:40,y1:170,x2:580,y2:170,stroke:'var(--line)','stroke-width':1}));\n    const xMin=-1.5, xMax=2.5;\n    function toPx(x){ return 40 + (x - xMin) * 540/(xMax-xMin); }\n    // ticks\n    for(let v=-1;v<=2;v++){\n      svg.appendChild(SVG('line',{x1:toPx(v),y1:165,x2:toPx(v),y2:175,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:toPx(v),y:190,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=String(v);\n      svg.appendChild(t);\n    }\n    const tit = SVG('text',{x:310,y:40,'text-anchor':'middle','font-size':13,fill:'var(--blue)'});\n    tit.textContent = d.res;\n    svg.appendChild(tit);\n    // marker roots\n    const markers = {\n      A: [{x:1,m:1}],\n      B: [{x:0,m:1},{x:1,m:1}],\n      C: [{x:0,m:2}],\n      D: [{x:0,m:1},{x:1,m:1}],\n    };\n    for(const {x,m} of markers[sel.value]){\n      const col = m>1? 'var(--pink)':'var(--green)';\n      svg.appendChild(SVG('circle',{cx:toPx(x),cy:170,r:m>1?8:6,fill:col,stroke:'var(--ink)','stroke-width':1.2}));\n      if(m>1){\n        const lab=SVG('text',{x:toPx(x),y:155,'text-anchor':'middle','font-size':11,fill:'var(--pink)'});\n        lab.textContent = 'mult '+m;\n        svg.appendChild(lab);\n      }\n    }\n    out.textContent =\n      `${d.f}\\n${d.g}\\n\\n${d.res}\\nroots of Res_y(f,g): ${d.roots}\\n\\n${d.note}`;\n  }\n  sel.addEventListener('change',draw); draw();\n})();"
+            "widgetId": "w-bz-shadow",
+            "title": "The shadows of the common points",
+            "hint": "choose $c$; left: circle and parabola $y=x^2-c$; right: the graph of $R$",
+            "figure": "shadow",
+            "controls": "<div class=\"row\"><label for=\"bd-c\">$c$</label><input id=\"bd-c\" type=\"range\" min=\"-8\" max=\"20\" step=\"1\" value=\"12\" aria-label=\"The number c\"><span id=\"bd-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-res"
+          "html": "<p>For two arbitrary polynomials we need a tool that does not solve for $y$. Let</p>\n<p style=\"text-align:center\">$\\displaystyle f=a_dy^d+\\dots+a_0,\\qquad g=b_ey^e+\\dots+b_0\\qquad(a_d\\ne0,\\ b_e\\ne0).$</p>\n<p>They have a common zero exactly if they have a common factor $h$ of degree $\\ge1$. Then $\\frac gh\\cdot f-\\frac fh\\cdot g=0$. So there are polynomials $u\\ne0$ of degree $\\lt e$ and $v\\ne0$ of degree $\\lt d$ with $uf+vg=0$. The other direction is true too: if $f$ and $g$ have no common factor, then $f$ divides $v$, which is impossible for degree reasons.</p>\n<p>The equation $uf+vg=0$ is a system of $d+e$ linear equations for the $e+d$ coefficients of $u$ and $v$. It has a solution different from $0$ exactly if its <a href=\"./linear-algebra.html#det\">determinant</a> is $0$. This determinant is the <strong>resultant</strong> $\\operatorname{Res}(f,g)$. For $d=2$ and $e=1$ it is</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Res}(f,g)=\\det\\begin{pmatrix}a_2&a_1&a_0\\\\b_1&b_0&0\\\\0&b_1&b_0\\end{pmatrix}=a_2b_0^2-a_1b_0b_1+a_0b_1^2 .$</p>\n<div class=\"ok\"><strong>Theorem.</strong> $\\operatorname{Res}(f,g)=0$ exactly if $f$ and $g$ have a common zero in $\\mathbb C$. If $\\alpha_1,\\dots,\\alpha_d$ and $\\beta_1,\\dots,\\beta_e$ are the zeros with multiplicity, then\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Res}(f,g)=a_d^e\\,b_e^d\\,\\prod_{i,j}(\\alpha_i-\\beta_j) .$</p></div>\n<p>The first statement we have just proved. The second one we use without proof.</p>\n<p>For polynomials in $x$ and $y$ we regard $x$ as a constant. Then the coefficients $a_i$ and $b_j$ are polynomials in $x$, and the resultant is a polynomial $R(x)$. Its zeros are the values of $x$ for which $f(x,y)$ and $g(x,y)$ have a common zero $y$, if we assume that $a_d$ and $b_e$ are constants different from $0$.</p>\n<p><strong>Why the degree is $de$.</strong> Let $F$ and $G$ be forms of the degrees $d$ and $e$ that contain $Y^d$ and $Y^e$. Then the coefficient of $Y^{d-i}$ in $F$ is a form of degree $i$ in $X$ and $Z$. If we multiply $X$ and $Z$ by $\\lambda$, then the zeros $\\alpha_i$ and $\\beta_j$ are multiplied by $\\lambda$ too. There are $de$ factors $\\alpha_i-\\beta_j$. So $R(X,Z)$ is a form of degree $de$, and it has $de$ zeros in $\\mathbb P^1$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>There is a clean bridge: if $C=V(f), D=V(g)\\subset\\mathbb{P}^2$ are curves with no common component, then</p>\n$$\\deg\\bigl(\\mathrm{Res}_Y(F,G)(X,Z)\\bigr) \\;=\\; \\deg f\\cdot \\deg g \\;=\\; de.$$\n<p>The resultant is a form of degree $de$ in $(X,Z)$, hence has $de$ zeros in $\\mathbb{P}^1$ counted with multiplicity — and each zero corresponds (via its fibre over $Y$) to a set of intersection points whose combined $I_P$'s add up to the resultant's multiplicity. That gives the resultant-based proof of Bézout.</p>\n\n<div class=\"note\"><strong>Parallels with commutative algebra.</strong> The resultant lives inside the eliminant ideal $(f,g)\\cap k[x]$; computing it is the classical form of <em>elimination theory</em>, which in modern language becomes Gröbner bases or pushforward along projection — see <a href=\"./commutative-algebra.html\">commutative algebra</a> and <a href=\"./schemes.html\">schemes</a>.</div>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./bezout.html#statement\">Bézout theorem</a> · Bézout theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -205,7 +189,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./bezout.html#statement\">Bézout theorem</a> · Bézout theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -214,7 +210,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"statement\">\n<h2>5. Statement of Bézout's theorem</h2>\n\n<div class=\"ok\"><strong>Theorem (Bézout).</strong> Let $k$ be an algebraically closed field and let $C, D\\subset\\mathbb{P}^2_k$ be projective plane curves of degrees $d,e\\ge 1$ with no common irreducible component. Then\n$$\\sum_{P\\in C\\cap D} I_P(C,D) \\;=\\; d\\,e,$$\nwhere $I_P(C,D)$ is the intersection multiplicity defined in §3. In particular, $C$ and $D$ meet in at most $de$ points, and in exactly $de$ points when counted with multiplicity.</div>\n\n<p>Three hypotheses cover the three refinements of §2:</p>\n<ol>\n  <li><em>$k$ algebraically closed</em> — so all common zeros are accounted for (refinement (a)).</li>\n  <li><em>Curves in $\\mathbb{P}^2$</em> — so no points escape to infinity (refinement (b)).</li>\n  <li><em>$I_P$ in the sum</em> — so tangencies and singular intersections are counted correctly (refinement (c)).</li>\n</ol>\n\n<p>The \"no common component\" hypothesis is essential: if $C$ and $D$ share a curve component, they meet in infinitely many points and the sum is meaningless. Dropping any other hypothesis yields strict inequality.</p>\n\n<h3>Sketch of the proof via resultants</h3>\n<p>Pick coordinates so that $[0:1:0]\\notin C\\cup D$. Form the resultant $R(X,Z)=\\mathrm{Res}_Y(F,G)$ where $F,G$ are the defining forms. Three facts — each a computation:</p>\n<ul>\n  <li>$R$ is a form of degree $de$ in $(X,Z)$, so it has $de$ roots in $\\mathbb{P}^1$ (with multiplicity).</li>\n  <li>A root $[X_0:Z_0]$ of $R$ corresponds to a line through $[0:1:0]$ that cuts both $C$ and $D$ in at least one common point — i.e. to a set of intersection points of $C$ and $D$ projecting to $[X_0:Z_0]$.</li>\n  <li>The $Y$-multiplicity of that root equals the sum of $I_P(C,D)$ over the points $P$ above it.</li>\n</ul>\n<p>Totalling: $\\sum_P I_P = \\deg R = de$. Done.</p>\n\n<h3>Formal properties of the symbol $I_P$</h3>\n<table class=\"plain\">\n<thead><tr><th>property</th><th>statement</th></tr></thead>\n<tbody>\n<tr><td>non-negativity</td><td>$I_P(f,g)\\ge 0$, and $=0$ iff one of $f,g$ is a unit at $P$</td></tr>\n<tr><td>symmetry</td><td>$I_P(f,g)=I_P(g,f)$</td></tr>\n<tr><td>transverse crossing</td><td>$I_P(x,y)=1$ (and more generally: $=1$ iff $f,g$ are smooth curves through $P$ with distinct tangents)</td></tr>\n<tr><td>bilinearity in factors</td><td>$I_P(f,gh)=I_P(f,g)+I_P(f,h)$</td></tr>\n<tr><td>ideal invariance</td><td>$I_P(f,g)$ depends only on the ideal $(f,g)\\subset\\mathcal{O}_P$</td></tr>\n<tr><td>finite iff isolated</td><td>$I_P(f,g)<\\infty$ iff $P$ is an isolated point of $V(f)\\cap V(g)$</td></tr>\n</tbody>\n</table>\n\n"
+          "html": "<section id=\"statement\">\n<h2>5. The theorem</h2>\n<p>We have found three rules: use complex coordinates, include the points at infinity, and count with multiplicity. Now try two ellipses.</p>\n<p>If $f=gh$, then the curve $f=0$ consists of the two curves $g=0$ and $h=0$. The curves that belong to the irreducible factors of $f$ are its <strong>components</strong>, and a curve with only one component is called irreducible.</p>"
         },
         {
           "type": "raw",
@@ -222,21 +218,25 @@
         },
         {
           "type": "widget",
-          "slug": "bezout-statement",
+          "slug": "bezout-planes",
           "params": {
-            "widgetId": "w-bezout-statement",
-            "title": "The de count and its three hypotheses",
-            "hint": "Pick degrees d, e; toggle a hypothesis off to see the equality become a strict inequality.",
-            "maxDegree": 4
+            "widgetId": "w-bz-conics",
+            "title": "Two ellipses",
+            "hint": "drag the centre of the tall ellipse; pink: real common points; a ring marks a point that counts more than once",
+            "figure": "conics"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-bezout-statement"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem of Bézout.</strong> Let $F$ and $G$ be forms in $X,Y,Z$ of the degrees $d\\ge1$ and $e\\ge1$ without a common factor. Then\n<p style=\"text-align:center\">$\\displaystyle \\sum_PI_P(F,G)=de,$</p>\nwhere $P$ runs over the common points of the two curves in $\\mathbb P^2(\\mathbb C)$.</div>\n<p>For a point at infinity we calculate $I_P$ in another <a href=\"./projective-plane.html#charts\">chart</a>, for example with $Y=1$. If the curves have a common factor, then they have infinitely many common points, and the sum makes no sense.</p>\n<p><strong>Proof.</strong> The idea is to count dimensions. First, there are only finitely many common points: the forms have no common factor, so the resultant is not $0$, and it has finitely many zeros; the same is true if we eliminate $X$ instead. We choose the coordinates such that no common point lies on the line $Z=0$. Let $S=\\mathbb C[X,Y,Z]$, and let $S_m$ be the space of forms of degree $m$. Its dimension is $s(m)=\\frac{(m+1)(m+2)}2$ for $m\\ge0$. Let $\\Gamma_m$ be the quotient of $S_m$ by the forms $AF+BG$ of degree $m$.</p>\n<p><em>Step 1: $\\dim\\Gamma_m=de$ for $m\\ge d+e$.</em> The forms $AF+BG$ are the image of the map $(A,B)\\mapsto AF+BG$ on $S_{m-d}\\times S_{m-e}$. If $AF+BG=0$, then $F$ divides $B$, because $F$ and $G$ have no common factor. So $(A,B)=(CG,-CF)$ with $C\\in S_{m-d-e}$. We count:</p>\n<p style=\"text-align:center\">$\\displaystyle \\dim\\Gamma_m=s(m)-s(m-d)-s(m-e)+s(m-d-e)=de .$</p>\n<p><em>Step 2: multiplication by $Z$ is an injective map $\\Gamma_m\\to\\Gamma_{m+1}$.</em> Suppose that $ZH=AF+BG$. We set $Z=0$ and write $F_0$ for $F(X,Y,0)$ and so on. Then $A_0F_0=-B_0G_0$. The forms $F_0$ and $G_0$ have no common zero, since no common point lies on $Z=0$, so they have no common factor. Hence $B_0=F_0C$ and $A_0=-G_0C$ for a form $C$ in $X$ and $Y$. Now $A+CG$ and $B-CF$ vanish for $Z=0$, so $A+CG=ZA'$ and $B-CF=ZB'$. Then $ZH=ZA'F+ZB'G$, and $H=A'F+B'G$. By step 1 the map is bijective for $m\\ge d+e$.</p>\n<p><em>Step 3: back to the plane.</em> Let $f$ and $g$ be the polynomials $F(x,y,1)$ and $G(x,y,1)$. The map $H\\mapsto H(x,y,1)$ goes from $\\Gamma_m$ to $\\mathbb C[x,y]/(f,g)$. For $m\\ge d+e$ it is bijective. It is surjective, because each polynomial comes from a form of some large degree, and by step 2 we may divide by powers of $Z$. It is injective: if $H(x,y,1)=af+bg$, then $Z^rH=AF+BG$ for some $r$, and by step 2 also $H$ is such a combination. So $\\dim\\mathbb C[x,y]/(f,g)=de$.</p>\n<p><em>Step 4: point by point.</em> The ring $\\mathbb C[x,y]/(f,g)$ has a finite dimension. Such a ring is the product of its local rings, and these are the rings $\\mathcal O_P/(f,g)$ for the common points $P$. So the dimension is the sum of the numbers $I_P(f,g)$. $\\square$</p>\n<p>The proof does not need the resultant, except for the finiteness. But both ways of counting agree: if the coordinates are general, the multiplicity of a zero of $R$ is the sum of the $I_P$ over the points above it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -253,7 +253,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -262,116 +266,37 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"examples\">\n<h2>6. Worked examples</h2>\n\n<h3>Line meets conic: $1\\cdot 2 = 2$</h3>\n<p>A line $L$ of degree 1 and a smooth conic $Q$ of degree 2 meet in $1\\cdot 2 = 2$ points. Over $\\mathbb{C}$, in $\\mathbb{P}^2$, these two are always there: possibly two transverse real points, possibly a tangency (one real point of multiplicity 2), possibly two complex conjugate points.</p>\n\n<h3>Two conics: $2\\cdot 2 = 4$</h3>\n<p>The \"four intersection points of two conics\" is the first non-trivial case. Over $\\mathbb{C}$ with no common component, the count is always 4, though it may include tangential or imaginary points.</p>\n\n"
+          "html": "<section id=\"examples\">\n<h2>6. The theorem of Pascal</h2>\n<p>The most useful consequence is negative: <strong>two curves of the degrees $d$ and $e$ with more than $de$ common points have a common component.</strong> With this we can prove theorems of geometry without any calculation.</p>\n<p>Take six points on a circle and join them in some order to a hexagon $1,2,\\dots,6$. Its opposite sides are $12$ and $45$, $23$ and $56$, $34$ and $61$. We extend them to lines and look where they meet.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "bezout-planes",
           "params": {
-            "widgetId": "w-twoconics",
-            "title": "Two conics in $\\mathbb{P}^2$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "tc-svg",
-                "viewBox": "0 0 620 360",
-                "width": 620,
-                "height": 360
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"tc-a\">ellipse $\\tfrac{x^2}{a^2} + \\tfrac{y^2}{b^2} = 1$:   $a=$</label>\n    <input id=\"tc-a\" type=\"range\" min=\"0.6\" max=\"2.0\" step=\"0.02\" value=\"1.4\">\n    <span id=\"tc-aval\" class=\"small\"></span>\n    <label for=\"tc-b\">$b=$</label>\n    <input id=\"tc-b\" type=\"range\" min=\"0.6\" max=\"2.0\" step=\"0.02\" value=\"1.0\">\n    <span id=\"tc-bval\" class=\"small\"></span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"tc-h\">circle $(x-h)^2+y^2=r^2$:   $h=$</label>\n    <input id=\"tc-h\" type=\"range\" min=\"-1.5\" max=\"1.5\" step=\"0.02\" value=\"0.3\">\n    <span id=\"tc-hval\" class=\"small\"></span>\n    <label for=\"tc-r\">$r=$</label>\n    <input id=\"tc-r\" type=\"range\" min=\"0.4\" max=\"1.6\" step=\"0.02\" value=\"0.9\">\n    <span id=\"tc-rval\" class=\"small\"></span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "tc-out"
-              }
-            ],
-            "bodyScript": "  const a=$('#tc-a'), b=$('#tc-b'), h=$('#tc-h'), r=$('#tc-r');\n  const aval=$('#tc-aval'), bval=$('#tc-bval'), hval=$('#tc-hval'), rval=$('#tc-rval');\n  const svg=$('#tc-svg'), out=$('#tc-out');\n  const W=620,H=360,cx=310,cy=180,S=80;\n  function solve(A,B,H,R){\n    // (x-H)^2 + y^2 = R^2   and   x^2/A^2 + y^2/B^2 = 1\n    // ==> y^2 = R^2 - (x-H)^2  and  y^2 = B^2(1 - x^2/A^2)\n    // equate: R^2 - (x-H)^2 = B^2 - B^2 x^2 / A^2\n    // ==> (-1 + B^2/A^2) x^2 + 2H x + (R^2 - H^2 - B^2) = 0\n    const p2 = -1 + B*B/(A*A);\n    const p1 = 2*H;\n    const p0 = R*R - H*H - B*B;\n    // quartic total: each real x yields up to 2 y's\n    let xs;\n    if(Math.abs(p2) < 1e-8){\n      if(Math.abs(p1) < 1e-8) xs=[]; else xs=[-p0/p1];\n    } else {\n      const disc = p1*p1 - 4*p2*p0;\n      if(disc < -1e-6) xs=[];\n      else if(disc < 1e-6) xs=[-p1/(2*p2)];\n      else { const s=Math.sqrt(disc); xs=[(-p1+s)/(2*p2),(-p1-s)/(2*p2)]; }\n    }\n    const pts=[];\n    for(const x of xs){\n      const y2 = R*R - (x-H)*(x-H);\n      if(y2 > 1e-6){\n        const y=Math.sqrt(y2);\n        pts.push([x,y]); pts.push([x,-y]);\n      } else if(y2 > -1e-6){\n        pts.push([x,0]);\n      }\n    }\n    return pts;\n  }\n  function draw(){\n    svg.innerHTML='';\n    const A=parseFloat(a.value), B=parseFloat(b.value);\n    const HH=parseFloat(h.value), R=parseFloat(r.value);\n    aval.textContent='a='+A.toFixed(2); bval.textContent='b='+B.toFixed(2);\n    hval.textContent='h='+HH.toFixed(2); rval.textContent='r='+R.toFixed(2);\n    // axes\n    svg.appendChild(SVG('line',{x1:20,y1:cy,x2:W-20,y2:cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)'}));\n    // ellipse\n    svg.appendChild(SVG('ellipse',{cx,cy,rx:A*S,ry:B*S,fill:'none',stroke:'var(--blue)','stroke-width':2}));\n    // circle\n    svg.appendChild(SVG('circle',{cx:cx+HH*S,cy,r:R*S,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // intersections\n    const pts = solve(A,B,HH,R);\n    for(const [x,y] of pts){\n      svg.appendChild(SVG('circle',{cx:cx+x*S,cy:cy-y*S,r:5,fill:'var(--green)',stroke:'var(--ink)','stroke-width':1.1}));\n    }\n    let msg;\n    const real = pts.length;\n    const complex = 4 - real;\n    msg = `real intersections in this affine view: ${real}\\n`\n        + `complex conjugate pairs (off the real plane): ${complex}\\n`\n        + `total in ℙ^2_ℂ with multiplicity: 4  (Bezout: 2 · 2).`;\n    out.textContent = msg;\n  }\n  [a,b,h,r].forEach(x=>x.addEventListener('input',draw));\n  draw();",
-            "hint": "dial parameters; intersection count is always 4",
-            "svgId": "tc-svg",
-            "viewBox": "0 0 620 360",
-            "readoutId": "tc-out"
+            "widgetId": "w-bz-hexagon",
+            "title": "Six points on a circle",
+            "hint": "drag the six points; opposite sides have the same colour; pink: the points where they meet",
+            "figure": "hexagon"
           }
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-twoconics"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Pascal's theorem: six conic points, three collinear lines</h3>\n<p>Pascal (1640, age 16) observed: if you inscribe a hexagon in any conic and extend its three pairs of opposite sides, the three intersection points are collinear. The line is called the <strong>Pascal line</strong> of the hexagon. This is a pure Bézout consequence: the six vertices are the $2\\cdot 3=6$ intersection points of the conic with a certain reducible cubic (a union of three lines), and Bézout forces the three \"extra\" intersections to lie on a common line.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "clickable-diagram",
-          "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-pascal",
-            "title": "Pascal's theorem",
-            "hint": "drag the angles; the three red points stay collinear",
-            "svgId": "pa-svg",
-            "svgViewBox": "0 0 620 380",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "380",
-            "svgTitle": "Pascal&#39;s theorem",
-            "outputId": "pa-out",
-            "layout": "svg-first",
-            "controlsLiteral": "    <label for=\"pa-th\">hexagon rotation =</label>\n    <input id=\"pa-th\" type=\"range\" min=\"0\" max=\"360\" step=\"1\" value=\"40\">\n    <button id=\"pa-shuffle\">randomize</button>",
-            "scriptBodyLiteral": "(function(){\n  const svg=$('#pa-svg'), th=$('#pa-th'), shuf=$('#pa-shuffle'), out=$('#pa-out');\n  const W=620,H=380,cx=310,cy=180,R=140;\n  let angles=[10,60,110,170,230,290];\n  function rotAll(d){ angles = angles.map(a => (a+d)%360); }\n  function lineInter(p1,p2,p3,p4){\n    // intersection of line p1-p2 with p3-p4\n    const [x1,y1]=p1,[x2,y2]=p2,[x3,y3]=p3,[x4,y4]=p4;\n    const den = (x1-x2)*(y3-y4) - (y1-y2)*(x3-x4);\n    if(Math.abs(den) < 1e-8) return null;\n    const t = ((x1-x3)*(y3-y4) - (y1-y3)*(x3-x4))/den;\n    return [x1 + t*(x2-x1), y1 + t*(y2-y1)];\n  }\n  function draw(){\n    svg.innerHTML='';\n    // conic (circle)\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--blue)','stroke-width':2}));\n    // compute six points\n    const base = parseFloat(th.value);\n    const A = angles.map(a => {\n      const rad = (a + base)*Math.PI/180;\n      return [cx + R*Math.cos(rad), cy + R*Math.sin(rad)];\n    });\n    // dots + labels\n    A.forEach((p,i)=>{\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:5,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n      const t=SVG('text',{x:p[0]+10,y:p[1]-10,'font-size':11,fill:'var(--yellow)'});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    });\n    // hexagon sides 1-2, 2-3, ..., 6-1\n    for(let i=0;i<6;i++){\n      const [u,v]=[A[i], A[(i+1)%6]];\n      svg.appendChild(SVG('line',{x1:u[0],y1:u[1],x2:v[0],y2:v[1],stroke:'var(--violet)','stroke-width':1,opacity:0.8}));\n    }\n    // the three opposite-side intersection points:\n    //   (1-2) ∩ (4-5),  (2-3) ∩ (5-6),  (3-4) ∩ (6-1)\n    const opps = [[0,1,3,4],[1,2,4,5],[2,3,5,0]];\n    const ips=[];\n    for(const [a1,a2,b1,b2] of opps){\n      // extend each side to a long line for drawing\n      const sideA1=A[a1], sideA2=A[a2], sideB1=A[b1], sideB2=A[b2];\n      // draw extended (dashed) lines\n      const ext = (p,q)=>{\n        const dx=q[0]-p[0], dy=q[1]-p[1];\n        return [[p[0]-1.2*dx,p[1]-1.2*dy],[q[0]+1.2*dx,q[1]+1.2*dy]];\n      };\n      const eA=ext(sideA1,sideA2), eB=ext(sideB1,sideB2);\n      svg.appendChild(SVG('line',{x1:eA[0][0],y1:eA[0][1],x2:eA[1][0],y2:eA[1][1],\n        stroke:'var(--violet)','stroke-width':0.8,'stroke-dasharray':'3 3',opacity:0.6}));\n      svg.appendChild(SVG('line',{x1:eB[0][0],y1:eB[0][1],x2:eB[1][0],y2:eB[1][1],\n        stroke:'var(--violet)','stroke-width':0.8,'stroke-dasharray':'3 3',opacity:0.6}));\n      const ip = lineInter(sideA1,sideA2,sideB1,sideB2);\n      if(ip) ips.push(ip);\n    }\n    // Pascal line through the three intersections\n    let msg;\n    if(ips.length === 3){\n      for(const ip of ips){\n        svg.appendChild(SVG('circle',{cx:ip[0],cy:ip[1],r:6,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1.2}));\n      }\n      // fit a line through ips[0] and ips[2]; check ips[1] collinearity\n      const [p,q,rr] = ips;\n      const d = (q[0]-p[0])*(rr[1]-p[1]) - (q[1]-p[1])*(rr[0]-p[0]);\n      // draw line through p and rr extended\n      const dx=rr[0]-p[0], dy=rr[1]-p[1];\n      svg.appendChild(SVG('line',{x1:p[0]-2*dx,y1:p[1]-2*dy,x2:rr[0]+2*dx,y2:rr[1]+2*dy,\n        stroke:'var(--pink)','stroke-width':1.6}));\n      msg = `three opposite-side intersections (pink): always collinear.\\n`\n          + `collinearity residual det ≈ ${d.toFixed(2)} (would be 0 in exact arithmetic).\\n`\n          + `the pink line is the PASCAL LINE of this inscribed hexagon.`;\n    } else {\n      msg = 'some opposite sides are parallel — Pascal line is at infinity.';\n    }\n    out.textContent = msg;\n  }\n  th.addEventListener('input',draw);\n  shuf.addEventListener('click',()=>{\n    angles = Array.from({length:6},()=>Math.random()*360).sort((a,b)=>a-b);\n    draw();\n  });\n  draw();\n})();"
-          }
+          "html": "<div class=\"ok\"><strong>Theorem of Pascal (1640).</strong> Let $1,\\dots,6$ be six different points on a smooth conic, that is, on a smooth curve of degree $2$. Then the three points where opposite sides of the hexagon meet lie on one line.</div>\n<p><strong>Proof.</strong> Let $L_{12}$ be the linear form that vanishes on the line $12$, and so on. We take the first, third and fifth side together, and also the other three:</p>\n<p style=\"text-align:center\">$\\displaystyle A=L_{12}L_{34}L_{56},\\qquad B=L_{23}L_{45}L_{61} .$</p>\n<p>Both are forms of degree $3$, and both vanish at the six points. Both also vanish at the three points where opposite sides meet, because each pair of opposite sides has one side in $A$ and one in $B$. Now choose a seventh point $Q$ on the conic $C$. Each line meets $C$ in only two points, so $A(Q)\\ne0$ and $B(Q)\\ne0$. Hence there is a number $\\lambda$ for which $D=A-\\lambda B$ vanishes at $Q$.</p>\n<p>The cubic $D=0$ and the conic have seven common points, but $3\\cdot2=6$. Also $D\\ne0$, because $A$ and $B$ vanish on different lines. So they have a common component. The conic is irreducible, and so $D=C\\cdot L$ with a linear form $L$. The three points lie on $D=0$. They do not lie on $C$, because a side meets $C$ only in its two ends. So they lie on the line $L=0$. $\\square$</p>\n<p>The same trick gives a fact about singular points. An irreducible cubic has <strong>at most one singular point</strong>: a line through two of them would meet the cubic with the multiplicity at least $2+2=4\\gt3$, so the line would be a component of the cubic.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pascal"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Cubic meets line: $3\\cdot 1 = 3$ and the chord–tangent law</h3>\n<p>A smooth cubic $C\\subset\\mathbb{P}^2$ meets a line $L$ in exactly $3$ points counted with multiplicity. This is the Bézout fact that makes the chord–tangent law on an <a href=\"./elliptic-curves.html\">elliptic curve</a> lawful: given two points $P,Q\\in C(k)$, the line through them meets $C$ in a uniquely determined third point $R$, and the group operation is defined by reflecting $R$ about the identity.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-cubic",
-          "slug": "clickable-diagram",
-          "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-cubic",
-            "title": "Chord–tangent on a cubic",
-            "hint": "move the two points; Bezout forces the third",
-            "svgId": "cu-svg",
-            "svgViewBox": "0 0 620 420",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "420",
-            "svgTitle": "Chord–tangent on a cubic",
-            "outputId": "cu-out",
-            "layout": "svg-first",
-            "controlsLiteral": "    <label for=\"cu-xp\">$x_P =$</label>\n    <input id=\"cu-xp\" type=\"range\" min=\"-1.5\" max=\"2.5\" step=\"0.02\" value=\"-0.8\">\n    <span id=\"cu-xpv\" class=\"small\"></span>\n    <label for=\"cu-xq\">$x_Q =$</label>\n    <input id=\"cu-xq\" type=\"range\" min=\"-1.5\" max=\"2.5\" step=\"0.02\" value=\"1.2\">\n    <span id=\"cu-xqv\" class=\"small\"></span>\n    <label for=\"cu-bp\">branch $P$:</label>\n    <select id=\"cu-bp\"><option value=\"1\">upper</option><option value=\"-1\">lower</option></select>\n    <label for=\"cu-bq\">branch $Q$:</label>\n    <select id=\"cu-bq\"><option value=\"1\">upper</option><option value=\"-1\" selected>lower</option></select>",
-            "scriptBodyLiteral": "(function(){\n  const xp=$('#cu-xp'), xq=$('#cu-xq'), bp=$('#cu-bp'), bq=$('#cu-bq');\n  const xpv=$('#cu-xpv'), xqv=$('#cu-xqv');\n  const svg=$('#cu-svg'), out=$('#cu-out');\n  // S fits the curve's highest point on the sliders' range, y = √f(2.5) ≈ 3.76.\n  const W=620,H=420,cx=200,cy=210,S=52;\n  // curve: y^2 = x^3 - x + 1 (smooth elliptic)\n  function f(x){ return x*x*x - x + 1; }\n  function y_of(x, branch){\n    const v = f(x);\n    if(v < 0) return null;\n    return branch*Math.sqrt(v);\n  }\n  function cubicRootSum(slope,inter){\n    // line y = m x + c meets y^2 = x^3 - x + 1\n    // ==> x^3 - x + 1 - (mx+c)^2 = 0\n    // ==> x^3 - m^2 x^2 - (1 + 2mc) x + (1 - c^2) = 0\n    // sum of roots = m^2\n    return slope*slope;\n  }\n  function draw(){\n    svg.innerHTML='';\n    // axes\n    svg.appendChild(SVG('line',{x1:20,y1:cy,x2:W-20,y2:cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)'}));\n    // cubic sampled\n    const pathU=[], pathL=[];\n    for(let i=0;i<=600;i++){\n      const x = -2 + 4.5*i/600;\n      const v = f(x);\n      if(v < 0) continue;\n      const yy = Math.sqrt(v);\n      pathU.push([cx+x*S, cy-yy*S]);\n      pathL.push([cx+x*S, cy+yy*S]);\n    }\n    const toD = (pts)=> pts.length? 'M'+pts.map(p=>p[0]+' '+p[1]).join(' L ') : '';\n    svg.appendChild(SVG('path',{d:toD(pathU),fill:'none',stroke:'var(--blue)','stroke-width':2}));\n    svg.appendChild(SVG('path',{d:toD(pathL),fill:'none',stroke:'var(--blue)','stroke-width':2}));\n\n    const xP = parseFloat(xp.value), xQ = parseFloat(xq.value);\n    const brP = parseInt(bp.value,10), brQ = parseInt(bq.value,10);\n    xpv.textContent = 'xP='+xP.toFixed(2);\n    xqv.textContent = 'xQ='+xQ.toFixed(2);\n    const yP = y_of(xP, brP), yQ = y_of(xQ, brQ);\n    let msg;\n    if(yP === null || yQ === null){\n      msg = 'one of the chosen x values is off the real curve — slide it back.';\n      out.textContent = msg;\n      return;\n    }\n    // plot P, Q\n    const P=[cx+xP*S, cy-yP*S], Q=[cx+xQ*S, cy-yQ*S];\n    svg.appendChild(SVG('circle',{cx:P[0],cy:P[1],r:6,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n    svg.appendChild(SVG('circle',{cx:Q[0],cy:Q[1],r:6,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n    // A point near the top edge is labelled below itself.\n    const lblY = (pt) => pt[1] < 22 ? pt[1]+20 : pt[1]-10;\n    svg.appendChild(SVG('text',{x:P[0]+10,y:lblY(P),'font-size':12,fill:'var(--yellow)'})).textContent='P';\n    svg.appendChild(SVG('text',{x:Q[0]+10,y:lblY(Q),'font-size':12,fill:'var(--yellow)'})).textContent='Q';\n\n    let slope, inter, xR, yR;\n    if(Math.abs(xP - xQ) < 1e-3){\n      // tangent line: y^2 = f(x) ==> 2 y y' = f'(x) ==> slope = f'(xP)/(2 yP)\n      const fp = 3*xP*xP - 1;\n      slope = fp / (2*yP);\n      inter = yP - slope*xP;\n      xR = slope*slope - 2*xP; // from cubic root sum\n    } else {\n      slope = (yQ - yP)/(xQ - xP);\n      inter = yP - slope*xP;\n      xR = slope*slope - xP - xQ;\n    }\n    yR = slope*xR + inter;\n    // draw line (extended)\n    const xL=-2.2, xH=2.8;\n    svg.appendChild(SVG('line',{x1:cx+xL*S,y1:cy-(slope*xL+inter)*S,x2:cx+xH*S,y2:cy-(slope*xH+inter)*S,\n      stroke:'var(--pink)','stroke-width':1.6}));\n    // Near a vertical chord R runs far off; it then waits hollow at the frame's edge.\n    const Rx = cx+xR*S, Ry = cy-yR*S, mg = 12;\n    const Rq = [Math.max(mg, Math.min(W-mg, Rx)), Math.max(mg, Math.min(H-mg, Ry))];\n    const Rin = Rq[0] === Rx && Rq[1] === Ry;\n    svg.appendChild(SVG('circle',{cx:Rq[0],cy:Rq[1],r:6,fill:Rin ? 'var(--green)' : 'none',stroke:Rin ? 'var(--ink)' : 'var(--green)','stroke-width':Rin ? 1.2 : 2}));\n    const Rend = Rq[0] > W - 120;\n    svg.appendChild(SVG('text',{x:Rq[0] + (Rend ? -10 : 10),y:Rq[1] + (Rq[1] < 30 ? 22 : -10),'font-size':12,fill:'var(--green)','text-anchor':Rend ? 'end' : 'start'})).textContent = Rin ? 'R = −(P + Q)' : 'R is off the plot';\n\n    msg = `P = (${xP.toFixed(3)}, ${yP.toFixed(3)})\\n`\n        + `Q = (${xQ.toFixed(3)}, ${yQ.toFixed(3)})\\n`\n        + `line through P,Q:  y = ${slope.toFixed(3)} x + ${inter.toFixed(3)}\\n`\n        + `bezout forces a THIRD intersection with the cubic:\\n`\n        + `R = (${xR.toFixed(3)}, ${yR.toFixed(3)})\\n\\n`\n        + `the group law sends P + Q = −R  (reflect across x-axis).`;\n    out.textContent = msg;\n  }\n  [xp,xq,bp,bq].forEach(e=>e.addEventListener('input',draw));\n  draw();\n})();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cubic"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<h3>Cubic meets cubic: $3\\cdot 3 = 9$ — and the nine-point miracle</h3>\n<p>Two cubics meet in nine points. This count is the engine behind a classical theorem of Chasles/Cayley–Bacharach:</p>\n\n<div class=\"ok\"><strong>Cayley–Bacharach (special case).</strong> If two cubics $C_1, C_2\\subset\\mathbb{P}^2$ meet in nine distinct points, and if a third cubic $C_3$ passes through eight of those nine, then $C_3$ passes through the ninth.</div>\n\n<p>Applied to a single smooth cubic $E$ (an <a href=\"./elliptic-curves.html\">elliptic curve</a>), this gives the <em>associativity</em> of the chord–tangent group law: $(P+Q)+R = P+(Q+R)$ is a statement about three cubics (each a union of three lines) sharing nine points. The proof of associativity is an elegant Bézout argument, and nothing less would work.</p>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -380,7 +305,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cayleybach\">\n<h2>7. Cayley–Bacharach and the associativity miracle</h2>\n\n<p>The cubic-meets-cubic count of §6 hides a surprisingly rigid combinatorial phenomenon: given any nine points that appear as the common zeros of two cubics, almost every cubic that contains eight of them automatically contains the ninth. Made precise, this is the Cayley–Bacharach theorem, and it is the engine behind associativity of the elliptic-curve group law.</p>\n\n<div class=\"ok\"><strong>Cayley–Bacharach (classical form).</strong> Let $C_1, C_2\\subset \\mathbb{P}^2$ be plane cubics meeting transversely in nine distinct points $\\{P_1,\\dots,P_9\\}$. Then every cubic $C_3$ passing through $P_1,\\dots,P_8$ also passes through $P_9$.</div>\n\n<p>The dimension count that proves this is itself a Bézout bookkeeping exercise. The space of cubics in $\\mathbb{P}^2$ has projective dimension $\\binom{3+2}{2}-1=9$. Passing through one prescribed point is one linear condition, so eight points impose eight linear conditions — yielding at least a $\\mathbb{P}^1$-family of cubics. The pencil $\\lambda C_1 + \\mu C_2$ (with $[\\lambda:\\mu]\\in\\mathbb{P}^1$) sits inside that family. Any ninth linear condition on the pencil is either identically satisfied or cuts out a unique cubic; Bézout's $3\\cdot 3=9$ count ensures that $P_9$ is already in the base locus, so the condition is tautological.</p>\n\n<p>The miracle pays off on any smooth cubic $E\\subset \\mathbb{P}^2$. Define the chord–tangent addition by choosing a point $O\\in E$ and setting\n$$P + Q \\;=\\; O \\ast (P\\ast Q),$$\nwhere $X\\ast Y$ is the \"third intersection of line $\\overline{XY}$ with $E$.\" Commutativity is obvious and the existence of identities and inverses is a short chase. Associativity — which in any other construction would be a nightmare — pops out of Cayley–Bacharach by applying it to three line-triples assembled from $P,Q,R$ and their partial sums. Nine points, eight of which force the ninth: the associativity identity $(P+Q)+R = P+(Q+R)$ falls out as \"the ninth point.\"</p>\n\n<p>A less geometric but equally useful corollary: if a plane cubic passes through eight of the nine flexes of a smooth cubic, it passes through the ninth. The nine flex points form a $(\\mathbb{Z}/3)^2$-subgroup of $E$, and Cayley–Bacharach is the statement that this subgroup is determined by any eight of its nine points — a rigidity one does not expect from the linear algebra alone.</p>\n\n<div class=\"note\"><strong>Generalizations.</strong> Cayley–Bacharach extends to curves of degrees $d, d$ meeting in $d^2$ points: any curve of degree $2d-3$ through $d^2-1$ of them passes through the last one. It is the first instance of a much larger pattern — \"residual intersection\" in modern intersection theory — and one of the reasons $de$ is not just a count but a robust algebraic constraint.</div>\n\n"
+          "html": "<section id=\"cayleybach\">\n<h2>7. Eight points and a ninth one</h2>\n<p>Two cubics have $3\\cdot3=9$ common points. Can we choose nine points freely? The forms of degree $3$ in three variables have $10$ coefficients. A point gives one linear condition for the coefficients. So through any nine points there is at least one cubic, and we expect only one. If the nine points lie on two different cubics, then their position must be special.</p>\n<p>The figure starts with the cubics $x^3-x=0$ and $y^3-y=0$. Each of them consists of three lines, and they meet in nine points. We look at all cubics through eight of them.</p>"
         },
         {
           "type": "raw",
@@ -388,28 +313,25 @@
         },
         {
           "type": "widget",
-          "slug": "bezout-cayley-bacharach",
+          "slug": "bezout-planes",
           "params": {
-            "widgetId": "w-bezout-cayley-bacharach",
-            "title": "Cayley–Bacharach: eight points force the ninth",
-            "hint": "Click the grid points to impose them; ringed points are forced onto every cubic through your set."
+            "widgetId": "w-bz-pencil",
+            "title": "A cubic through eight points",
+            "hint": "drag $Q$; green: the cubic through the eight blue points and $Q$; pink: the ninth point",
+            "figure": "pencil"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-bezout-cayley-bacharach"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem of Cayley and Bacharach (for cubics).</strong> Let the cubics $F=0$ and $G=0$ meet in nine different points $P_1,\\dots,P_9$. Then each cubic through $P_1,\\dots,P_8$ also goes through $P_9$.</div>\n<p><strong>Proof.</strong> We show that the forms of degree $3$ that vanish at $P_1,\\dots,P_8$ are exactly the combinations $\\alpha F+\\beta G$. All of these vanish at $P_9$. By Bézout, no four of the nine points lie on a line and no seven on a conic: otherwise $F$ and $G$ would have a common component. Two consequences:</p>\n<ul>\n<li>Through five of the points there is exactly one conic. There is one, because forms of degree $2$ have $6$ coefficients. Two different conics with five common points share a line. Outside of this line they have at most one common point, so four of the points would lie on the line.</li>\n<li>Suppose that there is a cubic form $H$ through the eight points that is not a combination of $F$ and $G$. Then the combinations of $F,G,H$ form a space of dimension $3$. So for any two further points $B$ and $C$ there is a combination $K\\ne0$ that vanishes at $B$ and $C$ too.</li>\n</ul>\n<p>We lead this to a contradiction in three steps.</p>\n<p><em>No three of the eight points lie on a line.</em> Suppose that $P_1,P_2,P_3$ lie on the line $\\ell$. Let $\\sigma$ be the conic through the other five. Choose $B$ on $\\ell$, and $C$ neither on $\\ell$ nor on $\\sigma$. Then $K=0$ has four points in common with $\\ell$, so it contains $\\ell$. The rest is a conic through $P_4,\\dots,P_8$, at least if none of these lies on $\\ell$, and that is so because no four points lie on a line. So the rest is $\\sigma$. But then $K$ does not vanish at $C$.</p>\n<p><em>No six of the eight points lie on a conic.</em> Suppose that $P_1,\\dots,P_6$ lie on the conic $\\sigma$. If $\\sigma$ consisted of two lines, then three of the points would lie on one of them, so $\\sigma$ is irreducible. Choose $B$ on $\\sigma$, and $C$ neither on $\\sigma$ nor on the line through $P_7$ and $P_8$. Now $K=0$ has seven points in common with $\\sigma$, so it contains $\\sigma$. The rest is a line, and it contains $P_7$ and $P_8$, since these do not lie on $\\sigma$. Again $K$ does not vanish at $C$.</p>\n<p><em>The end.</em> Let $\\ell$ be the line through $P_1$ and $P_2$, and $\\sigma$ the conic through $P_3,\\dots,P_7$. Choose $B$ and $C$ on $\\ell$. Then $K=0$ contains $\\ell$, and the rest is a conic through $P_3,\\dots,P_7$, so it is $\\sigma$. But $P_8$ lies neither on $\\ell$ nor on $\\sigma$, and $K$ vanishes at $P_8$. This is the contradiction. $\\square$</p>\n<p>In the second step we used that seven of the nine points never lie on a conic: so if six of the eight lie on $\\sigma$, then $P_7$ and $P_8$ do not.</p>\n<p><strong>Application.</strong> On a smooth cubic $E$ a line through two points meets $E$ in a third one. This gives the addition of points on an <a href=\"./elliptic-curves.html#group\">elliptic curve</a>. The difficult part is the law $(P+Q)+R=P+(Q+R)$. One takes two cubics that consist of three lines each, and these lines contain $P,Q,R$ and their sums. Eight of the nine common points lie on $E$. So the ninth one does, and it is the point where both sides of the law meet. The details are on the page on <a href=\"./elliptic-curves.html#associativity\">elliptic curves</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -418,7 +340,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -427,7 +361,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"higherdim\">\n<h2>8. Bézout in higher dimensions</h2>\n\n<p>Bézout's $\\mathbb{P}^2$ theorem is the shadow of a more general intersection-theoretic statement in $\\mathbb{P}^n$. The cleanest formulation:</p>\n\n<div class=\"ok\"><strong>Theorem (Bézout in $\\mathbb{P}^n$).</strong> Let $H_1,\\dots,H_n\\subset \\mathbb{P}^n_k$ be hypersurfaces of degrees $d_1,\\dots,d_n$, defined over an algebraically closed field $k$, meeting in a zero-dimensional set $Z$. Then\n$$\\sum_{P\\in Z} \\mathrm{length}_{\\mathcal{O}_{\\mathbb{P}^n,P}}\\!\\bigl(\\mathcal{O}_{\\mathbb{P}^n,P}/(f_1,\\dots,f_n)\\bigr) \\;=\\; d_1 d_2 \\cdots d_n.$$\n</div>\n\n<p>The $\\mathbb{P}^2$ theorem is the case $n=2$, where \"length\" collapses to $\\dim_k$. For $n=3$, three surfaces of degrees $d_1,d_2,d_3$ meet in $d_1 d_2 d_3$ points counted with multiplicity — e.g., three generic quadrics in $\\mathbb{P}^3$ meet in $2\\cdot 2\\cdot 2=8$ points. The key hypotheses are the same as in $\\mathbb{P}^2$: algebraically closed field, projective ambient, and count with multiplicity; and the same hypothesis needs stating anew — the intersection must be <em>zero-dimensional</em>, i.e. the $H_i$ must meet <em>properly</em>. If any two hypersurfaces share a positive-dimensional component, the total count is infinite.</p>\n\n<p>The modern formulation recasts this as a computation in the Chow ring $A^{\\ast}(\\mathbb{P}^n) = \\mathbb{Z}[H]/(H^{n+1})$, where $H$ is the hyperplane class. A hypersurface of degree $d_i$ has class $d_i H$, so\n$$[H_1]\\cdot [H_2]\\cdots [H_n] \\;=\\; d_1 d_2 \\cdots d_n \\cdot H^n \\;=\\; d_1 d_2 \\cdots d_n\\cdot [\\text{pt}].$$\nThe intersection pairing on Chow classes reproduces Bézout without mentioning polynomials.</p>\n\n<p>Two variations are useful. First, if the subvarieties have complementary codimensions summing to $n$ but are not cut out by single equations, the Chow-theoretic count still works via degrees of the subvarieties. Second, for positive-dimensional intersections, the right generalization is Fulton–MacPherson intersection theory, which attaches a well-defined <em>excess intersection class</em> supported on the intersection.</p>\n\n<div class=\"note\"><strong>Why the passage to $\\mathbb{P}^n$ is gentle.</strong> None of the three refinements from §2 change meaning: projectivize, take $\\bar k$, count length. What gets genuinely more subtle is the <em>proper intersection</em> hypothesis — in higher dimensions it is much easier for two subvarieties to share an excess component, and the naïve sum of local lengths can be infinite even when the degrees are small. A typical fix is to perturb (move one of the cycles to a rationally equivalent one in general position), which is what the Chow ring formalizes.</div>\n\n"
+          "html": "<section id=\"higherdim\">\n<h2>8. More dimensions</h2>\n<p>In $\\mathbb P^3$ three surfaces should meet in finitely many points. And how does a <em>curve</em> in space meet a surface? A curve in space is usually not given by a single equation. We define its degree by counting: the <strong>degree</strong> of a curve is the number of its common points with a general plane.</p>\n<p>The figure shows the <strong>twisted cubic</strong>, the curve of the points $(t,t^2,t^3)$, with the plane $z=a+bx+cy$.</p>"
         },
         {
           "type": "raw",
@@ -435,22 +369,26 @@
         },
         {
           "type": "widget",
-          "slug": "bezout-higherdim",
+          "slug": "bezout-planes",
           "params": {
-            "widgetId": "w-bezout-higherdim",
-            "title": "Bézout in higher dimensions: the product of degrees",
-            "hint": "Choose n and the degrees; the count is ∏dᵢ, one line in the Chow ring.",
-            "maxN": 4,
-            "maxDegree": 4
+            "widgetId": "w-bz-twist",
+            "title": "A curve in space and a plane",
+            "hint": "choose the plane $z=a+bx+cy$; blue: the curve, seen along the $y$-axis; yellow: the points of the plane with $y=x^2$; pink: common points",
+            "figure": "twist",
+            "controls": "<div class=\"row\"><label for=\"bh-a\">$a$</label><input id=\"bh-a\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"bh-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"bh-b\">$b$</label><input id=\"bh-b\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The number b\"><span id=\"bh-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"bh-c\">$c$</label><input id=\"bh-c\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number c\"><span id=\"bh-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-bezout-higherdim"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem of Bézout in $\\mathbb P^n$.</strong> Let $F_1,\\dots,F_n$ be forms of the degrees $d_1,\\dots,d_n$ in $n+1$ variables. If they have only finitely many common zeros in $\\mathbb P^n(\\mathbb C)$, then\n<p style=\"text-align:center\">$\\displaystyle \\sum_P\\dim_{\\mathbb C}\\mathcal O_P/(F_1,\\dots,F_n)=d_1d_2\\cdots d_n .$</p></div>\n<p>For example three general surfaces of degree $2$ in $\\mathbb P^3$ meet in $8$ points. The proof is similar to that of section 5: we count the dimensions of spaces of forms, and add one equation after the other.</p>\n<p><strong>The condition is essential.</strong> The twisted cubic lies on three surfaces of degree $2$:</p>\n<p style=\"text-align:center\">$\\displaystyle y=x^2,\\qquad z=xy,\\qquad xz=y^2 .$</p>\n<p>All points $(t,t^2,t^3)$ satisfy the three equations. So these surfaces do not meet in $8$ points but in infinitely many, although there are three equations in a space of dimension three.</p>\n<p>Two of them already show an interesting count. The surfaces $YW=X^2$ and $ZW=XY$, where $W=0$ is the plane at infinity, meet in a curve of degree $2\\cdot2=4$. The twisted cubic has the degree $3$. The rest is a line, the line $X=W=0$ at infinity: $4=3+1$.</p>\n<p>In <a href=\"./intersection-theory-chow.html#intersection-product\">intersection theory</a> all this becomes one line. Each subset of $\\mathbb P^n$ that is given by equations has a class, and a surface or hypersurface of degree $d$ has the class $dH$, where $H$ is the class of a hyperplane. The class of $n$ hypersurfaces together is the product $d_1H\\cdots d_nH=d_1\\cdots d_nH^n$, and $H^n$ is the class of a point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -459,11 +397,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#examples\">Calabi–Yau manifolds</a> · Examples: elliptic curves, K3, the quintic</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -472,7 +418,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>9. Applications and forward references</h2>\n\n<h3>Why Bézout enables elliptic-curve arithmetic</h3>\n<p>The three numerical miracles Bézout makes possible:</p>\n<ul>\n  <li><strong>Third-point determination.</strong> A line meets a cubic in three points counted with multiplicity — so given any two of those points, the third is determined. This is the entire basis of the chord–tangent construction.</li>\n  <li><strong>Associativity.</strong> A $9$-point Bézout count combined with Cayley–Bacharach converts the pictorial \"rotate and reflect\" into a genuine abelian-group law.</li>\n  <li><strong>Finiteness of torsion over number fields.</strong> The $n$-torsion of $E$ is cut out inside $E\\times E$ by polynomial equations whose combined Bézout degree bounds its size — you end up with $|E[n]|=n^2$ over $\\overline{\\mathbb{Q}}$.</li>\n</ul>\n\n<h3>Degeneracy scales the count, never invalidates it</h3>\n<p>If one of the curves degenerates (becomes singular, reducible, or gains a common component), the intersection numbers redistribute but the total is preserved by continuity in the space of curves of a given degree. This is the first glimpse of <em>deformation invariance</em> of intersection numbers — a cornerstone of modern <a href=\"./schemes.html\">scheme-theoretic</a> intersection theory.</p>\n\n<h3>Local-to-global: where $I_P$ really comes from</h3>\n<p>The equation\n$$I_P(C,D) = \\dim_k\\bigl(\\mathcal{O}_{\\mathbb{P}^2,P}/(f,g)\\bigr)$$\nis the local length of an intersection, and the Bézout theorem says the <em>global</em> intersection \"length\" is a topological–algebraic constant $de$. This pattern — local lengths summing to a degree — generalizes in two directions: to higher-dimensional intersections in $\\mathbb{P}^n$ (with Chow groups and the intersection pairing from <a href=\"./homological.html\">homological algebra</a>) and to the theory of schemes, where the fibre of $V(f)\\cap V(g)$ over the base becomes a structured sheaf whose stalk-by-stalk length is the local multiplicity; see <a href=\"./sheaves.html\">sheaves</a> and <a href=\"./sheaf-cohomology.html\">sheaf cohomology</a>.</p>\n\n<h3>The view from algebraic geometry</h3>\n<ul>\n  <li>Bézout computes $\\int_{\\mathbb{P}^2}[C]\\cdot[D]$ in the Chow ring $A^*(\\mathbb{P}^2)=\\mathbb{Z}[H]/(H^3)$, with $[C]=d\\,H$ and $[D]=e\\,H$, so $[C]\\cdot[D]=de\\,H^2=de\\cdot[\\text{pt}]$.</li>\n  <li>In <a href=\"./schemes.html\">scheme-theoretic</a> language the count is $\\dim_k H^0(\\mathbb{P}^2,\\mathcal{O}/(F,G))$, a sheaf cohomology calculation.</li>\n  <li>For smooth curves in higher $\\mathbb{P}^n$ one uses <em>degree</em> of the ideal sheaf instead of degree of a polynomial — Bézout is the $\\mathbb{P}^2$ shadow of Hilbert–Samuel multiplicity.</li>\n</ul>\n\n<h3>What's next</h3>\n<p>Bézout is the gateway: once intersection numbers are well defined on $\\mathbb{P}^2$ you can build the group law on cubics (<a href=\"./elliptic-curves.html\">elliptic curves</a>) and study degenerations (<a href=\"./singular-cubics-reduction.html\">singular cubics and reduction</a>). In number-theoretic direction, the chord–tangent law on a cubic over $\\mathbb{Q}_p$ is the entry to <a href=\"./p-adic-numbers.html\">$p$-adic</a> arithmetic of elliptic curves, and the analytic avatar is the theory of <a href=\"./modular-forms.html\">modular forms</a> and <a href=\"./dirichlet-series-euler-products.html\">Dirichlet series</a> attached to $E/\\mathbb{Q}$. For the projective setup underpinning all of this, see the foundational <a href=\"./projective-plane.html\">projective plane</a> page; for the commutative-algebra engine behind intersection multiplicity, see <a href=\"./commutative-algebra.html\">commutative algebra</a>.</p>\n\n<div class=\"note\"><strong>Takeaway.</strong> Bézout's theorem is not a curiosity about conics. It is the first theorem that says geometry in $\\mathbb{P}^2$ behaves like the algebra of $k[x,y,z]$ — and it converts the intuitive \"count of intersections\" into a robust invariant that is at the heart of everything from elliptic curves to <a href=\"./frobenius-and-reciprocity.html\">Frobenius reciprocity</a> in <a href=\"./algebraic-number-theory.html\">number theory</a>.</div>\n</section>\n"
+          "html": "<section id=\"applications\">\n<h2>9. What we can do with it</h2>\n<p>Some more consequences of the theorem, all with short proofs.</p>\n<p><strong>Smooth curves are irreducible.</strong> Let a projective plane curve consist of two parts, $F=GH$. By Bézout there is a point with $G=H=0$. At this point all partial derivatives of $GH$ vanish, so the curve is singular there. Hence a smooth projective plane curve cannot consist of two parts. In the affine plane this is false: two parallel lines are smooth.</p>\n<p><strong>The number of singular points is bounded.</strong> An irreducible curve of degree $d\\ge2$ has at most $\\frac{(d-1)(d-2)}2$ singular points. Suppose that there is one more. The forms of degree $d-2$ have $\\frac{d(d-1)}2$ coefficients, so there is a curve of degree $d-2$ through any $\\frac{d(d-1)}2-1$ points. We choose the $\\frac{(d-1)(d-2)}2+1$ singular points and $d-3$ further points of the curve. For $d\\ge3$ the multiplicities have at least the sum</p>\n<p style=\"text-align:center\">$\\displaystyle 2\\Bigl(\\frac{(d-1)(d-2)}2+1\\Bigr)+(d-3)=d(d-2)+1 .$</p>\n<p>This is more than $d(d-2)$, a contradiction. For $d=2$ the bound is $0$: an irreducible conic is smooth, because a line through a singular point and a second point of the conic would meet it at least $2+1=3$ times. For $d=3$ and $d=4$ the bound gives $1$ and $3$ singular points.</p>\n<p><strong>Inflection points.</strong> The points of a smooth cubic $F=0$ where the tangent meets the curve three times are its common points with the Hessian, the determinant of the second derivatives of $F$. This determinant has the degree $3$ again. All common points have the multiplicity $1$, so there are $3\\cdot3=9$ inflection points over $\\mathbb C$. At most three of them are real.</p>\n<p><strong>The number does not change.</strong> If we move two curves, then the common points move, come together or run to infinity. But the sum of the multiplicities stays the same. Many invariants in geometry have this property. In topology the sum is the <a href=\"./cohomology-and-duality.html\">product of two homology classes</a>, and there we may even bend the curves.</p>\n<p>Where to go on: the <a href=\"./elliptic-curves.html\">elliptic curves</a> use the theorem for cubics, <a href=\"./tropical-geometry.html#trop-bezout\">tropical geometry</a> has a version in which we can see all multiplicities, and <a href=\"./real-algebraic-geometry.html#ovals\">real algebraic geometry</a> uses it to restrict the position of ovals.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -26,6 +26,8 @@
   font-family: inherit; white-space: nowrap; line-height: 1.3; user-select: none;
   text-shadow: 0 0 2px var(--panel), 0 0 2px var(--panel), 0 0 3px var(--panel);
 }
+/* Dark text on a filled dot or cell stands on a known background already. */
+.mv-board .JXGtext[style*="--on-accent"] { text-shadow: none; }
 .mv-board .mv-tick { position: absolute; transform: translate(-50%, -50%); color: var(--mute); font-size: 12px; pointer-events: none; }
 .mv-board .mv-label { font-size: 13px; }
 

@@ -99,6 +99,21 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Bézout's theorem, on the teaching patterns.
+    page: 'bezout.html',
+    interact: [
+      { widget: 'w-bz-line', drag: '#w-bz-line-board [data-key="t"]', by: [0, -40] },
+      { widget: 'w-bz-escape', range: '#bb-s' },
+      { widget: 'w-bz-contact', click: '#bc-c [data-v="n"]' },
+      { widget: 'w-bz-shadow', range: '#bd-c' },
+      { widget: 'w-bz-conics', drag: '#w-bz-conics-board [data-key="c"]', by: [-40, 0] },
+      { widget: 'w-bz-hexagon', drag: '#w-bz-hexagon-board [data-key="p3"]', by: [0, 50] },
+      { widget: 'w-bz-pencil', drag: '#w-bz-pencil-board [data-key="q"]', by: [-60, 0] },
+      { widget: 'w-bz-twist', range: '#bh-b' },
+    ],
+    quiz: 'bezout-theorem-core',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
@@ -1519,14 +1534,6 @@ const PAGES = [
       { widget: 'w-bm', click: '#bm-s [data-v=half]', verify: goalState('met') },
     ],
     quiz: 'sample-spaces-events',
-  },
-  {
-    // Algebraic geometry. Second katex-select page (resultant explorer).
-    page: 'bezout.html',
-    interact: [
-      { widget: 'w-res', kselect: true },
-      { widget: 'w-linecircle', range: '#lc-t' },
-    ],
   },
   {
     // Measure theory, on the teaching patterns: strips, atoms, tiles, staircases, moving boxes,
