@@ -48,11 +48,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./functional-analysis.html#bounded\">Bounded operators and adjoints</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -95,7 +95,7 @@
         },
         {
           "type": "raw",
-          "html": "<p>Here $L$ does not depend on $x$. Then there is a shortcut: for each solution of the equation the quantity</p>\n<p style=\"text-align:center\">$\\displaystyle u'L_{u'}-L$</p>\n<p>is constant. Take its derivative, use the equation, and everything cancels. For the slide this gives $y(1+y'^2)=2r$ with a constant $r$. The solution is the <strong>cycloid</strong> $x=r(t-\\sin t)$, $y=r(1-\\cos t)$. This is the curve of a point on a rolling wheel with radius $r$.</p>\n<p>In mechanics $x$ is the time, and the constant quantity is the energy. Each symmetry of the Lagrangian gives a constant quantity. This is <a href=\"./hamiltonians-classical-mechanics.html#noether\">Noether's theorem</a>.</p>"
+          "html": "<p>Here $L$ does not depend on $x$. Then there is a shortcut: for each solution of the equation the quantity</p>\n<p style=\"text-align:center\">$\\displaystyle u'L_{u'}-L$</p>\n<p>is constant. Take its derivative, use the equation, and everything cancels. For the slide this gives $y(1+y'^2)=2r$ with a constant $r$. The solution is the <strong>cycloid</strong> $x=r(t-\\sin t)$, $y=r(1-\\cos t)$. This is the curve of a point on a rolling wheel with radius $r$.</p>\n<p>In mechanics $x$ is the time, and the constant quantity is the energy. Each continuous family of symmetries of the Lagrangian, such as all shifts in time, gives a constant quantity. This is <a href=\"./hamiltonians-classical-mechanics.html#noether\">Noether's theorem</a>.</p>"
         },
         {
           "type": "raw",
@@ -109,10 +109,6 @@
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -149,7 +145,7 @@
           "params": {
             "widgetId": "w-vm-wave",
             "title": "Is the resting path the minimum?",
-            "hint": "drag the point $(a,b)$ and change the time $T$; green: positive action, pink: negative action; the unit of the action is $\\frac{\\pi}{4}$",
+            "hint": "drag the point $(a,b)$ and change the time $T$; green: positive action, pink: negative action; on some lines the action is $0$; the unit of the action is $\\frac{\\pi}{4}$",
             "figure": "wave",
             "controls": "<div class=\"row\"><label for=\"vm-l\">$T$</label><input id=\"vm-l\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The time T\"><span id=\"vm-l-v\" class=\"small\"></span></div>"
           }
@@ -213,7 +209,7 @@
         },
         {
           "type": "raw",
-          "html": "<p>What went wrong? The zigzags come near to the function $0$, but their values don't come near to $J(0)=1$. In the limit the slopes $1$ and $-1$ average to $0$, and $0$ is expensive. If $L$ is <strong>convex</strong> in $u'$, an average never costs more than its parts. This is the key.</p>\n<div class=\"ok\"><strong>Theorem (Tonelli).</strong> Let $L(x,u,p)$ be smooth and convex in $p$, and let $L\\ge c|p|^q-C$ with constants $q\\gt1$ and $c\\gt0$. Then $J$ has a minimum among the functions with given values at both ends.</div>\n<p>\"Functions\" means here functions with a weak derivative in $L^q$. They form a <a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev space</a>. The proof is called the <strong>direct method</strong>, because it does not use the equation:</p>\n<ol>\n<li>Take functions $u_1,u_2,\\dots$ whose values tend to the smallest possible value.</li>\n<li>By the lower bound for $L$ the derivatives $u_k'$ are bounded in $L^q$. So some of the $u_k$ converge to a function $u$, and their derivatives converge in the <a href=\"./functional-analysis.html#weak\">weak</a> sense, that is, on average.</li>\n<li>Because $L$ is convex in $p$, we have $J(u)\\le\\liminf J(u_k)$. So $u$ is a minimum. $\\square$</li>\n</ol>\n<p>The property in step 3 is called <strong>weak lower semicontinuity</strong>. The same proof works in higher dimensions. It gives weak solutions of many <a href=\"./partial-differential-equations.html#weak-solutions\">partial differential equations</a>. Whether they are smooth is a question of its own.</p>"
+          "html": "<p>What went wrong? The zigzags come near to the function $0$, but their values don't come near to $J(0)=1$. In the limit the slopes $1$ and $-1$ average to $0$, and $0$ is expensive. If $L$ is <strong>convex</strong> in $u'$, an average never costs more than its parts. This is the key.</p>\n<div class=\"ok\"><strong>Theorem (Tonelli).</strong> Let $L(x,u,p)$ be smooth and convex in $p$, and let $L\\ge c|p|^q-C$ with constants $q\\gt1$ and $c\\gt0$. Then $J$ has a minimum among the functions with given values at both ends.</div>\n<p>\"Functions\" means here functions with a weak derivative in $L^q$. They form a <a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev space</a>. The proof is called the <strong>direct method</strong>, because it does not use the equation:</p>\n<ol>\n<li>Take functions $u_1,u_2,\\dots$ whose values tend to the smallest possible value.</li>\n<li>By the lower bound for $L$ the derivatives $u_k'$ are bounded in $L^q$. So a subsequence of the $u_k$ converges to a function $u$, and its derivatives converge in the <a href=\"./functional-analysis.html#weak\">weak</a> sense, that is, on average.</li>\n<li>Because $L$ is convex in $p$, we have $J(u)\\le\\liminf J(u_k)$. So $u$ is a minimum. $\\square$</li>\n</ol>\n<p>The property in step 3 is called <strong>weak lower semicontinuity</strong>. The same proof works in higher dimensions. It gives weak solutions of many <a href=\"./partial-differential-equations.html#weak-solutions\">partial differential equations</a>. Whether they are smooth is a question of its own.</p>"
         },
         {
           "type": "raw",
@@ -230,11 +226,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#convergence\">Monotone and dominated convergence</a></li>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./partial-differential-equations.html#weak-solutions\">Weak solutions and Galerkin approximation</a></li>\n    <li><a href=\"./functional-analysis.html#weak\">Weak and weak-* topologies</a></li>\n    <li><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces $W^{k,p}$ and $H^s$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#weak\">Weak and weak-* topologies</a></li>\n    <li><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces $W^{k,p}$ and $H^s$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -278,7 +274,7 @@
         },
         {
           "type": "raw",
-          "html": "<p><strong>Why it costs at least $\\frac83$.</strong> For positive numbers $\\varepsilon p^2+\\frac1\\varepsilon q^2\\ge2pq$. With $p=|u'|$ and $q=|1-u^2|$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle F_\\varepsilon(u)\\ge2\\int|u'|\\,|1-u^2|\\,dx\\ge2\\int_{-1}^1(1-s^2)\\,ds=\\frac83 .$</p>\n<p>Both sides are equal for $u'=\\frac1\\varepsilon(1-u^2)$. This is the curve $u=\\tanh\\frac x\\varepsilon$, which needs the whole line. A straight piece reaches only about $2.92$. $\\square$</p>\n<p>So for $\\varepsilon\\to0$ the functional forgets the exact shape. The limit $F$ is defined for functions that jump between $-1$ and $1$, and $F(u)=\\frac83$ times the number of jumps. The right notion for this was found by Ennio De Giorgi.</p>\n<div class=\"ok\"><strong>Definition.</strong> $F_\\varepsilon$ <strong>$\\Gamma$-converges</strong> to $F$ if for each $u$\n<ul><li>$F(u)\\le\\liminf F_\\varepsilon(u_\\varepsilon)$ for all $u_\\varepsilon\\to u$, and</li>\n<li>$F_\\varepsilon(u_\\varepsilon)\\to F(u)$ for some $u_\\varepsilon\\to u$.</li></ul></div>\n<p>If this holds and minima $u_\\varepsilon$ of $F_\\varepsilon$ converge, then their limit is a minimum of $F$. In dimension $3$ the limit is $\\frac83$ times the area of the surface between the two fluids. Luciano Modica and Stefano Mortola proved this in 1977. So the fluids choose a surface with a small area, and this leads to the last section.</p>"
+          "html": "<p><strong>Why it costs at least $\\frac83$.</strong> For positive numbers $\\varepsilon p^2+\\frac1\\varepsilon q^2\\ge2pq$. With $p=|u'|$ and $q=|1-u^2|$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle F_\\varepsilon(u)\\ge2\\int|u'|\\,|1-u^2|\\,dx\\ge2\\int_{-1}^1(1-s^2)\\,ds=\\frac83 .$</p>\n<p>Both sides are equal for $u'=\\frac1\\varepsilon(1-u^2)$. This is the curve $u=\\tanh\\frac x\\varepsilon$, which needs the whole line. A straight piece reaches only about $2.92$. $\\square$</p>\n<p>So for $\\varepsilon\\to0$ the functional forgets the exact shape. The limit $F$ is defined for functions that jump between $-1$ and $1$, and $F(u)=\\frac83$ times the number of jumps. The right notion for this was found by Ennio De Giorgi.</p>\n<div class=\"ok\"><strong>Definition.</strong> $F_\\varepsilon$ <strong>$\\Gamma$-converges</strong> to $F$ if for each $u$\n<ul><li>$F(u)\\le\\liminf F_\\varepsilon(u_\\varepsilon)$ for all $u_\\varepsilon\\to u$, and</li>\n<li>$F_\\varepsilon(u_\\varepsilon)\\to F(u)$ for some $u_\\varepsilon\\to u$.</li></ul><p>Here $u_\\varepsilon\\to u$ means that $\\int|u_\\varepsilon-u|\\,dx\\to0$.</p></div>\n<p>If this holds and minima $u_\\varepsilon$ of $F_\\varepsilon$ converge, then their limit is a minimum of $F$. In dimension $3$ the limit is $\\frac83$ times the area of the surface between the two fluids. Luciano Modica and Stefano Mortola proved this in 1977. So if the amounts of the two fluids are fixed, they choose a surface with a small area, and this leads to the last section.</p>"
         },
         {
           "type": "raw",
@@ -330,7 +326,7 @@
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Mountain pass theorem (Ambrosetti, Rabinowitz 1973).</strong> Let $J$ be a continuously differentiable functional on a Banach space. Let $e_0$ and $e_1$ be two points, and let $r$ be smaller than their distance. Suppose that $J\\ge\\alpha$ on the sphere of radius $r$ around $e_0$, with $\\alpha\\gt J(e_0)$ and $\\alpha\\gt J(e_1)$. Suppose also that $J$ satisfies the condition of Palais and Smale. Then <p style=\"text-align:center\">$\\displaystyle c=\\inf_{\\gamma}\\ \\max_{0\\le t\\le1}J(\\gamma(t))$</p> is the value of $J$ at a stationary point. Here $\\gamma$ runs over all paths from $e_0$ to $e_1$.</div>\n<p><strong>Idea of the proof.</strong> Suppose that there is no stationary point at the height $c$. Take a path whose highest point lies only a little above $c$. Near this height the slope is not $0$, so we can push the path downhill, until it stays below $c$. This contradicts the choice of $c$. $\\square$</p>\n<p>The <strong>condition of Palais and Smale</strong> says: if the values $J(u_k)$ are bounded and $J'(u_k)\\to0$, then some of the $u_k$ converge. Without it the pass can run away to infinity.</p>\n<p>An example is the equation $-\\Delta u=u^3$ in a bounded region of $\\mathbb R^3$, with $u=0$ on the border. It belongs to $J(u)=\\int\\bigl(\\frac12|\\nabla u|^2-\\frac14u^4\\bigr)$. The function $u=0$ is a valley. For a large multiple of any fixed function the value is negative. So there is a pass between them, and it gives a solution that is not $0$. To count all stationary points one uses <a href=\"./morse-theory.html#inequalities\">Morse theory</a>.</p>"
+          "html": "<div class=\"ok\"><strong>Mountain pass theorem (Ambrosetti, Rabinowitz 1973).</strong> Let $J$ be a continuously differentiable functional on a Banach space. Let $e_0$ and $e_1$ be two points, and let $r$ be smaller than their distance. Suppose that $J\\ge\\alpha$ on the sphere of radius $r$ around $e_0$, with $\\alpha\\gt J(e_0)$ and $\\alpha\\gt J(e_1)$. Suppose also that $J$ satisfies the condition of Palais and Smale. Then <p style=\"text-align:center\">$\\displaystyle c=\\inf_{\\gamma}\\ \\max_{0\\le t\\le1}J(\\gamma(t))$</p> is the value of $J$ at a stationary point. Here $\\gamma$ runs over all paths from $e_0$ to $e_1$.</div>\n<p><strong>Idea of the proof.</strong> Suppose that there is no stationary point at the height $c$. Take a path whose highest point lies only a little above $c$. Near this height the slope is not $0$, so we can push the path downhill, until it stays below $c$. This contradicts the choice of $c$. $\\square$</p>\n<p>The <strong>condition of Palais and Smale</strong> says: if the values $J(u_k)$ are bounded and $J'(u_k)\\to0$, then a subsequence of the $u_k$ converges. Without it the pass can run away to infinity.</p>\n<p>An example is the equation $-\\Delta u=u^3$ in a bounded region of $\\mathbb R^3$, with $u=0$ on the border. It belongs to $J(u)=\\int\\bigl(\\frac12|\\nabla u|^2-\\frac14u^4\\bigr)$. The function $u=0$ is a valley. For a large multiple of any fixed function the value is negative. So there is a pass between them, and it gives a solution that is not $0$. To count all stationary points one uses <a href=\"./morse-theory.html#inequalities\">Morse theory</a>.</p>"
         },
         {
           "type": "raw",
@@ -347,10 +343,6 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#bounded\">Bounded operators and adjoints</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
           "html": "\n"
         },
         {
@@ -364,7 +356,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"isoperimetric\">\n<h2>7. The largest area</h2>\n<p>Among all closed curves of a given length, which one surrounds the largest area? Everybody guesses the circle. Jakob Steiner found around 1838 a beautiful argument.</p>\n<p>Suppose that a curve is the best one. Cut it at two points into two parts of equal length. If one part had more area than the other, we could take this part and its mirror image, and win. So both parts have the same area, and we need to look only at one half. It stands on a straight line. Choose a point on it, and imagine a hinge there.</p>"
+          "html": "<section id=\"isoperimetric\">\n<h2>7. The largest area</h2>\n<p>Among all closed curves of a given length, which one surrounds the largest area? Everybody guesses the circle. Jakob Steiner found around 1838 a beautiful argument.</p>\n<p>Suppose that a curve is the best one. Cut it at two points into two parts of equal length. The best curve is convex, for otherwise we could fold a dent outwards and gain area. If one part had more area than the other, we could take this part and its mirror image, and win. So both parts have the same area, and we need to look only at one half. It stands on a straight line. Choose a point on it, and imagine a hinge there.</p>"
         },
         {
           "type": "raw",
@@ -413,7 +405,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>8. Soap films and other solutions</h2>\n<p>A soap film between wires takes a shape that is stationary for the area. Take two parallel rings of radius $1$ at the distance $d$. If the film has the radius $r(x)$ at the place $x$, its area is $2\\pi\\int r\\sqrt{1+r'^2}\\,dx$. The shortcut from section 2 gives $r=c\\cosh\\frac xc$. Here $c$ is the radius of the neck in the middle. It has to be chosen so that the film ends at the rings: $c\\cosh\\frac d{2c}=1$.</p>"
+          "html": "<section id=\"applications\">\n<h2>8. Soap films and other solutions</h2>\n<p>A soap film between wires takes a shape that is stationary for the area. Take two parallel rings of radius $1$ at the distance $d$. If the film has the radius $r(x)$ at the place $x$, its area is $2\\pi\\int r\\sqrt{1+r'^2}\\,dx$. The shortcut from section 2 gives $r=c\\cosh\\frac xc$. (The constant $r=c$ satisfies it too, but it does not solve the Euler–Lagrange equation itself.) Here $c$ is the radius of the neck in the middle. It has to be chosen so that the film ends at the rings: $c\\cosh\\frac d{2c}=1$.</p>"
         },
         {
           "type": "raw",
@@ -450,10 +442,6 @@
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#regularity\">Lax–Milgram, elliptic regularity, embedding</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
