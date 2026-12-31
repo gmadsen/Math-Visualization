@@ -89,6 +89,7 @@ export const FIGURES = {
       const pick = fig.choice('pd-m', () => mode, (/** @type {string} */ v) => { mode = v; draw(); });
       const change = () => { goals.update(); draw(); };
       function draw() {
+        pick();
         fig.clear(); L.forEach((x, i) => { const Q = corners(-6, 3.95 - i * 1, x, 0.8), M = joined(L, x, mode), c = x % 2 ? 'orange' : 'blue'; Q.forEach((q) => { q[1] -= 0.4; }); P.path(Q, { close: 1, stroke: paint(M ? c : 'mute'), 'stroke-width': M ? 3 : 1.5, fill: wash(c, 25) }); P.text([-6.35, Q[0][1] + 0.4], String(x), THICK, 0, 5); P.tap(`b${i + 1}`, `part ${x}, number ${i + 1}`, null, corners(-7, Q[0][1] - 0.1, Math.max(3, x + 1), 1), () => { if (M) { L = M; change(); } }); });
         const odd = L.every((x) => x % 2), dif = different(L), can = L.some((x) => joined(L, x, mode));
         fig.write(290, 356, `12 = ${plus(L)}`, THICK); fig.write(290, 384, odd ? 'all parts are odd' : dif ? 'all parts are different' : 'neither all odd nor all different', { ...THICK, ...mid(odd ? 'orange' : dif ? 'blue' : 'mute') }); fig.write(290, 412, can ? (mode === 'j' ? 'tap a part that occurs twice' : 'tap an even part') : mode === 'j' ? 'nothing is left to join' : 'nothing is left to cut', mid('mute'));
@@ -166,6 +167,7 @@ export const FIGURES = {
       const pick = fig.choice('pr-m', () => String(m), (/** @type {string} */ v) => { m = +v; col = -1; change(); });
       const all = () => col >= 0 && [0, 1, 2, 3, 4, 5].every((r) => p[r * m + col] % m === 0), zeros = () => [0, 1, 2, 3, 4, 5].filter((r) => p[r * m + col] % m === 0).length;
       function draw() {
+        pick();
         fig.clear(); const w = Math.min(1.05, 13.8 / m), x0 = (-m * w) / 2, y = (/** @type {number} */ r) => 2.0 - (r + 1) * H;
         for (let j = 0; j < m; j++) { P.text([x0 + (j + 0.5) * w, 2.5], String(j), { ...THICK, 'font-size': 14, ...mid(j === col ? 'blue' : 'mute') }, 0, 5); for (let r = 0; r < 6; r++) { const v = p[r * m + j] % m; P.path(corners(x0 + j * w, y(r), w, H), { close: 1, stroke: paint('line'), 'stroke-width': 1, fill: v ? 'none' : wash('green', 30) }); P.text([x0 + (j + 0.5) * w, y(r) + H / 2], String(v), { ...THICK, 'font-size': 14, ...(v ? {} : onWash('green')) }, 0, 5); } }
         if (col >= 0) P.path(corners(x0 + col * w, y(5), w, 6 * H), { close: 1, stroke: paint(all() ? 'green' : 'blue'), 'stroke-width': 4 });
@@ -196,6 +198,7 @@ export const FIGURES = {
       const pick = fig.choice('pe-m', () => mode, (/** @type {string} */ v) => { mode = v; change(); });
       N.addEventListener('input', () => { k = +N.value; change(); });
       function draw() {
+        pick();
         N.value = String(k); const t = 2 ** (k / 4), s = t.toFixed(2); fig.control('pe-t-v').textContent = s; fig.clear(); const u = k / 4, a = f(u), b = f(-u);
         P.path([[-3.2, -1.4], [3.2, -1.4]], { stroke: paint('mute'), 'stroke-width': 1.5 }); [['1/8', -3], ['1/4', -2], ['1/2', -1], ['1', 0], ['2', 1], ['4', 2], ['8', 3]].forEach(([l, x]) => { P.path([[+x, -1.46], [+x, -1.34]], { stroke: paint('mute'), 'stroke-width': 1.5 }); P.text([+x, -1.4], String(l), { 'font-size': 14, ...mid('mute') }, 0, 20); });
         P.path(Array.from({ length: 97 }, (_, i) => { const x = -3 + i / 16; return [x, Y(f(x))]; }), { stroke: paint('blue'), 'stroke-width': 3 });

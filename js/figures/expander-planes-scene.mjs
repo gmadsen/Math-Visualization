@@ -187,7 +187,7 @@ export const FIGURES = {
     desc: 'Five clouds A to E with four numbered doors each. In a cloud the doors form a cycle. Each door is also joined with a door of another cloud. The next zigzag step is drawn as a thick path with three edges.',
     draw(fig) {
       const P = fig.plane(290, 160, 68, 3.1, 2.25, true), C = oval(5, 2.35, 1.5).map(([x, y]) => /** @type {Pt} */ ([x, y - 0.12])), door = (/** @type {Pt} */ [v, i]) => /** @type {Pt} */ ([C[v][0] + [-0.4, 0.4, 0.4, -0.4][i - 1], C[v][1] + [0.4, 0.4, -0.4, -0.4][i - 1]]), say = (/** @type {Pt} */ [v, i]) => 'ABCDE'[v] + i;
-      let z = /** @type {Pt} */ ([0, 1]), a = -1, b = 1, t = 0; const change = () => { goals.update(); draw(); };
+      let z = /** @type {Pt} */ ([0, 1]), a = -1, b = -1, t = 0; const change = () => { goals.update(); draw(); };
       const pa = fig.choice('xz-a', () => String(a), (/** @type {string} */ v) => { a = +v; change(); }), pb = fig.choice('xz-b', () => String(b), (/** @type {string} */ v) => { b = +v; change(); });
       fig.press('xz-go', (/** @type {string} */ v) => { if (v === 'go') { z = zigzag(z, a, b)[3]; t++; } else { z = [0, 1]; t = 0; } change(); });
       function draw() {
@@ -198,7 +198,7 @@ export const FIGURES = {
         for (let v = 0; v < 5; v++) { P.text(C[v], 'ABCDE'[v], { ...THICK, 'font-size': 15 }, 0, 5); for (let i = 1; i < 5; i++) { const here = v === z[0] && i === z[1], end = v === W[3][0] && i === W[3][1], c = here ? 'green' : end ? 'orange' : 'blue'; P.dot(door([v, i]), 8, 'var(--panel)'); P.dot(door([v, i]), 8, wash(c, here || end ? 45 : 12), { stroke: paint(c), 'stroke-width': here || end ? 3 : 1.5 }); P.text(door([v, i]), String(i), { ...THICK, 'font-size': 12 }, 0, 4); } }
         fig.write(290, 350, `you are at ${say(z)} after ${many(t, 'step')}`, { ...THICK, ...mid('green') }); fig.write(290, 377, `next step: ${W.map(say).join(' – ')}`, { ...THICK, ...mid('orange') }); fig.write(290, 404, 'small, large, small', mid('mute'));
       }
-      const setup = () => { z = [0, 1]; a = -1; b = 1; t = 0; }, at = (/** @type {number} */ v, /** @type {number} */ k) => () => (z[0] === v && t === k) || (t > k ? 'these are too many steps. Start again.' : `you are in the cloud $${'ABCDE'[z[0]]}$ after ${t === 1 ? '$1$ step' : `$${t}$ steps`}.`);
+      const setup = () => { z = [0, 1]; a = -1; b = -1; t = 0; }, at = (/** @type {number} */ v, /** @type {number} */ k) => () => (z[0] === v && t === k) || (t > k ? 'these are too many steps. Start again.' : `you are in the cloud $${'ABCDE'[z[0]]}$ after ${t === 1 ? '$1$ step' : `$${t}$ steps`}.`);
       const goals = fig.goals({
         state: () => [z, a, b, t],
         targets: [
@@ -227,8 +227,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [B, t],
         targets: [
-          { goal: 'Take three samples and four bad vertices. The walk shall never find only bad ones.', setup: setup([0, 1, 2], 3), check: () => four() || w() === 0 || `for the walk the probability is $${num(w(), 4)}$.`, hint: 'The walk goes to a neighbour in each step.', why: 'No two bad vertices are neighbours, so the walk leaves the bad set at once. Independent samples have the probability $(\\frac13)^3\\approx0.037$.' },
-          { goal: 'Take three samples and four bad vertices. For the walk the probability that all are bad shall be larger than $0.2$.', setup: setup([0, 1, 2, 3], 3), impossible: true, check: () => four() || w() > 0.2 || `for the walk the probability is $${num(w(), 4)}$.`, why: 'Four vertices have at most four edges among them, a triangle and one more. That gives $\\frac16$. A set in this graph has many exits, so the walk cannot be kept inside for long.' },
+          { goal: 'Take three samples and four bad vertices. The walk should never find only bad ones.', setup: setup([0, 1, 2], 3), check: () => four() || w() === 0 || `for the walk the probability is $${num(w(), 4)}$.`, hint: 'The walk goes to a neighbour in each step.', why: 'No two bad vertices are neighbours, so the walk leaves the bad set at once. Independent samples have the probability $(\\frac13)^3\\approx0.037$.' },
+          { goal: 'Take three samples and four bad vertices. For the walk the probability that all are bad should be larger than $0.2$.', setup: setup([0, 1, 2, 3], 3), impossible: true, check: () => four() || w() > 0.2 || `for the walk the probability is $${num(w(), 4)}$.`, why: 'Four vertices have at most four edges among them, a triangle and one more. That gives $\\frac16$. A set in this graph has many exits, so the walk cannot be kept inside for long.' },
           { goal: 'The vertices $a,b,c$ are bad. Take so many samples that the probability for the walk is below $0.01$.', setup: setup([0, 1, 2], 3), check: () => (B.join() !== '0,1,2' ? 'let exactly $a,b,c$ be bad.' : w() < 0.01 || `the probability is $${num(w(), 4)}$.`), hint: 'Each step stays in the triangle with probability $\\frac23$.', why: 'The probability is $\\frac14(\\frac23)^{t-1}$. A triangle is a bad case for the walk, and still the probability goes to $0$ like a power.' },
         ],
         onSelect: () => draw(),

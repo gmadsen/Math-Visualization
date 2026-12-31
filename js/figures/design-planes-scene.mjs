@@ -135,6 +135,7 @@ export const FIGURES = {
       N.forEach((e, i) => e.addEventListener('input', () => { v = v.map((x, j) => (j === i ? +e.value : x)); change(); }));
       const L = () => v.map((a) => square(n, a)), good = () => L().every(latin), count = () => different(L()[0], L()[1]);
       function draw() {
+        pick();
         ['dq-a', 'dq-b'].forEach((id, i) => { N[i].value = String(v[i]); fig.control(`${id}-v`).textContent = String(v[i]); }); fig.clear(); const [A, B] = L(), h = Math.min(1.25, 6 / n), all = A.flatMap((r, i) => r.map((x, j) => `${x}${B[i][j]}`));
         A.forEach((r, i) => r.forEach((x, j) => { const once = all.filter((s) => s === `${x}${B[i][j]}`).length === 1, o = /** @type {Pt} */ ([(j - n / 2) * h, (n / 2 - i - 1) * h]); P.path(corners(o[0], o[1], h, h), { close: 1, stroke: paint('line'), 'stroke-width': 1.5, fill: once ? wash('green', 16) : wash('pink', 18) }); P.text([o[0] + 0.32 * h, o[1] + h / 2], String(x), { ...THICK, ...onWash('blue') }, 0, 5); P.text([o[0] + 0.68 * h, o[1] + h / 2], String(B[i][j]), { ...THICK, ...onWash('orange') }, 0, 5); }));
         const bad = L().findIndex((x) => !latin(x)); fig.write(290, 334, `${count()} different pairs of ${n * n}`, { ...THICK, ...mid(count() === n * n ? 'green' : 'pink') }); fig.write(290, 362, bad < 0 ? 'both are Latin squares' : `the ${bad ? 'orange' : 'blue'} square is not Latin`, { ...THICK, ...mid(bad < 0 ? 'green' : 'pink') }); fig.write(290, 390, `row + ${v[0]} · column, row + ${v[1]} · column`, mid('mute'));
