@@ -103,7 +103,7 @@
     overflow:hidden;text-overflow:ellipsis;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .hit mark{background:color-mix(in srgb, var(--yellow) 28%, transparent);
-    color:var(--yellow);padding:0 1px;border-radius:2px}
+    color:var(--yellow-soft);padding:0 1px;border-radius:2px}
   .hit .htopic{font-size:.8rem;color:var(--mute);
     font-variant-numeric:tabular-nums;letter-spacing:.02em;flex-shrink:0}
   .empty-state{color:var(--mute);padding:1.5rem .2rem;text-align:center;font-style:italic}
@@ -111,6 +111,33 @@
   .load-more button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
     border-radius:6px;padding:.4rem 1rem;cursor:pointer;font:inherit}
   .load-more button:hover{background:var(--hover)}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  /* ----- a phone ----- */
+  /* The query and the first result share the screen: the box comes right after
+     the title, in the same place with and without results, and what the page
+     searches is said below it until there is something typed. */
+  @media (max-width:700px){
+    main{padding-top:1.2rem}
+    .hero{display:flex;flex-direction:column}
+    main .hero h1{margin:0 0 .5rem}
+    .hero .sub{order:1;margin:.6rem 0 0;font-size:1.1rem}
+    #w-search{margin:0;padding:.7rem .8rem}
+    #w-search .hd{margin-bottom:.4rem}
+    input.search-input{padding:.7rem .9rem}
+    main > section#recent{margin-top:1rem}
+    main > section#results{margin-top:0}
+    body.has-query .hero .sub{display:none}
+    .results .group:first-child{margin-top:.8rem}
+    /* The kind and the topic share a line above the title: in one row with it,
+       a long topic pushed the result wider than the screen. A formula wider
+       than the row scrolls in it. */
+    .hit{flex-wrap:wrap;gap:.35rem .75rem}
+    .hit .htopic{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+    .hit .hbody{order:1;flex:1 1 100%}
+    .hit .htitle{overflow-x:auto;overflow-y:hidden}
+  }
 
   /* ----- mastery badges (meta-layer program) ----- */
   .hstate{display:inline-block;margin-top:.3rem;font-size:.8rem;font-weight:600;letter-spacing:.04em}
@@ -122,6 +149,7 @@
 <script src="./js/theme-toggle.js"></script>
 <script src="./js/breadcrumb.js"></script>
 <script src="./js/display-prefs.js"></script>
+<script src="./js/mindmap-core.js"></script>
 </head>
 <body data-section="reference" data-level="reference">
 <nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Search</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
@@ -136,12 +164,14 @@
   <p class="sub">One box over every topic, concept, section heading, and quiz question in the notebook. Results update as you type; prefixes and partial words count.</p>
 
   <div class="widget" id="w-search">
-    <div class="hd"><div class="ttl">Query</div><div class="hint" id="status-hint">loading index…</div></div>
-    <input type="search" class="search-input" id="q" placeholder="e.g. group, prime, cohomology, fundamental…" autocomplete="off" spellcheck="false" aria-label="Search the notebook">
+    <div class="hd"><div class="ttl">Query</div><div class="hint" id="status-hint" role="status">loading index…</div></div>
+    <input type="search" class="search-input" id="q" placeholder="e.g. group, prime, cohomology, fundamental…" autocomplete="off" spellcheck="false" aria-label="Search the notebook" aria-describedby="key-hint">
     <div class="meta-row">
-      <span class="count" id="count"></span>
-      <span class="hint"><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> clear</span>
+      <span class="count" id="count" role="status"></span>
+      <span class="hint" id="key-hint"><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> clear</span>
     </div>
+    <!-- The result the arrow keys are on, for a screen reader: focus stays in the box. -->
+    <div class="sr-only" id="chosen" role="status"></div>
   </div>
 </section>
 
@@ -150,7 +180,7 @@
   <div class="recent-list" id="recent-list"></div>
 </section>
 
-<section id="results" class="results" aria-live="polite">
+<section id="results" class="results">
   <!-- populated by script -->
 </section>
 
@@ -167,6 +197,7 @@
   const qEl        = $('#q');
   const countEl    = $('#count');
   const statusEl   = $('#status-hint');
+  const chosenEl   = $('#chosen');
   const resultsEl  = $('#results');
   const recentSec  = $('#recent');
   const recentList = $('#recent-list');
@@ -222,6 +253,7 @@
   // Two files: topics, sections and concepts with the page; the quiz
   // questions, several times larger, once the reader types.
   let records = null;
+  const topicTitles = new Map();
   let ready = false;
   let questions = null;          // question records, once loaded
   let questionsState = 'idle';   // 'idle' | 'loading' | 'ready' | 'failed'
@@ -262,6 +294,7 @@
 
   function onReady(){
     ready = true;
+    for(const rec of records) if(rec.type === 'topic') topicTitles.set(rec.topic, MVMindmapCore.texToText(rec.title));
     statusEl.textContent = '';
     qEl.removeAttribute('disabled');
     // Respect ?q= param for deep-linking / tests.
@@ -460,14 +493,17 @@
 
   function search(raw){
     currentQuery = raw;
+    // Nothing on screen belongs to this query until renderResults puts it there.
+    activeIndex = -1;
+    flatHits = [];
+    chosenEl.textContent = '';
     const rawTrim = raw.trim();
+    document.body.classList.toggle('has-query', !!rawTrim);
     if(!rawTrim){
       resultsEl.innerHTML = '';
       countEl.textContent = '';
       recentSec.style.display = '';
       renderRecent();
-      activeIndex = -1;
-      flatHits = [];
       return;
     }
     recentSec.style.display = 'none';
@@ -674,6 +710,8 @@
     a.className = 'hit';
     a.href = './' + rec.url;
     a.dataset.score = score.toFixed(2);
+    a.dataset.says = MVMindmapCore.texToText(rec.title || rec.q || 'untitled') + ', ' + rec.type +
+      (rec.type === 'topic' ? '' : ' in ' + (topicTitles.get(rec.topic) || rec.topic));
 
     const label = document.createElement('span');
     label.className = 'label ' + rec.type;
@@ -741,6 +779,7 @@
     activeIndex = i;
     flatHits[activeIndex].classList.add('active');
     const el = flatHits[activeIndex];
+    chosenEl.textContent = el.dataset.says;
     try {
       const r = el.getBoundingClientRect();
       if((r.top < 80 || r.bottom > window.innerHeight - 20) &&
@@ -751,6 +790,9 @@
   }
 
   qEl.addEventListener('keydown', (e) => {
+    // These keys act on the results of what is in the field, so a query typed
+    // or pasted a moment ago is searched first.
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter') searchTyped();
     if(e.key === 'ArrowDown'){
       e.preventDefault();
       setActive(activeIndex + 1);
@@ -769,15 +811,21 @@
       }
     } else if(e.key === 'Escape'){
       qEl.value = '';
-      search('');
+      searchTyped();
     }
   });
 
   // ── debounced input ───────────────────────────────────────────────────
   let debounceId = null;
+  // Search what is in the field now, dropping any search still waiting. With
+  // the query unchanged the results, and the one chosen, stay as they are.
+  function searchTyped(){
+    clearTimeout(debounceId);
+    if(qEl.value !== currentQuery) search(qEl.value);
+  }
   qEl.addEventListener('input', () => {
-    if(debounceId) clearTimeout(debounceId);
-    debounceId = setTimeout(() => search(qEl.value), DEBOUNCE_MS);
+    clearTimeout(debounceId);
+    debounceId = setTimeout(searchTyped, DEBOUNCE_MS);
   });
 
   qEl.setAttribute('disabled', '');

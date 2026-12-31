@@ -6,65 +6,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Lie group is best described as:",
+          "q": "Which set of real $2\\times2$ matrices is a group under multiplication, and a Lie group?",
           "choices": [
-            "a finite group together with a topology",
-            "a smooth manifold that is also a group, with multiplication and inversion smooth",
-            "any topological space with a continuous group law",
-            "a vector space equipped with a bilinear bracket"
+            "All matrices",
+            "The symmetric matrices with $\\det A\\ne0$",
+            "The matrices with $\\det A\\gt0$",
+            "The matrices with positive entries and $\\det A=1$"
           ],
-          "answer": 1,
-          "explain": "A Lie group is simultaneously a smooth manifold and a group, where the multiplication $\\mu:G\\times G\\to G$ and inversion $\\iota:G\\to G$ are smooth maps."
+          "answer": 2,
+          "explain": "Products and inverses of matrices with positive determinant have a positive determinant, and the set is open in $\\mathbb R^4$. The product of two symmetric matrices need not be symmetric, and the inverse of a positive matrix has negative entries."
         },
         {
           "type": "numeric",
-          "q": "What is the real dimension of $\\mathrm{SU}(2)$?",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "$\\mathrm{SU}(n)$ has real dimension $n^2-1$. For $n=2$ this gives $3$, consistent with $\\mathrm{SU}(2)\\cong S^3$."
-        },
-        {
-          "type": "numeric",
-          "q": "What is the real dimension of $\\mathrm{SO}(n)$ for $n=4$?",
+          "q": "What is the dimension of $\\mathrm{SO}(4)$?",
           "answer": 6,
           "tol": 0.000001,
-          "explain": "$\\dim\\mathrm{SO}(n)=\\binom{n}{2}=\\frac{n(n-1)}{2}$. For $n=4$: $\\binom{4}{2}=6$."
+          "explain": "$\\frac{4\\cdot3}2=6$."
+        },
+        {
+          "type": "numeric",
+          "q": "The inverse of the map $x\\mapsto4x+2$ is $x\\mapsto cx+d$. What is $d$?",
+          "answer": -0.5,
+          "tol": 0.000001,
+          "explain": "From $y=4x+2$ we get $x=\\frac14y-\\frac12$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Which of the following is NOT a Lie group?",
-          "choices": [
-            "$\\mathrm{GL}_n(\\mathbb{R})$, the invertible $n\\times n$ real matrices",
-            "$\\mathrm{SL}_n(\\mathbb{R})$, the matrices with determinant $1$",
-            "The rational numbers $\\mathbb{Q}$ under addition, with the topology inherited from $\\mathbb{R}$",
-            "The unit circle $S^1$ under complex multiplication"
-          ],
-          "answer": 2,
-          "hint": "Which of these groups does not look like some $\\mathbb{R}^k$ near its identity?",
-          "explain": "$\\mathbb{Q}$ with the topology of $\\mathbb{R}$ is a topological group but not a manifold. Every neighborhood of $0$ contains other rationals, so it is not discrete ($0$-dimensional), and no neighborhood of $0$ is connected, so it is not locally $\\mathbb{R}^k$ with $k\\ge1$ either. The others are Lie groups: $\\mathrm{GL}_n(\\mathbb{R})$ is open in $\\mathbb{R}^{n^2}$, $\\mathrm{SL}_n(\\mathbb{R})$ is a closed subgroup of it, and $S^1$ is a closed subgroup of $\\mathbb{C}^\\times$."
-        },
-        {
           "type": "numeric",
-          "q": "What is the real dimension of $\\mathrm{U}(n)$ for $n=3$?",
-          "answer": 9,
+          "q": "The invertible real $3\\times3$ matrices with $0$ below the diagonal form a Lie group. What is its dimension?",
+          "answer": 6,
           "tol": 0.000001,
-          "hint": "Real dimension of $\\mathrm{U}(n)$ is $n^2$.",
-          "explain": "$\\mathrm{U}(n)$ has real dimension $n^2$. For $n=3$: $3^2=9$. This follows because a unitary matrix satisfies $U^\\dagger U=I$, giving $n^2$ real constraints on $2n^2$ real parameters, leaving $n^2$ free dimensions."
+          "explain": "There are $3$ entries on the diagonal and $3$ above it. They form an open set in $\\mathbb R^6$.",
+          "hint": "How many entries can we choose?"
         },
         {
           "type": "mcq",
-          "q": "To verify $G=\\{A\\in M_2(\\mathbb{R})\\mid A^\\top A=I,\\,\\det A=1\\}=\\mathrm{SO}(2)$ is a Lie group, which is the correct sequence of steps?",
+          "q": "Why does the theorem on closed subgroups not apply to the group of the invertible matrices with rational entries?",
           "choices": [
-            "Show $G$ is a closed subgroup of $\\mathrm{GL}_2(\\mathbb{R})$, then apply the closed-subgroup theorem",
-            "Triangulate $G$ as a CW complex and verify the group axioms combinatorially",
-            "Embed $G$ in $\\mathbb{R}^4$ and apply the Whitney embedding theorem",
-            "Verify $G$ is compact and then use the Peter–Weyl theorem"
+            "A limit of such matrices can have an entry that is not rational.",
+            "It is not commutative.",
+            "It is not compact.",
+            "It is not a group."
           ],
           "answer": 0,
-          "hint": "Closed-subgroup theorem gives smooth structure for free.",
-          "explain": "The closed-subgroup theorem (Cartan's theorem) states that any closed subgroup of a Lie group is itself a Lie group. Since $\\mathrm{SO}(2)$ is defined by continuous equations inside $\\mathrm{GL}_2(\\mathbb{R})$, it is closed, and the theorem applies directly."
+          "explain": "The set is not closed in $\\mathrm{GL}_n(\\mathbb R)$. Being compact or commutative is not necessary.",
+          "hint": "What does closed mean for sequences?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\mathrm{GL}_n(\\mathbb R)$ not connected?",
+          "choices": [
+            "Its dimension is $n^2$.",
+            "It is not compact.",
+            "It contains matrices of finite order.",
+            "$\\det$ is continuous, takes both signs, and is never $0$ on it."
+          ],
+          "answer": 3,
+          "explain": "A path from a matrix with $\\det A\\gt0$ to one with $\\det A\\lt0$ would pass through $\\det A=0$.",
+          "hint": "Think of a path from one matrix to another."
         }
       ]
     },
@@ -73,65 +73,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a closed matrix Lie group $G\\subset\\mathrm{GL}_n(\\mathbb{R})$, its Lie algebra $\\mathfrak{g}=T_eG$ is computed as:",
+          "q": "$A(t)$ is a curve in $\\mathrm O(n)$ with $A(0)=I$ and $A'(0)=X$. What do we know about $X$?",
           "choices": [
-            "the set of all $n\\times n$ real matrices",
-            "the set of $X\\in M_n(\\mathbb{R})$ arising as $A'(0)$ for some smooth curve $A(t)\\subset G$ with $A(0)=I$",
-            "the set of invertible matrices in $G$",
-            "the quotient $\\mathrm{GL}_n(\\mathbb{R})/G$"
+            "$X^\\mathsf TX=I$",
+            "$X^\\mathsf T=-X$",
+            "$X^\\mathsf T=X$",
+            "$\\det X=1$"
           ],
           "answer": 1,
-          "explain": "By definition $\\mathfrak{g}=T_eG$ is the space of velocity vectors at the identity. Concretely, differentiate a curve through $I$ lying in $G$ and collect all such tangent vectors. This recovers $\\mathfrak{sl}_n$ (trace zero), $\\mathfrak{so}(n)$ (skew-symmetric), etc."
+          "explain": "The derivative of $A^\\mathsf TA=I$ at $t=0$ is $X^\\mathsf T+X=0$."
         },
         {
           "type": "numeric",
-          "q": "Differentiating $A(t)^\\top A(t)=I$ at $t=0$ with $A(0)=I$ gives which equation on $X=A'(0)$? Enter the answer as the value of $(X^\\top+X)_{1,1}$ when $X$ satisfies this equation.",
-          "answer": 0,
+          "q": "What is the dimension of $\\mathfrak{sl}_4(\\mathbb R)$?",
+          "answer": 15,
           "tol": 0.000001,
-          "explain": "Differentiation yields $X^\\top+X=0$, i.e. $X$ is skew-symmetric, so every diagonal entry vanishes. In particular $(X^\\top+X)_{1,1}=2X_{1,1}=0$."
+          "explain": "Of the $16$ entries, one is determined by $\\operatorname{tr}X=0$."
         },
         {
           "type": "numeric",
-          "q": "What is the real dimension of $\\mathfrak{sl}_3(\\mathbb{R})$ (the traceless $3\\times 3$ real matrices)?",
-          "answer": 8,
+          "q": "Let $X=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ and $Y=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$. What is the entry in row $1$, column $1$ of $[X,Y]$?",
+          "answer": 1,
           "tol": 0.000001,
-          "explain": "$\\mathfrak{sl}_n$ is cut out of $M_n\\cong\\mathbb{R}^{n^2}$ by the single linear condition $\\operatorname{tr}{}X=0$, so $\\dim\\mathfrak{sl}_n=n^2-1$. For $n=3$: $9-1=8$."
+          "explain": "$XY=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ and $YX=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$, so $[X,Y]=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "A Lie algebra $\\mathfrak{g}$ is an abstract vector space with a bracket $[\\,,\\,]$. Which list of axioms characterises it?",
-          "choices": [
-            "bilinear, symmetric, Jacobi identity",
-            "bilinear, antisymmetric, associative",
-            "bilinear, antisymmetric ($[X,X]=0$), Jacobi identity $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$",
-            "bilinear, commutes with scalar multiplication, has a unit element"
-          ],
-          "answer": 2,
-          "hint": "Lie brackets replace associativity with Jacobi.",
-          "explain": "A Lie algebra is a vector space with a bilinear bracket satisfying $[X,X]=0$ (antisymmetry in characteristic $\\ne 2$) and the Jacobi identity. Lie brackets are never associative; Jacobi is the \"weak\" associativity replacement."
-        },
-        {
           "type": "numeric",
-          "q": "Let $\\mathfrak{g}=\\mathfrak{so}(3)$ with basis $E_1,E_2,E_3$ satisfying $[E_i,E_j]=\\varepsilon_{ijk}E_k$ (the cross product). Compute the second component of $[E_1,E_2]+[E_2,E_3]+[E_3,E_1]$ in the $E_1,E_2,E_3$ basis.",
-          "answer": 1,
+          "q": "In $\\mathfrak{so}(3)$ let $v=(1,2,0)$ and $w=(0,1,3)$. What is the first component of the vector $u$ with $\\hat u=[\\hat v,\\hat w]$?",
+          "answer": 6,
           "tol": 0.000001,
-          "hint": "Use $\\varepsilon_{ijk}$ directly; don't confuse with Jacobi.",
-          "explain": "$[E_1,E_2]=E_3$, $[E_2,E_3]=E_1$, $[E_3,E_1]=E_2$. Sum is $E_1+E_2+E_3$, whose second component (coefficient of $E_2$) is $1$. Notice this is NOT zero — Jacobi $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$ applies to triple brackets, not iterated pairwise brackets."
+          "explain": "$u=v\\times w=(2\\cdot3-0\\cdot1,\\ 0\\cdot0-1\\cdot3,\\ 1\\cdot1-2\\cdot0)=(6,-3,1)$.",
+          "hint": "The bracket is the cross product."
         },
         {
           "type": "mcq",
-          "q": "Lie's correspondence associates to each real Lie algebra $\\mathfrak{g}$ exactly one simply-connected Lie group $\\widetilde G$. Which pair illustrates that the non-simply-connected $G$ is NOT uniquely determined by $\\mathfrak{g}$?",
+          "q": "$G$ is the group of the real upper triangular $2\\times2$ matrices with $1$ on the diagonal. What is its Lie algebra?",
           "choices": [
-            "$\\mathfrak{u}(1)$ corresponds both to $\\mathbb{R}$ (simply connected) and $S^1=\\mathbb{R}/\\mathbb{Z}$ (a quotient by a discrete subgroup)",
-            "$\\mathfrak{sl}_2(\\mathbb{R})$ corresponds uniquely to $\\mathrm{SL}_2(\\mathbb{R})$",
-            "$\\mathfrak{su}(2)$ corresponds uniquely to $\\mathrm{SU}(2)=S^3$",
-            "The zero Lie algebra corresponds to every finite group"
+            "All upper triangular matrices",
+            "The upper triangular matrices with $0$ on the diagonal",
+            "The upper triangular matrices with $1$ on the diagonal",
+            "The diagonal matrices"
           ],
-          "answer": 0,
-          "hint": "Find two groups with the same abelian algebra but different $\\pi_1$.",
-          "explain": "Both $\\mathbb{R}$ and $S^1$ have Lie algebra $\\mathfrak{u}(1)\\cong\\mathbb{R}$ (abelian, 1-dim). The simply-connected representative is $\\mathbb{R}$; the quotient $\\mathbb{R}/\\mathbb{Z}=S^1$ has the same algebra. In general a Lie algebra determines a Lie group only up to its universal cover and discrete central quotients."
+          "answer": 1,
+          "explain": "The entries on the diagonal are constant along a curve, so their derivative is $0$. The set with $1$ on the diagonal is not even a vector space.",
+          "hint": "Differentiate each entry."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do $\\mathrm O(n)$ and $\\mathrm{SO}(n)$ have the same Lie algebra?",
+          "choices": [
+            "They are isomorphic groups.",
+            "Their brackets are $0$.",
+            "Both groups are commutative.",
+            "A curve in $\\mathrm O(n)$ that starts at $I$ stays in $\\mathrm{SO}(n)$."
+          ],
+          "answer": 3,
+          "explain": "The determinant is $1$ or $-1$ and continuous, so it stays $1$. The Lie algebra sees only the part of the group near $I$.",
+          "hint": "Which values can the determinant have along the curve?"
         }
       ]
     },
@@ -139,66 +139,66 @@
       "title": "Lie algebra and exponential map",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Let $X=\\begin{pmatrix}0&3\\\\0&0\\end{pmatrix}$. What is the entry in row $1$, column $2$ of $e^X$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$X^2=0$, so $e^X=I+X$."
+        },
+        {
+          "type": "numeric",
+          "q": "$X$ is a real matrix with $\\operatorname{tr}X=0$. What is $\\det e^X$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$\\det e^X=e^{\\operatorname{tr}X}=e^0$."
+        },
+        {
           "type": "mcq",
-          "q": "For a matrix Lie group $G$, the Lie algebra $\\mathfrak{g}=T_eG$ carries a bracket given by:",
+          "q": "Which rotation vector gives the same rotation as $(0,0,\\frac\\pi3)$?",
           "choices": [
-            "the ordinary matrix product $XY$",
-            "the commutator $[X,Y]=XY-YX$",
-            "the anticommutator $XY+YX$",
-            "the Frobenius inner product $\\operatorname{tr}(X^\\top Y)$"
+            "$(0,0,-\\frac{5\\pi}3)$",
+            "$(0,0,\\frac{2\\pi}3)$",
+            "$(\\frac\\pi3,0,0)$",
+            "$(0,0,-\\frac\\pi3)$"
           ],
-          "answer": 1,
-          "explain": "For matrix groups the Lie bracket on $\\mathfrak{g}$ is the matrix commutator $[X,Y]=XY-YX$, which is automatically antisymmetric and satisfies the Jacobi identity."
-        },
-        {
-          "type": "numeric",
-          "q": "Let $X=\\begin{pmatrix}0&-\\theta\\\\\\theta&0\\end{pmatrix}\\in\\mathfrak{so}(2)$ with $\\theta=\\pi$. Compute the $(1,1)$ entry of $\\exp(X)$.",
-          "answer": -1,
-          "tol": 0.000001,
-          "explain": "$\\exp\\begin{pmatrix}0&-\\theta\\\\\\theta&0\\end{pmatrix}=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$. At $\\theta=\\pi$ the $(1,1)$ entry is $\\cos\\pi=-1$."
-        },
-        {
-          "type": "numeric",
-          "q": "If $X\\in\\mathfrak{sl}_n(\\mathbb{R})$ has $\\operatorname{tr}(X)=0$, what is $\\det(\\exp X)$?",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "The identity $\\det(e^X)=e^{\\operatorname{tr}(X)}$ holds for any square matrix. With $\\operatorname{tr} X=0$ we get $\\det(\\exp X)=e^0=1$, confirming $\\exp$ maps $\\mathfrak{sl}_n$ into $\\mathrm{SL}_n$."
+          "answer": 0,
+          "explain": "The angles $\\frac\\pi3$ and $-\\frac{5\\pi}3$ around the same axis differ by $2\\pi$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The Baker–Campbell–Hausdorff formula states $\\exp(X)\\exp(Y)=\\exp(Z)$ where $Z$ begins $X+Y+\\frac{1}{2}[X,Y]+\\cdots$. If $[X,Y]=0$, which conclusion follows?",
-          "choices": [
-            "$\\exp(X)\\exp(Y)=\\exp(X+Y)$, so the exponential is a group homomorphism on the commutative subalgebra",
-            "$\\exp(X)\\exp(Y)=\\exp(X)\\exp(Y)$ with no simplification possible",
-            "$\\exp(X)\\exp(Y)=\\exp([X,Y])=\\exp(0)=I$ always",
-            "$\\exp(X)$ and $\\exp(Y)$ anticommute"
-          ],
-          "answer": 0,
-          "hint": "Commuting matrices collapse all BCH correction terms.",
-          "explain": "When $[X,Y]=0$ all higher BCH terms also vanish (they are built from nested brackets), so $Z=X+Y$ and $\\exp(X)\\exp(Y)=\\exp(X+Y)$. This is why the exponential is a homomorphism from any abelian Lie algebra to the corresponding abelian Lie group."
-        },
-        {
           "type": "numeric",
-          "q": "Let $X=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}\\in\\mathfrak{gl}_2(\\mathbb{R})$. Compute the $(1,2)$ entry of $\\exp(X)$.",
-          "answer": 1,
+          "q": "$R$ is a rotation of space by the angle $\\frac{2\\pi}3$. What is its trace? You can use the formula of Rodrigues with $\\operatorname{tr}\\hat n^2=-2$.",
+          "answer": 0,
           "tol": 0.000001,
-          "hint": "This $X$ is nilpotent with $X^2=0$.",
-          "explain": "$X^2=0$, so $\\exp(X)=I+X=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$. The $(1,2)$ entry is $1$."
+          "explain": "$\\operatorname{tr}R=3-2(1-\\cos\\theta)=1+2\\cos\\theta$, and $\\cos\\frac{2\\pi}3=-\\frac12$.",
+          "hint": "$\\operatorname{tr}\\hat n=0$."
         },
         {
           "type": "mcq",
-          "q": "For a compact connected Lie group $G$, which statement about $\\exp:\\mathfrak{g}\\to G$ is true?",
+          "q": "Which matrix is not $e^X$ for any real $2\\times2$ matrix $X$ of trace $0$?",
           "choices": [
-            "$\\exp$ is always injective",
-            "$\\exp$ is surjective but generally not injective",
-            "$\\exp$ is a diffeomorphism near the identity only if $G$ is abelian",
-            "$\\exp$ is never surjective for non-abelian groups"
+            "$\\begin{pmatrix}1&5\\\\0&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}-1&0\\\\0&-1\\end{pmatrix}$",
+            "$\\begin{pmatrix}-3&0\\\\0&-\\frac13\\end{pmatrix}$",
+            "$\\begin{pmatrix}3&0\\\\0&\\frac13\\end{pmatrix}$"
           ],
-          "answer": 1,
-          "hint": "Compact connected forces onto, but periodicity breaks injectivity.",
-          "explain": "For compact connected Lie groups, every element lies on a one-parameter subgroup, so $\\exp$ is surjective. Injectivity fails: e.g., in $\\mathrm{SU}(2)\\cong S^3$, the matrices $\\exp(0)=I$ and $\\exp(2\\pi iH)=I$ for suitable $H$ show different algebra elements mapping to the same group element."
+          "answer": 2,
+          "explain": "The trace of $e^X$ is at least $-2$, and here it is $-\\frac{10}3$. The matrix $-I$ is a turn by $\\pi$. The other two are the exponentials of a matrix with $X^2=0$ and of a diagonal matrix.",
+          "hint": "Compare the traces."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $X$ is the curve $t\\mapsto e^{tX}$ closed, so that it comes back to $I$ for some $t\\gt0$?",
+          "choices": [
+            "$\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&4\\\\1&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&-4\\\\1&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$"
+          ],
+          "answer": 2,
+          "explain": "Here $X^2=-4I$, so $e^{tX}=\\cos2t\\,I+\\frac12\\sin2t\\,X$. This is $I$ for $t=\\pi$.",
+          "hint": "Compute $X^2$."
         }
       ]
     },
@@ -207,66 +207,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The group-commutator/bracket identity $\\exp(tX)\\exp(tY)\\exp(-tX)\\exp(-tY)=\\exp\\!\\big(t^2[X,Y]+O(t^3)\\big)$ tells us the leading nonzero order is $t^2$ because:",
+          "q": "When is $e^Xe^Y=e^{X+Y}$ certainly true?",
           "choices": [
-            "the first-order term $X+Y-X-Y$ already vanishes, so the next surviving contribution is the antisymmetric piece $XY-YX$",
-            "the exponential series has no linear term",
-            "$\\exp(tX)\\exp(tY)$ always equals $\\exp(t(X+Y))$",
-            "BCH converges only at order $t^2$"
+            "If $XY=YX$",
+            "If $X$ and $Y$ are small",
+            "If $X$ and $Y$ have the same trace",
+            "Always"
           ],
           "answer": 0,
-          "explain": "Expanding each exponential to second order and collecting: the $O(t)$ piece is $X+Y-X-Y=0$ and the symmetric $O(t^2)$ piece ($\\tfrac12 X^2$ etc.) cancels in the four-fold product; what survives is $t^2(XY-YX)=t^2[X,Y]$.",
-          "hint": "Expand each exp to second order, then look at what the four-fold product keeps vs. cancels."
+          "explain": "Then we can multiply the two series as we do for numbers. For small $X$ and $Y$ that do not commute, the equation is only approximately true."
         },
         {
           "type": "numeric",
-          "q": "In $\\mathfrak{so}(3)$ with basis $E_1,E_2,E_3$ satisfying $[E_i,E_j]=\\varepsilon_{ijk}E_k$, compute the coefficient of $E_2$ in $[E_1,[E_2,E_3]]+[E_2,[E_3,E_1]]+[E_3,[E_1,E_2]]$.",
-          "answer": 0,
+          "q": "For $t=0.1$ we have $e^{tX}e^{tY}e^{-tX}e^{-tY}\\approx I+c\\,[X,Y]$. What is $c$?",
+          "answer": 0.01,
           "tol": 0.000001,
-          "explain": "The Jacobi identity forces this sum to be zero, so every coefficient — including that of $E_2$ — vanishes. Concretely: $[E_2,E_3]=E_1$ so $[E_1,E_1]=0$; $[E_3,E_1]=E_2$ so $[E_2,E_2]=0$; $[E_1,E_2]=E_3$ so $[E_3,E_3]=0$. Sum $=0$."
+          "explain": "$c=t^2$."
         },
         {
-          "type": "numeric",
-          "q": "Let $X=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ and $Y=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ in $\\mathfrak{sl}_2$. Compute the $(1,1)$ entry of $[X,Y]$.",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$XY=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ and $YX=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$, so $[X,Y]=XY-YX=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=h$. The $(1,1)$ entry is $1$ — this recovers the $\\mathfrak{sl}_2$ relation $[e,f]=h$."
+          "type": "mcq",
+          "q": "Which equation holds in every Lie algebra?",
+          "choices": [
+            "$[X,[Y,Z]]=[[X,Y],Z]$",
+            "$[X,Y]=[Y,X]$",
+            "$[X,[Y,Z]]=0$",
+            "$[X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]]$"
+          ],
+          "answer": 3,
+          "explain": "This is the Jacobi identity as a product rule. The bracket is in general not associative, and $[Y,X]=-[X,Y]$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The Jacobi identity $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$ is equivalent to the assertion that:",
-          "choices": [
-            "the bracket is associative",
-            "$\\operatorname{ad}_X=[X,\\cdot]$ is a derivation of the bracket: $\\operatorname{ad}_X[Y,Z]=[\\operatorname{ad}_X Y,Z]+[Y,\\operatorname{ad}_X Z]$",
-            "every bracket $[X,Y]$ equals zero",
-            "$\\mathfrak{g}$ is commutative"
-          ],
-          "answer": 1,
-          "hint": "Rewrite Jacobi as a Leibniz rule for $\\operatorname{ad}_X$.",
-          "explain": "Rearranging Jacobi: $[X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]]$, which is exactly the Leibniz rule stating $\\operatorname{ad}_X$ differentiates the bracket. This is the conceptual content of Jacobi — it is the 'weak associativity' replacement that makes $\\operatorname{ad}$ a Lie algebra homomorphism into $\\operatorname{Der}(\\mathfrak{g})$."
+          "type": "numeric",
+          "q": "Let $X=E_{12}$ and $Y=E_{23}$ be $3\\times3$ matrices with a single entry $1$ in the given place. Then $e^Xe^Y=e^Z$. What is the entry in row $1$, column $3$ of $Z$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "$[X,Y]=E_{13}$, and all further brackets are $0$. So $Z=X+Y+\\frac12E_{13}$.",
+          "hint": "Compute $[X,Y]$ and $[X,[X,Y]]$."
         },
         {
           "type": "numeric",
-          "q": "In $\\mathfrak{sl}_2$ with standard basis $h,e,f$ and relations $[h,e]=2e$, $[h,f]=-2f$, $[e,f]=h$, compute the coefficient of $e$ in the BCH term $\\tfrac{1}{12}\\big([X,[X,Y]]+[Y,[Y,X]]\\big)$ when $X=h$ and $Y=e$.",
-          "answer": 0.3333333333333333,
-          "tol": 0.0001,
-          "hint": "Compute the two nested brackets, then multiply by $1/12$.",
-          "explain": "$[h,e]=2e$, so $[h,[h,e]]=[h,2e]=4e$. $[e,[e,h]]=[e,-2e]=0$. Sum is $4e+0=4e$. Multiplying by $\\tfrac{1}{12}$: $\\tfrac{4}{12}e=\\tfrac{1}{3}e$. Coefficient $=1/3\\approx0.3333$."
+          "q": "With the same $X=E_{12}$ and $Y=E_{23}$, what is the entry in row $1$, column $3$ of $e^Xe^Ye^{-X}e^{-Y}$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Here $e^Xe^Ye^{-X}e^{-Y}=I+E_{13}$. There are no terms of higher order, because all further brackets are $0$.",
+          "hint": "$e^X=I+X$ and $e^Y=I+Y$."
         },
         {
           "type": "mcq",
-          "q": "Two smooth vector fields $V,W$ on a Lie group $G$ that are left-invariant are determined by their values at $e$, giving $\\mathfrak{g}=T_eG$. How does the Lie bracket of vector fields recover the matrix commutator for $G\\subset\\mathrm{GL}_n$?",
+          "q": "$G$ is a connected matrix group, and $[X,Y]=0$ for all $X,Y\\in\\mathfrak g$. What follows?",
           "choices": [
-            "they are unrelated — vector-field brackets and matrix commutators are distinct structures",
-            "the Lie bracket $[V,W]$ of left-invariant vector fields is again left-invariant, and its value at $e$ equals $XY-YX$ where $X=V_e,Y=W_e$; this defines the abstract bracket on $\\mathfrak{g}$",
-            "the bracket is the Poisson bracket of Hamiltonians on $T^*G$",
-            "one must first complexify $\\mathfrak{g}$ before the two agree"
+            "$G$ is compact.",
+            "$G$ is commutative.",
+            "$G$ consists only of $I$.",
+            "Every element of $G$ has finite order."
           ],
           "answer": 1,
-          "hint": "Left-invariant fields identify with $T_eG$; their bracket collapses to the commutator.",
-          "explain": "Left-invariant vector fields form a Lie subalgebra of $\\mathfrak{X}(G)$ under the vector-field bracket, canonically identified with $T_eG$ via $V\\mapsto V_e$. Computing in local coordinates on a matrix group, the vector-field bracket at $e$ reduces to the matrix commutator $XY-YX$, unifying the manifold-theoretic and matrix-theoretic definitions of the Lie bracket."
+          "explain": "Every element of $G$ is a product of exponentials, and these commute. For example $\\mathrm{SO}(2)$ is compact, and the diagonal matrices with positive entries are not.",
+          "hint": "How do we write an element of $G$ with exponentials?"
         }
       ]
     },
@@ -275,70 +274,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The covering homomorphism $\\pi:\\mathrm{SU}(2)\\to\\mathrm{SO}(3)$ has kernel:",
+          "q": "Which unit quaternions give the identity in $\\mathrm{SO}(3)$?",
           "choices": [
-            "trivial: $\\pi$ is an isomorphism",
-            "$\\{\\pm I\\}\\subset\\mathrm{SU}(2)$",
-            "the full centre $\\mathrm{U}(1)\\subset\\mathrm{SU}(2)$",
-            "$\\mathbb{Z}/4$"
+            "Only $1$",
+            "$1$ and $-1$",
+            "$\\pm1,\\pm i,\\pm j,\\pm k$",
+            "All real multiples of $i$"
           ],
           "answer": 1,
-          "explain": "The quaternion action $q\\cdot\\vec v=q\\vec v q^{-1}$ on imaginary quaternions is an element of $\\mathrm{SO}(3)$, and $\\pm q$ act identically because the action is conjugation. Hence $\\ker\\pi=\\{\\pm I\\}\\cong\\mathbb{Z}/2$."
+          "explain": "$qvq^{-1}=v$ for all $v$ means that $q$ commutes with $i,j,k$. Then $q$ is real, and $|q|=1$."
         },
         {
           "type": "numeric",
-          "q": "Let $q=\\cos(\\theta/2)+\\sin(\\theta/2)\\,\\mathbf{i}$ be the unit quaternion implementing rotation by $\\theta$ about the $x$-axis. At what value of $\\theta$ (in radians) does $q$ first equal $-1$?",
-          "answer": 6.283185307179586,
-          "tol": 0.00001,
-          "explain": "Set $\\cos(\\theta/2)=-1$: minimal solution is $\\theta/2=\\pi$, i.e. $\\theta=2\\pi$. A single $360°$ rotation in $\\mathrm{SO}(3)$ lifts to the path $I\\to -I$ in $\\mathrm{SU}(2)$ — the spinor sign."
+          "q": "For which angle $\\theta\\gt0$ is $q=\\cos\\frac\\theta2+\\sin\\frac\\theta2\\,n$ equal to $-1$ for the first time? Give the angle in degrees.",
+          "answer": 360,
+          "tol": 0.000001,
+          "explain": "$\\frac\\theta2=180^\\circ$. The rotation is then the identity."
         },
         {
           "type": "mcq",
-          "q": "Which of these statements about the pair $(\\mathrm{SU}(2),\\mathrm{SO}(3))$ is TRUE?",
+          "q": "Which statement is true?",
           "choices": [
-            "$\\mathrm{SO}(3)$ is simply connected; $\\mathrm{SU}(2)$ is not",
-            "$\\mathrm{SU}(2)$ is simply connected ($\\pi_1=0$); $\\mathrm{SO}(3)$ has $\\pi_1=\\mathbb{Z}/2$",
-            "Both groups have the same fundamental group $\\mathbb{Z}$",
-            "Both groups are simply connected"
+            "$\\mathrm{SO}(3)$ is simply connected, $\\mathrm{SU}(2)$ is not.",
+            "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ are isomorphic groups.",
+            "Their Lie algebras have different dimensions.",
+            "$\\mathrm{SU}(2)$ is simply connected, $\\mathrm{SO}(3)$ is not."
           ],
-          "answer": 1,
-          "explain": "$\\mathrm{SU}(2)\\cong S^3$ is simply connected. The antipodal quotient $S^3/\\{\\pm1\\}=\\mathbb{RP}^3\\cong\\mathrm{SO}(3)$ has $\\pi_1=\\mathbb{Z}/2$; this non-trivial loop is the famous \"belt trick.\""
+          "answer": 3,
+          "explain": "$\\mathrm{SU}(2)$ is the sphere $S^3$. In $\\mathrm{SO}(3)$ the path of one full turn cannot be contracted."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Two Lie groups share the Lie algebra $\\mathfrak{su}(2)\\cong\\mathfrak{so}(3)$ (both 3-dim with cross-product bracket). Which conclusion follows?",
-          "choices": [
-            "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ are isomorphic as Lie groups",
-            "$\\mathrm{SU}(2)$ is the simply-connected cover; $\\mathrm{SO}(3)$ is a quotient by a discrete central subgroup, and Lie's correspondence places both in the same germ at the identity",
-            "The exponential maps $\\exp:\\mathfrak{su}(2)\\to\\mathrm{SU}(2)$ and $\\exp:\\mathfrak{so}(3)\\to\\mathrm{SO}(3)$ are equal as set maps",
-            "$\\mathfrak{so}(3)$ must be abelian since $\\mathrm{SO}(3)$ has finite fundamental group"
-          ],
-          "answer": 1,
-          "hint": "Same algebra means same germ, differing only by discrete central quotients.",
-          "explain": "Lie's third theorem gives a unique simply-connected group per Lie algebra ($\\mathrm{SU}(2)$ here); other connected Lie groups with the same algebra are quotients by discrete central subgroups. $\\mathrm{SO}(3)=\\mathrm{SU}(2)/\\{\\pm I\\}$ realises this."
-        },
-        {
           "type": "numeric",
-          "q": "A spin-$\\tfrac12$ representation of $\\mathrm{SU}(2)$ does not descend to $\\mathrm{SO}(3)$ because $-I\\in\\ker\\pi$ acts by what scalar on the spin-$\\tfrac12$ space?",
-          "answer": -1,
+          "q": "By which angle, in degrees, does $q=\\frac12(1+i+j+k)$ rotate the space?",
+          "answer": 120,
           "tol": 0.000001,
-          "hint": "Half-integer spin picks up a sign under the $-I$ covering element.",
-          "explain": "The spin-$\\tfrac12$ rep is the defining rep on $\\mathbb{C}^2$: $-I\\cdot v=-v$. For descent to $\\mathrm{SO}(3)=\\mathrm{SU}(2)/\\{\\pm I\\}$ we would need $-I$ to act trivially (scalar $+1$), but it acts by $-1$. Only integer-spin reps descend; half-integer spin lives on $\\mathrm{SU}(2)$ only — this is the spinor/fermion distinction."
+          "explain": "$\\cos\\frac\\theta2=\\frac12$, so $\\frac\\theta2=60^\\circ$. The axis is $(1,1,1)$, and the rotation permutes the three coordinate axes.",
+          "hint": "Read $\\cos\\frac\\theta2$ from the real part."
         },
         {
           "type": "mcq",
-          "q": "The map $q\\mapsto (\\vec v\\mapsto q\\vec v q^{-1})$ sends a unit quaternion $q\\in S^3$ to a rotation in $\\mathrm{SO}(3)$. Which sequence of steps shows this is a 2:1 covering homomorphism?",
+          "q": "Why does the action of $\\mathrm{SU}(2)$ on $\\mathbb C^2$ not give a representation of $\\mathrm{SO}(3)$?",
           "choices": [
-            "(i) Verify $q\\vec v q^{-1}\\in\\mathrm{Im}\\,\\mathbb{H}\\cong\\mathbb{R}^3$; (ii) check it preserves the norm; (iii) compute $\\det=+1$; (iv) identify the kernel $\\{q:q\\vec v q^{-1}=\\vec v\\;\\forall\\vec v\\}=\\{\\pm 1\\}$",
-            "(i) Whitney embed $S^3$ into $\\mathbb{R}^7$; (ii) apply Sard's theorem; (iii) project",
-            "(i) Diagonalise every $q$; (ii) read off rotation angle; (iii) assert 2:1 by character theory",
-            "(i) Restrict $q$ to the equator $S^2\\subset S^3$; (ii) note this is a 2:1 map to $\\mathbb{RP}^2$"
+            "$-I$ belongs to the identity of $\\mathrm{SO}(3)$, but it does not act as the identity.",
+            "$\\mathbb C^2$ has the wrong dimension.",
+            "$\\mathrm{SO}(3)$ is not compact.",
+            "The two Lie algebras are not isomorphic."
           ],
           "answer": 0,
-          "hint": "Check invariance of $\\mathrm{Im}\\,\\mathbb{H}$, norm, determinant, then the kernel.",
-          "explain": "The standard verification: show conjugation preserves imaginary quaternions (identified with $\\mathbb{R}^3$), preserves the quadratic form (norm), has determinant $+1$ (by connectedness of $S^3$), and identify the kernel. The centre of the quaternion algebra acting trivially by conjugation is exactly $\\{\\pm 1\\}$."
+          "explain": "For a representation of $\\mathrm{SO}(3)$ the elements $q$ and $-q$ must act in the same way.",
+          "hint": "What must the elements of the kernel do?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\varphi:\\mathrm{SU}(2)\\to H$ is a homomorphism of Lie groups with $d\\varphi=0$. What follows?",
+          "choices": [
+            "$\\varphi$ is injective.",
+            "$H$ is commutative.",
+            "$\\varphi$ sends every element to the identity.",
+            "$\\varphi$ has the kernel $\\{I,-I\\}$."
+          ],
+          "answer": 2,
+          "explain": "$\\varphi(e^X)=e^{d\\varphi(X)}=I$, and $\\mathrm{SU}(2)$ is connected, so the exponentials generate it.",
+          "hint": "Use $\\varphi(e^X)=e^{d\\varphi(X)}$."
         }
       ]
     },
@@ -347,70 +346,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The adjoint representation of a Lie group $G$ on its Lie algebra $\\mathfrak{g}$ is:",
+          "q": "What is the derivative of $e^{tX}Ye^{-tX}$ at $t=0$?",
           "choices": [
-            "left multiplication: $L_g(X)=gX$",
-            "conjugation: $\\mathrm{Ad}_g(X)=gXg^{-1}$",
-            "the exponential: $\\mathrm{Ad}_g(X)=\\exp(X)$",
-            "the commutator: $\\mathrm{Ad}_g(X)=gX-Xg$"
+            "$XY$",
+            "$X+Y$",
+            "$[X,Y]$",
+            "$e^XYe^{-X}$"
           ],
-          "answer": 1,
-          "explain": "$\\mathrm{Ad}:G\\to\\mathrm{GL}(\\mathfrak{g})$ is conjugation, $\\mathrm{Ad}_g(X)=gXg^{-1}$ for matrix groups. It is a homomorphism because $\\mathrm{Ad}_{gh}=\\mathrm{Ad}_g\\mathrm{Ad}_h$."
-        },
-        {
-          "type": "mcq",
-          "q": "Differentiating $\\mathrm{Ad}:G\\to\\mathrm{GL}(\\mathfrak{g})$ at the identity yields the map $\\operatorname{ad}:\\mathfrak{g}\\to\\mathrm{End}(\\mathfrak{g})$ given by:",
-          "choices": [
-            "$\\operatorname{ad}_X(Y)=XY$",
-            "$\\operatorname{ad}_X(Y)=[X,Y]$",
-            "$\\operatorname{ad}_X(Y)=\\exp(X)Y\\exp(-X)$",
-            "$\\operatorname{ad}_X(Y)=X+Y$"
-          ],
-          "answer": 1,
-          "explain": "Chain rule: $\\frac{d}{dt}\\big|_0 e^{tX}Ye^{-tX}=XY-YX=[X,Y]$. So the differential of $\\mathrm{Ad}$ at $e$ is the adjoint action $\\operatorname{ad}_X=[X,\\cdot]$ on the algebra."
+          "answer": 2,
+          "explain": "The product rule gives $XY-YX$."
         },
         {
           "type": "numeric",
-          "q": "In $\\mathfrak{sl}_2$ with basis $h,e,f$ and $[h,e]=2e$, $[h,f]=-2f$, $[e,f]=h$, compute $B(h,h)=\\operatorname{tr}(\\operatorname{ad}_h\\circ\\operatorname{ad}_h)$ (the Killing form value).",
-          "answer": 8,
+          "q": "Let $X=e-f=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ in $\\mathfrak{sl}_2(\\mathbb R)$. What is $B(X,X)$?",
+          "answer": -8,
           "tol": 0.000001,
-          "explain": "$\\operatorname{ad}_h$ acts on $h,e,f$ with eigenvalues $0,2,-2$. Hence $\\operatorname{ad}_h^2$ has eigenvalues $0,4,4$, and the trace is $0+4+4=8$."
+          "explain": "$B(X,X)=8(a^2+bc)$ with $a=0$, $b=1$, $c=-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "$B$ is the Killing form of $\\mathfrak{so}(3)$. What do we know about $B(X,X)$ for $X\\ne0$?",
+          "choices": [
+            "It is negative.",
+            "It is $0$.",
+            "It can have both signs.",
+            "It is positive."
+          ],
+          "answer": 0,
+          "explain": "$B(\\hat v,\\hat v)=-2|v|^2$. This fits to the fact that $\\mathrm{SO}(3)$ is compact."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Cartan's criterion characterises semisimplicity via the Killing form. Which statement is correct?",
-          "choices": [
-            "$\\mathfrak{g}$ is semisimple $\\iff$ $B$ is positive definite",
-            "$\\mathfrak{g}$ is semisimple $\\iff$ $B$ is non-degenerate",
-            "$\\mathfrak{g}$ is semisimple $\\iff$ $B\\equiv 0$",
-            "$\\mathfrak{g}$ is semisimple $\\iff$ $B$ is symmetric"
-          ],
-          "answer": 1,
-          "hint": "Cartan's criterion is non-degeneracy, not sign-definiteness.",
-          "explain": "Cartan's criterion: a finite-dimensional Lie algebra over a field of characteristic $0$ is semisimple iff its Killing form is non-degenerate. For compact real forms $B$ is negative definite (stronger than non-degenerate)."
-        },
-        {
-          "type": "mcq",
-          "q": "On $\\mathfrak{so}(3)$ the Killing form $B$ turns out to be a negative multiple of the Euclidean inner product on $\\mathbb{R}^3$. Which conclusion about the corresponding group $\\mathrm{SO}(3)$ follows?",
-          "choices": [
-            "$\\mathrm{SO}(3)$ is non-compact because $B$ is not positive",
-            "$\\mathrm{SO}(3)$ is compact because the negative-definite $-B$ gives a bi-invariant Riemannian metric with bounded volume",
-            "$\\mathfrak{so}(3)$ is solvable",
-            "$\\mathrm{SO}(3)$ admits no invariant metric"
-          ],
-          "answer": 1,
-          "hint": "Negative-definite $B$ signals Weyl's compactness criterion.",
-          "explain": "Negative-definite Killing form $\\Leftrightarrow$ the real Lie group is compact (among connected semisimple groups, this is Weyl's criterion). $-B$ is a bi-invariant positive-definite inner product on $\\mathfrak{so}(3)$, extending to a bi-invariant Riemannian metric on $\\mathrm{SO}(3)$; compactness follows."
-        },
-        {
           "type": "numeric",
-          "q": "Let $\\mathfrak{g}=\\mathfrak{sl}_2$ with basis $h,e,f$ as above. The adjoint orbit of $h$ under $\\mathrm{SL}_2$ consists of all matrices with the same Jordan type as $h$. What is the dimension of this orbit?",
-          "answer": 2,
+          "q": "Let $H=\\operatorname{diag}(1,-1,0)$ in $\\mathfrak{sl}_3(\\mathbb R)$. What is $B(H,H)$? Let $E_{ij}$ be the matrix with a single $1$ in row $i$ and column $j$. Then $[H,E_{ij}]=(h_i-h_j)E_{ij}$.",
+          "answer": 12,
           "tol": 0.000001,
-          "hint": "Orbit dimension equals $\\dim G$ minus stabiliser dimension.",
-          "explain": "The stabiliser of $h$ is the diagonal torus $\\{\\operatorname{diag}(a,a^{-1})\\}$, which is $1$-dimensional. Hence $\\dim(\\mathrm{Ad}\\text{-orbit})=\\dim\\mathrm{SL}_2-\\dim\\mathrm{stab}=3-1=2$. Geometrically it is the one-sheeted hyperboloid $\\{X\\in\\mathfrak{sl}_2:\\det X=-1\\}$."
+          "explain": "The numbers $h_i-h_j$ are $\\pm2,\\pm1,\\pm1$, and $\\operatorname{ad}_H$ is $0$ on diagonal matrices. The sum of the squares is $2(4+1+1)$.",
+          "hint": "$B(H,H)$ is the sum of the squares of the eigenvalues of $\\operatorname{ad}_H$."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\mathfrak g$ has a basis $X,Y$ with $[X,Y]=Y$. What shows that it is not semisimple?",
+          "choices": [
+            "$B(X,X)=1$",
+            "Its dimension is even.",
+            "$[X,Y]\\ne0$",
+            "$B(Y,X)=B(Y,Y)=0$"
+          ],
+          "answer": 3,
+          "explain": "So $Y\\ne0$ is perpendicular to everything, and $B$ is degenerate. A bracket that is not $0$ is no obstacle: $\\mathfrak{sl}_2$ has one too.",
+          "hint": "Use the theorem of Cartan."
+        },
+        {
+          "type": "mcq",
+          "q": "In $\\mathfrak{sl}_2(\\mathbb R)$ let $X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ and $Y=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$. Is there a $g$ in $\\mathrm{SL}_2(\\mathbb R)$ with $gXg^{-1}=Y$?",
+          "choices": [
+            "Yes, a diagonal matrix",
+            "No, because $B(X,X)\\ne B(Y,Y)$",
+            "Yes, a rotation",
+            "No, because $X$ and $Y$ do not commute"
+          ],
+          "answer": 1,
+          "explain": "$B(X,X)=8$ and $B(Y,Y)=-8$, and conjugation keeps $B$. We can also see it from the eigenvalues: those of $X$ are $\\pm1$, those of $Y$ are $\\pm i$.",
+          "hint": "What does conjugation keep?"
         }
       ]
     },
@@ -418,66 +417,66 @@
       "title": "Adjoint action and root data",
       "questions": [
         {
+          "type": "numeric",
+          "q": "How many roots does $\\mathfrak{sl}_4(\\mathbb C)$ have?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "They are $h_i-h_j$ with $i\\ne j$, so there are $4\\cdot3$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $H=\\operatorname{diag}(2,0,-2)$. What is the number $c$ with $[H,E_{13}]=c\\,E_{13}$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$c=h_1-h_3=2-(-2)$."
+        },
+        {
           "type": "mcq",
-          "q": "The adjoint action $\\mathrm{Ad}:G\\to\\mathrm{GL}(\\mathfrak{g})$ is defined by:",
+          "q": "Which angle can two roots of a root system not have?",
           "choices": [
-            "$\\mathrm{Ad}(g)X=gX$ (left multiplication on the algebra)",
-            "$\\mathrm{Ad}(g)X=gXg^{-1}$ (conjugation extended to $\\mathfrak{g}$)",
-            "$\\mathrm{Ad}(g)X=[g,X]$ (commutator with a group element)",
-            "$\\mathrm{Ad}(g)X=\\exp(X)g$"
+            "$135^\\circ$",
+            "$100^\\circ$",
+            "$60^\\circ$",
+            "$150^\\circ$"
           ],
           "answer": 1,
-          "explain": "The adjoint representation is conjugation: $\\mathrm{Ad}(g)X=gXg^{-1}$ for matrix groups. Its differential at $e$ is $\\operatorname{ad}_X(Y)=[X,Y]$."
-        },
-        {
-          "type": "numeric",
-          "q": "How many roots does the root system $A_2$ (that is, $\\mathfrak{sl}_3(\\mathbb{C})$) have?",
-          "answer": 6,
-          "tol": 0.000001,
-          "explain": "The roots of $A_n$ are $\\varepsilon_i-\\varepsilon_j$ for $i\\ne j$ in $\\{1,\\dots,n+1\\}$, giving $(n+1)n$ roots. For $A_2$: $3\\cdot 2=6$."
-        },
-        {
-          "type": "numeric",
-          "q": "In $\\mathfrak{sl}_2$ with basis $h,e,f$ satisfying $[h,e]=2e$, what is the eigenvalue of $\\operatorname{ad}_h$ on $e$?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$\\operatorname{ad}_h(e)=[h,e]=2e$, so $e$ is an eigenvector of $\\operatorname{ad}_h$ with eigenvalue $2$. This eigenvalue is the root $\\alpha(h)=2$ for $A_1$."
+          "explain": "$4\\cos^2\\theta$ must be a whole number, and $4\\cos^2100^\\circ\\approx0.12$."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "The simple Lie algebra of type $F_4$ has the rank $4$ and $48$ roots. What is its dimension?",
+          "answer": 52,
+          "tol": 0.000001,
+          "explain": "$4+48$.",
+          "hint": "Each root has a space of dimension $1$."
+        },
+        {
           "type": "mcq",
-          "q": "The Killing form $B(X,Y)=\\operatorname{tr}(\\operatorname{ad}_X\\circ\\operatorname{ad}_Y)$ is used to classify semisimple Lie algebras. Which criterion uses it directly?",
+          "q": "$\\alpha$ and $\\beta$ are roots with $\\frac{2(\\alpha\\cdot\\beta)}{\\alpha\\cdot\\alpha}=-1$. Which vector is certainly a root?",
           "choices": [
-            "Cartan's criterion: $\\mathfrak{g}$ is semisimple if and only if $B$ is non-degenerate",
-            "Cartan's criterion: $\\mathfrak{g}$ is semisimple if and only if $B$ is positive definite",
-            "The Killing form is always degenerate for compact groups",
-            "A Lie algebra is solvable if and only if $B$ is non-degenerate"
+            "$2\\alpha$",
+            "$\\alpha+2\\beta$",
+            "$\\alpha-\\beta$",
+            "$\\alpha+\\beta$"
+          ],
+          "answer": 3,
+          "explain": "The reflection of $\\beta$ is $\\beta-(-1)\\alpha=\\beta+\\alpha$.",
+          "hint": "Compute the reflection of $\\beta$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two roots $\\alpha$ and $\\beta$ have the angle $120^\\circ$. What is the ratio of their lengths?",
+          "choices": [
+            "$1$",
+            "$\\sqrt3$",
+            "It can be any number",
+            "$\\sqrt2$"
           ],
           "answer": 0,
-          "hint": "Non-degeneracy, not sign, is the semisimplicity test.",
-          "explain": "Cartan's semisimplicity criterion states $\\mathfrak{g}$ is semisimple iff the Killing form is non-degenerate. For compact real forms the Killing form is negative definite (a stronger condition), but non-degeneracy is the precise characterization of semisimplicity."
-        },
-        {
-          "type": "numeric",
-          "q": "How many positive roots does the root system $B_2$ (equivalently $\\mathfrak{so}(5)$ or $\\mathfrak{sp}(4)$) have?",
-          "answer": 4,
-          "tol": 0.000001,
-          "hint": "Half of $n^2$ roots are positive in $B_n$.",
-          "explain": "$B_2$ has $8$ roots in total ($4$ positive, $4$ negative). The positive roots are $\\varepsilon_1,\\varepsilon_2,\\varepsilon_1-\\varepsilon_2,\\varepsilon_1+\\varepsilon_2$. In general $B_n$ has $n^2$ roots, giving $4$ for $n=2$, so $4$ positive roots."
-        },
-        {
-          "type": "mcq",
-          "q": "The correct order of steps to derive the root-space decomposition of a semisimple Lie algebra $\\mathfrak{g}$ is:",
-          "choices": [
-            "Choose a Borel subalgebra → define roots as weights of the adjoint action on $\\mathfrak{g}$ → recover $\\mathfrak{h}$",
-            "Choose a maximal toral subalgebra $\\mathfrak{h}$ → simultaneously diagonalise $\\operatorname{ad}_H$ for $H\\in\\mathfrak{h}$ → define roots $\\alpha\\in\\mathfrak{h}^*$ as nonzero simultaneous eigenvalues → decompose $\\mathfrak{g}=\\mathfrak{h}\\oplus\\bigoplus_\\alpha\\mathfrak{g}_\\alpha$",
-            "Pick any element $X\\in\\mathfrak{g}$ → exponentiate → read off roots from the spectrum of $\\exp(X)$",
-            "Compute the center of $\\mathfrak{g}$ → quotient by it → apply Weyl's theorem"
-          ],
-          "answer": 1,
-          "hint": "Start from a Cartan subalgebra and simultaneously diagonalise $\\operatorname{ad}$.",
-          "explain": "The standard construction: (1) fix a maximal toral (Cartan) subalgebra $\\mathfrak{h}$; (2) the elements of $\\mathfrak{h}$ act semisimply via $\\operatorname{ad}$, so $\\mathfrak{g}$ decomposes into simultaneous eigenspaces; (3) the nonzero eigenvalues are the roots $\\alpha\\in\\mathfrak{h}^*$; (4) each root space $\\mathfrak{g}_\\alpha=\\{X\\in\\mathfrak{g}\\mid[H,X]=\\alpha(H)X\\;\\forall H\\in\\mathfrak{h}\\}$ is one-dimensional for semisimple $\\mathfrak{g}$."
+          "explain": "The two whole numbers are negative and have the product $4\\cos^2120^\\circ=1$. So both are $-1$, and $\\alpha\\cdot\\alpha=\\beta\\cdot\\beta$.",
+          "hint": "What is the product of the two whole numbers of the pair?"
         }
       ]
     }

@@ -47,6 +47,19 @@ export function escape(x, y, p, q, max) {
   for (let n = 0; n < max; n++) { const a = x * x, b = y * y; if (a + b > 4) return n; y = 2 * x * y + q; x = a - b + p; }
   return max;
 }
+/**
+ * Is a point in a set, or nearer to it than about d? For a point that escapes, |z|·log|z| / |z′| is its distance from the set up to
+ * a factor of at most 2, where z′ is the derivative of the orbit by the starting point, or for M by c. So thin sets are found too.
+ * @param {number} x @param {number} y @param {number} p @param {number} q @param {number} max @param {number} d @param {boolean} [byC]
+ */
+export function near(x, y, p, q, max, d, byC = false) {
+  let u = byC ? 0 : 1, v = 0;
+  for (let n = 0; n < max; n++) {
+    const m = x * x + y * y; if (m > 1e4) { const z = Math.sqrt(m); return (z * Math.log(z)) / Math.hypot(u, v) < d; }
+    [u, v] = [2 * (x * u - y * v) + (byC ? 1 : 0), 2 * (x * v + y * u)]; [x, y] = [x * x - y * y + p, 2 * x * y + q];
+  }
+  return true;
+}
 /** What the orbit of the critical point 0 does: the step at which it leaves the disc of radius 2, or the length of the cycle it approaches (0 if none is found). @param {number} p @param {number} q @returns {{ out: number | null, cycle: number }} */
 export function critical(p, q) {
   const N = 6000, n = escape(0, 0, p, q, N);
@@ -91,7 +104,7 @@ const ROWS = 160, MROWS = 220;
 /** @type {Record<string, [number, number, number][]>} */
 const kept = {};
 const once = (/** @type {string} */ id, /** @type {() => [number, number, number][]} */ make) => (kept[id] ??= make());
-const mandel = () => once('M', () => rows(-2.2, -1.5, 1.5, MROWS, (x, y) => escape(0, 0, x, y, 200) === 200));
+const mandel = () => once('M', () => rows(-2.2, -1.5, 1.5, MROWS, (x, y) => near(0, 0, x, y, 200, (0.7 * 3) / MROWS, true)));
 const basin = (/** @type {number} */ k) => once(`B${k}`, () => rows(-2, -2, 2, 130, (x, y) => descent([x, y]).root === k));
 
 // ---------------------------------------------------------------------------
@@ -143,10 +156,10 @@ export const describe = (mode, s) => (mode === 'pair' ? `c = ${complex(s.p, s.q)
 const ROOT_TEX = ['1', '-\\tfrac12+\\tfrac{\\sqrt3}2i', '-\\tfrac12-\\tfrac{\\sqrt3}2i'];
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
-  if (mode === 'spiral') return `$|\\lambda|=${num(s.r, 1)}$: ${{ zero: 'the orbit goes to $0$.', away: 'the orbit runs away.', other: 'the orbit goes to the other fixed point $1-\\lambda$.', open: s.r === 1 ? 'this size does not decide what happens near $0$.' : 'the orbit leaves $0$ but does not run away.' }[fate(s)]}`;
+  if (mode === 'spiral') return `$|\\lambda|=${num(s.r, 1)}$: ${{ zero: 'the orbit goes to $0$.', away: 'the orbit runs away.', other: s.r === 1.1 && s.d === 0 ? 'the start is the other fixed point $1-\\lambda$, so the orbit stays there.' : 'the orbit goes to the other fixed point $1-\\lambda$.', open: s.r === 1 ? 'this size does not decide what happens near $0$.' : 'the orbit leaves $0$ but does not run away.' }[fate(s)]}`;
   if (mode === 'pair') { const k = critical(s.p, s.q); return `$c=${complex(s.p, s.q)}$. The orbit of $0$ ${k.out !== null ? `leaves the disc $|z|\\le2$ at step $${k.out}$.` : k.cycle === 1 ? 'goes to a fixed point.' : k.cycle ? `goes to a cycle of length $${k.cycle}$.` : 'stays bounded.'}`; }
   const { path, root } = descent([s.x, s.y]);
-  return root < 0 ? 'At $0$ the derivative is $0$, and there is no next step.' : `From $${complex(s.x, s.y)}$ it takes $${path.length - 1}$ steps to come within $0.001$ of $${ROOT_TEX[root]}$.`;
+  return root < 0 ? 'At $0$ the derivative is $0$, and there is no next step.' : `From $${complex(s.x, s.y)}$ it takes $${path.length - 1}$ ${path.length === 2 ? 'step' : 'steps'} to come within $0.001$ of $${ROOT_TEX[root]}$.`;
 }
 
 /** @typedef {{ goal: string, check: (s: State) => true | string, why: string, impossible?: boolean, hint?: string }} Goal */
@@ -162,7 +175,7 @@ export const GOALS = {
     {
       goal: 'Make $0$ repelling, $|\\lambda|>1$, without the orbit running away.',
       check: (s) => (s.r <= 1 ? '$0$ is not repelling.' : fate(s) !== 'away' || 'the orbit runs away.'),
-      why: 'At the angle $0$ the other fixed point catches the orbit. It lies at $1-\\lambda$ and has the multiplier $2-\\lambda$.',
+      why: 'At the angle $0$ the other fixed point catches the orbit. It lies at $1-\\lambda$ and has the multiplier $2-\\lambda$. At some other angles the orbit goes to a cycle, or it stays bounded without coming to rest.',
       hint: 'Try the angle $0$.',
     },
     {
@@ -182,7 +195,7 @@ export const GOALS = {
     {
       goal: 'Find a $c$ outside of the set on the left with $|c|\\lt0.6$.',
       check: (s) => (Math.hypot(s.p, s.q) >= 0.6 ? 'this $c$ is too large.' : critical(s.p, s.q).out !== null || 'the orbit of $0$ stays bounded.'),
-      why: 'The cusp of the heart is at $c=\\tfrac14$, so points a little to the right are already outside. The set on the right is now dust: no two of its points are connected.',
+      why: 'The cusp of the heart is at $c=\\tfrac14$, so points a little to the right are already outside. The set on the right is now dust: no two of its points are connected. Its points have no size, so the blue spots only show where many of them lie.',
       hint: 'Go to the right of the heart.',
     },
     {
@@ -232,22 +245,35 @@ export function scene(mode, s, w, h, { measure } = {}) {
     strokes.push({ id, chart: k, css: `${css};stroke-width:${(Math.abs(a - b) / n + 0.6).toFixed(2)}`, d: runs.map(([l, r, y]) => { const p = px(k, [l, y]), q = px(k, [r, y]); return `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${q[0].toFixed(1)},${q[1].toFixed(1)}`; }).join('') });
   };
   const within = (/** @type {number} */ k, /** @type {V} */ z) => { const c = CHARTS[mode][k]; return z[0] >= c.x[0] && z[0] <= c.x[1] && z[1] >= c.y[0] && z[1] <= c.y[1]; };
-  /** The points up to the first one outside of the chart. @param {number} k @param {V[]} zs */
-  const inside = (k, zs) => { const i = zs.findIndex((z) => !within(k, z)); return i < 0 ? zs : zs.slice(0, i); };
+  /** The line from point to point, each piece cut off at the edge of the chart, with a dot at each point inside. @param {number} k @param {V[]} zs @param {string} line @param {string} dot */
+  const steps = (k, zs, line, dot) => {
+    const c = CHARTS[mode][k], at = (/** @type {V} */ z) => px(k, z).map((v) => v.toFixed(1)).join(',');
+    let d = '', open = false;
+    for (let i = 1; i < zs.length; i++) {
+      const [a, b] = [zs[i - 1], zs[i]]; let lo = 0, hi = 1;
+      for (const j of /** @type {const} */ ([0, 1])) {
+        const e = b[j] - a[j], [l, m] = j ? c.y : c.x;
+        if (e === 0) { if (a[j] < l || a[j] > m) hi = -1; } else { const t = [(l - a[j]) / e, (m - a[j]) / e].sort((x, y) => x - y); lo = Math.max(lo, t[0]); hi = Math.min(hi, t[1]); }
+      }
+      if (lo > hi) { open = false; continue; }
+      const on = (/** @type {number} */ t) => at([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      d += `${open && lo === 0 ? '' : `M${on(lo)}`}L${on(hi)}`; open = hi === 1;
+    }
+    strokes.push({ id: 'path', chart: k, css: line, d });
+    strokes.push({ id: 'dots', chart: k, css: dot, d: zs.filter((z) => within(k, z)).map((z) => { const p = px(k, z); return `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${(p[0] + 0.1).toFixed(1)},${p[1].toFixed(1)}`; }).join('') });
+  };
   if (mode === 'spiral') {
     curve('h', 0, [[-0.32, 0], [0.32, 0]], AXIS, false); curve('v', 0, [[0, -0.32], [0, 0.32]], AXIS, false);
-    const o = inside(0, orbit(s)).slice(0, 90);
-    curve('path', 0, o, 'stroke:var(--blue);stroke-width:1.3;stroke-opacity:0.7', false);
-    strokes.push({ id: 'dots', chart: 0, css: 'stroke:var(--blue);stroke-width:6;stroke-linecap:round', d: o.map((z) => { const p = px(0, z); return `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${(p[0] + 0.1).toFixed(1)},${p[1].toFixed(1)}`; }).join('') });
+    steps(0, orbit(s).slice(0, 90), 'stroke:var(--blue);stroke-width:1.3;stroke-opacity:0.7', 'stroke:var(--blue);stroke-width:6;stroke-linecap:round');
     mark('zero', '', 'yellow', 0, [[0, 0]]); mark('start', '', 'green', 0, [START]);
   } else if (mode === 'pair') {
     fill('M', 0, mandel(), MROWS, 'stroke:var(--violet)');
     const far = (/** @type {number} */ n) => rows(-2, -2, 2, ROWS, (x, y) => escape(x, y, s.p, s.q, n) === n);
-    fill('K1', 1, far(6), ROWS, 'stroke:var(--blue);stroke-opacity:0.28'); fill('K2', 1, far(12), ROWS, 'stroke:var(--blue);stroke-opacity:0.45'); fill('K', 1, far(60), ROWS, 'stroke:var(--blue)');
+    fill('K1', 1, far(6), ROWS, 'stroke:var(--blue);stroke-opacity:0.28'); fill('K2', 1, far(12), ROWS, 'stroke:var(--blue);stroke-opacity:0.45'); fill('K', 1, rows(-2, -2, 2, ROWS, (x, y) => near(x, y, s.p, s.q, 60, (0.7 * 4) / ROWS)), ROWS, 'stroke:var(--blue)');
     mark('c', '', 'yellow', 0, [[s.p, s.q]]); mark('crit', '', 'yellow', 1, [[0, 0]]);
   } else {
     ['blue', 'green', 'violet'].forEach((hue, k) => fill(`B${k}`, 0, basin(k), 130, `stroke:var(--${hue});stroke-opacity:0.6`));
-    curve('path', 0, inside(0, descent([s.x, s.y]).path), 'stroke:var(--ink);stroke-width:2', false);
+    steps(0, descent([s.x, s.y]).path, 'stroke:var(--ink);stroke-width:2', 'stroke:var(--ink);stroke-width:7;stroke-linecap:round');
     ROOTS.forEach((z, i) => mark(`t${i}`, '', ['blue', 'green', 'violet'][i], 0, [z]));
     mark('start', '', 'yellow', 0, [[s.x, s.y]]);
   }

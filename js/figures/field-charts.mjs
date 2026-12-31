@@ -18,7 +18,7 @@ import { GOALS, MARKS, SLIDERS, describe, moved, nudged, opening, pointAt, reado
 const DESCRIPTIONS = {
   loop: 'Two charged wires seen from the end, and a circle. Arrows on the circle show the electric field, green for outward and pink for inward.',
   polar: 'The path of the electric field vector of a light wave at one place, with spokes at equal steps of time.',
-  observer: 'A plane with the electric field across and the magnetic field up. A curve shows what observers with different speeds measure.',
+  observer: 'A plane with the electric field across and the magnetic field up. A violet curve shows what observers with different speeds measure, with a violet point for the observer at rest and a yellow one for the chosen observer.',
   news: 'Twelve field lines of a charge that was pushed. Inside a ring they come from its present place, outside from the old one; on the ring they are joined by arcs.',
 };
 

@@ -31,6 +31,8 @@ test('the Fano plane has 168 symmetries, and each takes lines to lines', () => {
   const all = reach('fano').filter((s) => symmetry(s.v)); assert.equal(all.length, 168);
   for (const { v } of all) { const m = symmetry(v); assert.equal(new Set(m).size, 8); for (let a = 1; a < 8; a++) for (let b = 1; b < 8; b++) assert.equal(m[a ^ b], m[a] ^ m[b]); }
   assert.equal(all.filter(({ v }) => symmetry(v).every((x, i) => !i || x !== i)).length, 48);
+  const twice = pressed('fano', { v: [5, 3] }, 3); assert.deepEqual(twice.v, [5, 3]); assert.match(readoutTeX('fano', twice), /^Point \$2\$ is already there\. Press another place for \$4\$\.$/);
+  assert.equal(readoutTeX('fano', pressed('fano', twice, 6)), readoutTeX('fano', { v: [5, 3, 6] }));
 });
 
 test('each possible goal is met by some state, no impossible one is, and none at the start', () => {

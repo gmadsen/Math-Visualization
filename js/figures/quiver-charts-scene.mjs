@@ -254,7 +254,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     for (const [id, b, color] of /** @type {[string, Interval, string][]} */ ([['M', s.M, 'yellow'], ['N', s.N, 'pink']])) names.push({ id, text: id, color, z: place(b), up: 21 });
   } else {
     const hue = ['blue', 'green', 'pink', 'yellow'];
-    curve('rim', 0, range(72).map((u) => [Math.cos(2 * Math.PI * u), Math.sin(2 * Math.PI * u)]), AXIS, false);
+    curve('rim', 0, range(72).map((u) => [Math.cos(2 * Math.PI * u), Math.sin(2 * Math.PI * u)]), AXIS);
     directions(s).forEach(([x, y], i) => { const n = Math.hypot(x, y), e = /** @type {V} */ ([x / n, y / n]); curve(`l${i}`, 0, [[-e[0], -e[1]], e], `stroke:var(--${hue[i]});stroke-width:${i === 3 ? 2 : 3}${i === 3 ? ';stroke-dasharray:9 5' : ''}`); mark(`L${i + 1}`, String(i + 1), hue[i], 0, [e, [-e[0], -e[1]]], true); });
   }
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t, /** @type {number} */ p) => /** @type {[number, number]} */ ([Math.ceil(t.length * p * 0.62), Math.ceil(p * 1.35)]));
