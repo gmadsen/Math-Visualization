@@ -139,7 +139,7 @@ export const FIGURES = {
   // Square roots of −1 and 2 on the wheel of exponents.
   roots: {
     height: 300, last: 250,
-    desc: 'The numbers 1 to p − 1 on a circle, now in the order of the powers of a primitive root, from 1 on the right side. The number x is yellow, and an arrow leads to its square, which has twice the angle. The number −1 lies on the left side.',
+    desc: 'The numbers 1 to p − 1 on a circle, now in the order of the powers of a primitive root, from 1 on the right side. A yellow line leads to the number x, and a blue line to its square, which has twice the angle. The number −1 lies on the left side.',
     draw(fig) {
       const P = fig.plane(152, 140, 1, 142, 126, true), S = slider(fig, 'qd-x', 3, () => change()), G = /** @type {Record<number, number>} */ ({ 11: 2, 13: 2, 17: 3, 23: 5 }); let p = 13; const change = () => { goals.update(); draw(); }, show = fig.choice('qd-p', () => p, (/** @type {string} */ v) => { p = +v; change(); }), sq = () => (S.v * S.v) % p, y = () => (S.v + inverse(S.v, p)) % p, neg = (/** @type {number} */ a) => (a === p - 1 ? `${a} ≡ −1` : String(a));
       function draw() {
@@ -176,7 +176,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [p, S.v],
         targets: [
-          { goal: 'Take $p=13$. Find an $a$ with exactly two points in the upper half.', setup: start(13, 5), check: () => need(13) || mu() === 2 || `there are $${mu()}$.`, hint: 'Small numbers $a$ stay long in the lower half.', why: 'For $a=3$ the points are $3,6,9,12,2,5$, and $9$ and $12$ lie in the upper half. So $\\mu=2$, and $3$ is a square modulo $13$: $4^2=16\\equiv3$. The same is true for $a=4$ and $a=9$.' },
+          { goal: 'Take $p=13$. Find an $a$ with exactly two points in the upper half.', setup: start(13, 5), check: () => need(13) || mu() === 2 || `there are $${mu()}$.`, hint: 'Small numbers $a$ stay long in the lower half.', why: 'For $a=3$ the points are $3,6,9,12,2,5$, and $9$ and $12$ lie in the upper half. So $\\mu=2$, and $3$ is a square modulo $13$: $4^2=16\\equiv3$. The only other number with $\\mu=2$ is $a=9$.' },
           { goal: 'Take $p=11$. Find an $a$ for which all points lie in the upper half.', setup: start(11, 5), check: () => need(11) || mu() === 5 || `there are $${mu()}$ points in the upper half.`, hint: 'The first point has the height $a$, the second one has $2a$ or $2a-11$, and so on.', why: 'For $a=10\\equiv-1$ the heights are $10,9,8,7,6$. For each $p$ the number $-1$ sends all $\\frac{p-1}2$ points to the upper half. This gives $\\bigl(\\frac{-1}p\\bigr)$ once more.' },
           { goal: 'Find $p$ and $a$ for which two points have the same height after the reflection.', setup: start(13, 5), impossible: true, check: () => 'all heights are different.', why: 'If $ia\\equiv\\pm ja$, then $p$ divides $i\\mp j$. But $0\\lt i+j\\lt p$ and $|i-j|\\lt p$, so $i=j$. This is the heart of the proof below.' },
         ],
@@ -237,7 +237,7 @@ export const FIGURES = {
   // The Jacobi symbol on the classes modulo a product of two primes.
   grid: {
     height: 300, last: 250,
-    desc: 'The numbers 0 to n − 1 in a table: the column is the rest modulo the first prime factor of n, the row is the rest modulo the second one. Cells with the symbol 1 are blue, cells with −1 are pink, and squares have a thick green frame.',
+    desc: 'The numbers 0 to n − 1 in a table: the column is the rest modulo the first prime factor of n, the row is the rest modulo the second one. Cells with the symbol 1 are blue, cells with −1 are pink, and squares that are coprime to n have a thick green frame.',
     draw(fig) {
       const U = 33, P = fig.plane(152, 140, U, 142 / U, 126 / U), K = /** @type {Record<number, Pt>} */ ({ 15: [3, 5], 21: [3, 7], 35: [5, 7] }); let n = 15, w = /** @type {Pt} */ ([-1, 0]); const change = () => { goals.update(); draw(); }, show = fig.choice('qh-n', () => n, (/** @type {string} */ v) => { n = +v; const [s, t] = K[n]; w = [Math.max(-(s - 1) / 2, Math.min((s - 1) / 2, w[0])), Math.max(-(t - 1) / 2, Math.min((t - 1) / 2, w[1]))]; change(); }), num2 = (/** @type {Pt} */ z) => { const [s, t] = K[n], x = z[0] + (s - 1) / 2, y = z[1] + (t - 1) / 2; for (let a = 0; a < n; a++) if (a % s === x && a % t === y) return a; return 0; }, a = () => num2(w), sq = (/** @type {number} */ v) => solutions(v, n).length > 0;
       function draw() {
@@ -261,7 +261,7 @@ export const FIGURES = {
   // The algorithm for the Jacobi symbol.
   machine: {
     height: 300, last: 250,
-    desc: 'Two bars for each step of the calculation, one for the upper number and one for the lower number of the symbol. Their lengths show the number of digits in base 2. The bars become shorter from step to step.',
+    desc: 'Two bars for each step of the calculation, one for the upper number and one for the lower number of the symbol. Their lengths show the number of digits in base 2. Over several steps the bars become shorter.',
     draw(fig) {
       const P = fig.plane(152, 140, 1, 142, 126, true), FROM = /** @type {Record<string, Pt>} */ ({ a: [29, 53], b: [1001, 9907], c: [91, 221] }); let k = 'a', H = /** @type {{ pair: Pt, sign: number, why: string }[]} */ ([]), msg = ''; const change = () => { goals.update(); draw(); }, last = () => (H.length ? H[H.length - 1] : { pair: FROM[k], sign: 1, why: '' }), sign = () => H.reduce((s, h) => s * h.sign, 1), end = () => last().pair[0] < 2, show = fig.choice('qi-s', () => k, (/** @type {string} */ v) => { k = v; H = []; msg = ''; change(); });
       fig.press('qi-r', (/** @type {string} */ v) => { if (v === 'back') { if (H.length) { H.pop(); msg = ''; } else msg = 'this is the start'; } else { const r = rule(v, last().pair); if (typeof r === 'string') msg = r; else { H.push(r); msg = ''; } } change(); });
