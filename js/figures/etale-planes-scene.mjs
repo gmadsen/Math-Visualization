@@ -187,16 +187,16 @@ export const FIGURES = {
   },
   // Which eigenvalues in degree 2 give the point counts of a surface?
   surface: {
-    height: 262,
+    height: 282,
     desc: 'The eigenvalues of Frobenius on a surface without odd cohomology, on a number line: 1 in degree 0, some copies of q and −q in degree 2, and q squared in degree 4. Two cells hold the numbers of copies.',
     draw(fig) {
-      const P = fig.plane(290, 96, 1, 262, 90, true); let q = 2, u = 1, v = 0; const change = () => { goals.update(); draw(); }, b = fig.choice('su-q', () => q, (/** @type {string} */ w) => { q = +w; change(); }), n = (/** @type {number} */ m) => surface(q, u, v, m), X = (/** @type {number} */ x) => -100 + 36 * x;
+      const P = fig.plane(290, 102, 1, 262, 100, true); let q = 2, u = 1, v = 0; const change = () => { goals.update(); draw(); }, b = fig.choice('su-q', () => q, (/** @type {string} */ w) => { q = +w; change(); }), n = (/** @type {number} */ m) => surface(q, u, v, m), X = (/** @type {number} */ x) => -100 + 36 * x;
       function draw() {
         b(); fig.clear(); P.path([[-250, 0], [250, 0]], { stroke: paint('mute'), 'stroke-width': 1.5 });
         for (const x of [-q, 0, 1, q, q * q]) { P.path([[X(x), -5], [X(x), 5]], { stroke: paint('mute'), 'stroke-width': 1.5 }); P.text([X(x), 0], num(x), { 'font-size': 13, ...mid('mute') }, 0, 20); }
         const pile = (/** @type {number} */ x, /** @type {number} */ k, /** @type {string} */ c) => { for (let i = 0; i < k; i++) P.dot([X(x), 14 + 18 * i], 7, paint(c)); }; pile(1, 1, 'blue'); pile(q, u, 'yellow'); pile(-q, v, 'yellow'); pile(q * q, 1, 'violet');
-        /** @type {[string, number, number, () => void][]} */ ([['plus', u, 60, () => { u = (u + 1) % 5; }], ['minus', v, -120, () => { v = (v + 1) % 5; }]]).forEach(([key, k, x, act]) => { const box = corners(x, -84, 60, 44); P.path(box, { close: 1, stroke: paint(k ? 'yellow' : 'line'), 'stroke-width': 2.5, fill: k ? wash('yellow', 16) : 'var(--inset)' }); P.text([x + 30, -62], String(k), THICK, 0, 5); P.text([x - 34, -62], key === 'plus' ? `${q}:` : `−${q}:`, THICK, 0, 5); P.tap(key, `copies of the eigenvalue ${key === 'plus' ? '' : 'minus '}${q}, now ${k}`, null, box, () => { act(); change(); }); });
-        fig.write(290, 216, `points over F_{${q}}: ${n(1)}`, THICK); fig.write(290, 242, `points over F_{${q * q}}: ${n(2)}`, THICK);
+        /** @type {[string, number, number, () => void][]} */ ([['plus', u, 60, () => { u = (u + 1) % 5; }], ['minus', v, -120, () => { v = (v + 1) % 5; }]]).forEach(([key, k, x, act]) => { const box = corners(x, -96, 60, 44); P.path(box, { close: 1, stroke: paint(k ? 'yellow' : 'line'), 'stroke-width': 2.5, fill: k ? wash('yellow', 16) : 'var(--inset)' }); P.text([x + 30, -74], String(k), THICK, 0, 5); P.text([x - 34, -74], key === 'plus' ? `${q}:` : `−${q}:`, THICK, 0, 5); P.tap(key, `copies of the eigenvalue ${key === 'plus' ? '' : 'minus '}${q}, now ${k}`, null, box, () => { act(); change(); }); });
+        fig.write(290, 236, `points over F_{${q}}: ${n(1)}`, THICK); fig.write(290, 262, `points over F_{${q * q}}: ${n(2)}`, THICK);
       }
       const setup = () => { q = 2; u = 1; v = 0; }, need = () => q !== 2 && 'choose $q=2$.', is = (/** @type {number} */ x, /** @type {number} */ y) => need() || (n(1) === x && n(2) === y) || `the numbers are $${n(1)}$ and $${n(2)}$.`;
       const goals = fig.goals({
