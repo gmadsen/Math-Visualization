@@ -200,6 +200,7 @@ const STEPS = [
   { name: 'lattice-charts-unit', script: 'test-lattice-charts.mjs', fix: false },
   { name: 'point-charts-unit', script: 'test-point-charts.mjs', fix: false },
   { name: 'borel-charts-unit', script: 'test-borel-charts.mjs', fix: false },
+  { name: 'shift-charts-unit', script: 'test-shift-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'group-cells-unit', script: 'test-group-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },

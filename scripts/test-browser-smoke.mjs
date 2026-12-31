@@ -749,6 +749,23 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Analysis. The figure module js/figures/shift-charts.mjs: walks on a graph, words, binary digits, cellular automata.
+    page: 'symbolic-dynamics.html',
+    interact: [
+      { widget: 'w-graph', keys: '#w-graph-d', press: ['ArrowLeft'] },
+      { widget: 'w-graph', keys: '#w-graph-c', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-word', keys: '#w-word-s', press: ['ArrowRight'] },
+      { widget: 'w-word', keys: '#w-word-n', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-morse', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-morse', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-code', keys: '[data-mark="x"]', press: ['ArrowLeft'] },
+      { widget: 'w-code', keys: '#w-code-m', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-rule', keys: '#w-rule-r', press: Array(25).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-graph#1 met', 'goal w-word#1 met', 'prediction w-morse#2 correct', 'goal w-code#1 met', 'goal w-rule#1 met'],
+    quiz: 'sd-shifts',
+  },
+  {
     // Algebra. The figure module js/figures/borel-charts.mjs: kept lines, orbits of a torus, two flags, two roots.
     page: 'linear-algebraic-groups.html',
     interact: [
@@ -2227,6 +2244,7 @@ const PHONE_PAGES = [
   { page: 'geometry-of-numbers.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-basis', 'u'], ['w-pack', 'z']], 'w-basis') },
   { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
   { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
+  { page: 'symbolic-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-code', 'x']], 'w-code') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
