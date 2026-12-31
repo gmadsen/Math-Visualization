@@ -380,7 +380,6 @@ const BOOT_ONLY = [
   'three-body-launcher',
   'torus-orbit-explorer',
   'unroll-the-cover',
-  'weight-ladder-sl2',
 ];
 
 // The classic pre-program renderer families: self-contained too, but not

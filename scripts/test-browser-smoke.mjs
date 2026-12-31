@@ -762,6 +762,20 @@ const PAGES = [
     quiz: 'frobenius-element',
   },
   {
+    // Lie algebras, on the teaching patterns.
+    page: 'lie-algebras.html',
+    interact: [
+      { widget: 'w-la-loop', drag: '#w-la-loop-board [data-key="p"]', by: [-40, 40] },
+      { widget: 'w-la-adjoint', range: '#ad-a' },
+      { widget: 'w-la-series', click: '#w-la-series-board [data-key="n2"]' },
+      { widget: 'w-la-roots', click: '#w-la-roots-board [data-key="h1_1_m2"]' },
+      { widget: 'w-la-weights', click: '#w-la-weights-board [data-key="w4"]' },
+      { widget: 'w-la-pair', click: '#pr-k [data-v="g"]' },
+      { widget: 'w-la-arms', range: '#ar-q' },
+    ],
+    quiz: 'la-axioms',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
