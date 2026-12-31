@@ -81,7 +81,7 @@ export const FIGURES = {
     height: 300, last: 246,
     desc: 'One period of a function in grey and the sum of the first m terms of its Fourier series in blue. The pink point is the first maximum to the right of the jump, or the point with the largest error.',
     draw(fig) {
-      const P = fig.plane(152, 140, 1, 142, 126, true), C = chart(P, [-116, -100, 252, 220], [-0.5, 0.5], [-1.4, 1.4]), M = slider(fig, 'se-m', 1, () => change()); let k = 'jump'; const change = () => { goals.update(); draw(); }, show = fig.choice('se-k', () => k, (/** @type {string} */ v) => { k = v; change(); });
+      const P = fig.plane(152, 140, 1, 142, 126, true), C = chart(P, [-116, -100, 244, 220], [-0.5, 0.5], [-1.4, 1.4]), M = slider(fig, 'se-m', 1, () => change()); let k = 'jump'; const change = () => { goals.update(); draw(); }, show = fig.choice('se-k', () => k, (/** @type {string} */ v) => { k = v; change(); });
       function draw() {
         show(); M.show(M.v); fig.clear(); C.frame([-0.5, 0, 0.5], [-1, 0, 1]); const m = M.v, q = peak(m), g = { stroke: paint('mute'), 'stroke-width': 3 }, F = PERIODIC[k]; if (k === 'jump') { C.graph(() => -1, g, [-0.5, 0]); C.graph(() => 1, g, [0, 0.5]); } else C.graph(F.f, g);
         C.graph((x) => F.sum(x, m), { stroke: paint('blue'), 'stroke-width': 2.5 }); P.dot(k === 'jump' ? C.at(q.x, q.y) : C.at(0, 1 - q.off), 6, paint('pink'));
