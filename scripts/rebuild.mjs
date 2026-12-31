@@ -188,6 +188,7 @@ const STEPS = [
   { name: 'hyper-cells-unit', script: 'test-hyper-cells.mjs', fix: false },
   { name: 'transform-charts-unit', script: 'test-transform-charts.mjs', fix: false },
   { name: 'shadow-cells-unit', script: 'test-shadow-cells.mjs', fix: false },
+  { name: 'field-charts-unit', script: 'test-field-charts.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },

@@ -747,6 +747,22 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Mathematical physics. The figure module js/figures/field-charts.mjs: flux out of a loop, polarised light, a moving observer, a pushed charge.
+    page: 'electromagnetism.html',
+    interact: [
+      { widget: 'w-loop', keys: '#w-loop-r', press: ['ArrowRight'] },
+      { widget: 'w-loop', keys: '#w-loop-c', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-current', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-current', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-polar', keys: '#w-polar-d', press: Array(3).fill('ArrowRight') },
+      { widget: 'w-polar', keys: '#w-polar-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-observer', keys: '#w-observer-v', press: Array(10).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-news', keys: '#w-news-t', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-loop#1 met', 'prediction w-current#2 correct', 'goal w-polar#1 met', 'goal w-observer#1 met', 'goal w-news#1 met'],
+    quiz: 'em-fields',
+  },
+  {
     // Analysis. The figure modules js/figures/transform-charts.mjs and shadow-cells.mjs: a damped area, shadows of nine cells, steps for an integral equation, an error.
     page: 'integral-transforms.html',
     interact: [
@@ -2011,6 +2027,7 @@ const PHONE_PAGES = [
   { page: 'ordinary-differential-equations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-slope', 'p']], 'w-slope') },
   { page: 'special-functions.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-nodes', 'b']], 'w-nodes') },
   { page: 'integral-transforms.html', phone: true, check: phoneWidthCheck },
+  { page: 'electromagnetism.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
