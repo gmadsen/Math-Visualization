@@ -521,6 +521,7 @@ test('spectral theory: residuals, resolvents, series, spectral measures, the ind
   assert.equal(spectralShare('b', 0.75, 1.25), 0.5); assert.equal(spectralShare('m', -2, 2), 1);
   // The winding number of z + z² around λ is the number of zeros of z² + z − λ in the unit disk.
   for (let x = -5; x < 6; x++) for (let y = -4; y < 5; y++) { const l = [x / 2, y / 2], a = 1 + 4 * l[0], b = 4 * l[1], m = Math.hypot(a, b), r = [Math.sqrt((m + a) / 2), Math.sign(b || 1) * Math.sqrt((m - a) / 2)], q = [1, -1].map((s) => Math.hypot((-1 + s * r[0]) / 2, (s * r[1]) / 2)); if (q.some((v) => Math.abs(v - 1) < 1e-6)) continue; assert.equal(symbolTurns('l', l), q.filter((v) => v < 1).length); assert.equal(symbolTurns('h', [x / 2, 0.5]), 0); }
+  for (let x = -4; x <= 4; x++) assert.equal(symbolTurns('h', [x / 2, 0]), null); assert.equal(symbolTurns('h', [2.5, 0]), 0);
   assert.deepEqual([symbolTurns('z', [0, 0]), symbolTurns('w', [1, 1]), symbolTurns('z', [1, 0]), symbolTurns('z', [1, 1])], [1, -1, null, 0]);
   for (const [a, b] of [[1, 1], [2, 1], [1.5, 1.5]]) for (let r = 1; r < 13; r++) { const n = drumTones(a, b, r).length, W = (Math.PI / 4) * a * b * r * r; assert.ok(n <= W && n >= W - (a + b) * r); }
   assert.equal(drumTones(1, 1, 5).length, 15);
