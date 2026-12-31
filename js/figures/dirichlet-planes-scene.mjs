@@ -5,7 +5,7 @@
 // change; js/figures/plane-scene.mjs record() says what `fig` offers.
 
 import { circle, num, pol } from './plane-scene.mjs';
-import { chart, nameDots } from './plane-chart.mjs';
+import { chart } from './plane-chart.mjs';
 
 /** @typedef {[number, number]} Pt */
 
@@ -115,7 +115,7 @@ export const FIGURES = {
     height: 290, last: 246,
     desc: 'The unit circle. The yellow point z is the value of χ at a generator g of the group of units modulo N. The powers of z are the values at the powers of g. This gives a character if the power that belongs to the class 1 is the number 1.',
     draw(fig) {
-      const P = fig.plane(145, 142, 100, 1.38), G = /** @type {Record<number, number>} */ ({ 5: 2, 7: 3 }); let N = 5, k = 2; const change = () => { goals.update(); draw(); }, b = fig.choice('ch-n', () => N, (/** @type {string} */ v) => { N = +v; k = 2; change(); }), classes = () => powers(G[N], N), turn = (/** @type {number} */ j) => (((k * j) % 24) + 24) % 24, spot = (/** @type {number} */ i) => /** @type {Pt} */ (pol(1, (i * Math.PI) / 12)), closes = () => turn(N - 1) === 0;
+      const P = fig.plane(145, 142, 82, 1.68), G = /** @type {Record<number, number>} */ ({ 5: 2, 7: 3 }); let N = 5, k = 2; const change = () => { goals.update(); draw(); }, b = fig.choice('ch-n', () => N, (/** @type {string} */ v) => { N = +v; k = 2; change(); }), classes = () => powers(G[N], N), turn = (/** @type {number} */ j) => (((k * j) % 24) + 24) % 24, spot = (/** @type {number} */ i) => /** @type {Pt} */ (pol(1, (i * Math.PI) / 12)), closes = () => turn(N - 1) === 0;
       /** The class c has the value z^j. @param {number} c */
       const at = (c) => turn(classes().indexOf(c) + 1), sum = () => (k === 0 ? N - 1 : 0);
       function draw() {
@@ -123,7 +123,8 @@ export const FIGURES = {
         P.path([spot(0), ...cs.map((_, j) => spot(turn(j + 1)))], { stroke: paint(ok ? 'green' : 'mute'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
         const groups = new Map(); cs.forEach((c, j) => groups.set(turn(j + 1), [...(groups.get(turn(j + 1)) ?? []), c]));
         const dots = [...groups.keys()]; for (const i of dots) P.dot(spot(i), 6, paint(i === turn(N - 1) ? (ok ? 'green' : 'pink') : 'blue')); if (!groups.has(0)) P.ring(spot(0), 0.07, { stroke: paint('green'), 'stroke-width': 2.5 });
-        nameDots(P, 1.38, 1.38, [...dots.map((i) => /** @type {[Pt, number]} */ ([spot(i), i === turn(1) ? 11 : 8])), [spot(0), 9]], dots.map((i) => [spot(i), dots.length === 1 ? 'all' : groups.get(i).sort((/** @type {number} */ x, /** @type {number} */ y) => x - y).join(', '), THICK]), [circle([0, 0], 1), [spot(0), ...cs.map((_, j) => spot(turn(j + 1)))], [[-1.38, 0], [1.38, 0]], [[0, -1.38], [0, 1.38]]]);
+        // The names stand outside of the circle, above the horizontal axis and beside the vertical one, on the side without a neighbour. The point z needs more room, for the frame of the keyboard focus.
+        for (const i of dots) { const s = dots.length === 1 ? 'all' : groups.get(i).sort((/** @type {number} */ x, /** @type {number} */ y) => x - y).join(', '), w = 3.4 * s.length, [c, d] = spot(i), z = i === turn(1), r = z ? 18 : 10, side = groups.has(i === 6 ? 5 : 19) ? -1 : 1; P.text([c, d], s, THICK, Math.abs(c) < 0.1 ? side * (w + 7) : Math.abs(d) < 0.1 ? c * ((z ? 6 : 10) + w) : c * (r + w), Math.abs(d) < 0.1 ? (z ? -20 : -9) : 5 - d * (r + 7)); }
         P.drag('z', `the value at ${G[N]}`, spot(k), { step: 0.02, r: 9, ok: (/** @type {Pt} */ w) => near(w) !== k, say: () => `${num(k * 15)} degrees`, by: (/** @type {Pt} */ s) => [0, 0, (k + s[0] + s[1] + 24) % 24] }, (/** @type {number[]} */ w) => { k = w[2] ?? near(/** @type {any} */ (w)); change(); });
         const l = lines(fig, 312); l(40, `modulo ${N}, generator ${G[N]}`, BOLD); l(68, `χ(${G[N]}) = z, at ${num(k * 15)}°`, bold('yellow')); l(96, 'the powers of z give', START); l(118, cs.slice(1, -1).map((c) => `χ(${c})`).join(', ') + ', χ(1)', START); l(156, `z^{${N - 1}} must be χ(1) = 1:`, START); l(180, ok ? 'yes, χ is a character' : `no, it is at ${num(turn(N - 1) * 15)}°`, bold(ok ? 'green' : 'pink')); if (ok) { l(220, 'sum of the values over', START); l(242, `the ${N - 1} classes: ${sum()}`, BOLD); }
       }

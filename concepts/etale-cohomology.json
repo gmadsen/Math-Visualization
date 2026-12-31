@@ -11,7 +11,7 @@
         "scheme-morphisms",
         "presheaf-sheaf-axioms"
       ],
-      "blurb": "An étale morphism is the algebraic form of a local homeomorphism: as many equations as variables, with an invertible Jacobian determinant. The same condition is flat, unramified and locally of finite presentation. $x\\mapsto x^n$ is étale outside $0$ if $n$ is invertible.",
+      "blurb": "Étale = smooth + unramified + flat; the algebraic analog of a local homeomorphism. Covers like z↦z^n are ramified; those like t↦t^2 on G_m (char≠2) are étale.",
       "tags": ["foundation"]
     },
     {
@@ -22,7 +22,7 @@
         "etale-morphism",
         "derived-functor-cohomology"
       ],
-      "blurb": "Étale maps take the place of open sets. The groups $H^i(X,\\mathbb Z/\\ell^m)$ and their limit $H^i(X,\\mathbb Q_\\ell)$ exist in characteristic $p\\ne\\ell$ too, and a smooth projective curve of genus $g$ has $b_1=2g$.",
+      "blurb": "H^i_ét(X, ℤ/ℓ^n) and H^i_ét(X, ℚ_ℓ) as an inverse limit; works in characteristic p as long as ℓ≠p, and recovers classical Betti numbers for a smooth projective variety.",
       "tags": ["cohomology", "completion"]
     },
     {
@@ -33,7 +33,7 @@
         "l-adic-cohomology",
         "fiber-products"
       ],
-      "blurb": "The number of fixed points of a map, counted with multiplicity, is the alternating sum of its traces on cohomology. The fixed points of the Frobenius map are the points over $\\mathbb F_q$, and each of them counts once.",
+      "blurb": "For an endomorphism f whose graph meets the diagonal transversally, #Fix(f) = Σ(−1)^i Tr(f* | H^i_ét). Applied to q-power Frobenius it counts 𝔽_{q^m}-points — the engine behind rationality and the functional equation.",
       "tags": ["cohomology"]
     },
     {
@@ -43,7 +43,7 @@
       "prereqs": [
         "lefschetz-fixed-point"
       ],
-      "blurb": "The numbers of points over all $\\mathbb F_{q^m}$ follow from the eigenvalues of Frobenius on $H^i$. For a smooth projective variety they have the absolute value $q^{i/2}$ (Deligne).",
+      "blurb": "Point counts are an alternating sum of traces of Frobenius on ℓ-adic cohomology: #X(𝔽_q) = Σ (−1)^i Tr(Frob_q | H^i_ét). Eigenvalues of Frobenius lie on the circle |α|=q^{i/2} (Deligne).",
       "tags": ["cohomology", "group-action"]
     },
     {
@@ -55,7 +55,7 @@
         "singular-homology",
         "stokes-derham"
       ],
-      "blurb": "For a smooth variety over $\\mathbb C$, $H^i(X,\\mathbb Q_\\ell)$ is singular cohomology with coefficients $\\mathbb Q_\\ell$. For a smooth proper variety its dimension stays the same after good reduction modulo $p\\ne\\ell$. Crystalline cohomology fills the gap at $\\ell=p$.",
+      "blurb": "Artin's theorem identifies H^i_ét(X_ℂ, ℚ_ℓ) with H^i_sing(X(ℂ), ℚ)⊗ℚ_ℓ; crystalline and p-adic Hodge theory (B_dR, B_cris) fill the ℓ=p gap, so étale, singular, de Rham, and crystalline are facets of one Weil cohomology.",
       "tags": ["cohomology"]
     }
   ]

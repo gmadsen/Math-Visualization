@@ -1,63 +1,38 @@
 {
   "topic": "symplectic-manifolds",
   "title": "Symplectic manifolds",
-  "hero": "<section class=\"hero\">\n  <h1>Symplectic manifolds</h1>\n  <p class=\"sub\">A moving point has a position $q$ and a momentum $p$. The energy tells how both of them change. Behind this rule stands a way to measure areas in the plane of $q$ and $p$. On this page we study spaces of any even dimension with such a measure of area. They have no lengths and no angles, and near every point they all look the same. Still, there are things that no motion can do in them.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Symplectic manifolds</h1>\n  <p class=\"sub\">A symplectic manifold is a smooth even-dimensional space carrying a closed non-degenerate 2-form $\\omega$. That single piece of structure encodes all of Hamiltonian mechanics: vector fields from energy functions, conservation laws, canonical transformations, and — through Floer's loop-space construction — a hands-on homology theory whose ranks bound the periodic orbits of any Hamiltonian.</p>\n</section>",
   "sections": [
     {
       "id": "form",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"form\">\n<h2>1. A form that measures area</h2>\n<p>We take two vectors $u$ and $v$ in the plane with the coordinates $q$ and $p$. The area of their parallelogram, with a sign, is</p>\n<p style=\"text-align:center\">$\\displaystyle \\omega(u,v)=u_qv_p-u_pv_q.$</p>\n<p>This is the <a href=\"./differential-forms.html#wedge\">two-form</a> $\\omega=dq\\wedge dp$. It is linear in $u$ and in $v$, and $\\omega(v,u)=-\\omega(u,v)$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"form\">\n<h2>1. Symplectic form</h2>\n<p>Fix a smooth manifold $M$. A <strong>symplectic form</strong> on $M$ is a 2-form $\\omega\\in\\Omega^2(M)$ satisfying two conditions:</p>\n<ul>\n  <li><strong>Closed:</strong> $d\\omega = 0$.</li>\n  <li><strong>Non-degenerate:</strong> for every $p\\in M$, the bilinear form $\\omega_p\\colon T_pM\\times T_pM\\to\\mathbb{R}$ is non-degenerate. Equivalently, $v\\mapsto \\iota_v\\omega_p$ is an isomorphism $T_pM\\to T_p^*M$.</li>\n</ul>\n<p>Non-degeneracy of an alternating bilinear form forces even dimension: an antisymmetric matrix in odd size has zero determinant. So $\\dim M = 2n$, and the top exterior power $\\omega^n = \\omega\\wedge\\cdots\\wedge\\omega$ is a nowhere-vanishing $2n$-form — a canonical volume form. In particular every symplectic manifold is orientable.</p>\n\n<div class=\"note\"><strong>Examples to keep in mind.</strong>\n<ul>\n  <li>$\\mathbb{R}^{2n}$ with $\\omega_0 = \\sum_i dq_i\\wedge dp_i$ (the model).</li>\n  <li>The cotangent bundle $T^*N$ with $\\omega = -d\\lambda$, where $\\lambda = \\sum p_i\\,dq_i$ is the Liouville 1-form. This is the symplectic stage of classical mechanics on configuration space $N$.</li>\n  <li>$S^2$ with its area form. Any orientable surface is symplectic.</li>\n  <li>$\\mathbb{C}P^n$ with the Fubini–Study form (it's Kähler).</li>\n  <li><em>Counterexample:</em> $S^4$ admits no symplectic form (any closed $\\omega$ on $S^4$ is exact, and exact forms can't have non-vanishing $\\omega^2$).</li>\n</ul>\n</div>\n\n"
         },
         {
           "type": "widget",
-          "slug": "symplectic-planes",
+          "slug": "symplectic-form-pairing",
           "params": {
-            "widgetId": "w-sy-area",
-            "title": "Two vectors and their area",
-            "hint": "drag the tips of $u$ and $v$",
-            "figure": "area"
+            "widgetId": "w-form",
+            "title": "Widget · alternating vs symmetric pairings",
+            "hint": "drag two vectors; watch $\\omega(u,v)$ sweep the signed area",
+            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"f-mode\">pairing</label>\n    <button id=\"f-omega\" class=\"active\">$\\omega = dx\\wedge dy$</button>\n    <button id=\"f-g\">$g = dx\\otimes dx + dy\\otimes dy$</button>\n  </div>\n  <svg id=\"f-svg\" viewBox=\"0 0 760 320\" width=\"100%\" style=\"touch-action:none\"><title>Widget · symplectic form vs metric on a tangent plane</title></svg>\n  <div class=\"readout\" id=\"f-out\"></div>\n  <p class=\"small\">Drag the heads of $u$ (yellow) and $v$ (cyan). Symplectic mode shades the parallelogram by signed oriented area $\\omega(u,v) = u_xv_y - u_yv_x$ — flip $u\\leftrightarrow v$ and the sign flips. Metric mode shows $g(u,v) = u_xv_x+u_yv_y$, a symmetric pairing without orientation.</p>",
+            "sectionComment": "§1 alternating vs symmetric pairing",
+            "bodyScript": "  const svg = document.getElementById(\"f-svg\");\n  if(!svg) return;\n  const out = document.getElementById(\"f-out\");\n  const bOmega = document.getElementById(\"f-omega\");\n  const bG = document.getElementById(\"f-g\");\n  let mode = \"omega\";\n  // anchor + two draggable vector heads\n  const O = {x:380, y:170};\n  const u = {x:O.x+90, y:O.y-30};\n  const v = {x:O.x+30, y:O.y+90};\n  function draw(){\n    svg.innerHTML = \"<title>Widget · symplectic form vs metric on a tangent plane</title>\";\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:200,y1:O.y,x2:580,y2:O.y,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:O.x,y1:30,x2:O.x,y2:300,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    // parallelogram\n    const P3 = {x:u.x + (v.x - O.x), y:u.y + (v.y - O.y)};\n    const fill = mode === \"omega\" ? \"color-mix(in srgb, var(--cyan) 18%, transparent)\" : \"color-mix(in srgb, var(--yellow) 18%, transparent)\";\n    const stroke = mode === \"omega\" ? \"var(--cyan)\" : \"var(--yellow)\";\n    svg.appendChild(SVG(\"polygon\",{\n      points:`${O.x},${O.y} ${u.x},${u.y} ${P3.x},${P3.y} ${v.x},${v.y}`,\n      fill, stroke, \"stroke-width\":1, \"stroke-dasharray\":\"4 3\"\n    }));\n    // u and v arrows\n    drawArrow(svg, [O.x,O.y], [u.x,u.y], {color:\"var(--yellow)\", markerId:\"f-u\", width:2});\n    drawArrow(svg, [O.x,O.y], [v.x,v.y], {color:\"var(--cyan)\", markerId:\"f-v\", width:2});\n    // labels\n    const lu = SVG(\"text\",{x:u.x+10,y:u.y-8,\"font-size\":13,fill:\"var(--yellow)\",\"font-style\":\"italic\"}); lu.textContent = \"u\"; svg.appendChild(lu);\n    const lv = SVG(\"text\",{x:v.x+10,y:v.y+14,\"font-size\":13,fill:\"var(--cyan)\",\"font-style\":\"italic\"}); lv.textContent = \"v\"; svg.appendChild(lv);\n    // draggable handles\n    const hu = SVG(\"circle\",{cx:u.x,cy:u.y,r:9,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5,style:\"cursor:grab\"});\n    hu.dataset.target = \"u\"; svg.appendChild(hu);\n    const hv = SVG(\"circle\",{cx:v.x,cy:v.y,r:9,fill:\"var(--cyan)\",stroke:\"#111\",\"stroke-width\":1.5,style:\"cursor:grab\"});\n    hv.dataset.target = \"v\"; svg.appendChild(hv);\n    // numeric values: convert pixel offsets to data-units (60 px = 1 unit)\n    const ux = (u.x - O.x)/60, uy = -(u.y - O.y)/60;\n    const vx = (v.x - O.x)/60, vy = -(v.y - O.y)/60;\n    const omega = ux*vy - uy*vx;\n    const g = ux*vx + uy*vy;\n    if(mode === \"omega\"){\n      out.textContent = `ω(u,v) = u_x·v_y − u_y·v_x = (${ux.toFixed(2)})(${vy.toFixed(2)}) − (${uy.toFixed(2)})(${vx.toFixed(2)}) = ${omega.toFixed(3)}    [signed area]`;\n    } else {\n      out.textContent = `g(u,v) = u_x·v_x + u_y·v_y = (${ux.toFixed(2)})(${vx.toFixed(2)}) + (${uy.toFixed(2)})(${vy.toFixed(2)}) = ${g.toFixed(3)}    [symmetric, no orientation]`;\n    }\n  }\n  let dragging = null;\n  svg.addEventListener(\"pointerdown\", (e) => {\n    const t = e.target;\n    if(t && t.dataset && t.dataset.target){\n      dragging = t.dataset.target;\n      svg.setPointerCapture(e.pointerId);\n    }\n  });\n  svg.addEventListener(\"pointermove\", (e) => {\n    if(!dragging) return;\n    const pt = svg.getBoundingClientRect();\n    const sx = (e.clientX - pt.left) * (760 / pt.width);\n    const sy = (e.clientY - pt.top) * (320 / pt.height);\n    const ref = dragging === \"u\" ? u : v;\n    ref.x = Math.max(220, Math.min(560, sx));\n    ref.y = Math.max(40, Math.min(290, sy));\n    draw();\n  });\n  svg.addEventListener(\"pointerup\", () => { dragging = null; });\n  svg.addEventListener(\"pointercancel\", () => { dragging = null; });\n  bOmega.addEventListener(\"click\", () => { mode = \"omega\"; bOmega.classList.add(\"active\"); bG.classList.remove(\"active\"); draw(); });\n  bG.addEventListener(\"click\", () => { mode = \"g\"; bG.classList.add(\"active\"); bOmega.classList.remove(\"active\"); draw(); });\n  draw();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "<p>The last goal shows a property that we keep in higher dimensions: no vector except $0$ is invisible for the form.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $M$ be a smooth manifold. A <strong>symplectic form</strong> on $M$ is a two-form $\\omega$ with two properties.\n<ul>\n<li>It is <strong>closed</strong>: $d\\omega=0$.</li>\n<li>It is <strong>non-degenerate</strong>: for every tangent vector $u\\ne0$ there is a tangent vector $v$ at the same point with $\\omega(u,v)\\ne0$.</li>\n</ul>\nThe pair $(M,\\omega)$ is called a <strong>symplectic manifold</strong>.</div>\n<p>The most important example is $\\mathbb R^{2n}$ with the coordinates $q_1,\\dots,q_n,p_1,\\dots,p_n$ and</p>\n<p style=\"text-align:center\">$\\displaystyle \\omega_0=dq_1\\wedge dp_1+\\dots+dq_n\\wedge dp_n.$</p>\n<p>To compute $\\omega_0(u,v)$ we look at the shadows of the parallelogram in the $n$ planes with the coordinates $(q_i,p_i)$, and add their areas with signs.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\omega$ be a non-degenerate alternating bilinear form on a real vector space $E$ of finite dimension. Then $E$ has a basis $e_1,f_1,\\dots,e_n,f_n$ with $\\omega(e_i,f_i)=1$ and $\\omega=0$ on all other pairs of basis vectors, up to the order. In particular the dimension of $E$ is even.</div>\n<p><strong>Proof.</strong> If $E\\ne0$, take $e_1\\ne0$ and a vector $f_1$ with $\\omega(e_1,f_1)=1$. Let $E'$ be the set of all $w$ with $\\omega(e_1,w)=\\omega(f_1,w)=0$. Every $x\\in E$ can be written in one way as $ae_1+bf_1+w$ with $w\\in E'$, namely with $a=\\omega(x,f_1)$ and $b=\\omega(e_1,x)$. The form is non-degenerate on $E'$ too: a vector of $E'$ that is invisible for $E'$ would be invisible for all of $E$. Now repeat the step with $E'$. $\\square$</p>\n<h3>More than volume</h3>\n<p>A linear map $A$ of $\\mathbb R^{2n}$ is called <strong>symplectic</strong> if $\\omega_0(Au,Av)=\\omega_0(u,v)$ for all $u,v$. In the plane this means that $A$ preserves areas with their sign, so $\\det A=1$. In four dimensions there are two planes to look at. The figure shows the map that multiplies $q_1,p_1,q_2,p_2$ by the numbers $a,b,c,d$.</p>"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Exterior derivative</a></li>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "symplectic-planes",
-          "params": {
-            "widgetId": "w-sy-fourmap",
-            "title": "A map of four dimensions",
-            "hint": "choose the four factors",
-            "figure": "fourmap",
-            "controls": "<div class=\"row\"><label for=\"fm-a\">$a$</label><input id=\"fm-a\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"1\" aria-label=\"The factor a, as a power of 2\"><span id=\"fm-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fm-b\">$b$</label><input id=\"fm-b\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The factor b, as a power of 2\"><span id=\"fm-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fm-c\">$c$</label><input id=\"fm-c\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The factor c, as a power of 2\"><span id=\"fm-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fm-d\">$d$</label><input id=\"fm-d\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The factor d, as a power of 2\"><span id=\"fm-d-v\" class=\"small\"></span></div>"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>If the vectors $u$ and $v$ are written as columns, then $\\omega_0(u,v)=u^\\top\\Omega v$ with a fixed matrix $\\Omega$. So $A$ is symplectic exactly if $A^\\top\\Omega A=\\Omega$. For the map in the figure, $A^\\top\\Omega A$ contains the numbers $ab$ and $cd$ in the places where $\\Omega$ contains $1$.</p>\n<p>A smooth invertible map between symplectic manifolds, with a smooth inverse, is a <strong>symplectomorphism</strong> if it carries one form to the other one: $\\Phi^*\\omega_2=\\omega_1$. The $n$-th power of the form is</p>\n<p style=\"text-align:center\">$\\displaystyle \\omega_0^n=\\omega_0\\wedge\\dots\\wedge\\omega_0=n!\\;dq_1\\wedge dp_1\\wedge\\dots\\wedge dq_n\\wedge dp_n.$</p>\n<p>By the theorem, $\\omega^n$ is never $0$ on a symplectic manifold. So it is a volume form, every symplectic manifold has an orientation, and symplectomorphisms preserve the volume. The figure shows that the opposite is wrong.</p>\n<p><strong>Examples.</strong></p>\n<ul>\n<li>A surface with an area form. Every two-form on a surface is closed, so every surface with an orientation is symplectic.</li>\n<li>The space of all positions and momenta. If $N$ is the manifold of positions, this is the cotangent bundle $T^*N$. The form is $\\omega=\\sum dq_i\\wedge dp_i$ in all coordinates that come from coordinates of $N$.</li>\n<li>The complex projective space $\\mathbb CP^n$ with the form of Fubini and Study.</li>\n</ul>\n<p><strong>A space that is not symplectic.</strong> Let $M$ be compact without boundary, of dimension $2n$. If $\\omega=d\\alpha$, then $\\omega^n=d(\\alpha\\wedge\\omega^{n-1})$, and by the <a href=\"./differential-forms.html#stokes\">theorem of Stokes</a> the volume $\\int_M\\omega^n$ is $0$. This is impossible. So $\\omega$ is closed, but not exact. On the sphere $S^4$ every closed two-form is exact, because <a href=\"./differential-forms.html#deRham\">its second cohomology</a> is $0$. So $S^4$ has no symplectic form.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#phase-space\">Hamiltonians and classical mechanics</a> · Phase space and the cotangent bundle</div>\n    <div><a href=\"./mirror-symmetry.html#gw\">Mirror symmetry</a> · A-model: Gromov–Witten invariants</div>\n    <div><a href=\"./symplectic-manifolds.html#darboux\">Symplectic manifolds</a> · Darboux's theorem</div>\n    <div><a href=\"./symplectic-manifolds.html#hamiltonian\">Symplectic manifolds</a> · Hamiltonian vector fields and flows</div>\n    <div><a href=\"./symplectic-manifolds.html#lagrangian\">Symplectic manifolds</a> · Lagrangian submanifolds</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -66,27 +41,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Exterior derivative</a></li>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#phase-space\">Hamiltonians and classical mechanics</a> · Phase space and the cotangent bundle</div>\n    <div><a href=\"./mirror-symmetry.html#gw\">Mirror symmetry</a> · A-model: Gromov–Witten invariants</div>\n    <div><a href=\"./symplectic-manifolds.html#darboux\">Symplectic manifolds</a> · Darboux's theorem</div>\n    <div><a href=\"./symplectic-manifolds.html#hamiltonian\">Symplectic manifolds</a> · Hamiltonian vector fields and flows</div>\n    <div><a href=\"./symplectic-manifolds.html#lagrangian\">Symplectic manifolds</a> · Lagrangian submanifolds</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -95,33 +50,31 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"darboux\">\n<h2>2. No curvature</h2>\n<p>A sphere is curved. No map of a piece of it to the plane preserves all lengths. Can a map preserve all areas? We cut the sphere of radius $1$ at two heights and look at the area between the cuts.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"darboux\">\n<h2>2. Darboux's theorem</h2>\n<p>The first thing to ask about any geometric structure is: what are its local invariants? For <a href=\"./riemannian-geometry.html#metric\" data-auto-inline-link=\"1\" data-concept-id=\"riemannian-metrics\" data-blurb=\"A smoothly varying inner product on tangent spaces defines length, angle, and volume.\">Riemannian metrics</a> it's curvature; for complex structures it's nothing in the integrable case (Newlander–Nirenberg) but plenty in general. For symplectic forms the answer is <em>nothing at all</em>.</p>\n\n<div class=\"note\"><strong>Darboux's theorem.</strong> Let $(M^{2n},\\omega)$ be symplectic. Around every point $p\\in M$ there is a chart $(p_1,\\dots,p_n,q_1,\\dots,q_n)$ with $p\\mapsto 0$ in which\n$$\\omega \\;=\\; \\sum_{i=1}^n dq_i\\wedge dp_i.$$\nEquivalently, every symplectic $2n$-manifold is locally symplectomorphic to $(\\mathbb{R}^{2n},\\omega_0)$.</div>\n\n<p>The proof is a Moser-trick deformation. Pick a chart taking $\\omega_p$ to $\\omega_0$ at the origin (linear algebra: any non-degenerate alternating form on $\\mathbb{R}^{2n}$ is $\\omega_0$ in suitable coordinates). Define $\\omega_t = (1-t)\\omega_0 + t\\omega$ for $t\\in[0,1]$. Both endpoints are symplectic at the origin; by closedness write $\\omega - \\omega_0 = d\\alpha$ on a small ball, then solve $\\iota_{X_t}\\omega_t = -\\alpha$ for a time-dependent vector field $X_t$. Its flow is a diffeomorphism $\\Phi$ with $\\Phi^*\\omega = \\omega_0$. Done.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "symplectic-planes",
+          "slug": "symplectic-darboux-moser",
           "params": {
-            "widgetId": "w-sy-band",
-            "title": "Bands of a sphere",
-            "hint": "drag the two heights",
-            "figure": "band"
+            "widgetId": "w-darboux",
+            "title": "Widget · Moser deformation $\\omega_0\\to\\omega$",
+            "hint": "drag the time slider — the same coordinates support every intermediate symplectic form",
+            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"d-t\">interpolation $t$</label>\n    <input type=\"range\" id=\"d-t\" min=\"0\" max=\"100\" value=\"0\" step=\"1\">\n    <span class=\"pill\" id=\"d-t-out\">$t = 0$</span>\n  </div>\n  <svg id=\"d-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · Moser-trick interpolation between two symplectic forms</title></svg>\n  <div class=\"readout\" id=\"d-out\"></div>\n  <p class=\"small\">A grid of unit symplectic cells deforms with $t$: at $t=0$ each cell carries the standard area $1$; at $t=1$ a stretched/sheared form distributes the same total area. Darboux says a single chart change relates the two — there is no local invariant to obstruct it.</p>",
+            "sectionComment": "§2 Moser deformation",
+            "bodyScript": "  const svg = document.getElementById(\"d-svg\");\n  if(!svg) return;\n  const t = document.getElementById(\"d-t\");\n  const tOut = document.getElementById(\"d-t-out\");\n  const out = document.getElementById(\"d-out\");\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Moser-trick interpolation between two symplectic forms</title>\";\n    const tt = parseFloat(t.value)/100;\n    // grid of cells; at t=1 we shear by S(x,y) = (x + 0.4 y, y * 1.3)\n    const cx0 = 380, cy0 = 170;\n    const N = 4; // half count of cells each direction\n    const cell = 24;   // at t = 1 the grid is 1.3× taller: 4·1.3·24 ≈ 125 px keeps it inside the panel\n    // background\n    svg.appendChild(SVG(\"rect\",{x:60,y:30,width:640,height:260,fill:\"var(--panel2)\",stroke:\"var(--line)\",\"stroke-width\":1,rx:8}));\n    // shear matrix: I + tt * A where A = [[0, 0.5],[0, 0.3]]\n    const a = 1, b = tt*0.5, c = 0, d = 1 + tt*0.3;\n    function map(p,q){ return {x: cx0 + (a*p + b*q)*cell, y: cy0 + (c*p + d*q)*cell}; }\n    // grid lines (light)\n    for(let i=-N;i<=N;i++){\n      const p1 = map(i,-N), p2 = map(i,N);\n      svg.appendChild(SVG(\"line\",{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,stroke:\"var(--line)\",\"stroke-width\":1}));\n      const q1 = map(-N,i), q2 = map(N,i);\n      svg.appendChild(SVG(\"line\",{x1:q1.x,y1:q1.y,x2:q2.x,y2:q2.y,stroke:\"var(--line)\",\"stroke-width\":1}));\n    }\n    // highlight a single cell to track\n    const c00 = map(0,0), c10 = map(1,0), c11 = map(1,1), c01 = map(0,1);\n    svg.appendChild(SVG(\"polygon\",{\n      points:`${c00.x},${c00.y} ${c10.x},${c10.y} ${c11.x},${c11.y} ${c01.x},${c01.y}`,\n      fill:\"color-mix(in srgb, var(--yellow) 28%, transparent)\", stroke:\"var(--yellow)\", \"stroke-width\":2\n    }));\n    // dq ∧ dp vectors at origin. No end padding: drawArrow's default pads (14 + 16 px,\n    // for arrows between nodes) exceed a 24 px cell and would turn the arrows around.\n    drawArrow(svg, [c00.x,c00.y], [c10.x,c10.y], {color:\"var(--cyan)\", markerId:\"d-p\", width:2, pad1:0, pad2:0});\n    drawArrow(svg, [c00.x,c00.y], [c01.x,c01.y], {color:\"var(--pink)\", markerId:\"d-q\", width:2, pad1:0, pad2:0});\n    const lp = SVG(\"text\",{x:c10.x+8,y:c10.y+14,\"font-size\":12,fill:\"var(--cyan)\",\"font-style\":\"italic\"}); lp.textContent = \"∂/∂p\"; svg.appendChild(lp);\n    // Left of the tip: to its right the label would sit on the highlighted cell.\n    const lq = SVG(\"text\",{x:c01.x-8,y:c01.y+4,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--pink)\",\"font-style\":\"italic\"}); lq.textContent = \"∂/∂q\"; svg.appendChild(lq);\n    // total area is preserved: det(I + tA) up to first order? Actually det = a*d - b*c. Track it.\n    const det = a*d - b*c;\n    const detSign = det > 0 ? \"\" : \"−\";\n    tOut.textContent = `t = ${tt.toFixed(2)}`;\n    out.textContent = `det of cell deformation = ${det.toFixed(3)}     ω₁ = (1−t) dq∧dp + t · sheared dq∧dp    ·    Moser flow rectifies ω_t back to ω₀ via a symplectomorphism`;\n  }\n  t.addEventListener(\"input\", draw);\n  draw();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "<p>The area depends only on the height of the band. If $\\theta$ is the angle round the axis and $z$ is the height, the area form is simply $d\\theta\\wedge dz$. So the map to the plane with the coordinates $(\\theta,z)$ preserves all areas. This works everywhere except at the two poles, where $\\theta$ has no meaning. For a pole one can use other coordinates.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Darboux)<strong>.</strong> Every point of a symplectic manifold $(M,\\omega)$ has a neighbourhood with coordinates $q_1,\\dots,q_n,p_1,\\dots,p_n$ in which\n<p style=\"text-align:center\">$\\displaystyle \\omega=dq_1\\wedge dp_1+\\dots+dq_n\\wedge dp_n.$</p></div>\n<p>So a symplectic manifold has no property like the <a href=\"./differential-geometry.html\">curvature</a>, which could distinguish two small pieces of the same dimension. All its secrets are global.</p>\n<p><strong>Proof</strong> (Moser)<strong>.</strong> By the theorem of section 1 we can choose coordinates in which $\\omega$ is equal to $\\omega_0$ at the point $0$. We connect the two forms by $\\omega_t=(1-t)\\omega_0+t\\omega$. At $0$ they are all equal, so near $0$ they are all non-degenerate. The difference $\\omega-\\omega_0$ is closed. On a small ball it is therefore $d\\alpha$ for some one-form $\\alpha$, and we can choose $\\alpha=0$ at the point $0$.</p>\n<p>We look for a motion $\\Phi_t$ with $\\Phi_t^*\\omega_t=\\omega_0$ for all $t$. Let $X_t$ be its velocity. We write $\\iota_X\\omega$ for the one-form $v\\mapsto\\omega(X,v)$. By the formula of Cartan and because $d\\omega_t=0$,</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{d}{dt}\\,\\Phi_t^*\\omega_t=\\Phi_t^*\\bigl(d(\\iota_{X_t}\\omega_t)+\\omega-\\omega_0\\bigr)=\\Phi_t^*\\,d\\bigl(\\iota_{X_t}\\omega_t+\\alpha\\bigr).$</p>\n<p>This is $0$ if $\\iota_{X_t}\\omega_t=-\\alpha$. Since $\\omega_t$ is non-degenerate, there is exactly one such $X_t$. It is $0$ at the point $0$, so points near $0$ stay near $0$ until $t=1$. The map $\\Phi_1$ carries $\\omega_0$ to $\\omega$. $\\square$</p>"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms</a> · the wedge product and $\\Lambda^2 T^*M$.</li>\n    <li><a href=\"./differential-forms.html#d\">Differential forms</a> · the exterior derivative and $d^2 = 0$.</li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Smooth manifolds</a> · tangent spaces.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -130,19 +83,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms</a> · the wedge product and $\\Lambda^2 T^*M$.</li>\n    <li><a href=\"./differential-forms.html#d\">Differential forms</a> · the exterior derivative and $d^2 = 0$.</li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Smooth manifolds</a> · tangent spaces.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -151,57 +92,35 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hamiltonian\">\n<h2>3. From energy to motion</h2>\n<p>A mass on a spring has the energy $H=\\frac{p^2}2+\\frac{q^2}2$, if we choose the units well. A pendulum has the energy $H=\\frac{p^2}2-\\cos q$, where $q$ is the angle. The third energy in the figure, $H=qp$, is there to show another kind of motion. In all three cases the point moves by the equations of Hamilton,</p>\n<p style=\"text-align:center\">$\\displaystyle \\dot q=\\frac{\\partial H}{\\partial p},\\qquad\\dot p=-\\frac{\\partial H}{\\partial q}.$</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"hamiltonian\">\n<h2>3. Hamiltonian vector fields and flows</h2>\n<p>Non-degeneracy of $\\omega$ is the bridge from functions to dynamics. Given a smooth $H\\colon M\\to\\mathbb{R}$, its differential $dH$ is a 1-form. Apply the inverse of $v\\mapsto\\iota_v\\omega$:</p>\n\n<div class=\"note\"><strong>Definition.</strong> The <strong>Hamiltonian vector field</strong> $X_H$ associated to $H$ is the unique vector field satisfying\n$$\\iota_{X_H}\\,\\omega \\;=\\; dH.$$</div>\n\n<p>In Darboux coordinates $\\omega = \\sum dq_i\\wedge dp_i$, the equation unwraps to Hamilton's equations:\n$$\\dot q_i \\;=\\; \\tfrac{\\partial H}{\\partial p_i}, \\qquad \\dot p_i \\;=\\; -\\tfrac{\\partial H}{\\partial q_i}.$$\nTwo facts come for free:</p>\n<ul>\n  <li><strong>Energy conservation.</strong> $\\dot H = X_H(H) = dH(X_H) = \\omega(X_H,X_H) = 0$ by antisymmetry. $H$ is constant along trajectories.</li>\n  <li><strong>Symplectic flow.</strong> By Cartan's formula $\\mathcal{L}_{X_H}\\omega = d\\iota_{X_H}\\omega + \\iota_{X_H}d\\omega = d(dH) + 0 = 0$, so the time-$t$ flow $\\Phi_t^{X_H}$ is a symplectomorphism. Taking the top exterior power, $\\Phi_t^{X_H}$ also preserves the volume form $\\omega^n$ — this volume-preservation is the classical statement of <em>Liouville's theorem</em>.</li>\n</ul>\n\n"
         },
         {
           "type": "widget",
-          "slug": "symplectic-planes",
+          "slug": "symplectic-harmonic-portrait",
           "params": {
-            "widgetId": "w-sy-flow",
-            "title": "The energy drives the motion",
-            "hint": "choose the energy, drag the start and move the time; the arrows show directions only",
-            "figure": "flow",
-            "controls": "<div class=\"row\" id=\"fl-h\" role=\"group\" aria-label=\"The energy\"><button type=\"button\" data-v=\"spring\">$\\frac{p^2+q^2}2$</button><button type=\"button\" data-v=\"hill\">$qp$</button><button type=\"button\" data-v=\"pendulum\">$\\frac{p^2}2-\\cos q$</button></div><div class=\"row\"><label for=\"fl-t\">time</label><input id=\"fl-t\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"4\" aria-label=\"The time, in quarters\"><span id=\"fl-t-v\" class=\"small\"></span></div>"
+            "widgetId": "w-ham",
+            "title": "Widget · phase portrait of the harmonic oscillator",
+            "hint": "drag the energy slider; watch level sets stack into ellipses",
+            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"h-E\">energy $E$</label>\n    <input type=\"range\" id=\"h-E\" min=\"1\" max=\"40\" value=\"10\" step=\"1\">\n    <span class=\"pill\" id=\"h-E-out\">$E = 1.0$</span>\n    <button id=\"h-play\">play</button>\n  </div>\n  <svg id=\"h-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · phase portrait of $H = (p^2+q^2)/2$</title></svg>\n  <div class=\"readout\" id=\"h-out\"></div>\n  <p class=\"small\">For $H = \\tfrac12(p^2+q^2)$ the level set $\\{H=E\\}$ is the circle of radius $\\sqrt{2E}$. The Hamiltonian flow is uniform rotation: $(p,q)\\mapsto(p\\cos t - q\\sin t,\\,p\\sin t + q\\cos t)$. The dot orbits one level circle while the gradient field (light ticks) shows $X_H = (-q,p)$ everywhere tangent to circles — never radial.</p>",
+            "sectionComment": "§3 harmonic oscillator phase portrait",
+            "bodyScript": "  const svg = document.getElementById(\"h-svg\");\n  if(!svg) return;\n  const E = document.getElementById(\"h-E\");\n  const eOut = document.getElementById(\"h-E-out\");\n  const out = document.getElementById(\"h-out\");\n  const playBtn = document.getElementById(\"h-play\");\n  let phase = 0, playing = false, lastT = 0, raf = null;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · phase portrait of (p^2+q^2)/2</title>\";\n    const cx = 380, cy = 160;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:120,y1:cy,x2:640,y2:cy,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:cx,y1:30,x2:cx,y2:290,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"text\",{x:646,y:cy+5,\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"q\";\n    svg.appendChild(SVG(\"text\",{x:cx+8,y:26,\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"p\";\n    // gradient field (X_H = (-q, p)) drawn as small ticks\n    for(let qq=-4;qq<=4;qq++){\n      for(let pp=-3;pp<=3;pp++){\n        if(qq===0 && pp===0) continue;\n        const px = cx + qq*40, py = cy - pp*40;\n        const vx = -qq, vy = pp;\n        const len = Math.hypot(vx, vy) || 1;\n        const sx = vx/len * 8, sy = -vy/len * 8;\n        svg.appendChild(SVG(\"line\",{x1:px-sx/2,y1:py-sy/2,x2:px+sx/2,y2:py+sy/2,stroke:\"var(--line)\",\"stroke-width\":1}));\n      }\n    }\n    // level circles for several energies\n    const Eval = parseFloat(E.value)/10;\n    const levels = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5];\n    for(const Ek of levels){\n      const r = Math.sqrt(2*Ek)*40;\n      const isCurrent = Math.abs(Ek - Eval) < 0.26;\n      svg.appendChild(SVG(\"circle\",{cx,cy,r,fill:\"none\",\n        stroke: isCurrent ? \"var(--yellow)\" : \"var(--blue)\",\n        \"stroke-width\": isCurrent ? 2 : 1,\n        opacity: isCurrent ? 1 : 0.55\n      }));\n    }\n    // current orbit dot\n    const r = Math.sqrt(2*Eval)*40;\n    const ox = cx + r*Math.cos(phase);\n    const oy = cy - r*Math.sin(phase);\n    svg.appendChild(SVG(\"circle\",{cx:ox,cy:oy,r:8,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n    // tangent arrow at the dot\n    const tvx = -Math.sin(phase)*30, tvy = -Math.cos(phase)*30;\n    drawArrow(svg, [ox,oy], [ox+tvx, oy+tvy], {color:\"var(--cyan)\", markerId:\"h-tan\", width:2});\n    eOut.textContent = `E = ${Eval.toFixed(2)}`;\n    out.textContent = `H = (p² + q²)/2 = ${Eval.toFixed(2)}    ·    X_H = (−q, p)    ·    period 2π    ·    flow: rotation by t   q ↦ q cos t + p sin t`;\n  }\n  function step(now){\n    if(!lastT) lastT = now;\n    const dt = (now - lastT)/1000; lastT = now;\n    if(playing){\n      phase += dt * 1.4;\n      draw();\n      raf = requestAnimationFrame(step);\n    }\n  }\n  playBtn.addEventListener(\"click\", () => {\n    playing = !playing;\n    playBtn.textContent = playing ? \"pause\" : \"play\";\n    if(playing){ lastT = 0; raf = requestAnimationFrame(step); }\n    else if(raf){ cancelAnimationFrame(raf); raf = null; }\n  });\n  E.addEventListener(\"input\", draw);\n  draw();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "<p>The yellow arrow shows the direction of the velocity. It is the pink direction, in which the energy grows fastest, turned by a right angle. But a right angle has no meaning on a manifold without a metric. The form $\\omega$ does this work.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $H$ be a smooth function on a symplectic manifold. The <strong>Hamiltonian vector field</strong> of $H$ is the vector field $X_H$ with\n<p style=\"text-align:center\">$\\displaystyle \\omega(X_H,v)=dH(v)\\qquad\\text{for all tangent vectors }v.$</p></div>\n<p>In short, $\\iota_{X_H}\\omega=dH$. There is exactly one such field, because $\\omega$ is non-degenerate. In the coordinates of Darboux $\\omega(X,\\cdot)=\\sum(X_{q_i}dp_i-X_{p_i}dq_i)$. If we compare this with $dH$, we get the equations of Hamilton.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The flow $\\Phi_t$ of $X_H$ preserves the energy, $H(\\Phi_t(x))=H(x)$, and it preserves the form, $\\Phi_t^*\\omega=\\omega$.</div>\n<p><strong>Proof.</strong> Along the flow $H$ changes with the speed $dH(X_H)=\\omega(X_H,X_H)=0$. The form changes with the speed $d(\\iota_{X_H}\\omega)+\\iota_{X_H}d\\omega=d(dH)+0=0$, by the formula of Cartan. $\\square$</p>\n<p>So the flow of every energy function preserves the areas in the plane, and in all dimensions the volume. The statement about the volume is the <strong>theorem of Liouville</strong>. The next figure carries a whole disk of starting points along. The fourth motion has friction: $\\dot q=p$ and $\\dot p=-q-\\frac p4$.</p>"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds</a> · integral curves and flows of vector fields.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "symplectic-planes",
-          "params": {
-            "widgetId": "w-sy-blob",
-            "title": "A disk of starting points",
-            "hint": "choose the motion and move the time",
-            "figure": "blob",
-            "controls": "<div class=\"row\" id=\"bl-h\" role=\"group\" aria-label=\"The motion\"><button type=\"button\" data-v=\"spring\">spring</button><button type=\"button\" data-v=\"hill\">$H=qp$</button><button type=\"button\" data-v=\"pendulum\">pendulum</button><button type=\"button\" data-v=\"friction\">friction</button></div><div class=\"row\"><label for=\"bl-t\">time</label><input id=\"bl-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The time, in twelfths of the longest time\"><span id=\"bl-t-v\" class=\"small\"></span></div>"
-          }
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dynamical-systems.html#conservative\">Dynamical systems</a> · Conservative vs dissipative flows</div>\n    <div><a href=\"./geometric-invariant-theory.html#kempf-ness\">Geometric invariant theory</a> · Kempf–Ness and symplectic reduction</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamiltonians and classical mechanics</a> · Hamilton's equations</div>\n    <div><a href=\"./microlocal-analysis.html#regularity\">Microlocal analysis</a> · Microlocal regularity and propagation of singularities</div>\n    <div><a href=\"./symplectic-manifolds.html#floer\">Symplectic manifolds</a> · Floer homology — a preview</div>\n    <div><a href=\"./symplectic-manifolds.html#poisson\">Symplectic manifolds</a> · Poisson bracket</div>\n    <div class=\"more\">… and 1 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>One consequence: a Hamiltonian motion has no point that attracts all points near it. A small disk round such a point would have to shrink.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -210,27 +129,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds</a> · integral curves and flows of vector fields.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dynamical-systems.html#conservative\">Dynamical systems</a> · Conservative vs dissipative flows</div>\n    <div><a href=\"./geometric-invariant-theory.html#kempf-ness\">Geometric invariant theory</a> · Kempf–Ness and symplectic reduction</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamiltonians and classical mechanics</a> · Hamilton's equations</div>\n    <div><a href=\"./microlocal-analysis.html#regularity\">Microlocal analysis</a> · Microlocal regularity and propagation of singularities</div>\n    <div><a href=\"./symplectic-manifolds.html#floer\">Symplectic manifolds</a> · Floer homology — a preview</div>\n    <div><a href=\"./symplectic-manifolds.html#poisson\">Symplectic manifolds</a> · Poisson bracket</div>\n    <div class=\"more\">… and 1 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -239,57 +138,23 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"poisson\">\n<h2>4. How one function changes another one</h2>\n<p>Every function gives a motion, not only the energy. So we can ask how a function $f$ changes when we follow the motion of another function $g$. The answer is an area again: the value of $\\omega$ on the two vector fields. We call this number the <strong>bracket</strong> of $f$ and $g$ at the point.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"poisson\">\n<h2>4. Poisson bracket</h2>\n<p>Hamiltonian vector fields close under the Lie bracket, but the right way to see this is via a bracket on functions.</p>\n\n<div class=\"note\"><strong>Definition.</strong> The <strong>Poisson bracket</strong> of $f,g\\in C^\\infty(M)$ is\n$$\\{f,g\\} \\;=\\; \\omega(X_g, X_f) \\;=\\; X_f(g) \\;=\\; -X_g(f).$$</div>\n\n<p>In Darboux coordinates this is $\\{f,g\\} = \\sum_i \\big(\\tfrac{\\partial f}{\\partial p_i}\\tfrac{\\partial g}{\\partial q_i} - \\tfrac{\\partial f}{\\partial q_i}\\tfrac{\\partial g}{\\partial p_i}\\big)$ — the formula from classical mechanics textbooks. Three structural identities:</p>\n<ul>\n  <li><strong>Antisymmetry:</strong> $\\{f,g\\} = -\\{g,f\\}$.</li>\n  <li><strong>Leibniz:</strong> $\\{f,gh\\} = \\{f,g\\}h + g\\{f,h\\}$.</li>\n  <li><strong>Jacobi:</strong> $\\{f,\\{g,h\\}\\} + \\{g,\\{h,f\\}\\} + \\{h,\\{f,g\\}\\} = 0$.</li>\n</ul>\n<p>Antisymmetry is automatic; Leibniz follows because $X_f$ is a derivation; Jacobi is the deepest — it depends on $d\\omega = 0$. So $C^\\infty(M)$ becomes a Poisson algebra (commutative under pointwise product, Lie under $\\{\\cdot,\\cdot\\}$, with the two operations linked by Leibniz).</p>\n\n<div class=\"note\"><strong>Quantisation.</strong> Dirac's correspondence sends $f\\mapsto \\hat f$ with\n$$\\{f,g\\} \\;\\leadsto\\; \\frac{[\\hat f,\\hat g]}{i\\hbar}.$$\nThe quantum commutator is the classical bracket plus $O(\\hbar)$ corrections. This is why classical mechanics is the limit of quantum mechanics — the algebraic structures are the same, with $\\hbar\\to 0$ flattening the operators back to functions.</div>\n\n"
         },
         {
           "type": "widget",
-          "slug": "symplectic-planes",
+          "slug": "symplectic-dirac-ladder",
           "params": {
-            "widgetId": "w-sy-bracket",
-            "title": "Two fields at a point",
-            "hint": "choose the functions and drag the point; the arrows are drawn shorter than they are",
-            "figure": "bracket",
-            "controls": "<div class=\"row\" id=\"br-k\" role=\"group\" aria-label=\"The functions f and g\"><button type=\"button\" data-v=\"squares\">$q^2,\\ p^2$</button><button type=\"button\" data-v=\"energy\">$\\frac{p^2+q^2}2,\\ qp$</button><button type=\"button\" data-v=\"same\">$\\frac{p^2+q^2}2,\\ \\frac{(p^2+q^2)^2}8$</button></div>"
+            "widgetId": "w-poisson",
+            "title": "Widget · classical / quantum correspondence ladder",
+            "hint": "click a row to expand the matching pair",
+            "bodyMarkup": "  <svg id=\"po-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · Dirac correspondence between classical and quantum brackets</title></svg>\n  <div class=\"readout\" id=\"po-out\">click a pair</div>\n  <p class=\"small\">Each row pairs a classical observable (left) with its quantum counterpart (right). The dashed bridge is $\\{\\cdot,\\cdot\\}\\leadsto [\\cdot,\\cdot]/(i\\hbar)$. Click to highlight: position-momentum gives $\\{q,p\\} = 1\\leadsto [\\hat q,\\hat p] = i\\hbar$; angular-momentum components give $\\{L_x,L_y\\} = L_z\\leadsto [\\hat L_x,\\hat L_y] = i\\hbar\\hat L_z$.</p>",
+            "sectionComment": "§4 Poisson / commutator correspondence ladder",
+            "bodyScript": "  const svg = document.getElementById(\"po-svg\");\n  if(!svg) return;\n  const out = document.getElementById(\"po-out\");\n  const rows = [\n    {classical:\"q (position)\", classicalAlt:\"p (momentum)\", bracket:\"{q, p} = 1\", quantum:\"[q̂, p̂] = iℏ\", explain:\"Canonical commutation relation — the Heisenberg algebra.\"},\n    {classical:\"L_x\", classicalAlt:\"L_y\", bracket:\"{L_x, L_y} = L_z\", quantum:\"[L̂_x, L̂_y] = iℏ L̂_z\", explain:\"Angular momentum closes under brackets — the so(3) Lie algebra.\"},\n    {classical:\"H (energy)\", classicalAlt:\"f (observable)\", bracket:\"{H, f} = −df/dt\", quantum:\"[Ĥ, f̂]/(iℏ) = df̂/dt\", explain:\"Heisenberg picture: time evolution is a bracket with the Hamiltonian.\"}\n  ];\n  let active = -1;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Dirac correspondence between classical and quantum brackets</title>\";\n    // headers\n    svg.appendChild(SVG(\"text\",{x:170,y:36,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--cyan)\",\"font-weight\":700})).textContent = \"Classical\";\n    svg.appendChild(SVG(\"text\",{x:380,y:36,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--mute)\"})).textContent = \"→  ℏ → 0  ←\";\n    svg.appendChild(SVG(\"text\",{x:600,y:36,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--pink)\",\"font-weight\":700})).textContent = \"Quantum\";\n    rows.forEach((row, i) => {\n      const y = 70 + i*70;\n      const isActive = i === active;\n      // classical box\n      svg.appendChild(SVG(\"rect\",{x:50,y:y-22,width:240,height:48,rx:6,\n        fill: isActive ? \"color-mix(in srgb, var(--cyan) 15%, transparent)\" : \"var(--panel2)\",\n        stroke: isActive ? \"var(--cyan)\" : \"var(--line)\", \"stroke-width\":1.5,\n        style:\"cursor:pointer\"\n      })).dataset.row = i;\n      svg.appendChild(SVG(\"text\",{x:170,y:y-4,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\"})).textContent = row.bracket;\n      svg.appendChild(SVG(\"text\",{x:170,y:y+16,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"})).textContent = row.classical + \" ,  \" + row.classicalAlt;\n      // bridge\n      const ld = \"5 4\";\n      svg.appendChild(SVG(\"line\",{x1:294,y1:y,x2:466,y2:y,\n        stroke: isActive ? \"var(--yellow)\" : \"var(--mute)\",\n        \"stroke-width\": isActive ? 2 : 1, \"stroke-dasharray\":ld\n      }));\n      svg.appendChild(SVG(\"text\",{x:380,y:y-6,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\",\"font-style\":\"italic\"})).textContent = \"{·,·} ↔ [·,·]/(iℏ)\";\n      // quantum box\n      svg.appendChild(SVG(\"rect\",{x:470,y:y-22,width:240,height:48,rx:6,\n        fill: isActive ? \"color-mix(in srgb, var(--pink) 15%, transparent)\" : \"var(--panel2)\",\n        stroke: isActive ? \"var(--pink)\" : \"var(--line)\", \"stroke-width\":1.5,\n        style:\"cursor:pointer\"\n      })).dataset.row = i;\n      svg.appendChild(SVG(\"text\",{x:590,y:y+4,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\"})).textContent = row.quantum;\n    });\n    out.textContent = active === -1 ? \"click a pair\" : rows[active].explain;\n  }\n  svg.addEventListener(\"click\", (e) => {\n    const t = e.target;\n    if(t && t.dataset && t.dataset.row !== undefined){\n      active = parseInt(t.dataset.row, 10);\n      draw();\n    }\n  });\n  draw();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>Poisson bracket</strong> of two smooth functions is the function $\\{f,g\\}=\\omega(X_f,X_g)$.</div>\n<p>By the definition of $X_f$ this is $df(X_g)$, so it is the speed with which $f$ changes along the motion of $g$. In the coordinates of Darboux</p>\n<p style=\"text-align:center\">$\\displaystyle \\{f,g\\}=\\sum_i\\Bigl(\\frac{\\partial f}{\\partial q_i}\\frac{\\partial g}{\\partial p_i}-\\frac{\\partial f}{\\partial p_i}\\frac{\\partial g}{\\partial q_i}\\Bigr),\\qquad\\{q_i,p_i\\}=1.$</p>\n<p>Some books use the opposite sign. For the motion of the energy we get a short equation that contains both equations of Hamilton: $\\dot f=\\{f,H\\}$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For smooth functions $f,g,h$\n<ul>\n<li>$\\{g,f\\}=-\\{f,g\\}$,</li>\n<li>$\\{f,gh\\}=\\{f,g\\}h+g\\{f,h\\}$,</li>\n<li>$\\{f,\\{g,h\\}\\}+\\{g,\\{h,f\\}\\}+\\{h,\\{f,g\\}\\}=0$.</li>\n</ul></div>\n<p>The first rule holds because $\\omega$ is alternating, and the second one is the product rule. The third one is the <strong>Jacobi identity</strong>. It needs $d\\omega=0$. With it, the functions on $M$ form a <a href=\"./lie-groups.html#bracket\">Lie algebra</a>. The field of $\\{f,g\\}$ is, up to the sign, the bracket of the two vector fields: $X_{\\{f,g\\}}=-[X_f,X_g]$.</p>\n<h3>Symmetries and conserved quantities</h3>\n<p>If $\\{f,H\\}=0$, then $f$ is constant along the motion of $H$. But the bracket only changes its sign when we exchange the functions. So $H$ is constant along the motion of $f$ too.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Noether, in this language)<strong>.</strong> The function $f$ is conserved by the motion of $H$ exactly if the motion of $f$ preserves $H$.</div>\n<p>For a point in the plane with the position $(x,y)$ and the momentum $(p_x,p_y)$ take $J=xp_y-yp_x$, the <strong>angular momentum</strong>. Its motion is $\\dot x=-y$, $\\dot y=x$, and the momentum turns in the same way. This is the rotation. The figure shows the position of a point with the mass $1$ and the energy $H=\\frac{p_x^2+p_y^2}2+V(x,y)$ for three potentials $V$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "symplectic-planes",
-          "params": {
-            "widgetId": "w-sy-noether",
-            "title": "Angular momentum",
-            "hint": "drag the start and the velocity, choose the potential",
-            "figure": "noether",
-            "controls": "<div class=\"row\" id=\"no-f\" role=\"group\" aria-label=\"The potential\"><span class=\"small\">$V=$</span><button type=\"button\" data-v=\"round\">$\\frac{x^2+y^2}2$</button><button type=\"button\" data-v=\"fourth\">$\\frac{(x^2+y^2)^2}4$</button><button type=\"button\" data-v=\"narrow\">$\\frac{x^2}2+2y^2$</button></div><div class=\"row\"><label for=\"no-t\">time</label><input id=\"no-t\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"6\" aria-label=\"The time, in halves\"><span id=\"no-t-v\" class=\"small\"></span></div>"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>In <a href=\"./schrodinger-equation.html\">quantum mechanics</a> functions are replaced by operators $\\hat f$, and the bracket corresponds to $\\frac1{i\\hbar}(\\hat f\\hat g-\\hat g\\hat f)$. For $q$ and $p$ this holds exactly: $\\hat q\\hat p-\\hat p\\hat q=i\\hbar$. For general functions it is only true up to terms that are small when $\\hbar$ is small.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -298,19 +163,11 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#canonical\">Hamiltonians and classical mechanics</a> · Canonical transformations and Hamilton–Jacobi</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#noether\">Hamiltonians and classical mechanics</a> · Symmetries and Noether's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -319,34 +176,35 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lagrangian\">\n<h2>5. Where the form disappears</h2>\n<p>In the plane $\\omega$ is $0$ on every line. In four dimensions some planes have this property and others do not. We take the planes of all points $(q,p)$ with $p=Aq$, where $A=\\begin{pmatrix}a&b\\\\c&a\\end{pmatrix}$. The figure shows the vector $p$ as an arrow at the point $q$. The vectors $u$ and $v$ are the points of the plane above $q=(1,0)$ and $q=(0,1)$. If $\\omega(u,v)=0$, then $\\omega$ is $0$ on the whole plane, and we call the plane <strong>Lagrangian</strong>.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"lagrangian\">\n<h2>5. Lagrangian submanifolds</h2>\n<p>The right \"subobjects\" of a symplectic manifold are not symplectic submanifolds (those exist but are rare and rigid) but <em>Lagrangian</em> submanifolds — half-dimensional and totally isotropic.</p>\n\n<div class=\"note\"><strong>Definition.</strong> A submanifold $L\\subset (M^{2n},\\omega)$ is <strong>Lagrangian</strong> if $\\dim L = n$ and $\\omega|_L = 0$ (i.e. $\\omega(u,v)=0$ for all $u,v\\in T_pL$ and all $p\\in L$).</div>\n\n<p>Half-dimensionality is forced by maximality: an isotropic subspace of $(T_pM,\\omega_p)$ has dimension at most $n$, and equality is the Lagrangian condition. Two key examples:</p>\n<ol>\n  <li><strong>Cotangent bundle.</strong> In $T^*N$ with canonical form $\\omega = -d\\lambda$, the zero section $\\{(x,0):x\\in N\\}$ is Lagrangian. More generally the graph $\\Gamma_\\alpha = \\{(x,\\alpha_x)\\}$ of a 1-form $\\alpha\\in\\Omega^1(N)$ is Lagrangian iff $d\\alpha = 0$, i.e. iff $\\alpha$ is closed. So Lagrangians near the zero section correspond to closed 1-forms — the link to de Rham theory.</li>\n  <li><strong>Graphs of symplectomorphisms.</strong> Equip $M_1\\times M_2$ with $\\omega_1\\ominus\\omega_2 := \\pi_1^*\\omega_1 - \\pi_2^*\\omega_2$. The graph $\\Gamma_f = \\{(x,f(x))\\}\\subset M_1\\times M_2$ is Lagrangian iff $f\\colon M_1\\to M_2$ is a symplectomorphism. <em>Canonical relations</em> (general Lagrangians of $M_1\\times M_2$) compose to give a symplectic category.</li>\n</ol>\n<p>Weinstein's slogan: <em>\"everything is Lagrangian.\"</em> Periodic orbits are intersections with a Lagrangian; integrable systems foliate $M$ by Lagrangian tori (Liouville–Arnold); generating functions describe symplectomorphisms by the Lagrangian graph in a cotangent bundle. Mirror symmetry trades Lagrangians on one side for coherent sheaves on the other.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "symplectic-planes",
+          "slug": "symplectic-cotangent-lagrangians",
           "params": {
-            "widgetId": "w-sy-graph",
-            "title": "The plane $p=Aq$",
-            "hint": "choose the matrix",
-            "figure": "graph",
-            "controls": "<div class=\"row\"><label for=\"gr-a\">$a$</label><input id=\"gr-a\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The entry a, in halves\"><span id=\"gr-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gr-b\">$b$</label><input id=\"gr-b\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The entry b, in halves\"><span id=\"gr-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gr-c\">$c$</label><input id=\"gr-c\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"-1\" aria-label=\"The entry c, in halves\"><span id=\"gr-c-v\" class=\"small\"></span></div>"
+            "widgetId": "w-lag",
+            "title": "Widget · Lagrangians in $T^*S^1$",
+            "hint": "click a closed 1-form $\\alpha$ to see its graph wrap the cylinder",
+            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"lg-zero\" class=\"active\">zero section $\\alpha = 0$</button>\n    <button id=\"lg-const\">constant $\\alpha = 1\\,d\\theta$</button>\n    <button id=\"lg-fiber\">cotangent fiber</button>\n  </div>\n  <svg id=\"lg-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · Lagrangian submanifolds of $T^*S^1$</title></svg>\n  <div class=\"readout\" id=\"lg-out\"></div>\n  <p class=\"small\">$T^*S^1$ is the cylinder $S^1\\times\\mathbb{R}$ with $\\omega = d\\theta\\wedge dp$. Lagrangians come in two flavours: horizontal sections $\\{p=c\\}$ (graphs of $\\alpha=c\\,d\\theta$, parameter $c\\in\\mathbb{R}$) and vertical fibers $\\{\\theta=\\theta_0\\}$. Generic non-closed forms like $f(\\theta)d\\theta$ with $f$ non-constant give Lagrangian graphs only when $f$ is a constant — that's the closedness obstruction.</p>",
+            "sectionComment": "§5 Lagrangians of T*S^1",
+            "bodyScript": "  const svg = document.getElementById(\"lg-svg\");\n  if(!svg) return;\n  const out = document.getElementById(\"lg-out\");\n  const bZero = document.getElementById(\"lg-zero\");\n  const bConst = document.getElementById(\"lg-const\");\n  const bFiber = document.getElementById(\"lg-fiber\");\n  let mode = \"zero\";\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Lagrangian submanifolds of $T^*S^1$</title>\";\n    // cylinder as a rectangle [θ ∈ 0..2π] × [p ∈ -2..2]\n    const x0 = 100, x1 = 660, y0 = 50, y1 = 270;\n    const yp = (p) => y0 + (y1-y0) * (1 - (p+2)/4);\n    const xt = (theta) => x0 + (x1-x0) * (theta/(2*Math.PI));\n    // background panel\n    svg.appendChild(SVG(\"rect\",{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:\"var(--panel2)\",stroke:\"var(--line)\",\"stroke-width\":1,rx:6}));\n    // grid: horizontal p-lines and vertical θ-lines\n    for(let p=-2;p<=2;p++){\n      svg.appendChild(SVG(\"line\",{x1:x0,y1:yp(p),x2:x1,y2:yp(p),stroke:\"var(--line)\",\"stroke-width\":0.7,\"stroke-dasharray\":\"3 3\"}));\n      svg.appendChild(SVG(\"text\",{x:x0-12,y:yp(p)+4,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"})).textContent = `p=${p}`;\n    }\n    for(let i=0;i<=4;i++){\n      const th = i*Math.PI/2;\n      svg.appendChild(SVG(\"line\",{x1:xt(th),y1:y0,x2:xt(th),y2:y1,stroke:\"var(--line)\",\"stroke-width\":0.7,\"stroke-dasharray\":\"3 3\"}));\n      svg.appendChild(SVG(\"text\",{x:xt(th),y:y1+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"})).textContent =\n        i===0?\"0\":(i===1?\"π/2\":(i===2?\"π\":(i===3?\"3π/2\":\"2π\")));\n    }\n    svg.appendChild(SVG(\"text\",{x:(x0+x1)/2,y:y1+34,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\",\"font-style\":\"italic\"})).textContent = \"θ ∈ S¹\";\n    svg.appendChild(SVG(\"text\",{x:x0-50,y:(y0+y1)/2,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\",\"font-style\":\"italic\",\"transform\":`rotate(-90 ${x0-50} ${(y0+y1)/2})`})).textContent = \"p (cotangent)\";\n    // Lagrangians\n    let label = \"\", desc = \"\";\n    if(mode === \"zero\"){\n      svg.appendChild(SVG(\"line\",{x1:x0,y1:yp(0),x2:x1,y2:yp(0),stroke:\"var(--yellow)\",\"stroke-width\":3}));\n      label = \"zero section\";\n      desc = \"L = {p = 0} ⊂ T*S¹    ·    α = 0    ·    closed (trivially)    ·    Lagrangian: dim 1 = ½ dim T*S¹, ω|_L = 0\";\n    } else if(mode === \"const\"){\n      svg.appendChild(SVG(\"line\",{x1:x0,y1:yp(1),x2:x1,y2:yp(1),stroke:\"var(--cyan)\",\"stroke-width\":3}));\n      label = \"graph of α = 1 dθ\";\n      desc = \"L = {p = 1}    ·    α = 1·dθ is closed (constant)    ·    horizontal section, parallel to zero section    ·    integer p ∈ ℤ corresponds to degree of holonomy\";\n    } else {\n      svg.appendChild(SVG(\"line\",{x1:xt(Math.PI/2),y1:y0,x2:xt(Math.PI/2),y2:y1,stroke:\"var(--pink)\",\"stroke-width\":3}));\n      label = \"cotangent fiber at θ = π/2\";\n      desc = \"L = {θ = π/2} = T*_{π/2} S¹    ·    vertical fiber    ·    Lagrangian: dim 1, ω = dθ∧dp restricts to 0 since dθ vanishes    ·    transversal to zero section at one point\";\n    }\n    out.textContent = desc;\n  }\n  bZero.addEventListener(\"click\", () => { mode = \"zero\"; bZero.classList.add(\"active\"); bConst.classList.remove(\"active\"); bFiber.classList.remove(\"active\"); draw(); });\n  bConst.addEventListener(\"click\", () => { mode = \"const\"; bConst.classList.add(\"active\"); bZero.classList.remove(\"active\"); bFiber.classList.remove(\"active\"); draw(); });\n  bFiber.addEventListener(\"click\", () => { mode = \"fiber\"; bFiber.classList.add(\"active\"); bZero.classList.remove(\"active\"); bConst.classList.remove(\"active\"); draw(); });\n  draw();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Definition.</strong> A submanifold $L$ of a symplectic manifold of dimension $2n$ is <strong>Lagrangian</strong> if its dimension is $n$ and $\\omega(u,v)=0$ for all vectors $u,v$ that are tangent to $L$ at the same point.</div>\n<p>A subspace on which $\\omega$ is $0$ cannot have a dimension larger than $n$. The condition $\\omega(u,\\cdot)=0$ on $L$ for all $u\\in L$ gives $\\dim L$ independent equations for the vectors of $L$. So $\\dim L\\le2n-\\dim L$.</p>\n<p><strong>Graphs.</strong> A one-form $\\alpha=\\sum p_i(q)\\,dq_i$ on $N$ gives a momentum at each position, so its graph is a submanifold of $T^*N$ with half of the dimension.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The graph of $\\alpha$ is Lagrangian exactly if $d\\alpha=0$.</div>\n<p><strong>Proof.</strong> The map $q\\mapsto(q,p(q))$ pulls $\\omega=\\sum dq_i\\wedge dp_i$ back to $\\sum dq_i\\wedge d(p_i(q))=-d\\alpha$. $\\square$</p>\n<p>For $\\alpha=df$ the graph consists of the points $(q,\\nabla f(q))$. It is always Lagrangian. For $f=0$ it is the <strong>zero section</strong>, the set of all points with the momentum $0$.</p>\n<p><strong>Maps.</strong> On $M_1\\times M_2$ we take the form $\\omega_1-\\omega_2$. The graph of an invertible smooth map $\\Phi\\colon M_1\\to M_2$ is Lagrangian exactly if $\\omega_1(u,v)-\\omega_2(d\\Phi\\,u,d\\Phi\\,v)=0$ for all $u,v$, so exactly if $\\Phi$ is a symplectomorphism. So questions about symplectomorphisms are questions about Lagrangian submanifolds. A fixed point of $\\Phi\\colon M\\to M$ is a common point of its graph and the diagonal.</p>\n<p><strong>Tori.</strong> If a system with $n$ positions has $n$ independent conserved functions whose brackets with each other are $0$, then their common level sets are Lagrangian. If they are compact and connected, they are tori, and the motion goes round them with constant speeds. This is the <a href=\"./hamiltonians-classical-mechanics.html#integrable\">theorem of Liouville and Arnold</a>.</p>"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#sub\">Smooth manifolds</a> · immersions, submersions, and submanifolds.</li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#lagrangian-floer\">Heegaard Floer &amp; knot Floer homology</a> · Lagrangian Floer homology</div>\n    <div><a href=\"./microlocal-analysis.html#fio\">Microlocal analysis</a> · Fourier integral operators and Lagrangian distributions</div>\n    <div><a href=\"./mirror-symmetry.html#hms\">Mirror symmetry</a> · Homological mirror symmetry (Kontsevich)</div>\n    <div><a href=\"./mirror-symmetry.html#syz\">Mirror symmetry</a> · Strominger–Yau–Zaslow fibrations</div>\n    <div><a href=\"./symplectic-manifolds.html#floer\">Symplectic manifolds</a> · Floer homology — a preview</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -355,67 +213,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#sub\">Smooth manifolds</a> · immersions, submersions, and submanifolds.</li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#lagrangian-floer\">Heegaard Floer &amp; knot Floer homology</a> · Lagrangian Floer homology</div>\n    <div><a href=\"./microlocal-analysis.html#fio\">Microlocal analysis</a> · Fourier integral operators and Lagrangian distributions</div>\n    <div><a href=\"./mirror-symmetry.html#hms\">Mirror symmetry</a> · Homological mirror symmetry (Kontsevich)</div>\n    <div><a href=\"./mirror-symmetry.html#syz\">Mirror symmetry</a> · Strominger–Yau–Zaslow fibrations</div>\n    <div><a href=\"./symplectic-manifolds.html#floer\">Symplectic manifolds</a> · Floer homology — a preview</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
-        }
-      ]
-    },
-    {
-      "id": "rigidity",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"rigidity\">\n<h2>6. What symplectic maps cannot do</h2>\n<p>Symplectic maps preserve the volume. Can they do everything else? We take the ball of radius $1$ in $\\mathbb R^4$ and look at its shadow in the plane with the coordinates $(q_1,p_1)$. We apply linear maps that depend on two numbers $s$ and $k$.</p>\n<ul>\n<li>The symplectic map sends $q_1$ to $s(q_1+kq_2)$, $p_1$ to $\\frac{p_1}s$ and $p_2$ to $p_2-kp_1$. It keeps $q_2$.</li>\n<li>The other map sends $q_1$ to $s(q_1+kq_2)$, $p_1$ to $sp_1$, $q_2$ to $\\frac{q_2}s$ and $p_2$ to $\\frac{p_2}s$. It only preserves the volume.</li>\n</ul>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "symplectic-planes",
-          "params": {
-            "widgetId": "w-sy-shadow",
-            "title": "The shadow of a ball",
-            "hint": "choose the kind of map and the numbers $s$ and $k$",
-            "figure": "shadow",
-            "controls": "<div class=\"row\" id=\"sh-m\" role=\"group\" aria-label=\"The kind of map\"><button type=\"button\" data-v=\"volume\">volume only</button><button type=\"button\" data-v=\"symplectic\">symplectic</button></div><div class=\"row\"><label for=\"sh-s\">$s$</label><input id=\"sh-s\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number s, as a power of 2 in quarters\"><span id=\"sh-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sh-k\">$k$</label><input id=\"sh-k\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number k, in quarters\"><span id=\"sh-k-v\" class=\"small\"></span></div>"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $A$ be a linear symplectic map of $\\mathbb R^{2n}$, and $B$ the ball of radius $1$. Then the shadow of $A(B)$ in the plane $(q_1,p_1)$ has at least the area $\\pi$.</div>\n<p><strong>Proof.</strong> Let $r$ and $s$ be the rows of the matrix $A$ that give the new $q_1$ and the new $p_1$. The shadow is the set of all points $(r\\cdot x,s\\cdot x)$ with $|x|\\le1$. It is an ellipse with the area $\\pi\\cdot P$, where $P$ is the area of the parallelogram of $r$ and $s$.</p>\n<p>If $A$ is symplectic, so is $A^\\top$. The rows of $A$ are the images of basis vectors under $A^\\top$, so $\\omega_0(r,s)=1$. Now let $s'$ be the part of $s$ at a right angle to $r$. Then $\\omega_0(r,s)=\\omega_0(r,s')$, because $\\omega_0(r,r)=0$. And $|\\omega_0(r,s')|\\le|r|\\,|s'|=P$, because $\\omega_0(r,s')$ is the dot product of $s'$ with a vector of the same length as $r$. So $P\\ge1$. $\\square$</p>\n<p>Maps that are not linear can bend the ball in complicated ways. Gromov proved in 1985 that this does not help.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Gromov)<strong>.</strong> Suppose that a symplectomorphism sends the ball of radius $r$ in $\\mathbb R^{2n}$ onto a subset of the cylinder $\\{q_1^2+p_1^2\\lt R^2\\}$. Then $r\\le R$.</div>\n<p>The cylinder has an infinite volume, so the volume does not forbid anything. A long and thin tube round a plane is too narrow for the ball, although there is plenty of room. This is called the <strong>non-squeezing theorem</strong>. Its proof uses maps from surfaces that satisfy the equations of Cauchy and Riemann. The same tool appears in the next section.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -424,34 +222,35 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"floer\">\n<h2>7. Points that cannot be avoided</h2>\n<p>We take a point on a circle. Its position is the angle $q$ and its momentum is $p$, so the space $T^*S^1$ is a cylinder. The figure shows it cut open: the two dashed lines are the same line. The blue circle is the zero section $p=0$. The yellow curve is $p=c+a\\cos q+b\\cos2q$. We try to separate the two curves.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"floer\">\n<h2>6. Floer homology — a preview</h2>\n<p>Symplectic topology contains rigid theorems that look impossible from the differential-topology side. The cleanest example is the <strong>Arnold conjecture</strong>:</p>\n\n<div class=\"note\"><strong>Arnold conjecture (Floer's theorem).</strong> Let $(M,\\omega)$ be a closed symplectic manifold and $H_t$ a non-degenerate time-1-periodic Hamiltonian. The number of 1-periodic orbits of $X_{H_t}$ is at least $\\sum_k b_k(M)$.</div>\n\n<p>This is a Morse inequality on an infinite-dimensional space. Floer made it rigorous as follows.</p>\n\n<p>Define the <strong>symplectic action functional</strong> on the free loop space $\\mathcal{L}M$ (loops $\\gamma\\colon S^1\\to M$):\n$$\\mathcal{A}_H(\\gamma) \\;=\\; -\\int_{D^2}\\bar u^*\\omega \\;-\\; \\int_0^1 H(t,\\gamma(t))\\,dt,$$\nwhere $\\bar u\\colon D^2\\to M$ is any extension of $\\gamma$ (the multivaluedness of the first term is mild and controlled). The critical points of $\\mathcal{A}_H$ are exactly the 1-periodic orbits of $X_{H_t}$. The \"$L^2$-gradient\" of $\\mathcal{A}_H$ with respect to a compatible almost-complex structure $J$ is the Cauchy–Riemann operator: gradient flow lines from orbit $x$ to orbit $y$ are <em>pseudo-holomorphic cylinders</em>\n$$\\partial_s u + J(u)(\\partial_t u - X_{H_t}) \\;=\\; 0$$\njoining $x$ at $s=-\\infty$ to $y$ at $s=+\\infty$. Counting them mod the obvious $\\mathbb{R}$-action gives a chain complex\n$$\\partial x \\;=\\; \\sum_{\\mu(x,y)=1} \\#\\widehat{\\mathcal{M}}(x,y)\\cdot y,$$\nand Floer proved $\\partial^2 = 0$ and $HF_*(M;H,J) \\cong H_*(M)$.</p>\n\n<p>The <strong>Lagrangian variant</strong> works between two Lagrangians $L_0,L_1\\subset M$. Generators: transverse intersections $L_0\\cap L_1$. Differentials: pseudo-holomorphic strips with boundary on $L_0$ and $L_1$. The resulting $HF_*(L_0,L_1)$ is the morphism space in the Fukaya category — the symplectic side of homological mirror symmetry.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "symplectic-planes",
+          "slug": "symplectic-floer-intersections",
           "params": {
-            "widgetId": "w-sy-section",
-            "title": "Two curves on a cylinder",
-            "hint": "choose $a$, $b$ and $c$",
-            "figure": "section",
-            "controls": "<div class=\"row\"><label for=\"se-a\">$a$</label><input id=\"se-a\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"4\" aria-label=\"The number a, in quarters\"><span id=\"se-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"se-b\">$b$</label><input id=\"se-b\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number b, in quarters\"><span id=\"se-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"se-c\">$c$</label><input id=\"se-c\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number c, in quarters\"><span id=\"se-c-v\" class=\"small\"></span></div>"
+            "widgetId": "w-floer",
+            "title": "Widget · two Lagrangian circles in $T^2$",
+            "hint": "drag the second circle; count intersections vs Hamiltonian-isotopy lower bound",
+            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"fl-shift\">shift $L_1$</label>\n    <input type=\"range\" id=\"fl-shift\" min=\"0\" max=\"100\" value=\"20\" step=\"1\">\n    <span class=\"pill\" id=\"fl-shift-out\">$\\theta = 0.20$</span>\n  </div>\n  <svg id=\"fl-svg\" viewBox=\"0 0 760 320\" width=\"100%\"><title>Widget · Lagrangian Floer intersections on a torus</title></svg>\n  <div class=\"readout\" id=\"fl-out\"></div>\n  <p class=\"small\">On $T^2 = \\mathbb{R}^2/\\mathbb{Z}^2$ with the standard $\\omega = dx\\wedge dy$, take $L_0 = \\{y = \\tfrac12\\}$ (red) and $L_1 = $ a Hamiltonian deformation of the vertical circle $\\{x = \\tfrac12\\}$ (cyan). Because $L_0$ and the vertical circle live in different homology classes of $T^2$, their algebraic intersection number is $1$ — the highlighted dot — and any Hamiltonian wiggle of $L_1$ preserves that single transverse crossing. The Arnold–Givental rank lower bound $|L_0\\cap L_1|\\ge \\dim H_*(L_0;\\mathbb{Z}/2) = 2$ requires $L_1$ to be Hamiltonian-isotopic to $L_0$ itself (same class); in that regime no Hamiltonian can cancel intersections below the Floer rank. The widget illustrates the transverse-intersection input to Lagrangian Floer homology, not the Arnold–Givental bound.</p>",
+            "sectionComment": "§6 Lagrangian Floer intersections on T^2",
+            "bodyScript": "  const svg = document.getElementById(\"fl-svg\");\n  if(!svg) return;\n  const shift = document.getElementById(\"fl-shift\");\n  const sOut = document.getElementById(\"fl-shift-out\");\n  const out = document.getElementById(\"fl-out\");\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Lagrangian Floer intersections on a torus</title>\";\n    const x0 = 180, x1 = 580, y0 = 30, y1 = 290;\n    // torus fundamental domain\n    svg.appendChild(SVG(\"rect\",{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:\"var(--panel2)\",stroke:\"var(--line)\",\"stroke-width\":1,rx:6}));\n    // identify edges\n    svg.appendChild(SVG(\"text\",{x:(x0+x1)/2,y:y0-8,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\",\"font-style\":\"italic\"})).textContent = \"T² = ℝ²/ℤ²  (sides identified)\";\n    // L_0: y = 0.5 (red horizontal)\n    const yL0 = y0 + (y1-y0) * 0.5;\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:yL0,x2:x1,y2:yL0,stroke:\"var(--pink)\",\"stroke-width\":3}));\n    svg.appendChild(SVG(\"text\",{x:x1+8,y:yL0+4,\"font-size\":12,fill:\"var(--pink)\",\"font-style\":\"italic\"})).textContent = \"L₀\";\n    // L_1: deformed vertical curve x = 0.5 + a·cos(2π y) (Hamiltonian-isotopic)\n    const a = parseFloat(shift.value)/100 * 0.18; // up to ~0.18 amplitude\n    const samples = 80;\n    let pts = \"\";\n    for(let i=0;i<=samples;i++){\n      const yy = i/samples; // y in [0,1]\n      const xx = 0.5 + a * Math.sin(2*Math.PI*yy);\n      const sx = x0 + (x1-x0)*xx, sy = y0 + (y1-y0)*yy;\n      pts += `${sx},${sy} `;\n    }\n    svg.appendChild(SVG(\"polyline\",{points:pts.trim(),fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":3}));\n    svg.appendChild(SVG(\"text\",{x:x0 + (x1-x0)*0.5 + 14,y:y0+18,\"font-size\":12,fill:\"var(--cyan)\",\"font-style\":\"italic\"})).textContent = \"L₁\";\n    // intersections: solve y such that L_1 crosses y = 0.5, i.e. yy = 0.5 always → x = 0.5\n    // but we want intersections of curve with y = 0.5 in cylindrical sense — since L_0 wraps the whole row at yy=0.5,\n    // intersections are at all yy where the curve touches yy = 0.5: just yy = 0.5 → one point at (0.5, 0.5).\n    // For Lagrangian Floer on T^2 with L_0 = horizontal circle and L_1 = vertical circle, generic intersection is 1 point.\n    // To show the lower bound = |H_*(S^1)| = 2, draw both fundamental-domain crossings (the same point under T^2 identification, but two preimages displayed).\n    // Display at (0.5, 0.5) only:\n    const ix = x0 + (x1-x0)*0.5, iy = yL0;\n    svg.appendChild(SVG(\"circle\",{cx:ix,cy:iy,r:9,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n    svg.appendChild(SVG(\"text\",{x:ix+14,y:iy-10,\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"L₀ ∩ L₁\";\n    // Show edge identifications by tagging them\n    svg.appendChild(SVG(\"text\",{x:x0-12,y:(y0+y1)/2,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"})).textContent = \"x ≡ x+1\";\n    svg.appendChild(SVG(\"text\",{x:(x0+x1)/2,y:y1+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"})).textContent = \"y ≡ y+1\";\n    sOut.textContent = `θ = ${(parseFloat(shift.value)/100).toFixed(2)}`;\n    const tt = parseFloat(shift.value)/100;\n    out.textContent = `|L₀ ∩ L₁| = 1 in this fundamental domain  ·  amplitude a = ${a.toFixed(3)}  ·  Hamiltonian isotopy of L₁ never decreases |L₀ ∩ L₁| below the Floer rank — generically the rank predicts a positive lower bound coming from H_*(L₀; ℤ/2)`;\n  }\n  shift.addEventListener(\"input\", draw);\n  draw();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "<p>For $c=0$ the curve is the graph of $df$ with $f=a\\sin q+\\frac b2\\sin2q$. It is also the place where the flow of $H=-f(q)$ carries the zero section after the time $1$, because then $\\dot q=0$ and $\\dot p=f'(q)$. The common points are the points with $f'(q)=0$. A smooth function on a circle has a maximum and a minimum, so there are at least two such points.</p>\n<p>In the same way, on any compact manifold $N$ without boundary, the graph of $df$ meets the zero section in the critical points of $f$. If all of them are non-degenerate, <a href=\"./morse-theory.html#inequalities\">Morse theory</a> says that there are at least $\\sum_kb_k(N)$ of them, where $b_k(N)$ are the Betti numbers. But a Hamiltonian flow can carry the zero section to a much wilder submanifold that is no graph at all. Is the number of common points still that large?</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $N$ be compact without boundary. Let $L$ be the image of the zero section of $T^*N$ under a Hamiltonian flow with compact support, whose energy may depend on time. If $L$ meets the zero section only transversally, there are at least $\\sum_kb_k(N)$ common points.</div>\n<p>There is a similar question for a flow on a compact symplectic manifold. A fixed point of the time-$1$ map belongs to an orbit that closes after the time $1$. It is called non-degenerate if the derivative of the map at this point does not have the eigenvalue $1$.</p>\n<div class=\"ok\"><strong>Conjecture of Arnold, in the form with Betti numbers.</strong> Let $M$ be a compact symplectic manifold without boundary, and let $H_t$ depend on time with the period $1$. If all orbits of period $1$ are non-degenerate, there are at least $\\sum_kb_k(M)$ of them.</div>\n<p>For the sphere $S^2$ the number is $2$. A rotation has exactly two fixed points. Floer proved the statement for a large class of manifolds, and later others proved it for all of them, with Betti numbers over $\\mathbb Q$.</p>\n<h3>The idea of Floer</h3>\n<p>Orbits of period $1$ are critical points too, but of a function on the space of all closed curves. In the plane it is the <strong>action</strong> of mechanics,</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathcal A(\\gamma)=\\int_0^1\\bigl(p\\,\\dot q-H_t(q,p)\\bigr)\\,dt.$</p>\n<p>If we change $\\gamma$ a little in the direction $\\xi$, the action changes with the speed $\\int_0^1\\bigl(\\omega(\\dot\\gamma,\\xi)-dH_t(\\xi)\\bigr)\\,dt$. This is $0$ for all $\\xi$ exactly if $\\dot\\gamma=X_{H_t}$. On a general $M$ one replaces $\\int p\\,\\dot q\\,dt$ by minus the area $\\int\\omega$ of a disk with the boundary $\\gamma$.</p>\n<p>Morse theory counts the paths that go downhill from one critical point to another one. Floer did the same with this function. The paths of curves are maps from a cylinder to $M$ that satisfy an equation like that of Cauchy and Riemann,</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\partial u}{\\partial s}+J(u)\\Bigl(\\frac{\\partial u}{\\partial t}-X_{H_t}(u)\\Bigr)=0.$</p>\n<p>Here $J$ is a linear map of the tangent spaces with $J^2=-1$ that fits to $\\omega$. The orbits are the generators of a chain complex, and the solutions between two orbits, counted when they are isolated up to a shift of $s$, give the boundary map $\\partial$. One proves $\\partial^2=0$. The homology is called <strong>Floer homology</strong>, and it is equal to the usual homology of $M$. A complex cannot have fewer generators than its homology has dimensions. This gives the conjecture.</p>\n<p>For two Lagrangian submanifolds the generators are the common points, and the solutions are strips between them. In the figure two common points can appear or disappear together, one where $p$ goes up and one where it goes down. The homology does not notice it.</p>"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morse-theory.html#morse-functions\">Morse theory</a> · the finite-dimensional model — Floer is its loop-space analogue.</li>\n    <li><a href=\"./morse-theory.html#morse-homology\">Morse theory</a> · Morse homology, the chain-complex Floer generalises.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#lagrangian-floer\">Heegaard Floer &amp; knot Floer homology</a> · Lagrangian Floer homology</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -460,27 +259,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morse-theory.html#morse-functions\">Morse theory</a> · the finite-dimensional model — Floer is its loop-space analogue.</li>\n    <li><a href=\"./morse-theory.html#morse-homology\">Morse theory</a> · Morse homology, the chain-complex Floer generalises.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#lagrangian-floer\">Heegaard Floer &amp; knot Floer homology</a> · Lagrangian Floer homology</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -489,15 +268,59 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Where to go next</h2>\n<ul>\n<li>Canonical coordinates, generating functions and motions on tori: <a href=\"./hamiltonians-classical-mechanics.html\">classical mechanics</a>. A system without enough conserved functions: <a href=\"./three-body-problem.html\">the three-body problem</a>.</li>\n<li>For a <a href=\"./lie-groups.html#adjoint\">Lie group</a> the dual space of the Lie algebra falls into orbits, and each orbit has a natural symplectic form.</li>\n<li>If a group acts on a symplectic manifold, the conserved functions together form the moment map: <a href=\"./geometric-invariant-theory.html#kempf-ness\">geometric invariant theory</a>.</li>\n<li>Floer homology of two Lagrangian tori gives invariants of three-dimensional spaces: <a href=\"./heegaard-floer.html\">Heegaard Floer homology</a>.</li>\n<li>Lagrangian submanifolds of one space correspond to sheaves on another one: <a href=\"./mirror-symmetry.html#hms\">mirror symmetry</a>.</li>\n<li>Waves with short length follow Hamiltonian flows in $T^*N$: <a href=\"./microlocal-analysis.html\">microlocal analysis</a>.</li>\n</ul>"
+          "html": "<section id=\"connections\">\n<h2>7. Connections</h2>\n\n<p>Symplectic geometry sits at a crossroads. Locally trivial (Darboux) but globally rigid (Gromov non-squeezing, Floer-theoretic obstructions), it is the natural language for both classical mechanics and a swathe of modern topology — and the open problems are dense. The <em>symplectic isotopy</em> question, the existence of exotic symplectic structures on $\\mathbb{R}^{2n}$, the Weinstein conjecture on Reeb orbits, and homological mirror symmetry are all live research frontiers.</p>\n\n<ul>\n  <li><a href=\"./differential-forms.html#deRham\">Differential forms — de Rham cohomology</a> — closedness of $\\omega$ gives a class $[\\omega]\\in H^2(M;\\mathbb{R})$; its powers detect symplectic obstructions in cohomology.</li>\n  <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds — integral curves and flows</a> — Hamiltonian flows are the worked example that motivates the whole apparatus of vector-field flows.</li>\n  <li><a href=\"./morse-theory.html#applications\">Morse theory — applications</a> — Floer homology is \"Morse theory on the loop space\"; the parallel is exact down to chain-complex structure.</li>\n  <li><a href=\"./differential-geometry.html\">Differential geometry</a> — almost-complex structures, the Levi-Civita connection on the loop space, and the analytic estimates underlying Floer.</li>\n  <li><a href=\"./lie-groups.html\">Lie groups</a> — coadjoint orbits are symplectic (Kirillov–Kostant–Souriau), giving the geometric input to the orbit method in representation theory.</li>\n</ul>\n</section>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n\n"
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-form"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
+          "type": "widget-script",
+          "ref": "w-darboux"
+        },
+        {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-ham"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-poisson"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-lag"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-floer"
+        },
+        {
+          "type": "raw",
+          "html": "\n\n\n\n\n\n"
         }
       ]
     }

@@ -77,7 +77,7 @@ export const FIGURES = {
   // Two numbers on the line, and their distances for three primes.
   near: {
     height: 260,
-    desc: 'The numbers from 0 to 16 in a row, and two of them, x and y. A cell is darker if its number is closer to x for the chosen prime. Below stand the usual distance of x and y and their 2-adic, 3-adic and 5-adic distances.',
+    desc: 'The numbers from 0 to 16 in a row, and two of them, x and y. The colour of a cell is stronger if its number is closer to x for the chosen prime. Below stand the usual distance of x and y and their 2-adic, 3-adic and 5-adic distances.',
     draw(fig) {
       const P = fig.plane(290, 62, 1, 270, 50, true); let p = 3, x = 4, y = 5; const at = (/** @type {number} */ n) => /** @type {Pt} */ ([(n - 8) * 31, 0]), change = () => { goals.update(); draw(); }, b = fig.choice('ne-p', () => p, (/** @type {string} */ v) => { p = +v; change(); }), d = () => Math.abs(x - y);
       function draw() {
@@ -310,7 +310,7 @@ export const FIGURES = {
         state: () => [q],
         targets: [
           { goal: 'Find $a$ and $b$ with no solution in $\\mathbb Q_3$ and in $\\mathbb Q_5$, but with solutions in $\\mathbb R$ and $\\mathbb Q_2$.', setup, check: () => ok().join() === 'true,true,false,false' || now(), hint: 'The primes $3$ and $5$ must divide $a$ or $b$.', why: 'For example $3x^2+5y^2=z^2$. Mod $3$ we get $5y^2=z^2$, and $5=2$ is not a square mod $3$. Mod $5$ we get $3x^2=z^2$, and $3$ is not a square mod $5$.' },
-          { goal: 'Find an equation with a rational solution, where $a$ and $b$ are not squares.', setup, check: () => (!bad() && !sq(q[0]) && !sq(q[1])) || (bad() ? now() : 'one of the two numbers is a square.'), hint: 'We can look for a solution with $x=y=1$.', why: 'For example $2x^2+2y^2=z^2$ with $(1,1,2)$. The four tests are enough: for the other primes there is always a solution, and by the theorem of Hasse and Minkowski there is then a rational one.' },
+          { goal: 'Find an equation with a rational solution, where $a$ and $b$ are not squares.', setup, check: () => (!bad() && !sq(q[0]) && !sq(q[1])) || (bad() ? now() : 'one of the two numbers is a square.'), hint: 'We can look for a solution with $x=y=1$.', why: 'For example $2x^2+2y^2=z^2$ with $(1,1,2)$. The four tests are enough: for the other primes there is always a solution, and by the theorem of Hasse and Minkowski below there is then a rational one.' },
           { goal: 'Find $a$ and $b$ for which there is no solution in exactly one of the four fields.', setup, impossible: true, check: () => now(), why: 'The number of fields without a solution is always even. This is Hilbert\'s product formula, and it contains the law of quadratic reciprocity. For odd primes $a=p$ and $b=q$ it compares the tests at $p$, $q$ and $2$.' },
         ],
         onSelect: () => draw(),

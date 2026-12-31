@@ -6,70 +6,42 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the genus of a smooth plane curve of degree $5$?",
-          "answer": 6,
-          "tol": 0.000001,
-          "explain": "$\\frac{(5-1)(5-2)}2=6$. The monomials of degree at most $2$ are $1,x,y,x^2,xy,y^2$."
+          "q": "Let $C$ be a smooth projective curve of genus $g = 5$ over $\\bar k$. What is $\\dim_k H^0(C, \\Omega^1_C)$?",
+          "answer": 5,
+          "tol": 0,
+          "explain": "By definition the genus equals $h^0(\\Omega^1_C)$. So $\\dim H^0(C, \\Omega^1_C) = g = 5$.",
+          "hint": "The genus is the dimension of the space of regular 1-forms — that's the definition."
         },
         {
-          "type": "mcq",
-          "q": "Which curve has a singular point in the affine plane?",
-          "choices": [
-            "$y^2=x^3-x$",
-            "$y^2=x^5-1$",
-            "$y^2=x^2(x-1)$",
-            "$y^2=x^3+1$"
-          ],
+          "type": "numeric",
+          "q": "A smooth projective curve $C(\\mathbb{C})$ has topological Euler characteristic $\\chi_{\\mathrm{top}} = -8$. What is its genus $g$?",
+          "answer": 5,
+          "tol": 0,
+          "explain": "$\\chi_{\\mathrm{top}} = 2 - 2g$, so $-8 = 2 - 2g \\Rightarrow g = 5$.",
+          "hint": "Use $\\chi = 2 - 2g$."
+        },
+        {
+          "type": "numeric",
+          "q": "A degree-3 cover $\\pi\\colon C \\to \\mathbb{P}^1$ has $b = 8$ simple branch points (each contributing $1$ to the ramification sum). Compute the genus of $C$ by Riemann–Hurwitz.",
           "answer": 2,
-          "explain": "$f=x^2(x-1)$ has the double root $0$. The other three polynomials have different roots."
-        },
-        {
-          "type": "mcq",
-          "q": "What is the genus of a curve, by the definition on this page?",
-          "choices": [
-            "The dimension of the space of regular forms",
-            "The number of its singular points",
-            "The number of its real ovals",
-            "The degree of its equation"
-          ],
-          "answer": 0,
-          "explain": "Over $\\mathbb C$ it is also the number of holes of the surface."
+          "tol": 0,
+          "explain": "Riemann–Hurwitz: $2g - 2 = d(2 g_{\\mathbb{P}^1} - 2) + \\sum (e_p - 1) = 3 \\cdot (-2) + 8 = 2$, so $g = 2$.",
+          "hint": "$2g - 2 = d(2 g_{\\mathbb{P}^1} - 2) + b$ for simple branching."
         }
       ],
       "hard": [
         {
-          "type": "numeric",
-          "q": "An irreducible plane curve of degree $6$ has $8$ nodes and no other singular points. What is the genus after we pull the nodes apart?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$\\frac{5\\cdot4}2-8=2$.",
-          "hint": "Each node lowers the genus by $1$."
-        },
-        {
           "type": "mcq",
-          "q": "Why is there no smooth plane curve of genus $4$?",
+          "q": "Which of the following is FALSE for a smooth projective curve $C$ of genus $g$ over an algebraically closed field?",
           "choices": [
-            "Every curve of genus $4$ has a node.",
-            "There is no curve of genus $4$ at all.",
-            "A plane curve has at most the genus $3$.",
-            "$\\frac{(d-1)(d-2)}2$ is never $4$."
+            "$\\deg K_C = 2g - 2$.",
+            "Every divisor class of degree $> 2g - 2$ has $h^1 = 0$.",
+            "$C$ admits a non-constant map to $\\mathbb{P}^1$ of degree $\\le \\lfloor (g+3)/2 \\rfloor$ (gonality bound).",
+            "Every curve of genus $g \\ge 2$ admits a degree-$2$ map to $\\mathbb{P}^1$."
           ],
           "answer": 3,
-          "explain": "The values are $0,0,1,3,6,\\dots$ Curves of genus $4$ exist, for example in $\\mathbb P^3$.",
-          "hint": "Write down the genus for $d=1,\\dots,5$."
-        },
-        {
-          "type": "mcq",
-          "q": "On a smooth plane curve of degree $4$, which of these is a regular form?",
-          "choices": [
-            "$\\frac{x^2\\,dx}{F_y}$",
-            "$\\frac{x\\,dx}{F_y}$",
-            "$\\frac{x^2y\\,dx}{F_y}$",
-            "$\\frac{y^3\\,dx}{F_y}$"
-          ],
-          "answer": 1,
-          "explain": "The polynomial may have at most the degree $d-3=1$. The others have poles at infinity.",
-          "hint": "Which degree may the polynomial $h$ have?"
+          "explain": "Only hyperelliptic curves have a $g^1_2$ — for $g \\ge 3$ the generic curve is non-hyperelliptic. The Brill–Noether-style gonality bound $\\lfloor (g+3)/2 \\rfloor$ is correct.",
+          "hint": "Most curves of genus $\\ge 3$ do NOT admit a degree-2 map to $\\mathbb{P}^1$."
         }
       ]
     },
@@ -78,70 +50,31 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "A function on a smooth projective curve has a zero of order $3$, two simple zeros, and only one pole. What is the order of this pole?",
-          "answer": 5,
-          "tol": 0.000001,
-          "explain": "The orders add up to $0$, so there are as many poles as zeros: $3+1+1$."
+          "q": "On a smooth projective curve $C$ of genus $g = 4$ over $\\mathbb{C}$, what is the complex dimension of the Jacobian $\\mathrm{Pic}^0(C)$?",
+          "answer": 4,
+          "tol": 0,
+          "explain": "$\\mathrm{Pic}^0(C) = \\mathbb{C}^g / \\Lambda$ has complex dimension $g$. So for $g = 4$, $\\dim_{\\mathbb{C}} \\mathrm{Pic}^0(C) = 4$.",
+          "hint": "$\\dim \\mathrm{Pic}^0 = g$."
         },
-        {
-          "type": "mcq",
-          "q": "On $y^2=x(x^2-1)(x^2-4)$, what is the order of the function $x$ at the point $(0,0)$?",
-          "choices": [
-            "$0$",
-            "$2$",
-            "$1$",
-            "$5$"
-          ],
-          "answer": 1,
-          "explain": "Near this point $y$ is a local coordinate, and $x\\approx\\frac{y^2}{4}$."
-        },
-        {
-          "type": "mcq",
-          "q": "$P$ and $Q$ are different points on a curve of genus $3$. What is true?",
-          "choices": [
-            "$P-Q$ is the divisor of a function.",
-            "$P\\sim Q$",
-            "$P-Q$ has the degree $1$.",
-            "$P\\not\\sim Q$"
-          ],
-          "answer": 3,
-          "explain": "A function with the divisor $P-Q$ would be an isomorphism with the projective line."
-        }
-      ],
-      "hard": [
         {
           "type": "numeric",
-          "q": "On $y^2=f(x)$ with $\\deg f=7$ and different roots there is one point at infinity, and $x$ has a double pole there. What is the order of the pole of $y$?",
-          "answer": 7,
-          "tol": 0.000001,
-          "explain": "$y^2$ and $x^7$ have the same order $14$.",
-          "hint": "Compare the two sides of the equation."
-        },
-        {
-          "type": "mcq",
-          "q": "Which map puts a curve of genus $g\\ge1$ into its Jacobian?",
-          "choices": [
-            "$P\\mapsto P-P_0$",
-            "$P\\mapsto P+P_0$",
-            "$P\\mapsto gP$",
-            "$P\\mapsto\\operatorname{div}(P)$"
-          ],
+          "q": "Let $D = 2[p] - 3[q] + [r]$ on a smooth projective curve. Compute $\\deg D$.",
           "answer": 0,
-          "explain": "The class of $P-P_0$ has the degree $0$. Different points have different classes, because $P\\not\\sim Q$.",
-          "hint": "Which of these divisors has the degree $0$?"
+          "tol": 0,
+          "explain": "$\\deg D = 2 + (-3) + 1 = 0$.",
+          "hint": "Sum the integer coefficients."
         },
         {
           "type": "mcq",
-          "q": "On $y^2=x(x^2-1)(x^2-4)$ let $D=P_1-P_\\infty$. What is true?",
+          "q": "Two divisors $D, D'$ on a smooth projective curve are linearly equivalent iff:",
           "choices": [
-            "$D\\sim0$",
-            "$D$ has no multiple that is $\\sim0$.",
-            "$2D\\sim0$, but $D\\not\\sim0$",
-            "$3D\\sim0$"
+            "they have the same degree.",
+            "they have the same support.",
+            "$D - D' = \\mathrm{div}(f)$ for some nonzero rational function $f \\in k(C)^\\times$.",
+            "they define isomorphic algebraic curves."
           ],
           "answer": 2,
-          "explain": "$\\operatorname{div}(x-1)=2P_1-2P_\\infty$. The curve has the genus $2$, so $P_1\\not\\sim P_\\infty$.",
-          "hint": "Compute the divisor of $x-1$."
+          "explain": "Linear equivalence is by definition: $D \\sim D'$ iff $D - D'$ is a principal divisor, i.e. the divisor of some rational function. This is the equivalence relation defining $\\mathrm{Pic}(C)$."
         }
       ]
     },
@@ -150,65 +83,48 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "On a curve of genus $3$ let $D$ be a divisor of degree $10$. What is $\\ell(D)$?",
-          "answer": 8,
-          "tol": 0.000001,
-          "explain": "$10\\gt2g-2=4$, so $\\ell(K-D)=0$ and $\\ell(D)=10+1-3$."
+          "q": "On a smooth projective curve of genus $g = 3$, take $D$ with $\\deg D = 5$. What is $h^0(D)$? (Use the high-degree vanishing: $\\deg D > 2g - 2$.)",
+          "answer": 3,
+          "tol": 0,
+          "explain": "$\\deg D = 5 > 2g - 2 = 4$, so $h^0(K - D) = 0$ and Riemann–Roch gives $h^0(D) = \\deg D - g + 1 = 5 - 3 + 1 = 3$.",
+          "hint": "Past the threshold $\\deg D > 2g-2$, $h^0(D) = \\deg D - g + 1$."
         },
         {
           "type": "numeric",
-          "q": "What is the degree of a canonical divisor on a curve of genus $6$?",
-          "answer": 10,
-          "tol": 0.000001,
-          "explain": "$2g-2=10$."
+          "q": "On a curve of genus $g = 2$, $D = K_C$ (the canonical divisor). Compute $h^0(D)$.",
+          "answer": 2,
+          "tol": 0,
+          "explain": "$h^0(K_C) = g = 2$ — this is the definition of genus restated, and Riemann–Roch with $D = K$ recovers it: $h^0(K) - h^0(0) = (2g-2) - g + 1 = g - 1$, with $h^0(0) = 1$ giving $h^0(K) = g$."
         },
         {
-          "type": "mcq",
-          "q": "Why is $\\ell(E)=0$ if $\\deg E\\lt0$?",
-          "choices": [
-            "$E$ is a canonical divisor.",
-            "Such a divisor does not exist.",
-            "For a function $f\\in L(E)$ the divisor $\\operatorname{div}(f)+E\\ge0$ would have a negative degree.",
-            "Every function is a constant."
-          ],
+          "type": "numeric",
+          "q": "On a curve of genus $g = 4$, take $D$ with $\\deg D = 3$. Suppose further that $h^0(K - D) = 2$. What is $h^0(D)$?",
           "answer": 2,
-          "explain": "$\\operatorname{div}(f)$ has the degree $0$, so the sum has the degree $\\deg E\\lt0$. But a divisor that is $\\ge0$ has a degree $\\ge0$."
+          "tol": 0,
+          "explain": "Riemann–Roch: $h^0(D) - h^0(K - D) = \\deg D - g + 1 = 3 - 4 + 1 = 0$. So $h^0(D) = h^0(K - D) = 2$.",
+          "hint": "Just plug $\\deg D = 3$, $g = 4$, $h^0(K-D) = 2$ into RR and solve for $h^0(D)$."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "On a curve of genus $5$ a divisor $D$ of degree $6$ has $\\ell(D)=3$. What is $\\ell(K-D)$?",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$3-\\ell(K-D)=6+1-5=2$.",
-          "hint": "Put the numbers into the theorem of Riemann and Roch."
+          "q": "On a non-hyperelliptic genus-$3$ curve $C$, let $D = p + q + r$ with $p, q, r$ three distinct points whose canonical-embedding images are NOT collinear. Riemann–Roch then gives $h^0(D) = 1$. Compute $h^0(K - D)$.",
+          "answer": 0,
+          "tol": 0,
+          "explain": "Riemann–Roch: $h^0(D) - h^0(K - D) = \\deg D - g + 1 = 3 - 3 + 1 = 1$. With $h^0(D) = 1$ this gives $h^0(K - D) = 0$. Equivalently: $K - D$ has degree $4 - 3 = 1$, but the three points are not collinear in $\\mathbb{P}^2$, so no canonical hyperplane (= line in the canonical $\\mathbb{P}^2$) cuts out $D$, and $|K - D|$ is empty.",
+          "hint": "Use $h^0(D) - h^0(K-D) = \\deg D - g + 1$ with $h^0(D) = 1$, $g = 3$, $\\deg D = 3$."
         },
         {
           "type": "mcq",
-          "q": "A curve has genus $4$. Which values can $\\ell(D)$ have for a divisor of degree $4$, on some such curve?",
+          "q": "On a curve $C$ of genus $g$, the linear system $|D|$ defines a morphism $\\varphi_D\\colon C \\to \\mathbb{P}^{r}$ where $r = h^0(D) - 1$. For $|D|$ to give a closed embedding, the standard sufficient condition is:",
           "choices": [
-            "$1,2$ and $3$",
-            "Only $1$ and $2$",
-            "$1,2,3$ and $4$",
-            "Only $1$"
+            "$\\deg D \\ge 2g + 1$.",
+            "$\\deg D \\ge 2g$.",
+            "$D$ is effective.",
+            "$h^0(D) \\ge 2$."
           ],
           "answer": 0,
-          "explain": "$\\ell(D)\\ge4+1-4=1$. By Clifford $\\ell(D)\\le3$, if $\\ell(K-D)\\ge1$. Otherwise $\\ell(D)=1$.",
-          "hint": "Riemann–Roch gives a lower bound, and Clifford gives an upper bound."
-        },
-        {
-          "type": "mcq",
-          "q": "On a curve of genus $1$ the functions with a pole only at $P$ have the orders $0,2,3,4,\\dots$ Why does the order $1$ not occur?",
-          "choices": [
-            "Because $\\ell(K)=0$",
-            "The point $P$ is singular.",
-            "Every function has an even number of zeros.",
-            "A function with one simple pole would be an isomorphism with the projective line."
-          ],
-          "answer": 3,
-          "explain": "Its map to $\\mathbb P^1$ would have the degree $1$. There are always exactly $g$ missing orders, here one.",
-          "hint": "What is the degree of the map to $\\mathbb P^1$?"
+          "explain": "$|D|$ gives a closed embedding exactly when $h^0(D-P-Q)=h^0(D)-2$ for all points $P,Q$, including $P=Q$. If $\\deg D\\ge 2g+1$, then $D$ and $D-P-Q$ both have degree at least $2g-1$, so neither has $h^1$ and Riemann–Roch gives the drop of $2$. Degree $2g$ is enough only for base-point-freeness: on a curve of genus $1$, a divisor of degree $2$ gives a map $C\\to\\mathbb{P}^1$ of degree $2$, not an embedding. An effective $D$, or one with $h^0(D)\\ge 2$, need not even be base-point-free."
         }
       ]
     },
@@ -217,70 +133,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "A curve of genus $5$ is not hyperelliptic. What is the degree of its canonical image?",
+          "q": "On a smooth projective curve of genus $g = 5$, what is $\\deg K_C$?",
           "answer": 8,
-          "tol": 0.000001,
-          "explain": "$2g-2=8$, in $\\mathbb P^4$."
+          "tol": 0,
+          "explain": "$\\deg K_C = 2g - 2 = 2 \\cdot 5 - 2 = 8$."
+        },
+        {
+          "type": "numeric",
+          "q": "If $C$ is a non-hyperelliptic smooth projective curve of genus $g = 4$, into what projective space $\\mathbb{P}^N$ does the canonical map embed $C$? Give $N$.",
+          "answer": 3,
+          "tol": 0,
+          "explain": "$\\varphi_K\\colon C \\hookrightarrow \\mathbb{P}^{g-1} = \\mathbb{P}^3$ for $g = 4$. So $N = g - 1 = 3$.",
+          "hint": "Canonical map lands in $\\mathbb{P}^{g-1}$."
         },
         {
           "type": "mcq",
-          "q": "When is the canonical map of a curve of genus $g\\ge2$ not an embedding?",
+          "q": "A smooth projective curve $C$ of genus $g \\ge 3$ is non-hyperelliptic if and only if:",
           "choices": [
-            "If the curve has no real points",
-            "If the curve is hyperelliptic",
-            "If $g$ is odd",
-            "If the curve is a plane curve of degree $4$"
+            "$C$ has a rational point.",
+            "$|K|$ has dimension $> g - 1$.",
+            "the canonical map $\\varphi_K\\colon C \\to \\mathbb{P}^{g-1}$ is a closed embedding.",
+            "$C$ has trivial automorphism group."
           ],
-          "answer": 1,
-          "explain": "Then two points $P,Q$ with $\\ell(P+Q)=2$ have the same image."
-        },
-        {
-          "type": "mcq",
-          "q": "On a smooth plane curve of degree $4$, what are the zeros of a regular form?",
-          "choices": [
-            "The points at infinity",
-            "The common points with a line",
-            "The common points with a conic",
-            "The singular points"
-          ],
-          "answer": 1,
-          "explain": "The form is $h\\frac{dx}{F_y}$ with $h=a+bx+cy$, and $h=0$ is a line."
+          "answer": 2,
+          "explain": "Max Noether/Enriques–Babbage: $\\varphi_K$ is an embedding ⇔ $C$ is non-hyperelliptic (assuming $g \\ge 2$). For hyperelliptic $C$, $\\varphi_K$ factors through the $2:1$ map to $\\mathbb{P}^1$ followed by the rational normal curve."
         }
       ],
       "hard": [
         {
+          "type": "mcq",
+          "q": "Which of the following is the correct genus-$3$ canonical model dichotomy?",
+          "choices": [
+            "Every genus-3 curve embeds canonically as a smooth quartic in $\\mathbb{P}^2$.",
+            "Non-hyperelliptic genus-3 ⇒ smooth quartic in $\\mathbb{P}^2$; hyperelliptic genus-3 ⇒ canonical image is a smooth conic, mapped $2:1$.",
+            "Every genus-3 curve embeds canonically in $\\mathbb{P}^3$ as a $(2,3)$ complete intersection.",
+            "Genus-3 curves never have a canonical embedding."
+          ],
+          "answer": 1,
+          "explain": "For $g = 3$: non-hyperelliptic curves embed as smooth plane quartics ($\\deg = 2g-2 = 4$ in $\\mathbb{P}^{g-1} = \\mathbb{P}^2$); hyperelliptic curves have $\\varphi_K$ factoring through $C \\xrightarrow{2:1} \\mathbb{P}^1 \\hookrightarrow \\mathbb{P}^2$ as a smooth conic. A $(2,3)$ complete intersection in $\\mathbb{P}^3$ is the canonical model in genus 4, not genus 3."
+        },
+        {
           "type": "numeric",
-          "q": "On a curve of genus $4$ there are points $P,Q$ with $\\ell(P+Q)=2$. How many linearly independent regular forms are $0$ at $P$ and $Q$?",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "$\\ell(K-P-Q)=\\ell(P+Q)+g-3=2+4-3$. For independent conditions it would be only $2$.",
-          "hint": "Use Riemann–Roch for $D=P+Q$."
-        },
-        {
-          "type": "mcq",
-          "q": "A line touches a smooth plane curve of degree $4$ at two different points $P$ and $Q$. What follows?",
-          "choices": [
-            "$P\\sim Q$",
-            "$P+Q\\sim K$",
-            "$P+Q\\sim0$",
-            "$2P+2Q\\sim K$"
-          ],
-          "answer": 3,
-          "explain": "The line cuts out the divisor $2P+2Q$ of a regular form.",
-          "hint": "What is the divisor of the form that belongs to this line?"
-        },
-        {
-          "type": "mcq",
-          "q": "Two smooth plane curves of degree $4$ are isomorphic as curves. What do you know?",
-          "choices": [
-            "A linear change of the coordinates of the plane carries one to the other one.",
-            "They have the same equation.",
-            "They have the same number of real ovals.",
-            "Nothing more, because the plane does not matter."
-          ],
-          "answer": 0,
-          "explain": "The plane is the space of the canonical map. An isomorphism carries regular forms to regular forms, and this is a linear map.",
-          "hint": "Where does the embedding into the plane come from?"
+          "q": "A smooth canonical curve of genus $g = 6$ in $\\mathbb{P}^5$ has degree:",
+          "answer": 10,
+          "tol": 0,
+          "explain": "Canonical degree is $2g - 2 = 2 \\cdot 6 - 2 = 10$.",
+          "hint": "$\\deg K = 2g - 2$."
         }
       ]
     },
@@ -289,65 +187,36 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "How many branch points does the map $x$ have on a hyperelliptic curve of genus $4$?",
+          "q": "How many branch points does a hyperelliptic cover $\\pi\\colon C \\to \\mathbb{P}^1$ have when $C$ has genus $g = 5$?",
+          "answer": 12,
+          "tol": 0,
+          "explain": "For a hyperelliptic curve of genus $g$, the degree-$2$ cover has $2g + 2$ branch points (Riemann–Hurwitz with $d = 2$, simple ramification: $2g - 2 = 2(-2) + b \\Rightarrow b = 2g + 2$). For $g = 5$: $b = 12$.",
+          "hint": "Number of branch points is $2g + 2$."
+        },
+        {
+          "type": "multi-select",
+          "q": "Select all curves which are hyperelliptic. (Assume each is smooth projective over $\\bar k$ and the equations are written affinely.)",
+          "choices": [
+            "$y^2 = x^5 + x + 1$",
+            "$x^4 + y^4 = 1$ (smooth plane quartic, generic)",
+            "$y^2 = x^7 + x^3 + 1$",
+            "Any smooth curve of genus $g = 2$"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explain": "$y^2 = x^5 + x + 1$ (degree 5) is hyperelliptic of genus 2. $y^2 = x^7 + x^3 + 1$ (degree 7) is hyperelliptic of genus 3. Every genus-2 curve is hyperelliptic (canonical map is the unique $g^1_2$). The smooth plane quartic $x^4 + y^4 = 1$ is the canonical model of a non-hyperelliptic genus-3 curve (generic case).",
+          "hint": "Hyperelliptic ⇔ $y^2 = f(x)$ with $f$ separable of degree $2g+1$ or $2g+2$, OR genus $\\le 2$."
+        },
+        {
+          "type": "numeric",
+          "q": "On a hyperelliptic curve of genus $g = 4$ with hyperelliptic involution $\\sigma$, how many fixed points does $\\sigma$ have on $C$?",
           "answer": 10,
-          "tol": 0.000001,
-          "explain": "$2g+2=10$."
-        },
-        {
-          "type": "numeric",
-          "q": "What is the genus of $y^2=x^8-1$?",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "The degree $8$ is $2g+2$. All eight branch points are roots of $f$."
-        },
-        {
-          "type": "mcq",
-          "q": "How many points at infinity does the smooth curve with the equation $y^2=x^7-1$ have?",
-          "choices": [
-            "None",
-            "Two",
-            "One",
-            "Seven"
-          ],
-          "answer": 2,
-          "explain": "The degree is odd, so infinity is a branch point."
-        }
-      ],
-      "hard": [
-        {
-          "type": "mcq",
-          "q": "Why is every curve of genus $2$ hyperelliptic?",
-          "choices": [
-            "It has only two points at infinity.",
-            "It has two holes.",
-            "Its canonical map goes to $\\mathbb P^1$ and has the degree $2$.",
-            "Its equation has the degree $2$."
-          ],
-          "answer": 2,
-          "explain": "$g-1=1$ and $2g-2=2$.",
-          "hint": "Look at the canonical map for $g=2$."
-        },
-        {
-          "type": "mcq",
-          "q": "A form on $y^2=f(x)$ with $\\deg f=7$ has a simple zero at the point $(1,2)$. What else do you know?",
-          "choices": [
-            "It has a zero at $(1,-2)$.",
-            "It has a zero at $(2,1)$.",
-            "It has no other zero.",
-            "It has a pole at $(1,-2)$."
-          ],
-          "answer": 0,
-          "explain": "The form is $h(x)\\frac{dx}y$ with $h(1)=0$. So it is $0$ at both points over $x=1$.",
-          "hint": "What do the regular forms on this curve look like?"
-        },
-        {
-          "type": "numeric",
-          "q": "On every curve of genus $3$ the weights of the Weierstrass points add up to $24$. A hyperelliptic curve of genus $3$ has $8$ such points with the same weight. What is this weight?",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "$24/8=3$. The missing orders are $1,3,5$, and $(1+3+5)-(1+2+3)=3$.",
-          "hint": "You can also compute it from the missing orders $1,3,5$."
+          "tol": 0,
+          "explain": "Fixed points of $\\sigma$ are exactly the ramification points of $\\pi\\colon C \\to \\mathbb{P}^1$, which sit one above each branch point. Number = $2g + 2 = 10$.",
+          "hint": "Ramification points = fixed points of involution = $2g + 2$."
         }
       ]
     },
@@ -356,70 +225,54 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the dimension of $\\mathcal M_5$?",
-          "answer": 12,
-          "tol": 0.000001,
-          "explain": "$3g-3=12$."
+          "q": "What is $\\dim \\mathcal{M}_g$ for $g = 7$?",
+          "answer": 18,
+          "tol": 0,
+          "explain": "For $g \\ge 2$, $\\dim \\mathcal{M}_g = 3g - 3 = 3 \\cdot 7 - 3 = 18$.",
+          "hint": "Use $\\dim \\mathcal{M}_g = 3g - 3$."
         },
         {
-          "type": "mcq",
-          "q": "Why do hyperelliptic curves of genus $g$ depend on $2g-1$ parameters?",
-          "choices": [
-            "Each hole gives two parameters, and one is lost.",
-            "There are $2g-1$ branch points.",
-            "They have $2g-1$ regular forms.",
-            "There are $2g+2$ branch points, and we can move three of them to fixed places."
-          ],
+          "type": "numeric",
+          "q": "What is the codimension of the hyperelliptic locus $\\mathcal{H}_g \\subset \\mathcal{M}_g$ for $g = 5$?",
           "answer": 3,
-          "explain": "$2g+2-3=2g-1$. A Möbius transformation moves any three points to $0,1,\\infty$."
+          "tol": 0,
+          "explain": "$\\mathcal{H}_g$ has dimension $2g - 1$ inside $\\mathcal{M}_g$ of dimension $3g - 3$, so codimension $(3g-3) - (2g-1) = g - 2$. For $g = 5$: codim $= 3$.",
+          "hint": "Codimension is $g - 2$."
         },
         {
           "type": "mcq",
-          "q": "Two roots of $f$ come together in $y^2=f(x)$. What does the curve become?",
+          "q": "The Deligne–Mumford compactification $\\overline{\\mathcal{M}}_g$ adds boundary divisors $\\Delta_0, \\Delta_1, \\ldots, \\Delta_{\\lfloor g/2 \\rfloor}$. The divisor $\\Delta_0$ parametrises:",
           "choices": [
-            "A curve with a larger genus",
-            "A curve with a node",
-            "A smooth curve",
-            "A curve without points at infinity"
+            "smooth curves of geometric genus $0$.",
+            "irreducible nodal curves: a single component of geometric genus $g - 1$ with one self-intersecting node.",
+            "the union of two smooth curves of genera $0$ and $g$ glued at one node.",
+            "smooth curves with no automorphisms."
           ],
           "answer": 1,
-          "explain": "On the surface a closed curve is pinched to a point."
+          "explain": "$\\Delta_0$ is the boundary divisor of irreducible nodal curves: pinch a non-separating loop in $C$ to a node, get an irreducible curve whose normalisation has genus $g - 1$. The arithmetic genus stays $g$.",
+          "hint": "Pinch a non-separating loop on $C$ — what stays connected?"
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "A stable curve has three pieces of genus $1$. Each two of them meet in exactly one point. What is its genus?",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "$\\sum g_i+\\delta-\\nu+1=3+3-3+1$.",
-          "hint": "Count the nodes and use the formula for the genus."
+          "q": "For $g = 5$, how many distinct boundary divisors $\\Delta_i$ does $\\overline{\\mathcal{M}}_g$ have? (Count all $\\Delta_i$ with $0 \\le i \\le \\lfloor g/2 \\rfloor$.)",
+          "answer": 3,
+          "tol": 0,
+          "explain": "Boundary divisors are $\\Delta_0, \\Delta_1, \\Delta_2$ (since $\\lfloor 5/2 \\rfloor = 2$ and $\\Delta_i$ for $i = 0, 1, 2$ are distinct: $\\Delta_0$ irreducible nodal, $\\Delta_1$ the (1, 4)-split, $\\Delta_2$ the (2, 3)-split). Total $= 3$.",
+          "hint": "Count $\\lfloor g/2 \\rfloor + 1$ for $g$ odd."
         },
         {
           "type": "mcq",
-          "q": "In which genus do the hyperelliptic curves have exactly one parameter less than all curves?",
+          "q": "The codimension of any single boundary divisor $\\Delta_i \\subset \\overline{\\mathcal{M}}_g$ is:",
           "choices": [
-            "$g=2$",
-            "$g=3$",
-            "$g=4$",
-            "In every genus $g\\ge2$"
+            "$0$ (it's open).",
+            "$1$ (it's a divisor).",
+            "$i$.",
+            "$g - i$."
           ],
           "answer": 1,
-          "explain": "$(3g-3)-(2g-1)=g-2$, and this is $1$ for $g=3$.",
-          "hint": "Compare $3g-3$ with $2g-1$."
-        },
-        {
-          "type": "mcq",
-          "q": "Two smooth curves of genus $0$ meet in two points, and the whole curve has no other singular points. Is it a stable curve of genus $\\ge2$?",
-          "choices": [
-            "Yes, because it only has nodes",
-            "Yes, because it is connected",
-            "No, because it has two pieces",
-            "No, each piece has only two special points."
-          ],
-          "answer": 3,
-          "explain": "A sphere with two marked points has infinitely many automorphisms, $z\\mapsto az$. Also the genus is $0+2-2+1=1$.",
-          "hint": "How many special points does a piece of genus $0$ need?"
+          "explain": "By definition / construction $\\Delta_i$ is a boundary divisor — codimension $1$. Pinching $k$ disjoint cycles produces a stratum of codimension $k$; pinching exactly one cycle (the generic point of $\\Delta_i$) produces codim 1."
         }
       ]
     }

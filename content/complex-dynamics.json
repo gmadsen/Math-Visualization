@@ -1,0 +1,321 @@
+{
+  "topic": "complex-dynamics",
+  "title": "Complex dynamics",
+  "hero": "<section class=\"hero\">\n  <h1>Square, add, repeat</h1>\n  <p class=\"sub\">Repeat a simple formula, and the plane falls into calm regions and a wild border between them. One single orbit, the one of the critical point, tells what the whole picture looks like.</p>\n</section>",
+  "sections": [
+    {
+      "id": "orbits",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"orbits\">\n<h2>1. Points that stay and points that leave</h2>\n<p>Take a complex number $z$ and square it, again and again. If $|z|\\lt1$, the numbers go to $0$. If $|z|>1$, they run away. On the circle $|z|=1$ they stay on the circle, and each step doubles the angle. So the circle separates two kinds of points, and on it two neighbours move apart until nothing about their first distance is left.</p>\n<p>Now add a constant. Let $f(z)=z^2+c$, and write $f^n$ for the map done $n$ times. The points $z,f(z),f^2(z),\\dots$ are the <strong>orbit</strong> of $z$. Some orbits run away to $\\infty$, others stay bounded.</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>filled Julia set</strong> $K_c$ is the set of all $z$ whose orbit under $z^2+c$ is bounded. Its boundary $J_c$ is the <strong>Julia set</strong>.</div>\n<p>For $c=0$ the set $K_0$ is the disc and $J_0$ the circle. There is one more simple case. For $c=-2$ write $z=w+\\tfrac1w$. Then $z^2-2=w^2+\\tfrac1{w^2}$, so the map just squares $w$. The orbit is bounded exactly if $|w|=1$, and then $z=2\\cos t$. So $K_{-2}$ is the interval $[-2,2]$. For every other $c$ the Julia set is a fractal.</p>\n<p>How can a computer find out that an orbit runs away? One large value is enough.</p>\n<div class=\"note\"><strong>Escape rule.</strong> If $|z|>2$ and $|z|\\ge|c|$, the orbit of $z$ runs away.</div>\n<p>Indeed $|z^2+c|\\ge|z|^2-|c|\\ge|z|\\,(|z|-1)$. So the size grows in each step at least by the factor $|z|-1>1$, and this factor itself becomes larger.</p>\n<p>A picture of $K_c$ comes from this rule: for each pixel, compute the orbit until its size is above $2$ and above $|c|$, or give up after, say, $1000$ steps. You can play with many values of $c$ <a href=\"./dynamical-systems.html#period-doubling-cascade\">on the page about dynamical systems</a>. Here we want to understand what we see.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#maps\">Iterated maps and the logistic family</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-dynamics.html#fixed-points\">Complex dynamics</a> · Multipliers of fixed points and cycles</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-orbits",
+          "html": "<div class=\"quiz\" data-concept=\"cd-orbits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fixed-points",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fixed-points\">\n<h2>2. Near a fixed point</h2>\n<p>Start with the simplest orbits. A <strong>fixed point</strong> has $f(p)=p$. Close to it, $f(p+h)\\approx p+\\lambda h$ with $\\lambda=f'(p)$. A step multiplies the distance from $p$ by $|\\lambda|$ and turns it by the angle of $\\lambda$. This number $\\lambda$ is called the <strong>multiplier</strong>. The point $p$ is</p>\n<ul>\n<li><strong>attracting</strong> if $|\\lambda|\\lt1$, and <strong>superattracting</strong> if $\\lambda=0$,</li>\n<li><strong>repelling</strong> if $|\\lambda|>1$,</li>\n<li><strong>neutral</strong> if $|\\lambda|=1$.</li>\n</ul>\n<p>Try it with $f(z)=\\lambda z+z^2$. It has the fixed point $0$ with the multiplier $\\lambda$. The orbit starts at the green point.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "julia-charts",
+          "params": {
+            "widgetId": "w-spiral",
+            "mode": "spiral",
+            "title": "An orbit near 0",
+            "hint": "choose the multiplier with the sliders and watch where the orbit goes; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The approximation can be made exact. Koenigs proved in 1884: if $|\\lambda|$ is neither $0$ nor $1$, there is a holomorphic change of the coordinate near $p$ after which $f$ <em>is</em> the multiplication by $\\lambda$. In the attracting case it is the limit of $\\lambda^{-n}(f^n(z)-p)$. If $\\lambda=0$, a theorem of Böttcher (1904) gives a coordinate in which $f$ is $w\\mapsto w^k$, where $k\\ge2$ is the first power in the expansion of $f$ at $p$. If $|\\lambda|=1$, everything becomes harder, and we return to it in section 7.</p>\n<p>The same words are used for a <strong>cycle</strong>, that is, points $p_1\\to p_2\\to\\dots\\to p_n\\to p_1$. Each of them is a fixed point of $f^n$. By the chain rule the multiplier is $f'(p_1)\\,f'(p_2)\\cdots f'(p_n)$, so it is the same for all points of the cycle. For $z^2+c$ it is $2^n\\,p_1p_2\\cdots p_n$.</p>\n<p>Example: $z^2-1$ sends $0\\to-1\\to0$. The multiplier is $4\\cdot0\\cdot(-1)=0$, so this cycle is superattracting. All points inside of the Julia set of $z^2-1$ go to it or land on it.</p>\n<p>All quadratic polynomials are covered by $z^2+c$, since a change $z\\mapsto az+b$ of the coordinate brings each of them to this form, with exactly one $c$. For $\\lambda z+z^2$ it is</p>\n$$c=\\frac\\lambda2-\\frac{\\lambda^2}4.$$\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-fixed",
+          "html": "<div class=\"quiz\" data-concept=\"cd-fixed\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-dynamics.html#fatou-julia\">Complex dynamics</a> · The Fatou set and the Julia set</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fatou-julia",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fatou-julia\">\n<h2>3. Calm points and wild points</h2>\n<p>So far the Julia set was the boundary of something. This works only for polynomials. Pierre Fatou and Gaston Julia, both around 1918, found a definition that works for every rational map $f=\\tfrac PQ$, seen as a map from the <a href=\"./complex-analysis.html#riemann-sphere\">Riemann sphere</a> to itself. We assume that its degree, the larger one of the degrees of $P$ and $Q$, is at least $2$.</p>\n<p>The question is whether neighbours stay together. The right tool is the notion of a <a href=\"./complex-analysis.html#normal-families\">normal family</a>: a set of holomorphic maps in which every sequence has a subsequence that converges uniformly on compact sets.</p>\n<div class=\"note\"><strong>Definition.</strong> A point belongs to the <strong>Fatou set</strong> of $f$ if it has a neighbourhood on which the maps $f,f^2,f^3,\\dots$ form a normal family. All other points form the <strong>Julia set</strong> $J$.</div>\n<p>Two examples. Near an attracting fixed point the maps $f^n$ converge to a constant, so it lies in the Fatou set. At a repelling fixed point $p$ the derivative of $f^n$ is $\\lambda^n$, which grows without bound. No subsequence can converge near $p$, because then the derivatives would converge too. So <em>all repelling cycles lie in the Julia set</em>.</p>\n<p>For a polynomial this agrees with section 1. In the inside of $K$ the maps $f^n$ are bounded, and Montel’s theorem makes them normal. Outside they converge to $\\infty$. At a boundary point both kinds of orbits are near, so nothing can converge.</p>\n<p>The strong form of Montel’s theorem says more: if all maps of a family avoid the same three points of the sphere, the family is normal. Turn this around. If an open set $U$ meets $J$, the maps $f^n$ are not normal on it, so the images $f^n(U)$ together miss at most two points of the sphere.</p>\n<div class=\"note\"><strong>Near a point of the Julia set everything is within reach.</strong> However small $U$ is, its images reach every point of the sphere with at most two exceptions.</div>\n<p>From this follow the main properties of $J$:</p>\n<ul>\n<li>$J$ is closed, not empty and has no isolated points. The map takes $J$ onto $J$, and $f^{-1}(J)=J$.</li>\n<li>For each point $z$ of $J$, the points that reach $z$ after some steps are dense in $J$. This gives a fast way to draw it: go backwards and choose one of the roots by chance.</li>\n<li>The repelling cycles are dense in $J$.</li>\n<li>Either $J$ is the whole sphere, or it contains no open set.</li>\n</ul>\n<p>The first case of the last line really occurs. An example of Lattès from 1918 is $\\dfrac{(z^2+1)^2}{4z(z^2-1)}$. It gives the $x$-coordinate of $2P$ for a point $P$ of the <a href=\"./elliptic-curves.html\">elliptic curve</a> $y^2=x^3-x$. To double a point of a torus is as wild as to double an angle.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#normal-families\">Normal families (Montel)</a></li>\n    <li><a href=\"./complex-analysis.html#riemann-sphere\">Riemann sphere</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-dynamics.html#critical-points\">Complex dynamics</a> · Critical points find the attracting cycles</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-fatou-julia",
+          "html": "<div class=\"quiz\" data-concept=\"cd-fatou-julia\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "critical-points",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"critical-points\">\n<h2>4. Follow the critical point</h2>\n<p>How many attracting cycles can a map have? There are infinitely many cycles, so it could be many. The answer comes from a few special points. A <strong>critical point</strong> is a point where $f$ is not one-to-one nearby. For a polynomial these are the zeros of $f'$, and also $\\infty$. The map $z^2+c$ has only the critical points $0$ and $\\infty$.</p>\n<p>The <strong>immediate basin</strong> $A$ of an attracting fixed point $p$ is the connected piece of the Fatou set that contains $p$. Every orbit in it goes to $p$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Fatou). The immediate basin of every attracting fixed point contains a critical point.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-crit",
+            "title": "No basin without a critical point",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "10 0 270 122",
+            "steps": [
+              {
+                "title": "A small disc",
+                "body": "Let $\\lambda$ be the multiplier of $p$. If $\\lambda=0$, then $p$ itself is critical, and we are done. So let $0\\lt|\\lambda|\\lt1$. Suppose that $A$ contains no critical point. Let $D$ be a small disc around $p$ in $A$.",
+                "svgInner": "<path d=\"M30,62C30,20 90,6 150,14C220,22 262,30 262,64C262,104 200,112 140,110C80,110 30,104 30,62Z\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"262\" y=\"28\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A</text><path d=\"M132,62A16,16 0 1 1 164,62A16,16 0 1 1 132,62Z\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><circle cx=\"148\" cy=\"62\" r=\"3.5\" fill=\"var(--ink)\"/><text x=\"148\" y=\"57\" font-size=\"12\" text-anchor=\"middle\">p</text><text x=\"178\" y=\"58\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">D</text>"
+              },
+              {
+                "title": "Go backwards",
+                "body": "Without a critical point, $f:A\\to A$ is a covering. So on the disc $D$, which has no holes, there is a holomorphic inverse $g_1$ of $f$ with $g_1(p)=p$. In the same way $f^n$ has an inverse $g_n$ on $D$ with $g_n(p)=p$, for every $n$, and its values lie in $A$.",
+                "svgInner": "<path d=\"M30,62C30,20 90,6 150,14C220,22 262,30 262,64C262,104 200,112 140,110C80,110 30,104 30,62Z\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"262\" y=\"28\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A</text><path d=\"M132,62A16,16 0 1 1 164,62A16,16 0 1 1 132,62Z\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><circle cx=\"148\" cy=\"62\" r=\"3.5\" fill=\"var(--ink)\"/><text x=\"148\" y=\"57\" font-size=\"12\" text-anchor=\"middle\">p</text><text x=\"178\" y=\"58\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">D</text>",
+                "ask": {
+                  "prompt": "$f$ pulls points toward $p$. Which maps should we look at?",
+                  "options": [
+                    "the maps $f^n$ on $D$",
+                    "the inverses of the maps $f^n$ on $D$",
+                    "the derivatives of $f^n$ on $D$"
+                  ],
+                  "answer": 1,
+                  "why": "The maps $f^n$ behave well near $p$. The inverse maps push points away from $p$, and they will lead to a contradiction."
+                }
+              },
+              {
+                "title": "They grow",
+                "body": "The derivative of $f^n$ at $p$ is $\\lambda^n$, so the derivative of $g_n$ at $p$ is $\\lambda^{-n}$. It grows without bound.",
+                "svgInner": "<path d=\"M30,62C30,20 90,6 150,14C220,22 262,30 262,64C262,104 200,112 140,110C80,110 30,104 30,62Z\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"262\" y=\"28\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A</text><path d=\"M118,62C118,40 176,38 178,62C178,86 118,84 118,62Z\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"184\" y=\"58\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">g<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>(D)</text><path d=\"M132,62A16,16 0 1 1 164,62A16,16 0 1 1 132,62Z\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><circle cx=\"148\" cy=\"62\" r=\"3.5\" fill=\"var(--ink)\"/><text x=\"148\" y=\"57\" font-size=\"12\" text-anchor=\"middle\">p</text>",
+                "ask": {
+                  "prompt": "What is the derivative of $g_n$ at $p$?",
+                  "options": [
+                    "$\\lambda^{-n}$",
+                    "$\\lambda^n$",
+                    "$-n\\lambda$"
+                  ],
+                  "answer": 0,
+                  "why": "The derivative of an inverse map is the reciprocal."
+                }
+              },
+              {
+                "title": "They cannot grow",
+                "body": "All values of all $g_n$ lie in $A$. So they avoid the Julia set, which has infinitely many points. By Montel’s theorem the $g_n$ form a normal family on $D$, and then their derivatives at $p$ are bounded. This contradicts step 3. So $A$ contains a critical point.",
+                "svgInner": "<path d=\"M30,62C30,20 90,6 150,14C220,22 262,30 262,64C262,104 200,112 140,110C80,110 30,104 30,62Z\" fill=\"color-mix(in srgb, var(--blue) 14%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"262\" y=\"28\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A</text><path d=\"M118,62C118,40 176,38 178,62C178,86 118,84 118,62Z\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"184\" y=\"58\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">g<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>(D)</text><path d=\"M88,62C88,26 150,20 182,30C254,34 256,90 196,95C140,104 88,98 88,62Z\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"58\" y=\"66\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">g<tspan dy=\"3\" font-size=\"10\">n</tspan><tspan dy=\"-3\">&#8203;</tspan>(D)</text><path d=\"M132,62A16,16 0 1 1 164,62A16,16 0 1 1 132,62Z\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><circle cx=\"148\" cy=\"62\" r=\"3.5\" fill=\"var(--ink)\"/><text x=\"148\" y=\"57\" font-size=\"12\" text-anchor=\"middle\">p</text>",
+                "ask": {
+                  "prompt": "Why must the family of all $g_n$ be normal?",
+                  "options": [
+                    "Their values avoid more than two points.",
+                    "$D$ is small.",
+                    "They all fix $p$."
+                  ],
+                  "answer": 0,
+                  "why": "Three avoided points are enough for Montel’s theorem, and here the whole Julia set is avoided."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-crit"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a cycle, one of the basins of its points contains a critical point. Different cycles have different basins. So the number of attracting cycles is at most the number of critical points. A rational map of the degree $d$ has at most $2d-2$ critical points. A polynomial of the degree $d$ has at most $d-1$ of them in the plane.</p>\n<div class=\"note\"><strong>Consequence.</strong> The map $z^2+c$ has at most one attracting cycle in the plane. If there is one, the orbit of $0$ finds it.</div>\n<p>This is a gift for the computer. To learn whether there is an attracting cycle, and how long it is, one does not need to search the plane. It is enough to follow a single point.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-critical",
+          "html": "<div class=\"quiz\" data-concept=\"cd-critical\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-dynamics.html#connected\">Complex dynamics</a> · Connected Julia sets and dust</div>\n    <div><a href=\"./complex-dynamics.html#newton\">Complex dynamics</a> · The dynamics of Newton’s method</div>\n    <div><a href=\"./complex-dynamics.html#components\">Complex dynamics</a> · The Fatou components</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "connected",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"connected\">\n<h2>5. One piece or dust</h2>\n<p>The orbit of $0$ decides even more. It decides the shape of the whole set.</p>\n<div class=\"note\"><strong>Theorem</strong> (Fatou, Julia). If the orbit of $0$ under $z^2+c$ is bounded, then $K_c$ is connected. If it runs away, then $K_c=J_c$ is a Cantor set: no two of its points are connected, and none is isolated.</div>\n<p>To see why, come from far away. For each point outside of $K_c$ let</p>\n$$G(z)=\\lim_{n\\to\\infty}2^{-n}\\log|f^n(z)|.$$\n<p>This number says how fast the orbit runs away, and $G(f(z))=2\\,G(z)$. Look at the curves on which $G$ is constant. Far away such a curve is one loop that is almost a circle. Now go inward. The curve for the value $s$ is the preimage of the curve for $2s$.</p>\n<p>The preimage of a loop around $c$ under $z^2+c$ is one loop around $0$, since each square root is met once, and after one turn we are at the other root. This goes on as long as $c$ lies inside of the loop. If $0$ never runs away, neither does $c$, and all the curves stay single loops. Then $K_c$ is what lies inside of all of them, and it is connected.</p>\n<p>If $c$ runs away, one of the loops goes through $c$. Its preimage is a figure eight, with the crossing at $0$, because $c$ has only the one root $0$. Inside of the eight there are two separate discs, and $f$ maps each of them one-to-one onto the disc inside of the loop through $c$. So each of the two contains two smaller ones, each of these again two, and so on. What remains is dust.</p>\n<p>A point of the dust is given by the list of the discs that its orbit visits: left, right, right, left, and so on. Every list occurs exactly once, and the map $f$ just removes the first letter. This is the <a href=\"./dynamical-systems.html#symbolic\">shift of symbolic dynamics</a>.</p>\n<p>The coordinate of Böttcher from section 2, taken at the fixed point $\\infty$, can be continued inward along these loops. If $K_c$ is not connected, this works as far as the figure eight, and $c$ lies outside of the eight. If $K_c$ is connected, it works on the whole outside of $K_c$. It maps the outside one-to-one onto the outside of the unit disc and turns $f$ into $w\\mapsto w^2$. So outside of every connected $K_c$ the motion is the same as for $c=0$. If $J_c$ is <strong>locally connected</strong>, that is, if each of its points has arbitrarily small connected neighbourhoods in $J_c$, then all differences come from the way in which the circle is folded onto $J_c$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#symbolic\">Symbolic dynamics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-dynamics.html#mandelbrot\">Complex dynamics</a> · The Mandelbrot set</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-connected",
+          "html": "<div class=\"quiz\" data-concept=\"cd-connected\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "mandelbrot",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"mandelbrot\">\n<h2>6. The Mandelbrot set</h2>\n<p>For each $c$ one question has remained: does the orbit of $0$ stay bounded? Mark the answers in the plane of $c$.</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>Mandelbrot set</strong> $M$ is the set of all $c$ for which the orbit of $0$ under $z^2+c$ is bounded. By section 5 it is also the set of all $c$ for which $K_c$ is connected.</div>\n<p>Brooks and Matelski showed a first rough picture at a conference in 1978, and Mandelbrot saw the set in finer ones in 1980. On the left of the figure is $M$, on the right the set $K_c$ for the yellow $c$. The pale zones around $K_c$ contain points that need at least $6$ or $12$ steps to run away. Sets that are thinner than a line are drawn as a thin line or as small spots. The yellow point on the right is $0$. The largest part of $M$ is called the <strong>heart</strong>, and the round pieces that touch it are its <strong>bulbs</strong>.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "julia-charts",
+          "params": {
+            "widgetId": "w-pair",
+            "mode": "pair",
+            "title": "A map of all the Julia sets",
+            "hint": "move c with the sliders, or drag it, and read what the orbit of 0 does; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Which parts of $M$ can we compute? A fixed point with the multiplier $\\lambda$ exists exactly for $c=\\tfrac\\lambda2-\\tfrac{\\lambda^2}4$, as in section 2. If $\\lambda$ runs through the disc $|\\lambda|\\lt1$, then $c$ fills the inside of the heart, whose boundary is a cardioid. It reaches from $-\\tfrac34$ to its cusp $\\tfrac14$ on the real line. For these $c$, and only for these, there is an attracting fixed point.</p>\n<p>A cycle of length $2$ consists of the two solutions of $z^2+z+c+1=0$. Their product is $c+1$, so the multiplier is $4(c+1)$. It is attracting exactly in the disc $|c+1|\\lt\\tfrac14$. This is the round part to the left of the heart, and it touches the heart at $-\\tfrac34$.</p>\n<p>In general, go to the point of the cardioid with $\\lambda=e^{2\\pi i p/q}$, where $\\tfrac pq$ is a reduced fraction and $q\\ge2$. There a bulb is attached in which the attracting cycle has the length $q$. Roughly, the smaller $q$ is, the larger is the bulb. The largest is the disc for $\\tfrac12$, then come the ones on top and at the bottom for $\\tfrac13$ and $\\tfrac23$. In $K_c$ one sees $q$ parts that meet in one point.</p>\n<p>On the real line $M$ is the interval $[-2,\\tfrac14]$. The bulbs on it with cycles of length $2,4,8,\\dots$ are the <a href=\"./dynamical-systems.html#period-doubling-cascade\">period doublings</a> of the logistic map. Farther left there are tiny copies of all of $M$. The largest one has cycles of the length $3$, and its centre is $c\\approx-1.7549$.</p>\n<p>In coarse pictures the copies away from the line look like separate islands. They are not.</p>\n<div class=\"note\"><strong>Theorem</strong> (Douady and Hubbard, 1982). $M$ is connected.</div>\n<p>The idea is beautiful. Let $\\varphi_c$ be the coordinate of Böttcher at $\\infty$ for the map $z^2+c$. If $c$ is not in $M$, this coordinate is defined at the point $c$ itself, by section 5. So we can form $\\Phi(c)=\\varphi_c(c)$: the place of $c$ in <em>its own</em> plane. This $\\Phi$ maps the outside of $M$ one-to-one and holomorphically onto the outside of the unit disc. If the outside, together with $\\infty$, looks like a disc, the set itself is in one piece.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-mandelbrot",
+          "html": "<div class=\"quiz\" data-concept=\"cd-mandelbrot\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-dynamics.html#open\">Complex dynamics</a> · Hyperbolic maps and local connectivity</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"components\">\n<h2>7. What the calm regions look like</h2>\n<p>Back to all rational maps of degree at least $2$. The Fatou set falls into connected pieces, the <strong>Fatou components</strong>. The map takes each component onto a component. Can a component wander forever, without ever coming back to a component where it was?</p>\n<div class=\"note\"><strong>Theorem</strong> (Sullivan, 1985). No. Every Fatou component of a rational map reaches a cycle of components after finitely many steps.</div>\n<p>The proof uses <a href=\"./advanced-complex-analysis.html#quasiconformal\">quasiconformal maps</a>. If a component wandered, one could change the complex structure on it in infinitely many independent ways and carry the change along the orbit. This would give more maps of the same degree than there are coefficients. For functions such as $z+\\sin z+2\\pi$, which are entire but not polynomials, components that wander do exist.</p>\n<p>What can happen in a cycle of components? Replace $f$ by a power, so that a component $A$ is mapped to itself. There are only these cases:</p>\n<table class=\"plain\"><thead><tr><th>Kind</th><th>What the orbits in $A$ do</th></tr></thead><tbody>\n<tr><td>attracting basin</td><td>They go to an attracting fixed point in $A$.</td></tr>\n<tr><td>parabolic basin</td><td>They go to a fixed point on the boundary of $A$ with the multiplier $1$.</td></tr>\n<tr><td>Siegel disc</td><td>$A$ is like a disc, and $f$ is like a rotation by an angle $2\\pi\\alpha$ with an irrational $\\alpha$.</td></tr>\n<tr><td>Herman ring</td><td>$A$ is like a ring, and $f$ is like a rotation by such an angle.</td></tr>\n</tbody></table>\n<p>The parabolic case belongs to the neutral fixed points whose multiplier is a root of unity. An example is $z+z^2$ at $0$. The orbit of $-0.1$ goes to $0$, but slowly, like $-\\tfrac1n$. The orbit of $0.1$ runs away. So $0$ attracts on one side and repels on the other, and it lies in the Julia set.</p>\n<p>Now let $\\lambda=e^{2\\pi i\\alpha}$ with an irrational $\\alpha$. Is $f$ near the fixed point the same as a rotation, up to a change of the coordinate? If one computes the coordinate as a power series, the numbers $\\lambda^n-1$ appear in denominators. They are never $0$, but they come close to $0$ if $\\alpha$ is close to a fraction with the denominator $n$. This is the problem of <strong>small denominators</strong>. Cremer showed that for some $\\alpha$ the answer is no. Siegel showed in 1942 that it is yes for almost all $\\alpha$. For the maps $\\lambda z+z^2$ the exact condition is known. If $\\tfrac{p_n}{q_n}$ are the <a href=\"./continued-fractions.html#convergents\">continued fraction</a> approximations of $\\alpha$, a Siegel disc exists exactly if</p>\n$$\\sum_n\\frac{\\log q_{n+1}}{q_n}\\lt\\infty.$$\n<p>Brjuno proved that the condition is enough, and Yoccoz that it is needed for these maps. The golden ratio fulfils it: its $q_n$ grow like powers of a fixed number, so $\\log q_{n+1}$ grows only like $n$, and the sum converges.</p>\n<p>A Herman ring never occurs for a polynomial. Inside of the ring the values of $f^n$ would be bounded by those on the ring, by the <a href=\"./harmonic-functions.html#maximum\" data-auto-inline-link=\"1\" data-concept-id=\"hf-maximum-principle\" data-blurb=\"Weak form: a harmonic $u$ on a bounded $\\Omega$ attains $\\sup u$ on $\\partial\\Omega$. Strong form: an interior maximum forces $u$ to be constant on the connected component. Together they yield uniqueness for the Dirichlet problem.\">maximum principle</a>, and so the inside would belong to the Fatou set too. The ring would have no hole.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./advanced-complex-analysis.html#quasiconformal\">Quasiconformal maps and the Beltrami equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-components",
+          "html": "<div class=\"quiz\" data-concept=\"cd-components\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "newton",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"newton\">\n<h2>8. Newton’s method</h2>\n<p>To solve $P(z)=0$ one often uses <a href=\"./numerical-analysis.html#rootfinding\">Newton’s method</a>. It starts somewhere and repeats</p>\n$$N(z)=z-\\frac{P(z)}{P'(z)}.$$\n<p>This is a rational map, and we can ask our questions about it. The zeros of $P$ are fixed points. Since</p>\n$$N'(z)=\\frac{P(z)\\,P''(z)}{P'(z)^2},$$\n<p>a simple zero is superattracting, and this is why the method is so fast near a zero. But which zero will we reach?</p>\n<p>Cayley asked this in 1879. For $z^2-1$ he found the answer: the zero that is nearer, and the line in the middle between the two is the Julia set. For cubic equations he found the question much harder and gave no answer. The picture shows why. The colours show which of the three zeros a starting point reaches.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "julia-charts",
+          "params": {
+            "widgetId": "w-newton",
+            "mode": "newton",
+            "title": "Where does the method lead?",
+            "hint": "move the yellow start with the sliders, or drag it, and count the steps; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>One could think that somewhere two colours meet along a simple line. They never do. The boundary of the basin of an attracting fixed point is always the <em>whole</em> Julia set, because the basin is mapped to itself in both directions, and so its boundary contains, with one point of $J$, all that lead to it. So the three basins have the same boundary. Wherever two colours meet, the third one is there too.</p>\n<p>Can the method fail for an open set of starting points? For $z^3-1$ it cannot. The critical points of $N$ are the three zeros and $0$, and $0$ goes to $\\infty$, which is a repelling fixed point. So by section 4 no other attracting cycle is possible. The other cases of section 7 also need a critical point whose orbit never ends, and none is left. So almost every start leads to a zero.</p>\n<p>But take $P(z)=z^3-2z+2$. Then $N(0)=1$ and $N(1)=0$. Here $P''(0)=0$, so $N'(0)=0$, and the cycle $0\\to1\\to0$ is superattracting. Every start close to $0$ jumps back and forth forever. To find such traps, section 4 tells us where to look: at the zeros of $P''$.</p>\n<p>In spite of this, all zeros can be found with certainty. For each degree $d$ there is a fixed finite set of starting points that works for all polynomials of this degree whose zeros lie in the unit disc. Hubbard, Schleicher and Sutherland showed in 2001 that about $1.11\\,d\\,(\\log d)^2$ points are enough.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-newton",
+          "html": "<div class=\"quiz\" data-concept=\"cd-newton\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. What is not known</h2>\n<p>Call $c$ <strong>hyperbolic</strong> if $z^2+c$ has an attracting cycle in the plane or if $c$ is outside of $M$. For these $c$ the dynamics is completely understood. In the pictures every open part of $M$ seems to consist of such $c$. But is it true?</p>\n<div class=\"note\"><strong>Conjecture.</strong> The hyperbolic $c$ are dense in the plane. In other words, for every $c$ in the inside of $M$ there is an attracting cycle.</div>\n<p>The question goes back to Fatou. For real $c$ the hyperbolic ones are dense in the line, as Lyubich and, independently, Graczyk and Świątek proved in 1997.</p>\n<p>There is a second conjecture, and it would give the first one. Douady and Hubbard asked whether $M$ is <strong>locally connected</strong>: does each point of $M$ have arbitrarily small connected neighbourhoods in $M$? If so, the inverse of the map $\\Phi$ from section 6 extends to the circle. The set $M$ is then a disc whose boundary circle is folded together by a rule that can be written down with fractions, and Douady and Hubbard showed that then the hyperbolic $c$ are dense. Yoccoz proved around 1990 that $M$ is locally connected at every $c$ that lies in at most finitely many nested small copies of $M$. What is open are only $c$ in infinitely many, and some of these are settled too.</p>\n<p>In December 2026 a proof of the whole conjecture was announced. It was written with the help of AI models. A computer has accepted a proof of the statement in the language Lean, which follows the announced one for the most part. As of 31 December 2026 we know of no published review by an independent mathematician. So here we still call it a conjecture.</p>\n<p>Two more results show how rich these sets are:</p>\n<ul>\n<li>The boundary of $M$ has the <a href=\"./geometric-measure-theory.html#rectifiability\">Hausdorff dimension</a> $2$, as large as possible in the plane (Shishikura, 1998). So have the Julia sets for most $c$ on this boundary, “most” in the sense of <a href=\"./real-analysis.html#metric-completeness-baire\">Baire</a>.</li>\n<li>There are $c$ for which the Julia set $J_c$ has a positive area, although it contains no open set (Buff and Chéritat, 2012).</li>\n</ul>\n<p>The method of this page, to follow the critical points, has become a method for many other fields. An example is the theory of <a href=\"./teichmueller-theory.html\">Teichmüller spaces</a>. There Thurston decided which folding patterns of the sphere come from a rational map. Sullivan wrote a dictionary between iterated maps and <a href=\"./mobius-transformations.html#iteration\">groups of Möbius transformations</a>, in which the Julia set corresponds to the limit set.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cd-open",
+          "html": "<div class=\"quiz\" data-concept=\"cd-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
