@@ -152,7 +152,7 @@ export const FIGURES = {
         state: () => z,
         targets: [
           { goal: 'Find a point inside the disk with two yellow and two blue arcs.', setup, check: () => (edge() ? 'this point lies on the edge.' : (count(1) === 2 && count(-1) === 2) || `there are $${count(1)}$ yellow and $${count(-1)}$ blue arcs.`), hint: 'Both first derivatives must be $0$ there: $2x+1=0$ and $-2y=0$.', why: 'At $z=(-\\frac12,0)$ the function has a saddle. It grows to the left and to the right, and it falls up and down.' },
-          { goal: 'Find a point of the closed disk without a yellow arc.', setup, check: () => count(1) === 0 || 'near this point there are larger values.', hint: 'Look on the edge.', why: 'At $(1,0)$ the function has its largest value on the closed disk, $u=2$.' },
+          { goal: 'Find a point of the closed disk without a yellow arc.', setup, check: () => count(1) === 0 || 'near this point there are larger values.', hint: 'Look on the edge.', why: 'At $(1,0)$ the function has its largest value on the closed disk, $u=2$. At $(-1,0)$ it is only larger than at the points nearby. Both points lie on the edge.' },
           { goal: 'Find a point inside the disk without a yellow arc.', setup, impossible: true, check: () => (edge() ? 'this point lies on the edge.' : 'near this point there are larger values.'), why: 'The value at $z$ is the mean value on the small circle. If no value there were larger, then all of them would have to be equal to $u(z)$, and the circle would have no colour at all.' },
         ],
         onSelect: () => draw(),
@@ -169,7 +169,7 @@ export const FIGURES = {
       function draw() {
         B.show(`${num((200 * b()) / (2 * PI), 0)} %`); fig.clear(); P.ring([0, 0], 1, { stroke: paint('blue'), 'stroke-width': 3 }); P.path(range(-b(), b(), 60).map((t) => polar([0, 0], 1, t)), { stroke: paint('green'), 'stroke-width': 7 });
         P.drag('z', 'the point z', z, { step: 0.25, r: 9, ok: (/** @type {Pt} */ w) => Math.hypot(...w) < 0.95, say: () => `x = ${num(z[0])}, y = ${num(z[1])}` }, (/** @type {Pt} */ w) => { z = w; change(); });
-        const T = range(-PI, PI, 180), top = Math.max(...T.map((t) => kernel(z, t))), h = Math.max(3, top * 1.05), X = (/** @type {number} */ t) => (t / PI) * 118, Y = (/** @type {number} */ v) => -100 + (v / h) * 216, S = range(-b(), b(), 60); Q.path([[X(-b()), Y(0)], ...S.map((t) => [X(t), Y(kernel(z, t))]), [X(b()), Y(0)]], { close: 1, stroke: 'none', fill: wash('green', 45) }); Q.path([[-122, Y(0)], [122, Y(0)]], { stroke: paint('mute') }); Q.path(T.map((t) => [X(t), Y(kernel(z, t))]), { stroke: paint('blue'), 'stroke-width': 3 }); for (const [t, s] of /** @type {[number, string][]} */ ([[-PI / 2, '−90°'], [0, '0°'], [PI / 2, '90°']])) Q.text([X(t), Y(0)], s, mid('mute'), 0, 18);
+        const T = range(-PI, PI, 180), top = (1 + Math.hypot(...z)) / (1 - Math.hypot(...z)), h = Math.max(3, top * 1.05), X = (/** @type {number} */ t) => (t / PI) * 118, Y = (/** @type {number} */ v) => -100 + (v / h) * 216, S = range(-b(), b(), 60); Q.path([[X(-b()), Y(0)], ...S.map((t) => [X(t), Y(kernel(z, t))]), [X(b()), Y(0)]], { close: 1, stroke: 'none', fill: wash('green', 45) }); Q.path([[-122, Y(0)], [122, Y(0)]], { stroke: paint('mute') }); Q.path(T.map((t) => [X(t), Y(kernel(z, t))]), { stroke: paint('blue'), 'stroke-width': 3 }); for (const [t, s] of /** @type {[number, string][]} */ ([[-PI / 2, '−90°'], [0, '0°'], [PI / 2, '90°']])) Q.text([X(t), Y(0)], s, mid('mute'), 0, 18);
         fig.write(290, 288, `largest value of the kernel: ${num(top)}`); fig.write(290, 314, `green part of the area = u(z) = ${num(u(), 3)}`, thick('green'));
       }
       const setup = () => { B.v = 3; z = [0, 0]; };
@@ -218,7 +218,7 @@ export const FIGURES = {
       const gap = () => Math.max(...INNER.map((i) => lift(v, i)[i] - v[i]));
       function draw() {
         fig.clear(); v.forEach((x, i) => { const l = -125 + 50 * (i % 5), b = 66 - 43 * Math.floor(i / 5), inner = INNER.includes(i), box = corners(l, b, 46, 39); P.path(box, { close: 1, stroke: paint(inner ? 'blue' : 'mute'), 'stroke-width': inner ? 2.5 : 1.5, fill: 'var(--inset)' }); if (x) P.path(box, { close: 1, stroke: 'none', fill: wash('yellow', Math.round(x * 6)) }); P.text([l + 23, b + 19], num(x), { ...THICK, 'font-size': 13 }, 0, 5); if (inner) P.tap('c' + i, `row ${Math.floor(i / 5) + 1}, cell ${(i % 5) + 1}, now ${num(x)}`, null, box, () => { v = lift(v, i); n++; change(); }); });
-        fig.write(290, 252, `number of lifts: ${n}`, THICK); fig.write(290, 278, gap() < 0.005 ? 'every inner cell is (almost) the mean of its neighbours' : `the next lift can add up to ${num(gap())}`, thick(gap() < 0.005 ? 'green' : 'blue'));
+        fig.write(290, 252, `number of lifts: ${n}`, THICK); fig.write(290, 278, gap() < 0.005 ? 'the value of each inner cell is (almost) the mean of its neighbours' : `the next lift can add up to ${num(gap())}`, thick(gap() < 0.005 ? 'green' : 'blue'));
       }
       const setup = () => { v = [...BOARD]; n = 0; };
       const goals = fig.goals({
