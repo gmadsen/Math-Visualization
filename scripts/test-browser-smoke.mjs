@@ -1196,6 +1196,20 @@ const PAGES = [
     quiz: 'pomdp-model',
   },
   {
+    // Modularity and Fermat's last theorem, on the teaching patterns.
+    page: 'modularity-and-flt.html',
+    interact: [
+      { widget: 'w-mf-abc', range: '#mf-a' },
+      { widget: 'w-mf-count', range: '#mf-p' },
+      { widget: 'w-mf-roots', range: '#mf-v' },
+      { widget: 'w-mf-level', click: '[data-key="p3"]' },
+      { widget: 'w-mf-chain', click: '[data-key="W"]' },
+      { widget: 'w-mf-lifts', range: '#mf-q' },
+      { widget: 'w-mf-bars', range: '#mf-g' },
+    ],
+    quiz: 'frey-curve',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

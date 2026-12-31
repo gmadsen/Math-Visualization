@@ -5,70 +5,58 @@
       "title": "The Frey curve",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $a,b,c$ be a hypothetical coprime solution of $a^p + b^p = c^p$ with $p \\ge 5$ prime. The Frey curve $E_{a,b,c}: y^2 = x(x-a^p)(x+b^p)$ has discriminant equal to which of the following?",
-          "choices": [
-            "$\\Delta = (abc)^{2p}/2^{8}$",
-            "$\\Delta = (abc)^{p}$",
-            "$\\Delta = a^p b^p c^p$",
-            "$\\Delta = 2^{8}(abc)^{2p}$"
-          ],
-          "answer": 0,
-          "explain": "For $y^2 = x(x-\\alpha)(x+\\beta)$ with $\\gamma = \\alpha+\\beta$, the discriminant is $16(\\alpha\\beta\\gamma)^2$. With $\\alpha=a^p,\\beta=b^p,\\gamma=c^p$ this gives $16\\,(a b c)^{2p}$; after the standard change of variables to minimal model the factor of $2^{8}$ drops out, leaving $\\Delta = (abc)^{2p}/2^{8}$."
+          "type": "numeric",
+          "q": "Take $a=7$, $b=32$, $c=39$. What is the conductor of the curve in section 1?",
+          "answer": 546,
+          "tol": 0.000001,
+          "explain": "$abc=2^5\\cdot3\\cdot7\\cdot13$. The exponent of $2$ in $\\Delta$ is $2\\cdot5-8=2$, so $2$ is bad, and $N=2\\cdot3\\cdot7\\cdot13=546$."
         },
         {
           "type": "numeric",
-          "q": "The Frey discriminant is $\\Delta=(abc)^{2p}/2^{8}$. Suppose $\\ell$ is an odd prime dividing $abc$ exactly once (i.e. $v_\\ell(abc)=1$), and take $p=5$. Compute $v_\\ell(\\Delta)\\bmod p$.",
-          "answer": 0,
-          "tol": 1e-9,
-          "hint": "$v_\\ell(\\Delta)=2p\\cdot v_\\ell(abc)$ at odd $\\ell$; what is that value mod $p$?",
-          "explain": "At an odd prime $\\ell\\mid abc$, the factor of $2^8$ doesn't affect $v_\\ell$, so $v_\\ell(\\Delta)=2p\\cdot v_\\ell(abc)=2\\cdot 5\\cdot 1=10$, and $10\\equiv 0\\pmod 5$. This divisibility by $p$ is precisely what makes $\\overline{\\rho}_{E,p}$ unramified at $\\ell$, enabling Ribet's level-lowering to strip $\\ell$ from the level."
+          "q": "A prime $\\ell\\ge3$ divides $a$ exactly three times, and it does not divide $b$. What is its exponent in $\\Delta$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$\\Delta=(abc)^2/2^8$, so the exponent is $2\\cdot3$."
         },
         {
           "type": "mcq",
-          "q": "The prime factorization of the Frey discriminant is a perfect $2p$-th power away from $2$. This forces the Frey curve to be:",
+          "q": "What is special about the Frey curve of a solution of $a^p+b^p=c^p$?",
           "choices": [
-            "supersingular at every prime",
-            "semistable (multiplicative reduction at every odd prime dividing $abc$)",
-            "isogenous to $y^2 = x^3 - x$",
-            "ramified at every prime"
+            "It has no bad primes",
+            "Its conductor is $1$",
+            "For each odd prime the exponent in $\\Delta$ is divisible by $p$",
+            "All three roots are equal modulo $p$"
           ],
-          "answer": 1,
-          "explain": "A prime $\\ell \\mid abc$ with $\\ell$ odd appears in $\\Delta$ to multiplicity $2p$, i.e. a perfect square. By Tate's algorithm this gives multiplicative reduction, so the curve is semistable; the conductor $N_E$ is squarefree away from $2$."
+          "answer": 2,
+          "explain": "$\\Delta=(abc)^{2p}/2^8$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Frey curve $E_{a,b,c}$ is constructed so that its conductor $N_E$ is divisible only by primes dividing $2abc$. Which property of the discriminant $\\Delta = (abc)^{2p}/2^{8}$ forces the conductor to be squarefree at odd primes?",
+          "q": "For $a=15$ and $b=16$ the prime $2$ is not bad. Why?",
           "choices": [
-            "The discriminant vanishes at all odd primes",
-            "Each odd prime $\\ell \\mid abc$ appears in $\\Delta$ to a perfect $2p$-th power, so $v_\\ell(\\Delta) = 2p \\cdot v_\\ell(abc)$ is nonzero; Tate's algorithm then gives multiplicative (not additive) reduction, hence $\\ell \\parallel N_E$",
-            "The discriminant is coprime to all odd primes",
-            "Multiplicative reduction at $\\ell$ is equivalent to $\\ell^2 \\mid \\Delta$"
+            "The exponent of $2$ in $\\Delta$ is $2\\cdot4-8=0$",
+            "$31$ is a prime number",
+            "$16$ is a square",
+            "$15$ is odd"
           ],
-          "answer": 1,
-          "hint": "Think about the reduction type when $v_\\ell(\\Delta)$ is a multiple of $p$.",
-          "explain": "Tate's algorithm: if $v_\\ell(\\Delta) > 0$ but the curve has a node (not a cusp) after minimal change of variables, reduction is multiplicative, contributing $\\ell^1$ to the conductor. The $2p$-th power structure in $\\Delta$ at odd primes ensures exactly nodal reduction, giving squarefree conductor at those primes."
-        },
-        {
-          "type": "numeric",
-          "q": "For the formal Frey discriminant $\\Delta = (abc)^{2p}/2^8$, compute $v_5(\\Delta)$ (the $5$-adic valuation) when $a = 5,\\ b = 4,\\ c = ?$ and $p = 7$. (Only $a = 5$ contributes a factor of $5$; treat $b,c$ as coprime to $5$.) Enter the integer value.",
-          "answer": 14,
-          "tol": 0.01,
-          "explain": "$v_5(\\Delta) = 2p \\cdot v_5(abc) = 2 \\cdot 7 \\cdot v_5(5) = 14 \\cdot 1 = 14$. This is a perfect $2p$-th power valuation, ensuring multiplicative reduction at $5$."
+          "answer": 0,
+          "explain": "$b=2^4$, so $(abc)^2$ contains $2^8$, and this is cancelled.",
+          "hint": "Compute the exponent of $2$ in $\\Delta$."
         },
         {
           "type": "mcq",
-          "q": "Serre's original conjecture (now Khare–Wintenberger theorem) predicts that every odd irreducible $\\overline{\\rho}: G_\\mathbb{Q} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$ is modular. In the FLT proof, which weaker statement about $\\overline{\\rho}_{E,p}$ actually suffices to apply Ribet's theorem?",
+          "q": "Why do never all three roots $0,\\ a,\\ -b$ become equal modulo a prime?",
           "choices": [
-            "The full Serre conjecture for all $p$",
-            "That $\\overline{\\rho}_{E,3}$ or $\\overline{\\rho}_{E,5}$ is modular, which follows from $E$ being modular",
-            "That $\\overline{\\rho}_{E,p}$ has finite image",
-            "That $p \\mid \\#E(\\mathbb{F}_p)$ for all good primes"
+            "The prime would be $2$",
+            "The curve would have no points",
+            "$a+b$ would be a prime number",
+            "The prime would divide both $a$ and $b$"
           ],
-          "answer": 1,
-          "explain": "Wiles proves $E$ is modular (as a full $p$-adic representation), from which the residual representation $\\overline{\\rho}_{E,p}$ is automatically modular. Ribet's theorem then applies to lower the level. The full Serre conjecture is not needed."
+          "answer": 3,
+          "explain": "Then $a\\equiv0$ and $b\\equiv0$, but $a$ and $b$ have no common factor.",
+          "hint": "Write down what equal roots mean for $a$ and $b$."
         }
       ]
     },
@@ -76,68 +64,53 @@
       "title": "Modularity theorem",
       "questions": [
         {
+          "type": "numeric",
+          "q": "An elliptic curve has $10$ points modulo $7$, together with the point at infinity. What is $a_7(E)$?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "$7+1-10=-2$."
+        },
+        {
           "type": "mcq",
-          "q": "Which space of modular forms is matched to an elliptic curve $E/\\mathbb{Q}$ of conductor $N$ by the modularity theorem?",
+          "q": "What does it mean that $E$ is modular?",
           "choices": [
-            "$M_k(\\mathrm{SL}_2(\\mathbb{Z}))$ for $k$ even",
-            "$S_2(\\Gamma_0(N))$ — weight-2 cusp forms for $\\Gamma_0(N)$",
-            "$S_{12}(\\mathrm{SL}_2(\\mathbb{Z}))$",
-            "$M_2(\\Gamma_1(N))$"
+            "$E$ has infinitely many rational points",
+            "The numbers $a_\\ell(E)$ are the coefficients $a_\\ell$ of an eigenform",
+            "$E$ has no bad primes",
+            "All numbers $a_\\ell(E)$ are $0$"
           ],
           "answer": 1,
-          "explain": "Modularity: $E$ corresponds to a weight-2 newform $f_E \\in S_2(\\Gamma_0(N_E))$ with $a_p(E) = a_p(f_E)$ for all good primes $p$. The weight is $2$ because $E$ has dimension $1$ (H^1 is 2-dimensional)."
+          "explain": "The numbers of points modulo $\\ell$ and the coefficients of a form of weight $2$ agree for all $\\ell$ that do not divide $N$."
         },
         {
           "type": "numeric",
-          "q": "Cremona's curve $E: y^2 + y = x^3 - x^2$ has conductor $11$. Its associated newform has the $q$-expansion $q - 2q^2 - q^3 + 2q^4 + q^5 + \\cdots$. Independently, one can verify $\\#E(\\mathbb{F}_2) = 5$. What is $a_2(f_E)$? (Use $a_p(E) = p + 1 - \\#E(\\mathbb{F}_p)$.)",
-          "answer": -2,
-          "tol": 0.01,
-          "explain": "$a_2(E) = 2 + 1 - 5 = -2$. Modularity says $a_2(f_E) = a_2(E) = -2$, which matches the $-2q^2$ coefficient of the newform $\\eta(\\tau)^2\\eta(11\\tau)^2$."
-        },
-        {
-          "type": "mcq",
-          "q": "Wiles and Taylor–Wiles (1995) proved modularity for <em>semistable</em> elliptic curves over $\\mathbb{Q}$. Who extended this to <em>every</em> elliptic curve over $\\mathbb{Q}$?",
-          "choices": [
-            "Ribet",
-            "Serre",
-            "Breuil–Conrad–Diamond–Taylor (2001)",
-            "Deligne"
-          ],
-          "answer": 2,
-          "explain": "The full modularity theorem was completed in 2001 by Breuil, Conrad, Diamond, and Taylor, handling the remaining cases of additive reduction at $3$."
+          "q": "An elliptic curve over $\\mathbb Q$ has the conductor $37$. Which level has its eigenform?",
+          "answer": 37,
+          "tol": 0.000001,
+          "explain": "The level is the conductor."
         }
       ],
       "hard": [
         {
-          "type": "numeric",
-          "q": "The newform $f_E$ associated to the curve $E: y^2 = x^3 - x^2 - 10x - 10$ of conductor $N = 20$ satisfies $a_3(f_E) = a_3(E) = 3 + 1 - \\#E(\\mathbb{F}_3)$. Given $\\#E(\\mathbb{F}_3) = 4$, what is $a_3(f_E)$?",
-          "answer": 0,
-          "tol": 0.01,
-          "explain": "$a_3(E) = 3 + 1 - 4 = 0$. By the modularity theorem, $a_3(f_E) = a_3(E) = 0$, meaning $3$ is a root of the $L$-factor at $p = 3$ in the newform's $L$-function."
-        },
-        {
           "type": "mcq",
-          "q": "The modularity theorem implies that the $L$-function $L(E, s)$ equals the $L$-function $L(f_E, s)$ of a weight-2 newform. Which analytic property does this immediately grant $L(E, s)$?",
+          "q": "Why is modularity alone not enough for a contradiction?",
           "choices": [
-            "It is a polynomial in $s$",
-            "It has analytic continuation to all of $\\mathbb{C}$ and satisfies a functional equation relating $s \\leftrightarrow 2-s$",
-            "It has no zeros in the critical strip",
-            "It is equal to the Riemann zeta function"
+            "The Frey curve is not semistable",
+            "For a large level there are many cusp forms",
+            "Eigenforms have no coefficients",
+            "The theorem does not apply to the Frey curve"
           ],
           "answer": 1,
-          "explain": "Hecke's theory gives $L(f, s)$ an analytic continuation and functional equation for any newform $f$. Via modularity $L(E, s) = L(f_E, s)$, the elliptic curve $L$-function inherits both properties — this is essential for BSD and other applications."
+          "explain": "The level is the product of all primes in $abc$. Forms of such a level exist.",
+          "hint": "Which level has the form?"
         },
         {
-          "type": "mcq",
-          "q": "The space $S_2(\\Gamma_0(N))$ has dimension given by the genus formula. For which level $N$ does one first get a nonzero space $S_2(\\Gamma_0(N)) \\neq 0$?",
-          "choices": [
-            "$N = 2$",
-            "$N = 10$",
-            "$N = 11$",
-            "$N = 5$"
-          ],
-          "answer": 2,
-          "explain": "The genus of $X_0(N)$ (hence $\\dim S_2(\\Gamma_0(N))$) is $0$ for small $N$. The first $N$ with genus $\\ge 1$ is $N = 11$, where $\\dim S_2(\\Gamma_0(11)) = 1$, spanned by the newform $\\eta(\\tau)^2\\eta(11\\tau)^2$."
+          "type": "numeric",
+          "q": "The eigenform of the curve $y^2+y=x^3-x^2$ has $a_2=-2$. How many points has the curve modulo $2$, together with the point at infinity?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$2+1-(-2)=5$. All four pairs $(x,y)$ lie on the curve.",
+          "hint": "Solve $a_2=2+1-|E(\\mathbb F_2)|$."
         }
       ]
     },
@@ -146,68 +119,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Ribet's level-lowering, applied to the mod-$p$ Galois representation of the Frey curve, lowers the level from the Frey conductor down to the squarefree part of $\\{2\\}$: the final level is $N = 2$. What is $\\dim S_2(\\Gamma_0(2))$?",
+          "q": "A semistable modular curve has $\\Delta=3^5\\cdot7^2\\cdot11^{10}$, and $E[5]$ is irreducible. To which level does Ribet's theorem lead for $p=5$?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "$5$ and $10$ are divisible by $5$, so the primes $3$ and $11$ can go. The prime $7$ stays."
+        },
+        {
+          "type": "mcq",
+          "q": "How are the eigenform of $E$ and the form $g$ of the lower level related?",
+          "choices": [
+            "They are equal",
+            "Their coefficients $a_\\ell$ are congruent modulo a prime above $p$",
+            "$g$ is the derivative of the other",
+            "$g$ has a larger weight"
+          ],
+          "answer": 1,
+          "explain": "Both describe the same representation modulo $p$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the dimension of the space of cusp forms of weight $2$ and level $2$?",
           "answer": 0,
-          "tol": 0.01,
-          "explain": "The genus of $X_0(2)$ is $0$, and $\\dim S_2(\\Gamma_0(N)) = \\mathrm{genus}(X_0(N))$. So $\\dim S_2(\\Gamma_0(2)) = 0$: there are no weight-2 cusp forms of level 2. This is the contradiction that finishes FLT."
-        },
-        {
-          "type": "mcq",
-          "q": "Ribet's theorem is sometimes called the ``$\\varepsilon$-conjecture.'' Conceptually, what principle does it embody?",
-          "choices": [
-            "Every modular form is a cusp form",
-            "Level lowering: if $\\overline\\rho_{E,p}$ is modular of level $Np$ and unramified at $p$, it is already modular of level $N$",
-            "Every elliptic curve over $\\mathbb{Q}$ is semistable",
-            "The Galois group $G_\\mathbb{Q}$ has no nontrivial finite quotients"
-          ],
-          "answer": 1,
-          "explain": "Ribet proved that superfluous primes in the level can be removed whenever the residual Galois representation is unramified there. Applied to the Frey curve, this strips the level all the way down to $2$."
-        },
-        {
-          "type": "mcq",
-          "q": "Put the pieces together. Assuming $a^p+b^p=c^p$ (with $p\\ge 5$, $abc\\ne0$), the Frey curve $E_{a,b,c}$ is semistable, hence modular (Wiles), and Ribet's theorem lowers the level of $\\overline\\rho_{E,p}$ to $2$. Why is this a contradiction?",
-          "choices": [
-            "Because $\\Gamma_0(2)$ is not a congruence subgroup",
-            "Because $\\dim S_2(\\Gamma_0(2)) = 0$: there is no weight-2 newform of level 2 to host $\\overline\\rho_{E,p}$",
-            "Because $E_{a,b,c}$ has complex multiplication",
-            "Because $p$ is prime"
-          ],
-          "answer": 1,
-          "explain": "After Ribet, $\\overline\\rho_{E,p}$ would come from a weight-2 newform in $S_2(\\Gamma_0(2))$. But $X_0(2)$ has genus $0$, so $S_2(\\Gamma_0(2)) = 0$. No such newform exists — contradiction, and therefore $a^p+b^p=c^p$ has no nontrivial integer solutions."
+          "tol": 0.000001,
+          "explain": "$X_0(2)$ is a sphere, and there is no holomorphic differential form on a sphere except $0$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Ribet's level-lowering requires the residual representation $\\overline{\\rho}_{E,p}$ to be irreducible. Why does this hold for the Frey curve when $p \\ge 5$?",
+          "q": "For the curve of $243+16=259$ and $p=5$ the level goes from $777$ to $259$. Why is there no contradiction?",
           "choices": [
-            "All Galois representations on elliptic curves are irreducible",
-            "Mazur's theorem on rational isogenies: if $\\overline{\\rho}_{E,p}$ were reducible, $E$ would have a $\\mathbb{Q}$-rational $p$-isogeny, but for $p \\ge 11$ no such isogenies exist for semistable $E$; cases $p = 5, 7$ are handled separately",
-            "Reducibility is equivalent to $E$ having complex multiplication",
-            "Wiles proved irreducibility as part of the deformation argument"
+            "$259$ is a prime number",
+            "Ribet's theorem is false for $p=5$",
+            "The curve is not modular",
+            "There are cusp forms of weight $2$ and level $259$"
           ],
-          "answer": 1,
-          "explain": "Mazur classified rational isogenies of prime degree on elliptic curves over $\\mathbb{Q}$; semistable curves with a rational $p$-isogeny are excluded for large $p$. The Frey curve's special form and $p \\ge 5$ guarantee irreducibility, which Ribet's theorem requires."
+          "answer": 3,
+          "explain": "The curve exists, so there must be such a form.",
+          "hint": "Compare with the level $2$."
         },
         {
           "type": "mcq",
-          "q": "In Ribet's proof, one removes a prime $q \\mid N_E$ from the level by showing $\\overline{\\rho}_{E,p}$ is unramified at $q$. Which property of $q$ in the Frey setting makes this possible?",
+          "q": "An elliptic curve over $\\mathbb Q$ has the conductor $N$. Which $N$ is impossible because of the modularity theorem?",
           "choices": [
-            "$q = p$, so ramification is controlled by the $p$-adic structure",
-            "$q$ is an odd prime dividing $abc$, and $v_q(\\Delta_E) = 2p \\cdot v_q(abc)$ is divisible by $p$, so the Galois action on $p$-torsion is unramified at $q$",
-            "$q \\mid c$ only, so the curve has good reduction at $q$",
-            "All primes dividing $N_E$ are automatically unramified in $\\overline{\\rho}_{E,p}$"
+            "$10$",
+            "$37$",
+            "$11$",
+            "$14$"
           ],
-          "answer": 1,
-          "hint": "When $p \\mid v_q(\\Delta)$, the Galois action on $E[p]$ at $q$ acts through a quotient that doesn't see ramification.",
-          "explain": "The key: $v_q(\\Delta_E)$ is divisible by $p$ for every odd prime $q \\mid abc$. This means $E$ has multiplicative reduction at $q$, and the Galois representation on $E[p]$ is unramified at $q$ (it looks like an unramified twist). Ribet's machinery then removes $q$ from the level."
-        },
-        {
-          "type": "numeric",
-          "q": "The conductor of the Frey curve $E_{a,b,c}$ is $N_E = 2^s \\cdot \\prod_{\\ell \\mid abc,\\ \\ell\\text{ odd}} \\ell$ for some $s \\ge 1$. After Ribet lowers the level by removing all odd primes, the resulting level is a power of $2$. Given that $\\dim S_2(\\Gamma_0(2^k)) = 0$ for $k = 1, 2, 3$, what is $\\dim S_2(\\Gamma_0(8))$?",
           "answer": 0,
-          "tol": 0.01,
-          "explain": "$X_0(8)$ has genus $0$, so $\\dim S_2(\\Gamma_0(8)) = 0$. This is consistent with the fact that all levels $N = 2^k$ for $k \\le 3$ yield genus-$0$ modular curves, and the contradiction in FLT holds regardless of which power of $2$ the level reduces to."
+          "explain": "There are no cusp forms of weight $2$ and level $10$.",
+          "hint": "For which of these levels is there no cusp form?"
         }
       ]
     },
@@ -216,68 +178,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Mazur's universal deformation ring $R^{\\mathrm{univ}}$ of an absolutely irreducible residual representation $\\overline\\rho : G_\\mathbb{Q} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$ represents which functor?",
+          "q": "What is a homomorphism from the universal deformation ring $R$ to $A$?",
           "choices": [
-            "$A \\mapsto \\operatorname{Hom}(G_\\mathbb{Q}, A^\\times)$",
-            "$A \\mapsto \\{\\text{continuous lifts } \\rho: G_\\mathbb{Q} \\to \\mathrm{GL}_2(A) \\text{ of } \\overline\\rho\\}/\\!\\sim$ on complete Noetherian local $\\mathbb{Z}_p$-algebras with residue field $\\mathbb{F}_p$",
-            "$A \\mapsto \\mathrm{GL}_2(A)$",
-            "$A \\mapsto A \\otimes_{\\mathbb{Z}_p} \\mathbb{Q}_p$"
+            "An element of $A$",
+            "A modular form of level $A$",
+            "A deformation of $\\bar\\rho$ to $A$",
+            "A point of order $p$"
           ],
-          "answer": 1,
-          "explain": "A deformation of $\\overline\\rho$ to $A$ is a continuous lift to $\\mathrm{GL}_2(A)$ reducing to $\\overline\\rho$ mod $\\mathfrak{m}_A$, up to conjugation by the kernel of $\\mathrm{GL}_2(A) \\twoheadrightarrow \\mathrm{GL}_2(\\mathbb{F}_p)$. Mazur proved this functor is representable when $\\overline\\rho$ is absolutely irreducible."
-        },
-        {
-          "type": "mcq",
-          "q": "The mod-$\\mathfrak{m}^2$ tangent space of the deformation ring $R_\\Sigma$ is computed by which cohomology group?",
-          "choices": [
-            "$H^0(G_\\mathbb{Q}, \\mathrm{Ad}\\,\\overline\\rho)$",
-            "$H^1_\\Sigma(G_\\mathbb{Q}, \\mathrm{Ad}\\,\\overline\\rho)$, the Selmer group with local conditions at $\\Sigma$",
-            "$H^2(G_\\mathbb{Q}, \\mathrm{Ad}\\,\\overline\\rho)$",
-            "$\\pi_1^{\\text{ét}}(\\operatorname{Spec}\\,\\mathbb{Z}[1/\\Sigma])$"
-          ],
-          "answer": 1,
-          "hint": "A tangent vector to $R_\\Sigma$ is a lift of $\\overline\\rho$ to the dual numbers. Which cocycles describe such first-order lifts, and what do the local conditions cut out?",
-          "explain": "The mod-$\\mathfrak{m}^2$ (Zariski) tangent space of $R_\\Sigma$ is naturally the Selmer group $H^1_\\Sigma(G_\\mathbb{Q}, \\mathrm{Ad}\\,\\overline\\rho)$: first-order deformations are exactly adjoint cocycles satisfying the chosen local conditions."
+          "answer": 2,
+          "explain": "Each deformation comes from exactly one such homomorphism."
         },
         {
           "type": "numeric",
-          "q": "Suppose $R_\\Sigma$ is a quotient of the power series ring $\\mathbb{Z}_p[[x_1, x_2, x_3]]$ by a regular sequence of length $1$. What is the Krull dimension of $R_\\Sigma$?",
+          "q": "How many lifts modulo $27$ has the trivial character modulo $3$ if only ramification at $\\ell=73$ is allowed?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "$72$ is divisible by $9$, so all nine numbers $t$ are possible."
+        },
+        {
+          "type": "numeric",
+          "q": "How many are there for $\\ell=43$?",
           "answer": 3,
-          "tol": 0.01,
-          "explain": "$\\dim \\mathbb{Z}_p[[x_1,x_2,x_3]] = 1 + 3 = 4$ (the $1$ for $\\mathbb{Z}_p$); killing a regular element drops the dimension by $1$, giving $\\dim R_\\Sigma = 3$."
+          "tol": 0.000001,
+          "explain": "$42=3\\cdot14$ is divisible by $3$ and not by $9$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The tangent space of $R_\\Sigma$ computes $H^1_\\Sigma(G_\\mathbb{Q}, \\mathrm{Ad}\\,\\overline{\\rho})$. In the Taylor–Wiles method, one adds auxiliary primes $Q_n = \\{q_1, \\ldots, q_n\\}$ to enlarge $\\Sigma$. What is the net effect on the tangent space dimension?",
+          "q": "Which condition on $\\bar\\rho$ does Mazur's theorem need?",
           "choices": [
-            "It stays fixed because the Selmer conditions are unchanged",
-            "It grows by $n$ because each auxiliary prime $q_i \\equiv 1 \\pmod{p}$ contributes one new local condition",
-            "It grows by $|\\Sigma|$ regardless of $Q_n$",
-            "It shrinks by $n$ since auxiliary primes impose extra ramification"
+            "It is unramified everywhere",
+            "It is trivial",
+            "It is absolutely irreducible",
+            "Its image has two elements"
           ],
-          "answer": 1,
-          "explain": "Each Taylor–Wiles prime $q \\equiv 1 \\pmod{p}$ with $\\overline{\\rho}(\\mathrm{Frob}_q)$ having distinct eigenvalues adds one dimension to the unrestricted local $H^1$ at $q$, enlarging the Selmer tangent space by $1$. Choosing $n$ such primes balances the obstruction count in the numerical criterion."
+          "answer": 2,
+          "explain": "Then only the scalar matrices commute with $\\bar\\rho$. This is why the universal ring exists.",
+          "hint": "Look at the theorem in section 6."
         },
         {
           "type": "mcq",
-          "q": "Suppose $\\overline{\\rho}: G_\\mathbb{Q} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$ is reducible. Why does the universal deformation ring $R^{\\mathrm{univ}}$ fail to exist in the same sense?",
+          "q": "In the example $3$ does not divide $\\ell-1$. What is $R$?",
           "choices": [
-            "Reducible representations have no lifts to characteristic zero",
-            "The deformation functor is not representable: different lifts can be conjugated into each other by elements outside $\\ker(\\mathrm{GL}_2(A) \\to \\mathrm{GL}_2(\\mathbb{F}_p))$, so the quotient-by-conjugation functor is not well-behaved",
-            "Reducible representations automatically factor through an abelian group",
-            "The Krull dimension of any quotient ring is $0$"
+            "$\\mathbb Z_3$",
+            "$\\mathbb Z_3[[x]]$",
+            "$\\mathbb F_3$",
+            "$0$"
           ],
-          "answer": 1,
-          "explain": "When $\\overline{\\rho}$ is reducible, the group of units $1 + \\mathfrak{m}_A M_2(A)$ acting by conjugation is too large relative to the stabilizer of $\\overline{\\rho}$; the functor of conjugacy classes of lifts may fail to be representable. Mazur's representability theorem crucially requires absolute irreducibility."
-        },
-        {
-          "type": "numeric",
-          "q": "In the minimal deformation problem for $\\overline{\\rho}_{E,p}$ at a prime $p$ where $\\mathrm{Ad}^0\\overline{\\rho}$ has $H^0 = 0$, Euler characteristic considerations give $\\dim H^1 - \\dim H^2 = -\\chi$. If the local Euler factors at $p$ and $\\infty$ contribute a net correction of $-1$, and the global $\\chi(G_\\mathbb{Q,\\Sigma}, \\mathrm{Ad}^0\\overline{\\rho}) = -3$ before local correction, what is $\\dim H^1_\\Sigma - \\dim H^2_\\Sigma$?",
-          "answer": -4,
-          "tol": 0.01,
-          "explain": "The Euler characteristic formula: $\\dim H^1_\\Sigma - \\dim H^2_\\Sigma = \\chi(G_{\\mathbb{Q},\\Sigma}, \\mathrm{Ad}^0\\overline{\\rho}) + \\text{local correction} = -3 + (-1) = -4$. A negative value means obstructions outweigh tangent dimensions, which the Taylor–Wiles patching resolves by adding auxiliary primes."
+          "answer": 0,
+          "explain": "Then $e=0$ and the condition is $1+x=1$, so $x=0$ and $R=\\mathbb Z_3$. There is exactly one lift to each ring.",
+          "hint": "Put $e=0$."
         }
       ]
     },
@@ -286,80 +237,190 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In Wiles' modularity-lifting setup, what are the two rings in the identity $R_\\Sigma = \\mathbb{T}_\\Sigma$?",
+          "q": "Which lifts does the ring $\\mathbb T$ describe?",
           "choices": [
-            "$R_\\Sigma$ = endomorphism ring of $E$;   $\\mathbb{T}_\\Sigma$ = Tate module",
-            "$R_\\Sigma$ = universal deformation ring of $\\overline\\rho$ with ramification data $\\Sigma$;   $\\mathbb{T}_\\Sigma$ = localized Hecke algebra acting on $S_2(\\Gamma_0(N_\\Sigma))$",
-            "$R_\\Sigma$ = ring of integers of a number field;   $\\mathbb{T}_\\Sigma$ = its Galois closure",
-            "$R_\\Sigma$ = étale fundamental group;   $\\mathbb{T}_\\Sigma$ = de Rham cohomology"
+            "All lifts of $\\bar\\rho$",
+            "None",
+            "The ones with finite image",
+            "The ones that come from modular forms"
           ],
-          "answer": 1,
-          "explain": "$R_\\Sigma$ is the Galois-deformation side: all $p$-adic lifts of $\\overline\\rho$ with prescribed ramification. $\\mathbb{T}_\\Sigma$ is the automorphic side: Hecke operators on weight-2 cusp forms, localized at the maximal ideal matching $\\overline\\rho$. R = T says the two moduli spaces coincide."
+          "answer": 3,
+          "explain": "A homomorphism $\\mathbb T\\to\\mathbb Z_p$ is an eigenform with coefficients in $\\mathbb Z_p$."
         },
         {
           "type": "mcq",
-          "q": "Why is the surjection $R_\\Sigma \\twoheadrightarrow \\mathbb{T}_\\Sigma$ automatic, and what technique upgrades it to an isomorphism?",
+          "q": "What does $R=\\mathbb T$ say?",
           "choices": [
-            "Surjectivity is automatic because Hecke eigensystems give modular Galois lifts of $\\overline\\rho$; the Taylor–Wiles patching argument over auxiliary prime sets $Q_n$ forces injectivity.",
-            "Both come from the Riemann–Roch theorem on $X_0(N)$.",
-            "One uses the Weil conjectures; the other uses Hodge theory.",
-            "Ribet's level-lowering theorem gives the isomorphism directly."
-          ],
-          "answer": 0,
-          "explain": "Modular eigensystems visibly produce lifts of $\\overline\\rho$, giving a natural surjection $R_\\Sigma \\twoheadrightarrow \\mathbb{T}_\\Sigma$ by the universal property of $R_\\Sigma$. Taylor–Wiles patching chooses auxiliary 'nice' primes $Q_n$, matches dimensions on both sides level by level, and takes a compatible limit to collapse the surjection into an isomorphism."
-        },
-        {
-          "type": "mcq",
-          "q": "What is the arithmetic consequence of $R_\\Sigma = \\mathbb{T}_\\Sigma$ for a given residual representation $\\overline\\rho$?",
-          "choices": [
-            "Every elliptic curve over $\\mathbb{Q}$ has rank $0$.",
-            "Every deformation of $\\overline\\rho$ with ramification data $\\Sigma$ is modular.",
-            "The Birch and Swinnerton-Dyer conjecture holds.",
-            "$\\overline\\rho$ has finite image."
+            "There is only one lift",
+            "Each lift that satisfies the conditions is modular",
+            "The weight is $1$",
+            "$\\bar\\rho$ is not irreducible"
           ],
           "answer": 1,
-          "explain": "R = T means the map from Galois lifts to Hecke systems is a bijection: every $p$-adic lift of $\\overline\\rho$ with the prescribed local conditions comes from a weight-2 cusp form. For a modular residual $\\overline\\rho$, this promotes modularity from the residual level to every characteristic-zero lift — the whole point of modularity lifting."
+          "explain": "$R$ describes all of these lifts, and $\\mathbb T$ the modular ones."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the dimension of the ring $\\mathbb Z_p[[x_1,\\dots,x_4]]$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "Four variables and the prime $p$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Taylor–Wiles patching argument constructs inverse systems $R_{Q_n} \\twoheadrightarrow \\mathbb{T}_{Q_n}$ over auxiliary sets $Q_n$. In the limit, one obtains an isomorphism $R_\\infty \\cong \\mathbb{T}_\\infty$ of power series rings over $\\mathbb{Z}_p$. Which property of the auxiliary primes $q \\in Q_n$ is essential for the patching to work?",
+          "q": "Why does Wiles begin with $p=3$?",
           "choices": [
-            "$q \\equiv -1 \\pmod{p}$ so that the local Galois group has order $2$",
-            "$q \\equiv 1 \\pmod{p}$ and $\\overline{\\rho}(\\mathrm{Frob}_q)$ has distinct eigenvalues mod $p$, ensuring the local deformation ring at $q$ is formally smooth",
-            "$q$ is inert in the CM field associated to $\\overline{\\rho}$",
-            "$q \\mid N_E$ so that ramification is already present"
+            "Each curve has a rational point of order $3$",
+            "$\\operatorname{GL}_2(\\mathbb F_3)$ is solvable, and then modularity was known",
+            "There are no forms of level $3$",
+            "For $p=3$ all lifts are equal"
           ],
           "answer": 1,
-          "explain": "The conditions $q \\equiv 1 \\pmod{p}$ and distinct Frobenius eigenvalues make the local deformation ring at $q$ isomorphic to $\\mathbb{Z}_p[\\![x]\\!]/(x^{p-1}-1)$ locally, which is formally smooth after base change. This provides the free variables needed to patch the modules compatibly."
+          "explain": "The theorem of Langlands and Tunnell applies to such representations.",
+          "hint": "Which theorem starts the argument?"
         },
         {
-          "type": "ordering",
-          "q": "Arrange the key steps of Wiles' proof of Fermat's Last Theorem in their logical order.",
-          "items": [
-            "W1: The Frey curve $E_{a,b,c}$ is semistable.",
-            "W2: Apply Ribet's level-lowering to $\\overline{\\rho}_{E,p}$, reducing the level to $2$.",
-            "W3: Prove the modularity lifting theorem $R_\\Sigma=\\mathbb{T}_\\Sigma$ via Taylor–Wiles patching.",
-            "W4: Conclude that the Frey curve is modular.",
-            "W5: Derive a contradiction from $\\dim S_2(\\Gamma_0(2))=0$."
+          "type": "mcq",
+          "q": "$E[3]$ is not irreducible, but $E[5]$ is. How does the proof go on?",
+          "choices": [
+            "It stops, and the case is open",
+            "One replaces $E$ by a curve without bad primes",
+            "One uses the $2$-torsion",
+            "One uses another curve with the same $5$-torsion whose $3$-torsion is irreducible"
           ],
-          "answer": [
-            0,
-            2,
-            3,
-            1,
-            4
+          "answer": 3,
+          "explain": "That curve is modular, so $E[5]$ is modular, and then $E$ is modular too.",
+          "hint": "How can one show that $E[5]$ is modular?"
+        }
+      ]
+    },
+    "mod-p-ramification": {
+      "title": "What the p-torsion can see",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "The exponent of $\\ell=11$ in $\\Delta$ is $6$, and $E$ has a node modulo $11$. For which $p$ is $E[p]$ unramified at $11$?",
+          "choices": [
+            "For $p=2$ and $p=3$",
+            "For $p=5$ and $p=7$",
+            "For all $p\\ne11$",
+            "Only for $p=5$"
           ],
-          "hint": "Semistability is the hypothesis that enables the modularity engine; Ribet acts after modularity is known.",
-          "explain": "W1 (semistable Frey curve) is the hypothesis that lets Wiles' modularity lifting engine apply. W3 (R=T via Taylor–Wiles) is the technical heart, which combined with residual modularity yields W4 (Frey is modular). Then W2 (Ribet) lowers the level of $\\overline{\\rho}_{E,p}$ from the Frey conductor down to $2$, and W5 closes the contradiction: no weight-$2$ cusp form of level $2$ exists."
+          "answer": 0,
+          "explain": "$p$ must divide $6$."
         },
         {
           "type": "numeric",
-          "q": "At the numerical criterion step in the R = T proof, one shows $\\ell(\\ker(R_\\Sigma \\to \\mathbb{T}_\\Sigma)) = 0$ using the equality of Fitting ideals. If the Hecke algebra $\\mathbb{T}_\\Sigma$ has $\\mathbb{Z}_p$-rank $d$ and the deformation ring satisfies $\\mathrm{rank}_{\\mathbb{Z}_p} R_\\Sigma \\le d$, what is $\\mathrm{length}_{\\mathbb{Z}_p}(R_\\Sigma / \\mathbb{T}_\\Sigma)$ when the numerical criterion holds with equality?",
+          "q": "The number $u$ is divisible by $\\ell$ exactly $15$ times. How often does $\\ell$ divide $u^{2/5}$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$\\frac25\\cdot15=6$."
+        },
+        {
+          "type": "mcq",
+          "q": "Take a solution of $a^7+b^7=c^7$. Where is the representation on the $7$-torsion of the Frey curve ramified?",
+          "choices": [
+            "At all primes that divide $abc$",
+            "Nowhere",
+            "At $2$ and perhaps at $7$",
+            "Only at the prime $11$"
+          ],
+          "answer": 2,
+          "explain": "For odd primes the exponent is a multiple of $14$. For $2$ it is $14k-8$, which $7$ does not divide."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the case $\\ell=p$ treated in a different way?",
+          "choices": [
+            "$p$ is never a bad prime",
+            "The $p$-torsion has fewer points modulo $\\ell$",
+            "The $p$-th roots of $1$ are ramified at $p$ themselves",
+            "The exponent of $p$ is always $0$"
+          ],
+          "answer": 2,
+          "explain": "So $E[p]$ is always ramified at $p$. The condition that takes the place of “unramified” is “finite flat”.",
+          "hint": "Which numbers are in the $p$-torsion of the Tate curve?"
+        },
+        {
+          "type": "numeric",
+          "q": "For the sum $a+b=c$ with $b=2^k$ and $p=5$, what is the smallest $k\\ge5$ for which $E[5]$ is unramified at $2$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "The exponent is $2k-8$. It is divisible by $5$ for $k=9$, where it is $10$.",
+          "hint": "Solve $2k-8\\equiv0$ modulo $5$."
+        }
+      ]
+    },
+    "flt-proof": {
+      "title": "The proof of Fermat’s Last Theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which two statements contradict each other at the end of the proof?",
+          "choices": [
+            "There is an eigenform of weight $2$ and level $2$, and there is none",
+            "$a^p+b^p=c^p$, and $p$ is odd",
+            "$E[p]$ is irreducible, and $E$ has bad primes",
+            "$E$ is semistable, and $E$ is modular"
+          ],
           "answer": 0,
-          "tol": 0.01,
-          "explain": "The numerical criterion: when $\\#\\Phi_\\Sigma = \\#\\Psi_\\Sigma$ (the Selmer and congruence numbers match), the surjection $R_\\Sigma \\twoheadrightarrow \\mathbb{T}_\\Sigma$ is an isomorphism, so the length of the cokernel/kernel is $0$. This is the definitive check that R = T."
+          "explain": "Ribet's theorem gives the form, and the genus of $X_0(2)$ excludes it."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it enough to prove the theorem for the exponent $4$ and for odd primes?",
+          "choices": [
+            "Other exponents are too small",
+            "Each $n$ is a prime number",
+            "Even exponents never occur",
+            "Each $n\\gt2$ is divisible by $4$ or by an odd prime"
+          ],
+          "answer": 3,
+          "explain": "If $n=mk$, then $a^n=(a^m)^k$. So a solution for $n$ gives one for $k$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which part of the proof was missing between 1986 and 1994?",
+          "choices": [
+            "The modularity of semistable curves",
+            "Lowering the level",
+            "The genus of $X_0(2)$",
+            "The Frey curve"
+          ],
+          "answer": 0,
+          "explain": "Ribet proved his theorem in 1986. The papers of Wiles and of Taylor and Wiles closed the last gap."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the same argument not exclude $3^2+4^2=5^2$?",
+          "choices": [
+            "The curve is not modular",
+            "For $p=2$ the representation on $E[2]$ is not irreducible",
+            "The numbers are too small",
+            "$X_0(2)$ has the genus $1$"
+          ],
+          "answer": 1,
+          "explain": "All points of order $2$ of the Frey curve are rational. Ribet's theorem also needs $p\\ge3$.",
+          "hint": "Look at the points with $y=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Someone finds a cusp form $\\ne0$ of weight $2$ and level $30$. Does this harm the proof?",
+          "choices": [
+            "Yes, the contradiction disappears",
+            "No, the proof only needs that there is none of level $2$",
+            "Yes, then Ribet's theorem is false",
+            "No, because $30$ is not a prime number"
+          ],
+          "answer": 1,
+          "explain": "There are such forms: the dimension for the level $30$ is $3$.",
+          "hint": "Which level is left at the end?"
         }
       ]
     }
