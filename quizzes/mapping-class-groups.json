@@ -6,40 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does it mean for two orientation-preserving self-homeomorphisms $\\varphi, \\psi$ of an oriented surface $S$ to represent the same element of $\\mathrm{Mod}(S)$?",
+          "q": "Which pair belongs to a single closed curve without crossings on the torus?",
           "choices": [
-            "They are equal as set-theoretic maps $S\\to S$.",
-            "They induce the same automorphism of $\\pi_1(S)$.",
-            "There is an isotopy — a continuous path of homeomorphisms — connecting $\\varphi$ to $\\psi$.",
-            "They have the same Lefschetz number."
+            "$(2,4)$",
+            "$(3,3)$",
+            "$(3,5)$",
+            "$(0,2)$"
           ],
           "answer": 2,
-          "explain": "$\\mathrm{Mod}(S) = \\pi_0\\,\\mathrm{Homeo}^+(S)$ is the group of isotopy classes. Pointwise equality is too strict; same induced action on $\\pi_1$ is closer (and on surfaces equivalent, by Baer / Dehn–Nielsen–Baer) but the original definition is via isotopy."
+          "explain": "$3$ and $5$ have no common divisor except $1$. The other pairs have one."
         },
         {
           "type": "mcq",
-          "q": "Which of the following equals $\\mathrm{Mod}(T^2)$?",
+          "q": "When are two maps equal in $\\operatorname{Mod}(S)$?",
           "choices": [
-            "$\\mathbb{Z}$",
-            "$\\mathbb{Z}/12$",
-            "$\\mathrm{SL}_2(\\mathbb{Z})$",
-            "$\\mathrm{PSL}_2(\\mathbb{R})$"
+            "If one can be moved into the other one through maps with a continuous inverse",
+            "Only if they agree at each point",
+            "If they have the same fixed points",
+            "If both keep the orientation"
           ],
-          "answer": 2,
-          "explain": "An orientation-preserving self-homeomorphism of $T^2$ acts on $H_1(T^2;\\mathbb{Z})\\cong\\mathbb{Z}^2$ by an element of $\\mathrm{GL}_2(\\mathbb{Z})$ of determinant $+1$, i.e. by an element of $\\mathrm{SL}_2(\\mathbb{Z})$. This linearisation is faithful, giving an isomorphism $\\mathrm{Mod}(T^2)\\xrightarrow{\\sim}\\mathrm{SL}_2(\\mathbb{Z})$."
+          "answer": 0,
+          "explain": "This is the definition by isotopy."
         },
         {
-          "type": "multi-select",
-          "q": "Select all properties of $\\mathrm{Mod}(\\Sigma_g)$ that hold for every $g\\ge 2$.",
+          "type": "numeric",
+          "q": "A map of the torus takes $a$ to $(2,1)$ and $b$ to $(5,s)$. What is $s$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The columns are $(2,1)$ and $(5,s)$, so the determinant is $2s-5=1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How often do straight curves in the directions $(2,1)$ and $(1,2)$ meet on the torus?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The number is the absolute value of the determinant, $|2\\cdot2-1\\cdot1|=3$.",
+          "hint": "For $(1,0)$ and $(m,n)$ the number is $|n|$, a determinant too."
+        },
+        {
+          "type": "mcq",
+          "q": "Which matrix does the map $(x,y)\\mapsto(-x,-y)$ of the torus give?",
           "choices": [
-            "Finitely presented",
-            "Finite",
-            "Acts properly discontinuously on Teichmüller space $\\mathcal{T}(\\Sigma_g)$",
-            "Equals the orientation-preserving isometry group of any hyperbolic structure on $\\Sigma_g$",
-            "Surjects onto $\\mathrm{Sp}_{2g}(\\mathbb{Z})$ via its action on $H_1(\\Sigma_g)$"
+            "The unit matrix",
+            "A matrix with the determinant $-1$",
+            "None, because it turns the orientation around",
+            "$-1$ times the unit matrix"
           ],
-          "answer": [0, 2, 4],
-          "explain": "$\\mathrm{Mod}(\\Sigma_g)$ is finitely presented (Wajnryb / Hatcher–Thurston), acts properly discontinuously on $\\mathcal{T}$ with quotient $\\mathcal{M}_g$, and its action on $H_1\\cong\\mathbb{Z}^{2g}$ preserves the algebraic intersection form, giving the surjection $\\mathrm{Mod}(\\Sigma_g)\\twoheadrightarrow\\mathrm{Sp}_{2g}(\\mathbb{Z})$ (kernel = the Torelli group). It is infinite for $g\\ge 1$, and the isometry group of a hyperbolic structure is finite — only finite-order classes preserve any single metric."
+          "answer": 3,
+          "explain": "It takes $a$ to $-a$ and $b$ to $-b$. The determinant is $(-1)(-1)=1$.",
+          "hint": "What happens to $a$ and $b$?"
         }
       ]
     },
@@ -48,34 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $\\gamma\\subset\\Sigma_g$ be an essential simple closed curve. What is the order of the Dehn twist $T_\\gamma$ in $\\mathrm{Mod}(\\Sigma_g)$?",
+          "q": "What is $T_a(2,3)$?",
           "choices": [
-            "$1$",
-            "Finite, depending on the genus",
-            "Infinite",
-            "$2g$"
+            "$(2,5)$",
+            "$(5,3)$",
+            "$(2,1)$",
+            "$(3,2)$"
           ],
-          "answer": 2,
-          "explain": "Essential simple closed curves yield Dehn twists of infinite order. The fastest way to see this: $T_\\gamma$ acts on $H_1(\\Sigma_g;\\mathbb{Z})$ as a transvection $x\\mapsto x + \\langle x,[\\gamma]\\rangle [\\gamma]$, which has infinite order on the symplectic lattice whenever $[\\gamma]\\ne 0$. Bounding curves act trivially on $H_1$ but are still infinite-order in $\\mathrm{Mod}$."
+          "answer": 1,
+          "explain": "$T_a(m,n)=(m+n,n)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two curves on a surface do not meet. What holds for their twists?",
+          "choices": [
+            "They are equal",
+            "They commute",
+            "Their product is the identity",
+            "They satisfy only the braid relation"
+          ],
+          "answer": 1,
+          "explain": "Each twist changes the surface only in a narrow ring around its curve, and the two rings do not meet."
         },
         {
           "type": "numeric",
-          "q": "How many Dehn twists are required in the Humphries minimal generating set for $\\mathrm{Mod}(\\Sigma_4)$? (Genus $g = 4$.)",
-          "answer": 9,
-          "tol": 0,
-          "explain": "Humphries' theorem: $\\mathrm{Mod}(\\Sigma_g)$ is generated by twists about $2g+1$ curves, and no smaller set of Dehn twists generates. For $g=4$: $2\\cdot 4 + 1 = 9$."
+          "q": "How many Dehn twists generate the mapping class group of a surface with $3$ holes, if we use as few as possible?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "$2g+1=7$ for $g=3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $c=(1,1)$. The twist $T_c$ takes $(1,0)$ to $(x,y)$. What is $x$?",
+          "answer": 0,
+          "tol": 0.001,
+          "explain": "$pn-qm=1\\cdot0-1\\cdot1=-1$. So $T_c(1,0)=(1,0)-(1,1)=(0,-1)$.",
+          "hint": "Use $T_c(m,n)=(m,n)+(pn-qm)(p,q)$."
         },
         {
-          "type": "ordering",
-          "q": "Order these relations in $\\mathrm{Mod}(\\Sigma_g)$ from local (smallest support) to global.",
-          "items": [
-            "Disjoint commuting: $T_\\alpha T_\\beta = T_\\beta T_\\alpha$ when $\\alpha\\cap\\beta=\\emptyset$",
-            "Braid: $T_\\alpha T_\\beta T_\\alpha = T_\\beta T_\\alpha T_\\beta$ when $|\\alpha\\cap\\beta|=1$",
-            "Lantern: 4 boundary twists = 3 internal twists on a 4-holed sphere",
-            "Hyperelliptic involution centralizes the generating chain on $\\Sigma_2$"
+          "type": "mcq",
+          "q": "A map of the torus takes $(1,0)$ to $(1,0)$ and $(0,1)$ to $(4,1)$. Which product of twists is it?",
+          "choices": [
+            "$T_b^4$",
+            "$T_a^{-4}$",
+            "$(T_aT_b)^4$",
+            "$T_a^4$"
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "Disjoint commuting needs only an annular neighbourhood of each curve. Braid needs the union of two annular neighbourhoods (intersecting once). Lantern needs a 4-holed sphere — substantially larger. The hyperelliptic relation is global, characterising the entire surface for $g=2$."
+          "answer": 3,
+          "explain": "$T_a^k(0,1)=(k,1)$, and $T_a$ keeps $(1,0)$.",
+          "hint": "Which twist keeps the curve $a$?"
         }
       ]
     },
@@ -84,34 +124,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "By the Nielsen–Thurston classification, every $\\varphi\\in\\mathrm{Mod}(\\Sigma_g)$ is exactly one of three types. Which is NOT one of them?",
+          "q": "A matrix in $SL_2(\\mathbb Z)$ has the trace $5$. Which kind of map is it?",
           "choices": [
-            "Finite-order (periodic)",
-            "Reducible: preserves an essential multicurve",
-            "Pseudo-Anosov",
-            "Trivial Lefschetz fixed-point index"
+            "It is an Anosov map",
+            "It is a power of a twist",
+            "It has finite order",
+            "One cannot say"
           ],
-          "answer": 3,
-          "explain": "The trichotomy is finite-order / reducible / pseudo-Anosov. The Lefschetz number is a continuous invariant of $\\varphi$ but does not figure in the classification."
+          "answer": 0,
+          "explain": "$|t|\\gt2$, so there are two real eigenvalues, one of them larger than $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which order is <em>not</em> possible for an element of $SL_2(\\mathbb Z)$?",
+          "choices": [
+            "$3$",
+            "$4$",
+            "$5$",
+            "$6$"
+          ],
+          "answer": 2,
+          "explain": "The eigenvalues are roots of $\\lambda^2-t\\lambda+1$ with a whole number $t$. For $|t|\\le1$ this gives only the orders $3$, $4$ and $6$. The matrix $-1$ has the order $2$."
         },
         {
           "type": "numeric",
-          "q": "If $\\varphi$ is pseudo-Anosov with dilatation $\\lambda = 2$, what is the topological entropy $h(\\varphi) = \\log\\lambda$? (To 3 decimal places.)",
-          "answer": 0.693,
-          "tol": 0.005,
-          "explain": "$h(\\varphi) = \\log\\lambda = \\log 2 \\approx 0.6931$. The topological entropy of a pseudo-Anosov mapping class equals the log of its dilatation — this is the surface analogue of the entropy formula $h(A) = \\log|\\lambda_+|$ for hyperbolic toral automorphisms."
+          "q": "$A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. By which factor do curves grow in each step in the long run? Give two digits after the point.",
+          "answer": 2.62,
+          "tol": 0.006,
+          "explain": "$\\lambda^2-3\\lambda+1=0$, so $\\lambda=\\frac{3+\\sqrt5}2\\approx2.618$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A map of a surface with $g\\ge2$ is a Dehn twist along a curve $c$. Which kind is it?",
+          "choices": [
+            "It is pseudo-Anosov",
+            "It has finite order",
+            "It keeps a curve",
+            "It is none of the three kinds"
+          ],
+          "answer": 2,
+          "explain": "It keeps the curve $c$. Its order is infinite, because other curves become longer and longer.",
+          "hint": "What happens to $c$ itself?"
         },
         {
-          "type": "spot-the-error",
-          "q": "Spot the flawed step in this argument that no $\\varphi\\in\\mathrm{Mod}(\\Sigma_2)$ is pseudo-Anosov.",
-          "steps": [
-            "Suppose $\\varphi\\in\\mathrm{Mod}(\\Sigma_2)$ is pseudo-Anosov with dilatation $\\lambda$.",
-            "Then $\\lambda$ is the largest eigenvalue of the action on $H_1(\\Sigma_2;\\mathbb{Z})\\cong\\mathbb{Z}^4$.",
-            "But every element of $\\mathrm{Sp}_4(\\mathbb{Z})$ has all eigenvalues on the unit circle or pairs $\\{\\mu, \\mu^{-1}\\}$.",
-            "So $\\lambda \\le 1$, contradicting $\\lambda > 1$ — pseudo-Anosov maps cannot exist on $\\Sigma_2$."
-          ],
-          "answer": 1,
-          "explain": "Step 2 is wrong: the dilatation $\\lambda$ is the spectral radius of the action on a measured-foliation train-track, NOT on $H_1(\\Sigma_g)$. The action on $H_1$ lives in $\\mathrm{Sp}_{2g}(\\mathbb{Z})$ which can certainly have eigenvalues of modulus $>1$, but more importantly, $\\lambda$ is computed from train-track expansion, not homology. Pseudo-Anosov maps DO exist on $\\Sigma_2$ — the minimum dilatation there is the largest root of $x^4-x^3-x^2-x+1\\approx 1.7221$."
+          "type": "numeric",
+          "q": "$A$ has the trace $-1$. What is the order of $A$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\lambda^2+\\lambda+1=0$, so $\\lambda^3=1$ and $\\lambda\\ne1$. The two eigenvalues are different, so $A^3=1$.",
+          "hint": "Solve $\\lambda^2+\\lambda+1=0$."
         }
       ]
     },
@@ -120,40 +183,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the real dimension of Teichmüller space $\\mathcal{T}(\\Sigma_g)$ for genus $g = 5$?",
-          "answer": 24,
-          "tol": 0,
-          "explain": "$\\dim_{\\mathbb{R}}\\mathcal{T}(\\Sigma_g) = 6g - 6$. For $g = 5$: $6\\cdot 5 - 6 = 24$. Equivalently $\\dim_{\\mathbb{C}}\\mathcal{M}_g = 3g - 3 = 12$."
+          "q": "What is the dimension of the Teichmüller space for a surface with $2$ holes?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$6g-6=6$ for $g=2$."
         },
         {
           "type": "mcq",
-          "q": "In Fenchel–Nielsen coordinates with respect to a pants decomposition, what does a Dehn twist $T_{\\gamma_i}$ about the $i$-th pants curve do?",
+          "q": "$\\tau$ and $\\tau+1$ belong to ...",
           "choices": [
-            "$\\ell_i \\mapsto \\ell_i + 1$, leaving $\\tau_i$ fixed",
-            "$\\tau_i \\mapsto \\tau_i + \\ell_i$, leaving lengths and other twists fixed",
-            "Permutes the pairs $(\\ell_j, \\tau_j)$ cyclically",
-            "Acts as the identity on Fenchel–Nielsen coordinates"
+            "the same torus with other chosen curves",
+            "two tori with different shapes",
+            "a torus and a sphere",
+            "two tori with different orientations"
           ],
-          "answer": 1,
-          "explain": "A Dehn twist about a pants curve $\\gamma_i$ shifts the twist parameter $\\tau_i$ by exactly the length $\\ell_i$ — the geodesic distance one needs to traverse one full re-gluing — while leaving every other Fenchel–Nielsen coordinate fixed. This is what makes the action of the cyclic subgroup $\\langle T_{\\gamma_i}\\rangle\\cong\\mathbb{Z}$ on $\\mathcal{T}$ a translation along the $\\tau_i$-axis."
+          "answer": 0,
+          "explain": "We only took $a$ and $a+b$ as the sides, in place of $a$ and $b$."
         },
         {
-          "type": "matching",
-          "q": "Match each piece of moduli data with its dimension or invariant.",
-          "left": [
-            "Real $\\dim\\mathcal{T}(\\Sigma_g)$",
-            "Complex $\\dim\\mathcal{M}_g$",
-            "Number of pants curves in a pants decomposition of $\\Sigma_g$",
-            "Number of Humphries Dehn-twist generators of $\\mathrm{Mod}(\\Sigma_g)$"
+          "type": "mcq",
+          "q": "Along how many closed curves do we cut a surface with $3$ holes to get spheres with three holes?",
+          "choices": [
+            "$3$",
+            "$4$",
+            "$12$",
+            "$6$"
           ],
-          "right": [
-            "$6g - 6$",
-            "$3g - 3$, as the dimension of a space",
-            "$3g - 3$, as a number of disjoint curves",
-            "$2g + 1$"
+          "answer": 3,
+          "explain": "$3g-3=6$. We get $2g-2=4$ pieces."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which torus has a symmetry of order $6$ that fixes a point?",
+          "choices": [
+            "$\\tau=i$",
+            "$\\tau=\\frac12+\\frac{\\sqrt3}2i$",
+            "$\\tau=2i$",
+            "None"
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "Teichmüller space is real-$(6g-6)$ dimensional; the moduli space is complex-$(3g-3)$ dimensional. Both numbers $3g-3$ count pants curves: each pants decomposition of $\\Sigma_g$ uses exactly $3g-3$ disjoint simple closed curves (cutting $\\Sigma_g$ into $2g-2$ thrice-punctured spheres). The Humphries generating count $2g+1$ is unrelated."
+          "answer": 1,
+          "explain": "Its grid consists of equilateral triangles, and a turn by $60$ degrees keeps it. $\\tau=i$ has a symmetry of order $4$.",
+          "hint": "Which grid is kept by a turn of $60$ degrees?"
+        },
+        {
+          "type": "numeric",
+          "q": "Which imaginary part has $-\\frac1\\tau$ for $\\tau=\\frac12+\\frac12i$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$|\\tau|^2=\\frac12$, and the imaginary part of $-\\frac1\\tau$ is $\\frac{1/2}{|\\tau|^2}=1$.",
+          "hint": "$-\\frac1\\tau=\\frac{-\\bar\\tau}{|\\tau|^2}$."
         }
       ]
     },
@@ -162,39 +242,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "By Freedman's theorem, a closed simply-connected topological 4-manifold $X$ is determined by which combination of invariants?",
+          "q": "What does the intersection form of a 4-manifold count?",
           "choices": [
-            "Its fundamental group $\\pi_1(X)$",
-            "Its Euler characteristic $\\chi(X)$ alone",
-            "Its intersection form $Q_X$ together with the Kirby–Siebenmann invariant $\\mathrm{ks}(X)\\in\\mathbb{Z}/2$",
-            "Its signature $\\sigma(X)$ alone"
+            "The crossings of two curves",
+            "The points, with signs, where two surfaces meet",
+            "The holes of a surface",
+            "The smooth structures"
           ],
-          "answer": 2,
-          "explain": "Freedman (1982): the homeomorphism type of a closed simply-connected topological 4-manifold is determined by the unimodular intersection form $Q_X$ on $H_2(X;\\mathbb{Z})$ together with the Kirby–Siebenmann obstruction in $\\mathbb{Z}/2$. Every odd unimodular form occurs (with both KS values), and every even one occurs subject to $\\mathrm{ks}=0$ when $Q$ is even ($\\mathrm{ks}=1$ corresponds to non-smoothable cases like Freedman's $E_8$-manifold)."
+          "answer": 1,
+          "explain": "Two surfaces in general position meet in points, because $2+2=4$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $Q(x,x)$ for $x=(2,-3)$ in $S^2\\times S^2$?",
+          "answer": -12,
+          "tol": 0.001,
+          "explain": "$2mn=2\\cdot2\\cdot(-3)=-12$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the signature of $\\mathbb{CP}^2\\#\\mathbb{CP}^2\\#\\overline{\\mathbb{CP}^2}$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "There are two positive directions and one negative direction."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$S^2\\times S^2$ and $\\mathbb{CP}^2\\#\\overline{\\mathbb{CP}^2}$ have the same rank and signature. How can we tell them apart?",
+          "choices": [
+            "By the determinant of the form",
+            "We cannot",
+            "By the fundamental group",
+            "By the even and odd values of the form"
+          ],
+          "answer": 3,
+          "explain": "The form of $S^2\\times S^2$ is even. In the other manifold a line has the value $1$.",
+          "hint": "Compare the values $2mn$ and $m^2-n^2$."
         },
         {
           "type": "mcq",
-          "q": "Donaldson's diagonalisability theorem says: if $X$ is a closed smooth simply-connected 4-manifold whose intersection form $Q_X$ is definite (signature $= \\pm b_2$), then $Q_X$ is diagonal $\\langle\\pm 1, \\dots, \\pm 1\\rangle$ over $\\mathbb{Z}$. Which Freedman manifold does this rule out as smoothable?",
+          "q": "$X$ is a closed simply connected smooth 4-manifold with the form $H$. What does Freedman's theorem say?",
           "choices": [
-            "$\\mathbb{CP}^2$",
-            "$S^2\\times S^2$",
-            "K3",
-            "The Freedman manifold $M_{E_8}$ with intersection form the $E_8$ lattice"
+            "$X$ is homeomorphic to $S^2\\times S^2$",
+            "$X$ is diffeomorphic to $S^2\\times S^2$",
+            "There are two possibilities for $X$ up to homeomorphism",
+            "Nothing"
           ],
-          "answer": 3,
-          "explain": "$E_8$ is even, definite, and unimodular — Freedman produces a topological 4-manifold realising it, but Donaldson's theorem forbids any smooth structure (since $E_8$ is not diagonal over $\\mathbb{Z}$). The other choices are all smoothable: $\\mathbb{CP}^2$ has $Q=\\langle 1\\rangle$ (diagonal), $S^2\\times S^2$ has $Q=H$ (indefinite, so Donaldson does not apply), K3 has signature $-16$ but indefinite form $2(-E_8)\\oplus 3H$."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following are TRUE about smooth 4-manifolds (and false in every other dimension)?",
-          "choices": [
-            "There exist uncountably many smooth structures on $\\mathbb{R}^4$.",
-            "The smooth $h$-cobordism theorem fails: $h$-cobordant smooth simply-connected 4-manifolds need not be diffeomorphic.",
-            "Some closed simply-connected topological 4-manifolds carry no smooth structure.",
-            "Every closed orientable 4-manifold is parallelisable."
-          ],
-          "answer": [0, 1, 2],
-          "explain": "All three exotic-4 phenomena hold uniquely in dimension four: Taubes (uncountable smooth $\\mathbb{R}^4$s), Donaldson (smooth $h$-cobordism fails — $E(2,3)$ vs $E(1,1)$ etc.), and Freedman+Donaldson together (Freedman's $E_8$ manifold has no smooth structure). Parallelisability fails for $\\mathbb{CP}^2$ already (non-zero Stiefel–Whitney classes)."
+          "answer": 0,
+          "explain": "For an even form there is exactly one such manifold up to homeomorphism. The theorem does not speak about diffeomorphisms.",
+          "hint": "Does the theorem speak about continuous or about smooth maps?"
         }
       ]
     },
@@ -202,40 +300,112 @@
       "title": "Casson invariant and the Donaldson preview",
       "questions": [
         {
+          "type": "numeric",
+          "q": "For the trefoil $\\Delta(t)=t-1+\\frac1t$. What is $\\Delta''(1)$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The second derivative of $\\frac1t$ is $\\frac2{t^3}$, and the other terms give $0$."
+        },
+        {
           "type": "mcq",
-          "q": "The Casson invariant $\\lambda(\\Sigma)$ of a homology 3-sphere $\\Sigma$ is defined as half the algebraic count of which intersection?",
+          "q": "$\\lambda(M)=3$ for a homology sphere $M$. What do we know?",
           "choices": [
-            "Lagrangian intersection of $\\mathrm{SU}(2)$ representation varieties of two handlebodies in a Heegaard splitting",
-            "Intersection of $H_2$ with $H_1$ in $\\Sigma\\times[0,1]$",
-            "Algebraic count of fixed points of a generic diffeomorphism",
-            "Intersection product of two Seifert surfaces"
+            "$M=S^3$",
+            "$M$ is the border of a smooth 4-manifold with the homology of a point",
+            "The Rokhlin number of $M$ is $1$",
+            "The fundamental group of $M$ is trivial"
           ],
-          "answer": 0,
-          "explain": "Heegaard split $\\Sigma = H_+ \\cup_{F_g} H_-$. The irreducible $\\mathrm{SU}(2)$ representation varieties $\\mathcal{R}^{\\mathrm{irr}}(H_\\pm)$ embed as Lagrangian half-dimensional submanifolds of the symplectic moduli $\\mathcal{R}^{\\mathrm{irr}}(F_g)$ (Atiyah–Bott). For generic splittings their intersection is finite; $\\lambda$ counts these signed intersections, divided by 2 to convert from $\\mathrm{SU}(2)$ to $\\mathrm{SO}(3)$."
+          "answer": 2,
+          "explain": "$3$ is odd. In all the other cases the Rokhlin number would be $0$."
         },
         {
           "type": "numeric",
-          "q": "Casson's surgery formula: $\\lambda(\\Sigma_{+1}(K)) - \\lambda(\\Sigma) = \\frac{1}{2}\\Delta_K''(1)$. For the trefoil knot $K = 3_1$ in $S^3$, the Alexander polynomial is $\\Delta(t) = t - 1 + t^{-1}$, so $\\Delta''(1) = 2$. Compute $\\lambda(S^3_{+1}(3_1))$.",
-          "answer": 1,
-          "tol": 0,
-          "explain": "$\\lambda(S^3) = 0$. Surgery formula: $\\lambda(S^3_{+1}(3_1)) = 0 + \\tfrac{1}{2}\\cdot 2 = 1$. (Sign conventions vary by author; many normalisations give $\\lambda(\\Sigma(2,3,7)) = -1$ — the Brieskorn sphere $\\Sigma(2,3,7)$ is realised as $-1$-surgery on the right-handed trefoil. The surgery formula recovers this with the appropriate sign.)"
+          "q": "Surgery with the coefficient $\\frac13$ on the figure eight, whose $\\frac12\\Delta''(1)$ is $-1$. What is Casson's number?",
+          "answer": -3,
+          "tol": 0.001,
+          "explain": "$\\lambda=n\\cdot\\frac12\\Delta''(1)=3\\cdot(-1)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Surgery on a knot with $\\Delta_K=1$ gives $M$. What does Casson's number say?",
+          "choices": [
+            "$\\lambda(M)=0$, so $M=S^3$",
+            "$\\lambda(M)=n$",
+            "$\\lambda(M)=0$, but $M$ can still be different from $S^3$",
+            "Nothing is defined here"
+          ],
+          "answer": 2,
+          "explain": "The formula gives $0$. But the number $0$ does not prove that $M$ is $S^3$.",
+          "hint": "Does $\\lambda(M)=0$ imply that $M=S^3$?"
         },
         {
-          "type": "proof-completion",
-          "q": "Complete the chain that shows the Casson invariant refines the Rohlin invariant.",
-          "steps": [
-            "The Rohlin invariant $\\mu(\\Sigma)\\in\\mathbb{Z}/2$ is the signature mod 16 (divided by 8) of any spin 4-manifold bounding $\\Sigma$.",
-            "The Casson invariant $\\lambda(\\Sigma)\\in\\mathbb{Z}$ counts irreducible $\\mathrm{SU}(2)$ flat connections (with signs) in a Heegaard splitting.",
-            "Casson proved the congruence:"
-          ],
+          "type": "numeric",
+          "q": "$\\Delta_K(t)=1+a\\,(t-2+\\frac1t)$. What is Casson's number for $n=2$ and $a=5$?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$\\frac12\\Delta''(1)=a$, so $\\lambda=2\\cdot5$.",
+          "hint": "Compute the second derivative at $t=1$."
+        }
+      ]
+    },
+    "mcg-smooth": {
+      "title": "Smooth 4-manifolds",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "An even form has the signature $8$. Which closed simply connected 4-manifolds have it?",
           "choices": [
-            "$\\lambda(\\Sigma) \\equiv \\mu(\\Sigma) \\pmod{2}$",
-            "$\\lambda(\\Sigma) = \\mu(\\Sigma)$ exactly",
-            "$\\lambda(\\Sigma) \\equiv 0 \\pmod{2}$ always",
-            "$\\lambda(\\Sigma)$ is unrelated to $\\mu(\\Sigma)$"
+            "A topological one, but no smooth one",
+            "A smooth one",
+            "None at all",
+            "Exactly two smooth ones"
           ],
           "answer": 0,
-          "explain": "Casson's congruence: $\\lambda(\\Sigma) \\bmod 2 = \\mu(\\Sigma)\\in\\mathbb{Z}/2$. This was the first proof of triangulation-independence of the Rohlin invariant via gauge-theoretic / representation-variety methods, and it shows $\\lambda$ is a $\\mathbb{Z}$-valued lift of the older $\\mathbb{Z}/2$-invariant. Floer later refined this further into instanton homology, an entire graded abelian group whose Euler characteristic is $2\\lambda(\\Sigma)$."
+          "explain": "Freedman's theorem gives a topological manifold. By Rokhlin the signature of a smooth one is divisible by $16$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many blocks $H$ belong to the form of a K3 surface, next to two blocks $-E_8$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The rank is $2\\cdot8+3\\cdot2=22$, and the signature is $-16$."
+        },
+        {
+          "type": "mcq",
+          "q": "A closed simply connected smooth 4-manifold has a form with only positive values, except at $0$. What is the form?",
+          "choices": [
+            "$E_8$",
+            "A sum of blocks $H$",
+            "It can be any form with positive values",
+            "A sum of blocks $(+1)$"
+          ],
+          "answer": 3,
+          "explain": "This is the theorem of Donaldson from 1983."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Is there a closed simply connected smooth 4-manifold with the form $-E_8\\oplus(+1)$?",
+          "choices": [
+            "No, by Rokhlin's theorem",
+            "Yes, $\\mathbb{CP}^2\\#8\\,\\overline{\\mathbb{CP}^2}$",
+            "This is an open question",
+            "No, by Donaldson's theorem of 1983"
+          ],
+          "answer": 1,
+          "explain": "The form is odd and has values of both signs. Such a form is determined by its rank $9$ and its signature $-7$.",
+          "hint": "Is the form even?"
+        },
+        {
+          "type": "numeric",
+          "q": "An even form has the signature $-32$ and belongs to a closed simply connected smooth 4-manifold. How many blocks $H$ does it have at least, if the $\\frac{11}8$ conjecture is true?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "There are $4=2k$ blocks $-E_8$, so $k=2$ and $3k=6$.",
+          "hint": "How many blocks $-E_8$ give the signature $-32$?"
         }
       ]
     }
