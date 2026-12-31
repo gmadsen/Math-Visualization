@@ -2190,6 +2190,7 @@ async function pathwayCheck(page) {
   await page.locator('#pw-status [data-act="undo"]').click();
   await page.waitForTimeout(100);
   assert(/^0 of /.test(await progress()), `Undo did not restore the progress: "${await progress()}"`);
+  await pathwayUndoCheck(page);
 
   // A topic heading opens and closes its concepts.
   const head = page.locator('.pw-head').first();
@@ -2266,6 +2267,44 @@ async function pathwayCheck(page) {
   await terminus.click();
   const whys = await page.locator('.pw-terminus .pw-detail li').evaluateAll((ls) => ls.map((l) => !!l.querySelector('.pw-why')));
   assert(whys.length > 0 && whys.every(Boolean), `${whys.filter((w) => !w).length} of the goal's ${whys.length} prerequisites do not say what they are for`);
+}
+
+// "Mark as not mastered", Undo and a reload keep the record a concept had, at
+// each tier; a record another tab has changed in between is left alone. Ends
+// with nothing mastered and the page as it was before.
+async function pathwayUndoCheck(page) {
+  const url = page.url();
+  const id = await page.locator('.pw-terminus .pw-c').getAttribute('data-id');
+  const read = () => page.evaluate((k) => JSON.parse(localStorage.getItem('mvnb.progress.v1') || '{}')[k], id);
+  const write = (rec) => page.evaluate(([k, r]) => localStorage.setItem('mvnb.progress.v1', JSON.stringify(r ? { [k]: r } : {})), [id, rec]);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const unmark = async (rec) => {
+    await write(rec);
+    await load(page, url.replace(/[?#].*$/, '') + `?goal=${encodeURIComponent(id)}&selected=${encodeURIComponent(id)}`);
+    await page.locator('.pw-terminus [data-act="unknow"]').click();
+    assert((await read()) === undefined, `"Mark as not mastered" left ${JSON.stringify(await read())}`);
+  };
+  const undo = async () => {
+    await page.locator('#pw-status [data-act="undo"]').click();
+    return page.locator('#pw-status').innerText();
+  };
+  const at = 1700000000000;
+  for (const rec of [{ v1: true, hard: false, expert: false, at }, { v1: true, hard: true, expert: false, at }, { v1: true, hard: true, expert: true, at }]) {
+    await unmark(rec);
+    const said = await undo();
+    assert(/is as it was/.test(said), `after Undo the page says "${said}"`);
+    await load(page, page.url());
+    assert(same(await read(), rec), `after unmark, Undo and reload the record is ${JSON.stringify(await read())}, was ${JSON.stringify(rec)}`);
+    assert(await page.locator('.pw-terminus [data-act="unknow"]').isVisible(), 'after Undo and a reload the concept is not shown as mastered');
+  }
+  const newer = { v1: true, hard: false, expert: false, at: at + 1 };
+  await unmark({ v1: true, hard: true, expert: true, at });
+  await write(newer);
+  const said = await undo();
+  assert(/has changed since/.test(said), `Undo after another tab's change says "${said}"`);
+  assert(same(await read(), newer), `Undo overwrote another tab's record: ${JSON.stringify(await read())}`);
+  await write(null);
+  await load(page, url);
 }
 
 async function pathwayPhoneCheck(page) {
