@@ -1,0 +1,350 @@
+{
+  "topic": "real-algebraic-geometry",
+  "quizzes": {
+    "rag-roots": {
+      "title": "Counting real roots with Sturm’s chain",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "At $a$ a Sturm chain has the signs $-,+,-,+$, and at $b>a$ the signs $+,+,-,-$. How many different roots lie in $(a,b]$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "There are $3$ changes at $a$ and $1$ at $b$, and $3-1=2$.",
+          "hint": "Count the changes in each list."
+        },
+        {
+          "type": "mcq",
+          "q": "The chain of $x^2+1$ is $x^2+1,\\ 2x,\\ -1$. What are $V(-\\infty)$ and $V(+\\infty)$?",
+          "choices": [
+            "$2$ and $0$",
+            "$1$ and $0$",
+            "$1$ and $1$"
+          ],
+          "answer": 2,
+          "explain": "The signs are $+,-,-$ and $+,+,-$. The difference is $0$, since there is no real root.",
+          "hint": "Which sign has $2x$ far to the left?"
+        },
+        {
+          "type": "mcq",
+          "q": "A member in the middle of the chain is $0$ at $x$. Why does $V$ not change there?",
+          "choices": [
+            "Its two neighbours are $0$ too.",
+            "Its two neighbours have opposite signs.",
+            "Its two neighbours have the same sign."
+          ],
+          "answer": 1,
+          "explain": "From $P_{k-1}=Q\\,P_k-P_{k+1}$ with $P_k(x)=0$ we get $P_{k-1}(x)=-P_{k+1}(x)$.",
+          "hint": "Use the division with remainder."
+        }
+      ]
+    },
+    "rag-sets": {
+      "title": "Semialgebraic sets and their projections",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which of these subsets of $\\mathbb R$ is semialgebraic?",
+          "choices": [
+            "the set $\\{0\\}\\cup[1,2)$",
+            "the set $\\mathbb Q$ of rational numbers",
+            "the set $\\{1,\\tfrac12,\\tfrac13,\\dots\\}$"
+          ],
+          "answer": 0,
+          "explain": "On the line the semialgebraic sets are the finite unions of points and intervals.",
+          "hint": "Finitely many pieces?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the projection of the hyperbola $xy=1$ to the $x$-axis?",
+          "choices": [
+            "the line without $0$",
+            "the whole line",
+            "the half line $x>0$"
+          ],
+          "answer": 0,
+          "explain": "For $x\\ne0$ take $y=\\tfrac1x$. For $x=0$ there is no $y$. The hyperbola is closed, but its projection is not.",
+          "hint": "For which $x$ is there a $y$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the image of a semialgebraic set under a polynomial map semialgebraic?",
+          "choices": [
+            "Polynomial maps are one-to-one.",
+            "It is a projection of the graph.",
+            "The image is always closed."
+          ],
+          "answer": 1,
+          "explain": "The graph is semialgebraic, and the theorem of Tarski and Seidenberg applies.",
+          "hint": "Think of the graph of the map."
+        }
+      ]
+    },
+    "rag-decision": {
+      "title": "Deciding statements about real numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which condition on $b$ says the same as “for all real $x$ we have $x^2+bx+1>0$”?",
+          "choices": [
+            "$b^2\\lt4$",
+            "$b>0$",
+            "$b^2\\ge4$"
+          ],
+          "answer": 0,
+          "explain": "There must be no real root, so $b^2-4\\lt0$.",
+          "hint": "When does $x^2+bx+1$ have no real root?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many different real roots does $x^3-3x+2$ have?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$4\\cdot(-27)+27\\cdot4=0$. It is $(x-1)^2(x+2)$, with a double root at $1$.",
+          "hint": "Compute $4p^3+27q^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these fields is real closed?",
+          "choices": [
+            "the real algebraic numbers",
+            "the rational numbers",
+            "the complex numbers"
+          ],
+          "answer": 0,
+          "explain": "In $\\mathbb Q$ the number $2$ has no square root. The field $\\mathbb C$ has no order, since $-1$ is a square.",
+          "hint": "Does $2$ have a square root? Is there an order?"
+        }
+      ]
+    },
+    "rag-squares": {
+      "title": "Nonnegative polynomials and sums of squares",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A polynomial in two variables of degree $4$ is nowhere negative. Is it a sum of squares of polynomials?",
+          "choices": [
+            "only if it has no roots",
+            "yes, always",
+            "not always"
+          ],
+          "answer": 1,
+          "explain": "This is one of the three cases of Hilbert’s theorem.",
+          "hint": "Look at the list of the cases."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the smallest value of $M=x^4y^2+x^2y^4-3x^2y^2+1$?",
+          "answer": 0,
+          "tol": 1e-06,
+          "explain": "$M\\ge0$, and $M(1,1)=1+1-3+1=0$.",
+          "hint": "Try $x=y=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof for $M$ use real numbers?",
+          "choices": [
+            "in the product of the three terms",
+            "in the degree of $M$",
+            "in the fact that a sum of squares is $0$ only if each square is"
+          ],
+          "answer": 2,
+          "explain": "Over $\\mathbb C$ squares can cancel, as in $1^2+i^2=0$.",
+          "hint": "What is different over $\\mathbb C$?"
+        }
+      ]
+    },
+    "rag-hilbert17": {
+      "title": "Hilbert’s seventeenth problem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What did Artin prove?",
+          "choices": [
+            "Every nonnegative polynomial is a sum of squares of polynomials.",
+            "Every nonnegative polynomial is a sum of squares of fractions of polynomials.",
+            "Every polynomial is a difference of two squares."
+          ],
+          "answer": 1,
+          "explain": "The first statement is false for $M$.",
+          "hint": "Think of the formula for $M$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof, at which point of $L^n$ does $P$ have a negative value?",
+          "choices": [
+            "at the point $(0,\\dots,0)$",
+            "at a point with rational coordinates",
+            "at the point whose coordinates are the variables $x_1,\\dots,x_n$"
+          ],
+          "answer": 2,
+          "explain": "$P(x_1,\\dots,x_n)$ is the element $P$ itself, and it is negative in the chosen order.",
+          "hint": "Which elements does $L$ contain for sure?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many squares of fractions are enough for every nonnegative polynomial in $3$ variables, by Pfister’s theorem?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "$2^3=8$, for every degree.",
+          "hint": "The number depends only on the number of variables."
+        }
+      ]
+    },
+    "rag-certificates": {
+      "title": "The Positivstellensatz",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "All three identities are true. Which one shows in the form of the Positivstellensatz that $x^2+2=0$ has no real solution?",
+          "choices": [
+            "$1=\\tfrac12(x^2+2)-\\tfrac12x^2$",
+            "$x^2=(x^2+2)-2$",
+            "$-1=\\tfrac12x^2-\\tfrac12(x^2+2)$"
+          ],
+          "answer": 2,
+          "explain": "It writes $-1$ as a sum of squares plus a multiple of $x^2+2$. The others do not have $-1$ alone on one side.",
+          "hint": "On the left there must be $-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does an identity of this kind prove that there is no solution?",
+          "choices": [
+            "At a solution the right side would be $1$.",
+            "At a solution the right side would be at least $0$.",
+            "It shows that the $g_i$ have no common factor."
+          ],
+          "answer": 1,
+          "explain": "The $f_i$ are $0$ there, and $\\sigma_I\\,g_I\\ge0$. But the left side is $-1$.",
+          "hint": "Put a solution into the identity."
+        },
+        {
+          "type": "mcq",
+          "q": "On a bounded set $S$ a polynomial $P$ is nowhere negative, but it is $0$ at some points. What does Schmüdgen’s theorem say about it?",
+          "choices": [
+            "nothing about $P$, but $P+\\tfrac1{100}$ has such a form",
+            "$P=\\sum_I\\sigma_I\\,g_I$",
+            "$P$ is a sum of squares of polynomials"
+          ],
+          "answer": 0,
+          "explain": "The theorem needs $P>0$ on $S$. The example $1-x^2$ shows that this matters.",
+          "hint": "Read the condition on $P$ again."
+        }
+      ]
+    },
+    "rag-optimization": {
+      "title": "Minima by sums of squares",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "For which number $t$ is $x^4+2x^2+1=(x^2+t)^2$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$(x^2+1)^2=x^4+2x^2+1$.",
+          "hint": "Compare the coefficients of $x^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $m$ be the largest number for which $P-m$ is a sum of squares. How does $m$ compare with the smallest value of $P$?",
+          "choices": [
+            "It is never larger.",
+            "It is never smaller.",
+            "They are always equal."
+          ],
+          "answer": 0,
+          "explain": "A sum of squares proves $P\\ge m$. With more variables $m$ can be too small, or there may be no $m$ at all.",
+          "hint": "What does a sum of squares prove?"
+        },
+        {
+          "type": "mcq",
+          "q": "For the polynomial of the figure, why does the best bound reach the true minimum?",
+          "choices": [
+            "because $P$ has only one lowest point",
+            "because its degree is even",
+            "because it has only one variable"
+          ],
+          "answer": 2,
+          "explain": "In one variable $P-\\min P$ is nowhere negative, so it is a sum of squares.",
+          "hint": "Use the theorem of Hilbert."
+        }
+      ]
+    },
+    "rag-ovals": {
+      "title": "Ovals of real curves",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "At most how many loops does a smooth curve of degree $5$ have in the real projective plane?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{4\\cdot3}2+1=7$.",
+          "hint": "Use Harnack’s theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "A curve of degree $6$ has $11$ ovals. One of them contains $3$ others, and the other $7$ lie outside of it and of each other. Is this possible?",
+          "choices": [
+            "No, since $p-n=8-3=5$.",
+            "Yes, since $11$ ovals are allowed.",
+            "Yes, but only for one curve."
+          ],
+          "answer": 0,
+          "explain": "$p-n$ must leave the remainder $1$ when divided by $8$.",
+          "hint": "Use the law modulo $8$ with $k=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "A smooth curve of odd degree in the real projective plane: what do we know for sure?",
+          "choices": [
+            "It may be empty.",
+            "It has a loop that is not an oval.",
+            "All its loops are ovals."
+          ],
+          "answer": 1,
+          "explain": "Every line meets it, since a real polynomial of odd degree has a real root. One loop is not an oval.",
+          "hint": "Think of a line, the case $d=1$."
+        }
+      ]
+    },
+    "rag-tame": {
+      "title": "O-minimal geometry",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which function cannot belong to an o-minimal family, if it is taken on all of $\\mathbb R$?",
+          "choices": [
+            "$e^x$",
+            "$x^3-x$",
+            "$\\sin x$"
+          ],
+          "answer": 2,
+          "explain": "Its zeros $\\pi\\mathbb Z$ would be a set in the family with infinitely many separate points.",
+          "hint": "Look at the zeros."
+        },
+        {
+          "type": "mcq",
+          "q": "On which space does the definition of o-minimality put its condition?",
+          "choices": [
+            "on the plane $\\mathbb R^2$",
+            "on all $\\mathbb R^n$",
+            "on the line $\\mathbb R$"
+          ],
+          "answer": 2,
+          "explain": "The good behaviour in all other dimensions is then a theorem.",
+          "hint": "Read the last sentence of the definition."
+        },
+        {
+          "type": "mcq",
+          "q": "A function $f:\\mathbb R\\to\\mathbb R$ belongs to an o-minimal family. What is always true?",
+          "choices": [
+            "$f$ is continuous everywhere.",
+            "$f$ is continuous except at finitely many points.",
+            "$f$ is a polynomial on each of finitely many intervals."
+          ],
+          "answer": 1,
+          "explain": "A step function is semialgebraic and not continuous, and $e^x$ belongs to an o-minimal family.",
+          "hint": "Test the statements with $e^x$ and with a step function."
+        }
+      ]
+    }
+  }
+}
