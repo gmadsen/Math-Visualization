@@ -1742,6 +1742,28 @@ function proofStep(shown, step = 3) {
 // rendered KaTeX on the page.
 const META_PAGES = [
   {
+    // The cheatsheet's search: only sections with a match stay, here and in the rail, and a command copies itself.
+    page: 'latex-cheatsheet.html',
+    katex: true,
+    check: async (page) => {
+      const shown = () => page.evaluate(() => [...document.querySelectorAll('section.cat')].filter((s) => s.offsetParent).map((s) => s.id).join());
+      const rail = () => page.locator('aside.sidetoc a[href^="#"]:visible').count();
+      const all = await rail();
+      await page.locator('#cheat-search').fill('mathbb');
+      assert(await shown() === 'fonts' && await rail() === 1, `searching mathbb shows "${await shown()}" and ${await rail()} links in the rail`);
+      const row = await page.locator('table.macros tr:visible .copy').first().boundingBox();
+      assert(row.y > 0 && row.y < 720, `the first match is at ${Math.round(row.y)} px`);
+      await page.locator('table.macros .copy:visible').nth(1).focus();
+      await page.keyboard.press('Enter');
+      await page.locator('#cheat-said.on').filter({ hasText: '\\Bbb{R}' }).waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('Enter on a command said nothing about copying it'); });
+      await page.locator('#cheat-search').fill('zzz');
+      assert(await page.locator('main button:visible', { hasText: 'Show all' }).count() === 1, 'no match does not offer exactly one way back');
+      await page.locator('#cheat-none button').click();
+      assert((await shown()).split(',').length === 10 && await rail() === all, 'the sections did not come back');
+    },
+  },
+  {
     // Themes: titles in full with their maths set, and the address, the open theme and the focus kept together.
     page: 'tags.html',
     check: async (page) => {
