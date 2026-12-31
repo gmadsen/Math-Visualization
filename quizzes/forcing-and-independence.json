@@ -6,34 +6,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the standard convention $p\\le q$ in a forcing poset $\\mathbb P$ means:",
+          "q": "$p$ and $q$ are strings of bits, and $q\\le p$. What does this mean?",
           "choices": [
-            "$p$ is a weaker condition than $q$ (less information)",
-            "$p$ is a stronger condition than $q$ (more information, narrower)",
-            "$p$ and $q$ are incompatible",
-            "$p$ extends $q$ as a set"
+            "$q$ is shorter than $p$.",
+            "$q$ is a beginning of $p$.",
+            "$p$ is a beginning of $q$.",
+            "$p$ and $q$ have the same length."
           ],
-          "answer": 1,
-          "explain": "By the Cohen/Kunen convention, $p\\le q$ means $p$ extends $q$ — $p$ has more information and rules out more of the unknown object. Some authors flip the order; we follow the standard 'going down means stronger'."
+          "answer": 2,
+          "explain": "$q$ is an extension of $p$. It says at least as much."
         },
         {
           "type": "mcq",
-          "q": "A subset $D\\subseteq\\mathbb P$ is dense iff:",
+          "q": "Which set of strings is dense?",
           "choices": [
-            "Every two conditions in $D$ are comparable.",
-            "$D$ is closed under taking weaker conditions.",
-            "For every $p\\in\\mathbb P$ there is $q\\le p$ with $q\\in D$.",
-            "$D$ is closed under intersections."
+            "The strings with at most $5$ bits",
+            "The strings that begin with $1$",
+            "The strings that end with $1$",
+            "The strings without any $0$"
           ],
           "answer": 2,
-          "explain": "Density is exactly the property that every condition can be extended into $D$. Each dense set encodes a question we want answered; meeting it is committing to an answer."
+          "explain": "To each string we can add a $1$. The string $0$ has no extension in the second or the fourth set, and long strings have none in the first one."
         },
         {
-          "type": "numeric",
-          "q": "In Cohen forcing $2^{<\\omega}$ (finite binary strings ordered by extension), how many immediate successors $q\\le p$ does any condition $p$ of length $n$ have at length $n+1$?",
-          "answer": 2,
-          "tol": 0,
-          "explain": "Each finite string $p$ extends in two ways: append 0 or append 1. So the poset is the infinite binary tree growing downward."
+          "type": "mcq",
+          "q": "Which two strings are compatible?",
+          "choices": [
+            "$01$ and $0101$",
+            "$01$ and $10$",
+            "$0$ and $1$",
+            "$110$ and $111$"
+          ],
+          "answer": 0,
+          "explain": "$01$ is a beginning of $0101$, so $0101$ is a common extension."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$D$ is a dense set, and $E$ contains $D$. What about $E$?",
+          "choices": [
+            "It is dense only if it is finite.",
+            "It is never dense.",
+            "We cannot say anything.",
+            "It is dense."
+          ],
+          "answer": 3,
+          "explain": "Each condition has an extension in $D$, and this one lies in $E$.",
+          "hint": "Where do you find an extension in $E$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Is the common part of two dense sets always dense?",
+          "choices": [
+            "Yes, for all dense sets",
+            "No: the strings of even length and the strings of odd length are dense, but they have no common element.",
+            "No: a common part is always finite.",
+            "Yes, but only for strings"
+          ],
+          "answer": 1,
+          "explain": "It is dense if both sets contain all extensions of their elements. This was the case for $D_1$ and $D_2$ in the figure.",
+          "hint": "Try sets that depend on the length of a string."
+        },
+        {
+          "type": "mcq",
+          "q": "$D$ is <em>not</em> dense. What follows?",
+          "choices": [
+            "$D$ is empty.",
+            "Some condition $p$ has no extension in $D$.",
+            "No condition has an extension in $D$.",
+            "$D$ is finite."
+          ],
+          "answer": 1,
+          "explain": "This is the negation of “every condition has an extension in $D$”.",
+          "hint": "Write down the negation of the definition."
         }
       ]
     },
@@ -42,39 +88,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An $M$-generic filter $G\\subseteq\\mathbb P$ is required to:",
+          "q": "A filter in the order of strings contains $0110$. Which string must it contain, too?",
           "choices": [
-            "Meet every dense subset $D\\subseteq\\mathbb P$ (whether or not $D\\in M$).",
-            "Meet every dense subset $D\\in M$.",
-            "Meet every chain in $\\mathbb P$.",
-            "Be definable inside $M$."
+            "$0111$",
+            "$01101$",
+            "$1$",
+            "$01$"
           ],
-          "answer": 1,
-          "explain": "Genericity is relative to the ground model: $G$ must meet every dense set that $M$ can see. Since $M$ is countable, only countably many dense sets need to be met, and a generic $G$ exists by a Baire-category-style diagonalization outside $M$."
+          "answer": 3,
+          "explain": "It is a beginning of $0110$. The filter need not contain $01101$, and it cannot contain $1$ or $0111$."
         },
         {
           "type": "mcq",
-          "q": "Why does the ground model $M$ usually need to be countable for the forcing construction?",
+          "q": "When is a filter $G$ generic over $M$?",
           "choices": [
-            "Because uncountable models cannot satisfy ZFC.",
-            "So that the family of dense subsets in $M$ is countable, letting us build $G$ by enumerating them.",
-            "Because $\\mathbb P$ must be finite.",
-            "To avoid the axiom of choice."
-          ],
-          "answer": 1,
-          "explain": "Countability of $M$ ensures only countably many dense sets in $M$, so a filter meeting all of them is built by induction along an $\\omega$-enumeration. Löwenheim–Skolem produces such a countable model."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following best describes $M[G]$?",
-          "choices": [
-            "The smallest transitive model of ZFC containing $M\\cup\\{G\\}$.",
-            "The set $M\\cup\\{G\\}$.",
-            "An elementary extension of $M$.",
-            "An inner model of $M$."
+            "If it meets every dense set that is an element of $M$",
+            "If it is an element of $M$",
+            "If it meets every dense set that exists",
+            "If it contains all conditions"
           ],
           "answer": 0,
-          "explain": "$M[G]$ is built by interpreting $\\mathbb P$-names from $M$ using $G$. It is transitive, contains $M$ and $G$, satisfies ZFC, and is the smallest such model — every step is forced from data already in $M$."
+          "explain": "Only the dense sets in $M$ count."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof that generic filters exist use that $M$ is countable?",
+          "choices": [
+            "The conditions are finite.",
+            "The filter is countable.",
+            "The dense sets in $M$ can be listed as $D_0,D_1,D_2,\\dots$",
+            "Nowhere"
+          ],
+          "answer": 2,
+          "explain": "In step $n$ we go into $D_n$. After all these steps each dense set of $M$ has had its turn."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\mathbb P$ has only one condition $\\mathbb 1$. What is a generic filter, and is it in $M$?",
+          "choices": [
+            "There is no generic filter.",
+            "$G$ is empty and in $M$.",
+            "$G=\\{\\mathbb 1\\}$, and it is in $M$.",
+            "$G=\\{\\mathbb 1\\}$, and it is not in $M$."
+          ],
+          "answer": 2,
+          "explain": "The theorem that $G$ is new needs two incompatible extensions of each condition. Here nothing new is added.",
+          "hint": "Which filters are there? Does the theorem on new filters apply?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the value of the name $\\{(\\sigma,p)\\}$ if $p\\notin G$?",
+          "choices": [
+            "The empty set",
+            "$\\{\\sigma_G\\}$",
+            "$p$",
+            "It has no value."
+          ],
+          "answer": 0,
+          "explain": "$\\sigma_G$ is only put in if $p\\in G$.",
+          "hint": "Read the pair $(\\sigma,p)$ as a plan."
+        },
+        {
+          "type": "mcq",
+          "q": "$M$ is countable. But “there is an uncountable set” is true in $M$. How can this be?",
+          "choices": [
+            "$M$ is not a model of ZFC.",
+            "Cantor's theorem does not hold in $M$.",
+            "One of the two statements is false.",
+            "A function that lists the elements of this set exists, but it is not in $M$."
+          ],
+          "answer": 3,
+          "explain": "“Uncountable” means in $M$: in $M$ there is no such function.",
+          "hint": "What does “countable” say about functions?"
         }
       ]
     },
@@ -83,39 +170,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The truth lemma asserts that for any sentence $\\varphi$ in the forcing language and $M$-generic $G$:",
+          "q": "$p\\Vdash\\varphi$, and $q$ is an extension of $p$. What follows?",
           "choices": [
-            "$M[G]\\models\\varphi$ iff every $p\\in\\mathbb P$ forces $\\varphi$.",
-            "$M[G]\\models\\varphi$ iff some $p\\in G$ forces $\\varphi$.",
-            "$M[G]\\models\\varphi$ iff $\\varphi$ holds in $M$.",
-            "$M[G]\\models\\varphi$ iff no $p\\in\\mathbb P$ forces $\\neg\\varphi$."
+            "$q\\Vdash\\lnot\\varphi$",
+            "$q\\Vdash\\varphi$",
+            "$q$ does not decide $\\varphi$.",
+            "$p=q$"
           ],
           "answer": 1,
-          "explain": "The truth lemma: a statement holds in $M[G]$ exactly when some condition in the generic filter forces it. The forcing relation is definable inside $M$, so $M$ controls the truth in $M[G]$ from below."
+          "explain": "A generic filter that contains $q$ contains $p$ too."
         },
         {
           "type": "mcq",
-          "q": "Which of these is a key property of the forcing relation $\\Vdash$?",
+          "q": "What does the truth lemma say?",
           "choices": [
-            "It is undefinable in $M$.",
-            "It is monotone: if $p\\Vdash\\varphi$ and $q\\le p$ then $q\\Vdash\\varphi$.",
-            "It is decidable for every $p$ and $\\varphi$.",
-            "It is the same as classical truth."
+            "If $\\varphi$ is true in $M$, then it is true in $M[G]$.",
+            "If $\\varphi$ is true in $M[G]$, then some condition in $G$ forces it.",
+            "Each condition decides each statement.",
+            "$M$ contains $G$."
           ],
           "answer": 1,
-          "explain": "Forcing is monotone (downward): a stronger condition forces everything its predecessor forced. It is also definable inside $M$ (a key technical theorem of Cohen), so $M$ recognises which conditions force what."
+          "explain": "Every truth in the new world has a reason in $G$."
         },
         {
           "type": "mcq",
-          "q": "Which fact about $\\Vdash$ explains why $M[G]$ satisfies ZFC?",
+          "q": "$r$ is the new sequence of bits. What does the empty condition force?",
           "choices": [
-            "Every ZFC axiom is forced by the maximal element $\\mathbb 1\\in\\mathbb P$.",
-            "$M[G]$ is identical to $M$.",
-            "$G$ is itself a ZFC axiom.",
-            "Forcing is a meta-theory argument that bypasses ZFC."
+            "$r$ begins with $0$.",
+            "$r$ contains only finitely many zeros.",
+            "Nothing at all",
+            "$1111$ occurs somewhere in $r$."
+          ],
+          "answer": 3,
+          "explain": "The strings in which $1111$ occurs are dense."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$p$ does not force $\\varphi$. Which statement is true?",
+          "choices": [
+            "Some extension of $p$ forces $\\lnot\\varphi$.",
+            "No extension of $p$ forces $\\varphi$.",
+            "$p$ forces $\\lnot\\varphi$.",
+            "$\\varphi$ is false in every $M[G]$."
           ],
           "answer": 0,
-          "explain": "One proves in $M$ that $\\mathbb 1\\Vdash\\sigma$ for each ZFC axiom $\\sigma$; by the truth lemma each axiom holds in $M[G]$. So $M[G]\\models$ ZFC for any generic $G$."
+          "explain": "There is a generic $G$ with $p\\in G$ in which $\\varphi$ is false. By the truth lemma some $q\\in G$ forces $\\lnot\\varphi$, and a common extension of $p$ and $q$ is as we want.",
+          "hint": "There is a generic filter that contains $p$ and makes $\\varphi$ false. Use the truth lemma."
+        },
+        {
+          "type": "mcq",
+          "q": "Can $\\varphi$ and $\\lnot\\varphi$ be forced by two compatible conditions?",
+          "choices": [
+            "Yes, always",
+            "Yes, if both are long",
+            "No, since a common extension would force both",
+            "No, since only one condition decides $\\varphi$"
+          ],
+          "answer": 2,
+          "explain": "In a generic $G$ with this common extension both would be true.",
+          "hint": "Look at a common extension."
+        },
+        {
+          "type": "mcq",
+          "q": "Which condition decides whether the first $1$ of $r$ is at an odd place, but not what $r$ has at place $4$? (Places count from $0$.)",
+          "choices": [
+            "$0000$",
+            "$00010$",
+            "$01$",
+            "$00000$"
+          ],
+          "answer": 2,
+          "explain": "In $01$ the first $1$ is at place $1$, and place $4$ is open. $00010$ also decides place $4$, and the strings without a $1$ do not decide the first statement.",
+          "hint": "The string must contain a $1$ and be short."
         }
       ]
     },
@@ -124,39 +252,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In Cohen forcing $\\mathbb P=2^{<\\omega}$, the generic filter $G$ produces:",
+          "q": "How do we get the new sequence $r$ from $G$?",
           "choices": [
-            "A new countable ordinal not in $M$.",
-            "A single new real $r_G\\in 2^\\omega$, the union of all conditions in $G$.",
-            "A new uncountable cardinal.",
-            "A copy of $M$."
+            "It is the longest string in $G$.",
+            "It is any string outside of $G$.",
+            "All strings in $G$ are beginnings of $r$, and together they give $r$.",
+            "We write all strings of $G$ one after another."
           ],
-          "answer": 1,
-          "explain": "$G$ is a chain of finite binary strings cofinal in length, and $r_G=\\bigcup G\\in 2^\\omega$ is a single new infinite binary sequence — the Cohen real. It is not in $M$ because its membership is decided dense-set by dense-set."
+          "answer": 2,
+          "explain": "Any two of them are compatible, and they are arbitrarily long."
         },
         {
           "type": "mcq",
-          "q": "Why is $r_G$ guaranteed not to be any specific real $s\\in 2^\\omega$ from $M$?",
+          "q": "$s$ is a sequence in $M$. Why is $r\\ne s$?",
           "choices": [
-            "Because $G$ is uncountable.",
-            "Because the set $D_s=\\{p\\in\\mathbb P: p\\text{ disagrees with }s\\text{ at some bit}\\}$ is dense in $M$, and $G$ meets it.",
-            "Because Cohen forcing collapses cardinals.",
-            "Because the axiom of choice fails in $M[G]$."
+            "The strings that differ from $s$ somewhere form a dense set in $M$.",
+            "$s$ is finite.",
+            "$r$ begins with $1$, and $s$ with $0$.",
+            "$r$ is longer than $s$."
           ],
-          "answer": 1,
-          "explain": "For each $s\\in (2^\\omega)^M$, the set of conditions disagreeing with $s$ is dense (extend $p$ by flipping the next bit). Genericity forces $r_G$ to differ from $s$ — so $r_G\\ne s$ for every old real."
+          "answer": 0,
+          "explain": "$G$ meets this set, so a beginning of $r$ differs from $s$."
+        },
+        {
+          "type": "numeric",
+          "q": "$s$ begins with $1,0,1,1$. How many strings with exactly $4$ bits differ from $s$ at some place?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "There are $16$ strings with four bits, and only $1011$ does not differ."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is true about the places at which $r$ has a $1$?",
+          "choices": [
+            "There are infinitely many, and also infinitely many places with a $0$.",
+            "They are exactly the even places.",
+            "There are only finitely many.",
+            "Every second place, on average, in each beginning"
+          ],
+          "answer": 0,
+          "explain": "For each $n$ the strings with at least $n$ ones are dense, and the same holds for zeros. A rule about each beginning could be broken by an extension.",
+          "hint": "Which sets of strings are dense?"
         },
         {
           "type": "mcq",
-          "q": "The product Cohen forcing $\\operatorname{Fn}(\\aleph_2\\times\\omega,2)$ — finite partial functions — is used to:",
+          "q": "Let $t$ be the sequence that has $0$ where $r$ has $1$, and $1$ where $r$ has $0$. Is $t$ in $M$?",
           "choices": [
-            "Collapse $\\aleph_1$ to be countable.",
-            "Add $\\aleph_2$ many distinct generic reals while preserving cardinals.",
-            "Force CH.",
-            "Add a single new ordinal."
+            "Yes, since it is not $r$",
+            "It depends on $G$.",
+            "Yes, since it is simple",
+            "No, since otherwise $r$ would be in $M$, too"
+          ],
+          "answer": 3,
+          "explain": "From $t$ one gets $r$ back in the same way, and $M$ is closed under such constructions.",
+          "hint": "How do we get $r$ from $t$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there no filter that meets <em>all</em> dense sets of strings, also those outside of $M$?",
+          "choices": [
+            "There are only finitely many strings.",
+            "Its sequence $r$ would have to differ from $r$ itself.",
+            "Dense sets outside of $M$ are empty.",
+            "Such a filter would be in $M$."
           ],
           "answer": 1,
-          "explain": "Cohen's product forcing adds $\\aleph_2$ mutually distinct generic reals indexed by $\\aleph_2$. The countable chain condition (ccc) ensures no cardinal is collapsed, so $\\aleph_2^M=\\aleph_2^{M[G]}$ and $2^{\\aleph_0}\\ge\\aleph_2$ in the extension."
+          "explain": "The strings that differ from $r$ are dense. A filter that meets this set does not belong to $r$.",
+          "hint": "Take $s=r$ in the proof that $r$ is new."
         }
       ]
     },
@@ -165,34 +329,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Cohen's 1963 result establishes:",
+          "q": "What is a condition in the order that adds $\\aleph_2$ new sequences?",
           "choices": [
-            "ZFC proves CH.",
-            "ZFC proves $\\neg$CH.",
-            "ZFC does not prove $\\neg$CH (so CH is consistent).",
-            "ZFC does not prove CH (so $\\neg$CH is consistent)."
+            "An infinite sequence of bits",
+            "A table in which finitely many cells are filled with bits",
+            "A cardinal",
+            "A table that is completely filled"
           ],
-          "answer": 3,
-          "explain": "Forcing produces a model of ZFC + $\\neg$CH, so $\\neg$CH is consistent with ZFC; equivalently, ZFC does not prove CH. Combined with Gödel's earlier consistency of CH, CH is independent of ZFC."
+          "answer": 1,
+          "explain": "Each condition is a finite piece of information."
         },
         {
           "type": "mcq",
-          "q": "Which pair of authors completes the independence proof of CH?",
+          "q": "Why must we show that $\\aleph_2$ of $M$ is still $\\aleph_2$ in $M[G]$?",
           "choices": [
-            "Gödel (CH consistent via $L$) and Cohen ($\\neg$CH consistent via forcing)",
-            "Cantor and Hilbert",
-            "Zermelo and Fraenkel",
-            "Skolem and Löwenheim"
+            "It is not necessary.",
+            "$M[G]$ has fewer sets than $M$.",
+            "$M[G]$ has other ordinals.",
+            "$M[G]$ has new functions, and one of them could make this cardinal smaller."
           ],
-          "answer": 0,
-          "explain": "Gödel built the constructible universe $L$ in 1940 and showed $L\\models$ ZFC + GCH, giving Con(ZFC + CH). Cohen invented forcing in 1963 to build a model of ZFC + $\\neg$CH. Together: independence."
+          "answer": 3,
+          "explain": "Otherwise we would only know that there are many old names of numbers, but not that there are $\\aleph_2$ real numbers."
         },
         {
-          "type": "numeric",
-          "q": "In Cohen's original $\\neg$CH model, what is the value of $2^{\\aleph_0}$ as an aleph index? (Answer the subscript: $2^{\\aleph_0}=\\aleph_n$, give $n$.)",
+          "type": "mcq",
+          "q": "Which set of strings is an antichain?",
+          "choices": [
+            "$\\{00,01,1\\}$",
+            "$\\{1,10\\}$",
+            "$\\{0,01,011\\}$",
+            "$\\{0,1,11\\}$"
+          ],
+          "answer": 0,
+          "explain": "No string is a beginning of another one. In the other sets some string is."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Suppose that ZFC is free of contradictions. What do the results of Gödel and Cohen show together?",
+          "choices": [
+            "CH is true.",
+            "CH is false.",
+            "ZFC proves neither CH nor its negation.",
+            "CH is neither true nor false in any model."
+          ],
           "answer": 2,
-          "tol": 0,
-          "explain": "Cohen forced $\\aleph_2$ many new reals while preserving cardinals, so the continuum becomes $\\aleph_2$ in the extension. Subsequent work (Solovay, Easton) shows $2^{\\aleph_0}$ can be any cardinal of uncountable cofinality."
+          "explain": "In each model CH is true or false. But there are models of both kinds.",
+          "hint": "What is true in all models can be proved. What about CH?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof that cardinals are kept use the ccc?",
+          "choices": [
+            "$G$ is countable.",
+            "There are only countably many conditions.",
+            "For each argument there are only countably many possible values.",
+            "The function is in $M$."
+          ],
+          "answer": 2,
+          "explain": "Conditions that force different values are incompatible. So they form an antichain, and it is countable.",
+          "hint": "What can you say about conditions that force different values of $f(x)$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The conditions are now finite lists of countable ordinals, and an extension continues the list. A generic filter gives a function from $\\mathbb N$ to $\\aleph_1$ of $M$. What happens?",
+          "choices": [
+            "Each countable ordinal of $M$ occurs in the list, so $\\aleph_1$ of $M$ becomes countable.",
+            "Nothing changes, since the ccc holds.",
+            "The function is in $M$.",
+            "There is no generic filter."
+          ],
+          "answer": 0,
+          "explain": "For each $\\alpha$ the lists that contain $\\alpha$ are dense. The ccc fails here: the lists with one entry form an uncountable antichain.",
+          "hint": "Which lists are dense: those that contain a given ordinal $\\alpha$?"
         }
       ]
     },
@@ -201,39 +411,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is independent of ZFC?",
+          "q": "A statement is independent of ZFC. What does this mean?",
           "choices": [
-            "The axiom of pairing.",
-            "Existence of $\\mathbb R$.",
-            "The Suslin hypothesis (every ccc complete dense linear order without endpoints is order-isomorphic to $\\mathbb R$).",
-            "Commutativity of ordinal addition."
+            "It does not speak about sets.",
+            "It is false.",
+            "Nobody knows whether it is true.",
+            "Neither the statement nor its negation can be proved from ZFC."
           ],
-          "answer": 2,
-          "explain": "Jensen showed $V=L$ implies $\\neg$SH (a Suslin tree exists), while Solovay–Tennenbaum forced SH using finite-support iterated ccc forcing. So SH is independent of ZFC."
+          "answer": 3,
+          "explain": "This is a theorem about proofs, not a lack of knowledge."
         },
         {
           "type": "mcq",
-          "q": "Martin's axiom (MA) is best described as:",
+          "q": "Why does Martin's axiom say nothing new if CH is true?",
           "choices": [
-            "A theorem of ZFC.",
-            "A weakening of CH consistent with $\\neg$CH that says ccc forcings of size $<2^{\\aleph_0}$ admit generic-like filters meeting any small family of dense sets.",
-            "An equivalent of the axiom of choice.",
-            "A large-cardinal axiom."
+            "Then there are no dense sets.",
+            "Then fewer than $2^{\\aleph_0}$ means at most countably many, and for these we can prove it.",
+            "Then every order has the ccc.",
+            "Then all functions are equal."
           ],
           "answer": 1,
-          "explain": "MA says: for any ccc poset $\\mathbb P$ and family $\\mathcal D$ of $<2^{\\aleph_0}$ dense sets, a filter meeting all of $\\mathcal D$ exists. Solovay–Tennenbaum (1971) forced MA + $\\neg$CH; under CH it is automatic but uninformative."
+          "explain": "Under CH the cardinals below $2^{\\aleph_0}=\\aleph_1$ are at most $\\aleph_0$."
         },
         {
           "type": "mcq",
-          "q": "Laver's indestructibility theorem (1978) shows:",
+          "q": "$f(n)=n$ and $g(n)=20$ for all $n$. Which statement is true?",
           "choices": [
-            "Every supercompact cardinal collapses under any forcing.",
-            "Supercompactness can be made indestructible under a class of further forcings via a 'Laver preparation' iteration.",
-            "ZFC is inconsistent if a supercompact exists.",
-            "Forcing cannot change large cardinals."
+            "$g$ is eventually larger than $f$.",
+            "Neither is eventually larger than the other one.",
+            "Both are eventually larger than the other one.",
+            "$f$ is eventually larger than $g$."
+          ],
+          "answer": 3,
+          "explain": "For $n\\gt20$ we have $f(n)\\gt g(n)$. The first $21$ places do not matter."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why can we not allow $2^{\\aleph_0}$ dense sets in Martin's axiom?",
+          "choices": [
+            "There are not that many dense sets.",
+            "For each sequence $s$ of bits take the strings that differ from $s$. A filter that meets all these and is arbitrarily long would give a sequence that is different from all sequences.",
+            "Then CH would be true.",
+            "Then the ccc would fail."
           ],
           "answer": 1,
-          "explain": "Laver showed that after a suitable preparatory forcing, a supercompact cardinal $\\kappa$ remains supercompact in any further $<\\kappa$-directed-closed forcing extension. This is the template for many large-cardinal indestructibility results."
+          "explain": "There are $2^{\\aleph_0}$ sequences $s$, so this family is too large.",
+          "hint": "Think of the sets $D_s$ in section 4."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof about functions: why are two conditions with the same list of values compatible?",
+          "choices": [
+            "They have the same promises.",
+            "One of them is an extension of the other one.",
+            "The list is empty.",
+            "We keep the list and put both sets of promises together."
+          ],
+          "answer": 3,
+          "explain": "No new value is added, so no promise can be broken.",
+          "hint": "Build a common extension without a new value."
+        },
+        {
+          "type": "mcq",
+          "q": "MA holds and $2^{\\aleph_0}=\\aleph_5$. A family has $\\aleph_3$ functions $\\mathbb N\\to\\mathbb N$. What follows?",
+          "choices": [
+            "Some $g$ is eventually larger than each of them.",
+            "Some $g$ is larger than each of them at every place.",
+            "The family contains all functions.",
+            "Nothing, since $\\aleph_3$ is uncountable"
+          ],
+          "answer": 0,
+          "explain": "$\\aleph_3$ is less than $2^{\\aleph_0}$. But at the place $0$ the functions may have arbitrarily large values, so we need the exceptions.",
+          "hint": "Compare the size of the family with $2^{\\aleph_0}$."
         }
       ]
     }

@@ -8,42 +8,42 @@
       "title": "Partitions, Young diagrams & tableaux",
       "anchor": "tableaux",
       "prereqs": ["ec-partition-theory"],
-      "blurb": "An integer partition is drawn as a Young diagram; filling its cells with numbers gives a Young tableau. Standard tableaux use each of 1..n once with strictly increasing rows and columns; semistandard tableaux weakly increase along rows and strictly increase down columns."
+      "blurb": "A partition of $n$ is drawn as rows of boxes. A standard tableau contains the numbers $1,\\dots,n$, which grow to the right and downwards. Its largest number stands in a corner, and so $f^\\lambda$ is the sum over the shapes with one corner less."
     },
     {
       "id": "ac-hook-length",
       "title": "The hook length formula",
       "anchor": "hook-length",
       "prereqs": ["ac-partitions-tableaux"],
-      "blurb": "The number of standard Young tableaux of shape lambda is n! divided by the product of the hook lengths, where each cell's hook counts the cell, its arm, and its leg. A closed product formula for an otherwise intricate count."
+      "blurb": "The hook of a box consists of the box, the boxes to its right and those below it. The number of standard tableaux with $n$ boxes is $n!$ divided by the product of all hook lengths."
     },
     {
       "id": "ac-symmetric-functions",
       "title": "Symmetric functions",
       "anchor": "symmetric",
       "prereqs": ["ac-partitions-tableaux"],
-      "blurb": "The ring of symmetric functions has several bases indexed by partitions: monomial, elementary, complete homogeneous, and power-sum. Newton's identities convert between the e, h, and p families."
+      "blurb": "A symmetric polynomial does not change when its variables are exchanged. Each one is a polynomial in the elementary ones $e_1,\\dots,e_n$. Newton’s identities connect these with the power sums $p_k$."
     },
     {
       "id": "ac-schur",
       "title": "Schur functions",
       "anchor": "schur",
       "prereqs": ["ac-symmetric-functions"],
-      "blurb": "The Schur function s_lambda is the generating function summing x to the content over all semistandard tableaux of shape lambda. Equivalently it is the Jacobi-Trudi determinant det(h_{lambda_i - i + j}), and the Schur functions form an orthonormal basis of the symmetric functions."
+      "blurb": "The Schur function $s_\\lambda$ is the sum of the monomials of all semistandard tableaux with the shape $\\lambda$. It is symmetric, by a pairing of Bender and Knuth. The Schur functions are a basis of all symmetric functions."
     },
     {
       "id": "ac-rsk",
       "title": "The RSK correspondence",
       "anchor": "rsk",
       "prereqs": ["ac-partitions-tableaux", "ec-permutation-statistics"],
-      "blurb": "Robinson-Schensted-Knuth bijects permutations with pairs (P, Q) of standard tableaux of the same shape, built by row insertion (bumping). The bijection proves the sum of (f^lambda)^2 over partitions of n equals n!, and the first row length records the longest increasing subsequence."
+      "blurb": "Row insertion turns a permutation into two standard tableaux with the same shape, and this can be undone. So the squares of the $f^\\lambda$ have the sum $n!$. The first row is as long as the longest increasing subsequence."
     },
     {
       "id": "ac-representation",
       "title": "Representation-theoretic meaning",
       "anchor": "representation",
       "prereqs": ["ac-schur", "ac-rsk", "induction-and-young"],
-      "blurb": "The irreducible representations of the symmetric group S_n are indexed by partitions of n, with dimension equal to the number of standard tableaux; Schur functions are the characters of the GL_n irreducibles (Schur-Weyl duality), and the Littlewood-Richardson coefficients compute both Schur products and induction/restriction."
+      "blurb": "The irreducible representations of $S_n$ belong to the partitions of $n$ and have the dimensions $f^\\lambda$. Schur functions are the characters of $GL_N$, and they contain the characters of $S_n$ as coefficients."
     }
   ]
 }

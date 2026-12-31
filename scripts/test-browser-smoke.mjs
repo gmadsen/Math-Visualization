@@ -2397,6 +2397,73 @@ const PAGES = [
     quiz: 'abstract-simplicial-complex',
   },
   {
+    // Coding theory. Plane figures of js/figures/code-planes.mjs: bits, cells and checks to tap, a button, sliders.
+    page: 'coding-theory.html',
+    interact: [
+      { widget: 'w-ct-between', click: '#w-ct-between-board [data-key="r1"]' },
+      { widget: 'w-ct-matrix', click: '#w-ct-matrix-board [data-key="h00"]' },
+      { widget: 'w-ct-circles', click: '#hm-s [data-v="c"]' },
+      { widget: 'w-ct-lines', range: '#rs-a' },
+      { widget: 'w-ct-zeros', click: '#w-ct-zeros-board [data-key="z3"]' },
+      { widget: 'w-ct-repair', click: '#w-ct-repair-board [data-key="b1"]' },
+      { widget: 'w-ct-discs', range: '#la-t' },
+    ],
+    quiz: 'ct-distance',
+  },
+  {
+    // Model theory. Plane figures of js/figures/model-planes.mjs: numbers, orders and points to tap, points to move, buttons, sliders.
+    page: 'model-theory-basics.html',
+    interact: [
+      { widget: 'w-mt-closed', click: '#w-mt-closed-board [data-key="n2"]' },
+      { widget: 'w-mt-apart', click: '#w-mt-apart-board [data-key="o1"]' },
+      { widget: 'w-mt-partners', click: '#pa-o [data-v="short"]' },
+      { widget: 'w-mt-types', click: '#w-mt-types-board [data-key="p0"]' },
+      { widget: 'w-mt-rounds', click: '#w-mt-rounds-board [data-key="b2"]' },
+      { widget: 'w-mt-finite', range: '#ax-a' },
+    ],
+    quiz: 'mt-structures',
+  },
+  {
+    // Forcing. Plane figures of js/figures/forcing-planes.mjs: buttons that add bits or values, strings and cells to tap.
+    page: 'forcing-and-independence.html',
+    interact: [
+      { widget: 'w-fo-dense', click: '#de-b [data-v="1"]' },
+      { widget: 'w-fo-filter', click: '#w-fo-filter-board [data-key="t0"]' },
+      { widget: 'w-fo-decide', click: '#fr-b [data-v="1"]' },
+      { widget: 'w-fo-old', click: '#ol-b [data-v="1"]' },
+      { widget: 'w-fo-rows', click: '#w-fo-rows-board [data-key="c00"]' },
+      { widget: 'w-fo-antichain', click: '#w-fo-antichain-board [data-key="t1"]' },
+      { widget: 'w-fo-above', click: '#ab-p [data-v="0"]' },
+    ],
+    quiz: 'forcing-posets',
+  },
+  {
+    // Ramsey theory. Plane figures of js/figures/ramsey-planes.mjs: points, distances, numbers and words to tap, buttons, sliders.
+    page: 'ramsey-theory.html',
+    interact: [
+      { widget: 'w-rt-six', click: '#w-rt-six-board [data-key="v1"]' },
+      { widget: 'w-rt-split', range: '#sp-r' },
+      { widget: 'w-rt-distances', click: '#w-rt-distances-board [data-key="d4"]' },
+      { widget: 'w-rt-pairs', click: '#w-rt-pairs-board [data-key="n8"]' },
+      { widget: 'w-rt-progress', click: '#w-rt-progress-board [data-key="n3"]' },
+      { widget: 'w-rt-words', click: '#w-rt-words-board [data-key="w5"]' },
+    ],
+    quiz: 'rt-pigeonhole',
+  },
+  {
+    // Algebraic combinatorics. Plane figures of js/figures/tableau-planes.mjs: boxes, monomials, numbers and diagrams to tap, buttons.
+    page: 'algebraic-combinatorics.html',
+    interact: [
+      { widget: 'w-ac-fill', click: '#w-ac-fill-board [data-key="b11"]' },
+      { widget: 'w-ac-hook', click: '#w-ac-hook-board [data-key="h22"]' },
+      { widget: 'w-ac-balance', click: '#w-ac-balance-board [data-key="m4"]' },
+      { widget: 'w-ac-collect', click: '#w-ac-collect-board [data-key="b1"]' },
+      { widget: 'w-ac-bump', click: '#w-ac-bump-board [data-key="i4"]' },
+      { widget: 'w-ac-branch', click: '#w-ac-branch-board [data-key="p2+2"]' },
+    ],
+    quiz: 'ac-partitions-tableaux',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
