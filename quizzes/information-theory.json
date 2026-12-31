@@ -6,32 +6,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $H(X)$ in bits for the fair coin: $X\\in\\{0,1\\}$ with $p_0=p_1=1/2$.",
-          "answer": 1,
-          "tol": 0.0001,
-          "hint": "$H = -2\\cdot\\tfrac{1}{2}\\log_2\\tfrac{1}{2} = 1$ bit.",
-          "explain": "$H(X) = -\\sum_i p_i \\log_2 p_i = -2\\cdot\\tfrac{1}{2}\\log_2(1/2) = 1$ bit. The fair coin is the maximum-entropy law on two symbols."
+          "q": "A fair die has $8$ sides. What is the entropy of one throw in bits?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "All results have the probability $\\frac18$, so each has the surprise $\\log8=3$."
         },
         {
           "type": "mcq",
-          "q": "Which distribution on $\\{1,\\ldots,n\\}$ maximises $H(X)$?",
+          "q": "A result has the probability $\\frac14$. What is its surprise?",
           "choices": [
-            "Point mass at $i=1$",
-            "Geometric with parameter $1/n$",
-            "Uniform: $p_i=1/n$ for all $i$",
-            "Whichever puts most mass at the largest $i$"
+            "$\\frac14$ bit",
+            "$1$ bit",
+            "$2$ bits",
+            "$4$ bits"
           ],
           "answer": 2,
-          "hint": "Concavity of $-x\\log x$ with the constraint $\\sum p_i=1$ pushes mass to spread out.",
-          "explain": "By Jensen / Lagrange multipliers, the unique maximiser is uniform with $H = \\log n$. Point masses give $H = 0$ (the minimum)."
+          "explain": "$\\log\\frac1{1/4}=\\log4=2$."
         },
         {
+          "type": "mcq",
+          "q": "Which of these distributions on four letters has the largest entropy?",
+          "choices": [
+            "$(\\frac14,\\frac14,\\frac14,\\frac14)$",
+            "$(1,0,0,0)$",
+            "$(\\frac12,\\frac12,0,0)$",
+            "$(\\frac12,\\frac14,\\frac18,\\frac18)$"
+          ],
+          "answer": 0,
+          "explain": "Its entropy is $\\log4=2$. The others have $0$, $1$ and $1.75$ bits."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "Binary entropy $h(p) = -p\\log_2 p - (1-p)\\log_2(1-p)$. Compute $h(1/4)$ in bits (round to 3 decimals).",
-          "answer": 0.811,
-          "tol": 0.005,
-          "hint": "$h(1/4) = -\\tfrac{1}{4}\\log_2\\tfrac{1}{4} - \\tfrac{3}{4}\\log_2\\tfrac{3}{4} = \\tfrac{1}{2} + \\tfrac{3}{4}\\log_2(4/3)$.",
-          "explain": "$h(1/4) = 0.5 + 0.75\\cdot 0.4150 \\approx 0.8113$ bits. The binary entropy peaks at $p=1/2$ with value $1$ and is symmetric in $p\\leftrightarrow 1-p$."
+          "q": "$X$ and $Y$ are independent. $X$ has $4$ equally likely values, and $Y$ is a fair coin. What is the entropy of the pair in bits?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "There are $8$ equally likely pairs. For independent variables the entropies are added: $2+1$.",
+          "hint": "How many pairs are there, and how likely is each?"
+        },
+        {
+          "type": "mcq",
+          "q": "$X$ takes the values $1,2,3$, and $Y=X^2$. Compare the entropies.",
+          "choices": [
+            "$H(Y)\\gt H(X)$, because the values are larger",
+            "$H(Y)=2H(X)$",
+            "$H(Y)=H(X)^2$",
+            "$H(Y)=H(X)$"
+          ],
+          "answer": 3,
+          "explain": "The squares $1,4,9$ are different and have the same probabilities. The values themselves play no role.",
+          "hint": "Do two values of $X$ give the same $Y$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$X$ has the entropy $0$. What do we know?",
+          "choices": [
+            "$X=0$",
+            "One value has the probability $1$.",
+            "$X$ has two possible values.",
+            "All values are equally likely."
+          ],
+          "answer": 1,
+          "explain": "All terms $p_i\\log\\frac1{p_i}$ are $\\ge0$. So each is $0$, and each $p_i$ is $0$ or $1$.",
+          "hint": "When is $p\\log\\frac1p=0$?"
         }
       ]
     },
@@ -40,37 +78,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which identity for mutual information is FALSE?",
+          "q": "$X$ and $Y$ are independent. What is $I(X;Y)$?",
           "choices": [
-            "$I(X;Y) = H(X) - H(X\\mid Y)$",
-            "$I(X;Y) = H(X) + H(Y) - H(X,Y)$",
-            "$I(X;Y) = D(p_{XY}\\,\\|\\,p_X p_Y)$",
-            "$I(X;Y) = H(X,Y) - H(X\\mid Y) - H(Y\\mid X)$"
+            "$1$",
+            "$0$",
+            "$H(X,Y)$",
+            "$H(X)+H(Y)$"
           ],
-          "answer": 3,
-          "hint": "Subtracting both conditionals from $H(X,Y)$ double-counts the overlap.",
-          "explain": "$H(X,Y) - H(X\\mid Y) - H(Y\\mid X) = I(X;Y)$ would require subtracting only one conditional, not both. The correct identity is $H(X,Y) = H(X\\mid Y) + H(Y) = H(Y\\mid X) + H(X)$."
+          "answer": 1,
+          "explain": "$Y$ says nothing about $X$."
         },
         {
           "type": "numeric",
-          "q": "If $X$ and $Y$ are independent, what is $I(X;Y)$?",
-          "answer": 0,
-          "tol": 0.0001,
-          "hint": "Independence means the joint factors as $p_{XY} = p_X p_Y$, so the KL distance to the product is $0$.",
-          "explain": "Independence is exactly $p_{XY} = p_X p_Y$, hence $D(p_{XY}\\,\\|\\,p_X p_Y) = 0$. Conversely $I(X;Y) = 0$ implies independence."
+          "q": "$H(X)=2$, $H(Y)=3$ and $H(X,Y)=4$. What is $I(X;Y)$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$I(X;Y)=H(X)+H(Y)-H(X,Y)=2+3-4$."
         },
         {
           "type": "mcq",
-          "q": "The data-processing inequality states that for a Markov chain $X\\to Y\\to Z$:",
+          "q": "What does $H(Y\\mid X)$ measure?",
           "choices": [
-            "$I(X;Z) \\ge I(X;Y)$",
-            "$I(X;Z) \\le I(X;Y)$",
-            "$I(X;Z) = I(Y;Z)$",
-            "$I(X;Z) = H(Z)$"
+            "The probability of $Y$ under the condition $X$",
+            "The entropy of the pair $(X,Y)$",
+            "The information that $X$ gives about $Y$",
+            "The uncertainty about $Y$ that remains when we know $X$"
           ],
+          "answer": 3,
+          "explain": "It is the average of the entropies of $Y$ under the conditions $X=x$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Two channels get a fair bit as input. Both outputs have the entropy $1$. What follows for the mutual information?",
+          "choices": [
+            "It can differ, because $H(Y\\mid X)$ can differ.",
+            "It is the same for both, but can be below $1$.",
+            "Both have $I(X;Y)=1$.",
+            "At least one of them has $I(X;Y)=0$."
+          ],
+          "answer": 0,
+          "explain": "A perfect channel has $H(Y\\mid X)=0$. A channel that sends a fair coin whatever the input is has $H(Y\\mid X)=1$.",
+          "hint": "Which quantity is missing in $I(X;Y)=H(Y)-\\dots$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$X$ is a throw of a fair die with $8$ sides numbered $1,\\dots,8$, and $Y$ says whether $X$ is even. What is $I(X;Y)$ in bits?",
           "answer": 1,
-          "hint": "Post-processing $Y$ into $Z$ cannot create information about $X$ that $Y$ did not already carry.",
-          "explain": "For any Markov chain $X\\to Y\\to Z$, $I(X;Z) \\le I(X;Y)$ — passing through $Y$ is a bottleneck that can only lose information about $X$. This is the data-processing inequality."
+          "tol": 0.000001,
+          "explain": "$Y$ is determined by $X$, so $H(Y\\mid X)=0$ and $I(X;Y)=H(Y)=1$.",
+          "hint": "What is $H(Y\\mid X)$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The receiver computes $Z=f(Y)$ from the output $Y$ of a channel with the input $X$. Which statement is always true?",
+          "choices": [
+            "$I(X;Z)=I(X;Y)$",
+            "$I(X;Z)\\ge I(X;Y)$",
+            "$I(X;Z)\\le I(X;Y)$",
+            "$I(X;Z)=0$"
+          ],
+          "answer": 2,
+          "explain": "This is the data processing theorem. If $f$ is one-to-one, both are equal. If $f$ is constant, $I(X;Z)=0$.",
+          "hint": "Take $f$ constant, and then $f$ one-to-one."
         }
       ]
     },
@@ -78,38 +149,71 @@
       "title": "Kullback–Leibler divergence",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$p=(1,0)$ and $q=(\\frac14,\\frac34)$. What is $D(p\\parallel q)$ in bits?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Only the first letter counts: $1\\cdot\\log\\frac1{1/4}=2$."
+        },
+        {
           "type": "mcq",
-          "q": "Which property of $D(p\\,\\|\\,q)$ is FALSE?",
+          "q": "When is $D(p\\parallel q)$ infinite?",
           "choices": [
-            "$D(p\\,\\|\\,q) \\ge 0$ (Gibbs' inequality)",
-            "$D(p\\,\\|\\,q) = 0 \\iff p = q$",
-            "$D(p\\,\\|\\,q) = D(q\\,\\|\\,p)$",
-            "$D(p\\,\\|\\,q) = \\infty$ when $p$ has support outside $q$"
+            "If $p$ and $q$ are very different",
+            "If $p$ gives the probability $0$ to a letter that $q$ uses",
+            "If $q$ gives the probability $0$ to a letter that $p$ uses",
+            "Never for finite alphabets"
           ],
           "answer": 2,
-          "hint": "$D$ is not symmetric — it's not a metric.",
-          "explain": "$D(p\\,\\|\\,q)$ is generally not symmetric: e.g. with $p=(1/2,1/2)$ and $q=(1,0)$, $D(p\\,\\|\\,q)=\\infty$ but $D(q\\,\\|\\,p)=1$ bit. The other three properties hold."
-        },
-        {
-          "type": "numeric",
-          "q": "Compute $D(p\\,\\|\\,q)$ in bits for $p=(1/2,1/2)$ and $q=(1/4,3/4)$.",
-          "answer": 0.2075,
-          "tol": 0.005,
-          "hint": "$D = \\tfrac{1}{2}\\log_2(2) + \\tfrac{1}{2}\\log_2(2/3) = 1 - \\tfrac{1}{2}\\log_2 3$.",
-          "explain": "$D(p\\,\\|\\,q) = \\tfrac{1}{2}\\log_2((1/2)/(1/4)) + \\tfrac{1}{2}\\log_2((1/2)/(3/4)) = \\tfrac{1}{2}(1) + \\tfrac{1}{2}(\\log_2(2/3)) \\approx 0.2075$ bits."
+          "explain": "Then a term $p_i\\log\\frac{p_i}{q_i}$ has $q_i=0$ and $p_i\\gt0$."
         },
         {
           "type": "mcq",
-          "q": "In Sanov's theorem, the empirical distribution of $n$ i.i.d. samples from $\\mu$ deviates to a set $A$ of distributions with probability decaying like $e^{-n\\cdot(\\,\\cdot\\,)}$. The exponent is:",
+          "q": "What does $D(p\\parallel q)$ mean for codes?",
           "choices": [
-            "$H(\\mu)$",
-            "$\\inf_{\\nu\\in A} D(\\nu\\,\\|\\,\\mu)$",
-            "$\\inf_{\\nu\\in A} D(\\mu\\,\\|\\,\\nu)$",
-            "Variance of $\\mu$"
+            "The average number of additional bits if letters from $p$ are written with a code made for $q$",
+            "The number of letters for which the codes differ",
+            "The average length of the best code for $p$",
+            "The average number of additional bits if letters from $q$ are written with a code made for $p$"
+          ],
+          "answer": 0,
+          "explain": "The lengths are $\\log\\frac1{q_i}$, and the average is taken with $p$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$u$ is the uniform distribution on $16$ letters and $H(p)=2.5$ bits. What is $D(p\\parallel u)$?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "$D(p\\parallel u)=\\log16-H(p)=4-2.5$.",
+          "hint": "Put $q_i=\\frac1{16}$ into the definition."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $I(X;Y)\\ge0$ follow from Gibbs' inequality?",
+          "choices": [
+            "Because $H(X)$ and $H(Y)$ are $\\ge0$",
+            "Because $I(X;Y)=D(p_X\\parallel p_Y)$",
+            "Because $I(X;Y)$ is symmetric",
+            "Because $I(X;Y)=D(p_{XY}\\parallel p_X\\,p_Y)$"
+          ],
+          "answer": 3,
+          "explain": "The mutual information is a divergence between two distributions of the pair.",
+          "hint": "Write $I(X;Y)$ as one divergence."
+        },
+        {
+          "type": "mcq",
+          "q": "Which property does the divergence have?",
+          "choices": [
+            "$D(p\\parallel q)=D(q\\parallel p)$",
+            "$D(p\\parallel q)=0$ only for $p=q$",
+            "$D(p\\parallel r)\\le D(p\\parallel q)+D(q\\parallel r)$",
+            "$D(p\\parallel q)\\le1$"
           ],
           "answer": 1,
-          "hint": "Sanov picks the closest distribution in $A$ to the truth $\\mu$, in KL distance from the candidate $\\nu$ to $\\mu$.",
-          "explain": "Sanov's theorem: $\\mathbb{P}(L_n \\in A) \\asymp \\exp(-n\\inf_{\\nu\\in A} D(\\nu\\,\\|\\,\\mu))$. KL divergence is the canonical large-deviations rate for empirical measures."
+          "explain": "It is part of Gibbs' inequality. The other three fail, for example for distributions on two letters.",
+          "hint": "Is it a distance?"
         }
       ]
     },
@@ -118,37 +222,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Shannon's source-coding theorem says: for an i.i.d. source with entropy $H(X)$, the minimum expected bits per symbol of any lossless code is:",
+          "q": "Which of these is a prefix code?",
           "choices": [
-            "Exactly $H(X)$",
-            "At least $H(X)$, and rates approaching $H(X)$ are achievable as block length grows",
-            "Always $\\log_2 n$ where $n$ is the alphabet size",
-            "Bounded above by $H(X)$"
+            "$0,\\ 01,\\ 11$",
+            "$0,\\ 10,\\ 11$",
+            "$1,\\ 10,\\ 00$",
+            "$0,\\ 1,\\ 00$"
           ],
           "answer": 1,
-          "hint": "$H(X)$ is a lower bound on average code length, achievable in the limit.",
-          "explain": "$H(X)$ is the sharp asymptotic rate: any lossless code uses at least $H(X)$ bits per symbol on average, and block-coding achieves $H(X) + \\varepsilon$ for any $\\varepsilon > 0$ as the block length grows."
-        },
-        {
-          "type": "numeric",
-          "q": "A source emits symbols $\\{a,b,c,d\\}$ with probabilities $(1/2, 1/4, 1/8, 1/8)$. Compute $H(X)$ in bits.",
-          "answer": 1.75,
-          "tol": 0.001,
-          "hint": "$H = \\tfrac{1}{2}(1) + \\tfrac{1}{4}(2) + \\tfrac{1}{8}(3) + \\tfrac{1}{8}(3)$.",
-          "explain": "$H(X) = \\tfrac{1}{2}\\log_2 2 + \\tfrac{1}{4}\\log_2 4 + \\tfrac{1}{8}\\log_2 8 + \\tfrac{1}{8}\\log_2 8 = 0.5 + 0.5 + 0.375 + 0.375 = 1.75$ bits. The Huffman code $\\{0, 10, 110, 111\\}$ achieves exactly this."
+          "explain": "In the others one word is the beginning of another: $0$ of $01$, $1$ of $10$, $0$ of $00$."
         },
         {
           "type": "mcq",
-          "q": "The asymptotic equipartition property (AEP) states that for $n$ i.i.d. samples from $X$, the typical set has size approximately:",
+          "q": "Is there a prefix code with the lengths $1,2,2,3$?",
           "choices": [
-            "$2^{nH(X)}$",
-            "$n^{H(X)}$",
-            "$2^{n}$",
-            "$H(X)^n$"
+            "Yes, because there are enough words of length $3$",
+            "Yes, because the lengths increase",
+            "No, because two words cannot have the same length",
+            "No, because $\\frac12+\\frac14+\\frac14+\\frac18\\gt1$"
+          ],
+          "answer": 3,
+          "explain": "Kraft's inequality fails."
+        },
+        {
+          "type": "numeric",
+          "q": "Five letters have the probabilities $\\frac12,\\frac18,\\frac18,\\frac18,\\frac18$. What is the smallest average length of a prefix code?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "All probabilities are powers of $\\frac12$, so the entropy is reached: $\\frac12\\cdot1+4\\cdot\\frac18\\cdot3=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Three letters have the probabilities $0.5,0.3,0.2$. What is the average length of the Huffman code?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "Join $0.2$ and $0.3$ to $0.5$, then $0.5$ and $0.5$ to $1$. The sum of the new numbers is $0.5+1$.",
+          "hint": "Which two cells are joined first?"
+        },
+        {
+          "type": "mcq",
+          "q": "A source with two letters has the entropy $0.08$. How can we use fewer than $1$ bit for each letter?",
+          "choices": [
+            "Encode long blocks of letters together.",
+            "Use Huffman's algorithm for the two letters.",
+            "Give the frequent letter the empty word.",
+            "This is impossible."
           ],
           "answer": 0,
-          "hint": "Each typical sequence has probability about $2^{-nH(X)}$, and the total mass is close to $1$.",
-          "explain": "The AEP says most probability mass concentrates on $\\approx 2^{nH(X)}$ \"typical\" sequences, each with probability $\\approx 2^{-nH(X)}$. Source coding then needs $\\approx nH(X)$ bits to index them."
+          "explain": "For blocks of $n$ letters the best code needs less than $H+\\frac1n$ bits per letter.",
+          "hint": "Each word has at least one bit. What can one word stand for?"
+        },
+        {
+          "type": "mcq",
+          "q": "When does the best prefix code have the average length $H(X)$ exactly?",
+          "choices": [
+            "If the number of letters is even",
+            "If all probabilities are different",
+            "If each probability is a power of $\\frac12$",
+            "Always"
+          ],
+          "answer": 2,
+          "explain": "$L=H(X)$ needs $2^{-\\ell_i}=p_i$ with whole numbers $\\ell_i$.",
+          "hint": "When is $\\log\\frac1{p_i}$ a whole number?"
         }
       ]
     },
@@ -157,32 +294,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "The binary symmetric channel with cross-over probability $p$ has capacity $C = 1 - h(p)$ bits, where $h$ is binary entropy. Compute $C$ for $p = 0$.",
-          "answer": 1,
-          "tol": 0.0001,
-          "hint": "A noiseless binary channel transmits one bit per use.",
-          "explain": "$h(0) = 0$, so $C = 1 - 0 = 1$ bit per channel use — the noiseless binary channel is perfectly clear."
-        },
-        {
-          "type": "numeric",
-          "q": "For the BSC, what is the capacity $C$ in bits when $p = 1/2$?",
+          "q": "A channel flips each bit with probability $\\frac12$. What is its capacity?",
           "answer": 0,
-          "tol": 0.0001,
-          "hint": "$h(1/2) = 1$, so $C = 1 - 1 = 0$.",
-          "explain": "At $p = 1/2$ the output is independent of the input — every transmitted bit is randomised — so $C = 0$. The BSC capacity is symmetric around $1/2$ and minimised there."
+          "tol": 0.000001,
+          "explain": "$C=1-h(\\frac12)=1-1$. The output does not depend on the input."
         },
         {
           "type": "mcq",
-          "q": "Shannon's noisy-channel theorem implies which of the following?",
+          "q": "What is the maximum in $C=\\max I(X;Y)$ taken over?",
           "choices": [
-            "Every channel can transmit data with zero error at any rate",
-            "Rates $R < C$ admit codes with vanishing error; rates $R > C$ have error bounded below",
-            "$C$ is achieved only by uniform input distributions",
-            "Capacity decreases with block length"
+            "All codes of a fixed length",
+            "All channels",
+            "All distributions of the input",
+            "All distributions of the noise"
+          ],
+          "answer": 2,
+          "explain": "The channel is given. We may choose how often we use each input."
+        },
+        {
+          "type": "mcq",
+          "q": "A channel has the capacity $0.5$. What is true for codes of rate $0.4$?",
+          "choices": [
+            "With suitable long codes the error probability is as small as we like.",
+            "Each such code makes few errors.",
+            "Their error probability is at least $0.1$.",
+            "They always make many errors."
+          ],
+          "answer": 0,
+          "explain": "The rate is below the capacity. But not every code is good."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A channel has four inputs, and each arrives without errors. What is its capacity in bits?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$H(Y\\mid X)=0$, so $I(X;Y)=H(X)\\le\\log4$, and the uniform input reaches this.",
+          "hint": "What is $I(X;Y)$ if $Y=X$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A channel flips every bit. What is its capacity?",
+          "choices": [
+            "$0$, because each bit is wrong",
+            "$\\frac12$",
+            "It has no capacity, because it is not random.",
+            "$1$, because the receiver can flip the bits back"
+          ],
+          "answer": 3,
+          "explain": "$1-h(1)=1$.",
+          "hint": "Can the receiver find the input from the output?"
+        },
+        {
+          "type": "mcq",
+          "q": "An erasure channel loses each bit with probability $\\frac14$, and the receiver sees that it is lost. Otherwise the bit arrives correctly. What is the capacity?",
+          "choices": [
+            "$1-h(\\frac14)$",
+            "$\\frac34$",
+            "$\\frac14$",
+            "$\\frac12$"
           ],
           "answer": 1,
-          "hint": "Capacity is the sharp threshold between achievable and unachievable rates.",
-          "explain": "Shannon's theorem: for any $R < C$, there exist block codes whose error probability tends to $0$ as block length grows; for $R > C$, error is bounded away from $0$. $C$ is a sharp threshold."
+          "explain": "$H(X\\mid Y)=\\frac14H(X)$, so $I(X;Y)=\\frac34H(X)$, and $H(X)$ is at most $1$. This is more than $1-h(\\frac14)\\approx0.189$, because the receiver knows where the errors are.",
+          "hint": "Compute $H(X\\mid Y)$: how large is the uncertainty if the bit is lost, and if not?"
         }
       ]
     },
@@ -190,38 +365,71 @@
       "title": "Rate–distortion",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A normal distribution has the variance $16$, and the mean squared error may be $1$. How many bits per number are needed?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\frac12\\log\\frac{16}1=\\frac12\\cdot4$."
+        },
+        {
           "type": "mcq",
-          "q": "The rate–distortion function $R(D)$ for a source $X$ and distortion $d$ is defined as:",
+          "q": "Why is $R(D)=0$ for $D\\ge\\sigma^2$ in the normal case?",
           "choices": [
-            "$\\max_{p_{\\hat X\\mid X}} I(X;\\hat X)$ subject to $\\mathbb{E}[d(X,\\hat X)]\\le D$",
-            "$\\min_{p_{\\hat X\\mid X}} I(X;\\hat X)$ subject to $\\mathbb{E}[d(X,\\hat X)]\\le D$",
-            "$H(X) - D$",
-            "$\\min_{p_{\\hat X\\mid X}} H(\\hat X)$"
+            "The source is not random.",
+            "If we always answer with the mean, the error is already $\\sigma^2$.",
+            "$R$ is not defined there.",
+            "The numbers are independent."
           ],
           "answer": 1,
-          "hint": "We minimise the bits used while keeping expected distortion below $D$.",
-          "explain": "$R(D) = \\min_{p_{\\hat X\\mid X}: \\mathbb{E}[d(X,\\hat X)]\\le D} I(X;\\hat X)$. This is the smallest mutual information (≈ bits per symbol) needed to reconstruct $X$ within average distortion $D$."
+          "explain": "For this answer no bits are needed."
         },
+        {
+          "type": "mcq",
+          "q": "We allow a larger error. What can happen to $R(D)$?",
+          "choices": [
+            "This depends on the source.",
+            "It can only become larger or stay the same.",
+            "It always stays the same.",
+            "It can only become smaller or stay the same."
+          ],
+          "answer": 3,
+          "explain": "The minimum is then taken over a larger set."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "For a Gaussian source $X\\sim\\mathcal{N}(0,\\sigma^2)$ with squared-error distortion, $R(D) = \\tfrac{1}{2}\\log_2(\\sigma^2/D)$ for $0 < D \\le \\sigma^2$. Compute $R(\\sigma^2)$ in bits.",
-          "answer": 0,
-          "tol": 0.0001,
-          "hint": "When $D = \\sigma^2$, the constant $\\hat X = 0$ already achieves the distortion bound.",
-          "explain": "$R(\\sigma^2) = \\tfrac{1}{2}\\log_2 1 = 0$ bits — at distortion equal to source variance, the trivial reconstruction $\\hat X = 0$ suffices and no information needs to be transmitted."
+          "q": "For a normal distribution we have one more bit for each number. By which factor is the best mean squared error divided?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$D=\\sigma^2\\,2^{-2R}$.",
+          "hint": "Solve $R=\\frac12\\log\\frac{\\sigma^2}D$ for $D$."
         },
         {
           "type": "mcq",
-          "q": "Why is $R(D)$ monotonically non-increasing in $D$?",
+          "q": "A fair bit may be wrong with probability $D=\\frac12$. What is $R(D)$?",
           "choices": [
-            "Because $I$ is symmetric",
-            "Because relaxing the distortion constraint enlarges the feasible set, so the minimum can only decrease",
-            "Because $H(X)$ does not depend on $D$",
-            "Because $R(0) = 0$"
+            "$0$",
+            "$1$",
+            "$\\frac12$",
+            "$h(\\frac14)$"
           ],
-          "answer": 1,
-          "hint": "Larger $D$ admits more reconstruction laws, so the minimum over a larger set is smaller.",
-          "explain": "Increasing $D$ expands the feasible set $\\{p_{\\hat X\\mid X}: \\mathbb{E}[d]\\le D\\}$, so $\\min I(X;\\hat X)$ over a larger set is no larger. Hence $R$ is non-increasing in $D$."
+          "answer": 0,
+          "explain": "$R(\\frac12)=h(\\frac12)-h(\\frac12)=0$. The receiver can guess.",
+          "hint": "How many bits are needed if the receiver guesses?"
+        },
+        {
+          "type": "mcq",
+          "q": "Independent normal numbers are stored with one bit each. Why is it better to encode many of them together?",
+          "choices": [
+            "Because neighbours depend on each other",
+            "Because the entropy of a block is smaller than the sum of the entropies",
+            "It lowers the mean squared error, although the numbers are independent.",
+            "It is not better."
+          ],
+          "answer": 2,
+          "explain": "One number alone reaches the error $1-\\frac2\\pi\\approx0.363$ for variance $1$. Long blocks come close to $0.25$.",
+          "hint": "Compare the two errors in the text."
         }
       ]
     },
@@ -230,43 +438,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The AEP for i.i.d. $X_1,\\ldots,X_n\\sim p$ states that as $n\\to\\infty$, $-\\tfrac{1}{n}\\log p(X_1,\\ldots,X_n)$ converges in probability to:",
+          "q": "$n$ is large. What is the probability of one typical sequence, roughly?",
           "choices": [
-            "$0$",
-            "$\\log n$",
-            "$H(X)$",
-            "the variance of $X$"
+            "$\\frac1n$",
+            "$1$",
+            "$2^{-nH(X)}$",
+            "$2^{-n}$ for every source"
           ],
           "answer": 2,
-          "hint": "Apply the law of large numbers to the i.i.d. random variables $Y_i = -\\log p(X_i)$ and note $\\mathbb{E}[Y_i] = H(X)$.",
-          "explain": "Since the $X_i$ are i.i.d., so are $Y_i = -\\log p(X_i)$, and $\\mathbb{E}[Y_i] = -\\sum_x p(x)\\log p(x) = H(X)$. The weak law of large numbers gives $-\\tfrac{1}{n}\\log p(X_1,\\ldots,X_n) = \\tfrac{1}{n}\\sum Y_i \\to H(X)$ in probability — the AEP is just LLN in the entropy regime."
+          "explain": "This is the definition of typical. The factor between two of them can be as large as $2^{2n\\varepsilon}$."
         },
         {
           "type": "numeric",
-          "q": "For i.i.d. Bernoulli($1/4$) bits, the AEP says the typical set $A_\\varepsilon^{(n)}$ has size $\\approx 2^{nH}$. Compute $H$ in bits per symbol (round to 3 decimals).",
-          "answer": 0.811,
-          "tol": 0.005,
-          "hint": "$H = h(1/4) = -\\tfrac{1}{4}\\log_2\\tfrac{1}{4} - \\tfrac{3}{4}\\log_2\\tfrac{3}{4}$.",
-          "explain": "$h(1/4) = 0.5 + 0.75\\log_2(4/3) \\approx 0.8113$ bits. So among the $2^n$ binary strings of length $n$, only $\\approx 2^{0.811\\,n}$ are typical and they carry essentially all the probability — a vanishing fraction of the cube but the whole mass."
+          "q": "A source has the entropy $\\frac12$ bit per letter. The number of typical sequences of length $100$ is about $2^k$. What is $k$?",
+          "answer": 50,
+          "tol": 0.000001,
+          "explain": "About $2^{nH(X)}$ with $nH(X)=100\\cdot\\frac12$."
         },
         {
-          "type": "matching",
-          "q": "Match each property of the typical set $A_\\varepsilon^{(n)}$ for an i.i.d. source with entropy $H$ to its precise statement.",
-          "left": [
-            "$\\Pr(A_\\varepsilon^{(n)})\\to 1$",
-            "$|A_\\varepsilon^{(n)}|\\le 2^{n(H+\\varepsilon)}$",
-            "$|A_\\varepsilon^{(n)}|\\ge (1-\\varepsilon)2^{n(H-\\varepsilon)}$",
-            "$2^{-n(H+\\varepsilon)}\\le p(x^n)\\le 2^{-n(H-\\varepsilon)}$"
+          "type": "mcq",
+          "q": "Which theorem of probability gives the asymptotic equipartition property?",
+          "choices": [
+            "The law of large numbers",
+            "Bayes' theorem",
+            "The central limit theorem",
+            "Markov's inequality alone"
           ],
-          "right": [
-            "high probability",
-            "size upper bound",
-            "size lower bound",
-            "per-sequence probability bound"
+          "answer": 0,
+          "explain": "It is applied to the surprises $\\log\\frac1{p(X_i)}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A coin shows $1$ with probability $0.9$, and $\\varepsilon=0.1$. Is the sequence $11\\dots1$ typical?",
+          "choices": [
+            "Yes, because it is the most probable sequence",
+            "Yes, if it is long enough",
+            "Only for short sequences",
+            "No, for no length"
           ],
-          "answer": [0, 1, 2, 3],
-          "hint": "The AEP package: typical sequences are nearly equiprobable, fill an exponentially small fraction of the cube, and capture all the mass.",
-          "explain": "These four statements are the standard AEP package. Together they say: the typical set has $\\approx 2^{nH}$ sequences, each with probability $\\approx 2^{-nH}$, and this set captures essentially all the probability — which is why $nH$ bits suffice to index a typical sequence in source coding."
+          "answer": 3,
+          "explain": "$-\\frac1n\\log0.9^n=\\log\\frac1{0.9}\\approx0.152$, and $H\\approx0.469$. The difference is larger than $0.1$ for every $n$.",
+          "hint": "Compute $-\\frac1n\\log p$ for this sequence."
+        },
+        {
+          "type": "mcq",
+          "q": "For which sources is almost every sequence of the alphabet, by number, typical for large $n$ and every fixed $\\varepsilon$?",
+          "choices": [
+            "For all sources",
+            "For the uniform distribution",
+            "For sources with entropy $0$",
+            "For no source"
+          ],
+          "answer": 1,
+          "explain": "There all sequences have the same probability, and each is typical. Otherwise $H(X)\\lt\\log|\\mathcal X|$, and for small $\\varepsilon$ the share of the typical sequences goes to $0$.",
+          "hint": "Compare $2^{nH(X)}$ with the number of all sequences."
+        },
+        {
+          "type": "numeric",
+          "q": "The first letter of a sequence has the probability $\\frac12$, the second $\\frac14$, the third $\\frac18$, independently. What is $-\\frac13\\log p$ for the sequence?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The surprises are $1,2,3$, and their mean is $2$.",
+          "hint": "Take the mean of the three surprises."
         }
       ]
     },
@@ -275,37 +510,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For $X\\sim\\mathcal{N}(\\theta,\\sigma^2)$ with $\\sigma^2$ known, the Fisher information about $\\theta$ from a single sample is $I(\\theta) = 1/\\sigma^2$. The sample mean $\\bar X_n$ of $n$ i.i.d. samples is unbiased for $\\theta$. What is the Cramér–Rao lower bound on $\\mathrm{Var}(\\bar X_n)$ when $n=10$ and $\\sigma^2=4$ (round to 3 decimals)?",
-          "answer": 0.4,
-          "tol": 0.005,
-          "hint": "Fisher information from $n$ i.i.d. samples is $n\\cdot I(\\theta)$, so the CR bound is $\\sigma^2/n$.",
-          "explain": "Fisher additivity gives $I_n(\\theta) = n/\\sigma^2$, so the CR bound is $1/I_n(\\theta) = \\sigma^2/n = 4/10 = 0.4$. The sample mean attains it exactly: $\\mathrm{Var}(\\bar X_n) = \\sigma^2/n$, so $\\bar X_n$ is the minimum-variance unbiased estimator of $\\theta$."
+          "q": "What is the Fisher information of one throw of a coin with $\\theta=\\frac12$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\frac1{\\theta(1-\\theta)}=\\frac1{1/4}$."
         },
         {
           "type": "mcq",
-          "q": "The Cramér–Rao bound for an unbiased estimator $\\hat\\theta$ of a scalar $\\theta$ from a single sample states:",
+          "q": "What does the Cramér–Rao bound say?",
           "choices": [
-            "$\\mathrm{Var}(\\hat\\theta) \\ge I(\\theta)$",
-            "$\\mathrm{Var}(\\hat\\theta) \\ge 1/I(\\theta)$",
-            "$\\mathrm{Var}(\\hat\\theta) = I(\\theta)$",
-            "$\\mathbb{E}[\\hat\\theta] \\ge 1/I(\\theta)$"
+            "The variance of each estimate is at most $\\frac1{nI(\\theta)}$.",
+            "The variance of an unbiased estimate is at least $\\frac1{nI(\\theta)}$.",
+            "Each unbiased estimate has the variance $\\frac1{nI(\\theta)}$.",
+            "The error is always smaller than $\\frac1{nI(\\theta)}$."
           ],
           "answer": 1,
-          "hint": "More information at $\\theta$ means tighter possible estimates, so variance is bounded below by the *reciprocal* of Fisher information.",
-          "explain": "The Cramér–Rao inequality reads $\\mathrm{Var}_\\theta(\\hat\\theta) \\ge 1/I(\\theta)$ for any unbiased estimator. The proof is a Cauchy–Schwarz on the score $\\partial_\\theta\\log p_\\theta(X)$ together with the identity $\\mathbb{E}_\\theta[\\partial_\\theta\\log p_\\theta] = 0$."
+          "explain": "It is a lower bound, under conditions on the family. Some estimates reach it."
         },
         {
           "type": "mcq",
-          "q": "Which equivalent expression for Fisher information is FALSE in general?",
+          "q": "We want half of the standard deviation. How many more observations does the bound ask for?",
           "choices": [
-            "$I(\\theta) = \\mathbb{E}_\\theta\\big[(\\partial_\\theta\\log p_\\theta(X))^2\\big]$",
-            "$I(\\theta) = -\\mathbb{E}_\\theta\\big[\\partial_\\theta^2\\log p_\\theta(X)\\big]$",
-            "$I(\\theta) = \\lim_{\\delta\\to 0} \\frac{2}{\\delta^2}\\,D(p_\\theta\\,\\|\\,p_{\\theta+\\delta})$",
-            "$I(\\theta) = \\mathbb{E}_\\theta\\big[\\partial_\\theta\\log p_\\theta(X)\\big]$"
+            "Twice as many",
+            "$\\sqrt2$ times as many",
+            "Eight times as many",
+            "Four times as many"
           ],
           "answer": 3,
-          "hint": "The score has expectation zero under $p_\\theta$, so its mean cannot equal a positive quantity.",
-          "explain": "The score $\\partial_\\theta\\log p_\\theta(X)$ has $\\mathbb{E}_\\theta[\\partial_\\theta\\log p_\\theta] = 0$ (differentiate $\\int p_\\theta\\,dx = 1$), so the fourth identity is wrong. The other three — score-variance form, observed-information form, and the local KL expansion $D(p_\\theta\\,\\|\\,p_{\\theta+\\delta}) = \\tfrac{1}{2}I(\\theta)\\delta^2 + o(\\delta^2)$ — all hold under regularity."
+          "explain": "The variance is divided by $4$, and it is proportional to $\\frac1n$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$100$ values come from a normal distribution with unknown mean and known variance $9$. What is the smallest possible standard deviation of an unbiased estimate of the mean?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "$I=\\frac19$, so the variance is at least $\\frac9{100}$. The mean of the values reaches it.",
+          "hint": "What is $I(\\theta)$ for this family?"
+        },
+        {
+          "type": "mcq",
+          "q": "How is the Fisher information related to the divergence with the natural logarithm?",
+          "choices": [
+            "$I(\\theta)=D(p_\\theta\\parallel p_0)$",
+            "It is the largest value of $\\delta\\mapsto D(p_\\theta\\parallel p_{\\theta+\\delta})$.",
+            "There is no relation.",
+            "It is the second derivative of $\\delta\\mapsto D(p_\\theta\\parallel p_{\\theta+\\delta})$ at $\\delta=0$."
+          ],
+          "answer": 3,
+          "explain": "The value and the first derivative are $0$ there, because $\\delta=0$ is a minimum.",
+          "hint": "Look at the parabola in the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "For the uniform distribution on $[0,\\theta]$ an unbiased estimate has the variance $\\frac{\\theta^2}{n(n+2)}$. Why does this not contradict the Cramér–Rao bound?",
+          "choices": [
+            "The set where the density is positive depends on $\\theta$, so the theorem does not apply.",
+            "The estimate is not unbiased.",
+            "The Fisher information is $0$.",
+            "$n$ is too small."
+          ],
+          "answer": 0,
+          "explain": "The proof differentiates $\\int p_\\theta\\,dx$ under the integral sign, and here this is not allowed.",
+          "hint": "Check the assumptions of the theorem."
         }
       ]
     }

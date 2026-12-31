@@ -1,0 +1,122 @@
+{
+  "topic": "elasticity",
+  "title": "Elasticity",
+  "page": "elasticity.html",
+  "concepts": [
+    {
+      "id": "els-strain",
+      "title": "Displacement and strain",
+      "anchor": "strain",
+      "prereqs": [
+        "lin-spectral-theorem"
+      ],
+      "blurb": "The symmetric part of the derivative of the displacement is the change of shape. The rest is a turn.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-stress",
+      "title": "The stress tensor",
+      "anchor": "stress",
+      "prereqs": [
+        "els-strain"
+      ],
+      "blurb": "The force across a cut is linear in its normal. On slanted cuts there is shear, and all pairs of pull and shear lie on Mohr’s circle.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-hooke",
+      "title": "Hooke’s law and the elastic constants",
+      "anchor": "hooke",
+      "prereqs": [
+        "els-stress"
+      ],
+      "blurb": "An isotropic material has two constants, and stability limits Poisson’s ratio to between $-1$ and $\\tfrac12$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-balance",
+      "title": "The Navier equations and Korn’s inequality",
+      "anchor": "balance",
+      "prereqs": [
+        "els-hooke",
+        "pde-weak-solutions",
+        "sobolev-spaces-wkp"
+      ],
+      "blurb": "The strain controls the whole derivative. So a body that is held has exactly one state of rest in the linear theory.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-waves",
+      "title": "Elastic waves",
+      "anchor": "waves",
+      "prereqs": [
+        "els-hooke",
+        "pde-wave-equation"
+      ],
+      "blurb": "Along and across the way: P waves and S waves have different speeds, and the delay tells the distance of an earthquake.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-buckling",
+      "title": "Bending and Euler buckling",
+      "anchor": "buckling",
+      "prereqs": [
+        "els-hooke",
+        "dyn-bifurcations"
+      ],
+      "blurb": "Beyond the load $\\pi^2EI/L^2$ a column has bent states of rest, and the straight one is unstable.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-holes",
+      "title": "Stress at holes and cracks",
+      "anchor": "holes",
+      "prereqs": [
+        "els-hooke"
+      ],
+      "blurb": "At a round hole the stress is three times the pull, whatever the size. A crack grows if the energy it frees pays for its surface.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-large",
+      "title": "Nonlinear elasticity and polyconvexity",
+      "anchor": "large",
+      "prereqs": [
+        "els-strain",
+        "vm-direct-method",
+        "lin-singular-directions"
+      ],
+      "blurb": "For large deformations the energy cannot be convex. A convex function of all minors that grows fast enough has a state of least energy.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "els-open",
+      "title": "Open questions of nonlinear elasticity",
+      "anchor": "open",
+      "prereqs": [
+        "els-large",
+        "els-balance"
+      ],
+      "blurb": "Does a state of least energy satisfy the equations? Are quasiconvexity and rank-one convexity the same in the plane?",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
