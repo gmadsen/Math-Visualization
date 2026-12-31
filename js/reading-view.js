@@ -53,6 +53,10 @@
   }
   function restorePlace(p) {
     if (!p) return;
+    if (p.el) { // an element of its own, not a share of a section that may still grow above it
+      window.scrollTo(0, Math.max(0, Math.round(window.scrollY + p.el.getBoundingClientRect().top - barBottom() - BAR_GAP)));
+      return;
+    }
     if (view() === 'quiz' && !ownsQuiz(p.s)) p = { s: quizSectionFor(p.s), frac: 0 };
     var r = p.s.getBoundingClientRect();
     var y = window.scrollY + r.top - barBottom() - BAR_GAP + Math.min(Math.max(p.frac, 0), 1) * r.height;
@@ -187,6 +191,38 @@
     var sr = s.getBoundingClientRect(), tr = t.getBoundingClientRect();
     holdPlace({ s: s, frac: sr.height ? (tr.top - sr.top) / sr.height : 0 });
   }
+
+  // Brings a quiz to the top of the screen, in whatever view the page is in,
+  // and puts the focus on it (js/quiz.js, for a reader sent from review.html).
+  // Asked for while the page loads, it is done again at the end of loading,
+  // after the browser's own jump to the address's section, unless the reader
+  // has started to move by then.
+  function showQuiz(q) {
+    var EVENTS = ['wheel', 'touchstart', 'keydown', 'mousedown'], moving = false;
+    function note() { moving = true; }
+    function show() {
+      if (moving) return;
+      var s = q.closest('main > section');
+      holdPlace(current === 'beside' && s ? { s: s, frac: 0 } : { el: q });
+      if (current === 'beside') {
+        showCurrentPane();
+        // A pane can hold several quizzes and scrolls by itself.
+        var inner = q.closest('.quiz-pane-inner');
+        if (inner) inner.scrollTop += q.getBoundingClientRect().top - inner.getBoundingClientRect().top;
+      }
+      q.setAttribute('tabindex', '-1');
+      q.focus({ preventScroll: true });
+    }
+    function again() {
+      show();
+      EVENTS.forEach(function (e) { window.removeEventListener(e, note, true); });
+    }
+    EVENTS.forEach(function (e) { window.addEventListener(e, note, true); });
+    show();
+    if (document.readyState === 'complete') again();
+    else window.addEventListener('load', function () { requestAnimationFrame(again); }, { once: true });
+  }
+  window.MVReadingView = { showQuiz: showQuiz };
 
   var current = 'read', skipRestore = false;
   function apply() {

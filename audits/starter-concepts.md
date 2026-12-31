@@ -11,21 +11,21 @@ reach into upstream foundations or stay within their own cluster.
 
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
-| Logic & Foundations | 67 | 95 | 9 | 27 | 0.134 |
-| Algebra & homological | 166 | 251 | 25 | 136 | 0.151 |
-| Higher categories & toposes | 45 | 68 | 23 | 4 | 0.511 |
-| Analysis | 279 | 471 | 71 | 99 | 0.254 |
-| Probability & statistics | 121 | 188 | 31 | 55 | 0.256 |
-| Geometry & topology | 170 | 285 | 40 | 108 | 0.235 |
-| Number theory | 137 | 189 | 59 | 43 | 0.431 |
+| Logic & Foundations | 67 | 95 | 9 | 31 | 0.134 |
+| Algebra & homological | 193 | 296 | 29 | 149 | 0.150 |
+| Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
+| Analysis | 297 | 498 | 79 | 111 | 0.266 |
+| Probability & statistics | 139 | 219 | 35 | 55 | 0.252 |
+| Geometry & topology | 188 | 309 | 44 | 115 | 0.234 |
+| Number theory | 155 | 213 | 65 | 44 | 0.419 |
 | Modular forms & L-functions | 116 | 172 | 64 | 37 | 0.552 |
-| Algebraic geometry | 231 | 354 | 84 | 37 | 0.364 |
-| Combinatorics & graph theory | 102 | 104 | 40 | 10 | 0.392 |
-| Mathematical physics | 111 | 129 | 63 | 6 | 0.568 |
-| Control theory & optimization | 67 | 72 | 30 | 15 | 0.448 |
-| Learning theory & data science | 74 | 78 | 41 | 3 | 0.554 |
+| Algebraic geometry | 231 | 354 | 84 | 39 | 0.364 |
+| Combinatorics & graph theory | 111 | 114 | 42 | 10 | 0.378 |
+| Mathematical physics | 120 | 138 | 70 | 6 | 0.583 |
+| Control theory & optimization | 67 | 72 | 30 | 17 | 0.448 |
+| Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
-## EMPTY — concepts with no prereqs (6)
+## EMPTY — concepts with no prereqs (8)
 
 Concepts whose `prereqs` field is `[]` and whose owning topic is *not*
 a foundation/prereq topic. Almost always indicates a missing cross-
@@ -38,8 +38,10 @@ at brand-new progress alongside genuine entry points like
 | advanced-complex-analysis | `aca-overview` | The graduate landscape |
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
 | convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
+| discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
+| discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
-| game-theory | `gt-normal-form` | Normal-form games & dominance |
+| game-theory | `gt-normal-form` | Games and dominated choices |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
 ## THIN-NEW — new-arc concepts with intra-topic-only prereqs (13)

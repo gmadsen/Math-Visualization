@@ -5,44 +5,71 @@
       "title": "Posets, Hasse diagrams, chains & antichains",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Which of these properties must a relation $\\le$ satisfy to be a partial order on a set $P$?",
+          "type": "mcq",
+          "q": "Positive integers are ordered by divisibility. Which pair cannot be compared?",
           "choices": [
-            "Reflexive: $a \\le a$ for every $a$",
-            "Antisymmetric: $a \\le b$ and $b \\le a$ together force $a = b$",
-            "Transitive: $a \\le b$ and $b \\le c$ force $a \\le c$",
-            "Total: any two elements $a, b$ satisfy $a \\le b$ or $b \\le a$"
+            "$3$ and $12$",
+            "$1$ and $7$",
+            "$6$ and $9$",
+            "$5$ and $5$"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "A partial order is reflexive, antisymmetric, and transitive. Totality is the extra axiom that upgrades a partial order to a total (linear) order, so it is not required of a poset — incomparable pairs are exactly what 'partial' allows."
+          "answer": 2,
+          "explain": "$6$ does not divide $9$, and $9$ does not divide $6$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements does a longest chain have among the divisors of $30$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "For example $1,2,6,30$. In each step one prime factor is added, and there are three."
         },
         {
           "type": "mcq",
-          "q": "In the divisor lattice of $12$ (positive divisors ordered by divisibility), what is the width — the size of the largest antichain?",
+          "q": "Which of these is an antichain among the subsets of $\\{1,2,3\\}$?",
           "choices": [
-            "$1$",
-            "$2$",
-            "$3$",
-            "$6$"
+            "$\\{1,2\\}$, $\\{1,3\\}$, $\\{2,3\\}$",
+            "$\\varnothing$, $\\{1\\}$, $\\{1,2\\}$",
+            "$\\{1\\}$, $\\{2\\}$, $\\{1,2\\}$",
+            "$\\{3\\}$, $\\{1,2,3\\}$"
           ],
-          "answer": 1,
-          "explain": "The divisors are $1,2,3,4,6,12$. Dropping the global bottom $1$ and top $12$ leaves $\\{2,3,4,6\\}$. The pairwise-incomparable sets are $\\{2,3\\}$, $\\{3,4\\}$, and $\\{4,6\\}$ — each of size $2$. None grows to three elements, since $2 \\mid 4$, $2 \\mid 6$, and $3 \\mid 6$ each create a comparability. So the width is $2$."
+          "answer": 0,
+          "explain": "None of these three sets lies in another one. In the other answers some set lies in another one."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In a finite poset exactly one element $m$ has nothing below it. What follows?",
+          "choices": [
+            "$m$ can be compared with only some elements.",
+            "The poset is a chain.",
+            "The poset has exactly one element that has nothing above it.",
+            "$m$ is below all other elements."
+          ],
+          "answer": 3,
+          "explain": "From any element go down as long as possible. This must end, because the poset is finite, and it can end only at $m$.",
+          "hint": "Begin at any element and go down. Where can this end?"
         },
         {
           "type": "mcq",
-          "q": "A Hasse diagram of a finite poset draws an edge from $x$ up to $y$ exactly when:",
+          "q": "A line in a Hasse diagram leads from $a$ up to $b$. What does it say?",
           "choices": [
-            "$x \\le y$ (any comparable pair)",
-            "$y$ covers $x$: $x < y$ and no $z$ satisfies $x < z < y$",
-            "$x$ and $y$ are incomparable",
-            "$x \\le y$ and $x, y$ lie in the same chain"
+            "$a\\le b$, and there may be elements between them.",
+            "$b$ is the greatest element.",
+            "$a$ and $b$ cannot be compared.",
+            "$a\\lt b$, and no element lies between them."
           ],
-          "answer": 1,
-          "explain": "A Hasse diagram is the transitive reduction of the order: it draws only covering relations, where $x < y$ with nothing strictly between. All other comparabilities are recovered by following upward paths, so the diagram stays uncluttered."
+          "answer": 3,
+          "explain": "All other comparisons follow from such lines, because $\\le$ can be continued from one to the next.",
+          "hint": "Which comparisons do we leave out in the picture?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the width of the poset of the divisors of $36$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$36=2^2\\cdot3^2$. The divisors $4,6,9$ form an antichain. The three chains $1,2,4,12,36$ and $3,6,18$ and $9$ contain all divisors, so four are not possible.",
+          "hint": "Look at the divisors with two prime factors."
         }
       ]
     },
@@ -50,40 +77,76 @@
       "title": "Lattices: meet & join",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In the divisor lattice of $30$ (which is isomorphic to the Boolean lattice $B_3$), what are the meet $6 \\wedge 10$ and join $6 \\vee 10$?",
-          "choices": [
-            "meet $= 2$, join $= 30$",
-            "meet $= 30$, join $= 2$",
-            "meet $= 1$, join $= 60$",
-            "meet $= 2$, join $= 60$"
-          ],
-          "answer": 0,
-          "explain": "On the divisor lattice, meet is $\\gcd$ and join is $\\operatorname{lcm}$. So $6 \\wedge 10 = \\gcd(6,10) = 2$ and $6 \\vee 10 = \\operatorname{lcm}(6,10) = 30$. Both stay inside the divisors of $30$, as a lattice requires."
+          "type": "numeric",
+          "q": "Among the divisors of $60$, what is the join of $4$ and $6$?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "The join is the least common multiple."
         },
         {
           "type": "mcq",
-          "q": "Which forbidden-sublattice characterization is correct?",
+          "q": "In a poset the elements $c$ and $d$ are the only upper bounds of $a$ and $b$, and $c$ and $d$ cannot be compared. What is the join of $a$ and $b$?",
           "choices": [
-            "A lattice is distributive iff it has no $N_5$ or $M_3$ sublattice; it is modular iff it has no $N_5$ sublattice",
-            "A lattice is modular iff it has no $M_3$ sublattice; distributive iff no $N_5$",
-            "A lattice is distributive iff it has no $N_5$; modular iff no $M_3$",
-            "Distributive and modular are the same condition: no $M_3$ sublattice"
+            "$c$",
+            "There is none.",
+            "$d$",
+            "Both $c$ and $d$"
           ],
-          "answer": 0,
-          "explain": "Modular $\\iff$ no pentagon $N_5$ sublattice. Distributive $\\iff$ no $N_5$ and no diamond $M_3$ sublattice. Since distributive forbids strictly more, every distributive lattice is modular but not conversely: $M_3$ is modular yet not distributive."
+          "answer": 1,
+          "explain": "A join must lie below all upper bounds. Neither $c$ nor $d$ does."
         },
         {
           "type": "mcq",
-          "q": "The diamond $M_3$ (three incomparable middle elements between a bottom $\\hat 0$ and top $\\hat 1$) fails distributivity. Why is it still modular?",
+          "q": "Which law can fail in a lattice?",
           "choices": [
-            "Because it contains no $N_5$ (pentagon) sublattice",
-            "Because it has only five elements",
-            "Because all three middle elements are incomparable",
-            "Because $\\hat 0 \\wedge \\hat 1 = \\hat 0$"
+            "$x\\wedge y=y\\wedge x$",
+            "$x\\wedge(y\\vee z)=(x\\wedge y)\\vee(x\\wedge z)$",
+            "$x\\vee x=x$",
+            "$(x\\vee y)\\vee z=x\\vee(y\\vee z)$"
+          ],
+          "answer": 1,
+          "explain": "It fails in the diamond and in the pentagon. The others follow from the meaning of meet and join."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Is each chain a distributive lattice?",
+          "choices": [
+            "It is not a lattice.",
+            "No, the law fails for three different elements.",
+            "Only if it is finite",
+            "Yes"
+          ],
+          "answer": 3,
+          "explain": "Meet and join are the smaller and the larger element. The diamond and the pentagon contain elements that cannot be compared, so neither can be a part of a chain.",
+          "hint": "Can a diamond or a pentagon lie in a chain?"
+        },
+        {
+          "type": "mcq",
+          "q": "Three different lines through $0$ in the plane, together with $0$ and the plane, form a lattice of subspaces. What does it look like?",
+          "choices": [
+            "Like the diamond",
+            "Like the subsets of a set with three elements",
+            "Like a chain",
+            "Like the pentagon"
           ],
           "answer": 0,
-          "explain": "Modularity is exactly the absence of an $N_5$ sublattice, and $M_3$ contains no pentagon, so it is modular. It fails distributivity because, for distinct middle atoms $a,b,c$, $a \\wedge (b \\vee c) = a \\wedge \\hat 1 = a$ but $(a \\wedge b) \\vee (a \\wedge c) = \\hat 0 \\vee \\hat 0 = \\hat 0$."
+          "explain": "Two different lines meet only in $0$, and together they span the plane.",
+          "hint": "What are the join and the meet of two of the lines?"
+        },
+        {
+          "type": "mcq",
+          "q": "A finite poset has a greatest element, and any two elements have a meet. How do we find the join of $a$ and $b$?",
+          "choices": [
+            "It is always the greatest element.",
+            "It need not exist.",
+            "It is the meet of all upper bounds of $a$ and $b$.",
+            "It is the meet of $a$ and $b$."
+          ],
+          "answer": 2,
+          "explain": "There is at least one upper bound. $a$ and $b$ are below all upper bounds, so they are below the meet of these. So this meet is an upper bound itself, and the least one.",
+          "hint": "Is $a$ below the meet of all upper bounds?"
         }
       ]
     },
@@ -92,34 +155,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Dilworth's theorem states that in any finite poset:",
+          "q": "A finite poset has width $5$ and height $3$. Into how few chains can it be divided?",
           "choices": [
-            "the largest antichain has the same size as the minimum number of chains covering the poset",
-            "the longest chain has the same size as the minimum number of chains covering the poset",
-            "every antichain is contained in some maximal chain",
-            "the number of chains equals the number of antichains"
+            "$3$",
+            "$8$",
+            "$5$",
+            "$15$"
           ],
-          "answer": 0,
-          "explain": "Dilworth: in a finite poset, max antichain size (the width) equals the minimum number of chains needed to cover all elements. One direction is easy (each chain meets an antichain at most once); the equality is the content of the theorem."
+          "answer": 2,
+          "explain": "By Dilworth’s theorem the number is the width."
         },
         {
           "type": "mcq",
-          "q": "Mirsky's theorem is the dual of Dilworth. What does it equate?",
+          "q": "Why does a poset with an antichain of $4$ elements need at least $4$ chains?",
           "choices": [
-            "longest chain size $=$ minimum number of antichains covering the poset",
-            "longest antichain size $=$ minimum number of chains",
-            "number of minimal elements $=$ number of maximal elements",
-            "width $=$ height for every finite poset"
+            "Because each chain contains at most one element of the antichain",
+            "Because each chain has $4$ elements",
+            "Because the height is $4$",
+            "Because it has at least $16$ elements"
           ],
           "answer": 0,
-          "explain": "Mirsky's theorem swaps chains and antichains: the length of a longest chain equals the minimum number of antichains needed to cover the poset. The easy bound is that a chain hits each antichain at most once; the partition into 'rank levels' achieves equality."
+          "explain": "Two elements in a chain can be compared, and two in an antichain cannot."
         },
         {
           "type": "numeric",
-          "q": "Consider the divisor lattice of $12$: divisors $1,2,3,4,6,12$ ordered by divisibility. Its width is $2$. By Dilworth, what is the minimum number of chains needed to cover all six divisors?",
-          "answer": 2,
-          "tol": 0,
-          "explain": "Dilworth says the minimum chain cover equals the width, which is $2$. Indeed $1 \\mid 2 \\mid 4 \\mid 12$ is one chain and $3 \\mid 6$ is another, covering all six divisors with $2$ chains."
+          "q": "Into how few antichains can the divisors of $60$ be divided?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "By Mirsky’s theorem the number is the height, and $1,2,4,12,60$ is a longest chain."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A poset has height $4$ and width $3$. How many elements can it have at most?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "It can be divided into $4$ antichains, and each has at most $3$ elements. Three separate chains with four elements each reach $12$.",
+          "hint": "Into how many antichains can we divide it, and how large is each?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of Mirsky’s theorem, $h(x)$ is the size of a longest chain that ends at $x$. Why can two elements with the same value not be compared?",
+          "choices": [
+            "Because they lie in the same chain",
+            "Because the poset is finite",
+            "Because $h$ is the height",
+            "Because $x\\lt y$ would give $h(x)\\lt h(y)$"
+          ],
+          "answer": 3,
+          "explain": "We can put $y$ at the end of a longest chain that ends at $x$. So the value at $y$ is larger.",
+          "hint": "Suppose $x\\lt y$. What can you do with a chain that ends at $x$?"
+        },
+        {
+          "type": "mcq",
+          "q": "There are $10$ different numbers in a row. What can we always find?",
+          "choices": [
+            "Five numbers that grow",
+            "Four numbers that grow, or four that fall",
+            "Four numbers that grow, and four that fall",
+            "Nothing of this kind"
+          ],
+          "answer": 1,
+          "explain": "$10=3^2+1$, so by Erdős and Szekeres there are $4$ numbers, from left to right, that always grow or always fall. If all numbers fall, no two of them grow.",
+          "hint": "Write $10$ as $n^2+1$."
         }
       ]
     },
@@ -128,34 +227,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "In the Boolean lattice $B_4$ (all subsets of a $4$-element set, ordered by inclusion), Sperner's theorem says the largest antichain is the middle layer. How many subsets does it contain?",
-          "answer": 6,
-          "tol": 0,
-          "explain": "The largest antichain in $B_n$ has size $\\binom{n}{\\lfloor n/2\\rfloor}$. For $n=4$ this is $\\binom{4}{2} = 6$: the six $2$-element subsets, no one of which contains another."
+          "q": "What is the largest number of subsets of $\\{1,2,3,4,5\\}$ of which none lies in another one?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$\\binom52=10$. All sets with two elements, or all with three."
         },
         {
           "type": "mcq",
-          "q": "Sperner's theorem is proved via the LYM inequality. Which inequality is it?",
+          "q": "Why do all subsets with $3$ elements of $\\{1,\\dots,7\\}$ form an antichain?",
           "choices": [
-            "$\\sum_{A \\in \\mathcal{F}} \\dfrac{1}{\\binom{n}{|A|}} \\le 1$ for any antichain $\\mathcal{F}$ in $B_n$",
-            "$\\sum_{A \\in \\mathcal{F}} \\binom{n}{|A|} \\le 2^n$",
-            "$|\\mathcal{F}| \\le 2^{n-1}$ for any antichain",
-            "$\\sum_{A \\in \\mathcal{F}} |A| \\le n \\cdot 2^{n-1}$"
+            "Because they have no common elements",
+            "Because a set cannot lie in a different set of the same size",
+            "Because there are $35$ of them",
+            "Because $3$ is a prime number"
           ],
-          "answer": 0,
-          "explain": "The LYM (Lubell–Yamamoto–Meshalkin) inequality says $\\sum_{A\\in\\mathcal F} 1/\\binom{n}{|A|} \\le 1$ for any antichain. Since each term is at least $1/\\binom{n}{\\lfloor n/2\\rfloor}$, the antichain has at most $\\binom{n}{\\lfloor n/2\\rfloor}$ members — Sperner's bound."
+          "answer": 1,
+          "explain": "If $A\\subseteq B$ and both have $3$ elements, then $A=B$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many longest chains lead from $\\varnothing$ to $\\{1,2,3,4,5\\}$?",
+          "answer": 120,
+          "tol": 0.000001,
+          "explain": "The five elements come in some order, and there are $5!=120$ orders."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "On how many of the $120$ longest chains in $B_5$ does the set $\\{1,2\\}$ lie?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "First $1$ and $2$ come in $2!$ orders, then the other three in $3!$ orders.",
+          "hint": "Which elements must come first?"
         },
         {
           "type": "mcq",
-          "q": "Why is an antichain in the Boolean lattice $B_n$ the same thing as a 'Sperner family' of sets?",
+          "q": "An antichain in $B_4$ contains $\\{1\\}$ and $\\{2\\}$. What is the largest possible number of its sets?",
           "choices": [
-            "Because incomparable subsets are exactly those where neither contains the other",
-            "Because all subsets in an antichain have the same size",
-            "Because antichains must avoid the empty set",
-            "Because the join of any two members is the full set"
+            "$3$",
+            "$4$",
+            "$5$",
+            "$6$"
           ],
-          "answer": 0,
-          "explain": "In $B_n$ the order is inclusion, so two subsets are comparable iff one contains the other. An antichain is a family no member of which contains another — exactly a Sperner family. (They need not all have the same size, though the extremal one does.)"
+          "answer": 1,
+          "explain": "All other sets lie in $\\{3,4\\}$ or contain $1$ or $2$. The latter are excluded. Of $\\{3\\}$, $\\{4\\}$ and $\\{3,4\\}$ we can take the first two. This gives four sets of one element.",
+          "hint": "Which sets contain neither $1$ nor $2$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof of Sperner’s theorem use that $F$ is an antichain?",
+          "choices": [
+            "When we count all longest chains",
+            "When we count the chains through one set",
+            "When we compare binomial coefficients",
+            "When we say that no chain contains two sets of $F$"
+          ],
+          "answer": 3,
+          "explain": "So no chain is counted twice, and the sum is at most $n!$.",
+          "hint": "What could go wrong in the sum over all sets of $F$?"
         }
       ]
     },
@@ -164,34 +294,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Möbius function of a poset is defined recursively by $\\mu(x,x) = 1$ and, for $x < y$:",
+          "q": "Three elements $a\\lt b\\lt c$ form a chain. What is $\\mu(a,c)$?",
           "choices": [
-            "$\\mu(x,y) = -\\sum_{x \\le z < y} \\mu(x,z)$",
-            "$\\mu(x,y) = \\sum_{x \\le z < y} \\mu(x,z)$",
-            "$\\mu(x,y) = -\\mu(x,x)$",
-            "$\\mu(x,y) = \\prod_{x \\le z \\le y} \\mu(x,z)$"
+            "$0$",
+            "$1$",
+            "$-1$",
+            "$2$"
           ],
           "answer": 0,
-          "explain": "The defining recursion is $\\mu(x,x)=1$ and $\\mu(x,y) = -\\sum_{x \\le z < y} \\mu(x,z)$ for $x < y$. Equivalently $\\sum_{x \\le z \\le y}\\mu(x,z) = 0$ when $x < y$, which is what makes Möbius inversion work."
+          "explain": "$\\mu(a,a)=1$ and $\\mu(a,b)=-1$. The sum is already $0$, so $\\mu(a,c)=0$."
         },
         {
           "type": "numeric",
-          "q": "In the number-theoretic Möbius function on the divisor lattice, $\\mu(1, n)$ is the classical $\\mu(n)$. What is $\\mu(1, 30)$, where $30 = 2 \\cdot 3 \\cdot 5$?",
+          "q": "What is $\\mu(30)$ in number theory?",
           "answer": -1,
-          "tol": 0,
-          "explain": "On the divisor lattice $\\mu(1,n) = \\mu(n)$, the classical Möbius function: $0$ if $n$ is not squarefree, else $(-1)^k$ for $k$ prime factors. Since $30 = 2\\cdot 3\\cdot 5$ is squarefree with $k=3$ primes, $\\mu(30) = (-1)^3 = -1$."
+          "tol": 0.000001,
+          "explain": "$30=2\\cdot3\\cdot5$ has three different prime factors, and three is odd."
         },
         {
           "type": "mcq",
-          "q": "On the Boolean lattice $B_n$, Möbius inversion specializes to which familiar principle?",
+          "q": "What does Möbius inversion do?",
           "choices": [
-            "Inclusion–exclusion",
-            "The pigeonhole principle",
-            "The binomial theorem",
-            "Cauchy–Schwarz"
+            "It finds the longest chain.",
+            "It finds joins and meets.",
+            "It finds the numbers when their sums from below are known.",
+            "It turns the order upside down."
           ],
-          "answer": 0,
-          "explain": "On $B_n$ the Möbius function is $\\mu(A,B) = (-1)^{|B \\setminus A|}$ for $A \\subseteq B$, so Möbius inversion $f(x) = \\sum_{y \\le x}\\mu(y,x)g(y)$ becomes the alternating-sign inclusion–exclusion formula. The divisor lattice version recovers classical number-theoretic Möbius inversion."
+          "answer": 2,
+          "explain": "From $g(x)=\\sum_{y\\le x}f(y)$ it gives $f$ back."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A poset has a least element $0$, a greatest element $1$, and between them $5$ elements of which no two can be compared. What is $\\mu(0,1)$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The five elements have the value $-1$ each. $1-5=-4$, so the last value must be $4$.",
+          "hint": "First find the values at the five elements in the middle."
+        },
+        {
+          "type": "numeric",
+          "q": "For each $n$ the sum of $f(d)$ over all divisors $d$ of $n$ is $n^2$. What is $f(6)$?",
+          "answer": 24,
+          "tol": 0.000001,
+          "explain": "$f(6)=\\mu(1)\\cdot36+\\mu(2)\\cdot9+\\mu(3)\\cdot4+\\mu(6)\\cdot1=36-9-4+1=24$.",
+          "hint": "Use Möbius inversion with $g(n)=n^2$. The divisors of $6$ are $1,2,3,6$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $A\\subseteq B$ be finite sets, and let $B$ have three elements more than $A$. What is $\\mu(A,B)$ in the poset of subsets?",
+          "choices": [
+            "$0$",
+            "$-1$",
+            "$1$",
+            "$3$"
+          ],
+          "answer": 1,
+          "explain": "$(-1)^3=-1$. One can check it: between them there are one set with the value $1$, three with $-1$, three with $1$, and so the last must have $-1$.",
+          "hint": "Only the number of new elements matters."
         }
       ]
     },
@@ -200,43 +361,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What distinguishes a complete lattice from an ordinary lattice?",
+          "q": "Which poset is a complete lattice?",
           "choices": [
-            "Every subset (not just every pair) has a meet and a join",
-            "It is finite",
-            "It is distributive",
-            "It has no infinite chains"
+            "The rational numbers between $0$ and $1$",
+            "The integers",
+            "All subsets of the natural numbers",
+            "The finite subsets of the natural numbers"
           ],
-          "answer": 0,
-          "explain": "A lattice guarantees meets and joins of finite (in particular two-element) subsets. A complete lattice strengthens this to arbitrary subsets, including infinite ones — which in particular gives a global bottom $\\hat 0 = \\bigwedge L$ and top $\\hat 1 = \\bigvee L$."
+          "answer": 2,
+          "explain": "Any union and any intersection of subsets is a subset. The integers have no greatest element, and an infinite union of finite sets need not be finite."
         },
         {
           "type": "mcq",
-          "q": "The Knaster–Tarski theorem says that a monotone (order-preserving) map $f$ on a complete lattice $L$ has a least fixed point equal to:",
+          "q": "A monotone map goes from a complete lattice to itself. What does the theorem of Knaster and Tarski say?",
           "choices": [
-            "$\\bigwedge \\{ x : f(x) \\le x \\}$, the meet of all pre-fixed points",
-            "$\\bigvee \\{ x : x \\le f(x) \\}$, the join of all post-fixed points",
-            "the bottom element $\\hat 0$ always",
-            "the unique $x$ with $f(x) = x$"
+            "It has a least and a greatest fixed point.",
+            "It has exactly one fixed point.",
+            "It has infinitely many fixed points.",
+            "It is continuous."
           ],
           "answer": 0,
-          "explain": "Knaster–Tarski: the set of fixed points of a monotone $f$ on a complete lattice is itself a complete lattice. The least fixed point is $\\bigwedge\\{x : f(x) \\le x\\}$, the meet of all pre-fixed points; dually the greatest is the join of all post-fixed points. Fixed points need not be unique."
+          "explain": "The two may be equal, and there may be more between them."
         },
         {
-          "type": "multi-select",
-          "q": "Select every true statement about Knaster–Tarski and order-theoretic fixed points.",
+          "type": "numeric",
+          "q": "On $0\\lt1\\lt2\\lt3\\lt4$ let $f(0)=1$, $f(1)=3$, $f(2)=3$, $f(3)=3$, $f(4)=4$. What is the least fixed point?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "From $0$ we go to $1$, then to $3$, and stay there. The fixed points are $3$ and $4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $f(x)=x+1$ on the integers. It is monotone and has no fixed point. Why is this no contradiction to the theorem?",
           "choices": [
-            "Monotonicity of $f$, not continuity, is what the theorem requires",
-            "The fixed points of $f$ form a complete lattice, so a least and a greatest fixed point always exist",
-            "It applies to any complete lattice, including infinite ones",
-            "Unlike the Banach fixed-point theorem, it needs a metric and a contraction"
+            "Because $f$ is not injective",
+            "Because the integers are not a lattice",
+            "Because $f$ is not continuous",
+            "Because the integers are not a complete lattice"
           ],
-          "answer": [
-            0,
-            1,
-            2
+          "answer": 3,
+          "explain": "The set of all integers has no upper bound. Any two integers have a join, so they do form a lattice.",
+          "hint": "Which condition of the theorem fails?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $S=A\\setminus g(B\\setminus f(S))$, where $f:A\\to B$ and $g:B\\to A$ are injective. How do we get a bijection from $A$ to $B$?",
+          "choices": [
+            "Use $f$ everywhere",
+            "Use $f$ on $S$, and go back along $g$ on the rest",
+            "Go back along $g$ everywhere",
+            "Use $g$ on $S$ and $f$ on the rest"
           ],
-          "explain": "Knaster–Tarski needs only monotonicity on a complete lattice (no metric, no contraction, no continuity), and it guarantees a whole complete lattice of fixed points — hence a least and greatest. That is precisely the contrast with Banach's theorem, which is metric and yields a unique fixed point; so the fourth statement is false."
+          "answer": 1,
+          "explain": "Each element outside $S$ is $g(b)$ for exactly one $b$ outside $f(S)$. So all of $B$ is reached exactly once.",
+          "hint": "What does the equation say about the elements outside $S$?"
+        },
+        {
+          "type": "mcq",
+          "q": "For integers, $3m\\le n$ holds exactly if $m\\le g(n)$. What is $g(n)$?",
+          "choices": [
+            "$\\frac n3$, rounded up",
+            "$\\frac n3$, rounded down",
+            "$3n$",
+            "$n-3$"
+          ],
+          "answer": 1,
+          "explain": "$3m\\le n$ means $m\\le\\frac n3$, and an integer $m$ satisfies this exactly if it is at most the largest integer below or at $\\frac n3$.",
+          "hint": "Try $n=7$. Which $m$ have $3m\\le7$?"
         }
       ]
     }

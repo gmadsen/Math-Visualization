@@ -60,9 +60,9 @@ export const SLIDERS = {
 /** @param {Mode} _mode @returns {State} */
 export const opening = (_mode) => ({ a: 0.25, s: 1, l: 1, n: 1, e: 0.03, w: 10 });
 // No point of these charts is the reader's to move.
-/** @param {Mode} _mode @param {State} s */ export const moved = (_mode, s) => s;
-/** @param {Mode} _mode @param {State} s */ export const nudged = (_mode, s) => s;
-/** @returns {V} */ export const pointAt = () => [0, 0];
+/** @param {Mode} _mode @param {State} s @param {string} _id @param {V} _z */ export const moved = (_mode, s, _id, _z) => s;
+/** @param {Mode} _mode @param {State} s @param {string} _id @param {number} _dx @param {number} _dy */ export const nudged = (_mode, s, _id, _dx, _dy) => s;
+/** @param {Mode} _mode @param {any} _sc @param {V} _at @returns {V} */ export const pointAt = (_mode, _sc, _at) => [0, 0];
 export const describe = () => '';
 
 const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return +t === 0 ? (0).toFixed(d) : t; };
