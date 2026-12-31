@@ -662,6 +662,21 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Graphical models. Plane figures of js/figures/graph-planes.mjs.
+    page: 'probabilistic-graphical-models.html',
+    interact: [
+      { widget: 'w-pgm-middle', click: '#mi-m [data-v="yes"]' },
+      { widget: 'w-pgm-paths', click: '#w-pgm-paths-board [data-key="n2"]' },
+      { widget: 'w-pgm-grid', range: '#gr-w' },
+      { widget: 'w-pgm-order', click: '#w-pgm-order-board [data-key="n1"]' },
+      { widget: 'w-pgm-messages', range: '#me-t' },
+      { widget: 'w-pgm-bound', drag: '#w-pgm-bound-board [data-key="q"]', by: [-60, 0] },
+      { widget: 'w-pgm-tilt', range: '#ti-r' },
+      { widget: 'w-pgm-runs', click: '#ru-d [data-v="d"]' },
+    ],
+    quiz: 'pgm-bayes-nets',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
