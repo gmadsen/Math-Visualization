@@ -135,10 +135,11 @@ export function pointAt(mode, sc, [x, y]) {
   const f = sc.charts[0], c = CHARTS[mode][0];
   return [c.x[0] + (x - f.plot.x) / f.kx, c.y[1] - (y - f.plot.y) / f.ky];
 }
-export const describe = () => '';
 
 const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return +t === 0 ? (0).toFixed(d) : t; };
 const complex = (/** @type {number} */ x, /** @type {number} */ y) => (y === 0 ? num(x) : `${num(x)}${y < 0 ? '-' : '+'}${num(Math.abs(y))}i`);
+/** What a screen reader says about the point that can be moved. @param {Mode} mode @param {State} s */
+export const describe = (mode, s) => (mode === 'pair' ? `c = ${complex(s.p, s.q)}` : `start at ${complex(s.x, s.y)}`);
 const ROOT_TEX = ['1', '-\\tfrac12+\\tfrac{\\sqrt3}2i', '-\\tfrac12-\\tfrac{\\sqrt3}2i'];
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {

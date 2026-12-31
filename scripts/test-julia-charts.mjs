@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { GOALS, ROOTS, SLIDERS, critical, descent, escape, fate, moved, newton, nudged, opening, pointAt, orbit, readoutTeX, scene, sizeOf } from '../js/figures/julia-charts-scene.mjs';
+import { GOALS, ROOTS, SLIDERS, critical, descent, describe, escape, fate, moved, newton, nudged, opening, pointAt, orbit, readoutTeX, scene, sizeOf } from '../js/figures/julia-charts-scene.mjs';
 
 const MODES = ['spiral', 'pair', 'newton'];
 function* states(mode) {
@@ -37,6 +37,7 @@ test('the heart has a fixed point, the disc |c + 1| < 1/4 a cycle of 2, and |c| 
 
 test('a dragged point lands on the steps of the sliders, and pointAt undoes px', () => {
   assert.deepEqual([moved('pair', opening('pair'), 'c', [0.13, 0.77]).p, moved('pair', opening('pair'), 'c', [0.13, 0.77]).q], [0.15, 0.75]);
+  assert.equal(describe('pair', opening('pair')), 'c = -0.50+0.50i');
   assert.equal(nudged('newton', opening('newton'), 'start', -1, 0).x, 1.25);
   for (const mode of ['pair', 'newton']) { const sc = scene(mode, opening(mode), 640, 360), p = sc.charts[0].px(0.4, 0.8), z = pointAt(mode, sc, p); assert.ok(Math.hypot(z[0] - 0.4, z[1] - 0.8) < 1e-9); }
 });

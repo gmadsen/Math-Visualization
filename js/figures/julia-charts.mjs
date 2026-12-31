@@ -48,7 +48,7 @@ function mount(widget) {
       change(nudged(mode, state, mark, ...by));
       return true;
     },
-    describe,
+    describe: () => describe(mode, state),
   });
   for (const { key, digits } of SLIDERS[mode]) el(key).addEventListener('input', () => change({ ...state, [key]: +(+el(key).value).toFixed(digits) }));
   el('reset').addEventListener('click', () => change(opening(mode)));
