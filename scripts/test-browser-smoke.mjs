@@ -2216,7 +2216,7 @@ const PHONE_PAGES = [
   { page: 'linear-algebra.html', phone: true, check: async (page) => { await phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det'); await phoneVerdictCheck(page); } },
   // Figures run by controls outside them, whose two ends have to be seen together.
   { page: 'probability-theory.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-dml', slider: 'w-dml-scrub', press: 'w-dml-play' }) },
-  { page: 'ricci-flow.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-surgery', slider: 'sg-t', press: 'sg-cut' }) },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-surgery', slider: 'sg-t', press: 'sg-cut', reset: 'sg-reset' }) },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
@@ -2255,7 +2255,7 @@ const PHONE_PAGES = [
 // The figure is on screen from edge to edge on first view, while its slider
 // and button change it, and with the phone on its side; zooming in or out
 // leaves the state its controls reached.
-async function phoneWholeCheck(page, { widget, slider, press }) {
+async function phoneWholeCheck(page, { widget, slider, press, reset }) {
   await phoneWidthCheck(page);
   const svg = page.locator(`#${widget} svg[data-fit=whole]`), readout = page.locator(`#${widget} .readout`);
   const whole = async (when) => {
@@ -2285,6 +2285,11 @@ async function phoneWholeCheck(page, { widget, slider, press }) {
   await whole('with the phone on its side');
   await page.setViewportSize(PHONE_VIEWPORT);
   await whole('with the phone upright again');
+  if (reset) {
+    await page.locator(`#${reset}`).tap();
+    await whole('after a reset');
+    assert(await page.locator(`#${slider}`).inputValue() === '0', `${widget}: reset left the slider where it was`);
+  }
 }
 
 // The guess, the point it is compared with and the verdict are on screen
