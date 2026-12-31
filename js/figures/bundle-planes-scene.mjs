@@ -215,7 +215,7 @@ export const FIGURES = {
         state: () => [...v, ...w, n],
         targets: [
           { goal: 'Change this matrix into the unit matrix: $v=(1,0)$, $w=(0,1)$.', setup: set([2, 1], [1, 1]), check, hint: 'Subtract the shorter arrow from the longer one.', why: 'Each step multiplies the matrix by an elementary matrix. So the matrix we began with is a product of elementary matrices, and its class in $K_1(\\mathbb Z)$ is trivial.' },
-          { goal: 'Now begin with a rotation by $90^\\circ$, and change it into the unit matrix.', setup: set([0, 1], [-1, 0]), check, hint: 'Three steps are enough. Begin with $v-w$.', why: 'Even a rotation is a product of shears! With the same three steps, for a number $u$ instead of $1$, one shows that $\\operatorname{diag}(u,u^{-1})$ is a product of elementary matrices.' },
+          { goal: 'Now begin with a rotation by $90^\\circ$, and change it into the unit matrix.', setup: set([0, 1], [-1, 0]), check, hint: 'Three steps are enough. Begin with $v-w$.', why: 'Even a rotation is a product of shears! With three such steps for a number $u$ and three more for a rotation, one shows that $\\operatorname{diag}(u,u^{-1})$ is a product of elementary matrices.' },
           { goal: 'Now begin with a reflection, and change it into the unit matrix.', setup: set([1, 0], [0, -1]), impossible: true, check, why: 'A shear does not change the determinant. Here it is $-1$, and for the unit matrix it is $1$. So the reflection gives an element of $K_1(\\mathbb Z)$ that is not trivial. It is the only one.' },
         ],
         onSelect: () => draw(),
@@ -240,7 +240,7 @@ export const FIGURES = {
         state: () => [M.v, ...a, ...b],
         targets: [
           { goal: 'Take $m=1$ and make the index $0$.', setup: start, check: () => (M.v !== 1 ? '$m$ is not $1$.' : I() === 0 || (I() === null ? 'the curve goes through $0$.' : `the index is $${I()}$.`)), hint: 'Exactly one zero must lie inside the circle.', why: 'One zero inside and one pole inside: the curve goes around $0$ zero times. Then $T_f$ is even invertible.' },
-          { goal: 'Move a zero so that the curve goes through $0$.', setup: start, check: () => I() === null || 'the curve does not meet $0$.', hint: 'Put a zero onto the circle, for example at $1$.', why: 'Here $f$ is not invertible on the circle. This is the only way to change the index: a zero must cross the circle. As long as this does not happen, the index stays the same.' },
+          { goal: 'Move a zero so that the curve goes through $0$.', setup: start, check: () => I() === null || 'the curve does not meet $0$.', hint: 'Put a zero onto the circle, for example at $1$.', why: 'Here $f$ is not invertible on the circle. If $m$ is fixed, this is the only way to change the index: a zero must cross the circle. As long as this does not happen, the index stays the same.' },
           { goal: 'Take $m=0$ and make the index positive.', setup: start, impossible: true, check: () => (M.v ? '$m$ is not $0$.' : I() === null ? 'the curve goes through $0$.' : `the index is $${I()}$.`), why: 'For $m=0$ the function $f$ is a polynomial. Then $T_f$ is the multiplication by $f$, and this map is injective. So the kernel is $0$, and the index is at most $0$.' },
         ],
         onSelect: () => draw(),
