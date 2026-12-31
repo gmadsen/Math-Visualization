@@ -1,0 +1,122 @@
+{
+  "topic": "survival-analysis",
+  "title": "Survival analysis",
+  "page": "survival-analysis.html",
+  "concepts": [
+    {
+      "id": "sv-hazard",
+      "title": "Hazard and survival function",
+      "anchor": "hazard",
+      "prereqs": [
+        "supports-distributions",
+        "conditional-bayes"
+      ],
+      "blurb": "The hazard is the rate of death among those who are still alive. It determines the survival function, $S=e^{-H}$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-censoring",
+      "title": "Censored data",
+      "anchor": "censoring",
+      "prereqs": [
+        "sv-hazard",
+        "ms-mle"
+      ],
+      "blurb": "Often one knows only that somebody lived longer than some time. Such data still enter in the likelihood.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-kaplan-meier",
+      "title": "The Kaplan–Meier estimate",
+      "anchor": "kaplan-meier",
+      "prereqs": [
+        "sv-censoring"
+      ],
+      "blurb": "Multiply the shares of those who survive each death time. This estimates the survival function from censored data.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-counting",
+      "title": "Counting processes for deaths",
+      "anchor": "counting",
+      "prereqs": [
+        "sv-kaplan-meier",
+        "sp-doob-decomposition"
+      ],
+      "blurb": "The number of deaths minus the expected number is a martingale. This gives the estimate of the cumulative hazard and its errors.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-log-rank",
+      "title": "The log-rank test",
+      "anchor": "log-rank",
+      "prereqs": [
+        "sv-kaplan-meier",
+        "ms-hypothesis-testing"
+      ],
+      "blurb": "At each death, compare the group of the dead person with the shares of the groups at risk, and add up.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-cox",
+      "title": "Cox’s proportional hazards model",
+      "anchor": "cox",
+      "prereqs": [
+        "sv-log-rank",
+        "sv-counting"
+      ],
+      "blurb": "Hazards with a constant quotient. The partial likelihood finds the quotient from the order of the deaths alone.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-selection",
+      "title": "Selection by survival",
+      "anchor": "selection",
+      "prereqs": [
+        "sv-cox",
+        "ci-interventions"
+      ],
+      "blurb": "The weak die first, so the hazard of a group differs from the hazards of its members.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-competing",
+      "title": "Competing risks",
+      "anchor": "competing",
+      "prereqs": [
+        "sv-kaplan-meier"
+      ],
+      "blurb": "If another cause can come first, the probability to die from one cause needs the hazards of all causes.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sv-limits",
+      "title": "What censored data cannot tell",
+      "anchor": "limits",
+      "prereqs": [
+        "sv-competing",
+        "sv-selection"
+      ],
+      "blurb": "Dependent and independent censoring can give the same data. News of 2026 on this and on the longest life.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

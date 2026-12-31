@@ -1,0 +1,347 @@
+{
+  "topic": "survival-analysis",
+  "title": "Survival analysis",
+  "hero": "<section class=\"hero\">\n  <h1>Survival analysis: how long until it happens?</h1>\n  <p class=\"sub\">Patients die, machines fail, and often the study ends before we have seen it. This page shows how to estimate lifetimes from such incomplete data, how to compare groups, and why the risk of a group can mislead about the risk of a person.</p>\n</section>",
+  "sections": [
+    {
+      "id": "hazard",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hazard\">\n<h2>1. How long until it happens?</h2>\n<p>How long does a patient live after an operation? How long does a machine run until it fails? In such questions the answer is a random time $T\\ge0$. Two functions describe it. The <strong>survival function</strong> is the probability to be alive after the time $t$:</p>\n$$S(t)=P(T\\gt t).$$\n<p>The <strong>hazard</strong> $h(t)$ is the rate at which those who are still alive die. If $T$ has the <a href=\"./probability-theory.html#supports\">density</a> $f$, then</p>\n$$h(t)=\\lim_{\\varepsilon\\to0}\\frac1\\varepsilon P(T\\le t+\\varepsilon\\mid T\\gt t)=\\frac{f(t)}{S(t)}.$$\n<p>The hazard is not a probability. It has the unit “per year” and can be larger than $1$. Since $h=-(\\log S)'$, each of the two functions determines the other:</p>\n$$S(t)=e^{-H(t)},\\qquad H(t)=\\int_0^th(u)\\,du.$$\n<p>$H$ is the <strong>cumulative hazard</strong>. The figure shows the family that Waloddi Weibull used around 1939 for the strength of materials, $S(t)=e^{-(t/\\lambda)^k}$. The dashed line stands at the time $\\lambda$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "life-charts",
+          "params": {
+            "widgetId": "w-hazard",
+            "mode": "hazard",
+            "title": "Rising and falling hazards",
+            "hint": "choose the shape and the scale; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For people the hazard falls in the first years of life. From about $30$ years on it rises, and it doubles roughly every eight years. Benjamin Gompertz described this growth in 1825. He used the hazard $ae^{bt}$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n    <li><a href=\"./probability-theory.html#supports\">Supports, distributions, and densities</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#censoring\">Survival analysis</a> · Censored data</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-hazard",
+          "html": "<div class=\"quiz\" data-concept=\"sv-hazard\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "censoring",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"censoring\">\n<h2>2. When the study ends too early</h2>\n<p>A study runs for five years. At the end some patients are still alive. Others moved away after two years. For them we know only that $T$ is larger than the time for which we saw them. Such a time is called <strong>censored</strong> (more exactly, right censored).</p>\n<p>So for each person there is a time $C$ at which we stop to look. We see the smaller one of $T$ and $C$, and we know which one it was.</p>\n<p>What should one do with the censored persons? Two easy answers are wrong. To drop them is wrong, because those who live long are censored more often. To treat them as dead is wrong, too. Both make life look shorter than it is.</p>\n<p>The right way uses exactly what we know. A death at the time $t$ gives the factor $f(t)=h(t)S(t)$ to the <a href=\"./mathematical-statistics.html#mle\">likelihood</a>. A person who was censored at the time $t$ gives $S(t)$.</p>\n<p><strong>Example.</strong> Let the hazard be a constant $h$. If there are $d$ deaths and all persons together were seen for the time $V$, the likelihood is $h^de^{-hV}$. It is largest at</p>\n$$\\hat h=\\frac dV,$$\n<p>deaths divided by time. Take five persons. Two die after $1$ and $4$ years. Three are censored after $3$, $6$ and $6$ years. Then $\\hat h=\\tfrac2{20}=0.1$ per year, and the mean lifetime is estimated as $10$ years. The mean of the two deaths alone is only $2.5$ years.</p>\n<div class=\"note\"><strong>The assumption.</strong> All this needs <strong>independent censoring</strong>: at each time, those who are censored then have the same hazard as those who stay. It fails if patients leave because they feel worse. The data alone cannot show whether it holds. We come back to this in section 9.</div>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#mle\">Maximum likelihood and the score equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#kaplan-meier\">Survival analysis</a> · The Kaplan–Meier estimate</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-censoring",
+          "html": "<div class=\"quiz\" data-concept=\"sv-censoring\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "kaplan-meier",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"kaplan-meier\">\n<h2>3. The curve of Kaplan and Meier</h2>\n<p>Can one estimate $S$ without a formula for it? To live for three days one must survive the first day, then the second, then the third. So $S$ is a product of conditional probabilities, and each of them can be estimated from those who are still under observation.</p>\n<div class=\"note\"><strong>Definition</strong> (Edward Kaplan and Paul Meier, 1958). Let $t_1\\lt t_2\\lt\\dots$ be the times at which somebody dies. Let $d_i$ be the number of deaths at $t_i$, and $n_i$ the number of persons who are alive and under observation just before $t_i$. Then\n$$\\hat S(t)=\\prod_{t_i\\le t}\\Bigl(1-\\frac{d_i}{n_i}\\Bigr).$$</div>\n<p>The $n_i$ persons are called the persons <strong>at risk</strong>. A censored person counts there until the time of leaving and disappears after it.</p>\n<p>In the figure eight persons are under observation, for $1,2,\\dots,8$ years. A line ends with a yellow point if the person dies, and with a pink bar if the person leaves the study alive. You choose up to two persons who leave. The blue curve is the estimate if nobody leaves, and the yellow one uses your choice.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "life-charts",
+          "params": {
+            "widgetId": "w-steps",
+            "mode": "steps",
+            "title": "What does a person who leaves change?",
+            "hint": "choose who leaves the study; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>If nobody is censored, $\\hat S(t)$ is just the share of persons who live longer than $t$. With censoring there is a nice description by Bradley Efron: each person who leaves hands over the own weight, in equal parts, to all who are still there.</p>\n<p>How exact is the curve? An estimate of the variance is due to Major Greenwood (1926):</p>\n$$\\hat S(t)^2\\sum_{t_i\\le t}\\frac{d_i}{n_i(n_i-d_i)}.$$\n<p>At the right end only few persons are at risk. There the curve is not reliable, although it often catches the eye.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-kaplan-meier",
+          "html": "<div class=\"quiz\" data-concept=\"sv-kaplan-meier\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#competing\">Survival analysis</a> · Competing risks</div>\n    <div><a href=\"./survival-analysis.html#counting\">Survival analysis</a> · Counting processes for deaths</div>\n    <div><a href=\"./survival-analysis.html#log-rank\">Survival analysis</a> · The log-rank test</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "counting",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"counting\">\n<h2>4. Count the deaths</h2>\n<p>There is another way to the same goal, and it explains why the method works. Let $N(t)$ be the number of deaths that we have seen up to the time $t$, and let $Y(t)$ be the number of persons at risk just before $t$. In a short time $dt$ we expect $Y(t)h(t)\\,dt$ deaths. So the difference</p>\n$$M(t)=N(t)-\\int_0^tY(u)h(u)\\,du$$\n<p>has no trend. In the language of probability it is a <a href=\"./stochastic-processes-and-martingales.html#filtrations\">martingale</a>. Odd Aalen built the theory on this in the 1970s. The first term counts, and the integral is what remains predictable, as in the <a href=\"./stochastic-processes-and-martingales.html#doob-decomposition\">decomposition of Doob</a>.</p>\n<p>If we divide by $Y$, we get an estimate of the cumulative hazard:</p>\n$$\\hat H(t)=\\sum_{t_i\\le t}\\frac{d_i}{n_i}.$$\n<p>It is named after Wayne Nelson and Aalen. For the eight persons of the last figure, if nobody leaves, $\\hat H(2)=\\tfrac18+\\tfrac17\\approx0.268$.</p>\n<p>The two estimates are close to each other, because $e^{-x}\\approx1-x$ for small $x$. And $e^{-\\hat H(t)}$ is never smaller than $\\hat S(t)$, because $e^{-x}\\ge1-x$.</p>\n<p>What is the advantage? Censoring makes no trouble any more. A person who leaves only changes $Y$, and $Y$ may be any function that depends on the past. The <a href=\"./probability-theory.html#clt\">central limit theorem</a> for martingales then gives the errors of all methods on this page.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-processes-and-martingales.html#doob-decomposition\">Doob decomposition and quadratic variation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#cox\">Survival analysis</a> · Cox’s proportional hazards model</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-counting",
+          "html": "<div class=\"quiz\" data-concept=\"sv-counting\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "log-rank",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"log-rank\">\n<h2>5. Compare two groups</h2>\n<p>Half of the patients get a new treatment. Do they live longer? One should not compare the two curves at a time that one picks after a look at them. The <strong>log-rank test</strong> of Nathan Mantel (1966) uses all times at once.</p>\n<p>Look at one death. Just before it, $n_1$ persons of group 1 and $n_2$ of group 2 are at risk. If the treatment has no effect, each of them is equally likely to be the one who dies. So the probability that the death falls into group 1 is</p>\n$$e=\\frac{n_1}{n_1+n_2},\\qquad\\text{with the variance } v=e(1-e).$$\n<p>Add this up over all deaths. (We assume here that no two deaths happen at the same time.) Let $O$ be the number of deaths in group 1, $E$ the sum of the numbers $e$, and $V$ the sum of the numbers $v$. If there is no effect and there are many deaths, then</p>\n$$Z=\\frac{O-E}{\\sqrt V}$$\n<p>is nearly normal with the mean $0$ and the variance $1$.</p>\n<p><strong>Example.</strong> Ten persons die in this order, each named by the group: 1, 2, 1, 1, then a person of group 2 leaves, then 1, 2, 1, 2, 2. In group 1 there are $O=5$ deaths. The expected numbers are</p>\n$$E=\\tfrac5{10}+\\tfrac49+\\tfrac48+\\tfrac37+\\tfrac25+\\tfrac14+\\tfrac13+0+0\\approx2.86.$$\n<p>With $V\\approx1.64$ we get $Z\\approx1.67$. So group 1 seems to die earlier, but with ten persons this can easily be chance: $|Z|$ is this large in about $9$ of $100$ cases without any effect.</p>\n<p>The test is strong if one hazard is a fixed multiple of the other. If the hazards cross, early and late differences can cancel.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#testing\">Hypothesis testing: Neyman–Pearson and likelihood ratios</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#cox\">Survival analysis</a> · Cox’s proportional hazards model</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-log-rank",
+          "html": "<div class=\"quiz\" data-concept=\"sv-log-rank\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "cox",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cox\">\n<h2>6. The model of Cox</h2>\n<p>Age, blood pressure and treatment all act at the same time. David Cox proposed in 1972 to write the hazard of a person with the data $x=(x_1,\\dots,x_p)$ as</p>\n$$h(t\\mid x)=h_0(t)\\,e^{\\beta_1x_1+\\dots+\\beta_px_p}.$$\n<p>Here $h_0$ may be any function. The model says only that two persons have hazards with a constant quotient. For one variable $x$ that is $0$ or $1$, the quotient is $e^\\beta$, the <strong>hazard ratio</strong>. This is the assumption of <strong>proportional hazards</strong>.</p>\n<p>How can one estimate $\\beta$ if $h_0$ is unknown? One does not look at <em>when</em> somebody dies, but at <em>who</em> it is.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-partial",
+            "title": "How the unknown function disappears",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 128",
+            "steps": [
+              {
+                "title": "Before a death",
+                "body": "Just before the time $t$ some persons are at risk. For the yellow ones $x=1$, for the blue ones $x=0$.",
+                "svgInner": "<circle cx=\"24\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"182\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the persons who are</text><text x=\"182\" y=\"69\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">still at risk</text>"
+              },
+              {
+                "title": "The chance of each person",
+                "body": "In the short time $dt$ the person $j$ dies with the probability $h_0(t)e^{\\beta x_j}\\,dt$. This is $h_0(t)\\,dt$ times $e^\\beta$ or $1$.",
+                "svgInner": "<circle cx=\"24\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"24\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">e<tspan dy=\"-5\" font-size=\"11\">β</tspan></text><circle cx=\"56\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"56\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"88\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"88\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">e<tspan dy=\"-5\" font-size=\"11\">β</tspan></text><circle cx=\"120\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"120\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"152\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"152\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><text x=\"182\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">each has h₀ times</text><text x=\"182\" y=\"69\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a factor of its own</text>",
+                "ask": {
+                  "prompt": "What is the same for all persons at risk?",
+                  "options": [
+                    "the factor $e^{\\beta x_j}$",
+                    "the factor $h_0(t)$",
+                    "the whole hazard"
+                  ],
+                  "answer": 1,
+                  "why": "The function $h_0$ depends only on the time."
+                }
+              },
+              {
+                "title": "Somebody dies",
+                "body": "Suppose that exactly one of them dies then. The conditional probability that it is the person $i$ is\n$$\\frac{h_0(t)e^{\\beta x_i}}{\\sum_jh_0(t)e^{\\beta x_j}}=\\frac{e^{\\beta x_i}}{\\sum_je^{\\beta x_j}}.$$",
+                "svgInner": "<circle cx=\"24\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"24\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">e<tspan dy=\"-5\" font-size=\"11\">β</tspan></text><circle cx=\"56\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"56\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"88\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 60%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"4\"/><text x=\"88\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">e<tspan dy=\"-5\" font-size=\"11\">β</tspan></text><circle cx=\"120\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"120\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"152\" cy=\"46\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"152\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><path d=\"M8,98H168\" stroke=\"var(--pink)\" stroke-width=\"2.5\"/><text x=\"88\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">sum</text><text x=\"182\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">one dies: divide by</text><text x=\"182\" y=\"69\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the sum over all</text>",
+                "ask": {
+                  "prompt": "We know that exactly one person dies at $t$. How do we get the probability that it is $i$?",
+                  "options": [
+                    "Divide the chance of $i$ by the sum of all chances.",
+                    "Multiply the chances of all persons.",
+                    "Take the chance of $i$ as it is."
+                  ],
+                  "answer": 0,
+                  "why": "This is a conditional probability. The unknown factor $h_0(t)$ stands above and below, and it cancels."
+                }
+              },
+              {
+                "title": "All deaths",
+                "body": "Multiply over all deaths. This is the <strong>partial likelihood</strong> $L(\\beta)$. It contains no $h_0$. The value $\\hat\\beta$ where it is largest is the estimate.",
+                "svgInner": "<circle cx=\"24\" cy=\"26\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 60%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"4\"/><circle cx=\"56\" cy=\"26\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"26\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"26\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"26\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"64\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 60%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"4\"/><circle cx=\"88\" cy=\"64\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"64\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"64\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"102\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 60%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"102\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"102\" r=\"13\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"182\" y=\"50\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">one factor for</text><text x=\"182\" y=\"69\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">each death</text>",
+                "ask": {
+                  "prompt": "How does a person who left before $t$ enter in the factor for the death at $t$?",
+                  "options": [
+                    "with the same weight as before",
+                    "with half of the weight",
+                    "not at all"
+                  ],
+                  "answer": 2,
+                  "why": "The sum goes over the persons at risk just before $t$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-partial"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The figure uses the ten persons of section 5. Group 1 is yellow ($x=1$), group 2 is blue ($x=0$). The right side shows $\\log L(\\beta)$. With the second slider you can change the clock: each time $t$ is replaced by $t^m$ (and all are scaled so that the last one is at $10$).</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "life-charts",
+          "params": {
+            "widgetId": "w-cox",
+            "mode": "cox",
+            "title": "Find the effect of the group",
+            "hint": "choose $\\beta$ and the clock; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The test of section 5 belongs to this model. The slope of $\\log L$ at $\\beta=0$ is $O-E$. Per Kragh Andersen and Richard Gill proved in 1982, with the martingales of section 4, that $\\hat\\beta$ is nearly normal for many deaths, with an error that one can read off from the curvature at the top.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-cox",
+          "html": "<div class=\"quiz\" data-concept=\"sv-cox\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#selection\">Survival analysis</a> · Selection by survival</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"selection\">\n<h2>7. The hazard of a group is not the hazard of a person</h2>\n<p>A hazard ratio of $\\tfrac12$ sounds as if the treatment halves the risk of each patient at each time. This can be wrong in both directions, because the groups change. Those who are weak die first. After some time the persons who are left are no longer a random part of the group.</p>\n<p>The figure shows this with the simplest model. Each person has a constant hazard. For a share $f$ of <strong>frail</strong> persons it is $g$, for the others $0.2$. The treatment halves the hazard of <em>every</em> person. Both groups start with the same share $f$. Blue is the group without treatment, and yellow the one with it.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "life-charts",
+          "params": {
+            "widgetId": "w-mix",
+            "mode": "mix",
+            "title": "Everybody gains. What does the group show?",
+            "hint": "choose the share of the frail and their hazard; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>James Vaupel, Kenneth Manton and Eric Stallard studied such mixtures in 1979. One result: if each person has a constant hazard, but not all have the same one, the hazard of the group falls with the time. So a falling hazard need not mean that people get stronger.</p>\n<p>For this reason many statisticians warn against the hazard ratio as a <a href=\"./causal-inference.html#interventions\">causal</a> number, as Miguel Hernán did in 2010 under the title “The hazards of hazard ratios”. A comparison of the survival functions does not have this problem in a randomized study, because all persons are counted there from the start. One can compare $S$ at a fixed time, or the <strong>restricted mean survival time</strong></p>\n$$\\int_0^\\tau S(t)\\,dt.$$\n<p>This is the mean time that a person lives during the first $\\tau$ years. If it is $4.2$ years in one group and $3.9$ in the other for $\\tau=5$, then the treatment gives $0.3$ years on average during the first five years.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./causal-inference.html#interventions\">Interventions & the do-operator</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#limits\">Survival analysis</a> · What censored data cannot tell</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-selection",
+          "html": "<div class=\"quiz\" data-concept=\"sv-selection\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "competing",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"competing\">\n<h2>8. When something else comes first</h2>\n<p>We study deaths from cancer. But a patient can also die from a heart attack, and then a death from cancer is no longer possible. This is a <strong>competing risk</strong>. Each cause $k$ has its own hazard $h_k(t)$: the rate of deaths from $k$ among those who are still alive. The total hazard is the sum of them.</p>\n<p>The probability to die from the cause $k$ up to the time $t$ is the <strong>cumulative incidence</strong></p>\n$$F_k(t)=\\int_0^tS(u)\\,h_k(u)\\,du,$$\n<p>where $S$ is the probability to be alive with respect to all causes. To die from $k$ at the time $u$, one must first be alive until $u$.</p>\n<p>A common error is to treat deaths from other causes as censored and to use one minus the curve of Kaplan and Meier. This number is too large if there are other causes.</p>\n<p><strong>Example.</strong> Let the hazards be constant, $h_1=0.1$ for cancer and $h_2=0.3$ for other causes. In the end the share $\\tfrac{0.1}{0.1+0.3}=25\\%$ dies from cancer. But the wrong method estimates $1-e^{-0.1t}$, and this tends to $100\\%$. It answers another question: what would happen if nobody could die from anything else, and if the hazard of cancer stayed the same?</p>\n<p>The effect of a treatment on $h_1$ and its effect on $F_1$ can even have different signs. If a drug prevents heart attacks, more people live long enough to die from cancer.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-competing",
+          "html": "<div class=\"quiz\" data-concept=\"sv-competing\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./survival-analysis.html#limits\">Survival analysis</a> · What censored data cannot tell</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"limits\">\n<h2>9. What the data cannot tell, and the year 2026</h2>\n<p>Suppose that the time $T$ of death and the time $C$ of leaving depend on each other. Can we see this in the data? The answer is no.</p>\n<div class=\"note\"><strong>Theorem</strong> (Anastasios Tsiatis, 1975). For each joint distribution of $T$ and $C$ (with a density) there is another one in which the two times are independent, and which gives the same distribution of the data. The survival function of $T$ is in general not the same in the two.</div>\n<p>The data are here the smaller one of the two times and the knowledge which one it was. So independent censoring is an assumption that must come from knowledge about the study. This is the same trouble as with competing risks, where one asks for the time of a death that did not happen.</p>\n<p>What is new? (As of December 2026.)</p>\n<ul>\n<li><strong>How far do survival curves describe a single person?</strong> In a preprint of March 2026, revised in December, Xijia Liu computed exactly what remains open. Take any survival curve of a group. The mean of the hazards that the persons have at a time $t$ can be any number above the density $f(t)$, if nothing else is assumed. The model of Cox does not change this, however well it fits.</li>\n<li><strong>Leaving that depends on the illness.</strong> On a waiting list for a liver, patients leave the list because they get one. This is not independent of their risk. In a preprint of December 2026 Lorenzo Tedesco shows how one can still find the survival function: there must be a quantity that changes the time of leaving, but not the time of death, and the dependence must be of a certain type.</li>\n<li><strong>Is there a longest life?</strong> For very old people, above about $105$ years, some studies found a hazard that no longer rises, so that no age would be a strict limit. Others found a limit. In a preprint of April 2026 Jens Robben and Torsten Kleinow use the records of all people of at least $90$ years in Belgium and the Netherlands from 1995 to 2022, and the methods for <a href=\"./extreme-value-theory.html#threshold\">extreme values</a>. They estimate a finite limit that differs by several years between groups. The question is not settled.</li>\n</ul>\n<p>These three texts are preprints. We know of no refereed version yet.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sv-limits",
+          "html": "<div class=\"quiz\" data-concept=\"sv-limits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

@@ -204,6 +204,7 @@ const STEPS = [
   { name: 'table-charts-unit', script: 'test-table-charts.mjs', fix: false },
   { name: 'haar-charts-unit', script: 'test-haar-charts.mjs', fix: false },
   { name: 'risk-charts-unit', script: 'test-risk-charts.mjs', fix: false },
+  { name: 'life-charts-unit', script: 'test-life-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'group-cells-unit', script: 'test-group-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },

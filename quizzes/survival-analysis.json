@@ -1,0 +1,338 @@
+{
+  "topic": "survival-analysis",
+  "quizzes": {
+    "sv-hazard": {
+      "title": "Hazard and survival function",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the hazard at the time $t$?",
+          "choices": [
+            "the probability to die before $t$",
+            "the share of persons who are alive at $t$",
+            "the rate of death at $t$ among those who are alive then"
+          ],
+          "answer": 2,
+          "explain": "It is $\\tfrac{f(t)}{S(t)}$, a rate under the condition $T\\gt t$.",
+          "hint": "Read the definition with the limit."
+        },
+        {
+          "type": "numeric",
+          "q": "The hazard is $0.5$ per year all the time. What is the probability to live longer than $2$ years? Give two decimals.",
+          "answer": 0.37,
+          "tol": 0.01,
+          "explain": "$S(2)=e^{-0.5\\cdot2}=e^{-1}\\approx0.37$.",
+          "hint": "Compute $H(2)$ first."
+        },
+        {
+          "type": "mcq",
+          "q": "A thing has a constant hazard, and it has already worked for ten years. What follows?",
+          "choices": [
+            "It will fail sooner than a new one.",
+            "Its remaining time has the same distribution as for a new one.",
+            "It will work longer than a new one."
+          ],
+          "answer": 1,
+          "explain": "With a constant hazard a thing does not age.",
+          "hint": "Think of the goal with $k=1$."
+        }
+      ]
+    },
+    "sv-censoring": {
+      "title": "Censored data",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Four persons are seen for $2$, $3$, $5$ and $10$ years. Two of them die, the others are censored. The hazard is constant. What is its estimate per year?",
+          "answer": 0.1,
+          "tol": 0.001,
+          "explain": "$\\tfrac dV=\\tfrac2{20}=0.1$.",
+          "hint": "Divide deaths by time."
+        },
+        {
+          "type": "mcq",
+          "q": "Which factor does a person give to the likelihood who was censored at the time $t$?",
+          "choices": [
+            "$S(t)$",
+            "$h(t)$",
+            "$f(t)$"
+          ],
+          "answer": 0,
+          "explain": "We know only that the person lived longer than $t$.",
+          "hint": "What do we know about this person?"
+        },
+        {
+          "type": "mcq",
+          "q": "In which study is the assumption of independent censoring doubtful?",
+          "choices": [
+            "The study ends for all on the same day.",
+            "Patients who feel worse go home and are lost.",
+            "Persons are chosen by a coin and leave."
+          ],
+          "answer": 1,
+          "explain": "Those who leave have a higher hazard than those who stay.",
+          "hint": "Do those who leave have the same risk as those who stay?"
+        }
+      ]
+    },
+    "sv-kaplan-meier": {
+      "title": "The Kaplan–Meier estimate",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Five persons are at risk. One dies, then one is censored, then one dies. What is $\\hat S$ after that? Give three decimals.",
+          "answer": 0.533,
+          "tol": 0.001,
+          "explain": "$\\tfrac45\\cdot\\tfrac23=\\tfrac8{15}\\approx0.533$.",
+          "hint": "How many persons are at risk at the second death?"
+        },
+        {
+          "type": "mcq",
+          "q": "What happens to the curve at the moment when a person is censored?",
+          "choices": [
+            "It does not change.",
+            "It goes down by one step.",
+            "It goes up."
+          ],
+          "answer": 0,
+          "explain": "Only later steps become larger, because fewer persons are at risk.",
+          "hint": "The product runs over the times of deaths."
+        },
+        {
+          "type": "mcq",
+          "q": "When does the curve end above $0$?",
+          "choices": [
+            "if the first person is censored",
+            "always",
+            "if the person with the longest time is censored"
+          ],
+          "answer": 2,
+          "explain": "If the last person dies, the last factor is $1-\\tfrac11=0$.",
+          "hint": "Look at the last factor."
+        }
+      ]
+    },
+    "sv-counting": {
+      "title": "Counting processes for deaths",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Ten persons are at risk. Two die at different times, one after the other, and nobody leaves. What is $\\hat H$ after that? Give three decimals.",
+          "answer": 0.211,
+          "tol": 0.001,
+          "explain": "$\\tfrac1{10}+\\tfrac19\\approx0.211$.",
+          "hint": "Add $\\tfrac{d_i}{n_i}$ for both deaths."
+        },
+        {
+          "type": "mcq",
+          "q": "What must one subtract from the number $N(t)$ of deaths to get a martingale?",
+          "choices": [
+            "the integral of (persons at risk) × hazard",
+            "the number of persons at risk",
+            "the number of censored persons"
+          ],
+          "answer": 0,
+          "explain": "This is the number of deaths that one expects step by step.",
+          "hint": "How many deaths does one expect in the time $dt$?"
+        },
+        {
+          "type": "mcq",
+          "q": "How do $\\hat S(t)$ and $e^{-\\hat H(t)}$ compare?",
+          "choices": [
+            "They are always the same.",
+            "$\\hat S(t)$ is never larger.",
+            "$\\hat S(t)$ is never smaller."
+          ],
+          "answer": 1,
+          "explain": "Each factor satisfies $1-x\\le e^{-x}$.",
+          "hint": "Compare $1-x$ and $e^{-x}$."
+        }
+      ]
+    },
+    "sv-log-rank": {
+      "title": "The log-rank test",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Just before a death, $6$ persons of group 1 and $2$ of group 2 are at risk. There is no effect. With which probability is it a person of group 1?",
+          "answer": 0.75,
+          "tol": 0.001,
+          "explain": "$\\tfrac6{6+2}=0.75$.",
+          "hint": "All persons at risk are equally likely."
+        },
+        {
+          "type": "mcq",
+          "q": "In group 1 there are $O=12$ deaths, and $E=20$ are expected without an effect. What does this suggest?",
+          "choices": [
+            "Persons of group 1 die earlier.",
+            "Persons of group 1 live longer.",
+            "The groups have the same size."
+          ],
+          "answer": 1,
+          "explain": "There are fewer deaths in group 1 than expected.",
+          "hint": "Compare $O$ and $E$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which difference between the groups is the test weak?",
+          "choices": [
+            "One hazard is first larger and later smaller.",
+            "One hazard is always twice the other.",
+            "One hazard is always half of the other."
+          ],
+          "answer": 0,
+          "explain": "Then positive and negative terms cancel in $O-E$.",
+          "hint": "Think of the sum over all deaths."
+        }
+      ]
+    },
+    "sv-cox": {
+      "title": "Cox’s proportional hazards model",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A drug has $\\beta=-0.693$. By which factor does it change the hazard? Give one decimal.",
+          "answer": 0.5,
+          "tol": 0.01,
+          "explain": "$e^{-0.693}\\approx0.5$.",
+          "hint": "Compute $e^\\beta$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the partial likelihood use?",
+          "choices": [
+            "only the exact times",
+            "the function $h_0$",
+            "only the order of the times and who died"
+          ],
+          "answer": 2,
+          "explain": "So a change of the clock does not matter.",
+          "hint": "Think of the third goal of the figure."
+        },
+        {
+          "type": "numeric",
+          "q": "Three persons are at risk, one with $x=1$ and two with $x=0$. Let $e^\\beta=2$. One of them dies. With which probability is it the one with $x=1$?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "$\\tfrac2{2+1+1}=\\tfrac12$.",
+          "hint": "Divide the own factor by the sum of all factors."
+        }
+      ]
+    },
+    "sv-selection": {
+      "title": "Selection by survival",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Each person has a constant hazard, but not all have the same one. What does the hazard of the group do?",
+          "choices": [
+            "It falls.",
+            "It is constant.",
+            "It rises."
+          ],
+          "answer": 0,
+          "explain": "Those with a high hazard die first.",
+          "hint": "Who is left after a long time?"
+        },
+        {
+          "type": "mcq",
+          "q": "A treatment helps every person. Later the treated group has the larger hazard. How is this possible?",
+          "choices": [
+            "More of the weak persons are still alive in it.",
+            "The treatment stops working for each person.",
+            "The two groups were different at the start."
+          ],
+          "answer": 0,
+          "explain": "Without treatment they are dead already.",
+          "hint": "Compare who is left in the two groups."
+        },
+        {
+          "type": "numeric",
+          "q": "All persons of a group die exactly after $3$ years. What is the restricted mean survival time for $\\tau=5$, in years?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$S(t)=1$ until $3$ and $0$ after it. So the integral is $3$.",
+          "hint": "Draw $S$ and take the area under it."
+        }
+      ]
+    },
+    "sv-competing": {
+      "title": "Competing risks",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The hazards are constant, $0.2$ for cause 1 and $0.6$ for cause 2. Which share dies from cause 1 in the end?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "$\\tfrac{0.2}{0.2+0.6}=0.25$.",
+          "hint": "Compare the hazard with the sum."
+        },
+        {
+          "type": "mcq",
+          "q": "One treats deaths from other causes as censored and takes $1-\\hat S(t)$ for cancer. How does this compare with the share of all persons who die from cancer up to the time $t$?",
+          "choices": [
+            "It is too small.",
+            "It is too large.",
+            "It is right."
+          ],
+          "answer": 1,
+          "explain": "It acts as if those who died from something else could still die from cancer.",
+          "hint": "Read the example with $25\\%$."
+        },
+        {
+          "type": "mcq",
+          "q": "A drug prevents heart attacks and does nothing to the hazard of cancer. What happens to the share of persons who die from cancer up to a late time?",
+          "choices": [
+            "It stays the same.",
+            "It falls.",
+            "It grows."
+          ],
+          "answer": 2,
+          "explain": "More people live long enough to get there.",
+          "hint": "In the formula for $F_k$, what happens to $S(u)$?"
+        }
+      ]
+    },
+    "sv-limits": {
+      "title": "What censored data cannot tell",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What can one learn from censored data alone about the dependence of $T$ and $C$?",
+          "choices": [
+            "whether they are independent",
+            "nothing: independent times can give the same data",
+            "how strong the dependence is"
+          ],
+          "answer": 1,
+          "explain": "This is the theorem of Tsiatis.",
+          "hint": "Read the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a good fit of the model of Cox say about the hazards of single persons?",
+          "choices": [
+            "They are proportional.",
+            "They are constant.",
+            "Almost nothing: many different sets of hazards give the same curves."
+          ],
+          "answer": 2,
+          "explain": "Liu’s preprint of 2026 describes all possibilities.",
+          "hint": "Read the first point of the news."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Tedesco need in addition to the data?",
+          "choices": [
+            "a study in which nobody leaves",
+            "a constant hazard",
+            "a quantity that changes the time of leaving, but not the time of death"
+          ],
+          "answer": 2,
+          "explain": "And the dependence must be of a certain type.",
+          "hint": "Read the second point of the news."
+        }
+      ]
+    }
+  }
+}

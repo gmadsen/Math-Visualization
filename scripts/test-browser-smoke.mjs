@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Probability. The figure module js/figures/life-charts.mjs: hazards, Kaplan and Meier, Cox, a group with frail persons.
+    page: 'survival-analysis.html',
+    interact: [
+      { widget: 'w-hazard', keys: '#w-hazard-k', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-steps', keys: '#w-steps-i', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-partial', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-partial', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-cox', keys: '#w-cox-b', press: Array(13).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-mix', keys: '#w-mix-f', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-hazard#1 met', 'goal w-steps#1 met', 'prediction w-partial#2 correct', 'goal w-cox#1 met', 'goal w-mix#1 met'],
+    quiz: 'sv-hazard',
+  },
+  {
     // Probability. The figure module js/figures/risk-charts.mjs: risk curves, the region of risks, a pull to 0, a sequential test.
     page: 'statistical-decision-theory.html',
     interact: [
@@ -2293,6 +2307,7 @@ const PHONE_PAGES = [
   { page: 'universal-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-glue', 'v']], 'w-glue') },
   { page: 'locally-compact-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-scale', 'q']], 'w-scale') },
   { page: 'statistical-decision-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'survival-analysis.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
