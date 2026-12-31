@@ -1522,6 +1522,21 @@ const PAGES = [
     quiz: 'ht-pi-n',
   },
   {
+    // Convex geometry, on the teaching patterns.
+    page: 'convex-geometry.html',
+    interact: [
+      { widget: 'w-cv-line', range: '#cv-t' },
+      { widget: 'w-cv-support', click: '#cv-n [data-v="8"]' },
+      { widget: 'w-cv-sum', click: '#cv-b [data-v="rod"]' },
+      { widget: 'w-cv-mean', range: '#cv-m' },
+      { widget: 'w-cv-count', keys: '[data-key="z"]', press: ['ArrowRight'] },
+      { widget: 'w-cv-john', range: '#cv-l' },
+      { widget: 'w-cv-polar', keys: '[data-key="z0"]', press: ['ArrowUp'] },
+      { widget: 'w-cv-section', range: '#cv-d' },
+    ],
+    quiz: 'cg-convex-bodies',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
