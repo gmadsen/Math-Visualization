@@ -1153,7 +1153,7 @@ const PAGES = [
       { widget: 'w-co-tape', click: '#tu-s [data-v="s"]' },
       { widget: 'w-co-search', click: '#mu-s [data-v="s"]' },
       { widget: 'w-co-table', click: '#w-co-table-board [data-key="c00"]' },
-      { widget: 'w-co-wait', click: '#wa-s [data-v="B"]' },
+      { widget: 'w-co-wait', click: '#wa-s [data-v="L"]' },
       { widget: 'w-co-tiles', click: '#w-co-tiles-board [data-key="t1"]' },
       { widget: 'w-co-numbers', click: '#go-s [data-v="3"]' },
     ],

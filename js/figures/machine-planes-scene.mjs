@@ -106,7 +106,7 @@ export const FIGURES = {
         for (let j = 0; j < 5; j++) P.text([X(j), 3], String(j + 1), { 'font-size': 13, ...mid('mute') }, 0, 5);
         T.forEach((r, i) => { P.text([-3.1, Y(i)], `${i + 1}`, { ...THICK, ...mid('mute') }, 0, 5); r.forEach((x, j) => { cell(P, { key: `c${i}${j}`, label: `program ${i + 1} on input ${j + 1}: ${x ? 'stops' : 'never stops'}`, on: x, box: box(X(j), Y(i)), s: x ? '✓' : '–', color: i === j ? 'yellow' : 'blue', act: () => { T = T.map((q, a) => q.map((y, b) => (a === i && b === j ? !y : y))); change(); } }); if (i === j && !x) P.path(box(X(j), Y(i)), { close: 1, stroke: paint('yellow'), 'stroke-width': 2, fill: 'none' }); }); });
         P.text([-3.1, -3], 'D', { ...THICK, ...mid('green') }, 0, 5); D.forEach((x, j) => cell(P, { box: box(X(j), -2.9), s: x ? '✓' : '–', color: x ? 'green' : 'mute' }));
-        fig.write(290, 356, '✓ stops, – never stops', mid('mute')); const best = Math.max(...T.map((_, i) => equal(i))); fig.write(290, 384, `D agrees with a row in at most ${best} of 5`, mid('green'));
+        fig.write(290, 356, '✓ stops, – never stops, yellow: the diagonal', mid('mute')); const best = Math.max(...T.map((_, i) => equal(i))); fig.write(290, 384, `D agrees with a row in at most ${best} of 5`, mid('green'));
       }
       const setup = () => { T = S0.map((r) => [...r]); }, now = () => `$D$ and row $2$ agree in $${equal(1)}$ of $5$ places.`;
       const goals = fig.goals({
@@ -124,15 +124,15 @@ export const FIGURES = {
   // Four programs, run step by step.
   wait: {
     height: 370,
-    desc: 'Four programs A, B, C and D, each a row with the numbers that it has produced so far. A stops at 1, B stops at 1, C stops at an odd number, D stops at 1. The verdict at the end of a row says whether the program has stopped, repeats itself, or whether we do not know.',
+    desc: 'Four programs K, L, Q and R, each a row with the numbers that it has produced so far. K stops at 1, L stops at 1, Q stops at an odd number, R stops at 1. The verdict at the end of a row says whether the program has stopped, repeats itself, or whether we do not know.',
     draw(fig) {
       const P = fig.plane(290, 136, 1, 266, 134, true); let k = [0, 0, 0, 0], note = '';
       const change = () => { goals.update(); draw(); };
-      fig.press('wa-s', (/** @type {string} */ v) => { note = ''; const i = 'ABCD'.indexOf(v); if (i < 0) { if (!k.some(Boolean)) note = 'no program has run yet'; k = [0, 0, 0, 0]; } else { const t = trace(i, k[i]); if (t.end) note = `${v} has stopped`; else if (t.again) note = `${v} goes around in a circle`; else if (k[i] > 29) note = 'enough for this picture'; else k = k.map((x, j) => (j === i ? x + 1 : x)); } change(); });
+      fig.press('wa-s', (/** @type {string} */ v) => { note = ''; const i = 'KLQR'.indexOf(v); if (i < 0) { if (!k.some(Boolean)) note = 'no program has run yet'; k = [0, 0, 0, 0]; } else { const t = trace(i, k[i]); if (t.end) note = `${v} has stopped`; else if (t.again) note = `${v} goes around in a circle`; else if (k[i] > 29) note = 'enough for this picture'; else k = k.map((x, j) => (j === i ? x + 1 : x)); } change(); });
       function draw() {
         fig.clear();
         k.forEach((n, i) => { const { l, end, again } = trace(i, n), y = 98 - 66 * i, c = end ? 'green' : again ? 'pink' : 'mute', show = l.slice(-7), more = l.length > 7;
-          P.path(corners(-264, y - 30, 528, 58), { close: 1, stroke: paint(c === 'mute' ? 'line' : c), 'stroke-width': c === 'mute' ? 1.5 : 2.5, fill: c === 'mute' ? 'none' : wash(c, 8) }); P.text([-242, y], 'ABCD'[i], { ...THICK, 'font-size': 16 }, 0, 5);
+          P.path(corners(-264, y - 30, 528, 58), { close: 1, stroke: paint(c === 'mute' ? 'line' : c), 'stroke-width': c === 'mute' ? 1.5 : 2.5, fill: c === 'mute' ? 'none' : wash(c, 8) }); P.text([-242, y], 'KLQR'[i], { ...THICK, 'font-size': 16 }, 0, 5);
           if (more) P.text([-208, y], '…', mid('mute'), 0, 5); show.forEach((x, j) => P.text([-172 + 51 * j, y], String(x), { ...THICK, 'font-size': 14, ...mid(end && j === show.length - 1 ? 'green' : again && x === l[l.length - 1] ? 'pink' : 'ink') }, 0, 5)); P.text([228, y], end ? 'stop' : again ? 'loop' : '?', { ...THICK, 'font-size': 14, ...mid(c) }, 0, 5); });
         const know = k.filter((n, i) => { const t = trace(i, n); return t.end || t.again; }).length; fig.write(290, 312, `we know what ${know} of 4 programs do`, THICK); fig.write(290, 340, note || '? means: not yet known', mid(note ? 'pink' : 'mute'));
       }
@@ -140,8 +140,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => k,
         targets: [
-          { goal: 'Run the programs $A$ and $D$ until both have stopped.', setup, check: () => (t(0).end && t(3).end) || 'not both have stopped.', hint: 'Go on, even if the numbers become larger for some time.', why: 'If a program stops, then we find out by running it. We only do not know in advance how long it takes.' },
-          { goal: 'Show by running alone that $C$ never stops.', setup, impossible: true, check: () => `after $${k[2]}$ step${k[2] === 1 ? '' : 's'} the program $C$ is still running, and no number has come twice.`, why: 'The numbers $2,4,6,8,\\dots$ never repeat, so running gives no verdict. But a short proof does: an even number plus $2$ is even, and $C$ stops only at an odd number.' },
+          { goal: 'Run the programs $K$ and $R$ until both have stopped.', setup, check: () => (t(0).end && t(3).end) || 'not both have stopped.', hint: 'Go on, even if the numbers become larger for some time.', why: 'If a program stops, then we find out by running it. We only do not know in advance how long it takes.' },
+          { goal: 'Show by running alone that $Q$ never stops.', setup, impossible: true, check: () => `after $${k[2]}$ step${k[2] === 1 ? '' : 's'} the program $Q$ is still running, and no number has come twice.`, why: 'The numbers $2,4,6,8,\\dots$ never repeat, so running gives no verdict. But a short proof does: an even number plus $2$ is even, and $Q$ stops only at an odd number.' },
           { goal: 'Show by running that one of the programs never stops.', setup, check: () => [0, 1, 2, 3].some((i) => t(i).again) || 'no program has come back to an earlier number.', hint: 'Look for a program that comes back to an earlier number.', why: 'The next number depends only on the present one. So if $3$ comes again, everything repeats. This is a proof, and not only a long time of waiting.' },
         ],
         onSelect: () => draw(),
