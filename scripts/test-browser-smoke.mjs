@@ -1657,6 +1657,9 @@ const PAGES = [
     page: 'causal-inference.html',
     interact: [
       { widget: 'w-cause-machines', click: '#ma-e [data-v="x"]' },
+      // This point exists only after a button is pressed.
+      { widget: 'w-cause-machines', drag: '#w-cause-machines-board [data-key="v"]', by: [-80, 0] },
+      { widget: 'w-cause-machines', keys: '#w-cause-machines-board [data-key="v"]', press: ['ArrowLeft'] },
       { widget: 'w-cause-surgery', range: '#su-c' },
       { widget: 'w-cause-simpson', drag: '#w-cause-simpson-board [data-key="s"]', by: [80, 0] },
       { widget: 'w-cause-paths', click: '#w-cause-paths-board [data-key="C"]' },

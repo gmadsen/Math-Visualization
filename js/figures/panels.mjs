@@ -43,7 +43,7 @@ const NS = 'http://www.w3.org/2000/svg';
  *   onKey: (id: string, e: KeyboardEvent) => boolean,
  *   onFocus?: (id: string) => void,
  *   describe: (id: string) => string,
- * }} figure  `marks` back to front; `onKey` says whether it took the key
+ * }} figure  `marks` back to front, and `scene` may add to them: a point that appears later is made then; `onKey` says whether it took the key
  */
 export function startPanels(host, { title, description, marks, scene, tickPx, moveTo, onKey, onFocus, describe }) {
   let w = 0, h = 0;
@@ -60,6 +60,7 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
   /** @type {ReturnType<typeof frameDrawer>} */ let drawFrame;
   // The tick numbers on the board: a chart may change its scale.
   let framed = '';
+  let holding = false;
 
   /** @type {Map<string, [number, number]>} */
   const sizes = new Map();
@@ -92,23 +93,27 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
     svg.append(over);
     for (const div of Object.values(captions)) div.remove();
     paths = {}; captions = {}; taps = {}; pictures = {}; dots = {}; labels = {};
-    for (const m of marks) {
-      dots[m.id] = board.create('point', [0, 0], {
-        ...STILL, name: '', withLabel: false, showInfobox: false, size: m.size ?? DOT_R, face: m.face ?? 'circle',
-        fillColor: () => (m.hollow ? 'var(--panel)' : `var(--${colorNow(m.id)})`),
-        strokeColor: () => (m.hollow ? `var(--${colorNow(m.id)})` : 'var(--panel)'), strokeWidth: m.hollow ? 2.5 : 1.5,
-      });
-      dots[m.id].rendNode.dataset.mark = dots[m.id].rendNode.dataset.key = m.id;
-      labels[m.id] = text(board, m.name ?? m.id, 'mv-label mv-point', () => accentText(colorNow(m.id)));
-    }
     board.unsuspendUpdate();
-    for (const m of marks) if (m.name) wire(m);
     draw();
+  }
+
+  /** Puts a point and its label on the board. @param {Mark} m */
+  function make(m) {
+    dots[m.id] = board.create('point', [0, 0], {
+      ...STILL, name: '', withLabel: false, showInfobox: false, size: m.size ?? DOT_R, face: m.face ?? 'circle',
+      fillColor: () => (m.hollow ? 'var(--panel)' : `var(--${colorNow(m.id)})`),
+      strokeColor: () => (m.hollow ? `var(--${colorNow(m.id)})` : 'var(--panel)'), strokeWidth: m.hollow ? 2.5 : 1.5,
+    });
+    dots[m.id].rendNode.dataset.mark = dots[m.id].rendNode.dataset.key = m.id;
+    labels[m.id] = text(board, m.name ?? m.id, 'mv-label mv-point', () => accentText(colorNow(m.id)));
+    if (m.name) wire(m);
   }
 
   function draw() {
     cur = scene(w, h, measure);
     board.suspendUpdate();
+    for (const m of marks) if (!dots[m.id]) make(m);
+    if (!holding && marks.some((m) => m.name)) hold();
     const tickLabels = cur.charts.flatMap((c) => c.tickLabels), now = tickLabels.map((t) => `${t.text}@${t.cx},${t.cy}`).join();
     if (now !== framed) {
       drawFrame({ spines: cur.charts.flatMap((c) => c.spines), ticks: cur.charts.flatMap((c) => c.ticks), zero: null, tickLabels });
@@ -183,24 +188,28 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
     node.addEventListener('blur', () => point.setAttribute({ strokeColor: m.hollow ? `var(--${colorNow(m.id)})` : 'var(--panel)', strokeWidth: m.hollow ? 2.5 : 1.5 }));
   }
 
-  if (marks.some((m) => m.name)) dragPoints(host, {
-    pick: (p, reach) => {
-      /** @type {string | null} */ let best = null;
-      let least = reach;
-      for (const m of marks) {
-        const d = m.name && cur.dots.find((x) => x.id === m.id);
-        if (!d) continue;
-        const r = Math.hypot(d.p[0] - p[0], d.p[1] - p[1]);
-        // Later points are drawn on top, so they win a tie: two that coincide can be pulled apart.
-        if (r <= least) { best = m.id; least = r; }
-      }
-      return best;
-    },
-    at: (id) => /** @type {Pt} */ (cur.dots.find((d) => d.id === id)?.p),
-    inPlot: ([x, y]) => cur.charts.some(({ plot }) => x >= plot.x && x <= plot.x + plot.w && y >= plot.y && y <= plot.y + plot.h),
-    moveTo,
-    grab: (id) => dots[id].rendNode.focus({ preventScroll: true }), // the arrow keys then act on it
-  });
+  /** Lets the reader drag the points, from the first one on; the host outlives its boards, so this runs once. */
+  function hold() {
+    holding = true;
+    dragPoints(host, {
+      pick: (p, reach) => {
+        /** @type {string | null} */ let best = null;
+        let least = reach;
+        for (const m of marks) {
+          const d = m.name && cur.dots.find((x) => x.id === m.id);
+          if (!d) continue;
+          const r = Math.hypot(d.p[0] - p[0], d.p[1] - p[1]);
+          // Later points are drawn on top, so they win a tie: two that coincide can be pulled apart.
+          if (r <= least) { best = m.id; least = r; }
+        }
+        return best;
+      },
+      at: (id) => /** @type {Pt} */ (cur.dots.find((d) => d.id === id)?.p),
+      inPlot: ([x, y]) => cur.charts.some(({ plot }) => x >= plot.x && x <= plot.x + plot.w && y >= plot.y && y <= plot.y + plot.h),
+      moveTo,
+      grab: (id) => dots[id].rendNode.focus({ preventScroll: true }), // the arrow keys then act on it
+    });
+  }
   new ResizeObserver(() => {
     // No size: the figure is hidden, and is built again when it comes back at another one.
     if (board && host.clientWidth && (host.clientWidth !== w || host.clientHeight !== h)) build();

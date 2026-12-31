@@ -31,12 +31,13 @@ export function mountPlanes(module, figures) {
       control: (id) => document.getElementById(id),
     });
     const host = /** @type {HTMLElement} */ (document.getElementById(`${widget.id}-board`));
-    if (drawn.handles.size) widget.dataset.drag = '';
     /** @type {ReturnType<typeof layout>} */ let now;
+    /** @type {import('./panels.mjs').Mark[]} */ const marks = [];
+    // A figure may show a point only in some of its states, and not in the first one.
+    const mark = () => { for (const h of drawn.handles.values()) if (!marks.some((m) => m.id === h.key)) { marks.push({ id: h.key, name: h.label, size: h.r }); widget.dataset.drag = ''; } };
     redraw = startPanels(host, {
-      title: widget.querySelector('.ttl')?.textContent || module, description: figure.desc, tickPx: 12,
-      marks: [...drawn.handles.values()].map((h) => ({ id: h.key, name: h.label, size: h.r })),
-      scene: (w) => { now = layout(drawn, w); return now.scene; },
+      title: widget.querySelector('.ttl')?.textContent || module, description: figure.desc, tickPx: 12, marks,
+      scene: (w) => { mark(); now = layout(drawn, w); return now.scene; },
       moveTo: (key, px) => drawn.handles.get(key)?.go(now.unit(key, px)),
       onKey(key, e) { const d = ARROWS[e.key]; if (d) drawn.handles.get(key)?.by(d); return !!d; },
       describe: (key) => { const h = drawn.handles.get(key); return h ? `${h.label}: ${h.said}` : key; },
