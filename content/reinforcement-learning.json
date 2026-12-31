@@ -1,61 +1,46 @@
 {
   "topic": "reinforcement-learning",
   "title": "Reinforcement learning",
-  "hero": "<section class=\"hero\">\n  <h1>Reinforcement learning</h1>\n  <p class=\"sub\">The model-free face of the Markov decision process: with the transition kernel and reward unknown, the agent must learn optimal behaviour from sampled interaction alone &mdash; balancing exploration against exploitation.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Reinforcement learning</h1>\n  <p class=\"sub\">Nobody explains the rules to you. You act, and sometimes you get a reward. How can one learn from this what is good? One can wait for the end and take means. One can also learn from each small surprise on the way. Both work, but they do not always say the same.</p>\n</section>",
   "sections": [
     {
       "id": "setup",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"setup\">\n<h2>1. The RL problem</h2>\n<p>A <a href=\"./markov-decision-processes.html#formulation\">Markov decision process</a> $(\\mathcal S,\\mathcal A,P,R,\\gamma)$ becomes a <strong>reinforcement-learning</strong> problem the moment we erase $P$ and $R$. The agent no longer has the model; it only gets to <em>act</em> and <em>observe</em>. At each step it sees the state $s_t$, picks an action $a_t$, and the environment hands back a reward $r_{t+1}$ and a next state $s_{t+1}\\sim P(\\cdot\\mid s_t,a_t)$ &mdash; one sampled transition $(s_t,a_t,r_{t+1},s_{t+1})$ at a time. Where dynamic programming on a known MDP <em>computes</em> $V^*$, reinforcement learning must <em>estimate</em> it from this stream of experience.</p>\n<p>The objective is unchanged: maximise the expected <strong>discounted return</strong></p>\n<p style=\"text-align:center\">$\\displaystyle G_t = \\sum_{k\\ge 0}\\gamma^k\\, r_{t+k+1},\\qquad V^\\pi(s)=\\mathbb E_\\pi[G_t\\mid s_t=s].$</p>\n<p>What is new is the <strong>exploration&ndash;exploitation tradeoff</strong>. To improve, the agent must <em>exploit</em> what it currently believes is best; but to discover better options it must sometimes <em>explore</em> actions whose value is still uncertain. The simplest reconciliation is the <strong>$\\varepsilon$-greedy</strong> rule: with probability $1-\\varepsilon$ take the action with the highest current estimate, and with probability $\\varepsilon$ pick uniformly at random. Two orthogonal axes organise the algorithms ahead: <em>model-free</em> (learn values/policies directly, this whole page) versus <em>model-based</em> (first learn $\\hat P,\\hat R$, then plan); and <em>on-policy</em> (evaluate the very policy that generates the data) versus <em>off-policy</em> (learn about a target policy while behaving under another).</p>\n<div class=\"note\"><strong>Worked mini-example.</strong> The widget runs an $\\varepsilon$-greedy agent on a 5-state chain $s_0\\!-\\!s_1\\!-\\!s_2\\!-\\!s_3\\!-\\!s_4$. The action <em>right</em> advances toward the absorbing goal $s_4$ (reward $+1$ on arrival); <em>left</em> retreats. The agent does not know this &mdash; it only sees rewards as they arrive. Early on, a high $\\varepsilon$ wanders; as $\\varepsilon\\to 0$ behaviour collapses onto whatever currently looks best, which is good only if exploration has already found the goal. Slide $\\varepsilon$ and step the agent to feel the tension.</div>\n<p>Set the exploration rate $\\varepsilon$, then step the agent. The readout tallies steps, the running greedy choice at each state, and total reward collected.</p>\n\n"
+          "html": "<section id=\"setup\">\n<h2>1. Try or trust?</h2>\n<p>There are three machines. Each time you use one, it gives you $1$ or nothing. They win with different chances, but nobody tells you which one is the best. You have $500$ rounds. You can learn only by playing, and playing a bad machine costs you wins. What would you do?</p>\n<p>Here is a simple rule. Keep for each machine the mean of what it gave you so far, and $0$ if you never used it. Mostly take the machine with the best mean. But with a small chance $\\varepsilon$ take a machine at random. The figure shows $400$ players who all do this.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "reward-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-setup",
-            "svgId": "setup-svg",
-            "outputId": "setup-out",
-            "title": "An ε-greedy agent on a 5-state chain",
-            "hint": "high ε explores; low ε exploits the current best guess",
-            "viewBox": "0 0 640 230",
-            "svgWidth": 640,
-            "svgHeight": 230,
-            "svgTitle": "An epsilon-greedy agent taking sampled steps along a five-state chain toward a goal",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "setup-eps",
-                "outId": "setup-eps-lbl",
-                "label": "exploration $\\varepsilon$:",
-                "min": 0,
-                "max": 1,
-                "step": 0.05,
-                "init": 0.3
-              }
-            ],
-            "buttons": [
-              {
-                "id": "setup-step",
-                "label": "take 1 step"
-              },
-              {
-                "id": "setup-run",
-                "label": "run 20 steps"
-              },
-              {
-                "id": "setup-reset",
-                "label": "reset"
-              }
-            ],
-            "bodyScript": "  const svg=$('#setup-svg'), out=$('#setup-out');\n  const eSl=$('#setup-eps'), eL=$('#setup-eps-lbl'), step=$('#setup-step'), run=$('#setup-run'), reset=$('#setup-reset');\n  const N=5, GOAL=4;\n  const pos=[];\n  for(let s=0;s<N;s++) pos.push([90+s*115, 95]);\n  // deterministic chain dynamics the AGENT does not know: right -> s+1, left -> s-1 (clamped). reward +1 only on entering GOAL.\n  // a tiny seeded PRNG so the demo is reproducible (no Math.random nondeterminism in the readout description)\n  let seed=12345;\n  function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }\n  // running action-value estimates Q[s][a], a in {0:left,1:right}; the agent learns these online (simple incremental average of immediate reward proxy)\n  let Q, s, steps, total, lastMsg;\n  function doReset(){ Q=[]; for(let i=0;i<N;i++) Q.push([0,0]); s=0; steps=0; total=0; lastMsg='press a step button'; render(); }\n  function greedy(st){ return Q[st][1]>=Q[st][0] ? 1 : 0; } // tie -> right\n  function takeStep(){\n    if(s===GOAL){ s=0; } // restart episode at the start state on reaching the goal\n    const eps=+eSl.value;\n    const explore = rnd()<eps;\n    const a = explore ? (rnd()<0.5?0:1) : greedy(s);\n    const ns = a===1 ? Math.min(N-1,s+1) : Math.max(0,s-1);\n    const r = (ns===GOAL && s!==GOAL) ? 1 : 0;\n    // crude online update toward observed reward (illustrative; real value learning is in later sections)\n    Q[s][a] += 0.2*(r - Q[s][a]);\n    total += r; steps++;\n    lastMsg = 'step '+steps+': at s'+s+' chose '+(a===1?'right':'left')+(explore?' (explore)':' (greedy)')+' → s'+ns+', reward '+r;\n    s=ns; render();\n  }\n  function render(){\n    const eps=+eSl.value; eL.textContent='ε = '+eps.toFixed(2);\n    svg.innerHTML='';\n    // chain edges\n    for(let i=0;i<N-1;i++) drawArrow(svg,pos[i],pos[i+1],{color:'var(--line)',markerId:'setup-arrh',width:1.4});\n    for(let i=0;i<N;i++){\n      const isGoal=i===GOAL, here=i===s;\n      drawNode(svg,pos[i][0],pos[i][1],'s'+i,{r:24, fill: here?'var(--panel2)':'var(--panel)', stroke: isGoal?'var(--green)': here?'var(--yellow)':'var(--violet)'});\n      const g=greedy(i);\n      const t=SVG('text',{x:pos[i][0],y:pos[i][1]+44,'text-anchor':'middle','font-size':11,fill:'var(--cyan)'});\n      t.textContent='greedy: '+(g===1?'→':'←'); svg.appendChild(t);\n    }\n    // agent marker\n    svg.appendChild(SVG('circle',{cx:pos[s][0],cy:pos[s][1]-38,r:6,fill:'var(--yellow)'}));\n    const gl=SVG('text',{x:pos[GOAL][0],y:pos[GOAL][1]-44,'text-anchor':'middle','font-size':11,fill:'var(--green)'}); gl.textContent='GOAL +1'; svg.appendChild(gl);\n    out.textContent =\n      'ε = '+eps.toFixed(2)+'    P and R are UNKNOWN to the agent — it only sees sampled (s,a,r,s′)\\n'+\n      lastMsg+'\\n'+\n      'agent now at s'+s+'    total reward = '+total+'    over '+steps+' steps\\n'+\n      'with prob 1−ε take greedy action; with prob ε explore uniformly. Exploration is what lets it discover the goal at all.';\n  }\n  ensureArrow(svg,'setup-arrh','var(--line)');\n  step.addEventListener('click',takeStep);\n  run.addEventListener('click',()=>{ for(let i=0;i<20;i++) takeStep(); });\n  reset.addEventListener('click',doReset);\n  eSl.addEventListener('input',render);\n  doReset();"
+            "widgetId": "w-rl-tries",
+            "title": "Three machines",
+            "hint": "choose how often the players try at random",
+            "figure": "tries",
+            "controls": "<div class=\"row\"><label for=\"ex-e\">$\\varepsilon$</label><input id=\"ex-e\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The chance epsilon of a random try\"><span id=\"ex-e-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-setup"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>To use what one knows is called <strong>exploitation</strong>, and to look for something better is called <strong>exploration</strong>. One needs both. More about such machines is on the page on <a href=\"./online-learning.html#bandits\">online learning</a>.</p>\n<p>In general there are also places. At each time you are in a <strong>state</strong> $s$ and choose an <strong>action</strong> $a$. You get a <strong>reward</strong> $r$ and come to a next state $s'$, both by chances that depend only on $s$ and $a$. This is a <a href=\"./markov-decision-processes.html\">Markov decision process</a>. A rule that says what to do in each state, perhaps by chance, is a <strong>policy</strong> $\\pi$. What counts is the sum of the rewards, where later ones may count less: <p style=\"text-align:center\">$\\displaystyle G=r_1+\\gamma r_2+\\gamma^2r_3+\\dots,\\qquad 0\\le\\gamma\\le1.$</p> The <strong>value</strong> $V^\\pi(s)$ is the mean of $G$ if one starts at $s$ and follows $\\pi$. We take $\\gamma\\lt1$, or journeys that always come to an end.</p>\n<p>If the chances are known, one can compute the best policy without moving at all. In <strong>reinforcement learning</strong> they are not known. One only sees what happens: state, action, reward, next state, and so on.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "rl-setup",
+          "html": "<div class=\"quiz\" data-concept=\"rl-setup\"></div>"
         },
         {
           "type": "raw",
@@ -67,16 +52,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./reinforcement-learning.html#monte-carlo\">Reinforcement learning</a> · Monte Carlo prediction &amp; control</div>\n    <div><a href=\"./reinforcement-learning.html#td\">Reinforcement learning</a> · Temporal-difference learning</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "rl-setup",
-          "html": "<div class=\"quiz\" data-concept=\"rl-setup\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./reinforcement-learning.html#monte-carlo\">Reinforcement learning</a> · Monte Carlo prediction</div>\n    <div><a href=\"./reinforcement-learning.html#td\">Reinforcement learning</a> · Temporal-difference learning</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -85,54 +73,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"monte-carlo\">\n<h2>2. Monte Carlo prediction &amp; control</h2>\n<p>The most direct way to estimate $V^\\pi$ without a model is to take the definition literally. Run the policy to the end of an episode, record the realised return $G_t$ following each visited state, and <strong>average</strong> those returns:</p>\n<p style=\"text-align:center\">$\\displaystyle G_t = \\sum_{k\\ge 0}\\gamma^k r_{t+k+1},\\qquad \\hat V^\\pi(s) = \\frac{1}{|\\{t: s_t=s\\}|}\\sum_{t:\\,s_t=s} G_t.$</p>\n<p>Because $V^\\pi(s)=\\mathbb E_\\pi[G_t\\mid s_t=s]$ by definition, each observed return is a sample whose expectation is exactly the target, so the average is an <strong>unbiased</strong> estimator and converges to $V^\\pi(s)$ by the <a href=\"./probability-theory.html#lln\" data-auto-inline-link=\"1\" data-concept-id=\"law-of-large-numbers\" data-blurb=\"For i.i.d.\\ integrable $X_n$ with mean $\\mu$, $\\bar X_N\\to\\mu$ — weakly by Chebyshev (WLLN), strongly by Kolmogorov (SLLN).\">law of large numbers</a> as the number of visits grows. No transition kernel, no reward function &mdash; only complete trajectories. This is <strong>Monte Carlo prediction</strong>.</p>\n<p>Two bookkeeping conventions: <strong>first-visit</strong> MC averages the return following only the <em>first</em> time $s$ appears in each episode; <strong>every-visit</strong> MC averages over <em>all</em> occurrences. Both are consistent. The price of MC is variance (a return is a sum of many random rewards) and the requirement that episodes <em>terminate</em> &mdash; you cannot update until the episode is over. Pairing prediction with $\\varepsilon$-greedy improvement on the resulting estimates gives <strong>Monte Carlo control</strong>.</p>\n<div class=\"note\"><strong>Worked mini-example.</strong> An episode visits $s$, then collects rewards $r_1=1,\\ r_2=0,\\ r_3=2$ before terminating, with $\\gamma=0.5$. The sampled return is $G = 1 + 0.5\\cdot 0 + 0.25\\cdot 2 = 1.5$. Each new episode contributes another such sample; the running average is the MC estimate of $V^\\pi(s)$. The widget draws returns from a state whose true value is $V^\\pi=2$ and shows the running mean converging to it &mdash; with visible noise that shrinks like $1/\\sqrt{n}$.</div>\n<p>Press <em>sample an episode</em> repeatedly. Each yellow dot is one sampled return $G_t$; the running average (the MC estimate) homes in on the true $V^\\pi$ (green dashed).</p>\n\n"
+          "html": "<section id=\"monte-carlo\">\n<h2>2. Wait for the end</h2>\n<p>Five places $A,B,C,D,E$ stand in a row. A journey begins at $C$ and goes one step to the left or to the right, each with the chance $\\frac12$. It ends when one leaves the row. On the right end one wins $1$, on the left end nothing. How much is each place worth?</p>\n<p>Suppose that you do not know the chances. Then make journeys, and give each place the mean of what the journeys through it have won.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "reward-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-mc",
-            "svgId": "mc-svg",
-            "outputId": "mc-out",
-            "title": "Monte Carlo: averaging sampled returns",
-            "hint": "each dot is a return Gₜ; the running mean → V^π",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Sampled Monte Carlo returns and their running average converging to the true state value",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "mc-gamma",
-                "outId": "mc-gamma-lbl",
-                "label": "discount $\\gamma$:",
-                "min": 0,
-                "max": 0.99,
-                "step": 0.01,
-                "init": 0.9
-              }
-            ],
-            "buttons": [
-              {
-                "id": "mc-step",
-                "label": "sample an episode"
-              },
-              {
-                "id": "mc-run",
-                "label": "sample 25"
-              },
-              {
-                "id": "mc-reset",
-                "label": "reset"
-              }
-            ],
-            "bodyScript": "  const svg=$('#mc-svg'), out=$('#mc-out');\n  const gSl=$('#mc-gamma'), gL=$('#mc-gamma-lbl'), step=$('#mc-step'), run=$('#mc-run'), reset=$('#mc-reset');\n  const W=640,H=300, padL=58, padR=24, padT=22, padB=44;\n  // toy environment: from state s, each episode lasts ~ geometric length, rewards are noisy with mean chosen so true V^pi = 2 at gamma=0.9.\n  // We generate returns directly with mean Vtrue(gamma) and bounded noise; running mean must converge to Vtrue.\n  let seed=987654321;\n  function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }\n  function VtrueOf(g){ // a reward of (1-g)*2 received every step forever has return = 2 for all g; we sample noisy versions\n    return 2; }\n  let g, returns, sum;\n  function doReset(){ g=+gSl.value; returns=[]; sum=0; render(); }\n  function sampleReturn(){\n    // simulate a finite episode: per-step reward = base + noise, base chosen so discounted sum ~ Vtrue\n    g=+gSl.value;\n    const Vtrue=VtrueOf(g);\n    const T=40; const base=(1-g)*Vtrue/(1-Math.pow(g,T)); // per-step reward whose TRUNCATED T-step discounted sum has mean exactly Vtrue (so the running average converges to Vtrue at every γ)\n    let G=0, disc=1;\n    for(let t=0;t<T;t++){ const r=base + (rnd()-0.5)*0.8; G+=disc*r; disc*=g; }\n    returns.push(G); sum+=G; render();\n  }\n  function render(){\n    g=+gSl.value; gL.textContent='γ = '+g.toFixed(2);\n    const Vtrue=VtrueOf(g);\n    svg.innerHTML='';\n    const n=returns.length;\n    const xmax=Math.max(25,n);\n    const xs=(i)=> padL + (W-padL-padR)*(i/xmax);\n    const vlo=Vtrue-2.2, vhi=Vtrue+2.2;\n    const ys=(v)=> padT + (H-padT-padB)*(1-(v-vlo)/(vhi-vlo));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    const yl=SVG('text',{x:padL+6,y:padT+4,'font-size':11,fill:'var(--mute)'}); // inside the axis corner: the margin is too narrow\n    yl.textContent='return / mean'; svg.appendChild(yl);\n    const xl=SVG('text',{x:W-padR,y:H-padB+18,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); xl.textContent='episode #'; svg.appendChild(xl);\n    // true value line\n    svg.appendChild(SVG('line',{x1:padL,y1:ys(Vtrue),x2:W-padR,y2:ys(Vtrue),stroke:'var(--green)','stroke-width':1.4,'stroke-dasharray':'5 4'}));\n    const tv=SVG('text',{x:W-padR,y:ys(Vtrue)-6,'text-anchor':'end','font-size':11,fill:'var(--green)'}); tv.textContent='true V^π = '+Vtrue.toFixed(2); svg.appendChild(tv);\n    // sampled returns as dots\n    for(let i=0;i<n;i++) svg.appendChild(SVG('circle',{cx:xs(i+1),cy:ys(returns[i]),r:3,fill:'var(--mute)'}));\n    // running mean curve\n    let path='', running=0;\n    for(let i=0;i<n;i++){ running+=returns[i]; const m=running/(i+1); path+=(i?' L':'M')+xs(i+1)+' '+ys(m); }\n    if(n>1) svg.appendChild(SVG('path',{d:path,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    for(let i=0,r2=0;i<n;i++){ r2+=returns[i]; svg.appendChild(SVG('circle',{cx:xs(i+1),cy:ys(r2/(i+1)),r:2.5,fill:'var(--yellow)'})); }\n    const mean=n? sum/n : 0;\n    out.textContent =\n      'γ = '+g.toFixed(2)+'    episodes sampled = '+n+'\\n'+\n      (n? ('latest sampled return Gₜ = '+returns[n-1].toFixed(3)+'    running MC estimate = '+mean.toFixed(3)) : 'press “sample an episode”')+'\\n'+\n      'true V^π = '+Vtrue.toFixed(2)+'   error |estimate − V^π| = '+(n? Math.abs(mean-Vtrue).toFixed(3):'—')+'\\n'+\n      'each Gₜ is an unbiased sample of V^π(s); the average converges (LLN), with noise shrinking ~ 1/√n. No model of P or R is used.';\n  }\n  step.addEventListener('click',sampleReturn);\n  run.addEventListener('click',()=>{ for(let i=0;i<25;i++) sampleReturn(); });\n  reset.addEventListener('click',doReset);\n  gSl.addEventListener('input',doReset);\n  doReset();"
+            "widgetId": "w-rl-whole",
+            "title": "Means of journeys",
+            "hint": "choose the number of journeys",
+            "figure": "whole",
+            "controls": "<div class=\"row\"><label for=\"mc-n\">journeys</label><input id=\"mc-n\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The number of journeys\"><span id=\"mc-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mc"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This is called the <strong>Monte Carlo</strong> method. For each journey and each state on it one takes the sum $G$ of the rewards after the first visit to the state.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Follow a fixed policy $\\pi$, and suppose that $G$ has a finite mean. Then the mean of the sums $G$ after the first visits to $s$ goes to $V^\\pi(s)$ with the chance $1$, if the number of journeys through $s$ grows without end. If $G$ has the variance $\\sigma^2$, the mean square error after $n$ such journeys is $\\frac{\\sigma^2}n$.</div>\n<p><strong>Proof.</strong> What happens after the first visit to $s$ depends only on $s$ and not on the way there. So the sums from different journeys are independent, and each has the mean $V^\\pi(s)$. The first claim is the <a href=\"./probability-theory.html#lln\">law of large numbers</a>. The variance of a mean of $n$ independent numbers is $\\frac{\\sigma^2}n$. $\\square$</p>\n<p>In the figure the true values are $\\frac16,\\frac26,\\dots,\\frac56$. Each is the mean of its two neighbours, if one writes $0$ for the left end and $1$ for the right end.</p>"
         },
         {
           "type": "raw",
@@ -145,7 +109,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -154,74 +122,62 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"td\">\n<h2>3. Temporal-difference learning</h2>\n<p>Monte Carlo waits for the episode to end. <strong>Temporal-difference (TD) learning</strong> does not: it updates after every single transition by <em>bootstrapping</em> &mdash; replacing the unknown tail of the return with the current estimate of the next state's value. The one-step <strong>TD(0)</strong> update is</p>\n<p style=\"text-align:center\">$\\displaystyle V(s)\\;\\leftarrow\\; V(s) + \\alpha\\,\\underbrace{\\big[\\,r + \\gamma V(s') - V(s)\\,\\big]}_{\\textstyle \\delta},$</p>\n<p>where $\\alpha$ is the step size and the bracketed quantity is the <strong>TD error</strong></p>\n<p style=\"text-align:center\">$\\displaystyle \\delta \\;=\\; r + \\gamma V(s') - V(s).$</p>\n<p>The target $r+\\gamma V(s')$ is exactly one term of the <a href=\"./markov-decision-processes.html#value-functions\">Bellman expectation equation</a>, now <em>sampled</em> rather than averaged over $P$. At the true value function $V^\\pi$ the Bellman equation $V^\\pi(s)=\\mathbb E[r+\\gamma V^\\pi(s')]$ forces $\\mathbb E[\\delta]=0$: on average there is nothing left to correct, so $V^\\pi$ is the <strong>TD fixed point</strong>.</p>\n<p>TD versus MC is a <strong>bias&ndash;variance</strong> tradeoff. MC's target, the full return, is unbiased but high-variance (a long sum of random rewards). TD's target bootstraps off a current estimate $V(s')$, so it is <em>biased</em> while that estimate is wrong, but it has far lower variance (it depends on one reward and one transition). TD also learns online and from incomplete, even non-terminating, streams. These are the two endpoints; $n$-step returns and TD($\\lambda$) interpolate between them.</p>\n<div class=\"note\"><strong>Worked mini-example.</strong> Suppose $V(s)=2$ and $V(s')=5$. The agent takes the transition $s\\to s'$ and observes reward $r=1$, with $\\gamma=0.9$ and $\\alpha=0.1$. The TD error is $\\delta = 1 + 0.9\\cdot 5 - 2 = 3.5$, so $V(s)\\leftarrow 2 + 0.1\\cdot 3.5 = 2.35$. One transition nudges $V(s)$ a tenth of the way toward its bootstrapped target $r+\\gamma V(s')=5.5$. The widget runs TD(0) along the same 5-state chain and compares its error trajectory to Monte Carlo's.</div>\n<p>Pick TD(0) or Monte Carlo, set the step size $\\alpha$, and run sweeps. The yellow curve is the value-estimate error $\\lVert V-V^\\pi\\rVert_\\infty$ over updates; the readout prints the latest TD error $\\delta$ and the update it triggers.</p>\n\n"
+          "html": "<section id=\"td\">\n<h2>3. Learn in each step</h2>\n<p>Must one wait for the end? Suppose that on a journey you come to a place that you know to be good. Then you can already be happy about it, and think better of the place where you were before.</p>\n<p>The figure follows one journey, $C,D,C,D,E$ and then the win. It is made three times. All values begin with $\\frac12$. The orange rule waits for the end and then moves the value of each visited place halfway to $1$. The blue rule moves the value of the present place halfway to the value of the next one, in each step.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "reward-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-td",
-            "svgId": "td-svg",
-            "outputId": "td-out",
-            "title": "TD(0) vs Monte Carlo on a chain",
-            "hint": "TD bootstraps off V(s′); MC waits for the full return",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Value-estimate error under TD(0) versus Monte Carlo updates on a five-state chain",
-            "outputInitial": "",
-            "pick": {
-              "id": "td-method",
-              "label": "learning method:",
-              "options": [
-                {
-                  "value": "td",
-                  "label": "TD(0) — bootstrap $r+\\gamma V(s')$",
-                  "selected": true
-                },
-                {
-                  "value": "mc",
-                  "label": "Monte Carlo — full return $G_t$"
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "td-alpha",
-                "outId": "td-alpha-lbl",
-                "label": "step size $\\alpha$:",
-                "min": 0.02,
-                "max": 0.6,
-                "step": 0.02,
-                "init": 0.2
-              }
-            ],
-            "modes": {
-              "td": {},
-              "mc": {}
-            },
-            "initialMode": "td",
-            "buttons": [
-              {
-                "id": "td-step",
-                "label": "one episode/sweep"
-              },
-              {
-                "id": "td-run",
-                "label": "run 30"
-              },
-              {
-                "id": "td-reset",
-                "label": "reset V = 0"
-              }
-            ],
-            "bodyScript": "  const svg=$('#td-svg'), out=$('#td-out');\n  const aSl=$('#td-alpha'), aL=$('#td-alpha-lbl'), method=$('#td-method'), step=$('#td-step'), run=$('#td-run'), reset=$('#td-reset');\n  const W=640,H=300, padL=58, padR=24, padT=22, padB=44;\n  const N=5, GOAL=4, gamma=0.9;\n  // known true V^pi for the fixed policy 'always right' on the chain: reaching GOAL gives +1, gamma-discounted by distance.\n  // V^pi(s) = gamma^(GOAL-1-s) for s<GOAL (reward +1 on entering GOAL), V(GOAL)=0 (terminal).\n  const Vtrue=[]; for(let s=0;s<N;s++) Vtrue.push(s<GOAL? Math.pow(gamma,GOAL-1-s):0);\n  let V, errs, lastMsg;\n  function err(){ let d=0; for(let s=0;s<GOAL;s++) d=Math.max(d,Math.abs(V[s]-Vtrue[s])); return d; }\n  function doReset(){ V=new Array(N).fill(0); errs=[err()]; lastMsg='press a run button'; render(); }\n  function tdSweep(){ const a=+aSl.value;\n    // one episode under 'always right' from s0 to GOAL, TD(0) update each transition\n    let s=0, last='';\n    while(s<GOAL){ const ns=s+1; const r=(ns===GOAL)?1:0; const d=r+gamma*V[ns]-V[s];\n      const before=V[s]; V[s]+=a*d; if(s===GOAL-1) last='δ at s'+s+' = '+r+'+'+gamma+'·V(s'+ns+')−V(s'+s+') = '+d.toFixed(3)+'  ⇒ V(s'+s+'): '+before.toFixed(3)+'→'+V[s].toFixed(3); s=ns; }\n    errs.push(err()); lastMsg=last; }\n  function mcSweep(){ const a=+aSl.value;\n    // one episode under 'always right'; compute returns then constant-alpha MC update\n    const traj=[]; let s=0; while(s<GOAL){ const ns=s+1; const r=(ns===GOAL)?1:0; traj.push([s,r]); s=ns; }\n    // returns from each visited state\n    let G=0; const Gs=new Array(traj.length);\n    for(let i=traj.length-1;i>=0;i--){ G=traj[i][1]+gamma*G; Gs[i]=G; }\n    let last='';\n    for(let i=0;i<traj.length;i++){ const st=traj[i][0]; const before=V[st]; V[st]+=a*(Gs[i]-V[st]); if(st===GOAL-1) last='Gₜ at s'+st+' = '+Gs[i].toFixed(3)+'  ⇒ V(s'+st+'): '+before.toFixed(3)+'→'+V[st].toFixed(3); }\n    errs.push(err()); lastMsg=last; }\n  function sweep(){ if(method.value==='td') tdSweep(); else mcSweep(); render(); }\n  function render(){\n    const a=+aSl.value; aL.textContent='α = '+a.toFixed(2);\n    svg.innerHTML='';\n    const e0=Math.max(errs[0],1e-6);\n    const xmax=Math.max(30,errs.length-1);\n    const xs=(i)=> padL+(W-padL-padR)*(errs.length>1? i/xmax:0);\n    const ys=(v)=> padT+(H-padT-padB)*(1-v/e0);\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    const yl=SVG('text',{x:padL-8,y:padT+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); yl.textContent='‖V−V^π‖∞'; svg.appendChild(yl);\n    const xl=SVG('text',{x:W-padR,y:H-padB+18,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); xl.textContent='episode / sweep'; svg.appendChild(xl);\n    let path='';\n    for(let i=0;i<errs.length;i++) path+=(i?' L':'M')+xs(i)+' '+ys(errs[i]);\n    const col= method.value==='td' ? 'var(--yellow)':'var(--cyan)';\n    if(errs.length>1) svg.appendChild(SVG('path',{d:path,fill:'none',stroke:col,'stroke-width':2.4}));\n    for(let i=0;i<errs.length;i++) svg.appendChild(SVG('circle',{cx:xs(i),cy:ys(errs[i]),r:3,fill:col}));\n    const lg=SVG('text',{x:W-padR,y:padT+14,'text-anchor':'end','font-size':11,fill:col}); lg.textContent=(method.value==='td'?'TD(0)':'Monte Carlo')+' error'; svg.appendChild(lg);\n    out.textContent =\n      'method = '+(method.value==='td'?'TD(0): target r+γV(s′), bootstrapped':'Monte Carlo: target Gₜ, full sampled return')+'    α = '+a.toFixed(2)+'    γ = '+gamma+'\\n'+\n      'V = ( '+V.map(v=>v.toFixed(3)).join(',  ')+' )      V^π = ( '+Vtrue.map(v=>v.toFixed(3)).join(',  ')+' )\\n'+\n      lastMsg+'\\n'+\n      '‖V−V^π‖∞ = '+errs[errs.length-1].toFixed(4)+'    TD has low-variance biased targets; MC has unbiased high-variance targets.';\n  }\n  step.addEventListener('click',sweep);\n  run.addEventListener('click',()=>{ for(let i=0;i<30;i++) sweep(); });\n  reset.addEventListener('click',doReset);\n  aSl.addEventListener('input',render);\n  method.addEventListener('change',doReset);\n  doReset();"
+            "widgetId": "w-rl-ride",
+            "title": "The same journey, two rules",
+            "hint": "move along the journey",
+            "figure": "ride",
+            "controls": "<div class=\"row\"><label for=\"ri-t\">steps</label><input id=\"ri-t\" type=\"range\" min=\"0\" max=\"15\" step=\"1\" value=\"0\" aria-label=\"The number of steps\"><span id=\"ri-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-td"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The blue rule is called <strong>temporal difference learning</strong> (Sutton 1988). After a step from $s$ to $s'$ with the reward $r$ one changes <p style=\"text-align:center\">$\\displaystyle V(s)\\;\\text{to}\\;V(s)+\\alpha\\,\\delta,\\qquad \\delta=r+\\gamma V(s')-V(s).$</p> $\\delta$ is the <strong>surprise</strong>: what one sees now minus what one expected. The value of the end is $0$. The number $\\alpha$ between $0$ and $1$ is the size of the step. In the figure $\\alpha=\\frac12$ and $\\gamma=1$.</p>\n<p>The two rules do not only learn at different times. They can also give different answers! Here are eight journeys through two places. One goes $A$, reward $0$, $B$, reward $0$, end. Six go $B$, reward $1$, end. One goes $B$, reward $0$, end. Everybody will agree that $B$ is worth $\\frac34$. But how much is $A$ worth? Set both values and look at two numbers: the sum of the squares of (value minus what really came), over all visits, and the mean of the surprise $\\delta$ at each place.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "reward-planes",
+          "params": {
+            "widgetId": "w-rl-eight",
+            "title": "Eight journeys",
+            "hint": "choose the values of both places",
+            "figure": "eight",
+            "controls": "<div class=\"row\"><label for=\"ei-a\">$A$</label><input id=\"ei-a\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The value of A in eighths\"><span id=\"ei-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ei-b\">$B$</label><input id=\"ei-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The value of B in eighths\"><span id=\"ei-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Take finitely many journeys that all end. The means of the Monte Carlo method, over all visits, are the values with the smallest square error. The values for which the mean surprise at each visited state is $0$ are the exact values of the model that one gets by counting: the chance of each step is the part of the visits in which it happened, and its reward is the mean of the rewards seen.</div>\n<p><strong>Proof.</strong> The sum of $(V-G_i)^2$ over some numbers $G_i$ is the smallest if $V$ is their mean. For the second claim, the mean surprise at $s$ is <p style=\"text-align:center\">$\\displaystyle \\bar r(s)+\\gamma\\sum_{s'}\\bar p(s'\\mid s)\\,V(s')-V(s),$</p> where $\\bar r$ is the mean reward and $\\bar p$ are the counted parts. That it is $0$ is exactly the <a href=\"./markov-decision-processes.html#value-functions\">equation of Bellman</a> for the counted model. Since all journeys end, from each visited state the end can be reached, so this equation has only one solution. $\\square$</p>\n<p>So learning in each step uses that only the present state matters. If this is true, it often needs fewer data. If it is not true, because the state leaves out something important, then waiting for the end is safer.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "rl-td",
+          "html": "<div class=\"quiz\" data-concept=\"rl-td\"></div>"
         },
         {
           "type": "raw",
@@ -233,16 +189,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./reinforcement-learning.html#policy-gradient\">Reinforcement learning</a> · Policy gradients</div>\n    <div><a href=\"./reinforcement-learning.html#q-learning\">Reinforcement learning</a> · Q-learning &amp; SARSA</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "rl-td",
-          "html": "<div class=\"quiz\" data-concept=\"rl-td\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./reinforcement-learning.html#policy-gradient\">Reinforcement learning</a> · Policy gradients</div>\n    <div><a href=\"./reinforcement-learning.html#q-learning\">Reinforcement learning</a> · Q-learning and SARSA</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -251,79 +210,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"q-learning\">\n<h2>4. Q-learning &amp; SARSA</h2>\n<p>TD(0) estimates $V^\\pi$ for a <em>fixed</em> policy. To learn how to <em>act</em> we estimate action-values $Q(s,a)$, from which a greedy policy can be read off without a model. <strong>Q-learning</strong> applies the TD idea to the Bellman <em>optimality</em> backup:</p>\n<p style=\"text-align:center\">$\\displaystyle Q(s,a)\\;\\leftarrow\\; Q(s,a) + \\alpha\\Big[\\,r + \\gamma\\,\\max_{a'} Q(s',a') - Q(s,a)\\Big].$</p>\n<p>The target uses $\\max_{a'}Q(s',a')$ &mdash; the value of acting <em>optimally</em> from $s'$ &mdash; no matter which action the agent's behaviour policy actually takes next. That makes Q-learning <strong>off-policy</strong>: it learns $Q^*$ while behaving under any sufficiently exploratory policy (e.g. $\\varepsilon$-greedy). Its on-policy sibling <strong>SARSA</strong> (state&ndash;action&ndash;reward&ndash;state&ndash;action) instead bootstraps off the action $a'$ actually taken:</p>\n<p style=\"text-align:center\">$\\displaystyle Q(s,a)\\;\\leftarrow\\; Q(s,a) + \\alpha\\Big[\\,r + \\gamma\\, Q(s',a') - Q(s,a)\\Big].$</p>\n<p>So SARSA evaluates and improves the very (exploratory) policy it follows, which makes it more conservative near risk; Q-learning targets the greedy optimum directly.</p>\n<p>Why does Q-learning converge to $Q^*$? Each update is a <strong>stochastic-approximation</strong> step (Robbins&ndash;Monro) toward a sampled version of the Bellman-optimality operator $T$. That $T$ is the same $\\gamma$-contraction that drives <a href=\"./markov-decision-processes.html#value-iteration\">value iteration</a>; provided every $(s,a)$ is visited infinitely often and the step sizes satisfy $\\sum_t\\alpha_t=\\infty$, $\\sum_t\\alpha_t^2 < \\infty$ (steps big enough to travel anywhere, small enough to average out noise), $Q$ converges to $Q^*$ with probability $1$ &mdash; sampled value iteration.</p>\n<div class=\"note\"><strong>Worked mini-example.</strong> Take $Q(s,a)=4$. The agent does $a$, gets $r=2$, lands in $s'$ with $Q(s',a_1')=3,\\ Q(s',a_2')=7$, and $\\gamma=0.5,\\ \\alpha=0.1$. <em>Q-learning</em> bootstraps off $\\max(3,7)=7$: target $=2+0.5\\cdot 7=5.5$, so $Q(s,a)\\leftarrow 4+0.1(5.5-4)=4.15$. <em>SARSA</em>, if the next action actually taken were the one with value $3$, would use target $=2+0.5\\cdot 3=3.5$ and give $Q(s,a)\\leftarrow 4+0.1(3.5-4)=3.95$. Same data, different bootstrap.</div>\n<p>Run Q-learning (or toggle SARSA) on the chain with an $\\varepsilon$-greedy behaviour policy. Watch the greedy policy (green arrows) and the $Q$-values converge; slide $\\varepsilon$ and $\\alpha$.</p>\n\n"
+          "html": "<section id=\"q-learning\">\n<h2>4. Which action is best?</h2>\n<p>Until now the policy was fixed. To act better, one needs the value of each action. Let $Q(s,a)$ be what one expects if one takes $a$ in the state $s$ and then goes on well. If one knows $Q$, one takes the action with the largest $Q$. And $Q$ can also be learned in each step. But what does &ldquo;go on well&rdquo; mean for somebody who still tries things at random? There are two answers.</p>\n<table class=\"plain small\">\n<thead><tr><th>Rule</th><th>After a step with $s,a,r,s'$ move $Q(s,a)$ towards</th></tr></thead>\n<tbody>\n<tr><td>best next action: <strong>Q-learning</strong></td><td>$r+\\gamma\\max_{a'}Q(s',a')$</td></tr>\n<tr><td>real next action $a'$: <strong>SARSA</strong></td><td>$r+\\gamma\\,Q(s',a')$</td></tr>\n</tbody></table>\n<p>Try both beside a cliff. Each step costs $1$. Who steps into the cliff pays $50$ and is back at the start. While learning, a part of all steps is taken at random. The blue line shows the path that the learner would take afterwards, without random steps.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "reward-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-ql",
-            "svgId": "ql-svg",
-            "outputId": "ql-out",
-            "title": "Q-learning / SARSA on the chain",
-            "hint": "off-policy max vs on-policy actual next action",
-            "viewBox": "0 0 640 240",
-            "svgWidth": 640,
-            "svgHeight": 240,
-            "svgTitle": "Q-learning and SARSA converging to the greedy optimal policy on a five-state chain",
-            "outputInitial": "",
-            "pick": {
-              "id": "ql-algo",
-              "label": "algorithm:",
-              "options": [
-                {
-                  "value": "q",
-                  "label": "Q-learning — target uses $\\max_{a'} Q(s',a')$",
-                  "selected": true
-                },
-                {
-                  "value": "sarsa",
-                  "label": "SARSA — target uses $Q(s',a')$ actually taken"
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "ql-eps",
-                "outId": "ql-eps-lbl",
-                "label": "exploration $\\varepsilon$:",
-                "min": 0.05,
-                "max": 1,
-                "step": 0.05,
-                "init": 0.3
-              },
-              {
-                "id": "ql-alpha",
-                "outId": "ql-alpha-lbl",
-                "label": "step size $\\alpha$:",
-                "min": 0.05,
-                "max": 0.8,
-                "step": 0.05,
-                "init": 0.3
-              }
-            ],
-            "modes": {
-              "q": {},
-              "sarsa": {}
-            },
-            "initialMode": "q",
-            "buttons": [
-              {
-                "id": "ql-run",
-                "label": "run 50 episodes"
-              },
-              {
-                "id": "ql-reset",
-                "label": "reset Q = 0"
-              }
-            ],
-            "bodyScript": "  const svg=$('#ql-svg'), out=$('#ql-out');\n  const eSl=$('#ql-eps'), eL=$('#ql-eps-lbl'), aSl=$('#ql-alpha'), aL=$('#ql-alpha-lbl'), algo=$('#ql-algo'), run=$('#ql-run'), reset=$('#ql-reset');\n  const N=5, GOAL=4, gamma=0.9;\n  const pos=[]; for(let s=0;s<N;s++) pos.push([90+s*115,100]);\n  // actions: 0=left,1=right. deterministic chain. reward +1 on entering GOAL, small step cost -0.02 otherwise.\n  let seed=2468013579;\n  function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }\n  // true optimal Q*(s,right) ~ gamma^(GOAL-1-s) (minus tiny step costs); the greedy optimum is 'always right'.\n  let Q, episodes;\n  function doReset(){ Q=[]; for(let s=0;s<N;s++) Q.push([0,0]); episodes=0; render(); }\n  function eps(){ return +eSl.value; }\n  function greedyA(s){ return Q[s][1]>=Q[s][0]?1:0; }\n  function chooseA(s){ return rnd()<eps() ? (rnd()<0.5?0:1) : greedyA(s); }\n  function episode(){ const a0lr=+aSl.value, onPolicy=(algo.value==='sarsa');\n    let s=0, a=chooseA(s), guard=0;\n    while(s<GOAL && guard++<200){ const ns = a===1?Math.min(N-1,s+1):Math.max(0,s-1);\n      const r=(ns===GOAL && s!==GOAL)?1:-0.02;\n      const na = chooseA(ns);\n      let target;\n      if(ns===GOAL){ target=r; }\n      else if(onPolicy){ target=r+gamma*Q[ns][na]; }\n      else { target=r+gamma*Math.max(Q[ns][0],Q[ns][1]); }\n      Q[s][a]+= a0lr*(target-Q[s][a]);\n      s=ns; a=na; }\n    episodes++; }\n  function render(){\n    eL.textContent='ε = '+eps().toFixed(2); aL.textContent='α = '+(+aSl.value).toFixed(2);\n    svg.innerHTML='';\n    for(let i=0;i<N-1;i++) drawArrow(svg,pos[i],pos[i+1],{color:'var(--line)',markerId:'ql-arrh',width:1.3});\n    for(let s=0;s<N;s++){\n      const isGoal=s===GOAL, g=greedyA(s);\n      drawNode(svg,pos[s][0],pos[s][1],'s'+s,{r:24, fill:'var(--panel2)', stroke:isGoal?'var(--green)':'var(--violet)'});\n      if(!isGoal){ const ga=SVG('text',{x:pos[s][0],y:pos[s][1]-34,'text-anchor':'middle','font-size':14,fill:'var(--green)','font-weight':700}); ga.textContent=(g===1?'→':'←'); svg.appendChild(ga); }\n      const q=SVG('text',{x:pos[s][0],y:pos[s][1]+44,'text-anchor':'middle','font-size':10.5,fill:'var(--yellow)'});\n      q.textContent='Q→'+Q[s][1].toFixed(2)+' Q←'+Q[s][0].toFixed(2); svg.appendChild(q);\n    }\n    const gl=SVG('text',{x:pos[GOAL][0],y:pos[GOAL][1]-44,'text-anchor':'middle','font-size':11,fill:'var(--green)'}); gl.textContent='GOAL +1'; svg.appendChild(gl);\n    const greedyStr=[]; for(let s=0;s<GOAL;s++) greedyStr.push((greedyA(s)===1?'→':'←'));\n    out.textContent =\n      'algorithm = '+(algo.value==='q'?'Q-learning (off-policy, max over a′)':'SARSA (on-policy, actual a′)')+'    ε = '+eps().toFixed(2)+'    α = '+(+aSl.value).toFixed(2)+'\\n'+\n      'episodes trained = '+episodes+'    γ = '+gamma+'\\n'+\n      'greedy policy over s0..s3:  '+greedyStr.join('  ')+'   (optimum is → → → →)\\n'+\n      'Q(s,right): '+[0,1,2,3].map(s=>Q[s][1].toFixed(3)).join(', ')+'    converges to Q* as a sampled, ε-greedy version of value iteration.';\n  }\n  ensureArrow(svg,'ql-arrh','var(--line)');\n  run.addEventListener('click',()=>{ for(let i=0;i<50;i++) episode(); render(); });\n  reset.addEventListener('click',doReset);\n  eSl.addEventListener('input',render);\n  aSl.addEventListener('input',render);\n  algo.addEventListener('change',doReset);\n  doReset();"
+            "widgetId": "w-rl-edge",
+            "title": "Beside the cliff",
+            "hint": "choose the rule and the random steps",
+            "figure": "edge",
+            "controls": "<div class=\"row\" id=\"ed-k\" role=\"group\" aria-label=\"The rule\"><button type=\"button\" data-v=\"q\">best next action</button><button type=\"button\" data-v=\"s\">real next action</button></div><div class=\"row\"><label for=\"ed-e\">random</label><input id=\"ed-e\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The part of random steps, in twentieths\"><span id=\"ed-e-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ql"
         },
         {
           "type": "raw",
@@ -331,7 +233,11 @@
         },
         {
           "type": "raw",
-          "html": "<p>The chain above is one-dimensional. The grid-world below is the same idea in two dimensions — and the agent is handed <em>no model at all</em>: it does not know the transition probabilities, the rewards, or where the goal is. It discovers everything by acting. Each <b>Episode</b> starts at the <span style=\"color:var(--cyan);font-weight:600\">start</span> cell, follows the $\\varepsilon$-greedy behaviour policy, and applies the Q-learning update at every step; the greedy policy (arrows) and learned values (cell shading) are read straight off $Q$. Moves are <em>noisy</em> — a slip sends the agent one cell sideways once in five — so it must learn a policy robust to slips; dial <b>noise</b> down to 0% to watch it find a clean shortest path instead. Run <b>×50</b> and watch $\\pi$ converge to the very optimum that <a href=\"./markov-decision-processes.html#bellman-optimality\">value iteration</a> computes when the model <em>is</em> known — here reached purely from experience. Click any cell to rewrite the world; the agent forgets $Q$ and relearns from scratch.</p>"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Watkins and Dayan 1992)<strong>.</strong> Let there be finitely many states and actions, bounded rewards and $\\gamma\\lt1$. Suppose that each action is tried in each state infinitely often, and that the sizes $\\alpha_1,\\alpha_2,\\dots$ of the steps for each pair satisfy $\\sum\\alpha_n=\\infty$ and $\\sum\\alpha_n^2\\lt\\infty$. Then Q-learning finds the values $Q^*$ of the best policy, with the chance $1$.</div>\n<p><strong>Proof</strong> for a world without chance and $\\alpha=1$. Let $M$ be the largest error $|Q-Q^*|$ over all pairs. The true values satisfy $Q^*(s,a)=r+\\gamma\\max_{a'}Q^*(s',a')$. If one learns at $(s,a)$, the new error is <p style=\"text-align:center\">$\\displaystyle \\gamma\\,\\Bigl|\\max_{a'}Q(s',a')-\\max_{a'}Q^*(s',a')\\Bigr|\\le\\gamma M,$</p> because two maxima differ by at most the largest difference. So no error becomes larger than $M$, and after each pair was visited once, all are at most $\\gamma M$. After the next round they are at most $\\gamma^2M$, and so on. $\\square$</p>\n<p>With chance one needs small steps to average it out, and this is what the conditions on $\\alpha$ are for. Note that the theorem does not say how one must act while learning. One could follow another learner, or an old record. This is called <strong>off-policy</strong>. SARSA is <strong>on-policy</strong>: it learns the value of what it really does, together with its random steps.</p>\n<p>Now a larger world. Nobody has told the learner where the goal is. Let it make some journeys, and watch the arrows. You can also change the cells.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
@@ -351,16 +257,16 @@
           }
         },
         {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
           "type": "widget-script",
           "ref": "w-qlg"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./markov-decision-processes.html#value-iteration\">Value iteration &amp; the γ-contraction</a></li>\n    <li><a href=\"./online-learning.html#bandits\">Bandits: explore or exploit</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./reinforcement-learning.html#function-approx\">Reinforcement learning</a> · Function approximation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -369,7 +275,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./markov-decision-processes.html#value-iteration\">Value iteration &amp; the γ-contraction</a></li>\n    <li><a href=\"./online-learning.html#bandits\">Bandits: explore or exploit</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./reinforcement-learning.html#function-approx\">Reinforcement learning</a> · Function approximation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -378,62 +304,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"function-approx\">\n<h2>5. Function approximation</h2>\n<p>A lookup table needs one entry per state (or state&ndash;action) pair. That is hopeless when $\\mathcal S$ is enormous (a chessboard, a screen of pixels) or continuous. The fix is to replace the table with a <strong>parametric</strong> value function $\\hat V(s;w)$ or $\\hat Q(s,a;w)$ &mdash; linear in features $\\hat V(s;w)=w^\\top\\phi(s)$, or a neural network &mdash; and learn the weight vector $w$. Now experience at one state <em>generalises</em> to similar states through shared parameters, the same concern as <a href=\"./statistical-learning-theory.html#erm\">empirical risk minimisation</a>: we fit a function from finite samples and hope it transfers.</p>\n<p>The natural update is <strong>semi-gradient TD</strong>. Treating the TD target $r+\\gamma\\hat V(s';w)$ as fixed, descend the squared TD error:</p>\n<p style=\"text-align:center\">$\\displaystyle w \\;\\leftarrow\\; w + \\alpha\\,\\big[\\,r + \\gamma\\hat V(s';w) - \\hat V(s;w)\\,\\big]\\,\\nabla_w \\hat V(s;w).$</p>\n<p>It is called <em>semi</em>-gradient because we do not differentiate through the bootstrapped target &mdash; that is what keeps it a fixed-point iteration rather than honest gradient descent, and it is also where trouble can start.</p>\n<div class=\"bad\"><strong>The deadly triad.</strong> Three ingredients, each harmless alone, can together make value learning <em>diverge</em>: (1) <strong>bootstrapping</strong> (TD-style targets that reuse the current estimate), (2) <strong>off-policy</strong> training (learning a target policy from data drawn under another), and (3) <strong>function approximation</strong> (a parametric, shared-parameter value function). The $\\gamma$-contraction that guaranteed tabular convergence operates in the wrong norm once projection onto the function class enters; weights can blow up. Tabular Q-learning is safe because it lacks ingredient (3).</div>\n<p>In practice, <strong>DQN</strong> tames the triad with two tricks: an <em>experience-replay</em> buffer (store transitions and sample minibatches, decorrelating the data and reusing it) and a slowly-updated <em>target network</em> (hold the bootstrap target's weights fixed for many steps so the moving target stops chasing itself).</p>\n<div class=\"note\"><strong>Worked mini-example.</strong> Fit a <em>linear</em> value $\\hat V(s;w)=w_1\\phi_1(s)+w_0$ to a true value function that grows along the chain, using semi-gradient TD. The widget shows the line $\\hat V(\\cdot;w)$ moving toward the true values (green dots) as $w$ updates &mdash; generalisation in action: each update at one state moves the whole line, helping nearby states for free. Past $\\alpha\\approx 1.2$ the steps overshoot by more than they correct, and the weights blow up.</div>\n<p>Step the semi-gradient TD updates and watch the linear fit $\\hat V(s;w)$ (yellow line) approach the true value function (green dots). The dashed line is the straight line closest to the dots in least squares: do the updates find it?</p>\n\n"
+          "html": "<section id=\"function-approx\">\n<h2>5. Too many states</h2>\n<p>A game of chess has more positions than one can ever write down. So one cannot keep a number for each state. Instead one takes a formula with some numbers $w$ in it that gives a value $V_w(s)$, for example a neural network, and learns $w$. If one learns something about one state, the values of others change too. This is the use of it, and also the danger.</p>\n<p>Look at the smallest example. Two places follow each other for ever, and there is never any reward. So both have the true value $0$. Our formula has one number: the first place has the value $w$, the second $2w$. We begin with $w=1$, and learn as in section 3. This should lead to $w=0$. Choose how much of the learning happens at the first place.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "reward-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-fa",
-            "svgId": "fa-svg",
-            "outputId": "fa-out",
-            "title": "Linear function approximation by semi-gradient TD",
-            "hint": "run the updates, then raise $\\alpha$ past 1 and run again: does the fit still settle?",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "A linear value function fitted by semi-gradient temporal-difference updates, beside the true chain values and their least-squares line",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "fa-alpha",
-                "outId": "fa-alpha-lbl",
-                "label": "step size $\\alpha$:",
-                "min": 0.01,
-                "max": 1.4,
-                "step": 0.01,
-                "init": 0.08
-              }
-            ],
-            "buttons": [
-              {
-                "id": "fa-step",
-                "label": "10 semi-gradient updates"
-              },
-              {
-                "id": "fa-run",
-                "label": "run 200"
-              },
-              {
-                "id": "fa-reset",
-                "label": "reset w = 0"
-              }
-            ],
-            "bodyScript": "  const svg=$('#fa-svg'), out=$('#fa-out');\n  const aSl=$('#fa-alpha'), aL=$('#fa-alpha-lbl'), step=$('#fa-step'), run=$('#fa-run'), reset=$('#fa-reset');\n  const W=640,H=300, padL=58, padR=24, padT=24, padB=46;\n  const N=6, gamma=0.9;\n  // true value function along the chain: V*(s) grows toward a goal at the right end. Use V*(s)=gamma^(N-1-s).\n  const Vtrue=[]; for(let s=0;s<N;s++) Vtrue.push(Math.pow(gamma,N-1-s));\n  // feature phi(s) = [s/(N-1), 1]; linear value Vhat(s)=w1*phi1 + w0.\n  function phi(s){ return [s/(N-1), 1]; }\n  // least-squares line through the true values, for comparison\n  const LS=(()=>{ const xm=0.5, vm=Vtrue.reduce((a,v)=>a+v,0)/N; let sxy=0,sxx=0;\n    for(let s=0;s<N;s++){ const x=s/(N-1)-xm; sxy+=x*(Vtrue[s]-vm); sxx+=x*x; } const m=sxy/sxx; return s=>vm+m*(s/(N-1)-xm); })();\n  const mseOf=(g)=>{ let e=0; for(let s=0;s<N;s++) e+=Math.pow(g(s)-Vtrue[s],2); return e/N; };\n  let w, updates;\n  let seed=314159265;\n  function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }\n  function Vhat(s){ const p=phi(s); return w[0]*p[0]+w[1]*p[1]; }\n  function doReset(){ w=[0,0]; updates=0; render(); }\n  function update(){ const a=+aSl.value;\n    // pick a random transition s -> s+1 (toward goal); reward 0 except entering goal where target uses Vtrue end value\n    const s=Math.floor(rnd()*(N-1)); const ns=s+1;\n    const r = (ns===N-1)? (1-gamma)*Vtrue[ns] : 0; // true V = gamma^(N-1-s) is EXPONENTIAL in s, so a linear V-hat cannot represent it exactly; the fit hovers near the TD fixed point, which is not the least-squares line\n    const target = (ns===N-1)? Vtrue[ns] : r + gamma*Vhat(ns);\n    const tderr = target - Vhat(s);\n    const p=phi(s);\n    w[0]+= a*tderr*p[0]; w[1]+= a*tderr*p[1];\n    updates++; }\n  function render(){\n    const a=+aSl.value; aL.textContent='α = '+a.toFixed(2);\n    svg.innerHTML='';\n    const xs=(s)=> padL+(W-padL-padR)*(s/(N-1));\n    const vlo=-0.2, vhi=1.4;\n    const ys=(v)=> padT+(H-padT-padB)*(1-(v-vlo)/(vhi-vlo));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:ys(0),x2:W-padR,y2:ys(0),stroke:'var(--line)','stroke-width':1}));\n    const yl=SVG('text',{x:padL-8,y:padT+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); yl.textContent='value'; svg.appendChild(yl);\n    const xl=SVG('text',{x:W-padR,y:H-padB+18,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); xl.textContent='state s'; svg.appendChild(xl);\n    // true values (green dots)\n    for(let s=0;s<N;s++) svg.appendChild(SVG('circle',{cx:xs(s),cy:ys(Vtrue[s]),r:4.5,fill:'var(--green)'}));\n    svg.appendChild(SVG('line',{x1:xs(0),y1:ys(LS(0)),x2:xs(N-1),y2:ys(LS(N-1)),stroke:'var(--mute)','stroke-width':1.6,'stroke-dasharray':'5 4'}));\n    // linear fit (yellow line) over the chain, cut off where it leaves the axes\n    const inFrame=(v)=>v>=vlo&&v<=vhi, v0=Vhat(0), v1=Vhat(N-1);\n    let t0=0, t1=1;\n    if(v0!==v1){ const ta=(vlo-v0)/(v1-v0), tb=(vhi-v0)/(v1-v0); t0=Math.max(0,Math.min(ta,tb)); t1=Math.min(1,Math.max(ta,tb)); }\n    else if(!inFrame(v0)) t1=-1;\n    const at=(t)=>xs(t*(N-1))+' '+ys(v0+t*(v1-v0));\n    const path = Number.isFinite(v0) && Number.isFinite(v1) && t0<t1 ? 'M'+at(t0)+' L'+at(t1) : '';\n    if(path) svg.appendChild(SVG('path',{d:path,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    for(let s=0;s<N;s++) if(inFrame(Vhat(s))) svg.appendChild(SVG('circle',{cx:xs(s),cy:ys(Vhat(s)),r:3,fill:'var(--yellow)'}));\n    const lg=SVG('text',{x:W-padR,y:ys(0)-44,'text-anchor':'end','font-size':11,fill:'var(--green)'}); lg.textContent='true V (dots)'; svg.appendChild(lg);\n    const lg2=SVG('text',{x:W-padR,y:ys(0)-28,'text-anchor':'end','font-size':11,fill:'var(--yellow)'}); lg2.textContent='V̂(s; w), the TD fit'; svg.appendChild(lg2);\n    const lg3=SVG('text',{x:W-padR,y:ys(0)-12,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lg3.textContent='least-squares line (dashed)'; svg.appendChild(lg3);\n    const mse=mseOf(Vhat), best=mseOf(LS);\n    setMathHTML(out, 'After '+updates+' updates with $\\\\alpha = '+a.toFixed(2)+'$: '+\n      (mse<10 ? 'mean squared error $'+mse.toFixed(4)+'$, against $'+best.toFixed(4)+'$ for the least-squares line.'\n              : 'the weights have blown up and the fit is off the chart. Reset, then lower $\\\\alpha$.'));\n  }\n  step.addEventListener('click',()=>{ for(let i=0;i<10;i++) update(); render(); });\n  run.addEventListener('click',()=>{ for(let i=0;i<200;i++) update(); render(); });\n  reset.addEventListener('click',doReset);\n  aSl.addEventListener('input',render);\n  doReset();"
+            "widgetId": "w-rl-blow",
+            "title": "One number for two places",
+            "hint": "choose where one learns, and $\\gamma$",
+            "figure": "blow",
+            "controls": "<div class=\"row\"><label for=\"bl-d\">first place</label><input id=\"bl-d\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"10\" aria-label=\"The part of the learning at the first place, in twentieths\"><span id=\"bl-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"bl-c\">$\\gamma$</label><input id=\"bl-c\" type=\"range\" min=\"0\" max=\"19\" step=\"1\" value=\"18\" aria-label=\"The number gamma, in twentieths\"><span id=\"bl-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-fa"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n<p>They do not. For small $\\alpha$ the yellow line hovers around the <strong>TD fixed point</strong>, where the expected update is zero, and that line lies above every dot. Each target uses $\\hat V$ at the next state, so an error at one state feeds into the target of the state before it. No straight line fits the curved true values exactly; the gap between yellow and dashed is the extra price of bootstrapping.</p>\n"
+          "html": "<p>The rule is <p style=\"text-align:center\">$\\displaystyle w\\;\\text{becomes}\\;w+\\alpha\\,\\bigl(r+\\gamma V_w(s')-V_w(s)\\bigr)\\,\\nabla_wV_w(s).$</p> So one moves $w$ in the direction in which $V_w(s)$ comes closer to $r+\\gamma V_w(s')$. One treats this aim as fixed, although it also depends on $w$. The figure takes the mean of many such steps with $\\alpha=\\frac1{10}$.</p>\n<p>What saves us if we learn at the states that we really visit? Let $d(s)$ be the part of the time that one spends in $s$ in the long run, if one follows the policy.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $s$ have the distribution $d$ and let $s'$ be the next state. Then for each function $V$ and $0\\le\\gamma\\lt1$ <p style=\"text-align:center\">$\\displaystyle E\\bigl[V(s)\\,\\bigl(\\gamma V(s')-V(s)\\bigr)\\bigr]\\le-(1-\\gamma)\\,E\\bigl[V(s)^2\\bigr].$</p></div>\n<p><strong>Proof.</strong> By the inequality of Cauchy and Schwarz $E[V(s)V(s')]\\le\\sqrt{E[V(s)^2]\\,E[V(s')^2]}$. In the long run $s'$ has the same distribution $d$ as $s$. So both means under the root are equal, and $E[V(s)V(s')]\\le E[V(s)^2]$. $\\square$</p>\n<p>If $V_w(s)=w\\cdot\\varphi(s)$ is linear in $w$ and there are no rewards, the left side is $w$ times the mean direction of the change of $w$. So on average the change always has a part that points back to $0$. Tsitsiklis and Van Roy (1997) proved that for linear formulas learning along the own way always comes to a limit, if the steps become small in the right way. If the formula cannot give the true values, the limit is near the best possible one, but in general not equal to it.</p>\n<p>Three things together can make $w$ grow without end: a formula for many states, aims that contain own values, and learning about another policy than the one that one follows. Sutton and Barto call this the <strong>deadly triad</strong>. Practical programs with neural networks use all three. They take some care, such as an older copy of $w$ in the aim. This often works well, but there is no such theorem for them.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./statistical-learning-theory.html#erm\">Empirical risk minimisation &amp; generalisation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -442,7 +340,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./statistical-learning-theory.html#erm\">Empirical risk minimisation &amp; generalisation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -451,74 +361,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"policy-gradient\">\n<h2>6. Policy gradients</h2>\n<p>Value-based methods learn $Q$ and act greedily. <strong>Policy-gradient</strong> methods skip the value function as the object of interest and optimise a <em>parameterised policy</em> $\\pi_\\theta(a\\mid s)$ directly by gradient ascent on the expected return $J(\\theta)=\\mathbb E_{\\pi_\\theta}[G_0]$. This is natural for continuous action spaces and for stochastic optimal policies. The difficulty is that $\\theta$ affects $J$ both through which actions are chosen <em>and</em> through the state distribution they induce &mdash; yet the <strong>policy-gradient theorem</strong> shows the messy state-distribution term drops out:</p>\n<p style=\"text-align:center\">$\\displaystyle \\nabla_\\theta J(\\theta) \\;=\\; \\mathbb E_{\\pi_\\theta}\\!\\big[\\,\\nabla_\\theta \\log \\pi_\\theta(a\\mid s)\\,\\; Q^{\\pi_\\theta}(s,a)\\,\\big].$</p>\n<p>The estimator is an expectation we can sample: follow the policy, and weight the score $\\nabla_\\theta\\log\\pi_\\theta(a\\mid s)$ by how good the action turned out. <strong>REINFORCE</strong> is the Monte Carlo instance &mdash; it replaces the unknown $Q^{\\pi_\\theta}(s,a)$ with the sampled return $G_t$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\nabla_\\theta J(\\theta) \\approx \\nabla_\\theta\\log\\pi_\\theta(a_t\\mid s_t)\\,G_t.$</p>\n<p>This is unbiased but high-variance. The cure is a <strong>baseline</strong> $b(s)$: replace $G_t$ by $G_t-b(s)$. Because $\\mathbb E_a[\\nabla_\\theta\\log\\pi_\\theta(a\\mid s)\\,b(s)] = b(s)\\,\\nabla_\\theta\\sum_a\\pi_\\theta(a\\mid s)=b(s)\\,\\nabla_\\theta 1 = 0$, subtracting any state-dependent baseline leaves the gradient <em>unbiased</em> while shrinking its variance. The best baseline is roughly $V^{\\pi_\\theta}(s)$, so $G_t-V(s)$ measures how much better the action did than expected &mdash; the <em>advantage</em>. Learning that baseline as a value function gives <strong>actor&ndash;critic</strong>: the <em>actor</em> $\\pi_\\theta$ updates from the policy gradient, while a <em>critic</em> $\\hat V$ (trained by TD) supplies the baseline and lets the actor bootstrap from incomplete episodes.</p>\n<div class=\"note\"><strong>Worked mini-example.</strong> A two-action softmax policy at a single state, $\\pi_\\theta(\\text{right})=\\sigma(\\theta)$, with the right action paying a higher expected reward. The REINFORCE estimator $\\nabla_\\theta\\log\\pi_\\theta(a)\\,(G-b)$ pushes $\\theta$ up whenever a sampled right-action beats the baseline, so $\\sigma(\\theta)\\to 1$ and $J(\\theta)$ climbs. The widget plots $J(\\theta)$ rising under gradient ascent; toggle the baseline to see the variance of the steps drop without changing where they head.</div>\n<p>Run REINFORCE gradient ascent on the toy policy. The yellow curve is $J(\\theta)$ climbing toward the optimum; toggle the baseline and watch the step-to-step jitter shrink.</p>\n\n"
+          "html": "<section id=\"policy-gradient\">\n<h2>6. Change the policy itself</h2>\n<p>One can also learn without values. Let the policy have some numbers $\\theta$ in it, and change them so that good actions become more likely. Imagine two actions: the first always gives $10$, the second always $12$. You take the first one with the chance $p$. After each trial you push the chances: <p style=\"text-align:center\">$\\displaystyle \\text{push}=(\\text{reward}-b)\\cdot\\frac{d}{d\\theta}\\ln(\\text{chance of the action taken}).$</p> Here $p=\\frac{1}{1+e^{-\\theta}}$, so the derivative is $1-p$ for the first action and $-p$ for the second one. A positive push makes the first action more likely. The number $b$ is free. What is it good for?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "reward-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-pg",
-            "svgId": "pg-svg",
-            "outputId": "pg-out",
-            "title": "REINFORCE: policy-gradient ascent",
-            "hint": "a baseline cuts variance without bias",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Expected return increasing under REINFORCE policy-gradient ascent on a toy softmax policy",
-            "outputInitial": "",
-            "pick": {
-              "id": "pg-base",
-              "label": "variance reduction:",
-              "options": [
-                {
-                  "value": "off",
-                  "label": "no baseline ($b=0$)",
-                  "selected": true
-                },
-                {
-                  "value": "on",
-                  "label": "with baseline $b(s)\\approx V(s)$"
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "pg-lr",
-                "outId": "pg-lr-lbl",
-                "label": "learning rate $\\eta$:",
-                "min": 0.05,
-                "max": 1,
-                "step": 0.05,
-                "init": 0.3
-              }
-            ],
-            "modes": {
-              "off": {},
-              "on": {}
-            },
-            "initialMode": "off",
-            "buttons": [
-              {
-                "id": "pg-step",
-                "label": "one ascent step"
-              },
-              {
-                "id": "pg-run",
-                "label": "run 40 steps"
-              },
-              {
-                "id": "pg-reset",
-                "label": "reset θ = 0"
-              }
-            ],
-            "bodyScript": "  const svg=$('#pg-svg'), out=$('#pg-out');\n  const lrSl=$('#pg-lr'), lrL=$('#pg-lr-lbl'), base=$('#pg-base'), step=$('#pg-step'), run=$('#pg-run'), reset=$('#pg-reset');\n  const W=640,H=300, padL=58, padR=24, padT=24, padB=46;\n  // single-state, two actions: right (reward mean 1) vs left (reward mean 0). softmax over one parameter:\n  // pi(right)=sigma(theta). J(theta)=pi(right)*1 + pi(left)*0 = sigma(theta). optimum theta->+inf, J->1.\n  let seed=271828182;\n  function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }\n  function gauss(){ // Box-Muller, seeded\n    let u=rnd()||1e-9, v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }\n  function sig(x){ return 1/(1+Math.exp(-x)); }\n  const rMeanRight=1, rMeanLeft=0, noiseSd=0.6;\n  let theta, Js, steps, Vbaseline;\n  function doReset(){ theta=0; steps=0; Vbaseline=0; Js=[sig(theta)]; render(); }\n  function ascentStep(){ const eta=+lrSl.value, useBase=(base.value==='on');\n    // sample one action from the softmax, observe noisy reward, form REINFORCE estimator\n    const p=sig(theta);\n    const a = rnd()<p ? 1 : 0; // 1=right,0=left\n    const r = (a===1? rMeanRight: rMeanLeft) + gauss()*noiseSd;\n    const b = useBase? Vbaseline : 0;\n    // score for softmax over two actions, single param theta on the 'right' logit:\n    // d/dtheta log pi(a) = (a - p)\n    const score = (a - p);\n    const grad = score*(r - b);\n    theta += eta*grad;\n    // update running value baseline toward observed reward (the critic, simplified)\n    Vbaseline += 0.1*(r - Vbaseline);\n    steps++; Js.push(sig(theta)); }\n  function render(){\n    const eta=+lrSl.value; lrL.textContent='η = '+eta.toFixed(2);\n    svg.innerHTML='';\n    const xmax=Math.max(40,Js.length-1);\n    const xs=(i)=> padL+(W-padL-padR)*(Js.length>1? i/xmax:0);\n    const ys=(v)=> padT+(H-padT-padB)*(1-v); // J in [0,1]\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    const yl=SVG('text',{x:padL+6,y:padT+4,'font-size':11,fill:'var(--mute)'}); // inside the axis corner: the margin is too narrow\n    yl.textContent='J(θ) = π(right)'; svg.appendChild(yl);\n    const xl=SVG('text',{x:W-padR,y:H-padB+18,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); xl.textContent='ascent step'; svg.appendChild(xl);\n    // optimum line J=1\n    svg.appendChild(SVG('line',{x1:padL,y1:ys(1),x2:W-padR,y2:ys(1),stroke:'var(--green)','stroke-width':1.2,'stroke-dasharray':'5 4'}));\n    const tg=SVG('text',{x:W-padR,y:ys(1)+14,'text-anchor':'end','font-size':11,fill:'var(--green)'}); tg.textContent='optimum J → 1'; svg.appendChild(tg);\n    let path='';\n    for(let i=0;i<Js.length;i++) path+=(i?' L':'M')+xs(i)+' '+ys(Js[i]);\n    if(Js.length>1) svg.appendChild(SVG('path',{d:path,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    for(let i=0;i<Js.length;i++) svg.appendChild(SVG('circle',{cx:xs(i),cy:ys(Js[i]),r:2.5,fill:'var(--yellow)'}));\n    const lg=SVG('text',{x:W-padR,y:padT+14,'text-anchor':'end','font-size':11,fill:'var(--yellow)'}); lg.textContent='J(θ) trajectory'; svg.appendChild(lg);\n    out.textContent =\n      'baseline = '+(base.value==='on'?'ON (b ≈ V(s), running estimate '+Vbaseline.toFixed(3)+')':'OFF (b = 0)')+'    η = '+eta.toFixed(2)+'\\n'+\n      'θ = '+theta.toFixed(3)+'    π(right) = σ(θ) = '+sig(theta).toFixed(3)+'    J(θ) = '+sig(theta).toFixed(3)+'    steps = '+steps+'\\n'+\n      'REINFORCE estimator:  ∇θ log π(a)·(G − b) = (a − π(right))·(r − b)\\n'+\n      'subtracting a state baseline leaves the gradient unbiased (E[score·b]=0) but shrinks the variance of each step — smoother climb.';\n  }\n  step.addEventListener('click',()=>{ ascentStep(); render(); });\n  run.addEventListener('click',()=>{ for(let i=0;i<40;i++) ascentStep(); render(); });\n  reset.addEventListener('click',doReset);\n  lrSl.addEventListener('input',render);\n  base.addEventListener('change',doReset);\n  doReset();"
+            "widgetId": "w-rl-base",
+            "title": "The push of one trial",
+            "hint": "choose the chance of the first action and the number b",
+            "figure": "base",
+            "controls": "<div class=\"row\" id=\"ba-p\" role=\"group\" aria-label=\"The chance p of the first action\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"1\">$\\frac14$</button><button type=\"button\" data-v=\"2\">$\\frac12$</button><button type=\"button\" data-v=\"3\">$\\frac34$</button></div><div class=\"row\"><label for=\"ba-b\">$b$</label><input id=\"ba-b\" type=\"range\" min=\"0\" max=\"40\" step=\"1\" value=\"0\" aria-label=\"The number b in halves\"><span id=\"ba-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-pg"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (policy gradient)<strong>.</strong> Let there be finitely many states, actions and rewards, and let each journey end after at most $T$ steps. Let the chances $\\pi_\\theta(a\\mid s)$ be positive with derivatives by $\\theta$, and let $J(\\theta)$ be the mean of the sum $G$ of all rewards. Let $G_t$ be the sum of the rewards from the time $t$ on, and $b(s)$ any function of the state. Then <p style=\"text-align:center\">$\\displaystyle \\nabla J(\\theta)=E\\Bigl[\\sum_t\\nabla\\ln\\pi_\\theta(a_t\\mid s_t)\\,\\bigl(G_t-b(s_t)\\bigr)\\Bigr].$</p></div>\n<p><strong>Proof.</strong> The chance $P_\\theta(\\tau)$ of a journey $\\tau$ is a product of chances of the world and of the policy. Only the latter depend on $\\theta$. So $\\nabla\\ln P_\\theta(\\tau)=\\sum_t\\nabla\\ln\\pi_\\theta(a_t\\mid s_t)$, and <p style=\"text-align:center\">$\\displaystyle \\nabla J=\\sum_\\tau\\nabla P_\\theta(\\tau)\\,G(\\tau)=\\sum_\\tau P_\\theta(\\tau)\\,\\nabla\\ln P_\\theta(\\tau)\\,G(\\tau)=E\\Bigl[\\sum_t\\nabla\\ln\\pi_\\theta(a_t\\mid s_t)\\,G\\Bigr].$</p> Now fix the time $t$ and all that has happened up to the state $s_t$. For each number $c$ that is known at this moment <p style=\"text-align:center\">$\\displaystyle \\sum_a\\pi_\\theta(a\\mid s_t)\\,\\nabla\\ln\\pi_\\theta(a\\mid s_t)\\,c=c\\,\\nabla\\sum_a\\pi_\\theta(a\\mid s_t)=c\\,\\nabla1=0.$</p> The rewards before the time $t$ and $b(s_t)$ are such numbers. So we may leave out the first and subtract the second. $\\square$</p>\n<p>One does not need to know the chances of the world. One makes journeys, takes the mean of the sum in the theorem and goes a small step in this direction. This is the method REINFORCE (Williams 1992). For $b(s)$ one usually takes a learned value $V(s)$. Then an action is pushed up if it was better than expected. If one also replaces $G_t$ by $r+\\gamma V(s')$, the factor is the surprise $\\delta$ of section 3. Such a method is called <strong>actor and critic</strong>: the policy acts, and the value judges.</p>\n<p>The step must be small. A theorem about a derivative says nothing about a large step, and a bad policy also gives bad data for the next step.</p>"
         },
         {
           "type": "raw",
@@ -531,7 +397,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -540,7 +410,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Reinforcement learning is the empirical face of the same Bellman backbone that dynamic programming attacks analytically: it trades a known model for sampled experience and inherits all the model-free difficulties that creates. The live frontier is exactly where the clean theory frays &mdash; the deadly triad and the (still incomplete) convergence theory for deep value learning, sample efficiency (real interaction is expensive), exploration in high dimensions far beyond $\\varepsilon$-greedy, and partial observability, where the agent no longer sees the Markov state at all. Deep reinforcement learning married policy gradients and Q-learning to neural networks to play Go and control robots, but the stability guarantees of the tabular case largely did not survive the trip.</p>\n\n<ul>\n<li><a href=\"./markov-decision-processes.html#formulation\">Markov decision processes &mdash; the MDP model</a> &mdash; RL is exactly an MDP with $P$ and $R$ unknown; every value here is a sampled estimate of an MDP quantity.</li>\n<li><a href=\"./markov-decision-processes.html#value-iteration\">Markov decision processes &mdash; value iteration</a> &mdash; Q-learning is its sampled, model-free shadow, driven by the same $\\gamma$-contraction.</li>\n<li><a href=\"./optimal-control-and-dynamic-programming.html#dp\">Optimal control &amp; dynamic programming &mdash; the Bellman equation</a> &mdash; the continuous, model-based cousin; RL is dynamic programming when you cannot write down the dynamics.</li>\n<li><a href=\"./statistical-learning-theory.html#erm\">Statistical learning theory &mdash; empirical risk minimisation</a> &mdash; function approximation in RL is a learning problem: generalising a value function across states from finite data.</li>\n<li><a href=\"./optimal-control-and-dynamic-programming.html#stochastic\">Optimal control &mdash; stochastic control</a> &mdash; the same discounted objective under noise, the bridge between control-theoretic and learning-based viewpoints.</li>\n</ul>\n\n<p>Two directions this page only gestures at, not yet in the notebook: <em>partially observed</em> MDPs (POMDPs), where a belief state restores the Markov property at the cost of an explosion in dimension; and <em>deep reinforcement learning</em>, where the value function or policy is a deep network and the analysis of when learning is stable is genuinely open.</p>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li>The same questions with known chances: <a href=\"./markov-decision-processes.html\">Markov decision processes</a>.</li>\n<li>If one does not see the state: <a href=\"./pomdps-and-belief-states.html\">decisions with a hidden state</a>.</li>\n<li>Machines and the price of trying: <a href=\"./online-learning.html#bandits\">online learning</a>.</li>\n<li>Learning functions from data: <a href=\"./statistical-learning-theory.html\">statistical learning theory</a>.</li>\n<li>If the others learn too: <a href=\"./game-theory.html\">game theory</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

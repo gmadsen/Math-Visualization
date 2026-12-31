@@ -704,6 +704,20 @@ const PAGES = [
     quiz: 'sm-symplectic-form',
   },
   {
+    // Reinforcement learning. Plane figures of js/figures/reward-planes.mjs: buttons and sliders, and the grid world.
+    page: 'reinforcement-learning.html',
+    interact: [
+      { widget: 'w-rl-tries', range: '#ex-e' },
+      { widget: 'w-rl-whole', range: '#mc-n' },
+      { widget: 'w-rl-ride', range: '#ri-t' },
+      { widget: 'w-rl-eight', range: '#ei-a' },
+      { widget: 'w-rl-edge', click: '#ed-k [data-v="s"]' },
+      { widget: 'w-rl-blow', range: '#bl-d' },
+      { widget: 'w-rl-base', range: '#ba-b' },
+    ],
+    quiz: 'rl-setup',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
