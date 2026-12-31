@@ -102,7 +102,7 @@
             {left:'\\[', right:'\\]', display:true}
           ],
           throwOnError: false,
-          macros: SCRUBBER_MACROS
+          macros: Object.assign({}, SCRUBBER_MACROS, global.MVKatexMacros)
         });
       } catch(err){
         // throwOnError:false neutralizes the narrow KaTeX-parse threat, so

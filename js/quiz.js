@@ -130,13 +130,15 @@
   }
 
   // First-sentence heuristic: split on `.`, `?`, `!`, keep the trailing
-  // punctuation. Returns '' if the explain field is missing or too short to
+  // punctuation. A mark inside `$…$` (the factorial in `x^3/3! \le …`) ends
+  // no sentence. Returns '' if the explain field is missing or too short to
   // be useful as a hint on its own.
   function firstSentence(explain){
     const s = String(explain || '').trim();
     if(!s) return '';
-    const m = s.match(/^([\s\S]*?[.?!])(\s|$)/);
-    const chunk = (m ? m[1] : s).trim();
+    const inMaths = (i) => (s.slice(0, i).match(/(?<!\\)\$/g) || []).length % 2 === 1;
+    const end = [...s.matchAll(/[.?!](?=\s|$)/g)].find((m) => !inMaths(m.index));
+    const chunk = (end ? s.slice(0, end.index + 1) : s).trim();
     if(chunk.length < 20) return '';
     return chunk;
   }

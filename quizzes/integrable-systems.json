@@ -5,35 +5,63 @@
       "title": "Liouville integrability and action-angle variables",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A Hamiltonian system with $n$ degrees of freedom is Liouville integrable when it possesses:",
-          "choices": [
-            "$n$ functionally independent conserved quantities $I_1,\\dots,I_n$ that pairwise Poisson-commute, $\\{I_i,I_j\\}=0$",
-            "at least one conserved quantity (the energy $H$)",
-            "$2n$ conserved quantities, one per phase-space coordinate",
-            "a stable fixed point surrounded by closed orbits"
-          ],
-          "answer": 0,
-          "explain": "Integrability requires a maximal set of $n$ independent integrals in involution. Involution ($\\{I_i,I_j\\}=0$) is what lets their joint flows commute and define action-angle coordinates; energy conservation alone ($n=1$ worth) is far from enough for $n>1$."
-        },
-        {
-          "type": "mcq",
-          "q": "What does the Liouville–Arnold theorem conclude about the compact common level sets $\\{I_1=c_1,\\dots,I_n=c_n\\}$?",
-          "choices": [
-            "They are $n$-dimensional tori, and the motion on them is quasi-periodic in action-angle variables $(I,\\theta)$",
-            "They are isolated points (equilibria)",
-            "They are $2n$-dimensional symplectic submanifolds",
-            "They are chaotic strange attractors"
-          ],
-          "answer": 0,
-          "explain": "When the level set is compact and connected, Liouville–Arnold gives a diffeomorphism to $\\mathbb{T}^n$ with coordinates $\\theta$ on which $\\dot\\theta=\\omega(I)$ is constant — linear (quasi-periodic) flow. The actions $I$ label the torus; the angles $\\theta$ wind around it."
-        },
-        {
           "type": "numeric",
-          "q": "How many functionally independent conserved quantities in involution does a Liouville-integrable Hamiltonian system with $2$ degrees of freedom (a $4$-dimensional phase space) require?",
+          "q": "A system has three degrees of freedom. How many independent conserved functions with brackets $0$ does it need to be integrable? (The energy counts.)",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "As many as degrees of freedom."
+        },
+        {
+          "type": "mcq",
+          "q": "On what does an integrable system move, if the set with fixed values is compact and connected?",
+          "choices": [
+            "On a sphere",
+            "On a plane",
+            "On a torus",
+            "On a chaotic set"
+          ],
           "answer": 2,
-          "tol": 0.001,
-          "explain": "It needs $n=2$ integrals in involution (half the phase-space dimension). The two commuting flows foliate the $4$-dimensional phase space by $2$-tori — the $n=2$ case of Liouville–Arnold."
+          "explain": "This is the theorem of Liouville and Arnold."
+        },
+        {
+          "type": "mcq",
+          "q": "Two angles turn with speeds of the ratio $\\frac34$. What does the path do?",
+          "choices": [
+            "It closes after some time.",
+            "It ends at a point.",
+            "It fills the torus densely.",
+            "It never crosses the same edge twice."
+          ],
+          "answer": 0,
+          "explain": "After $3$ rounds of one angle and $4$ of the other one it is back."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why must the brackets $\\{F_i,F_j\\}$ be $0$ in the proof?",
+          "choices": [
+            "So that the gradients are independent",
+            "So that the energy is positive",
+            "So that $M$ is compact",
+            "So that the flows of all $F_i$ stay in $M$ and commute"
+          ],
+          "answer": 3,
+          "explain": "Then they give one action of $\\mathbb R^n$ on $M$.",
+          "hint": "What do we do with the flows of the $F_i$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is each system with one degree of freedom integrable, near points where the energy has a nonzero gradient?",
+          "choices": [
+            "Because it does not move",
+            "Because its energy is one conserved function, and one is enough",
+            "Because its path is always a circle",
+            "Because it has no momentum"
+          ],
+          "answer": 1,
+          "explain": "Here $n=1$.",
+          "hint": "How many conserved functions are needed for $n=1$?"
         }
       ]
     },
@@ -41,35 +69,58 @@
       "title": "The KdV equation and solitons",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In KdV $u_t+6uu_x+u_{xxx}=0$, the soliton arises from a balance between which two effects?",
-          "choices": [
-            "nonlinear steepening (the $6uu_x$ term) and dispersion (the $u_{xxx}$ term)",
-            "diffusion and advection",
-            "damping and forcing",
-            "gravity and surface tension only"
-          ],
-          "answer": 0,
-          "explain": "The convective term $6uu_x$ alone would steepen a wave into a shock; the dispersive term $u_{xxx}$ alone would spread it out. KdV is exactly the regime where they balance, locking a permanent localized profile — the soliton."
+          "type": "numeric",
+          "q": "A soliton has the height $8$. What is its speed?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "$2\\kappa^2=8$, so $4\\kappa^2=16$."
         },
+        {
+          "type": "mcq",
+          "q": "Which soliton is the fastest?",
+          "choices": [
+            "The widest one",
+            "The highest one",
+            "The lowest one",
+            "All have the same speed."
+          ],
+          "answer": 1,
+          "explain": "The speed is twice the height."
+        },
+        {
+          "type": "mcq",
+          "q": "What is left after two solitons have met?",
+          "choices": [
+            "One large wave",
+            "Only small waves",
+            "Two waves with equal heights",
+            "Two waves with the old heights, moved from their places"
+          ],
+          "answer": 3,
+          "explain": "The high one is ahead of its place, the low one behind it."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "A KdV soliton has the form $u=2\\kappa^2\\operatorname{sech}^2(\\kappa(x-4\\kappa^2 t-x_0))$, so its speed is $4\\kappa^2$. What is the speed of the soliton with $\\kappa=2$?",
+          "q": "A soliton has $\\kappa=1$, another one $\\kappa=3$. How high is the water in the middle when they meet at the time $0$?",
           "answer": 16,
-          "tol": 0.001,
-          "explain": "Speed $=4\\kappa^2=4\\cdot4=16$. Since the amplitude is $2\\kappa^2=8$, taller solitons travel faster — the defining feature that lets a tall soliton overtake a short one."
+          "tol": 0.000001,
+          "explain": "$2(\\kappa_2^2-\\kappa_1^2)=2(9-1)$.",
+          "hint": "It is the difference of the two heights."
         },
         {
           "type": "mcq",
-          "q": "When a tall (fast) KdV soliton overtakes a short (slow) one, what happens after the collision?",
+          "q": "Which two effects are in balance in a soliton?",
           "choices": [
-            "both emerge with their original shapes and speeds, shifted only in phase (position) — they behave like particles",
-            "they merge into a single larger soliton",
-            "they annihilate, radiating away as dispersive waves",
-            "they scatter into a continuous spectrum of small waves"
+            "The high parts are faster, and the wave spreads",
+            "Wind and current",
+            "Weight and friction",
+            "Reflection and absorption"
           ],
           "answer": 0,
-          "explain": "The hallmark of solitons (and the origin of the name) is elastic interaction: nonlinearity would suggest messy mixing, but the integrable structure forces each soliton to re-emerge unchanged except for a forward/backward phase shift. This particle-like persistence is what Zabusky and Kruskal observed in 1965."
+          "explain": "The terms are $6uu_x$ and $u_{xxx}$.",
+          "hint": "Look at the two terms of the equation."
         }
       ]
     },
@@ -78,39 +129,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "If an evolution can be written as a Lax equation $\\dot L=[P,L]$, what is true of the spectrum of $L$ as time evolves?",
+          "q": "Which numbers stay the same if $\\dot L=PL-LP$?",
           "choices": [
-            "it is constant in time (the flow is isospectral), so every eigenvalue is a conserved quantity",
-            "it grows linearly in time",
-            "it collapses to a single point",
-            "it is constant only if $P$ is self-adjoint and $L$ is not"
+            "All entries of $L$",
+            "The entries on the diagonal",
+            "The eigenvalues of $L$",
+            "The entries of $P$"
           ],
-          "answer": 0,
-          "explain": "$\\dot L=[P,L]$ integrates to $L(t)=U(t)L(0)U(t)^{-1}$ with $\\dot U=PU$, a similarity (indeed unitary, for anti-Hermitian $P$) transformation. Similar operators share eigenvalues, so the spectrum is frozen — an infinite supply of conserved quantities."
+          "answer": 2,
+          "explain": "$L(t)=U(t)L(0)U(t)^{-1}$."
+        },
+        {
+          "type": "numeric",
+          "q": "A matrix $L(t)$ moves with a Lax pair. At the start it is $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$. In the end it is diagonal. What is the larger entry on the diagonal then?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The eigenvalues are $2$ and $-2$."
         },
         {
           "type": "mcq",
-          "q": "For the KdV equation, the Lax operator $L$ is:",
+          "q": "A computer finds that the eigenvalues of such a matrix change slowly. What should one do first?",
           "choices": [
-            "the Schrödinger operator $L=-\\partial_x^2-u(x,t)$",
-            "the first-derivative operator $\\partial_x$",
-            "multiplication by $u$",
-            "the heat operator $\\partial_t-\\partial_x^2$"
+            "Repeat it with smaller steps",
+            "Give up the theorem",
+            "Take a larger matrix",
+            "Change the start"
           ],
           "answer": 0,
-          "explain": "KdV is the isospectral flow of the 1-D Schrödinger operator $-\\partial_x^2-u$: feeding $L=-\\partial_x^2-u$ and $P=-4\\partial_x^3-6u\\partial_x-3u_x$ into $\\dot L=[P,L]$ reproduces $u_t+6uu_x+u_{xxx}=0$. This is exactly why the inverse scattering transform uses the Schrödinger scattering problem."
+          "explain": "An error of the computation becomes smaller with the steps. A real change would not."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is the trace of $L^2$ along such a flow?",
+          "choices": [
+            "It grows.",
+            "It goes to $0$.",
+            "It is constant.",
+            "It oscillates."
+          ],
+          "answer": 2,
+          "explain": "It is the sum of the squares of the eigenvalues.",
+          "hint": "Write the trace with the eigenvalues."
         },
         {
           "type": "mcq",
-          "q": "Why does the Lax (isospectral) structure produce conserved quantities for the PDE?",
+          "q": "Which operator plays the part of $L$ for the waves on the canal?",
           "choices": [
-            "because the eigenvalues of $L$ are time-independent, each one (and any symmetric function of them) is a constant of the motion",
-            "because $[P,L]$ is always zero",
-            "because $L$ becomes diagonal at $t=\\infty$",
-            "because $P$ is a conserved quantity itself"
+            "$-\\frac{d^2}{dx^2}-u$",
+            "The derivative $\\frac d{dx}$",
+            "Multiplication by $u$",
+            "$\\frac d{dt}$"
           ],
           "answer": 0,
-          "explain": "Isospectrality means the eigenvalues $\\lambda_n$ of $L(t)$ never change. Each $\\lambda_n$ is therefore a conserved functional of $u$; expanding the spectral data produces an infinite hierarchy of independent conservation laws, the signature of an integrable PDE."
+          "explain": "It is the operator of Schrödinger with the potential $-u$.",
+          "hint": "Which well belongs to a hump?"
         }
       ]
     },
@@ -118,40 +192,66 @@
       "title": "The inverse scattering transform",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The inverse scattering transform is best described as:",
-          "choices": [
-            "a nonlinear analogue of the Fourier transform: it maps the field to scattering data on which the flow becomes linear, then maps back",
-            "a numerical finite-difference scheme for KdV",
-            "a perturbative expansion in the soliton amplitude",
-            "a change of variables that diagonalizes the Hamiltonian matrix"
-          ],
-          "answer": 0,
-          "explain": "Just as the Fourier transform linearizes constant-coefficient linear PDEs, the IST linearizes integrable nonlinear PDEs: transform $u(x,0)$ to scattering data, evolve that data by simple explicit (linear) ODEs, then invert (via Gelfand–Levitan–Marchenko) to recover $u(x,t)$."
+          "type": "numeric",
+          "q": "A hump has bound states with $\\kappa=1$ and $\\kappa=3$. What is the height of the higher soliton that comes out?",
+          "answer": 18,
+          "tol": 0.000001,
+          "explain": "$2\\cdot3^2=18$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many solitons come from the hump $u=12\\operatorname{sech}^2x$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$12=3\\cdot4$, so $N=3$."
         },
         {
           "type": "mcq",
-          "q": "In the scattering data of the Schrödinger operator $-\\partial_x^2-u$, the solitons of KdV correspond to:",
+          "q": "What does it mean that no wave is sent back by the well?",
           "choices": [
-            "the discrete eigenvalues (bound states) $-\\kappa_n^2$",
-            "the continuous spectrum / reflection coefficient $r(k)$",
-            "the poles of the transmission coefficient at $k=\\infty$",
-            "the zeros of the potential $u$"
+            "No soliton comes out.",
+            "The hump does not move.",
+            "The hump is a dent.",
+            "Only solitons come out, and no small waves."
           ],
-          "answer": 0,
-          "explain": "Each bound state $-\\kappa_n^2$ of the Schrödinger operator becomes one soliton of amplitude $2\\kappa_n^2$ and speed $4\\kappa_n^2$. The continuous spectrum (reflection coefficient) carries the dispersive radiation instead."
+          "answer": 3,
+          "explain": "The small waves belong to $r(k)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "In the hump $u=12\\operatorname{sech}^2x$, what is the sum of the heights of all solitons that come out?",
+          "answer": 28,
+          "tol": 0.000001,
+          "explain": "$2(1+4+9)=28$. This is more than $12$: they are narrow.",
+          "hint": "The numbers $\\kappa$ are $1,2,3$."
         },
         {
           "type": "mcq",
-          "q": "A reflectionless potential — one whose reflection coefficient $r(k)\\equiv0$ — evolves under KdV into:",
+          "q": "Why is the inverse scattering transform like the Fourier transform?",
           "choices": [
-            "a pure $N$-soliton solution, with $N$ the number of bound states and no dispersive tail",
-            "a single dispersive wave packet that spreads out",
-            "a shock wave",
-            "the zero solution"
+            "Both only work for solitons.",
+            "In the new data the motion in time is simple, and then one goes back.",
+            "Both remove the time.",
+            "Both need no integrals."
           ],
-          "answer": 0,
-          "explain": "With no reflection, the scattering data are entirely discrete: the $N$ bound states give exactly $N$ solitons and nothing else. Reflectionless potentials are therefore the exact $N$-soliton solutions, computable in closed form from the GLM equation."
+          "answer": 1,
+          "explain": "The data are constant or are multiplied by known factors.",
+          "hint": "Look at the three steps."
+        },
+        {
+          "type": "mcq",
+          "q": "Which state does the step from $L_{N-1}$ to $L_N$ add?",
+          "choices": [
+            "The one with $\\kappa=1$",
+            "The one with $\\kappa=N$",
+            "One with the energy $0$",
+            "None"
+          ],
+          "answer": 1,
+          "explain": "It is $\\operatorname{sech}^Nx$ with $E=-N^2$.",
+          "hint": "Solve $A\\psi=0$."
         }
       ]
     },
@@ -160,39 +260,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In Flaschka's variables, the Toda lattice becomes a Lax flow $\\dot L=[B,L]$ where $L$ is:",
+          "q": "Three particles of Toda come from far apart with the speeds $5$, $2$ and $-1$, from the lowest to the highest one. What are the speeds at the end, in the same order?",
           "choices": [
-            "a symmetric tridiagonal (Jacobi) matrix",
-            "a full dense symmetric matrix",
-            "a diagonal matrix",
-            "an arbitrary skew-symmetric matrix"
+            "$5,2,-1$",
+            "$2,2,2$",
+            "$-5,-2,1$",
+            "$-1,2,5$"
           ],
-          "answer": 0,
-          "explain": "The exponential nearest-neighbor interaction makes only adjacent couplings appear, so $L$ is symmetric tridiagonal. Its $\\dot L=[B,L]$ flow is isospectral, giving the conserved eigenvalues that make the finite Toda lattice Liouville integrable."
+          "answer": 3,
+          "explain": "The same three numbers, in order."
         },
         {
           "type": "mcq",
-          "q": "What does the Toda flow conserve?",
+          "q": "How does the force between two neighbours change with the distance?",
           "choices": [
-            "the eigenvalues of the Jacobi matrix $L$",
-            "the off-diagonal entries of $L$",
-            "the trace of $B$ only",
-            "the position of the first particle"
+            "It becomes small exponentially.",
+            "It grows.",
+            "It is constant.",
+            "It changes its sign."
           ],
           "answer": 0,
-          "explain": "Because $\\dot L=[B,L]$ is isospectral, the eigenvalues of $L$ are constants of motion — and there are exactly enough of them (in involution) to make the lattice integrable. The matrix entries themselves evolve; the spectrum does not."
+          "explain": "It is $e^{q_i-q_{i+1}}$."
         },
         {
           "type": "mcq",
-          "q": "The continuous-time Toda flow is closely related to which numerical linear-algebra algorithm?",
+          "q": "What becomes of the entries beside the diagonal of $L$ after a long time?",
           "choices": [
-            "the QR algorithm for computing eigenvalues",
-            "Gaussian elimination",
-            "the fast Fourier transform",
-            "the simplex method"
+            "They become eigenvalues.",
+            "They grow.",
+            "They go to $0$.",
+            "They stay the same."
           ],
-          "answer": 0,
-          "explain": "Symes showed the Toda flow, sampled at integer times, reproduces the QR algorithm: both are isospectral tridiagonal flows that drive $L$ toward a diagonal matrix of its eigenvalues. Integrable dynamics and eigenvalue algorithms turn out to be the same object."
+          "answer": 2,
+          "explain": "The distances grow, and $b_i=\\frac12e^{(q_i-q_{i+1})/2}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Two particles of Toda with equal masses meet. In what way is this like two billiard balls on a line?",
+          "choices": [
+            "They stick together.",
+            "They stop.",
+            "They exchange their speeds.",
+            "They lose energy."
+          ],
+          "answer": 2,
+          "explain": "By the theorem the two speeds are the same at the end, in the other order.",
+          "hint": "Apply the theorem with $n=2$."
+        },
+        {
+          "type": "numeric",
+          "q": "Two particles of Toda come from far apart with the speeds $3$ and $1$. What are the eigenvalues of $L$? Give the smaller one.",
+          "answer": -1.5,
+          "tol": 0.001,
+          "explain": "$-\\frac32$ and $-\\frac12$.",
+          "hint": "Far apart, $L$ is diagonal with $a_i=-\\frac12\\dot q_i$."
         }
       ]
     },
@@ -201,39 +324,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of these equations is generally NOT an integrable soliton equation solvable by inverse scattering?",
+          "q": "Why can a kink not disappear?",
           "choices": [
-            "a generic reaction–diffusion equation $u_t=u_{xx}+f(u)$ with arbitrary nonlinearity $f$",
-            "the focusing nonlinear Schrödinger equation",
-            "the sine-Gordon equation",
-            "the modified KdV equation"
+            "One would have to turn infinitely many pendulums over the top.",
+            "It has no energy.",
+            "It is too fast.",
+            "The pendulums do not move."
           ],
           "answer": 0,
-          "explain": "NLS, sine-Gordon, and mKdV all admit Lax pairs and are solved by IST. A generic reaction–diffusion equation has no such structure — integrability is a highly non-generic property; only special nonlinearities (often arising from a zero-curvature/Lax condition) qualify."
+          "explain": "The number of turns between the two ends cannot change."
+        },
+        {
+          "type": "numeric",
+          "q": "A row of pendulums makes three turns from left to right. What is the smallest energy that the theorem allows?",
+          "answer": 24,
+          "tol": 0.000001,
+          "explain": "$8\\cdot3$."
         },
         {
           "type": "mcq",
-          "q": "The sine-Gordon equation $u_{tt}-u_{xx}+\\sin u=0$ is famous for supporting which special solutions?",
+          "q": "How many turns does a breather make?",
           "choices": [
-            "topological kinks (solitons interpolating between vacua) and oscillating breathers",
-            "shock fronts and rarefaction fans",
-            "only constant solutions",
-            "self-similar blow-up profiles"
+            "One",
+            "Two",
+            "It changes with the time.",
+            "None"
           ],
-          "answer": 0,
-          "explain": "Sine-Gordon kinks are topological solitons carrying a winding number between adjacent minima of $\\cos u$; the breather is a bound kink–antikink pair that oscillates in place. Both are exact solutions delivered by its IST."
+          "answer": 3,
+          "explain": "It swings at its place, and both ends hang down in the same way."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What do the equations of one hierarchy have in common?",
+          "choices": [
+            "Their solutions are equal.",
+            "They have the same conserved functions.",
+            "They are linear.",
+            "They have no solitons."
+          ],
+          "answer": 1,
+          "explain": "Each conserved function can be used as an energy.",
+          "hint": "How does one get the other equations?"
         },
         {
           "type": "mcq",
-          "q": "A bi-Hamiltonian (Magri) structure — two compatible Poisson brackets — provides an integrable PDE with:",
+          "q": "When is $\\frac12p^2+2s^2$ equal to $2|ps|$?",
           "choices": [
-            "a recursion operator that generates an infinite hierarchy of commuting flows and conserved quantities",
-            "a single additional conserved quantity, the second Hamiltonian",
-            "a proof that the equation is linear",
-            "a unique soliton solution"
+            "If $p=0$",
+            "If $|p|=2|s|$",
+            "Always",
+            "Never"
           ],
-          "answer": 0,
-          "explain": "Magri's theorem: two compatible Poisson structures yield a recursion operator $R$ whose powers, applied to a seed symmetry, manufacture the whole hierarchy of mutually commuting flows (the KdV, fifth-order KdV, …) and their conserved quantities — the algebraic engine behind integrability."
+          "answer": 1,
+          "explain": "The difference is $\\frac12(|p|-2|s|)^2$. In the proof this gives $\\varphi_x=2\\sin\\frac\\varphi2$.",
+          "hint": "Write the difference as a square."
         }
       ]
     }

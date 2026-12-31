@@ -1,80 +1,50 @@
 {
   "topic": "quantum-information",
   "title": "Quantum information",
-  "hero": "<section class=\"hero\">\n  <h1>Quantum information</h1>\n  <p class=\"sub\">Computing with vectors in $\\mathbb{C}^2$: qubits and the Bloch sphere, unitary gates, entanglement, the Born rule and no-cloning, Bell pairs and the CHSH inequality, Grover-style interference, and error correction by stabilizers.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Quantum information</h1>\n  <p class=\"sub\">A qubit can be $0$, $1$ and much more. Two qubits can share a state that neither of them has alone. From these two facts follow a search that is faster than any other, keys that nobody can copy, and correlations that no list of prepared answers can explain.</p>\n</section>",
   "sections": [
     {
       "id": "qubits",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"qubits\">\n<h2>1. Qubits and the Bloch sphere</h2>\n<p>A classical bit is $0$ or $1$. A <strong>qubit</strong> is a unit vector in $\\mathbb{C}^2$,</p>\n<p>$$|\\psi\\rangle=\\alpha|0\\rangle+\\beta|1\\rangle,\\qquad |\\alpha|^2+|\\beta|^2=1,\\quad \\alpha,\\beta\\in\\mathbb{C}.$$</p>\n<p>A global phase $e^{i\\gamma}|\\psi\\rangle$ produces identical measurement statistics, so it is physically meaningless. Quotienting it out collapses the unit sphere $S^3\\subset\\mathbb{C}^2$ to $\\mathbb{CP}^1$, which is geometrically a $2$-sphere — the <strong>Bloch sphere</strong>. Writing $|\\psi\\rangle=\\cos\\tfrac\\theta2|0\\rangle+e^{i\\varphi}\\sin\\tfrac\\theta2|1\\rangle$, the state sits at $(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)$: $|0\\rangle$ and $|1\\rangle$ at the poles, equal superpositions on the equator.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-qubit",
-            "svgId": "qb-svg",
-            "outputId": "qb-out",
-            "title": "The Bloch sphere",
-            "hint": "drag θ and φ",
-            "viewBox": "0 0 640 300",
-            "svgTitle": "A qubit state on the Bloch sphere",
-            "sliders": [
-              {
-                "id": "qb-th",
-                "outId": "qb-th-lbl",
-                "label": "polar angle $\\theta$",
-                "min": 0,
-                "max": 3.1416,
-                "step": 0.02,
-                "init": 1
-              },
-              {
-                "id": "qb-ph",
-                "outId": "qb-ph-lbl",
-                "label": "azimuth $\\varphi$",
-                "min": 0,
-                "max": 6.2832,
-                "step": 0.02,
-                "init": 0.6
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#qb-svg'), out=$('#qb-out');\n  const th=$('#qb-th'), thL=$('#qb-th-lbl'), ph=$('#qb-ph'), phL=$('#qb-ph-lbl');\n  const cx=320, cy=150, R=110;\n  function render(){\n    svg.innerHTML='';\n    const theta=+th.value, phi=+ph.value;\n    thL.textContent='θ = '+(theta/Math.PI).toFixed(2)+'π';\n    phL.textContent='φ = '+(phi/Math.PI).toFixed(2)+'π';\n    // sphere outline + equator ellipse + axes\n    svg.appendChild(SVG('circle',{cx:cx,cy:cy,r:R,fill:'none',stroke:'var(--line)','stroke-width':1.5}));\n    svg.appendChild(SVG('ellipse',{cx:cx,cy:cy,rx:R,ry:R*0.32,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-R-12,x2:cx,y2:cy+R+12,stroke:'var(--line)'}));\n    const lab=function(x,y,t,c,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':13,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(cx,cy-R-18,'|0⟩','var(--yellow)'); lab(cx,cy+R+24,'|1⟩','var(--yellow)');\n    // oblique projection of the Bloch vector (x right, z up, y into-page via 0.32 tilt)\n    const x=Math.sin(theta)*Math.cos(phi), y=Math.sin(theta)*Math.sin(phi), z=Math.cos(theta);\n    const px=cx + R*x, py=cy - R*z + R*y*0.32;\n    svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:'var(--cyan)','stroke-width':2.5}));\n    svg.appendChild(SVG('circle',{cx:px,cy:py,r:5,fill:'var(--cyan)'}));\n    const c2=Math.cos(theta/2), s2=Math.sin(theta/2);\n    out.textContent='|ψ⟩ = cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩\\n'\n      +'      = '+c2.toFixed(3)+' |0⟩ + ('+ (Math.cos(phi)*s2).toFixed(3)+' + '+(Math.sin(phi)*s2).toFixed(3)+'i)|1⟩\\n'\n      +'Bloch vector (x,y,z) = ('+x.toFixed(2)+', '+y.toFixed(2)+', '+z.toFixed(2)+')\\n'\n      +'measurement probabilities:  P(0) = cos²(θ/2) = '+(c2*c2).toFixed(3)+',   P(1) = sin²(θ/2) = '+(s2*s2).toFixed(3);\n  }\n  th.addEventListener('input',render); ph.addEventListener('input',render); render();\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-qubit"
+          "html": "<section id=\"qubits\">\n<h2>1. One qubit is a point on a sphere</h2>\n<p>A bit is $0$ or $1$. In nature the smallest carriers of information, such as a single electron or a single particle of light, can do more. The state of such a carrier is a pair of <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>: <p style=\"text-align:center\">$\\displaystyle |\\psi\\rangle=\\alpha|0\\rangle+\\beta|1\\rangle,\\qquad|\\alpha|^2+|\\beta|^2=1.$</p> It is called a <strong>qubit</strong>. The signs $|0\\rangle$ and $|1\\rangle$ are only names for the vectors $(1,0)$ and $(0,1)$ in $\\mathbb C^2$. If we ask the qubit “$0$ or $1$?”, we get $0$ with the chance $|\\alpha|^2$ and $1$ with the chance $|\\beta|^2$. The numbers $\\alpha$ and $\\beta$ are the <strong>amplitudes</strong>.</p>\n<p>If we multiply both amplitudes by the same number $e^{i\\gamma}$, no chance changes, for no question. So we count these vectors as one state. Then we may take $\\alpha$ real and not negative, and write <p style=\"text-align:center\">$\\displaystyle |\\psi\\rangle=\\cos\\tfrac\\theta2|0\\rangle+e^{i\\varphi}\\sin\\tfrac\\theta2|1\\rangle.$</p> So two angles describe the state, like the two angles of a point on a globe: $\\theta$ is counted from the north pole, and $\\varphi$ goes round the axis. This is the <strong>Bloch sphere</strong>. Four points on its equator have names: $|\\pm\\rangle=\\frac1{\\sqrt2}(|0\\rangle\\pm|1\\rangle)$ and $|\\pm i\\rangle=\\frac1{\\sqrt2}(|0\\rangle\\pm i|1\\rangle)$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The sliders above move the state along one coordinate circle at a time; now hold the state itself. Drag anywhere: left–right turns the azimuth $\\varphi$ (the relative phase), up–down tilts $\\theta$ (the $|0\\rangle$/$|1\\rangle$ balance), and the readout keeps the bookkeeping honest — $|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}|1\\rangle$ with the Born probabilities $\\cos^2\\tfrac{\\theta}{2},\\ \\sin^2\\tfrac{\\theta}{2}$ updating live. Park at a pole and $\\varphi$ stops mattering: pure gauge. Then press the gate buttons and watch §2 arrive early: $X$, $Z$, $H$ are <em>rigid rotations of the sphere</em> ($\\pi$ about the $x$, $z$, and diagonal $(x{+}z)/\\sqrt2$ axes) — the violet ghost marks where your state was. Drag to $|0\\rangle$, press $H$, and you are standing on $|+\\rangle$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "bloch-sphere-drag",
+          "slug": "qubit-planes",
           "params": {
-            "widgetId": "w-bloch-drag",
-            "svgId": "bloch-drag-svg",
-            "outputId": "bloch-drag-out",
-            "title": "Drag the state — the Bloch sphere under your hand",
-            "hint": "drag anywhere: left&ndash;right turns $\\varphi$, up&ndash;down tilts $\\theta$ (the dot dims when it passes behind the sphere); the readout tracks $|\\psi\\rangle$, the Bloch vector, and the Born rule. X / Z / H apply gates as sphere rotations (ghost = previous state). Try: drag to $|0\\rangle$, press H, land on $|+\\rangle$ — then H again: back where you started",
-            "svgTitle": "A draggable qubit state on an orthographic Bloch sphere with live amplitudes, Born probabilities, and X, Z, H gate buttons acting as rotations"
+            "widgetId": "w-qi-sphere",
+            "title": "A qubit and its chances",
+            "hint": "choose the two angles",
+            "figure": "sphere",
+            "controls": "<div class=\"row\"><label for=\"sp-a\">$\\theta$</label><input id=\"sp-a\" type=\"range\" min=\"0\" max=\"180\" step=\"15\" value=\"90\" aria-label=\"The angle from the north pole\"><span id=\"sp-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sp-p\">$\\varphi$</label><input id=\"sp-p\" type=\"range\" min=\"0\" max=\"345\" step=\"15\" value=\"0\" aria-label=\"The angle round the axis\"><span id=\"sp-p-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-bloch-drag"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>States that are perpendicular in $\\mathbb C^2$ lie <em>opposite</em> each other on the sphere, for example $|0\\rangle$ and $|1\\rangle$, or $|+\\rangle$ and $|-\\rangle$. This is the reason for the half angles.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $n$ and $m$ be the points on the sphere of two states $|\\psi\\rangle$ and $|\\chi\\rangle$. Then $|\\langle\\chi|\\psi\\rangle|^2=\\frac{1+n\\cdot m}2$.</div>\n<p><strong>Proof.</strong> The matrix $P=|\\psi\\rangle\\langle\\psi|$ has the entries $|\\alpha|^2,\\alpha\\bar\\beta,\\bar\\alpha\\beta,|\\beta|^2$. We insert the angles and find\n<p style=\"text-align:center\">$\\displaystyle P=\\frac12\\begin{pmatrix}1+n_3&n_1-in_2\\\\n_1+in_2&1-n_3\\end{pmatrix}$</p>\nwith $n=(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)$. In the same way $|\\chi\\rangle$ gives a matrix $P'$. Now $|\\langle\\chi|\\psi\\rangle|^2$ is the trace of $PP'$, and this is $\\frac14\\bigl((1+n_3)(1+m_3)+(1-n_3)(1-m_3)+2(n_1m_1+n_2m_2)\\bigr)=\\frac{1+n\\cdot m}2$. $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qi-qubits",
+          "html": "<div class=\"quiz\" data-concept=\"qi-qubits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -82,12 +52,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#measurement\">Quantum information</a> · Measurement, the Born rule, and no-cloning</div>\n    <div><a href=\"./quantum-information.html#gates\">Quantum information</a> · Quantum gates and circuits</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "qi-qubits",
-          "html": "<div class=\"quiz\" data-concept=\"qi-qubits\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -100,70 +73,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gates\">\n<h2>2. Quantum gates and circuits</h2>\n<p>Because evolution of a closed quantum system is unitary, every <strong>gate</strong> is a unitary matrix $U$ (so $U^\\dagger U=I$): it preserves the norm, conserves total probability, and is reversible. The single-qubit workhorses are the Paulis $X,Y,Z$, the <strong>Hadamard</strong> $H=\\tfrac1{\\sqrt2}\\big(\\begin{smallmatrix}1&1\\\\1&-1\\end{smallmatrix}\\big)$ that builds superposition, and the phase gates $S,T$. On the Bloch sphere each is a rotation.</p>\n<p>Add one entangling two-qubit gate (CNOT) and a small set such as $\\{H,T,\\text{CNOT}\\}$ becomes <em>universal</em>: any unitary is approximated to arbitrary accuracy (Solovay–Kitaev). Build a circuit below and watch the amplitudes move.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 200,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-gates",
-            "svgId": "gt-svg",
-            "outputId": "gt-out",
-            "title": "Single-qubit gate sandbox",
-            "hint": "set input θ, then click gates",
-            "viewBox": "0 0 640 200",
-            "svgTitle": "Applying single-qubit gates to a qubit",
-            "sliders": [
-              {
-                "id": "gt-th",
-                "outId": "gt-th-lbl",
-                "label": "input state $\\theta$",
-                "min": 0,
-                "max": 3.1416,
-                "step": 0.02,
-                "init": 0
-              }
-            ],
-            "buttons": [
-              {
-                "id": "gt-x",
-                "label": "X"
-              },
-              {
-                "id": "gt-h",
-                "label": "H"
-              },
-              {
-                "id": "gt-z",
-                "label": "Z"
-              },
-              {
-                "id": "gt-s",
-                "label": "S"
-              },
-              {
-                "id": "gt-t",
-                "label": "T"
-              },
-              {
-                "id": "gt-reset",
-                "label": "reset"
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#gt-svg'), out=$('#gt-out');\n  const th=$('#gt-th'), thL=$('#gt-th-lbl');\n  const R2=Math.SQRT1_2;\n  // state = [re0,im0,re1,im1]\n  let st=[1,0,0,0], hist=[];\n  function prepare(){ const t=+th.value; thL.textContent='input |ψ⟩: θ = '+(t/Math.PI).toFixed(2)+'π'; st=[Math.cos(t/2),0,Math.sin(t/2),0]; hist=[]; render(); }\n  function applyU(name){\n    const a=[st[0],st[1]], b=[st[2],st[3]];\n    let na=a.slice(), nb=b.slice();\n    if(name==='X'){ na=b.slice(); nb=a.slice(); }\n    else if(name==='Z'){ nb=[-b[0],-b[1]]; }\n    else if(name==='H'){ na=[(a[0]+b[0])*R2,(a[1]+b[1])*R2]; nb=[(a[0]-b[0])*R2,(a[1]-b[1])*R2]; }\n    else if(name==='S'){ nb=[-b[1],b[0]]; }                 // multiply b by i\n    else if(name==='T'){ const c=Math.cos(Math.PI/4),s=Math.sin(Math.PI/4); nb=[b[0]*c-b[1]*s, b[0]*s+b[1]*c]; }\n    if(name==='reset'){ prepare(); return; }\n    st=[na[0],na[1],nb[0],nb[1]];\n    hist.push(name);\n    render();\n  }\n  function fmt(re,im){ const r=Math.abs(re)<1e-9?0:re, i=Math.abs(im)<1e-9?0:im;\n    return r.toFixed(3)+(i>=0?' + ':' - ')+Math.abs(i).toFixed(3)+'i'; }\n  function render(){\n    svg.innerHTML='';\n    const p0=st[0]*st[0]+st[1]*st[1], p1=st[2]*st[2]+st[3]*st[3];\n    // amplitude bars\n    const bx=120, bw=120, base=150, h=110;\n    const lab=function(x,y,t,c,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    svg.appendChild(SVG('rect',{x:bx,y:base-p0*h,width:bw,height:p0*h,fill:'var(--yellow)','fill-opacity':0.55}));\n    svg.appendChild(SVG('rect',{x:bx+200,y:base-p1*h,width:bw,height:p1*h,fill:'var(--violet)','fill-opacity':0.55}));\n    svg.appendChild(SVG('line',{x1:60,y1:base,x2:560,y2:base,stroke:'var(--line)'}));\n    lab(bx+bw/2,base+18,'|0⟩','var(--yellow)'); lab(bx+200+bw/2,base+18,'|1⟩','var(--violet)');\n    lab(bx+bw/2,base-p0*h-6,'P='+p0.toFixed(3),'var(--mute)'); lab(bx+200+bw/2,base-p1*h-6,'P='+p1.toFixed(3),'var(--mute)');\n    lab(300,28,'circuit:  |ψ₀⟩ — '+(hist.length?hist.join(' — '):'(no gates)'),'var(--cyan)');\n    out.textContent='state vector:\\n  α = '+fmt(st[0],st[1])+'   (amplitude of |0⟩)\\n  β = '+fmt(st[2],st[3])+'   (amplitude of |1⟩)\\n'\n      +'probabilities:  P(0) = '+p0.toFixed(3)+',  P(1) = '+p1.toFixed(3)+'   (sum = '+(p0+p1).toFixed(3)+')\\n'\n      +'gates applied: '+(hist.length?hist.join(', '):'none yet — input state set by the θ slider');\n  }\n  ['X','H','Z','S','T','reset'].forEach(function(g){ const btn=$('#gt-'+g.toLowerCase()); if(btn) btn.addEventListener('click',function(){applyU(g);}); });\n  th.addEventListener('input',prepare); prepare();\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gates"
+          "html": "<section id=\"gates\">\n<h2>2. Gates turn the sphere</h2>\n<p>What can we do with a qubit without asking it? Quantum theory allows exactly the linear maps that keep the length of each vector. These are the <strong>unitary</strong> matrices $U$, those with $U^*U=I$. In this subject they are called <strong>gates</strong>. Four of them are\n<p style=\"text-align:center\">$\\displaystyle X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\quad Z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\quad H=\\tfrac1{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\quad T=\\begin{pmatrix}1&0\\\\0&e^{i\\pi/4}\\end{pmatrix}.$</p>\n$X$ exchanges $|0\\rangle$ and $|1\\rangle$. $H$ is the gate of Hadamard. It sends $|0\\rangle$ to $|+\\rangle$ and $|1\\rangle$ to $|-\\rangle$. The qubit in the figure starts in the state $|0\\rangle$.</p>"
         },
         {
           "type": "raw",
-          "html": "<p class=\"note\">Try <strong>H then Z then H</strong> starting from $|0\\rangle$: you land on $|1\\rangle$, because $HZH=X$ — Hadamard swaps the $X$ and $Z$ axes of the sphere.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "qubit-planes",
+          "params": {
+            "widgetId": "w-qi-gates",
+            "title": "Press the gates",
+            "hint": "each gate acts on the state that is there",
+            "figure": "gates",
+            "controls": "<div class=\"row\" id=\"ga-g\" role=\"group\" aria-label=\"The gates\"><button type=\"button\" data-v=\"X\">$X$</button><button type=\"button\" data-v=\"Z\">$Z$</button><button type=\"button\" data-v=\"H\">$H$</button><button type=\"button\" data-v=\"T\">$T$</button><button type=\"button\" data-v=\"new\">start again</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Each unitary matrix turns the Bloch sphere round an axis, and each turn comes from a unitary matrix.</div>\n<p><strong>Proof.</strong> By the theorem of section 1 the number $n\\cdot m$ is fixed by $|\\langle\\chi|\\psi\\rangle|$, and a unitary matrix does not change this. The point $n$ of a state belongs to the matrix $2P-I$, and $U$ sends it to $U(2P-I)U^*$. This is linear in $n$. So $U$ gives a linear map of $\\mathbb R^3$ that keeps lengths. All unitary matrices are connected with $I$ by a path, so it is a turn and not a mirror. For the other direction: $\\begin{pmatrix}1&0\\\\0&e^{ia}\\end{pmatrix}$ turns by the angle $a$ round the vertical axis, and $\\begin{pmatrix}\\cos\\frac a2&-\\sin\\frac a2\\\\\\sin\\frac a2&\\cos\\frac a2\\end{pmatrix}$ turns by $a$ round the axis through $|i\\rangle$. All turns are products of such turns (the angles of Euler). $\\square$</p>\n<p>A computer with $n$ qubits works in $\\mathbb C^2\\otimes\\dots\\otimes\\mathbb C^2$, a space with $2^n$ dimensions. One needs a gate that lets two qubits act on each other. The usual one is <strong>CNOT</strong>: it applies $X$ to the second qubit if the first one is $1$. With $H$, $T$ and CNOT one can come as close as one likes to each unitary matrix, up to a common factor $e^{i\\gamma}$. The theorem of Solovay and Kitaev says that short products are enough: for the error $\\varepsilon$ a power of $\\log\\frac1\\varepsilon$ many gates.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qi-gates",
+          "html": "<div class=\"quiz\" data-concept=\"qi-gates\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -171,12 +117,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#entanglement\">Quantum information</a> · Entanglement and Bell states</div>\n    <div><a href=\"./quantum-information.html#algorithms\">Quantum information</a> · Quantum algorithms: interference and Grover</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "qi-gates",
-          "html": "<div class=\"quiz\" data-concept=\"qi-gates\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -189,40 +138,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"entanglement\">\n<h2>3. Entanglement and Bell states</h2>\n<p>A two-qubit state is <strong>entangled</strong> when it cannot be written as a product $|\\psi\\rangle_A\\otimes|\\phi\\rangle_B$. The family $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$ runs from a product state at $\\theta=0$ to the maximally entangled <strong>Bell state</strong> $\\tfrac1{\\sqrt2}(|00\\rangle+|11\\rangle)$ at $\\theta=\\tfrac\\pi4$.</p>\n<p>Entanglement is measured by the <strong>entanglement entropy</strong> $S(\\rho_A)=-\\operatorname{tr}\\rho_A\\log_2\\rho_A$ of the reduced state $\\rho_A=\\operatorname{tr}_B|\\psi\\rangle\\langle\\psi|=\\operatorname{diag}(\\cos^2\\theta,\\sin^2\\theta)$. At the Bell point $\\rho_A=\\tfrac12 I$ and $S=1$ bit: each qubit alone looks completely random, yet the pair is in a definite pure state. This nonlocal correlation is the resource behind teleportation, superdense coding, and the Bell-inequality violations of §6.</p>\n"
+          "html": "<section id=\"entanglement\">\n<h2>3. Two qubits that have no state of their own</h2>\n<p>Two qubits together have four amplitudes: <p style=\"text-align:center\">$\\displaystyle |\\psi\\rangle=a|00\\rangle+b|01\\rangle+c|10\\rangle+d|11\\rangle.$</p> If the first qubit has the state $(\\alpha,\\beta)$ and the second one $(\\gamma,\\delta)$, then the pair has the amplitudes $\\alpha\\gamma,\\alpha\\delta,\\beta\\gamma,\\beta\\delta$. But not all pairs are of this form! A state that is not such a product is called <strong>entangled</strong>.</p>\n<p>In the figure you choose each amplitude from $1$, $-1$ and $0$. All four are divided by the length of the vector in the end. The number “entanglement” is $C=2|ad-bc|$ after this division. It lies between $0$ and $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "qubit-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 260,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-ent",
-            "svgId": "en-svg",
-            "outputId": "en-out",
-            "title": "From product to Bell state",
-            "hint": "drag θ",
-            "viewBox": "0 0 640 260",
-            "svgTitle": "Two-qubit entanglement as a function of the mixing angle",
-            "sliders": [
-              {
-                "id": "en-th",
-                "outId": "en-th-lbl",
-                "label": "mixing angle $\\theta$",
-                "min": 0,
-                "max": 1.5708,
-                "step": 0.01,
-                "init": 0.5
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#en-svg'), out=$('#en-out');\n  const th=$('#en-th'), thL=$('#en-th-lbl');\n  function render(){\n    svg.innerHTML='';\n    const theta=+th.value; thL.textContent='θ = '+(theta/Math.PI).toFixed(3)+'π';\n    const c=Math.cos(theta), s=Math.sin(theta);\n    const amps=[c,0,0,s], labs=['|00⟩','|01⟩','|10⟩','|11⟩'];\n    const base=150, h=110, x0=120, gap=110, bw=70;\n    const lab=function(x,y,t,col,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':12,fill:col});e.textContent=t;svg.appendChild(e);};\n    svg.appendChild(SVG('line',{x1:80,y1:base,x2:560,y2:base,stroke:'var(--line)'}));\n    for(let i=0;i<4;i++){ const p=amps[i]*amps[i];\n      svg.appendChild(SVG('rect',{x:x0+i*gap,y:base-p*h,width:bw,height:p*h,fill:'var(--cyan)','fill-opacity':0.5}));\n      lab(x0+i*gap+bw/2,base+18,labs[i],'var(--mute)');\n      lab(x0+i*gap+bw/2,base-p*h-6,p.toFixed(2),'var(--mute)');\n    }\n    const l0=c*c, l1=s*s;\n    const ent=function(p){ return p<=1e-12?0:-p*Math.log2(p); };\n    const S=ent(l0)+ent(l1);\n    const conc=Math.abs(Math.sin(2*theta));\n    let verdict; if(theta<1e-3||Math.abs(theta-Math.PI/2)<1e-3) verdict='PRODUCT state (separable, S=0)';\n      else if(Math.abs(theta-Math.PI/4)<1e-3) verdict='maximally entangled Bell state (S=1 bit)';\n      else verdict='partially entangled';\n    out.textContent='|ψ⟩ = cos θ |00⟩ + sin θ |11⟩\\n'\n      +'reduced state of qubit A:  ρ_A = diag(cos²θ, sin²θ) = diag('+l0.toFixed(3)+', '+l1.toFixed(3)+')\\n'\n      +'entanglement entropy  S(ρ_A) = '+S.toFixed(3)+' bits;   concurrence |sin 2θ| = '+conc.toFixed(3)+'\\n'\n      +'→ '+verdict;\n  }\n  th.addEventListener('input',render); render();\n"
+            "widgetId": "w-qi-pair",
+            "title": "Four amplitudes",
+            "hint": "press the numbers",
+            "figure": "pair"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ent"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The state is a product exactly if $ad=bc$. Always $2|ad-bc|\\le1$. If $2|ad-bc|=1$, then the first qubit alone gives both results with the chance $\\frac12$, in whatever direction we measure it.</div>\n<p><strong>Proof.</strong> We write the amplitudes as a matrix $M$ with the rows $(a,b)$ and $(c,d)$. A product is a matrix with the entries $\\alpha\\gamma,\\alpha\\delta,\\beta\\gamma,\\beta\\delta$, and these are exactly the matrices of rank one. Since $M\\ne0$, this means $\\det M=0$.</p>\n<p>For the first qubit alone all chances can be read from $\\rho=MM^*$: a measurement gives the state $|\\chi\\rangle$ with the chance $\\langle\\chi|\\rho|\\chi\\rangle$, because we add the chances for both states of the second qubit. The matrix $\\rho$ has two eigenvalues $p,q\\ge0$ with $p+q=|a|^2+|b|^2+|c|^2+|d|^2=1$ and $pq=|\\det M|^2$. So $4|\\det M|^2=4pq=1-(p-q)^2\\le1$. If the two sides are equal, $p=q=\\frac12$ and $\\rho=\\frac12I$, and each chance is $\\frac12$. $\\square$</p>\n<p>So in the <strong>Bell state</strong> $\\frac1{\\sqrt2}(|00\\rangle+|11\\rangle)$ we know all about the pair and nothing about each part. In a world of ordinary things this cannot happen: who knows everything about a pair of shoes knows also each shoe. One also measures this with the entropy $-p\\log_2p-q\\log_2q$ of the <a href=\"./information-theory.html#entropy\">theory of information</a>. It is $0$ for a product and $1$ bit for the Bell state.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -231,7 +173,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#bell-pairs\">Quantum information</a> · Bell pairs and no-signalling</div>\n    <div><a href=\"./quantum-information.html#error-correction\">Quantum information</a> · Quantum error correction and stabilizers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -244,50 +194,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"measurement\">\n<h2>4. Measurement, the Born rule, and no-cloning</h2>\n<p>Measuring $|\\psi\\rangle$ in an orthonormal basis $\\{|e_k\\rangle\\}$ returns outcome $k$ with probability $|\\langle e_k|\\psi\\rangle|^2$ — the <strong>Born rule</strong> — and collapses the state onto $|e_k\\rangle$. Measurement is irreversible and <em>basis-dependent</em>: the equal superposition $|{+}\\rangle$ is random in the $Z$ basis but certain in the $X$ basis.</p>\n<p>Linearity has a sharp consequence — the <strong>no-cloning theorem</strong>: no unitary can map $|\\psi\\rangle|0\\rangle\\mapsto|\\psi\\rangle|\\psi\\rangle$ for every $|\\psi\\rangle$. A copier that works on $|0\\rangle$ and $|1\\rangle$ produces the Bell state on $|{+}\\rangle$, not $|{+}\\rangle|{+}\\rangle$. Unknown quantum states cannot be copied — the bedrock of quantum key distribution.</p>\n"
+          "html": "<section id=\"measurement\">\n<h2>4. What a question can find out</h2>\n<p>We can ask a qubit in each direction $n$ of the sphere. The answer is $+1$ or $-1$. By the theorem of section 1 the state with the point $m$ gives $+1$ with the chance $\\frac{1+n\\cdot m}2$. After this the qubit <em>is</em> in the state with the point $n$ if the answer was $+1$, and in the opposite one if it was $-1$. This is the <strong>rule of Born</strong>. The question “$0$ or $1$?” is the direction of the north pole.</p>\n<p>Now two boxes stand before you. The first one always gives a qubit in the state $|+\\rangle=\\frac1{\\sqrt2}(|0\\rangle+|1\\rangle)$. In the second one somebody tosses a coin and gives you $|0\\rangle$ or $|1\\rangle$. Is there any difference? In the figure you choose the direction of the measurement: the angle from the north pole towards $|+\\rangle$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "qubit-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 220,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-meas",
-            "svgId": "ms-svg",
-            "outputId": "ms-out",
-            "title": "Born rule and the measurement basis",
-            "hint": "drag θ, toggle basis",
-            "viewBox": "0 0 640 220",
-            "svgTitle": "Born-rule probabilities and sampled outcomes in two bases",
-            "sliders": [
-              {
-                "id": "ms-th",
-                "outId": "ms-th-lbl",
-                "label": "polar angle $\\theta$",
-                "min": 0,
-                "max": 3.1416,
-                "step": 0.02,
-                "init": 1.5708
-              }
-            ],
-            "buttons": [
-              {
-                "id": "ms-bz",
-                "label": "Z basis"
-              },
-              {
-                "id": "ms-bx",
-                "label": "X basis"
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#ms-svg'), out=$('#ms-out');\n  const th=$('#ms-th'), thL=$('#ms-th-lbl');\n  let basis='Z';\n  function render(){\n    svg.innerHTML='';\n    const theta=+th.value; thL.textContent='θ = '+(theta/Math.PI).toFixed(2)+'π';\n    const a=Math.cos(theta/2), b=Math.sin(theta/2);   // real state cos|0>+sin|1>\n    let p0,p1,l0,l1;\n    if(basis==='Z'){ p0=a*a; p1=b*b; l0='0'; l1='1'; }\n    else { const pp=(a+b)/Math.SQRT2, pm=(a-b)/Math.SQRT2; p0=pp*pp; p1=pm*pm; l0='+'; l1='−'; }\n    // simulate N draws\n    const N=400; let c0=0; for(let i=0;i<N;i++) if(Math.random()<p0) c0++; const c1=N-c0;\n    const base=160, h=110, lab=function(x,y,t,col,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':12,fill:col});e.textContent=t;svg.appendChild(e);};\n    svg.appendChild(SVG('line',{x1:80,y1:base,x2:560,y2:base,stroke:'var(--line)'}));\n    // Born prob bars (outline) + sampled fraction (filled)\n    const draw=function(x,p,frac,labtxt){\n      svg.appendChild(SVG('rect',{x:x,y:base-p*h,width:120,height:p*h,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n      svg.appendChild(SVG('rect',{x:x,y:base-frac*h,width:120,height:frac*h,fill:'var(--cyan)','fill-opacity':0.45}));\n      lab(x+60,base+18,labtxt,'var(--mute)');\n      lab(x+60,base-Math.max(p,frac)*h-6,'P='+p.toFixed(3),'var(--mute)');\n    };\n    draw(160,p0,c0/N,'|'+l0+'⟩'); draw(360,p1,c1/N,'|'+l1+'⟩');\n    lab(300,28,'measuring in the '+basis+' basis   (yellow outline = Born P, cyan = '+N+' samples)','var(--cyan)');\n    out.textContent='state |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩,  measured in the '+basis+' basis\\n'\n      +'Born-rule probabilities:  P(|'+l0+'⟩) = '+p0.toFixed(3)+',   P(|'+l1+'⟩) = '+p1.toFixed(3)+'\\n'\n      +'sampled frequencies ('+N+' shots):  '+(c0/N).toFixed(3)+' / '+(c1/N).toFixed(3)+'\\n'\n      +'no-cloning: you cannot copy |ψ⟩ to learn these amplitudes from one shot — each run yields a single collapsed outcome.';\n  }\n  th.addEventListener('input',render);\n  const bz=$('#ms-bz'), bx=$('#ms-bx');\n  if(bz) bz.addEventListener('click',function(){basis='Z'; bz.classList.add('active'); if(bx)bx.classList.remove('active'); render();});\n  if(bx) bx.addEventListener('click',function(){basis='X'; bx.classList.add('active'); if(bz)bz.classList.remove('active'); render();});\n  if(bz) bz.classList.add('active');\n  render();\n"
+            "widgetId": "w-qi-boxes",
+            "title": "Which box is it?",
+            "hint": "choose the direction of the measurement",
+            "figure": "boxes",
+            "controls": "<div class=\"row\"><label for=\"bo-f\">direction</label><input id=\"bo-f\" type=\"range\" min=\"0\" max=\"180\" step=\"15\" value=\"30\" aria-label=\"The direction of the measurement\"><span id=\"bo-f-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-meas"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a <strong>superposition</strong> such as $|+\\rangle$ is not the same as not knowing. The second box is called a <strong>mixed state</strong>. It is described by the matrix $\\rho=\\frac12|0\\rangle\\langle0|+\\frac12|1\\rangle\\langle1|=\\frac12I$. This is the same matrix as for one half of a Bell state, so no measurement can tell these two apart.</p>\n<h3>No copies</h3>\n<p>If we had many copies of an unknown qubit, we could measure them in many directions and find its state. Can a machine make copies?</p>\n<div class=\"ok\"><strong>Theorem</strong> (Wootters and Zurek, Dieks 1982)<strong>.</strong> There is no unitary map $U$ with $U|\\psi\\rangle|0\\rangle=|\\psi\\rangle|\\psi\\rangle$ for all states $|\\psi\\rangle$ of a qubit.</div>\n<p><strong>Proof.</strong> Suppose that $U$ copies $|0\\rangle$ and $|1\\rangle$. Since $U$ is linear, it sends $\\frac1{\\sqrt2}(|0\\rangle+|1\\rangle)|0\\rangle$ to $\\frac1{\\sqrt2}(|00\\rangle+|11\\rangle)$. This state is entangled. But a copy of $|+\\rangle$ would be the product $|+\\rangle|+\\rangle$. $\\square$</p>\n<p>More qubits as helpers do not change this. One can use it to send secret keys: who listens cannot keep a copy, and the disturbance is noticed. This is the idea of Bennett and Brassard (1984).</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -296,7 +230,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#bell-pairs\">Quantum information</a> · Bell pairs and no-signalling</div>\n    <div><a href=\"./quantum-information.html#algorithms\">Quantum information</a> · Quantum algorithms: interference and Grover</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -309,43 +251,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bell-pairs\">\n<h2>5. Bell pairs: correlated, but no message</h2>\n<p>Alice and Bob share many pairs of qubits and move far apart. On each pair Alice measures her qubit, Bob measures his, and each writes down $+1$ or $-1$. What do the two lists have in common, and could Bob use them to send Alice a message?</p>\n<p>Take each pair in the <strong>singlet</strong> state</p>\n<p>$$|\\Psi^-\\rangle=\\tfrac1{\\sqrt2}\\big(|01\\rangle-|10\\rangle\\big).$$</p>\n<p>It is the Bell state of §3 after an $X$ on the second qubit and a $Z$ on the first. To <strong>measure along a direction</strong> $n$, a unit vector on the Bloch sphere, is to measure in the basis of the two states at $n$ and $-n$. The result is $+1$ for the state at $n$ and $-1$ for the state at $-n$.</p>\n<p>The singlet looks the same in every basis. For any one-qubit unitary $U$,</p>\n<p>$$(U\\otimes U)\\,|\\Psi^-\\rangle=\\det(U)\\,|\\Psi^-\\rangle,$$</p>\n<p>because the antisymmetric part of $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ is one-dimensional. So we may turn Alice's direction $a$ to the north pole. If she then gets $+1$, the term $|01\\rangle$ is left, and Bob's qubit is in the state opposite to hers.</p>\n<p>Bob measures along $b$, at an angle $\\theta$ from $a$. Before you turn $b$ below, decide which of the percentages it can change.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-bell-joint",
-            "title": "What Bob’s direction changes",
-            "hint": "drag $b$ round the circle; areas are probabilities",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "bj-svg",
-                "viewBox": "0 0 640 310",
-                "width": 640,
-                "height": 310,
-                "titleText": "Two measurement directions, and a square divided into the probabilities of the four pairs of results."
-              },
-              {
-                "kind": "readout",
-                "id": "bj-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"bj-teach\"></div>"
-              }
-            ],
-            "bodyScript": "\n  // Joint probabilities of the two results as areas: columns are Alice's result, and in each column Bob's +1 is on top.\n  const svg = $('#bj-svg'), out = $('#bj-out'), layer = SVG('g', {}); svg.appendChild(layer);\n  const C = [150, 155], R = 105, Q = { x: 350, y: 55, w: 200 };\n  let b = 90;\n  const pct = (p) => bellNum(100 * p, 1).replace('.0', '') + '%';\n  function paint(){\n    layer.innerHTML = '';\n    layer.appendChild(SVG('circle', { cx: C[0], cy: C[1], r: R, fill: 'var(--inset)', stroke: 'var(--line)' }));\n    bellHand(layer, C, R, 0, 'a', 'a', 'yellow', '', false);\n    bellHand(layer, C, R, b, 'b', 'b', 'cyan', 'Bob’s direction b, in degrees from Alice’s', true);\n    bellText(layer, C[0], 292, 'the two directions', { fill: 'var(--mute)' });\n    const p = bellJoint(0, b), alice = p.pp + p.pm, bob = p.pp + p.mp;\n    [[p.pp, p.pm, alice, 'Alice +1'], [p.mp, p.mm, 1 - alice, 'Alice −1']].forEach(([up, down, col, name], k) => {\n      const x = Q.x + (k ? alice * Q.w : 0), w = col * Q.w;\n      let y = Q.y;\n      [[up, 1], [down, -1]].forEach(([q, r]) => {\n        const h = q / col * Q.w, same = (k ? -1 : 1) === r;\n        if(h > 0.5) layer.appendChild(SVG('rect', { x, y, width: w, height: h, fill: 'color-mix(in srgb, var(--' + (same ? 'violet' : 'green') + ') 28%, var(--panel))', stroke: 'var(--' + (same ? 'violet' : 'green') + ')' }));\n        if(h > 38) bellText(layer, x + w / 2, y + h / 2 - 4, same ? 'same' : 'opposite', { 'font-size': 13 });\n        if(h > 38) bellText(layer, x + w / 2, y + h / 2 + 14, pct(q), { 'font-weight': 700 });\n        else if(h > 18) bellText(layer, x + w / 2, y + h / 2 + 5, pct(q), { 'font-weight': 700 });\n        y += h;\n      });\n      bellText(layer, Q.x + (k + 0.5) * Q.w / 2, Q.y - 28, name, { fill: 'color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))' });\n      bellText(layer, Q.x + (k + 0.5) * Q.w / 2, Q.y - 10, pct(col), { 'font-weight': 700 });\n    });\n    bellText(layer, Q.x + Q.w / 2, 276, 'in each column, the upper part is Bob +1', { fill: 'var(--mute)', 'font-size': 13 });\n    bellText(layer, Q.x + Q.w / 2, 296, 'over all pairs, Bob +1: ' + pct(bob), { fill: 'color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))' });\n    setMathHTML(out, 'Angle $' + b + '^\\\\circ$: the same result in ' + pct(p.pp + p.mm) + ' of pairs. The average product is $E(a,b)=' + bellNum(p.pp + p.mm - p.pm - p.mp, 2).replace('−', '-') + '$.');\n  }\n  const draw = () => bellKeep(layer, paint);\n  const same = () => { const p = bellJoint(0, b); return p.pp + p.mm; };\n  const now = () => 'the results agree in ' + pct(same()) + ' of pairs.';\n  const goals = MVTeach.targets('#bj-teach', {\n    state: () => b,\n    targets: [\n      { goal: 'Turn $b$ until the two results are never the same.', setup: () => { b = 90; }, check: () => same() < 1e-9 || now(),\n        hint: 'The violet areas must vanish.', why: 'When both measure along the same direction, the results are always opposite.' },\n      { goal: 'Make the results agree in exactly $75\\\\%$ of pairs.', setup: () => { b = 0; }, check: () => Math.abs(same() - 0.75) < 1e-9 || now(),\n        hint: 'The directions must be more than a right angle apart.', why: 'They agree with probability $\\\\tfrac12(1-\\\\cos\\\\theta)$, which is $\\\\tfrac34$ when $\\\\cos\\\\theta=-\\\\tfrac12$.' },\n      { goal: 'By turning $b$ alone, raise Alice’s chance of $+1$ above $50\\\\%$.', setup: () => { b = 45; }, impossible: true,\n        check: () => { const p = bellJoint(0, b); return p.pp + p.pm > 0.5 + 1e-9 || 'Alice gets $+1$ in ' + pct(p.pp + p.pm) + ' of pairs.'; },\n        why: 'Bob moves probability up and down inside each of Alice’s columns, never from one column to the other.' },\n    ],\n    onSelect: () => draw(),\n  });\n  bellTurn(svg, layer, C, (key, deg) => { if(deg === b) return; b = deg; goals.update(); draw(); });\n  draw();\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bell-joint"
+          "html": "<section id=\"bell-pairs\">\n<h2>5. A pair far apart, but no message</h2>\n<p>Alice and Bob share many pairs of qubits and move far apart. On each pair Alice measures her qubit, and Bob measures his. Both write down $+1$ or $-1$. What do the two lists have in common? And can Bob use them to send a message to Alice?</p>\n<p>Let each pair be in the <strong>singlet</strong> state <p style=\"text-align:center\">$\\displaystyle |\\Psi^-\\rangle=\\tfrac1{\\sqrt2}\\bigl(|01\\rangle-|10\\rangle\\bigr).$</p> Alice and Bob choose their directions in one plane, each as an angle from the north pole. The area in the figure shows how often each pair of results occurs.</p>"
         },
         {
           "type": "raw",
-          "html": "<p>If Alice got $+1$, Bob's qubit is at $-a$ on the sphere, and the Born rule gives him $+1$ with probability $\\tfrac12(1-a\\cdot b)$. If she got $-1$, the probability is $\\tfrac12(1+a\\cdot b)$. Write $E(a,b)$ for the average of the product of the two results. The product is $+1$ when they agree and $-1$ when they differ, so</p>\n<p>$$E(a,b)=-\\,a\\cdot b=-\\cos\\theta .$$</p>\n<div class=\"note\"><strong>Bob cannot send a message this way.</strong> Alice's own list is a fair coin whatever Bob does. For any other shared state her two chances may differ from $\\tfrac12$, but Bob still cannot change them: the chance of her result $x$ is $\\operatorname{tr}(\\rho_A\\Pi_x)$, where $\\Pi_x$ projects onto the state for $x$, and Bob's direction does not appear in it. The correlation shows only when the two lists are brought together.</div>\n<p>Is the correlation strange at all? Put the two gloves of a pair into two boxes and send them apart. Whoever opens one box knows at once what is in the other, and nothing travelled. Opposite results along equal directions could arise the same way, with both results fixed when the pair was made. The next section tests that idea at other angles.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "qubit-planes",
+          "params": {
+            "widgetId": "w-qi-joint",
+            "title": "The results of both",
+            "hint": "choose the two directions",
+            "figure": "joint",
+            "controls": "<div class=\"row\"><label for=\"jo-a\">Alice</label><input id=\"jo-a\" type=\"range\" min=\"0\" max=\"180\" step=\"15\" value=\"0\" aria-label=\"The direction of Alice\"><span id=\"jo-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"jo-b\">Bob</label><input id=\"jo-b\" type=\"range\" min=\"0\" max=\"180\" step=\"15\" value=\"60\" aria-label=\"The direction of Bob\"><span id=\"jo-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $\\theta$ be the angle between the directions $a$ and $b$. The two results are equal with the chance $\\frac{1-\\cos\\theta}2$. The mean of their product is $E(a,b)=-\\cos\\theta=-a\\cdot b$. The results of Alice alone do not depend on $b$: each has the chance $\\frac12$.</div>\n<p><strong>Proof.</strong> The amplitudes of the singlet form the matrix $M=\\frac1{\\sqrt2}\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$. If we apply the same gate $U$ to both qubits, the new matrix is $UMU^{\\mathsf T}$, and for $2\\times2$ matrices this is $\\det(U)M$. So the singlet looks the same from each direction, up to a factor that does not matter. We may therefore turn $a$ to the north pole. Alice gets $+1$ with the chance $\\frac12$, and then only the part $|01\\rangle$ is left: the qubit of Bob has the point $-a$. By section 1 Bob gets $+1$ with the chance $\\frac{1+b\\cdot(-a)}2=\\frac{1-\\cos\\theta}2$. For $-1$ it is the same with all signs changed. So $E=1\\cdot\\frac{1-\\cos\\theta}2-1\\cdot\\frac{1+\\cos\\theta}2=-\\cos\\theta$. $\\square$</p>\n<p>So Bob cannot send anything in this way. Only if the lists are brought together, by telephone for example, one sees how they fit. This holds for all shared states and all measurements, and it is called <strong>no signalling</strong>.</p>\n<p>That the results are opposite in equal directions is no wonder yet. If I put the two gloves of a pair into two boxes, the results are opposite, too. Perhaps each pair carries a list of answers from the beginning? This is the question of the next section.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -354,7 +287,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#chsh\">Quantum information</a> · The CHSH inequality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -367,94 +308,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"chsh\">\n<h2>6. The CHSH inequality</h2>\n<p>Suppose each pair does leave its source with its results already fixed. What could we never see?</p>\n<p>Let Alice choose between two directions $a_0,a_1$ and Bob between $b_0,b_1$. A pair then carries a table of four numbers, each $+1$ or $-1$: the results $A_0,A_1$ that Alice would get, and the results $B_0,B_1$ that Bob would get. This picture makes two assumptions.</p>\n<ul>\n<li><strong>Locality.</strong> Alice's result depends on the table and on her own direction, not on Bob's direction or result. The same holds for Bob.</li>\n<li><strong>Measurement independence.</strong> The directions are chosen independently of the table.</li>\n</ul>\n<p>If a result also involves chance on the spot, add that chance to the table. Nothing is lost by taking the four numbers as fixed.</p>\n<p>Clauser, Horne, Shimony and Holt (1969) combined the four averages into one number:</p>\n<p>$$S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1).$$</p>\n<p>For one table the same combination is $A_0B_0+A_0B_1+A_1B_0-A_1B_1$. Before the second goal below, decide whether all four terms can be $+1$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-bell-tables",
-            "title": "Four results fixed in advance",
-            "hint": "tap a result to flip it; watch the four terms and their sum",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "bt-svg",
-                "viewBox": "0 0 640 350",
-                "width": 640,
-                "height": 350,
-                "titleText": "Four predetermined results, the four terms they give, and an axis for S on which each of the 16 tables has a place."
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "bt-add",
-                    "type": "button",
-                    "label": "deal this table into the pile"
-                  },
-                  {
-                    "id": "bt-clear",
-                    "type": "button",
-                    "label": "empty the pile"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "bt-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"bt-teach\"></div>"
-              }
-            ],
-            "bodyScript": "\n  // One table of four predetermined results. The grid holds the four terms of S; the axis collects every\n  // table tried, and the average S of the tables dealt into the pile.\n  const svg = $('#bt-svg'), out = $('#bt-out'), layer = SVG('g', {}); svg.appendChild(layer);\n  let t = [1, 1, -1, -1], pile = [];                 // t = [A0, A1, B0, B1]\n  const seen = new Set();\n  const terms = (u) => BELL_PAIRS.map(([i, j], k) => BELL_SIGN[k] * u[i] * u[2 + j]);\n  const total = (u) => terms(u).reduce((x, y) => x + y, 0);\n  const ALL = Array.from({ length: 16 }, (_, m) => [0, 1, 2, 3].map((k) => ((m >> k) & 1 ? -1 : 1)));\n  const place = (() => { const n = { '2': 0, '-2': 0 }; return ALL.map((u) => { const s = total(u); return [s, n[s]++]; }); })();\n  const code = (u) => u.reduce((m, v, k) => m + (v < 0 ? 1 << k : 0), 0);\n  const mean = () => pile.reduce((x, y) => x + y, 0) / pile.length;\n  const sgn = (v) => (v > 0 ? '+1' : '−1');\n  let all = false;\n  function tile(k, x, y){\n    const alice = k < 2, name = (alice ? 'A' : 'B') + BELL_SUB[k % 2], hue = alice ? 'yellow' : 'cyan';\n    const g = SVG('g', { class: 'mv-hit', tabindex: 0, role: 'button', 'data-key': 't' + k, 'aria-label': name + ' is ' + sgn(t[k]) + '; activate to flip it' });\n    const flip = (e) => { e.preventDefault(); t[k] = -t[k]; goals.update(); draw(); };\n    g.addEventListener('click', flip);\n    g.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') flip(e); });\n    g.appendChild(SVG('rect', { x: x - 44, y: y - 19, width: 88, height: 38, rx: 7, fill: 'var(--panel2)', stroke: 'var(--' + hue + ')', 'stroke-width': 2 }));\n    g.appendChild(SVG('rect', { x: x - 48, y: y - 23, width: 96, height: 46, rx: 9, class: 'mv-ring', fill: 'none' }));\n    bellText(g, x, y + 5, name + ' = ' + sgn(t[k]), { 'font-size': 15, 'font-weight': 700 });\n    layer.appendChild(g);\n  }\n  function paint(){\n    layer.innerHTML = '';\n    seen.add(code(t));\n    tile(2, 210, 28); tile(3, 330, 28); tile(0, 90, 82); tile(1, 90, 134);\n    const v = terms(t), s = total(t);\n    BELL_PAIRS.forEach(([i, j], k) => {\n      const x = 210 + j * 120, y = 82 + i * 52, hue = v[k] > 0 ? 'green' : 'pink';\n      layer.appendChild(SVG('rect', { x: x - 54, y: y - 21, width: 108, height: 42, rx: 4, fill: 'color-mix(in srgb, var(--' + hue + ') 24%, var(--panel))', stroke: 'var(--' + hue + ')' }));\n      bellText(layer, x, y + 5, (BELL_SIGN[k] < 0 ? '−' : '') + 'A' + BELL_SUB[i] + 'B' + BELL_SUB[j] + ' = ' + sgn(v[k]));\n    });\n    bellText(layer, 430, 88, 'the sum of the four:', { 'text-anchor': 'start', fill: 'var(--mute)' });\n    bellText(layer, 430, 118, 'S = ' + bellNum(s, 0), { 'text-anchor': 'start', 'font-size': 22, 'font-weight': 700 });\n    const X = bellAxis(layer, 50, 590, 262, 'one small square for each of the 16 tables, filled once tried', 80);\n    place.forEach(([w, n], m) => {\n      const here = m === code(t), on = all || seen.has(m);\n      layer.appendChild(SVG('rect', { x: X(w) - 34 + (n % 4) * 17, y: 233 - Math.floor(n / 4) * 17, width: 14, height: 14, rx: 2, fill: here ? 'var(--yellow)' : on ? 'var(--violet)' : 'none', stroke: 'var(--' + (here ? 'yellow' : on ? 'violet' : 'mute') + ')' }));\n    });\n    if(pile.length){\n      const x = X(mean());\n      layer.appendChild(SVG('path', { d: 'M' + x + ' 297l-9 17h18z', fill: 'var(--orange)' }));\n      bellText(layer, x + 14, 313, 'average of the pile: ' + bellNum(mean(), 2), { 'text-anchor': 'start', 'font-weight': 700 });\n    }\n    setMathHTML(out, 'This table has $S=' + s + '$. ' + (pile.length ? 'The pile holds ' + pile.length + (pile.length === 1 ? ' table' : ' tables') + ', with average $S=' + bellNum(mean(), 2).replace('−', '-') + '$.' : 'The pile is empty.'));\n    $('#bt-clear').disabled = !pile.length;\n  }\n  const draw = () => bellKeep(layer, paint);\n  const single = (s) => 'this table has $S=' + s + '$.';\n  const START = [1, 1, -1, -1];\n  const goals = MVTeach.targets('#bt-teach', {\n    state: () => t,\n    targets: [\n      { goal: 'Choose the four results so that $S=2$.', setup: () => { t = START.slice(); }, check: () => total(t) === 2 || single(total(t)),\n        hint: 'Flip one tile and watch the two terms it touches.', why: 'Three terms are $+1$ and one is $-1$.' },\n      { goal: 'Make all four terms $+1$, so that $S=4$.', setup: () => {}, impossible: true, check: () => total(t) === 4 || single(total(t)),\n        why: 'Multiply the four terms: each result appears twice, so the product is $-1$. At least one term is $-1$. The axis now shows all $16$ tables: eight give $2$ and eight give $-2$.' },\n      { goal: 'Deal several tables into the pile so that the average of $S$ is $0$.', setup: () => { pile = []; }, check: () => !pile.length ? 'the pile is empty.' : Math.abs(mean()) < 1e-9 || 'the average is $' + bellNum(mean(), 2).replace('−', '-') + '$.',\n        hint: 'You need as many tables with $S=2$ as with $S=-2$.', why: 'No single table gives $0$, but a mixture does.' },\n      { goal: 'Deal a pile whose average of $S$ is above $2$.', setup: () => { pile = []; }, impossible: true, check: () => !pile.length ? 'the pile is empty.' : mean() > 2 + 1e-9 || 'the average is $' + bellNum(mean(), 2).replace('−', '-') + '$.',\n        why: 'An average of numbers that are all $2$ or $-2$ lies between $-2$ and $2$.' },\n    ],\n    onSelect: () => draw(),\n  });\n  // Calling goal 2 impossible fills in the whole list of tables.\n  $('#bt-teach').addEventListener('click', () => { if(goals.done[1] && !all){ all = true; draw(); } });\n  $('#bt-add').addEventListener('click', () => { pile.push(total(t)); goals.update(); draw(); });\n  $('#bt-clear').addEventListener('click', () => { pile = []; goals.update(); draw(); });\n  draw();\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bell-tables"
+          "html": "<section id=\"chsh\">\n<h2>6. Were the answers there before?</h2>\n<p>Suppose that each pair carries its answers with it. Alice can choose between two directions $a_0,a_1$, and Bob between $b_0,b_1$. Then a pair carries a table of four numbers $\\pm1$: the results $A_0,A_1$ that Alice would get, and the results $B_0,B_1$ that Bob would get. This picture contains two assumptions.</p>\n<ul>\n<li><strong>Locality.</strong> The result of Alice depends on the table and on her own choice, but not on the choice of Bob. The same holds for Bob.</li>\n<li><strong>Free choice.</strong> The directions are chosen without any connection with the table.</li>\n</ul>\n<p>Clauser, Horne, Shimony and Holt (1969) looked at the number <p style=\"text-align:center\">$\\displaystyle S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1).$</p> For one table we take the products $A_0B_0$ and so on in place of the means. How large can $S$ be?</p>"
         },
         {
           "type": "raw",
-          "html": "<p>The reason fits on one line:</p>\n<p>$$A_0B_0+A_0B_1+A_1B_0-A_1B_1=A_0(B_0+B_1)+A_1(B_0-B_1).$$</p>\n<p>One bracket is $0$ and the other is $\\pm2$, so every table gives $2$ or $-2$. Averaging over any mixture of tables gives the <strong>CHSH inequality</strong></p>\n<p>$$|S|\\le 2 .$$</p>\n<p>Both assumptions were used. No pair ever shows all four terms, because each side measures it only once. The four averages come from four different groups of pairs. Measurement independence says that every group is a fair sample of the same mixture. Without it, the table could be chosen to suit the directions, and $S=4$ would be possible.</p>\n\n<h3>What the singlet predicts</h3>\n<p>For the singlet, $E(a,b)=-a\\cdot b$. Below, all four directions lie in one plane, and the averages are the exact predictions. The directions you start with respect the bound. Find some that do not.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "qubit-planes",
           "params": {
-            "widgetId": "w-bell-directions",
-            "title": "Four directions for the singlet",
-            "hint": "drag the four directions; watch each term and the marker for $S$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "bd-svg",
-                "viewBox": "0 0 640 385",
-                "width": 640,
-                "height": 385,
-                "titleText": "Four measurement directions on two circles, the four averages as bars, and S on an axis with the interval from −2 to 2 shaded."
-              },
-              {
-                "kind": "readout",
-                "id": "bd-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"bd-teach\"></div>"
-              }
-            ],
-            "bodyScript": "\n  // Four measurement directions in one plane, the four exact averages for the singlet, and their combination S.\n  const svg = $('#bd-svg'), out = $('#bd-out'), layer = SVG('g', {}); svg.appendChild(layer);\n  const C = [155, 145], RA = 122, RB = 84, BEST = 2 * Math.SQRT2;\n  const at = { a0: 0, a1: 40, b0: 180, b1: 210 };\n  const terms = () => BELL_PAIRS.map(([i, j], k) => BELL_SIGN[k] * bellMean(at['a' + i], at['b' + j]));\n  const total = () => terms().reduce((x, y) => x + y, 0);\n  let best = false;\n  function paint(){\n    layer.innerHTML = '';\n    for(const r of [RA, RB]) layer.appendChild(SVG('circle', { cx: C[0], cy: C[1], r, fill: 'none', stroke: 'var(--line)' }));\n    for(const i of [0, 1]) bellHand(layer, C, RA, at['a' + i], 'a' + i, 'a' + BELL_SUB[i], 'yellow', 'Alice’s direction a' + i, true);\n    for(const j of [0, 1]) bellHand(layer, C, RB, at['b' + j], 'b' + j, 'b' + BELL_SUB[j], 'cyan', 'Bob’s direction b' + j, true);\n    const v = terms(), s = total(), X0 = 500, W = 70;\n    bellText(layer, 330, 40, 'the four terms of S', { 'text-anchor': 'start', fill: 'var(--mute)' });\n    v.forEach((e, k) => {\n      const y = 76 + k * 36, [i, j] = BELL_PAIRS[k];\n      bellText(layer, 418, y + 5, (BELL_SIGN[k] < 0 ? '−' : '') + 'E(a' + BELL_SUB[i] + ', b' + BELL_SUB[j] + ')', { 'text-anchor': 'end' });\n      layer.appendChild(SVG('rect', { x: X0 - W, y: y - 11, width: 2 * W, height: 22, fill: 'var(--inset)' }));\n      layer.appendChild(SVG('rect', { x: X0 + Math.min(0, e) * W, y: y - 11, width: Math.abs(e) * W, height: 22, fill: 'var(--' + (e < 0 ? 'pink' : 'green') + ')' }));\n      layer.appendChild(SVG('line', { x1: X0, y1: y - 14, x2: X0, y2: y + 14, stroke: 'var(--mute)' }));\n      bellText(layer, 628, y + 5, bellNum(e, 2), { 'text-anchor': 'end', 'font-weight': 700 });\n    });\n    const X = bellAxis(layer, 50, 590, 330, 'shaded: what tables fixed in advance can reach');\n    if(best) for(const q of [-BEST, BEST]){\n      layer.appendChild(SVG('line', { x1: X(q), y1: 316, x2: X(q), y2: 344, stroke: 'var(--violet)', 'stroke-width': 3 }));\n      bellText(layer, X(q), 356, (q < 0 ? '−' : '') + '2√2', { fill: 'color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))', 'font-size': 13 });\n    }\n    layer.appendChild(SVG('path', { d: 'M' + X(s) + ' 330l-9 -17h18z', fill: 'var(--orange)' }));\n    bellText(layer, X(s), 306, 'S = ' + bellNum(s, 2), { 'font-size': 16, 'font-weight': 700 });\n    setMathHTML(out, 'Exact prediction: $S=' + bellNum(s, 3).replace('−', '-') + '$. ' + (Math.abs(s) > 2 + 1e-9 ? 'No mixture of tables gives this.' : 'This $S$ alone does not rule tables out.'));\n  }\n  const draw = () => bellKeep(layer, paint);\n  const now = () => '$|S|=' + Math.abs(total()).toFixed(2) + '$.';\n  const goals = MVTeach.targets('#bd-teach', {\n    state: () => at,\n    targets: [\n      { goal: 'Turn the directions until $|S|$ is above $2$.', check: () => Math.abs(total()) > 2 + 1e-9 || now(),\n        hint: 'Three terms should be large with one sign. The fourth, $-E(a_1,b_1)$, should not cancel them.', why: 'These four averages cannot all come from one mixture of tables fixed in advance.' },\n      { goal: 'Now make $|S|$ as large as you can. You are done when it is above $2.828$.', check: () => Math.abs(total()) > 2.828 || now(),\n        hint: 'Try $a_0$ and $a_1$ at a right angle, then place $b_0$ and $b_1$.', why: 'All four terms equal $\\\\pm\\\\tfrac{\\\\sqrt2}2$, with one common sign. Together they make $|S|=2\\\\sqrt2\\\\approx 2.828$.' },\n      { goal: 'Reach $|S|\\\\geq 3$.', impossible: true, check: () => Math.abs(total()) >= 3 || now(),\n        why: 'The singlet stops at $2\\\\sqrt2$. The text below the figure proves it.' },\n    ],\n    onSelect: () => draw(),\n  });\n  bellTurn(svg, layer, C, (key, deg) => { if(at[key] === deg) return; at[key] = deg; goals.update(); if(goals.done[1]) best = true; draw(); });\n  draw();\n"
+            "widgetId": "w-qi-table",
+            "title": "A table of answers",
+            "hint": "press the results of Alice and Bob",
+            "figure": "table"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-bell-directions"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<p>To see where the singlet stops, group the terms as before:</p>\n<p>$$|S|=\\big|a_0\\cdot(b_0+b_1)+a_1\\cdot(b_0-b_1)\\big|\\le |b_0+b_1|+|b_0-b_1| .$$</p>\n<p>The squares of the two lengths on the right add up to $2|b_0|^2+2|b_1|^2=4$. Two non-negative numbers whose squares add up to $4$ have a sum of at most $2\\sqrt2$. So $|S|\\le2\\sqrt2$ for any four directions, in a plane or not. Equality needs $b_0\\perp b_1$, with $a_0$ along $b_0+b_1$ and $a_1$ along $b_0-b_1$, or both reversed. For example, take $a_0,a_1,b_0,b_1$ at $0^\\circ,90^\\circ,225^\\circ,135^\\circ$. Tsirelson (1980) proved the same bound for every shared quantum state and every choice of measurements with results $\\pm1$.</p>\n<div class=\"note\"><strong>A strong correlation is not a violation.</strong> Along equal directions the singlet gives $E=-1$, the strongest correlation there is, and tables with $B=-A$ reproduce it. If Alice's two directions are equal, then $S=2E(a_0,b_0)$ and $|S|\\le2$. A violation needs several directions at once.</div>\n\n<h3>Prediction and sample</h3>\n<p>An experiment does not see $S$. It estimates each of the four averages from finitely many pairs and combines the estimates. Three sources are compared below, each with its exact value of $S$ marked:</p>\n<ul>\n<li>tables dealt in advance, picked evenly from the eight with $S=2$;</li>\n<li>the singlet at $0^\\circ,90^\\circ,225^\\circ,210^\\circ$, which respects the bound;</li>\n<li>the singlet at $0^\\circ,90^\\circ,225^\\circ,135^\\circ$, its best directions.</li>\n</ul>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (CHSH)<strong>.</strong> If the answers are fixed in advance as described, then $|S|\\le2$.</div>\n<p><strong>Proof.</strong> For one table $A_0B_0+A_0B_1+A_1B_0-A_1B_1=A_0(B_0+B_1)+A_1(B_0-B_1)$. One of the two brackets is $0$ and the other one is $\\pm2$. So each table gives $2$ or $-2$, and a mean of such numbers lies between them. If chance plays a part at the measurement, we count this chance as a part of the table. $\\square$</p>\n<p>Both assumptions were used. No pair ever shows all four products, because each side measures only once. The four means come from four groups of pairs. Because of the free choice each group is a fair sample of the same tables.</p>\n<p>And what does the singlet do? By section 5 we have $E(a,b)=-a\\cdot b$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "qubit-planes",
+          "params": {
+            "widgetId": "w-qi-angles",
+            "title": "Four directions",
+            "hint": "choose the directions, as angles from the top",
+            "figure": "angles",
+            "controls": "<div class=\"row\"><label for=\"an-a\">$a_1$</label><input id=\"an-a\" type=\"range\" min=\"0\" max=\"345\" step=\"15\" value=\"90\" aria-label=\"The second direction of Alice\"><span id=\"an-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"an-b\">$b_0$</label><input id=\"an-b\" type=\"range\" min=\"0\" max=\"345\" step=\"15\" value=\"225\" aria-label=\"The first direction of Bob\"><span id=\"an-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"an-c\">$b_1$</label><input id=\"an-c\" type=\"range\" min=\"0\" max=\"345\" step=\"15\" value=\"210\" aria-label=\"The second direction of Bob\"><span id=\"an-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So the singlet can break the bound. Bell found the first such inequality in 1964. If quantum theory is right, at least one of the two assumptions is wrong. The inequality does not say which one. Many physicists draw another conclusion: there is no table, because a result does not exist before the measurement.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Tsirelson 1980)<strong>.</strong> In quantum theory $|S|\\le2\\sqrt2$, for each shared state and all measurements with the results $\\pm1$.</div>\n<p><strong>Proof.</strong> A measurement with the results $\\pm1$ belongs to a matrix $A=A^*$ with $A^2=I$, and the mean of the results is $\\langle\\psi|A|\\psi\\rangle$. (With helping qubits each measurement can be brought to this form.) The matrices of Alice commute with those of Bob. Let $K=A_0B_0+A_0B_1+A_1B_0-A_1B_1$. We multiply out, and all squares are $I$: <p style=\"text-align:center\">$\\displaystyle K^2=4I-(A_0A_1-A_1A_0)(B_0B_1-B_1B_0).$</p> Each of the two brackets makes a vector at most twice as long. So $K^2$ makes it at most $4+2\\cdot2=8$ times as long, and $K$ at most $2\\sqrt2$ times. $\\square$</p>\n<h3>What an experiment sees</h3>\n<p>An experiment does not see $S$ itself. It measures finitely many pairs. Suppose that it takes $n$ pairs for each of the four choices of directions. The figure shows many such experiments for three sources: tables that are taken evenly from the eight with $S=2$; the singlet in directions that keep the bound; and the singlet in its best directions, $0^\\circ$ and $90^\\circ$ for Alice, $225^\\circ$ and $135^\\circ$ for Bob.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
@@ -467,12 +370,24 @@
         },
         {
           "type": "raw",
-          "html": "<p>With $n$ pairs in each of the four groups, the estimate of $S$ has standard deviation</p>\n<p>$$\\sqrt{\\frac{1}{n}\\sum_{i,j}\\big(1-E(a_i,b_j)^2\\big)} ,$$</p>\n<p>which shrinks like $1/\\sqrt n$. The inequality bounds the exact value, not the estimate. A single estimate above $2$ is therefore evidence only when it lies above $2$ by many standard deviations. The dealt tables sit exactly on the bound, so about half of their estimates exceed it however large $n$ is, but by less and less.</p>\n<p>Experiments do find $|S|>2$. In 2015 a group in Delft measured $S=2.42\\pm0.20$ with the two sides too far apart for a signal to pass between them during a measurement, and without discarding pairs that a detector missed. That is only about two standard deviations above $2$. Two experiments with photons the same year met the same conditions and violated a Bell inequality far more clearly, one of them by $11.5$ standard deviations. If the quantum averages are right, no picture satisfying both assumptions can be. The inequality does not say which one fails. It gives no way to signal either: by §5, Alice's own list still tells her nothing about Bob's choice.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The error of one experiment is about $\\sqrt{\\frac1n\\sum(1-E^2)}$, where the sum goes over the four means. For the tables this is $\\frac{1.73}{\\sqrt n}$, and for the singlet in its best directions $\\frac{1.41}{\\sqrt n}$. So a value above $2$ is evidence only if it lies above $2$ by many times the error. About half of the experiments with the tables lie above $2$, however large $n$ is, but by less and less.</p>\n<p>In 2015 a group in Delft found $S=2.42\\pm0.20$. The two sides were too far apart for any signal between them during the measurement, and no pair was left out. This is only twice the error above $2$. In the same year two experiments with light found a much clearer violation under the same conditions. In 2022 Aspect, Clauser and Zeilinger received the Nobel prize for experiments of this kind.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
           "concept": "qi-chsh",
           "html": "<div class=\"quiz\" data-concept=\"qi-chsh\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -485,53 +400,51 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"algorithms\">\n<h2>7. Quantum algorithms: interference and Grover</h2>\n<p>The popular picture — \"a quantum computer tries all inputs at once\" — is misleading. Superposition does evaluate $f$ on every input, but a measurement returns only <em>one</em> random outcome. Speedups come from arranging <strong>interference</strong> so that amplitudes for wrong answers cancel and right answers reinforce before you measure.</p>\n<p><strong>Grover’s search</strong> finds a marked item among $N$ by repeatedly reflecting the state, rotating it toward the target by an angle $2\\theta$ each step, where $\\sin\\theta=1/\\sqrt N$. After $k$ iterations the success probability is $\\sin^2\\!\\big((2k+1)\\theta\\big)$, peaking near $k\\approx\\tfrac\\pi4\\sqrt N$ — a quadratic speedup over the classical $\\Theta(N)$, and provably optimal. <strong>Shor’s algorithm</strong> goes further, factoring integers in polynomial time via quantum period-finding.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 240,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-grover",
-            "svgId": "gr-svg",
-            "outputId": "gr-out",
-            "title": "Grover amplitude amplification",
-            "hint": "step through iterations",
-            "viewBox": "0 0 640 240",
-            "svgTitle": "Grover success probability versus number of iterations",
-            "sliders": [
-              {
-                "id": "gr-k",
-                "outId": "gr-k-lbl",
-                "label": "iterations $k$",
-                "min": 0,
-                "max": 8,
-                "step": 1,
-                "init": 0
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#gr-svg'), out=$('#gr-out');\n  const kk=$('#gr-k'), kL=$('#gr-k-lbl');\n  const N=16, theta=Math.asin(1/Math.sqrt(N));\n  function render(){\n    svg.innerHTML='';\n    const k=Math.round(+kk.value); kL.textContent='Grover iterations k = '+k;\n    const base=170, h=120, x0=70, gap=58, bw=40;\n    const lab=function(x,y,t,col,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':11,fill:col});e.textContent=t;svg.appendChild(e);};\n    svg.appendChild(SVG('line',{x1:50,y1:base,x2:560,y2:base,stroke:'var(--line)'}));\n    let best=0,bestp=0;\n    for(let i=0;i<=8;i++){ const p=Math.pow(Math.sin((2*i+1)*theta),2); if(p>bestp){bestp=p;best=i;}\n      svg.appendChild(SVG('rect',{x:x0+i*gap,y:base-p*h,width:bw,height:p*h,fill:(i===k?'var(--yellow)':'var(--violet)'),'fill-opacity':(i===k?0.85:0.4)}));\n      lab(x0+i*gap+bw/2,base+16,i,'var(--mute)');\n    }\n    lab(300,26,'success probability sin²((2k+1)θ) over Grover iterations  (N = 16)','var(--cyan)');\n    lab(300,base+34,'iterations k','var(--mute)');\n    const p=Math.pow(Math.sin((2*k+1)*theta),2);\n    out.textContent='unstructured search over N = '+N+' items, one marked;  sin θ = 1/√N = '+(1/Math.sqrt(N)).toFixed(4)+'\\n'\n      +'success probability after k = '+k+' iterations:  sin²((2k+1)θ) = '+p.toFixed(4)+'\\n'\n      +'optimal k ≈ (π/4)√N − 1/2 = '+((Math.PI/4)*Math.sqrt(N)-0.5).toFixed(2)+'  → best integer k = '+best+' (P = '+bestp.toFixed(4)+')\\n'\n      +'classical search needs ~N/2 = '+(N/2)+' queries on average; Grover needs Θ(√N) — a quadratic speedup.';\n  }\n  kk.addEventListener('input',render); render();\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-grover"
+          "html": "<section id=\"algorithms\">\n<h2>7. How a quantum computer finds a box</h2>\n<p>There are $N$ closed boxes, and one of them contains a prize. Without quantum theory we must open about half of them. A quantum computer can ask about all boxes in one superposition. But this alone does not help: a measurement then shows one box by pure chance. The amplitudes must first be made large at the right place and small everywhere else.</p>\n<p>Grover (1996) does this with a step that has two halves. The first half changes the sign of the amplitude of the right box. For this the computer asks once whether a box is the right one. The second half replaces each amplitude $x$ by $2m-x$, where $m$ is the mean of all amplitudes: it mirrors them at the mean. The slider goes through the half steps.</p>"
         },
         {
           "type": "raw",
-          "html": "<p class=\"note\">Over-rotation is real: past the optimal $k$ the success probability <em>falls</em> again (the state rotates past the target). For $N=16$ the peak is at $k=3$.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "qubit-planes",
+          "params": {
+            "widgetId": "w-qi-search",
+            "title": "The search of Grover",
+            "hint": "choose the number of boxes and move through the steps",
+            "figure": "search",
+            "controls": "<div class=\"row\" id=\"se-n\" role=\"group\" aria-label=\"The number of boxes\"><span class=\"small\">boxes:</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"8\">$8$</button><button type=\"button\" data-v=\"16\">$16$</button></div><div class=\"row\"><label for=\"se-h\">steps</label><input id=\"se-h\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"0\" aria-label=\"The steps, two halves each\"><span id=\"se-h-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $\\sin\\theta=\\frac1{\\sqrt N}$ with $0\\lt\\theta\\le90^\\circ$. After $k$ steps the chance to find the right box is $\\sin^2\\bigl((2k+1)\\theta\\bigr)$.</div>\n<p><strong>Proof.</strong> All wrong boxes always have equal amplitudes. So the state stays in a plane: $\\cos\\gamma\\,|w\\rangle+\\sin\\gamma\\,|r\\rangle$, where $|r\\rangle$ is the right box and $|w\\rangle$ the even superposition of the wrong ones. At the start $\\gamma=\\theta$. The first half of the step sends $\\gamma$ to $-\\gamma$. The second half is the mirror $2|s\\rangle\\langle s|-I$ at the even superposition $|s\\rangle$ of all boxes, which has the angle $\\theta$. It sends $-\\gamma$ to $2\\theta+\\gamma$. So each step adds $2\\theta$. $\\square$</p>\n<p>The chance is best if $(2k+1)\\theta$ is close to $90^\\circ$. For large $N$ this is at about $k=\\frac\\pi4\\sqrt N$ steps. For a million boxes this makes $785$ questions in place of half a million. Bennett, Bernstein, Brassard and Vazirani showed that no quantum computer can do it with much fewer questions: at least a constant times $\\sqrt N$ are always needed. So “it tries everything at once” is a wrong picture.</p>\n<p>For other problems the gain is much larger. In 1994 Shor found a way to split a number with $n$ digits into its prime factors, with a number of steps that grows like a power of $n$. No such way is known for ordinary computers. But nobody has shown that a quantum computer can solve the hardest problems in <a href=\"./complexity-theory.html#p-np\">NP</a> quickly, and most experts do not expect it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qi-algorithms",
+          "html": "<div class=\"quiz\" data-concept=\"qi-algorithms\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#p-np\">P and NP</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "qi-algorithms",
-          "html": "<div class=\"quiz\" data-concept=\"qi-algorithms\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -544,49 +457,50 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"error-correction\">\n<h2>8. Quantum error correction and stabilizers</h2>\n<p>Quantum information is fragile, and the obstacles are exactly the features above: you cannot clone a state to make backups, and you cannot measure it to check for errors without collapsing it. The escape is to <strong>encode</strong> one logical qubit in several physical ones and measure only joint parities — <em>syndromes</em> — that reveal an error without revealing the data.</p>\n<p>The 3-qubit bit-flip code stores $\\alpha|0\\rangle+\\beta|1\\rangle$ as $\\alpha|000\\rangle+\\beta|111\\rangle$ and uses the <strong>stabilizers</strong> $Z_0Z_1$ and $Z_1Z_2$. Both logical words have even parity, so a syndrome measurement returns $(+1,+1)$ with no error and a distinct pattern for each single bit-flip — locating it without touching $\\alpha,\\beta$. Shor’s 9-qubit code extends this to <em>any</em> single-qubit error, and below a threshold error rate, fault-tolerant computation becomes possible.</p>\n"
+          "html": "<section id=\"error-correction\">\n<h2>8. Repair without looking</h2>\n<p>Qubits are very sensitive. For an ordinary bit we would keep three copies and take a vote. But a qubit cannot be copied, and if we look at it, we change it. Is there no way to protect it?</p>\n<p>There is one! We store $\\alpha|0\\rangle+\\beta|1\\rangle$ in three qubits as $\\alpha|000\\rangle+\\beta|111\\rangle$. This is not three copies; it is one entangled state. An error may now apply $X$ to a qubit, that is, exchange $|0\\rangle$ and $|1\\rangle$ there. We do not ask for the values. We only ask: are the qubits $1$ and $2$ equal? Are the qubits $2$ and $3$ equal?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "qubit-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 210,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-qec",
-            "svgId": "qec-svg",
-            "outputId": "qec-out",
-            "title": "3-qubit bit-flip code: syndrome decoding",
-            "hint": "slide the error location",
-            "viewBox": "0 0 640 210",
-            "svgTitle": "Syndrome measurement locating a single bit-flip error",
-            "sliders": [
-              {
-                "id": "qec-e",
-                "outId": "qec-e-lbl",
-                "label": "error location (0=none, 1–3 = qubit)",
-                "min": 0,
-                "max": 3,
-                "step": 1,
-                "init": 0
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#qec-svg'), out=$('#qec-out');\n  const ev=$('#qec-e'), evL=$('#qec-e-lbl');\n  let err=-1; // -1 none, else flipped qubit index\n  function syndrome(e){ // returns [s01, s12] in {+1,-1}; bit-flip on qubit e flips physical bits\n    const flip=[0,0,0]; if(e>=0) flip[e]=1;\n    const s01=(flip[0]^flip[1])?-1:1;\n    const s12=(flip[1]^flip[2])?-1:1;\n    return [s01,s12];\n  }\n  function diagnose(s){ const a=s[0],b=s[1];\n    if(a===1&&b===1) return -1; if(a===-1&&b===1) return 0; if(a===-1&&b===-1) return 1; return 2; }\n  function render(){\n    svg.innerHTML='';\n    err=Math.round(+ev.value)-1; // 0->none(-1), 1->q0, 2->q1, 3->q2\n    evL.textContent = (err<0?'error: none':'error: bit-flip on q'+err);\n    const lab=function(x,y,t,col,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':13,fill:col});e.textContent=t;svg.appendChild(e);};\n    const xs=[160,320,480], y=110;\n    for(let i=0;i<3;i++){\n      const flipped=(err===i);\n      svg.appendChild(SVG('circle',{cx:xs[i],cy:y,r:26,fill:flipped?'var(--pink)':'var(--panel2)',stroke:flipped?'var(--pink)':'var(--cyan)','stroke-width':2}));\n      lab(xs[i],y+5,'q'+i,'var(--ink)'); lab(xs[i],y-40,flipped?'flipped':'ok',flipped?'var(--pink)':'var(--mute)');\n    }\n    const s=syndrome(err), diag=diagnose(s);\n    lab(240,180,'Z₀Z₁ = '+(s[0]>0?'+1':'−1'),'var(--yellow)');\n    lab(400,180,'Z₁Z₂ = '+(s[1]>0?'+1':'−1'),'var(--yellow)');\n    out.textContent='logical qubit encoded as  α|000⟩ + β|111⟩  (3-qubit bit-flip code)\\n'\n      +'syndrome  (Z₀Z₁, Z₁Z₂) = ('+(s[0]>0?'+1':'−1')+', '+(s[1]>0?'+1':'−1')+')\\n'\n      +(err<0 ? 'diagnosis: no error detected — logical state intact.'\n             : 'diagnosis: bit-flip on qubit '+diag+' → reapply X on q'+diag+' to correct. Logical α,β never measured, so the superposition survives.');\n  }\n  ev.addEventListener('input',render); render();\n"
+            "widgetId": "w-qi-code",
+            "title": "Three qubits and two checks",
+            "hint": "press the qubits that the error flips",
+            "figure": "code"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-qec"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If at most one of the three qubits is flipped, the two checks show which one, and the repair gives back $\\alpha|000\\rangle+\\beta|111\\rangle$. The checks do not change the state, and they say nothing about $\\alpha$ and $\\beta$.</div>\n<p><strong>Proof.</strong> After the error both parts of the state have the same answers to the two questions. For example, if qubit $2$ is flipped, we have $\\alpha|010\\rangle+\\beta|101\\rangle$, and in both parts the neighbours are different, twice. So the answer is certain, whatever $\\alpha$ and $\\beta$ are, and a measurement with a certain answer does not change the state. The four cases (no error, or one of the three qubits) give four different pairs of answers. $\\square$</p>\n<p>In the language of section 6, the checks measure the matrices $Z_1Z_2$ and $Z_2Z_3$. They are called <strong>stabilizers</strong>, because the stored states do not change under them. The same idea stands behind the <a href=\"./coding-theory.html#linear\">linear codes</a> for ordinary bits.</p>\n<h3>Small errors and other errors</h3>\n<p>A real error is mostly not a full flip but a small turn, such as $\\cos\\varepsilon\\,I+i\\sin\\varepsilon\\,X$ on the first qubit. Then there are infinitely many possible errors! But the checks solve this, too. With the chance $\\cos^2\\varepsilon$ they answer “no error”, and then the state <em>is</em> the old one. With the chance $\\sin^2\\varepsilon$ they answer “qubit $1$”, and then it is a full flip. The measurement makes the error whole.</p>\n<p>The code with three qubits does not notice the error $Z$, which changes the sign of $\\beta$. Shor (1995) combined two codes of this kind to one with nine qubits, and it repairs each error in one qubit. Seven qubits are enough (Steane 1996), and even five, but not four. And if each gate makes errors rarely enough, one can compute as long as one likes, with repairs all the time. This is the <strong>threshold theorem</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qi-error-correction",
+          "html": "<div class=\"quiz\" data-concept=\"qi-error-correction\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./coding-theory.html#linear\">Linear codes: generator, parity-check, syndrome</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "qi-error-correction",
-          "html": "<div class=\"quiz\" data-concept=\"qi-error-correction\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -599,10 +513,17 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<p>Quantum information sits where linear algebra, probability, complexity, and physics meet. The open frontiers are practical: building enough physical qubits to get one reliable logical qubit (the error-correction threshold), finding algorithms with provable speedups beyond the known families, and pinning down where the quantum/classical boundary really lies for computation.</p>\n<ul>\n<li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — Hilbert spaces</a> — state vectors, inner products, and unitary/self-adjoint operators are the entire arena.</li>\n<li><a href=\"./complexity-theory.html#p-np\">Complexity theory — P and NP</a> — the class BQP and the question of where quantum speedups can and cannot exist.</li>\n<li><a href=\"./coding-theory.html#linear\">Coding theory — linear codes</a> — stabilizer codes are the quantum analogue of classical linear codes, with parity checks becoming syndromes.</li>\n<li><a href=\"./information-theory.html#entropy\">Information theory — Shannon entropy</a> — von Neumann entropy $S(\\rho)$ generalizes it and quantifies entanglement.</li>\n<li><a href=\"./representation-theory.html#def\">Representation theory — group representations</a> — single-qubit gates are the group $U(2)$ acting on $\\mathbb{C}^2$.</li>\n</ul>\n</section>\n"
+          "html": "<section id=\"connections\">\n<h2>9. Where to go next</h2>\n<ul>\n<li>The spaces and matrices behind the qubits: <a href=\"./functional-analysis.html\">functional analysis</a>.</li>\n<li>How a quantum state moves in time: <a href=\"./schrodinger-equation.html\">the equation of Schrödinger</a>.</li>\n<li>What is hard for computers: <a href=\"./complexity-theory.html\">complexity theory</a>.</li>\n<li>Codes for ordinary bits: <a href=\"./coding-theory.html\">coding theory</a>.</li>\n<li>Bits, chance and entropy: <a href=\"./information-theory.html\">information theory</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
-  ],
-  "helpers": "// Shared by the Bell-pair figures: SVG text, a tappable mark that keeps the keyboard\n// focus when its owner redraws, the singlet's probabilities, and the axis for S.\nconst BELL_PAIRS = [[0, 0], [0, 1], [1, 0], [1, 1]];   // (i, j) for Alice's direction i and Bob's direction j\nconst BELL_SIGN = [1, 1, 1, -1];                       // how each average enters S\nconst BELL_SUB = '₀₁';\nfunction bellNum(v, d){ const s = Math.abs(v).toFixed(d); return (v < 0 && +s !== 0 ? '−' : '') + s; }\nfunction bellText(layer, x, y, s, attrs){\n  const t = SVG('text', Object.assign({ x, y, 'font-size': 14, 'text-anchor': 'middle' }, attrs || {}));\n  t.textContent = s; layer.appendChild(t); return t;\n}\nfunction bellKeep(layer, draw){   // redraw, then give the focus back to the mark that had it\n  const on = document.activeElement, key = on && layer.contains(on) ? on.getAttribute('data-key') : null;\n  draw();\n  const again = key && layer.querySelector('[data-key=\"' + key + '\"]');\n  if(again) again.focus({ preventScroll: true });\n}\n// The Born rule on (|01> - |10>)/sqrt 2, for directions at angles a and b (degrees) from |0> in one\n// plane of the Bloch sphere: the state for result +1 at angle t is cos(t/2)|0> + sin(t/2)|1>.\nfunction bellJoint(a, b){\n  const state = (deg, r) => { const h = deg * Math.PI / 360; return r > 0 ? [Math.cos(h), Math.sin(h)] : [-Math.sin(h), Math.cos(h)]; };\n  const p = (x, y) => { const u = state(a, x), v = state(b, y); return (u[0] * v[1] - u[1] * v[0]) ** 2 / 2; };\n  return { pp: p(1, 1), pm: p(1, -1), mp: p(-1, 1), mm: p(-1, -1) };\n}\nfunction bellMean(a, b){ const p = bellJoint(a, b); return p.pp + p.mm - p.pm - p.mp; }\n// Drag marks (data-key, data-cx, data-cy: the centre they turn about) to an angle from \"up\", clockwise, in steps of 5 degrees.\nfunction bellTurn(svg, layer, centre, set){\n  dragSurface(svg);\n  let held = null;\n  svg.addEventListener('pointerdown', (e) => {\n    const h = e.target.closest('[data-turn]'); if(!h) return;\n    held = h.getAttribute('data-key'); h.focus({ preventScroll: true }); svg.setPointerCapture(e.pointerId); e.preventDefault();\n  });\n  svg.addEventListener('pointermove', (e) => {\n    if(!held) return;\n    const m = svg.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);\n    const deg = Math.atan2(p.x - centre[0], centre[1] - p.y) * 180 / Math.PI;\n    set(held, (Math.round(deg / 5) * 5 + 360) % 360);\n  });\n  const end = () => { held = null; };\n  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);\n  svg.addEventListener('keydown', (e) => {\n    const h = e.target.closest('[data-turn]'), by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];\n    if(!h || !by) return;\n    e.preventDefault(); set(h.getAttribute('data-key'), (+h.getAttribute('aria-valuenow') + by + 360) % 360);\n  });\n}\n// A direction: a line from the centre to a round handle with its name in it.\nfunction bellHand(layer, c, r, deg, key, name, hue, who, turns){\n  const t = deg * Math.PI / 180, x = c[0] + r * Math.sin(t), y = c[1] - r * Math.cos(t);\n  layer.appendChild(SVG('line', { x1: c[0], y1: c[1], x2: x, y2: y, stroke: 'var(--' + hue + ')', 'stroke-width': 2.5 }));\n  const g = SVG('g', turns ? { class: 'mv-hit', 'data-turn': '', 'data-key': key, tabindex: 0, role: 'slider', 'aria-label': who, 'aria-valuemin': 0, 'aria-valuemax': 355, 'aria-valuenow': deg, 'aria-valuetext': deg + ' degrees', style: 'cursor:grab' } : {});\n  g.appendChild(SVG('circle', { cx: x, cy: y, r: 14, fill: 'var(--' + hue + ')' }));\n  if(turns) g.appendChild(SVG('circle', { cx: x, cy: y, r: 18, class: 'mv-ring', fill: 'none' }));\n  bellText(g, x, y + 5, name, { fill: 'var(--on-accent)', 'font-weight': 700 });\n  layer.appendChild(g);\n}\n// The axis for S from -4 to 4, with the values from -2 to 2 shaded. The caption sits `drop` below. Returns the map from S to x.\nfunction bellAxis(layer, x0, x1, y, caption, drop){\n  const X = (s) => x0 + (s + 4) / 8 * (x1 - x0);\n  layer.appendChild(SVG('rect', { x: X(-2), y: y - 9, width: X(2) - X(-2), height: 18, fill: 'color-mix(in srgb, var(--mute) 26%, transparent)' }));\n  layer.appendChild(SVG('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: 'var(--mute)' }));\n  for(let s = -4; s <= 4; s++){\n    layer.appendChild(SVG('line', { x1: X(s), y1: y - (s % 2 ? 4 : 9), x2: X(s), y2: y + (s % 2 ? 4 : 9), stroke: 'var(--mute)' }));\n    if(s % 2 === 0) bellText(layer, X(s), y + 26, bellNum(s, 0), { fill: 'var(--mute)', 'font-size': 13 });\n  }\n  bellText(layer, x0, y + (drop || 48), caption, { 'text-anchor': 'start', fill: 'var(--mute)', 'font-size': 13 });\n  return X;\n}"
+  ]
 }
