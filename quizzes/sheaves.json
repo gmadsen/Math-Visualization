@@ -6,70 +6,71 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A presheaf of sets on $X$ is, by definition:",
+          "q": "$F$ is a presheaf and $V\\subseteq U$. Which map belongs to $F$?",
           "choices": [
-            "a covariant functor $\\mathrm{Open}(X) \\to \\mathsf{Set}$",
-            "a contravariant functor $\\mathrm{Open}(X) \\to \\mathsf{Set}$, i.e. a functor $\\mathrm{Open}(X)^{\\mathrm{op}} \\to \\mathsf{Set}$",
-            "a sheaf on $X$ satisfying the equalizer condition",
-            "a presheaf on the one-point compactification of $X$"
+            "$F(U)\\to V$",
+            "$F(V)\\to F(U)$",
+            "$F(U)\\to F(V)$",
+            "Both $F(U)\\to F(V)$ and $F(V)\\to F(U)$"
           ],
-          "answer": 1,
-          "explain": "Restriction $F(U) \\to F(V)$ for $V \\subseteq U$ reverses the inclusion arrow $V \\hookrightarrow U$, which is exactly contravariance. Equivalently, a presheaf is a functor out of $\\mathrm{Open}(X)^{\\mathrm{op}}$."
+          "answer": 2,
+          "explain": "We restrict from the larger set to the smaller one."
         },
         {
           "type": "mcq",
-          "q": "For a presheaf $F$ and opens $W \\subseteq V \\subseteq U$, functoriality demands:",
+          "q": "Which rule does not give a presheaf on $\\mathbb R$ with the usual restriction of functions?",
           "choices": [
-            "$\\rho^U_W = \\rho^V_W \\circ \\rho^U_V$",
-            "$\\rho^U_W = \\rho^U_V \\circ \\rho^V_W$",
-            "$\\rho^U_W = \\rho^U_V + \\rho^V_W$",
-            "$\\rho^U_W$ depends only on $U$, not on $V$ or $W$"
+            "$U\\mapsto$ functions on $U$ that have a zero in $U$",
+            "$U\\mapsto$ bounded functions on $U$",
+            "$U\\mapsto$ constant functions on $U$",
+            "$U\\mapsto$ differentiable functions on $U$"
           ],
           "answer": 0,
-          "explain": "Restricting to $W$ in one shot must equal: restrict to $V$ first, then to $W$. This is the composition law of the contravariant functor, $\\rho^U_W = \\rho^V_W \\circ \\rho^U_V$."
+          "explain": "If we restrict to a smaller set, the zero may be lost. The other three properties survive restriction.",
+          "hint": "Which property can be lost if the set becomes smaller?"
         },
         {
           "type": "numeric",
-          "q": "How many morphisms are there in $\\mathrm{Open}(X)$ from $V$ to $U$ when $V \\subseteq U$ and $V \\ne U$?",
-          "answer": 1,
+          "q": "$F$ is the constant presheaf with the group $\\mathbb Z/5$ on $\\mathbb R$. How many elements has $F\\bigl((0,1)\\cup(2,3)\\bigr)$?",
+          "answer": 5,
           "tol": 0.000001,
-          "explain": "$\\mathrm{Open}(X)$ is a poset viewed as a category: there is exactly one morphism $V \\to U$ when $V \\subseteq U$, and none otherwise."
+          "explain": "The constant presheaf gives the same group to every nonempty open set."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Morphisms of presheaves $\\varphi\\colon F \\to G$ are exactly:",
+          "q": "$W\\subseteq V\\subseteq U$, and $s,t\\in F(U)$ have the same restriction to $V$. What follows for any presheaf $F$?",
           "choices": [
-            "maps $\\varphi_X\\colon F(X) \\to G(X)$ on global sections",
-            "maps on stalks $\\varphi_x\\colon F_x \\to G_x$ for every $x \\in X$",
-            "natural transformations of the underlying functors $\\mathrm{Open}(X)^{\\mathrm{op}} \\to \\mathsf{Set}$, i.e. families $\\varphi_U\\colon F(U) \\to G(U)$ commuting with restriction",
-            "continuous maps of étalé spaces"
+            "$s=t$",
+            "Nothing",
+            "$s|_W\\ne t|_W$",
+            "$s|_W=t|_W$"
           ],
-          "answer": 2,
-          "hint": "Natural transformations commute with every restriction map.",
-          "explain": "Presheaves are functors, so their morphisms are natural transformations: one map per open, with squares $F(U) \\to G(U) \\to G(V)$ equal to $F(U) \\to F(V) \\to G(V)$. Stalk maps are induced, not defining."
+          "answer": 3,
+          "explain": "$s|_W=(s|_V)|_W=(t|_V)|_W=t|_W$.",
+          "hint": "Restrict in two steps."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is NOT a presheaf on $\\mathbb{R}$ (with its usual topology)?",
+          "q": "$F$ and $G$ are presheaves of abelian groups. For which rule are there always natural restriction maps?",
           "choices": [
-            "$U \\mapsto C^0(U, \\mathbb{R})$, continuous real-valued functions",
-            "$U \\mapsto \\{\\text{bounded continuous } f\\colon U \\to \\mathbb{R}\\}$",
-            "$U \\mapsto \\mathbb{Z}$ for every nonempty $U$, with all restrictions the identity",
-            "$U \\mapsto \\pi_0(U)$, the set of connected components, with inclusion-induced maps $\\pi_0(U) \\to \\pi_0(V)$ for $V \\subseteq U$"
+            "$U\\mapsto F(X\\smallsetminus\\overline U)$",
+            "$U\\mapsto F(U)\\oplus G(U)$",
+            "$U\\mapsto\\operatorname{Hom}(F(U),G(U))$",
+            "$U\\mapsto\\operatorname{Hom}(F(U),\\mathbb Z)$"
           ],
-          "answer": 3,
-          "hint": "Look for an assignment not functorial under restriction.",
-          "explain": "An inclusion $V \\hookrightarrow U$ induces a map $\\pi_0(V) \\to \\pi_0(U)$ (send a component of $V$ to the component of $U$ containing it), going the WRONG way for a presheaf. So $U \\mapsto \\pi_0(U)$ is naturally a covariant functor on $\\mathrm{Open}(X)$, not a presheaf. The other three are presheaves (the bounded one fails to be a sheaf, but is still a presheaf)."
+          "answer": 1,
+          "explain": "We restrict both parts. For homomorphisms out of $F(U)$ the map $F(U)\\to F(V)$ points in the wrong direction. The set $X\\smallsetminus\\overline U$ grows if $U$ shrinks.",
+          "hint": "Try to write down the map from $U$ to $V$."
         },
         {
           "type": "numeric",
-          "q": "Let $X$ be a space with $|\\mathrm{Open}(X)| = 3$ (e.g. $X = \\{a,b\\}$ with topology $\\{\\emptyset, \\{a\\}, X\\}$). A presheaf of sets picks a set $F(U)$ for each open and a restriction for each inclusion. How many non-identity inclusions $V \\subsetneq U$ are there in this $\\mathrm{Open}(X)$? (These are the non-trivial restrictions you must specify.)",
-          "answer": 3,
+          "q": "$X$ has two points, and all its subsets are open. How many restriction maps between two different open sets belong to a presheaf on $X$?",
+          "answer": 5,
           "tol": 0.000001,
-          "hint": "A presheaf of sets is just a functor into Set.",
-          "explain": "The three opens are $\\emptyset \\subsetneq \\{a\\} \\subsetneq X$. Strict inclusions: $\\emptyset \\subsetneq \\{a\\}$, $\\emptyset \\subsetneq X$, and $\\{a\\} \\subsetneq X$ — three in total."
+          "explain": "The open sets are $\\varnothing,\\{a\\},\\{b\\},X$. The inclusions are $\\varnothing$ in the three others, and $\\{a\\},\\{b\\}$ in $X$.",
+          "hint": "Count the pairs $V\\subsetneq U$."
         }
       ]
     },
@@ -78,70 +79,66 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A presheaf $F$ on $X$ is a sheaf iff, for every open $U \\subseteq X$ and every open cover $U = \\bigcup_i U_i$:",
+          "q": "Which axiom fails for bounded continuous functions on $\\mathbb R$?",
           "choices": [
-            "the restriction maps $F(U)\\to F(U_i)$ are all surjective",
-            "the diagram $F(U)\\to \\prod_i F(U_i)\\rightrightarrows \\prod_{i,j} F(U_i\\cap U_j)$ is an equalizer",
-            "$F(U) = \\bigoplus_i F(U_i)$",
-            "the stalks $F_x$ all agree for $x\\in U$"
+            "Locality",
+            "Gluing",
+            "Both",
+            "None"
           ],
           "answer": 1,
-          "explain": "The sheaf axiom packages locality (injectivity on $F(U)\\to\\prod F(U_i)$) and gluing (compatible families lift) as the equalizer condition."
+          "explain": "Two functions that agree on a cover are equal. But bounded pieces can have a common function that is not bounded."
         },
         {
           "type": "mcq",
-          "q": "Let $B$ be the presheaf on $\\mathbb{R}$ with $B(U) = \\{$bounded continuous $f\\colon U\\to\\mathbb{R}\\}$. Which sheaf axiom does $B$ fail?",
+          "q": "$F$ is a sheaf, and $s,t\\in F(U)$ agree on each set of an open cover of $U$. What follows?",
           "choices": [
-            "locality (separation)",
-            "gluing (existence)",
-            "functoriality of restriction",
-            "$B(\\emptyset)$ is not terminal"
+            "$s$ and $t$ are $0$.",
+            "$s$ and $t$ agree only on the overlaps.",
+            "$s$ and $t$ can be glued to a third section.",
+            "$s=t$"
           ],
-          "answer": 1,
-          "explain": "Bounded functions glue to an unbounded function: on $\\mathbb{R} = \\bigcup_n (-n,n)$ the compatible family $f_n(x)=x$ has no bounded global lift, so gluing fails."
+          "answer": 3,
+          "explain": "This is the axiom of locality."
         },
         {
           "type": "numeric",
-          "q": "For a sheaf of abelian groups $F$, what is $|F(\\emptyset)|$? (Enter the size of the underlying set.)",
-          "answer": 1,
+          "q": "$X$ has two points, and all its subsets are open. $F$ is a sheaf with $4$ sections over $\\{a\\}$ and $5$ sections over $\\{b\\}$. How many global sections has $F$?",
+          "answer": 20,
           "tol": 0.000001,
-          "explain": "The empty cover of $\\emptyset$ forces $F(\\emptyset)$ to be the terminal object of the target category — for abelian groups, the zero group $\\{0\\}$, which has $1$ element."
+          "explain": "The two points do not meet, so every pair of sections glues in exactly one way.",
+          "hint": "Is there a condition on the overlap?"
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Consider the constant presheaf $\\underline{\\mathbb{Z}}^{\\mathrm{pre}}$ on a disconnected space $X = U_1 \\sqcup U_2$ assigning $\\mathbb{Z}$ to every non-empty open. Its sheafification $\\underline{\\mathbb{Z}}$ satisfies $\\underline{\\mathbb{Z}}(X) \\cong$ :",
-          "choices": [
-            "$\\mathbb{Z}$",
-            "$\\mathbb{Z} \\times \\mathbb{Z}$",
-            "$0$",
-            "$\\mathbb{Z}[x]$"
-          ],
-          "answer": 1,
-          "hint": "Disconnected opens fail gluing for the constant presheaf.",
-          "explain": "On $X = U_1 \\sqcup U_2$ the sheaf condition forces $F(X) \\cong F(U_1)\\times F(U_2)$ because $\\{U_1,U_2\\}$ is a cover with $U_1\\cap U_2=\\emptyset$. The constant presheaf assigned $\\mathbb{Z}$ to $X$, but its sheafification assigns $\\mathbb{Z}\\times\\mathbb{Z}$, showing constant presheaf $\\neq$ constant sheaf on disconnected spaces."
+          "type": "numeric",
+          "q": "$F$ is the sheaf of functions with values in $\\{0,1,2\\}$ that are constant near each point. How many sections has it over $(0,1)\\cup(1,2)\\cup(2,3)\\cup(5,6)$?",
+          "answer": 81,
+          "tol": 0.000001,
+          "explain": "The set has four connected parts, and on each of them there are three choices: $3^4$.",
+          "hint": "On which sets must the function be constant?"
         },
         {
           "type": "mcq",
-          "q": "Which is the correct order of steps in verifying the equalizer condition for the sheaf $\\mathcal{O}_X$ of holomorphic functions on a Riemann surface?",
+          "q": "$F$ is a sheaf, $U=U_1\\cup U_2$. Which description of $F(U)$ is right?",
           "choices": [
-            "Gluing → Locality → Functoriality",
-            "Functoriality → Gluing → Locality",
-            "Locality (injectivity of $e$) first — if $f|_{U_i}=g|_{U_i}$ for all $i$ then $f=g$ — then Gluing (surjectivity onto the equalizer) — a compatible family $(f_i)$ extends to $f\\in\\mathcal{O}(U)$",
-            "Gluing first, then Locality, then the empty-set check"
+            "All pairs in $F(U_1)\\times F(U_2)$",
+            "All pairs $(s_1,s_2)$ with the same restriction to $U_1\\cap U_2$",
+            "All sections in $F(U_1\\cap U_2)$",
+            "All sections in $F(U_1)$ that extend to $U_2$"
           ],
-          "answer": 2,
-          "hint": "Verify equalizer: identity of sections on overlaps, then glue.",
-          "explain": "The standard verification separates into two parts matching the two parts of the equalizer: first prove $e:F(U)\\to\\prod F(U_i)$ is injective (locality/separation), then prove every element of the equalizer is in the image (gluing/descent)."
+          "answer": 1,
+          "explain": "Gluing gives a section for each such pair, and locality says that there is only one. In the last answer the extension is missing: there may be several.",
+          "hint": "Use both axioms."
         },
         {
           "type": "numeric",
-          "q": "Let $F$ be the skyscraper sheaf at $x\\in X$ with stalk $\\mathbb{Z}/5\\mathbb{Z}$. For any open $U$ not containing $x$, $|F(U)|$ equals what?",
+          "q": "$F$ is a sheaf of sets. How many elements has $F(\\varnothing)$?",
           "answer": 1,
           "tol": 0.000001,
-          "hint": "Skyscraper sheaf assigns the singleton to any open missing $x$.",
-          "explain": "A skyscraper sheaf assigns the trivial group (of size $1$) to every open set not containing the base point $x$, and the stalk group $\\mathbb{Z}/5\\mathbb{Z}$ to every open containing $x$."
+          "explain": "The empty cover of $\\varnothing$ gives no condition and no pieces. So there is exactly one way to glue.",
+          "hint": "Which cover of $\\varnothing$ has no sets?"
         }
       ]
     },
@@ -150,70 +147,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The stalk $F_x$ of a sheaf at $x\\in X$ is defined as:",
+          "q": "When do two functions $f$ and $g$ have the same germ at $x$?",
           "choices": [
-            "$F(\\{x\\})$",
-            "$\\bigoplus_{x\\in U} F(U)$",
-            "$\\varinjlim_{x\\in U} F(U)$, filtered over open neighborhoods of $x$",
-            "$\\varprojlim_{x\\in U} F(U)$"
+            "If $f(x)=g(x)$",
+            "If all their derivatives at $x$ are equal",
+            "If they are equal on every neighbourhood of $x$ on which both are defined",
+            "If they are equal on some neighbourhood of $x$"
           ],
-          "answer": 2,
-          "explain": "A germ at $x$ is an equivalence class $[(U,s)]$ of a section on some open neighborhood, modulo agreement on smaller neighborhoods — exactly the filtered colimit $\\varinjlim_{x\\in U} F(U)$."
+          "answer": 3,
+          "explain": "One neighbourhood is enough, and it may be very small."
         },
         {
           "type": "mcq",
-          "q": "For a sheaf $F$ and sections $s,t\\in F(U)$ with $s_x = t_x$ for every $x\\in U$, which conclusion holds?",
+          "q": "$F$ is the skyscraper sheaf with the group $\\mathbb Z$ at the point $0$ of $\\mathbb R$. What is its stalk at $1$?",
           "choices": [
-            "$s = t$",
-            "$s$ and $t$ need not agree, only their germs do",
-            "$s = t$ only if $U$ is connected",
-            "$s = t$ only if $F$ is a sheaf of abelian groups"
+            "$0$",
+            "$\\mathbb Z$",
+            "$\\mathbb Z^2$",
+            "It is not defined."
           ],
           "answer": 0,
-          "explain": "Agreement on all stalks produces an open cover on which $s$ and $t$ coincide; the sheaf's locality axiom then forces $s = t$ on $U$."
+          "explain": "Small neighbourhoods of $1$ do not contain $0$, and there $F$ is $0$."
         },
         {
-          "type": "numeric",
-          "q": "On a scheme $X = \\operatorname{Spec}\\,R$, the stalk of $\\mathcal{O}_X$ at the prime $\\mathfrak{p}$ is $R_{\\mathfrak{p}}$. For $R = \\mathbb{Z}$ and $\\mathfrak{p} = (5)$, what is the residue field $R_{\\mathfrak{p}}/\\mathfrak{p}R_{\\mathfrak{p}}$'s characteristic?",
-          "answer": 5,
-          "tol": 0.000001,
-          "explain": "$\\mathbb{Z}_{(5)}/5\\mathbb{Z}_{(5)} = \\mathbb{F}_5$, the residue field at the prime $(5)$, which has characteristic $5$."
+          "type": "mcq",
+          "q": "$F$ is a sheaf, and two global sections have the same germ at every point. What follows?",
+          "choices": [
+            "They are equal near one point, but perhaps not everywhere.",
+            "They have different restrictions to small sets.",
+            "They are equal.",
+            "Nothing without further conditions"
+          ],
+          "answer": 2,
+          "explain": "Each point has a neighbourhood on which they agree. These neighbourhoods cover $X$, so locality applies."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "A morphism $\\varphi:F\\to G$ of sheaves on $X$ is an isomorphism if and only if:",
+          "q": "Two holomorphic functions on a connected open set $U\\subseteq\\mathbb C$ have the same germ at one point of $U$. What follows?",
           "choices": [
-            "$\\varphi(U):F(U)\\to G(U)$ is an isomorphism for every open $U$",
-            "$\\varphi$ is injective and surjective as a natural transformation on opens",
-            "the induced map on stalks $\\varphi_x:F_x\\to G_x$ is an isomorphism for every $x\\in X$",
-            "$\\varphi(X):F(X)\\to G(X)$ is an isomorphism"
+            "They are both constant.",
+            "They are equal only near this point.",
+            "They are equal on $U$.",
+            "Their difference has exactly one zero."
           ],
           "answer": 2,
-          "hint": "Stalk-wise isomorphism is equivalent to being a sheaf iso.",
-          "explain": "For sheaves, a morphism is an isomorphism iff it is an isomorphism on all stalks. This fails for presheaves — the key point is that sheafification preserves stalks, so stalk-wise data is the correct local invariant."
-        },
-        {
-          "type": "numeric",
-          "q": "For $\\mathcal{O}_{\\mathbb{C},0}$ the stalk of holomorphic functions at $0\\in\\mathbb{C}$, the function $f(z)=z^3+2z$ has germ $[(U,f)]$ at $0$. What is the value of this germ evaluated at $z=0$, i.e., $f(0)$?",
-          "answer": 0,
-          "tol": 0.000001,
-          "hint": "The germ of $z^3 + 2z$ at $0$ has value $0$.",
-          "explain": "$f(0) = 0^3 + 2\\cdot 0 = 0$. The germ encodes all local data of $f$ near $0$, including $f(0)=0$."
+          "explain": "This is the identity theorem. For smooth functions it is false.",
+          "hint": "A germ of a holomorphic function is a power series."
         },
         {
           "type": "mcq",
-          "q": "The étalé space $\\acute{E}t(F)$ of a sheaf $F$ is constructed so that sections of $F$ over $U$ correspond bijectively to:",
+          "q": "$F$ is a presheaf with a section $s\\ne0$ over $X$, and all germs of $s$ are $0$. What can we say?",
           "choices": [
-            "all continuous maps $U\\to\\acute{E}t(F)$",
-            "continuous sections $s:U\\to\\acute{E}t(F)$ of the projection $\\pi:\\acute{E}t(F)\\to X$",
-            "open subsets of $\\acute{E}t(F)$ lying over $U$",
-            "locally constant maps $U\\to\\bigsqcup_{x\\in U}F_x$"
+            "$F$ does not satisfy locality.",
+            "$F$ does not satisfy gluing.",
+            "This cannot happen.",
+            "All stalks of $F$ are $0$."
           ],
-          "answer": 1,
-          "hint": "Etale space sections are continuous local sections over $U$.",
-          "explain": "The étalé (or étale) space is $\\acute{E}t(F)=\\bigsqcup_{x\\in X}F_x$ topologized so that $F(U)\\cong\\{$continuous sections of $\\pi$ over $U\\}$. This is the sheaf-of-sections construction and underpins the equivalence between sheaves and étalé bundles."
+          "answer": 0,
+          "explain": "$X$ is covered by sets on which $s$ is equal to $0$. With locality we would have $s=0$.",
+          "hint": "Compare $s$ with the section $0$ on small sets."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\mathcal O$ is the sheaf of holomorphic functions on $\\mathbb C$. Which germ at $0$ has no inverse in the stalk $\\mathcal O_0$?",
+          "choices": [
+            "$e^z$",
+            "$1+z$",
+            "$\\cos z$",
+            "$\\sin z$"
+          ],
+          "answer": 3,
+          "explain": "$\\sin0=0$, so $\\frac1{\\sin z}$ is not holomorphic at $0$. The others have the value $1$ at $0$.",
+          "hint": "Look at the values at $0$."
         }
       ]
     },
@@ -222,70 +229,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a morphism $\\varphi\\colon F \\to G$ of sheaves on $X$, which stalk criterion is correct?",
+          "q": "$\\varphi:F\\to G$ is a morphism of sheaves, and all maps on stalks are bijective. What follows?",
           "choices": [
-            "$\\varphi$ is injective $\\iff$ $\\varphi_U\\colon F(U) \\to G(U)$ is injective for every open $U$, which is equivalent to $\\varphi_x\\colon F_x \\to G_x$ being injective for every $x$",
-            "$\\varphi$ is surjective $\\iff$ $\\varphi_U\\colon F(U) \\to G(U)$ is surjective for every open $U$",
-            "$\\varphi$ is a monomorphism $\\iff$ there exists some open $U$ with $\\varphi_U$ injective",
-            "stalk maps carry no information about $\\varphi$"
+            "$\\varphi_X$ is surjective, but perhaps not injective.",
+            "$\\varphi$ is an isomorphism.",
+            "$F$ and $G$ are constant sheaves.",
+            "Nothing about global sections"
           ],
-          "answer": 0,
-          "explain": "Monomorphisms in $\\mathsf{Sh}(X)$ coincide with sectionwise injective, equivalently stalkwise injective. Epimorphisms are stalkwise surjective but NOT sectionwise surjective in general — that asymmetry is the seed of sheaf cohomology."
+          "answer": 1,
+          "explain": "Local lifts exist and are unique, so they glue."
         },
         {
           "type": "mcq",
-          "q": "On $X = \\mathbb{C}^\\times$, consider $\\exp\\colon \\mathcal{O}_X \\to \\mathcal{O}_X^\\times$ sending $f \\mapsto e^f$. This map is:",
+          "q": "$\\varphi:F\\to G$ is surjective on all stalks. What do we know about a section $t\\in G(X)$?",
           "choices": [
-            "stalkwise surjective but not globally surjective; the global section $z \\in \\mathcal{O}_X^\\times(X)$ is not in the image of $\\exp_X$",
-            "stalkwise surjective and globally surjective",
-            "neither stalkwise nor globally surjective",
-            "globally surjective but not stalkwise surjective"
+            "It has a lift in $F(X)$.",
+            "It has lifts over the sets of some open cover of $X$.",
+            "It has exactly one lift over each small open set.",
+            "It has a lift only if $X$ is a point."
           ],
-          "answer": 0,
-          "explain": "Locally on a small disc a holomorphic logarithm exists, so $\\exp_x$ is surjective on every stalk. But no global holomorphic logarithm of $z$ exists on $\\mathbb{C}^\\times$ (the branch cut obstructs it), so $z \\not\\in \\exp(\\mathcal{O}(\\mathbb{C}^\\times))$."
+          "answer": 1,
+          "explain": "Near each point there is a lift. The lifts need not agree on the overlaps."
         },
         {
-          "type": "numeric",
-          "q": "A short exact sequence $0 \\to F' \\to F \\to F'' \\to 0$ of sheaves of abelian groups on $X$ yields a long exact sequence in sheaf cohomology. The cohomology degree where the first new obstruction to global surjectivity appears is $H^i(X, F')$ for $i = ?$",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "Applying $\\Gamma(X,-)$ gives $0 \\to \\Gamma F' \\to \\Gamma F \\to \\Gamma F'' \\to H^1(X, F') \\to \\cdots$. The connecting map lands in $H^1$, which measures exactly the failure of $\\Gamma F \\to \\Gamma F''$ to be surjective."
+          "type": "mcq",
+          "q": "$\\varphi_U(s)|_V=\\varphi_V(s|_V)$. What does this condition say?",
+          "choices": [
+            "$\\varphi$ respects restriction.",
+            "$\\varphi$ is injective.",
+            "$F$ is a sheaf.",
+            "$s$ can be extended to a larger set."
+          ],
+          "answer": 0,
+          "explain": "We may first apply $\\varphi$ and then restrict, or the other way around."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For a morphism $\\varphi\\colon F \\to G$ of sheaves of abelian groups, how is the image sheaf $\\mathrm{im}\\,\\varphi$ defined, and why?",
+          "q": "$\\varphi$ is the map from the figure, which takes the values of a locally constant function on $\\mathbb R$ at $p$ and at $q$. Which sections over $\\mathbb R$ have a lift?",
           "choices": [
-            "as the presheaf $U \\mapsto \\varphi_U(F(U)) \\subseteq G(U)$, because presheaf images are already sheaves",
-            "as the sheafification of $U \\mapsto \\varphi_U(F(U))$, because the presheaf image need not satisfy gluing — sections that are locally in the image may not come from a global preimage",
-            "as the kernel of the cokernel map $G \\to \\mathrm{coker}\\,\\varphi$, which by definition is the presheaf image",
-            "as $\\ker(\\varphi)^\\perp$ inside $G$"
+            "All $(m,n)\\in\\mathbb Z^2$",
+            "Only $(0,0)$",
+            "The pairs with $m+n=0$",
+            "The pairs $(n,n)$"
           ],
-          "answer": 1,
-          "hint": "Sheafify the naive presheaf image to define the image sheaf.",
-          "explain": "The presheaf image $U \\mapsto \\varphi_U F(U)$ captures 'sections of $G$ actually coming from $F$ on $U$', but a section of $G$ that is locally of this form need not lift to a global preimage — exactly the exponential example. Sheafifying fixes this, and on stalks one still has $(\\mathrm{im}\\,\\varphi)_x = \\mathrm{im}(\\varphi_x)$."
+          "answer": 3,
+          "explain": "A locally constant function on $\\mathbb R$ is constant.",
+          "hint": "What are the global sections of $\\underline{\\mathbb Z}$ on $\\mathbb R$?"
         },
         {
           "type": "mcq",
-          "q": "Let $\\varphi\\colon F \\to G$ be a morphism of sheaves of sets with $\\varphi_x\\colon F_x \\to G_x$ a bijection for every $x \\in X$. Then:",
+          "q": "Why is the kernel of a morphism $\\varphi:F\\to G$ of sheaves of abelian groups a sheaf without any repair?",
           "choices": [
-            "$\\varphi$ is an isomorphism of sheaves",
-            "$\\varphi_U\\colon F(U) \\to G(U)$ is a bijection for every $U$, but $\\varphi$ need not be an iso in $\\mathsf{Sh}(X)$",
-            "only $\\varphi_X$ is a bijection; smaller opens may fail",
-            "nothing can be concluded without global information"
+            "If $s_i$ with $\\varphi(s_i)=0$ glue to $s$, then $\\varphi(s)$ is $0$ on each set of the cover, so $\\varphi(s)=0$.",
+            "Because the kernel is always $0$",
+            "Because kernels are quotients",
+            "Because $\\varphi$ is surjective on stalks"
           ],
           "answer": 0,
-          "hint": "Stalkwise bijection may not force global bijection without exactness.",
-          "explain": "For sheaves, stalkwise iso $\\iff$ iso. Sectionwise bijectivity is actually a consequence: stalkwise injective gives sectionwise injective (using locality), and stalkwise surjective + locality + gluing of $F$ gives sectionwise surjective. Together: $\\varphi_U$ is a bijection for every $U$, hence $\\varphi$ is an iso in $\\mathsf{Sh}(X)$."
+          "explain": "The gluing in $F$ gives $s$, and locality in $G$ gives $\\varphi(s)=0$.",
+          "hint": "Glue in $F$ and test in $G$."
         },
         {
-          "type": "numeric",
-          "q": "Let $X = \\mathbb{C}^\\times$. The cokernel sheaf of $\\exp\\colon \\mathcal{O}_X \\to \\mathcal{O}_X^\\times$ (stalkwise surjective) is the zero sheaf, yet the presheaf cokernel $U \\mapsto \\mathcal{O}^\\times(U)/\\exp \\mathcal{O}(U)$ evaluated at $U = X$ is a nontrivial group isomorphic to $H^1(\\mathbb{C}^\\times, \\underline{2\\pi i\\mathbb{Z}})$. What is the rank of this $\\mathbb{Z}$-module?",
-          "answer": 1,
-          "tol": 0.000001,
-          "hint": "Cokernel on $\\mathbb{C}^\\times$ is trivial as a sheaf but non-trivial as a presheaf.",
-          "explain": "$H^1(\\mathbb{C}^\\times, \\underline{\\mathbb{Z}}) \\cong \\mathbb{Z}$ (generated by the winding-number cocycle), so the $\\mathbb{Z}$-rank is $1$. This is why the presheaf cokernel disagrees with the sheaf cokernel: sheafification wipes out the obstruction, which reappears as $H^1$."
+          "type": "mcq",
+          "q": "$F$ and $G$ are sheaves with $F_x\\cong G_x$ for all $x$. Is $F\\cong G$?",
+          "choices": [
+            "Yes, always",
+            "Yes, if $X$ is connected",
+            "Not in general, because the isomorphisms of the stalks need not come from a morphism $F\\to G$",
+            "No, never"
+          ],
+          "answer": 2,
+          "explain": "The sections of the Möbius band and of the cylinder have isomorphic stalks, but only the cylinder has a section without zeros.",
+          "hint": "Think of two different line bundles."
         }
       ]
     },
@@ -294,70 +311,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The sheafification functor $(-)^\\#\\colon \\mathsf{PSh}(X) \\to \\mathsf{Sh}(X)$ is:",
+          "q": "What is the sheafification of the constant presheaf with the group $A$?",
           "choices": [
-            "right adjoint to the inclusion $\\iota\\colon \\mathsf{Sh}(X) \\hookrightarrow \\mathsf{PSh}(X)$",
-            "left adjoint to the inclusion $\\iota\\colon \\mathsf{Sh}(X) \\hookrightarrow \\mathsf{PSh}(X)$, so $\\operatorname{Hom}_{\\mathsf{Sh}}(F^\\#, G) \\cong \\operatorname{Hom}_{\\mathsf{PSh}}(F, \\iota G)$",
-            "an equivalence of categories $\\mathsf{PSh}(X) \\simeq \\mathsf{Sh}(X)$",
-            "not a functor in general"
+            "The constant functions with values in $A$",
+            "All functions with values in $A$",
+            "The locally constant functions with values in $A$",
+            "A skyscraper sheaf with the group $A$"
           ],
-          "answer": 1,
-          "explain": "Sheafification is the left adjoint to $\\iota$. The universal property: any presheaf map $F \\to \\iota G$ into a sheaf factors uniquely through the unit $\\eta\\colon F \\to F^\\#$."
+          "answer": 2,
+          "explain": "Near each point a section is given by one element of $A$."
         },
         {
           "type": "mcq",
-          "q": "Which invariant of a presheaf $F$ is preserved by sheafification?",
+          "q": "What happens to the stalks when we pass from $F$ to $F^+$?",
           "choices": [
-            "the global sections $F(X)$",
-            "the sections $F(U)$ for every open $U$",
-            "the stalks $F_x$ at every point",
-            "nothing — sheafification changes everything"
+            "They do not change.",
+            "They become $0$.",
+            "They become smaller.",
+            "They become larger."
           ],
-          "answer": 2,
-          "explain": "The unit $\\eta\\colon F \\to F^\\#$ induces an isomorphism $F_x \\xrightarrow{\\sim} (F^\\#)_x$ on every stalk. Global and sectional data CAN change — e.g. the constant presheaf on a disconnected space has $F(X) = S$ but $F^\\#(X) = S^{\\#(\\mathrm{components})}$."
+          "answer": 0,
+          "explain": "Near each point the sections of $F^+$ come from sections of $F$."
         },
         {
-          "type": "numeric",
-          "q": "Let $X = U_1 \\sqcup U_2 \\sqcup U_3$ be a disjoint union of three nonempty opens, and let $F = \\underline{\\mathbb{Z}/2}^{\\mathrm{pre}}$ be the constant presheaf with value $\\mathbb{Z}/2$. How many elements does the sheafified global-sections set $F^\\#(X)$ have?",
-          "answer": 8,
-          "tol": 0.000001,
-          "explain": "The constant sheaf $\\underline{\\mathbb{Z}/2}$ assigns to $X$ the locally-constant functions $X \\to \\mathbb{Z}/2$. With three components, this is $(\\mathbb{Z}/2)^3$, which has $2^3 = 8$ elements. The unsheafified presheaf $F(X)$ has only $2$ elements, so sheafification has multiplied the global sections from $2$ to $8$."
+          "type": "mcq",
+          "q": "What is the sheafification of the presheaf of bounded continuous functions on $\\mathbb R$?",
+          "choices": [
+            "The functions that are bounded on each interval",
+            "The bounded continuous functions",
+            "The constant functions",
+            "The continuous functions"
+          ],
+          "answer": 3,
+          "explain": "Every continuous function is bounded on a small neighbourhood of each point."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "A reflective subcategory $\\mathcal{C} \\subseteq \\mathcal{D}$ is one where the inclusion has a left adjoint $L\\colon \\mathcal{D} \\to \\mathcal{C}$. Why is $\\mathsf{Sh}(X) \\subseteq \\mathsf{PSh}(X)$ with reflector $(-)^\\#$ a good thing for computing in sheaves?",
+          "q": "$F$ is a presheaf and $G$ a sheaf. How do we get all morphisms $F^+\\to G$?",
           "choices": [
-            "colimits in $\\mathsf{Sh}(X)$ are computed by taking the presheaf colimit and sheafifying — one can work pointwise and fix up gluing only at the end",
-            "limits in $\\mathsf{Sh}(X)$ require sheafifying",
-            "every sheaf morphism extends non-uniquely to a presheaf morphism",
-            "sheaves are closed under arbitrary set-theoretic operations in presheaves"
+            "They are the morphisms $G\\to F$.",
+            "Each of them comes from exactly one morphism $F\\to G$.",
+            "They are the families of maps $F_x\\to G_x$, with no condition.",
+            "There is exactly one."
           ],
-          "answer": 0,
-          "hint": "The reflection unit provides the universal sheafification map.",
-          "explain": "Left adjoints preserve colimits. So colimits in $\\mathsf{Sh}(X)$ are the reflection of presheaf colimits: compute pointwise, then sheafify. Limits, by contrast, are computed pointwise directly and do not need sheafification — the inclusion $\\iota$ preserves limits as a right adjoint."
-        },
-        {
-          "type": "mcq",
-          "q": "Sheafification of abelian presheaves $(-)^\\#\\colon \\mathsf{PSh}(X, \\mathsf{Ab}) \\to \\mathsf{Sh}(X, \\mathsf{Ab})$ is exact. Which combination of facts is essential to this exactness?",
-          "choices": [
-            "sheafification preserves stalks, and a sequence of sheaves of abelian groups is exact iff exact on every stalk",
-            "sheafification is a right adjoint",
-            "the sheaf condition is a finite-limit condition, and every functor preserves finite limits",
-            "exactness in $\\mathsf{Sh}(X, \\mathsf{Ab})$ means sectionwise exactness"
-          ],
-          "answer": 0,
-          "hint": "Exactness comes from stalks being preserved.",
-          "explain": "Two ingredients: (1) sheafification preserves stalks (it's the universal gluing fix that leaves germs alone), (2) exactness of sheaves of abelian groups is stalk-local. Combined: $(F^\\#)_x = F_x$, so stalk-exact in presheaves $\\implies$ stalk-exact in sheaves $\\iff$ exact in $\\mathsf{Sh}(X, \\mathsf{Ab})$."
+          "answer": 1,
+          "explain": "This is the universal property of $F\\to F^+$.",
+          "hint": "Compose with $F\\to F^+$."
         },
         {
           "type": "numeric",
-          "q": "Let $F$ be any presheaf on a space $X$. The 'plus construction' $F^+$ applied once yields a separated presheaf; applied twice yields a sheaf. How many applications of $(-)^+$ are required in general to land in $\\mathsf{Sh}(X)$?",
-          "answer": 2,
+          "q": "$F$ is the constant presheaf with the group $\\mathbb Z/2$ on $X$, and $X$ has $5$ connected components, all of them open. How many global sections has $F^+$?",
+          "answer": 32,
           "tol": 0.000001,
-          "hint": "First plus-construction separates; second makes gluing work.",
-          "explain": "Grothendieck's theorem: $F^{++} = F^\\#$ is always a sheaf, so two applications suffice. One application is not enough: $F^+$ is separated (locality holds) but may still fail gluing."
+          "explain": "Each component has its own value, so there are $2^5$.",
+          "hint": "On each component a section is constant."
+        },
+        {
+          "type": "mcq",
+          "q": "When is the map $F(U)\\to F^+(U)$ injective for all $U$?",
+          "choices": [
+            "Only if $F$ is a sheaf",
+            "Exactly if $F$ satisfies locality",
+            "Exactly if $F$ satisfies gluing",
+            "Always"
+          ],
+          "answer": 1,
+          "explain": "The map sends $s$ to its germs. Two sections have the same germs exactly if they agree on the sets of some cover.",
+          "hint": "When do two sections have the same germs?"
         }
       ]
     },
@@ -366,70 +388,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A ringed space is a pair $(X, \\mathcal{O}_X)$ where:",
+          "q": "$(X,\\mathcal O_X)$ is $\\mathbb R$ with smooth functions. Which germs at $x$ form the maximal ideal $\\mathfrak m_x$?",
           "choices": [
-            "$X$ is a ring and $\\mathcal{O}_X$ is its spectrum",
-            "$X$ is a topological space and $\\mathcal{O}_X$ is a sheaf of (commutative, unital) rings on $X$",
-            "$X$ is a set and $\\mathcal{O}_X$ is a ring acting on it",
-            "$X$ is a topological space and $\\mathcal{O}_X$ is just a ring — the same ring on every open"
+            "The germs with a derivative $0$ at $x$",
+            "The germs of constant functions",
+            "The germs with an inverse",
+            "The germs with the value $0$ at $x$"
           ],
-          "answer": 1,
-          "explain": "A ringed space packages 'geometry' ($X$, a topological space) with 'functions' ($\\mathcal{O}_X$, a sheaf of rings). Examples: $(M, C^\\infty_M)$ for a smooth manifold; $(\\operatorname{Spec}\\,R, \\widetilde{R})$ for an affine scheme."
+          "answer": 3,
+          "explain": "A germ with $f(x)\\ne0$ has an inverse. The germs with $f(x)=0$ have none."
         },
         {
           "type": "mcq",
-          "q": "A ringed space $(X, \\mathcal{O}_X)$ is called LOCALLY ringed when:",
+          "q": "Which $\\mathcal O_X$-module on a manifold is locally free of rank $n$?",
           "choices": [
-            "the sheaf $\\mathcal{O}_X$ is defined only locally on an open cover",
-            "every stalk $\\mathcal{O}_{X,x}$ is a local ring (has a unique maximal ideal)",
-            "$X$ is locally compact",
-            "$\\mathcal{O}_X(U)$ is a local ring for every open $U$"
+            "The smooth sections of a vector bundle of rank $n$",
+            "A sum of $n$ skyscraper sheaves",
+            "The locally constant functions with values in $\\mathbb R^n$",
+            "The functions with at most $n$ zeros"
           ],
-          "answer": 1,
-          "explain": "Local ringedness is the stalk-level condition: every $\\mathcal{O}_{X,x}$ is a local ring. The maximal ideal is 'functions vanishing at $x$', and the residue field $\\kappa(x) = \\mathcal{O}_{X,x}/\\mathfrak{m}_x$ is the field of values at $x$. Smooth manifolds, complex manifolds, and schemes are all locally ringed; general ringed spaces need not be."
+          "answer": 0,
+          "explain": "Over a small open set the bundle is $U\\times\\mathbb R^n$, and a section is an $n$-tuple of functions. Locally constant functions are not closed under multiplication by smooth functions."
         },
         {
           "type": "numeric",
-          "q": "For a smooth manifold $M$, the sheaf of sections of the trivial rank-$5$ bundle $M \\times \\mathbb{R}^5 \\to M$ is a locally free $C^\\infty_M$-module of rank equal to what integer?",
-          "answer": 5,
+          "q": "$\\mathcal F$ is locally free of rank $3$ on a connected manifold. What is the dimension of its fibre at each point?",
+          "answer": 3,
           "tol": 0.000001,
-          "explain": "The locally-free-sheaf / vector-bundle dictionary: rank of the bundle = rank of the module. A rank-$n$ bundle corresponds to a locally free $\\mathcal{O}_M$-module of rank $n$; the trivial rank-$5$ bundle gives $(C^\\infty_M)^5$, a free (hence locally free) module of rank $5$."
+          "explain": "Near each point $\\mathcal F$ is $\\mathcal O_X^3$, and the fibre is $\\kappa(x)^3$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "A morphism of locally ringed spaces $(f, f^\\#)\\colon (X, \\mathcal{O}_X) \\to (Y, \\mathcal{O}_Y)$ includes a data piece beyond a continuous map + sheaf-of-rings map. What is the extra condition?",
+          "q": "$X=\\mathbb R$ with smooth functions, and $\\mathcal I$ are the functions with $f(0)=0$. What is the fibre of $\\mathcal O_X/\\mathcal I$ at the points $0$ and $1$?",
           "choices": [
-            "the induced stalk map $f^\\#_x\\colon \\mathcal{O}_{Y, f(x)} \\to \\mathcal{O}_{X, x}$ is a local ring homomorphism: it sends the maximal ideal of $\\mathcal{O}_{Y, f(x)}$ INTO the maximal ideal of $\\mathcal{O}_{X, x}$",
-            "$f$ is a homeomorphism",
-            "$f^\\#$ is an isomorphism of sheaves of rings",
-            "every stalk of $\\mathcal{O}_X$ is a field"
+            "$\\mathbb R$ at both",
+            "$0$ at both",
+            "$\\mathbb R$ at $0$ and $0$ at $1$",
+            "$0$ at $0$ and $\\mathbb R$ at $1$"
           ],
-          "answer": 0,
-          "hint": "Local ring maps respect maximal ideals.",
-          "explain": "Without the local-ring condition on stalks, one gets 'ring-valued' morphisms that don't correspond to anything geometric — e.g. between schemes one could otherwise construct a map $\\operatorname{Spec}\\,k(t) \\to \\operatorname{Spec}\\,k[t]_{(t)}$ that inverts the inclusion, which is not a scheme morphism. Locality of the stalk map is exactly what pins down 'the point goes to the point it should.'"
+          "answer": 2,
+          "explain": "Near $1$ the function $t$ is invertible and lies in $\\mathcal I$, so $\\mathcal I=\\mathcal O_X$ there.",
+          "hint": "Is there a function in $\\mathcal I$ that is not $0$ at $1$?"
         },
         {
           "type": "mcq",
-          "q": "For an $\\mathcal{O}_X$-module $\\mathcal{F}$ on a ringed space, which statement about tensor product is correct?",
+          "q": "$\\mathcal I$ is again the module of functions with $f(0)=0$. The inclusion $\\mathcal I\\to\\mathcal O_X$ is injective. What is the map on the fibres at $0$?",
           "choices": [
-            "$(\\mathcal{F} \\otimes_{\\mathcal{O}_X} \\mathcal{G})(U) = \\mathcal{F}(U) \\otimes_{\\mathcal{O}_X(U)} \\mathcal{G}(U)$ for every open $U$, with no sheafification needed",
-            "$\\mathcal{F} \\otimes_{\\mathcal{O}_X} \\mathcal{G}$ is defined as the sheafification of $U \\mapsto \\mathcal{F}(U) \\otimes_{\\mathcal{O}_X(U)} \\mathcal{G}(U)$, and its stalks are $\\mathcal{F}_x \\otimes_{\\mathcal{O}_{X,x}} \\mathcal{G}_x$",
-            "internal $\\mathcal{H}\\!om_{\\mathcal{O}_X}(\\mathcal{F}, \\mathcal{G})$ requires sheafification, but $\\otimes$ does not",
-            "$\\otimes$ is computed stalkwise and glued — no formula on open sets"
+            "An isomorphism",
+            "A map from $0$ to $\\mathbb R$",
+            "The map $0$ between two spaces of dimension $1$",
+            "An injective map that is not surjective"
           ],
-          "answer": 1,
-          "hint": "Tensor with $\\mathcal{O}_X$ sheafifies locally.",
-          "explain": "The presheaf $U \\mapsto \\mathcal{F}(U) \\otimes_{\\mathcal{O}_X(U)} \\mathcal{G}(U)$ generally fails the gluing axiom, so tensor product of $\\mathcal{O}_X$-modules is defined by sheafifying. By contrast, $\\mathcal{H}\\!om_{\\mathcal{O}_X}(\\mathcal{F}, \\mathcal{G})$ is already a sheaf (hom satisfies gluing because morphisms glue)."
+          "answer": 2,
+          "explain": "$\\mathcal I$ is generated by $t$, so its fibre has dimension $1$. The generator $t$ goes to the value $t(0)=0$. So injective maps need not be injective on fibres.",
+          "hint": "Where does the generator $t$ of $\\mathcal I$ go?"
         },
         {
-          "type": "numeric",
-          "q": "On $\\operatorname{Spec}\\,\\mathbb{Z}$ with structure sheaf $\\mathcal{O}_X$, the stalk at the prime $(0)$ is $\\mathbb{Q}$. What is the residue field $\\kappa((0)) = \\mathcal{O}_{X,(0)}/\\mathfrak{m}_{(0)}$? (Enter $0$ if it is zero, or the characteristic of the residue field otherwise.)",
+          "type": "mcq",
+          "q": "For which construction do we need the sheafification in general?",
+          "choices": [
+            "The tensor product $\\mathcal F\\otimes_{\\mathcal O_X}\\mathcal G$",
+            "The kernel of $\\mathcal F\\to\\mathcal G$",
+            "The sum $\\mathcal F\\oplus\\mathcal G$",
+            "The direct image $f_*\\mathcal F$"
+          ],
           "answer": 0,
-          "tol": 0.000001,
-          "hint": "At the generic point the structure sheaf localizes to the field of fractions.",
-          "explain": "$\\mathbb{Q}$ is already a field, so its maximal ideal is $(0)$ and the residue field is $\\mathbb{Q}/(0) = \\mathbb{Q}$, which has characteristic $0$. At closed points $(p)$ the residue field is $\\mathbb{F}_p$; at the generic point $(0)$ the residue field is $\\mathbb{Q}$."
+          "explain": "The other three are defined on each open set and satisfy the axioms at once.",
+          "hint": "For which of them did we say that we must repair?"
         }
       ]
     },
@@ -438,70 +465,71 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The sheafification $F^+$ of a presheaf $F$ is characterized by:",
+          "q": "$X=\\operatorname{Spec}R$. What are the sections of $\\widetilde M$ over $D(f)$?",
           "choices": [
-            "$F^+(U) = F(U)$ for all $U$",
-            "$F^+$ is the initial sheaf receiving a map from $F$ (universal property): any $F\\to G$ with $G$ a sheaf factors uniquely through $F\\to F^+$",
-            "$F^+(U) = \\prod_{x\\in U} F_x$",
-            "$F^+ = F$ whenever $F$ is separated"
+            "$M$",
+            "$M/fM$",
+            "$fM$",
+            "$M_f$"
           ],
-          "answer": 1,
-          "explain": "Sheafification is left-adjoint to the inclusion $\\mathsf{Sh}(X)\\hookrightarrow\\mathsf{PSh}(X)$: it enforces gluing while preserving stalks $(F^+)_x = F_x$."
-        },
-        {
-          "type": "mcq",
-          "q": "On $X = \\operatorname{Spec}\\,R$, the functor $M\\mapsto \\widetilde{M}$ taking an $R$-module to its associated quasi-coherent sheaf:",
-          "choices": [
-            "is fully faithful but not essentially surjective",
-            "is an equivalence $R\\text{-}\\mathsf{Mod} \\xrightarrow{\\sim} \\mathsf{QCoh}(\\operatorname{Spec}\\,R)$",
-            "is only defined for Noetherian $R$",
-            "always lands in coherent sheaves"
-          ],
-          "answer": 1,
-          "explain": "The key theorem: $M\\mapsto\\widetilde{M}$ is an equivalence of categories with inverse $\\mathcal{F}\\mapsto\\Gamma(X,\\mathcal{F})$. This reduces quasi-coherent sheaf theory on an affine scheme to module theory."
+          "answer": 3,
+          "explain": "On $D(f)$ we may divide by $f$."
         },
         {
           "type": "numeric",
-          "q": "For $R=\\mathbb{Z}$, $M = \\mathbb{Z}/6$, and $f = 2$, the section $\\widetilde{M}(D(2)) = M_2 = M[\\tfrac{1}{2}]$ has how many elements?",
+          "q": "$X=\\operatorname{Spec}\\mathbb Z$ and $M=\\mathbb Z/12$. How many elements has $\\widetilde M(D(2))$?",
           "answer": 3,
           "tol": 0.000001,
-          "explain": "Inverting $2$ in $\\mathbb{Z}/6$ kills the $2$-part: $(\\mathbb{Z}/6)[1/2] = \\mathbb{Z}/3$, which has $3$ elements."
+          "explain": "$\\mathbb Z/12\\cong\\mathbb Z/4\\oplus\\mathbb Z/3$. If $2$ is invertible, the first part becomes $0$.",
+          "hint": "What remains if we may divide by $2$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What are the global sections of $\\widetilde M$ on $\\operatorname{Spec}R$?",
+          "choices": [
+            "$R$",
+            "$M$",
+            "All prime ideals of $R$",
+            "The product of all localizations of $M$"
+          ],
+          "answer": 1,
+          "explain": "$X=D(1)$, and $M_1=M$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Which is the correct sequence of steps in the two-step construction of sheafification $F\\mapsto F^+$?",
-          "choices": [
-            "First sheafify, then separate",
-            "First apply $F\\mapsto F^+$ to get a separated presheaf, then apply $(-)^+$ again to get a sheaf; the result $(F^+)^+$ is the sheafification",
-            "Apply the plus-construction once; the result is already a sheaf by the universal property",
-            "Take the colimit over all refinements of covers directly"
-          ],
-          "answer": 1,
-          "hint": "Start with the plus-construction twice.",
-          "explain": "The plus-construction $F^+$ yields a separated presheaf from any presheaf. Applying it a second time to the separated presheaf yields the sheaf $(F^+)^+$. Grothendieck showed two applications always suffice."
-        },
-        {
           "type": "numeric",
-          "q": "Let $R = k[x,y]/(xy)$ and $M = R/(x)\\cong k[y]$. The localization $M_x = M[1/x]$ has how many elements when $k = \\mathbb{F}_2$ and we count elements of $M_x$ that are annihilated by $x$? (Hint: $xM=0$.)",
-          "answer": 0,
+          "q": "$M=\\mathbb Z^2\\oplus\\mathbb Z/9\\oplus\\mathbb Z/3$. What is the dimension of the fibre of $\\widetilde M$ at $(3)$?",
+          "answer": 4,
           "tol": 0.000001,
-          "hint": "Since $xy = 0$ forces $x$ invertible to kill $y$, the localization collapses.",
-          "explain": "Since $x$ annihilates every element of $M = k[y]$ (as $x\\cdot k[y]=0$ in $R/(x)$), inverting $x$ forces $M_x = 0$. So every element of $M_x$ is $0$, and $0$ elements are annihilated by $x$ in a trivial group sense — $M_x$ itself has size $1$ (the zero module), so there are $0$ non-zero elements annihilated by $x$."
+          "explain": "The fibre is $M/3M$. Each of the four summands gives one copy of $\\mathbb F_3$.",
+          "hint": "Compute $M/3M$."
         },
         {
           "type": "mcq",
-          "q": "A coherent sheaf on a Noetherian scheme $X$ is a quasi-coherent sheaf $\\mathcal{F}$ that is additionally:",
+          "q": "$M\\to N$ is a map of $R$-modules, and $\\widetilde M\\to\\widetilde N$ is surjective on all stalks. What follows for $M\\to N$?",
           "choices": [
-            "globally generated by finitely many sections",
-            "locally finitely presented: on each affine $\\operatorname{Spec}\\,R_i$ the corresponding module $M_i$ is finitely generated over $R_i$",
-            "a direct sum of line bundles",
-            "flat over $\\mathcal{O}_X$"
+            "Nothing, because surjectivity can fail on global sections",
+            "It is surjective.",
+            "It is injective.",
+            "It is surjective only if $R$ is a field."
           ],
           "answer": 1,
-          "hint": "Coherent means finitely generated with finitely presented kernel on opens.",
-          "explain": "Coherence requires local finite generation (and, for non-Noetherian rings, also that the kernel of any map from a free finite-rank sheaf is finitely generated). On a Noetherian scheme, local finite generation suffices."
+          "explain": "On an affine scheme a sequence of modules is exact exactly if the sequence of sheaves is.",
+          "hint": "Use the theorem on exact sequences."
+        },
+        {
+          "type": "mcq",
+          "q": "Which finitely generated abelian group $M$ gives a locally free sheaf of rank $1$ on $\\operatorname{Spec}\\mathbb Z$?",
+          "choices": [
+            "$\\mathbb Z/7$",
+            "$\\mathbb Z\\oplus\\mathbb Z/2$",
+            "$0$",
+            "$\\mathbb Z$"
+          ],
+          "answer": 3,
+          "explain": "All fibres must have the dimension $1$, also at $(0)$. $\\mathbb Z\\oplus\\mathbb Z/2$ has the dimension $2$ at $(2)$.",
+          "hint": "Compare the dimensions of the fibres."
         }
       ]
     }
