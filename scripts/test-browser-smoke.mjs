@@ -1386,6 +1386,22 @@ const PAGES = [
     quiz: 'quotient-stack',
   },
   {
+    // Hodge theory, on the teaching patterns.
+    page: 'hodge-theory.html',
+    interact: [
+      { widget: 'w-ho-split', range: '#ho-n' },
+      { widget: 'w-ho-harmonic', range: '#ho-s' },
+      { widget: 'w-ho-diamond', click: '[data-key="h20"]' },
+      { widget: 'w-ho-filtration', range: '#ho-q' },
+      { widget: 'w-ho-types', range: '#ho-k' },
+      { widget: 'w-ho-weights', range: '#ho-r' },
+      { widget: 'w-ho-lift', click: '#ho-x [data-v="g"]' },
+      { widget: 'w-ho-family', range: '#ho-a' },
+      { widget: 'w-ho-loop', drag: '[data-key="c0"]', by: [40, 0] },
+    ],
+    quiz: 'pure-hodge-structure',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
