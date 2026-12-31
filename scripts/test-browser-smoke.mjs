@@ -892,7 +892,10 @@ const PAGES = [
     // Harmonic analysis, on the teaching patterns.
     page: 'harmonic-analysis-fourier.html',
     interact: [
-      { widget: 'w-ha-series', range: '#se-m' },
+      { widget: 'w-ha-series', click: '#w-ha-series-expr button[data-k="3"]' },
+      { widget: 'w-ha-series', click: '#w-ha-series-mute' },
+      { widget: 'w-ha-series', range: '#w-ha-series-phase' },
+      { widget: 'w-ha-series', range: '#w-ha-series-n' },
       { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
       { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
       { widget: 'w-ha-decay', range: '#de-k' },
