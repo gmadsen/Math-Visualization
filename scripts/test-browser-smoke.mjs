@@ -985,6 +985,20 @@ const PAGES = [
     quiz: 'hf-laplace-equation',
   },
   {
+    // Derived categories, on the teaching patterns.
+    page: 'derived-categories.html',
+    interact: [
+      { widget: 'w-dv-homotopy', range: '#dh-s' },
+      { widget: 'w-dv-pieces', click: '#w-dv-pieces-board [data-key="p2"]' },
+      { widget: 'w-dv-roof', range: '#dr-c' },
+      { widget: 'w-dv-cone', range: '#dc-a' },
+      { widget: 'w-dv-tensor', range: '#dt-n' },
+      { widget: 'w-dv-cut', click: '#w-dv-cut-board [data-key="h1"]' },
+      { widget: 'w-dv-bundle', range: '#db-a' },
+    ],
+    quiz: 'homotopy-category-K',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
