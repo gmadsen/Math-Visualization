@@ -749,6 +749,22 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Differential Galois theory. The figure module js/figures/monodromy-charts.mjs: walks around 0, a series, integrals, triangles.
+    page: 'differential-galois-theory.html',
+    interact: [
+      { widget: 'w-loops', keys: '#w-loops-k', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'w-loops', keys: '#w-loops-b', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-series', keys: '#w-series-c', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-integral', keys: '#w-integral-board [data-mark=w]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-triangle', keys: '#w-triangle-l', press: ['ArrowLeft'], verify: goalState('open') },
+      { widget: 'w-triangle', keys: '#w-triangle-n', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-gauss', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-gauss', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-loops#1 met', 'goal w-series#1 met', 'goal w-integral#1 met', 'goal w-triangle#1 met', 'prediction w-gauss#2 correct'],
+    quiz: 'dgt-liouville',
+  },
+  {
     // Nonstandard analysis. The figure module js/figures/hyperreal-charts.mjs: a microscope, products, one piece decides, a walk.
     page: 'nonstandard-analysis.html',
     interact: [
@@ -2480,6 +2496,7 @@ const PHONE_PAGES = [
   { page: 'hardy-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'inequalities.html', phone: true, check: phoneWidthCheck },
   { page: 'nonstandard-analysis.html', phone: true, check: phoneWidthCheck },
+  { page: 'differential-galois-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

@@ -1,0 +1,351 @@
+{
+  "topic": "differential-galois-theory",
+  "title": "Differential Galois theory",
+  "hero": "<section class=\"hero\">\n  <h1>Differential Galois theory: which equations have a formula?</h1>\n  <p class=\"sub\">The integral of $e^{x^2}$ exists, but no formula gives it. A group of matrices decides which differential equations can be solved with formulas, as Galois’s groups do for polynomials.</p>\n</section>",
+  "sections": [
+    {
+      "id": "fields",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fields\">\n<h2>1. What is a formula?</h2>\n<p>Everyone who learns calculus tries it: find a formula for $\\int e^{x^2}dx$. Nobody succeeds. In 1835 Joseph Liouville proved that there is none. But what does this mean? The integral exists, and one can compute it as precisely as one likes. We must say what counts as a formula.</p>\n<p>The same happened with equations such as $x^5-x-1=0$. The roots exist, but no formula with roots $\\sqrt[n]{\\ }$ gives them. Évariste Galois explained this with a <a href=\"./galois.html#quintic\">group of permutations</a>. This page does the same for differential equations. The group will consist of matrices.</p>\n<p>We begin with functions that we can write down, and with their derivatives.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>differential field</strong> is a <a href=\"./algebra.html#extensions\">field</a> $F$ with a map $f\\mapsto f'$ that satisfies $(f+g)'=f'+g'$ and $(fg)'=f'g+fg'$. The elements with $f'=0$ are its <strong>constants</strong>.</div>\n<p>Our main example is $\\mathbb C(x)$, the field of the <strong>rational functions</strong>, that is, of quotients of polynomials, with $x'=1$. Its constants are the complex numbers. A larger field is $\\mathbb C(x,e^x)$. It contains all quotients of polynomials in $x$ and $e^x$, and again $(e^x)'=e^x$ lies in it.</p>\n<p>So we can make a field larger step by step. A function is <strong>elementary</strong> if we can reach it from $\\mathbb C(x)$ by finitely many steps of three kinds:</p>\n<ul>\n<li>add a root of a polynomial with coefficients in the field, such as $\\sqrt{1+x^2}$,</li>\n<li>add $e^f$ for an $f$ in the field,</li>\n<li>add $\\log f$ for an $f\\ne0$ in the field.</li>\n</ul>\n<p>Sine and cosine are included, since $\\cos x=\\frac12(e^{ix}+e^{-ix})$. So “no formula” means: no such chain of fields contains the function.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-galois-theory.html#liouville\">Differential Galois theory</a> · Liouville’s theorem on elementary integrals</div>\n    <div><a href=\"./differential-galois-theory.html#picard-vessiot\">Differential Galois theory</a> · The Picard–Vessiot field of a linear equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-fields",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-fields\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "picard-vessiot",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"picard-vessiot\">\n<h2>2. The field of the solutions</h2>\n<p>Take a linear equation with coefficients in $F=\\mathbb C(x)$:</p>\n$$y^{(n)}+a_{n-1}y^{(n-1)}+\\dots+a_1y'+a_0y=0.$$\n<p>Near a point where no $a_i$ has a pole, the solutions form a <a href=\"./ordinary-differential-equations.html#linear\">vector space</a> $V$ of the dimension $n$ over $\\mathbb C$. Take a basis $y_1,\\dots,y_n$.</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>Picard–Vessiot field</strong> $K$ of the equation is the smallest differential field that contains $F$ and all solutions. It consists of all quotients of polynomials in the $y_i$ and their derivatives, with coefficients in $F$.</div>\n<p>It plays the role of the <a href=\"./galois.html#galois\">splitting field</a> of a polynomial, the field with all its roots. Émile Picard began this theory in the 1880s, and Ernest Vessiot continued it in his thesis of 1892.</p>\n<p><strong>Examples.</strong></p>\n<ul>\n<li>$y'=y$ has the solution $e^x$, and $K=\\mathbb C(x,e^x)$.</li>\n<li>$y'=\\frac1{2x}y$ has the solution $\\sqrt x$, and $K=\\mathbb C(\\sqrt x)$. This is an ordinary extension by a root.</li>\n<li>$y''+\\frac1xy'=0$ has the solutions $1$ and $\\log x$, and $K=\\mathbb C(x,\\log x)$.</li>\n</ul>\n<p>In general $K$ must not have new constants. If one builds $K$ from functions, as we do here, then this is no problem: a function whose derivative is $0$ is a complex number. For other fields $F$ one can prove that there is such a $K$, if the constants of $F$ form an algebraically closed field.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#galois\">Splitting fields</a></li>\n    <li><a href=\"./ordinary-differential-equations.html#linear\">Matrix exponential and Wronskian</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-galois-theory.html#group\">Differential Galois theory</a> · The differential Galois group</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-picard-vessiot",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-picard-vessiot\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"group\">\n<h2>3. The group</h2>\n<div class=\"note\"><strong>Definition.</strong> The <strong>differential Galois group</strong> $G$ consists of all bijections $\\sigma\\colon K\\to K$ that respect sums, products and derivatives, and leave each element of $F$ where it is.</div>\n<p>If $y$ is a solution, then $\\sigma(y)$ is one, too: apply $\\sigma$ to the equation. So $\\sigma$ maps the vector space $V$ to itself, and this map is linear. It determines $\\sigma$. With a basis of $V$ the group $G$ becomes a group of matrices with $n$ rows. Galois got permutations of the roots; here we get matrices.</p>\n<p><strong>Examples.</strong></p>\n<ul>\n<li>For $y'=y$ we have $\\sigma(e^x)=ce^x$ with a number $c\\ne0$, and each $c$ is possible. So $G=\\mathbb C^\\times$, the group of all nonzero numbers with the multiplication.</li>\n<li>For $\\log x$ we have $\\sigma(\\log x)'=\\frac1x$, so $\\sigma(\\log x)=\\log x+c$. Each $c$ is possible, and $G=\\mathbb C$ with the addition.</li>\n</ul>\n<p>Some elements of $G$ can be seen. Let a point $z$ walk once around $0$, and follow a solution on this way. When the point comes back, the solution need not come back. For $y'=\\frac\\lambda xy$ the solution is $z^\\lambda=e^{\\lambda\\log z}$. On one round $\\log z$ grows by $2\\pi i$, so $z^\\lambda$ gets the factor $e^{2\\pi i\\lambda}$. All laws of calculus remain true on the way, so “walk around $0$” is an element of $G$.</p>\n<p>In the figure $\\lambda=\\frac ab$. The pink point on the left is the factor after the chosen number of rounds. On the right you see which part of a full turn this factor is.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "monodromy-charts",
+          "params": {
+            "widgetId": "w-loops",
+            "mode": "loops",
+            "title": "Does the solution come back?",
+            "hint": "choose $\\lambda=\\frac ab$ and the number of rounds; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a fraction $\\lambda$ with the denominator $N$ in lowest terms, $G$ consists of the $N$ numbers with $c^N=1$. The solution is a root of a polynomial over $\\mathbb C(x)$. For all other $\\lambda$ the group is $\\mathbb C^\\times$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#solvable\">Fundamental theorem of Galois theory</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-galois-theory.html#correspondence\">Differential Galois theory</a> · The differential Galois correspondence</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-group",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-group\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "correspondence",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"correspondence\">\n<h2>4. Fields and groups</h2>\n<p>Not every group of matrices can occur.</p>\n<div class=\"note\"><strong>Theorem</strong> (Ellis Kolchin, 1948). $G$ is a <a href=\"./linear-algebraic-groups.html#groups\">linear algebraic group</a>: there are polynomials in the entries of the matrices such that $G$ consists of exactly the invertible matrices for which these polynomials are $0$.</div>\n<p>In the example with $\\lambda=\\frac ab$ this polynomial is $c^N-1$. For $\\log x$ the matrices are $\\begin{pmatrix}1&c\\\\0&1\\end{pmatrix}$, and there are three equations: the entries on the diagonal are $1$, and the one below is $0$.</p>\n<p>Such a group has a <strong>dimension</strong>: the number of free parameters. $\\mathbb C^\\times$ and $\\mathbb C$ have the dimension $1$, a finite group has the dimension $0$, and $\\mathrm{SL}_2(\\mathbb C)$, the group of the matrices with two rows and the determinant $1$, has the dimension $3$.</p>\n<div class=\"note\"><strong>Theorem</strong> (the correspondence). The differential fields $E$ between $F$ and $K$ correspond to the subgroups $H$ of $G$ that are given by polynomials. $E$ consists of all elements that $H$ leaves where they are, and $H$ of all $\\sigma$ that leave each element of $E$ where it is. The larger $H$, the smaller $E$. The group $H$ is normal exactly if $E$ is itself the Picard–Vessiot field of an equation over $F$.</div>\n<p>One consequence: an element of $K$ that all of $G$ leaves where it is lies in $F$, so it is a rational function.</p>\n<p>The dimension of $G$ also has a meaning. It is the largest number of elements of $K$ between which there is no polynomial equation with coefficients in $F$. For $e^x$ it is $1$: there is no polynomial equation between $e^x$ and $x$. For $e^x$ and $e^{\\sqrt2x}$ together the group is $\\mathbb C^\\times\\times\\mathbb C^\\times$ with the dimension $2$, so these two are independent. For $e^x$ and $e^{2x}$ it is only $1$, because $e^{2x}=(e^x)^2$.</p>\n<p>Finite groups are the case of dimension $0$. All solutions are roots of polynomials over $\\mathbb C(x)$ exactly if $G$ is finite.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebraic-groups.html#groups\">Matrix groups given by polynomials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-galois-theory.html#liouvillian\">Differential Galois theory</a> · Liouvillian solutions and solvable groups</div>\n    <div><a href=\"./differential-galois-theory.html#monodromy\">Differential Galois theory</a> · Monodromy groups and Schwarz’s triangles</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-correspondence",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-correspondence\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "liouvillian",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"liouvillian\">\n<h2>5. When is there a formula?</h2>\n<p>For linear equations one allows a little more than elementary functions: one may also add an integral $\\int f$ of an element that one already has. So the steps are now roots of polynomials, $e^{\\int f}$ and $\\int f$. The functions that one reaches are called <strong>Liouvillian</strong>. For example, $\\int e^{x^2}dx$ is Liouvillian, though not elementary.</p>\n<p>What do these steps do with the group? A step $e^{\\int f}$ gives a subgroup of $\\mathbb C^\\times$, a step $\\int f$ gives $\\mathbb C$ or nothing, and a root gives a finite group. The first two are commutative. The <strong>identity component</strong> $G^\\circ$ is the part of $G$ that is connected to the matrix $1$; it is a normal subgroup, and $G/G^\\circ$ is finite. A group is <a href=\"./algebra.html#solvable-groups\">solvable</a> if one can build it from commutative groups in finitely many steps.</p>\n<div class=\"note\"><strong>Theorem</strong> (Picard and Vessiot, Kolchin). All solutions of the equation are Liouvillian exactly if $G^\\circ$ is solvable.</div>\n<p>This is the counterpart of the theorem of Galois. For equations of the order two $y''=ry$ the group lies in $\\mathrm{SL}_2(\\mathbb C)$. The only subgroup without a solvable identity component is $\\mathrm{SL}_2(\\mathbb C)$ itself. Jerald Kovacic published a method in 1986 that decides for each rational $r$ which case it is, and finds the solutions if there is a formula. For Airy’s equation $y''=xy$ the group is $\\mathrm{SL}_2(\\mathbb C)$, so there is no formula.</p>\n<p>The figure shows $y''=(x^2+c)\\,y$. We write the solution as a series $P(x)=a_0+a_1x+a_2x^2+\\dots$ times $e^{x^2/2}$ for $c\\gt0$, and times $e^{-x^2/2}$ for $c\\le0$. Put this into the equation, and each coefficient gives the next but one:</p>\n$$a_{k+2}=\\frac{c-1-2k}{(k+1)(k+2)}\\,a_k\\quad(c\\gt0),\\qquad a_{k+2}=\\frac{2k+1+c}{(k+1)(k+2)}\\,a_k\\quad(c\\le0).$$\n<p>If one of them is $0$, the series breaks off and $P$ is a polynomial. The start is the pair $(y(0),y'(0))$. On the right you see the coefficients $a_0,\\dots,a_{12}$; pink points mark those that are $0$ because the series has broken off.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "monodromy-charts",
+          "params": {
+            "widgetId": "w-series",
+            "mode": "series",
+            "title": "A formula, or a series without end?",
+            "hint": "choose $c$ and the start; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For an odd whole number $c$ one of the two starts gives a formula $y_1$. Then the other solutions are $y_1\\int\\frac{dx}{y_1^2}$ and its combinations with $y_1$, so all are Liouvillian. For every other $c$ the group is $\\mathrm{SL}_2(\\mathbb C)$, and no solution except $0$ has a formula.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#solvable-groups\">Solvable groups</a></li>\n    <li><a href=\"./galois.html#quintic\">Solvability by radicals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-galois-theory.html#open\">Differential Galois theory</a> · The inverse problem and the $p$-curvature conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-liouvillian",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-liouvillian\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "liouville",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"liouville\">\n<h2>6. Why $e^{x^2}$ has no elementary integral</h2>\n<p>For integrals one can say more precisely what an answer looks like. The derivative of an elementary function cannot hide much.</p>\n<div class=\"note\"><strong>Theorem</strong> (Joseph Liouville, 1835). Let $g$ and $h$ be rational functions, with $g\\ne0$ and $h$ not constant. If $\\int g\\,e^h\\,dx$ is elementary, then it is $R\\,e^h$ plus a constant, with a rational function $R$.</div>\n<p>Differentiate $R\\,e^h$: this gives $(R'+h'R)\\,e^h$. So one must only decide whether the equation $g=R'+h'R$ has a rational solution $R$. We do this for $g=1$ and $h=x^2$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-gauss",
+            "title": "No formula for the area",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "What must be shown",
+                "body": "We show that $\\int e^{x^2}dx$ is not elementary. We assume that it is, and look for a contradiction.",
+                "svgInner": "<path d=\"M40.0,88.0L43.8,88.0L47.5,87.9L51.3,87.8L55.0,87.7L58.8,87.5L62.5,87.2L66.3,86.9L70.0,86.6L73.8,86.2L77.5,85.8L81.3,85.3L85.0,84.8L88.8,84.2L92.5,83.6L96.3,82.9L100.0,82.1L103.8,81.3L107.5,80.4L111.3,79.4L115.0,78.3L118.8,77.2L122.5,76.0L126.3,74.7L130.0,73.3L133.8,71.8L137.5,70.1L141.3,68.4L145.0,66.5L148.8,64.5L152.5,62.3L156.3,60.0L160.0,57.5L163.8,54.8L167.5,52.0L171.3,48.9L175.0,45.6L178.8,42.0L182.5,38.2L186.3,34.0L190.0,29.6L190,122L40,122Z\" fill=\"color-mix(in srgb, var(--blue) 26%, transparent)\"/><path d=\"M40.0,88.0L43.8,88.0L47.5,87.9L51.3,87.8L55.0,87.7L58.8,87.5L62.5,87.2L66.3,86.9L70.0,86.6L73.8,86.2L77.5,85.8L81.3,85.3L85.0,84.8L88.8,84.2L92.5,83.6L96.3,82.9L100.0,82.1L103.8,81.3L107.5,80.4L111.3,79.4L115.0,78.3L118.8,77.2L122.5,76.0L126.3,74.7L130.0,73.3L133.8,71.8L137.5,70.1L141.3,68.4L145.0,66.5L148.8,64.5L152.5,62.3L156.3,60.0L160.0,57.5L163.8,54.8L167.5,52.0L171.3,48.9L175.0,45.6L178.8,42.0L182.5,38.2L186.3,34.0L190.0,29.6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><path d=\"M30,122H214M40,130V16\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"262\" y=\"52\" font-size=\"18\" text-anchor=\"middle\">e<tspan dy=\"-6\" font-size=\"11\">x²</tspan></text><text x=\"262\" y=\"100\" font-size=\"14\" text-anchor=\"middle\">formula for</text><text x=\"262\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">the area?</text>"
+              },
+              {
+                "title": "Turn it into algebra",
+                "body": "By the theorem of Liouville the integral would be $R\\,e^{x^2}$ plus a constant, with a rational function $R$. Its derivative is $(R'+2xR)\\,e^{x^2}$, and this must be $e^{x^2}$. So we need $R'+2xR=1$.",
+                "svgInner": "<rect x=\"20\" y=\"20\" width=\"84\" height=\"42\" rx=\"5\" fill=\"color-mix(in srgb, var(--yellow) 24%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"62\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">1</text><text x=\"122\" y=\"47\" font-size=\"18\" text-anchor=\"middle\">=</text><rect x=\"140\" y=\"20\" width=\"74\" height=\"42\" rx=\"5\" fill=\"color-mix(in srgb, var(--blue) 24%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"177\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">R′</text><text x=\"228\" y=\"47\" font-size=\"18\" text-anchor=\"middle\">+</text><rect x=\"242\" y=\"20\" width=\"74\" height=\"42\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 24%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"279\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">2x · R</text><text x=\"165\" y=\"100\" font-size=\"14\" text-anchor=\"middle\">R is a rational function</text><text x=\"165\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">can this be?</text>",
+                "ask": {
+                  "prompt": "How can we use the theorem of Liouville?",
+                  "options": [
+                    "We compare the values of both sides at $x=0$.",
+                    "We write the integral as $R\\,e^{x^2}$ and differentiate.",
+                    "We expand $e^{x^2}$ in a series and integrate its terms."
+                  ],
+                  "answer": 1,
+                  "why": "Then $e^{x^2}$ cancels, and an equation between rational functions is left."
+                }
+              },
+              {
+                "title": "Look at the poles",
+                "body": "Suppose that $R$ has a pole of the order $m\\ge1$ at a point. Then $R'$ has a pole of the order $m+1$ there, and $2xR$ has one of the order at most $m$. So the pole of $R'$ is not cancelled. But the sum is $1$ and has no pole. Hence $R$ has no pole at all, and it is a polynomial.",
+                "svgInner": "<text x=\"170\" y=\"16\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">order of the pole</text><text x=\"52\" y=\"45\" font-size=\"14\" text-anchor=\"middle\">R′</text><rect x=\"92\" y=\"28\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 30%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><rect x=\"128\" y=\"28\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 30%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><rect x=\"164\" y=\"28\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 30%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><rect x=\"200\" y=\"28\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 30%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"52\" y=\"83\" font-size=\"14\" text-anchor=\"middle\">2x · R</text><rect x=\"92\" y=\"66\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 30%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><rect x=\"128\" y=\"66\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 30%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><rect x=\"164\" y=\"66\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 30%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"262\" y=\"45\" font-size=\"14\" text-anchor=\"middle\">m + 1</text><text x=\"268\" y=\"83\" font-size=\"14\" text-anchor=\"middle\">at most m</text><text x=\"165\" y=\"128\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">the pole of R′ stays</text>",
+                "ask": {
+                  "prompt": "$R$ is a quotient of polynomials. How do we see that the denominator is constant?",
+                  "options": [
+                    "A pole of $R$ would give a pole of $R'+2xR$.",
+                    "The function $1$ has no zeros.",
+                    "$e^{x^2}$ grows faster than each polynomial."
+                  ],
+                  "answer": 0,
+                  "why": "Differentiating makes the order of a pole larger by one."
+                }
+              },
+              {
+                "title": "Look at the degrees",
+                "body": "$R$ is not $0$, since $0+0\\ne1$. Let $d\\ge0$ be its degree. Then $2xR$ has the degree $d+1$, and $R'$ has a smaller degree. So $R'+2xR$ has the degree $d+1\\ge1$ and cannot be the constant $1$. This is the contradiction. $\\square$",
+                "svgInner": "<text x=\"170\" y=\"16\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">degree</text><text x=\"52\" y=\"45\" font-size=\"14\" text-anchor=\"middle\">R′</text><rect x=\"92\" y=\"28\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 30%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><rect x=\"128\" y=\"28\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 30%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"52\" y=\"83\" font-size=\"14\" text-anchor=\"middle\">2x · R</text><rect x=\"92\" y=\"66\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 30%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><rect x=\"128\" y=\"66\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 30%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><rect x=\"164\" y=\"66\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 30%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><rect x=\"200\" y=\"66\" width=\"32\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 30%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"212\" y=\"45\" font-size=\"14\" text-anchor=\"middle\">d − 1</text><text x=\"268\" y=\"83\" font-size=\"14\" text-anchor=\"middle\">d + 1</text><text x=\"165\" y=\"128\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">the sum cannot be 1</text>",
+                "ask": {
+                  "prompt": "Now $R$ is a polynomial. Why can $R'+2xR$ not be $1$?",
+                  "options": [
+                    "$R'$ and $2xR$ always have opposite signs.",
+                    "Because $R'+2xR$ is $0$ at $x=0$.",
+                    "The term $2xR$ has the largest degree, at least $1$."
+                  ],
+                  "answer": 2,
+                  "why": "$R'$ has a smaller degree, so it cannot cancel the leading term."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-gauss"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The same method shows that $\\int\\frac{e^x}x\\,dx$ and $\\int\\frac{dx}{\\log x}$ are not elementary. The second becomes the first with $x=e^u$. It counts the <a href=\"./analytic-number-theory.html#pnt\">prime numbers</a> up to $x$ approximately. By contrast, $\\int x\\,e^{x^2}dx$ is elementary: $R=\\frac12$ solves $R'+2xR=x$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#laurent-series\">Laurent series</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-galois-theory.html#integration\">Differential Galois theory</a> · Chebyshev’s rule and Risch’s algorithm</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-liouville",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-liouville\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"integration\">\n<h2>7. A rule of Chebyshev, and a computer that decides</h2>\n<p>For some families of integrals the answer is simple. Pafnuty Chebyshev looked at powers of $x$ and $1-x$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Chebyshev, 1853). Let $p$ and $q$ be fractions. The integral $\\int x^p(1-x)^q\\,dx$ is elementary exactly if at least one of the numbers $p$, $q$, $p+q$ is a whole number.</div>\n<p>One direction is a substitution. If $p$ is whole and $q=\\frac rs$, take $u=\\sqrt[s]{1-x}$, and a rational function of $u$ is left. If $q$ is whole, do the same with $x$. If $p+q$ is whole, write $x^p(1-x)^q=x^{p+q}\\bigl(\\frac{1-x}x\\bigr)^q$ and take $u=\\sqrt[s]{\\frac{1-x}x}$. The other direction is the hard one.</p>\n<p>In the figure you choose the point $(p,q)$ in steps of $\\frac14$. On the yellow lines one of the three numbers is whole. On the right you see the function $x^p(1-x)^q$ between $0$ and $1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "monodromy-charts",
+          "params": {
+            "widgetId": "w-integral",
+            "mode": "integral",
+            "title": "Which integrals are elementary?",
+            "hint": "drag the point $(p,q)$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>An example is $\\int\\frac{dx}{\\sqrt{1-x^4}}$, the length of an arc of a curve called the lemniscate. With $u=x^4$ it becomes $\\frac14\\int u^{-3/4}(1-u)^{-1/2}\\,du$. Here $p+q=-\\frac54$, so the integral is not elementary. Such integrals led to the <a href=\"./elliptic-curves.html#complex\">elliptic functions</a>.</p>\n<p>Robert Risch showed in 1969 how to decide the question for each function built from exponentials and logarithms. The method either finds the integral or proves that there is none. James Davenport, Barry Trager and Manuel Bronstein extended it to functions with roots. Computer algebra systems use parts of it. One catch remains: the method must decide whether a constant such as $e^{\\sqrt2}-4.11$ is $0$, and for complicated constants no general way to do this is known.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-integration",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-integration\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "monodromy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"monodromy\">\n<h2>8. Walks around the singular points</h2>\n<p>In section 3 a walk around $0$ gave an element of $G$. In general let $S$ be the finite set of points, perhaps with $\\infty$, where the coefficients of the equation have poles. Each <a href=\"./analytic-continuation.html#path\">closed path</a> that avoids $S$ gives a linear map of $V$. These maps form the <strong>monodromy group</strong> $M\\subset G$.</p>\n<p>How much of $G$ do we see in this way? A singular point is <strong>regular</strong> if the solutions grow near it at most like a power of the distance.</p>\n<div class=\"note\"><strong>Theorem</strong> (Ludwig Schlesinger). If all singular points are regular, then $G$ is the smallest group given by polynomials that contains $M$.</div>\n<p>So then each polynomial equation that holds for all matrices of $M$ holds for all of $G$. For $y'=y$ this fails. The solution $e^x$ comes back after each closed path, and $M$ has one element, but $G=\\mathbb C^\\times$. The point $\\infty$ is not regular, since $e^x$ grows faster than each power.</p>\n<p>The most famous equation with three singular points $0,1,\\infty$, all regular, is the <a href=\"./special-functions.html#hypergeometric\">hypergeometric equation</a>. The quotient of two of its solutions maps the upper half plane to a triangle whose sides are arcs of circles or straight lines. We take the angles $\\frac\\pi l,\\frac\\pi m,\\frac\\pi n$. Walks around the singular points turn this triangle around its corners by twice the angles. We call the group of these motions the group of the triangle. If it is infinite, then so is $G$. In 1873 Hermann Amandus Schwarz used such triangles to find all hypergeometric equations whose solutions are all roots of polynomials.</p>\n<p>In the figure the pink triangle has these angles, and its mirror images around the corner with the angle $\\frac\\pi l$ are drawn in grey. On the right the three fractions $\\frac1l,\\frac1m,\\frac1n$ are added. On a sphere the sum of the angles of a triangle is larger than $\\pi$, in the plane it is $\\pi$, and in the hyperbolic plane it is smaller.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "monodromy-charts",
+          "params": {
+            "widgetId": "w-triangle",
+            "mode": "triangle",
+            "title": "Which triangles give a finite group?",
+            "hint": "choose $l$, $m$ and $n$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>If the triangle lies on the sphere, finitely many mirror images cover the sphere, and the group is finite. In the plane and in the hyperbolic plane one needs infinitely many. For a triangle in the plane there is still a formula with integrals, as in section 5. For a hyperbolic triangle there is none: $G^\\circ$ is $\\mathrm{SL}_2(\\mathbb C)$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./analytic-continuation.html#path\">Continuation along a path</a></li>\n    <li><a href=\"./special-functions.html#hypergeometric\">Hypergeometric function of Gauss</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-galois-theory.html#open\">Differential Galois theory</a> · The inverse problem and the $p$-curvature conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-monodromy",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-monodromy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. Which groups occur, and a question about primes</h2>\n<p>For polynomials with rational coefficients it is still unknown whether each finite group is a Galois group. For our equations the matching question has an answer. Carol and Marvin Tretkoff proved in 1979 that each linear algebraic group over $\\mathbb C$ is the group of a linear differential equation over $\\mathbb C(x)$.</p>\n<p>One can also leave the linear equations. Hiroshi Umemura and Bernard Malgrange each found a kind of Galois theory for nonlinear ones. The first equation of Paul Painlevé, $y''=6y^2+x$, has no solution that one could get from the classical functions, not even with solutions of linear equations. For <a href=\"./difference-and-functional-equations.html#linear\">recursions</a> there is a theory of this kind, too.</p>\n<p>The most famous open question connects our equations with prime numbers. Take a linear equation whose coefficients are rational functions with fractions as coefficients. For almost every prime $p$ one can read it <strong>modulo $p$</strong>, that is, compute with the remainders of the division by $p$. There differentiating is strange, since $(x^p)'=px^{p-1}=0$. One can check in finitely many steps whether the equation modulo $p$ has as many independent solutions as its order. In this case one says that its <strong>$p$-curvature</strong> is $0$.</p>\n<div class=\"note\"><strong>Conjecture</strong> (Alexander Grothendieck and Nicholas Katz). If the $p$-curvature is $0$ for all primes $p$ with finitely many exceptions, then all solutions of the equation are roots of polynomials over $\\mathbb C(x)$, so $G$ is finite.</div>\n<p>The other direction is known and not hard. For $y'=\\frac\\lambda xy$ with a fraction $\\lambda=\\frac ab$ one sees it directly. If $p$ does not divide $b$, then $\\lambda$ is equal to a whole number $k$ modulo $p$, and $x^k$ is a solution.</p>\n<p>Katz proved the conjecture in 1972 for the equations that come from integrals over families of algebraic curves and surfaces. In June 2026 Hélène Esnault and Michael Groechenig <a href=\"https://arxiv.org/abs/2606.16873\">posted a proof</a> for further equations, which they call privileged. On 29 December 2026 somebody who gave no name published <a href=\"https://github.com/constantterm/gln\">a very long file for the computer language Lean</a>. It claims a large part of the Langlands program, and the conjecture of Grothendieck and Katz is among its statements. On 31 December 2026, when this page was written, the checks were not finished, and no expert had confirmed it. So we count the conjecture as open.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dgt-open",
+          "html": "<div class=\"quiz\" data-concept=\"dgt-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
