@@ -59,6 +59,7 @@
           "y": { "type": "number", "description": "Initial y (SVG px)." },
           "color": { "type": "string", "description": "Handle fill (palette token, e.g. var(--cyan)). Default var(--cyan)." },
           "label": { "type": "string", "description": "Optional short label drawn beside the handle." },
+          "name": { "type": "string", "description": "What a screen reader calls the point, in plain words (e.g. 'Observation at t = 3'). Default: label, else 'Point n'." },
           "r": { "type": "number", "description": "Handle radius (px). Default 7." },
           "lockX": { "type": "boolean", "description": "If true, x is fixed (vertical-only drag)." },
           "lockY": { "type": "boolean", "description": "If true, y is fixed (horizontal-only drag)." },
@@ -71,7 +72,7 @@
     },
     "bodyScript": {
       "type": "string",
-      "description": "Author-supplied JS body (ARTIFACT). Runs inside the IIFE; must define `function draw(){ ... }` that clears the base group G (G.innerHTML='') and redraws from the live `pts` array, writing the readout `out`. The drag engine calls draw() on init and after every drag. Available in scope: `svg`, `out`, `G` (base <g> below the handles), `pts` (live [{id,x,y}], also indexable via pts.byId[id]), plus page globals `$`, `SVG`."
+      "description": "Author-supplied JS body (ARTIFACT). Runs inside the IIFE; must define `function draw(){ ... }` that clears the base group G (G.innerHTML='') and redraws from the live `pts` array, writing the readout `out`. May also define `function pointValue(p){ return '...'; }`, the point's value in the figure's own terms, in plain words, which a screen reader says after every move (default: its place in the picture). The drag engine calls draw() on init and after every move. Available in scope: `svg`, `out`, `G` (base <g> below the handles), `pts` (live [{id,x,y}], also indexable via pts.byId[id]), plus page globals `$`, `SVG`."
     }
   }
 }
