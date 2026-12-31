@@ -162,7 +162,7 @@ export function renderScript(params) {
     var head='episodes <b>'+episodes+'</b> &nbsp;\\u00b7&nbsp; ε=<b>'+eps.toFixed(2)+'</b> α=<b>'+alpha.toFixed(2)+'</b> γ=<b>'+gamma.toFixed(2)+'</b> noise=<b>'+(noise*100).toFixed(0)+'%</b> &nbsp;\\u00b7&nbsp; ';
     if(episodes===0){ out.innerHTML=head+'<span style=\\"color:var(--mute)\\">Q ≡ 0 — no experience yet. <b>Step</b> takes one ε-greedy action, <b>Episode</b> runs to a terminal, <b>×50</b> runs 50 episodes. Click a cell to edit the world.</span>'; }
     else { var lr=(lastReturn==null)?'—':lastReturn.toFixed(2);
-      out.innerHTML=head+'last return <b>'+lr+'</b> &nbsp;\\u00b7&nbsp; <span style=\\"color:var(--mute)\\">arrows = greedy argmax Q (grey = unvisited), shade = max Q. Along the route the agent keeps visiting, the greedy policy settles to the value-iteration π*; rarely-visited cells stay noisy under a fixed α. Set noise=0% for a clean shortest path.</span>'; }
+      out.innerHTML=head+'last return <b>'+lr+'</b> &nbsp;\\u00b7&nbsp; <span style=\\"color:var(--mute)\\">arrows = greedy argmax Q (grey = unvisited), shade = max Q. Along the route the agent keeps visiting, the greedy policy mostly agrees with the value-iteration π*; rarely-visited cells stay noisy under a fixed α. Set noise=0% for a clean shortest path.</span>'; }
   }
   // click a cell: cycle type; setting a new start clears the old one.
   svg.addEventListener('click',function(ev){ var t=ev.target; if(t&&t.getAttribute&&t.getAttribute('data-r')!=null){
