@@ -78,6 +78,8 @@ export function loadShellContext(repoRoot) {
 // so routine cross-link injections do not invalidate a textbook check.
 function stripGeneratedMarkup(text) {
   return text
+    // The stories' addresses before stories/<slug>.html: the same link, moved.
+    .replace(/\bcapstone-([a-z-]+)-story\.html/g, 'stories/$1.html')
     .replace(/<!-- (callback|backlinks)-auto-begin -->[^]*?<!-- \1-auto-end -->/g, '')
     .replace(/<a(?: [\w-]+=\\"(?:(?!\\")[^])*\\")+>([^<]*)<\/a>/g, (link, inner) =>
       (link.includes(' data-auto-inline-link=') ? inner : link));
@@ -297,11 +299,16 @@ export function renderToc(doc) {
 // Shell pieces.
 // ---------------------------------------------------------------------------
 
+// The page's macros for the scripts that typeset something later:
+// js/katex-select.js's option labels, js/glossary-popover.js's descriptions.
+const macrosAssignment = (doc) => `window.MVKatexMacros={
+${Object.entries(topicMacros(doc)).map(([name, value]) => `  ${jsString(name)}:${jsString(value)}`).join(',\n')}
+};`;
+
+/** The macros alone, for a page whose maths is typeset before it is served. */
+export const katexMacrosScript = (doc) => `<script>\n${macrosAssignment(doc)}\n</script>`;
+
 export function katexLoader(doc) {
-  const macros = Object.entries(topicMacros(doc))
-    .map(([name, value]) => `  ${jsString(name)}:${jsString(value)}`)
-    .join(',\n');
-  // MVKatexMacros is also what js/katex-select.js renders option labels with.
   // The wrapped renderMathInElement gives a widget that typesets a readout with
   // options of its own the page's macros too: a formula with \Spec in it stayed
   // raw TeX in every runtime that did not pass them.
@@ -309,9 +316,7 @@ export function katexLoader(doc) {
   // by a widget before the pass ran). Inside it the only text left to find is
   // the TeX annotation, where a `\\text{… $x$ …}` would be typeset again.
   return `<script>
-window.MVKatexMacros={
-${macros}
-};
+${macrosAssignment(doc)}
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }

@@ -117,15 +117,17 @@ export function storyPagePath(repoRoot, slug) {
 }
 
 /**
- * Every story as the site serves it: `{ slug, name, path }`, with `name` the
- * file name at the site root (the story's `legacyFile`) and `path` its
- * rendered page. The page need not have been rendered.
+ * Every story as the site serves it: `{ slug, name, path, legacyFile }`, with
+ * `name` its address (`stories/<slug>.html`), `path` its rendered page and
+ * `legacyFile` the root file name it had before, or null. The page need not
+ * have been rendered.
  */
 export function storyPages(repoRoot) {
   return storySlugs(repoRoot).map((slug) => ({
     slug,
-    name: JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8')).legacyFile,
+    name: `stories/${slug}.html`,
     path: storyPagePath(repoRoot, slug),
+    legacyFile: JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8')).legacyFile ?? null,
   }));
 }
 
@@ -141,7 +143,7 @@ export function handWrittenPages(repoRoot) {
 }
 
 /**
- * Every page at the site root, hand-written pages and rendered topic and
+ * Every page of the notebook, hand-written pages and rendered topic and
  * story pages, sorted by the name the site serves it under:
  * `{ name, path, topic, story }`, with `topic` the slug of a topic page and
  * `story` that of a story, null otherwise. Throws, naming the page, if a topic
@@ -177,8 +179,7 @@ export function topicPages(repoRoot) {
  * tracked files present in the working tree (CI checks out a clean tree, so
  * that is HEAD) minus the exclusions above, plus every existing build output
  * (a missing one is validate-built-site's to report). The topic and story
- * pages are not among them: build-site.mjs takes those from the Astro build
- * and from storyPagesDir.
+ * pages are not among them: build-site.mjs takes those from the Astro build.
  */
 export function siteFiles(repoRoot) {
   const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 30 })

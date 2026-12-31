@@ -209,6 +209,24 @@ test('the way back from a theme names it', () => {
   assert.match(readFileSync(join(repoRoot, 'tags.html'), 'utf8'), /class="tag-detail"[^>]*>[\s\S]*id="td-title"/);
 });
 
+test('a story shows the way back from its directory, and is not taken for the topic of the same slug', () => {
+  const dom = bootPage('https://example.test/notes/open-problems.html', '<a href="./stories/bsd.html#s1">BSD</a>');
+  const a = dom.window.document.querySelector('main > a');
+  a.addEventListener('click', (e) => e.preventDefault());
+  a.click();
+  const handoff = dom.window.sessionStorage.getItem('mvnb.collectionHandoff');
+  assert.equal(JSON.parse(handoff).destPage, 'stories/bsd.html');
+  const backOn = (url) => {
+    const at = new JSDOM('<!doctype html><html><body><main></main></body></html>', { url, runScripts: 'outside-only' });
+    at.window.sessionStorage.setItem('mvnb.collectionHandoff', handoff);
+    vm.runInContext(scriptSrc, at.getInternalVMContext());
+    at.window.document.dispatchEvent(new at.window.Event('DOMContentLoaded'));
+    return at.window.document.querySelector('.mv-return-link')?.href;
+  };
+  assert.equal(backOn('https://example.test/notes/stories/bsd.html'), 'https://example.test/notes/open-problems.html');
+  assert.equal(backOn('https://example.test/notes/bsd.html'), undefined);
+});
+
 test('every story can show the way back to the collection that linked to it', () => {
   for (const { name, path } of storyPages(repoRoot)) assert.match(readFileSync(path, 'utf8'), /js\/collections-nav\.js/, name);
 });

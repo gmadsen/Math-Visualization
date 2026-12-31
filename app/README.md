@@ -1,8 +1,8 @@
-# app/: the site's topic pages and the web app's front (Astro)
+# app/: the site's topic pages and stories, and the web app's front (Astro)
 
-It builds every topic page (211) with Astro from the repository's own content files (`content/` and `concepts/`, read in place
+It builds every topic page and story with Astro from the repository's own content files (`content/`, `stories/` and `concepts/`, read in place
 through content collections, never copied), plus a "Your record" page for the one live feature (the reader's
-history, held by [`../service`](../service/README.md)). These are the topic pages the site serves:
+history, held by [`../service`](../service/README.md)). These are the topic pages and stories the site serves:
 `scripts/build-site.mjs` assembles the deployed site from them and the repository's other files. Terms (static site, web app, service, live feature) and rules
 A1–A7 are in [`docs/design-principles.md`](../docs/design-principles.md).
 
@@ -16,6 +16,9 @@ What is on a page:
   scripts). The only option that differs is where KaTeX is loaded from. No shell markup is written in `app/`.
   `scripts/visual-snapshot.mjs capture --root app/dist --browser firefox` against a capture of the checkout (its
   `build-pages.mjs` pages, in `build/pages/`) compares the two.
+- **The stories, the same way**: `src/lib/story.ts` asks `scripts/lib/story-shell.mjs` (`renderStoryPage()`) for the parts,
+  and `src/pages/stories/[slug].astro` builds `stories/<slug>.html`. A story has no quizzes or widget scripts, so it carries no
+  runtime maths pass, and it records nothing; it sits one directory down, so `<html data-root>` says where the site root is.
 - **Maths typeset at build time**: KaTeX's own auto-render runs over the whole body in jsdom during the build
   (`src/lib/katex-ssr.ts`), so text is readable before any script runs. The runtime pass stays, for what widget
   scripts and quizzes write after load. KaTeX is served from this site, not a CDN.
@@ -52,7 +55,7 @@ checksum-verified, unpacked to `~/.local/opt/node-v26.15.0-linux-x64`, and put f
 export PATH=~/.local/opt/node-v26.15.0-linux-x64/bin:$PATH   # fish: set -x PATH ~/.local/opt/node-v26.15.0-linux-x64/bin $PATH
 ```
 
-The build also reads outputs of the existing pipeline (the concept bundle, and every topic's quiz bank and changelog,
+The build also reads outputs of the existing pipeline (the concept bundle, and every topic's quiz bank, every topic's and story's changelog,
 which `scripts/sync-legacy-assets.mjs` copies into `public/` as they are), so run the repo's own setup once:
 `npm ci --prefix scripts && node scripts/rebuild.mjs --build-outputs` at the repo root.
 
@@ -92,14 +95,14 @@ database, and stop them by pid.
 ## Limits
 
 - `dist/` is not the site on its own. `node scripts/build-site.mjs <outDir>` at the repo root assembles the deployed
-  site: this build's topic pages, `_astro/`, `record.html`, `status.json` and the lab page, and everything else (the
+  site: this build's topic pages and stories, `_astro/`, `record.html`, `status.json` and the lab page, and everything else (the
   home page and every other hand-written page, `css/`, `js/`, the data files) from the repository; `site.yml` builds,
   browser-tests and deploys it. The copies in `public/` must match the repository's files byte for byte, or that
   build fails. A full build takes about a minute and `dist/` is about 93 MB (maths typeset into the HTML). In `dist/`
   on its own, the links in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere: the app
-  builds only the topic pages, the record page and the lab page; `dist/` has no home page of its own.
+  builds only the topic pages, the stories, the record page and the lab page; `dist/` has no home page of its own.
 - One schema for a topic's shape: `src/content.config.ts` checks every `content/<topic>.json` against
-  `schemas/topic-content.schema.json` itself, with Ajv (`ajv` 8.20.0, the validator the repo's own `validate-schema.mjs`
+  `schemas/topic-content.schema.json` itself (and every story against `stories/schema.json`), with Ajv (`ajv` 8.20.0, the validator the repo's own `validate-schema.mjs`
   uses), not a zod copy. Its TypeScript type, `TopicDoc`, names only the fields the app reads (section ids, widget
   blocks' params); the renderer in `scripts/lib` reads the rest. The concept and quiz collections still have small
   zod envelopes of their own.

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
 import { allPages, storiesDir, storyPagePath, storyPages, storySlugs } from './lib/site-files.mjs';
 import { servedPages, startStaticServer } from './lib/static-server.mjs';
-import { renderStory, renderStoryWithRanges, STORY_ACCENTS } from './lib/story-shell.mjs';
+import { renderStory, renderStoryPage, renderStoryRedirect, renderStoryWithRanges, STORY_ACCENTS } from './lib/story-shell.mjs';
 import { siteContext, storyProblems } from './validate-stories.mjs';
 
 const scripts = dirname(fileURLToPath(import.meta.url));
@@ -31,8 +31,9 @@ function hasId(page, id) {
 
 for (const { slug, doc } of stories) {
   test(`${slug}: landmarks, contents, anchors and links`, () => {
-    const html = renderStory(doc);
-    assert.equal(renderStory(load(slug)), html, 'a second render differs');
+    // With links as the data writes them, from the site root.
+    const html = renderStory(doc, { basePath: './' });
+    assert.equal(renderStory(load(slug), { basePath: './' }), html, 'a second render differs');
     const page = parse(html);
     const one = (selector) => {
       const found = page.querySelectorAll(selector);
@@ -81,7 +82,7 @@ for (const { slug, doc } of stories) {
 
 test('the ranges cover the page and lead back to the data', () => {
   const { doc } = stories[0];
-  const { html, ranges } = renderStoryWithRanges(doc);
+  const { html, ranges } = renderStoryWithRanges(doc, { basePath: './' });
   let at = 0;
   for (const r of ranges) {
     assert.equal(r.start, at);
@@ -92,10 +93,39 @@ test('the ranges cover the page and lead back to the data', () => {
   assert.equal(at, html.length);
 });
 
-test('another base path moves every link to a file of the site', () => {
-  const html = renderStory(stories[0].doc, { basePath: '../' });
-  assert.doesNotMatch(html, /(?:href|src)="\.\//);
-  assert.match(html, /href="\.\.\/css\/story\.css"/);
+test('a story, one directory below the site root, finds every file of the site from there', () => {
+  for (const { doc } of stories) {
+    const html = renderStory(doc);
+    assert.doesNotMatch(html, /(?:href|src|action)="\.\//);
+    assert.match(html, /<html [^>]*data-root="\.\.\/"/);
+    assert.match(html, /href="\.\.\/css\/story\.css"/);
+    assert.match(html, /action="\.\.\/search\.html"/);
+  }
+});
+
+test('the parts for the site\'s build are the page without the script that typesets it', () => {
+  for (const { doc } of stories) {
+    const { head, body } = renderStoryPage(doc, { barExtra: '<i id="mark"></i>' });
+    assert.doesNotMatch(head + body, /renderMathInElement|auto-render|katex\.min\.js/);
+    assert.match(head, /window\.MVKatexMacros=/);
+    assert.match(body, /<i id="mark"><\/i><\/div>/);
+    assert.ok(renderStory(doc).includes(body.replace('<i id="mark"></i>', '')), 'the body differs from the rendered page');
+  }
+});
+
+test('a story\'s old address leads to it, with and without scripts', () => {
+  assert.ok(stories.some(({ doc }) => doc.legacyFile));
+  for (const { slug, doc } of stories) {
+    const page = parse(renderStoryRedirect(doc));
+    const to = `./stories/${slug}.html`;
+    assert.equal(page.querySelector('meta[http-equiv="refresh"]').getAttribute('content'), `0; url=${to}`);
+    assert.equal(page.querySelector('link[rel="canonical"]').getAttribute('href'), to);
+    assert.equal(page.querySelector('body a').getAttribute('href'), to);
+    assert.equal(text(page.querySelector('body a')), text(parse(doc.heading)));
+    let went = null;
+    new Function('location', page.querySelector('script').textContent)({ search: '?a=1', hash: '#status', replace: (url) => { went = url; } });
+    assert.equal(went, `${to}?a=1#status`);
+  }
 });
 
 test('the validator names what is wrong', () => {
@@ -107,7 +137,7 @@ test('the validator names what is wrong', () => {
     return storyProblems(base.slug, doc, site()).join('\n');
   };
   assert.equal(problems(() => {}), '');
-  for (const field of ['title', 'byline', 'accent', 'tourId', 'relatedTopics', 'sections', 'legacyFile']) {
+  for (const field of ['title', 'byline', 'accent', 'tourId', 'relatedTopics', 'sections']) {
     assert.match(problems((d) => { delete d[field]; }), new RegExp(`required property '${field}'`));
   }
   assert.match(problems((d) => { d.sections[1].id = d.sections[0].id; }), /duplicate section id/);
@@ -116,6 +146,7 @@ test('the validator names what is wrong', () => {
   assert.match(problems((d) => { d.relatedTopics.push('no-such-topic'); }), /"no-such-topic" is no topic/);
   assert.match(problems((d) => { d.slug = 'other'; }), /the file is/);
   assert.match(problems((d) => { d.legacyFile = 'index.html'; }), /already another page/);
+  assert.equal(problems((d) => { delete d.legacyFile; }), '', 'only a story that has moved has one');
   assert.match(problems((d) => { d.closing = '<p><a href="#nowhere">x</a></p>'; }), /link to #nowhere/);
   assert.match(problems((d) => { d.closing = '<p id="x"></p><p id="x"></p>'; }), /duplicate id "x"/);
 });
@@ -129,7 +160,8 @@ before(() => {
   cpSync(join(repoRoot, 'tours.html'), join(fixture, 'tours.html'));
   mkdirSync(join(fixture, 'content'));
   for (const topic of new Set(stories.flatMap((s) => s.doc.relatedTopics))) cpSync(join(repoRoot, 'content', `${topic}.json`), join(fixture, 'content', `${topic}.json`));
-  const added = { ...structuredClone(stories[0].doc), slug: 'one-more', legacyFile: 'one-more-story.html', title: 'One more', heading: 'One more story' };
+  const added = { ...structuredClone(stories[0].doc), slug: 'one-more', title: 'One more', heading: 'One more story' };
+  delete added.legacyFile;
   writeFileSync(join(storiesDir(fixture), 'one-more.json'), JSON.stringify(added));
   execFileSync('git', ['init', '-q'], { cwd: fixture });
 });
@@ -155,11 +187,11 @@ test('a new story is one JSON file', async () => {
   assert.equal(again.status, 0, again.stderr);
   assert.match(readFileSync(storyPagePath(fixture, 'one-more'), 'utf8'), /<h1>One more story<\/h1>/);
 
-  assert.ok(storyPages(fixture).some((s) => s.name === 'one-more-story.html'));
-  assert.ok(servedPages(fixture).includes('one-more-story.html'));
+  assert.ok(storyPages(fixture).some((s) => s.name === 'stories/one-more.html'));
+  assert.ok(servedPages(fixture).includes('stories/one-more.html'));
   const server = await startStaticServer(fixture);
   try {
-    const res = await fetch(`${server.origin}/one-more-story.html`);
+    const res = await fetch(`${server.origin}/stories/one-more.html`);
     assert.equal(res.status, 200);
     assert.match(await res.text(), /One more story/);
   } finally {

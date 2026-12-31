@@ -30,6 +30,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFile
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { changelogCommits, readPageHistories, requireGitCheckout, storyFiles, topicFiles } from './lib/page-history.mjs';
+import { storyChangelog } from './lib/story-shell.mjs';
 import { handWrittenPages, storyPages, topicSlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -72,7 +73,7 @@ async function main() {
   const topics = new Set(topicSlugs(repoRoot));
   const metaPages = metaPagesWithChangelog();
   const pages = new Map([...topics].map((t) => [t, topicFiles(t)]));
-  const stories = storyPages(repoRoot).map((s) => ({ page: s.name.slice(0, -5), files: storyFiles(s) }));
+  const stories = storyPages(repoRoot).map((s) => ({ page: storyChangelog(s.slug), files: storyFiles(s) }));
   for (const m of metaPages) pages.set(m, [`${m}.html`]);
   for (const s of stories) pages.set(s.page, s.files);
   const histories = await readPageHistories(repoRoot, pages, WHO);

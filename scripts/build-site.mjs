@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Builds the deployable site into a fresh directory: runs rebuild.mjs --build-outputs and the Astro build in app/,
-// ABOUTME: copies the served files (tracked files and build outputs, topic pages from Astro) and validates the result.
+// ABOUTME: copies the served files (tracked files and build outputs, topic pages and stories from Astro) and validates the result.
 //
 // The single definition of "build the site", used by .github/workflows/site.yml
 // on every PR and push, by the front's image (app/Dockerfile) and locally the
@@ -15,21 +15,22 @@
 // <outDir> must not exist yet (or be empty) and must be outside the repo, so
 // nothing is overwritten and repo-walking scripts never see a second copy.
 //
-// Every topic page comes from the Astro build (maths typeset at build time),
-// plus what only the app produces (APP_ONLY below). The stories are
-// rebuild.mjs's rendered pages. Everything else comes from
-// the repository and its build outputs: one producer per file. The topic
-// pages rebuild.mjs renders into build/pages/ are the validators' input and
-// a quick local preview, not served. The app keeps its own copies of
+// Every topic page and story comes from the Astro build (maths typeset at
+// build time), plus what only the app produces (APP_ONLY below). A story that
+// had another address before stories/<slug>.html gets a page there that sends
+// the reader on, written here. Everything else comes from the repository and
+// its build outputs: one producer per file. The pages rebuild.mjs renders
+// into build/ are the validators' input and a quick local preview, not served. The app keeps its own copies of
 // the shared files (css/, js/, quiz banks, KaTeX, …) in app/public/ so it
 // runs on its own; any of those whose bytes differ from the repository's
 // fails the build, so the two copies cannot drift apart unnoticed.
 
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { delimiter, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { siteFiles, storyPages, topicPages } from './lib/site-files.mjs';
+import { siteFiles, storiesDir, storyPages, topicPages } from './lib/site-files.mjs';
+import { renderStoryRedirect } from './lib/story-shell.mjs';
 import { validateSite } from './validate-built-site.mjs';
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
@@ -67,12 +68,18 @@ if (build.status !== 0) {
   process.exit(build.status || 1);
 }
 
-// [source directory, site-relative path, path in the source directory if it differs] for every file of the site.
+// [source directory, site-relative path] for every file of the site but the stories' old addresses.
 const copies = siteCopies(siteFiles(repoRoot));
-for (const [from, rel, source = rel] of copies) {
+for (const [from, rel] of copies) {
   const dest = join(outDir, rel);
   mkdirSync(dirname(dest), { recursive: true });
-  copyFileSync(join(from, source), dest);
+  copyFileSync(join(from, rel), dest);
+}
+for (const { slug, legacyFile } of storyPages(repoRoot)) {
+  if (!legacyFile) continue;
+  const doc = JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8'));
+  // 'wx': never over a page the site already has.
+  writeFileSync(join(outDir, legacyFile), renderStoryRedirect(doc), { flag: 'wx' });
 }
 console.log(`\nbuild-site: copied ${copies.length} files to ${outDir}` +
   ` (${copies.filter(([from]) => from === appDist).length} of them from the Astro build)`);
@@ -119,8 +126,8 @@ function walk(dir, base = dir) {
 
 /**
  * Runs the Astro build and returns the site's copies: the repository's
- * files (`repoFiles`, as siteFiles lists them), the rendered stories, every
- * topic page from app/dist, plus APP_ONLY. Fails, naming the files, on a topic
+ * files (`repoFiles`, as siteFiles lists them), every topic page and story
+ * from app/dist, plus APP_ONLY. Fails, naming the files, on a topic or story
  * with no Astro page, a shared file whose app copy differs from the
  * repository's, or anything else app/dist holds that the site would drop.
  */
@@ -132,18 +139,17 @@ function siteCopies(repoFiles) {
   const res = spawnSync('npm', ['run', 'build'], { cwd: appDir, env, stdio: 'inherit' });
   if (res.status !== 0) fail([`the Astro build (npm run build in app/) failed${res.error ? `: ${res.error.message}` : ''}`]);
 
-  const topics = new Set(topicPages(repoRoot));
+  const pages = new Set([...topicPages(repoRoot), ...storyPages(repoRoot).map((s) => s.name)]);
   const repo = new Set(repoFiles);
   const dist = new Set(walk(appDist));
   const problems = [];
   const copies = repoFiles.map((rel) => [repoRoot, rel]);
-  for (const { name, path } of storyPages(repoRoot)) copies.push([repoRoot, name, relative(repoRoot, path)]);
-  for (const rel of topics) {
+  for (const rel of pages) {
     if (dist.has(rel)) copies.push([appDist, rel]);
-    else problems.push(`topic page missing from the Astro build: app/dist/${rel}`);
+    else problems.push(`page missing from the Astro build: app/dist/${rel}`);
   }
   for (const rel of [...dist].sort()) {
-    if (topics.has(rel)) continue;
+    if (pages.has(rel)) continue;
     if (isAppOnly(rel)) {
       if (repo.has(rel)) problems.push(`${rel} is produced by both the repository and the Astro build`);
       else copies.push([appDist, rel]);

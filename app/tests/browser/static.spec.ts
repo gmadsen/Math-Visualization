@@ -41,6 +41,18 @@ test('a site with no service leaves a queue it finds alone', async ({ page }) =>
   expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '[]'), QUEUE_KEY)).toEqual(waiting);
 });
 
+test('a story, one directory down, finds the site and its status from there', async ({ page }) => {
+  const problems = watch(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { const { pathname } = new URL(r.url()); if (pathname.endsWith('/status.json')) asked.push(pathname); });
+  await page.goto(`${server.origin}/stories/bsd.html`);
+  await page.waitForTimeout(1000);
+  expect(asked).toEqual(['/status.json']);
+  await expect(page.locator('.mv-service-mark')).toHaveText('static');
+  expect(await page.locator('.mv-service-mark').evaluate((a) => (a as HTMLAnchorElement).href)).toBe(`${server.origin}/record.html`);
+  expect(problems).toEqual([]);
+});
+
 test('"Your record" on a site with no service says so, and promises nothing', async ({ page }) => {
   const problems = watch(page);
   await page.goto(`${server.origin}/record.html`);

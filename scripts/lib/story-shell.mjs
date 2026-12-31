@@ -11,12 +11,22 @@
 // hold `$…$`; subtitle, contextHtml, intro, closing, raw blocks and captions
 // are markup. Section numbers, the contents list and the accent come from the
 // data, never from the markup.
+//
+// Two things render a story: build-pages.mjs, whose pages are the validators'
+// input and a local preview and typeset their maths in the browser, and the
+// site's own build (app/src/pages/stories/[slug].astro), which typesets it
+// beforehand and asks for the parts without that script (`runtimeMath: false`).
 
 import { joinRanges } from './render-doc.mjs';
-import { escapeAttr, escapeText, katexLoader, renderSiteBar } from './topic-shell.mjs';
+import { escapeAttr, escapeText, katexLoader, katexMacrosScript, renderSiteBar } from './topic-shell.mjs';
 
-// Where a story page finds the site root: the site serves stories at the root.
-export const STORY_BASE_PATH = './';
+// Where a story page finds the site root: the site serves stories/<slug>.html.
+// The one place that says so: links in the data are written from the root
+// (`./galois.html`), and the page's scripts read it from <html data-root>.
+export const STORY_BASE_PATH = '../';
+
+/** The name of a story's changelog, changelogs/<name>.js: apart from the topics', since a topic may have the same slug. */
+export const storyChangelog = (slug) => `story-${slug}`;
 
 // The story fields that hold reader-visible markup, in page order.
 export const STORY_MARKUP_FIELDS = ['subtitle', 'contextHtml', 'intro', 'closing'];
@@ -24,15 +34,17 @@ export const STORY_MARKUP_FIELDS = ['subtitle', 'contextHtml', 'intro', 'closing
 /** The accents css/story.css defines; <body data-c> names one. */
 export const STORY_ACCENTS = ['yellow', 'blue', 'cyan', 'green', 'orange', 'pink', 'violet'];
 
-function renderHead(doc) {
+function renderHead(doc, runtimeMath) {
   return [
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width,initial-scale=1" />',
     `<title>${escapeText(doc.title)}</title>`,
     '<link rel="stylesheet" href="./vendor/katex/katex.min.css">',
-    '<script defer src="./vendor/katex/katex.min.js"></script>',
-    '<script defer src="./vendor/katex/contrib/auto-render.min.js"></script>',
-    katexLoader(doc),
+    ...(runtimeMath ? [
+      '<script defer src="./vendor/katex/katex.min.js"></script>',
+      '<script defer src="./vendor/katex/contrib/auto-render.min.js"></script>',
+      katexLoader(doc),
+    ] : [katexMacrosScript(doc)]),
     '<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="stylesheet" href="./css/topic.css">',
     '<link rel="stylesheet" href="./css/page.css">',
@@ -66,18 +78,12 @@ function renderBlock(block) {
   throw new Error(`unknown block type "${block.type}"`);
 }
 
-function storyParts(doc) {
+// What <head> holds, and the contents of <body> in ranges, with links as the data writes them.
+function storyParts(doc, { runtimeMath = true, barExtra = '' }) {
   const shell = (content) => ({ kind: 'shell', content });
   const field = (name) => ({ kind: 'field', field: name, content: doc[name] });
-  const page = doc.legacyFile.slice(0, -'.html'.length);
   const parts = [
-    shell(`<!doctype html>
-<html lang="en" data-display="theme">
-<head>
-${renderHead(doc)}
-</head>
-<body data-level="capstone" data-c="${doc.accent}">
-${renderSiteBar({ contents: true, here: 'Story', toc: renderToc(doc) })}
+    shell(`${renderSiteBar({ contents: true, here: 'Story', toc: renderToc(doc), extra: barExtra })}
 
 <aside class="sidetoc" id="sidetoc-aside" aria-label="Contents" data-title="${escapeAttr(doc.heading)}"></aside>
 
@@ -101,24 +107,35 @@ ${renderSiteBar({ contents: true, here: 'Story', toc: renderToc(doc) })}
   if (doc.closing) parts.push(field('closing'), shell('\n'));
   parts.push(shell(`</main>
 
-<script src="./changelogs/${page}.js"></script>
+<script src="./changelogs/${storyChangelog(doc.slug)}.js"></script>
 <script src="./js/changelog.js"></script>
-
-</body>
-</html>
 `));
-  return parts;
+  return { head: renderHead(doc, runtimeMath), parts };
 }
+
+const rebaser = (basePath) => (html) => (basePath === './' ? html : html.replace(/(\s(?:href|src|action)=")\.\//g, (_, attr) => attr + basePath));
 
 /**
  * A story's page and the flat list of ranges that make it up, as
  * render-doc.mjs's renderDocWithRanges() returns them for a topic: `shell`,
  * `field` (STORY_MARKUP_FIELDS) and `block` ranges. The offsets map back to
- * the JSON only at the default base path.
+ * the JSON only at the base path './', which is how its links are written.
  */
-export function renderStoryWithRanges(doc, { basePath = STORY_BASE_PATH } = {}) {
-  const rebase = (html) => (basePath === './' ? html : html.replace(/(\s(?:href|src|action)=")\.\//g, (_, attr) => attr + basePath));
-  return joinRanges(storyParts(doc).map((part) => (part.kind === 'block'
+export function renderStoryWithRanges(doc, { basePath = STORY_BASE_PATH, ...options } = {}) {
+  const rebase = rebaser(basePath);
+  const { head, parts } = storyParts(doc, options);
+  const shell = (content) => ({ kind: 'shell', content });
+  return joinRanges([
+    shell(`<!doctype html>
+<html lang="en" data-display="theme" data-root="${basePath}">
+<head>
+${head}
+</head>
+<body data-level="capstone" data-c="${doc.accent}">
+`),
+    ...parts,
+    shell('\n</body>\n</html>\n'),
+  ].map((part) => (part.kind === 'block'
     ? { ...part, render: rebase(part.render) }
     : { ...part, content: rebase(part.content) })));
 }
@@ -126,4 +143,40 @@ export function renderStoryWithRanges(doc, { basePath = STORY_BASE_PATH } = {}) 
 /** A story's whole page. */
 export function renderStory(doc, options) {
   return renderStoryWithRanges(doc, options).html;
+}
+
+/**
+ * The contents of a story page's <head> and <body> at the address the site
+ * gives it, without the script that typesets maths in the browser: what the
+ * Astro build puts together. `barExtra` goes in the top bar's panel.
+ */
+export function renderStoryPage(doc, { barExtra = '' } = {}) {
+  const rebase = rebaser(STORY_BASE_PATH);
+  const { head, parts } = storyParts(doc, { runtimeMath: false, barExtra });
+  return { head: rebase(head), body: rebase(parts.map((p) => p.content ?? p.render).join('')) };
+}
+
+/**
+ * The page left at a story's address from before stories/ (`legacyFile`), so
+ * that a saved link still leads to the story. The script keeps the section a
+ * link names, which the refresh alone would drop.
+ */
+export function renderStoryRedirect(doc) {
+  const to = `./stories/${doc.slug}.html`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>${escapeText(doc.title)}</title>
+<link rel="canonical" href="${to}">
+<script>location.replace('${to}' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=${to}">
+</head>
+<body>
+<p>This story has moved: <a href="${to}">${escapeText(doc.heading)}</a>.</p>
+</body>
+</html>
+`;
 }

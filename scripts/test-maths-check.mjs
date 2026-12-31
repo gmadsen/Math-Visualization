@@ -83,6 +83,15 @@ test('a later commit that changes only generated links and asides leaves a page 
   assert.deepEqual(stateOf(a, 'algebra').since.map((c) => c.subject), ['A new sentence']);
 });
 
+test('a story that moved to stories/ leaves the pages that link to it checked', (t) => {
+  const { a } = setup(t);
+  edit(a, 'content/algebra.json', '{"html":"<a href=\\"./capstone-bsd-story.html#s\\">story</a>"}');
+  commit(a, CHECKED('algebra'));
+  edit(a, 'content/algebra.json', '{"html":"<a href=\\"./stories/bsd.html#s\\">story</a>"}');
+  commit(a, 'Move the stories');
+  assert.equal(stateOf(a, 'algebra').state, 'checked');
+});
+
 test('a trailer naming no page is reported', (t) => {
   const { a } = setup(t);
   commit(a, CHECKED('algebre'));

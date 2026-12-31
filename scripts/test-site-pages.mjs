@@ -57,17 +57,17 @@ try {
   //    for a topic page or a story, its slug.
   const all = allPages(root);
   check('allPages names', JSON.stringify(all.map((p) => p.name)) ===
-    '["algebra.html","an-essay.html","b-topic.html","index.html","tours.html","x-story.html","zeta.html"]',
+    '["algebra.html","an-essay.html","b-topic.html","index.html","stories/x.html","tours.html","zeta.html"]',
     JSON.stringify(all.map((p) => p.name)));
   const zeta = all.find((p) => p.name === 'zeta.html');
   check('allPages topic entry', zeta.topic === 'zeta' && zeta.path === topicPagePath(root, 'zeta'), JSON.stringify(zeta));
   const index = all.find((p) => p.name === 'index.html');
   check('allPages hand-written entry', index.topic === null && index.path === join(root, 'index.html'), JSON.stringify(index));
 
-  const story = all.find((p) => p.name === 'x-story.html');
+  const story = all.find((p) => p.name === 'stories/x.html');
   check('allPages story entry', story.story === 'x' && story.topic === null && story.path === storyPagePath(root, 'x'), JSON.stringify(story));
   check('storyPages: served name and rendered path, without the schema', JSON.stringify(storyPages(root)) ===
-    JSON.stringify([{ slug: 'x', name: 'x-story.html', path: join(root, 'build', 'stories', 'x.html') }]), JSON.stringify(storyPages(root)));
+    JSON.stringify([{ slug: 'x', name: 'stories/x.html', path: join(root, 'build', 'stories', 'x.html'), legacyFile: 'x-story.html' }]), JSON.stringify(storyPages(root)));
 
   // 5. A missing rendered page is an error that names the page and the
   //    command that builds it, from both readTopicPage and allPages.

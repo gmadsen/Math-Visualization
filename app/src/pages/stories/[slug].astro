@@ -1,0 +1,26 @@
+---
+// ABOUTME: A story built from stories/<slug>.json: the template's own head and body (scripts/lib/story-shell.mjs)
+// ABOUTME: with maths typeset at build time, plus the app's service mark. A story has no quizzes, so it records nothing.
+import { getCollection } from 'astro:content';
+import { loadStory } from '../../lib/story';
+import '../../styles/app.css';
+
+export async function getStaticPaths() {
+  return (await getCollection('stories')).map((s) => ({ params: { slug: s.id } }));
+}
+
+const page = await loadStory(Astro.params.slug);
+---
+<!doctype html>
+<html lang="en" data-display="theme" data-root={page.basePath}>
+<head>
+<Fragment set:html={page.head} />
+<script>
+  import { start } from '../../client/history';
+  start();
+</script>
+</head>
+<body data-level="capstone" data-c={page.accent}>
+<Fragment set:html={page.body} />
+</body>
+</html>

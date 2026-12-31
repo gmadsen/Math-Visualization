@@ -4,10 +4,10 @@
   "description": "One long-form story, stories/<slug>.json. scripts/lib/story-shell.mjs renders it; scripts/validate-stories.mjs checks it against this schema and the rest of the site.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["slug", "legacyFile", "title", "heading", "byline", "subtitle", "accent", "tourId", "relatedTopics", "contextHtml", "sections"],
+  "required": ["slug", "title", "heading", "byline", "subtitle", "accent", "tourId", "relatedTopics", "contextHtml", "sections"],
   "properties": {
-    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The file's own name, without .json." },
-    "legacyFile": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.html$", "description": "File name the site serves the story under, at its root." },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The file's own name, without .json; the site serves the story at stories/<slug>.html." },
+    "legacyFile": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.html$", "description": "Only for a story that had another address before stories/<slug>.html: the file name, at the site root, that now sends the reader on to it." },
     "title": { "$ref": "#/$defs/text", "description": "Browser tab title." },
     "heading": { "$ref": "#/$defs/text", "description": "The page's h1, and the title of the contents rail." },
     "byline": { "$ref": "#/$defs/text", "description": "The line above the h1." },

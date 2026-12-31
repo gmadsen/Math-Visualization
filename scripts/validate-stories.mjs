@@ -32,8 +32,10 @@ export function storyProblems(slug, doc, site) {
   }
   const problems = [];
   if (doc.slug !== slug) problems.push(`slug is "${doc.slug}", but the file is ${slug}.json`);
-  if (site.pages.has(doc.legacyFile)) problems.push(`legacyFile ${doc.legacyFile} is already another page`);
-  site.pages.add(doc.legacyFile);
+  if (doc.legacyFile) {
+    if (site.pages.has(doc.legacyFile)) problems.push(`legacyFile ${doc.legacyFile} is already another page`);
+    site.pages.add(doc.legacyFile);
+  }
   if (!site.tours.has(doc.tourId)) problems.push(`tourId "${doc.tourId}" is no tour in tours.html`);
   else if (!doc.contextHtml.includes(`tours.html#${doc.tourId}"`)) problems.push(`contextHtml does not link to the tour tours.html#${doc.tourId}`);
   for (const topic of doc.relatedTopics) {

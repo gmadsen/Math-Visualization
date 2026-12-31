@@ -87,11 +87,11 @@ const exists = (rel) => FILES.has(rel);
     writeFileSync(join(dir, 'page.html'), '<script src="./bundle.js"></script>');
     const { problems, pages } = validateSite(dir, {
       outputPatterns: ['bundle.js', 'quizzes/*.js', 'search-index.json', 'none/*.js'], topicPages: ['page.html', 'topic.html'],
-      storyPages: ['page.html', 'waves-story.html'],
+      storyPages: ['page.html', 'stories/waves.html'],
     });
     check('site pages', pages === 1, String(pages));
     const want = [/output is empty: bundle\.js/, /output missing: search-index\.json/, /output missing: none\/\*\.js/,
-      /topic page missing: topic\.html/, /story page missing: waves-story\.html/, /no index\.html/, /status\.json missing/];
+      /topic page missing: topic\.html/, /story page missing: stories\/waves\.html/, /no index\.html/, /status\.json missing/];
     for (const re of want) check(`site ${re}`, problems.some((p) => re.test(p)), JSON.stringify(problems));
     check('site problem count', problems.length === want.length, JSON.stringify(problems));
   } finally {

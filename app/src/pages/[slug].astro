@@ -2,7 +2,7 @@
 // ABOUTME: A topic page built from content/<slug>.json: the template's own head and body (scripts/lib/topic-shell.mjs)
 // ABOUTME: with maths typeset at build time, plus the app's additions: service mark, history client and page config.
 import { getCollection } from 'astro:content';
-import { SERVICE_MARK, loadTopic } from '../lib/topic';
+import { loadTopic, serviceMark } from '../lib/topic';
 import '../styles/app.css';
 
 export async function getStaticPaths() {
@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const page = await loadTopic(slug, [], SERVICE_MARK);
+const page = await loadTopic(slug, [], serviceMark());
 const pageConfig = JSON.stringify({ topic: slug, sectionConcept: page.sectionConcept }).replace(/</g, '\\u003c');
 ---
 <!doctype html>

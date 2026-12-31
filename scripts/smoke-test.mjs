@@ -26,6 +26,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
 import { allPages } from './lib/site-files.mjs';
+import { STORY_BASE_PATH, storyChangelog } from './lib/story-shell.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -70,7 +71,7 @@ function mvQuizInitTopic(html) {
 // topic template's bar (<a class="toc-home" href="./index.html">…Notebook</a>).
 function hasNotebookBacklink(html) {
   return /←(?:\s|<[^>]*>)*Notebook/.test(html) || /← Index/.test(html)
-    || /<a\b[^>]*\bhref="\.\/index\.html"[^>]*>(?:(?!<\/a>)[\s\S])*Notebook(?:(?!<\/a>)[\s\S])*<\/a>/.test(html);
+    || /<a\b[^>]*\bhref="\.\.?\/index\.html"[^>]*>(?:(?!<\/a>)[\s\S])*Notebook(?:(?!<\/a>)[\s\S])*<\/a>/.test(html);
 }
 function titleText(html) {
   const m = html.match(/<title>([^<]*)<\/title>/i);
@@ -127,8 +128,8 @@ for (const { name: f, path } of allRenderedFiles) {
   if (nuls > 0) push(errors, f, `file contains ${nuls} NUL byte(s) — breaks rendering`);
 }
 
-// Every page at the root, excluding SPECIAL. Not all of these are
-// registered topics (capstone-*.html, review.html, etc. aren't in the model).
+// Every page, excluding SPECIAL. Not all of these are
+// registered topics (the stories, review.html, etc. aren't in the model).
 const checkedPages = pages.filter((p) => !SPECIAL.has(p.name));
 const htmlFiles = checkedPages.map((p) => p.name);
 
@@ -139,7 +140,7 @@ if (htmlFiles.length === 0) {
 
 const pagesWithIssues = [];
 
-for (const { name: file, path: abs } of checkedPages) {
+for (const { name: file, path: abs, story } of checkedPages) {
   const topic = file.replace(/\.html$/, '');
   // Must read raw HTML: model's DOM-parsed `html.toString()` loses self-
   // closing slashes and would mask our regex-level structural checks.
@@ -220,8 +221,9 @@ for (const { name: file, path: abs } of checkedPages) {
   // Changelog footer guard — every topic page loads its own changelog rows
   // (the build output changelogs/<topic>.js) and the script that renders
   // them; the template emits both, so a miss means the shell regressed.
-  if (!html.includes(`<script src="./changelogs/${topic}.js"></script>\n<script src="./js/changelog.js"></script>`)) {
-    fail(`missing changelog loader (changelogs/${topic}.js + js/changelog.js)`);
+  const [root, changelog] = story ? [STORY_BASE_PATH, storyChangelog(story)] : ['./', topic];
+  if (!html.includes(`<script src="${root}changelogs/${changelog}.js"></script>\n<script src="${root}js/changelog.js"></script>`)) {
+    fail(`missing changelog loader (changelogs/${changelog}.js + js/changelog.js)`);
   }
   if (/<details\s+class=["']changelog["']/i.test(html)) fail('static <details class="changelog"> in the page — the footer is rendered by js/changelog.js');
 
