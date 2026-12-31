@@ -73,7 +73,7 @@ export const FIGURES = {
         }
         G.dot([0, -4.4], 5, paint('ink')); G.text([0, -4.4], 'you', HALO, 26, 5); V.text([-2, H], 'horizon', { ...START, ...mid('green') }, 6, -7);
         if (!same()) { if (par()) { V.dot([M0, H], 7, paint('pink')); } else if (!side()) { const [u, v] = meet(); if (v < 0 && Math.abs(u) <= 1.85 && v + H >= -1.85) V.dot([u, v + H], 7, paint('pink')); } }
-        fig.write(295, 260, 'left: seen from above, right: what you see'); fig.write(295, 284, same() ? 'the two lines are equal' : par() ? 'parallel: they meet on the horizon' : side() ? 'parallel in the picture, but not on the ground' : meet()[1] < 0 ? 'they meet in front of you' : 'they meet behind you', { ...THICK, ...mid('pink') });
+        fig.write(295, 260, 'left: from above, right: what you see'); fig.write(295, 284, same() ? 'the two lines are equal' : par() ? 'parallel: they meet on the horizon' : side() ? 'parallel only in the picture' : meet()[1] < 0 ? 'they meet in front of you' : 'they meet behind you', { ...THICK, ...mid('pink') });
       }
       const setup = () => { m.value = 1; a.value = -2; }, no = () => same() && 'the two lines are equal.';
       const goals = fig.goals({
@@ -256,7 +256,7 @@ export const FIGURES = {
       const axis = (/** @type {any} */ P) => { P.path([[-6.5, 0], [6.5, 0]], { stroke: paint('mute'), 'stroke-width': 2 }); for (let i = -6; i <= 6; i++) { P.path([[i, -0.12], [i, 0.12]], { stroke: paint('mute'), 'stroke-width': 1.5 }); if (i % 2 === 0) P.text([i, 0], num(i), { fill: 'var(--mute)', 'font-size': 12 }, 0, 27); } };
       function draw() {
         out.textContent = `s = ${SIX[+s.value + 6]}`; fig.clear(); axis(U); axis(L); for (const [n, x, c] of PT()) { if (n === 'D') U.drag('D', 'the point D', [x, 0], { step: 1, flat: true, r: 9, ok: (/** @type {Pt} */ z) => Math.abs(z[0]) <= 3, by: (/** @type {Pt} */ d) => { let t = D + d[0]; while ([0, 1, 3].includes(t)) t += d[0]; return /** @type {Pt} */ ([Math.abs(t) <= 3 && d[0] ? t : D, 0]); } }, (/** @type {Pt} */ z) => { if (![0, 1, 3].includes(z[0]) && z[0] !== D) { D = z[0]; change(); } }); else U.dot([x, 0], 7, paint(c)); U.text([x, 0], n, { ...THICK, ...mid(c) }, 0, -14); }
-        const far = PT().filter(([, x]) => gone(x)), at = PT().filter(([, x]) => !gone(x)).map(([n, x, c]) => /** @type {[string, number, string]} */ ([n, img(x)[0] / img(x)[1], c])); at.forEach(([n, x, c]) => { L.dot([x, 0], 7, paint(c)); L.text([x, 0], `${n}′`, { ...THICK, ...mid(c) }, 0, -14); });
+        const far = PT().filter(([, x]) => gone(x)), at = PT().filter(([, x]) => !gone(x)).map(([n, x, c]) => /** @type {[string, number, string]} */ ([n, img(x)[0] / img(x)[1], c])); const row = at.map(() => 0); at.forEach(([n, x, c], i) => { while (at.some((o, j) => j < i && row[j] === row[i] && Math.abs(o[1] - x) < 0.9)) row[i]++; L.dot([x, 0], 7, paint(c)); L.text([x, 0], `${n}′`, { ...THICK, ...mid(c) }, 0, -14 - 15 * row[i]); });
         fig.write(290, 218, far.length ? `${far[0][0]}′ is at infinity` : at.map(([n, x]) => `${n}′ = ${num(x)}`).join(', '), mid(far.length ? 'pink' : 'ink')); fig.write(290, 244, `before: [A, B; C, D] = ${num(cr())}`, { ...THICK, ...mid('yellow') }); fig.write(290, 270, `after: [A′, B′; C′, D′] = ${num(crossRatio(img(0), img(3), img(1), img(D)))}`, { ...THICK, ...mid('yellow') });
       }
       const setup = () => { D = 2; s.value = 1; }, now = () => `the cross-ratio is $${num(cr())}$.`;
