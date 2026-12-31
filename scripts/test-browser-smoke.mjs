@@ -954,6 +954,22 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Mathematical physics. The figure module js/figures/solid-charts.mjs: strain, the stress on a cut, buckling, a hole in a plate, a balloon.
+    page: 'elasticity.html',
+    interact: [
+      { widget: 'w-strain', keys: '#w-strain-b', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-cut', keys: '#w-cut-w', press: ['ArrowRight'] },
+      { widget: 'w-cut', keys: '#w-cut-s', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-korn', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-korn', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-column', keys: '#w-column-p', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-hole', keys: '#w-hole-h', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-balloon', keys: '#w-balloon-l', press: Array(16).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-strain#1 met', 'goal w-cut#1 met', 'prediction w-korn#2 correct', 'goal w-column#1 met', 'goal w-hole#1 met', 'goal w-balloon#1 met'],
+    quiz: 'els-strain',
+  },
+  {
     // Algebraic geometry. The figure module js/figures/real-charts.mjs: Sturm's chain, the roots of a cubic, bounds by squares, ovals of a quartic.
     page: 'real-algebraic-geometry.html',
     interact: [
@@ -2517,6 +2533,7 @@ const PHONE_PAGES = [
   { page: 'permutation-groups.html', phone: true, check: phoneWidthCheck },
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
+  { page: 'elasticity.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'updates.html', phone: true, meta: true, check: async (page) => {
