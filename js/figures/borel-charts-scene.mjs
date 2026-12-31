@@ -220,8 +220,16 @@ export const GOALS = {
 const TITLES = { matrix: 'the columns of g and the lines it keeps', orbit: 'the orbit of z', flags: 'two flags', roots: 'two vectors and their reflections' };
 /** The part of the line through two points with |x|, |y| ≤ r. @param {V} p @param {V} q @param {number} r @returns {[V, V]} */
 function across(p, q, r) { const e = [q[0] - p[0], q[1] - p[1]]; let lo = -Infinity, hi = Infinity; for (const i of [0, 1]) if (e[i]) { const u = (-r - p[i]) / e[i], v = (r - p[i]) / e[i]; lo = Math.max(lo, Math.min(u, v)); hi = Math.min(hi, Math.max(u, v)); } return [[p[0] + lo * e[0], p[1] + lo * e[1]], [p[0] + hi * e[0], p[1] + hi * e[1]]]; }
-/** The two branches of the orbit, for t > 0 and t < 0, in the square with half side r. @param {State} s @param {number} r @returns {V[][]} */
-export function branches({ z, a, b }, r) {
+/** The greatest common divisor. @param {number} m @param {number} n @returns {number} */
+const gcd = (m, n) => (n ? gcd(n, m % n) : Math.abs(m));
+/**
+ * The real points of the orbit over the complex numbers, in the square with half side r, as two branches. If g divides both
+ * exponents, then t^g takes every value other than 0, so t^g = u runs through the real numbers u > 0 and u < 0. The exponent
+ * of a coordinate 0 plays no part.
+ * @param {State} s @param {number} r @returns {V[][]}
+ */
+export function branches({ z, a: m, b: n }, r) {
+  const g = gcd(z[0] ? m : 0, z[1] ? n : 0) || 1, a = z[0] ? m / g : 0, b = z[1] ? n / g : 0;
   return [1, -1].map((sign) => {
     const out = /** @type {V[]} */ ([]);
     for (let k = -400; k <= 400; k++) { const t = Math.exp(k / 60), p = /** @type {V} */ ([z[0] * sign ** a * t ** a, z[1] * sign ** b * t ** b]); if (Math.abs(p[0]) <= r && Math.abs(p[1]) <= r) out.push(p); }

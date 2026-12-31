@@ -31,6 +31,12 @@ test('orbits: they stay on their curve, and at most one point is missing', () =>
     if (o.add) { const near = [-1, 1].map((e) => { const t = Math.exp(e * 40); return Math.hypot(z[0] * t ** a - o.add[0], z[1] * t ** b - o.add[1]); }); assert.ok(Math.min(...near) < 1e-9 && !(o.add[0] === z[0] && o.add[1] === z[1])); }
     if (!o.point && a * z[0] && b * z[1]) for (const p of branches(s, 3).flat().filter((_, i) => i % 40 === 0)) { const l = b * Math.log(Math.abs(p[0] / z[0])) - a * Math.log(Math.abs(p[1] / z[1])); assert.ok(Math.abs(l) < 1e-6); }
   }
+  // The page takes closures with polynomials: a polynomial that is 0 on the drawn points must not be 0 at real points that are left out.
+  for (const [a, b] of [[2, 2], [1, 1], [-2, -2]]) { const two = branches({ ...opening('orbit'), z: [1, 1], a, b }, 3); assert.ok(two[0].some((p) => p[0] > 1) && two[1].some((p) => p[0] < -1)); }
+  { const two = branches({ ...opening('orbit'), z: [1, 1], a: 2, b: -2 }, 3); assert.ok(two[1].some((p) => p[0] < 0 && p[1] < 0)); }
+  for (const s of states('orbit')) for (const p of branches(s, 3).flat().filter((_, i) => i % 97 === 0)) { const { a, b, z } = s; // each drawn point is t·z for a complex t
+    const u = z[0] ? p[0] / z[0] : 1, v = z[1] ? p[1] / z[1] : 1, w = z[0] ? a : 0, x = z[1] ? b : 0; if (!w && !x) continue;
+    const e = w || x, c = w ? u : v, size = Math.abs(c) ** (1 / e), turn = (c < 0 ? Math.PI : 0) / e; assert.ok(Array.from({ length: Math.abs(e) }, (_, j) => turn + (2 * Math.PI * j) / e).some((f) => Math.hypot(size ** w * Math.cos(w * f) - u, size ** w * Math.sin(w * f)) < 1e-6 * (1 + Math.abs(u)) && Math.hypot(size ** x * Math.cos(x * f) - v, size ** x * Math.sin(x * f)) < 1e-6 * (1 + Math.abs(v))), JSON.stringify([s, p])); }
   assert.deepEqual(orbit({ z: [2, 3], a: 1, b: -1 }), { point: false, add: null }); assert.equal(orbit({ z: [0, 0], a: 1, b: 1 }).point, true);
 });
 
