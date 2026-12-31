@@ -1,73 +1,42 @@
 {
   "topic": "group-cohomology",
   "title": "Group cohomology — derived $G$-fixed points",
-  "hero": "<section class=\"hero\">\n  <h1>Group cohomology</h1>\n  <p class=\"sub\">Derived $G$-fixed points: a single machine that controls extensions, twisted forms, Hilbert 90, and Brauer groups.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Group cohomology</h1>\n  <p class=\"sub\">A group acts on an abelian group. Which elements stay fixed? This question is easy, but it does not behave well with quotients. The cohomology groups measure what goes wrong. They count maps with a twist, ways to put two groups together, and numbers that are not $n$-th powers.</p>\n</section>",
   "intro": "<p>Let $G$ be a group and $M$ a (left) $G$-module — i.e. an abelian group on which $G$ acts. The functor $M\\mapsto M^G=\\{m\\in M:g\\cdot m=m\\;\\forall g\\}$ of <em>fixed points</em> is left exact but not right exact: a surjection $M\\twoheadrightarrow N$ of $G$-modules need not surject on fixed points (an element of $N^G$ may lift to $M$ only after twisting by a cocycle). The right derived functors $H^n(G,-)=R^n(-)^G$ are <strong>group cohomology</strong>. Equivalently — and this is the working definition — the cohomology of the complex of <em>cochains</em> on the bar resolution of $\\mathbb{Z}$ over $\\mathbb{Z}[G]$.</p>\n\n<p>Three things make this notebook entry unusually fertile. First, the low-dimensional groups have crisp interpretations: $H^0=M^G$, $H^1$ classifies twisted forms / crossed homomorphisms, $H^2$ classifies extensions. Second, when $G=\\Gal(\\bar k/k)$ acts on a Galois module, group cohomology becomes <em>Galois cohomology</em>, and the punch lines are <strong>Hilbert 90</strong> and the <strong>Brauer group</strong>. Third, for cyclic $G$ the cohomology is periodic with period 2 — a genuine miracle that powers class field theory.</p>",
   "sections": [
-    {
-      "id": "bar",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"bar\">\n<h2>1. The bar resolution and $H^n(G,M)$</h2>\n\n<p>To compute $\\mathrm{Ext}^n_{\\mathbb{Z}[G]}(\\mathbb{Z},M)$ we need a free (or projective) resolution of the trivial $G$-module $\\mathbb{Z}$. The <strong>bar resolution</strong> is universal and explicit:</p>\n\n$$\\cdots\\;\\xrightarrow{\\,d_3\\,}\\;\\mathbb{Z}[G]^{\\otimes 3}\\;\\xrightarrow{\\,d_2\\,}\\;\\mathbb{Z}[G]^{\\otimes 2}\\;\\xrightarrow{\\,d_1\\,}\\;\\mathbb{Z}[G]\\;\\xrightarrow{\\,\\varepsilon\\,}\\;\\mathbb{Z}\\;\\to\\;0,$$\n\n<p>where $\\varepsilon(\\sum n_g g)=\\sum n_g$ is the augmentation, and a typical generator $[g_1|g_2|\\dots|g_n]$ in degree $n$ has differential</p>\n\n$$d[g_1|\\dots|g_n]\\;=\\;g_1[g_2|\\dots|g_n]\\;+\\;\\sum_{i=1}^{n-1}(-1)^i[g_1|\\dots|g_ig_{i+1}|\\dots|g_n]\\;+\\;(-1)^n[g_1|\\dots|g_{n-1}].$$\n\n<p>Apply $\\Hom_{\\mathbb{Z}[G]}(-,M)$. An $n$-cochain is then a function $\\varphi:G^n\\to M$ (with $\\varphi=m\\in M$ when $n=0$), and the coboundary becomes</p>\n\n$$(d\\varphi)(g_1,\\dots,g_{n+1})\\;=\\;g_1\\cdot\\varphi(g_2,\\dots,g_{n+1})\\;+\\;\\sum_{i=1}^{n}(-1)^i\\varphi(\\dots,g_ig_{i+1},\\dots)\\;+\\;(-1)^{n+1}\\varphi(g_1,\\dots,g_n).$$\n\n<p>The cohomology of $(\\Hom_{\\mathbb{Z}[G]}(\\mathbb{Z}[G]^{\\otimes\\bullet+1},M),d^*)$ is $H^n(G,M)$. Different resolutions of $\\mathbb{Z}$ (free $\\mathbb{Z}[G]$-resolutions are non-unique) give canonically isomorphic cohomology — that is the whole point of derived functors.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "group-cohomology-coboundary-calculator",
-          "params": {
-            "widgetId": "w-bar",
-            "title": "Coboundary calculator",
-            "hint": "type a cochain, get $d\\varphi$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"bar-group\">group $G$:</label>\n    <select id=\"bar-group\">\n      <option value=\"C2\" selected>$C_2=\\{e,\\sigma\\}$</option>\n      <option value=\"C3\">$C_3=\\{e,\\sigma,\\sigma^2\\}$</option>\n      <option value=\"C4\">$C_4=\\{e,\\sigma,\\sigma^2,\\sigma^3\\}$</option>\n    </select>\n    <label for=\"bar-mod\">module $M$:</label>\n    <select id=\"bar-mod\">\n      <option value=\"trivZ\" selected>$\\mathbb{Z}$ (trivial action)</option>\n      <option value=\"signZ\">$\\mathbb{Z}$ (sign: $\\sigma\\cdot m=-m$, $C_2$ only)</option>\n      <option value=\"trivZ3\">$\\mathbb{Z}/3$ (trivial)</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"bar-deg\">cochain degree $n$:</label>\n    <select id=\"bar-deg\">\n      <option value=\"0\">0 (an element of $M$)</option>\n      <option value=\"1\" selected>1 (function $G\\to M$)</option>\n      <option value=\"2\">2 (function $G\\times G\\to M$)</option>\n    </select>\n  </div>\n  <div class=\"row\" id=\"bar-input\"></div>\n  <div class=\"readout\" id=\"bar-out\">choose a degree and fill in values…</div>\n  <div class=\"row\"><span class=\"small\">A $1$-cocycle obeys $\\varphi(gh)=\\varphi(g)+g\\cdot\\varphi(h)$. A $2$-cocycle obeys $g_1\\varphi(g_2,g_3)-\\varphi(g_1g_2,g_3)+\\varphi(g_1,g_2g_3)-\\varphi(g_1,g_2)=0$.</span></div>",
-            "sectionComment": "=============================== SECTION 1: bar coboundary ===============================",
-            "bodyScript": "  const groupSel=$('#bar-group'), modSel=$('#bar-mod'), degSel=$('#bar-deg');\n  const inputRow=$('#bar-input'), out=$('#bar-out');\n  if(!groupSel) return;\n\n  function groupElems(g){\n    if(g==='C2') return ['e','σ'];\n    if(g==='C3') return ['e','σ','σ²'];\n    if(g==='C4') return ['e','σ','σ²','σ³'];\n    return ['e'];\n  }\n  function gOrder(g){ return g==='C2'?2:(g==='C3'?3:4); }\n  function gMul(g, a, b){\n    const n=gOrder(g);\n    const idx = (s)=> s==='e'?0 : s==='σ'?1 : s==='σ²'?2 : 3;\n    const lab = (k)=> k===0?'e':(k===1?'σ':(k===2?'σ²':'σ³'));\n    return lab((idx(a)+idx(b))%n);\n  }\n  function modulus(m){\n    if(m==='trivZ' || m==='signZ') return null; // ℤ\n    if(m==='trivZ3') return 3;\n    return null;\n  }\n  function reduce(v, mod){\n    if(mod===null) return v;\n    return ((v%mod)+mod)%mod;\n  }\n  function actionFor(g, mod){\n    return (s, val)=> {\n      if(mod==='signZ'){\n        // C_2 sign action; only sensible for C_2\n        const k = s==='e'?0:1;\n        return ((k%2===0)?val:-val);\n      }\n      return val; // trivial\n    };\n  }\n\n  function buildInputs(){\n    const g=groupSel.value, deg=degSel.value;\n    const elems=groupElems(g);\n    inputRow.innerHTML='';\n    if(deg==='0'){\n      const lbl=document.createElement('label');\n      lbl.innerHTML='m = ';\n      const inp=document.createElement('input');\n      inp.type='number'; inp.value='1'; inp.size=4; inp.dataset.k='m';\n      lbl.appendChild(inp); inputRow.appendChild(lbl);\n    } else if(deg==='1'){\n      elems.forEach(e=>{\n        const lbl=document.createElement('label');\n        lbl.innerHTML='φ('+e+') = ';\n        const inp=document.createElement('input');\n        inp.type='number'; inp.value=(e==='e'?'0':'1'); inp.size=4; inp.dataset.k=e;\n        lbl.appendChild(inp); inputRow.appendChild(lbl);\n      });\n    } else {\n      // degree 2 — only show a few entries to keep it readable\n      const pairs = [];\n      for(const a of elems){ for(const b of elems){ pairs.push([a,b]); } }\n      pairs.forEach(([a,b])=>{\n        const lbl=document.createElement('label');\n        lbl.innerHTML='φ('+a+','+b+') = ';\n        const inp=document.createElement('input');\n        inp.type='number'; inp.value='0'; inp.size=3; inp.dataset.k=a+'|'+b;\n        lbl.appendChild(inp); inputRow.appendChild(lbl);\n      });\n    }\n    compute();\n  }\n\n  function readVals(){\n    const out={};\n    inputRow.querySelectorAll('input').forEach(i=>{ out[i.dataset.k]=parseInt(i.value)||0; });\n    return out;\n  }\n\n  function compute(){\n    const g=groupSel.value, deg=parseInt(degSel.value), m=modSel.value;\n    const elems=groupElems(g);\n    const mod=modulus(m);\n    const act=actionFor(g, m);\n    const vals=readVals();\n\n    if(m==='signZ' && g!=='C2'){\n      out.textContent='Sign action only available for G=C₂. Switch to trivial.';\n      return;\n    }\n\n    if(deg===0){\n      const mm=vals['m']??0;\n      const lines=[`0-cochain m = ${mm}.`,'','(d m)(g) = g·m − m:'];\n      let isCoc=true;\n      for(const s of elems){\n        const v=reduce(act(s,mm)-mm, mod);\n        lines.push(`  (dm)(${s}) = ${reduce(act(s,mm),mod)} − ${reduce(mm,mod)} = ${v}`);\n        if(v!==0) isCoc=false;\n      }\n      lines.push('');\n      lines.push(isCoc?'→ dm = 0  ⇒  m ∈ M^G  (this is what H^0 captures).'\n                     :'→ dm ≠ 0  ⇒  m is not fixed; (dm) is the principal 1-coboundary attached to m.');\n      out.textContent=lines.join('\\n');\n      return;\n    }\n\n    if(deg===1){\n      const phi = (s)=> reduce(vals[s]??0, mod);\n      // (dφ)(g,h) = g·φ(h) − φ(gh) + φ(g)\n      const lines=[`1-cochain φ : G → M.`,'','Cocycle test  (dφ)(g,h) = g·φ(h) − φ(gh) + φ(g):'];\n      let isCoc=true;\n      for(const a of elems){\n        for(const b of elems){\n          const ab=gMul(g,a,b);\n          const v=reduce(act(a,phi(b)) - phi(ab) + phi(a), mod);\n          lines.push(`  g=${a}, h=${b}:  ${reduce(act(a,phi(b)),mod)} − ${phi(ab)} + ${phi(a)} = ${v}`);\n          if(v!==0) isCoc=false;\n        }\n      }\n      // principal? exists m s.t. φ(g) = g·m − m\n      let isPrin=false, witness=null;\n      if(mod){\n        for(let mm=0; mm<mod; mm++){\n          let ok=true;\n          for(const s of elems){\n            if(reduce(act(s,mm)-mm-phi(s),mod)!==0){ ok=false; break; }\n          }\n          if(ok){ isPrin=true; witness=mm; break; }\n        }\n      } else {\n        // ℤ — try a small range\n        for(let mm=-12; mm<=12; mm++){\n          let ok=true;\n          for(const s of elems){\n            if(act(s,mm)-mm-phi(s)!==0){ ok=false; break; }\n          }\n          if(ok){ isPrin=true; witness=mm; break; }\n        }\n      }\n      lines.push('');\n      lines.push(isCoc?'→ φ is a 1-cocycle.':'→ φ FAILS the cocycle identity.');\n      if(isCoc){\n        lines.push(isPrin\n          ? `→ φ is a coboundary: φ(g) = g·m − m with m = ${witness}.  [φ] = 0 in H¹.`\n          : '→ φ is NOT a coboundary in this small range — represents a nonzero class in H¹.');\n      }\n      out.textContent=lines.join('\\n');\n      return;\n    }\n\n    // degree 2\n    const phi = (a,b)=> reduce(vals[a+'|'+b]??0, mod);\n    // (dφ)(g,h,k) = g·φ(h,k) − φ(gh,k) + φ(g,hk) − φ(g,h)\n    const lines=[`2-cochain φ : G×G → M.`,'','Cocycle test for a sample of triples  (dφ)(g,h,k):'];\n    let isCoc=true, sample=0;\n    for(const a of elems){\n      for(const b of elems){\n        for(const c of elems){\n          if(sample>=4 && (a!=='σ' || b!=='σ' || c!=='σ')) continue;\n          const v=reduce(act(a,phi(b,c)) - phi(gMul(g,a,b),c) + phi(a,gMul(g,b,c)) - phi(a,b), mod);\n          lines.push(`  (${a},${b},${c}):  ${v}`);\n          if(v!==0) isCoc=false;\n          sample++;\n        }\n      }\n    }\n    lines.push('');\n    lines.push(isCoc?'→ φ is a 2-cocycle.  Class [φ] ∈ H²(G,M).'\n                   :'→ φ FAILS associativity — not a 2-cocycle.');\n    out.textContent=lines.join('\\n');\n  }\n\n  groupSel.addEventListener('change', buildInputs);\n  modSel.addEventListener('change', compute);\n  degSel.addEventListener('change', buildInputs);\n  inputRow.addEventListener('input', compute);\n  buildInputs();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>The bar resolution is conceptually clean but enormous. In practice one uses smaller resolutions whenever they are available — see §5 for the periodic resolution that handles cyclic groups in two terms.</p>\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#orbits\">Group actions, orbits, and Burnside</a></li>\n    <li><a href=\"./homological.html#derived\">Derived functors and Ext/Tor</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./group-cohomology.html#h0\">Group cohomology</a> · $H^0$ as $G$-fixed points</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "bar-resolution",
-          "html": "<div class=\"quiz\" data-concept=\"bar-resolution\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
     {
       "id": "h0",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"h0\">\n<h2>2. $H^0(G,M)=M^G$</h2>\n\n<p>The degree-0 cohomology is exactly the fixed points:</p>\n$$H^0(G,M)\\;=\\;M^G\\;=\\;\\{\\,m\\in M\\;:\\;g\\cdot m=m\\;\\forall g\\in G\\,\\}.$$\n<p>Indeed a $0$-cochain is just an element $m\\in M$, and the coboundary $(dm)(g)=g\\cdot m-m$ vanishes precisely when $m$ is fixed.</p>\n\n<p>Although it sits at the bottom of the tower, $H^0$ is doing the only thing the higher groups exist to repair. The functor $(-)^G:\\mathsf{Mod}_{\\mathbb{Z}[G]}\\to\\mathsf{Ab}$ is left exact: applying it to a short exact sequence\n$$0\\;\\to\\;A\\;\\to\\;B\\;\\to\\;C\\;\\to\\;0$$\nof $G$-modules gives an exact sequence\n$$0\\;\\to\\;A^G\\;\\to\\;B^G\\;\\to\\;C^G$$\nbut the map $B^G\\to C^G$ <em>need not be surjective</em>. The obstruction lives in $H^1$, and the long exact sequence of cohomology\n$$0\\to A^G\\to B^G\\to C^G\\xrightarrow{\\delta} H^1(G,A)\\to H^1(G,B)\\to H^1(G,C)\\xrightarrow{\\delta}H^2(G,A)\\to\\cdots$$\nis the central computational tool of the entire subject.</p>\n\n"
+          "html": "<section id=\"h0\">\n<h2>1. Fixed downstairs, and upstairs?</h2>\n<p>Let a group $G$ <a href=\"./algebra.html#orbits\">act</a> on an abelian group $M$, so that $g(m+m')=gm+gm'$. We call $M$ a <strong>$G$-module</strong>. The fixed elements form the subgroup <p style=\"text-align:center\">$\\displaystyle M^G=\\{\\,m\\in M:\\ gm=m\\ \\text{for all }g\\in G\\,\\}.$</p></p>\n<p>Now let $A\\subset B$ be $G$-modules, and let $C=B/A$. If $b$ is fixed, then its class in $C$ is fixed. But is each fixed class the class of a fixed element? We try it with the smallest group $G=\\mathbb Z/2$. Its element $\\sigma\\ne0$ acts on $B=\\mathbb Z$ by $b\\mapsto-b$. Let $A=n\\mathbb Z$. So $C=\\mathbb Z/n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "group-cohomology-fixed-points",
+          "slug": "cocycle-planes",
           "params": {
-            "widgetId": "w-fix",
-            "title": "Fixed-points calculator",
-            "hint": "act, fix, count",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$G=C_n$, $n=$ <input id=\"fix-n\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"3\"></label>\n    <span id=\"fix-n-r\" class=\"pill\">n=3</span>\n  </div>\n  <div class=\"row\">\n    <label>$M=\\mathbb{Z}/m$, $m=$ <input id=\"fix-m\" type=\"range\" min=\"2\" max=\"12\" step=\"1\" value=\"6\"></label>\n    <span id=\"fix-m-r\" class=\"pill\">m=6</span>\n  </div>\n  <div class=\"row\">\n    <label>$\\sigma$ acts as $\\cdot k$, $k=$ <input id=\"fix-k\" type=\"number\" value=\"2\" size=\"4\"></label>\n    <button id=\"fix-go\">compute $M^G$</button>\n  </div>\n  <div class=\"readout\" id=\"fix-out\">…</div>\n  <div class=\"row\"><span class=\"small\">$M^G=\\ker(\\sigma-1)$. For $\\sigma\\cdot x=k\\cdot x$ on $\\mathbb{Z}/m$, fixed points are multiples of $m/\\gcd(k-1,m)$. Trivial action ($k=1$) gives $M^G=M$; sign action on $\\mathbb{Z}/m$ ($k=-1$) gives the $2$-torsion.</span></div>",
-            "sectionComment": "=============================== SECTION 2: fixed points ===============================",
-            "bodyScript": "  const nR=$('#fix-n'), mR=$('#fix-m'), kI=$('#fix-k'), out=$('#fix-out'), go=$('#fix-go');\n  const nLab=$('#fix-n-r'), mLab=$('#fix-m-r');\n  if(!nR) return;\n\n  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a; }\n  function compute(){\n    const n=parseInt(nR.value), m=parseInt(mR.value), k=((parseInt(kI.value)||1)%m+m)%m;\n    nLab.textContent='n='+n; mLab.textContent='m='+m;\n    const ord=(x)=>{ let i=1, v=x%m; while(v!==1){ v=(v*x)%m; i++; if(i>m){return -1;} } return i; };\n    const o=ord(k);\n    const lines=[];\n    lines.push(`G = C_${n} = ⟨σ⟩, σ acts on M = ℤ/${m} as multiplication by ${k}.`);\n    lines.push(`(σ acts faithfully iff order of ${k} mod ${m} divides ${n} — order(${k})=${o<0?'∞':o}.)`);\n    if(o>0 && n%o!==0){\n      lines.push(`Warning: the action of σ has order ${o}, which does not divide ${n}; this is not a well-defined C_${n}-action.`);\n    }\n    lines.push('');\n    lines.push(`M^G = { x ∈ ℤ/${m} : (k − 1)·x ≡ 0 } = ker(σ−1) = ${m/gcd(k-1+m,m)}·ℤ / ${m}ℤ.`);\n    lines.push(`|M^G| = gcd(${k}−1, ${m}) = gcd(${(k-1+m)%m},${m}) = ${gcd((k-1+m)%m,m)}.`);\n    lines.push('');\n    const elems=[];\n    for(let x=0;x<m;x++){ if(((k-1)*x)%m===0) elems.push(x); }\n    lines.push('Explicit fixed elements: ' + elems.join(', ') + '.');\n    out.textContent=lines.join('\\n');\n  }\n  go.addEventListener('click', compute);\n  nR.addEventListener('input', ()=>{nLab.textContent='n='+nR.value;});\n  mR.addEventListener('input', ()=>{mLab.textContent='m='+mR.value;});\n  compute();"
+            "widgetId": "w-gc-fixed",
+            "title": "Fixed downstairs, and upstairs?",
+            "hint": "choose $n$ and tap a remainder $c$; the group reflects the circle at the green line; the text shows a whole number $b$ above $c$",
+            "figure": "fixed",
+            "controls": "<div class=\"row\"><label for=\"gc-n\">$n$</label><input id=\"gc-n\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"3\" aria-label=\"The number n\"><span id=\"gc-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For even $n$ the class of $\\frac n2$ is fixed, but no number in it is fixed. What is the obstruction? Let $c\\in C^G$, and choose any $b$ above it. Then $gb-b$ lies in $A$, because its class is $gc-c=0$. We get a function <p style=\"text-align:center\">$\\displaystyle \\varphi:G\\to A,\\qquad\\varphi(g)=gb-b .$</p> If we can change $b$ by an element of $A$ and make $\\varphi=0$, then the new $b$ is fixed. So the question about $C$ has become a question about functions from $G$ to $A$.</p>\n<p>We write $H^0(G,M)=M^G$. The next section describes the group $H^1(G,A)$, in which $\\varphi$ lives. It continues the sequence: <p style=\"text-align:center\">$\\displaystyle 0\\to A^G\\to B^G\\to C^G\\xrightarrow{\\ \\delta\\ }H^1(G,A)\\to H^1(G,B)\\to H^1(G,C)\\to H^2(G,A)\\to\\cdots$</p> This is the <a href=\"./homological.html#les\">long exact sequence</a>. A fixed class $c$ comes from a fixed element of $B$ if and only if $\\delta(c)=0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -76,11 +45,23 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./group-cohomology.html#h1\">Group cohomology</a> · $H^1$, crossed homomorphisms, and Hilbert 90</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#orbits\">Group actions, orbits, and Burnside</a></li>\n    <li><a href=\"./homological.html#exact\">Exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./group-cohomology.html#h1\">Group cohomology</a> · $H^1$, crossed homomorphisms and Hilbert's Theorem 90</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -89,31 +70,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"h1\">\n<h2>3. $H^1$: crossed homomorphisms and Hilbert 90</h2>\n\n<p>Untangling the bar formulas in degree 1: a <strong>$1$-cocycle</strong> (also called a <em>crossed homomorphism</em> or <em>derivation</em>) is a function $\\varphi:G\\to M$ satisfying the <em>twisted homomorphism</em> identity</p>\n\n$$\\varphi(gh)\\;=\\;\\varphi(g)\\;+\\;g\\cdot\\varphi(h).$$\n\n<p>If $G$ acts trivially this collapses to the ordinary homomorphism law. A <strong>$1$-coboundary</strong> is one of the form $\\varphi(g)=g\\cdot m-m$ for some $m\\in M$. So</p>\n\n$$H^1(G,M)\\;=\\;\\frac{\\{\\text{crossed homomorphisms }G\\to M\\}}{\\{\\text{principal: }g\\mapsto gm-m\\}}.$$\n\n<p>When the action is trivial, every $1$-cocycle is a homomorphism and every coboundary is zero, so $H^1(G,M)=\\Hom(G,M)$. When the action is nontrivial, things twist.</p>\n\n<div class=\"ok\"><strong>Hilbert's Theorem 90 (cyclic version).</strong> Let $L/K$ be a cyclic extension of degree $n$ with $G=\\Gal(L/K)=\\langle\\sigma\\rangle$, and let $L^\\times$ be the multiplicative group of $L$, viewed as a $G$-module. Then\n$$H^1(G,L^\\times)\\;=\\;1.$$\nEquivalently: every element $\\beta\\in L^\\times$ with $N_{L/K}(\\beta)=1$ has the form $\\beta=\\sigma(\\alpha)/\\alpha$ for some $\\alpha\\in L^\\times$.</div>\n\n<p>The proof is short and instructive. A $1$-cocycle $\\varphi:G\\to L^\\times$ is determined by $\\beta=\\varphi(\\sigma)\\in L^\\times$ (using the cocycle identity to extend), and the cocycle identity in cyclic form is exactly $N_{L/K}(\\beta)=\\beta\\cdot\\sigma\\beta\\cdots\\sigma^{n-1}\\beta=1$. To exhibit a coboundary $\\beta=\\sigma(\\alpha)/\\alpha$, set $\\gamma=\\beta^{-1}$ (also norm-one) and form Speiser's sum\n$$\\alpha^{-1}\\;=\\;\\sum_{i=0}^{n-1}\\gamma\\cdot\\sigma\\gamma\\cdots\\sigma^{i-1}\\gamma\\cdot\\sigma^i(c)$$\nfor a $c\\in L^\\times$ chosen so the sum is nonzero (possible by linear independence of characters). Then $\\sigma(\\alpha^{-1})=\\gamma^{-1}\\alpha^{-1}=\\beta\\,\\alpha^{-1}$, i.e. $\\sigma(\\alpha)=\\beta^{-1}\\alpha$ for $\\alpha=(\\sum\\cdots)^{-1}$, hence $\\sigma(\\alpha)/\\alpha=\\beta^{-1}$ — and inverting once more (replacing $\\alpha$ by $\\alpha^{-1}$) gives the desired $\\sigma(\\alpha)/\\alpha=\\beta$. (Equivalently: apply Speiser to $\\beta$ directly to get $\\alpha$ with $\\beta=\\alpha/\\sigma(\\alpha)$, then take $\\alpha\\mapsto\\alpha^{-1}$.)</p>\n\n"
+          "html": "<section id=\"h1\">\n<h2>2. A homomorphism with a twist</h2>\n<p>The function $\\varphi(g)=gb-b$ satisfies <p style=\"text-align:center\">$\\displaystyle \\varphi(gh)=\\varphi(g)+g\\varphi(h),$</p> because $ghb-b=(gb-b)+g(hb-b)$. A function $\\varphi:G\\to M$ with this rule is a <strong>crossed homomorphism</strong>, or <strong>1-cocycle</strong>. If $G$ acts trivially, it is a homomorphism. The functions $\\varphi(g)=gm-m$ with $m\\in M$ are the simple ones, and we call them <strong>coboundaries</strong>. Now we define <p style=\"text-align:center\">$\\displaystyle H^1(G,M)=\\frac{\\{\\text{crossed homomorphisms }G\\to M\\}}{\\{\\text{coboundaries}\\}} .$</p></p>\n<p>There is a picture for this. Let $g$ act not by $m\\mapsto gm$, but by $m\\mapsto gm+\\varphi(g)$. The rule for $\\varphi$ says exactly that this is again an action of $G$. If $\\varphi(g)=gm_0-m_0$, then the point $-m_0$ is fixed by this new action. So $\\varphi$ is a coboundary if and only if the new action has a fixed point in $M$.</p>\n<p>Let $M$ be a lattice in the plane, and let the cyclic group $G$ of order $m$ act by turns around $0$. A crossed homomorphism is given by the shift $b=\\varphi(\\sigma)$ for the generator $\\sigma$. Here each $b$ is possible, because a turn around another point has the order $m$ too.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "group-cohomology-hilbert-90",
+          "slug": "cocycle-planes",
           "params": {
-            "widgetId": "w-h90",
-            "title": "Which numbers are σ(α)/α?",
-            "hint": "pick a Gaussian integer α; where does σ(α)/α land?",
-            "bodyMarkup": "  <div style=\"display:flex;flex-wrap:wrap;gap:14px;justify-content:center\">\n    <svg id=\"h90-plane\" viewBox=\"0 0 340 340\" width=\"340\" height=\"340\" style=\"flex:0 1 340px\"><title>Gaussian integers; the chosen α and its conjugate σ(α)</title></svg>\n    <svg id=\"h90-circle\" viewBox=\"0 0 340 340\" width=\"340\" height=\"340\" style=\"flex:0 1 340px\"><title>The unit circle with the target β and the quotient σ(α)/α</title></svg>\n  </div>\n  <div class=\"readout\" id=\"h90-out\" aria-live=\"polite\"></div>\n  <div id=\"h90-teach\"></div>",
-            "sectionComment": "Hilbert 90 in Q(i)/Q",
-            "bodyScript": "  const pl = $('#h90-plane'), ci = $('#h90-circle'), out = $('#h90-out');\n  // α = p + qi is a Gaussian integer the reader picks; σ(α)/α = (p − qi)²/(p² + q²), kept as integers over one denominator.\n  const N = 4, U = 34, C = 170, R = 118;\n  let al = [2,1];\n  const gcd = (x,y) => y ? gcd(y, x % y) : Math.abs(x);\n  function quot(){\n    const [p,q] = al, d = p*p + q*q, re = p*p - q*q, im = -2*p*q, g = gcd(gcd(re,im),d);\n    return { re:re/g, im:im/g, d:d/g };\n  }\n  const minus = s => String(s).replace('-','−');\n  const cx = (a,b) => (a || !b ? minus(a) : '') + (b ? (b > 0 ? (a ? '+' : '') : '−') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i' : '');\n  const frac = z => z.d === 1 ? cx(z.re,z.im) : '\\\\tfrac{' + cx(z.re,z.im) + '}{' + z.d + '}';\n  const clear = s => s.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n  const ink = h => 'color-mix(in srgb, var(--' + h + ') var(--accent-text-mix), var(--ink))';\n  function text(s,x,y,t,o){ const e = SVG('text',{x,y,'text-anchor':'middle','font-size':14,...o}); e.textContent = t; s.appendChild(e); }\n  function ray(s,x,y,h,o){ s.appendChild(SVG('line',{x1:C,y1:C,x2:x,y2:y,stroke:'var(--' + h + ')','stroke-width':2.4,...o})); s.appendChild(SVG('circle',{cx:x,cy:y,r:7,fill:'var(--' + h + ')',stroke:'var(--panel)','stroke-width':1.5})); }\n  function axes(s){ s.appendChild(SVG('line',{x1:8,y1:C,x2:332,y2:C,stroke:'var(--line)'})); s.appendChild(SVG('line',{x1:C,y1:8,x2:C,y2:332,stroke:'var(--line)'})); }\n  const GOALS = [\n    { b:[0,1,1], goal:'Find $\\\\alpha$ with $\\\\sigma(\\\\alpha)/\\\\alpha=i$.', hint:'$\\\\sigma$ reflects in the real axis, so $\\\\sigma(\\\\alpha)/\\\\alpha$ turns by $-2$ times the angle of $\\\\alpha$.',\n      why:'Every rational multiple of this $\\\\alpha$ works as well: $\\\\sigma$ fixes $\\\\mathbb Q$.' },\n    { b:[3,4,5], goal:'Find $\\\\alpha$ with $\\\\sigma(\\\\alpha)/\\\\alpha=\\\\tfrac{3+4i}{5}$.', hint:'Which way must $\\\\alpha$ lean for the quotient to land above the axis?',\n      why:'The quotient is $\\\\sigma(\\\\alpha)^2/N(\\\\alpha)$, which is where $3^2+4^2=5^2$ comes from.' },\n    { b:[5,12,13], goal:'Find $\\\\alpha$ with $\\\\sigma(\\\\alpha)/\\\\alpha=\\\\tfrac{5+12i}{13}$. Try $\\\\alpha=1+\\\\sigma(\\\\beta)$, up to a rational factor.',\n      hint:'$1+\\\\sigma(\\\\beta)=\\\\tfrac{18-12i}{13}$. Which small Gaussian integer points the same way?',\n      why:'It always works: $\\\\beta\\\\,\\\\sigma(\\\\beta)=1$, so $\\\\beta\\\\cdot(1+\\\\sigma(\\\\beta))=\\\\beta+1=\\\\sigma(1+\\\\sigma(\\\\beta))$.' },\n    { b:[-1,0,1], goal:'Find $\\\\alpha$ with $\\\\sigma(\\\\alpha)/\\\\alpha=-1$. Now $1+\\\\sigma(\\\\beta)=0$.', hint:'Which numbers does $\\\\sigma$ send to their negatives?',\n      why:'The sum $c+\\\\sigma(\\\\beta)\\\\sigma(c)$ vanishes for $c=1$, but $c=i$ gives $2i$. Some $c$ always works.' },\n    { b:[1,2,2], impossible:true, goal:'Find $\\\\alpha$ with $\\\\sigma(\\\\alpha)/\\\\alpha=\\\\tfrac{1+2i}{2}$.',\n      why:'$N(\\\\sigma(\\\\alpha)/\\\\alpha)=N(\\\\sigma(\\\\alpha))/N(\\\\alpha)=1$, but this $\\\\beta$ has norm $\\\\tfrac54$. Norm $1$ is necessary, and Hilbert 90 says it is enough.' }\n  ];\n  let goal = 0;\n  function draw(focus){\n    clear(pl); clear(ci); axes(pl); axes(ci);\n    const [p,q] = al, P = (a,b) => [C + a*U, C - b*U], z = quot();\n    ray(pl,...P(p,-q),'cyan',{'stroke-dasharray':'6 4'});\n    ray(pl,...P(p,q),'yellow');\n    let hit = null;\n    for(let b = N; b >= -N; b--) for(let a = -N; a <= N; a++){\n      if(!a && !b) continue;\n      const [x,y] = P(a,b), on = a === p && b === q, g = SVG('g',{class:'mv-hit',role:'button',tabindex:on ? 0 : -1,'aria-label':'alpha = ' + cx(a,b)});\n      if(!on && !(a === p && b === -q)) g.appendChild(SVG('circle',{cx:x,cy:y,r:2.6,fill:'var(--mute)'}));\n      g.appendChild(SVG('circle',{cx:x,cy:y,r:U/2,fill:'transparent'})); g.appendChild(SVG('circle',{cx:x,cy:y,r:12,class:'mv-ring'}));\n      g.addEventListener('click',()=>pickAt(a,b));\n      if(on) hit = g;\n      pl.appendChild(g);\n    }\n    const lab = (a,b,t,h) => { const [x,y] = P(a,b); text(pl,Math.max(16,Math.min(324,x + (a < 0 ? -18 : 18))),y + (b < 0 ? 18 : b > 0 ? -9 : a === p && b === q && t === 'α' ? -12 : 22),t,{fill:ink(h),'font-weight':700,class:'halo','pointer-events':'none'}); };\n    lab(p,q,'α','yellow'); lab(p,-q,'σ(α)','cyan');\n    // the unit circle, the target and the quotient\n    ci.appendChild(SVG('circle',{cx:C,cy:C,r:R,fill:'none',stroke:'var(--mute)','stroke-width':1.6}));\n    const b = GOALS[goal].b, bx = C + R*b[0]/b[2], by = C - R*b[1]/b[2];\n    ray(ci,C + R*z.re/z.d,C - R*z.im/z.d,'green');\n    ci.appendChild(SVG('circle',{cx:bx,cy:by,r:13,fill:'none',stroke:'var(--pink)','stroke-width':2.6}));\n    text(ci,bx + (b[0] < 0 ? -22 : 22),by - 14,'β',{fill:ink('pink'),'font-weight':700});\n    text(ci,C + R + 12,C + 18,'1',{fill:'var(--mute)'});\n    setMathHTML(out,'$\\\\alpha=' + cx(p,q) + '$, $\\\\ \\\\dfrac{\\\\sigma(\\\\alpha)}{\\\\alpha}=\\\\dfrac{' + cx(p,-q) + '}{' + cx(p,q) + '}=' + frac(z) + '$');\n    if(focus && hit) hit.focus({preventScroll:true});\n  }\n  const reaches = b => z => z.re*b[2] === b[0]*z.d && z.im*b[2] === b[1]*z.d ? true : 'the quotient is $' + frac(z) + '$.';\n  const goals = MVTeach.targets('#h90-teach', {\n    state:quot,\n    targets:GOALS.map((g,i)=>({ goal:g.goal, hint:g.hint, why:g.why, impossible:g.impossible, check:reaches(g.b) })),\n    onSelect:i=>{ goal = i; draw(); }\n  });\n  function pickAt(a,b,focus){ al = [a,b]; goals.update(); draw(focus); }\n  pl.addEventListener('keydown',e=>{\n    const m = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]; if(!m) return;\n    e.preventDefault();\n    let a = al[0] + m[0], b = al[1] + m[1]; if(!a && !b){ a += m[0]; b += m[1]; }\n    if(Math.abs(a) <= N && Math.abs(b) <= N) pickAt(a,b,true);\n  });\n  draw();"
+            "widgetId": "w-gc-center",
+            "title": "Is there a fixed point in the lattice?",
+            "hint": "choose the turn and move the yellow shift $b$; the ring marks the fixed point of the turn followed by the shift; dashed: the way of the point $0$",
+            "figure": "center",
+            "controls": "<div class=\"row\" id=\"gc-m\" role=\"group\" aria-label=\"The turn\"><button type=\"button\" data-v=\"2\">$180^\\circ$</button><button type=\"button\" data-v=\"3\">$120^\\circ$</button><button type=\"button\" data-v=\"4\">$90^\\circ$</button><button type=\"button\" data-v=\"6\">$60^\\circ$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Hilbert 90 is the original incarnation. Its non-abelian and étale generalizations — $H^1(G,GL_n(L))=1$ for $L/K$ Galois, and the étale-cohomology version $H^1_{\\mathrm{\\acute et}}(\\Spec\\,K,\\mathbb{G}_m)=\\mathrm{Pic}(\\Spec\\,K)=0$ — are foundational for descent and twisted forms.</p>\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#exact\">Exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So $H^1(G,M)$ has $2$ elements for the turn by $90^\\circ$, $3$ for the turn by $120^\\circ$, $1$ for the turn by $60^\\circ$, and $4$ for the turn by $180^\\circ$. This is used in crystallography, to list all symmetry groups of patterns.</p>\n<p><strong>Hilbert's Theorem 90.</strong> Now let $L/K$ be a finite <a href=\"./algebra.html#extensions\">field extension</a> that is Galois with the group $G$. Then $G$ acts on the group $L^\\times$ of all numbers $\\ne0$ of $L$. We write this group with multiplication.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $H^1(G,L^\\times)=1$.</div>\n<p><strong>Why?</strong> Let $\\varphi(gh)=\\varphi(g)\\cdot g(\\varphi(h))$. For $c\\in L$ we form the sum $s=\\sum_{h\\in G}\\varphi(h)\\,h(c)$. The automorphisms $h$ are linearly independent, so we can choose $c$ with $s\\ne0$. Then $g(s)=\\sum_hg(\\varphi(h))\\,gh(c)=\\varphi(g)^{-1}s$. So $\\varphi(g)=\\frac{g(m)}m$ with $m=s^{-1}$.</p>\n<p>For a cyclic group with the generator $\\sigma$ this says: if $\\beta\\cdot\\sigma(\\beta)\\cdots\\sigma^{n-1}(\\beta)=1$, then $\\beta=\\frac{\\sigma(\\alpha)}\\alpha$ for some $\\alpha$. In this form it is Theorem 90 of Hilbert's report on number fields from 1897.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#cocycles\">Galois cohomology and Brauer groups</a> · Galois cocycles and $H^i(G,M)$</div>\n    <div><a href=\"./group-cohomology.html#h2\">Group cohomology</a> · $H^2$ classifies group extensions</div>\n    <div><a href=\"./group-cohomology.html#cyclic\">Group cohomology</a> · Cyclic groups, periodicity, and Tate cohomology</div>\n    <div><a href=\"./group-cohomology.html#galois-cohom\">Group cohomology</a> · Galois cohomology and the Brauer group</div>\n    <div><a href=\"./group-cohomology.html#infres\">Group cohomology</a> · Inflation–restriction and Lyndon–Hochschild–Serre</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -122,7 +106,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#galois\">Field extensions and automorphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#cocycles\">Galois cohomology and Brauer groups</a> · Galois cocycles and $H^i(G,M)$</div>\n    <div><a href=\"./group-cohomology.html#h2\">Group cohomology</a> · $H^2$ and extensions of groups</div>\n    <div><a href=\"./group-cohomology.html#galois-cohom\">Group cohomology</a> · Galois cohomology and Kummer theory</div>\n    <div><a href=\"./group-cohomology.html#infres\">Group cohomology</a> · Inflation, restriction and the spectral sequence</div>\n    <div><a href=\"./group-cohomology.html#bar\">Group cohomology</a> · The bar resolution and $H^n(G,M)$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -131,31 +135,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"h2\">\n<h2>4. $H^2$ classifies group extensions</h2>\n\n<p>A <strong>group extension</strong> of $G$ by an abelian group $A$ (with $G$ acting on $A$) is a short exact sequence\n$$1\\;\\to\\;A\\;\\to\\;E\\;\\xrightarrow{\\pi}\\;G\\;\\to\\;1$$\nof groups in which $A$ is normal in $E$ and the conjugation action of $E$ on $A$ factors through the prescribed action of $G$. Two extensions are <em>equivalent</em> if there is an isomorphism $E\\to E'$ inducing the identity on both $A$ and $G$.</p>\n\n<p>Choose a set-theoretic section $s:G\\to E$ with $\\pi\\circ s=\\mathrm{id}_G$ and $s(e)=e$. Multiplication in $E$ then becomes\n$$s(g)\\,s(h)\\;=\\;c(g,h)\\cdot s(gh)$$\nfor some function $c:G\\times G\\to A$ — the <strong>cocycle</strong> measuring failure of $s$ to be a homomorphism. Associativity in $E$ forces $c$ to be a $2$-cocycle; changing the section by $s\\mapsto s\\cdot a$ for $a:G\\to A$ changes $c$ by the coboundary $da$.</p>\n\n<div class=\"ok\"><strong>Theorem.</strong> The map \"extension $\\mapsto$ cocycle class\" is a bijection\n$$\\{\\text{equiv. classes of extensions } 1\\to A\\to E\\to G\\to 1\\}\\;\\xrightarrow{\\sim}\\;H^2(G,A).$$\nThe split (semidirect-product) extensions correspond to the trivial class $0\\in H^2$.</div>\n\n"
+          "html": "<section id=\"h2\">\n<h2>3. Two groups become one</h2>\n<p>Let $E$ be a group with an abelian normal subgroup $A$, and let $G=E/A$. We call $E$ an <strong>extension</strong> of $G$ by $A$. How many different groups $E$ are there for given $G$ and $A$?</p>\n<p>For $G=A=\\mathbb Z/3$ we know two: $\\mathbb Z/9$ and $\\mathbb Z/3\\times\\mathbb Z/3$. How can we see from inside that they are different? We choose for each $g\\in G$ an element $s(g)\\in E$ above it, with $s(0)=0$. If $s$ is a homomorphism, then $E$ is put together in the simplest way. In general there is an error $c(g,h)$ in $A$: <p style=\"text-align:center\">$\\displaystyle s(g)\\,s(h)=c(g,h)\\,s(gh) .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "group-cohomology-c2-extensions",
+          "slug": "cocycle-planes",
           "params": {
-            "widgetId": "w-h2",
-            "title": "Extensions of $C_2$ by $C_2$",
-            "hint": "$H^2(C_2,\\mathbb{Z}/2)=\\mathbb{Z}/2$ — split vs nonsplit",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>cocycle class:</label>\n    <button id=\"h2-trivial\" class=\"active\">trivial $[c=0]$</button>\n    <button id=\"h2-nontrivial\">nontrivial $[c(\\sigma,\\sigma)=1]$</button>\n  </div>\n  <svg id=\"h2-svg\" viewBox=\"0 0 600 220\" width=\"600\" height=\"220\"><title>Group extensions of $C_2$ by $\\mathbb{Z}/2$</title></svg>\n  <div class=\"readout\" id=\"h2-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Trivial cocycle reproduces $C_2\\times C_2$ (Klein four). Nontrivial cocycle gives $C_4$ — the lift of $\\sigma$ has order 4 because $s(\\sigma)^2=c(\\sigma,\\sigma)\\cdot s(\\sigma^2)=1\\cdot e\\ne e$ in $C_4$ but $s(\\sigma)^2=$ (nontrivial element of $A$) $\\ne e$.</span></div>",
-            "sectionComment": "=============================== SECTION 4: H^2 / extensions ===============================",
-            "bodyScript": "  const svg=$('#h2-svg'), out=$('#h2-out');\n  const trivBtn=$('#h2-trivial'), nontrivBtn=$('#h2-nontrivial');\n  if(!svg) return;\n\n  function render(nontrivial){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const w=600, h=220;\n    // four nodes representing the four lifts (e, a, σ, σa) sitting over G = {e, σ}\n    const yTop=60, yBot=160;\n    const xLeft=120, xMid=280, xRight=460;\n    // top row: A = {e, a}\n    drawNode(svg, xLeft, yTop, '0', {stroke:'var(--green)'});\n    drawNode(svg, xLeft+90, yTop, 'a', {stroke:'var(--green)'});\n    // bottom row: G = {e, σ}\n    drawNode(svg, xLeft, yBot, 'e', {stroke:'var(--blue)'});\n    drawNode(svg, xLeft+90, yBot, 'σ', {stroke:'var(--blue)'});\n\n    // E in the middle: 4 elements\n    const E = [\n      {x:xMid, y:yTop, label:'s(e)', img:'e'},\n      {x:xMid+60, y:yTop, label:'a·s(e)', img:'e'},\n      {x:xMid, y:yBot, label:'s(σ)', img:'σ'},\n      {x:xMid+60, y:yBot, label:'a·s(σ)', img:'σ'},\n    ];\n    E.forEach(p=> drawNode(svg, p.x, p.y, p.label, {r:24, fill:'var(--panel2)', stroke:'var(--violet)', fontSize:10}));\n\n    // s(σ)·s(σ) = c·s(e²) = c·s(e); c=0 trivial → s(σ)² = e (so s(σ) order 2);\n    //                                  c=a nontrivial → s(σ)² = a (so s(σ) order 4: e, σ, a, aσ).\n    const right = nontrivial\n      ? [{label:'C_4 = ⟨s(σ)⟩', x:xRight, y:(yTop+yBot)/2}]\n      : [{label:'V_4 = C_2 × C_2', x:xRight, y:(yTop+yBot)/2}];\n    drawNode(svg, right[0].x, right[0].y, right[0].label, {r:50, fill:'var(--panel2)', stroke:'var(--yellow)', fontSize:11});\n\n    // simple arrow E → G/H\n    drawArrow(svg, [xMid+30, yBot+18], [xLeft+45, yBot+18], {color:'var(--mute)', label:'π', curve:18, markerId:'arr-h2-pi', pad1:6, pad2:6});\n    drawArrow(svg, [xMid+30, yTop-18], [xLeft+45, yTop-18], {color:'var(--mute)', label:'⊃ A', curve:-18, markerId:'arr-h2-A', pad1:6, pad2:6});\n\n    // labels\n    svg.appendChild(SVG('text',{x:xMid+30,y:yTop-40,'text-anchor':'middle','font-size':11,fill:'var(--mute)'})).textContent = 'kernel of π = A';\n    svg.appendChild(SVG('text',{x:xMid+30,y:yBot+50,'text-anchor':'middle','font-size':11,fill:'var(--mute)'})).textContent = 'image  G';\n    svg.appendChild(SVG('text',{x:xRight,y:yTop-30,'text-anchor':'middle','font-size':12,fill:'var(--yellow)','font-weight':600})).textContent = nontrivial ? 'nonsplit' : 'split';\n\n    if(nontrivial){\n      out.textContent =\n`Cocycle  c(σ,σ) = a  (the nontrivial element of A=ℤ/2).\nSection  s: G → E  with s(σ)² = c(σ,σ)·s(σ²) = a·s(e) = a ≠ e.\nSo  s(σ)  has order 4 in E, hence  E ≅ C_4.\n[c] ≠ 0 in H²(C_2, ℤ/2) = ℤ/2.`;\n    } else {\n      out.textContent =\n`Cocycle  c(σ,σ) = 0  ⇒  s(σ)² = s(e) = e.\nSo  s: G → E  is a homomorphism;  E ≅ A ⋊ G = ℤ/2 × ℤ/2 = V_4.\n[c] = 0  ⇒  the extension splits.`;\n    }\n  }\n  trivBtn.addEventListener('click', ()=>{\n    trivBtn.classList.add('active'); nontrivBtn.classList.remove('active'); render(false);\n  });\n  nontrivBtn.addEventListener('click', ()=>{\n    nontrivBtn.classList.add('active'); trivBtn.classList.remove('active'); render(true);\n  });\n  render(false);"
+            "widgetId": "w-gc-section",
+            "title": "Change the choice",
+            "hint": "choose the group $E$ and tap an element over $1$ and one over $2$; the table shows the errors as numbers modulo $3$; the subgroup $A$ is the column over $0$",
+            "figure": "section",
+            "controls": "<div class=\"row\" id=\"gc-e\" role=\"group\" aria-label=\"The group E\"><span class=\"small\">$E=$</span><button type=\"button\" data-v=\"9\">$\\mathbb Z/9$</button><button type=\"button\" data-v=\"3\">$\\mathbb Z/3\\times\\mathbb Z/3$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The same principle, applied to $G=\\Gal(\\bar k/k)$ and $A=\\bar k^\\times$, classifies central simple algebras over $k$ — the <strong>Brauer group</strong> $\\mathrm{Br}(k)=H^2(\\Gal,\\bar k^\\times)$. Reincarnated yet again: $H^2(G,A)$ classifies <em>gerbes</em>, projective representations, and obstruction classes throughout deformation theory.</p>\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#semidirect\">Semidirect products and short exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>If we change the choice to $s'(g)=f(g)s(g)$ with a function $f:G\\to A$, then the error changes to <p style=\"text-align:center\">$\\displaystyle c'(g,h)=c(g,h)+f(g)+g f(h)-f(gh) ,$</p> where we now write $A$ with addition, and $g$ acts on $A$ by $a\\mapsto s(g)\\,a\\,s(g)^{-1}$. We call the added part a <strong>coboundary</strong>. Not each function $c$ can be an error. The product in $E$ is associative, and this gives the rule <p style=\"text-align:center\">$\\displaystyle g\\,c(h,k)-c(gh,k)+c(g,hk)-c(g,h)=0 .$</p> A function with this rule is a <strong>2-cocycle</strong>, and $H^2(G,A)$ is the group of 2-cocycles modulo coboundaries.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $G$ act on $A$. The extensions of $G$ by $A$ with this action, up to isomorphisms that are the identity on $A$ and on $G$, correspond to the elements of $H^2(G,A)$. The element $0$ belongs to the <a href=\"./algebra.html#semidirect\">semidirect product</a>.</div>\n<p>For $G=A=\\mathbb Z/3$ with the trivial action, $H^2(G,A)$ has three elements. The classes $1$ and $2$ both give the group $\\mathbb Z/9$. They are different extensions of the same kind: in one of them three times $s(1)$ is the generator $1$ of $A$, and in the other one it is $2$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#extensions\">Galois cohomology and Brauer groups</a> · $H^2$ and group extensions</div>\n    <div><a href=\"./group-cohomology.html#cyclic\">Group cohomology</a> · Cyclic groups, periodicity, and Tate cohomology</div>\n    <div><a href=\"./group-cohomology.html#galois-cohom\">Group cohomology</a> · Galois cohomology and the Brauer group</div>\n    <div><a href=\"./group-cohomology.html#infres\">Group cohomology</a> · Inflation–restriction and Lyndon–Hochschild–Serre</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -164,7 +171,92 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#semidirect\">Semidirect products and short exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#extensions\">Galois cohomology and Brauer groups</a> · $H^2$ and group extensions</div>\n    <div><a href=\"./group-cohomology.html#infres\">Group cohomology</a> · Inflation, restriction and the spectral sequence</div>\n    <div><a href=\"./group-cohomology.html#bar\">Group cohomology</a> · The bar resolution and $H^n(G,M)$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bar\">\n<h2>4. One rule for all degrees</h2>\n<p>We have met functions of no variable, of one variable and of two variables. Each time there was a rule and a trivial kind. This continues. An <strong>$n$-cochain</strong> is a function $\\varphi:G^n\\to M$, and its <strong>coboundary</strong> is the function of $n+1$ variables <p style=\"text-align:center\">$\\displaystyle \\begin{aligned}(d\\varphi)(g_1,\\dots,g_{n+1})={}&g_1\\varphi(g_2,\\dots,g_{n+1})\\\\&+\\sum_{i=1}^n(-1)^i\\varphi(\\dots,g_ig_{i+1},\\dots)\\\\&+(-1)^{n+1}\\varphi(g_1,\\dots,g_n).\\end{aligned}$</p></p>\n<p>For $n=0$ this is $(dm)(g)=gm-m$. For $n=1$ it is $(d\\varphi)(g,h)=g\\varphi(h)-\\varphi(gh)+\\varphi(g)$. We test it for $G=M=\\mathbb Z/3$ with the trivial action.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cocycle-planes",
+          "params": {
+            "widgetId": "w-gc-derive",
+            "title": "When is the coboundary zero?",
+            "hint": "choose the values $\\varphi(0),\\varphi(1),\\varphi(2)$ modulo $3$; the table shows $d\\varphi(g,h)=\\varphi(h)-\\varphi(g+h)+\\varphi(g)$",
+            "figure": "derive",
+            "controls": "<div class=\"row\"><label for=\"gc-f0\">$\\varphi(0)$</label><input id=\"gc-f0\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The value at 0\"><span id=\"gc-f0-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gc-f1\">$\\varphi(1)$</label><input id=\"gc-f1\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The value at 1\"><span id=\"gc-f1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gc-f2\">$\\varphi(2)$</label><input id=\"gc-f2\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The value at 2\"><span id=\"gc-f2-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A short computation gives $d(d\\varphi)=0$. So each coboundary is a cocycle, and we can define for all $n$ <p style=\"text-align:center\">$\\displaystyle H^n(G,M)=\\frac{\\{\\,\\varphi:G^n\\to M,\\ d\\varphi=0\\,\\}}{\\{\\,d\\psi:\\ \\psi:G^{n-1}\\to M\\,\\}} .$</p></p>\n<p>Where does the formula come from? $M^G$ is the same as the group of $G$-linear maps from $\\mathbb Z$ to $M$, where $G$ acts trivially on $\\mathbb Z$. The groups $H^n$ are the <a href=\"./homological.html#derived\">derived functors</a> of this construction: <p style=\"text-align:center\">$\\displaystyle H^n(G,M)=\\operatorname{Ext}^n_{\\mathbb Z[G]}(\\mathbb Z,M) .$</p> Here $\\mathbb Z[G]$ is the ring of all finite sums $\\sum n_gg$ with whole numbers $n_g$. To compute it we replace $\\mathbb Z$ by an exact sequence of free modules. One choice works for all groups. Its $n$-th module has the basis $[g_1|g_2|\\dots|g_n]$, and it is called the <strong>bar resolution</strong>. The $G$-linear maps from it to $M$ are exactly the functions $G^n\\to M$.</p>\n<p>The bar resolution is good for proofs and bad for computations. For a group with $10$ elements a $3$-cochain already has $1000$ values. But each other free resolution gives the same groups $H^n$. So we look for small ones.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "bar-resolution",
+          "html": "<div class=\"quiz\" data-concept=\"bar-resolution\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#derived\">Derived functors and Ext/Tor</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./group-cohomology.html#cyclic\">Group cohomology</a> · The cohomology of cyclic groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -173,23 +265,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cyclic\">\n<h2>5. Cyclic groups and Tate periodicity</h2>\n\n<p>For $G=C_n=\\langle\\sigma\\rangle$ cyclic of order $n$, there is a remarkably small free resolution of $\\mathbb{Z}$:</p>\n$$\\cdots\\;\\xrightarrow{N}\\;\\mathbb{Z}[G]\\;\\xrightarrow{\\sigma-1}\\;\\mathbb{Z}[G]\\;\\xrightarrow{N}\\;\\mathbb{Z}[G]\\;\\xrightarrow{\\sigma-1}\\;\\mathbb{Z}[G]\\;\\xrightarrow{\\varepsilon}\\;\\mathbb{Z}\\;\\to\\;0$$\n\n<p>where $N=1+\\sigma+\\sigma^2+\\cdots+\\sigma^{n-1}$ is the <em>norm</em> element. Apply $\\Hom_{\\mathbb{Z}[G]}(-,M)=(-)^G$-style and read off:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>$n$</th><th>cocycles</th><th>coboundaries</th><th>$H^n(C_m,M)$</th></tr></thead>\n  <tbody>\n    <tr><td>0</td><td>—</td><td>—</td><td>$M^G$</td></tr>\n    <tr><td>even ≥ 2</td><td>$\\ker(\\sigma-1)=M^G$</td><td>$\\mathrm{im}\\,N$</td><td>$M^G/N(M)$</td></tr>\n    <tr><td>odd ≥ 1</td><td>$\\ker N$</td><td>$\\mathrm{im}(\\sigma-1)$</td><td>${}_NM/(\\sigma-1)M$</td></tr>\n  </tbody>\n</table>\n\n<p>So the cohomology is <strong>periodic with period 2</strong> for $n\\ge 1$: $H^{2k}(G,M)=H^2(G,M)$ and $H^{2k+1}(G,M)=H^1(G,M)$. This is special to cyclic groups (and, more generally, to groups with periodic resolutions).</p>\n\n<div class=\"note\"><strong>Tate cohomology.</strong> Splice $H^0$ to $H^{-1}=:{}_NM/(\\sigma-1)M$ and continue downward to make a $\\mathbb{Z}$-graded periodic theory $\\hat H^n(G,M)$. The <em>Herbrand quotient</em> $h(M)=|\\hat H^0|/|\\hat H^{-1}|=|M^G/NM|/|{}_NM/(\\sigma-1)M|$ is a multiplicative invariant on short exact sequences and a workhorse in class field theory.</div>\n\n"
+          "html": "<section id=\"cyclic\">\n<h2>5. Cyclic groups: a period of two</h2>\n<p>Let $G$ be cyclic with $n$ elements and the generator $\\sigma$. The <strong>norm</strong> is the sum $N=1+\\sigma+\\sigma^2+\\dots+\\sigma^{n-1}$ in $\\mathbb Z[G]$. We have $(\\sigma-1)N=\\sigma^n-1=0$. More is true: what $\\sigma-1$ sends to $0$ are the multiples of $N$, and what $N$ sends to $0$ are the multiples of $\\sigma-1$. So there is a resolution with one basis element in each degree: <p style=\"text-align:center\">$\\displaystyle \\cdots\\xrightarrow{\\ N\\ }\\mathbb Z[G]\\xrightarrow{\\ \\sigma-1\\ }\\mathbb Z[G]\\xrightarrow{\\ N\\ }\\mathbb Z[G]\\xrightarrow{\\ \\sigma-1\\ }\\mathbb Z[G]\\to\\mathbb Z\\to0 .$</p></p>\n<p>It repeats itself, and so does the cohomology. For $k\\ge1$ we get <p style=\"text-align:center\">$\\displaystyle H^{2k-1}(G,M)=\\frac{\\ker N}{(\\sigma-1)M},\\qquad H^{2k}(G,M)=\\frac{M^G}{NM} .$</p> In the figure $M=\\mathbb Z/m$, and $\\sigma$ multiplies by a number $u$ with $u^n=1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "group-cohomology-tate-periodic-table",
+          "slug": "cocycle-planes",
           "params": {
-            "widgetId": "w-tate",
-            "title": "Periodic table",
-            "hint": "$H^n(C_m,\\mathbb{Z}/k)$ across degrees",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$m$ <input id=\"tate-m\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"3\"></label>\n    <span id=\"tate-m-r\" class=\"pill\">m=3</span>\n    <label>$k$ <input id=\"tate-k\" type=\"range\" min=\"2\" max=\"12\" step=\"1\" value=\"6\"></label>\n    <span id=\"tate-k-r\" class=\"pill\">k=6</span>\n  </div>\n  <div class=\"row\">\n    <label>$\\sigma$ acts as $\\cdot a$, $a=$ <input id=\"tate-a\" type=\"number\" value=\"1\" size=\"4\"></label>\n    <button id=\"tate-go\">tabulate</button>\n  </div>\n  <div class=\"readout\" id=\"tate-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Trivial action ($a=1$): both even and odd degrees agree, $H^{2k}(C_m,\\mathbb{Z}/k)=H^{2k+1}(C_m,\\mathbb{Z}/k)=\\mathbb{Z}/\\gcd(m,k)$ (since $H^1(C_m,\\mathbb{Z}/k)=\\Hom(C_m,\\mathbb{Z}/k)=\\mathbb{Z}/\\gcd(m,k)$). Sign action on $C_2,\\mathbb{Z}/k$ swaps the two — odd degrees become $\\mathbb{Z}/\\gcd(2,k)$ on the other side.</span></div>",
-            "sectionComment": "=============================== SECTION 5: Tate periodicity ===============================",
-            "bodyScript": "  const mR=$('#tate-m'), kR=$('#tate-k'), aI=$('#tate-a'), go=$('#tate-go'), out=$('#tate-out');\n  const mLab=$('#tate-m-r'), kLab=$('#tate-k-r');\n  if(!mR) return;\n  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a; }\n  function compute(){\n    const m=parseInt(mR.value), k=parseInt(kR.value);\n    const a=((parseInt(aI.value)||1)%k+k)%k;\n    mLab.textContent='m='+m; kLab.textContent='k='+k;\n    // C_m action on ℤ/k by multiplication by a; need a^m ≡ 1 (mod k)\n    let am=1; for(let i=0;i<m;i++){ am=(am*a)%k; }\n    if(am!==1){\n      out.textContent=`a=${a} does not satisfy aᵐ ≡ 1 (mod ${k}); chosen action is not a C_${m}-action.`;\n      return;\n    }\n    // M^G = ker(a-1 mod k);   N(M) = im( 1+a+...+a^{m-1} ) on ℤ/k\n    let Nval=0; for(let i=0;i<m;i++){ Nval=(Nval+Math.pow(a,i))%k; } Nval=((Nval%k)+k)%k;\n    const sigmaMinusOne = ((a-1)%k + k)%k;\n    const fixedSize = gcd(sigmaMinusOne, k);\n    const NimSize   = k/gcd(Nval,k);\n    const NkerSize  = gcd(Nval,k);\n    const sigmaImSize = k/gcd(sigmaMinusOne,k);\n    const Heven = fixedSize/NimSize; // = (M^G)/(N M)\n    const Hodd  = NkerSize/sigmaImSize; // = ker N / im(σ-1)\n    const lines=[];\n    lines.push(`G = C_${m},  M = ℤ/${k},  σ acts as ·${a}.`);\n    lines.push(`σ−1 acts as ·${sigmaMinusOne};  N = 1+a+…+a^{m−1} ≡ ${Nval} (mod ${k}).`);\n    lines.push('');\n    lines.push(`H⁰(G,M) = M^G = ker(σ−1) = ℤ/${fixedSize}.`);\n    lines.push(`H^{2k}(G,M) = M^G / N(M) = ℤ/${Heven}     (k ≥ 1, periodic)`);\n    lines.push(`H^{2k+1}(G,M) = ker(N) / im(σ−1) = ℤ/${Hodd}  (k ≥ 0, periodic)`);\n    lines.push('');\n    lines.push(`Herbrand quotient h(M) = |H^{2k}|/|H^{2k+1}| = ${Heven}/${Hodd} = ${(Heven/Hodd).toFixed(4)}.`);\n    out.textContent=lines.join('\\n');\n  }\n  go.addEventListener('click', compute);\n  mR.addEventListener('input',()=>{mLab.textContent='m='+mR.value;});\n  kR.addEventListener('input',()=>{kLab.textContent='k='+kR.value;});\n  compute();"
+            "widgetId": "w-gc-period",
+            "title": "The same two groups again and again",
+            "hint": "choose the number $n$ of elements of $G$, the module $\\mathbb Z/m$ and the number $u$; the bars show the number of elements of $H^0,\\dots,H^6$",
+            "figure": "period",
+            "controls": "<div class=\"row\"><label for=\"gc-g\">$n$</label><input id=\"gc-g\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The number of elements of G\"><span id=\"gc-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gc-k\">$m$</label><input id=\"gc-k\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"2\" aria-label=\"The number m\"><span id=\"gc-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gc-u\">$u$</label><input id=\"gc-u\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number u\"><span id=\"gc-u-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a finite module the odd and the even groups have the same number of elements. For an infinite module this can be false. The quotient <p style=\"text-align:center\">$\\displaystyle h(M)=\\frac{|H^2(G,M)|}{|H^1(G,M)|}$</p> is the <strong>Herbrand quotient</strong>, if both numbers are finite. For the trivial action on $\\mathbb Z$ we get $H^2=\\mathbb Z/n$ and $H^1=0$, so $h(\\mathbb Z)=n$. For an exact sequence $0\\to A\\to B\\to C\\to0$ we have $h(B)=h(A)h(C)$, and so finite modules do not change $h$. This is a main tool in <a href=\"./class-field-theory.html#artin\">class field theory</a>.</p>\n<p>For any finite group, John Tate continued the sequence of the groups $H^n$ to the left, to all whole numbers $n$. In this <strong>Tate cohomology</strong> the group in degree $0$ is not $M^G$, but $M^G/NM$. For cyclic groups it has the period $2$ in all degrees.</p>\n<p>A general fact also becomes visible here: for a finite group $G$ and $n\\ge1$, each element of $H^n(G,M)$ becomes $0$ if we multiply it by $|G|$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -198,7 +301,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./group-cohomology.html#galois-cohom\">Group cohomology</a> · Galois cohomology and Kummer theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -207,19 +318,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"infres\">\n<h2>6. Inflation–restriction and Lyndon–Hochschild–Serre</h2>\n\n<p>If $H\\trianglelefteq G$ is normal, the canonical maps</p>\n<ul>\n  <li><strong>Restriction</strong> $\\mathrm{res}^G_H:H^n(G,M)\\to H^n(H,M)$ — restrict a cochain on $G$ to one on $H$;</li>\n  <li><strong>Inflation</strong> $\\mathrm{inf}:H^n(G/H,M^H)\\to H^n(G,M)$ — pull back a cochain on the quotient (well-defined on $M^H$);</li>\n</ul>\n<p>fit into the <strong>inflation–restriction exact sequence</strong> in low degree:</p>\n\n$$0\\;\\to\\;H^1(G/H,M^H)\\;\\xrightarrow{\\mathrm{inf}}\\;H^1(G,M)\\;\\xrightarrow{\\mathrm{res}}\\;H^1(H,M)^{G/H}\\;\\to\\;H^2(G/H,M^H)\\;\\to\\;H^2(G,M).$$\n\n<p>This is the five-term tail of a much bigger machine: the <strong>Lyndon–Hochschild–Serre spectral sequence</strong></p>\n\n$$E_2^{p,q}\\;=\\;H^p\\!\\left(G/H,\\,H^q(H,M)\\right)\\;\\Longrightarrow\\;H^{p+q}(G,M).$$\n\n<p>You read it as: cohomology of $G$ is built in two stages — first do the cohomology of $H$ (which carries a residual $G/H$-action), then do the cohomology of the quotient with coefficients in those groups. Convergence assembles the $E_2$-page into the full target through a sequence of differentials and filtrations.</p>\n\n"
+          "html": "<section id=\"infres\">\n<h2>6. In two steps</h2>\n<p>Let $H$ be a normal subgroup of $G$. Can we compute the cohomology of $G$ from $H$ and from $G/H$? There are two natural maps. We can restrict a cocycle from $G$ to $H$. This is the <strong>restriction</strong>. And from a cocycle on $G/H$ with values in $M^H$ we get one on $G$. This is the <strong>inflation</strong>.</p>\n<p>We take a trivial action. Then $H^1$ consists of homomorphisms. A homomorphism $f:H\\to M$ can only come from $G$ if conjugation does not change it: $f(ghg^{-1})=f(h)$. Is this enough?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "group-cohomology-lhs-spectral",
+          "slug": "cocycle-planes",
           "params": {
-            "widgetId": "w-lhs",
-            "title": "$E_2$-page browser",
-            "hint": "$1\\to H\\to G\\to G/H\\to 1$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"lhs-pick\">extension:</label>\n    <select id=\"lhs-pick\">\n      <option value=\"C2C2\" selected>$1\\to C_2\\to V_4\\to C_2\\to 1$ (split, trivial action)</option>\n      <option value=\"C2C4\">$1\\to C_2\\to C_4\\to C_2\\to 1$ (nonsplit cyclic)</option>\n      <option value=\"C3S3\">$1\\to C_3\\to S_3\\to C_2\\to 1$ (sign action)</option>\n    </select>\n    <label for=\"lhs-mod\">coeffs:</label>\n    <select id=\"lhs-mod\">\n      <option value=\"F2\" selected>$\\mathbb{F}_2$ (trivial action)</option>\n      <option value=\"F3\">$\\mathbb{F}_3$ (trivial action)</option>\n    </select>\n  </div>\n  <svg id=\"lhs-svg\" viewBox=\"0 0 460 280\" width=\"460\" height=\"280\"><title>Lyndon–Hochschild–Serre $E_2$ page</title></svg>\n  <div class=\"readout\" id=\"lhs-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Reading the page: row $q$ shows $H^q(H,M)$ with $G/H$-action; column $p$ takes its $H^p(G/H,-)$. The first nontrivial differential $d_2:E_2^{p,q}\\to E_2^{p+2,q-1}$ controls how columns interact.</span></div>",
-            "sectionComment": "=============================== SECTION 6: LHS E2 page ===============================",
-            "bodyScript": "  const svg=$('#lhs-svg'), pickSel=$('#lhs-pick'), modSel=$('#lhs-mod'), out=$('#lhs-out');\n  if(!svg) return;\n\n  function entryFor(extKey, modKey, p, q){\n    // Hand-curated H^p(G/H, H^q(H, M)) for the listed examples.\n    // V_4 = C_2 × C_2 over F_2:  H^*(C_2, F_2) = F_2[x], deg x = 1.\n    //       H^q(H, F_2) = F_2 in every q ≥ 0.\n    //       H^p(G/H, F_2) = F_2 in every p ≥ 0.\n    if(extKey==='C2C2' && modKey==='F2'){\n      return 'F₂';\n    }\n    // C_4 over F_2:  H^*(C_4, F_2) = F_2[x,y]/(x²) with deg x=1, deg y=2 (≅ Λ(x)⊗F_2[y]).\n    //   E_2^{p,q} = H^p(C_2, H^q(C_2, F_2)) = F_2 in every (p,q)\n    //   d_2 nontrivial: kills certain classes so abutment is F_2[y]⊗Λ(x), not F_2[x_1,x_2].\n    if(extKey==='C2C4' && modKey==='F2'){ return 'F₂'; }\n    // S_3 = C_3 ⋊ C_2 over F_2:\n    //   H^q(C_3, F_2) = F_2 if q=0, 0 else.  (3 is invertible in F_2)\n    //   So E_2^{p,q} = H^p(C_2, F_2) if q=0 else 0.  Whole spectral sequence collapses on row 0.\n    if(extKey==='C3S3' && modKey==='F2'){\n      if(q===0) return 'F₂';\n      return '0';\n    }\n    if(extKey==='C3S3' && modKey==='F3'){\n      // H^*(C_3, F_3) = Λ(α) ⊗ F_3[β] with deg α = 1, deg β = 2.\n      // C_2 = N_{S_3}(C_3)/C_3 acts on C_3 by inversion, hence on α and on β = δα by −1.\n      // So on α^a β^b (degree a + 2b, a ∈ {0,1}, b ≥ 0) the sign is (−1)^{a+b}.\n      // E_2^{p,q} = H^p(C_2, H^q(C_3, F_3)).  Since |C_2|=2 is invertible in F_3,\n      // H^p(C_2, −) vanishes for p ≥ 1, and H^0(C_2, −) is the C_2-fixed part.\n      // Fixed part is F_3 when (−1)^{a+b} = +1, i.e. a + b is even, else 0.\n      if(p>=1) return '0';\n      // q = a + 2b with a ∈ {0,1}.  Decompose:\n      const a = q % 2;\n      const b = (q - a) / 2;\n      return ((a + b) % 2 === 0) ? 'F₃' : '0';\n    }\n    if(extKey==='C2C2' && modKey==='F3'){\n      // 2 invertible in F_3, both factors ⇒ all E_2 vanishes off (0,0).\n      if(p===0 && q===0) return 'F₃';\n      return '0';\n    }\n    if(extKey==='C2C4' && modKey==='F3'){\n      if(p===0 && q===0) return 'F₃';\n      return '0';\n    }\n    return '?';\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const x0=70, y0=210, dx=70, dy=44;\n    const Pmax=4, Qmax=3;\n    // axes\n    svg.appendChild(SVG('line',{x1:x0-10,y1:y0+8,x2:x0+(Pmax+1)*dx,y2:y0+8,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:x0-8,y1:y0+10,x2:x0-8,y2:y0-(Qmax+1)*dy,stroke:'var(--mute)','stroke-width':1}));\n    // axis labels\n    const tx=SVG('text',{x:x0+(Pmax+1)*dx+8,y:y0+12,'font-size':12,fill:'var(--mute)','font-style':'italic'});\n    tx.textContent='p'; svg.appendChild(tx);\n    const ty=SVG('text',{x:x0-22,y:y0-(Qmax+1)*dy-4,'font-size':12,fill:'var(--mute)','font-style':'italic'});\n    ty.textContent='q'; svg.appendChild(ty);\n    // entries\n    for(let p=0;p<=Pmax;p++){\n      for(let q=0;q<=Qmax;q++){\n        const e=entryFor(pickSel.value, modSel.value, p, q);\n        const x=x0+p*dx, y=y0-q*dy;\n        const t=SVG('text',{x,y,'text-anchor':'middle','font-size':12,\n          fill: e==='0' ? 'var(--mute)' : (q===0 ? 'var(--yellow)' : (p===0?'var(--cyan)':'var(--ink)'))});\n        t.textContent=e; svg.appendChild(t);\n      }\n      const t=SVG('text',{x:x0+p*dx,y:y0+24,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent='p='+p; svg.appendChild(t);\n    }\n    for(let q=0;q<=Qmax;q++){\n      const t=SVG('text',{x:x0-26,y:y0-q*dy+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent='q='+q; svg.appendChild(t);\n    }\n\n    // commentary\n    const ext=pickSel.value, mod=modSel.value;\n    let txt='';\n    if(ext==='C2C2' && mod==='F2'){\n      txt = 'Every entry is F₂. Abutment: H*(V_4, F_2) = F_2[x_1, x_2] (polynomial in two degree-1 generators). The spectral sequence DEGENERATES (split extension, trivial action).';\n    } else if(ext==='C2C4' && mod==='F2'){\n      txt = 'Every entry is F₂ but a nontrivial d_2 differential kills off some classes. Abutment: H*(C_4, F_2) = Λ(x)⊗F_2[y] — a degree-2 polynomial generator instead of two degree-1 ones. The cocycle of the nonsplit extension shows up as the d_2 differential.';\n    } else if(ext==='C3S3' && mod==='F2'){\n      txt = 'C_3-cohomology with F_2 coefficients vanishes above q=0 (3 is invertible in F_2). Spectral sequence collapses on row 0: H^p(S_3, F_2) = H^p(C_2, F_2) = F_2 in every degree.';\n    } else if(ext==='C3S3' && mod==='F3'){\n      txt = '2 invertible in F_3 ⇒ C_2-cohomology vanishes off p=0. Spectral sequence collapses on column 0: H^p(S_3, F_3) = H^p(C_3, F_3)^{C_2} — fixed points of sign-acting C_2 on F_3[y]⊗Λ(x).';\n    } else {\n      txt = 'Coprime orders make E_2 concentrated at (0,0); spectral sequence is uninteresting.';\n    }\n    out.textContent = txt;\n  }\n\n  pickSel.addEventListener('change', render);\n  modSel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-gc-stages",
+            "title": "From the subgroup to the group",
+            "hint": "choose $G$ and the module $M$; $H$ is the subgroup with two elements (for the groups with $4$ elements) or with three (for those with $6$); each circle is a homomorphism to $M$; filled green circles extend to $G$",
+            "figure": "stages",
+            "controls": "<div class=\"row\" id=\"gc-h\" role=\"group\" aria-label=\"The group G\"><span class=\"small\">$G=$</span><button type=\"button\" data-v=\"c4\">$\\mathbb Z/4$</button><button type=\"button\" data-v=\"v4\">$\\mathbb Z/2\\times\\mathbb Z/2$</button><button type=\"button\" data-v=\"c6\">$\\mathbb Z/6$</button><button type=\"button\" data-v=\"s3\">$S_3$</button></div><div class=\"row\" id=\"gc-w\" role=\"group\" aria-label=\"The module M\"><span class=\"small\">$M=$</span><button type=\"button\" data-v=\"2\">$\\mathbb Z/2$</button><button type=\"button\" data-v=\"3\">$\\mathbb Z/3$</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For each $G$-module $M$ this sequence is exact: <p style=\"text-align:center\">$\\displaystyle \\begin{aligned}0&\\to H^1(G/H,M^H)\\to H^1(G,M)\\to H^1(H,M)^{G/H}\\\\&\\to H^2(G/H,M^H)\\to H^2(G,M).\\end{aligned}$</p></div>\n<p>So a map from $H$ that $G$ does not change gives an element of $H^2(G/H,M^H)$, and it extends if this element is $0$. For $G=\\mathbb Z/4$ and $M=\\mathbb Z/2$ this element describes $\\mathbb Z/4$ as an extension of $\\mathbb Z/2$ by $\\mathbb Z/2$. This extension is not a product, and so the map does not extend.</p>\n<p>In higher degrees a single sequence is not enough. The groups $H^p(G/H,H^q(H,M))$ are the second page of a <a href=\"./spectral-sequences.html#composite\">spectral sequence</a> that ends at $H^{p+q}(G,M)$. Roger Lyndon, Gerhard Hochschild and Jean-Pierre Serre found it around 1950. The reason is simple: $M^G=(M^H)^{G/H}$, so we take fixed elements in two steps.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -232,7 +358,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -241,23 +375,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"galois-cohom\">\n<h2>7. Galois cohomology and the Brauer group</h2>\n\n<p>Let $\\bar k/k$ be a separable closure and $G_k=\\Gal(\\bar k/k)$ the absolute Galois group. For any (continuous) $G_k$-module $M$, set\n$$H^n(k,M)\\;:=\\;H^n_{\\mathrm{cts}}(G_k,M)$$\nwhere cochains are required to be continuous for the profinite (Krull) topology on $G_k$. This is <strong>Galois cohomology</strong>. It is the same machine as group cohomology, restricted to continuous cochains.</p>\n\n<div class=\"ok\"><strong>Hilbert 90 (Galois form).</strong> $H^1(k,\\bar k^\\times)=1$ for every field $k$. Equivalently: $H^1_{\\mathrm{\\acute et}}(\\Spec\\,k,\\mathbb{G}_m)=0$.</div>\n\n<p>This is the cohomology engine behind much of arithmetic. Combined with the Kummer exact sequence\n$$1\\;\\to\\;\\mu_n\\;\\to\\;\\bar k^\\times\\;\\xrightarrow{x\\mapsto x^n}\\;\\bar k^\\times\\;\\to\\;1$$\n(valid when $n$ is invertible in $k$), Hilbert 90 gives the long exact sequence whose first chunk reads\n$$1\\to\\mu_n(k)\\to k^\\times\\xrightarrow{n}k^\\times\\to H^1(k,\\mu_n)\\to H^1(k,\\bar k^\\times)=0.$$\nSo $H^1(k,\\mu_n)=k^\\times/(k^\\times)^n$ — the <strong>Kummer isomorphism</strong>. Galois descent from $\\bar k^\\times$ down to a clean cohomological invariant.</p>\n\n<p>Continuing one step:</p>\n\n$$\\mathrm{Br}(k)\\;:=\\;H^2(k,\\bar k^\\times).$$\n\n<p>The Brauer group classifies <em>central simple $k$-algebras</em> up to Morita equivalence. The Kummer sequence then yields the short exact</p>\n$$0\\;\\to\\;\\mathrm{Br}(k)[n]\\;\\to\\;H^2(k,\\mu_n)\\;\\to\\;\\mathrm{Br}(k)\\xrightarrow{n}\\mathrm{Br}(k),$$\n<p>so $H^2(k,\\mu_n)=\\mathrm{Br}(k)[n]$ recovers the $n$-torsion of the Brauer group — the bridge from Galois cohomology to division-algebra theory and to the local–global Hasse principle.</p>\n\n"
+          "html": "<section id=\"galois-cohom\">\n<h2>7. Which numbers are not powers?</h2>\n<p>Let $k$ be a field, $\\bar k$ a separable closure, and $G_k$ its Galois group over $k$. This group is infinite in general. We allow only cocycles that depend on a finite extension of $k$, and write $H^n(k,M)$ for the resulting groups. This is <strong>Galois cohomology</strong>.</p>\n<p>Let $n\\ge2$ not be divisible by the characteristic of $k$, and let $\\mu_n$ be the group of the $n$-th roots of $1$ in $\\bar k$. Each number $a\\ne0$ has $n$-th roots in $\\bar k$. So the sequence $1\\to\\mu_n\\to\\bar k^\\times\\xrightarrow{x\\mapsto x^n}\\bar k^\\times\\to1$ is exact. We take fixed elements. The fixed elements of $\\bar k^\\times$ are $k^\\times$, and $H^1(k,\\bar k^\\times)=1$ by Theorem 90. So the long exact sequence gives <p style=\"text-align:center\">$\\displaystyle H^1(k,\\mu_n)\\cong k^\\times/(k^\\times)^n .$</p> It is the group of numbers modulo $n$-th powers. This is the theory of Ernst Kummer. We look at $k=\\mathbb F_p$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "group-cohomology-brauer-cheatsheet",
+          "slug": "cocycle-planes",
           "params": {
-            "widgetId": "w-brauer",
-            "title": "Brauer group cheat sheet",
-            "hint": "field $k$ → $\\mathrm{Br}(k)$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"brauer-pick\">field:</label>\n    <select id=\"brauer-pick\">\n      <option value=\"alg-closed\" selected>$k=\\bar k$ (algebraically closed)</option>\n      <option value=\"finite\">$k=\\mathbb{F}_q$ (finite)</option>\n      <option value=\"local\">$k=\\mathbb{Q}_p$ (non-arch local)</option>\n      <option value=\"reals\">$k=\\mathbb{R}$</option>\n      <option value=\"global\">$k=\\mathbb{Q}$ (global)</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"brauer-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Class field theory packages these into one statement: for a global field $k$, the Hasse–Brauer–Noether sequence $0\\to\\mathrm{Br}(k)\\to\\bigoplus_v\\mathrm{Br}(k_v)\\xrightarrow{\\sum\\mathrm{inv}_v}\\mathbb{Q}/\\mathbb{Z}\\to 0$ is exact.</span></div>",
-            "sectionComment": "=============================== SECTION 7: Brauer cheat sheet ===============================",
-            "bodyScript": "  const sel=$('#brauer-pick'), out=$('#brauer-out');\n  if(!sel) return;\n  function compute(){\n    const v=sel.value;\n    const data={\n      'alg-closed': {\n        line1:'k = k̄  (algebraically closed).',\n        line2:'Br(k) = 0  — every CSA is a matrix algebra over k.',\n        line3:'Reason: H^q(k̄, k̄^×) = 0 for q ≥ 1 (no Galois group to take cohomology of).'\n      },\n      'finite': {\n        line1:'k = F_q  (finite field of order q).',\n        line2:'Br(F_q) = 0  (Wedderburn).',\n        line3:'Galois group Ẑ is procyclic; H^2(Ẑ, F̄_q^×) vanishes by an explicit norm-surjectivity argument.'\n      },\n      'local': {\n        line1:'k = Q_p  (or any non-archimedean local field).',\n        line2:'Br(k) = Q/Z  via the canonical local invariant inv: Br(k) → Q/Z.',\n        line3:'Each n-torsion is ℤ/n; division algebras of degree n correspond to fractions r/n.'\n      },\n      'reals': {\n        line1:'k = R.',\n        line2:'Br(R) = ℤ/2  generated by Hamilton quaternions [H].',\n        line3:'inv: Br(R) → (½)Z/Z ⊂ Q/Z; matrix algebras  ↦  0,  H ↦  ½.'\n      },\n      'global': {\n        line1:'k = Q  (number field).',\n        line2:'Br(k) sits in the Hasse–Brauer–Noether sequence:',\n        line3:'0 → Br(k) → ⊕_v Br(k_v) → Q/Z → 0  (sum of local invariants is 0).  Reciprocity in cohomological clothing.'\n      }\n    }[v];\n    out.textContent = data.line1 + '\\n\\n' + data.line2 + '\\n\\n' + data.line3;\n  }\n  sel.addEventListener('change', compute);\n  compute();"
+            "widgetId": "w-gc-kummer",
+            "title": "Which numbers are n-th powers?",
+            "hint": "choose $p$ and $n$, and tap a number; the numbers $1,\\dots,p-1$ stand in the order of the powers of one of them; green: the $n$-th powers",
+            "figure": "kummer",
+            "controls": "<div class=\"row\" id=\"gc-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button></div><div class=\"row\"><label for=\"gc-r\">$n$</label><input id=\"gc-r\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The number n\"><span id=\"gc-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>With profinite continuous cohomology in hand, the cohomological dimension $\\mathrm{cd}(k)$ (the largest $n$ for which $H^n(k,M)\\ne 0$ for some torsion $M$) becomes a deep invariant — finite for local and global fields, and the workhorse measurement in class field theory and the Bloch–Kato conjectures.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The cocycle of $a$ is explicit: choose a root $\\alpha$ with $\\alpha^n=a$ and put $\\varphi(g)=\\frac{g(\\alpha)}\\alpha$. It is a coboundary with values in $\\mu_n$ if and only if $a$ has an $n$-th root in $k$.</p>\n<p>In degree $2$ we get the <strong>Brauer group</strong> $\\operatorname{Br}(k)=H^2(k,\\bar k^\\times)$. Its elements are classes of algebras over $k$ that become matrix algebras over $\\bar k$. For example, $\\operatorname{Br}(\\mathbb R)$ has two elements: the class of $\\mathbb R$ and the class of the <a href=\"./quaternions-octonions-and-division-algebras.html\">quaternions</a>. For $G=\\{1,\\sigma\\}$ and $L=\\mathbb C$ this follows from the formula of section 5: $H^2=\\mathbb R^\\times/N(\\mathbb C^\\times)$, and the norms $z\\overline z$ are the positive numbers. For a finite field the Brauer group is $0$, and this contains the theorem of Joseph Wedderburn that each finite division ring is a field. The page on <a href=\"./galois-cohomology-and-brauer.html#brauer\">Galois cohomology and the Brauer group</a> continues here.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -270,7 +415,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -279,67 +432,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>8. Connections</h2>\n\n<p>The functor $H^*(G,-)$ packages a great deal of arithmetic and topological information. Each of the threads below is a standard place where it surfaces.</p>\n\n<h3>Galois cohomology and Brauer groups</h3>\n\n<p>$H^2(\\Gal(\\bar K/K), \\bar K^\\times) = \\mathrm{Br}(K)$ is the Brauer group; <a href=\"./galois-cohomology-and-brauer.html\">Galois cohomology</a> develops this in detail. The same machinery computes Selmer groups for elliptic curves and is the algebraic engine of Kolyvagin’s Euler-system argument.</p>\n\n<h3>Group extensions and representation theory</h3>\n\n<p>The classification of <a href=\"./representation-theory.html\">representations</a> of $G$ on a fixed module $M$ is controlled by $H^1(G, M)$; central extensions by $H^2(G, M)$. Schur multipliers are $H_2(G,\\mathbb{Z})$. The cohomological language unifies the various extension problems into one Ext-functor.</p>\n\n<h3>Topological models</h3>\n\n<p>For discrete $G$ the cohomology agrees with $H^*(BG; M)$ where $BG$ is the classifying space, computed in <a href=\"./algebraic-topology.html\">algebraic topology</a>. Lyndon–Hochschild–Serre is the spectral sequence for a normal subgroup — the algebraic shadow of the fibre sequence $BN \\to BG \\to BQ$.</p>\n\n<h3>Homological algebra mainline</h3>\n\n<p>All of the above are special cases of $\\mathrm{Ext}_{\\mathbb{Z}[G]}^*(\\mathbb{Z}, M)$ in the category of $G$-modules; <a href=\"./homological.html\">homological algebra</a> develops Ext, derived functors, and spectral sequences in their natural generality.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: profinite group cohomology and the Bloch–Kato conjecture (now Voevodsky’s motivic-cohomology theorem), Iwasawa theory of $\\mathbb{Z}_p$-extensions, equivariant stable homotopy theory and its replacement of \"$G$-module\" with \"genuine $G$-spectrum\".</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>8. Where this leads</h2>\n<table>\n<thead><tr><th>group</th><th>meaning</th></tr></thead>\n<tbody>\n<tr><td>$H^1(G,M)$</td><td>actions on $M$ with a shift, modulo those with a fixed point</td></tr>\n<tr><td>$H^2(G,M)$</td><td>extensions of $G$ by $M$</td></tr>\n<tr><td>$H^n(G,\\mathbb Z)$</td><td>the <a href=\"./algebraic-topology.html\">cohomology of the space</a> $BG$, whose fundamental group is $G$ and whose universal covering is contractible</td></tr>\n<tr><td>$H^1(k,\\mu_n)$, $\\operatorname{Br}(k)$</td><td>numbers modulo $n$-th powers, and division algebras over $k$</td></tr>\n</tbody></table>\n<p>The group $H^1$ of the points of an <a href=\"./elliptic-curves.html\">elliptic curve</a> helps to find its rational points. The page on <a href=\"./homological.html\">homological algebra</a> develops the general method.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bar"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fix"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-h90"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-h2"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tate"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lhs"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-brauer"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }

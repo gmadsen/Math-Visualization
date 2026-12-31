@@ -5,44 +5,63 @@
       "title": "Bar resolution and $H^n(G,M)$",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Group cohomology $H^n(G,M)$ is defined as which derived functor?",
-          "choices": [
-            "The left derived functors of $M\\mapsto M_G$ (coinvariants)",
-            "The right derived functors of $M\\mapsto M^G$ (invariants)",
-            "The right derived functors of the augmentation $\\mathbb{Z}[G]\\to\\mathbb{Z}$",
-            "The left derived functors of $\\operatorname{Hom}_{\\mathbb{Z}[G]}(\\mathbb{Z},-)$"
-          ],
-          "answer": 1,
-          "explain": "By definition $H^n(G,M)=R^n(-)^G(M)=\\mathrm{Ext}^n_{\\mathbb{Z}[G]}(\\mathbb{Z},M)$. (Coinvariants give group homology $H_n(G,M)$.)"
+          "type": "numeric",
+          "q": "$G$ has $4$ elements and $M=\\mathbb Z/2$. How many $1$-cochains $G\\to M$ are there?",
+          "answer": 16,
+          "tol": 0.001,
+          "explain": "There are $2^4$ functions."
         },
         {
           "type": "mcq",
-          "q": "On the bar resolution, an $n$-cochain $\\varphi:G^n\\to M$ has coboundary $(d\\varphi)(g_1,\\dots,g_{n+1})$ equal to which expression (degree 1 case)?",
+          "q": "What is $(dm)(g)$ for an element $m\\in M$, seen as a $0$-cochain?",
           "choices": [
-            "$\\varphi(g_1g_2)-\\varphi(g_1)-\\varphi(g_2)$",
-            "$g_1\\varphi(g_2)-\\varphi(g_1g_2)+\\varphi(g_1)$",
-            "$\\varphi(g_2)-\\varphi(g_1)$",
-            "$g_1\\varphi(g_2)+\\varphi(g_1)$"
+            "$gm+m$",
+            "$gm$",
+            "$gm-m$",
+            "$0$"
           ],
-          "answer": 1,
-          "explain": "The bar formula in degree 1 gives $(d\\varphi)(g_1,g_2)=g_1\\varphi(g_2)-\\varphi(g_1g_2)+\\varphi(g_1)$. A 1-cocycle (kernel of $d$) is exactly a crossed homomorphism."
+          "answer": 2,
+          "explain": "So $dm=0$ means that $m$ is fixed."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are TRUE about $H^n(G,M)$?",
+          "type": "mcq",
+          "q": "Why is each coboundary a cocycle?",
           "choices": [
-            "It depends on the choice of free resolution of $\\mathbb{Z}$",
-            "It can be computed from any projective $\\mathbb{Z}[G]$-resolution of $\\mathbb{Z}$",
-            "$H^n(G,M)$ is naturally functorial in both $G$ and $M$",
-            "$H^n(G,M)=\\mathrm{Ext}^n_{\\mathbb{Z}[G]}(\\mathbb{Z},M)$"
+            "Because $d(d\\varphi)=0$",
+            "Because $M$ is abelian and finite",
+            "Because $G$ acts trivially",
+            "This is false"
           ],
-          "answer": [
-            1,
-            2,
-            3
+          "answer": 0,
+          "explain": "In $d(d\\varphi)$ each term occurs twice with different signs."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why may we use another free resolution than the bar resolution?",
+          "choices": [
+            "All free resolutions have the same modules",
+            "$G$ is finite",
+            "Ext does not depend on the choice of the resolution",
+            "We may not"
           ],
-          "explain": "Cohomology is independent of the chosen projective resolution (the whole point of derived functors). The Ext-formula is the standard equivalent description, and functoriality in $G$ is what makes restriction, inflation, and corestriction work."
+          "answer": 2,
+          "explain": "Two free resolutions of $\\mathbb Z$ are equivalent up to homotopy, and so they give the same cohomology.",
+          "hint": "What do we know about derived functors?"
+        },
+        {
+          "type": "mcq",
+          "q": "$G=\\mathbb Z$ is infinite cyclic with the generator $t$. There is a resolution $0\\to\\mathbb Z[G]\\xrightarrow{t-1}\\mathbb Z[G]\\to\\mathbb Z\\to0$. What follows?",
+          "choices": [
+            "$H^n(G,M)=0$ for $n\\ge1$",
+            "$H^1(G,M)=0$",
+            "$H^n(G,M)=M$ for all $n$",
+            "$H^n(G,M)=0$ for $n\\ge2$"
+          ],
+          "answer": 3,
+          "explain": "There is nothing in the degrees $n\\ge2$. And $H^1(G,M)=M/(t-1)M$ need not be $0$.",
+          "hint": "In which degrees does the resolution have a module different from $0$?"
         }
       ]
     },
@@ -51,34 +70,62 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Let $G=C_4$ act on $M=\\mathbb{Z}/12$ via $\\sigma\\cdot x = 5x$. Compute $|H^0(G,M)|=|M^G|$.",
-          "answer": 4,
-          "tol": 0.5,
-          "explain": "$M^G=\\ker(\\sigma-1)=\\{x:4x\\equiv 0\\bmod 12\\}=\\{0,3,6,9\\}$, so $|M^G|=\\gcd(4,12)=4$. (Equivalently $|M^G|=\\gcd(k-1,m)$ for $\\sigma\\cdot x=kx$ on $\\mathbb{Z}/m$.)"
+          "q": "$\\mathbb Z/2$ acts on $\\mathbb Z/10$ by $c\\mapsto-c$. How many elements are fixed?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$2c\\equiv0$ modulo $10$ gives $c=0$ and $c=5$."
         },
         {
           "type": "mcq",
-          "q": "Why does the long exact sequence of cohomology even start? In other words, why does $0\\to A^G\\to B^G\\to C^G$ NOT continue to a $\\to 0$ for a short exact sequence $0\\to A\\to B\\to C\\to 0$?",
+          "q": "What is $H^0(G,M)$?",
           "choices": [
-            "Because $C^G$ might be empty",
-            "Because $(-)^G$ is left exact but not right exact: a fixed element of $C$ may have no fixed-point lift in $B$",
-            "Because the connecting map $\\delta$ is not well-defined",
-            "Because $A$ might fail to be normal in $B$"
-          ],
-          "answer": 1,
-          "explain": "$(-)^G=\\operatorname{Hom}_{\\mathbb{Z}[G]}(\\mathbb{Z},-)$ is left exact but not right exact. The obstruction to lifting a fixed point in $C$ to a fixed point in $B$ lives in $H^1(G,A)$ — that is exactly $\\delta(c)$."
-        },
-        {
-          "type": "mcq",
-          "q": "If $G$ acts trivially on $M$, what is $H^0(G,M)$?",
-          "choices": [
-            "$0$",
             "$M$",
-            "$\\operatorname{Hom}(G,M)$",
-            "$M/|G|M$"
+            "The elements of $M$ that all $g\\in G$ fix",
+            "The group $G$",
+            "The elements $gm-m$"
           ],
           "answer": 1,
-          "explain": "Trivial action means every element is fixed: $M^G=M$. (Note: $\\operatorname{Hom}(G,M)$ is what $H^1$ becomes under trivial action.)"
+          "explain": "It is $M^G$."
+        },
+        {
+          "type": "mcq",
+          "q": "$c\\in C^G$ and $b\\in B$ lies above $c$. Where does $gb-b$ lie?",
+          "choices": [
+            "In $C$",
+            "In $B^G$",
+            "In $A$",
+            "It is always $0$"
+          ],
+          "answer": 2,
+          "explain": "Its class in $C=B/A$ is $gc-c=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$G=\\mathbb Z/2$ acts on $B=\\mathbb Z\\times\\mathbb Z$ by exchanging the two numbers, and $A$ is the subgroup of all $(x,x)$. What is $B/A$ as a $G$-module?",
+          "choices": [
+            "$\\mathbb Z$ with the trivial action",
+            "$\\mathbb Z$ with the sign change",
+            "$\\mathbb Z/2$",
+            "$0$"
+          ],
+          "answer": 1,
+          "explain": "The class of $(x,y)$ is given by $x-y$, and the exchange changes its sign.",
+          "hint": "Which number does not change if we add $(z,z)$ to $(x,y)$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $|G|=3$ and let $A$ be a finite group with $4$ elements. A class $c\\in C^G$ is given. Does it come from a fixed element of $B$?",
+          "choices": [
+            "Never",
+            "Only if $G$ acts trivially on $B$",
+            "Only if $c=0$",
+            "Always"
+          ],
+          "answer": 3,
+          "explain": "Let $b$ lie above $c$. Then $s=b+gb+g^2b$ is fixed and lies above $3c$. Since $a_0=s-3b$ lies in $A$, and we can divide by $3$ in $A$, let $3a=a_0$. Then $b+a$ is fixed: $3(b+a)=s$, so $3(g(b+a)-(b+a))=0$ in $A$, where multiplication by $3$ is injective.",
+          "hint": "Take the mean value of $b$, $gb$ and $g^2b$."
         }
       ]
     },
@@ -87,40 +134,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A crossed homomorphism $\\varphi:G\\to M$ satisfies which identity?",
+          "q": "$G$ acts trivially on $M$. What is $H^1(G,M)$?",
           "choices": [
-            "$\\varphi(gh)=\\varphi(g)+\\varphi(h)$",
-            "$\\varphi(gh)=\\varphi(g)+g\\cdot\\varphi(h)$",
-            "$\\varphi(gh)=g\\cdot\\varphi(g)+\\varphi(h)$",
-            "$\\varphi(gh)=\\varphi(g)\\cdot\\varphi(h)$"
+            "$0$",
+            "$M$",
+            "$G$",
+            "The group of homomorphisms $G\\to M$"
           ],
-          "answer": 1,
-          "explain": "The cocycle condition $\\varphi(gh)=\\varphi(g)+g\\cdot\\varphi(h)$ — this collapses to the homomorphism law when the action is trivial."
+          "answer": 3,
+          "explain": "The rule is $\\varphi(gh)=\\varphi(g)+\\varphi(h)$, and all coboundaries are $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\varphi$ is a crossed homomorphism and $e$ is the neutral element of $G$. What is $\\varphi(e)$?",
+          "answer": 0,
+          "tol": 0.001,
+          "explain": "$\\varphi(ee)=\\varphi(e)+\\varphi(e)$."
         },
         {
           "type": "mcq",
-          "q": "Hilbert's Theorem 90 states which of the following for a cyclic Galois extension $L/K$ with $G=\\langle\\sigma\\rangle$?",
+          "q": "When is the crossed homomorphism $\\varphi$ a coboundary?",
           "choices": [
-            "$H^1(G,L^\\times)=0$: every $\\beta\\in L^\\times$ with $N_{L/K}(\\beta)=1$ has the form $\\beta=\\sigma(\\alpha)/\\alpha$",
-            "$H^1(G,L)=0$: every trace-zero element is a coboundary",
-            "$H^2(G,L^\\times)=\\mathrm{Br}(L/K)$",
-            "$H^1(G,L^\\times)=L^\\times/N_{L/K}(L^\\times)$"
+            "If the action $m\\mapsto gm+\\varphi(g)$ has a fixed point in $M$",
+            "If $\\varphi$ is injective",
+            "If $G$ is abelian",
+            "If $\\varphi(g)=\\varphi(g^{-1})$"
           ],
           "answer": 0,
-          "explain": "Hilbert 90 in cyclic form: $H^1(G,L^\\times)=1$, equivalently norm-one elements are coboundaries $\\sigma(\\alpha)/\\alpha$. The fact about $L$ (additive) is the additive Hilbert 90, and the $H^2$ statement is the definition of relative Brauer."
+          "explain": "$gm+\\varphi(g)=m$ for all $g$ means $\\varphi(g)=g(-m)-(-m)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$\\mathbb Z/2$ acts on $\\mathbb Z$ by the sign change. How many elements has $H^1(\\mathbb Z/2,\\mathbb Z)$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$\\varphi(\\sigma)=b$ can be any whole number. The coboundaries are $-m-m=-2m$, the even numbers.",
+          "hint": "Which numbers $b=\\varphi(\\sigma)$ are possible, and which are of the form $\\sigma m-m$?"
         },
         {
           "type": "mcq",
-          "q": "For $L/K=\\mathbb{Q}(i)/\\mathbb{Q}$ and $\\beta=\\frac{3+4i}{5}$ (norm 1), Hilbert 90 produces $\\alpha\\in L^\\times$ with $\\sigma(\\alpha)/\\alpha=\\beta$. Which witness works?",
+          "q": "$L=\\mathbb Q(i)$, and $\\beta=\\frac{3+4i}5$ satisfies $\\beta\\overline\\beta=1$. Which $\\alpha$ gives $\\beta=\\frac{\\overline\\alpha}\\alpha$?",
           "choices": [
-            "$\\alpha=1$",
-            "$\\alpha=1+\\beta=\\frac{8+4i}{5}$ (or any nonzero scalar multiple)",
-            "$\\alpha=1+\\bar\\beta=\\frac{8-4i}{5}$ (or any nonzero scalar multiple, e.g. $\\alpha=-2+i$)",
-            "$\\alpha=i$"
+            "$\\alpha=2+i$",
+            "$\\alpha=1+2i$",
+            "$\\alpha=2-i$",
+            "$\\alpha=3+4i$"
           ],
           "answer": 2,
-          "hint": "Compute $\\sigma(1+\\beta)/(1+\\beta)=(1+\\bar\\beta)/(1+\\beta)$ and use $\\bar\\beta=\\beta^{-1}$ for norm-one $\\beta$ — the result is $\\beta^{-1}$, not $\\beta$. Conjugate the numerator instead.",
-          "explain": "For norm-one $\\beta$, $\\sigma(\\beta)=\\bar\\beta=\\beta^{-1}$, so $\\sigma(1+\\beta)/(1+\\beta)=(1+\\beta^{-1})/(1+\\beta)=\\beta^{-1}$. The fix is to invert: take $\\alpha=1/(1+\\beta)$, which equivalently (after clearing denominators with $|1+\\beta|^2=2(c+a)/c$) is a real multiple of $\\alpha=1+\\bar\\beta=(c+a)-bi$. Check $\\alpha=-2+i$: $\\sigma(\\alpha)/\\alpha=(-2-i)/(-2+i)=(-2-i)^2/5=(3+4i)/5=\\beta$ ✓."
+          "explain": "$\\frac{2+i}{2-i}=\\frac{(2+i)^2}5=\\frac{3+4i}5$. In this way Theorem 90 finds all Pythagorean triples.",
+          "hint": "Compute $\\frac{\\overline\\alpha}\\alpha=\\frac{\\overline\\alpha^2}{\\alpha\\overline\\alpha}$ for the choices."
         }
       ]
     },
@@ -129,39 +193,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Equivalence classes of group extensions $1\\to A\\to E\\to G\\to 1$ (with prescribed $G$-action on abelian $A$) are classified by:",
+          "q": "What does the class $0$ in $H^2(G,A)$ describe?",
           "choices": [
-            "$\\operatorname{Hom}(G,A)$",
-            "$H^1(G,A)$",
-            "$H^2(G,A)$",
-            "$H^3(G,A)$"
+            "The semidirect product",
+            "The group $G$",
+            "No group",
+            "A cyclic group"
           ],
-          "answer": 2,
-          "explain": "The cocycle $c(g,h)$ measuring failure of a section $s:G\\to E$ to be a homomorphism is a 2-cocycle, and changing the section by $a:G\\to A$ shifts $c$ by $da$. The class $[c]\\in H^2(G,A)$ classifies the extension."
+          "answer": 0,
+          "explain": "Here a choice $s$ without errors exists, so $s$ is a homomorphism."
         },
         {
           "type": "mcq",
-          "q": "Which extensions correspond to the zero class $0\\in H^2(G,A)$?",
+          "q": "Which group is an extension of $\\mathbb Z/2$ by $\\mathbb Z/2$ that is not a product?",
           "choices": [
-            "Central extensions",
-            "Extensions where $A$ is finite",
-            "Split extensions $E=A\\rtimes G$",
-            "Universal central extensions"
+            "$\\mathbb Z/2\\times\\mathbb Z/2$",
+            "$S_3$",
+            "$\\mathbb Z/4$",
+            "$\\mathbb Z/2$"
           ],
           "answer": 2,
-          "explain": "$[c]=0$ iff $c$ is a coboundary, iff some section $s$ exists with $c=0$, iff $s$ is a homomorphism, iff the extension splits."
+          "explain": "The subgroup is $\\{0,2\\}$, and the quotient has two elements."
         },
         {
           "type": "mcq",
-          "q": "Compute $H^2(C_2,\\mathbb{Z}/2)$ (trivial action). What does each class correspond to?",
+          "q": "Why is $c$ a 2-cocycle?",
           "choices": [
-            "$H^2=0$; only the split extension $\\mathbb{Z}/2\\times\\mathbb{Z}/2$ exists",
-            "$H^2=\\mathbb{Z}/2$; the two classes are $V_4=\\mathbb{Z}/2\\times\\mathbb{Z}/2$ (split) and $C_4$ (nonsplit)",
-            "$H^2=\\mathbb{Z}/4$; four extensions, all cyclic",
-            "$H^2=\\mathbb{Z}$; infinitely many isomorphism classes"
+            "Because the product in $E$ is associative",
+            "Because $A$ is abelian",
+            "Because $G$ is finite",
+            "Because $s(0)=0$"
           ],
-          "answer": 1,
-          "explain": "By the periodic resolution, $H^2(C_2,\\mathbb{Z}/2)=\\mathbb{Z}/2$. The trivial class is $V_4$ (split); the nontrivial class lifts $\\sigma\\in C_2$ to an order-4 element, giving $C_4$."
+          "answer": 0,
+          "explain": "We compute $s(g)s(h)s(k)$ in two ways."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$|G|=5$ and $|A|=8$ with $A$ abelian. How many extensions of $G$ by $A$ with a given action are there?",
+          "choices": [
+            "$5$",
+            "$8$",
+            "$40$",
+            "Exactly one"
+          ],
+          "answer": 3,
+          "explain": "Each element of $H^2(G,A)$ becomes $0$ if we multiply it by $5$, and also if we multiply it by $8$. So it is $0$. This is a case of the theorem of Schur and Zassenhaus.",
+          "hint": "Multiplication by $8$ is $0$ on $A$. What does multiplication by $5$ do on $H^2$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$G=A=\\mathbb Z/3$ with the trivial action. How many classes in $H^2(G,A)$ belong to extensions in which $E$ is cyclic?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "There are three classes. The class $0$ gives the product, and the other two give $\\mathbb Z/9$.",
+          "hint": "Which of the three classes gives $\\mathbb Z/3\\times\\mathbb Z/3$?"
         }
       ]
     },
@@ -170,34 +257,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For $G=C_n$ cyclic with generator $\\sigma$ and $G$-module $M$, the cohomology in even and odd positive degrees is:",
+          "q": "$G$ is finite and cyclic. Which group equals $H^5(G,M)$?",
           "choices": [
-            "$H^{2k}=M^G/N(M)$ and $H^{2k+1}=\\ker N/(\\sigma-1)M$",
-            "$H^{2k}=M/(\\sigma-1)M$ and $H^{2k+1}=M^G$",
-            "$H^{2k}=H^{2k+1}=M^G$",
-            "$H^{2k}=0$ and $H^{2k+1}=M^G/N(M)$"
+            "$H^2(G,M)$",
+            "$H^1(G,M)$",
+            "$H^4(G,M)$",
+            "$H^0(G,M)$"
           ],
-          "answer": 0,
-          "explain": "The two-step periodic resolution alternates $\\sigma-1$ and the norm $N=1+\\sigma+\\dots+\\sigma^{n-1}$. Reading off the cochain complex: even degrees give $\\ker(\\sigma-1)/\\mathrm{im}(N)=M^G/N(M)$, odd degrees give $\\ker(N)/\\mathrm{im}(\\sigma-1)$."
+          "answer": 1,
+          "explain": "The period is $2$ in the degrees $\\ge1$, and $5$ is odd."
         },
         {
           "type": "numeric",
-          "q": "For $G=C_3$ acting trivially on $M=\\mathbb{Z}/6$, compute $|H^2(C_3,\\mathbb{Z}/6)|$.",
-          "answer": 3,
-          "tol": 0.5,
-          "explain": "Trivial action: $\\sigma-1=0$ so $M^G=M=\\mathbb{Z}/6$, and $N=1+1+1=3$ so $N(M)=3\\cdot\\mathbb{Z}/6=\\{0,3\\}$. Then $H^2=M^G/N(M)=(\\mathbb{Z}/6)/(2$-element subgroup$)=\\mathbb{Z}/3$, of order 3."
+          "q": "$G=\\mathbb Z/6$ acts trivially on $\\mathbb Z$. How many elements has $H^2(G,\\mathbb Z)$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$M^G=\\mathbb Z$ and $N$ multiplies by $6$."
         },
         {
           "type": "mcq",
-          "q": "The Herbrand quotient $h(M)=|\\hat H^0(G,M)|/|\\hat H^{-1}(G,M)|$ has which key property?",
+          "q": "$G=\\mathbb Z/6$ acts trivially on $\\mathbb Z$. What is $H^1(G,\\mathbb Z)$?",
           "choices": [
-            "$h(M)=|G|$ for every finite $G$-module",
-            "It is multiplicative on short exact sequences and trivial on finite modules",
-            "It is always 1",
-            "It equals the Euler characteristic of $M$"
+            "$\\mathbb Z/6$",
+            "$0$",
+            "$\\mathbb Z$",
+            "$\\mathbb Z/2$"
           ],
           "answer": 1,
-          "explain": "Herbrand quotient is multiplicative: $h(B)=h(A)h(C)$ for SES $0\\to A\\to B\\to C\\to 0$, and $h(M)=1$ when $M$ is finite. These two properties are what make it a usable invariant in class field theory."
+          "explain": "There is no homomorphism from a finite group to $\\mathbb Z$ except $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$G=\\mathbb Z/2$ acts on $\\mathbb Z$ by the sign change. What are $H^1$ and $H^2$?",
+          "choices": [
+            "$0$ and $0$",
+            "$0$ and $\\mathbb Z/2$",
+            "$\\mathbb Z/2$ and $\\mathbb Z/2$",
+            "$\\mathbb Z/2$ and $0$"
+          ],
+          "answer": 3,
+          "explain": "$N=1+\\sigma$ is $0$ on this module, so $\\ker N=\\mathbb Z$, and $(\\sigma-1)M=2\\mathbb Z$. The fixed elements are $0$.",
+          "hint": "What does $N=1+\\sigma$ do to a number?"
+        },
+        {
+          "type": "numeric",
+          "q": "$G=\\mathbb Z/2$ exchanges the two numbers in $\\mathbb Z\\times\\mathbb Z$. What is the Herbrand quotient of this module?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$M^G$ consists of all $(x,x)$, and $N(x,y)=(x+y,x+y)$ reaches all of them. So $H^2=0$. Also $\\ker N$ consists of all $(x,-x)=(\\sigma-1)(0,x)$, so $H^1=0$. We get $h=\\frac11$. This also fits $h(\\mathbb Z)=2$ for the trivial action and $h=\\frac12$ for the sign change.",
+          "hint": "Compute $M^G/NM$ and $\\ker N/(\\sigma-1)M$."
         }
       ]
     },
@@ -206,39 +316,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For $H\\trianglelefteq G$ and a $G$-module $M$, the inflation–restriction five-term exact sequence reads:",
+          "q": "What does the restriction do?",
           "choices": [
-            "$0\\to H^1(G/H,M^H)\\to H^1(G,M)\\to H^1(H,M)^{G/H}\\to H^2(G/H,M^H)\\to H^2(G,M)$",
-            "$0\\to H^1(H,M)\\to H^1(G,M)\\to H^1(G/H,M)\\to H^2(H,M)\\to H^2(G,M)$",
-            "$0\\to H^1(G,M)\\to H^1(H,M)\\to H^1(G/H,M^H)\\to 0$",
-            "$0\\to M^G\\to M^H\\to (M^H)^{G/H}\\to H^1(G,M)\\to 0$"
+            "It takes a cocycle on $G$ only on the elements of $H$",
+            "It makes a cocycle on $G$ from one on $G/H$",
+            "It takes only the fixed elements of $M$",
+            "It makes $H$ smaller"
           ],
           "answer": 0,
-          "explain": "This is the low-degree edge of the LHS spectral sequence. The crucial fixed-points $M^H$ in the inflation entry, and the $G/H$-invariants on the restriction entry, are what make the sequence work — both come from how the spectral sequence's $E_2$-page is built."
+          "explain": "The other direction, from $G/H$ to $G$, is the inflation."
         },
         {
           "type": "mcq",
-          "q": "The Lyndon–Hochschild–Serre spectral sequence has $E_2$-page given by:",
+          "q": "Which map is always injective?",
           "choices": [
-            "$E_2^{p,q}=H^p(H,H^q(G/H,M))\\Rightarrow H^{p+q}(G,M)$",
-            "$E_2^{p,q}=H^p(G/H,H^q(H,M))\\Rightarrow H^{p+q}(G,M)$",
-            "$E_2^{p,q}=H^p(G,M^H)\\otimes H^q(H,M)$",
-            "$E_2^{p,q}=\\mathrm{Ext}^p(\\mathbb{Z},H^q(H,M))$"
+            "The restriction $H^1(G,M)\\to H^1(H,M)$",
+            "The inflation $H^2(G/H,M^H)\\to H^2(G,M)$",
+            "The inflation $H^1(G/H,M^H)\\to H^1(G,M)$",
+            "$H^1(H,M)^{G/H}\\to H^2(G/H,M^H)$"
           ],
-          "answer": 1,
-          "explain": "Take cohomology of the normal subgroup first, then of the quotient. Note the order: $H$ goes inside (gives row $q$), and $G/H$ goes outside (gives column $p$)."
+          "answer": 2,
+          "explain": "The exact sequence begins with $0\\to H^1(G/H,M^H)$."
         },
         {
           "type": "mcq",
-          "q": "When does the LHS spectral sequence collapse on the row $q=0$ (so $H^p(G,M)=H^p(G/H,M^H)$ in low degrees)?",
+          "q": "Why is there a spectral sequence?",
           "choices": [
-            "Always — LHS always collapses",
-            "When $|H|$ is invertible in the coefficient module $M$ (e.g., $|H|$ is a unit in a field of coefficients)",
-            "Only when the extension splits",
-            "Only when $M$ is trivial"
+            "Because $M^G=(M^H)^{G/H}$",
+            "Because $H$ is abelian",
+            "Because $M$ is finite",
+            "Because $G=H\\times G/H$"
           ],
-          "answer": 1,
-          "explain": "If $|H|$ is invertible in $M$, then $H^q(H,M)=0$ for $q\\ge 1$ (cohomology of a finite group with coefficients in a divisible module vanishes). The page is concentrated on row $q=0$, no differentials are possible, so $H^p(G,M)\\cong H^p(G/H,M^H)$."
+          "answer": 0,
+          "explain": "We take fixed elements first for $H$ and then for the quotient."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$H$ is a normal subgroup of $G$, $|H|=5$ and $M=\\mathbb Z/4$ with the trivial action. $H^1(G/H,M)$ has $4$ elements. How many elements has $H^1(G,M)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$H^1(H,M)=0$ because there is no homomorphism from a group with $5$ elements to $\\mathbb Z/4$ except $0$. So the inflation is an isomorphism.",
+          "hint": "What is $H^1(H,M)$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$G=S_3$ and $H$ is the subgroup of the rotations. Which $M$ with the trivial action has $H^1(G,M)=0$?",
+          "choices": [
+            "$\\mathbb Z/2$",
+            "$\\mathbb Z/4$",
+            "$\\mathbb Z/3$",
+            "$\\mathbb Z/6$"
+          ],
+          "answer": 2,
+          "explain": "A homomorphism from $S_3$ to an abelian group is $0$ on the rotations. So it comes from $G/H=\\mathbb Z/2$, and $\\mathbb Z/3$ has no element of order $2$.",
+          "hint": "Which elements of order $2$ does $M$ contain?"
         }
       ]
     },
@@ -247,39 +380,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a field $k$ with absolute Galois group $G_k=\\operatorname{Gal}(\\bar k/k)$, the Brauer group is defined as:",
+          "q": "What is $H^1(k,\\bar k^\\times)$?",
           "choices": [
-            "$\\mathrm{Br}(k)=H^1(k,\\bar k^\\times)$",
-            "$\\mathrm{Br}(k)=H^2(k,\\bar k^\\times)$",
-            "$\\mathrm{Br}(k)=H^0(k,\\bar k^\\times)=k^\\times$",
-            "$\\mathrm{Br}(k)=\\mathrm{Pic}(\\operatorname{Spec}\\,k)$"
+            "Trivial",
+            "The Brauer group",
+            "$k^\\times$",
+            "$\\mu_n$"
           ],
-          "answer": 1,
-          "explain": "$\\mathrm{Br}(k):=H^2(G_k,\\bar k^\\times)$. (Hilbert 90 says $H^1=0$, so the first nontrivial cohomology of $\\bar k^\\times$ is degree 2.) This $H^2$ classifies central simple $k$-algebras up to Morita equivalence."
+          "answer": 0,
+          "explain": "This is Theorem 90."
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements has $H^1(\\mathbb F_7,\\mu_3)$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "It is $\\mathbb F_7^\\times$ modulo cubes. There are $2$ cubes among the $6$ numbers."
         },
         {
           "type": "mcq",
-          "q": "The Kummer exact sequence (with $n$ invertible in $k$) is $1\\to\\mu_n\\to\\bar k^\\times\\xrightarrow{x\\mapsto x^n}\\bar k^\\times\\to 1$. What does it imply about $H^1(k,\\mu_n)$?",
+          "q": "Which algebra gives the element $\\ne0$ of $\\operatorname{Br}(\\mathbb R)$?",
           "choices": [
-            "$H^1(k,\\mu_n)=0$",
-            "$H^1(k,\\mu_n)=\\mu_n(k)$",
-            "$H^1(k,\\mu_n)=k^\\times/(k^\\times)^n$",
-            "$H^1(k,\\mu_n)=\\mathrm{Br}(k)[n]$"
+            "The $2\\times2$ matrices over $\\mathbb R$",
+            "$\\mathbb C$",
+            "$\\mathbb R\\times\\mathbb R$",
+            "The quaternions"
           ],
-          "answer": 2,
-          "explain": "Long exact sequence: $k^\\times\\xrightarrow{n}k^\\times\\to H^1(k,\\mu_n)\\to H^1(k,\\bar k^\\times)=0$ by Hilbert 90. So $H^1(k,\\mu_n)=k^\\times/(k^\\times)^n$ — the Kummer isomorphism, foundation of Kummer theory."
+          "answer": 3,
+          "explain": "Over $\\mathbb C$ the quaternions become the $2\\times2$ matrices."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is $H^1(\\mathbb Q,\\mu_2)$?",
+          "choices": [
+            "A group with two elements",
+            "An infinite group in which each element has order at most $2$",
+            "A cyclic infinite group",
+            "Trivial"
+          ],
+          "answer": 1,
+          "explain": "It is $\\mathbb Q^\\times$ modulo squares. The classes of $-1,2,3,5,7,\\dots$ are independent. They belong to the fields $\\mathbb Q(\\sqrt a)$.",
+          "hint": "Which rational numbers are different modulo squares?"
         },
         {
           "type": "mcq",
-          "q": "Which Brauer group is correct?",
+          "q": "$\\mathbb F_{q^n}/\\mathbb F_q$ has a cyclic Galois group $G$. By Theorem 90 $H^1(G,\\mathbb F_{q^n}^\\times)=1$. What follows for $H^2$?",
           "choices": [
-            "$\\mathrm{Br}(\\mathbb{R})=0$",
-            "$\\mathrm{Br}(\\mathbb{R})=\\mathbb{Z}/2$, generated by Hamilton's quaternions $\\mathbb{H}$",
-            "$\\mathrm{Br}(\\mathbb{R})=\\mathbb{Q}/\\mathbb{Z}$",
-            "$\\mathrm{Br}(\\mathbb{R})=\\mathbb{Z}$"
+            "It has $n$ elements",
+            "It is trivial, so each element of $\\mathbb F_q^\\times$ is a norm",
+            "It has $q$ elements",
+            "Nothing"
           ],
           "answer": 1,
-          "explain": "$\\mathrm{Br}(\\mathbb{R})=\\mathbb{Z}/2$ with generator $\\mathbb{H}$. (For comparison: $\\mathrm{Br}(\\bar k)=0$, $\\mathrm{Br}(\\mathbb{F}_q)=0$ by Wedderburn, $\\mathrm{Br}(\\mathbb{Q}_p)=\\mathbb{Q}/\\mathbb{Z}$ via the local invariant.)"
+          "explain": "The module is finite, so $H^1$ and $H^2$ have the same number of elements. And $H^2=\\mathbb F_q^\\times/N(\\mathbb F_{q^n}^\\times)$.",
+          "hint": "What does section 5 say about finite modules?"
         }
       ]
     }

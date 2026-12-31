@@ -1583,6 +1583,17 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Group cohomology, on the teaching patterns.
+    page: 'group-cohomology.html',
+    interact: [
+      { widget: 'w-gc-fixed', range: '#gc-n' },
+      { widget: 'w-gc-derive', range: '#gc-f1' },
+      { widget: 'w-gc-period', range: '#gc-g' },
+      { widget: 'w-gc-kummer', range: '#gc-r' },
+    ],
+    quiz: 'h0-fixed-points',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
