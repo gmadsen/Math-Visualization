@@ -136,9 +136,15 @@ export function displayedSweep(s) {
   return total;
 }
 
+/** The answers the reader picks from: every loop fits exactly one. */
+export const PREDICTIONS = [
+  { value: 0, label: 'Same direction ($0^\\circ$)' },
+  { value: 1, label: 'Rotated, but not by $180^\\circ$' },
+  { value: 2, label: 'Reversed ($180^\\circ$)' },
+];
+
 /**
- * Expected prediction index for MVTeach.commit:
- * 0 = Same direction, 1 = Rotated by a nonzero angle, 2 = Reversed (180°).
+ * Expected prediction for MVTeach.commit, a value of PREDICTIONS.
  * @param {State} s
  */
 export function predictionAnswer(s) {
@@ -172,13 +178,17 @@ export function readoutTeX(s) {
   const pct = Math.round(clamp(s.t, 0, 1) * 100);
   const aDeg = deg(holonomyAngle(s)).toFixed(1).replace(/\.0$/, '');
   const area = areaOfLoop(s).toFixed(2);
+  if (s.t >= 0.999 && predictionAnswer(s) === 0) {
+    return `Loop complete: $v(1)$ points the same way as $v_0$. The enclosed area $\\Omega=${area}\\,\\text{rad}$ is $2\\pi$, one full turn.`;
+  }
   if (s.t >= 0.999) {
     return `Loop complete: $v(1)$ turns by $\\Delta\\alpha=${aDeg}^\\circ$ from $v_0$, matching the enclosed area $\\Omega=${area}\\,\\text{rad}$.`;
   }
   if (s.t <= 0.001) {
     return `At the start $P$ ($t=0\\%$): $v_0$ is tangent to the sphere. Step or play to carry it around the loop.`;
   }
-  return `Progress $t=${pct}\\%$: carrying $v(t)$ parallel along the loop (full holonomy $\\Delta\\alpha=${aDeg}^\\circ$, area $\\Omega=${area}$).`;
+  // The total angle waits for the end of the loop: it is what the reader is asked to predict.
+  return `Progress $t=${pct}\\%$: carrying $v(t)$ parallel along the loop. At the end, compare it with $v_0$.`;
 }
 
 /** Build a 3D arrow (shaft + two barb strokes) rooted at p in tangent direction v.
@@ -374,9 +384,13 @@ export function scene(s, w, h, { measure = estimateSize } = {}) {
   const labels = labelItems.map((q) => ({ id: q.id, text: q.text, color: q.color, ...placed[q.id] }));
 
   const aDeg = deg(holonomyAngle(s)).toFixed(0);
+  const angle = done ? `Δα = ${aDeg}°` : `t = ${Math.round(s.t * 100)}%`;
+  // The longer title only where it stays clear of the angle at its widest, so that it does not change on the way.
+  const full = 'Tangent plane at P (start vs. transported)';
+  const fits = 10 + measure(full, TICK_PX)[0] + 16 + measure('Δα = 360°', TICK_PX)[0] + 10 <= w;
   const captions = [
-    { id: 'title', left: 10, cy: 14, text: 'Tangent plane at P (start vs. transported)', italic: true },
-    { id: 'angle', right: 10, cy: 14, text: done ? `Δα = ${aDeg}°` : `t = ${Math.round(s.t * 100)}%` },
+    { id: 'title', left: 10, cy: 14, text: fits ? full : 'Tangent plane at P', italic: true },
+    { id: 'angle', right: 10, cy: 14, text: angle },
   ];
 
   return { w, h, charts: [], strokes, dots, labels, captions };

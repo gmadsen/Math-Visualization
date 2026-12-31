@@ -7,6 +7,7 @@ import { setReadout, startPanels } from './panels.mjs';
 import {
   MARKS,
   POLE_VIEW,
+  PREDICTIONS,
   REACH,
   START,
   TICK_PX,
@@ -161,11 +162,7 @@ function mount(widget) {
   if (MVTeach && teachHost) {
     predictor = MVTeach.commit(teachHost, {
       prompt: 'After carrying $v_0$ all the way around this loop, will it return pointing the same way?',
-      options: [
-        { value: 0, label: 'Same direction ($0^\\circ$)' },
-        { value: 1, label: 'Rotated by a nonzero angle' },
-        { value: 2, label: 'Reversed ($180^\\circ$)' },
-      ],
+      options: PREDICTIONS,
       answer: () => predictionAnswer(state),
       explain: () => predictionWhy(state),
       onReveal: () => {
@@ -182,16 +179,19 @@ function mount(widget) {
     draw();
   });
 
+  // stopPlay() writes the state back into the sliders, so each reads its new value first.
   thetaIn.addEventListener('input', () => {
+    const thetaDeg = +thetaIn.value;
     stopPlay();
-    state = { ...state, thetaDeg: +thetaIn.value, t: 0 };
+    state = { ...state, thetaDeg, t: 0 };
     predictor?.reset?.();
     draw();
   });
 
   tIn.addEventListener('input', () => {
+    const t = +tIn.value / 100;
     stopPlay();
-    setProgress(+tIn.value / 100);
+    setProgress(t);
   });
 
   backBtn.addEventListener('click', () => {

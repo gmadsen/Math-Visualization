@@ -88,10 +88,10 @@
         label = 'Back to ' + fieldName + ' figures';
       }
     } else if (page === 'tags.html') {
-      var activeTheme = document.querySelector('.tag-chip[aria-pressed="true"], .tag-pill.active, .theme-tile[aria-current="true"], h2.detail-title, #detail-title');
+      var activeTheme = document.querySelector('.tag-detail.shown #td-title');
       var themeName = activeTheme && activeTheme.textContent ? activeTheme.textContent.trim() : '';
       if (themeName && themeName.length < 48) {
-        label = 'Back to ' + themeName + ' theme';
+        label = 'Back to the ' + themeName + ' theme';
       }
     } else if (page === 'search.html') {
       var qInput = document.getElementById('q');
@@ -175,7 +175,8 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !panel.hidden) {
         e.preventDefault();
-        e.stopPropagation();
+        // The page's own Escape (closing a theme or a tour) listens on the document too.
+        e.stopImmediatePropagation();
         setOpen(false, true);
       }
     }, true);
@@ -189,11 +190,18 @@
     return nav;
   }
 
+  // A collection may link to one page from several rows (the Millennium story): which of them was followed.
+  function sameLinks(main, href) {
+    return Array.prototype.filter.call(main.querySelectorAll('a[href]'), function (a) { return a.getAttribute('href') === href; });
+  }
+
   function wireCollectionHandoff(page) {
     if (page === 'tours.html') return; // Tours owns mvnb.tourHandoff
     var main = document.querySelector('main');
     if (!main) return;
     main.addEventListener('click', function (e) {
+      // A new tab or window: this tab stays, and must not greet a later visit with a way back.
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a || a.closest('.mv-collections-nav')) return;
       var href = a.getAttribute('href');
@@ -207,6 +215,7 @@
         returnHref: ctx.returnHref,
         destPage: dest,
         itemHref: href,
+        itemIndex: sameLinks(main, href).indexOf(a),
         scrollY: typeof window.scrollY === 'number' ? Math.round(window.scrollY) : 0,
       });
     });
@@ -234,19 +243,18 @@
       if (done) return true;
       var target = null;
       if (ret.itemHref) {
-        var links = main.querySelectorAll('a[href]');
-        for (var i = 0; i < links.length; i++) {
-          if (links[i].getAttribute('href') === ret.itemHref) {
-            target = links[i];
-            break;
-          }
-        }
+        target = sameLinks(main, ret.itemHref)[ret.itemIndex || 0];
         if (!target) return false;
       }
-      if (typeof ret.scrollY === 'number' && ret.scrollY > 0 && typeof window.scrollTo === 'function') {
-        window.scrollTo(0, ret.scrollY);
-      }
+      var place = function () {
+        if (typeof ret.scrollY === 'number' && ret.scrollY > 0 && typeof window.scrollTo === 'function') {
+          window.scrollTo(0, ret.scrollY);
+        }
+      };
+      place();
       if (target) target.focus({ preventScroll: true });
+      // Again on the next frame, after the page's own jump to what its address names (an open theme).
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(place);
       cleanup();
       return true;
     }
@@ -292,6 +300,7 @@
       writeStorage(RETURN_KEY, {
         page: handoff.from,
         itemHref: handoff.itemHref || null,
+        itemIndex: handoff.itemIndex || 0,
         scrollY: handoff.scrollY || 0,
       });
     });
