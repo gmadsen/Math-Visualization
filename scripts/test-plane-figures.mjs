@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as VACUUM, ENERGIES as fockEnergies, MOMENTA as fockMomenta, action as fieldAction, cost as higgsCost, height as stringHeight, pictures as wickPictures, run as runCoupling, share as waveEnergy, term as wickTerm, total as fockTotal } from '../js/figures/vacuum-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -35,7 +36,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'vacuum-planes': VACUUM, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -83,6 +84,24 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('quantum field theory: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The string obeys the wave equation, and each wave keeps its energy.
+  { const h = 1e-3, f = (t, x) => stringHeight(1, 0.7, t, x); for (const [t, x] of [[0.3, 1], [2, 4]]) near((f(t + h, x) + f(t - h, x) - f(t, x + h) - f(t, x - h)) / h ** 2, 0, 1e-4); for (const t of [0, 0.4, 2]) { near(waveEnergy(1.5, 1, t).reduce((a, b) => a + b), 1.125); near(waveEnergy(1, 3, t).reduce((a, b) => a + b), 4.5); } for (let i = 0; i < 9; i++) near(f(Math.PI / 2, i), 0); }
+  // The lowest energies of three particles, and the energy is always at least the length of (N m, P).
+  assert.deepEqual(fockEnergies, [15, 13, 12, 13, 15]); { const low = [Infinity, Infinity]; for (let c = 1; c < 5 ** 5; c++) { const n = [0, 1, 2, 3, 4].map((i) => Math.floor(c / 5 ** i) % 5), { N, E, P } = fockTotal(n); assert.ok(E >= Math.hypot(12 * N, P) - 1e-9 && E > Math.abs(P)); if (N === 3) { low[0] = Math.min(low[0], E); if (Math.max(...n) === 1) low[1] = Math.min(low[1], E); } } assert.deepEqual(low, [36, 38]); assert.equal(fockTotal([1, 0, 0, 0, 0]).P, fockMomenta[0]); }
+  // The best history, among all with half steps.
+  for (const [mm, best] of [[0.5, [5, 4, 5]], [0, [8.5, 8.5, 8.5]]]) { const s = fieldAction([8.5, ...best, 8.5], mm); for (let a = 0; a <= 19; a++) for (let b = 0; b <= 19; b++) for (let c = 0; c <= 19; c++) { const f = [a / 2, b / 2, c / 2]; if (f.some((y, i) => y !== best[i])) assert.ok(fieldAction([8.5, ...f, 8.5], mm) > s); } }
+  // The matrix of the chain and its inverse, and the terms with pairs.
+  { const r = 0.5, G = (n) => r ** Math.abs(n) / (1 / r - r); for (let n = -3; n <= 3; n++) near(2.5 * G(n) - G(n - 1) - G(n + 1), n ? 0 : 1); }
+  assert.deepEqual([[4, true], [4, false], [3, true], [3, false], [6, true]].map(([n, f]) => wickPictures(n, f).length), [3, 10, 0, 4, 15]); near(wickPictures(4, true).reduce((s, p) => s + wickTerm(p, 4, 0), 0), 11); near(Math.max(...wickPictures(4, false).map((p) => wickTerm(p, 4, 2))), 16); assert.equal(wickTerm(['12'], 3, 0), 0);
+  // Couplings: the two goals can be reached, the third one not. The terms of the series are smallest at n = 7.
+  near(runCoupling('up', 0.5, 2, 0), 0.25); near(runCoupling('down', 0.1, 6, 0), 0.25); for (let L = 4; L <= 6; L++) for (let g = 1; g <= 20; g++) assert.ok(runCoupling('up', g / 10, L, 0) < 0.25); assert.equal(runCoupling('down', 1, 3, 0), Infinity); { let t = 1; const T = [1]; for (let n = 0; n < 12; n++) T.push(t *= (0.01 * (4 * n + 1) * (4 * n + 3)) / (n + 1)); assert.equal(T.indexOf(Math.min(...T)), 7); }
+  // The loop: a sum of thin shells against the formula.
+  { const L = 5, m = 2; let s = 0; for (let i = 0; i < 20000; i++) { const k = ((i + 0.5) * L) / 20000; s += ((2 * Math.PI ** 2 * k ** 3) / (2 * Math.PI) ** 4 / (k * k + m * m) ** 2) * (L / 20000); } near(s, (Math.log(1 + (L * L) / (m * m)) - (L * L) / (L * L + m * m)) / (16 * Math.PI ** 2), 1e-8); }
+  assert.equal(higgsCost([1, 2]), 0); assert.equal(higgsCost([2, -1]), 25);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {

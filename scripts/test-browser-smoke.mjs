@@ -631,6 +631,19 @@ const PAGES = [
     quiz: 'cycles-and-equivalence',
   },
   {
+    // Quantum field theory. Plane figures of js/figures/vacuum-planes.mjs: sliders, columns and points to press, points to drag, and buttons.
+    page: 'quantum-field-theory.html',
+    interact: [
+      { widget: 'w-qf-modes', range: '#mo-t' },
+      { widget: 'w-qf-fock', click: '#w-qf-fock-board [data-key="c2"]' },
+      { widget: 'w-qf-history', drag: '#w-qf-history-board [data-key="p1"]', by: [0, 40] },
+      { widget: 'w-qf-pairs', click: '#w-qf-pairs-board [data-key="1"]' },
+      { widget: 'w-qf-run', range: '#ru-g' },
+      { widget: 'w-qf-mass', drag: '#w-qf-mass-board [data-key="z"]', by: [36, 0] },
+    ],
+    quiz: 'qft-canonical-quantization',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
