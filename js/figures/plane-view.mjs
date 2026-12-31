@@ -57,7 +57,7 @@ export function motion(v, x, t, h = 0.025) {
  * A chart whose names and numbers are written last, with an edge in the colour of the panel, so that curves may pass under them. On the left `m` pixels stay free for the numbers and on the right `n` for a dot at the end.
  * @param {any} fig @param {number} cx @param {number} cy @param {number} w @param {number} h @param {Pt} xs @param {Pt} ys @param {number} [m] @param {number} [n]
  */
-export function plot(fig, cx, cy, w, h, [x0, x1], ys, m = 36, n = 8) {
+export function plot(fig, cx, cy, w, h, [x0, x1], ys, m = 36, n = 12) {
   const u = (x1 - x0) / (w - m - n), l = x0 - m * u, r = x1 + n * u, C = chart(fig, cx, cy, w, h, [l, r], ys), small = { fill: paint('mute'), 'font-size': 13, class: 'halo' };
   return {
     ...C, small: (/** @type {Pt} */ z, /** @type {string} */ s, dx = 0, dy = 0, style = {}) => C.text(z, s, { ...small, ...style }, dx, dy),
@@ -70,7 +70,7 @@ export function plot(fig, cx, cy, w, h, [x0, x1], ys, m = 36, n = 8) {
     /** The names of both axes, below on the right and above on the left, and the numbers of the scale. @param {string} x @param {string} y @param {number[]} [yt] */
     names(x, y, yt = []) {
       for (const v of yt) C.text([l, v], num(v), { ...small, ...START }, 3, 5);
-      C.text([r, ys[0]], x, { ...small, 'text-anchor': 'end' }, -6, -7); C.text([l, ys[1]], y, { ...small, ...START }, 34, 16);
+      C.text([r, ys[0]], x, small, -3.6 * x.length - 7, -7); C.text([l, ys[1]], y, { ...small, ...START }, 34, 16);
     },
   };
 }
