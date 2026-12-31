@@ -52,6 +52,13 @@ const deg = Math.PI / 180;
 const seen = ([x, y, z]) => { const a = -60 * deg, b = 25 * deg; return [-x * Math.sin(a) + y * Math.cos(a), -(x * Math.cos(a) + y * Math.sin(a)) * Math.sin(b) + z * Math.cos(b)]; };
 const column = (/** @type {M3} */ m, /** @type {number} */ j) => /** @type {V3} */ (m.map((r) => r[j]));
 
+/** The place near the tip of the arrow z that is farthest from all arrows from 0. @param {Pt} z @param {Pt[]} arrows */
+function clearSpot(z, arrows) {
+  const far = (/** @type {Pt} */ q) => Math.min(...arrows.map((v) => { const t = Math.max(0, Math.min(1, (q[0] * v[0] + q[1] * v[1]) / (v[0] ** 2 + v[1] ** 2))); return Math.hypot(q[0] - t * v[0], q[1] - t * v[1]); }));
+  let best = z, most = 0; for (let i = 0; i < 24; i++) { const d = pol(0.24, (i * Math.PI) / 12), q = /** @type {Pt} */ ([z[0] + d[0], z[1] + d[1]]); if (Math.max(Math.abs(q[0]), Math.abs(q[1])) < 1.9 && far(q) > most + 0.01) { best = q; most = far(q); } }
+  return best;
+}
+
 export const FIGURES = {
   // The group of the maps x ↦ ax + b with a > 0.
   affine: {
@@ -237,7 +244,7 @@ export const FIGURES = {
     draw(fig) {
       const P = fig.plane(145, 140, 64, 2.08, 2.08, true); let a = 90, r = 1; const change = () => { goals.update(); draw(); }, b1 = fig.choice('ro-a', () => a, (/** @type {string} */ v) => { a = +v; change(); }), b2 = fig.choice('ro-r', () => r, (/** @type {string} */ v) => { r = +v; change(); }), L = () => Math.sqrt(r), S = () => closure([1, 0], pol(L(), a * deg)), n1 = () => 2 * L() * Math.cos(a * deg), n2 = () => (2 * Math.cos(a * deg)) / L(), whole = (/** @type {number} */ x) => Math.abs(x - Math.round(x)) < 1e-9, good = () => whole(n1()) && whole(n2());
       function draw() {
-        b1(); b2(); fig.clear(); panel(P, 2.08, 2.08); const s = S(); s.forEach((z, i) => { if (i > 1) arrow(P, [0, 0], z, paint('blue'), undefined, 2); }); s.slice(0, 2).forEach((z, i) => { arrow(P, [0, 0], z, paint(i ? 'green' : 'yellow'), undefined, 3.5); const k = 1 + 0.2 / abs(z); P.text([z[0] * k, z[1] * k], 'αβ'[i], { ...THICK, ...mid(i ? 'green' : 'yellow'), class: 'halo' }, 0, 5); });
+        b1(); b2(); fig.clear(); panel(P, 2.08, 2.08); const s = S(); s.forEach((z, i) => { if (i > 1) arrow(P, [0, 0], z, paint('blue'), undefined, 2); }); s.slice(0, 2).forEach((z, i) => { arrow(P, [0, 0], z, paint(i ? 'green' : 'yellow'), undefined, 3.5); const t = clearSpot(z, s); P.text(t, 'αβ'[i], { ...THICK, ...mid(i ? 'green' : 'yellow') }, 0, 5); });
         const l = lines(fig, 310), one = (/** @type {number} */ x) => num(x, 3); l(48, `${s.length} vectors`, BOLD); l(88, `2(α·β)/(α·α) = ${one(n1())}`, bold(whole(n1()) ? 'green' : 'pink')); l(118, `2(α·β)/(β·β) = ${one(n2())}`, bold(whole(n2()) ? 'green' : 'pink')); l(158, good() ? 'both are whole numbers' : 'not both are whole numbers', bold(good() ? 'green' : 'pink')); l(188, good() ? 'this is a root system' : 'this is not a root system', BOLD);
       }
       const setup = (/** @type {number} */ x) => () => { a = x; r = 1; }, now = () => `there are $${S().length}$ vectors, and ${good() ? 'both numbers are whole' : 'not both numbers are whole'}.`;
