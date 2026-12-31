@@ -50,7 +50,6 @@ export const CURVES = {
   hyperbola: { name: 'x^2 − y^2 = 1', top: 'a^2 − b^2', at: (/** @type {number} */ a, /** @type {number} */ b) => a * a - b * b, runs: [1, -1].map((s) => T(-1.75, 1.75, (t) => [s * Math.cosh(t), Math.sinh(t)])) },
   cubic: { name: 'y^2 = x^3 + 1', top: '−a^3', at: (/** @type {number} */ a) => -(a ** 3), runs: [T(-Math.sqrt(3), Math.sqrt(3), (t) => [t * t - 1, t * Math.sqrt(3 - 3 * t * t + t ** 4)], 160)] },
 };
-const SETS = { A: 0, B: 3, C: 1 };
 const FPOS = /** @type {Pt[]} */ ([[-104, -78], [104, -78], [0, -78], [0, 102], [-52, 12], [52, 12], [0, -18]]);
 const FLINES = [[0, 1, 2], [0, 3, 4], [1, 3, 5], [0, 5, 6], [1, 4, 6], [2, 3, 6], [2, 4, 5]];
 
@@ -239,7 +238,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Move $P$ until its line goes through $Q$.', setup, check: () => near(dot(), 1) || 'the line of $P$ does not contain $Q$.', hint: 'Move $P$ to a point of the green line.', why: 'Both statements mean $1.5a+0.5b=1$. For example $P=(\\frac12,\\frac12)$ or $P=(1,-1)$.' },
           { goal: 'Find a point $P$ that lies on its own line.', setup, check: () => near(self(), 1) || '$a^2+b^2$ is not $1$.', hint: 'Put $(a,b)$ into $ax+by=1$.', why: 'It lies on the circle, and its line is the tangent there.' },
-          { goal: 'Make $P$ lie on the line of $Q$, but $Q$ not on the line of $P$.', setup, impossible: true, check: () => (near(dot(), 1) ? 'both statements are true.' : 'both statements are false.'), why: 'The equation $aX_0+bY_0+cZ_0=0$ does not change if the point and the line exchange their coordinates. This symmetry is the reason for duality.' },
+          { goal: 'Make $P$ lie on the line of $Q$, but $Q$ not on the line of $P$.', setup, impossible: true, check: () => (near(dot(), 1) ? 'both statements are true.' : 'both statements are false.'), why: 'For $P=[a:b:c]$ and $Q=[a\':b\':c\']$ both statements are the equation $aa\'+bb\'-cc\'=0$. It does not change if $P$ and $Q$ exchange their roles.' },
         ],
         onSelect: () => draw(),
       });
