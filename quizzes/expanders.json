@@ -5,40 +5,66 @@
       "title": "Combinatorial expansion",
       "questions": [
         {
-          "type": "mcq",
-          "q": "An $(n,d,\\varepsilon)$-expander is a $d$-regular graph on $n$ vertices satisfying which condition?",
-          "choices": [
-            "$|N(S)| \\ge (1+\\varepsilon)|S|$ for every $S$ with $|S|\\le n/2$",
-            "$|N(S)| \\ge (1+\\varepsilon)|S|$ for every $S$ with $|S|\\ge n/2$",
-            "Every vertex has degree at most $\\varepsilon n$",
-            "The diameter is at most $\\log_d n$"
-          ],
-          "answer": 0,
-          "explain": "The defining inequality is on small sets — $|S|\\le n/2$ — because once $|S|>n/2$ the complement is the small side and the symmetric statement reapplies."
+          "type": "numeric",
+          "q": "A set $S$ has $6$ vertices, and $9$ edges leave it. What is its ratio?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "$9/6=1.5$."
         },
         {
           "type": "mcq",
-          "q": "Why does the definition restrict to $|S|\\le n/2$?",
+          "q": "What does a small expansion $h(G)$ mean?",
           "choices": [
-            "Because $|N(S)|$ is bounded above by $n-|S|$, so for $|S|>n/2$ the inequality $|N(S)|\\ge(1+\\varepsilon)|S|$ would force $\\varepsilon\\le 0$",
-            "Because $N(S)$ is undefined when $S$ is the whole vertex set",
-            "By convention; the inequality holds for all $S$ in any expander",
-            "Because random walks only mix on small sets"
+            "The graph has few vertices.",
+            "Each vertex has few edges.",
+            "Many vertices can be separated by removing few edges.",
+            "All vertices are close together."
           ],
-          "answer": 0,
-          "explain": "$N(S)\\subseteq V\\setminus S$ has at most $n-|S|$ elements, so $(1+\\varepsilon)|S|\\le n-|S|$ forces $|S|\\le n/(2+\\varepsilon)$. Restricting to the small side is the only way to get a meaningful inequality."
+          "answer": 2,
+          "explain": "Then there is a set $S$ with a small ratio."
         },
         {
           "type": "mcq",
-          "q": "Which graph family is NOT an expander family?",
+          "q": "Why do the complete graphs not form an expander family?",
           "choices": [
-            "The cycles $C_n$ as $n\\to\\infty$",
-            "The 3-regular Ramanujan graphs of LPS",
-            "Random $d$-regular graphs on $n$ vertices, for fixed $d\\ge 3$",
-            "Cayley graphs of $\\mathrm{PGL}_2(\\mathbb{F}_p)$ with the LPS generators"
+            "Their degree is not fixed.",
+            "They are not connected.",
+            "There are only finitely many of them.",
+            "They are easy to cut."
           ],
           "answer": 0,
-          "explain": "Cycles have diameter $\\Theta(n)$ and the spectral gap collapses to $0$ as $n\\to\\infty$; they fail expansion. The other three families are the textbook expander examples."
+          "explain": "They are hard to cut, but they need more and more edges at each vertex."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A cycle has $20$ vertices. What is its expansion $h$?",
+          "answer": 0.2,
+          "tol": 0.000001,
+          "explain": "We cut it into two paths with $10$ vertices. Two edges leave each of them, and $2/10=0.2$.",
+          "hint": "Take $10$ vertices in a row."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the expansion $h$ of the complete graph with $6$ vertices?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "A set with $s$ vertices has $s(6-s)$ edges to the rest, so its ratio is $6-s$. For $s=3$ this is $3$.",
+          "hint": "How many edges leave a set with $s$ vertices?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why are any two points of an expander close together?",
+          "choices": [
+            "The degree grows with the number of vertices.",
+            "Each vertex is joined with all others.",
+            "There are no cycles.",
+            "The set of points reached in $t$ steps grows by a fixed factor in each step, until it has more than half of the points."
+          ],
+          "answer": 3,
+          "explain": "So about $\\log n$ steps are enough, up to a constant factor.",
+          "hint": "How many edges leave the set $B_t$?"
         }
       ]
     },
@@ -47,34 +73,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a $d$-regular graph let $\\lambda_2$ be the second-largest eigenvalue of $A/d$. Spectral expansion means:",
+          "q": "What does the theorem of this section say about a graph with a large $\\lambda_2$?",
           "choices": [
-            "$\\lambda_2 \\le 1-\\delta$ for some constant $\\delta>0$ (uniformly across the family)",
-            "$\\lambda_2 = 1$",
-            "$\\lambda_2$ is irrational",
-            "All eigenvalues are positive"
+            "It has a narrow place.",
+            "No set of at most half of the vertices has a small ratio.",
+            "It is bipartite.",
+            "It has few edges."
           ],
-          "answer": 0,
-          "explain": "A uniform spectral gap $1-\\lambda_2 \\ge \\delta$ is the spectral form of expansion. The largest eigenvalue is always $1$ (for a regular graph), so the relevant data is how far $\\lambda_2$ sits below it."
-        },
-        {
-          "type": "mcq",
-          "q": "Why does spectral expansion imply edge expansion (the easy direction of Cheeger)?",
-          "choices": [
-            "Because the indicator vector of a small set $S$ has a large component orthogonal to the constant, and the spectral gap forces $\\langle \\mathbf{1}_S, A\\mathbf{1}_{V\\setminus S}\\rangle$ to be sizable",
-            "Because every regular graph is bipartite",
-            "By the Perron–Frobenius theorem alone",
-            "Because the Laplacian has integer eigenvalues"
-          ],
-          "answer": 0,
-          "explain": "Decomposing $\\mathbf{1}_S = \\alpha\\mathbf{1} + v$ with $v\\perp\\mathbf{1}$ and applying the Rayleigh bound on $A$ to $v$ gives a lower bound on the cut $|E(S,\\bar S)|$ proportional to the spectral gap."
+          "answer": 1,
+          "explain": "Each ratio is at least $\\frac12\\lambda_2$."
         },
         {
           "type": "numeric",
-          "q": "For the cycle $C_n$ with $n$ large, the second-largest eigenvalue of $A/2$ is approximately $\\cos(2\\pi/n)$. What is its limit as $n\\to\\infty$?",
+          "q": "A $3$-regular graph has $\\mu_2=2$ as the second eigenvalue of $A$. What is $\\lambda_2$?",
           "answer": 1,
-          "tol": 0.01,
-          "explain": "$\\cos(2\\pi/n)\\to 1$, so the spectral gap collapses — confirming cycles do not form an expander family."
+          "tol": 0.000001,
+          "explain": "$\\lambda_2=d-\\mu_2=3-2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which partner gives an expander family on the circle?",
+          "choices": [
+            "$-x$",
+            "$1/x$",
+            "Neither of them",
+            "Both $-x$ and $1/x$"
+          ],
+          "answer": 1,
+          "explain": "With $-x$ all new edges are parallel, and $\\lambda_2$ goes to $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A regular graph has $100$ vertices and $\\lambda_2=2$. At least how many edges leave a set with $40$ vertices?",
+          "answer": 48,
+          "tol": 0.000001,
+          "explain": "$2\\cdot\\frac{40\\cdot60}{100}=48$.",
+          "hint": "Use the theorem with $n=100$ and $|S|=40$."
+        },
+        {
+          "type": "numeric",
+          "q": "A $10$-regular graph has $1000$ vertices and $\\mu=4$. The set $S$ contains no two neighbours. At most how many vertices can it have, by the mixing lemma?",
+          "answer": 400,
+          "tol": 0.000001,
+          "explain": "$|S|\\le\\frac{\\mu}dn=\\frac4{10}\\cdot1000$.",
+          "hint": "Take $T=S$ in the lemma."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function is used in the proof that $h(G)\\ge\\frac12\\lambda_2$?",
+          "choices": [
+            "An eigenvector for $\\lambda_2$",
+            "The degree of each vertex",
+            "The constant function $1$",
+            "A function with one value on $S$ and another one elsewhere, with the sum $0$"
+          ],
+          "answer": 3,
+          "explain": "It has the energy $|\\partial S|$, and this is at least $\\lambda_2$ times the sum of the squares.",
+          "hint": "The proof must bring in the set $S$."
         }
       ]
     },
@@ -83,39 +140,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Cheeger's inequality for graphs states (with $\\lambda_2$ the second eigenvalue of the normalized Laplacian and $\\phi(G)$ the edge-expansion constant):",
+          "q": "In which order does the method of this section put the vertices?",
           "choices": [
-            "$\\tfrac{1}{2}\\lambda_2 \\le \\phi(G) \\le \\sqrt{2\\lambda_2}$",
-            "$\\phi(G) = \\lambda_2$",
-            "$\\phi(G) \\le \\lambda_2^2$",
-            "$\\phi(G) \\ge \\lambda_n$"
+            "In the order of their values in an eigenvector for $\\lambda_2$",
+            "In the order of their degrees",
+            "In a random order",
+            "In the order of their distance from one vertex"
           ],
           "answer": 0,
-          "explain": "Edge expansion is sandwiched between a linear lower bound and a square-root upper bound in $\\lambda_2$. The square-root upper bound is the harder direction, proved via the spectral sweep cut."
+          "explain": "Neighbours tend to have similar values, so they stand close together in the row."
         },
         {
           "type": "mcq",
-          "q": "What does the upper-bound direction $\\phi(G)\\le\\sqrt{2\\lambda_2}$ give algorithmically?",
+          "q": "What follows if $\\lambda_2$ is very small?",
           "choices": [
-            "A constant-factor approximation algorithm for the sparsest cut, using thresholding of the Fiedler vector",
-            "An exact polynomial-time algorithm for the maximum cut",
-            "A linear-time algorithm for graph isomorphism",
-            "Nothing algorithmic; it is a pure existence result"
+            "The graph has many edges.",
+            "The graph is an expander.",
+            "There is a set with a small ratio.",
+            "Nothing about cuts"
           ],
-          "answer": 0,
-          "explain": "Sweeping over thresholds of the Fiedler vector $u_2$ produces a cut whose ratio matches $\\sqrt{2\\lambda_2}$ — this is the spectral sweep, a constant-factor approximation."
+          "answer": 2,
+          "explain": "By the right part of the theorem $h(G)\\le\\sqrt{2d\\lambda_2}$."
+        },
+        {
+          "type": "numeric",
+          "q": "A $2$-regular graph has $\\lambda_2=0.01$. Which upper bound does the theorem give for $h(G)$?",
+          "answer": 0.2,
+          "tol": 0.000001,
+          "explain": "$\\sqrt{2\\cdot2\\cdot0.01}=\\sqrt{0.04}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A $4$-regular graph has $\\lambda_2=0.5$. How large is $h(G)$ at least?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "$h\\ge\\frac12\\lambda_2$.",
+          "hint": "Use the left part."
         },
         {
           "type": "mcq",
-          "q": "Cheeger's graph inequality is the discrete shadow of which Riemannian theorem?",
+          "q": "Where does the proof use that $f$ is positive at not more than half of the vertices?",
           "choices": [
-            "Cheeger's inequality $\\lambda_1 \\ge h(M)^2/4$ on a closed Riemannian manifold",
-            "The Gauss–Bonnet theorem",
-            "The Hodge decomposition",
-            "The Atiyah–Singer index theorem"
+            "In the inequality of Cauchy and Schwarz",
+            "So that $g$ is an eigenvector",
+            "So that the sets $S_t$ have at most half of the vertices",
+            "It is not used."
+          ],
+          "answer": 2,
+          "explain": "Only for such sets $|\\partial S_t|/|S_t|$ is a ratio in the sense of $h(G)$.",
+          "hint": "Which sets are allowed in the definition of $h$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A cycle with $n$ vertices has $\\lambda_2\\approx4\\pi^2/n^2$. What does this show about the theorem?",
+          "choices": [
+            "The square root in the right part cannot be avoided.",
+            "Cycles are expanders.",
+            "The bounds always agree.",
+            "The left part is wrong for cycles."
           ],
           "answer": 0,
-          "explain": "Jeff Cheeger's 1970 isoperimetric bound on the smallest positive Laplace eigenvalue of a manifold motivated and named the graph version."
+          "explain": "$h\\approx4/n$ is of the size of $\\sqrt{\\lambda_2}$, and much larger than $\\lambda_2$.",
+          "hint": "Compare $h\\approx4/n$ with $\\lambda_2$ and with $\\sqrt{\\lambda_2}$."
         }
       ]
     },
@@ -123,40 +211,61 @@
       "title": "Explicit constructions",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Margulis–Gabber–Galil's expander family is built on which vertex set?",
-          "choices": [
-            "$(\\mathbb{Z}/n\\mathbb{Z})^2$, with edges given by a fixed set of $SL_2(\\mathbb{Z})$ generators",
-            "The cyclic group $\\mathbb{Z}/n\\mathbb{Z}$ with $\\pm 1$ generators",
-            "Cayley graphs of free groups",
-            "Random bipartite graphs"
-          ],
-          "answer": 0,
-          "explain": "The Gabber–Galil 1981 construction uses translations and shears from $SL_2(\\mathbb{Z})$ acting on $(\\mathbb{Z}/n)^2$, with the uniform spectral gap proved by Fourier analysis on the additive group. Margulis's original 1973 family was a different set of generators on $\\mathbb{F}_p^3$ whose gap came from Kazhdan's property (T) of $SL_3(\\mathbb{Z})$."
+          "type": "numeric",
+          "q": "Margulis steps on a square with $n\\times n$ cells: how many edges does each vertex have, if loops and double edges are counted?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "Four rules, each with plus or minus."
         },
         {
           "type": "mcq",
-          "q": "Lubotzky–Phillips–Sarnak's Ramanujan graphs have which degree?",
+          "q": "Which three parts does a step of the zigzag product have?",
           "choices": [
-            "$p+1$ for a prime $p$",
-            "$p$ for a prime $p$",
-            "$2$",
-            "Arbitrary even integer"
+            "large, small, large",
+            "three large steps",
+            "three small steps",
+            "small, large, small"
           ],
-          "answer": 0,
-          "explain": "LPS graphs are $(p+1)$-regular Cayley graphs of $\\mathrm{PGL}_2(\\mathbb{F}_q)$ generated by integer quaternions of norm $p$ — and the count of such quaternions is $p+1$."
+          "answer": 3,
+          "explain": "A small step in the cloud, a large one through the door, and a small one in the new cloud."
+        },
+        {
+          "type": "numeric",
+          "q": "$G$ has $50$ vertices and degree $16$. $H$ has $16$ vertices and degree $3$. How many vertices does the zigzag product have?",
+          "answer": 800,
+          "tol": 0.000001,
+          "explain": "$50$ clouds with $16$ vertices each."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$G$ has degree $16$, and $H$ has $16$ vertices and degree $3$. What is the degree of the zigzag product?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "Only the two small steps can be chosen, and $3\\cdot3=9$.",
+          "hint": "How many choices does one have in a step?"
         },
         {
           "type": "mcq",
-          "q": "What is the headline feature of the zigzag product (Reingold–Vadhan–Wigderson)?",
+          "q": "Why does the construction take a square in each round?",
           "choices": [
-            "It iteratively combines a large and a small expander to produce a new expander whose spectral gap can be analysed combinatorially, with no number theory",
-            "It only works over finite fields of characteristic 2",
-            "It produces Ramanujan graphs",
-            "It requires the Riemann hypothesis"
+            "To make the number of vertices larger",
+            "To make $\\omega$ smaller again",
+            "To make the degree smaller",
+            "To remove double edges"
           ],
-          "answer": 0,
-          "explain": "The zigzag $G\\,\\boxtimes\\,H$ multiplies vertex counts and reduces degree to $\\deg(H)^2$ while preserving a spectral gap — a purely combinatorial recursion underlying Reingold's $\\mathrm{SL}=\\mathrm{L}$ proof."
+          "answer": 1,
+          "explain": "The square turns $\\omega$ into $\\omega^2$. The product makes the degree small again and adds vertices.",
+          "hint": "What does the product do to $\\omega$?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\omega_G=0.1$ and $\\omega_H=0.2$. Which bound does the theorem give for the zigzag product?",
+          "answer": 0.34,
+          "tol": 0.000001,
+          "explain": "$0.1+0.2+0.04$.",
+          "hint": "Add $\\omega_G$, $\\omega_H$ and $\\omega_H^2$."
         }
       ]
     },
@@ -165,39 +274,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Reingold's theorem (2004) shows undirected $s$–$t$ connectivity lies in:",
+          "q": "Why does a walk on an expander need fewer random bits than independent samples?",
           "choices": [
-            "$\\mathrm{LOGSPACE}$ ($\\mathrm{L}$)",
-            "$\\mathrm{NP}$",
-            "$\\mathrm{PSPACE}$",
-            "$\\mathrm{EXPTIME}$"
+            "Its samples are always good.",
+            "It needs fewer samples.",
+            "It uses no randomness at all.",
+            "After the first point, each step only chooses one of $d$ neighbours."
           ],
-          "answer": 0,
-          "explain": "Reingold deterministically explores any input graph in logarithmic space by repeatedly applying the zigzag product to the input and walking on the resulting expander, proving $\\mathrm{SL}=\\mathrm{L}$."
+          "answer": 3,
+          "explain": "This costs $\\log_2d$ bits, no matter how many vertices there are."
+        },
+        {
+          "type": "numeric",
+          "q": "A walk on an $8$-regular graph with $2^{20}$ vertices visits $11$ vertices. How many random bits are needed?",
+          "answer": 50,
+          "tol": 0.000001,
+          "explain": "$20$ bits for the start and $10\\cdot3$ for the steps."
         },
         {
           "type": "mcq",
-          "q": "How are expanders used in derandomisation (the BPP-style 'amplification with few random bits' application)?",
+          "q": "In the codes of Sipser and Spielman, when is a word allowed?",
           "choices": [
-            "Walk on an expander instead of taking independent samples — a $t$-step walk gives a sample whose error decays exponentially in $t$ but uses only $\\log n + O(t)$ random bits",
-            "Replace random bits with all-zero bits",
-            "Use the Riemann zeta function to seed a PRG",
-            "Multiply $\\lambda_2$ by random unit vectors"
+            "If all digits are $1$",
+            "If the number of ones is even in each test",
+            "If it has at most $\\alpha n$ ones",
+            "If each digit takes part in only one test"
           ],
-          "answer": 0,
-          "explain": "The expander Chernoff bound shows a random walk on an expander concentrates as well as independent sampling but with logarithmic seed length — this is the canonical pseudorandomness-from-expansion argument."
+          "answer": 1,
+          "explain": "Each test looks at some of the digits."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A tenth of the vertices is bad, and $\\omega=0.4$. Which bound does the theorem give for the probability that $3$ vertices of a walk are all bad?",
+          "answer": 0.025,
+          "tol": 0.000001,
+          "explain": "$0.1\\cdot(0.1+0.4)^2=0.025$.",
+          "hint": "$\\beta(\\beta+\\omega)^{t-1}$ with $t=3$."
         },
         {
           "type": "mcq",
-          "q": "How do expanders enter the construction of Sipser–Spielman codes?",
+          "q": "A set $S$ of digits has $4$ edges at each digit, and it is joined with more than $2|S|$ tests. What follows?",
           "choices": [
-            "A bipartite expander defines the parity-check structure; expansion implies that any small corruption pattern conflicts with many checks, so unique decoding is possible in linear time",
-            "The expander provides a Fourier basis for decoding",
-            "They give the field over which the code is defined",
-            "They are unrelated to coding theory"
+            "Each test has two edges from $S$.",
+            "All tests are wrong.",
+            "$S$ is empty.",
+            "Some test has exactly one edge from $S$."
+          ],
+          "answer": 3,
+          "explain": "With at least two edges at each of these tests there would be more than $4|S|$ edges.",
+          "hint": "Count the edges from $S$ in two ways."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the theorem say nothing useful about a walk on a bipartite graph?",
+          "choices": [
+            "Then $-d$ is an eigenvalue, so $\\omega=1$.",
+            "The walk cannot start at a random vertex.",
+            "Such a graph has no edges.",
+            "There are no bad vertices."
           ],
           "answer": 0,
-          "explain": "In the Sipser–Spielman expander code, vertices on one side of a bipartite expander are bits and vertices on the other side are parity checks; the expansion property forces low-weight error patterns to fail many checks, enabling fast iterative decoding."
+          "explain": "The bound $\\beta(\\beta+1)^{t-1}$ does not go to $0$. In such a case one lets the walk stay where it is in some of the steps.",
+          "hint": "What is the smallest eigenvalue of a bipartite graph?"
         }
       ]
     },
@@ -205,40 +345,71 @@
       "title": "Ramanujan graphs",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Alon–Boppana lower bound says that for any infinite family of $d$-regular graphs $G_n$:",
-          "choices": [
-            "$\\liminf_{n\\to\\infty} \\lambda_2(G_n) \\ge 2\\sqrt{d-1}$",
-            "$\\limsup_{n\\to\\infty} \\lambda_2(G_n) \\le 2\\sqrt{d-1}$",
-            "$\\lambda_2(G_n) = 0$ for all $n$",
-            "$\\lambda_2(G_n) \\le 1/n$"
-          ],
-          "answer": 0,
-          "explain": "Alon–Boppana shows the second eigenvalue cannot stay below $2\\sqrt{d-1}-o(1)$ — this is the spectral radius of the $d$-regular infinite tree. Ramanujan graphs are the ones that saturate this floor."
+          "type": "numeric",
+          "q": "What is $2\\sqrt{d-1}$ for $d=5$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$2\\sqrt4=4$."
         },
         {
           "type": "mcq",
-          "q": "A $d$-regular graph $G$ is called Ramanujan when:",
+          "q": "Where does the number $2\\sqrt{d-1}$ come from?",
           "choices": [
-            "Every nontrivial adjacency eigenvalue $\\lambda$ satisfies $|\\lambda| \\le 2\\sqrt{d-1}$",
-            "$\\lambda_2 = d$",
-            "$G$ is bipartite and has girth at least $\\log n$",
-            "$G$ is a Cayley graph of an abelian group"
+            "From the complete graph",
+            "From long cycles",
+            "From the infinite tree in which each vertex has $d$ neighbours",
+            "From the number of vertices"
           ],
-          "answer": 0,
-          "explain": "The Ramanujan condition pins all nontrivial eigenvalues inside $[-2\\sqrt{d-1},\\,2\\sqrt{d-1}]$ — exactly the support of the spectral measure of the $d$-regular infinite tree. It is the strongest possible expansion at fixed degree."
+          "answer": 2,
+          "explain": "It says how fast the number of ways grows that return to their start."
         },
         {
           "type": "mcq",
-          "q": "The LPS construction proves the Ramanujan bound by reducing it to which deep theorem?",
+          "q": "The eigenvalues of the Petersen graph are $3$, $1$ and $-2$, and its degree is $3$. Is it a Ramanujan graph?",
           "choices": [
-            "Deligne's proof of the Ramanujan–Petersson conjecture for weight-$2$ modular forms",
-            "Wiles's proof of Fermat's Last Theorem",
-            "The Riemann hypothesis for $\\zeta(s)$",
-            "Mostow rigidity"
+            "No, because it has only ten vertices.",
+            "No, because $3$ is larger than $2.83$.",
+            "Yes, because $1$ and $-2$ lie between $-2.83$ and $2.83$.",
+            "One cannot say."
+          ],
+          "answer": 2,
+          "explain": "The eigenvalue $d=3$ belongs to every $3$-regular graph and is not counted."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A complete graph with $n$ vertices has the eigenvalues $n-1$ and $-1$. Its degree is $d=n-1$. For $n=10$: how large may the absolute values of the other eigenvalues be at most in a Ramanujan graph of this degree? Round to two places.",
+          "answer": 5.66,
+          "tol": 0.000001,
+          "explain": "$d=9$, and $2\\sqrt8\\approx5.66$. Since $1\\lt5.66$, complete graphs are Ramanujan graphs.",
+          "hint": "Use $d=9$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is known about degree $7$?",
+          "choices": [
+            "There are infinitely many Ramanujan graphs of degree $7$, but for graphs that are not bipartite this was shown only in 2024, with random graphs.",
+            "There is no Ramanujan graph of degree $7$.",
+            "The graphs of Lubotzky, Phillips and Sarnak have degree $7$.",
+            "Only finitely many graphs of degree $7$ exist."
           ],
           "answer": 0,
-          "explain": "Eigenvalues of LPS Cayley graphs are Hecke eigenvalues of weight-$2$ cusp forms; Deligne's bound $|a_p|\\le 2\\sqrt p$ (a corollary of his proof of the Weil conjectures) gives precisely $|\\lambda|\\le 2\\sqrt{p}$, hence the Ramanujan property at degree $p+1$."
+          "explain": "$7-1=6$ is not a power of a prime, so the constructions with prime powers do not help. In 2015 bipartite graphs were found for every degree. In 2024 Huang, McKenzie and Yau showed that for large $n$ about $69\\%$ of the random graphs of degree $7$ are Ramanujan graphs.",
+          "hint": "Is $7-1$ a power of a prime?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof we let $n\\to\\infty$ with a fixed $k$. What happens to the term $d^{2k}$ after division by $n$?",
+          "choices": [
+            "It goes to $0$.",
+            "It goes to infinity.",
+            "It becomes $1$.",
+            "It becomes $C_k$."
+          ],
+          "answer": 0,
+          "explain": "$d^{2k}$ is then a fixed number. So the first eigenvalue does not matter for large $n$.",
+          "hint": "Both $d$ and $k$ are fixed."
         }
       ]
     }
