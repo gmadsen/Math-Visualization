@@ -892,7 +892,11 @@ const PAGES = [
     // Harmonic analysis, on the teaching patterns.
     page: 'harmonic-analysis-fourier.html',
     interact: [
-      { widget: 'w-ha-series', range: '#se-m' },
+      { widget: 'w-ha-series', click: '#w-ha-series-expr button[data-k="3"]' },
+      { widget: 'w-ha-series', click: '#w-ha-series-mute' },
+      { widget: 'w-ha-series', range: '#w-ha-series-phase' },
+      { widget: 'w-ha-series', range: '#w-ha-series-n' },
+      { widget: 'w-ha-peak', range: '#se-m' },
       { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
       { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
       { widget: 'w-ha-decay', range: '#de-k' },
@@ -3277,6 +3281,10 @@ const PAGES = [
       { widget: 'w-prob-conv', click: '#cm-at [data-v=walk]', verify: goalState('open') },
       { widget: 'w-prob-conv', click: '#cm-w [data-v="1"]', verify: goalState('met') },
       { widget: 'w-lln', click: '#ll-n [data-v="1024"]', verify: goalState('met') },
+      { widget: 'w-dml', click: '#w-dml-pin' },
+      { widget: 'w-dml', click: '#w-dml-next' },
+      { widget: 'w-dml', click: '#w-dml-prev' },
+      { widget: 'w-dml', range: '#w-dml-scrub' },
       { widget: 'w-clt', click: '#ct-n [data-v="256"]', verify: goalState('met') },
       { widget: 'w-markov', click: '#mk-b [data-v="0.75"]', verify: goalState('open') },
       { widget: 'w-markov', click: '#mk-a [data-v="0.25"]', verify: goalState('met') },
@@ -3927,6 +3935,23 @@ const META_PAGES = [
       assert(landed.widget && landed.target, `lucky button went to ${landed.url}, which names no .widget`);
       assert(landed.top >= landed.navBottom - 1 && landed.top < landed.vh,
         `lucky widget at ${landed.url} is not in view below the nav (top ${landed.top}, nav bottom ${landed.navBottom}, viewport ${landed.vh})`);
+      await page.goBack({ waitUntil: 'load' });
+
+      // Quiet figure preview (#798): shows a pre-rendered gallery SVG and opens at its widget below the sticky nav.
+      assert(await page.locator('#figure-preview-art svg').count() === 1, 'home figure preview did not render its gallery SVG');
+      await Promise.all([page.waitForURL(/\/complex-analysis\.html#w-res-contour$/, { timeout: NAV_TIMEOUT_MS }), page.locator('#preview-open').click()]);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(400);
+      const previewLanded = await page.evaluate(() => {
+        const t = document.getElementById('w-res-contour');
+        const nav = document.querySelector('nav.toc');
+        if (!t) return { ok: false };
+        const r = t.getBoundingClientRect();
+        return { ok: t.classList.contains('widget') && t.matches(':target'), top: r.top, navBottom: nav ? nav.getBoundingClientRect().bottom : 0, vh: innerHeight };
+      });
+      assert(previewLanded.ok, 'home figure preview link did not target #w-res-contour');
+      assert(previewLanded.top >= previewLanded.navBottom - 1 && previewLanded.top < previewLanded.vh,
+        `home figure preview target not visible below sticky nav (top ${previewLanded.top}, nav bottom ${previewLanded.navBottom})`);
       await page.goBack({ waitUntil: 'load' });
 
       // Continue appears once the reader has mastered something, with links to

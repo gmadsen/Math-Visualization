@@ -34,7 +34,7 @@
 //                               step with a warning and does NOT abort the
 //                               overall scaffold — the other four artifacts
 //                               are still written.
-//   6. README.md              — append a `- [Title](<site>/<slug>.html) — blurb`
+//   6. docs/topics.md              — append a `- [Title](<site>/<slug>.html) — blurb`
 //                               bullet under the matching `### <Section>`
 //                               header. Same soft-fail / idempotent contract
 //                               as step 5.
@@ -53,14 +53,12 @@ import { topicPagePath } from './lib/site-files.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const scriptsDir = dirname(__filename);
 const repoRoot = resolve(scriptsDir, '..');
-// Topic pages are build outputs, not files in the repository, so the README
+// Topic pages are build outputs, not files in the repository, so the catalog
 // links each topic at the deployed site, not at a relative path.
 const SITE_URL = 'https://gmadsen.github.io/Math-Visualization';
 
 // ----- Sections: canonical name -> ordered list of existing slugs it owns.
-// These match the 7 groups in AGENTS.md § "Index sections" and the blank-line
-// groupings inside concepts/index.json. Order within each section determines
-// where a new slug lands on append.
+// Match the titles in concepts/sections.json and docs/topics.md.
 const SECTIONS = [
   'Logic & Foundations',
   'Algebra & homological',
@@ -79,8 +77,7 @@ const SECTIONS = [
 
 // Per-section default card color palette for the placeholder thumb. The
 // authoring agent is free to swap to a different accent later; we just need a
-// harmonious-by-default choice (see AGENTS.md § "Index sections" for the color
-// hints in parentheses after each section name). Values are the one-letter
+// harmonious default. Values are the one-letter
 // suffix on `<a class="card X">` (y/b/g/p/v/c) and the matching CSS variable
 // used inside the inline SVG.
 const SECTION_PALETTE = new Map([
@@ -573,19 +570,19 @@ function escapeHtml(s) {
 }
 
 // ----- Append a `- [Title](<site>/<slug>.html) — <blurb>` bullet under the
-// matching `### <Section>` header in README.md. Same soft-fail / idempotent
+// matching `### <Section>` header in docs/topics.md. Same soft-fail / idempotent
 // contract as the topics.html card insertion.
 //
 // Returns { text, status, message } where status is one of:
 //   'inserted'  — bullet appended.
 //   'duplicate' — a bullet with this href already exists.
 //   'skipped'   — section header missing or markup unexpected.
-function appendBulletToReadme(raw, sectionName, newSlug, title, blurb) {
+function appendBulletToCatalog(raw, sectionName, newSlug, title, blurb) {
   const headerMarker = `### ${sectionName}`;
   const headerIdx = raw.indexOf(headerMarker);
   if (headerIdx === -1) {
     return { text: raw, status: 'skipped',
-             message: `could not find "### ${sectionName}" in README.md` };
+             message: `could not find "### ${sectionName}" in docs/topics.md` };
   }
 
   // Find the end of the section: the next `### ` or `## ` header, or EOF.
@@ -634,22 +631,22 @@ if (existsSync(topicsHtmlPath)) {
   }
 }
 
-// Same soft-fail pattern for README.md.
-const readmePath = join(repoRoot, 'README.md');
-let readmeResult = { status: 'skipped', message: 'README.md not present' };
-let newReadmeRaw = null;
-if (existsSync(readmePath)) {
+// Same soft-fail pattern for docs/topics.md.
+const catalogPath = join(repoRoot, 'docs/topics.md');
+let catalogResult = { status: 'skipped', message: 'docs/topics.md not present' };
+let newCatalogRaw = null;
+if (existsSync(catalogPath)) {
   try {
-    const origReadme = readFileSync(readmePath, 'utf8');
+    const origCatalog = readFileSync(catalogPath, 'utf8');
     const placeholderBlurb = 'draft — fill in once the page has real content';
-    readmeResult = appendBulletToReadme(
-      origReadme, sectionName, slug, humanTitle, placeholderBlurb
+    catalogResult = appendBulletToCatalog(
+      origCatalog, sectionName, slug, humanTitle, placeholderBlurb
     );
-    if (readmeResult.status === 'inserted') {
-      newReadmeRaw = readmeResult.text;
+    if (catalogResult.status === 'inserted') {
+      newCatalogRaw = catalogResult.text;
     }
   } catch (e) {
-    readmeResult = { status: 'skipped',
+    catalogResult = { status: 'skipped',
                      message: `unexpected error: ${e.message}` };
   }
 }
@@ -685,8 +682,8 @@ writeFileSync(indexPath, newIndexRaw);
 if (newTopicsHtmlRaw !== null) {
   writeFileSync(topicsHtmlPath, newTopicsHtmlRaw);
 }
-if (newReadmeRaw !== null) {
-  writeFileSync(readmePath, newReadmeRaw);
+if (newCatalogRaw !== null) {
+  writeFileSync(catalogPath, newCatalogRaw);
 }
 
 // Render the page last: the template needs the sections.json entry written
@@ -718,12 +715,10 @@ if (topicsHtmlResult.status === 'inserted') {
 } else {
   console.log(`    topics.html           (skipped — ${topicsHtmlResult.message})`);
 }
-if (readmeResult.status === 'inserted') {
-  console.log(`    README.md            (bullet appended under ${sectionName})`);
-} else if (readmeResult.status === 'duplicate') {
-  console.log(`    README.md            (skipped — ${readmeResult.message})`);
+if (catalogResult.status === 'inserted') {
+  console.log(`    docs/topics.md        (bullet appended under ${sectionName})`);
 } else {
-  console.log(`    README.md            (skipped — ${readmeResult.message})`);
+  console.log(`    docs/topics.md        (skipped — ${catalogResult.message})`);
 }
 console.log('');
 console.log('Next steps:');
@@ -742,10 +737,8 @@ console.log(`     The topic's level in concepts/index.json is "${NEW_TOPIC_LEVEL
 console.log('  4. If this is a capstone, add an entry (with "section") to concepts/capstones.json.');
 console.log(`  5. Add the topic's subject codes to "topics" in concepts/subjects.json, e.g. "${slug}": ["14F"].`);
 console.log('  6. Run:  node scripts/rebuild.mjs');
-console.log('     (bundles + validates + audits + smoke-tests everything.) Its last step,');
-console.log('     audit-doc-drift, names the hand-written concept counts in README.md and');
-console.log('     PLAN.md that the new concepts changed; update them to the values it prints.');
-console.log(`  7. Commit content/${slug}.json, concepts/, quizzes/${slug}.json, topics.html and README.md.`);
+console.log('     Replace the draft blurb in docs/topics.md and check the updated PLAN.md counts.');
+console.log(`  7. Commit content/${slug}.json, concepts/, quizzes/${slug}.json, topics.html, docs/topics.md and PLAN.md.`);
 console.log(`     ${relative(repoRoot, htmlPath)} is a build output: git ignores it and every rebuild re-renders it.`);
 
 // Non-fatal warning prefix on stderr for the skip case so it's visible in CI
@@ -753,6 +746,6 @@ console.log(`     ${relative(repoRoot, htmlPath)} is a build output: git ignores
 if (topicsHtmlResult.status === 'skipped' && topicsHtmlResult.message !== 'topics.html not present') {
   console.warn(`new-topic: warning — topics.html card insertion skipped (${topicsHtmlResult.message}); add the card by hand.`);
 }
-if (readmeResult.status === 'skipped' && readmeResult.message !== 'README.md not present') {
-  console.warn(`new-topic: warning — README.md bullet append skipped (${readmeResult.message}); add the bullet by hand.`);
+if (catalogResult.status === 'skipped' && catalogResult.message !== 'docs/topics.md not present') {
+  console.warn(`new-topic: warning — docs/topics.md bullet append skipped (${catalogResult.message}); add the bullet by hand.`);
 }

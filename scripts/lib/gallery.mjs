@@ -43,6 +43,9 @@ export function galleryIssues(gallery, sections) {
   return issues;
 }
 
+/** Hand-picked iconic gallery figure previewed quietly on index.html (#798). */
+export const FEATURED_KEY = 'complex-analysis#w-res-contour';
+
 /**
  * @param {object} input
  * @param {object} input.gallery
@@ -60,6 +63,11 @@ export function galleryFiles({ gallery, sections, titleOf, pictures }) {
   files.set('start.js', script(
     `g.fields = ${JSON.stringify(gallery.fields.map((f) => [f.field, info.get(f.field).title, info.get(f.field).color, f.figures.length]))}; ` +
     `g.start = ${JSON.stringify(gallery.fields.map((f) => figure(f.figures[0])))};`));
+  const all = gallery.fields.flatMap((f) => f.figures);
+  const picked = all.find((x) => `${x.topic}#${x.widget}` === FEATURED_KEY) || all[0];
+  if (picked) {
+    files.set('featured.js', script(`g.featured = ${JSON.stringify(figure(picked))};`));
+  }
   for (const f of gallery.fields) {
     files.set(`${f.field}.js`, script(`g.byField[${JSON.stringify(f.field)}] = ${JSON.stringify(f.figures.map(figure))};`));
   }

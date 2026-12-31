@@ -8,7 +8,7 @@
 // linear-plane-scene.mjs.
 
 import { JXG, STILL, accentText, dragPoints, frameDrawer, mountAll, startBoard, textSize } from './board.mjs';
-import { GOALS, HANDLES, MATRICES, RADIUS, TICK_PX, W, apply, arrowPaths, at, combination, direction, invariantLines, lineAngle, moved, nearest, num, opening, pointAt, readoutTeX, scene, singular, vec } from './linear-plane-scene.mjs';
+import { GOALS, HANDLES, MATRICES, RADIUS, TICK_PX, W, apply, arrowPaths, at, combination, direction, invariantLines, lineAngle, mapParts, moved, nearest, num, opening, pointAt, readoutTeX, scene, singular, vec } from './linear-plane-scene.mjs';
 
 /** @typedef {import('./linear-plane-scene.mjs').Mode} Mode */
 /** @typedef {import('./linear-plane-scene.mjs').State} State */
@@ -145,13 +145,117 @@ function mount(widget) {
     for (const q of [...handles].reverse()) {
       const hollow = q.id === 'g' || q.id === 't';
       points[q.id] = board.create('point', [0, 0], {
-        ...STILL, name: '', withLabel: false, showInfobox: false, size: RADIUS,
-        fillColor: hollow ? 'var(--panel)' : `var(--${q.color})`, strokeColor: hollow ? `var(--${q.color})` : 'var(--panel)', strokeWidth: hollow ? 2.5 : 1.5,
+        ...STILL, name: '', withLabel: false, showInfobox: false, size: q.id === 'g' ? RADIUS + 1 : RADIUS,
+        fillColor: hollow ? 'var(--panel)' : `var(--${q.color})`,
+        fillOpacity: q.id === 'g' ? 0 : 1,
+        strokeColor: hollow ? `var(--${q.color})` : 'var(--panel)', strokeWidth: hollow ? 2.5 : 1.5,
       });
     }
     board.unsuspendUpdate();
     for (const q of handles) wire(q, points[q.id]);
     draw();
+  }
+
+  const stepsHost = /** @type {HTMLElement | null} */ (el('steps'));
+  let replayRaf = 0;
+  let replayStart = 0;
+  const STEP_MS = 900;
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function stopReplay() {
+    if (replayRaf) {
+      cancelAnimationFrame(replayRaf);
+      replayRaf = 0;
+    }
+    replayStart = 0;
+  }
+
+  /** @param {1 | 2 | 3} step */
+  function setStep(step) {
+    stopReplay();
+    state = { ...state, step };
+    draw();
+  }
+
+  function startReplay() {
+    // Replay keeps the reader's guess G, input x, and map T intact.
+    stopReplay();
+    if (!state.revealed) return;
+    state = { ...state, step: 1 };
+    draw();
+    if (prefersReducedMotion()) return;
+    const tick = (/** @type {number} */ ts) => {
+      if (!state.revealed || document.hidden) {
+        stopReplay();
+        return;
+      }
+      if (!replayStart) replayStart = ts;
+      const elapsed = ts - replayStart;
+      const nextStep = /** @type {1 | 2 | 3} */ (elapsed < STEP_MS ? 1 : elapsed < 2 * STEP_MS ? 2 : 3);
+      if (state.step !== nextStep) {
+        state = { ...state, step: nextStep };
+        draw();
+      }
+      if (nextStep < 3) replayRaf = requestAnimationFrame(tick);
+      else stopReplay();
+    };
+    replayRaf = requestAnimationFrame(tick);
+  }
+
+  function renderMapSteps() {
+    if (mode !== 'map' || !stepsHost) return;
+    if (!state.revealed) {
+      stepsHost.hidden = true;
+      stepsHost.replaceChildren();
+      return;
+    }
+    stepsHost.hidden = false;
+    const curStep = state.step ?? 3;
+    const { c1Text, c2Text, sumText } = mapParts(state);
+    const activeEl = /** @type {any} */ (document.activeElement);
+    const focusKey = activeEl && activeEl.dataset && stepsHost.contains(activeEl) ? activeEl.dataset.focusKey : '';
+    const mkBtn = (/** @type {string} */ cls, /** @type {string} */ label, /** @type {string} */ key, /** @type {() => void} */ onClick, /** @type {boolean} */ active = false, /** @type {number} */ stepNum = 0) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls + (active ? ' is-active' : '');
+      b.dataset.focusKey = key;
+      if (stepNum) b.dataset.step = String(stepNum);
+      if (stepNum) b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      b.textContent = (active && stepNum ? '▸ ' : '') + label;
+      b.addEventListener('click', onClick);
+      return b;
+    };
+    const op = (/** @type {string} */ s) => {
+      const sp = document.createElement('span');
+      sp.className = 'mv-step-op';
+      sp.setAttribute('aria-hidden', 'true');
+      sp.textContent = s;
+      return sp;
+    };
+    const prevBtn = mkBtn('', 'Prev', 'prev', () => setStep(/** @type {1 | 2 | 3} */ (Math.max(1, curStep - 1))));
+    prevBtn.disabled = curStep <= 1;
+    const nextBtn = mkBtn('', 'Next', 'next', () => setStep(/** @type {1 | 2 | 3} */ (Math.min(3, curStep + 1))));
+    nextBtn.disabled = curStep >= 3;
+    const replayBtn = mkBtn('', 'Replay', 'replay', startReplay);
+    replayBtn.id = `${id}-replay`;
+    stepsHost.replaceChildren(
+      mkBtn('mv-step-term', c1Text, 's1', () => setStep(1), curStep === 1, 1),
+      op('+'),
+      mkBtn('mv-step-term', c2Text, 's2', () => setStep(2), curStep === 2, 2),
+      op('='),
+      mkBtn('mv-step-term', sumText, 's3', () => setStep(3), curStep === 3, 3),
+      prevBtn,
+      nextBtn,
+      replayBtn,
+    );
+    if (focusKey) {
+      const target = /** @type {HTMLButtonElement | null} */ (stepsHost.querySelector(`button[data-focus-key="${focusKey}"]`));
+      if (target && !target.disabled) target.focus({ preventScroll: true });
+      else /** @type {HTMLButtonElement | null} */ (stepsHost.querySelector(`button[data-step="${curStep}"]`))?.focus({ preventScroll: true });
+    }
   }
 
   function draw() {
@@ -160,7 +264,7 @@ function mount(widget) {
     for (const s of cur.shapes) svg(under, 'path', { d: s.d, class: s.cls, 'clip-path': `url(#${host.id}-chart-${s.chart})` });
     for (const a of cur.arrows) {
       const { line, tip } = arrowPaths(a);
-      svg(over, 'path', { d: line, class: `mv-arrow${a.dashed ? ' mv-dashed' : ''}`, style: `stroke:var(--${a.color})` });
+      svg(over, 'path', { d: line, class: `mv-arrow${a.dashed ? ' mv-dashed' : ''}${a.bold ? ' mv-bold' : ''}`, style: `stroke:var(--${a.color})` });
       if (tip) svg(over, 'path', { d: tip, style: `fill:var(--${a.color});stroke:none` });
     }
     for (const d of cur.dots) if (!d.handle) svg(over, 'circle', { cx: String(d.p[0]), cy: String(d.p[1]), r: '5', style: `fill:var(--${d.color});stroke:var(--panel)`, 'data-mark': d.id });
@@ -182,6 +286,7 @@ function mount(widget) {
       const z = at(mode, state, q.id), name = q.name.replace(/<[^>]*>/g, '');
       points[q.id].rendNode.setAttribute('aria-label', q.move === 'circle' ? `${name} at ${num(state.angle, 1)} degrees. Arrow keys turn it.` : `${name} = (${num(z[0])}, ${num(z[1])}). Arrow keys move it.`);
     }
+    renderMapSteps();
     const tex = readoutTeX(mode, state), setMath = /** @type {any} */ (globalThis).setMathHTML;
     if (typeof setMath === 'function') setMath(out, tex); else out.textContent = tex;
   }
@@ -189,6 +294,7 @@ function mount(widget) {
   // What a change of the figure means for the question or the goals.
   /** @param {string} moving */
   function after(moving) {
+    stopReplay();
     if (goals) goals.update();
     if (!ask) return;
     if (moving === GUESS[mode]) {
@@ -249,6 +355,7 @@ function mount(widget) {
 
   /** Back to the opening state, with the matrix the menu names. */
   function restart() {
+    stopReplay();
     state = opening(mode);
     if (menu) { const [a, b] = MATRICES[menu.value].cols; state.cols = [[...a], [...b]]; }
     draw();
@@ -263,12 +370,13 @@ function mount(widget) {
     ask = MVTeach.commit(teach, {
       ...q,
       hintLast: true,
-      onReveal: () => { state = { ...state, revealed: true }; draw(); },
-      onHide: () => { if (state.revealed) { state = { ...state, revealed: false }; draw(); } },
+      onReveal: () => { stopReplay(); state = { ...state, revealed: true, step: 3 }; draw(); },
+      onHide: () => { stopReplay(); if (state.revealed) { state = { ...state, revealed: false, step: 3 }; draw(); } },
     });
   } else {
     goals = MVTeach.targets(teach, { targets: GOALS[mode], state: () => state });
   }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopReplay(); });
   new ResizeObserver(() => { if (host.clientWidth !== w || host.clientHeight !== h) build(); }).observe(host);
   // Labels were measured in whatever face had loaded; measure again once the page's fonts are in.
   document.fonts?.ready.then(() => { sizes.clear(); draw(); });
