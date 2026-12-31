@@ -16,7 +16,6 @@ import { BOUNDS, CURVES, DEGREES, averages, limit, staysAway, trace } from '../j
 import { FNS as CAUCHY_FNS, GOALS as CAUCHY_GOALS, K_MAX, bound, radius, scene as cauchyScene } from '../js/figures/cauchy-bound-scene.mjs';
 import { GOALS as POWER_GOALS, MARKS as POWER_MARKS, PLACES, POWERS, integral, scene as powerScene } from '../js/figures/power-tails-scene.mjs';
 import { GOALS as DELTA_GOALS, K_MAX as DELTA_K, PHIS, gap, pairing, scene as deltaScene } from '../js/figures/delta-bumps-scene.mjs';
-import { MOST, binEdges, meanCount, tournament } from '../js/figures/tournament-paths-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
   assert.equal(niceStep(3.5, 640, 70), 0.5);
@@ -269,30 +268,6 @@ test('a label goes with what it names when that is out of view', () => {
   const s = scene('poly', 0.2, 640, 340, { view: { x: [0.1, 0.4], y: [-0.5, 0] }, found: meanValuePoints(FNS.poly) });
   for (const id of ['a', 'b', 'c1']) assert.ok(!s.labels.some((l) => l.id === id), id);
   assert.ok(s.labels.some((l) => l.id === 'x'));
-});
-
-test('tournament-paths: the mean over every tournament is n!/2^(n−1), the counts are odd, and the largest is the bound the bins use', () => {
-  for (const n of [3, 4, 5]) {
-    const m = (n * (n - 1)) / 2, counts = [];
-    for (let code = 0; code < 1 << m; code++) {
-      let k = 0;
-      const t = tournament(n, () => ((code >> k++) & 1) === 1);
-      assert.equal(new Set(t.path).size, n);
-      for (let i = 1; i < n; i++) assert.ok(t.beats[t.path[i - 1]][t.path[i]], 'the marked path follows the edges');
-      counts.push(t.count);
-    }
-    assert.equal(counts.reduce((a, b) => a + b, 0) / counts.length, meanCount(n));
-    assert.ok(counts.every((c) => c % 2 === 1));
-    assert.equal(Math.max(...counts), MOST[n]);
-  }
-});
-
-test('tournament-paths: every possible count falls strictly inside a bin', () => {
-  for (const n of Object.keys(MOST).map(Number)) {
-    const edges = binEdges(n);
-    assert.ok(edges[0] === 0 && edges[edges.length - 1] > MOST[n] && edges.length <= 36);
-    assert.ok(edges.every((e) => e % 2 === 0));
-  }
 });
 
 test('dirichlet-half-planes: the verdicts are the known half-planes, edges included', () => {

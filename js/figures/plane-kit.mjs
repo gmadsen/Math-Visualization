@@ -4,14 +4,37 @@
 
 /** @typedef {[number, number]} Pt */
 
-export const START = { 'text-anchor': 'start' }, BOLD = { ...START, 'font-weight': 700 }, THICK = { 'font-weight': 700 };
+export const START = { 'text-anchor': 'start' };
+export const BOLD = { ...START, 'font-weight': 700 };
+export const THICK = { 'font-weight': 700 };
+export const TICK = { fill: 'var(--mute)', 'font-size': 13 };
 export const paint = (/** @type {string} */ c) => `var(--${c})`;
 export const mid = (/** @type {string} */ c) => ({ fill: paint(c) });
+export const ink = (/** @type {string} */ c) => ({ ...START, fill: paint(c) });
+export const bold = (/** @type {string} */ c) => ({ ...BOLD, fill: paint(c) });
 export const wash = (/** @type {string} */ c, /** @type {number} */ k) => `color-mix(in srgb, var(--${c}) ${k}%, transparent)`;
 /** Text that stands on a wash of its own colour. @param {string} c */
 export const onWash = (c) => ({ fill: `color-mix(in srgb, var(--${c}) var(--accent-text-mix), var(--ink))` });
 /** The four corners of a box. @param {number} x @param {number} y @param {number} w @param {number} h @returns {Pt[]} */
 export const corners = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+/** Lines of text beside a figure from pixel x onward. @param {any} fig @param {number} [x] */
+export const lines = (fig, x = 345) => (/** @type {number} */ y, /** @type {string} */ s, /** @type {any} */ style = START) => fig.write(x, y, s, style);
+/** n + 1 equally spaced numbers from a to b. @param {number} a @param {number} b @param {number} n */
+export const grid = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+/**
+ * A range slider bound to a readout span (`${id}-v`).
+ * @param {any} fig @param {string} id @param {number} at @param {() => void} change @param {(v: number) => string} say
+ */
+export function knob(fig, id, at, change, say) {
+  const input = fig.control(id, at);
+  const out = fig.control(`${id}-v`);
+  input.addEventListener('input', () => change());
+  return {
+    get v() { return +input.value; },
+    set v(x) { input.value = x; },
+    show() { out.textContent = say(+input.value); },
+  };
+}
 
 /**
  * A box with a text in it. With `act` the reader can tap it; without, its border is dashed.
