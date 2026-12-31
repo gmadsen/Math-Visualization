@@ -658,6 +658,19 @@ const PAGES = [
     quiz: 'it-shannon-entropy',
   },
   {
+    // The projective plane, on the teaching patterns.
+    page: 'projective-plane.html',
+    interact: [
+      { widget: 'w-pp-charts', click: '#cx-c [data-v="X"]' },
+      { widget: 'w-pp-seven', click: '#w-pp-seven-board [data-key="p3"]' },
+      { widget: 'w-pp-infinity', click: '#in-c [data-v="parabola"]' },
+      { widget: 'w-pp-conic', range: '#cn-c' },
+      { widget: 'w-pp-polar', drag: '#w-pp-polar-board [data-key="P"]', by: [-47, 47] },
+      { widget: 'w-pp-ratio', range: '#cr-s' },
+    ],
+    quiz: 'projective-points-lines',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
