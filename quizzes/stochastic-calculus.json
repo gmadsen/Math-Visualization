@@ -6,42 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which evaluation point for the integrand on each subinterval $[t_k,t_{k+1}]$ defines the Itô integral?",
+          "q": "At which point of the piece $[t_k,t_{k+1}]$ does the Itô integral read $H$?",
           "choices": [
-            "Left endpoint $H_{t_k}$",
-            "Right endpoint $H_{t_{k+1}}$",
-            "Midpoint $H_{(t_k+t_{k+1})/2}$",
-            "Maximum of $H$ on the subinterval"
+            "In the middle",
+            "At the right end",
+            "At the left end",
+            "Where $H$ is largest"
+          ],
+          "answer": 2,
+          "explain": "The stake is fixed before the step. This is why the mean of the integral is $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the mean of $\\int_0^4B_s\\,dB_s$?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The integral is a martingale that starts at $0$. Also $\\frac12\\mathbb E[B_4^2]-\\frac12\\cdot4=0$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the variance of $\\int_0^2t\\,dB_t$? Give a decimal number, exact to two places.",
+          "answer": 2.67,
+          "tol": 0.01,
+          "explain": "By the isometry it is $\\int_0^2t^2\\,dt=\\frac83\\approx2.67$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Divide $[0,3]$ into more and more equal pieces and add up the squares of the steps of a Brownian path. What is the limit?",
+          "choices": [
+            "$3$",
+            "$9$",
+            "$0$",
+            "Infinity"
           ],
           "answer": 0,
-          "hint": "The choice that keeps the integrand $\\mathcal{F}_{t_k}$-measurable, i.e. predictable, is the Itô convention.",
-          "explain": "Itô uses the left endpoint so the integrand is predictable; the resulting integral is then a martingale. The midpoint convention gives Stratonovich, which obeys the classical chain rule but is not a martingale."
+          "explain": "The sum of the squares goes to the length of the time interval. The sum of the sizes would go to infinity.",
+          "hint": "Which mean does the square of one step have?"
         },
         {
           "type": "mcq",
-          "q": "What integrability condition makes $\\int_0^t H_s\\,dB_s$ a square-integrable martingale?",
+          "q": "Why is $\\mathbb E[\\xi_j\\Delta_j\\,\\xi_k\\Delta_k]=0$ for $j\\lt k$ in the proof of the isometry?",
           "choices": [
-            "$\\int_0^t |H_s|\\,ds<\\infty$ a.s.",
-            "$\\mathbb{E}\\int_0^t H_s^2\\,ds<\\infty$",
-            "$H$ is continuous",
-            "$\\sup_s |H_s|<\\infty$ a.s."
+            "$\\xi_j$ and $\\xi_k$ are independent.",
+            "All four factors have the mean $0$.",
+            "$\\Delta_j=-\\Delta_k$ on average.",
+            "$\\Delta_k$ is independent of $\\xi_j\\Delta_j\\xi_k$ and has the mean $0$."
+          ],
+          "answer": 3,
+          "explain": "The three other factors are known at time $t_k$, and the step $\\Delta_k$ comes after this time.",
+          "hint": "Which of the factors are known at time $t_k$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Someone puts $H_t=B_1$ for all $t\\in[0,1]$ into the integral over $[0,1]$. What is wrong?",
+          "choices": [
+            "$H$ is not bounded.",
+            "$H$ is not adapted.",
+            "Nothing. The integral is $B_1^2$.",
+            "$H$ does not depend on $t$."
           ],
           "answer": 1,
-          "hint": "The Itô isometry equates $\\mathbb{E}[(\\int H\\,dB)^2]$ with $\\mathbb{E}\\int H^2\\,ds$.",
-          "explain": "By the Itô isometry $\\mathbb{E}[(\\int_0^t H\\,dB)^2]=\\mathbb{E}\\int_0^t H^2\\,ds$, so finiteness of the right side is precisely the $L^2$ condition that makes the integral a square-integrable martingale."
-        },
-        {
-          "type": "mcq",
-          "q": "What is $\\mathbb{E}\\big[\\int_0^t B_s\\,dB_s\\big]$?",
-          "choices": [
-            "$0$",
-            "$t/2$",
-            "$t$",
-            "$B_t^2/2$"
-          ],
-          "answer": 0,
-          "hint": "Itô integrals against Brownian motion are martingales started at $0$.",
-          "explain": "$\\int_0^t B_s\\,dB_s$ is a martingale starting at $0$, so its expectation is $0$. Itô's formula identifies it as $\\tfrac{1}{2}B_t^2-\\tfrac{1}{2}t$, whose expectation is also $0$."
+          "explain": "At time $t\\lt1$ the value $B_1$ is not known yet. The sum would be $B_1\\cdot B_1$ with the mean $1$, and no fair game has a positive mean.",
+          "hint": "Is this stake allowed in the game of section 1?"
         }
       ]
     },
@@ -50,42 +78,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "By Itô's formula, what is $d(B_t^2)$ for standard Brownian motion?",
+          "q": "What is $d(B_t^2)$?",
           "choices": [
-            "$2 B_t\\,dB_t$",
-            "$2 B_t\\,dB_t + dt$",
-            "$B_t\\,dB_t$",
-            "$2 B_t\\,dt$"
+            "$2B_t\\,dB_t$",
+            "$2B_t\\,dB_t+dt$",
+            "$2B_t\\,dB_t+2\\,dt$",
+            "$2B_t\\,dt$"
           ],
           "answer": 1,
-          "hint": "$f(x)=x^2$ has $f'(x)=2x$ and $f''(x)=2$; $(dB_t)^2=dt$.",
-          "explain": "With $f(x)=x^2$, $df(B_t)=2B_t\\,dB_t+\\tfrac{1}{2}\\cdot 2\\cdot dt=2B_t\\,dB_t+dt$. The extra $dt$ is the Itô correction that classical calculus misses."
+          "explain": "$f(x)=x^2$ has $f'(x)=2x$ and $\\frac12f''(x)=1$."
         },
         {
           "type": "mcq",
-          "q": "In Itô's formula $df(X_t)=f'(X_t)\\,dX_t+\\tfrac{1}{2}f''(X_t)(dX_t)^2$, the $(dX_t)^2$ term equals:",
+          "q": "What is $d(e^{B_t})$?",
           "choices": [
-            "$0$",
-            "The quadratic variation $d\\langle X\\rangle_t$",
-            "$dt$ in every case",
-            "$(dt)^2$"
-          ],
-          "answer": 1,
-          "hint": "For Brownian motion $\\langle B\\rangle_t=t$, but for $dX=b\\,dt+\\sigma\\,dB$ the variation is $\\sigma^2\\,dt$.",
-          "explain": "$(dX_t)^2$ is shorthand for $d\\langle X\\rangle_t$. For an Itô process $dX_t=b\\,dt+\\sigma\\,dB_t$ this evaluates to $\\sigma^2\\,dt$ — only the diffusion term contributes since $(dt)^2=0$ and $dt\\,dB=0$."
-        },
-        {
-          "type": "mcq",
-          "q": "Apply Itô to $f(t,x)=e^{x}$ with $X_t=B_t$. What is $d(e^{B_t})$?",
-          "choices": [
+            "$\\frac12e^{B_t}\\,dt$",
             "$e^{B_t}\\,dB_t$",
-            "$e^{B_t}\\,dB_t + \\tfrac{1}{2}e^{B_t}\\,dt$",
-            "$e^{B_t}\\,dB_t - \\tfrac{1}{2}e^{B_t}\\,dt$",
-            "$e^{B_t}\\,dt$"
+            "$e^{B_t}\\,dB_t-\\frac12e^{B_t}\\,dt$",
+            "$e^{B_t}\\,dB_t+\\frac12e^{B_t}\\,dt$"
           ],
-          "answer": 1,
-          "hint": "$f'=f''=e^x$ for $f(x)=e^x$; the Itô correction $\\tfrac{1}{2}f''\\,dt$ adds.",
-          "explain": "$df(B_t)=e^{B_t}\\,dB_t+\\tfrac{1}{2}e^{B_t}\\,dt$. To get a martingale you must subtract the drift, giving the exponential martingale $\\exp(B_t-t/2)$."
+          "answer": 3,
+          "explain": "All derivatives of $e^x$ are $e^x$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $dX_t=5\\,dt+3\\,dB_t$. Then $(dX_t)^2=c\\,dt$. What is $c$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "Only $dB_t\\,dB_t=dt$ counts: $3^2\\,dt$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$X_t=B_t^3$. The drift of $X$ at time $t$ is $c\\,B_t$. What is $c$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac12f''(x)=\\frac12\\cdot6x=3x$.",
+          "hint": "Compute $\\frac12f''$ for $f(x)=x^3$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which function $c(t)$ is $B_t^2-c(t)$ a martingale?",
+          "choices": [
+            "$c(t)=t$",
+            "$c(t)=0$",
+            "$c(t)=\\frac12t$",
+            "$c(t)=t^2$"
+          ],
+          "answer": 0,
+          "explain": "$d(B_t^2-c(t))=2B_t\\,dB_t+(1-c'(t))\\,dt$. The drift is $0$ for $c'(t)=1$.",
+          "hint": "Which $c$ removes the drift?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\mathbb E[\\cos B_t]$ at $t=2\\ln2$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "Let $m(t)=\\mathbb E[\\cos B_t]$. The drift of $\\cos B_t$ is $-\\frac12\\cos B_t$, so $m'=-\\frac12m$, $m(0)=1$ and $m(t)=e^{-t/2}$.",
+          "hint": "Use Itô's formula and take means. You get an ordinary differential equation."
         }
       ]
     },
@@ -94,42 +145,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What condition on the coefficients $b,\\sigma$ guarantees a unique strong solution to $dX_t=b(X_t)\\,dt+\\sigma(X_t)\\,dB_t$?",
+          "q": "Which process solves $dX_t=\\sigma X_t\\,dB_t$ with $X_0=1$?",
           "choices": [
-            "Continuity of $b,\\sigma$",
-            "Boundedness of $b,\\sigma$",
-            "Global Lipschitz continuity of $b,\\sigma$",
-            "Smoothness of $b,\\sigma$"
+            "$e^{\\sigma B_t}$",
+            "$1+\\sigma B_t$",
+            "$e^{\\sigma B_t-\\frac12\\sigma^2t}$",
+            "$e^{\\sigma B_t+\\frac12\\sigma^2t}$"
           ],
           "answer": 2,
-          "hint": "Picard iteration needs a contraction; Lipschitz constants control the iteration's growth.",
-          "explain": "Lipschitz coefficients (with linear growth) make the Picard iteration in $L^2$ a contraction, yielding existence and pathwise uniqueness — strong solutions in the standard Itô sense."
+          "explain": "This is geometric Brownian motion with $\\mu=0$. For $e^{\\sigma B_t}$ Itô's formula gives an additional drift."
+        },
+        {
+          "type": "numeric",
+          "q": "In $dX_t=\\mu X_t\\,dt+0.4\\,X_t\\,dB_t$ the median stays constant. What is $\\mu$?",
+          "answer": 0.08,
+          "tol": 0.000001,
+          "explain": "The median is constant for $\\mu=\\frac12\\sigma^2=\\frac12\\cdot0.16$."
+        },
+        {
+          "type": "numeric",
+          "q": "$dX_t=-2X_t\\,dt+4\\,dB_t$. To which value does the variance of $X_t$ go for $t\\to\\infty$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\frac{\\sigma^2}{2a}=\\frac{16}4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$dX_t=0.1\\,X_t\\,dt+0.6\\,X_t\\,dB_t$ with $X_0=1$. What is true for a large time $t$?",
+          "choices": [
+            "The mean and the typical value go to $0$.",
+            "Both the mean and the typical value are large.",
+            "The mean is large, but with a high probability $X_t$ is near $0$.",
+            "$X_t$ is negative with a positive probability."
+          ],
+          "answer": 2,
+          "explain": "The mean is $e^{0.1t}$. But $\\mu-\\frac12\\sigma^2=0.1-0.18=-0.08$, so $X_t=e^{-0.08t+0.6B_t}$, and $B_t$ is only of the size $\\sqrt t$.",
+          "hint": "Compare $\\mu$ and $\\frac12\\sigma^2$."
         },
         {
           "type": "mcq",
-          "q": "For geometric Brownian motion $dX_t=\\mu X_t\\,dt+\\sigma X_t\\,dB_t$ with $X_0=x_0>0$, the closed-form solution is:",
+          "q": "$dX_t=3X_t^{1/3}\\,dt+3X_t^{2/3}\\,dB_t$ with $X_0=0$ has the solutions $0$ and $B_t^3$. Why does this not contradict the theorem of Itô?",
           "choices": [
-            "$x_0 e^{\\mu t+\\sigma B_t}$",
-            "$x_0 e^{(\\mu-\\sigma^2/2) t+\\sigma B_t}$",
-            "$x_0(1+\\mu t+\\sigma B_t)$",
-            "$x_0 e^{\\mu t}+\\sigma B_t$"
+            "$x^{1/3}$ and $x^{2/3}$ do not satisfy the condition with a number $K$.",
+            "The theorem needs $X_0\\ne0$.",
+            "The two solutions agree almost surely.",
+            "$B_t^3$ is not adapted."
           ],
-          "answer": 1,
-          "hint": "Apply Itô to $\\log X_t$; the variance correction $-\\sigma^2/2$ appears.",
-          "explain": "Itô on $\\log X_t$ gives $d\\log X_t=(\\mu-\\sigma^2/2)\\,dt+\\sigma\\,dB_t$, integrating to $X_t=x_0\\exp((\\mu-\\sigma^2/2)t+\\sigma B_t)$. The $-\\sigma^2/2$ is the Itô correction."
+          "answer": 0,
+          "explain": "Near $0$ the differences divided by $|x-y|$ are unbounded.",
+          "hint": "Look at the slope of $x^{1/3}$ near $0$."
         },
         {
           "type": "mcq",
-          "q": "A weak solution to an SDE is one where:",
+          "q": "What distinguishes a weak solution from a strong one?",
           "choices": [
-            "Coefficients fail to be Lipschitz",
-            "The driving Brownian motion is given in advance",
-            "We construct a probability space and Brownian motion $B$ together with $X$ satisfying the equation in law",
-            "The solution is only defined up to a stopping time"
+            "A weak solution satisfies the equation only approximately.",
+            "A weak solution has no continuous paths.",
+            "A weak solution exists only for a short time.",
+            "For a weak solution the Brownian motion is not given in advance."
           ],
-          "answer": 2,
-          "hint": "Strong = pathwise on a fixed $B$; weak = only the joint law is required.",
-          "explain": "A weak solution allows freedom in choosing the underlying probability space and Brownian motion; only the joint law of $(X,B)$ is required to satisfy the SDE. Strong solutions fix $B$ in advance and demand a pathwise solution."
+          "answer": 3,
+          "explain": "We may choose the probability space and the Brownian motion together with $X$. The equation holds exactly.",
+          "hint": "What may we choose in Tanaka's equation?"
         }
       ]
     },
@@ -138,42 +217,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Under Girsanov (Shreve sign convention) with density $Z_T=\\exp(-\\int_0^T\\theta_s\\,dB_s-\\tfrac{1}{2}\\int_0^T\\theta_s^2\\,ds)$, the process $\\tilde B_t=B_t+\\int_0^t\\theta_s\\,ds$ is:",
+          "q": "Under $\\mathbb Q$ with $d\\mathbb Q=e^{\\theta B_1-\\frac12\\theta^2}\\,d\\mathbb P$, which distribution does $B_1$ have?",
           "choices": [
-            "A martingale under $\\mathbb{P}$",
-            "A Brownian motion under $\\mathbb{Q}=Z_T\\,d\\mathbb{P}$",
-            "A Brownian motion under $\\mathbb{P}$",
-            "Constant"
+            "Normal with mean $0$ and variance $1+\\theta^2$",
+            "Normal with mean $\\theta$ and variance $1$",
+            "Normal with mean $-\\theta$ and variance $1$",
+            "Normal with mean $\\theta$ and variance $\\theta^2$"
           ],
           "answer": 1,
-          "hint": "Girsanov absorbs the drift $\\int\\theta\\,ds$ into the measure change.",
-          "explain": "Girsanov's theorem states exactly this: under the new measure $\\mathbb{Q}$ defined by Radon–Nikodym density $Z_T$, the drift-corrected process $\\tilde B$ is a standard Brownian motion."
+          "explain": "The weight shifts the bell by $\\theta$ and does not change its width."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\theta=3$ is constant. What is the mean of $B_2$ under $\\mathbb Q$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$B_t=\\tilde B_t+3t$, and $\\tilde B$ has the mean $0$ under $\\mathbb Q$."
         },
         {
           "type": "mcq",
-          "q": "Why is the exponential martingale $Z_t=\\exp(-\\int_0^t\\theta_s\\,dB_s-\\tfrac{1}{2}\\int_0^t\\theta_s^2\\,ds)$ a martingale (under Novikov)?",
+          "q": "$dX_t=b\\,dt+\\sigma\\,dB_t$ with constants $b$ and $\\sigma\\gt0$. What can a change to $\\mathbb Q$ as in Girsanov's theorem do?",
           "choices": [
-            "Because the integrand is bounded",
-            "Because Itô's formula gives $dZ_t=-Z_t\\theta_t\\,dB_t$, with no drift",
-            "Because Brownian motion has independent increments",
-            "By the optional stopping theorem"
+            "Change $\\sigma$, but not $b$",
+            "Change $b$, but not $\\sigma$",
+            "Change both $b$ and $\\sigma$",
+            "Change neither"
           ],
           "answer": 1,
-          "hint": "Apply Itô to $Z_t$; the $-\\tfrac{1}{2}\\theta^2\\,dt$ in the exponent kills the Itô correction.",
-          "explain": "Itô on $\\log Z_t$ gives $dZ_t=-Z_t\\theta_t\\,dB_t$ — drift-free. Under Novikov's condition $\\mathbb{E}\\exp(\\tfrac{1}{2}\\int\\theta^2\\,ds)<\\infty$, this local martingale is a true martingale."
+          "explain": "$dX_t=(b+\\sigma\\theta)\\,dt+\\sigma\\,d\\tilde B_t$. The noise keeps its size."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A share has $\\mu=0.09$, $\\sigma=0.2$ and $r=0.03$. Which constant $\\theta$, in the notation of this page, gives it the drift $r$ under $\\mathbb Q$?",
+          "answer": -0.3,
+          "tol": 0.000001,
+          "explain": "$\\mu+\\sigma\\theta=r$, so $\\theta=\\frac{0.03-0.09}{0.2}$.",
+          "hint": "Solve $\\mu+\\sigma\\theta=r$."
         },
         {
           "type": "mcq",
-          "q": "In risk-neutral pricing, the change of measure from $\\mathbb{P}$ to $\\mathbb{Q}$:",
+          "q": "Which property makes $\\mathbb Q(A)=\\mathbb E[Z_T\\mathbf 1_A]$ a probability?",
           "choices": [
-            "Eliminates volatility from the asset SDE",
-            "Replaces the real-world drift $\\mu$ with the risk-free rate $r$",
-            "Makes the asset price deterministic",
-            "Decreases option prices"
+            "$Z_T\\le1$",
+            "$Z_T$ is known at time $0$.",
+            "$Z_T$ is normally distributed.",
+            "$Z_T\\ge0$ and $\\mathbb E[Z_T]=1$"
           ],
-          "answer": 1,
-          "hint": "Under $\\mathbb{Q}$ discounted prices are martingales; only the drift, not the volatility, shifts.",
-          "explain": "Girsanov shifts only the drift: under $\\mathbb{Q}$ the discounted asset is a martingale, so $\\mu$ is replaced by $r$. Volatility $\\sigma$ is invariant under absolutely continuous measure change."
+          "answer": 3,
+          "explain": "The second property gives $\\mathbb Q(\\Omega)=1$. It holds because $Z$ is a martingale with $Z_0=1$.",
+          "hint": "What is $\\mathbb Q$ of the whole space?"
+        },
+        {
+          "type": "mcq",
+          "q": "Under $\\mathbb P$ an event of $\\mathcal F_T$ has the probability $1$. What is its probability under $\\mathbb Q$?",
+          "choices": [
+            "$0$",
+            "$\\frac12$",
+            "It can be any number.",
+            "$1$"
+          ],
+          "answer": 3,
+          "explain": "The complement has the probability $0$ under $\\mathbb P$, so $\\mathbb E[Z_T\\mathbf 1]=0$ for it.",
+          "hint": "Look at the complement."
         }
       ]
     },
@@ -182,42 +289,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Feynman–Kac formula expresses the solution of which type of PDE as an expectation?",
+          "q": "$u(t,x)=\\mathbb E[g(B_T)\\mid B_t=x]$ for a bounded continuous $g$. Which equation holds for $t\\lt T$?",
           "choices": [
-            "Hyperbolic (wave) equations",
-            "Linear parabolic / second-order elliptic equations",
-            "Fully nonlinear elliptic equations",
-            "First-order transport equations"
-          ],
-          "answer": 1,
-          "hint": "Brownian motion's generator is $\\tfrac{1}{2}\\Delta$ — a second-order operator.",
-          "explain": "Feynman–Kac links second-order linear parabolic and elliptic PDEs (whose generator matches the SDE's infinitesimal generator) to Brownian-functional expectations. The wave equation, by contrast, is hyperbolic and admits no such probabilistic representation."
-        },
-        {
-          "type": "mcq",
-          "q": "If $u(t,x)=\\mathbb{E}[g(B_T)\\mid B_t=x]$, then $u$ satisfies:",
-          "choices": [
-            "$\\partial_t u + \\tfrac{1}{2}\\partial_{xx} u = 0,\\ u(T,x)=g(x)$",
-            "$\\partial_t u = \\partial_{xx} u,\\ u(0,x)=g(x)$",
-            "$\\partial_t u + u_x = 0$",
-            "$u_{xx}=0$"
+            "$\\partial_tu+\\frac12\\partial_{xx}u=0$",
+            "$\\partial_tu+\\partial_xu=0$",
+            "$\\partial_tu=\\frac12\\partial_{xx}u$",
+            "$\\partial_{xx}u=0$"
           ],
           "answer": 0,
-          "hint": "The backward heat equation with terminal data $g$ at time $T$.",
-          "explain": "Conditional expectations of a terminal payoff solve the backward heat equation $\\partial_t u+\\tfrac{1}{2}\\partial_{xx}u=0$ with terminal condition $u(T,x)=g(x)$, by Itô applied to $u(t,B_t)$."
+          "explain": "Because $u$ is known at the end, the sign differs from the usual heat equation."
+        },
+        {
+          "type": "numeric",
+          "q": "$g(x)=x^2$ and $T=5$. What is $u(2,1)=\\mathbb E[B_5^2\\mid B_2=1]$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\mathbb E[(1+\\sqrt3\\,N)^2]=1+3$."
         },
         {
           "type": "mcq",
-          "q": "Adding a discount factor $e^{-r(T-t)}$ to Feynman–Kac corresponds to which PDE term?",
+          "q": "What does the term $-r\\,u$ in the equation mean for the reward?",
           "choices": [
-            "An advection term $b\\,\\partial_x u$",
-            "A diffusion term $\\sigma^2\\partial_{xx}u$",
-            "A reaction (potential) term $-r\\,u$",
-            "A source term"
+            "The noise has the size $r$.",
+            "The process has the drift $r$.",
+            "The reward loses value over time at the rate $r$.",
+            "The reward is paid at the time $r$."
           ],
           "answer": 2,
-          "hint": "$e^{-rt}$ in the Itô formula for $u(t,X_t)e^{-rt}$ produces a $-ru$ term.",
-          "explain": "Discounting in the expectation corresponds to a $-ru$ potential term in the PDE: $\\partial_t u+\\tfrac{1}{2}\\sigma^2\\partial_{xx}u+b\\partial_x u-ru=0$. This is the Black–Scholes equation."
+          "explain": "It gives the factor $e^{-\\int r}$ in the mean."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$u$ solves $\\partial_tu-x\\,\\partial_xu+2\\,\\partial_{xx}u=0$. Which process belongs to it?",
+          "choices": [
+            "$dX_t=-X_t\\,dt+4\\,dB_t$",
+            "$dX_t=X_t\\,dt+2\\,dB_t$",
+            "$dX_t=-X_t\\,dt+2\\,dB_t$",
+            "$dX_t=2\\,dt-X_t\\,dB_t$"
+          ],
+          "answer": 2,
+          "explain": "$b(x)=-x$, and $\\frac12\\sigma^2=2$ gives $\\sigma=2$.",
+          "hint": "Compare with $\\partial_tu+b\\,\\partial_xu+\\frac12\\sigma^2\\,\\partial_{xx}u=0$."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\partial_tu+\\frac12\\partial_{xx}u-0.5\\,u=0$ with $u(T,x)=1$ for all $x$. What is $u$ at the time $T-2\\ln2$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The reward is always $1$, so $u=e^{-0.5\\cdot2\\ln2}=\\frac12$.",
+          "hint": "The reward does not depend on the path. Only the factor $e^{-\\int r}$ remains."
+        },
+        {
+          "type": "mcq",
+          "q": "$g$ is the step: $g(x)=1$ for $x\\gt0$ and $g(x)=0$ otherwise. How does $u(t,x)$ look at a time $t\\lt T$?",
+          "choices": [
+            "It is smooth and strictly increasing in $x$.",
+            "It has a corner at $x=0$.",
+            "It is constant.",
+            "It has a jump at $x=0$."
+          ],
+          "answer": 0,
+          "explain": "$u(t,x)$ is the probability that a normal variable with mean $x$ and variance $T-t$ is positive. The mean over all paths removes the jump.",
+          "hint": "Which values can the path still reach?"
         }
       ]
     },
@@ -225,43 +360,66 @@
       "title": "Applications",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In the Black–Scholes model, the price of a European call is:",
-          "choices": [
-            "$\\mathbb{E}_\\mathbb{P}[(S_T-K)^+]$ (real-world expectation)",
-            "$e^{-rT}\\mathbb{E}_\\mathbb{Q}[(S_T-K)^+]$ (discounted risk-neutral expectation)",
-            "$(S_0-K)^+$",
-            "$S_0\\cdot K$"
-          ],
-          "answer": 1,
-          "hint": "Risk-neutral pricing combines Girsanov (drift change) with Feynman–Kac (PDE ↔ expectation).",
-          "explain": "Under the risk-neutral measure $\\mathbb{Q}$, discounted asset prices are martingales, and the no-arbitrage price equals the discounted expected payoff. Feynman–Kac then identifies this with the Black–Scholes PDE."
+          "type": "numeric",
+          "q": "A share costs $50$ today and $40$ or $70$ tomorrow. There is no interest. An option pays $0$ if the price is $40$, and $15$ if it is $70$. How many shares copy it?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The line through $(40,0)$ and $(70,15)$ has the slope $\\frac{15}{30}$."
+        },
+        {
+          "type": "numeric",
+          "q": "A portfolio of half a share and $20$ of borrowed money copies an option. The share costs $50$ today, and there is no interest. What is the price of the option today?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$\\frac12\\cdot50-20=5$."
         },
         {
           "type": "mcq",
-          "q": "The Kalman filter is the optimal estimator for which class of stochastic models?",
+          "q": "Which number does not appear in the Black–Scholes price of a call?",
           "choices": [
-            "Nonlinear non-Gaussian SDEs",
-            "Linear Gaussian state-space models",
-            "Discrete Markov chains only",
-            "Deterministic ODEs"
+            "$\\sigma$",
+            "$T$",
+            "$r$",
+            "$\\mu$"
           ],
-          "answer": 1,
-          "hint": "Linearity + Gaussian noise = closed-form recursive conditional expectations.",
-          "explain": "For linear Gaussian state-space models the conditional law given observations remains Gaussian, so the conditional mean and covariance close under recursion — the Kalman filter equations. Nonlinear or non-Gaussian models need particle filters or other approximations."
+          "answer": 3,
+          "explain": "The portfolio that copies the call does not depend on how fast the share grows on average."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the noise disappear in $dC-a\\,dS$ for $a=\\partial_SC$?",
+          "choices": [
+            "$S$ has no noise under $\\mathbb Q$.",
+            "The mean of $dB$ is $0$.",
+            "The noise in $dC$ is $\\partial_SC$ times the noise in $dS$.",
+            "$\\sigma$ is small."
+          ],
+          "answer": 2,
+          "explain": "This is the first term of Itô's formula. The other terms contain only $dt$.",
+          "hint": "Write down Itô's formula for $C(t,S_t)$."
+        },
+        {
+          "type": "numeric",
+          "q": "In the Kalman–Bucy filter let $a=0$, $\\sigma=3$ and $\\rho=2$. To which value does the mean squared error $P_t$ go?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$0=9-\\frac{P^2}4$ gives $P=\\sigma\\rho=6$.",
+          "hint": "Put $\\frac{dP}{dt}=0$."
         },
         {
           "type": "mcq",
-          "q": "Pricing an American option leads to which mathematical structure?",
+          "q": "There is no interest, and $K=100$. The share costs $100$, $\\sigma=0.2$ and $T=1$. We change to $\\sigma=0.1$. For which $T$ does the call cost the same as before?",
           "choices": [
-            "An optimal-stopping problem and a free-boundary PDE",
-            "A linear regression",
-            "A first-passage time of a random walk",
-            "A Markov chain mixing time"
+            "$T=2$",
+            "$T=4$",
+            "$T=\\frac12$",
+            "$T=\\frac14$"
           ],
-          "answer": 0,
-          "hint": "The holder chooses a stopping time $\\tau$ to maximise $\\mathbb{E}[e^{-r\\tau}g(X_\\tau)]$.",
-          "explain": "American options give the holder the right to exercise at any stopping time $\\tau\\le T$. The price is $\\sup_\\tau\\mathbb{E}_\\mathbb{Q}[e^{-r\\tau}g(X_\\tau)]$, an optimal-stopping problem whose value function solves a free-boundary (variational) PDE."
+          "answer": 1,
+          "explain": "For $r=0$ the price depends on $\\sigma$ and $T$ only through $\\sigma\\sqrt T$, and $0.1\\cdot\\sqrt4=0.2$.",
+          "hint": "Look at $d_1$ and $d_2$ for $r=0$."
         }
       ]
     }
