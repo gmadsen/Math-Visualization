@@ -122,7 +122,9 @@ const PAGES = [
       // faded worked example: step 3 is withheld until its question is answered.
       { widget: 'w-proof', click: '.ps-chip >> nth=1' },
       { widget: 'w-proof', click: '.ps-chip >> nth=2', verify: proofStep(false) },
-      { widget: 'w-proof', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
+      // answered by keyboard: focus moves to the feedback, Tab reaches "next step"
+      // and Space takes it, leaving focus on step 4's title.
+      { widget: 'w-proof', keys: '.ps-ask .mv-choice >> nth=1', press: ['Enter', 'Tab', 'Space'], verify: async (w) => { await proofStep(true)(w); await focusOn('.ps-step-title')(w); const at = await w.locator('.ps-counter').textContent(); assert(at.startsWith('4 '), `the proof is at ${at}, not step 4`); } },
     ],
     outcomes: ['goal w-cat#1 met', 'prediction w-pb correct', 'prediction w-proof#3 correct'],
     quiz: 'categories-morphisms',
@@ -629,6 +631,77 @@ const PAGES = [
       { widget: 'w-ch-euler', range: '#eu-d' },
     ],
     quiz: 'cycles-and-equivalence',
+  },
+  {
+    // Étale cohomology. Plane figures of js/figures/etale-planes.mjs: points to drag, tapped cells, sliders, buttons.
+    page: 'etale-cohomology.html',
+    interact: [
+      { widget: 'w-et-cover', drag: '#w-et-cover-board [data-key="t"]', by: [-60, 0] },
+      { widget: 'w-et-roots', click: '#ro-p [data-v="7"]' },
+      { widget: 'w-et-circle', click: '#ci-m [data-v="-1"]' },
+      { widget: 'w-et-counts', drag: '#w-et-counts-board [data-key="α"]', by: [-70, 0] },
+      { widget: 'w-et-surface', click: '#w-et-surface-board [data-key="minus"]' },
+      { widget: 'w-et-torsion', click: '#to-o [data-v="false"]' },
+    ],
+    quiz: 'etale-morphism',
+  },
+  {
+    // Information theory, on the teaching patterns.
+    page: 'information-theory.html',
+    interact: [
+      { widget: 'w-it-lengths', click: '#w-it-lengths-board [data-key="A"]' },
+      { widget: 'w-it-simplex', drag: '#w-it-simplex-board [data-key="q"]', by: [40, 0] },
+      { widget: 'w-it-merge', click: '#w-it-merge-board [data-key="n3"]' },
+      { widget: 'w-it-repeat', click: '#re-n [data-v="5"]' },
+      { widget: 'w-it-distortion', drag: '#w-it-distortion-board [data-key="z"]', by: [-40, 0] },
+      { widget: 'w-it-typical', click: '#ty-n [data-v="200"]' },
+      { widget: 'w-it-fisher', click: '#fi-n [data-v="100"]' },
+    ],
+    quiz: 'it-shannon-entropy',
+  },
+  {
+    // The projective plane, on the teaching patterns.
+    page: 'projective-plane.html',
+    interact: [
+      { widget: 'w-pp-charts', click: '#cx-c [data-v="X"]' },
+      { widget: 'w-pp-seven', click: '#w-pp-seven-board [data-key="p3"]' },
+      { widget: 'w-pp-infinity', click: '#in-c [data-v="parabola"]' },
+      { widget: 'w-pp-conic', range: '#cn-c' },
+      { widget: 'w-pp-polar', drag: '#w-pp-polar-board [data-key="P"]', by: [-47, 47] },
+      { widget: 'w-pp-ratio', range: '#cr-s' },
+    ],
+    quiz: 'projective-points-lines',
+  },
+  {
+    // The upper half-plane, on the teaching patterns.
+    page: 'upper-half-plane-hyperbolic.html',
+    interact: [
+      { widget: 'w-uhp-parallel', range: '#pa-c' },
+      { widget: 'w-uhp-ruler', range: '#ru-h' },
+      { widget: 'w-uhp-inversion', drag: '#w-uhp-inversion-board [data-key="P"]', by: [40, 0] },
+      { widget: 'w-uhp-types', range: '#ty-t' },
+      { widget: 'w-uhp-triangle', drag: '#w-uhp-triangle-board [data-key="A"]', by: [-40, 0] },
+      { widget: 'w-uhp-tile', click: '#ti-m [data-v="S"]' },
+      { widget: 'w-uhp-tile', click: '#ti-m [data-v="R"]' },
+    ],
+    quiz: 'upper-half-plane-model',
+  },
+  {
+    // Symplectic manifolds, on the teaching patterns.
+    page: 'symplectic-manifolds.html',
+    interact: [
+      { widget: 'w-sy-area', drag: '#w-sy-area-board [data-key="v"]', by: [-40, 0] },
+      { widget: 'w-sy-fourmap', range: '#fm-b' },
+      { widget: 'w-sy-band', drag: '#w-sy-band-board [data-key="a"]', by: [0, -25] },
+      { widget: 'w-sy-flow', click: '#fl-h [data-v="hill"]' },
+      { widget: 'w-sy-blob', range: '#bl-t' },
+      { widget: 'w-sy-bracket', drag: '#w-sy-bracket-board [data-key="z"]', by: [-40, 0] },
+      { widget: 'w-sy-noether', click: '#no-f [data-v="narrow"]' },
+      { widget: 'w-sy-graph', range: '#gr-b' },
+      { widget: 'w-sy-shadow', range: '#sh-s' },
+      { widget: 'w-sy-section', range: '#se-b' },
+    ],
+    quiz: 'sm-symplectic-form',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
@@ -1295,13 +1368,22 @@ const PAGES = [
     quiz: 'hcm-phase-space',
   },
   {
-    // Control theory & optimization. sketch-curve-2d (draw with the mouse)
-    // and a second inline-code-cell instance.
+    // Convex optimization, on the teaching patterns.
     page: 'convex-optimization.html',
     interact: [
-      { widget: 'w-cvx-sketch', drag: 'svg', at: [0.2, 0.3], by: [300, 120] },
-      { widget: 'cv-w-subgrad', range: '#cv-sub-x' },
+      { widget: 'w-co-separate', drag: '#w-co-separate-board [data-key="c"]', by: [32, 0] },
+      { widget: 'w-co-chord', drag: '#w-co-chord-board [data-key="a"]', by: [-60, 0] },
+      { widget: 'w-co-conjugate', range: '#cj-y' },
+      { widget: 'w-co-subgradient', range: '#su-g' },
+      { widget: 'w-co-wall', drag: '#w-co-wall-board [data-key="q"]', by: [75, 0] },
+      { widget: 'w-co-price', click: '#pr-k [data-v="hill"]' },
+      { widget: 'w-co-slice', range: '#sl-z' },
+      { widget: 'w-co-descent', range: '#de-s' },
+      { widget: 'w-co-prox', click: '#px-l [data-v="2"]' },
+      { widget: 'w-co-central', range: '#ce-k' },
+      { widget: 'w-co-noise', range: '#no-r' },
     ],
+    quiz: 'co-convex-sets-functions',
   },
   {
     // Learning theory & data science. parametric-plot engine.
@@ -1309,9 +1391,18 @@ const PAGES = [
     interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
-    // Geometry. surface-3d engine (rotatable mesh).
+    // Riemannian geometry, on the teaching patterns.
     page: 'riemannian-geometry.html',
-    interact: [{ widget: 'w-curv-3d', drag: 'svg', by: [140, -40] }],
+    interact: [
+      { widget: 'w-rg-carry', click: '#ca-d [data-v="true"]' },
+      { widget: 'w-rg-paths', drag: '#w-rg-paths-board [data-key="M"]', by: [0, -90] },
+      { widget: 'w-rg-cylinder', click: '#cy-k [data-v="1"]' },
+      { widget: 'w-rg-triangle', drag: '#w-rg-triangle-board [data-key="c"]', by: [-40, 20] },
+      { widget: 'w-rg-spread', click: '#sp-k [data-v="-1"]' },
+      { widget: 'w-rg-ricci', click: '#w-rg-ricci-board [data-key="k0"]' },
+      { widget: 'w-rg-area', drag: '#w-rg-area-board [data-key="b"]', by: [60, 0] },
+    ],
+    quiz: 'riemannian-metrics',
   },
   {
     // Probability theory, on the teaching patterns: a sigma-algebra built from sets, product rules,
@@ -1446,50 +1537,22 @@ const PAGES = [
     quiz: 'open-sets',
   },
   {
-    // Modular forms & L-functions. Readouts rewritten through setMathHTML must
-    // come out typeset (a hand-rolled TeX-to-text helper once printed
-    // "mathbbQ" here); the semisimplification slider moves the matrix but
-    // not the trace.
+    // Galois representations, on the teaching patterns.
     page: 'galois-representations.html',
     interact: [
-      { widget: 'w-profinite', click: 'button[data-pf="abelian"]', verify: typesetReadout('#pf-text') },
-      { widget: 'w-profinite', click: 'button[data-pf="cyclo"]', verify: typesetReadout('#pf-text') },
-      { widget: 'w-profinite', click: 'button[data-pf="all"]', verify: typesetReadout('#pf-text') },
-      {
-        widget: 'w-ssrep', range: 'input[type=range]',
-        capture: (w) => texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']),
-        verify: async (w, [mat, trace]) => {
-          const [mat2, trace2] = await texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']);
-          assert(trace2 === trace, `trace/det changed with b: "${trace}" → "${trace2}"`);
-          assert(mat2 !== mat, `matrix did not change with b: "${mat}"`);
-        },
-      },
+      { widget: 'w-gr-cubic', range: '#cu-p' },
+      { widget: 'w-gr-basis', drag: '#w-gr-basis-board [data-key="v"]', by: [60, 0] },
+      { widget: 'w-gr-clock', range: '#cl-p' },
+      { widget: 'w-gr-torsion', click: '#to-m [data-v="0"]' },
+      { widget: 'w-gr-hasse', click: '#ha-c [data-v="37"]' },
+      { widget: 'w-gr-block', drag: '#w-gr-block-board [data-key="w"]', by: [-40, 0] },
+      { widget: 'w-gr-powers', range: '#pw-k' },
+      { widget: 'w-gr-inertia', click: '#in-g [data-v="three"]' },
+      { widget: 'w-gr-congruence', range: '#co-m' },
     ],
+    quiz: 'galois-rep-definition',
   },
 ];
-
-// TeX source of the first typeset formula in each of `sels` (inside widget w).
-function texOf(w, sels) {
-  return Promise.all(sels.map((sel) => w.locator(`${sel} .katex annotation`).first().textContent()));
-}
-
-// The readout `sel` shows typeset maths and none of the words a TeX command
-// leaves behind when its backslash is stripped.
-function typesetReadout(sel) {
-  return async (w) => {
-    const r = w.locator(sel);
-    assert((await r.locator('.katex').count()) > 0, `${sel} has no typeset maths`);
-    const visible = await r.evaluate((el) => {
-      const c = el.cloneNode(true);
-      c.querySelectorAll('.katex').forEach((k) => k.remove());
-      return c.textContent;
-    });
-    // The command words are glued to what followed them ("mathbbQ"), so no
-    // trailing word boundary; frac and text only count before a capital or brace.
-    const leak = visible.match(/\$|\\[a-zA-Z]+|\b(mathbb|mathrm|mathcal|mathfrak|operatorname|widehat)|\b(frac|text)(?=[A-Z{])/);
-    assert(!leak, `${sel} shows raw TeX "${leak && leak[0]}": ${visible.trim().slice(0, 120)}`);
-  };
-}
 
 // Figure-state checks for the category-theory teaching patterns.
 function goalState(state) {
@@ -1750,6 +1813,17 @@ function proofStep(shown, step = 3) {
     assert(shown ? body.length > 0 : body === '', `proof step ${step} body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
     const next = await w.locator(`.ps-chip >> nth=${step}`).isDisabled();
     assert(next === !shown, `proof step ${step + 1} chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
+  };
+}
+
+// The widget's `sel` has keyboard focus.
+function focusOn(sel) {
+  return async (w) => {
+    const at = await w.evaluate((el, q) => {
+      const a = document.activeElement;
+      return el.querySelector(q) === a ? null : `${a.tagName}.${a.className}`;
+    }, sel);
+    assert(at === null, `focus is on ${at}, not ${sel}`);
   };
 }
 
@@ -2229,7 +2303,10 @@ const PHONE_PAGES = [
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'mobius-transformations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']], 'w-rigid') },
-  { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
+  { page: 'linear-algebra.html', phone: true, check: async (page) => { await phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det'); await phoneVerdictCheck(page); } },
+  // Figures run by controls outside them, whose two ends have to be seen together.
+  { page: 'probability-theory.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-dml', slider: 'w-dml-scrub', press: 'w-dml-play' }) },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-surgery', slider: 'sg-t', press: 'sg-cut', reset: 'sg-reset' }) },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
@@ -2260,11 +2337,108 @@ const PHONE_PAGES = [
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'search.html', phone: true, meta: true, check: searchPhoneCheck },
   { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
+  { page: 'category-theory.html', phone: true, check: phoneOpeningCheck },
+  { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
+  { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
+  { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
   { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
+
+// The figure is on screen from edge to edge on first view, while its slider
+// and button change it, and with the phone on its side; zooming in or out
+// leaves the state its controls reached.
+async function phoneWholeCheck(page, { widget, slider, press, reset }) {
+  await phoneWidthCheck(page);
+  const svg = page.locator(`#${widget} svg[data-fit=whole]`), readout = page.locator(`#${widget} .readout`);
+  const whole = async (when) => {
+    await page.waitForTimeout(150);
+    const cut = await svg.evaluate((el) => {
+      const r = el.getBoundingClientRect(), b = (el.closest('.fig-fit-scroll') || el.closest('.widget')).getBoundingClientRect();
+      return r.left < b.left - 1 || r.right > b.right + 1 || r.right > innerWidth;
+    });
+    assert(!cut, `${widget}: part of the figure is out of view ${when}`);
+  };
+  await whole('on first view');
+  await page.locator(`#${slider}`).fill('30');
+  await whole('after moving the slider');
+  await page.locator(`#${press}`).tap();
+  await whole(`after pressing ${press}`);
+  if (/-play$/.test(press)) await page.locator(`#${press}`).tap();
+  const toggle = page.locator(`#${widget} .fig-fit-toggle`);
+  if (await toggle.count()) {
+    const said = await readout.textContent();
+    await toggle.tap();
+    assert(await svg.evaluate((el) => el.getBoundingClientRect().width > el.closest('.fig-fit-scroll').clientWidth + 1), `${widget}: "Zoom in" did not enlarge the figure`);
+    await toggle.tap();
+    await whole('after zooming in and out');
+    assert(await readout.textContent() === said, `${widget}: zooming changed the figure's state`);
+  }
+  await page.setViewportSize({ width: PHONE_VIEWPORT.height, height: PHONE_VIEWPORT.width });
+  await whole('with the phone on its side');
+  await page.setViewportSize(PHONE_VIEWPORT);
+  await whole('with the phone upright again');
+  if (reset) {
+    await page.locator(`#${reset}`).tap();
+    await whole('after a reset');
+    assert(await page.locator(`#${slider}`).inputValue() === '0', `${widget}: reset left the slider where it was`);
+  }
+}
+
+// The guess, the point it is compared with and the verdict are on screen
+// together below the top bar, by touch and by keyboard, on a small phone; the
+// answer never moves the page, and the button pressed hands its focus on.
+async function phoneVerdictCheck(page) {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const g = page.locator('#w-map-board [data-handle=g]'), at = (cls) => page.locator(`#w-map ${cls}`);
+  const together = async (how, verdict) => {
+    await page.waitForTimeout(150);
+    const said = await at('.mv-commit-out').textContent();
+    assert(verdict ? said.startsWith(verdict) : !/predict/.test(said), `w-map: ${how} said "${said}"`);
+    const out = await page.evaluate(() => {
+      const top = document.querySelector('nav.toc').getBoundingClientRect().bottom, w = document.getElementById('w-map');
+      return [['the guess', '[data-handle=g]'], ['the image', '[data-mark=y]'], ['the verdict', '.mv-commit-out']].filter(([, q]) => {
+        const r = w.querySelector(q).getBoundingClientRect();
+        return r.top < top || r.bottom > innerHeight;
+      }).map(([name]) => name);
+    });
+    assert(!out.length, `w-map: after ${how}, ${out.join(' and ')} out of view`);
+  };
+  const act = async (button, key) => {
+    const y = await page.evaluate(() => scrollY);
+    if (key) { await button.focus(); await page.keyboard.press('Enter'); } else await button.tap();
+    await page.waitForTimeout(100);
+    const now = await page.evaluate(() => ({ y: scrollY, in: !!document.activeElement.closest('#w-map .mv-commit') }));
+    assert(now.y === y, `w-map: the page scrolled ${now.y - y}px on an answer`);
+    assert(!key || now.in, 'w-map: pressing a button by keyboard lost the focus');
+  };
+  await page.locator('#w-map-reset').click();
+  await at('.mv-commit').evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  for (const key of [false, true]) {
+    const how = key ? 'by keyboard' : 'by touch';
+    await g.focus();
+    await page.keyboard.press('ArrowRight');
+    await act(at('.mv-commit-reveal'), key);
+    await together(`a wrong guess ${how}`, 'Not what you predicted.');
+    await act(at('.mv-commit-again'), key);
+    await act(at('.mv-linkbtn:visible').first(), key);
+    await together(`"just show me" ${how}`, '');
+    await act(at('.mv-commit-again'), key);
+  }
+  // From wherever G stands to Tx = (1, -1), half a unit at a time.
+  const place = async () => (await g.getAttribute('aria-label')).replace(/\u2212/g, '-').match(/\((-?[\d.]+), (-?[\d.]+)\)/).slice(1).map(Number);
+  await g.focus();
+  for (let i = 0; i < 20; i++) {
+    const [x, y] = await place();
+    if (x === 1 && y === -1) break;
+    await page.keyboard.press(x < 1 ? 'ArrowRight' : x > 1 ? 'ArrowLeft' : y > -1 ? 'ArrowDown' : 'ArrowUp');
+  }
+  await act(at('.mv-commit-reveal'), true);
+  await together('a correct guess', 'Your prediction holds.');
+}
 
 // A finger that lands on a figure's point moves the point, not the page. Sent
 // as raw touches: Playwright's tap has no drag, and a synthetic DOM event
@@ -2315,6 +2489,77 @@ async function phoneDragCheck(page, attr, points, swiped) {
   await page.waitForTimeout(300);
   assert(await page.evaluate(() => scrollY) === top, 'w-orbit: a finger on the sphere scrolled the page');
   assert(before && await nameTop() !== before, 'w-orbit: a finger did not turn the sphere');
+}
+
+// Every slider on the page has a track a finger can use, and a finger drags
+// those of `widget` through their middle to both ends, the widget redrawing.
+async function phoneSliderCheck(page, widget) {
+  const phone = page.viewportSize();
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(200);
+    const short = await page.evaluate(() => [...document.querySelectorAll('input[type=range]')]
+      .map((e) => ({ id: e.id, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height }))
+      .filter((r) => r.w && (r.w < 140 || r.h < 24)).map((r) => `${r.id} ${Math.round(r.w)}×${Math.round(r.h)}`));
+    assert(!short.length, `at ${width}px these sliders are too small for a finger: ${short.join(', ')}`);
+    const sliders = page.locator(`${widget} input[type=range]`);
+    assert(await sliders.count(), `no slider in ${widget}`);
+    for (const slider of await sliders.all()) {
+      await slider.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.waitForTimeout(150);
+      const box = await slider.boundingBox(), y = box.y + box.height / 2;
+      const at = () => slider.evaluate((el) => (el.value - el.min) / (el.max - el.min));
+      const look = () => page.locator(widget).innerHTML();
+      const seen = [], drawn = new Set();
+      await touch('touchStart', { x: box.x + box.width / 2, y });
+      for (const f of [0.5, 0.3, -0.05, 0.4, 0.7, 1.05]) {
+        await touch('touchMove', { x: box.x + box.width * f, y });
+        await page.waitForTimeout(60);
+        seen.push(await at());
+        drawn.add(await look());
+      }
+      await touch('touchEnd');
+      const id = await slider.getAttribute('id');
+      assert(seen[2] === 0 && seen[5] === 1 && seen[4] > 0 && seen[4] < 1, `at ${width}px a finger took #${id} through ${seen.map((v) => v.toFixed(2)).join(', ')}, not to both ends`);
+      assert(drawn.size >= 3, `at ${width}px ${widget} did not redraw as #${id} was dragged`);
+    }
+  }
+  await page.setViewportSize(phone);
+}
+
+// A topic's opening on a phone: the title at the phone size, each line of
+// links the width of the page, and the service mark (on a built site) out of
+// the text's way, in the "more" panel.
+async function phoneOpeningCheck(page) {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => ({
+      title: parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize) / parseFloat(getComputedStyle(document.documentElement).fontSize),
+      main: document.querySelector('.page-context').getBoundingClientRect().width,
+      rows: [...document.querySelectorAll('.page-context .ctx-value')].map((v) => v.getBoundingClientRect().width),
+      mark: document.querySelector('.mv-service-mark')?.getClientRects().length,
+    }));
+    assert(r.title < 2.2, `at ${width}px the title is ${r.title}rem, the desktop size`);
+    assert(r.rows.length && r.rows.every((w) => w > r.main - 2), `at ${width}px the opening's links have ${r.rows.map(Math.round)} of ${Math.round(r.main)}px`);
+    assert(!r.mark, `at ${width}px the service mark lies over the page`);
+    await phoneWidthCheck(page);
+  }
+  // Text at twice the size: "more" stays on the screen and the title is not cut off.
+  const big = await page.addStyleTag({ content: 'html{font-size:200% !important}' });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.waitForTimeout(200);
+  const at200 = await page.evaluate(() => ({ more: document.querySelector('.toc-more-btn').getBoundingClientRect().right,
+    cut: [...document.querySelectorAll('.hero h1, .ctx-value')].some((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth) }));
+  assert(at200.more <= 320 && !at200.cut, `with text at 200% "more" ends at ${Math.round(at200.more)}px and the opening is ${at200.cut ? '' : 'not '}cut off`);
+  await big.evaluate((el) => el.remove());
+  const mark = page.locator('.mv-service-mark');
+  if (!(await mark.count())) return;
+  await page.locator('nav.toc .toc-more-btn').tap();
+  assert(await mark.isVisible(), 'the "more" panel does not show the service mark');
+  await page.keyboard.press('Escape');
 }
 
 async function phoneWidthCheck(page) {

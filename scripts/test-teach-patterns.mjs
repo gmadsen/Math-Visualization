@@ -249,6 +249,124 @@ test('proof-scrubber ask: an asked step is withheld and blocks navigation until 
   assert.equal(api.step, 2);
 });
 
+// The scrubber's timer, driven by hand: advance(ms) runs what falls due.
+function scrubberWithClock(steps) {
+  const w = boot('widget-teach.js', 'widget-proof-scrubber.js');
+  let now = 0, id = 0;
+  const due = new Map();
+  w.setTimeout = (fn, ms) => { due.set(++id, { fn, at: now + ms }); return id; };
+  w.clearTimeout = (k) => { due.delete(k); };
+  const advance = (ms) => {
+    const end = now + ms;
+    for (;;) {
+      const next = [...due].filter(([, t]) => t.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+      if (!next) break;
+      due.delete(next[0]);
+      now = next[1].at;
+      next[1].fn();
+    }
+    now = end;
+  };
+  const api = w.MVProofScrubber.init('#h', { autoplayMs: 1000, steps });
+  const play = w.document.querySelector('.ps-play');
+  return { w, api, play, advance, pending: () => due.size, label: () => play.getAttribute('aria-label') };
+}
+const ASKED = [
+  { title: 'one', body: 'b1' },
+  { title: 'two', body: 'b2' },
+  { title: 'three', body: 'b3', ask: { prompt: 'q3', options: ['x', 'y'], answer: 1, why: 'because y' } },
+  { title: 'four', body: 'b4' },
+  { title: 'five', body: 'b5' },
+];
+const showMe = (w) => btns(w, '.ps-ask .mv-linkbtn').find((b) => /show me/.test(b.textContent));
+
+for (const [how, delay, answer] of [
+  ['a fast answer', 10, (w) => btns(w, '.mv-choice')[1].click()],
+  ['a slow answer', 5000, (w) => btns(w, '.mv-choice')[0].click()],
+  ['"just show me"', 10, (w) => showMe(w).click()],
+]) {
+  test(`proof-scrubber play: stops on arriving at a question and stays after ${how}`, () => {
+    const { w, api, play, advance, pending, label } = scrubberWithClock(ASKED);
+    play.click();
+    assert.equal(label(), 'Pause');
+    advance(2000);
+    assert.equal(api.step, 2);
+    assert.deepEqual([label(), play.textContent, play.disabled, pending()], ['Play', '▶ play', true, 0]);
+    advance(delay);
+    answer(w);
+    assert.deepEqual([label(), play.disabled], ['Play', false]);
+    advance(20000);
+    assert.equal(api.step, 2, 'the reasons stay until the reader goes on');
+    play.click();
+    advance(1000);
+    assert.deepEqual([api.step, label()], [3, 'Pause']);
+    advance(1000);
+    assert.deepEqual([api.step, label(), play.disabled, pending()], [4, 'Play', false, 0], 'stops on arriving at the last step');
+    // replay goes through the answered question to the end
+    play.click();
+    assert.equal(api.step, 0);
+    advance(4000);
+    assert.deepEqual([api.step, label()], [4, 'Play']);
+  });
+}
+
+test('proof-scrubber play: pausing and scrubbing cancel the timer', () => {
+  const { w, api, play, advance, pending, label } = scrubberWithClock(ASKED);
+  play.click(); advance(500); play.click();
+  assert.deepEqual([label(), pending()], ['Play', 0]);
+  advance(5000);
+  assert.equal(api.step, 0);
+  play.click(); advance(500);
+  const slider = w.document.querySelector('input[type=range]');
+  slider.value = '1';
+  slider.dispatchEvent(new w.Event('input'));
+  assert.deepEqual([api.step, label(), pending()], [1, 'Play', 0]);
+  advance(5000);
+  assert.equal(api.step, 1);
+  api.play(); api.play();
+  assert.equal(pending(), 1, 'starting twice keeps one timer');
+  advance(1000);
+  api.play();
+  assert.deepEqual([label(), play.disabled, pending()], ['Play', true, 0], 'play cannot start on an unanswered question');
+});
+
+test('proof-scrubber play: a focused play button hands its focus to the question it stops at', () => {
+  const { w, play, advance } = scrubberWithClock(ASKED);
+  play.focus(); play.click(); advance(2000);
+  assert.equal(w.document.activeElement, w.document.querySelector('.ps-ask-q'));
+});
+
+for (const [how, act, verdict, describedBy] of [
+  ['right', (w) => btns(w, '.mv-choice')[1], 'Right.', /^\s*because y$/],
+  ['wrong', (w) => btns(w, '.mv-choice')[0], 'Not that one.', /^y.*because y$/],
+  ['shown', showMe, 'Here is the answer.', /^y.*because y$/],
+]) {
+  test(`proof-scrubber ask: focus lands on the feedback, then "next step" (${how})`, () => {
+    const { w, api, play } = scrubberWithClock(ASKED);
+    const d = w.document;
+    api.setStep(2);
+    const b = act(w);
+    b.focus(); b.click();
+    const fb = d.querySelector('.ps-feedback');
+    assert.equal(d.activeElement, fb);
+    const text = (attr) => fb.getAttribute(attr).split(' ').map((id) => d.getElementById(id).textContent).join(' ');
+    assert.equal(text('aria-labelledby'), verdict);
+    assert.match(text('aria-describedby'), describedBy);
+    assert.ok(btns(w, '.mv-choice').every((c) => c.tabIndex === -1), 'settled options are out of the tab order');
+    const next = d.querySelector('.ps-next');
+    assert.ok(fb.compareDocumentPosition(next) & w.Node.DOCUMENT_POSITION_FOLLOWING);
+    next.focus(); next.click();
+    assert.equal(api.step, 3);
+    assert.equal(d.activeElement, d.querySelector('.ps-step-title'));
+    // coming back by its chip keeps focus there and shows the same feedback
+    const chip = btns(w, '.ps-chip')[2];
+    chip.focus(); chip.click();
+    assert.equal(d.activeElement, chip);
+    assert.equal(d.querySelector('.ps-verdict').textContent, verdict);
+    assert.equal(play.disabled, false);
+  });
+}
+
 // Outcome events (widgets/README.md § "Outcome events"): each pattern
 // publishes what the reader did as a bubbling `mv:outcome` from its panel.
 function outcomes(w) {

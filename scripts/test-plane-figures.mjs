@@ -20,6 +20,14 @@ import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } fro
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { FIGURES as MODULI, S3 as CORNERS, bad as cubicDisc, cross as crossRatio, different, fits as keepsSides, jAt, jLambda, jOf, joined, rounds, six as sixValues } from '../js/figures/moduli-planes-scene.mjs';
 import { FIGURES as CHOW, MAPS as RATIONAL, common as commonPoints, euler as eulerNumber, gcd as commonDivisor, selfNumber } from '../js/figures/chow-planes-scene.mjs';
+import { FIGURES as ETALE, curve as curveNumbers, cycles, fixed as fixedPoints, parts, solutions as rootsModulo, surface as surfaceNumbers, torsion } from '../js/figures/etale-planes-scene.mjs';
+import { FIGURES as RIEMANNIAN, apart, boxArea, carried, ricci, segment, spread as parting, triangle } from '../js/figures/riemannian-planes-scene.mjs';
+import { FIGURES as INFORMATION, channel, divergence, entropy, fisher, kraft, typical, wrong } from '../js/figures/information-planes-scene.mjs';
+import { FANO, FIGURES as PROJECTIVE, chord, collinear, crossRatio as lineRatio, meetings, triples } from '../js/figures/projective-planes-scene.mjs';
+import { FIGURES as HYPERBOLIC, act, angle as cornerAngle, cayley, detour, distance, inTile, segment as arc, semicircle } from '../js/figures/hyperbolic-planes-scene.mjs';
+import { CUBICS as REP_CUBICS, CURVES as REP_CURVES, FIGURES as GALOIS_REP, GROUPS as INERTIA, PRIMES as FIRST_PRIMES, average, fixedVectors, inBasis, points as pointsModulo, powerTrace, roots as rootsOfCubic } from '../js/figures/galois-rep-planes-scene.mjs';
+import { FIGURES as CONVEX, PAIRS, PRICES, RULES, bent, center as centralPoint, chordGap, descent, gap as setGap, nearest as nearestInTriangle, noisy, psd, shrink, slopes as slopesAt, spans } from '../js/figures/convex-planes-scene.mjs';
+import { FIGURES as SYMPLECTIC, FLOWS, FORCES, PAIRS as BRACKETS, area as signedArea, follow as flowPath, omega, section as cylinderCurve, shadow, spin, zeros as cylinderZeros } from '../js/figures/symplectic-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -35,7 +43,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -506,4 +514,107 @@ test('Intersection theory: cycles of f = t, common points, self-intersections an
   for (let i = 0; i < 625; i++) { const [a, b, c, d] = [0, 1, 2, 3].map((j) => (Math.floor(i / 5 ** j) % 5) - 2); if (a === c && b === d) continue; for (const k of ['parabola', 'line']) { const r = commonPoints(k, [a, b], [c, d]); assert.equal(r.proper, !(k === 'line' && b === 1 && d === 1)); if (r.proper) assert.equal(r.plane.reduce((s, q) => s + q[2], 0) + r.far, r.n); for (const [x, y] of r.plane) if (!y) assert.ok(Math.abs((x - a) * (d - b) - ((k === 'line' ? 1 : x * x - 1) - b) * (c - a)) < 1e-9); } }
   // d² − m² is never 2, and the Euler characteristic of O(d) is the number of monomials.
   for (let d = -9; d < 10; d++) { for (let m = -9; m < 10; m++) assert.notEqual(selfNumber(d, m), 2); let n = 0; for (let i = 0; i <= d; i++) n += d - i + 1; const e = eulerNumber(d); if (d >= 0) assert.equal(e.chi, n); assert.equal(e.chi, eulerNumber(-3 - d).chi); assert.equal(e.chi, e.h0 + e.h2); assert.equal(e.chi, d * d / 2 + 3 * d / 2 + 1); }
+});
+
+test('étale cohomology: branches, roots over finite fields, fixed points, numbers of points and torsion', () => {
+  assert.deepEqual([parts(3, [1.5, 0], 1.1), parts(3, [1, 0], 1.1)], [3, 1]);
+  assert.deepEqual([rootsModulo(5, 4, 2), rootsModulo(3, 6, 2).count, rootsModulo(7, 4, 2).next.filter((j, i) => i === j).length], [{ count: 4, next: [1, 2, 3, 0] }, 2, 2]);
+  assert.deepEqual([cycles([2, 3, 0, 1]), fixedPoints(-2, 3).length, fixedPoints(1, 3), fixedPoints(1, 0), fixedPoints(3, 5).length], [[[0, 2], [1, 3]], 3, [], null, 2]);
+  assert.deepEqual([curveNumbers(5, -3, 1), curveNumbers(5, 0, 2), curveNumbers(3, 0, 2), surfaceNumbers(2, 1, 1, 1), surfaceNumbers(2, 1, 1, 2)], [9, 36, 16, 5, 25]);
+  const left = (/** @type {number} */ n, /** @type {number} */ p, /** @type {boolean} */ o) => torsion(n, p, o).filter((t) => t[2]).length; assert.deepEqual([left(4, 0, true), left(6, 2, true), left(6, 2, false), left(4, 2, true)], [16, 18, 9, 4]);
+});
+
+test('Riemannian geometry: transport, hyperbolic lengths, angle sums against areas, Ricci curvatures', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y) => assert.ok(Math.abs(x - y) < 1e-6, `${x} is not ${y}`);
+  for (const phi of [30, 90, 120]) for (const back of [false, true]) { const { at, v } = carried(phi, back, 12); near(at[2], 1); near(Math.atan2(v[1], v[0]), ((back ? -phi : phi) * Math.PI) / 180); }
+  near(segment([0, 1], [0, Math.E]), 1); near(apart([0, 1], [0, Math.E]), 1); near(apart([-1.5, 0.5], [1.5, 0.5]), 2 * Math.asinh(3));
+  for (const k of [1, -1]) { const { angles, area } = triangle(k, [[-0.5, -0.35], [0.55, -0.3], [0.05, 0.6]]); near((angles.reduce((x, y) => x + y) * Math.PI) / 180 - Math.PI, k * area); }
+  near(triangle(1, [[0, 0], [1, 0], [0, 1]]).area, Math.PI / 2); near(triangle(0, [[0, 0], [1, 0], [0, 1]]).area, 2); near(parting(4, Math.PI / 2), 0); near(parting(-1, 1), Math.sinh(1)); near(boxArea([0, 0.25], [1, 0.5]), 2);
+  assert.deepEqual(ricci([1, -1, 2]), { ric: [0, 3, 1], scalar: 4 });
+});
+
+test('information theory: entropies, divergences, codes and typical sequences against direct sums', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, eps = 1e-9) => assert.ok(Math.abs(x - y) < eps, `${x} is not ${y}`);
+  near(entropy([0.5, 0.25, 0.125, 0.125]), 1.75); near(entropy([1, 0]), 0); near(kraft([1, 2, 3, 3]), 1); near(fisher(0.5), 4);
+  assert.equal(divergence([0.5, 0.5], [1, 0]), Infinity); near(divergence([1, 0], [0.5, 0.5]), 1);
+  for (const a of [0, 0.3, 1]) for (const b of [0, 0.4, 1]) { const J = [(1 - a) / 2, a / 2, b / 2, (1 - b) / 2], y = J[0] + J[2]; near(channel(a, b).info, 1 + entropy([y, 1 - y]) - entropy(J)); }
+  for (const [n, p] of [[3, 0.1], [5, 0.2], [7, 0.5]]) { let s = 0; for (let m = 0; m < 2 ** n; m++) { let k = 0; for (let i = 0; i < n; i++) k += (m >> i) & 1; if (2 * k > n) s += p ** k * (1 - p) ** (n - k); } near(wrong(n, p), s); }
+  for (const eps of [0.05, 0.1, 0.2]) { const n = 10, H = entropy([0.25, 0.75]); let count = 0, prob = 0; for (let m = 0; m < 2 ** n; m++) { let k = 0; for (let i = 0; i < n; i++) k += (m >> i) & 1; const q = 0.25 ** k * 0.75 ** (n - k); if (Math.abs(-Math.log2(q) / n - H) < eps) { count++; prob += q; } } const t = typical(n, eps); near(t.prob, prob); near(count ? 2 ** (n * t.rate) : 0, count, 1e-6); }
+  assert.ok(typical(1000, 0.1).prob > 0.999);
+});
+
+test('projective plane: chords, cross-ratios, the plane with seven points, a line and a hyperbola', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y) => assert.ok(Math.abs(x - y) < 1e-9, `${x} is not ${y}`);
+  for (const [a, b, c] of [[1, 2, 0.5], [0, 1, 1], [3, 0, -2]]) for (const [x, y] of chord(a, b, c, 3)) { near(a * x + b * y, c); near(Math.max(Math.abs(x), Math.abs(y)), 3); }
+  assert.equal(chord(1, 0, 5, 3), null);
+  near(lineRatio([0, 1], [3, 1], [1, 1], [-3, 1]), -1); near(lineRatio([1, 0], [0, 1], [1, 1], [7, 1]), 7);
+  for (const s of [-1 / 6, 1 / 3, 1 / 2, 1]) { const f = (/** @type {number} */ x) => /** @type {[number, number]} */ ([x, 1 - s * x]); near(lineRatio(f(0), f(3), f(1), f(2)), 1 / 4); }
+  let count = 0, caps4 = 0, caps5 = 0; for (let m = 0; m < 128; m++) { const s = FANO.map((_, i) => i).filter((i) => (m >> i) & 1); if (s.length === 3 && collinear(s[0], s[1], s[2])) count++; if (!triples(s).length) { if (s.length === 4) caps4++; if (s.length === 5) caps5++; } }
+  assert.deepEqual([count, caps4, caps5], [7, 7, 0]);
+  for (let m = -2; m <= 2; m += 0.5) for (let b = -2.5; b <= 2.5; b += 0.5) { const v = meetings(m, b); assert.equal(v.plane + v.infinity, 2); for (const x of v.xs) near(x * (m * x + b), 1); }
+});
+
+test('upper half-plane: distances, lines, angles, the disk and the tile', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), Z = /** @type {[number, number][]} */ ([[0, 1], [2, 2], [-1, 0.5], [3, 1], [0.5, 4]]);
+  near(distance([1, 2], [1, 6]), Math.log(3)); near(Math.cosh(distance([0, 1], [2, 1])), 3); assert.deepEqual(semicircle([-1, 1], [2, 2]), { c: 1, r: Math.sqrt(5) }); assert.equal(semicircle([1, 1], [1, 2]), null);
+  for (const z of Z) for (const w of Z) {
+    if (z === w) continue; const d = distance(z, w);
+    for (const g of [[0, -1, 1, 0], [2, 1, 1, 1], [1, -3, 0, 1]]) near(distance(act(g, z), act(g, w)), d, 1e-7);
+    // The path between them, added up from short steps, has the length d.
+    const s = semicircle(z, w); if (s) { const a = Math.atan2(z[1], z[0] - s.c), b = Math.atan2(w[1], w[0] - s.c), n = 20000; let L = 0; for (let i = 0; i < n; i++) L += Math.abs(b - a) / n / Math.sin(a + ((b - a) * (i + 0.5)) / n); near(L, d, 1e-5); for (const p of arc(z, w)) near(Math.hypot(p[0] - s.c, p[1]), s.r); }
+    const u = cayley(z), v = cayley(w), r = Math.hypot(...cayley(z)); assert.ok(r < 1); near(distance(z, [0, 1]), Math.log((1 + r) / (1 - r)), 1e-7);
+    near(Math.cosh(d), 1 + (2 * ((u[0] - v[0]) ** 2 + (u[1] - v[1]) ** 2)) / ((1 - u[0] ** 2 - u[1] ** 2) * (1 - v[0] ** 2 - v[1] ** 2)), 1e-7);
+  }
+  // The area under the two vertical sides of the triangle with corners i, 1 + i, i·50 agrees with π minus the angles.
+  const T = /** @type {[number, number][]} */ ([[0, 1], [1, 1], [0, 3]]), area = Math.PI - T.reduce((t, p, i) => t + cornerAngle(p, T[(i + 1) % 3], T[(i + 2) % 3]), 0); let sum = 0; const lo = semicircle(T[0], T[1]), hi = semicircle(T[1], T[2]); assert.ok(lo && hi);
+  for (let i = 0, n = 20000; i < n; i++) { const x = (i + 0.5) / n; sum += (1 / Math.sqrt(lo.r ** 2 - (x - lo.c) ** 2) - 1 / Math.sqrt(hi.r ** 2 - (x - hi.c) ** 2)) / n; } near(sum, area, 1e-6);
+  assert.equal(Array.from({ length: 11 }, (_, i) => 1 + i / 2).sort((a, b) => detour(a) - detour(b))[0], 2); assert.ok(detour(2) > distance([-2, 1], [2, 1])); assert.ok(inTile([0.5, 1]) && !inTile([0.4, 0.8]));
+});
+
+test('Galois representations: roots, traces, fixed vectors and numbers of points', () => {
+  // The coefficients of a product of factors (1 − q^(k·n))^e, times q.
+  const product = (/** @type {[number, number][]} */ factors, size = 64) => { let c = Array(size).fill(0); c[1] = 1; for (const [k, e] of factors) for (let j = 0; j < e; j++) for (let n = k; n < size; n += k) c = c.map((x, i) => x - (i >= n ? c[i - n] : 0)); return c; };
+  const weight1 = product([[1, 1], [23, 1]]), weight2 = product([[1, 2], [11, 2]]);
+  for (const p of FIRST_PRIMES) {
+    for (const f in REP_CUBICS) if (!REP_CUBICS[f].bad.includes(p)) assert.notEqual(rootsOfCubic(f, p).length, 2);
+    if (p !== 23) assert.equal(rootsOfCubic('s', p).length - 1, weight1[p]);
+    if (p !== 11) assert.equal(p + 1 - pointsModulo('11', p), weight2[p]);
+    for (const c in REP_CURVES) if (!REP_CURVES[c].bad.includes(p)) assert.ok((p + 1 - pointsModulo(c, p)) ** 2 < 4 * p);
+    if (p % 4 === 3) assert.equal(pointsModulo('32', p), p + 1);
+    if (p !== 11) assert.equal(pointsModulo('11', p) % 5, 0); if (p !== 2 && p !== 7) assert.equal(pointsModulo('14', p) % 6, 0);
+  }
+  for (const [u, v] of /** @type {[[number, number], [number, number]][]} */ ([[[1, 0], [0, 2]], [[1, 1], [1, -1]], [[2, 1], [-1, 1]]])) { const m = inBasis([0, -1, 1, -1], u, v); assert.ok(Math.abs(m[0] + m[3] + 1) < 1e-9 && Math.abs(m[0] * m[3] - m[1] * m[2] - 1) < 1e-9); }
+  for (let i = 0; i < 81; i++) { const m = [0, 1, 2, 3].map((k) => Math.floor(i / 3 ** k) % 3), n = fixedVectors(m).length, d = (((1 - m[0]) * (1 - m[3]) - m[1] * m[2]) % 3 + 3) % 3; assert.equal(n > 1, d === 0); }
+  assert.deepEqual([1, 2, 3, 4].map((k) => powerTrace(-2, 2, k)), [-2, 0, 4, -8]); for (const a of [-2, -1, 0, 1, 2]) for (let k = 1; k < 9; k++) assert.equal((2 ** k + 1 - powerTrace(a, 2, k)) % (3 - a), 0);
+  for (const g in INERTIA) { let t = 0; for (const f of INERTIA[g].maps) t += f([1, 0])[0] + f([0, 1])[1]; assert.ok(Math.abs(t / INERTIA[g].maps.length - INERTIA[g].dim) < 1e-9); const v = average(g, [0.5, 0.8]); for (const f of INERTIA[g].maps) assert.ok(Math.hypot(f(v)[0] - v[0], f(v)[1] - v[1]) < 1e-9); }
+});
+
+test('convex optimization: separation, conjugates, multipliers, bounds and the central path', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), grid = Array.from({ length: 1601 }, (_, i) => i / 100 - 8);
+  // Two sets of the figure can be separated by some line exactly if they have no common inner point.
+  for (const c of /** @type {[number, number][]} */ ([[1.5, 1], [0.5, 0], [0, 0], [-1.5, 2], [0, 2]])) { let best = -Infinity; for (let i = 0; i < 3600; i++) { const { disk, square } = spans((i * Math.PI) / 1800, c); best = Math.max(best, square[0] - disk[1]); } if (setGap(c) > -1e-9) near(best, setGap(c), 1e-4); else assert.ok(best < 0); }
+  assert.ok(chordGap('cub', -2, 0)[0] < 0 && chordGap('cub', 0, 2)[0] > 0 && chordGap('sq', -1, 2)[0] > 0);
+  for (const f in PAIRS) for (const y of [-1, -0.5, 0.5, 1, 1.5]) if (PAIRS[f].star(y) < Infinity) near(Math.max(...grid.map((x) => y * x - PAIRS[f].f(x))), PAIRS[f].star(y), 1e-3);
+  for (const x of [-1, 0, 1, 2, 3]) for (let i = -8; i <= 12; i++) { const g = i / 4, [a, b] = slopesAt(x); assert.equal(grid.every((t) => bent(t) >= bent(x) + g * (t - x) - 1e-9), g >= a && g <= b); }
+  const normals = [[-1, 0], [0, -1], [1, 1]], slack = (/** @type {number[]} */ p) => [p[0], p[1], 3 - p[0] - p[1]];
+  for (let i = -2; i <= 8; i++) for (let j = -2; j <= 8; j++) { const q = /** @type {[number, number]} */ ([i / 2, j / 2]), { p, l } = nearestInTriangle(q); for (const k of [0, 1]) near(q[k] - p[k], l.reduce((s, x, n) => s + x * normals[n][k], 0)); l.forEach((x, n) => { assert.ok(x >= 0 && slack(p)[n] >= -1e-9); near(x * slack(p)[n], 0); }); }
+  for (const k in PRICES) { const { t, u, best, bound } = PRICES[k], U = grid.filter((x) => x >= u[0] && x <= u[1]); near(Math.min(...U.filter((x) => x <= 0).map(t)), best, 1e-9); for (const l of [0, 0.5, 1, 2]) near(Math.min(...U.map((x) => t(x) + l * x)), bound(l), 1e-3); }
+  assert.ok(psd(-0.5, -0.5, -0.5) && psd(-1, -1, 1) && !psd(-1, -1, -1) && !psd(-0.75, -0.75, -0.75)); near(descent(0.4)[2][1], 2 * 0.36); for (const y of [-2.5, 0.5, 3]) for (const l of [0.5, 1, 2]) near(grid.reduce((a, x) => ((x - y) ** 2 / 2 + l * Math.abs(x) < (a - y) ** 2 / 2 + l * Math.abs(a) ? x : a)), shrink(y, l), 1e-9);
+  for (const [c, best] of /** @type {[[number, number], number][]} */ ([[[-1, -2], -6], [[1, 1], 0], [[-1, 0], -3]])) for (const m of [4, 0.5, 0.01]) { const z = centralPoint(c, m), L = slack(z).map((s) => m / s); for (const k of [0, 1]) near(c[k] + L.reduce((s, x, n) => s + x * normals[n][k], 0), 0); const d = c[0] * z[0] + c[1] * z[1] - best; assert.ok(d > 0 && d <= 3 * m); }
+  for (let r = 1; r <= 20; r++) assert.ok(Math.abs(noisy(r, RULES.k)[60]) <= 1);
+});
+
+test('symplectic manifolds: flows, brackets, shadows and common points', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), h = 1e-5, D = (/** @type {(z: [number, number]) => number} */ f, /** @type {[number, number]} */ [q, p]) => [(f([q + h, p]) - f([q - h, p])) / (2 * h), (f([q, p + h]) - f([q, p - h])) / (2 * h)];
+  const spots = /** @type {[number, number][]} */ ([[1, 0], [2, 1], [-1.5, 0.5], [0.5, -2]]);
+  // The fields are those of the energies: q' = dH/dp, p' = -dH/dq. The flows keep the energy and the area.
+  for (const k of ['spring', 'hill', 'pendulum']) { const { v } = FLOWS[k], H = /** @type {any} */ (FLOWS[k].H); for (const z of spots) { const [a, b] = D(H, z), w = v(z); near(w[0], b, 1e-6); near(w[1], -a, 1e-6); near(H(flowPath(/** @type {any} */ (v), z, 2).at(-1)), H(z), 1e-5); } }
+  const disk = Array.from({ length: 96 }, (_, i) => /** @type {[number, number]} */ ([1.2 + Math.cos((i * Math.PI) / 48) / 2, Math.sin((i * Math.PI) / 48) / 2])), after = (/** @type {string} */ k, /** @type {number} */ t) => signedArea(disk.map((z) => /** @type {[number, number]} */ (flowPath(/** @type {any} */ (FLOWS[k].v), z, t).at(-1))));
+  near(after('hill', 0.7), signedArea(disk), 1e-6); near(after('pendulum', 5), signedArea(disk), 2e-3); near(after('friction', 6), signedArea(disk) * Math.exp(-1.5), 1e-5);
+  const text = /** @type {Record<string, [(z: [number, number]) => number, (z: [number, number]) => number]>} */ ({ squares: [([q]) => q * q, ([, p]) => p * p], energy: [([q, p]) => (q * q + p * p) / 2, ([q, p]) => q * p], same: [([q, p]) => (q * q + p * p) / 2, ([q, p]) => (q * q + p * p) ** 2 / 8] });
+  for (const k in BRACKETS) for (const z of spots) { const { X, Y, b } = BRACKETS[k], [f, g] = text[k], F = D(f, z), G = D(g, z); near(X(z)[0], F[1], 1e-5); near(X(z)[1], -F[0], 1e-5); near(Y(z)[0], G[1], 1e-5); near(Y(z)[1], -G[0], 1e-5); near(b(z), omega(X(z), Y(z)), 1e-9); near(b(z), F[0] * G[1] - F[1] * G[0], 1e-4); }
+  for (const k in FORCES) { const s = [1, 0.5, 0.5, 1], a = FORCES[k].v(s), G = D(([x, y]) => FORCES[k].V(x, y), [1, 0.5]); near(a[2], -G[0], 1e-5); near(a[3], -G[1], 1e-5); const d = Math.abs(spin(flowPath(FORCES[k].v, s, 3).at(-1) ?? []) - spin(s)); assert.equal(d > 1e-4, k === 'narrow'); }
+  // The shadow of a ball under a linear map from the two rows of its matrix; the symplectic one never gets smaller.
+  for (const s of [0.5, 1, 2]) for (const k of [0, 0.5, 1]) { const rows = [[s, 0, s * k, 0], [0, 1 / s, 0, 0]], len = rows.map((r) => Math.hypot(...r)), got = shadow('symplectic', s, k); near(got[0], len[0]); near(got[1], len[1]); assert.ok(got[0] * got[1] >= 1 - 1e-12); const flat = shadow('volume', s, k); near(flat[0], Math.hypot(s, s * k)); near(flat[1], s); }
+  for (const a of [-1, 0, 0.5, 1]) for (const b of [-1, 0, 0.5, 1]) for (const c of [-1, 0, 0.75, 1]) { if (!a && !b && !c) continue; const f = cylinderCurve(a, b, c), { q, clean } = cylinderZeros(a, b, c); for (const x of q) near(f(x), 0); if (clean) { let n = 0; for (let i = 0; i < 4000; i++) if (f(((i + 0.5) * Math.PI) / 2000) * f(((i + 1.5) * Math.PI) / 2000) < 0) n++; assert.equal(n, q.length); } if (!c) assert.ok(q.length >= 2); }
 });
