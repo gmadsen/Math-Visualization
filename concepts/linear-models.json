@@ -1,0 +1,121 @@
+{
+  "topic": "linear-models",
+  "title": "Linear models and the design of experiments",
+  "page": "linear-models.html",
+  "concepts": [
+    {
+      "id": "lm-model",
+      "title": "The linear model y = Xβ + ε",
+      "anchor": "model",
+      "prereqs": [
+        "lin-maps",
+        "expectation-moments"
+      ],
+      "blurb": "A fixed unknown rule plus chance. Linear means linear in the unknown numbers $\\beta$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-projection",
+      "title": "Least squares and the normal equations",
+      "anchor": "projection",
+      "prereqs": [
+        "lm-model",
+        "lin-projection"
+      ],
+      "blurb": "The best fit is the orthogonal projection of the data onto the space spanned by the columns of $X$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-gauss-markov",
+      "title": "The Gauss–Markov theorem",
+      "anchor": "gauss-markov",
+      "prereqs": [
+        "lm-projection",
+        "ms-estimators"
+      ],
+      "blurb": "Among unbiased linear estimates, least squares has the smallest variance, because its weights are the shortest.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-noise",
+      "title": "Error bars and Student’s t distribution",
+      "anchor": "noise",
+      "prereqs": [
+        "lm-gauss-markov",
+        "ms-hypothesis-testing"
+      ],
+      "blurb": "The residuals show the size of the error. With normal errors they are independent of the estimate, and this gives exact intervals.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-several",
+      "title": "Regression with several predictors",
+      "anchor": "several",
+      "prereqs": [
+        "lm-projection"
+      ],
+      "blurb": "A coefficient uses only the part of its column that the other columns do not explain.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-leverage",
+      "title": "Leverage and influential points",
+      "anchor": "leverage",
+      "prereqs": [
+        "lm-projection"
+      ],
+      "blurb": "A point whose $x$ is far from the others pulls the fit toward itself and hides its own error.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-anova",
+      "title": "Analysis of variance",
+      "anchor": "anova",
+      "prereqs": [
+        "lm-noise"
+      ],
+      "blurb": "The squares between and within groups add up, by Pythagoras. Their ratio per dimension tests whether the means are equal.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-shrinkage",
+      "title": "Ridge regression and shrinkage",
+      "anchor": "shrinkage",
+      "prereqs": [
+        "lm-gauss-markov",
+        "lin-singular-directions"
+      ],
+      "blurb": "A small bias can buy a much smaller variance. For three or more means, some shrinking always helps.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lm-design",
+      "title": "Design of experiments",
+      "anchor": "design",
+      "prereqs": [
+        "lm-anova",
+        "lm-several"
+      ],
+      "blurb": "Choose $X$ so that its columns are at right angles, and let chance decide who gets what.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
