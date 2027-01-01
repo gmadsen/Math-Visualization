@@ -5,62 +5,62 @@
   "concepts": [
     {
       "id": "trop-semiring",
-      "title": "The tropical semiring",
+      "title": "Arithmetic with the minimum",
       "anchor": "trop-semiring",
       "prereqs": [],
-      "blurb": "The tropical semiring $(\\mathbb{R} \\cup \\{\\infty\\}, \\min, +)$ replaces $(+, \\cdot)$ with $a \\oplus b := \\min(a,b)$ and $a \\otimes b := a + b$. Tropical polynomials $f(x) = \\min_i (a_i + i\\,x)$ are piecewise-linear concave functions; their corner locus — the points where the minimum is attained at least twice — is the tropical hypersurface $V(f)$.",
+      "blurb": "Calculate with $a\\oplus b=\\min(a,b)$ and $a\\odot b=a+b$. A polynomial is then the smallest of several straight lines, and its zeros are its bends, counted with the change of the slope.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "trop-curves",
-      "title": "Tropical curves and the balancing condition",
+      "title": "Tropical curves and balancing",
       "anchor": "trop-curves",
       "prereqs": [
         "trop-semiring"
       ],
-      "blurb": "A tropical curve in $\\mathbb{R}^2$ is the corner locus of a tropical polynomial in two variables: a piecewise-linear graph with rational edge slopes and integer weights. At every vertex the weighted sum of outgoing primitive edge directions vanishes (the balancing condition) — the combinatorial fingerprint of a 1-dimensional algebraic cycle.",
+      "blurb": "A tropical curve consists of the points where two terms of a tropical polynomial are smallest at the same time. Its edges have weights, and at each corner the directions times the weights add up to $0$. It belongs to a way to cut a triangle or polygon.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "trop-tropicalization",
-      "title": "Tropicalization and the valuation map",
+      "title": "Tropicalization of curves",
       "anchor": "trop-tropicalization",
       "prereqs": [
         "trop-curves",
         "newton-polygons"
       ],
-      "blurb": "For $X \\subset (K^*)^n$ over a non-archimedean valued field $K$ (e.g. Puiseux series $\\mathbb{C}\\{\\!\\{t\\}\\!\\}$), the tropicalization $\\mathrm{Trop}(X) = \\overline{\\mathrm{val}(X(\\bar K))}$ is a polyhedral complex of dimension $\\dim X$ (Bieri–Groves). Newton polytopes appear as duals to tropical zero loci, providing the bridge from algebra to combinatorics.",
+      "blurb": "Replace the coordinates of each point of a curve by exponents, such as the number of factors $p$. All points land on a tropical curve, because the smallest exponent in a sum that is $0$ occurs at least twice.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "trop-bezout",
-      "title": "Bernstein's theorem and stable intersection",
+      "title": "Stable intersection of tropical curves",
       "anchor": "trop-bezout",
       "prereqs": [
         "trop-curves",
         "bezout-theorem-core",
         "intersection-multiplicity"
       ],
-      "blurb": "Tropical Bézout: two tropical curves intersect transversely in a number of points (counted with multiplicity) equal to the mixed volume of their Newton polytopes. Generic translation makes the count stable — even when the curves overlap, the stable intersection recovers the classical Bernstein–Kushnirenko count of solutions in $(\\mathbb{C}^*)^2$.",
+      "blurb": "Tropical curves of degrees $d$ and $e$ meet in $de$ points, if each crossing counts with a determinant. If the curves share a piece, one of them is moved a little. For other polygons the count is a mixed area.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "trop-moduli",
-      "title": "Tropical moduli and Riemann–Roch",
+      "title": "Riemann–Roch for graphs",
       "anchor": "trop-moduli",
       "prereqs": [
         "trop-curves",
         "higher-genus-moduli"
       ],
-      "blurb": "$M^{\\mathrm{trop}}_{g,n}$ is a polyhedral complex parametrizing stable tropical curves of genus $g$ with $n$ marked points; it is the skeleton of the Berkovich analytification of $\\overline{\\mathcal{M}}_{g,n}$. The Baker–Norine Riemann–Roch theorem on a metric graph $\\Gamma$ states $r(D) - r(K_\\Gamma - D) = \\deg D - g + 1$ — the same formula as for curves, with rank defined via chip-firing.",
+      "blurb": "A graph with lengths behaves like a Riemann surface. Its divisors are coins on the places, a move sends one coin along each edge, and the formula $r(D)-r(K-D)=\\deg D+1-g$ holds.",
       "tags": [
         "moduli",
         "duality"
@@ -68,14 +68,14 @@
     },
     {
       "id": "trop-applications",
-      "title": "Mikhalkin's correspondence and mirror symmetry",
+      "title": "Counting curves with tropical drawings",
       "anchor": "trop-applications",
       "prereqs": [
         "trop-bezout",
         "ms-syz",
         "ms-gromov-witten"
       ],
-      "blurb": "Mikhalkin's correspondence theorem: counting tropical curves of degree $d$ and genus $g$ through $3d-1+g$ generic points (with explicit lattice multiplicities) equals the number of complex algebraic curves through the same configuration — i.e. Gromov–Witten invariants of $\\mathbb{P}^2$. Tropicalization also models the SYZ Lagrangian fibration and underpins the Gross–Siebert reconstruction of mirror pairs.",
+      "blurb": "The number of rational plane curves of degree $d$ through $3d-1$ points is the number of tropical curves through such points, counted with products of determinants at the corners.",
       "tags": [
         "moduli"
       ]

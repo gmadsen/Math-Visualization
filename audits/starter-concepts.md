@@ -45,7 +45,7 @@ at brand-new progress alongside genuine entry points like
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
 | game-theory | `gt-normal-form` | Games and dominated choices |
 | knot-polynomials | `kp-knots-and-links` | Knots, links and diagrams |
-| tropical-geometry | `trop-semiring` | The tropical semiring |
+| tropical-geometry | `trop-semiring` | Arithmetic with the minimum |
 
 ## THIN-NEW — new-arc concepts with intra-topic-only prereqs (17)
 

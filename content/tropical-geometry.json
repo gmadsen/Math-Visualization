@@ -1,7 +1,7 @@
 {
   "topic": "tropical-geometry",
   "title": "Tropical geometry",
-  "hero": "<section class=\"hero\">\n  <h1>Tropical geometry</h1>\n  <p class=\"sub\">Replace $(+,\\cdot)$ with $(\\min,+)$ and watch algebraic geometry collapse into piecewise-linear combinatorics — yet keep its core theorems: Bézout becomes mixed volume, Riemann–Roch becomes chip-firing, Gromov–Witten counts become Mikhalkin's lattice counts on a fan.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Tropical geometry</h1>\n  <p class=\"sub\">Replace addition by the minimum, and multiplication by addition. It sounds like a joke, but curves become drawings made of straight pieces, and hard questions about equations become questions about graphs. And often the simple picture gives the exact answer to the hard question.</p>\n</section>",
   "intro": "<p class=\"small\"><em>Reader's note.</em> This page assumes a first acquaintance with algebraic curves, the Newton polygon of a polynomial, and the basic vocabulary of <a href=\"./moduli-spaces.html\">moduli</a>. Tropical geometry is the combinatorial shadow of algebraic geometry: every variety has a piecewise-linear caricature that remembers enough of the original to compute intersection numbers, count curves, and even reconstruct the variety up to deformation in some cases. Aside from being a powerful computational tool, it is the natural arena for mirror symmetry, phylogenetics, and the limit-of-large-degenerations approach to enumerative geometry.</p>",
   "sections": [
     {
@@ -9,83 +9,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trop-semiring\">\n<h2>1. The tropical semiring</h2>\n<p>The <strong>tropical semiring</strong> $(\\mathbb{R} \\cup \\{\\infty\\}, \\oplus, \\otimes)$ is built from <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> by the substitution</p>\n<p style=\"text-align:center\">$a \\oplus b \\;:=\\; \\min(a,b), \\qquad a \\otimes b \\;:=\\; a + b.$</p>\n<p>Both operations are commutative and associative; $\\otimes$ distributes over $\\oplus$ because $a + \\min(b,c) = \\min(a+b,a+c)$. The element $\\infty$ is the additive identity ($\\min(a,\\infty)=a$) and $0$ is the multiplicative identity ($a+0=a$). What is missing is additive <em>inverses</em>: $\\min(a,b)=\\infty$ forces $a=b=\\infty$, so most elements have no negative. Hence the structure is a semiring, not a ring — and it is the source of all the geometric peculiarities that follow.</p>\n\n<p>A <strong>tropical polynomial</strong> in one variable is a finite tropical sum of tropical monomials,</p>\n<p style=\"text-align:center\">$f(x) \\;=\\; a_0 \\oplus (a_1 \\otimes x) \\oplus (a_2 \\otimes x^{\\otimes 2}) \\oplus \\cdots \\;=\\; \\min_i (a_i + i\\,x).$</p>\n<p>This is the lower envelope of finitely many affine functions of $x$ — a piecewise-linear concave function with integer slopes. The <strong>corner locus</strong> $V(f)$, where the minimum is attained at least twice, is the <em>tropical hypersurface</em>: a finite set of points in dimension 1, a piecewise-linear graph in dimension 2.</p>\n\n<div class=\"note\"><strong>Why the name \"tropical\"?</strong> The semiring (and its $(\\max,+)$ twin) was studied by the Brazilian computer scientist Imre Simon in the 1980s; \"tropical\" was his French colleagues' nickname for the semiring, in honour of his being São Paulo-based. The name stuck.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-trop-poly",
-            "title": "Tropical polynomial plotter",
-            "hint": "slide the coefficients of $f(x) = \\min(c_0,\\, c_1+x,\\, c_2+2x)$ — corner locus marked",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "tp-c0",
-                "label": "$c_0$",
-                "min": -4,
-                "max": 6,
-                "value": 3,
-                "format": "separate",
-                "step": 0.5
-              },
-              {
-                "type": "span",
-                "id": "tp-c0-val",
-                "text": "c_0 = 3"
-              },
-              {
-                "type": "slider",
-                "id": "tp-c1",
-                "label": "$c_1$",
-                "min": -4,
-                "max": 6,
-                "value": 0,
-                "format": "separate",
-                "step": 0.5
-              },
-              {
-                "type": "span",
-                "id": "tp-c1-val",
-                "text": "c_1 = 0"
-              },
-              {
-                "type": "slider",
-                "id": "tp-c2",
-                "label": "$c_2$",
-                "min": -4,
-                "max": 6,
-                "value": -2,
-                "format": "separate",
-                "step": 0.5
-              },
-              {
-                "type": "span",
-                "id": "tp-c2-val",
-                "text": "c_2 = -2"
-              }
-            ],
-            "svg": {
-              "id": "svg-trop-poly",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Lower-envelope plot of a tropical quadratic polynomial with adjustable coefficients."
-            },
-            "readout": {
-              "id": "out-trop-poly"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#svg-trop-poly');\n  const out = $('#out-trop-poly');\n  if(!svg) return;\n  const c0El = $('#tp-c0'), c1El = $('#tp-c1'), c2El = $('#tp-c2');\n  const c0Val = $('#tp-c0-val'), c1Val = $('#tp-c1-val'), c2Val = $('#tp-c2-val');\n  const W = 720, H = 320, padL = 56, padR = 24, padT = 30, padB = 50;\n  const xMin = -4, xMax = 4;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const c0 = +c0El.value, c1 = +c1El.value, c2 = +c2El.value;\n    c0Val.textContent = 'c_0 = ' + c0;\n    c1Val.textContent = 'c_1 = ' + c1;\n    c2Val.textContent = 'c_2 = ' + c2;\n    // sample f\n    const N = 400;\n    const xs = [], ys = [];\n    let yMin = Infinity, yMax = -Infinity;\n    for(let i=0;i<=N;i++){\n      const x = xMin + (xMax-xMin)*i/N;\n      const a = c0, b = c1+x, c = c2+2*x;\n      const y = Math.min(a,b,c);\n      xs.push(x); ys.push(y);\n      if(y<yMin) yMin = y;\n      if(y>yMax) yMax = y;\n    }\n    const yPad = (yMax-yMin)*0.18 + 1;\n    const yLo = yMin - yPad, yHi = yMax + yPad;\n    const X = (x)=> padL + (W - padL - padR) * (x - xMin) / (xMax - xMin);\n    const Y = (y)=> padT + (H - padT - padB) * (1 - (y - yLo) / (yHi - yLo));\n    // background + axes\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // axes lines\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    // x ticks\n    for(let xt=Math.ceil(xMin); xt<=Math.floor(xMax); xt++){\n      const xx = X(xt);\n      svg.appendChild(SVG('line',{x1:xx,y1:H-padB,x2:xx,y2:H-padB+5,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:xx,y:H-padB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent = xt; svg.appendChild(t);\n    }\n    // axis labels\n    const xlab = SVG('text',{x:W-padR-4,y:H-padB-6,'text-anchor':'end','font-size':12,fill:'var(--mute)'}); xlab.textContent='x'; svg.appendChild(xlab);\n    const ylab = SVG('text',{x:padL+6,y:padT+12,'text-anchor':'start','font-size':12,fill:'var(--mute)'}); ylab.textContent='f(x)'; svg.appendChild(ylab);\n    // draw the three monomial lines lightly\n    function plotLine(slope, intercept, color){\n      const x1=xMin, y1=intercept+slope*xMin;\n      const x2=xMax, y2=intercept+slope*xMax;\n      svg.appendChild(SVG('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:color,'stroke-width':1,'stroke-dasharray':'4 3',opacity:0.55}));\n    }\n    plotLine(0, c0, 'var(--blue)');\n    plotLine(1, c1, 'var(--green)');\n    plotLine(2, c2, 'var(--violet)');\n    // envelope polyline\n    let d = '';\n    for(let i=0;i<=N;i++){\n      d += (i===0?'M':'L')+X(xs[i])+' '+Y(ys[i])+' ';\n    }\n    svg.appendChild(SVG('path',{d, fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    // corner points: where two of {c0, c1+x, c2+2x} are equal AND ≤ third\n    // c0 = c1+x  => x = c0 - c1; valid if c0 ≤ c2+2x i.e. c0-c2 ≤ 2x i.e. x ≥ (c0-c2)/2\n    // c1+x = c2+2x => x = c1-c2; valid if c1+x ≤ c0\n    // c0 = c2+2x => x = (c0-c2)/2; valid if c0 ≤ c1+x\n    const corners = [];\n    function tryCorner(x, yEval){\n      if(x<xMin || x>xMax) return;\n      const a = c0, b = c1+x, c = c2+2*x;\n      const m = Math.min(a,b,c);\n      if(Math.abs(yEval - m) < 1e-7) corners.push({x,y:m});\n    }\n    tryCorner(c0 - c1, c0);\n    tryCorner(c1 - c2, c1 + (c1-c2));\n    tryCorner((c0 - c2)/2, c0);\n    // dedupe\n    const seen = new Set();\n    const uniqCorners = corners.filter(p=>{ const k=p.x.toFixed(4); if(seen.has(k)) return false; seen.add(k); return true; });\n    for(const p of uniqCorners){\n      svg.appendChild(SVG('circle',{cx:X(p.x),cy:Y(p.y),r:5,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1.5}));\n    }\n    // legend\n    function legend(x,y,color,text){\n      svg.appendChild(SVG('rect',{x,y,width:14,height:3,fill:color}));\n      const t = SVG('text',{x:x+18,y:y+5,'font-size':11,fill:'var(--mute)'}); t.textContent=text; svg.appendChild(t);\n    }\n    legend(W-180, padT-8, 'var(--blue)', 'c_0 (slope 0)');\n    legend(W-180, padT+8, 'var(--green)', 'c_1 + x (slope 1)');\n    legend(W-180, padT+24, 'var(--violet)', 'c_2 + 2x (slope 2)');\n    legend(W-180, padT+40, 'var(--yellow)', 'tropical f(x)');\n    // readout\n    const cornersTxt = uniqCorners.length === 0 ? 'no corner in range — single monomial dominates' : uniqCorners.map(p=>'x = '+p.x.toFixed(2)).join(', ');\n    out.textContent = 'f(x) = min(c_0, c_1 + x, c_2 + 2x) with c_0='+c0+', c_1='+c1+', c_2='+c2+'.   corner locus V(f): '+cornersTxt+'.   ('+uniqCorners.length+' point'+(uniqCorners.length===1?'':'s')+').';\n  }\n  c0El.addEventListener('input', draw);\n  c1El.addEventListener('input', draw);\n  c2El.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-trop-poly"
+          "html": "<section id=\"trop-semiring\">\n<h2>1. Arithmetic with the minimum</h2>\n<p>We calculate with <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> in a new way: <p style=\"text-align:center\">$\\displaystyle a\\oplus b=\\min(a,b),\\qquad a\\odot b=a+b .$</p> Most rules still hold, for example $a\\odot(b\\oplus c)=(a\\odot b)\\oplus(a\\odot c)$. But one thing is missing: we cannot subtract. From $\\min(a,b)=a$ we cannot find $b$.</p>\n<p>What is a polynomial here? A power $x\\odot x$ is $2x$. So $a\\oplus b\\odot x\\oplus c\\odot x^2$ becomes the smallest of three straight lines: <p style=\"text-align:center\">$\\displaystyle f(x)=\\min(a,\\ b+x,\\ c+2x) .$</p> There is no number $0$ that we could reach in the usual sense. What could a zero be? We take the places where two lines are smallest at the same time.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Geometrically, $V(f)$ is exactly the set of <em>break points</em> of $f$ — the kinks of the piecewise-linear curve. In two variables, the same construction gives a piecewise-linear graph in $\\mathbb{R}^2$: a tropical curve.</p>\n\n<div class=\"ok\"><strong>Take-away.</strong> One substitution — $(+,\\cdot) \\rightsquigarrow (\\min,+)$ — promotes polynomial roots to corner loci of piecewise-linear functions. The combinatorial structure of these corners is the entire content of tropical geometry.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tropic-planes",
+          "params": {
+            "widgetId": "w-tq-bends",
+            "title": "Where are the zeros of a tropical polynomial?",
+            "hint": "choose $a$, $b$ and $c$; dashed blue: the three lines $a$, $b+x$ and $c+2x$; yellow: the smallest of them; green: the bends",
+            "figure": "bends",
+            "controls": "<div class=\"row\"><label for=\"tq-a\">$a$</label><input id=\"tq-a\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The constant a\"><span id=\"tq-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-b\">$b$</label><input id=\"tq-b\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The constant b\"><span id=\"tq-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-c\">$c$</label><input id=\"tq-c\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The constant c\"><span id=\"tq-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>tropical zero</strong> of $f$ is a place $x$ where $f$ has a bend. Its multiplicity is the change of the slope there.</div>\n<p>Then a tropical polynomial of degree $n$ with all its terms from $x^0$ to $x^n$ has exactly $n$ zeros, if we count them with multiplicity: the slope falls from $n$ to $0$. And $f$ is a product of linear factors, as a function: <p style=\"text-align:center\">$\\displaystyle f(x)=c+\\min(x,z_1)+\\min(x,z_2) .$</p></p>\n<p>The same zeros appear in number theory. Take a polynomial whose coefficients are divisible by a prime $p$ exactly $a$, $b$ and $c$ times. Then the bends tell us how often its zeros are divisible by $p$. This is the theorem on the <a href=\"./p-adic-numbers.html#newton-polygons\">Newton polygon</a>.</p>\n<p>The name <em>tropical</em> honours Imre Simon, a computer scientist who worked in Brazil.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -94,11 +45,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-curves\">Tropical geometry</a> · Tropical curves and the balancing condition</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-curves\">Tropical geometry</a> · Tropical curves and balancing</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -107,44 +66,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trop-curves\">\n<h2>2. Tropical curves and the balancing condition</h2>\n\n<p>In two variables a <strong>tropical polynomial</strong> is</p>\n<p style=\"text-align:center\">$f(x,y) \\;=\\; \\min_{(i,j) \\in S} \\bigl(a_{ij} + i\\,x + j\\,y\\bigr),$</p>\n<p>indexed by a finite set $S \\subset \\mathbb{Z}^2_{\\ge 0}$ — the <strong>support</strong> of $f$. Its corner locus $V(f) \\subset \\mathbb{R}^2$ is a <strong>tropical curve</strong>: a finite piecewise-linear graph whose edges have rational slopes, weighted by integers (the <em>lattice length</em> of the dual edge of the Newton polygon, see §3).</p>\n\n<p>The simplest example is a <strong>tropical line</strong> $f(x,y) = \\min(x, y, c)$: three half-rays meeting at the point $(c,c)$ in the directions $(1,0)$, $(0,1)$, $(-1,-1)$. A tropical conic is a piecewise-linear graph with three trivalent vertices and six unbounded rays, each ray pointing in one of the directions normal to an edge of the Newton triangle $\\{(0,0),(2,0),(0,2)\\}$.</p>\n\n<p>The combinatorial signature of being a 1-cycle is the <strong>balancing condition</strong>: at every vertex $v$, the weighted sum of <em>primitive</em> outgoing edge directions vanishes,</p>\n<p style=\"text-align:center\">$\\sum_{e \\ni v} w_e \\cdot u_e \\;=\\; 0 \\in \\mathbb{Z}^2,$</p>\n<p>where $u_e \\in \\mathbb{Z}^2$ is the primitive integer vector pointing along $e$ away from $v$ and $w_e \\in \\mathbb{Z}_{>0}$ is the edge weight. This is the discrete analog of the conservation law $\\partial[C]=0$ for a $1$-cycle: edges flow in and out with conserved magnitude.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-trop-balance",
-            "title": "Balancing checker",
-            "hint": "pick a tropical curve — see the residual at each vertex",
-            "controls": [
-              {
-                "type": "select",
-                "id": "bal-pick",
-                "label": "curve:",
-                "optionsHtml": "\n      <option value=\"line\" selected>tropical line (degree 1)</option>\n      <option value=\"conic\">tropical conic (degree 2)</option>\n      <option value=\"triple\">tropical line through origin, weight-3 ray</option>\n      <option value=\"bad\">unbalanced graph (FAILS balancing)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "svg-bal",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Tropical curve in R^2 with vertex labels and per-vertex balancing residual readouts."
-            },
-            "readout": {
-              "id": "out-bal"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sel = $('#bal-pick'), svg = $('#svg-bal'), out = $('#out-bal');\n  if(!svg) return;\n  const W = 720, H = 360;\n  // Each example: vertices (with name + position) + edges (weight, direction primitive)\n  // Direction is OUTGOING from the listed vertex toward the other end (or to infinity).\n  const data = {\n    line: {\n      title: 'Tropical line: 1 trivalent vertex, 3 unbounded rays',\n      vertices: [{id:'v', x:360, y:180, name:'V'}],\n      // each edge has from, to (or null for infinity), dir (primitive outgoing), w\n      edges: [\n        {from:'v', to:null, dir:[1,0],   w:1, end:[640, 180]},\n        {from:'v', to:null, dir:[0,-1],  w:1, end:[360, 60]},\n        {from:'v', to:null, dir:[-1,1],  w:1, end:[160, 320]}\n      ]\n    },\n    conic: {\n      title: 'Smooth tropical conic: 4 trivalent vertices, 6 unbounded rays, 3 internal edges',\n      // Dual to the unit triangulation of Δ_2 into 4 small triangles. Vertex C is the central one\n      // (dual to the inverted central triangle); A, B, D sit on the three boundary triangles.\n      // Direction vectors are in math (y-up) coords; SVG end coords use the y-down convention.\n      vertices: [{id:'a',x:240,y:300,name:'A'},{id:'b',x:540,y:180,name:'B'},{id:'d',x:360,y:60,name:'D'},{id:'c',x:360,y:180,name:'C'}],\n      edges: [\n        // 3 internal edges (each appears twice, once per endpoint)\n        {from:'c', to:'a', dir:[-1,-1], w:1, end:[240,300]},\n        {from:'a', to:'c', dir:[1,1],   w:1, end:[360,180]},\n        {from:'c', to:'b', dir:[1,0],   w:1, end:[540,180]},\n        {from:'b', to:'c', dir:[-1,0],  w:1, end:[360,180]},\n        {from:'c', to:'d', dir:[0,1],   w:1, end:[360,60]},\n        {from:'d', to:'c', dir:[0,-1],  w:1, end:[360,180]},\n        // 6 unbounded rays (2 from each of A, B, D)\n        {from:'a', to:null, dir:[-1,0], w:1, end:[60,300]},\n        {from:'a', to:null, dir:[0,-1], w:1, end:[240,360]},\n        {from:'b', to:null, dir:[0,-1], w:1, end:[540,360]},\n        {from:'b', to:null, dir:[1,1],  w:1, end:[660,60]},\n        {from:'d', to:null, dir:[-1,0], w:1, end:[180,60]},\n        {from:'d', to:null, dir:[1,1],  w:1, end:[540,-120]}\n      ]\n    },\n    triple: {\n      title: 'Single trivalent vertex, weight-3 ray balanced by two weight-1 rays (from f = x³ + y + 1)',\n      // Newton polygon = triangle (0,0),(3,0),(0,1). Primitive outward normals:\n      //   bottom edge (lattice length 3) → ray (0,-1) weight 3\n      //   left edge   (lattice length 1) → ray (-1,0) weight 1\n      //   hypotenuse  (lattice length 1) → ray (1,3)  weight 1\n      vertices: [{id:'v',x:360,y:180,name:'V'}],\n      edges: [\n        {from:'v', to:null, dir:[0,-1], w:3, end:[360,360]},\n        {from:'v', to:null, dir:[-1,0], w:1, end:[60,180]},\n        {from:'v', to:null, dir:[1,3],  w:1, end:[440,-60]}\n      ]\n    },\n    bad: {\n      title: 'Unbalanced — three rays sum to (1,1) ≠ 0',\n      vertices: [{id:'v',x:360,y:180,name:'V'}],\n      edges: [\n        {from:'v', to:null, dir:[1,0],   w:1, end:[640,180]},\n        {from:'v', to:null, dir:[0,1],   w:1, end:[360,360]},\n        {from:'v', to:null, dir:[0,0],   w:1, end:[360,180]}  // illegal \"stay put\" + offset by (1,1)\n      ]\n    }\n  };\n  function vertexById(d, id){ return d.vertices.find(v => v.id===id); }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    const k = sel.value, d = data[k];\n    // grid\n    for(let gx=20; gx<W; gx+=40) svg.appendChild(SVG('line',{x1:gx,y1:0,x2:gx,y2:H,stroke:'var(--line)',opacity:0.25}));\n    for(let gy=20; gy<H; gy+=40) svg.appendChild(SVG('line',{x1:0,y1:gy,x2:W,y2:gy,stroke:'var(--line)',opacity:0.25}));\n    // title\n    const tt = SVG('text',{x:W/2,y:24,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    tt.textContent = d.title; svg.appendChild(tt);\n    // edges (draw once per direction)\n    const drawn = new Set();\n    for(const e of d.edges){\n      const v = vertexById(d, e.from);\n      const key = e.to===null ? `${e.from}:${e.dir.join(',')}` : [e.from,e.to].sort().join('|');\n      if(drawn.has(key)) continue;\n      drawn.add(key);\n      const stroke = (k==='bad') ? 'var(--pink)' : 'var(--yellow)';\n      const ln = SVG('line',{x1:v.x,y1:v.y,x2:e.end[0],y2:e.end[1],stroke, 'stroke-width': 1+e.w*0.6});\n      svg.appendChild(ln);\n      // weight label\n      if(e.w > 1){\n        const mx = (v.x+e.end[0])/2, my = (v.y+e.end[1])/2;\n        const wt = SVG('text',{x:mx+8,y:my-4,'font-size':12,fill:'var(--cyan)','font-weight':600});\n        wt.textContent = '×'+e.w; svg.appendChild(wt);\n      }\n    }\n    // vertices\n    for(const v of d.vertices){\n      drawNode(svg, v.x, v.y, v.name, {r:14, fill:'var(--panel)', stroke:'var(--cyan)'});\n    }\n    // residuals\n    const lines = [];\n    let ok = true;\n    for(const v of d.vertices){\n      let sx=0, sy=0;\n      for(const e of d.edges){ if(e.from===v.id){ sx += e.w*e.dir[0]; sy += e.w*e.dir[1]; } }\n      const isOk = (sx===0 && sy===0);\n      if(!isOk) ok = false;\n      lines.push(`vertex ${v.name}: Σ w·u = (${sx}, ${sy}) ${isOk ? '✓' : '✗ — UNBALANCED'}`);\n    }\n    out.innerHTML = lines.join('<br>') + '<br><br>' + (ok ? '<strong>Balanced</strong> at every vertex — this is a tropical curve.' : '<strong>NOT a tropical curve</strong>: balancing fails.');\n  }\n  sel.addEventListener('change', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-trop-balance"
+          "html": "<section id=\"trop-curves\">\n<h2>2. Curves made of straight pieces</h2>\n<p>In two variables each term $a\\odot x^i\\odot y^j$ is the function $a+ix+jy$. A tropical polynomial is again the smallest of some such functions. The <strong>tropical curve</strong> consists of all points $(x,y)$ where at least two terms are smallest at the same time.</p>\n<p>A line is given by $\\min(x,y,0)$. Its curve has one corner at the origin and three rays. On the ray to the right we have $y=0\\le x$, on the ray upwards $x=0\\le y$, and on the ray to the lower left $x=y\\le0$.</p>\n<p>A conic has six terms, one for each point $(i,j)$ with $i,j\\ge0$ and $i+j\\le2$. These six points lie in a triangle. We connect two of them if their terms share an edge of the curve.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Lattice direction vectors come from the geometry of the Newton polygon: an edge of $V(f)$ dual to a Newton-polygon edge with primitive normal $u$ and lattice length $\\ell$ has direction $u$ and weight $w_e = \\ell$. Each unbounded ray of $V(f)$ corresponds to an edge of $\\partial \\mathrm{Newt}(f)$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tropic-planes",
+          "params": {
+            "widgetId": "w-tq-conic",
+            "title": "What does a tropical conic look like?",
+            "hint": "left: the curve of $\\min(4,\\,p+x,\\,4+2x,\\,q+y,\\,r+x+y,\\,4+2y)$; right: the six points $(i,j)$ with their numbers; each edge on the left belongs to an edge on the right that is perpendicular to it; gray: a term that is never needed; pink: a thick edge",
+            "figure": "conic",
+            "controls": "<div class=\"row\"><label for=\"tq-p\">$p$</label><input id=\"tq-p\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The number of the term x\"><span id=\"tq-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-q\">$q$</label><input id=\"tq-q\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The number of the term y\"><span id=\"tq-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-r\">$r$</label><input id=\"tq-r\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The number of the term x + y\"><span id=\"tq-r-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The triangle is cut into parts. Each corner of the curve belongs to one part, and each region of the plane to one of the six points. We can read the curve from the cut triangle, up to the lengths of its edges.</p>\n<div class=\"ok\"><strong>Definition.</strong> The edge between the terms $(i,j)$ and $(k,l)$ has the <strong>weight</strong> $\\gcd(i-k,\\,j-l)$. Thick edges are those with a weight larger than $1$.</div>\n<div class=\"ok\"><strong>Balancing condition.</strong> At each corner let $u_1,\\dots,u_m$ be the shortest whole-number vectors along the edges, away from the corner, and $w_1,\\dots,w_m$ the weights. Then <p style=\"text-align:center\">$\\displaystyle w_1u_1+\\dots+w_mu_m=0 .$</p></div>\n<p><strong>Proof.</strong> Turn the vectors $w_iu_i$ by $90^\\circ$. We get the sides of the part that belongs to this corner. If we walk once around the part, we come back. So the sum of its sides is $0$.</p>\n<p>The converse is true as well: every graph in the plane with straight edges of rational slopes, with whole weights and with this condition at each corner, is the curve of a tropical polynomial.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -153,11 +102,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-bezout\">Tropical geometry</a> · Bernstein's theorem and stable intersection</div>\n    <div><a href=\"./tropical-geometry.html#trop-moduli\">Tropical geometry</a> · Tropical moduli and Riemann–Roch</div>\n    <div><a href=\"./tropical-geometry.html#trop-tropicalization\">Tropical geometry</a> · Tropicalization and the valuation map</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-moduli\">Tropical geometry</a> · Riemann–Roch for graphs</div>\n    <div><a href=\"./tropical-geometry.html#trop-bezout\">Tropical geometry</a> · Stable intersection of tropical curves</div>\n    <div><a href=\"./tropical-geometry.html#trop-tropicalization\">Tropical geometry</a> · Tropicalization of curves</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -166,83 +123,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trop-tropicalization\">\n<h2>3. Tropicalization and the valuation map</h2>\n\n<p>Where do tropical curves come from? They are the <strong>shadows</strong> of honest algebraic varieties under a non-archimedean valuation. Let $K$ be a field with a non-archimedean valuation $v: K^* \\to \\mathbb{R}$ — for example, the Puiseux series $K = \\mathbb{C}\\{\\!\\{t\\}\\!\\} = \\bigcup_{n \\ge 1} \\mathbb{C}((t^{1/n}))$ with $v(\\sum c_q t^q) = \\min\\{q : c_q \\ne 0\\}$. The valuation extends componentwise to $\\mathrm{val}: (K^*)^n \\to \\mathbb{R}^n$, $\\mathrm{val}(z_1,\\ldots,z_n) = (v(z_1),\\ldots,v(z_n))$.</p>\n\n<p>For a subvariety $X \\subset (K^*)^n$, the <strong>tropicalization</strong> is</p>\n<p style=\"text-align:center\">$\\mathrm{Trop}(X) \\;:=\\; \\overline{\\mathrm{val}\\bigl(X(\\bar K)\\bigr)} \\subset \\mathbb{R}^n.$</p>\n\n<p>The <strong>Bieri–Groves theorem</strong> says $\\mathrm{Trop}(X)$ is a polyhedral complex of pure dimension $\\dim X$; if $X = V(f)$ is a hypersurface, $\\mathrm{Trop}(X) = V(\\mathrm{trop}(f))$, where the tropicalized polynomial is</p>\n<p style=\"text-align:center\">$\\mathrm{trop}\\!\\Bigl(\\sum_\\alpha c_\\alpha\\,z^\\alpha\\Bigr) \\;=\\; \\min_\\alpha\\bigl(v(c_\\alpha) + \\alpha \\cdot x\\bigr).$</p>\n\n<p>The <strong>Newton polytope</strong> $\\mathrm{Newt}(f) = \\mathrm{conv}\\{\\alpha : c_\\alpha \\ne 0\\} \\subset \\mathbb{R}^n$ records the supports. The valuations $v(c_\\alpha)$ induce a <em>regular subdivision</em> of $\\mathrm{Newt}(f)$ by lifting each vertex $\\alpha$ to height $v(c_\\alpha) \\in \\mathbb{R}$ and projecting the lower convex hull. The <strong>tropical hypersurface is dual to this subdivision</strong>: its vertices are dual to the regions of $\\mathrm{Newt}(f)$, its edges dual to internal edges, its rays dual to boundary edges. This duality is what turns tropical geometry into discrete polytope combinatorics.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-newton-dual",
-            "title": "Newton polytope ↔ tropical curve",
-            "hint": "slide the lift heights of a degree-2 curve — watch the dual subdivision and tropical conic move",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "nd-h00",
-                "label": "$v(c_{00})$",
-                "min": 0,
-                "max": 6,
-                "value": 0,
-                "format": "separate",
-                "step": 0.5
-              },
-              {
-                "type": "span",
-                "id": "nd-h00-val",
-                "text": "0"
-              },
-              {
-                "type": "slider",
-                "id": "nd-h11",
-                "label": "$v(c_{11})$",
-                "min": 0,
-                "max": 6,
-                "value": 0,
-                "format": "separate",
-                "step": 0.5
-              },
-              {
-                "type": "span",
-                "id": "nd-h11-val",
-                "text": "0"
-              },
-              {
-                "type": "slider",
-                "id": "nd-h20",
-                "label": "$v(c_{20})$",
-                "min": 0,
-                "max": 6,
-                "value": 0,
-                "format": "separate",
-                "step": 0.5
-              },
-              {
-                "type": "span",
-                "id": "nd-h20-val",
-                "text": "0"
-              }
-            ],
-            "svg": {
-              "id": "svg-newton",
-              "viewBox": "0 0 720 380",
-              "width": 720,
-              "height": 380,
-              "title": "Newton triangle of a degree-2 polynomial with adjustable height function and the dual tropical curve."
-            },
-            "readout": {
-              "id": "out-newton"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#svg-newton'), out = $('#out-newton');\n  if(!svg) return;\n  const h00El = $('#nd-h00'), h11El = $('#nd-h11'), h20El = $('#nd-h20');\n  const h00V = $('#nd-h00-val'), h11V = $('#nd-h11-val'), h20V = $('#nd-h20-val');\n  const W = 720, H = 380;\n  // 6 lattice points of the degree-2 Newton triangle: (0,0),(1,0),(2,0),(0,1),(1,1),(0,2)\n  // Their default valuations are all 0. We expose v(c_{00}), v(c_{11}), v(c_{20}) as the\n  // three slider knobs; the other three (10, 01, 02) are pinned at 0.\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const h00 = +h00El.value, h11 = +h11El.value, h20 = +h20El.value;\n    h00V.textContent = h00; h11V.textContent = h11; h20V.textContent = h20;\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // ===== left panel: Newton polytope with regular subdivision =====\n    const Lx = 30, Ly = 50, Ls = 130; // lattice cell size 60\n    const cell = 70;\n    // points: dictionary index -> (i,j, v)\n    const pts = {\n      '00':{i:0,j:0,v:h00},'10':{i:1,j:0,v:0},'20':{i:2,j:0,v:h20},\n      '01':{i:0,j:1,v:0},'11':{i:1,j:1,v:h11},'02':{i:0,j:2,v:0}\n    };\n    function P(i,j){ return [Lx + i*cell + 30, Ly + (2-j)*cell + 30]; }\n    // outer triangle\n    const T = SVG('polygon',{points:[P(0,0),P(2,0),P(0,2)].map(p=>p.join(',')).join(' '),fill:'var(--panel)',stroke:'var(--mute)','stroke-width':1.5});\n    svg.appendChild(T);\n    // regular subdivision: among the 4 small triangles ((00,10,11),(10,20,11),(00,11,01),(01,11,02)),\n    // each appears in the lower hull only if the average height of its vertices is \"low enough\"\n    // For our purposes we draw all 4 if any non-zero heights, else just the outer triangle.\n    const hasLifts = (h00>0 || h11>0 || h20>0);\n    const subdivs = hasLifts ? [\n      ['00','10','11'],['10','20','11'],['00','11','01'],['01','11','02']\n    ] : [];\n    for(const tri of subdivs){\n      const pts2 = tri.map(k=>P(pts[k].i, pts[k].j));\n      svg.appendChild(SVG('polygon',{points:pts2.map(p=>p.join(',')).join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':1.4,'stroke-dasharray':'3 2'}));\n    }\n    // lattice points\n    for(const k in pts){\n      const p = pts[k];\n      const [px,py] = P(p.i, p.j);\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:5,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n      const tlab = SVG('text',{x:px,y:py-9,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      tlab.textContent = `(${p.i},${p.j})`+(p.v>0?` ↑${p.v}`:'');\n      svg.appendChild(tlab);\n    }\n    // panel header\n    const hdr1 = SVG('text',{x:Lx+90,y:Ly+18,'text-anchor':'middle','font-size':12,fill:'var(--cyan)','font-weight':600});\n    hdr1.textContent = 'Newton triangle (lifted)'; svg.appendChild(hdr1);\n    // ===== right panel: tropical curve in R^2 =====\n    const Rx = 360, Ry = 50, Rs = 280;\n    svg.appendChild(SVG('rect',{x:Rx,y:Ry,width:Rs,height:Rs,fill:'var(--panel)',stroke:'var(--line)','stroke-width':1,rx:6}));\n    const hdr2 = SVG('text',{x:Rx+Rs/2,y:Ry+18,'text-anchor':'middle','font-size':12,fill:'var(--yellow)','font-weight':600});\n    hdr2.textContent = 'Tropical curve V(trop f) ⊂ ℝ²'; svg.appendChild(hdr2);\n    // sample\n    const N = 220;\n    const xMin = -3, xMax = 3, yMin = -3, yMax = 3;\n    function val(x,y){\n      // monomials with coefs (h00,0,h20, 0,h11, 0) — we use min over all 6 lattice points\n      const m = [\n        h00 + 0*x + 0*y,\n        0   + 1*x + 0*y,\n        h20 + 2*x + 0*y,\n        0   + 0*x + 1*y,\n        h11 + 1*x + 1*y,\n        0   + 0*x + 2*y\n      ];\n      m.sort((a,b)=>a-b);\n      return [m[0], m[1]];\n    }\n    // for each grid cell, mark if min1 ≈ min2 (corner locus)\n    const eps = 0.18;\n    const ptsCorner = [];\n    for(let i=0;i<N;i++){\n      for(let j=0;j<N;j++){\n        const x = xMin + (xMax-xMin)*i/(N-1);\n        const y = yMin + (yMax-yMin)*j/(N-1);\n        const [m1,m2] = val(x,y);\n        if(m2 - m1 < eps){\n          ptsCorner.push([x,y]);\n        }\n      }\n    }\n    const Xp = (x)=> Rx + 12 + (Rs-24)*(x-xMin)/(xMax-xMin);\n    const Yp = (y)=> Ry + Rs - 12 - (Rs-24)*(y-yMin)/(yMax-yMin);\n    // axes\n    svg.appendChild(SVG('line',{x1:Rx+12,y1:Yp(0),x2:Rx+Rs-12,y2:Yp(0),stroke:'var(--mute)',opacity:0.4}));\n    svg.appendChild(SVG('line',{x1:Xp(0),y1:Ry+18,x2:Xp(0),y2:Ry+Rs-12,stroke:'var(--mute)',opacity:0.4}));\n    for(const [x,y] of ptsCorner){\n      svg.appendChild(SVG('rect',{x:Xp(x)-1.5,y:Yp(y)-1.5,width:3,height:3,fill:'var(--yellow)',opacity:0.7}));\n    }\n    // duality line\n    svg.appendChild(SVG('line',{x1:Lx+200,y1:Ly+Ls+5,x2:Rx-10,y2:Ry+Rs/2,stroke:'var(--violet)','stroke-dasharray':'5 4',opacity:0.5}));\n    const dt = SVG('text',{x:(Lx+200+Rx)/2,y:(Ly+Ls+Ry+Rs/2)/2,'text-anchor':'middle','font-size':11,fill:'var(--violet)','font-style':'italic'});\n    dt.textContent = 'dual'; svg.appendChild(dt);\n    // readout\n    const numComp = subdivs.length === 0 ? 1 : 4;\n    out.textContent = 'Lifted Newton triangle: '+(hasLifts?'subdivided into '+numComp+' small triangles':'no subdivision (all heights = 0)')+'.   Tropical curve: '+(hasLifts?'three trivalent vertices and 6 unbounded rays — generic tropical conic':'a single 4-valent vertex (degenerate)')+'.   v(c_{00})='+h00+', v(c_{11})='+h11+', v(c_{20})='+h20+'.';\n  }\n  h00El.addEventListener('input', draw);\n  h11El.addEventListener('input', draw);\n  h20El.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-newton-dual"
+          "html": "<section id=\"trop-tropicalization\">\n<h2>3. Shadows of ordinary curves</h2>\n<p>What do these drawings have to do with real equations? Look at the line $x+y=1$ with rational numbers $x$ and $y$. For each number we note only how often it is divisible by $2$. We write $v(x)$ for this exponent. So $v(12)=2$ and $v\\bigl(\\frac38\\bigr)=-3$. Each point $(x,y)$ of the line gives a point $\\bigl(v(x),v(y)\\bigr)$ in the plane.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two consequences worth taking with you. First, every algebraic curve over $K$ has a tropical shadow, and the shadow remembers the degree (its support is the Newton polygon up to translation), the genus (the first Betti number of the curve, by a theorem of Mikhalkin), and many intersection numbers. Second, conversely, every tropical curve <em>lifts</em> to an algebraic curve over some sufficiently large field — but the lift is highly non-unique. Tropicalization compresses an enormous moduli space onto a finite combinatorial gadget.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tropic-planes",
+          "params": {
+            "widgetId": "w-tq-shadow",
+            "title": "Where can the point land?",
+            "hint": "$x=\\frac ab$ and $y=1-x$; yellow: the point $\\bigl(v(x),v(y)\\bigr)$; blue: the tropical line",
+            "figure": "shadow",
+            "controls": "<div class=\"row\"><label for=\"tq-n\">$a$</label><input id=\"tq-n\" type=\"range\" min=\"-16\" max=\"16\" step=\"1\" value=\"5\" aria-label=\"The numerator a\"><span id=\"tq-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-d\">$b$</label><input id=\"tq-d\" type=\"range\" min=\"1\" max=\"16\" step=\"1\" value=\"3\" aria-label=\"The denominator b\"><span id=\"tq-d-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The point always lies on the tropical line. Why? A sum of two numbers with different exponents has the smaller exponent of both. So in $x+y-1=0$ the smallest of the three exponents $v(x),v(y),0$ must occur at least twice. This is precisely the condition for the tropical line.</p>\n<p>The same argument works for each polynomial equation. Replace each coefficient by its exponent, $+$ by $\\min$ and $\\cdot$ by $+$. All points land on the tropical curve that we get in this way. Is each place reached?</p>\n<div class=\"ok\"><strong>Theorem (Mikhail Kapranov, 1990s).</strong> Let $K$ be an algebraically closed field with such a function $v$ that is not constant on $K\\setminus\\{0\\}$. Then the points $\\bigl(v(x),v(y)\\bigr)$ of the curve $f=0$ in $(K\\setminus\\{0\\})^2$ are exactly the points of the tropical curve whose coordinates are values of $v$.</div>\n<p>In place of prime numbers one often takes power series in a variable $t$ with fractional exponents. Then $v$ is the smallest exponent that appears. A small $t$ makes a family of complex curves, and the tropical curve is the shadow of the family for $t\\to0$.</p>\n<p>In more dimensions the shadow of a variety of dimension $d$ is made of polyhedra of dimension $d$. Robert Bieri and John Groves proved this in 1984.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -255,7 +163,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -264,91 +180,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trop-bezout\">\n<h2>4. Bernstein's theorem and stable intersection</h2>\n\n<p><strong>Bézout in disguise.</strong> Two plane curves of degrees $d_1, d_2$ in $\\mathbb{P}^2(\\mathbb{C})$ meet in $d_1 d_2$ points (counted with multiplicity). Tropically, the same count emerges as a <em>mixed volume</em>:</p>\n<p style=\"text-align:center\">$|C_1 \\cap C_2| \\;=\\; \\mathrm{MV}\\bigl(\\mathrm{Newt}(f_1), \\mathrm{Newt}(f_2)\\bigr).$</p>\n<p>For two curves of degrees $d_1,d_2$ both inscribed in a triangle, $\\mathrm{MV}(\\Delta_{d_1}, \\Delta_{d_2}) = d_1 d_2$ — recovering classical Bézout. The far-reaching <strong>Bernstein–Kushnirenko theorem</strong> generalises this: the number of solutions in $(\\mathbb{C}^*)^n$ of a generic system $f_1 = \\cdots = f_n = 0$ equals the mixed volume $\\mathrm{MV}(\\mathrm{Newt}(f_1), \\ldots, \\mathrm{Newt}(f_n))$ (using the normalized convention in which $\\mathrm{MV}(\\Delta_d, \\ldots, \\Delta_d) = d^n$, consistent with $\\mathrm{MV}(\\Delta_{d_1}, \\Delta_{d_2}) = d_1 d_2$ above).</p>\n\n<p><strong>The stability problem.</strong> Naive set-theoretic intersection of tropical curves can be 1-dimensional: two tropical lines that share an unbounded ray meet along the entire ray, not in a point. The fix is to translate one curve generically and take a limit:</p>\n<p style=\"text-align:center\">$C_1 \\cdot_{\\mathrm{stab}} C_2 \\;:=\\; \\lim_{\\varepsilon \\to 0^+}\\;C_1 \\,\\cap\\, (C_2 + \\varepsilon v),$</p>\n<p>for $v \\in \\mathbb{R}^2$ generic. The result is a finite multiset of points whose total weight is exactly the mixed volume. This <strong>stable intersection</strong> is the right tropical analog of intersection multiplicity.</p>\n\n"
+          "html": "<section id=\"trop-bezout\">\n<h2>4. How often do two curves meet?</h2>\n<p>Two lines meet in one point, a line and a conic in two. Étienne Bézout’s <a href=\"./bezout.html#statement\">theorem</a> says: curves of degrees $d$ and $e$ in the projective plane without a common part meet in $de$ points, counted with multiplicity. Is there something similar for tropical curves?</p>\n<p>Let two edges cross in one point. Let $u$ and $u^\\prime$ be their shortest whole-number vectors, and $w,w^\\prime$ their weights. The crossing counts with the multiplicity <p style=\"text-align:center\">$\\displaystyle w\\,w^\\prime\\,\\bigl|\\det(u,u^\\prime)\\bigr| .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "tropic-planes",
           "params": {
-            "widgetId": "w-trop-bezout",
-            "title": "Tropical Bézout calculator",
-            "hint": "pick degrees $(d_1,d_2)$; drag the slider to translate $C_2$ and watch the count stabilize",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "bz-d1",
-                "label": "degree $d_1$",
-                "min": 1,
-                "max": 4,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "bz-d1-val",
-                "text": "d_1 = 2"
-              },
-              {
-                "type": "slider",
-                "id": "bz-d2",
-                "label": "degree $d_2$",
-                "min": 1,
-                "max": 4,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "bz-d2-val",
-                "text": "d_2 = 2"
-              },
-              {
-                "type": "slider",
-                "id": "bz-eps",
-                "label": "translation $\\varepsilon$",
-                "min": -2,
-                "max": 2,
-                "value": 0.7,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "bz-eps-val",
-                "text": "ε = 0.70"
-              }
-            ],
-            "svg": {
-              "id": "svg-bezout",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Two tropical curves with adjustable degrees and translation, displaying their stable intersection count."
-            },
-            "readout": {
-              "id": "out-bezout"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#svg-bezout'), out = $('#out-bezout');\n  if(!svg) return;\n  const d1El = $('#bz-d1'), d2El = $('#bz-d2'), epsEl = $('#bz-eps');\n  const d1V = $('#bz-d1-val'), d2V = $('#bz-d2-val'), epsV = $('#bz-eps-val');\n  const W = 720, H = 360;\n  // We model each tropical curve of degree d as a fan-shaped union of d^2 cells.\n  // Concretely we evaluate trop(f) where f is the standard \"honest\" generic tropical\n  // poly of degree d centered at the origin; the corner locus is sampled.\n  function computeTropPoints(d, shiftX, shiftY, sampleN){\n    // standard tropical poly of degree d: coefficients chosen so that the curve has\n    // d^2 \"boxes\" — concretely v(c_{ij}) = h(i,j) where h is a strictly concave function\n    // of (i,j); we pick h(i,j) = -(i^2 + j^2)/4 (any strictly concave choice works).\n    const monos = [];\n    for(let i=0;i<=d;i++) for(let j=0;j+i<=d;j++){\n      const v = -(i*i + j*j)/4;\n      monos.push({i,j,v});\n    }\n    function trop(x,y){\n      let m1 = Infinity, m2 = Infinity;\n      for(const m of monos){\n        const val = m.v + m.i*(x-shiftX) + m.j*(y-shiftY);\n        if(val < m1){ m2 = m1; m1 = val; }\n        else if(val < m2){ m2 = val; }\n      }\n      return m2 - m1;\n    }\n    const xMin=-3, xMax=3, yMin=-3, yMax=3;\n    const eps = 0.12;\n    const pts = [];\n    for(let i=0;i<sampleN;i++){\n      for(let j=0;j<sampleN;j++){\n        const x = xMin + (xMax-xMin)*i/(sampleN-1);\n        const y = yMin + (yMax-yMin)*j/(sampleN-1);\n        if(trop(x,y) < eps) pts.push([x,y]);\n      }\n    }\n    return pts;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const d1 = +d1El.value, d2 = +d2El.value, eps = +epsEl.value;\n    d1V.textContent = 'd_1 = ' + d1;\n    d2V.textContent = 'd_2 = ' + d2;\n    epsV.textContent = 'ε = ' + eps.toFixed(2);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    const pad = 30;\n    const xMin=-3, xMax=3, yMin=-3, yMax=3;\n    const Xp = (x)=> pad + (W - 2*pad) * (x - xMin) / (xMax - xMin);\n    const Yp = (y)=> H - pad - (H - 2*pad) * (y - yMin) / (yMax - yMin);\n    // axes\n    svg.appendChild(SVG('line',{x1:pad,y1:Yp(0),x2:W-pad,y2:Yp(0),stroke:'var(--mute)',opacity:0.4}));\n    svg.appendChild(SVG('line',{x1:Xp(0),y1:pad,x2:Xp(0),y2:H-pad,stroke:'var(--mute)',opacity:0.4}));\n    // C1 (anchored at origin) — sample density depends on degree to avoid runaway\n    const N1 = 140;\n    const c1 = computeTropPoints(d1, 0, 0, N1);\n    for(const [x,y] of c1){\n      svg.appendChild(SVG('rect',{x:Xp(x)-1,y:Yp(y)-1,width:2,height:2,fill:'var(--yellow)'}));\n    }\n    // C2 translated by (eps, eps*0.7)\n    const sx = eps, sy = eps*0.7;\n    const c2 = computeTropPoints(d2, sx, sy, N1);\n    for(const [x,y] of c2){\n      svg.appendChild(SVG('rect',{x:Xp(x)-1,y:Yp(y)-1,width:2,height:2,fill:'var(--cyan)'}));\n    }\n    // intersection points: a point of c1 within tolerance of a point of c2\n    const tol = 0.07;\n    const intersections = [];\n    for(const [x,y] of c1){\n      for(const [x2,y2] of c2){\n        if(Math.abs(x-x2) < tol && Math.abs(y-y2) < tol){\n          intersections.push([(x+x2)/2,(y+y2)/2]);\n          break;\n        }\n      }\n    }\n    // cluster: collapse intersections within 0.25 of each other to one point\n    const clusters = [];\n    for(const p of intersections){\n      let merged = false;\n      for(const c of clusters){\n        if(Math.hypot(p[0]-c[0], p[1]-c[1]) < 0.25){\n          c[0] = (c[0]+p[0])/2; c[1] = (c[1]+p[1])/2; c[2]++;\n          merged = true; break;\n        }\n      }\n      if(!merged) clusters.push([p[0], p[1], 1]);\n    }\n    // mixed volume = d1*d2 (for plane curves). Display as ground truth.\n    for(const [x,y] of clusters){\n      svg.appendChild(SVG('circle',{cx:Xp(x),cy:Yp(y),r:6,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1.5}));\n    }\n    // legend\n    const lx = W - 180, ly = pad+8;\n    svg.appendChild(SVG('rect',{x:lx,y:ly,width:14,height:3,fill:'var(--yellow)'}));\n    const lt1 = SVG('text',{x:lx+18,y:ly+6,'font-size':11,fill:'var(--mute)'}); lt1.textContent='C_1 (deg '+d1+')'; svg.appendChild(lt1);\n    svg.appendChild(SVG('rect',{x:lx,y:ly+16,width:14,height:3,fill:'var(--cyan)'}));\n    const lt2 = SVG('text',{x:lx+18,y:ly+22,'font-size':11,fill:'var(--mute)'}); lt2.textContent='C_2 (deg '+d2+', shifted)'; svg.appendChild(lt2);\n    svg.appendChild(SVG('circle',{cx:lx+7,cy:ly+38,r:5,fill:'var(--pink)'}));\n    const lt3 = SVG('text',{x:lx+18,y:ly+42,'font-size':11,fill:'var(--mute)'}); lt3.textContent='intersection point'; svg.appendChild(lt3);\n    const expected = d1*d2;\n    out.innerHTML = '<strong>Mixed volume MV(Δ_'+d1+', Δ_'+d2+') = '+expected+'</strong> &nbsp; · &nbsp; visible cluster count: '+clusters.length+'.<br>'+\n      'Bernstein–Kushnirenko: a generic plane system of degrees ('+d1+', '+d2+') has '+expected+' solutions in (ℂ*)². ' +\n      (Math.abs(eps) < 0.15 ? 'At ε ≈ 0 the curves overlap and the naive count is unstable — slide ε to see the stable count.' : 'Stable count is '+expected+'; the visible-cluster count above approximates this from sampled points.');\n  }\n  d1El.addEventListener('input', draw);\n  d2El.addEventListener('input', draw);\n  epsEl.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-tq-meet",
+            "title": "In how many points do a line and a conic meet?",
+            "hint": "move the corner $(s,t)$ of the yellow line; blue: a conic; green: a common point that counts once; pink: one that counts twice",
+            "figure": "meet",
+            "controls": "<div class=\"row\"><label for=\"tq-s\">$s$</label><input id=\"tq-s\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"-2\" aria-label=\"The corner, to the right\"><span id=\"tq-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-t\">$t$</label><input id=\"tq-t\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"-3\" aria-label=\"The corner, upwards\"><span id=\"tq-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-trop-bezout"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>If the curves share a whole piece, or if one goes through a corner of the other, we move one of them a very little. Then we look where the common points go. By the balancing condition the result does not depend on the direction in which we move. This is called the <strong>stable intersection</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Tropical curves of degrees $d$ and $e$ have $de$ common points, if we count the stable intersection with multiplicity.</div>\n<p><strong>Idea of the proof.</strong> The union of both curves is a tropical curve too. Its triangle has sides of length $d+e$. The parts of this triangle are of three kinds: parts from the first curve, parts from the second, and one parallelogram for each crossing. The area of a parallelogram is the multiplicity. So the sum is <p style=\"text-align:center\">$\\displaystyle \\frac{(d+e)^2}2-\\frac{d^2}2-\\frac{e^2}2=de .$</p></p>\n<p>This works for other shapes too. Let $P$ and $Q$ be the convex polygons that belong to two polynomials $f$ and $g$. Each is the smallest convex set that contains all exponents $(i,j)$ of the terms.</p>\n<div class=\"ok\"><strong>Theorem (David Bernstein, Anatoli Kushnirenko 1975).</strong> For almost all complex coefficients the equations $f=g=0$ have exactly <p style=\"text-align:center\">$\\displaystyle \\mathrm{area}(P+Q)-\\mathrm{area}(P)-\\mathrm{area}(Q)$</p> solutions with $x,y\\ne0$. Here $P+Q$ is the set of all sums of a point in $P$ and a point in $Q$.</div>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bezout.html#mult\">Intersection multiplicity</a></li>\n    <li><a href=\"./bezout.html#statement\">Bézout theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-applications\">Tropical geometry</a> · Mikhalkin's correspondence and mirror symmetry</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -357,7 +216,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bezout.html#mult\">Intersection multiplicity</a></li>\n    <li><a href=\"./bezout.html#statement\">Bézout theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-applications\">Tropical geometry</a> · Counting curves with tropical drawings</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -366,25 +245,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trop-moduli\">\n<h2>5. Tropical moduli and Riemann–Roch</h2>\n\n<p>An <strong>abstract tropical curve</strong> is a metric graph $\\Gamma$: a finite graph whose edges have positive real lengths, possibly with infinite-length \"leaves\" carrying marked points. The <strong>genus</strong> of $\\Gamma$ is the first Betti number $g(\\Gamma) = |E| - |V| + 1$ — the number of independent cycles. For genus $g \\ge 2$ stable means every vertex of valence $\\le 2$ is removed (or has a positive genus weight). The set of stable tropical curves of genus $g$ with $n$ marks forms the <strong>tropical moduli space</strong> $M^{\\mathrm{trop}}_{g,n}$, a polyhedral complex of dimension $3g - 3 + n$ (matching $\\dim \\mathcal{M}_{g,n}$). It is the <em>skeleton</em> of the Berkovich analytification of $\\overline{\\mathcal{M}}_{g,n}$ — a recurring theme in non-archimedean / Berkovich geometry.</p>\n\n<p>The companion theorem is <strong>Baker–Norine Riemann–Roch</strong> on a metric graph $\\Gamma$ of genus $g$. Define a <em>divisor</em> $D = \\sum_v D(v)\\cdot v$ as a formal $\\mathbb{Z}$-linear combination of points on $\\Gamma$, and the rank $r(D)$ via the chip-firing game: $r(D) = \\max\\{r : \\forall E \\ge 0, \\deg E = r \\Rightarrow D - E \\text{ effective up to chip-firing}\\}$. Then:</p>\n<p style=\"text-align:center\">$r(D) - r(K_\\Gamma - D) \\;=\\; \\deg D \\,-\\, g \\,+\\, 1,$</p>\n<p>where $K_\\Gamma = \\sum_v (\\deg(v) - 2)\\,v$ is the canonical divisor of the graph. This is identical in form to the classical Riemann–Roch on a curve — and the two are linked by the analytification.</p>\n\n"
+          "html": "<section id=\"trop-moduli\">\n<h2>5. A game with coins</h2>\n<p>Now forget the plane and keep only the graph, with the lengths of its edges. This is an <strong>abstract tropical curve</strong>. It behaves in a surprising way like a <a href=\"./riemann-surfaces.html\">Riemann surface</a>. The genus is the number of independent loops: <p style=\"text-align:center\">$\\displaystyle g=\\text{edges}-\\text{vertices}+1 .$</p></p>\n<p>On a Riemann surface one studies <a href=\"./riemann-surfaces.html#divisors\">divisors</a>, which are points with whole numbers. Two divisors are equivalent if they differ by the zeros and poles of a function. On a graph a divisor is a number of coins at each place, and negative numbers are debts. A move is: one place pays one coin along each of its edges.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "tropic-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-chipfire",
-            "title": "Baker–Norine chip-firing",
-            "svgId": "svg-chipfire",
-            "svgViewBox": "0 0 720 320",
-            "svgWidthAttr": "720",
-            "svgHeightAttr": "320",
-            "svgTitle": "Metric graph with divisor (chip distribution) and per-vertex degree readout for Baker-Norine.",
-            "outputId": "out-chipfire",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"cf-graph\">graph:</label>\n    <select id=\"cf-graph\">\n      <option value=\"theta\">theta graph (g=2)</option>\n      <option value=\"banana3\" selected>3-banana (g=2)</option>\n      <option value=\"dumb\">dumbbell (g=2)</option>\n      <option value=\"k4\">$K_4$ (g=3)</option>\n    </select>\n    <button id=\"cf-reset\">reset</button>\n    <span class=\"small\">click a vertex to fire it (chips push to neighbours)</span>",
-            "hint": "pick a graph, fire chips, watch divisor rank update against $r(D) - r(K_\\Gamma - D) = \\deg D - g + 1$",
-            "scriptBodyLiteral": "(function(){\n  const sel = $('#cf-graph'), btn = $('#cf-reset'), svg = $('#svg-chipfire'), out = $('#out-chipfire');\n  if(!svg) return;\n  const W=720, H=320;\n  // Each graph: vertices and edges. Initial divisor is concentrated at v0.\n  function newGraph(){\n    const k = sel.value;\n    if(k==='theta'){\n      return {\n        verts:[{id:'a',x:240,y:160},{id:'b',x:480,y:160}],\n        edges:[['a','b'],['a','b'],['a','b']],\n        g:2\n      };\n    }\n    if(k==='banana3'){\n      return {\n        verts:[{id:'a',x:200,y:160},{id:'b',x:520,y:160}],\n        edges:[['a','b'],['a','b'],['a','b']],\n        g:2\n      };\n    }\n    if(k==='dumb'){\n      return {\n        verts:[{id:'a',x:200,y:160},{id:'b',x:520,y:160}],\n        edges:[['a','a'],['a','b'],['b','b']],\n        g:2\n      };\n    }\n    if(k==='k4'){\n      return {\n        verts:[{id:'a',x:240,y:80},{id:'b',x:520,y:80},{id:'c',x:240,y:240},{id:'d',x:520,y:240}],\n        edges:[['a','b'],['a','c'],['a','d'],['b','c'],['b','d'],['c','d']],\n        g:3\n      };\n    }\n  }\n  let G = newGraph();\n  // chip distribution\n  function freshD(){\n    const D = {};\n    for(const v of G.verts) D[v.id] = 0;\n    D[G.verts[0].id] = 4; // initial divisor: 4 chips on first vertex\n    return D;\n  }\n  let D = freshD();\n  function deg(id){\n    let n = 0;\n    for(const [a,b] of G.edges){\n      if(a===id) n += (a===b? 2 : 1);\n      else if(b===id) n += 1;\n    }\n    return n;\n  }\n  function fire(id){\n    const ne = [];\n    for(const [a,b] of G.edges){\n      if(a===id && b!==id) ne.push(b);\n      else if(b===id && a!==id) ne.push(a);\n      else if(a===id && b===id) {} // self-loop: contributes to degree but firing self-loop is a no-op\n    }\n    if(ne.length===0) return;\n    D[id] -= ne.length;\n    for(const n of ne) D[n] += 1;\n    redraw();\n  }\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // edges (curve double/triple edges)\n    const counts = {};\n    for(const [a,b] of G.edges){\n      const k = [a,b].sort().join('|');\n      counts[k] = (counts[k]||0)+1;\n    }\n    const drawn = {};\n    for(const [a,b] of G.edges){\n      if(a===b){\n        // self-loop\n        const v = G.verts.find(v=>v.id===a);\n        const dx = a==='a' ? -1 : 1;\n        svg.appendChild(SVG('path',{d:`M${v.x+dx*18} ${v.y-10} C ${v.x+dx*70} ${v.y-90}, ${v.x+dx*70} ${v.y+90}, ${v.x+dx*18} ${v.y+10}`,fill:'none',stroke:'var(--blue)','stroke-width':1.6}));\n        continue;\n      }\n      const k = [a,b].sort().join('|');\n      drawn[k] = (drawn[k]||0)+1;\n      const idx = drawn[k]-1;\n      const v1 = G.verts.find(v=>v.id===a);\n      const v2 = G.verts.find(v=>v.id===b);\n      const total = counts[k];\n      const offset = (idx - (total-1)/2) * 28;\n      const mx = (v1.x+v2.x)/2, my = (v1.y+v2.y)/2;\n      const dx = v2.x - v1.x, dy = v2.y - v1.y;\n      const L = Math.hypot(dx,dy);\n      const nx = -dy/L, ny = dx/L;\n      const cx = mx + nx*offset, cy = my + ny*offset;\n      svg.appendChild(SVG('path',{d:`M${v1.x} ${v1.y} Q ${cx} ${cy} ${v2.x} ${v2.y}`,fill:'none',stroke:'var(--blue)','stroke-width':1.6}));\n    }\n    // vertices with chips\n    for(const v of G.verts){\n      const chips = D[v.id];\n      const isNeg = chips < 0;\n      const fill = isNeg ? 'var(--pink)' : (chips > 0 ? 'var(--yellow)' : 'var(--panel)');\n      const stroke = isNeg ? 'var(--pink)' : 'var(--ink)';\n      const c = SVG('circle',{cx:v.x,cy:v.y,r:24,fill,stroke,'stroke-width':2});\n      c.style.cursor = 'pointer';\n      c.dataset.id = v.id;\n      c.addEventListener('click',()=>fire(v.id));\n      svg.appendChild(c);\n      const tt = SVG('text',{x:v.x,y:v.y+5,'text-anchor':'middle','font-size':14,fill:isNeg||chips>0?'var(--on-accent)':'var(--ink)','font-weight':600});\n      tt.textContent = chips; svg.appendChild(tt);\n      const lab = SVG('text',{x:v.x,y:v.y+44,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      lab.textContent = v.id+'  (deg '+deg(v.id)+')'; svg.appendChild(lab);\n    }\n    // readout\n    const totalDeg = Object.values(D).reduce((a,b)=>a+b,0);\n    const g = G.g;\n    // canonical divisor: K(v) = deg(v) - 2\n    const K = {};\n    for(const v of G.verts) K[v.id] = deg(v.id) - 2;\n    const degK = Object.values(K).reduce((a,b)=>a+b,0); // = 2g - 2\n    const Kminus = {}; for(const k in K) Kminus[k] = K[k] - D[k];\n    const RR = totalDeg - g + 1;\n    const lines = [];\n    lines.push(`Divisor D: ${G.verts.map(v=>v.id+'→'+D[v.id]).join(', ')}.   deg D = ${totalDeg}.`);\n    lines.push(`Genus g = ${g}.   deg K_Γ = 2g − 2 = ${degK}.`);\n    lines.push(`Riemann–Roch identity: r(D) − r(K_Γ − D) = deg D − g + 1 = ${totalDeg} − ${g} + 1 = ${RR}.`);\n    lines.push(`(rank computation skipped — Baker–Norine guarantees the identity holds for any divisor reached by chip-firing.)`);\n    out.innerHTML = lines.join('<br>');\n  }\n  sel.addEventListener('change', ()=>{ G = newGraph(); D = freshD(); redraw(); });\n  btn.addEventListener('click', ()=>{ D = freshD(); redraw(); });\n  redraw();\n})();"
+            "widgetId": "w-tq-coins",
+            "title": "Can everybody get out of debt?",
+            "hint": "choose a start, then press a place: it sends one coin along each of its roads; green: no debt; pink: a debt",
+            "figure": "coins",
+            "controls": "<div class=\"row\" id=\"tq-g\" role=\"group\" aria-label=\"The start\"><span class=\"small\">start</span><button type=\"button\" data-v=\"1\">I</button><button type=\"button\" data-v=\"2\">II</button><button type=\"button\" data-v=\"3\">III</button></div><div class=\"row\" id=\"tq-v\" role=\"group\" aria-label=\"Which place pays\"><span class=\"small\">who pays?</span><button type=\"button\" data-v=\"0\">$A$</button><button type=\"button\" data-v=\"1\">$B$</button><button type=\"button\" data-v=\"2\">$C$</button><button type=\"button\" data-v=\"3\">$D$</button></div>"
           }
         },
         {
@@ -392,12 +267,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-chipfire"
+          "type": "raw",
+          "html": "<p>This graph has $5-4+1=2$ loops, so $g=2$. The sum of the coins never changes. We call it the degree of the divisor.</p>\n<p>For a divisor $D$ let $r(D)$ say how well it does. If the debts cannot be removed, $r(D)=-1$. Otherwise $r(D)$ is the largest number $r$ with this property: if somebody takes away any $r$ coins, the debts that appear can still be removed. Let $K$ be the divisor with <p style=\"text-align:center\">$\\displaystyle K(v)=(\\text{number of edges at }v)-2 .$</p></p>\n<div class=\"ok\"><strong>Theorem (Matthew Baker and Serguei Norine, 2007).</strong> For every divisor $D$ on a connected graph of genus $g$ <p style=\"text-align:center\">$\\displaystyle r(D)-r(K-D)=\\deg D+1-g .$</p></div>\n<p>This is exactly the formula of Riemann and Roch. One consequence: if the sum is at least $g$, then $r(D)\\ge0$, and everybody can get out of debt. For smaller sums it depends on the start, as we have seen.</p>\n<p>The theorem holds for graphs with lengths too. Then coins may also lie inside an edge. And it gives information about ordinary curves: if a curve becomes a graph in a limit, its divisors cannot do better than their shadows. In 2012 four mathematicians found a new proof of a famous theorem of Brill, Noether, Griffiths and Harris in this way, with a chain of loops.</p>\n<p><strong>A space of graphs.</strong> The abstract tropical curves of genus $g\\ge2$ form a space $M_g^{\\mathrm{trop}}$. If each vertex has three edges, there are $3g-3$ edges. Their lengths are the coordinates. The space $M_g$ of <a href=\"./moduli-spaces.html#higher\">ordinary curves</a> has the same number of complex dimensions. Melody Chan, Søren Galatius and Sam Payne used this in 2021 to find many new holes in $M_g$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two corollaries are immediate. First, since chip-firing equivalence is a finite computation on a finite graph, divisor classes on $\\Gamma$ are computable — making Baker–Norine an algorithmic Riemann–Roch. Second, by analytification, the picture lifts back to algebraic curves: a smooth projective curve $C$ over a non-archimedean field has a skeleton $\\mathrm{Sk}(C^{\\mathrm{an}})$ that is a metric graph of the same genus, and ranks of divisors are bounded above by their tropical counterparts (the <em>specialization inequality</em>).</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -410,7 +285,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -419,57 +302,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trop-applications\">\n<h2>6. Mikhalkin's correspondence and mirror symmetry</h2>\n\n<p>The signature accomplishment of tropical geometry is <strong>Mikhalkin's correspondence theorem</strong> (2005): the number of complex algebraic curves of degree $d$ and geometric genus $g$ in $\\mathbb{P}^2$ passing through $3d - 1 + g$ generic points equals the number of tropical curves of the same combinatorial type passing through the tropicalized points, weighted by an explicit lattice multiplicity. Concretely, for genus zero,</p>\n<p style=\"text-align:center\">$N_d \\;=\\; \\sum_{\\substack{T \\text{ trop. curve through} \\\\ 3d-1 \\text{ generic points}}} \\mu(T),$</p>\n<p>where $\\mu(T) = \\prod_{v} \\mathrm{mult}(v)$ is the product over trivalent vertices of $|\\det(u_1, u_2)|$ (any two of the three primitive outgoing directions; the absolute value makes the count orientation-independent). For $d=1$ there is one tropical line through any 2 points: $N_1 = 1$. For $d=2$ there are tropical conics through any $5$ generic points, total weight $1$: $N_2 = 1$. For $d=3,4$: $N_3 = 12, N_4 = 620$. The combinatorial computation tracks the holomorphic count exactly.</p>\n\n"
+          "html": "<section id=\"trop-applications\">\n<h2>6. Counting curves with drawings</h2>\n<p>How many rational curves of degree $d$ go through $3d-1$ points in the plane? Here rational means: the curve can be parametrized by the projective line. Through $2$ points there is one line, through $5$ points one conic. For cubics and $8$ points the answer is $12$. The general answer was found only in 1994, when Maxim Kontsevich gave a recursion for these numbers $N_d$.</p>\n<p>Can we draw the curves and count them? Each tropical curve must count as often as there are complex curves above it. This number is a product over the corners.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "tropic-planes",
           "params": {
-            "widgetId": "w-mikhalkin",
-            "title": "Mikhalkin counts $N_d$",
-            "hint": "slide $d$ — see required points $3d-1$ and the GW count $N_d$ from the tropical sum",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "mk-d",
-                "label": "degree $d$",
-                "min": 1,
-                "max": 4,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "mk-d-val",
-                "text": "d = 2"
-              }
-            ],
-            "svg": {
-              "id": "svg-mikh",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Bar chart of genus-0 Gromov-Witten invariants N_d of P^2 vs degree d."
-            },
-            "readout": {
-              "id": "out-mikh"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#svg-mikh'), out = $('#out-mikh');\n  if(!svg) return;\n  const dEl = $('#mk-d'), dV = $('#mk-d-val');\n  const W=720, H=280;\n  // Genus-0 GW invariants of P^2 (Kontsevich's recursive formula): N_1=1, N_2=1, N_3=12, N_4=620.\n  const N = {1:1, 2:1, 3:12, 4:620};\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const d = +dEl.value;\n    dV.textContent = 'd = ' + d;\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // bar chart: log scale of N_d\n    const ds = [1,2,3,4];\n    const Nmax = Math.log10(N[4]+10);\n    const padL = 70, padB = 60, padT = 40;\n    const cw = (W - padL - 50) / ds.length;\n    for(let i=0;i<ds.length;i++){\n      const di = ds[i];\n      const Ni = N[di];\n      const h = (Math.log10(Ni+1)/Nmax)*(H - padT - padB);\n      const x = padL + i*cw + 20;\n      const y = H - padB - h;\n      const fill = (di===d) ? 'var(--yellow)' : 'var(--violet)';\n      svg.appendChild(SVG('rect',{x,y,width:cw-30,height:h,fill,stroke:'var(--ink)','stroke-width': di===d ? 2 : 1}));\n      const lab = SVG('text',{x:x+(cw-30)/2,y:H-padB+18,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n      lab.textContent = 'd = '+di; svg.appendChild(lab);\n      const need = 3*di - 1;\n      const lab2 = SVG('text',{x:x+(cw-30)/2,y:H-padB+34,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      lab2.textContent = '('+need+' pts)'; svg.appendChild(lab2);\n      const labN = SVG('text',{x:x+(cw-30)/2,y:y-8,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n      labN.textContent = 'N = '+Ni; svg.appendChild(labN);\n    }\n    // header\n    const hdr = SVG('text',{x:W/2,y:24,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    hdr.textContent = 'Genus-0 GW invariants N_d of ℙ² (log-height bars)'; svg.appendChild(hdr);\n    // axis\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-30,y2:H-padB,stroke:'var(--mute)'}));\n    out.innerHTML = '<strong>Degree '+d+':</strong> '+(3*d-1)+' generic points required; N_'+d+' = '+N[d]+'.<br>'+\n      'Mikhalkin: N_d = Σ μ(T) over rational tropical curves of degree d through the tropicalized points.<br>'+\n      'For d='+d+', the matching tropical sum reproduces N_'+d+' exactly. Kontsevich\\'s recursion gives N_5 = 87304, N_6 = 26312976, …';\n  }\n  dEl.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-tq-corner",
+            "title": "How much does a corner count?",
+            "hint": "choose the vectors $(a,b)$, blue, and $(c,d)$, yellow; the third one, green, is determined by the balancing condition; right: the triangle whose sides are these vectors, turned by $90^\\circ$; thick arrows have a weight larger than $1$",
+            "figure": "corner",
+            "controls": "<div class=\"row\"><label for=\"tq-e\">$a$</label><input id=\"tq-e\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"First vector, to the right\"><span id=\"tq-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-f\">$b$</label><input id=\"tq-f\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"First vector, upwards\"><span id=\"tq-f-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-h\">$c$</label><input id=\"tq-h\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"Second vector, to the right\"><span id=\"tq-h-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tq-k\">$d$</label><input id=\"tq-k\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"Second vector, upwards\"><span id=\"tq-k-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mikhalkin"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Beyond the plane, tropical methods compute Gromov–Witten invariants of toric surfaces, Hurwitz numbers, and double-Hurwitz numbers; the Cavalieri–Johnson–Markwig formulas express $\\psi$-class intersections on $\\overline{\\mathcal{M}}_{g,n}$ as tropical sums.</p>\n\n<h3>Mirror symmetry: the SYZ picture</h3>\n<p><strong>Strominger–Yau–Zaslow</strong> (1996) proposed that mirror symmetry between Calabi–Yau pairs $(X, X^\\vee)$ is fiberwise T-duality: $X \\to B$ and $X^\\vee \\to B$ are special-Lagrangian torus fibrations over the same base $B$, and the mirror operation swaps each torus $T^n \\subset X$ with its dual $\\hat T^n \\subset X^\\vee$. The base $B$ is an integral affine manifold — the data of such a base is exactly the tropical building block. Singularities of the affine structure correspond to singular fibers (focus-focus points), and the <strong>Gross–Siebert program</strong> reconstructs the full Calabi–Yau pair from the pair (tropical base, singular locus) by a degeneration / scattering algorithm.</p>\n\n<h3>Outside enumerative geometry</h3>\n<p>Tropical mathematics applies broadly:</p>\n<ul>\n  <li><strong>Phylogenetics.</strong> The Billera–Holmes–Vogtmann space of phylogenetic trees on $n$ taxa is a fan in tropical projective space — the metric on tree space is the tropical metric. Speyer–Sturmfels identify it with the tropical Grassmannian $\\mathrm{Gr}(2,n)^{\\mathrm{trop}}$.</li>\n  <li><strong>Combinatorial optimization.</strong> Shortest-path algorithms, scheduling, and certain economic equilibria are computed in $(\\min,+)$ algebra; the Bellman–Ford and Floyd–Warshall recurrences are literally min-plus matrix powers, and dynamic programming is tropical linear algebra in disguise.</li>\n  <li><strong>Auctions and matching markets.</strong> Tropical methods underpin equilibrium analysis of multi-unit auctions (Baldwin–Klemperer, &ldquo;Understanding preferences,&rdquo; <em>Econometrica</em> 2019).</li>\n</ul>\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Let a corner have three edges. Two of them have the directions $u,v$, already multiplied by their weights. The multiplicity of the corner is $|\\det(u,v)|$. By the balancing condition it does not matter which two we take. The multiplicity of a curve is the product over all corners with three edges.</div>\n<div class=\"ok\"><strong>Theorem (Grigory Mikhalkin, 2005).</strong> Take $3d-1$ points in the plane in general position. The number of tropical rational curves of degree $d$ through them, counted with multiplicity, is the number $N_d$ of complex curves.</div>\n<p>For $d=3$ and $8$ points there are often nine such drawings: eight count once, and one has an edge of weight $2$ and counts $4$ times. For other positions there are ten: nine count once, and one counts $3$ times. In both cases the sum is $12$. The next numbers are $N_4=620$ and $N_5=87304$.</p>\n<p>The theorem also holds for curves of genus $g$ through $3d-1+g$ points, and Mikhalkin gave a method to find all drawings with paths in the triangle. Takeo Nishinou and Bernd Siebert extended the count of rational curves to <a href=\"./toric-varieties.html\">toric varieties</a> of higher dimension in 2006. But in space not every balanced graph is the shadow of a curve. To decide which ones are is difficult.</p>\n<p><strong>Mirror symmetry.</strong> In the picture of <a href=\"./mirror-symmetry.html#syz\">Strominger, Yau and Zaslow</a> a Calabi–Yau space is a family of tori over a base. If the tori become small, the holomorphic curves become tropical curves in the base. Mark Gross and Siebert use this to build the mirror space from drawings of this kind.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mirror-symmetry.html#gw\">A-model: Gromov–Witten invariants</a></li>\n    <li><a href=\"./mirror-symmetry.html#syz\">Strominger–Yau–Zaslow fibrations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mirror-symmetry.html#gw\">Counting rational curves</a></li>\n    <li><a href=\"./mirror-symmetry.html#syz\">Dual torus fibrations (Strominger–Yau–Zaslow)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -478,7 +342,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -487,7 +359,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Tropical geometry is a young field with active frontiers: tropical foundations (matroids, semiring schemes), tropical Hodge theory (Itenberg–Katzarkov–Mikhalkin–Zharkov), and tropical compactifications of algebraic moduli. Many basic questions remain open, such as a complete characterisation of liftable tropical curves in higher genus, and a tropical analog of <a href=\"./hodge-theory.html#hodge-conjecture\" data-auto-inline-link=\"1\" data-concept-id=\"hodge-conjecture\" data-blurb=\"Hodge classes are rational classes of type $(p,p)$. The conjecture says that they all come from subvarieties, with rational coefficients. It is known for $H^2$ and for dimension at most $3$.\">the Hodge conjecture</a>.</p>\n\n<ul>\n<li><a href=\"./algebraic-curves-higher-genus.html#riemann-roch\">Higher-genus algebraic curves — Riemann–Roch on a curve</a> — the classical theorem whose tropical mirror is Baker–Norine on metric graphs.</li>\n<li><a href=\"./bezout.html\">Bézout's theorem</a> — the projective intersection count whose tropicalisation is the mixed-volume formula on Newton polytopes.</li>\n<li><a href=\"./toric-varieties.html\">Toric varieties</a> — every fan in $\\mathbb{R}^n$ defines a toric variety; tropicalisations are fans, so toric geometry and tropical geometry share their combinatorial spine.</li>\n<li><a href=\"./mirror-symmetry.html\">Mirror symmetry</a> — Gross–Siebert reconstruction and the SYZ fibration are inherently tropical / integral-affine objects.</li>\n<li><a href=\"./moduli-spaces.html\">Moduli spaces</a> — $M^{\\mathrm{trop}}_{g,n}$ is the Berkovich skeleton of $\\overline{\\mathcal{M}}_{g,n}$; the tropical side is the ridiculously cheap combinatorial probe of the algebraic moduli.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./donaldson-thomas-and-gw-invariants.html#gw-invariants\">Gromov–Witten invariants</a> count curves in general; the numbers $N_d$ are an example.</li>\n<li><a href=\"./polytopes-and-ehrhart.html\">Polytopes</a> and the ways to cut them are the second half of each tropical picture.</li>\n<li><strong>Shortest ways:</strong> write the lengths of roads in a matrix, and multiply matrices with $\\min$ and $+$. The powers give the lengths of the shortest ways with a given number of steps.</li>\n<li><strong>Family trees:</strong> David Speyer and Bernd Sturmfels showed in 2004 that the distances in trees are a tropical version of a Grassmannian.</li>\n<li><strong>Neural networks:</strong> a network whose units calculate $\\max(0,x)$, with whole-number weights, is a difference of two tropical polynomials, with $\\max$ in place of $\\min$.</li>\n</ul>\n</section>"
         }
       ]
     }
