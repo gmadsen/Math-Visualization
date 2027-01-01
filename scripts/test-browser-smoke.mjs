@@ -2004,6 +2004,16 @@ const PAGES = [
     quiz: 'iw-cyclotomic',
   },
   {
+    // Donaldson–Thomas and Gromov–Witten invariants, on the teaching patterns.
+    page: 'donaldson-thomas-and-gw-invariants.html',
+    interact: [
+      { widget: 'w-qv-signs', range: '#qv-a' },
+      { widget: 'w-qv-covers', range: '#qv-n' },
+      { widget: 'w-qv-series', range: '#qv-v' },
+    ],
+    quiz: 'dtgw-moduli-ideal-sheaves',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
