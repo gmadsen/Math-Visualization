@@ -57,6 +57,17 @@ export function auditFixtureSvg(svg, { requireCleanLabels = false, labelPlacemen
   if (/#[0-9a-f]{3,8}\b/i.test(svg)) {
     issues.push('hardcoded hex color literal found in fixture SVG (use theme tokens)');
   }
+  for (const m of svg.matchAll(/<rect\b([^>]*)>/gi)) {
+    const attrs = m[1];
+    const wm = attrs.match(/\bwidth="([^"]+)"/i);
+    const hm = attrs.match(/\bheight="([^"]+)"/i);
+    const rw = wm ? Number(wm[1]) : 1;
+    const rh = hm ? Number(hm[1]) : 1;
+    if (!Number.isFinite(rw) || !Number.isFinite(rh) || rw <= 0 || rh <= 0) {
+      issues.push(`non-positive <rect> dimensions (width=${wm?.[1]}, height=${hm?.[1]})`);
+      break;
+    }
+  }
   if (labelPlacements && frame) {
     const placed = Object.entries(labelPlacements);
     for (const [id, p] of placed) {
@@ -211,30 +222,44 @@ function renderPlaneSceneFixture(stressCase, w) {
   return { svg, width: w, height: h, issues: auditFixtureSvg(svg) };
 }
 
+/** Shift a plotFrame's pixel geometry by (dx, dy). */
+function translateChart(chart, dx, dy) {
+  const shift = ([x, y]) => [x + dx, y + dy];
+  return {
+    ...chart,
+    plot: { ...chart.plot, x: chart.plot.x + dx, y: chart.plot.y + dy },
+    px: (x, y) => shift(chart.px(x, y)),
+    spines: chart.spines.map(([a, b]) => [shift(a), shift(b)]),
+    ticks: chart.ticks.map(([a, b]) => [shift(a), shift(b)]),
+    tickLabels: chart.tickLabels.map((t) => ({
+      ...t,
+      cx: t.cx + dx,
+      cy: t.cy + dy,
+      box: { ...t.box, x: t.box.x + dx, y: t.box.y + dy },
+    })),
+  };
+}
+
 /** Family 3: Multi-chart panels (`js/figures/panels.mjs` scene contract + `staticPanels`). */
 function renderPanelsSceneFixture(stressCase, w) {
   const stacked = w < 480;
   const h = stacked ? 380 : 250;
   const charts = stacked
     ? [
-      plotFrame({ w, h: 180, pad: { left: 36, right: 14, top: 22, bottom: 26 }, x: [-2, 2], y: [-2, 2], tickPx: 10, measure: measureText }),
-      plotFrame({ w, h: 180, pad: { left: 36, right: 14, top: 204, bottom: 24 }, x: [-2, 2], y: [-2, 2], tickPx: 10, measure: measureText }),
+      plotFrame({ w, h: 185, pad: { left: 36, right: 14, top: 22, bottom: 26 }, x: [-2, 2], y: [-2, 2], tickPx: 10, measure: measureText }),
+      translateChart(
+        plotFrame({ w, h: 185, pad: { left: 36, right: 14, top: 22, bottom: 26 }, x: [-2, 2], y: [-2, 2], tickPx: 10, measure: measureText }),
+        0,
+        195,
+      ),
     ]
     : [
       plotFrame({ w: w / 2, h, pad: { left: 36, right: 14, top: 22, bottom: 28 }, x: [-2, 2], y: [-2, 2], tickPx: 10, measure: measureText }),
-      (() => {
-        const right = plotFrame({ w: w / 2, h, pad: { left: 36, right: 14, top: 22, bottom: 28 }, x: [-2, 2], y: [-2, 2], tickPx: 10, measure: measureText });
-        const dx = w / 2;
-        const shift = ([x, y]) => [x + dx, y];
-        return {
-          ...right,
-          plot: { ...right.plot, x: right.plot.x + dx },
-          px: (x, y) => shift(right.px(x, y)),
-          spines: right.spines.map(([a, b]) => [shift(a), shift(b)]),
-          ticks: right.ticks.map(([a, b]) => [shift(a), shift(b)]),
-          tickLabels: right.tickLabels.map((t) => ({ ...t, cx: t.cx + dx, box: { ...t.box, x: t.box.x + dx } })),
-        };
-      })(),
+      translateChart(
+        plotFrame({ w: w / 2, h, pad: { left: 36, right: 14, top: 22, bottom: 28 }, x: [-2, 2], y: [-2, 2], tickPx: 10, measure: measureText }),
+        w / 2,
+        0,
+      ),
     ];
 
   const dots = [];
@@ -394,10 +419,11 @@ export function formatFixtureMarkdown(report) {
 
 /** Render a self-contained offline HTML review gallery with dark/light/contrast + grayscale toggles. */
 export function renderFixtureGalleryHtml(report) {
+  const maxWidth = Math.max(360, ...report.results.map((r) => r.width));
   const cards = report.results.map((r) => `
     <article class="card" data-family="${escapeHtml(r.family)}" data-case="${escapeHtml(r.stressCase)}">
       <header><strong>${escapeHtml(r.family)}</strong> · <code>${escapeHtml(r.stressCase)}</code> · ${r.width}×${r.height}px</header>
-      <div class="frame" style="max-width:${r.width}px">${r.svg}</div>
+      <div class="frame"><div class="frame-stage" style="width:${r.width}px;min-width:${r.width}px">${r.svg}</div></div>
       <footer>${r.issues.length ? `Issues: ${escapeHtml(r.issues.join('; '))}` : 'Clean'}</footer>
     </article>`).join('\n');
 
@@ -415,11 +441,12 @@ export function renderFixtureGalleryHtml(report) {
   body { margin:0; padding:1.25rem; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,sans-serif; }
   .bar { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-bottom:1.2rem; }
   .bar button { background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:.35rem .7rem; cursor:pointer; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1rem; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:.75rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%, ${maxWidth + 32}px),1fr)); gap:1rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:.75rem; min-width:0; }
   .card header { margin-bottom:.5rem; font-size:.9rem; }
   .card footer { margin-top:.45rem; font-size:.82rem; color:var(--mute); }
-  .frame svg { display:block; width:100%; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:4px; }
+  .frame { overflow-x:auto; }
+  .frame-stage svg { display:block; width:100%; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:4px; }
 </style>
 </head>
 <body>

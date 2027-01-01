@@ -34,11 +34,12 @@ test('renderFixtureGalleryHtml produces a self-contained offline gallery with th
   assert.match(html, /data-gray/);
   assert.match(html, /data-family="plane-scene"/);
   assert.match(html, /data-case="degenerate"/);
+  assert.match(html, /width:640px;min-width:640px/);
   assert.ok(!/https?:\/\//i.test(html), 'offline gallery must contain zero external URLs');
 });
 
-test('auditFixtureSvg rejects NaN coordinates, invalid viewBox, hardcoded hex literals, and overlapping ordinary labels', () => {
-  const badSvg = '<svg viewBox="0 0 0 100"><circle cx="NaN" cy="20" r="5" fill="#ff0000"/></svg>';
+test('auditFixtureSvg rejects NaN coordinates, invalid viewBox, non-positive rects, hardcoded hex literals, and overlapping ordinary labels', () => {
+  const badSvg = '<svg viewBox="0 0 0 100"><clipPath id="c"><rect x="0" y="200" width="100" height="-48"/></clipPath><circle cx="NaN" cy="20" r="5" fill="#ff0000"/></svg>';
   const issues = auditFixtureSvg(badSvg, {
     requireCleanLabels: true,
     frame: { x: 0, y: 0, w: 200, h: 100 },
@@ -50,6 +51,7 @@ test('auditFixtureSvg rejects NaN coordinates, invalid viewBox, hardcoded hex li
   const joined = issues.join('\n');
   assert.match(joined, /non-finite coordinate/);
   assert.match(joined, /invalid viewBox/);
+  assert.match(joined, /non-positive <rect> dimensions/);
   assert.match(joined, /hardcoded hex color/);
   assert.match(joined, /conflict-free/);
   assert.match(joined, /overlap/);
