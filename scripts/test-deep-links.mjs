@@ -102,16 +102,21 @@ test('validateDeepLinks passes on a clean fixture with working redirect files (i
   }
 });
 
-test('validateDeepLinks refuses to certify migration links lacking a redirect file or runtime fragment mapping', () => {
+test('validateDeepLinks refuses to certify migration links lacking a redirect file, prefix-mismatched redirects, or missing runtime fragment mappings', () => {
   const dir = makeFixture((write) => {
     write('concepts/migrations.json', JSON.stringify({
       version: 1,
-      pages: { 'ghost-old.html': 'alpha.html' },
+      pages: {
+        'ghost-old.html': 'alpha.html',
+        'prefix-old.html': 'alpha.html',
+      },
       fragments: { 'alpha.html#old-intro': '#intro' },
       concepts: {},
     }));
+    write('prefix-old.html', '<!doctype html><html><head><script>location.replace("./alpha.html-missing" + location.search + location.hash);</script></head><body><a href="./alpha.html-missing">Wrong</a></body></html>');
     write('index.html', '<!doctype html><html><body>' +
       '<a href="./ghost-old.html">Missing redirect</a>' +
+      '<a href="./prefix-old.html#intro">Prefix mismatch</a>' +
       '<a href="./alpha.html#old-intro">No runtime map</a>' +
       '</body></html>');
   });
@@ -119,6 +124,7 @@ test('validateDeepLinks refuses to certify migration links lacking a redirect fi
     const res = validateDeepLinks(dir);
     const joined = res.errors.join('\n');
     assert.match(joined, /migrations\.pages: legacy page "ghost-old\.html" has no redirect file on disk/);
+    assert.match(joined, /migrations\.pages: "prefix-old\.html" exists on disk but does not redirect to "alpha\.html"/);
     assert.match(joined, /targets missing page "ghost-old\.html"/);
     assert.match(joined, /relies on migrations\.fragments\["alpha\.html#old-intro"\].*does not load that fragment migration at runtime/);
   } finally {

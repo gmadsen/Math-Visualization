@@ -164,7 +164,7 @@ function splitFragmentSpec(spec, fallbackPage = null) {
 function checkRedirectHtml(html, expectedTarget) {
   const cleanTarget = expectedTarget.replace(/^\.\//, '');
   const escaped = cleanTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const hasTarget = new RegExp(`(?:href|url=|location\\.replace\\(\\s*['"])(?:\\.\\/)?${escaped}`, 'i').test(html);
+  const hasTarget = new RegExp(`(?:href\\s*=\\s*['"]|url=|location\\.replace\\(\\s*['"])(?:\\.\\/)?${escaped}(?=['"?#\\s>])`, 'i').test(html);
   const preservesHash = /location\.search\s*\+\s*location\.hash|location\.hash/.test(html);
   return { hasTarget, preservesHash };
 }
