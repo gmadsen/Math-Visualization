@@ -279,7 +279,8 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     const to = toRaw.replace(/^\.\//, '');
     pageAliases[from] = to;
   }
-  const validPageAliases = {};
+  const validHop = new Set();
+  const resolvedPageTarget = new Map();
   const siteBase = isBuiltSite ? rootDir : repoRoot;
   for (const from of Object.keys(pageAliases)) {
     const res = resolveAlias(pageAliases, from);
@@ -287,27 +288,37 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       errors.push(`migrations.pages: cycle detected (${res.chain.join(' -> ')})`);
       continue;
     }
+    resolvedPageTarget.set(from, res);
     let bad = false;
     if (!pageMap.has(res.target)) {
       errors.push(`migrations.pages: "${from}" resolves to missing target page "${res.target}"`);
       bad = true;
     }
+    const immediateTarget = pageAliases[from];
     const redirectPath = join(siteBase, from);
     if (!existsSync(redirectPath)) {
       errors.push(`migrations.pages: legacy page "${from}" has no redirect file on disk`);
       bad = true;
     } else {
       const redirectHtml = readFileSync(redirectPath, 'utf8');
-      const { hasTarget, preservesHash } = checkRedirectHtml(redirectHtml, res.target);
-      if (!hasTarget) {
-        errors.push(`migrations.pages: "${from}" exists on disk but does not redirect to "${res.target}"`);
+      const nextHop = checkRedirectHtml(redirectHtml, immediateTarget);
+      const finalHop = immediateTarget === res.target ? nextHop : checkRedirectHtml(redirectHtml, res.target);
+      const matched = nextHop.hasTarget ? nextHop : finalHop;
+      if (!matched.hasTarget) {
+        const expected = immediateTarget === res.target ? `"${res.target}"` : `"${immediateTarget}" (or "${res.target}")`;
+        errors.push(`migrations.pages: "${from}" exists on disk but does not redirect to ${expected}`);
         bad = true;
-      } else if (!preservesHash) {
+      } else if (!matched.preservesHash) {
         errors.push(`migrations.pages: redirect file "${from}" does not preserve query/fragment`);
         bad = true;
       }
     }
-    if (!bad) validPageAliases[from] = res.target;
+    if (!bad) validHop.add(from);
+  }
+  const validPageAliases = {};
+  for (const [from, res] of resolvedPageTarget) {
+    const hops = res.chain.slice(0, -1);
+    if (hops.every((h) => validHop.has(h))) validPageAliases[from] = res.target;
   }
 
   // Normalize migrations.fragments and validate
