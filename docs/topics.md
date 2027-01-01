@@ -214,7 +214,7 @@
 - [Algebraic spaces](https://gmadsen.github.io/Math-Visualization/algebraic-spaces.html) — étale equivalence relations, the rung between schemes and DM stacks
 - [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — Orbits with symmetries, gluing families, $BG$, quotient stacks, $\mathcal{M}_{1,1}$ and its weighted count
 - [Intersection theory & Chow groups](https://gmadsen.github.io/Math-Visualization/intersection-theory-chow.html) — cycles modulo rational equivalence, Chow ring of $\mathbb{P}^n$, Chern classes, GRR
-- [Group schemes](https://gmadsen.github.io/Math-Visualization/group-schemes.html) — $\mathbb{G}_a, \mathbb{G}_m, \mu_n, \alpha_p$, Hopf algebras, étale-vs-connected, $\mathrm{Lie}(G)$, torsors
+- [Group schemes](https://gmadsen.github.io/Math-Visualization/group-schemes.html) — one equation, many groups: $\mu_n$ and $\alpha_p$ in characteristic $p$, Hopf algebras and duality, étale and connected parts, tangent directions, torsors
 - [The étale fundamental group](https://gmadsen.github.io/Math-Visualization/etale-fundamental-group.html) — finite étale covers, fiber functor, $\pi_1^{\acute{e}t}(\mathrm{Spec}\,k) = \mathrm{Gal}(\bar{k}/k)$
 - [Deformation theory](https://gmadsen.github.io/Math-Visualization/deformation-theory.html) — dual numbers, deformations of singular points, gluing and $H^1(T)$, obstructions, small rings and Schlessinger, the cotangent complex, counting curves
 - [Étale cohomology](https://gmadsen.github.io/Math-Visualization/etale-cohomology.html) — étale morphisms, $\ell$-adic cohomology, the Weil conjectures
