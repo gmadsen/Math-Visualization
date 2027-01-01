@@ -5,14 +5,14 @@
   "concepts": [
     {
       "id": "cc-motivation",
-      "title": "Why crystalline? — the $\\ell=p$ gap",
+      "title": "Why crystalline cohomology",
       "anchor": "motivation",
       "prereqs": [
         "l-adic-cohomology",
         "padic-norm-completion",
         "de-rham-complex"
       ],
-      "blurb": "$\\ell$-adic étale cohomology $H^*_{\\mathrm{\\acute{e}t}}(X,\\mathbb{Q}_\\ell)$ behaves like singular cohomology only for $\\ell\\ne p=\\mathrm{char}(k)$. Constant $\\mathbb{Z}/p^n$ coefficients on a smooth variety in characteristic $p$ pick up Frobenius-kernel pathology. Crystalline cohomology $H^*_{\\mathrm{cris}}(X/W)$ with values in the Witt vectors $W=W(k)$ is the missing $p$-adic Weil cohomology — a free $W$-module whose rank equals the Betti number of any lift.",
+      "blurb": "Modulo $p$ an elliptic curve has only $p$ points or one point of order $p$, not $p^2$. So étale cohomology with $\\ell=p$ is too small, and a theory with coefficients in the Witt vectors $W(k)$ is needed.",
       "tags": [
         "cohomology",
         "completion",
@@ -27,7 +27,7 @@
         "cc-motivation",
         "derived-functor-cohomology"
       ],
-      "blurb": "A PD-structure on an ideal $I\\subset A$ is a system of operations $\\gamma_n\\colon I\\to A$ formally behaving like $x^n/n!$ — divided powers — and rescuing the missing factorials in characteristic $p$. The crystalline site $(X/W)_{\\mathrm{cris}}$ has objects PD-thickenings $X_0\\hookrightarrow U\\subset T$ over $\\mathrm{Spf}\\,W$. The structure sheaf $\\mathcal{O}_{X/W}$ assigns the ring of $T$, and $H^i_{\\mathrm{cris}}(X_0/W) := H^i((X_0/W)_{\\mathrm{cris}}, \\mathcal{O}_{X/W})$.",
+      "blurb": "Divided powers are elements $\\gamma_n(x)$ that behave like $\\frac{x^n}{n!}$. The ideal $pW$ has them. The crystalline site consists of thickenings with divided powers, and its cohomology is $H^i_{\\rm cris}(X/W)$.",
       "tags": [
         "foundation",
         "descent"
@@ -35,13 +35,13 @@
     },
     {
       "id": "cc-de-rham-comparison",
-      "title": "Comparison with de Rham of a lift",
+      "title": "Crystalline cohomology and the de Rham cohomology of a lift",
       "anchor": "de-rham-comparison",
       "prereqs": [
         "cc-divided-powers",
         "de-rham-complex"
       ],
-      "blurb": "If $X_0/k$ admits a smooth lift $X/W$, then $H^*_{\\mathrm{cris}}(X_0/W) \\cong H^*_{\\mathrm{dR}}(X/W)$ — the algebraic de Rham cohomology of the lift, computed by hypercohomology of $\\Omega^\\bullet_{X/W}$. Berthelot–Ogus prove the answer is independent of the lift, and on non-liftable $X_0$ one covers by liftable affines and glues. Crystalline cohomology is therefore the right characteristic-$p$ shadow of de Rham.",
+      "blurb": "Crystalline cohomology is the de Rham cohomology of any smooth proper lift to $W$. So it does not depend on the lift. What depends on it is the line of forms, and for elliptic curves this line determines the lift.",
       "tags": [
         "cohomology",
         "lifting"
@@ -49,13 +49,13 @@
     },
     {
       "id": "cc-frobenius",
-      "title": "Frobenius action and the Katz–Messing theorem",
+      "title": "Frobenius on crystalline cohomology",
       "anchor": "frobenius",
       "prereqs": [
         "cc-de-rham-comparison",
         "weil-frobenius-trace"
       ],
-      "blurb": "The absolute Frobenius $F\\colon X_0\\to X_0$ induces a $\\sigma$-semilinear endomorphism $\\varphi$ on $H^*_{\\mathrm{cris}}(X_0/W)$, where $\\sigma$ is the Witt-vector lift of the residue Frobenius. For $X_0$ smooth proper over $\\mathbb{F}_q$, Katz–Messing prove the characteristic polynomial of $\\varphi^{\\log_p q}$ on crystalline cohomology equals the one of geometric Frobenius on $\\ell$-adic étale cohomology. Both compute the same zeta function — crystalline closes the Weil-conjectures package at $\\ell=p$.",
+      "blurb": "The map $\\varphi$ on crystalline cohomology has the same characteristic polynomial as in étale cohomology (Katz and Messing). Its trace counts points, and modulo $p$ it is a coefficient of $f^{(p-1)/2}$.",
       "tags": [
         "group-action",
         "cohomology"
@@ -63,13 +63,13 @@
     },
     {
       "id": "cc-f-isocrystals",
-      "title": "F-isocrystals, Newton above Hodge",
+      "title": "F-isocrystals and slopes",
       "anchor": "f-isocrystals",
       "prereqs": [
         "cc-frobenius",
         "newton-polygons"
       ],
-      "blurb": "Tensoring with $K=\\mathrm{Frac}(W)$ turns $(H^i_{\\mathrm{cris}}(X_0/W),\\varphi)$ into an F-isocrystal: a finite-dimensional $K$-vector space with a $\\sigma$-semilinear bijection. Its Newton polygon plots the $p$-adic valuations of the eigenvalues of $\\varphi$. Mazur's inequality: the Newton polygon lies on or above the Hodge polygon (built from $h^{p,q}$) and shares the same endpoints. An ordinary elliptic curve has slopes $\\{0,1\\}$; a supersingular one has slopes $\\{1/2,1/2\\}$.",
+      "blurb": "The heights of the zeros of $\\varphi$ are the slopes of the Newton polygon. It lies on or above the Hodge polygon. Over an algebraically closed field the slopes determine the space with its map $\\varphi$, if $p$ can be inverted.",
       "tags": [
         "classification",
         "completion"
@@ -77,13 +77,13 @@
     },
     {
       "id": "cc-p-adic-hodge",
-      "title": "Period rings $B_{\\mathrm{cris}},B_{\\mathrm{dR}}$ and Fontaine's comparison",
+      "title": "Weakly admissible modules and crystalline representations",
       "anchor": "p-adic-hodge",
       "prereqs": [
         "cc-f-isocrystals",
         "comparison-theorems-etale"
       ],
-      "blurb": "Fontaine's period rings $B_{\\mathrm{cris}}\\subset B_{\\mathrm{dR}}$ are big topological $\\mathbb{Q}_p$-algebras carrying Frobenius, filtration, and a $\\Gal(\\bar K/K)$-action. For $X/K$ smooth proper with good reduction $X_0$ at the residue level (Faltings, Tsuji), $H^*_{\\mathrm{\\acute{e}t}}(X_{\\bar K},\\mathbb{Q}_p)\\otimes_{\\mathbb{Q}_p} B_{\\mathrm{cris}} \\cong H^*_{\\mathrm{cris}}(X_0/W)\\otimes_W B_{\\mathrm{cris}}$ compatibly with all extra structure. Crystalline, de Rham, and Hodge–Tate cohomologies are recovered as different filtrations on a single period algebra.",
+      "blurb": "A space with $\\varphi$ and a filtration comes from a crystalline representation exactly if it is weakly admissible: equal sums of heights and weights, and for each subspace kept by $\\varphi$ at most as much weight as height.",
       "tags": [
         "duality",
         "completion",

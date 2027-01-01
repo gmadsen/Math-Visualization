@@ -5,40 +5,58 @@
       "title": "Why crystalline? — the $\\ell=p$ gap",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $X_0$ be a smooth proper variety over $k=\\overline{\\mathbb{F}_p}$. Why does $H^i_{\\mathrm{\\acute{e}t}}(X_0,\\mathbb{Z}_p)$ fail to be the right $p$-adic cohomology theory?",
-          "choices": [
-            "It is uncountable.",
-            "Étale $\\mathbb{Z}/p^n$-coefficients on a characteristic-$p$ scheme see Frobenius-kernel pathology, so the inverse limit is too small (often vanishes in middle degrees) and the comparison with Betti dimensions breaks down.",
-            "It coincides with $H^i_{\\mathrm{dR}}(X_0/k)$, which has the wrong rank.",
-            "It is well-defined only for affine $X_0$."
-          ],
-          "answer": 1,
-          "explain": "On a $p$-torsion étale site over $\\mathrm{char}\\,p$, the constant sheaf $\\mathbb{Z}/p$ is too floppy: $H^i_{\\mathrm{\\acute{e}t}}(X_0,\\mathbb{Z}/p)$ can vanish in degrees where the Betti numbers do not. Crystalline cohomology $H^i_{\\mathrm{cris}}(X_0/W)$ — a free $W$-module of the expected rank — is the correct $p$-adic Weil cohomology."
+          "type": "numeric",
+          "q": "An ordinary elliptic curve modulo $5$: how many points $P$ with $5P=0$ are there over the algebraic closure?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "One of the two directions is lost."
         },
         {
           "type": "mcq",
-          "q": "What ring of coefficients does crystalline cohomology naturally take values in?",
+          "q": "What is $W(\\mathbb F_p)$?",
           "choices": [
-            "$\\mathbb{F}_p$",
-            "$\\mathbb{Q}_\\ell$ for $\\ell\\ne p$",
-            "$W=W(k)$, the ring of Witt vectors of the residue field $k$",
-            "$\\mathbb{C}$"
+            "$\\mathbb F_p$",
+            "$\\mathbb Q$",
+            "$\\mathbb Z_p$",
+            "$\\mathbb C$"
           ],
           "answer": 2,
-          "explain": "Crystalline cohomology $H^*_{\\mathrm{cris}}(X_0/W)$ takes values in $W(k)$ (a complete DVR with residue field $k$ and uniformizer $p$). One typically tensors with $K=\\mathrm{Frac}\\,W$ to get a $\\mathbb{Q}_p$-vector space."
+          "explain": "It is complete, has characteristic $0$, and $\\mathbb Z_p/p=\\mathbb F_p$."
         },
         {
           "type": "mcq",
-          "q": "For a smooth proper $X_0/\\mathbb{F}_p$ that admits a smooth lift $X/W$, what is the rank of $H^i_{\\mathrm{cris}}(X_0/W)$ as a $W$-module?",
+          "q": "Why do we not use étale cohomology with $\\ell=p$?",
           "choices": [
-            "Zero for $i\\ne 0$.",
-            "Equal to the $i$-th Betti number $b_i$ of $X(\\mathbb{C})$ for any complex lift.",
-            "Equal to $\\dim X_0$.",
-            "Always 1."
+            "Its rank is too small",
+            "It has characteristic $p$",
+            "It is always $0$",
+            "It is not defined"
           ],
-          "answer": 1,
-          "explain": "Crystalline cohomology computes the same Betti numbers as singular / $\\ell$-adic / de Rham cohomology — that is the whole point of being a Weil cohomology. Concretely, $H^i_{\\mathrm{cris}}(X_0/W)$ is free of rank $b_i$, independent of the lift."
+          "answer": 0,
+          "explain": "For elliptic curves the rank is $1$ or $0$, and not $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why can a theory with values in $\\mathbb Q_p^2$ not exist for a supersingular curve?",
+          "choices": [
+            "It has no lift",
+            "It has too many points",
+            "$\\mathbb Q_p$ is not complete",
+            "Its endomorphisms contain too many elements with an inverse to act by such matrices"
+          ],
+          "answer": 3,
+          "explain": "The ring has dimension $4$, like the ring of all $2\\times2$ matrices. But in that one some elements other than $0$ have no inverse.",
+          "hint": "Compare with the ring of $2\\times2$ matrices."
+        },
+        {
+          "type": "numeric",
+          "q": "A curve over $\\mathbb F_7$ is supersingular. How many points $P$ with $21P=0$ are there over the algebraic closure?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$9$ with $3P=0$, and only one with $7P=0$.",
+          "hint": "$21=3\\cdot7$."
         }
       ]
     },
@@ -46,40 +64,58 @@
       "title": "Divided powers and the crystalline site",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Why are <em>divided powers</em> $\\gamma_n(x)$ — formally $x^n/n!$ — needed in characteristic $p$?",
-          "choices": [
-            "They make the integers into a field.",
-            "The denominator $n!$ becomes non-invertible (and eventually zero in $\\mathbb{F}_p$) once $n\\ge p$, so $x^n/n!$ is not literally defined; PD-structures supply the operation $\\gamma_n$ axiomatically while preserving the formal identities.",
-            "They eliminate the need for cohomology.",
-            "They make every nilpotent element a unit."
-          ],
-          "answer": 1,
-          "explain": "The Taylor expansion $\\exp(x)=\\sum x^n/n!$ uses denominators $n!$ that are zero in characteristic $p$. PD-structures axiomatize the operations $\\gamma_n$ satisfying the same combinatorial identities (e.g. $\\gamma_m(x)\\gamma_n(x)=\\binom{m+n}{m}\\gamma_{m+n}(x)$) without dividing — letting one carry out de Rham–like computations on infinitesimal thickenings in characteristic $p$."
+          "type": "numeric",
+          "q": "How often does $3$ divide $9!$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$3$, $6$ once each and $9$ twice."
         },
         {
           "type": "mcq",
-          "q": "An object of the crystalline site $(X_0/W)_{\\mathrm{cris}}$ is, in essence:",
+          "q": "What goes wrong with de Rham cohomology in characteristic $p$?",
           "choices": [
-            "A quasi-coherent sheaf on $X_0$.",
-            "A PD-thickening $U\\hookrightarrow T$ over $\\mathrm{Spf}\\,W$ where $U\\subset X_0$ is open and the kernel of $\\mathcal{O}_T\\twoheadrightarrow\\mathcal{O}_U$ carries a PD-structure compatible with the standard one on $pW$.",
-            "A finite étale cover of $X_0$.",
-            "A pair $(L,\\nabla)$ of line bundle plus connection."
+            "Derivatives do not exist",
+            "$x^{p-1}dx$ has no integral",
+            "All forms are $0$",
+            "$d(x^p)$ is too large"
           ],
           "answer": 1,
-          "explain": "The crystalline site has as objects PD-thickenings $(U,T,\\delta)$: $U$ is a Zariski-open of $X_0$, $T$ is a $W$-scheme on which $U$ embeds as a closed subscheme, and the kernel of $\\mathcal{O}_T\\to\\mathcal{O}_U$ has divided powers compatible with those on $pW$. Morphisms are commuting squares respecting the PD-structures."
+          "explain": "We would need $\\frac{x^p}p$."
         },
         {
           "type": "mcq",
-          "q": "Crystalline cohomology of $X_0$ over $W$ is defined as:",
+          "q": "What is $\\gamma_2(x)\\cdot\\gamma_3(x)$?",
           "choices": [
-            "$H^i_{\\mathrm{cris}}(X_0/W) := H^i((X_0/W)_{\\mathrm{cris}}, \\mathcal{O}_{X/W})$, the cohomology of the structure sheaf on the crystalline site.",
-            "$H^i_{\\mathrm{cris}}(X_0/W) := \\varprojlim_n H^i_{\\mathrm{\\acute{e}t}}(X_0,\\mathbb{Z}/p^n)$.",
-            "$H^i_{\\mathrm{cris}}(X_0/W) := H^i(X_0,\\mathcal{O}_{X_0})\\otimes_k W$.",
-            "$H^i_{\\mathrm{cris}}(X_0/W) := H^i(X_0(\\mathbb{C}),\\mathbb{Z})\\otimes W$ for any complex lift."
+            "$\\gamma_5(x)$",
+            "$10\\,\\gamma_5(x)$",
+            "$\\gamma_6(x)$",
+            "$6\\,\\gamma_5(x)$"
           ],
-          "answer": 0,
-          "explain": "The definition is the sheaf cohomology of the structure sheaf $\\mathcal{O}_{X/W}$ on the crystalline site $(X_0/W)_{\\mathrm{cris}}$. The other options fail in different ways: the limit of étale cohomology gives the wrong answer in $p$-torsion, $H^i(X_0,\\mathcal{O}_{X_0})\\otimes_k W$ is too naive (it misses the Frobenius and the complex), and the last relies on a complex lift, which need not exist."
+          "answer": 1,
+          "explain": "$\\binom52=10$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$A$ has characteristic $p$, and $x$ lies in an ideal with divided powers. What is $x^p$?",
+          "choices": [
+            "$x$",
+            "$1$",
+            "$\\gamma_p(x)$",
+            "$0$"
+          ],
+          "answer": 3,
+          "explain": "$x^p=p!\\,\\gamma_p(x)$, and $p!=0$.",
+          "hint": "Which multiple of $\\gamma_p(x)$ is it?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the height of $\\frac{2^8}{8!}$ for $p=2$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$8-7$.",
+          "hint": "How often does $2$ divide $8!$?"
         }
       ]
     },
@@ -88,34 +124,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Suppose $X_0/k$ admits a smooth proper lift $X/W$. The Berthelot–Ogus comparison says:",
+          "q": "Two lifts of the same curve: what do they have in common?",
           "choices": [
-            "$H^*_{\\mathrm{cris}}(X_0/W)$ depends on the choice of lift $X$.",
-            "$H^*_{\\mathrm{cris}}(X_0/W) \\cong H^*_{\\mathrm{dR}}(X/W)$, canonically and independently of the chosen lift.",
-            "$H^*_{\\mathrm{cris}}(X_0/W) \\cong H^*_{\\mathrm{Zar}}(X_0,\\mathcal{O}_{X_0})$.",
-            "Crystalline cohomology only exists when a lift does."
+            "Their de Rham cohomology, as a module",
+            "Their equations",
+            "Their line of forms",
+            "Nothing"
           ],
-          "answer": 1,
-          "explain": "Berthelot–Ogus: for any smooth proper lift $X/W$ of $X_0/k$, there is a canonical isomorphism $H^*_{\\mathrm{cris}}(X_0/W)\\cong H^*_{\\mathrm{dR}}(X/W)$. The right-hand side is hypercohomology of $\\Omega^\\bullet_{X/W}$. Different lifts produce canonically isomorphic answers — that is what justifies the definition."
-        },
-        {
-          "type": "mcq",
-          "q": "What does one do when $X_0$ does <strong>not</strong> admit a global lift to $W$?",
-          "choices": [
-            "Crystalline cohomology is undefined.",
-            "Cover $X_0$ by Zariski opens that <em>do</em> lift, compute de Rham cohomology of each, and glue using the PD-structure on the overlaps — the crystalline site is precisely the bookkeeping that makes this glue work canonically.",
-            "Reduce mod $p^2$ instead.",
-            "Pass to an étale cover."
-          ],
-          "answer": 1,
-          "explain": "Locally every smooth $X_0/k$ admits a lift (any affine smooth scheme lifts smoothly). The crystalline site organizes the ambiguity of these local lifts: PD-structures on the kernels of the thickenings make the local de Rham complexes canonically comparable, so the glued cohomology is intrinsic to $X_0$."
+          "answer": 0,
+          "explain": "Both are the crystalline cohomology of the curve."
         },
         {
           "type": "numeric",
-          "q": "For a supersingular elliptic curve $E_0/\\mathbb{F}_p$, what is the rank of $H^1_{\\mathrm{cris}}(E_0/W)$ as a $W$-module?",
+          "q": "How many lifts from $\\mathbb Z/5$ to $\\mathbb Z/25$ does an elliptic curve have?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "The line is generated by $(1,s)$ with $s=0,5,10,15,20$."
+        },
+        {
+          "type": "mcq",
+          "q": "A variety has no lift to characteristic $0$. What about its crystalline cohomology?",
+          "choices": [
+            "It is $0$",
+            "It does not exist",
+            "It exists, because lifts exist locally",
+            "It is the one of a curve"
+          ],
           "answer": 2,
-          "tol": 0.0001,
-          "explain": "Crystalline cohomology of a smooth proper variety has the same rank as the Betti number of any complex lift. For an elliptic curve $b_1=2g=2$. Independence of the (existence of a) lift is exactly the Berthelot–Ogus theorem; the rank stays $2$ even though supersingular elliptic curves do not lift to characteristic $0$ canonically."
+          "explain": "The site glues the local lifts."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many lifts from $\\mathbb Z/3$ to $\\mathbb Z/27$ does an elliptic curve have?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$s$ is a multiple of $3$ modulo $27$.",
+          "hint": "How many multiples of $3$ are there modulo $27$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Modulo $9$: which pair generates the same line as $(1,3)$?",
+          "choices": [
+            "$(1,6)$",
+            "$(3,1)$",
+            "$(4,3)$",
+            "$(3,0)$"
+          ],
+          "answer": 2,
+          "explain": "$4\\cdot(1,3)=(4,12)=(4,3)$.",
+          "hint": "Multiply $(1,3)$ by numbers that are not divisible by $3$."
         }
       ]
     },
@@ -123,40 +182,58 @@
       "title": "Frobenius action and the Katz–Messing theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Frobenius-induced map $\\varphi$ on $H^*_{\\mathrm{cris}}(X_0/W)$ is:",
-          "choices": [
-            "$W$-linear.",
-            "$\\sigma$-semilinear, where $\\sigma\\colon W\\to W$ is the Witt-vector lift of the $p$-power Frobenius on $k$.",
-            "Anti-linear.",
-            "Defined only after tensoring with $\\mathbb{Q}_p$."
-          ],
-          "answer": 1,
-          "explain": "The absolute Frobenius $F\\colon X_0\\to X_0$ does not lift $W$-linearly; it induces a $\\sigma$-semilinear endomorphism $\\varphi$ of $H^*_{\\mathrm{cris}}$, meaning $\\varphi(a\\cdot v)=\\sigma(a)\\cdot\\varphi(v)$ for $a\\in W$. Semilinearity is essential — it is what makes the Newton polygon a non-trivial invariant."
+          "type": "numeric",
+          "q": "An elliptic curve over $\\mathbb F_7$ has $10$ points. What is the trace of $\\varphi$?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "$7+1-10$."
         },
         {
           "type": "mcq",
-          "q": "Katz–Messing (1974) compares the characteristic polynomial of Frobenius on crystalline cohomology with the analogous one on $\\ell$-adic étale cohomology ($\\ell\\ne p$) for $X_0$ smooth proper over $\\mathbb{F}_q$. They prove:",
+          "q": "What does the theorem of Katz and Messing say?",
           "choices": [
-            "The two characteristic polynomials are different in general.",
-            "The two characteristic polynomials are equal as polynomials with integer coefficients — both compute the local zeta function $Z(X_0/\\mathbb{F}_q,t)$.",
-            "Crystalline Frobenius has only real eigenvalues, étale Frobenius does not.",
-            "Both eigenvalue sets are empty."
+            "Crystalline and étale cohomology give the same characteristic polynomials",
+            "Each variety has a lift",
+            "The trace is always $0$",
+            "$\\varphi$ is a linear map"
           ],
-          "answer": 1,
-          "explain": "Katz–Messing: the characteristic polynomial of geometric Frobenius on $H^i_{\\mathrm{cris}}(X_0/W)\\otimes K$ has integer coefficients and equals the characteristic polynomial on $H^i_{\\mathrm{\\acute{e}t}}(X_{0,\\bar k},\\mathbb{Q}_\\ell)$ for any $\\ell\\ne p$. Both factor the same alternating product yielding the local zeta function — crystalline cohomology completes the Weil-conjectures package across all primes."
+          "answer": 0,
+          "explain": "For each $\\ell\\ne p$."
         },
         {
           "type": "mcq",
-          "q": "For $X_0/\\mathbb{F}_q$ smooth proper of dimension $d$ and an eigenvalue $\\alpha$ of geometric Frobenius on $H^i_{\\mathrm{cris}}(X_0/W)\\otimes K$, what does Deligne–Katz–Messing-style purity assert?",
+          "q": "What is special about $\\varphi$ for a field larger than $\\mathbb F_p$?",
           "choices": [
-            "$\\alpha=q$.",
-            "$|\\alpha|=q^{i/2}$ under every complex embedding (i.e. $\\alpha$ is a Weil $q$-number of weight $i$), matching the étale-side Riemann hypothesis.",
-            "$\\alpha\\in\\mathbb{Z}$.",
-            "$\\alpha$ is a root of unity."
+            "It is not additive",
+            "It is $0$",
+            "It has no determinant",
+            "It changes the coefficients by $\\sigma$"
+          ],
+          "answer": 3,
+          "explain": "$\\varphi(cx)=\\sigma(c)\\varphi(x)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "An elliptic curve over $\\mathbb F_{13}$ has $t\\equiv9$ modulo $13$. What is $t$?",
+          "answer": -4,
+          "tol": 0.001,
+          "explain": "$|t|\\le7.2$, and $9-13=-4$ is the only number of this size with this remainder.",
+          "hint": "How large can $|t|$ be?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $p^n\\gt4\\sqrt p$ enough to find $t$ from $t$ modulo $p^n$?",
+          "choices": [
+            "$t$ is a prime",
+            "All possible $t$ lie in an interval of length $4\\sqrt p$",
+            "$t$ is positive",
+            "$t$ divides $p^n$"
           ],
           "answer": 1,
-          "explain": "The crystalline eigenvalues of geometric Frobenius are Weil numbers of weight $i$: algebraic integers all of whose complex absolute values equal $q^{i/2}$. This is the same Riemann-hypothesis-style purity Deligne proved on the étale side — so Katz–Messing's identification of characteristic polynomials propagates the purity statement to the crystalline picture."
+          "explain": "$-2\\sqrt p\\le t\\le2\\sqrt p$.",
+          "hint": "How large can $t$ be?"
         }
       ]
     },
@@ -164,40 +241,58 @@
       "title": "F-isocrystals, Newton above Hodge",
       "questions": [
         {
-          "type": "mcq",
-          "q": "An F-isocrystal over $k=\\overline{\\mathbb{F}_p}$ is:",
-          "choices": [
-            "A finite-dimensional $K=\\mathrm{Frac}\\,W$-vector space $V$ together with a $\\sigma$-semilinear bijection $\\varphi\\colon V\\to V$.",
-            "A free $W$-module $M$ together with a $W$-linear automorphism.",
-            "A finite-dimensional $\\mathbb{Q}_\\ell$-vector space.",
-            "A graded ring."
-          ],
-          "answer": 0,
-          "explain": "By definition, an F-isocrystal is a pair $(V,\\varphi)$: $V$ a finite-dimensional $K$-vector space, $\\varphi\\colon V\\to V$ $\\sigma$-semilinear and bijective. They form a $\\mathbb{Q}_p$-linear Tannakian category whose simple objects are classified by their Newton slopes (Dieudonné–Manin)."
+          "type": "numeric",
+          "q": "$x^2-5x+25$: how often does $5$ divide each of the two zeros?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "The heights of the coefficients are $0,1,2$, so the polygon is straight with the slope $1$."
         },
         {
           "type": "mcq",
-          "q": "Mazur's inequality, applied to $H^i_{\\mathrm{cris}}(X_0/W)\\otimes K$ for a smooth proper $X_0/k$, says:",
+          "q": "Where does the Newton polygon lie?",
           "choices": [
-            "The Newton polygon (slopes of $\\varphi$) lies on or above the Hodge polygon (built from $h^{p,q}=\\dim H^q(X_0,\\Omega^p)$ in degree $p+q=i$), and the two polygons share the same endpoints.",
-            "Newton lies below Hodge.",
-            "Newton equals Hodge in every case.",
-            "Newton is unrelated to Hodge."
-          ],
-          "answer": 0,
-          "explain": "Mazur (1973): for a smooth proper $X_0$ in characteristic $p$, the Newton polygon of Frobenius on $H^i_{\\mathrm{cris}}$ lies on or above the Hodge polygon $\\sum_{p}h^{p,i-p}\\cdot[\\text{slope }p]$ and shares its endpoints (so the same total height and total width). The case Newton $=$ Hodge is the <em>ordinary</em> stratum; otherwise the variety is non-ordinary."
-        },
-        {
-          "type": "mcq",
-          "q": "What are the Newton slopes of the F-isocrystal $H^1_{\\mathrm{cris}}(E_0/W)\\otimes K$ in the two cases of an elliptic curve $E_0/\\overline{\\mathbb{F}_p}$?",
-          "choices": [
-            "$\\{0,1\\}$ in both cases.",
-            "Ordinary: $\\{0,1\\}$. Supersingular: $\\{1/2,1/2\\}$.",
-            "Ordinary: $\\{1/2,1/2\\}$. Supersingular: $\\{0,1\\}$.",
-            "$\\{0,2\\}$ in both cases."
+            "Below the Hodge polygon",
+            "On it or above it",
+            "It always equals the Hodge polygon",
+            "On the axis"
           ],
           "answer": 1,
-          "explain": "An elliptic curve has $h^{1,0}=h^{0,1}=1$, so the Hodge polygon on $H^1$ has slopes $0$ and $1$. Mazur forces Newton above with the same endpoints — only two options. Ordinary $E_0$ realizes Newton $=$ Hodge, slopes $\\{0,1\\}$; supersingular $E_0$ has Frobenius eigenvalues both of $p$-adic valuation $1/2$, slopes $\\{1/2,1/2\\}$ (coalesced into a single ascent of slope $1/2$ over width $2$)."
+          "explain": "This is the theorem of Mazur and Ogus."
+        },
+        {
+          "type": "mcq",
+          "q": "An elliptic curve is supersingular. What are its slopes?",
+          "choices": [
+            "$0$ and $1$",
+            "$\\frac12$ and $\\frac12$",
+            "$1$ and $1$",
+            "$0$ and $0$"
+          ],
+          "answer": 1,
+          "explain": "The points are $(0,0)$, $(2,1)$, and the middle one is not below the line between them."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "An abelian threefold has the slope $\\frac13$. Which slopes does it have?",
+          "choices": [
+            "$0,\\frac13,\\frac13,\\frac13,1,1$",
+            "$\\frac13$ six times",
+            "$\\frac13$ once and $\\frac23$ once",
+            "$\\frac13$ three times and $\\frac23$ three times"
+          ],
+          "answer": 3,
+          "explain": "The corners are whole, and with $s$ also $1-s$ occurs.",
+          "hint": "There are six slopes, and the corners of the polygon have whole coordinates."
+        },
+        {
+          "type": "numeric",
+          "q": "$x^4+2x^3+2x^2+4x+4$ for $p=2$. What is the smallest height of a zero?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "The heights of the coefficients are $0,1,1,2,2$, so the polygon goes straight to $(4,2)$.",
+          "hint": "Draw the points $(i,v(c_i))$."
         }
       ]
     },
@@ -205,40 +300,63 @@
       "title": "Period rings $B_{\\mathrm{cris}},B_{\\mathrm{dR}}$ and Fontaine's comparison",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Fontaine's period ring $B_{\\mathrm{dR}}$ is, roughly:",
-          "choices": [
-            "A finite extension of $\\mathbb{Q}_p$.",
-            "A complete discrete valuation field with residue field $\\mathbb{C}_p$ (the $p$-adic completion of $\\bar{\\mathbb{Q}_p}$), built so as to carry both a $G_K$-action and a filtration; it serves as the $p$-adic counterpart of the field of complex periods.",
-            "A subring of $\\mathbb{Q}_\\ell$.",
-            "The polynomial ring $\\mathbb{Q}_p[T]$."
-          ],
-          "answer": 1,
-          "explain": "$B_{\\mathrm{dR}}$ is a complete DVF (with uniformizer 'log of a $p$-power root of unity') whose residue field is $\\mathbb{C}_p$. It carries a continuous action of $G_K=\\mathrm{Gal}(\\bar K/K)$ and a decreasing filtration. The smaller ring $B_{\\mathrm{cris}}\\subset B_{\\mathrm{dR}}$ adds a Frobenius compatible with crystalline cohomology."
+          "type": "numeric",
+          "q": "The heights are $a=1$ and $b=3$. Which weight $w$ is necessary?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The sums must be equal."
         },
         {
           "type": "mcq",
-          "q": "For $X/K$ smooth proper with good reduction $X_0/k$, the crystalline comparison conjecture (Fontaine–Messing 1987 / Faltings 1989) asserts:",
+          "q": "What does the ring $B_{\\rm cris}$ do?",
           "choices": [
-            "$H^*_{\\mathrm{\\acute{e}t}}(X_{\\bar K},\\mathbb{Q}_p) \\cong H^*_{\\mathrm{cris}}(X_0/W)$ as $\\mathbb{Q}_p$-vector spaces.",
-            "$H^*_{\\mathrm{\\acute{e}t}}(X_{\\bar K},\\mathbb{Q}_p)\\otimes_{\\mathbb{Q}_p}B_{\\mathrm{cris}} \\cong H^*_{\\mathrm{cris}}(X_0/W)\\otimes_W B_{\\mathrm{cris}}$ compatibly with Frobenius, filtration, and Galois action.",
-            "$H^*_{\\mathrm{cris}}$ is independent of $X$.",
-            "Crystalline and étale cohomology agree as Galois representations."
+            "It connects étale and crystalline cohomology",
+            "It is the ring of Witt vectors",
+            "It counts points",
+            "It lifts varieties"
           ],
-          "answer": 1,
-          "explain": "After base-change to $B_{\\mathrm{cris}}$, the $p$-adic étale cohomology of $X_{\\bar K}$ becomes isomorphic to the crystalline cohomology of the special fibre $X_0$, compatibly with Frobenius, filtration, and Galois action. Without the base change the two sides carry different structures (one is a $G_K$-representation, the other is an F-isocrystal with filtration); $B_{\\mathrm{cris}}$ is engineered to translate between them."
+          "answer": 0,
+          "explain": "After extending to this ring, the two are isomorphic."
         },
         {
           "type": "mcq",
-          "q": "Which slogan best summarises Fontaine's strategy?",
+          "q": "The yellow line is an axis with the height $0$, and $w=1$. Is this allowed?",
           "choices": [
-            "Replace cohomology with $K$-theory.",
-            "Construct period rings $B_*$ that absorb all the different extra structures (Frobenius, filtration, Galois action), so that crystalline / de Rham / Hodge–Tate cohomologies are recovered as $G_K$-invariants of suitable twists of $p$-adic étale cohomology — a single algebra unifies the realisations.",
-            "Reduce everything to characteristic 0.",
-            "Replace $B_{\\mathrm{cris}}$ with a finite extension of $\\mathbb{Q}_p$."
+            "Yes, if the other height is $1$",
+            "Yes, always",
+            "No, the weight of this axis would be larger than its height",
+            "Yes, if the other height is $0$"
+          ],
+          "answer": 2,
+          "explain": "$1\\gt0$ breaks the rule for this axis."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Both heights are equal, $a=b=h$, and the yellow line is not an axis. When is this allowed?",
+          "choices": [
+            "Never",
+            "For $w=h$",
+            "For $w=2h$",
+            "For each $w$"
+          ],
+          "answer": 2,
+          "explain": "The axes have the weight $0\\le h$, and the total condition is $w=2h$.",
+          "hint": "Check the total condition."
+        },
+        {
+          "type": "mcq",
+          "q": "The heights and the weight of an ordinary curve: $a=0,b=1,w=1$. Which lines are allowed?",
+          "choices": [
+            "Only the first axis",
+            "All except the first axis",
+            "Only the second axis",
+            "All"
           ],
           "answer": 1,
-          "explain": "Fontaine's period rings $B_{\\mathrm{HT}}$, $B_{\\mathrm{cris}}$ and $B_{\\mathrm{dR}}$ each carry a particular extra structure (graded, Frobenius+filtration, filtration). For a suitable $p$-adic representation $V=H^*_{\\mathrm{\\acute{e}t}}(X_{\\bar K},\\mathbb{Q}_p)$ the functors $D_*(V):=(V\\otimes B_*)^{G_K}$ recover the corresponding cohomology with its structures — turning crystalline, de Rham, and Hodge–Tate into different views of one $p$-adic étale representation."
+          "explain": "For the first axis $1\\le0$ would be needed.",
+          "hint": "Which axis has too little height?"
         }
       ]
     }

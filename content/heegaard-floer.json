@@ -1,7 +1,7 @@
 {
   "topic": "heegaard-floer",
   "title": "Heegaard Floer & knot Floer homology",
-  "hero": "<section class=\"hero\">\n  <h1>Heegaard Floer &amp; knot Floer homology</h1>\n  <p class=\"sub\">Every closed 3-manifold cuts along a surface into two handlebodies; lift those handlebodies into a symplectic stage built from the symmetric product of the splitting surface, count pseudoholomorphic disks between two Lagrangian tori, and out drops a powerful family of invariants $\\widehat{HF},\\;HF^+,\\;HF^-,\\;HF^\\infty$. Restrict to a knot complement and you categorify the Alexander polynomial. The $d$-invariant obstructs rational-homology cobordism; the $\\tau$ invariant gives a smooth slice-genus bound that no classical knot polynomial can see.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Heegaard Floer homology</h1>\n  <p class=\"sub\">Each closed space of dimension three can be cut into two simple pieces along a surface. The cut is described by curves on this surface. If we count their crossings, and the disks between them, we get numbers that depend only on the space. They see knots, surfaces in dimension four, and much that was hidden before.</p>\n</section>",
   "intro": "<p class=\"small\"><em>Reader's note.</em> This page leans on three different threads of background. The 3-manifold side requires <a href=\"./morse-theory.html#handle-decomp\">handle decompositions</a> and the language of <a href=\"./surgery-theory.html#handles\">surgery</a>. The Floer side requires <a href=\"./symplectic-manifolds.html#lagrangian\">Lagrangian submanifolds</a> and the moduli of pseudoholomorphic curves; we treat the latter as a black-box counting machine. The knot side picks up where <a href=\"./knot-polynomials.html#alexander\">Alexander</a> and <a href=\"./knot-polynomials.html#khovanov\">Khovanov</a> homology left off — Heegaard Floer is to Alexander what Khovanov is to Jones.</p>",
   "sections": [
     {
@@ -9,49 +9,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"splittings\">\n<h2>1. Heegaard splittings and diagrams</h2>\n\n<p>A <strong>genus-$g$ handlebody</strong> $U_g$ is a regular neighbourhood of a bouquet of $g$ circles in $\\mathbb{R}^3$ — equivalently, $D^3$ with $g$ 1-handles attached. Its boundary $\\partial U_g = \\Sigma_g$ is the closed orientable surface of genus $g$.</p>\n\n<div class=\"note\"><strong>Theorem (Moise 1952 / classical).</strong> Every closed orientable 3-manifold $Y$ admits a <strong>Heegaard splitting</strong>\n$$Y \\;=\\; U_g \\;\\cup_{\\Sigma_g}\\; U_g',$$\nthe union of two handlebodies of the same genus $g$, glued by an orientation-reversing diffeomorphism of their common boundary $\\Sigma_g$.</div>\n\n<p>The integer $g$ depends on the splitting: $S^3$ has genus-0 (and genus-$g$ for every $g\\ge 0$) splittings; the <strong>Heegaard genus</strong> is the minimum. The 3-torus $T^3$ has Heegaard genus $3$. Lens spaces $L(p,q)$ have Heegaard genus $1$ — two solid tori glued by $\\begin{pmatrix}p&\\bullet\\\\q&\\bullet\\end{pmatrix}\\in\\mathrm{SL}_2(\\mathbb{Z})$.</p>\n\n<h3>Heegaard diagrams</h3>\n\n<p>Rather than draw the gluing map explicitly we encode it on the splitting surface. A <strong>Heegaard diagram</strong> for $Y$ is a triple $(\\Sigma_g,\\boldsymbol\\alpha,\\boldsymbol\\beta)$:</p>\n\n<ul>\n  <li>$\\Sigma_g$ — the splitting surface;</li>\n  <li>$\\boldsymbol\\alpha = \\{\\alpha_1,\\dots,\\alpha_g\\}$ — pairwise disjoint simple closed curves on $\\Sigma_g$ bounding disks in $U_g$ (an <em>$\\alpha$-system</em>);</li>\n  <li>$\\boldsymbol\\beta = \\{\\beta_1,\\dots,\\beta_g\\}$ — pairwise disjoint simple closed curves bounding disks in $U_g'$.</li>\n</ul>\n\n<p>Either system alone determines its handlebody up to diffeomorphism; the pair together determines $Y$. Stabilisation $(\\Sigma_g,\\boldsymbol\\alpha,\\boldsymbol\\beta)\\rightsquigarrow(\\Sigma_{g+1},\\boldsymbol\\alpha\\cup\\{\\alpha_{g+1}\\},\\boldsymbol\\beta\\cup\\{\\beta_{g+1}\\})$ — adding a trivial handle and a canceling pair of curves — and curve isotopies/handleslides are the elementary equivalences; Reidemeister-Singer says any two diagrams of $Y$ are related by a sequence of these.</p>\n\n"
+          "html": "<section id=\"splittings\">\n<h2>1. Two solid pieces</h2>\n<p>A <strong>handlebody</strong> of genus $g$ is a solid ball with $g$ solid handles. Its boundary is a surface with $g$ holes. For $g=1$ it is a solid ring, and its boundary is a torus.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Each closed orientable manifold $Y$ of dimension $3$ is the union of two handlebodies of the same genus, which meet only in their common boundary $\\Sigma$.</div>\n<p><strong>Why?</strong> Cut $Y$ into tetrahedra. Edwin Moise proved in 1952 that this is always possible. A thick version of all edges is a handlebody. The rest is one too: it consists of balls, joined through the triangles.</p>\n<p>How do we describe the gluing? On $\\Sigma$ we draw $g$ closed curves $\\alpha_1,\\dots,\\alpha_g$ that bound disks in the first piece, and $\\beta_1,\\dots,\\beta_g$ that bound disks in the second. The curves of each kind do not meet and do not cut $\\Sigma$ into parts. This picture is a <strong>Heegaard diagram</strong>, and it determines $Y$.</p>\n<p>For $g=1$ we need two curves on a torus. We draw the torus as a square. Opposite sides are glued.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "bigon-planes",
           "params": {
-            "widgetId": "w-splittings",
-            "title": "Heegaard splittings · genus selector",
-            "hint": "pick a 3-manifold · see its splitting surface and $\\alpha,\\beta$ curves",
-            "controls": [
-              {
-                "type": "select",
-                "id": "hs-y",
-                "label": "manifold $Y$:",
-                "optionsHtml": "\n      <option value=\"s3\" selected>$S^3$ (genus 0; or g=1 as $S^1\\times D^2\\cup S^1\\times D^2$)</option>\n      <option value=\"s1s2\">$S^1\\times S^2$ (genus 1, $\\alpha=\\beta$ as a curve class)</option>\n      <option value=\"lpq\">$L(5,1)$ (genus 1, slope $5$)</option>\n      <option value=\"t3\">$T^3$ (genus 3)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "hs-svg",
-              "viewBox": "0 0 720 280",
-              "width": "100%",
-              "height": 280,
-              "title": "Heegaard surface with α and β curve systems"
-            },
-            "readout": {
-              "id": "hs-out"
-            },
-            "bodyScript": "<script>\n// ═════ §1 widget — Heegaard splittings ═════\n(function(){\n  const sel = $('#hs-y'), svg = $('#hs-svg'), out = $('#hs-out');\n  if(!svg) return;\n  const data = {\n    s3:    {g:0, alphas:0, betas:0, intersect:0, name:'$S^3$ (genus 0)', note:'Two 3-balls glued along $S^2$; no $\\\\alpha,\\\\beta$ curves needed. Heegaard genus 0.'},\n    s1s2:  {g:1, alphas:1, betas:1, intersect:0, name:'$S^1\\\\times S^2$', note:'Two solid tori glued so the meridian of each is identified — $\\\\alpha$ and $\\\\beta$ are parallel, no intersection. $b_1(Y)=1$.'},\n    lpq:   {g:1, alphas:1, betas:1, intersect:5, name:'$L(5,1)$', note:'Two solid tori glued by a slope-$5$ map. $|\\\\alpha\\\\cap\\\\beta|=5 = p$; $\\\\widehat{HF}$ has rank $5$.'},\n    t3:    {g:3, alphas:3, betas:3, intersect:6, name:'$T^3$', note:'Heegaard genus $3$; the genus-$3$ surface bounds a genus-3 handlebody on each side, $|\\\\alpha\\\\cap\\\\beta|\\\\ge 2^3$ in a standard diagram.'}\n  };\n  function draw(){\n    const key = sel.value;\n    const d = data[key];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:720,height:280,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // Draw a stylised genus-g surface as a chain of tori (figure-eight handles)\n    const cx0 = 110, cy = 140, dx = 130;\n    if(d.g === 0){\n      // Just a sphere\n      svg.appendChild(SVG('circle',{cx:360,cy:140,r:70,fill:'none',stroke:'var(--violet)','stroke-width':2}));\n      const t = SVG('text',{x:360,y:140,'text-anchor':'middle','font-size':14,fill:'var(--mute)'});\n      t.textContent='Σ_0 = S²'; svg.appendChild(t);\n    } else {\n      for(let i=0;i<d.g;i++){\n        const x = cx0 + i*dx;\n        // Outer torus profile\n        svg.appendChild(SVG('ellipse',{cx:x,cy:cy,rx:55,ry:35,fill:'none',stroke:'var(--violet)','stroke-width':2}));\n        // Inner hole\n        svg.appendChild(SVG('ellipse',{cx:x,cy:cy,rx:20,ry:8,fill:'none',stroke:'var(--violet)','stroke-width':1.5,opacity:0.7}));\n        // α curve (meridian) - yellow\n        svg.appendChild(SVG('ellipse',{cx:x-30,cy:cy,rx:8,ry:30,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n        // β curve (longitude-ish) - cyan, follows the torus longitude\n        svg.appendChild(SVG('ellipse',{cx:x,cy:cy,rx:50,ry:18,fill:'none',stroke:'var(--cyan)','stroke-width':2,opacity:0.85}));\n        // For L(p,q) curves wind: draw two extra winds\n        if(key==='lpq'){\n          for(let k=1;k<5;k++){\n            svg.appendChild(SVG('ellipse',{cx:x,cy:cy-10+k*2,rx:50,ry:16-k*0.5,fill:'none',stroke:'var(--cyan)','stroke-width':1,opacity:0.4}));\n          }\n        }\n      }\n    }\n    // Title above\n    const lab = SVG('text',{x:360,y:30,'text-anchor':'middle','font-size':16,fill:'var(--ink)','font-weight':600});\n    lab.textContent = `Heegaard surface for ${key.toUpperCase()}`; svg.appendChild(lab);\n    // Legend\n    const lg1 = SVG('text',{x:30,y:260,'font-size':12,fill:'var(--yellow)'}); lg1.textContent = 'α (bound in U_g)'; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:180,y:260,'font-size':12,fill:'var(--cyan)'}); lg2.textContent = 'β (bound in U_g\\')'; svg.appendChild(lg2);\n    const lg3 = SVG('text',{x:340,y:260,'font-size':12,fill:'var(--mute)','font-style':'italic'}); lg3.textContent = `g = ${d.g} · |α∩β| = ${d.intersect}`; svg.appendChild(lg3);\n    out.textContent = `${key.toUpperCase()}: ${d.note.replace(/\\\\widehat\\{([^}]*)\\}/g,(m,t)=>t.length?t[0]+'̂'+t.slice(1):t).replace(/\\\\alpha/g,'α').replace(/\\\\beta/g,'β').replace(/\\\\cap/g,'∩').replace(/\\\\ge/g,'≥').replace(/\\$/g,'')}  Heegaard genus = ${d.g}; geometric intersection of α and β = ${d.intersect}.`;\n  }\n  sel.addEventListener('change', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "The double-holed torus / triple-holed torus is drawn as a planar polygon with handles labelled. $\\alpha$-curves (yellow) bound disks in the first handlebody; $\\beta$-curves (cyan) bound in the second. Their geometric intersection count is the rank of the simplest Heegaard Floer invariant $\\widehat{CF}$."
+            "widgetId": "w-fh-lens",
+            "title": "Which space do two solid rings make?",
+            "hint": "yellow: the curve $\\alpha$; blue: the curve $\\beta$, which goes $q$ times across and $p$ times up; green: the crossings; $H_1$: the group of closed curves, where a curve counts as $0$ if it bounds a surface",
+            "figure": "lens",
+            "controls": "<div class=\"row\"><label for=\"fh-p\">$p$</label><input id=\"fh-p\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"3\" aria-label=\"The number of turns up\"><span id=\"fh-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fh-q\">$q$</label><input id=\"fh-q\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The number of turns across\"><span id=\"fh-q-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morse-theory.html#handle-decomp\">Handle decomposition via sublevel sets</a></li>\n    <li><a href=\"./surgery-theory.html#handles\">Handle decompositions and surgery</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For $p\\ge2$ these are the <strong>lens spaces</strong> $L(p,q)$. Why does $H_1$ have exactly $p$ elements? All closed curves come from the torus. In the first piece $\\alpha$ becomes $0$, so one direction remains. In the second piece $\\beta$ becomes $0$, and it is $p$ times this direction.</p>\n<p>One space has many diagrams. We can move the curves, slide one over another of the same kind, and add a new handle with one $\\alpha$ and one $\\beta$ that meet once. The theorem of Kurt Reidemeister and James Singer (1933) says that this is enough: with these steps we get from each diagram of $Y$ to each other one. The steps are related to the <a href=\"./morse-theory.html#handle-decomp\">handles of Morse theory</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#variants\">Heegaard Floer &amp; knot Floer homology</a> · Heegaard Floer variants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -60,7 +45,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morse-theory.html#handle-decomp\">Handle decomposition via sublevel sets</a></li>\n    <li><a href=\"./surgery-theory.html#handles\">Handles and framed surgery</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#variants\">Heegaard Floer &amp; knot Floer homology</a> · Heegaard Floer homology and L-spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -69,59 +74,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lagrangian-floer\">\n<h2>2. Lagrangian Floer homology</h2>\n\n<p>Heegaard Floer homology is the application of <strong>Lagrangian Floer homology</strong> — Floer's chain complex generated by intersection points of two Lagrangian submanifolds — to a very specific pair of tori inside a very specific symplectic manifold. Before the special case, the general construction.</p>\n\n<p>Let $(X^{2n},\\omega)$ be a symplectic manifold and $L_0,L_1\\subset X$ two transversely intersecting compact Lagrangian submanifolds (so $\\dim L_i = n$ and $\\omega|_{L_i}=0$). The <strong>Floer chain complex</strong> $CF(L_0,L_1)$ is the free $\\mathbb{Z}/2$-vector space on the finite intersection set $L_0\\cap L_1$. The differential\n$$\\partial\\colon CF(L_0,L_1) \\;\\longrightarrow\\; CF(L_0,L_1)$$\ncounts pseudoholomorphic Whitney disks: maps $u\\colon (\\mathbb{D},\\partial^-\\mathbb{D},\\partial^+\\mathbb{D})\\to (X,L_0,L_1)$ with boundary arcs running on $L_0,L_1$ and $\\partial_s u + J(u)\\partial_t u = 0$ for a chosen $\\omega$-compatible almost complex structure $J$. The coefficient $\\langle\\partial x,y\\rangle$ is the mod-2 count of finite-energy, index-1 such disks from $x$ to $y$, modulo the $\\mathbb{R}$-translation of the strip.</p>\n\n<div class=\"note\"><strong>The miracle.</strong> Under suitable monotonicity / orientability hypotheses on $(X,L_0,L_1)$, $\\partial^2 = 0$ and the resulting homology $HF(L_0,L_1)$ is invariant under Hamiltonian isotopy of either Lagrangian. The dimension of $HF(L_0,L_1)$ bounds the geometric intersection number of any pair Hamiltonian-isotopic to $(L_0,L_1)$ — the celebrated <em>Arnold conjecture</em>.</div>\n\n<p>Heuristically: $\\partial^2 = 0$ because the boundary of a 1-parameter family of holomorphic strips is itself a count of broken strips (= compositions $\\partial\\circ\\partial$), which appear in canceling pairs from a Gromov-<a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">compactness</a> argument. The technical heart is the analysis — transversality, compactness, gluing — formalised in Floer's 1988 papers.</p>\n\n"
+          "html": "<section id=\"lagrangian-floer\">\n<h2>2. Crossings that cannot disappear</h2>\n<p>The number of crossings is not an invariant: if we push a curve, new crossings appear in pairs. Andreas Floer found in 1988 how to count only those that matter. We look first at two curves on a cylinder. We allow only motions that do not change the area on either side.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "bigon-planes",
           "params": {
-            "widgetId": "w-lagrangian-floer",
-            "title": "Lagrangian Floer · annulus model",
-            "hint": "drag $L_1$ to a generic position · count intersection generators and rigid strips",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lf-shift",
-                "label": "$L_1$ position:",
-                "min": 0,
-                "max": 100,
-                "value": 40,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "lf-shift-out",
-                "class": "pill",
-                "text": "shift = 0.40"
-              }
-            ],
-            "svg": {
-              "id": "lf-svg",
-              "viewBox": "0 0 720 260",
-              "width": "100%",
-              "height": 260,
-              "title": "Toy Lagrangian Floer chain complex on an annulus"
-            },
-            "readout": {
-              "id": "lf-out"
-            },
-            "bodyScript": "<script>\n// ═════ §2 widget — Lagrangian Floer on the cylinder ═════\n(function(){\n  const slider = $('#lf-shift'), pill = $('#lf-shift-out'), svg = $('#lf-svg'), out = $('#lf-out');\n  if(!svg) return;\n  function draw(){\n    const s = parseInt(slider.value)/100;\n    pill.textContent = `shift = ${s.toFixed(2)}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:720,height:260,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // Draw the cylinder S^1 × R as a rectangle, with the two circles\n    const x0 = 80, x1 = 640, y0 = 60, y1 = 200;\n    svg.appendChild(SVG('rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:'none',stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3,3'}));\n    // L0: a horizontal line at fixed y\n    const yL0 = (y0+y1)/2;\n    svg.appendChild(SVG('line',{x1:x0,y1:yL0,x2:x1,y2:yL0,stroke:'var(--yellow)','stroke-width':2.5}));\n    const t0 = SVG('text',{x:x1+10,y:yL0+5,'font-size':12,fill:'var(--yellow)'}); t0.textContent='L₀'; svg.appendChild(t0);\n    // L1: a sinusoidal curve that shifts vertically with s\n    const path = [];\n    const amp = 30;\n    const baseY = yL0 - 10 + s*60 - 30;\n    for(let i=0;i<=200;i++){\n      const x = x0 + (x1-x0)*i/200;\n      const phase = i/200 * 2 * Math.PI * 2;\n      const y = baseY + Math.sin(phase)*amp;\n      path.push(`${i===0?'M':'L'}${x.toFixed(1)} ${y.toFixed(1)}`);\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':2.5}));\n    const t1 = SVG('text',{x:x1+10,y:baseY+5,'font-size':12,fill:'var(--cyan)'}); t1.textContent='L₁'; svg.appendChild(t1);\n    // Find intersections\n    const intersections = [];\n    for(let i=0;i<=200;i++){\n      const x = x0 + (x1-x0)*i/200;\n      const phase = i/200 * 2 * Math.PI * 2;\n      const y = baseY + Math.sin(phase)*amp;\n      if(Math.abs(y - yL0) < 2){\n        // Check it's not too close to previous\n        if(intersections.length === 0 || Math.abs(intersections[intersections.length-1].x - x) > 30){\n          intersections.push({x,y:yL0});\n        }\n      }\n    }\n    intersections.forEach((p,i)=>{\n      svg.appendChild(SVG('circle',{cx:p.x,cy:p.y,r:5,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1.5}));\n      const t = SVG('text',{x:p.x,y:p.y-12,'text-anchor':'middle','font-size':12,fill:'var(--pink)','font-weight':600});\n      t.textContent = `x_${i+1}`; svg.appendChild(t);\n    });\n    // Draw bigons between consecutive intersections (the index-1 holomorphic strips)\n    for(let i=0;i<intersections.length-1;i++){\n      const p0 = intersections[i], p1 = intersections[i+1];\n      const midX = (p0.x+p1.x)/2;\n      // Bigon: arc above (L1) and arc below (L0)\n      svg.appendChild(SVG('path',{\n        d:`M${p0.x} ${p0.y} Q ${midX} ${p0.y-25} ${p1.x} ${p1.y} Q ${midX} ${p0.y+5} ${p0.x} ${p0.y}`,\n        fill:'color-mix(in srgb, var(--cyan) 8%, transparent)',stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'4,3'\n      }));\n    }\n    // Legend\n    const lg = SVG('text',{x:360,y:30,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n    lg.textContent = `Cylinder S¹×ℝ — ${intersections.length} intersection point${intersections.length===1?'':'s'}`;\n    svg.appendChild(lg);\n    const n = intersections.length;\n    let descr;\n    if(n===0) descr = 'L₀, L₁ disjoint — empty Floer complex.';\n    else if(n%2===0) descr = `${n} generators; the ${n/2} bigon(s) pair them up under ∂, so HF(L₀,L₁) is generically zero modulo the homological essential class.`;\n    else descr = `${n} generators with an odd number of bigons — a transversality-failure signal; perturb to recover the generic count.`;\n    out.textContent = `|L₀ ∩ L₁| = ${n}.  ${descr}`;\n  }\n  slider.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "In the cylinder $S^1\\times\\mathbb{R}$ (a toy 2-dim symplectic model) two parallel circles $L_0,L_1$ generically intersect in $0$ or $2$ points. The dashed bigons are the index-1 holomorphic strips that contribute to $\\partial$ — they always cancel in pairs, so $HF(L_0,L_1)$ has rank $0$ or $2$ depending on the relative class."
+            "widgetId": "w-fh-pull",
+            "title": "Can we pull the two curves apart?",
+            "hint": "a cylinder: the left and the right side are glued; yellow: a circle; blue: the curve $y=h+0.55\\sin(kx)$; green: the area above the circle; pink: the area below; the dots without color: the crossings",
+            "figure": "pull",
+            "controls": "<div class=\"row\"><label for=\"fh-k\">$k$</label><input id=\"fh-k\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The number of waves\"><span id=\"fh-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fh-h\">$h$</label><input id=\"fh-h\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"3\" aria-label=\"The height in tenths\"><span id=\"fh-h-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#floer\">Floer homology — a preview</a></li>\n    <li><a href=\"./symplectic-manifolds.html#lagrangian\">Lagrangian submanifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p><strong>Floer’s idea.</strong> Take two curves $L_0,L_1$ on a surface. Let $CF$ be the vector space over $\\mathbb F_2=\\{0,1\\}$ whose basis is the set of crossings. For a crossing $x$ we define <p style=\"text-align:center\">$\\displaystyle \\partial x=\\sum_y n(x,y)\\,y,$</p> where $n(x,y)$ counts the disks with exactly two corners $x$ and $y$. One side of the disk lies on $L_0$, and the other on $L_1$. If we go around the disk counterclockwise, we walk on $L_0$ from $x$ to $y$.</p>\n<p>In good cases $\\partial\\partial=0$. Then the <strong>Floer homology</strong> is the space of all sums with $\\partial=0$, where we count a sum as $0$ if it is $\\partial$ of something. A motion without a change of area does not change it.</p>\n<p><strong>Example.</strong> Let the two areas in the figure be equal. There are $2k$ crossings, and each crossing of one kind has a disk to both neighbours. The sum of all these crossings has $\\partial=0$. So the homology has dimension $2$ for each $k$, and at least two crossings remain.</p>\n<p>In higher dimensions <a href=\"./symplectic-manifolds.html#lagrangian\">Lagrangian submanifolds</a> take the place of the curves, and disks that satisfy the <a href=\"./complex-analysis.html#cauchy-riemann\" data-auto-inline-link=\"1\" data-concept-id=\"cauchy-riemann\" data-blurb=\"A complex-differentiable $f = u + iv$ must have Jacobian commuting with multiplication by $i$; equivalently $u_x = v_y$, $u_y = -v_x$, i.e. $\\bar\\partial f = 0$.\">Cauchy–Riemann equations</a> take the place of the disks that we see. Floer used this to prove many cases of Vladimir Arnold’s conjecture on <a href=\"./symplectic-manifolds.html#floer\">fixed points</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#variants\">Heegaard Floer &amp; knot Floer homology</a> · Heegaard Floer variants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -130,7 +110,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#floer\">Floer homology — a preview</a></li>\n    <li><a href=\"./symplectic-manifolds.html#lagrangian\">Lagrangian submanifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#variants\">Heegaard Floer &amp; knot Floer homology</a> · Heegaard Floer homology and L-spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -139,22 +139,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"variants\">\n<h2>3. Heegaard Floer homology and its variants</h2>\n\n<p>Apply Lagrangian Floer homology to a Heegaard diagram. The symplectic stage is the <strong>symmetric product</strong>\n$$\\mathrm{Sym}^g(\\Sigma_g) \\;=\\; \\Sigma_g^{\\times g} \\,/\\, S_g,$$\na $2g$-real-dimensional space whose smooth structure comes from regarding $\\Sigma_g$ as a Riemann surface and unordered $g$-tuples of points as effective degree-$g$ divisors. The two Lagrangians are\n$$\\mathbb{T}_\\alpha \\;=\\; \\alpha_1\\times\\cdots\\times\\alpha_g \\,/\\, S_g, \\qquad \\mathbb{T}_\\beta \\;=\\; \\beta_1\\times\\cdots\\times\\beta_g \\,/\\, S_g.$$\nEach is a $g$-dimensional torus inside $\\mathrm{Sym}^g(\\Sigma_g)$. A generator of the chain complex is a $g$-tuple of intersection points, one $\\alpha_i\\cap\\beta_{\\sigma(i)}$ for some permutation $\\sigma$. Define the chain complex over a polynomial ring $\\mathbb{F}_2[U]$ — each holomorphic disk's $U$-power is its multiplicity at a marked basepoint $z\\in\\Sigma_g\\setminus(\\alpha\\cup\\beta)$.</p>\n\n<p>Four flavors arise from how one localises in $U$:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>flavor</th><th>$\\mathbb{F}_2[U]$-module type</th><th>what it sees</th></tr></thead>\n  <tbody>\n    <tr><td>$\\widehat{HF}(Y)$</td><td>$\\mathbb{F}_2$-vector space (set $U=0$)</td><td>Most computable; rank lower bound on the splitting's intersection</td></tr>\n    <tr><td>$HF^-(Y)$</td><td>$\\mathbb{F}_2[U]$-module</td><td>The \"minus\" tower; carries torsion that decorates the geometry</td></tr>\n    <tr><td>$HF^+(Y)$</td><td>module $\\mathbb{F}_2[U,U^{-1}]/U\\mathbb{F}_2[U]$ (no ring structure: not closed under multiplication)</td><td>The \"plus\" tower; a $\\mathbb{Z}[U^{-1}]$-module with the $d$-invariant at its bottom</td></tr>\n    <tr><td>$HF^\\infty(Y)$</td><td>$\\mathbb{F}_2[U,U^{-1}]$-module</td><td>\"Infinity\" version; for $\\mathbb{Q}$-homology spheres always $\\mathbb{F}_2[U,U^{-1}]$ (i.e. rank one over $\\mathbb{F}_2[U,U^{-1}]$, since $b_1=0$); the general statement $\\mathbb{F}_2[U,U^{-1}]^{2^{b_1}}$ for arbitrary $Y$ is the Ozsváth–Szabó conjecture</td></tr>\n  </tbody>\n</table>\n\n<p>They fit in a long exact sequence\n$$\\cdots\\to HF^-(Y)\\xrightarrow{\\cdot U}HF^-(Y)\\to\\widehat{HF}(Y)\\to\\cdots$$\nplus a parallel sequence relating $HF^+$ and $HF^\\infty$. Choice of <em>$\\mathrm{Spin}^c$-structure</em> $\\mathfrak{s}\\in\\mathrm{Spin}^c(Y)$ decomposes each variant: a generator $\\mathbf{x}\\in\\mathbb{T}_\\alpha\\cap\\mathbb{T}_\\beta$ determines a $\\mathrm{Spin}^c$-structure, and the differential preserves it.</p>\n\n"
+          "html": "<section id=\"variants\">\n<h2>3. An invariant of the space</h2>\n<p>In 2001 Peter Ozsváth and Zoltán Szabó applied this to a Heegaard diagram of genus $g$. A basis element is now a set of $g$ crossings such that each $\\alpha_i$ and each $\\beta_j$ is used once. They are the crossings of two tori of dimension $g$ in the space of all sets of $g$ points on $\\Sigma$.</p>\n<p>But there is a new idea. We mark a point $z$ on $\\Sigma$, away from the curves. In the <strong>simple version</strong> $\\widehat{HF}(Y)$ a disk counts only if it does not contain $z$. In the <strong>version with $U$</strong>, called $HF^-(Y)$, a disk that covers $z$ exactly $n$ times counts with the factor $U^n$. Here $U$ is a variable, and the numbers are replaced by polynomials in $U$ over $\\mathbb F_2$.</p>\n<p>We try it for $g=1$. The curve $\\beta$ goes up once, but with a fold. So this is a diagram of the sphere $S^3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "hf-variants",
+          "slug": "bigon-planes",
           "params": {
-            "widgetId": "w-variants",
-            "title": "The four flavors · click for definition",
-            "hint": "click a node · see its module structure and information content",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-variants\">\n  <div class=\"hd\"><div class=\"ttl\">The four flavors · click for definition</div><div class=\"hint\">click a node · see its module structure and information content</div></div>\n  <svg id=\"hv-svg\" viewBox=\"0 0 720 240\" width=\"100%\" height=\"240\"><title>The four Heegaard Floer variants and their connecting maps</title></svg>\n  <div class=\"readout\" id=\"hv-out\">Click a flavor in the diagram above.</div>\n  <p class=\"small\">$\\widehat{HF}$ is the simplest, $HF^\\infty$ the most rigid (it depends only on $H_*(Y;\\mathbb{Z})$). The truncations $HF^\\pm$ live between them and carry the subtle invariants — $d$, correction terms, mapping cone formulas.</p>\n</div>",
-            "bodyScript": "<script>\n// ═════ §3 widget — Heegaard Floer variants explorer ═════\n(function(){\n  const svg = $('#hv-svg'), out = $('#hv-out');\n  if(!svg) return;\n  const W=720, H=240;\n  const nodes = [\n    {id:'inf',  x:120, y:80,  label:'HF^∞', color:'var(--violet)', desc:'HF^∞(Y,𝔰) = 𝔽₂[U,U⁻¹] for ℚ-homology spheres (where it is vacuously H₁-determined since b₁=0); whether HF^∞ depends only on H₁(Y) for general Y is the Ozsváth–Szabó conjecture. 𝔽₂[U]-module structure 𝔽₂[U,U⁻¹]. The rigid skeleton.'},\n    {id:'plus', x:380, y:80,  label:'HF^+', color:'var(--green)',  desc:'HF^+(Y,𝔰) is the quotient HF^∞ / HF^− (cokernel of the inclusion HF^− ↪ HF^∞). Carries the d-invariant at the bottom of its U-tower. The flavor most often computed.'},\n    {id:'minus',x:120, y:170, label:'HF^-', color:'var(--cyan)',   desc:'HF^−(Y,𝔰) is the U-completion; sub-𝔽₂[U]-module of HF^∞ on which U acts non-trivially. Carries finer torsion than HF^+.'},\n    {id:'hat',  x:600, y:170, label:'̂HF',   color:'var(--yellow)',  desc:'̂HF(Y,𝔰) is the U=0 quotient HF^+/U·HF^+. Finite 𝔽₂-vector space; the most computable flavor. Generates a long exact sequence with HF^±.'}\n  ];\n  const edges = [\n    {from:'inf', to:'plus', label:''},\n    {from:'minus', to:'inf', label:''},\n    {from:'plus', to:'hat', label:''}\n  ];\n  let active=null;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // Edges first\n    edges.forEach(e=>{\n      const a = nodes.find(n=>n.id===e.from), b = nodes.find(n=>n.id===e.to);\n      ensureArrow(svg, 'arr-hv', 'var(--mute)');\n      drawArrow(svg, [a.x,a.y], [b.x,b.y], {color:'var(--mute)', markerId:'arr-hv', curve:0, pad1:22, pad2:24});\n    });\n    // Nodes\n    nodes.forEach(n=>{\n      const isA = n.id===active;\n      svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,\n        fill:isA?'var(--panel)':'var(--inset)',\n        stroke:n.color,'stroke-width':isA?3:1.6,style:'cursor:pointer','data-id':n.id}));\n      const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':16,fill:n.color,'font-weight':600,style:'cursor:pointer','data-id':n.id});\n      t.textContent = n.label; svg.appendChild(t);\n    });\n    // Title\n    const lg = SVG('text',{x:W/2,y:30,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n    lg.textContent = 'The four Heegaard Floer flavors'; svg.appendChild(lg);\n  }\n  draw();\n  svg.addEventListener('click',(e)=>{\n    const id = e.target.getAttribute('data-id');\n    if(!id) return;\n    active = id;\n    const n = nodes.find(x=>x.id===id);\n    out.textContent = `${n.label}: ${n.desc}`;\n    draw();\n  });\n})();\n</script>"
+            "widgetId": "w-fh-disks",
+            "title": "Which disks count?",
+            "hint": "a torus: opposite sides are glued; yellow: $\\alpha$; blue: $\\beta$; $a,b,c$: the crossings; the upper disk goes from $a$ to $b$, the lower one from $c$ to $b$; green: the disk counts; pink: it does not count; choose the place of $z$",
+            "figure": "disks",
+            "controls": "<div class=\"row\" id=\"fh-z\" role=\"group\" aria-label=\"The place of z\"><span class=\"small\">$z$</span><button type=\"button\" data-v=\"u\">upper disk</button><button type=\"button\" data-v=\"l\">lower disk</button><button type=\"button\" data-v=\"o\">outside</button></div><div class=\"row\" id=\"fh-v\" role=\"group\" aria-label=\"The version\"><span class=\"small\">version</span><button type=\"button\" data-v=\"s\">simple</button><button type=\"button\" data-v=\"u\">with $U$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Ozsváth and Szabó, 2001).</strong> $\\widehat{HF}(Y)$ and $HF^-(Y)$ do not depend on the diagram, the place of $z$ or any other choice. They are invariants of $Y$.</div>\n<p><strong>How much does it know?</strong> Suppose that $H_1(Y)$ is finite. Then the dimension of $\\widehat{HF}(Y)$ is at least the number of elements of $H_1(Y)$. If both are equal, $Y$ is called an <strong>L-space</strong>. In the figure of section 1 all $p$ crossings remain, because there is no disk without $z$ between them. So each lens space is an L-space.</p>\n<p>The theory also splits. Each basis element belongs to one of finitely many classes, the Spin$^c$ structures of $Y$, and disks connect only elements of the same class. If $H_1(Y)$ is finite, there are as many classes as elements of $H_1(Y)$.</p>\n<p><strong>Another way to the same groups.</strong> One can also study solutions of the equations of Seiberg and Witten, which come from <a href=\"./gauge-theory.html\">gauge theory</a>. Cagatay Kutluhan, Yi-Jen Lee and Clifford Taubes, and with another method Vincent Colin, Paolo Ghiggini and Ko Honda, connected the two theories with a third one, and proved that they give the same groups.</p>\n<p><strong>An open question.</strong> Let $Y$ be irreducible with a finite $H_1$. Is $Y$ an L-space exactly if its <a href=\"./algebraic-topology.html#pi1\" data-auto-inline-link=\"1\" data-concept-id=\"fundamental-group\" data-blurb=\"π₁(X,x₀): loop classes under concatenation. π₁(S¹)=ℤ, basepoint-change, functoriality.\">fundamental group</a> has no order that is respected by multiplication from the left? Steven Boyer, Cameron Gordon and Liam Watson conjectured this in 2011. It is known for many families. We know of no proof in general at the end of 2026.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -163,11 +175,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#knot-floer\">Heegaard Floer &amp; knot Floer homology</a> · Knot Floer homology</div>\n    <div><a href=\"./heegaard-floer.html#surgery-triangle\">Heegaard Floer &amp; knot Floer homology</a> · Surgery exact triangle and cobordism maps</div>\n    <div><a href=\"./heegaard-floer.html#d-invariant\">Heegaard Floer &amp; knot Floer homology</a> · The $d$-invariant (correction term)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#d-invariant\">Heegaard Floer &amp; knot Floer homology</a> · Correction terms of three-manifolds</div>\n    <div><a href=\"./heegaard-floer.html#surgery-triangle\">Heegaard Floer &amp; knot Floer homology</a> · Exact triangle for surgery on a knot</div>\n    <div><a href=\"./heegaard-floer.html#knot-floer\">Heegaard Floer &amp; knot Floer homology</a> · Knot Floer homology</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -176,49 +196,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"knot-floer\">\n<h2>4. Knot Floer homology</h2>\n\n<p>Restrict to the special case $Y=S^3$ and add a knot $K\\subset S^3$. A <strong>doubly-pointed Heegaard diagram</strong> $(\\Sigma_g,\\boldsymbol\\alpha,\\boldsymbol\\beta,z,w)$ for $(S^3,K)$ has two basepoints positioned so that the arc on $\\Sigma_g$ joining them (avoiding $\\alpha,\\beta$) traces $K$. Ozsváth–Szabó (and independently Rasmussen) defined:\n$$\\widehat{HFK}(K) \\;=\\; H_*\\bigl( CF(\\mathbb{T}_\\alpha,\\mathbb{T}_\\beta) \\;\\text{with the }(z,w)\\text{ filtration}\\bigr).$$\nThe result is <strong>bigraded</strong>: a homological grading $M$ (Maslov) and an Alexander grading $A$ recording the relative multiplicity of $z,w$ in disk counts.</p>\n\n<div class=\"note\"><strong>Theorem (Ozsváth–Szabó).</strong> Knot Floer homology categorifies the Alexander polynomial:\n$$\\Delta_K(t) \\;=\\; \\sum_{(M,A)} (-1)^M\\,\\dim_{\\mathbb{F}_2}\\widehat{HFK}_{M}(K,A)\\;t^A.$$</div>\n\n<p>The Euler characteristic recovers Alexander, but the homology itself is strictly more powerful. Knot Floer detects fiberedness (a knot is fibered $\\iff$ the top Alexander summand $\\widehat{HFK}(K,g(K))$ has rank 1, where $g(K)$ is the Seifert genus — Ghiggini, Ni). It detects the Seifert genus exactly ($\\max\\{A:\\widehat{HFK}(K,A)\\ne 0\\} = g(K)$). It detects the unknot ($\\widehat{HFK}(K)\\cong\\mathbb{F}_2$ in bigrading $(0,0)$ iff $K$ is the unknot). None of these are visible from Alexander alone.</p>\n\n"
+          "html": "<section id=\"knot-floer\">\n<h2>4. A second marked point sees a knot</h2>\n<p>Mark two points $z$ and $w$. Join them on $\\Sigma$ without crossing $\\alpha$, and push this arc into the first piece. Join them again without crossing $\\beta$, and push it into the second piece. Together we get a knot $K$ in $Y$. Each knot in $S^3$ can be described in this way.</p>\n<p>Now count only the disks that contain neither $z$ nor $w$. The result is the <strong>knot Floer homology</strong> $\\widehat{HFK}(K)$. Ozsváth and Szabó and, independently, Jacob Rasmussen found it in 2003.</p>\n<p>Each basis element has an <strong>Alexander grading</strong> $A$. If a disk from $x$ to $y$ covers $z$ and $w$ exactly $n_z$ and $n_w$ times, then $A(x)-A(y)=n_z-n_w$. The start is fixed by symmetry.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "bigon-planes",
           "params": {
-            "widgetId": "w-knot-floer",
-            "title": "Knot Floer bigrading lattice",
-            "hint": "pick a knot · hover lattice points for $\\widehat{HFK}$ ranks",
-            "controls": [
-              {
-                "type": "select",
-                "id": "kf-knot",
-                "label": "knot $K$:",
-                "optionsHtml": "\n      <option value=\"unknot\">unknot</option>\n      <option value=\"trefoil\" selected>right trefoil $3_1$</option>\n      <option value=\"fig8\">figure-8 $4_1$</option>\n      <option value=\"51\">$5_1$ (torus knot $T(2,5)$)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "kf-svg",
-              "viewBox": "0 0 720 320",
-              "width": "100%",
-              "height": 320,
-              "title": "Bigraded knot Floer homology lattice"
-            },
-            "readout": {
-              "id": "kf-out"
-            },
-            "bodyScript": "<script>\n// ═════ §4 widget — Knot Floer bigrading lattice ═════\n(function(){\n  const sel = $('#kf-knot'), svg = $('#kf-svg'), out = $('#kf-out');\n  if(!svg) return;\n  // bigrading data: [(M,A,rank), ...]\n  const data = {\n    unknot: {alex:'1', lattice:[[0,0,1]]},\n    trefoil: {alex:'t - 1 + t⁻¹', lattice:[[-2,-1,1],[-1,0,1],[0,1,1]]},\n    fig8: {alex:'-t + 3 - t⁻¹', lattice:[[-1,-1,1],[0,0,3],[1,1,1]]},\n    51: {alex:'t² - t + 1 - t⁻¹ + t⁻²', lattice:[[-4,-2,1],[-3,-1,1],[-2,0,1],[-1,1,1],[0,2,1]]}\n  };\n  function draw(){\n    const key = sel.value;\n    const d = data[key];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:720,height:320,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    // Find ranges\n    const Amin = Math.min(...d.lattice.map(([m,a])=>a)) - 1;\n    const Amax = Math.max(...d.lattice.map(([m,a])=>a)) + 1;\n    const Mmin = Math.min(...d.lattice.map(([m,a])=>m)) - 1;\n    const Mmax = Math.max(...d.lattice.map(([m,a])=>m)) + 1;\n    const Aspan = Amax - Amin, Mspan = Mmax - Mmin;\n    const cx = 100, cy = 250;\n    const cw = Math.min(80, 500/Math.max(Aspan,1));\n    const rh = Math.min(40, 200/Math.max(Mspan,1));\n    // Axes\n    svg.appendChild(SVG('line',{x1:cx-20,y1:cy,x2:cx+Aspan*cw+20,y2:cy,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy+20,x2:cx,y2:cy-Mspan*rh-20,stroke:'var(--mute)','stroke-width':1}));\n    // Axis labels\n    const xl = SVG('text',{x:cx+Aspan*cw+30,y:cy+5,'font-size':13,fill:'var(--mute)'}); xl.textContent='A'; svg.appendChild(xl);\n    const yl = SVG('text',{x:cx-5,y:cy-Mspan*rh-25,'font-size':13,fill:'var(--mute)','text-anchor':'end'}); yl.textContent='M'; svg.appendChild(yl);\n    // Grid + ticks\n    for(let a=Amin;a<=Amax;a++){\n      const x = cx + (a-Amin)*cw;\n      svg.appendChild(SVG('line',{x1:x,y1:cy-Mspan*rh,x2:x,y2:cy,stroke:'var(--line)','stroke-width':0.5}));\n      const t = SVG('text',{x:x,y:cy+15,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=String(a); svg.appendChild(t);\n    }\n    for(let m=Mmin;m<=Mmax;m++){\n      const y = cy - (m-Mmin)*rh;\n      svg.appendChild(SVG('line',{x1:cx,y1:y,x2:cx+Aspan*cw,y2:y,stroke:'var(--line)','stroke-width':0.5}));\n      const t = SVG('text',{x:cx-7,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); t.textContent=String(m); svg.appendChild(t);\n    }\n    // Plot lattice dots\n    d.lattice.forEach(([m,a,r])=>{\n      const x = cx + (a-Amin)*cw, y = cy - (m-Mmin)*rh;\n      const color = m%2===0 ? 'var(--violet)' : 'var(--cyan)';\n      svg.appendChild(SVG('rect',{x:x-12,y:y-12,width:24,height:24,rx:4,fill:color,opacity:0.85,stroke:'var(--ink)','stroke-width':1.2}));\n      const t = SVG('text',{x:x,y:y+4,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':700});\n      t.textContent = String(r); svg.appendChild(t);\n    });\n    // Title\n    const lg = SVG('text',{x:360,y:30,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n    lg.textContent = `̂HFK(${key === '51' ? '5_1' : key}) — bigrading lattice`;\n    svg.appendChild(lg);\n    const lg2 = SVG('text',{x:360,y:50,'text-anchor':'middle','font-size':12,fill:'var(--mute)','font-style':'italic'});\n    lg2.textContent = `Δ_K(t) = ${d.alex}`;\n    svg.appendChild(lg2);\n    // readout\n    const totalDim = d.lattice.reduce((s,[,,r])=>s+r,0);\n    const seifertGenus = Math.max(...d.lattice.map(([,a])=>a));\n    out.textContent = `${key}: total dimension ${totalDim}; Alexander polynomial ${d.alex}; Seifert genus = max A = ${seifertGenus} (detected by knot Floer).`;\n  }\n  sel.addEventListener('change', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Columns are Alexander grading $A$, rows are Maslov grading $M$. Each filled square is one $\\mathbb{F}_2$-generator. The alternating sum along each $A$-column gives the Alexander polynomial coefficient: $\\sum_M (-1)^M\\dim\\widehat{HFK}_M(K,A) = [t^A]\\,\\Delta_K(t)$."
+            "widgetId": "w-fh-knot",
+            "title": "What do two marked points see?",
+            "hint": "the same torus and the same curves; choose the places of $z$ and $w$; green: the disk counts; pink: it contains a marked point",
+            "figure": "knot",
+            "controls": "<div class=\"row\" id=\"fh-x\" role=\"group\" aria-label=\"The place of z\"><span class=\"small\">$z$</span><button type=\"button\" data-v=\"u\">upper disk</button><button type=\"button\" data-v=\"l\">lower disk</button><button type=\"button\" data-v=\"o\">outside</button></div><div class=\"row\" id=\"fh-w\" role=\"group\" aria-label=\"The place of w\"><span class=\"small\">$w$</span><button type=\"button\" data-v=\"u\">upper disk</button><button type=\"button\" data-v=\"l\">lower disk</button><button type=\"button\" data-v=\"o\">outside</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#alexander\">Alexander polynomial</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p><strong>What does it know?</strong></p>\n<ul>\n<li>It contains the <a href=\"./knot-polynomials.html\">Alexander polynomial</a>. Each basis element also has a second degree $m$. If we add $(-1)^m\\,t^A$ over a basis of $\\widehat{HFK}(K)$, we get $\\Delta_K(t)$. For the trefoil this is $t-1+t^{-1}$.</li>\n<li>The largest $A$ that occurs is the <strong>genus</strong> of $K$: the smallest genus of a surface in $S^3$ with the boundary $K$ (Ozsváth and Szabó, 2004). In particular, only the unknot has dimension $1$. For the Alexander polynomial this is false.</li>\n<li>In this largest degree the dimension is $1$ exactly if the outside of the knot is filled by a family of such surfaces, one for each point of a circle (Ghiggini for genus $1$; Yi Ni 2007).</li>\n</ul>\n<p><strong>How can one calculate it?</strong> The definition needs solutions of differential equations. But Ciprian Manolescu, Ozsváth and Sucharit Sarkar found in 2006 that for diagrams on a square grid only empty rectangles count. So a computer can find them. Later methods are so fast that they handle knots with hundreds of crossings.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#applications\">Heegaard Floer &amp; knot Floer homology</a> · The $\\tau$-invariant and slice-genus bounds</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -227,7 +232,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#alexander\">The Alexander polynomial</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#applications\">Heegaard Floer &amp; knot Floer homology</a> · The invariant τ and the four-ball genus</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -236,51 +261,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"d-invariant\">\n<h2>5. The $d$-invariant (correction term)</h2>\n\n<p>For a rational homology sphere $Y$ (a closed 3-manifold with $H_*(Y;\\mathbb{Q})=H_*(S^3;\\mathbb{Q})$) and a $\\mathrm{Spin}^c$-structure $\\mathfrak{s}\\in\\mathrm{Spin}^c(Y)$, the group $HF^+(Y,\\mathfrak{s})$ is finitely generated over $\\mathbb{F}_2[U]$ and has a \"tower\" $\\mathcal{T}^+ = \\mathbb{F}_2[U,U^{-1}]/U\\mathbb{F}_2[U]\\subset HF^+(Y,\\mathfrak{s})$. The <strong>$d$-invariant</strong> (or <em>correction term</em>) is the grading of the bottom of this tower:\n$$d(Y,\\mathfrak{s}) \\;=\\; \\min\\{\\,\\text{grading of a }U^{-k}\\text{-element in the }\\mathcal{T}^+\\text{ summand}\\,\\}\\;\\in\\;\\mathbb{Q}.$$\nThis is a rational-valued invariant of $(Y,\\mathfrak{s})$ defined by Ozsváth–Szabó (2003).</p>\n\n<div class=\"note\"><strong>Cobordism formula.</strong> If $W$ is a negative-definite 4-manifold with $\\partial W = Y$ and $\\mathfrak{t}\\in\\mathrm{Spin}^c(W)$ restricts to $\\mathfrak{s}$, then\n$$d(Y,\\mathfrak{s}) \\;\\ge\\; \\frac{c_1(\\mathfrak{t})^2 + b_2(W)}{4}.$$\nHence $d$ obstructs $Y$ from bounding a rational homology ball: if $Y$ does bound such a ball, $d(Y,\\mathfrak{s})=0$ for some $\\mathfrak{s}$.</div>\n\n<p>The $d$-invariant of lens spaces is computable from a recursive formula of Ozsváth–Szabó. For $L(p,q)$ with $\\gcd(p,q)=1$ and $0\\le q&lt;p$:\n$$d(L(p,q),i) \\;=\\; \\frac{(2i+1-p-q)^2 - pq}{4pq} \\;-\\; d(L(q,r),j)$$\nfor an appropriate $(r,j)$. The base case is $d(S^3,\\mathfrak{s}_0)=0$.</p>\n\n"
+          "html": "<section id=\"d-invariant\">\n<h2>5. A number for each class</h2>\n<p>The groups also have degrees. If $H_1(Y)$ is finite, the degree is a rational number for each basis element. In the version with $U$ each class contains exactly one copy of $\\mathbb F_2[U]$, and some elements that a power of $U$ sends to $0$.</p>\n<p>The <strong>correction term</strong> $d(Y,\\mathfrak s)$ of a class $\\mathfrak s$ is the degree of the highest element that no power of $U$ sends to $0$, normalized so that $d(S^3)=0$.</p>\n<div class=\"ok\"><strong>Theorem (Ozsváth and Szabó, 2003).</strong> Let $X$ be a smooth compact manifold of dimension $4$ with the boundary $Y$, and let its intersection form be negative definite. Then for each Spin$^c$ structure $\\mathfrak t$ on $X$ <p style=\"text-align:center\">$\\displaystyle c_1(\\mathfrak t)^2+b_2(X)\\le4\\,d(Y,\\mathfrak t|_Y) .$</p></div>\n<p>A <strong>rational ball</strong> is an $X$ with $H_k(X;\\mathbb Q)=0$ for all $k\\ge1$. Then the left side is $0$. We can also reverse the direction of $X$, and this changes the sign of $d$. So $d(Y,\\mathfrak s)=0$ for each class that comes from $X$. How many such classes are there? If $H_1(Y)$ has $p$ elements, then $p$ is a square, and $\\sqrt p$ classes come from $X$.</p>\n<p>For $L(p,1)$ the values are $\\frac{(2i-p)^2-p}{4p}$ with $i=0,1,\\dots,p-1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "bigon-planes",
           "params": {
-            "widgetId": "w-d-invariant",
-            "title": "$d$-invariants of $L(p,1)$",
-            "hint": "scrub $p$ · see all $p$ $\\mathrm{Spin}^c$-structures' $d$-invariants",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "di-p",
-                "label": "$p$:",
-                "min": 2,
-                "max": 12,
-                "value": 5,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "di-p-out",
-                "class": "pill",
-                "text": "$p = 5$"
-              }
-            ],
-            "svg": {
-              "id": "di-svg",
-              "viewBox": "0 0 720 220",
-              "width": "100%",
-              "height": 220,
-              "title": "d-invariants of L(p,1) plotted across all Spin-c structures"
-            },
-            "readout": {
-              "id": "di-out"
-            },
-            "bodyScript": "<script>\n// ═════ §5 widget — d-invariants of L(p,1) ═════\n(function(){\n  const slider = $('#di-p'), pill = $('#di-p-out'), svg = $('#di-svg'), out = $('#di-out');\n  if(!svg) return;\n  function dLp1(p, i){\n    // d(L(p,1), i) = (2i-p)^2 / (4p) - 1/4\n    return ((2*i-p)*(2*i-p))/(4*p) - 0.25;\n  }\n  function draw(){\n    const p = parseInt(slider.value);\n    pill.textContent = `p = ${p}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:720,height:220,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    const dvals = [];\n    for(let i=0;i<p;i++) dvals.push(dLp1(p,i));\n    const dmax = Math.max(...dvals);\n    const dmin = Math.min(...dvals);\n    const x0=80, x1=640, y0=170, y1=40;\n    // x axis\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--mute)','stroke-width':1}));\n    // y axis\n    svg.appendChild(SVG('line',{x1:x0,y1:y0+5,x2:x0,y2:y1,stroke:'var(--mute)','stroke-width':1}));\n    // zero line\n    const dRange = Math.max(dmax-dmin, 0.5);\n    const yOf = d => y0 - ((d-dmin)/dRange)*(y0-y1);\n    if(dmin <= 0 && dmax >= 0){\n      const yz = yOf(0);\n      svg.appendChild(SVG('line',{x1:x0,y1:yz,x2:x1,y2:yz,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'4,3'}));\n      const tz = SVG('text',{x:x1+5,y:yz+4,'font-size':11,fill:'var(--mute)'}); tz.textContent='d = 0'; svg.appendChild(tz);\n    }\n    // plot\n    for(let i=0;i<p;i++){\n      const x = x0 + (i+0.5)*(x1-x0)/p;\n      const y = yOf(dvals[i]);\n      const isZero = Math.abs(dvals[i]) < 0.001;\n      const color = isZero ? 'var(--green)' : (dvals[i] > 0 ? 'var(--yellow)' : 'var(--pink)');\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:6,fill:color,stroke:'var(--ink)','stroke-width':1.5}));\n      const lab = SVG('text',{x:x,y:y0+15,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); lab.textContent=String(i); svg.appendChild(lab);\n      // d-value tooltip\n      const dl = SVG('text',{x:x,y:y-12,'text-anchor':'middle','font-size':10,fill:color}); dl.textContent = dvals[i].toFixed(2); svg.appendChild(dl);\n    }\n    // title\n    const lg = SVG('text',{x:360,y:25,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n    lg.textContent = `d-invariants of L(${p}, 1) across all p Spin-c structures`; svg.appendChild(lg);\n    const lg2 = SVG('text',{x:360,y:200,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); lg2.textContent='index i (labels Spin-c structures)'; svg.appendChild(lg2);\n    // readout\n    const sumD = dvals.reduce((s,d)=>s+d,0);\n    const zeroCount = dvals.filter(d=>Math.abs(d)<0.001).length;\n    out.textContent = `L(${p},1): d-invariants range from ${dmin.toFixed(3)} to ${dmax.toFixed(3)}. ${zeroCount === 0 ? 'No d=0 — L('+p+',1) cannot bound a ℚ-homology ball.' : zeroCount+' Spin-c structure(s) with d=0 (necessary, not sufficient, for bounding a ℚ-homology ball).'}`;\n  }\n  slider.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "For $L(p,1)$ the closed formula is $d(L(p,1),i) = \\tfrac{(2i-p)^2}{4p} - \\tfrac{1}{4}$ for $i=0,1,\\dots,p-1$. The parabola of $d$-values is symmetric about $i=p/2$; only when some $d_i=0$ can the lens space bound a rational homology ball. (Lisca: $L(p,q)$ bounds a $\\mathbb{Q}$-homology ball $\\iff$ $(p,q)$ lies in an explicit family.)"
+            "widgetId": "w-fh-terms",
+            "title": "Which lens spaces bound a simple ball?",
+            "hint": "the values $d$ of the space $L(p,1)$ for $i=0,\\dots,p-1$; yellow: the chosen $i$; green: a value $0$",
+            "figure": "terms",
+            "controls": "<div class=\"row\"><label for=\"fh-n\">$p$</label><input id=\"fh-n\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"3\" aria-label=\"The number p\"><span id=\"fh-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fh-i\">$i$</label><input id=\"fh-i\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"0\" aria-label=\"The number i\"><span id=\"fh-i-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>$L(4,1)$ really bounds a rational ball: take $\\mathbb P^2$ and remove a neighbourhood of the conic $x^2+y^2+z^2=0$.</p>\n<p><strong>The sphere of Poincaré.</strong> This space has the same $H_k$ as $S^3$, and $\\widehat{HF}$ has dimension $1$ for both. But $d=2$ or $-2$, depending on the direction. So it does not bound a smooth $X$ with $H_k(X)=0$ for all $k\\ge1$. By a theorem of Michael Freedman it does bound such a topological manifold. The correction terms see the difference between <a href=\"./mapping-class-groups.html#fourmanifolds\">smooth and topological</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -289,7 +297,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -298,26 +310,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"surgery-triangle\">\n<h2>6. Surgery exact triangle and cobordism maps</h2>\n\n<p>Given a knot $K\\subset Y$ and a framing $n\\in\\mathbb{Z}$, the manifolds $Y$, $Y_n(K)$ (Dehn surgery with framing $n$), and $Y_{n+1}(K)$ fit into a <strong>surgery exact triangle</strong> in Heegaard Floer homology:\n$$\\widehat{HF}(Y)\\;\\longrightarrow\\;\\widehat{HF}(Y_n(K))\\;\\longrightarrow\\;\\widehat{HF}(Y_{n+1}(K))\\;\\longrightarrow\\;\\widehat{HF}(Y)[-1].$$\nThe maps come from the <strong>cobordism functoriality</strong> of Heegaard Floer homology: a 4-dimensional cobordism $W\\colon Y_0\\rightsquigarrow Y_1$ induces a $\\mathbb{F}_2$-linear map\n$$F_{W,\\mathfrak{t}}\\colon HF^\\circ(Y_0,\\mathfrak{s}_0)\\longrightarrow HF^\\circ(Y_1,\\mathfrak{s}_1)$$\nfor each $\\mathrm{Spin}^c$-structure $\\mathfrak{t}$ on $W$ restricting appropriately. Composition of cobordisms gives composition of maps (up to homotopy).</p>\n\n<p>The triangle is constructed by recognising that $Y$, $Y_n(K)$, $Y_{n+1}(K)$ are the three manifolds obtained by Dehn-filling the knot exterior along three slopes pairwise distance $1$ apart in $H_1(\\partial)$. Holomorphic-triangle counts in the symmetric product of a triply-pointed Heegaard surface give the three edge maps, and a holomorphic-rectangle count verifies that the composition vanishes.</p>\n\n"
+          "html": "<section id=\"surgery-triangle\">\n<h2>6. Three spaces in a circle</h2>\n<p><strong>Surgery</strong> on a knot $K$ in $S^3$: cut out a thick version of $K$, a solid ring. Glue it in again, so that the boundary of its disk runs once along the knot and $n$ times around it. We call the new space $Y(n)$. It has $|n|$ elements in $H_1$, or infinitely many for $n=0$. Each closed orientable $Y$ can be reached from $S^3$ by finitely many such steps.</p>\n<p>How does $\\widehat{HF}$ change?</p>\n<div class=\"ok\"><strong>Theorem (Ozsváth and Szabó).</strong> There is an exact triangle <p style=\"text-align:center\">$\\displaystyle \\widehat{HF}(S^3)\\to\\widehat{HF}(Y(n))\\to\\widehat{HF}(Y(n+1))\\to\\widehat{HF}(S^3) .$</p> Exact means: what one map sends to $0$ is precisely what the map before it reaches.</div>\n<p>So no dimension is larger than the sum of the other two, and the sum of all three is even. Here $\\widehat{HF}(S^3)$ has dimension $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "hf-surgery-triangle",
+          "slug": "bigon-planes",
           "params": {
-            "widgetId": "w-surgery-triangle",
-            "title": "Surgery triangle · proof scrubber",
-            "hint": "step through the construction · 0/1/2-handle attachments",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-surgery-triangle\">\n  <div class=\"hd\"><div class=\"ttl\">Surgery triangle · proof scrubber</div><div class=\"hint\">step through the construction · 0/1/2-handle attachments</div></div>\n  <div class=\"row\">\n    <button id=\"st-prev\" type=\"button\">◀ Prev</button>\n    <span class=\"pill\" id=\"st-step-out\">step 1/5</span>\n    <button id=\"st-next\" type=\"button\">Next ▶</button>\n  </div>\n  <svg id=\"st-svg\" viewBox=\"0 0 720 280\" width=\"100%\" height=\"280\"><title>Cobordism between three Dehn-filled manifolds</title></svg>\n  <div class=\"readout\" id=\"st-out\"></div>\n  <p class=\"small\">Each step reveals one ingredient: the knot exterior, the three Dehn fillings, the 2-handle cobordism, the holomorphic triangle, and the long exact sequence. Composition of any two maps vanishes — the triangle's hallmark.</p>\n</div>",
-            "bodyScript": "<script>\n// ═════ §6 widget — surgery exact triangle ═════\n(function(){\n  const prev = $('#st-prev'), next = $('#st-next'), pill = $('#st-step-out'), svg = $('#st-svg'), out = $('#st-out');\n  if(!svg) return;\n  const steps = [\n    {\n      title: 'Knot exterior',\n      desc: 'Start with $K\\\\subset Y$. Remove a tubular neighbourhood to get the knot exterior $Y\\\\setminus\\\\nu(K)$, a 3-manifold with torus boundary.',\n      draw: (svg) => {\n        // Draw a torus and a labeled knot\n        svg.appendChild(SVG('ellipse',{cx:360,cy:140,rx:200,ry:60,fill:'none',stroke:'var(--violet)','stroke-width':1.5}));\n        svg.appendChild(SVG('ellipse',{cx:360,cy:140,rx:120,ry:25,fill:'none',stroke:'var(--violet)','stroke-width':1,opacity:0.6}));\n        const t1 = SVG('text',{x:360,y:230,'text-anchor':'middle','font-size':14,fill:'var(--ink)'}); t1.textContent='∂(Y\\\\ν(K)) = T²'; svg.appendChild(t1);\n        const t2 = SVG('text',{x:360,y:60,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); t2.textContent='knot exterior with torus boundary'; svg.appendChild(t2);\n      }\n    },\n    {\n      title: 'Three Dehn fillings',\n      desc: 'On $\\\\partial(Y\\\\setminus\\\\nu(K))=T^2$, choose three slopes pairwise distance $1$: $\\\\mu$ (meridian), $\\\\lambda$ (longitude), and $\\\\mu+\\\\lambda$. Filling along each gives $Y$, $Y_0(K)$, $Y_1(K)$.',\n      draw: (svg) => {\n        // Three nodes labeled by Y, Y_0, Y_1\n        const nodes = [{x:200,y:120,l:'Y',c:'var(--yellow)'}, {x:520,y:120,l:'Y₀(K)',c:'var(--cyan)'}, {x:360,y:220,l:'Y₁(K)',c:'var(--green)'}];\n        nodes.forEach(n=>{\n          svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,fill:'var(--inset)',stroke:n.c,'stroke-width':2}));\n          const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':14,fill:n.c,'font-weight':600}); t.textContent=n.l; svg.appendChild(t);\n        });\n        const lg = SVG('text',{x:360,y:60,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); lg.textContent='three slopes pairwise distance 1'; svg.appendChild(lg);\n      }\n    },\n    {\n      title: '2-handle cobordism',\n      desc: 'A 2-handle attached along $K$ with framing $n$ yields a cobordism $W_n\\\\colon Y\\\\rightsquigarrow Y_n(K)$. Sliding the framing $n\\\\to n+1$ relates the three manifolds in a 1-parameter family.',\n      draw: (svg) => {\n        ensureArrow(svg, 'arr-st', 'var(--cyan)');\n        const nodes = [{x:200,y:120,l:'Y',c:'var(--yellow)'}, {x:520,y:120,l:'Y₀(K)',c:'var(--cyan)'}, {x:360,y:220,l:'Y₁(K)',c:'var(--green)'}];\n        nodes.forEach(n=>{\n          svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,fill:'var(--inset)',stroke:n.c,'stroke-width':2}));\n          const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':14,fill:n.c,'font-weight':600}); t.textContent=n.l; svg.appendChild(t);\n        });\n        drawArrow(svg, [nodes[0].x,nodes[0].y], [nodes[1].x,nodes[1].y], {color:'var(--cyan)',markerId:'arr-st',label:'W₀',pad1:55,pad2:55});\n        drawArrow(svg, [nodes[1].x,nodes[1].y], [nodes[2].x,nodes[2].y], {color:'var(--cyan)',markerId:'arr-st',label:'W₁',pad1:55,pad2:55});\n        drawArrow(svg, [nodes[2].x,nodes[2].y], [nodes[0].x,nodes[0].y], {color:'var(--cyan)',markerId:'arr-st',label:'W₂',pad1:55,pad2:55});\n      }\n    },\n    {\n      title: 'Induced Heegaard Floer maps',\n      desc: 'Each cobordism $W_i$ induces a $\\\\mathbb{F}_2$-linear map $F_{W_i}\\\\colon\\\\widehat{HF}(Y_i)\\\\to\\\\widehat{HF}(Y_{i+1})$. The composition $F_{W_2}\\\\circ F_{W_1}\\\\circ F_{W_0}$ is null-homotopic.',\n      draw: (svg) => {\n        ensureArrow(svg, 'arr-st', 'var(--yellow)');\n        const nodes = [{x:200,y:120,l:'̂HF(Y)',c:'var(--yellow)'}, {x:520,y:120,l:'̂HF(Y₀)',c:'var(--cyan)'}, {x:360,y:220,l:'̂HF(Y₁)',c:'var(--green)'}];\n        nodes.forEach(n=>{\n          svg.appendChild(SVG('rect',{x:n.x-58,y:n.y-22,width:116,height:44,rx:8,fill:'var(--inset)',stroke:n.c,'stroke-width':2}));\n          const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':14,fill:n.c,'font-weight':600}); t.textContent=n.l; svg.appendChild(t);\n        });\n        drawArrow(svg, [nodes[0].x,nodes[0].y], [nodes[1].x,nodes[1].y], {color:'var(--yellow)',markerId:'arr-st',label:'F_{W₀}',pad1:62,pad2:62});\n        drawArrow(svg, [nodes[1].x,nodes[1].y], [nodes[2].x,nodes[2].y], {color:'var(--yellow)',markerId:'arr-st',label:'F_{W₁}',pad1:62,pad2:62});\n        drawArrow(svg, [nodes[2].x,nodes[2].y], [nodes[0].x,nodes[0].y], {color:'var(--yellow)',markerId:'arr-st',label:'F_{W₂}',pad1:62,pad2:62});\n      }\n    },\n    {\n      title: 'Long exact sequence',\n      desc: 'The triangle unrolls to a long exact sequence: $\\\\cdots\\\\to\\\\widehat{HF}(Y)\\\\to\\\\widehat{HF}(Y_0)\\\\to\\\\widehat{HF}(Y_1)\\\\to\\\\widehat{HF}(Y)[-1]\\\\to\\\\cdots$. Exactness at each term: $\\\\ker = \\\\mathrm{im}$.',\n      draw: (svg) => {\n        const items = ['…','̂HF(Y)','̂HF(Y₀)','̂HF(Y₁)','̂HF(Y)[-1]','…'];\n        const w=110;\n        items.forEach((s,i)=>{\n          const x = 30 + i*w;\n          if(s !== '…'){\n            svg.appendChild(SVG('rect',{x:x,y:120,width:w-15,height:36,rx:6,fill:'var(--inset)',stroke:'var(--violet)','stroke-width':1.5}));\n          }\n          const t = SVG('text',{x:x+(w-15)/2,y:142,'text-anchor':'middle','font-size':13,fill:s==='…'?'var(--mute)':'var(--violet)','font-weight':600}); t.textContent = s; svg.appendChild(t);\n          if(i<items.length-1){\n            const ax = x+w-15, ay = 138;\n            ensureArrow(svg,'arr-st2','var(--mute)');\n            drawArrow(svg, [ax,ay], [ax+15,ay], {color:'var(--mute)',markerId:'arr-st2',pad1:2,pad2:8});\n          }\n        });\n        const lg = SVG('text',{x:360,y:80,'text-anchor':'middle','font-size':12,fill:'var(--mute)','font-style':'italic'}); lg.textContent='long exact sequence — exactness at every term'; svg.appendChild(lg);\n      }\n    }\n  ];\n  let i = 0;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:720,height:280,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    pill.textContent = `step ${i+1}/${steps.length}`;\n    steps[i].draw(svg);\n    const ttl = SVG('text',{x:360,y:30,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600}); ttl.textContent = steps[i].title; svg.appendChild(ttl);\n    out.innerHTML = steps[i].desc;\n    if(window.renderMathInElement){ try{ renderMathInElement(out,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false}); }catch(e){} }\n  }\n  prev.addEventListener('click', ()=>{ i = (i-1+steps.length)%steps.length; render(); });\n  next.addEventListener('click', ()=>{ i = (i+1)%steps.length; render(); });\n  render();\n})();\n</script>"
+            "widgetId": "w-fh-triangle",
+            "title": "How do three spaces fit together?",
+            "hint": "the height of a bar: the dimension of $\\widehat{HF}(Y(n))$, for $n=-6,\\dots,6$; yellow: the chosen $n$; pink: $n+1$",
+            "figure": "triangle",
+            "controls": "<div class=\"row\" id=\"fh-c\" role=\"group\" aria-label=\"The knot\"><span class=\"small\">knot</span><button type=\"button\" data-v=\"o\">unknot</button><button type=\"button\" data-v=\"t\">trefoil</button><button type=\"button\" data-v=\"e\">figure-eight</button></div><div class=\"row\"><label for=\"fh-s\">$n$</label><input id=\"fh-s\" type=\"range\" min=\"-6\" max=\"5\" step=\"1\" value=\"-3\" aria-label=\"The number n\"><span id=\"fh-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./surgery-theory.html#handles\">Handle decompositions and surgery</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The trefoil here is the right-handed one. For the left-handed one the picture is reflected.</p>\n<p><strong>Where do the maps come from?</strong> If two spaces $Y_0$ and $Y_1$ together bound a smooth $W$ of dimension $4$, there is a map $\\widehat{HF}(Y_0)\\to\\widehat{HF}(Y_1)$. Gluing two such $W$ one after the other gives the composition, if we add over the ways to glue the Spin$^c$ structures. Here $W$ consists of a collar of $Y_0$ and one <a href=\"./surgery-theory.html#handles\">handle</a>. With the version with $U$ one even gets numbers for closed manifolds of dimension $4$.</p>\n<p><strong>Which knots give lens spaces?</strong> Lens spaces are L-spaces. If $n\\gt0$ and $Y(n)$ is an L-space, the Alexander polynomial has only the coefficients $1$ and $-1$, with changing signs. This excludes most knots.</p>\n<p><strong>Can two numbers give the same space?</strong> Let $K$ be knotted, and allow also fractions in place of $n$. It was conjectured that two different numbers never give the same space with the same direction. Work with Heegaard Floer homology by Ozsváth and Szabó, Zhongtao Wu, Ni and Jonathan Hanselman left only very few cases for each knot. In October 2026 OpenAI published <a href=\"https://github.com/openai/math/blob/main/CONTENTS.md\">a manuscript</a> (number 306) with a proof for all knots in $S^3$. We know of no confirmation by experts at the end of 2026.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./surgery-theory.html#handles\">Handles and framed surgery</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -326,7 +350,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -335,22 +367,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>7. The $\\tau$ invariant and slice-genus bounds</h2>\n\n<p>For a knot $K\\subset S^3$, the <strong>4-ball genus</strong> (or smooth slice genus) $g_4(K)$ is the minimum genus of a smooth oriented surface $\\Sigma\\subset B^4$ with $\\partial\\Sigma=K$. It satisfies $g_4(K)\\le g(K)$ (Seifert genus) but the inequality is usually strict and $g_4$ is hard to compute. Knot Floer gives a sharp lower bound.</p>\n\n<p>Define the <strong>$\\tau$-invariant</strong> $\\tau(K)\\in\\mathbb{Z}$ as the unique integer such that there is a non-trivial element in the Alexander grading-$\\tau(K)$ part of the $U=0$ quotient of $HF^-(K)$ that survives all $U$-tower torsion — concretely:\n$$\\tau(K) \\;=\\; -\\max\\{\\,A\\,:\\,\\exists\\,\\xi\\in\\widehat{HFK}(K,A)\\text{ that survives the spectral sequence to }\\widehat{HF}(S^3)=\\mathbb{F}_2\\,\\}.$$</p>\n\n<div class=\"note\"><strong>Theorem (Ozsváth–Szabó, 2003).</strong> The $\\tau$-invariant gives a smooth slice-genus bound:\n$$|\\tau(K)| \\;\\le\\; g_4(K).$$\nFurthermore $\\tau$ is a homomorphism from the smooth knot concordance group $\\mathcal{C}$ to $\\mathbb{Z}$ and equals the Rasmussen $s$-invariant for many classes of knots — both vanish on slice knots.</div>\n\n<p>For the torus knot $T(p,q)$ with $p,q\\ge 2$ coprime: $\\tau(T(p,q))=\\frac{(p-1)(q-1)}{2}=g_4(T(p,q))$, recovering Kronheimer–Mrowka's resolution of the Milnor conjecture by purely combinatorial means. For an alternating knot $K$, $\\tau(K)=-\\sigma(K)/2$ (half the signature). Examples where $\\tau$ outperforms classical bounds include topologically slice knots with $\\tau\\ne 0$, certifying that $g_4>0$ even though every $\\Delta_K$, signature, and Casson–Gordon invariant vanishes.</p>\n\n<p>4-manifold consequences cascade: combined with Donaldson's diagonalisation theorem, $d$-invariants and $\\tau$ rule out smooth bounding manifolds, distinguish exotic smooth structures, and feed into the homology-cobordism group $\\Theta^3_{\\mathbb{Z}}$. Many of the simplest deep facts about <a href=\"./mapping-class-groups.html#smooth\" data-auto-inline-link=\"1\" data-concept-id=\"mcg-smooth\" data-blurb=\"The theorems of Rokhlin and Donaldson forbid many forms for smooth 4-manifolds, for example $-E_8$. One topological 4-manifold can have several smooth structures.\">smooth 4-manifolds</a> — that there exist exotic $\\mathbb{R}^4$'s, that the Casson invariant alone misses smooth structure subtleties — are detected by the Heegaard Floer correction terms.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>7. Surfaces in dimension four</h2>\n<p>The sphere $S^3$ is the boundary of the ball $B^4$. What is the smallest genus $g_4(K)$ of a smooth surface in $B^4$ with the boundary $K$? It is at most the genus in $S^3$. It is also at most the number $u(K)$ of crossing changes that we need to get the unknot, because each change costs one handle.</p>\n<p>For lower bounds, compare $z$ and $w$ again. Now $w$ plays the part of the single marked point, and we forget $z$: disks may cover $z$, but not $w$. Then the knot Floer theory becomes $\\widehat{HF}(S^3)$, which has dimension $1$. The number $\\tau(K)$ is the smallest $A$ such that the elements with a grading at most $A$ reach this generator.</p>\n<div class=\"ok\"><strong>Theorem (Ozsváth and Szabó, 2003).</strong> $|\\tau(K)|\\le g_4(K)\\le u(K)$. If we join two knots to one, the numbers $\\tau$ add up. For the torus knot $T(p,q)$ with $p,q\\gt0$ <p style=\"text-align:center\">$\\displaystyle \\tau(T(p,q))=\\frac{(p-1)(q-1)}2 .$</p></div>\n<p>The knot $T(p,q)$ lies on a torus and goes $p$ times around in one direction and $q$ times in the other. An older bound is half of the <strong>signature</strong>. For torus knots one can find it by counting points: $(i,j)$ with $0\\lt i\\lt p$ and $0\\lt j\\lt q$ is blue if $\\frac12\\lt\\frac ip+\\frac jq\\lt\\frac32$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "hf-applications",
+          "slug": "bigon-planes",
           "params": {
-            "widgetId": "w-applications",
-            "title": "$\\tau$ vs $g_4$ · knot table",
-            "hint": "step through low-crossing knots · compare bounds",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-applications\">\n  <div class=\"hd\"><div class=\"ttl\">$\\tau$ vs $g_4$ · knot table</div><div class=\"hint\">step through low-crossing knots · compare bounds</div></div>\n  <div class=\"row\">\n    <button id=\"ap-prev\" type=\"button\">◀ Prev</button>\n    <span class=\"pill\" id=\"ap-step-out\">knot 1/6</span>\n    <button id=\"ap-next\" type=\"button\">Next ▶</button>\n  </div>\n  <svg id=\"ap-svg\" viewBox=\"0 0 720 220\" width=\"100%\" height=\"220\"><title>Slice-genus bounds for low-crossing knots</title></svg>\n  <div class=\"readout\" id=\"ap-out\"></div>\n  <p class=\"small\">For each knot the panel shows: Seifert genus $g(K)$, Alexander degree, signature-bound $|\\sigma|/2$, and the $\\tau$-invariant. Watch the $\\tau$-bound match $g_4$ even when classical invariants miss it (e.g. the $(2,7)$-torus knot has $\\sigma=-6$ but $\\tau=3=g_4$).</p>\n</div>",
-            "bodyScript": "<script>\n// ═════ §7 widget — tau invariant table ═════\n(function(){\n  const prev = $('#ap-prev'), next = $('#ap-next'), pill = $('#ap-step-out'), svg = $('#ap-svg'), out = $('#ap-out');\n  if(!svg) return;\n  // Knot table: g_3 = Seifert, g_4 = smooth slice, sig = signature, tau = τ-invariant\n  const knots = [\n    {name:'unknot',     g3:0, g4:0, sig:0,  tau:0,  note:'unknot — every invariant is zero.'},\n    {name:'trefoil 3_1',g3:1, g4:1, sig:-2, tau:1,  note:'right trefoil T(2,3); τ=g_4=1, signature bound |σ|/2=1 also tight.'},\n    {name:'fig-8 4_1',  g3:1, g4:1, sig:0,  tau:0,  note:'figure-8 4_1; amphicheiral. τ=0 but g_4=1 — τ does NOT detect g_4 here; signature also misses it.'},\n    {name:'5_1 = T(2,5)',g3:2,g4:2, sig:-4, tau:2,  note:'(2,5)-torus knot. τ=g_4=2; signature bound |σ|/2=2 tight.'},\n    {name:'5_2',        g3:1, g4:1, sig:-2, tau:1,  note:'5_2 (twist knot). τ=g_4=1.'},\n    {name:'7_1 = T(2,7)',g3:3,g4:3, sig:-6, tau:3,  note:'(2,7)-torus knot. τ=g_4=3 — verifies Kronheimer–Mrowka / Milnor.'}\n  ];\n  let i = 0;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:0,y:0,width:720,height:220,fill:'var(--panel2)',stroke:'var(--line)',rx:8}));\n    pill.textContent = `knot ${i+1}/${knots.length}`;\n    const k = knots[i];\n    const ttl = SVG('text',{x:360,y:35,'text-anchor':'middle','font-size':16,fill:'var(--ink)','font-weight':700}); ttl.textContent = k.name; svg.appendChild(ttl);\n    // Draw a bar chart of g_3, g_4, |sig|/2, |tau|\n    const cells = [\n      {l:'g(K)',     v:k.g3,           c:'var(--violet)'},\n      {l:'g_4(K)',   v:k.g4,           c:'var(--pink)'},\n      {l:'|σ|/2',    v:Math.abs(k.sig)/2, c:'var(--cyan)'},\n      {l:'|τ|',      v:Math.abs(k.tau),   c:'var(--yellow)'}\n    ];\n    const maxV = Math.max(1, ...cells.map(c=>c.v));\n    const x0 = 80, y0 = 170, barW = 100, gap = 30, hMax = 100;\n    cells.forEach((c,j)=>{\n      const x = x0 + j*(barW+gap);\n      const h = (c.v/maxV)*hMax;\n      svg.appendChild(SVG('rect',{x:x,y:y0-h,width:barW,height:h,fill:c.c,opacity:0.85,stroke:'var(--ink)','stroke-width':1}));\n      const lbl = SVG('text',{x:x+barW/2,y:y0+18,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); lbl.textContent=c.l; svg.appendChild(lbl);\n      const val = SVG('text',{x:x+barW/2,y:y0-h-6,'text-anchor':'middle','font-size':14,fill:c.c,'font-weight':700}); val.textContent=String(c.v); svg.appendChild(val);\n    });\n    // Note\n    const note = SVG('text',{x:360,y:55,'text-anchor':'middle','font-size':11,fill:'var(--mute)','font-style':'italic'}); note.textContent=`signature σ = ${k.sig}, τ = ${k.tau}`; svg.appendChild(note);\n    const fact = k.tau === k.g4 ? 'τ matches g_4 exactly.' : 'τ misses g_4 here — a known case where stronger invariants (e.g. Υ-function) are needed.';\n    out.textContent = `${k.name}: g(K)=${k.g3}, g_4(K)=${k.g4}, |σ|/2=${Math.abs(k.sig)/2}, τ=${k.tau}.  ${fact}  ${k.note}`;\n  }\n  prev.addEventListener('click', ()=>{ i = (i-1+knots.length)%knots.length; render(); });\n  next.addEventListener('click', ()=>{ i = (i+1)%knots.length; render(); });\n  render();\n})();\n</script>"
+            "widgetId": "w-fh-torus",
+            "title": "How far is a torus knot from the unknot?",
+            "hint": "choose $p$ and $q$; blue: the points between the two dashed lines; pink: the points beyond them; yellow: the bound $\\tau$; the blue number: the bound from the signature",
+            "figure": "torus",
+            "controls": "<div class=\"row\"><label for=\"fh-a\">$p$</label><input id=\"fh-a\" type=\"range\" min=\"2\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The number p\"><span id=\"fh-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fh-b\">$q$</label><input id=\"fh-b\" type=\"range\" min=\"2\" max=\"9\" step=\"1\" value=\"3\" aria-label=\"The number q\"><span id=\"fh-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>One can undo $T(p,q)$ with $\\frac{(p-1)(q-1)}2$ crossing changes. So the three numbers $\\tau$, $g_4$ and $u$ are equal here. John Milnor had asked for this in 1968. Peter Kronheimer and Tomasz Mrowka proved it first, in 1993, with gauge theory.</p>\n<p><strong>Smooth against topological.</strong> Some knots bound a topological disk in $B^4$ without corners, but no smooth one. By Freedman, $\\Delta_K=1$ is enough for the topological disk. The number $\\tau$ can exclude the smooth one: for a certain double of the trefoil $\\Delta_K=1$ and $\\tau=1$.</p>\n<p><strong>What it does not see.</strong> If $\\tau(K)=0$, we learn nothing. There are knots for which all such numbers vanish, and one has to find other arguments for each of them.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -359,7 +403,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -368,67 +416,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Heegaard Floer homology is now one of the central tools of low-dimensional topology. Active frontiers include the relationship to gauge-theoretic invariants (the Kutluhan–Lee–Taubes isomorphism $HF^+\\cong HM$ between Heegaard Floer and monopole Floer is among the deepest results), involutive variants $\\underline{HF}$ that refine the homology-cobordism group, and the bordered Heegaard Floer theory that decomposes the invariants under cutting along surfaces. Computability is genuinely hard — automatic tools exist for knots up to ~16 crossings, but closed 3-manifolds remain stubbornly case-by-case.</p>\n\n<ul>\n  <li><a href=\"./knot-polynomials.html#khovanov\">Khovanov homology</a> — the parallel categorification of Jones. Both theories obstruct smooth slice genus; their relationship is still partly conjectural.</li>\n  <li><a href=\"./surgery-theory.html#exotic-spheres\">Exotic spheres &amp; smooth structures</a> — Heegaard Floer plus Donaldson's theorem combine to detect smooth exotica that topological invariants miss.</li>\n  <li><a href=\"./symplectic-manifolds.html#floer\">Floer homology preview</a> — the symplectic-side template from which $HF$ is built.</li>\n  <li><a href=\"./mapping-class-groups.html#fourmanifolds\">4-manifolds and the Donaldson preview</a> — cobordism maps give the natural 4-manifold-side functoriality.</li>\n  <li><a href=\"./gauge-theory.html#instantons-selfdual\">Gauge theory (Seiberg–Witten)</a> — the Kutluhan–Lee–Taubes isomorphism makes the Heegaard side computationally accessible without solving SW equations.</li>\n</ul>\n</section>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-splittings"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lagrangian-floer"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-variants"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-knot-floer"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-d-invariant"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-surgery-triangle"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-applications"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./knot-polynomials.html#khovanov\">Khovanov homology</a>: a second homology theory for knots, built from the Jones polynomial. It gives a similar bound for $g_4$.</li>\n<li><a href=\"./symplectic-manifolds.html#floer\">Floer homology</a>: the same idea for the fixed points of a motion.</li>\n<li><a href=\"./morse-theory.html\">Morse theory</a>: the model for the whole construction, with critical points in place of crossings.</li>\n<li><a href=\"./surgery-theory.html\">Surgery theory</a>: how to change manifolds by handles.</li>\n</ul>\n</section>"
         }
       ]
     }

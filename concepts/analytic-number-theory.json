@@ -5,28 +5,26 @@
   "concepts": [
     {
       "id": "ant-prime-counting",
-      "title": "$\\pi(x)$ and the prime number theorem",
+      "title": "Prime number theorem",
       "anchor": "pnt",
       "prereqs": [
-        "real-numbers",
-        "sets-functions",
         "numeric-series"
       ],
-      "blurb": "The counting function $\\pi(x) = \\#\\{p \\le x : p \\text{ prime}\\}$ satisfies $\\pi(x) \\sim x/\\log x$, equivalently $\\pi(x) \\sim \\mathrm{Li}(x) = \\int_2^x dt/\\log t$; the logarithmic integral is a substantially better numerical match.",
+      "blurb": "Near $t$ about one number in $\\log t$ is prime. $\\pi(x)$ counts the primes, and $\\psi(x)$ counts the prime powers with the weight $\\log p$. The prime number theorem says $\\psi(x)/x\\to1$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "ant-riemann-zeta-from-pnt",
-      "title": "$\\zeta(s)$ and the explicit formula",
+      "title": "Explicit formula for the primes",
       "anchor": "explicit",
       "prereqs": [
         "ant-prime-counting",
         "residue-theorem",
         "perron-formula"
       ],
-      "blurb": "Riemann's $\\zeta(s) = \\sum n^{-s} = \\prod_p (1-p^{-s})^{-1}$ links primes to a meromorphic function on $\\mathbb{C}$. The von Mangoldt explicit formula $\\psi(x) = x - \\sum_\\rho x^\\rho/\\rho - \\log 2\\pi - \\tfrac12\\log(1-x^{-2})$ writes the prime-counting error as a sum over the non-trivial zeros $\\rho$ of $\\zeta$.",
+      "blurb": "$\\psi(x)$ is $x$ minus a sum of waves $x^\\rho/\\rho$, one for each zero $\\rho$ of the zeta function in the strip, minus small terms. The real part of $\\rho$ decides the height of the wave.",
       "tags": [
         "duality",
         "foundation"
@@ -34,25 +32,25 @@
     },
     {
       "id": "ant-zero-free-region",
-      "title": "Zero-free regions and PNT proofs",
+      "title": "Zero-free region of the zeta function",
       "anchor": "zerofree",
       "prereqs": [
         "ant-riemann-zeta-from-pnt"
       ],
-      "blurb": "Hadamard and de la Vallée Poussin (1896) showed $\\zeta(s) \\ne 0$ on $\\mathrm{Re}\\,s = 1$ via the trigonometric inequality $3 + 4\\cos\\theta + \\cos 2\\theta \\ge 0$, then extended this to a region $\\sigma > 1 - c/\\log|t|$. Pushing zeros away from the line $\\mathrm{Re}\\,s = 1$ controls the error in $\\psi(x) - x$ and yields PNT with effective remainder $O(x e^{-c\\sqrt{\\log x}})$.",
+      "blurb": "$3+4\\cos\\theta+\\cos2\\theta\\ge0$ shows that $\\zeta$ has no zero with real part $1$. This gives the prime number theorem, and a region without zeros gives a bound for the error.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "ant-dirichlet-theorem",
-      "title": "Dirichlet's theorem on primes in AP",
+      "title": "Dirichlet's theorem on primes",
       "anchor": "dirichlet",
       "prereqs": [
         "ant-prime-counting",
         "dirichlet-characters-lseries"
       ],
-      "blurb": "For $\\gcd(a,q) = 1$, the arithmetic progression $a, a+q, a+2q, \\ldots$ contains infinitely many primes. The proof factors $-\\log(1-p^{-s})$ over Dirichlet characters $\\chi$ mod $q$, and the non-vanishing $L(1,\\chi) \\ne 0$ for non-trivial $\\chi$ kills the would-be obstruction; PNT for APs gives $\\pi(x;q,a) \\sim \\frac{1}{\\varphi(q)} \\frac{x}{\\log x}$.",
+      "blurb": "Each class $a$ modulo $q$ without a common factor with $q$ contains infinitely many primes. Characters select the class, and the main step is $L(1,\\chi)\\ne0$.",
       "tags": [
         "density"
       ]
@@ -62,10 +60,9 @@
       "title": "Sieve methods",
       "anchor": "sieves",
       "prereqs": [
-        "ant-prime-counting",
-        "dirichlet-series-basics"
+        "ant-prime-counting"
       ],
-      "blurb": "Inclusion–exclusion ($\\sum_{d\\mid P} \\mu(d) \\lfloor x/d \\rfloor$) is too erratic for primes; truncating the Möbius weights at small divisors gives Brun and Selberg sieves. Brun proved $\\sum_{p\\text{ twin}} (1/p + 1/(p+2))$ converges (the twin-prime constant) and bounded gaps follow from Selberg-style upper bounds on $\\#\\{n \\le x : n,n+2 \\text{ both prime}\\}$.",
+      "blurb": "To count the numbers without small prime factors, subtract the multiples, and correct again and again. If we stop early, we get upper and lower bounds. A sieve alone cannot find primes.",
       "tags": [
         "cancellation",
         "density"
@@ -73,13 +70,13 @@
     },
     {
       "id": "ant-bombieri-vinogradov",
-      "title": "Bombieri–Vinogradov on average",
+      "title": "Bombieri–Vinogradov theorem",
       "anchor": "bombieri",
       "prereqs": [
         "ant-dirichlet-theorem",
         "lfunction-prototype"
       ],
-      "blurb": "On average over moduli $q \\le x^{1/2}/(\\log x)^A$, the Bombieri–Vinogradov theorem bounds $\\sum_q \\max_{\\gcd(a,q)=1} |\\pi(x;q,a) - \\mathrm{Li}(x)/\\varphi(q)|$ by $x/(\\log x)^B$ — a GRH-quality error in the $\\ell^1$ norm, proved without assuming GRH.",
+      "blurb": "On average over $q$ up to about $\\sqrt x$, the primes are spread evenly over the classes modulo $q$. This is almost as strong as the generalized Riemann hypothesis.",
       "tags": [
         "cancellation",
         "density"
@@ -87,26 +84,24 @@
     },
     {
       "id": "ant-circle-method",
-      "title": "The Hardy–Littlewood circle method",
+      "title": "Circle method for sums of primes",
       "anchor": "circle-method",
       "prereqs": [
-        "ant-prime-counting",
-        "cauchy-integral-formula"
+        "ant-dirichlet-theorem"
       ],
-      "blurb": "Encode a counting problem as the constant Fourier coefficient $r(N) = \\int_0^1 |S(\\alpha)|^k e(-N\\alpha)\\,d\\alpha$ of a generating exponential sum $S(\\alpha) = \\sum_{n \\le N} e(\\alpha n)$. Split $[0,1]$ into <em>major arcs</em> near rationals $a/q$ with small $q$ (where $S$ has a clean asymptotic) and <em>minor arcs</em> (where one needs cancellation bounds). Hardy–Littlewood proved Waring's problem; Vinogradov used it to settle ternary Goldbach for sufficiently large odd $N$.",
+      "blurb": "The number of ways to write $n$ as a sum of primes is an integral over a circle. The large parts lie near fractions with a small denominator. For three primes the rest can be controlled, for two primes it is open.",
       "tags": [
         "cancellation"
       ]
     },
     {
       "id": "ant-exponential-sums",
-      "title": "Exponential sums and equidistribution",
+      "title": "Exponential sums and Weyl's criterion",
       "anchor": "expsums",
       "prereqs": [
-        "ant-prime-counting",
         "ant-circle-method"
       ],
-      "blurb": "Weyl's criterion says $\\{a_n\\} \\subset \\mathbb{R}/\\mathbb{Z}$ is equidistributed iff $\\frac{1}{N}\\sum_{n \\le N} e(k a_n) \\to 0$ for every $k \\ne 0$. Cancellation in $\\sum e(f(n))$ for polynomial $f$ — quantified by Weyl's inequality and refined by van der Corput's $A$- and $B$-processes — drives equidistribution of $\\{n\\alpha\\}$, $\\{p\\alpha\\}$ over primes, and the minor-arc estimates the circle method demands.",
+      "blurb": "A sequence is spread evenly modulo $1$ if and only if the means of $e(kx_n)$ go to $0$ for each $k\\ge1$. For $n\\alpha$ this is a geometric series, and for $n^2\\alpha$ Weyl reduces it to one.",
       "tags": [
         "cancellation",
         "equidistribution"
@@ -114,26 +109,27 @@
     },
     {
       "id": "ant-selberg-elementary",
-      "title": "Selberg's symmetry formula and elementary PNT",
+      "title": "Selberg's formula",
       "anchor": "selberg-elementary",
       "prereqs": [
         "ant-prime-counting",
-        "ant-zero-free-region"
+        "ant-sieve-methods"
       ],
-      "blurb": "Selberg's identity $\\sum_{p \\le x} \\log^2 p + \\sum_{pq \\le x} \\log p \\log q = 2x \\log x + O(x)$ — an elementary consequence of $\\Lambda \\ast 1 = \\log$ and $\\Lambda + \\Lambda \\ast \\Lambda$ counting weighted prime/prime-pair contributions — is symmetric in $p$ and $pq$. Erdős and Selberg (1948–49) bootstrapped it into a complex-analysis-free proof of PNT, settling a long-standing question about whether $\\zeta$ is essential.",
+      "blurb": "Selberg's formula counts primes and products of two primes together: $2x\\log x+O(x)$. Selberg and Erdős used it for a proof of the prime number theorem without complex functions.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "ant-large-sieve",
-      "title": "The large sieve inequality",
+      "title": "Large sieve",
       "anchor": "large-sieve",
       "prereqs": [
-        "ant-bombieri-vinogradov",
-        "ant-exponential-sums"
+        "ant-sieve-methods",
+        "ant-exponential-sums",
+        "ant-bombieri-vinogradov"
       ],
-      "blurb": "The analytic large sieve bounds $\\sum_{q \\le Q} \\sum_{\\chi \\bmod q}^{*} |\\sum_{n \\le N} a_n \\chi(n)|^2 \\le (Q^2 + N) \\sum |a_n|^2$, summing over primitive characters. It is equivalent to a dual frequency-localization inequality $\\sum_{r=1}^R |T(\\alpha_r)|^2 \\le (\\delta^{-1} + N)\\sum |a_n|^2$ for $\\delta$-spaced $\\alpha_r$, and it powers Bombieri–Vinogradov: combine it with a Vaughan-style decomposition of $\\Lambda$ to derive GRH-on-average.",
+      "blurb": "If many classes are removed modulo many primes, few numbers survive. The proof uses that waves with well separated frequencies are almost orthogonal.",
       "tags": [
         "cancellation",
         "density"

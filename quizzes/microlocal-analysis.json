@@ -6,53 +6,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "By the phase-space-localization definition, $(x_0,\\xi_0)\\notin\\mathrm{WF}(u)$ exactly when:",
+          "q": "What does the wavefront set say that the singular support does not?",
           "choices": [
-            "$u(x_0)$ is finite, regardless of frequency content.",
-            "There exists $\\phi\\in C^\\infty_c$ with $\\phi(x_0)\\ne 0$ and an open cone $V\\ni\\xi_0$ such that $\\widehat{\\phi u}(\\xi)$ decays faster than every polynomial as $\\xi\\to\\infty$ within $V$.",
-            "There exists $\\phi\\in C^\\infty_c$ with $\\phi(x_0)\\ne 0$ such that $\\widehat{\\phi u}(\\xi_0)=0$ at the single point $\\xi_0$.",
-            "$u$ is real-analytic in a neighborhood of $x_0$, with $\\xi_0$ playing no role."
+            "How large the jump is",
+            "Where $u$ is singular",
+            "In which directions $u$ is singular",
+            "Whether $u$ is positive"
           ],
-          "answer": 1,
-          "hint": "Two of the choices fail because they ignore the frequency direction $\\xi_0$ entirely; one fails because it confuses pointwise vanishing with rapid decay on a cone.",
-          "explain": "The definition cuts off near $x_0$, then asks for rapid decay of the Fourier transform on a CONICAL neighborhood of $\\xi_0$ — both a physical-space window and a frequency-space cone. Finiteness of $u(x_0)$ ignores frequency content entirely. Asking for $\\widehat{\\phi u}(\\xi_0)=0$ demands vanishing at a single point, which is far weaker than rapid decay on a cone. Real-analyticity near $x_0$ is the analytic-wavefront variant, which is strictly finer."
+          "answer": 2,
+          "explain": "The places are the same. The directions are new."
         },
         {
           "type": "mcq",
-          "q": "What is $\\mathrm{WF}(\\delta_0)$ on $\\mathbb{R}^n$?",
+          "q": "$u=1$ inside a disk and $u=0$ outside. Which $\\xi$ belong to a point of the circle?",
           "choices": [
-            "$\\emptyset$ — the Dirac delta is technically a distribution, not a function with singularities.",
-            "$\\{(0,0)\\}$ — singular at the origin, no direction information.",
-            "$\\{(0,\\xi):\\xi\\ne 0\\}$ — singular at the origin, in every nonzero direction.",
-            "$\\{(x,\\xi):x\\ne 0\\}$ — supported only away from the origin."
+            "Those perpendicular to the circle",
+            "Those tangent to the circle",
+            "None",
+            "All $\\xi\\ne0$"
           ],
-          "answer": 2,
-          "hint": "Compute $\\widehat{\\phi\\delta_0}(\\xi)$ for any cutoff $\\phi$ near $0$ — what is its value, and how does it decay (or not) as $|\\xi|\\to\\infty$?",
-          "explain": "$\\widehat{\\phi\\delta_0}(\\xi)=\\phi(0)$, a nonzero constant — no decay in any direction. So no $\\xi_0\\ne 0$ is a regular direction at $x=0$. The base projection is $\\{0\\}=\\mathrm{singsupp}(\\delta_0)$, and the fibre is the entire punctured cotangent space — the canonical 'point singularity has every direction' picture."
+          "answer": 0,
+          "explain": "Near the point the circle looks like a straight edge."
         },
         {
-          "type": "matching",
-          "q": "Match each distribution on the left to its wavefront set on the right.",
-          "left": [
-            "$\\delta_0$ on $\\mathbb{R}^n$",
-            "$\\mathbf{1}_{x_1>0}$ (Heaviside on the hyperplane $x_1=0$)",
-            "Smooth bump $\\phi\\in C^\\infty_c$",
-            "Surface measure on $\\{|x|=1\\}\\subset\\mathbb{R}^n$"
+          "type": "mcq",
+          "q": "Which distribution is singular at $0$ in every direction?",
+          "choices": [
+            "A smooth function",
+            "The constant $1$",
+            "A jump along a line through $0$",
+            "$\\delta$"
           ],
-          "right": [
-            "$\\emptyset$ — every $(x,\\xi)$ is a direction of regularity.",
-            "$\\{(0,\\xi):\\xi\\ne 0\\}$ — point singularity, every direction.",
-            "Conormal bundle of the unit sphere — singular along the sphere, conormal direction radial.",
-            "$\\{(x,\\xi):x_1=0,\\;\\xi=t\\,e_1,\\;t\\ne 0\\}$ — singular only on the hyperplane, conormal direction $e_1$."
+          "answer": 3,
+          "explain": "The Fourier transform of $\\varphi\\delta$ is a constant, so it decays in no direction."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why can we square $\\frac1{x+i0}$?",
+          "choices": [
+            "It is a smooth function",
+            "It contains only positive frequencies, so no $\\xi$ meets its $-\\xi$",
+            "Its wavefront set is empty",
+            "It is equal to $\\delta$"
           ],
-          "answer": [
-            2,
-            0,
-            3,
-            1
+          "answer": 1,
+          "explain": "The theorem on products forbids only the pairs $(x,\\xi)$, $(x,-\\xi)$.",
+          "hint": "Look at the condition of the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "$u$ jumps along the line $x_1=0$ and $v$ along the line $x_2=0$ in the plane. What does the theorem say about $uv$ at the origin?",
+          "choices": [
+            "It is not defined",
+            "It is defined, because $\\xi$ is horizontal for $u$ and vertical for $v$",
+            "It is smooth",
+            "Nothing"
           ],
-          "hint": "Two of these have hypersurface singular support (codim 1); one has a single-point singular support; one is smooth. Match each by what its singular support is, then check the direction.",
-          "explain": "$\\delta_0$ — point singularity, isotropic. Hyperplane jump — singular only on the hyperplane, with conormal direction $\\xi=t\\,e_1$. Smooth functions have empty WF. A hypersurface measure is singular on the surface, with conormal pointing radially. The pattern: $\\mathrm{WF}$ of an indicator/measure on a smooth submanifold $S$ is the conormal bundle $N^*S\\setminus 0$."
+          "answer": 1,
+          "explain": "A horizontal $\\xi$ is never minus a vertical one.",
+          "hint": "What are the directions of each at the origin?"
         }
       ]
     },
@@ -60,58 +74,58 @@
       "title": "Pseudodifferential operators and the symbol calculus",
       "questions": [
         {
+          "type": "numeric",
+          "q": "By which factor does $1+D^2$ multiply $\\cos2x$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$1+2^2$."
+        },
+        {
           "type": "mcq",
-          "q": "A symbol $p\\in S^m$ on $\\mathbb{R}^n\\times\\mathbb{R}^n$ satisfies which estimate for every multi-indices $\\alpha,\\beta$?",
+          "q": "What is the principal symbol of $D^2+xD+3$?",
           "choices": [
-            "$|p(x,\\xi)|\\le C_m\\,(1+|\\xi|)^m$ — only the function itself is bounded.",
-            "$|\\partial^\\alpha_x\\partial^\\beta_\\xi p(x,\\xi)|\\le C_{\\alpha\\beta}\\,(1+|\\xi|)^{m-|\\beta|}$ — each $\\xi$-derivative drops the order by one; $x$-derivatives do not.",
-            "$|\\partial^\\alpha_x\\partial^\\beta_\\xi p(x,\\xi)|\\le C_{\\alpha\\beta}\\,(1+|\\xi|)^{m-|\\alpha|}$ — each $x$-derivative drops the order by one.",
-            "$|\\partial^\\alpha_x\\partial^\\beta_\\xi p(x,\\xi)|\\le C_{\\alpha\\beta}\\,(1+|\\xi|)^{m-|\\alpha|-|\\beta|}$ — $x$-derivatives and $\\xi$-derivatives both drop the order."
+            "$\\xi^2+x\\xi+3$",
+            "$x\\xi$",
+            "$3$",
+            "$\\xi^2$"
           ],
-          "answer": 1,
-          "hint": "Differential operators $\\sum a_\\alpha(x)D^\\alpha$ should fall in $S^m$ when $|\\alpha|\\le m$ — check which of the four estimates a polynomial-in-$\\xi$ symbol actually satisfies for that $m$.",
-          "explain": "The defining estimate is asymmetric: $\\xi$-derivatives are 'cheap' (each drops order by 1) and $x$-derivatives are 'free' (no order drop). This matches polynomials in $\\xi$: $\\partial_\\xi(\\xi^\\alpha)$ has lower degree, $\\partial_x(a(x)\\xi^\\alpha)$ has the same. The asymmetric estimate is what makes ΨDO composition work modulo lower-order error."
+          "answer": 3,
+          "explain": "It is the part of the highest order."
         },
         {
-          "type": "multi-select",
-          "q": "Select all true statements about the symbol calculus on $\\Psi^m$.",
+          "type": "numeric",
+          "q": "What is the order of $(1+D^2)^{-1}$?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "The factor $\\frac1{1+\\xi^2}$ behaves like $|\\xi|^{-2}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is the symbol of $D\\circ x^2$?",
           "choices": [
-            "If $P\\in\\Psi^{m_1}$ and $Q\\in\\Psi^{m_2}$, then $PQ\\in\\Psi^{m_1+m_2}$ with principal symbol $\\sigma_{m_1+m_2}(PQ)=\\sigma_{m_1}(P)\\,\\sigma_{m_2}(Q)$.",
-            "Every $P\\in\\Psi^m$ is bounded $H^s\\to H^{s-m}$ for every $s\\in\\mathbb{R}$.",
-            "Differential operators $\\sum_{|\\alpha|\\le m} a_\\alpha(x)D^\\alpha$ are pseudodifferential operators of order $m$ with polynomial-in-$\\xi$ symbol.",
-            "Composition of two ΨDOs is again a ΨDO with full symbol equal to the pointwise product $p(x,\\xi)q(x,\\xi)$ of the two full symbols."
+            "$x^2\\xi-2ix$",
+            "$x^2\\xi$",
+            "$x^2\\xi+2ix$",
+            "$2x\\xi$"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "The principal-symbol composition formula and the *full*-symbol composition formula are not the same. Which choice would only be correct if you stopped at the leading term?",
-          "explain": "The composition rule, the $H^s$ bounds and the inclusion of differential operators are core. The full symbol is not the pointwise product: the FULL composition symbol is the asymptotic series $p\\#q\\sim p\\,q + (\\partial_\\xi p)(\\partial_x q)/i + \\cdots$; the pointwise product is correct only at the PRINCIPAL-symbol level (top order). The lower-order terms are exactly the structure that makes the calculus interesting — they generate non-trivial commutators $[P,Q]$ at order $m_1+m_2-1$."
+          "answer": 0,
+          "explain": "$D(x^2f)=x^2Df-2ixf$.",
+          "hint": "Use the product rule."
         },
         {
-          "type": "matching",
-          "q": "Match each symbol-calculus notion on the left to its precise structural role on the right.",
-          "left": [
-            "Principal symbol $\\sigma_m(P)$",
-            "Smoothing operator $R\\in\\Psi^{-\\infty}$",
-            "Adjoint $P^*\\in\\Psi^m$",
-            "Symbol class $S^m$"
+          "type": "mcq",
+          "q": "$P$ has the order $2$ and $Q$ the order $-3$. If $u$ has $4$ derivatives in $L^2$, how many does $PQu$ have at least?",
+          "choices": [
+            "$3$",
+            "$4$",
+            "$5$",
+            "$-1$"
           ],
-          "right": [
-            "Has principal symbol $\\overline{\\sigma_m(P)}$ — complex conjugation on the leading term.",
-            "Functions $p(x,\\xi)\\in C^\\infty$ with $|\\partial^\\alpha_x\\partial^\\beta_\\xi p|\\le C_{\\alpha\\beta}(1+|\\xi|)^{m-|\\beta|}$.",
-            "Maps $H^s\\to C^\\infty$ for every $s$; its Schwartz kernel is $C^\\infty$.",
-            "Function on $T^*\\mathbb{R}^n\\setminus 0$ defined modulo lower-order terms — coordinate-invariant, the leading datum of $P\\in\\Psi^m$."
-          ],
-          "answer": [
-            2,
-            3,
-            1,
-            0
-          ],
-          "hint": "Two of these are objects (operator / function-class), two are derived constructions (principal symbol / adjoint). For the derived ones, ask 'what does taking adjoints / leading terms give?'.",
-          "explain": "Principal symbol is the coordinate-invariant top-order data on $T^*\\mathbb{R}^n\\setminus 0$. Smoothing operators have $C^\\infty$ kernel and map every $H^s$ into $C^\\infty$. The adjoint's principal symbol is the conjugate of the original's. The symbol class is the function space the operator's kernel comes from after Fourier inversion."
+          "answer": 2,
+          "explain": "$PQ$ has the order $-1$, so we gain one.",
+          "hint": "Orders are added."
         }
       ]
     },
@@ -120,37 +134,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hörmander's propagation-of-singularities theorem: for $P\\in\\Psi^m$ with real principal symbol $p_m$, the set $\\mathrm{WF}(u)\\setminus\\mathrm{WF}(Pu)$ is invariant under:",
+          "q": "What stays constant along a ray?",
           "choices": [
-            "Translations of $T^*\\mathbb{R}^n$ — same conclusion in every coordinate system.",
-            "The Hamiltonian flow of $p_m$ inside the characteristic variety $\\{p_m=0\\}$.",
-            "The geodesic flow of any background Riemannian metric.",
-            "Time-reversal alone, with no other dynamics."
+            "$|\\xi|$",
+            "The speed $c(x)$",
+            "The frequency in time $c(x)|\\xi|$",
+            "The direction of $\\xi$"
           ],
-          "answer": 1,
-          "hint": "The flow has to be intrinsic to $P$ alone — no auxiliary metric, no global structure on $\\mathbb{R}^n$. Which of the four candidates uses only data already encoded in the principal symbol?",
-          "explain": "The principal symbol $p_m\\colon T^*\\mathbb{R}^n\\to\\mathbb{R}$ is a Hamiltonian on the cotangent symplectic manifold; its Hamiltonian vector field $X_{p_m}$ generates a flow inside each level set, in particular the characteristic variety $\\{p_m=0\\}$. The integral curves there are the null bicharacteristics, and Hörmander says singularities of $u$ that don't come from $\\mathrm{WF}(Pu)$ propagate exactly along these curves."
+          "answer": 2,
+          "explain": "$h$ is constant along its own flow."
         },
         {
           "type": "numeric",
-          "q": "For the wave operator $\\Box=-\\partial_t^2+\\Delta_x$ on $\\mathbb{R}^{1+n}$, the principal symbol is $p_2(t,x;\\tau,\\xi)=\\tau^2-|\\xi|^2$. The characteristic variety is the set $\\{p_2=0\\}$. For a fixed nonzero spatial frequency $\\xi$ with $|\\xi|=1$, how many real values of $\\tau$ lie on the characteristic variety?",
-          "answer": 2,
-          "tol": 0,
-          "hint": "The characteristic variety is the zero set of the principal symbol. Treat $\\tau$ as the variable, fix $|\\xi|=1$, and ask how many real $\\tau$ satisfy the equation.",
-          "explain": "$\\tau^2-1=0$ gives $\\tau=\\pm 1$, so two real values. These are the forward and backward light cones in the cotangent fibre, and the bicharacteristics splitting at $|\\xi|=1$ correspond to the two solution operators $e^{\\pm it\\sqrt{-\\Delta}}$ — one carrying singularities forward in time, the other backward."
+          "q": "The speed is $c=y$. A packet starts at the height $1$ with $|\\xi|=1$. What is $|\\xi|$ at the height $\\frac14$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$y|\\xi|=1$."
         },
         {
-          "type": "spot-the-error",
-          "q": "Find the error in this attempted proof sketch: \"Hörmander's theorem says singularities of $Pu=f$ propagate, so the singular support of $u$ is invariant under any classical PDE flow. In particular, since $\\mathrm{WF}$ projects to $\\mathrm{singsupp}$, the singular support is also invariant under that flow.\"",
-          "steps": [
-            "State Hörmander's theorem: $\\mathrm{WF}(u)\\setminus\\mathrm{WF}(Pu)$ is invariant under the bicharacteristic flow inside $\\mathrm{Char}(P)$.",
-            "Note that $\\mathrm{singsupp}(u)$ is the projection of $\\mathrm{WF}(u)$ from $T^*\\mathbb{R}^n\\setminus 0$ to the base $\\mathbb{R}^n$.",
-            "Conclude that the projection of an invariant set is invariant, so $\\mathrm{singsupp}(u)$ is invariant under the projected flow.",
-            "Conclude further that this projected flow is the standard PDE characteristic flow on the base."
+          "type": "mcq",
+          "q": "$Pu$ is smooth, and one point of a bicharacteristic is in $\\mathrm{WF}(u)$. What follows?",
+          "choices": [
+            "The whole curve is in $\\mathrm{WF}(u)$",
+            "Nothing",
+            "$P$ is elliptic there",
+            "$u$ is smooth at the next point"
+          ],
+          "answer": 0,
+          "explain": "This is the theorem on propagation."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Sound is slower in cold air. At night the air near the ground is colder than above. What happens to rays that start slightly upwards?",
+          "choices": [
+            "They bend upwards",
+            "They stay straight",
+            "They bend down to the ground",
+            "They stop"
           ],
           "answer": 2,
-          "hint": "One step takes for granted that any property of an invariant set passes to its projection. Test that step against a small example: pick two cotangent points above the same $x$ and trace where the bicharacteristic flow sends them.",
-          "explain": "Step 3 is the error. Bicharacteristic flow lives on $T^*M\\setminus 0$, NOT on $M$: two distinct $\\xi$ at the same $x$ flow to different cotangent points whose base projections diverge. There is no well-defined 'projected flow' on $M$ — the geometry that propagation describes is genuinely cotangent-bundle, not base-manifold. This is the conceptual win of microlocal analysis over the older 'singularities follow characteristics' picture: the curves live in phase space, not configuration space."
+          "explain": "$\\xi$ turns towards places with lower speed. So at night one hears distant sounds better.",
+          "hint": "Where is the speed lower?"
+        },
+        {
+          "type": "mcq",
+          "q": "$u$ solves $\\partial_t^2u=\\partial_x^2u$ and has a singularity at $x=0$ at the time $0$. Where can it be at the time $3$ because of this?",
+          "choices": [
+            "Everywhere between $-3$ and $3$",
+            "At $x=0$",
+            "Nowhere",
+            "At $x=3$ or $x=-3$"
+          ],
+          "answer": 3,
+          "explain": "The rays are $x=t$ and $x=-t$.",
+          "hint": "The speed is $1$."
         }
       ]
     },
@@ -159,53 +198,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A parametrix for an elliptic $P\\in\\Psi^m$ is a ΨDO $Q$ such that:",
+          "q": "Which operator is elliptic?",
           "choices": [
-            "$QP=PQ=I$ — an exact two-sided inverse on $L^2$.",
-            "$QP=I+R_1$ and $PQ=I+R_2$ where $R_1,R_2\\in\\Psi^{-\\infty}$ are smoothing operators; $Q$ has order $-m$.",
-            "$Q$ has principal symbol $1/p_m$ but no relation to $P$ at lower order.",
-            "$Q$ exists only if $P$ is self-adjoint."
+            "$D_1^2-D_2^2$",
+            "$D_1^2+3D_2^2$",
+            "$D_1^2$",
+            "$D_1D_2$"
           ],
           "answer": 1,
-          "hint": "An elliptic ΨDO is rarely literally invertible (e.g. $-\\Delta$ has zero modes on a torus). The right condition relaxes 'exact inverse' to 'inverse modulo something harmless'. What is the natural class of harmless errors?",
-          "explain": "Smoothing remainders are the right error class: $R\\in\\Psi^{-\\infty}$ maps every $H^s$ into $C^\\infty$, so $R\\,u$ is automatically smoother than anything in sight. A parametrix gives a left and right inverse modulo this. An exact inverse is too strong — global zero modes / boundary conditions break it. Matching only the principal symbol misses that $Q$ inherits structure all the way down. And elliptic doesn't require self-adjoint."
+          "explain": "$\\xi_1^2+3\\xi_2^2$ is $0$ only for $\\xi=0$."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following follow from the existence of a parametrix for an elliptic $P\\in\\Psi^m$? Select all that apply.",
+          "type": "mcq",
+          "q": "What is a parametrix?",
           "choices": [
-            "If $f\\in H^s_{\\mathrm{loc}}$ and $Pu=f$ then $u\\in H^{s+m}_{\\mathrm{loc}}$.",
-            "If $f\\in C^\\infty$ and $Pu=f$ then $u\\in C^\\infty$.",
-            "$\\mathrm{WF}(u)=\\mathrm{WF}(Pu)$ on the elliptic set $\\{p_m\\ne 0\\}$.",
-            "$P$ is bounded $L^2\\to L^2$ regardless of $m$."
+            "An inverse up to smooth functions",
+            "An exact inverse",
+            "A choice of coordinates",
+            "A bound for the symbol"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "Three of the four follow from chasing the parametrix identity through the Sobolev mapping bound. The fourth would only hold for a specific value of $m$.",
-          "explain": "The three regularity statements follow from $u=Qf-R u$: $Qf$ is in $H^{s+m}$ when $f\\in H^s$, and the smoothing remainder is in $C^\\infty$. Iterating gives full $C^\\infty$ for $C^\\infty$ data, and the WF equality on the elliptic set. $P$ is not always bounded on $L^2$: $P\\in\\Psi^m$ is bounded $H^s\\to H^{s-m}$, in particular $L^2\\to L^2$ only when $m\\le 0$; for $m=2$ (Laplacian) it maps $H^2\\to L^2$, not $L^2\\to L^2$."
+          "answer": 0,
+          "explain": "$u=QPu+Ku$ with a smooth $Ku$."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps of building a parametrix for an elliptic $P\\in\\Psi^m$ on a coordinate patch.",
-          "items": [
-            "Verify $QP=I+R$ with $R\\in\\Psi^{-\\infty}$, completing the parametrix construction.",
-            "Take the asymptotic sum $q\\sim q_0+q_{-1}+\\cdots$ to define the symbol $q\\in S^{-m}$ of the parametrix $Q$.",
-            "Define $q_0(x,\\xi)=\\chi(\\xi)/p_m(x,\\xi)$ where $\\chi$ is a smooth cutoff supported away from $\\xi=0$, giving the leading symbol of order $-m$.",
-            "Check that $P$ is elliptic: $p_m(x,\\xi)\\ne 0$ for $\\xi\\ne 0$ on the relevant patch.",
-            "Solve the recursive transport equations for $q_{-1}, q_{-2},\\ldots$ so that the symbol of $QP$ has its $j$-th lower-order piece cancelled."
+          "type": "mcq",
+          "q": "$P$ is elliptic of order $2$ and $Pu$ has $s$ derivatives in $L^2$ near a point. How many does $u$ have there?",
+          "choices": [
+            "$s-2$",
+            "$s+2$",
+            "Always infinitely many",
+            "$s$"
           ],
-          "answer": [
-            3,
-            2,
-            4,
-            1,
-            0
+          "answer": 1,
+          "explain": "The parametrix has the order $-2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "All solutions of the heat equation are smooth. What does this show?",
+          "choices": [
+            "The heat operator is elliptic",
+            "The heat operator has no symbol",
+            "The theorem is wrong",
+            "An operator that is not elliptic can also have only smooth solutions"
           ],
-          "hint": "One step is purely a hypothesis check; one is purely a leading-order definition; two are recursive lower-order constructions; one is the final verification. Order them by what depends on what — the lower-order corrections need the leading term first.",
-          "explain": "(1) Check ellipticity. (2) Define the leading symbol $q_0=1/p_m$. (3) Solve the order-by-order corrections so the composition $q\\#p$ matches $1$ to all orders. (4) Sum the asymptotic series via Borel summation to get a genuine symbol. (5) Verify the remainder is smoothing. Skipping any step breaks the construction: e.g. defining $q_0$ before checking ellipticity divides by zero on the characteristic variety."
+          "answer": 3,
+          "explain": "The principal symbol is $0$ in the direction of time. The theorem gives no answer there.",
+          "hint": "Is the principal symbol $0$ somewhere?"
+        },
+        {
+          "type": "mcq",
+          "q": "$D_1u$ is smooth in the plane. Which singularities can $u$ have?",
+          "choices": [
+            "Only those with $\\xi_1=0$",
+            "Those with $\\xi_2=0$",
+            "All",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "$\\mathrm{Char}(D_1)$ is given by $\\xi_1=0$. For example $u$ may be any function of $x_2$.",
+          "hint": "Where is the symbol $\\xi_1$ equal to $0$?"
         }
       ]
     },
@@ -214,57 +267,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An FIO $A$ with phase $\\phi(x,y,\\xi)$ and amplitude $a(x,y,\\xi)$ has canonical relation $\\Lambda\\subset T^*X\\times T^*Y$ given by:",
+          "q": "What can a Fourier integral operator do that a pseudodifferential operator cannot?",
           "choices": [
-            "$\\Lambda=\\{(x,d_x\\phi;\\,y,-d_y\\phi):(x,y,\\xi)\\text{ satisfies }d_\\xi\\phi=0\\}$, a Lagrangian half-dimensional submanifold.",
-            "$\\Lambda=\\{(x,\\xi;y,\\eta):x=y\\}$, the diagonal.",
-            "$\\Lambda=\\{(x,\\xi;y,\\eta):a(x,y,\\xi)=0\\}$ — zero set of the amplitude.",
-            "$\\Lambda=T^*X\\times T^*Y$ — the entire product, no constraint."
+            "Act on distributions",
+            "Make functions smoother",
+            "Move singularities to other places",
+            "Have an inverse"
+          ],
+          "answer": 2,
+          "explain": "The relation between the pairs need not be the identity."
+        },
+        {
+          "type": "numeric",
+          "q": "A jump along a circle with the radius $5$ moves inwards with the speed $1$. After which time is the front a point?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "All parts meet in the center."
+        },
+        {
+          "type": "mcq",
+          "q": "The front has corners. What is true for the pairs $(x,\\xi)$?",
+          "choices": [
+            "They have corners too",
+            "They disappear",
+            "They still form a smooth curve (up to the length of $\\xi$)",
+            "They stop moving"
+          ],
+          "answer": 2,
+          "explain": "The corners appear only when we forget $\\xi$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which operator has the phase $\\phi=(x-y+v)\\cdot\\xi$ with a fixed vector $v$?",
+          "choices": [
+            "An operator that moves singularities by $-v$",
+            "A pseudodifferential operator",
+            "An operator that turns directions",
+            "The identity"
           ],
           "answer": 0,
-          "hint": "Stationary phase says only the critical points of $\\phi$ in the integration variables contribute. What constraint does that critical-point condition place on the cotangent points $(x,\\cdot)$ and $(y,\\cdot)$ that the FIO relates?",
-          "explain": "Stationary phase localizes on $d_\\xi\\phi=0$ (the critical set $C_\\phi$); on this set the cotangent points $(x,d_x\\phi)$ and $(y,-d_y\\phi)$ are paired, and the resulting relation is automatically Lagrangian by the non-degeneracy of $\\phi$. The diagonal is the special case $\\phi=(x-y)\\cdot\\xi$ — i.e. ΨDOs. The amplitude controls smoothness, not the canonical relation. The entire product gives no constraint, defeating the purpose."
+          "explain": "$\\partial_\\xi\\phi=0$ gives $x=y-v$.",
+          "hint": "Solve $\\partial_\\xi\\phi=0$ for $x$."
         },
         {
-          "type": "multi-select",
-          "q": "Select all true statements about FIOs and ΨDOs.",
+          "type": "mcq",
+          "q": "$\\kappa$ is the map of $A$, and $P$ has the principal symbol $p$. What is the principal symbol of $A^{-1}PA$?",
           "choices": [
-            "ΨDOs are exactly the FIOs whose canonical relation is the diagonal of $T^*X$, i.e. they preserve the cotangent point $(x,\\xi)$.",
-            "If the canonical relation $\\Lambda$ is the graph of a symplectomorphism $\\chi$, the FIO quantizes $\\chi$ and acts on WF by $\\mathrm{WF}(Au)=\\chi(\\mathrm{WF}(u))$.",
-            "The wave-equation solution operators $e^{\\pm it\\sqrt{-\\Delta}}$ are FIOs whose canonical relations are the time-$t$ Hamiltonian flows of the symbols $\\pm|\\xi|$.",
-            "Every FIO is bounded $L^2\\to L^2$, regardless of the order of its amplitude."
+            "$p$",
+            "$\\frac1p$",
+            "$\\kappa\\cdot p$",
+            "$p\\circ\\kappa$"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "Three of these are textbook structural facts about FIOs as wavefront-set movers. The fourth conflates 'is an FIO' with 'is bounded on $L^2$' without checking the order.",
-          "explain": "The first three are the textbook story. Not every FIO is bounded on $L^2$: an FIO of order $m$ maps $H^s\\to H^{s-m}$ just like a ΨDO; only zero-order FIOs map $L^2\\to L^2$, and even those need the canonical relation to be a graph (the local-graph condition of Hörmander). FIOs of positive order are not $L^2$-bounded."
-        },
-        {
-          "type": "matching",
-          "q": "Match each FIO ingredient on the left to its precise role on the right.",
-          "left": [
-            "Phase function $\\phi(x,y,\\xi)$",
-            "Amplitude $a(x,y,\\xi)\\in S^m$",
-            "Lagrangian $\\Lambda\\subset T^*X\\times T^*Y$",
-            "Critical set $C_\\phi=\\{d_\\xi\\phi=0\\}$"
-          ],
-          "right": [
-            "Where the stationary-phase contribution concentrates: parameterizes $\\Lambda$ via $(x,y,\\xi)\\mapsto(x,d_x\\phi;y,-d_y\\phi)$.",
-            "The submanifold of $T^*X\\times T^*Y$ that the FIO quantizes; the canonical relation along which $\\mathrm{WF}$ propagates.",
-            "Smooth function homogeneous of degree 1 in $\\xi$; encodes the geometry / symplectic data of the operator.",
-            "Smooth function in the symbol class $S^m$; controls the operator's order, not its geometry."
-          ],
-          "answer": [
-            3,
-            2,
-            0,
-            1
-          ],
-          "hint": "Two of these are functions you write down (a phase and an amplitude); two are derived geometric objects (a critical set and the Lagrangian it defines). For each, ask: which controls geometry, and which controls smoothness/order?",
-          "explain": "The phase is the geometric input — its differentials define the canonical relation. The amplitude is the analytic input — its order controls the operator's mapping behavior. The Lagrangian is the geometric output — the submanifold of $T^*X\\times T^*Y$ that the operator quantizes. The critical set is the bridge — it's where stationary phase concentrates and parameterizes $\\Lambda$."
+          "answer": 3,
+          "explain": "First move with $A$, then multiply by $p$ at the new pair, then move back.",
+          "hint": "This is Egorov’s theorem."
         }
       ]
     },
@@ -273,49 +331,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For the Radon transform $Rf(L)=\\int_L f$ over lines $L\\subset\\mathbb{R}^2$, microlocal analysis says a singularity of $f$ at $(x_0,\\xi_0)\\in T^*\\mathbb{R}^2\\setminus 0$ is detected by:",
+          "q": "Which lines detect an edge?",
           "choices": [
-            "Every line through $x_0$.",
-            "Lines $L$ with $x_0\\in L$ and $L\\perp\\xi_0$ (i.e. lines through $x_0$ perpendicular to the wavefront direction).",
-            "Lines $L$ with $x_0\\in L$ and $L$ parallel to $\\xi_0$.",
-            "Lines $L$ disjoint from a small ball around $x_0$, by an averaging argument."
+            "Those perpendicular to it",
+            "Those that miss it",
+            "All lines",
+            "Those tangent to it"
           ],
-          "answer": 1,
-          "hint": "Picture an edge as a discontinuity along a smooth curve. The line integral $Rf(L)$ feels the edge only when the line and the edge interact transversally — what does that say about the relative orientation of $L$ and the edge's conormal?",
-          "explain": "An edge with conormal $\\xi_0$ is captured by Radon transform values $Rf(L)$ exactly when the line $L$ is perpendicular to $\\xi_0$ (so it crosses the edge transversally and produces a jump in the projection). Lines parallel to the edge integrate along it and miss the singularity. The full statement: the Radon FIO has canonical relation $\\{(L,\\eta;x_0,\\xi_0):x_0\\in L,\\,L\\perp\\xi_0,\\,\\eta\\propto\\xi_0\\}$. This is the microlocal foundation of CT visible-singularities theorems."
+          "answer": 3,
+          "explain": "Only there the sum changes in a way that is not smooth."
         },
         {
           "type": "mcq",
-          "q": "In limited-angle CT, projections are taken only along directions in some restricted angular range $[-\\alpha,\\alpha]$. What does microlocal analysis predict about reconstruction?",
+          "q": "A scan uses only lines whose angle with the vertical is at most $30^\\circ$. Which edges are lost?",
           "choices": [
-            "Reconstruction is impossible — no edge of $f$ can be recovered.",
-            "All edges of $f$ are recoverable equally well, just with smaller signal-to-noise.",
-            "Edges of $f$ whose conormal direction lies in the missing-angle cone are 'invisible' to limited-angle data and produce streak/artifact patterns; edges in the measured cone are sharply recovered.",
-            "Reconstruction perfectly recovers smooth parts of $f$ but loses the average value."
+            "Vertical edges",
+            "Horizontal edges",
+            "None",
+            "All edges"
           ],
-          "answer": 2,
-          "hint": "Combine the canonical-relation answer (lines $\\perp\\xi_0$ detect the edge at conormal $\\xi_0$) with the constraint that line directions are restricted. Which conormals can possibly be detected, and which are necessarily missed?",
-          "explain": "If only angles in $[-\\alpha,\\alpha]$ are measured, the only $\\xi_0$ that can be recovered are those with a perpendicular line in the measured set — i.e. $\\xi_0$ in the perpendicular cone. Edges with $\\xi_0$ outside this cone have no detecting line and become invisible: this is the rigorous form of limited-angle missing-cone artifacts (Quinto, Greenleaf-Uhlmann). The visible-singularities theorem of microlocal analysis predicts exactly which edges survive."
+          "answer": 1,
+          "explain": "No line is parallel to them."
         },
         {
-          "type": "ordering",
-          "q": "Order the conceptual steps that take the Helmholtz equation $(\\Delta+k^2)u=f$ from PDE to a microlocally well-posed scattering problem.",
-          "items": [
-            "Apply Hörmander's propagation theorem on the chosen sheet to get existence/uniqueness modulo decaying remainders, completing the limiting absorption principle.",
-            "Compute the full symbol $p(x,\\xi)=-|\\xi|^2+k^2$ (principal part $-|\\xi|^2$ is elliptic in the §3 sense) and observe its zero set, the semiclassical characteristic sphere $|\\xi|=k$.",
-            "Note the standard parametrix $1/p$ blows up on $|\\xi|=k$, so a different regularization is needed even though the operator is principal-symbol elliptic.",
-            "Impose the Sommerfeld radiation condition $r^{(n-1)/2}(\\partial_r-ik)u\\to 0$, which microlocally selects the outgoing half of the characteristic variety.",
-            "Write down $(\\Delta+k^2)u=f$ on $\\mathbb{R}^n$ as the equation modeling time-harmonic scattering."
+          "type": "mcq",
+          "q": "At which times can $\\sum_k\\cos(\\lambda_kt)$ be singular, except $t=0$?",
+          "choices": [
+            "At the numbers $\\lambda_k$",
+            "At lengths of closed geodesics and minus such lengths",
+            "At all whole numbers",
+            "Never"
           ],
-          "answer": [
-            4,
-            1,
-            2,
-            3,
-            0
+          "answer": 1,
+          "explain": "After such a time a singularity can be back at its start, with the same direction."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Adding the sums of all lines through a point gives a constant times $|D|^{-1}u$. What does it do with the edges?",
+          "choices": [
+            "It moves them",
+            "It removes them all",
+            "It makes them sharper",
+            "It leaves them at their places but makes them weaker"
           ],
-          "hint": "Two of the steps are diagnostic (compute, observe what fails); two are remedial (impose a condition, then conclude); one is the prerequisite that the rest depend on. Group them, then sequence inside each group.",
-          "explain": "(1) State the equation. (2) Compute the full symbol — discovers the semiclassical characteristic sphere $|\\xi|=k$ (the principal symbol $-|\\xi|^2$ alone is elliptic). (3) Diagnose the failure: $1/p$ blows up on $|\\xi|=k$, no naive parametrix. (4) Impose the radiation condition — selects outgoing bicharacteristics. (5) Apply Hörmander on the selected sheet to extract well-posedness. The order is forced: you can't apply propagation before selecting the sheet, can't select before knowing what fails, can't diagnose before computing the symbol, can't compute the symbol before writing the equation."
+          "answer": 3,
+          "explain": "An elliptic operator keeps the wavefront set, and the order $-1$ gains one derivative.",
+          "hint": "Use ellipticity and the order."
+        },
+        {
+          "type": "numeric",
+          "q": "How large must a range of directions of lines be, in degrees, so that all edges of a disk are visible?",
+          "answer": 180,
+          "tol": 0.001,
+          "explain": "The edge of a disk has every direction.",
+          "hint": "How many directions does a circle have?"
         }
       ]
     }

@@ -50,4 +50,4 @@ Each point: `{id, x, y, color?, label?, name?, r?, lockX?, lockY?, minX?, maxX?,
 
 `renderScript` is the HTML drag engine; a non-HTML frontend can ignore it and
 drive its own handles from `points` (positions) and re-run its own draw. The
-`bodyScript` is an author artifact (per-widget draw logic), like `parametric-plot`.
+`bodyScript` is an author artifact (per-widget draw logic).

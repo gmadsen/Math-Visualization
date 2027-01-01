@@ -5,9 +5,9 @@
   "concepts": [
     {
       "id": "langlands-philosophy",
-      "title": "Philosophy: arithmetic vs. analytic columns",
+      "title": "The Langlands correspondence",
       "anchor": "philosophy",
-      "blurb": "Two columns. Arithmetic: $n$-dim Galois reps from cohomology of varieties. Analytic: cuspidal automorphic reps of $\\GL_n(\\mathbb{A}_\\mathbb{Q})$. Conjecture: bijection mediated by L-functions, $L(\\rho,s) = L(\\pi,s)$.",
+      "blurb": "Representations of Galois groups should correspond to automorphic representations of $\\operatorname{GL}_n$. At almost all primes the eigenvalues of Frobenius are the parameters on the other side.",
       "prereqs": [
         "galois-rep-definition",
         "automorphic-form-definition"
@@ -19,9 +19,9 @@
     },
     {
       "id": "l-functions-langlands-bridge",
-      "title": "L-functions: the bridge",
+      "title": "L-functions of both sides",
       "anchor": "l-bridge",
-      "blurb": "Both sides produce L-functions. From Galois rep: Euler product over Frobenius char polynomials. From automorphic rep: Euler product over Satake parameters. Matching is testable: Jacquet-Shalika strong multiplicity one + automatic functional equations on the automorphic side.",
+      "blurb": "Both sides give a product over all primes with $n$ numbers at each prime. For cuspidal automorphic representations the continuation and the functional equation are known, for Galois representations they would follow.",
       "prereqs": [
         "langlands-philosophy",
         "lfunction-prototype",
@@ -33,9 +33,9 @@
     },
     {
       "id": "local-langlands-gl-n",
-      "title": "Local Langlands for $\\GL_n$",
+      "title": "The local Langlands correspondence",
       "anchor": "local",
-      "blurb": "Bijection between $n$-dim Frobenius-semisimple Weil-Deligne reps of $W_{\\mathbb{Q}_v}$ and irreducible smooth admissible reps of $\\GL_n(\\mathbb{Q}_v)$. Proven for $p$-adic places (Harris-Taylor, Henniart 2001) and archimedean (Langlands 1973).",
+      "blurb": "The $n$-dimensional Weil–Deligne representations of $\\mathbb Q_p$ correspond to the irreducible smooth representations of $\\operatorname{GL}_n(\\mathbb Q_p)$. This was proved around 2000.",
       "prereqs": [
         "langlands-philosophy"
       ],
@@ -46,9 +46,9 @@
     },
     {
       "id": "global-langlands-gl-n",
-      "title": "Global Langlands for $\\GL_n$",
+      "title": "The global Langlands correspondence",
       "anchor": "global",
-      "blurb": "Bijection between geometric $n$-dim Galois reps and algebraic cuspidal automorphic reps of $\\GL_n(\\mathbb{A}_\\mathbb{Q})$, compatible with local Langlands at each place. Proven for $n=1$ (CFT) and substantially for $n=2$ (modular elliptic curves + Serre's conjecture).",
+      "blurb": "Algebraic cuspidal representations of $\\operatorname{GL}_n$ should correspond to irreducible $\\ell$-adic representations that are de Rham at $\\ell$ and ramified at finitely many primes. Almost all primes determine each side.",
       "prereqs": [
         "local-langlands-gl-n",
         "l-functions-langlands-bridge"
@@ -60,9 +60,9 @@
     },
     {
       "id": "cft-as-langlands",
-      "title": "Class field theory as Langlands for $\\GL_1$",
+      "title": "Class field theory as the case $\\operatorname{GL}_1$",
       "anchor": "cft-as-gl1",
-      "blurb": "The abelian case. Artin reciprocity gives a continuous surjection $\\mathbb{A}_\\mathbb{Q}^\\times / \\mathbb{Q}^\\times \\twoheadrightarrow \\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})^{\\mathrm{ab}}$. Galois characters $\\leftrightarrow$ Hecke characters; Artin L-functions = Hecke L-functions. Historical prototype Langlands generalised.",
+      "blurb": "Characters of the Galois group of a number field correspond to the characters of finite order of the idele classes. This is class field theory, and it is the case $n=1$ of the program.",
       "prereqs": [
         "global-langlands-gl-n",
         "artin-map-cft"
@@ -74,9 +74,9 @@
     },
     {
       "id": "gl2-modularity",
-      "title": "Modularity: the proven $\\GL_2$ case",
+      "title": "The Langlands correspondence for $\\operatorname{GL}_2$",
       "anchor": "modularity",
-      "blurb": "Wiles + Taylor-Wiles + BCDT: every elliptic curve $E/\\mathbb{Q}$ has $L(E,s) = L(f,s)$ for a weight-2 cusp form $f$ of level $\\mathrm{cond}(E)$. Khare-Wintenberger (Serre's conjecture): every odd irreducible mod-$\\ell$ Galois rep is modular.",
+      "blurb": "The numbers $a_p=p+1-\\#E(\\mathbb F_p)$ of an elliptic curve over $\\mathbb Q$ are the coefficients of a modular form of weight $2$. Odd representations modulo $\\ell$ come from forms too.",
       "prereqs": [
         "global-langlands-gl-n",
         "modularity-theorem"
@@ -87,9 +87,9 @@
     },
     {
       "id": "functoriality-langlands-group",
-      "title": "Functoriality and the Langlands group",
+      "title": "Functoriality and symmetric powers",
       "anchor": "functoriality",
-      "blurb": "Predicted lifting maps between automorphic reps of different groups, mediated by homomorphisms of L-groups. Symmetric power, base change, endoscopic transfer. The conjectural Langlands group $L_F$ is the unifying object whose finite-dim representations correspond to automorphic reps.",
+      "blurb": "A homomorphism between dual groups should carry automorphic representations of one group to the other. The symmetric powers of $\\operatorname{GL}_2$ are the main example.",
       "prereqs": [
         "global-langlands-gl-n"
       ],
@@ -99,9 +99,9 @@
     },
     {
       "id": "universal-reciprocity",
-      "title": "Universal reciprocity — the philosophy realised",
+      "title": "Consequences of functoriality",
       "anchor": "capstone",
-      "blurb": "Langlands unifies CFT, modularity of elliptic curves, Sato-Tate, GRH for automorphic L-functions, and predicted compatibility with the motivic Galois group. Geometric Langlands (Drinfeld, Beilinson) is the function-field mirror, fully proven for $\\GL_2$.",
+      "blurb": "If all symmetric powers of a cuspidal representation of $\\operatorname{GL}_2$ are automorphic, then $|\\alpha|=1$ for its parameters. For function fields and for curves the program has gone much further.",
       "prereqs": [
         "functoriality-langlands-group",
         "gl2-modularity",

@@ -65,7 +65,7 @@ function renderButton(btn, indent) {
 //            attribute string (incl. leading space). Hand-authored status/
 //            counter spans carry id/class/style in inconsistent orders, so the
 //            verbatim string is the only way to reproduce them byte-exactly
-//            (same rationale as slider-svg-2d's labelAttrs). The migrate tool
+//            (verbatim attribute strings keep the bytes). The migrate tool
 //            allowlists the attr names before storing.
 //   label  → <label>{text}</label>
 function renderRowChild(child, indent) {

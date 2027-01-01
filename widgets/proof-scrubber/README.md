@@ -19,7 +19,7 @@ states with prose narration and (optional) per-step diagrams — e.g.
   lattice.
 
 If the diagram changes continuously rather than in discrete steps, use a
-slider widget (`parametric-plot`) instead.
+[figure module](../figures.md) instead.
 
 ## Params
 

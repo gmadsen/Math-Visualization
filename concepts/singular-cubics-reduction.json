@@ -5,49 +5,50 @@
   "concepts": [
     {
       "id": "singular-cubic-types",
-      "title": "Singular cubic types",
+      "title": "Singular cubics: node and cusp",
       "anchor": "sing",
       "prereqs": [
         "elliptic-curve-definition"
       ],
-      "blurb": "Nodal and cuspidal degenerations control failures of smooth group laws.",
+      "blurb": "$y^2=x^3+ax+b$ is singular if and only if $x^3+ax+b$ has a double root. The singular point is a node with two tangent lines or a cusp with one. The smooth points of $y^2=x^3$ form $(k,+)$, those of $y^2=x^3+x^2$ form $(k^\\times,\\cdot)$.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "reduction-mod-p",
-      "title": "Reduction modulo p",
+      "title": "Reduction of a curve modulo $p$",
       "anchor": "reduction",
       "prereqs": [
-        "elliptic-group-law"
+        "singular-cubic-types"
       ],
-      "blurb": "Reducing Weierstrass models modulo p tracks good and bad fibers.",
+      "blurb": "We read an equation with whole coefficients modulo $p$. For $p\\gt3$ the curve $y^2=x^3+ax+b$ stays smooth if and only if $p$ does not divide $\\Delta$. So only finitely many primes are bad.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "kodaira-néron-preview",
-      "title": "Bad reduction taxonomy",
+      "title": "Kinds of bad reduction",
       "anchor": "badtypes",
       "prereqs": [
         "reduction-mod-p"
       ],
-      "blurb": "Local reduction types forecast conductor exponents and arithmetic complexity.",
+      "blurb": "Bad reduction is additive (a cusp, $p$ smooth points), split multiplicative (a node with slopes in $\\mathbb F_p$, $p-1$ smooth points) or non-split multiplicative ($p+1$ smooth points).",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "hasse-bound-point-counting",
-      "title": "Point counting and the Hasse bound",
+      "title": "Points modulo $p$ and the bound of Hasse",
       "anchor": "counting",
       "prereqs": [
         "reduction-mod-p",
-        "kodaira-néron-preview"
+        "kodaira-néron-preview",
+        "elliptic-group-law"
       ],
-      "blurb": "At good primes $|a_p| \\le 2\\sqrt p$ (Hasse); at multiplicative primes $a_p = \\pm 1$; at additive primes $a_p = 0$. The four-row table assembles the local Euler factors.",
+      "blurb": "The number of points of an elliptic curve over $\\mathbb F_p$ differs from $p+1$ by at most $2\\sqrt p$. The difference $a_p$ gives the factor of the $L$-function at $p$.",
       "tags": [
         "classification",
         "finiteness"
@@ -55,13 +56,12 @@
     },
     {
       "id": "minimal-weierstrass-model",
-      "title": "Minimal Weierstrass model and conductor",
+      "title": "Minimal equations and the conductor",
       "anchor": "minimal-model",
       "prereqs": [
-        "kodaira-néron-preview",
-        "padic-norm-completion"
+        "kodaira-néron-preview"
       ],
-      "blurb": "A global minimal model has the smallest possible discriminant. Its bad primes, weighted by Ogg's formula, produce the conductor $N(E)$ — the number that appears in every $L$-function statement.",
+      "blurb": "A change of scale divides $\\Delta$ by $u^{12}$. For $p\\gt3$ an equation is minimal at $p$ if $p^4\\nmid a$ or $p^6\\nmid b$. The conductor contains the primes with bad reduction for the minimal equation.",
       "tags": [
         "classification"
       ]

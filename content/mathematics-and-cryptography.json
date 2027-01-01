@@ -1,34 +1,41 @@
 {
   "topic": "mathematics-and-cryptography",
   "title": "Mathematics and cryptography",
-  "helpers": "// number-theory helpers used across crypto widgets\nfunction gcdInt(a,b){ a=Math.abs(a|0); b=Math.abs(b|0); while(b){ [a,b]=[b,a%b]; } return a; }\nfunction eeaInt(a,b){\n  // returns [g,s,t] with s*a + t*b = g\n  let [oldR,r] = [a,b];\n  let [oldS,s] = [1,0];\n  let [oldT,t] = [0,1];\n  while(r !== 0){\n    const q = Math.floor(oldR / r);\n    [oldR,r] = [r, oldR - q*r];\n    [oldS,s] = [s, oldS - q*s];\n    [oldT,t] = [t, oldT - q*t];\n  }\n  return [oldR, oldS, oldT];\n}\nfunction modInv(a,m){\n  const [g,s,] = eeaInt(((a%m)+m)%m, m);\n  if(g !== 1) return null;\n  return ((s%m)+m)%m;\n}\nfunction modPow(base, exp, mod){\n  base = ((base%mod)+mod)%mod;\n  let r = 1 % mod;\n  while(exp>0){\n    if(exp & 1) r = (r*base) % mod;\n    base = (base*base) % mod;\n    exp = Math.floor(exp/2);\n  }\n  return r;\n}\nfunction isPrimeSmall(n){\n  n = Math.abs(n|0);\n  if(n<2) return false;\n  if(n<4) return true;\n  if(n%2===0) return false;\n  for(let k=3; k*k<=n; k+=2) if(n%k===0) return false;\n  return true;\n}\nfunction eulerPhi(n){\n  n = Math.abs(n|0);\n  if(n<=1) return n===1 ? 1 : 0;\n  let result = n;\n  let m = n;\n  for(let p=2; p*p<=m; p++){\n    if(m%p===0){\n      while(m%p===0) m = m/p;\n      result -= Math.floor(result/p);\n    }\n  }\n  if(m>1) result -= Math.floor(result/m);\n  return result;\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Mathematics and cryptography</h1>\n  <p class=\"sub\">A guided tour from <code>(\\mathbb{Z}/n)^\\times</code> through RSA, Diffie–Hellman, elliptic curves, and the post-quantum lattice frontier — with a coda on zero-knowledge proofs.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Mathematics and cryptography</h1>\n  <p class=\"sub\">Two people who have never met can agree on a secret, although everybody hears each word they say. A number can be a lock that everyone can close and only one person can open. This works because some computations are easy in one direction, and nobody knows a fast way back.</p>\n</section>",
   "sections": [
     {
       "id": "mod-arith",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mod-arith\">\n<h2>1. Modular arithmetic and Euler's theorem</h2>\n\n<p>Public-key cryptography lives inside the <strong>multiplicative group</strong> $(\\mathbb{Z}/n)^\\times$ — the units modulo $n$, i.e. integers coprime to $n$ under multiplication. Its order is <strong>Euler's totient</strong>\n$$\\phi(n) = \\#\\{a : 1\\le a\\le n,\\ \\gcd(a,n)=1\\}.$$\nFor a prime power, $\\phi(p^k) = p^{k-1}(p-1)$, and $\\phi$ is multiplicative on coprime arguments. The key identity, the <strong>Fermat–Euler theorem</strong>, falls out of Lagrange's theorem applied to the unit group:</p>\n\n$$\\gcd(a,n)=1 \\implies a^{\\phi(n)} \\equiv 1 \\pmod n.$$\n\n<p>When $n=p$ is prime, $(\\mathbb{Z}/p)^\\times$ is cyclic of order $p-1$, and a generator is called a <strong>primitive root</strong>. Powers of a primitive root enumerate every nonzero residue exactly once — this is the algebraic substrate every classical cryptosystem will rent.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "crypto-totient-units",
-          "params": {
-            "widgetId": "w-totient",
-            "title": "W1 · Euler totient and unit group",
-            "hint": "change $n$ to see $(\\mathbb{Z}/n)^\\times$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-tot-n\">$n=$</label><input type=\"number\" id=\"w-tot-n\" value=\"21\" min=\"2\" max=\"60\" step=\"1\" style=\"width:80px\">\n  </div>\n  <div class=\"readout\" id=\"w-tot-out\"></div>\n  <svg id=\"w-tot-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\" aria-label=\"grid of residues, units highlighted\"></svg>",
-            "bodyScript": "  const out = $(\"#w-tot-out\"), svg = $(\"#w-tot-svg\");\n  function go(){\n    const n = parseInt($(\"#w-tot-n\").value, 10);\n    svg.innerHTML = \"\";\n    if(!Number.isFinite(n) || n < 2 || n > 60){\n      out.textContent = \"need 2 ≤ n ≤ 60\";\n      return;\n    }\n    const units = [];\n    for(let a=1; a<n; a++){ if(gcdInt(a,n)===1) units.push(a); }\n    const phi = units.length;\n    out.textContent =\n      `n = ${n}\\n` +\n      `φ(n) = ${phi}    [#units in (Z/${n})×]\\n` +\n      `units = {${units.join(\", \")}}`;\n    // grid: cols * rows = n, draw n cells\n    const W = 720, H = 220, pad = 16;\n    const cols = Math.min(15, n);\n    const rows = Math.ceil(n / cols);\n    const cw = (W - 2*pad) / cols;\n    const ch = Math.min(28, (H - 2*pad - 30) / rows);\n    for(let a=0; a<n; a++){\n      const r = Math.floor(a/cols), c = a%cols;\n      const x = pad + c*cw, y = pad + r*ch;\n      const isUnit = (a>0) && gcdInt(a,n)===1;\n      const isZero = (a===0);\n      const fill = isUnit ? \"var(--yellow)\" : (isZero ? \"var(--panel2)\" : \"var(--panel)\");\n      const stroke = isUnit ? \"var(--yellow)\" : \"var(--line)\";\n      svg.appendChild(SVG(\"rect\", {x: x+1, y: y+1, width: cw-2, height: ch-2,\n        fill, stroke, \"stroke-width\": 1, opacity: isUnit ? 0.85 : 1, rx: 3}));\n      const t = SVG(\"text\", {x: x + cw/2, y: y + ch/2 + 4, \"text-anchor\": \"middle\",\n        \"font-size\": 12, fill: isUnit ? \"var(--on-accent)\" : \"var(--ink)\"});\n      t.textContent = a;\n      svg.appendChild(t);\n    }\n    const legend = SVG(\"text\", {x: pad, y: H - 14, \"font-size\": 12, fill: \"var(--mute)\"});\n    legend.textContent = `yellow = unit, count = φ(${n}) = ${phi}`;\n    svg.appendChild(legend);\n  }\n  $(\"#w-tot-n\").addEventListener(\"input\", go);\n  go();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-totient"
+          "html": "<section id=\"mod-arith\">\n<h2>1. Arithmetic with remainders</h2>\n<p>Computers encrypt with whole numbers. To keep the numbers small, we only keep remainders modulo a fixed number $n$. On a clock $n$ is $12$: seven hours after nine it is four. We write $a\\equiv b$ modulo $n$ if $n$ divides $a-b$.</p>\n<p>We can add and multiply remainders. Can we also divide? A number $a$ is a <strong>unit</strong> modulo $n$ if there is a number $b$ with $ab\\equiv1$. This is the case exactly if $a$ and $n$ have no common factor. The units form a <a href=\"./algebra.html#intro\">group</a> under multiplication, $(\\mathbb Z/n)^\\times$. Its number of elements is called $\\varphi(n)$.</p>\n<p>Now we take one number $a$ and multiply by it again and again: $1,a,a^2,a^3,\\dots$ There are only $n$ remainders, so at some point one of them must come back.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cipher-planes",
+          "params": {
+            "widgetId": "w-kc-powers",
+            "title": "Where do the powers go?",
+            "hint": "choose $n$ and $a$; blue: units modulo $n$; pink: numbers that have a common factor with $n$; the arrows go from each power of $a$ to the next one",
+            "figure": "powers",
+            "controls": "<div class=\"row\"><label for=\"kc-n\">$n$</label><input id=\"kc-n\" type=\"range\" min=\"0\" max=\"22\" step=\"1\" value=\"6\" aria-label=\"The number n\"><span id=\"kc-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kc-a\">$a$</label><input id=\"kc-a\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"kc-a-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If $a$ is a unit, the path is a closed loop through $1$. The reason: from $a^i\\equiv a^j$ we can divide by $a^i$ and get $a^{j-i}\\equiv1$. The length of the loop is the <strong>order</strong> of $a$. By the <a href=\"./algebra.html#cosets\">theorem of Lagrange</a> it divides $\\varphi(n)$.</p>\n<div class=\"ok\"><strong>Theorem of Euler.</strong> If $a$ and $n$ have no common factor, then $a^{\\varphi(n)}\\equiv1$ modulo $n$. If $n=p$ is a prime, then $\\varphi(p)=p-1$, and so $a^{p-1}\\equiv1$ (Fermat).</div>\n<p>For a prime $p$ there is always a number $g$ whose powers reach all units. Such a $g$ is called a <strong>primitive root</strong>.</p>\n<p>Powers are easy to compute, even with huge exponents. To get $a^{100}$ we square again and again, and find $a^2,a^4,a^8,\\dots,a^{64}$. Then $a^{100}=a^{64}a^{32}a^4$. This takes $8$ multiplications and not $99$. For an exponent with $2048$ binary digits it takes at most about $4000$ multiplications. All methods on this page use this.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -37,15 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#finite\">Quotients and finite fields</a></li>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#mod-arith\">Computational number theory</a> · Modular arithmetic algorithms</div>\n    <div><a href=\"./computational-number-theory.html#primality\">Computational number theory</a> · Primality testing</div>\n    <div><a href=\"./mathematics-and-cryptography.html#dlog\">Mathematics and cryptography</a> · Discrete logarithm and Diffie–Hellman</div>\n    <div><a href=\"./mathematics-and-cryptography.html#rsa\">Mathematics and cryptography</a> · RSA</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#cosets\">Subgroups, cosets, and Lagrange</a></li>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#mod-arith\">Computational number theory</a> · Fast powers modulo n</div>\n    <div><a href=\"./computational-number-theory.html#primality\">Computational number theory</a> · Primality tests</div>\n    <div><a href=\"./mathematics-and-cryptography.html#dlog\">Mathematics and cryptography</a> · Discrete logarithm and Diffie–Hellman</div>\n    <div><a href=\"./mathematics-and-cryptography.html#rsa\">Mathematics and cryptography</a> · RSA</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -54,26 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rsa\">\n<h2>2. RSA</h2>\n\n<p>Rivest–Shamir–Adleman (1977) is the original public-key cryptosystem. Key generation: pick two large primes $p, q$ and set\n$$n = pq, \\qquad \\phi(n) = (p-1)(q-1).$$\nChoose a public exponent $e$ with $\\gcd(e,\\phi(n))=1$ (commonly $e=65537$), and compute the private exponent\n$$d \\equiv e^{-1} \\pmod{\\phi(n)}.$$\nEncryption raises a message $m$ to the public exponent, decryption raises ciphertext to the private:</p>\n\n$$c \\equiv m^e \\pmod n, \\qquad m \\equiv c^d \\pmod n.$$\n\n<p><strong>Why does this work?</strong> By construction $ed = 1 + k\\phi(n)$ for some integer $k$, so for any $m$ coprime to $n$ Fermat–Euler gives</p>\n$$c^d = m^{ed} = m^{1+k\\phi(n)} = m \\cdot (m^{\\phi(n)})^k \\equiv m \\cdot 1^k = m \\pmod n.$$\n<p>(A short CRT argument extends correctness to all residues, even when $\\gcd(m,n)>1$.)</p>\n\n<p><strong>Security</strong> rests on the conjectured hardness of factoring $n$. If you can factor, you recover $\\phi(n)$ and hence $d$. The converse is also true: knowing $d$ lets you (probabilistically) factor $n$, so the private key and the factorization are essentially the same secret.</p>\n\n<div class=\"note\"><strong>RSA assumption.</strong> Strictly, RSA security needs not just factoring-hardness but the <em>RSA problem</em> — given $(n,e,c)$, find $m$ with $m^e\\equiv c$. No separation from factoring is known, but textbook RSA is broken in practice (deterministic, malleable, leaky), and real deployments use OAEP or PSS padding.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "crypto-rsa-toy",
-          "params": {
-            "widgetId": "w-rsa",
-            "title": "W2 · Toy RSA",
-            "hint": "set primes & encrypt a number",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-rsa-p\">$p=$</label><input type=\"number\" id=\"w-rsa-p\" value=\"11\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-rsa-q\">$q=$</label><input type=\"number\" id=\"w-rsa-q\" value=\"13\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-rsa-e\">$e=$</label><input type=\"number\" id=\"w-rsa-e\" value=\"7\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-rsa-m\">$m=$</label><input type=\"number\" id=\"w-rsa-m\" value=\"42\" min=\"0\" step=\"1\" style=\"width:90px\">\n  </div>\n  <div class=\"readout\" id=\"w-rsa-out\"></div>\n  <svg id=\"w-rsa-svg\" viewBox=\"0 0 720 140\" width=\"720\" height=\"140\" aria-label=\"m -> c -> m diagram\"></svg>",
-            "bodyScript": "  const out = $(\"#w-rsa-out\"), svg = $(\"#w-rsa-svg\");\n  function go(){\n    const p = parseInt($(\"#w-rsa-p\").value, 10);\n    const q = parseInt($(\"#w-rsa-q\").value, 10);\n    const e = parseInt($(\"#w-rsa-e\").value, 10);\n    const m = parseInt($(\"#w-rsa-m\").value, 10);\n    svg.innerHTML = \"\";\n    if(!isPrimeSmall(p) || !isPrimeSmall(q) || p===q){\n      out.textContent = \"need distinct primes p, q\";\n      return;\n    }\n    const n = p*q;\n    const phi = (p-1)*(q-1);\n    if(gcdInt(e, phi) !== 1){\n      out.textContent = `e=${e} is not coprime to φ(n)=${phi}`;\n      return;\n    }\n    if(!Number.isFinite(m) || m < 0 || m >= n){\n      out.textContent = `need 0 ≤ m < n = ${n}`;\n      return;\n    }\n    const d = modInv(e, phi);\n    const c = modPow(m, e, n);\n    const mBack = modPow(c, d, n);\n    out.textContent =\n      `n = p*q = ${p}*${q} = ${n}\\n` +\n      `φ(n) = (p-1)(q-1) = ${phi}\\n` +\n      `public  (n, e) = (${n}, ${e})\\n` +\n      `private  d = e^-1 mod φ(n) = ${d}\\n` +\n      `encrypt: c = m^e mod n = ${m}^${e} mod ${n} = ${c}\\n` +\n      `decrypt: m = c^d mod n = ${c}^${d} mod ${n} = ${mBack}    ${(mBack===m)?\"✓\":\"✗\"}`;\n    // arrow diagram m -> c -> m\n    drawNode(svg,  90, 70, \"m\", {r: 26, stroke: \"var(--green)\"});\n    drawNode(svg, 360, 70, \"c\", {r: 26, stroke: \"var(--pink)\"});\n    drawNode(svg, 630, 70, \"m\", {r: 26, stroke: \"var(--green)\"});\n    drawArrow(svg, [115, 70], [335, 70], {color: \"var(--yellow)\", label: `()^${e} mod ${n}`, markerId: \"arr-rsa-enc\"});\n    drawArrow(svg, [385, 70], [605, 70], {color: \"var(--cyan)\", label: `()^${d} mod ${n}`, markerId: \"arr-rsa-dec\"});\n    const t = SVG(\"text\", {x: 360, y: 130, \"text-anchor\": \"middle\", \"font-size\": 12, fill: \"var(--mute)\"});\n    t.textContent = `m=${m}    c=${c}    decrypted=${mBack}`;\n    svg.appendChild(t);\n  }\n  [\"#w-rsa-p\",\"#w-rsa-q\",\"#w-rsa-e\",\"#w-rsa-m\"].forEach(s => $(s).addEventListener(\"input\", go));\n  go();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rsa"
+          "html": "<section id=\"rsa\">\n<h2>2. A lock with two exponents</h2>\n<p>We write a message as a number $m$ between $0$ and $n-1$ and hide it by a power: $c\\equiv m^e$ modulo $n$. Everybody may know $n$ and $e$. The person who gets $c$ must be able to go back. Let us try this with $n=3\\cdot11=33$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cipher-planes",
+          "params": {
+            "widgetId": "w-kc-lock",
+            "title": "Can we undo the power?",
+            "hint": "choose the exponent $e$; in each cell: the message $m$ above, and $m^e$ modulo $33$ below; pink: results that come from two or more messages; green number above: the message does not change",
+            "figure": "lock",
+            "controls": "<div class=\"row\"><label for=\"kc-e\">$e$</label><input id=\"kc-e\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"1\" aria-label=\"The exponent e\"><span id=\"kc-e-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>When does another power undo the first one? We look for $d$ with $m^{ed}\\equiv m$ for all $m$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $n=pq$ with two different primes. If $ed\\equiv1$ modulo $(p-1)(q-1)$, then $m^{ed}\\equiv m$ modulo $n$ for all $m$.</div>\n<p><strong>Proof.</strong> We show it modulo $p$. If $p$ divides $m$, both sides are $0$. Otherwise $ed=1+k(p-1)$ for some $k$, and $m^{ed}=m\\cdot(m^{p-1})^k\\equiv m$ by Fermat. In the same way it holds modulo $q$. So $p$ and $q$ both divide $m^{ed}-m$. They are different primes, and so $pq$ divides it.</p>\n<p>This is the method of Ron Rivest, Adi Shamir and Leonard Adleman of 1977, called <strong>RSA</strong>. Bob chooses two large primes and $e$, computes $d$, and publishes only $n$ and $e$. For $n=33$ and $e=3$ he gets $d=7$, because $3\\cdot7=21\\equiv1$ modulo $20$. Alice sends $5$ as $5^3=125\\equiv26$. Bob computes $26^7\\equiv5$.</p>\n<p><strong>What does an attacker need?</strong> Whoever can factor $n$ finds $(p-1)(q-1)$ and then $d$, as fast as Bob. And whoever knows $(p-1)(q-1)$ also knows $p+q=n+1-(p-1)(q-1)$. From the sum and the product one gets $p$ and $q$ by a quadratic equation. So finding this number is as hard as factoring. But is it possible to compute $m$ from $m^e$ without factoring $n$? Nobody knows.</p>\n<p>How hard is factoring? The best known methods for normal computers are much faster than trying all primes. For large numbers this is the <a href=\"./computational-number-theory.html#factoring\">number field sieve</a>. The hardest numbers that have been factored in public with it have about $860$ binary digits. In September 2026 a number with $260$ decimal digits from an old competition was factored (<a href=\"https://cognition.com/blog/factoring-rsa-260\" target=\"_blank\" rel=\"noopener\">report</a>). Numbers in use have $2048$ digits or more, in base two.</p>\n<p><strong>A warning.</strong> The method above is only the mathematical core. If Alice sends \"yes\" twice, both results are the same, and an attacker can also encrypt \"yes\" and \"no\" and compare. So in practice random digits are added to each message before the power.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -82,11 +109,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#factoring\">Computational number theory</a> · Integer factoring</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#factoring\">Computational number theory</a> · Factoring with squares</div>\n    <div><a href=\"./mathematics-and-cryptography.html#claims\">Mathematics and cryptography</a> · Proofs and assumptions in cryptography</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -95,26 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dlog\">\n<h2>3. Discrete logarithm and Diffie–Hellman</h2>\n\n<p>Fix a prime $p$ and a primitive root $g$ of $(\\mathbb{Z}/p)^\\times$. Every $h \\in (\\mathbb{Z}/p)^\\times$ has a unique exponent\n$$x \\in \\{0,1,\\dots,p-2\\} \\quad\\text{with}\\quad g^x \\equiv h \\pmod p.$$\nThe <strong>discrete logarithm</strong> $\\log_g h$ is that exponent. Computing it is conjecturally hard; verifying $g^x=h$ is one fast exponentiation. This one-way function is the engine of <strong>Diffie–Hellman key exchange</strong> (1976):</p>\n\n<ol>\n  <li>Public parameters: a prime $p$ and primitive root $g$.</li>\n  <li>Alice picks secret $a$, sends $A = g^a \\bmod p$.</li>\n  <li>Bob picks secret $b$, sends $B = g^b \\bmod p$.</li>\n  <li>Both compute $K = g^{ab} \\bmod p$: Alice as $B^a$, Bob as $A^b$.</li>\n</ol>\n\n<p>The eavesdropper sees $g, p, g^a, g^b$ and must compute $g^{ab}$ — the <em>computational Diffie–Hellman</em> problem. The best known classical algorithm is <strong>index calculus</strong>, sub-exponential of complexity $L_p[1/3,c]$, which is why DH key sizes are pushed to $\\ge 3072$ bits.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "crypto-diffie-hellman",
-          "params": {
-            "widgetId": "w-dh",
-            "title": "W3 · Diffie–Hellman key exchange",
-            "hint": "change secrets to see the shared key",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-dh-p\">$p=$</label><input type=\"number\" id=\"w-dh-p\" value=\"23\" min=\"3\" step=\"1\" style=\"width:80px\">\n    <label for=\"w-dh-g\">$g=$</label><input type=\"number\" id=\"w-dh-g\" value=\"5\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-dh-a\">$a=$</label><input type=\"range\" id=\"w-dh-a\" min=\"1\" max=\"22\" value=\"6\"><span id=\"w-dh-a-val\" class=\"pill\">6</span>\n    <label for=\"w-dh-b\">$b=$</label><input type=\"range\" id=\"w-dh-b\" min=\"1\" max=\"22\" value=\"15\"><span id=\"w-dh-b-val\" class=\"pill\">15</span>\n  </div>\n  <div class=\"readout\" id=\"w-dh-out\"></div>\n  <svg id=\"w-dh-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\" aria-label=\"alice-bob exchange diagram\"></svg>",
-            "bodyScript": "  const out = $(\"#w-dh-out\"), svg = $(\"#w-dh-svg\");\n  const aVal = $(\"#w-dh-a-val\"), bVal = $(\"#w-dh-b-val\");\n  function go(){\n    const p = parseInt($(\"#w-dh-p\").value, 10);\n    const g = parseInt($(\"#w-dh-g\").value, 10);\n    const a = parseInt($(\"#w-dh-a\").value, 10);\n    const b = parseInt($(\"#w-dh-b\").value, 10);\n    aVal.textContent = a; bVal.textContent = b;\n    svg.innerHTML = \"\";\n    if(!isPrimeSmall(p) || g <= 1 || g >= p){\n      out.textContent = \"need a small prime p and 2 ≤ g < p\";\n      return;\n    }\n    const A = modPow(g, a, p);\n    const B = modPow(g, b, p);\n    const KAlice = modPow(B, a, p);\n    const KBob   = modPow(A, b, p);\n    out.textContent =\n      `public:  p = ${p},  g = ${g}\\n` +\n      `Alice:  secret a=${a},  sends A = g^a = ${A}\\n` +\n      `Bob:    secret b=${b},  sends B = g^b = ${B}\\n` +\n      `Alice computes K = B^a mod p = ${KAlice}\\n` +\n      `Bob   computes K = A^b mod p = ${KBob}\\n` +\n      `✓ shared key K = g^(ab) = ${KAlice}    ${(KAlice===KBob)?\"✓\":\"✗\"}`;\n    // diagram\n    drawNode(svg,  90, 60, \"Alice\", {r: 28, stroke: \"var(--cyan)\", fontSize: 12});\n    drawNode(svg, 630, 60, \"Bob\",   {r: 28, stroke: \"var(--pink)\", fontSize: 12});\n    drawArrow(svg, [120, 60], [600, 60], {color: \"var(--yellow)\", label: `A = g^${a} = ${A}`, markerId: \"arr-dh-A\"});\n    drawArrow(svg, [600, 100], [120, 100], {color: \"var(--yellow)\", label: `B = g^${b} = ${B}`, markerId: \"arr-dh-B\"});\n    const t1 = SVG(\"text\", {x: 90, y: 160, \"text-anchor\": \"middle\", \"font-size\": 12, fill: \"var(--mute)\"});\n    t1.textContent = `K = B^a mod p = ${KAlice}`;\n    svg.appendChild(t1);\n    const t2 = SVG(\"text\", {x: 630, y: 160, \"text-anchor\": \"middle\", \"font-size\": 12, fill: \"var(--mute)\"});\n    t2.textContent = `K = A^b mod p = ${KBob}`;\n    svg.appendChild(t2);\n    const t3 = SVG(\"text\", {x: 360, y: 200, \"text-anchor\": \"middle\", \"font-size\": 13, fill: \"var(--green)\"});\n    t3.textContent = `shared K = g^(ab) mod ${p} = ${KAlice}`;\n    svg.appendChild(t3);\n  }\n  [\"#w-dh-p\",\"#w-dh-g\",\"#w-dh-a\",\"#w-dh-b\"].forEach(s => {\n    $(s).addEventListener(\"input\", go);\n    $(s).addEventListener(\"change\", go);\n  });\n  go();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dh"
+          "html": "<section id=\"dlog\">\n<h2>3. A secret from two public numbers</h2>\n<p>In 1976 Whitfield Diffie and Martin Hellman found a way to agree on a secret number in public. Everybody knows a prime $p$ and a number $g$. Alice chooses a secret number $a$ and sends $g^a$ modulo $p$. Bob chooses a secret number $b$ and sends $g^b$. Then each of them takes the power of the received number with their own secret exponent. In the figure $p=101$ and $g=2$, which is a primitive root.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cipher-planes",
+          "params": {
+            "widgetId": "w-kc-secret",
+            "title": "Can you read the exponent?",
+            "hint": "choose the secret numbers of Alice and Bob; the dots show $2^x$ modulo $101$ over $x=1,\\dots,100$; blue: Alice; green: Bob",
+            "figure": "secret",
+            "controls": "<div class=\"row\"><label for=\"kc-x\">Alice: $a$</label><input id=\"kc-x\" type=\"range\" min=\"0\" max=\"99\" step=\"1\" value=\"5\" aria-label=\"The secret number of Alice\"><span id=\"kc-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kc-y\">Bob: $b$</label><input id=\"kc-y\" type=\"range\" min=\"0\" max=\"99\" step=\"1\" value=\"11\" aria-label=\"The secret number of Bob\"><span id=\"kc-y-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Both get $g^{ab}$. An attacker sees $g$, $g^a$ and $g^b$. To find $a$ from $g^a$ is the <strong>discrete logarithm problem</strong>. For <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> the logarithm is easy, because the powers grow. Modulo $p$ they jump around, and two values that are close together tell nothing about their exponents.</p>\n<p><strong>How fast can we find the exponent?</strong> Suppose that $g$ has the order $N$. Trying all exponents takes up to $N$ steps. A trick makes it much faster. Let $k$ be a whole number with $k^2\\ge N$. We write $a=ik+j$ with $0\\le i,j\\lt k$. Then <p style=\"text-align:center\">$\\displaystyle g^a\\cdot(g^{-k})^i=g^j .$</p> We make a list of all $g^j$ with $j\\lt k$, and then compute the left side for $i=0,1,2,\\dots$ until it appears in the list. This takes about $2\\sqrt N$ steps in any group. It is called baby steps and giant steps.</p>\n<p>For remainders modulo a prime there are still faster ways. They use that many numbers are products of small primes. So the prime $p$ must have $2048$ binary digits or more. And $p-1$ must have a large prime factor. For $p=101$ we have $p-1=4\\cdot25$, and one can find the exponent modulo $4$ and modulo $25$ separately.</p>\n<p><strong>What does the exchange not do?</strong> It does not tell Alice who sent the number $g^b$. An attacker in the middle can agree on one secret with Alice and on another one with Bob, and then pass on all messages. So the numbers must be signed. Such signatures are also made from RSA or from discrete logarithms.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -123,15 +166,23 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#p-np\">P and NP</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematics-and-cryptography.html#ecc\">Mathematics and cryptography</a> · Elliptic-curve cryptography</div>\n    <div><a href=\"./mathematics-and-cryptography.html#lattice\">Mathematics and cryptography</a> · Lattice-based and post-quantum cryptography</div>\n    <div><a href=\"./mathematics-and-cryptography.html#zk\">Mathematics and cryptography</a> · Zero-knowledge proofs</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematics-and-cryptography.html#ecc\">Mathematics and cryptography</a> · Elliptic-curve cryptography</div>\n    <div><a href=\"./mathematics-and-cryptography.html#lattice\">Mathematics and cryptography</a> · Learning with errors</div>\n    <div><a href=\"./mathematics-and-cryptography.html#zk\">Mathematics and cryptography</a> · Zero-knowledge proofs</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -140,26 +191,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ecc\">\n<h2>4. Elliptic-curve cryptography</h2>\n\n<p>Replace the multiplicative group $(\\mathbb{Z}/p)^\\times$ with the <strong>group of points</strong> $E(\\mathbb{F}_p)$ of an elliptic curve over a prime field. The chord-tangent construction equips $E(\\mathbb{F}_p)$ with an abelian group law, neutral element the point at infinity. <strong>Hasse's theorem</strong> bounds its order:</p>\n$$\\#E(\\mathbb{F}_p) = p + 1 - a_p, \\qquad |a_p| \\le 2\\sqrt p.$$\n\n<p>The <strong>elliptic-curve discrete logarithm problem</strong> (ECDLP) asks, given $P, Q\\in E(\\mathbb{F}_p)$ with $Q = [k]P$, to recover $k$. On a generic curve no index-calculus attack is known — the only known classical attack is <strong>Pollard's $\\rho$</strong> in time $O(\\sqrt{|E|})$. So 256-bit ECC delivers what 3072-bit RSA gives, and signed transactions on Bitcoin's <code>secp256k1</code> stay short.</p>\n\n<p><strong>Pitfalls.</strong> Two attack families pull the ECDLP into easier groups:</p>\n<ul>\n  <li><strong>MOV (Menezes–Okamoto–Vanstone).</strong> The Weil pairing embeds $E[\\ell]\\hookrightarrow \\mathbb{F}_{p^k}^\\times$ where $k$ is the embedding degree. Small $k$ ⇒ index calculus on $\\mathbb{F}_{p^k}^\\times$ wins.</li>\n  <li><strong>Smart / anomalous curves.</strong> If $\\#E(\\mathbb{F}_p)=p$, the lift to $\\mathbb{Z}_p$ linearises the DLP into addition.</li>\n</ul>\n<p>Standard hardened curves (NIST P-256, Curve25519, secp256k1) avoid both. <strong>ECDH</strong> and <strong>ECDSA</strong> are the elliptic analogues of Diffie–Hellman and DSA — same protocol skeleton, different group.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "crypto-ecc-points",
-          "params": {
-            "widgetId": "w-ecc",
-            "title": "W4 · Toy elliptic-curve point group",
-            "hint": "$y^2 = x^3 + ax + b$ over $\\mathbb{F}_p$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-ecc-p\">$p=$</label><input type=\"number\" id=\"w-ecc-p\" value=\"17\" min=\"5\" max=\"97\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-ecc-a\">$a=$</label><input type=\"number\" id=\"w-ecc-a\" value=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-ecc-b\">$b=$</label><input type=\"number\" id=\"w-ecc-b\" value=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-ecc-k\">$k=$</label><input type=\"range\" id=\"w-ecc-k\" min=\"1\" max=\"40\" value=\"5\"><span id=\"w-ecc-k-val\" class=\"pill\">5</span>\n  </div>\n  <div class=\"readout\" id=\"w-ecc-out\"></div>\n  <svg id=\"w-ecc-svg\" viewBox=\"0 0 720 380\" width=\"720\" height=\"380\" aria-label=\"point grid for E(F_p)\"></svg>",
-            "bodyScript": "  const out = $(\"#w-ecc-out\"), svg = $(\"#w-ecc-svg\");\n  const kVal = $(\"#w-ecc-k-val\");\n  function pointAdd(P, Q, a, p){\n    if(P === null) return Q;\n    if(Q === null) return P;\n    const [x1,y1] = P, [x2,y2] = Q;\n    if(x1 === x2 && (y1 + y2) % p === 0) return null;  // P + (-P) = O\n    let m;\n    if(x1 === x2 && y1 === y2){\n      // doubling: m = (3 x1^2 + a) / (2 y1)\n      const num = (3*x1*x1 + a) % p;\n      const den = modInv((2*y1) % p, p);\n      if(den === null) return null;\n      m = ((num%p)+p)%p * den % p;\n    } else {\n      const num = ((y2 - y1) % p + p) % p;\n      const den = modInv(((x2 - x1) % p + p) % p, p);\n      if(den === null) return null;\n      m = num * den % p;\n    }\n    const x3 = (m*m - x1 - x2) % p;\n    const x3p = (x3 % p + p) % p;\n    const y3 = (m * (x1 - x3p) - y1) % p;\n    const y3p = (y3 % p + p) % p;\n    return [x3p, y3p];\n  }\n  function go(){\n    const p = parseInt($(\"#w-ecc-p\").value, 10);\n    const a = parseInt($(\"#w-ecc-a\").value, 10);\n    const b = parseInt($(\"#w-ecc-b\").value, 10);\n    const k = parseInt($(\"#w-ecc-k\").value, 10);\n    kVal.textContent = k;\n    svg.innerHTML = \"\";\n    if(!isPrimeSmall(p) || p < 5 || p > 97){\n      out.textContent = \"need a small prime 5 ≤ p ≤ 97\";\n      return;\n    }\n    // discriminant 4a^3 + 27b^2 != 0 mod p\n    const disc = (4*a*a*a + 27*b*b) % p;\n    if(((disc%p)+p)%p === 0){\n      out.textContent = `singular curve: 4a³ + 27b² ≡ 0 (mod ${p})`;\n      return;\n    }\n    // enumerate points\n    const points = [];\n    for(let x=0; x<p; x++){\n      const rhs = ((x*x*x + a*x + b) % p + p) % p;\n      for(let y=0; y<p; y++){\n        if((y*y) % p === rhs) points.push([x,y]);\n      }\n    }\n    // pick generator: first point\n    const G = points[0] || null;\n    let kG = null;\n    if(G !== null){\n      let acc = null, base = G;\n      let kk = k;\n      while(kk > 0){\n        if(kk & 1) acc = pointAdd(acc, base, a, p);\n        base = pointAdd(base, base, a, p);\n        kk = Math.floor(kk/2);\n      }\n      kG = acc;\n    }\n    out.textContent =\n      `E: y² = x³ + ${a}x + ${b}  over F_${p}\\n` +\n      `#E(F_${p}) = ${points.length + 1}  (Hasse: |#E - (p+1)| ≤ 2√p = ${(2*Math.sqrt(p)).toFixed(2)})\\n` +\n      (G ? `generator G = (${G[0]}, ${G[1]})\\n` : \"no affine points\\n\") +\n      (kG === null ? `[${k}]G = O (point at infinity)` :\n                     `[${k}]G = (${kG[0]}, ${kG[1]})`);\n    // grid\n    const W = 720, H = 380, pad = 30;\n    const cw = (W - 2*pad) / p, ch = (H - 2*pad) / p;\n    // grid background\n    for(let i=0;i<=p;i++){\n      svg.appendChild(SVG(\"line\", {x1: pad + i*cw, y1: pad, x2: pad + i*cw, y2: H - pad,\n        stroke: \"var(--line)\", \"stroke-width\": 0.5, opacity: 0.4}));\n      svg.appendChild(SVG(\"line\", {x1: pad, y1: pad + i*ch, x2: W - pad, y2: pad + i*ch,\n        stroke: \"var(--line)\", \"stroke-width\": 0.5, opacity: 0.4}));\n    }\n    // points\n    points.forEach(([x,y]) => {\n      const cx = pad + x*cw + cw/2;\n      const cy = H - pad - y*ch - ch/2;\n      svg.appendChild(SVG(\"circle\", {cx, cy, r: Math.min(4, cw/3), fill: \"var(--blue)\", opacity: 0.7}));\n    });\n    // highlight G\n    if(G){\n      const cx = pad + G[0]*cw + cw/2;\n      const cy = H - pad - G[1]*ch - ch/2;\n      svg.appendChild(SVG(\"circle\", {cx, cy, r: Math.min(7, cw/2), fill: \"none\", stroke: \"var(--yellow)\", \"stroke-width\": 2}));\n      const t = SVG(\"text\", {x: cx + 10, y: cy - 8, \"font-size\": 11, fill: \"var(--yellow)\"});\n      t.textContent = \"G\";\n      svg.appendChild(t);\n    }\n    // highlight kG\n    if(kG){\n      const cx = pad + kG[0]*cw + cw/2;\n      const cy = H - pad - kG[1]*ch - ch/2;\n      svg.appendChild(SVG(\"circle\", {cx, cy, r: Math.min(7, cw/2), fill: \"none\", stroke: \"var(--green)\", \"stroke-width\": 2}));\n      const t = SVG(\"text\", {x: cx + 10, y: cy + 14, \"font-size\": 11, fill: \"var(--green)\"});\n      t.textContent = `[${k}]G`;\n      svg.appendChild(t);\n    }\n  }\n  [\"#w-ecc-p\",\"#w-ecc-a\",\"#w-ecc-b\",\"#w-ecc-k\"].forEach(s => {\n    $(s).addEventListener(\"input\", go);\n    $(s).addEventListener(\"change\", go);\n  });\n  go();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ecc"
+          "html": "<section id=\"ecc\">\n<h2>4. A group made of dots</h2>\n<p>The exchange works in each group in which powers are easy and logarithms are hard. In 1985 Neal Koblitz and Victor Miller proposed the points of an <a href=\"./elliptic-curves.html#group\">elliptic curve</a>. We take the equation $y^2=x^3+2x+2$, but $x$ and $y$ are remainders modulo $17$. There are $18$ solutions, and we add one more point $O$, which plays the role of zero.</p>\n<p>The addition is the same as for real curves. The line through two points meets the curve in a third point. We reflect it: $(x,y)$ becomes $(x,-y)$. The result is the sum. If the points are equal, we take the tangent. If the line is vertical, the sum is $O$. With division modulo $17$ the slope is <p style=\"text-align:center\">$\\displaystyle s=\\frac{y_2-y_1}{x_2-x_1}\\quad\\text{or}\\quad s=\\frac{3x_1^2+2}{2y_1},\\qquad x_3=s^2-x_1-x_2,\\quad y_3=s(x_1-x_3)-y_1 .$</p></p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cipher-planes",
+          "params": {
+            "widgetId": "w-kc-curve",
+            "title": "How do dots add up?",
+            "hint": "$P=(5,1)$; choose $j$ and $k$; blue: the points of the curve; yellow: $jP$ and $kP$; small orange dots: the line through them; green: the sum",
+            "figure": "curve",
+            "controls": "<div class=\"row\"><label for=\"kc-j\">$j$</label><input id=\"kc-j\" type=\"range\" min=\"0\" max=\"17\" step=\"1\" value=\"1\" aria-label=\"The number j\"><span id=\"kc-j-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kc-k\">$k$</label><input id=\"kc-k\" type=\"range\" min=\"0\" max=\"17\" step=\"1\" value=\"2\" aria-label=\"The number k\"><span id=\"kc-k-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>All points are multiples of $P$, and $19P=O$. So the group is cyclic of order $19$. Alice chooses $a$ and sends $aP$, Bob sends $bP$, and both compute $abP$. An attacker must find $a$ from $aP$.</p>\n<p>How many points does a curve modulo $p$ have? By the <a href=\"./elliptic-curves.html#group\">theorem of Hasse</a> their number differs from $p+1$ by at most $2\\sqrt p$. For $p=17$ this means between $10$ and $26$.</p>\n<p><strong>Why use curves?</strong> A point is not a product of small primes. The fast methods for remainders don't work here, and for well chosen curves the best attack in general use needs about $\\sqrt N$ steps, as in section 3. So $N\\approx2^{256}$ is enough for $2^{128}$ steps. For RSA one needs about $3072$ binary digits for the same level. Some curves are bad, and must be avoided. If the number of points is $p$ itself, the logarithm is easy. It is also easier if the group can be moved into the units of a small field.</p>\n<div class=\"note\"><strong>News of December 2026.</strong> On 5 December the companies Anthropic and OpenAI <a href=\"https://www.anthropic.com/news/joint-statement-cryptography\" target=\"_blank\" rel=\"noopener\">said</a> that their programs had found weaknesses in the mathematics behind some of the cryptography on the internet. They did not say which methods are affected. They said that the new standards of section 5 are not. The American institute for standards, NIST, <a href=\"https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security\" target=\"_blank\" rel=\"noopener\">advises</a> to change to these standards faster. In December several preprints claimed algorithms for elliptic curves that need fewer than $\\sqrt N$ steps for very large $N$. Two examples are a <a href=\"https://hexagonmath.org/2612.02490v1\" target=\"_blank\" rel=\"noopener\">preprint</a> of 15 December and a <a href=\"https://hexagonmath.org/2612.03048v1\" target=\"_blank\" rel=\"noopener\">faster form</a> of it one day later. Both were mostly written by programs, and we know of no expert who has confirmed them. The second one says that its method is not practical for two curves in wide use. So the sentence \"the best attack needs about $\\sqrt N$ steps\" describes what was known in public before. This is the state of 31 December 2026.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -172,7 +231,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -181,26 +248,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lattice\">\n<h2>5. Lattice-based and post-quantum cryptography</h2>\n\n<p>In 1994 Peter Shor exhibited polynomial-time <em>quantum</em> algorithms for integer factorization and discrete logarithms in any abelian group. A sufficiently large fault-tolerant quantum computer therefore breaks RSA, Diffie–Hellman, and ECC simultaneously. The hunt for replacement primitives — <strong>post-quantum cryptography</strong> — has settled, for now, on lattices.</p>\n\n<p>A <strong>lattice</strong> $\\Lambda \\subset \\mathbb{R}^n$ is the integer span of $n$ linearly independent vectors $\\mathbf{b}_1,\\dots,\\mathbf{b}_n$. Two notorious problems:</p>\n<ul>\n  <li><strong>SVP</strong> — find a shortest nonzero vector of $\\Lambda$.</li>\n  <li><strong>CVP</strong> — given a target $\\mathbf{t}\\in\\mathbb{R}^n$, find the lattice point closest to it.</li>\n</ul>\n<p>Both are NP-hard in worst case (CVP exactly; SVP modulo a small approximation factor under randomized reductions). Approximate-SVP is NP-hard up to almost-polynomial factors $n^{1/\\log\\log n}$ (Khot 2005; Haviv–Regev 2007); the <em>polynomial-factor</em> regime that lattice cryptography actually relies on is widely conjectured hard but not known NP-hard — which is exactly why LWE security is anchored to a quantum worst-case-to-average-case reduction.</p>\n\n<p>Regev's <strong>Learning With Errors (LWE)</strong> (2005) bridges worst-case lattice hardness to an average-case key exchange. Pick a secret $\\mathbf{s}\\in\\mathbb{Z}_q^n$. Samples are pairs\n$$(\\mathbf{a}_i,\\ \\langle \\mathbf{a}_i, \\mathbf{s}\\rangle + e_i \\bmod q),$$\nwith $\\mathbf{a}_i$ uniform and $e_i$ small Gaussian noise. Without the noise, Gaussian elimination recovers $\\mathbf{s}$ from $n$ samples; with noise, the problem is conjectured (and quantum-reduces from worst-case approximate-SVP / GapSVP) to be hard.</p>\n\n<p><strong>CRYSTALS-Kyber</strong> — a Module-LWE KEM — became NIST <strong>FIPS&nbsp;203</strong> in 2024, with the related <strong>Dilithium</strong> signature scheme as FIPS 204. The construction reads as: generate noisy linear samples, encode a session key in the high bits of a lattice point, recover via the secret short vector.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "crypto-lwe-samples",
-          "params": {
-            "widgetId": "w-lwe",
-            "title": "W5 · LWE: noisy linear samples",
-            "hint": "add noise — watch Gaussian elimination fail",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-lwe-q\">$q=$</label><input type=\"number\" id=\"w-lwe-q\" value=\"29\" min=\"5\" step=\"1\" style=\"width:80px\">\n    <label for=\"w-lwe-s\">secret $s=$</label><input type=\"number\" id=\"w-lwe-s\" value=\"11\" min=\"0\" step=\"1\" style=\"width:80px\">\n    <label for=\"w-lwe-noise\">noise $\\le$</label><input type=\"range\" id=\"w-lwe-noise\" min=\"0\" max=\"6\" value=\"2\"><span id=\"w-lwe-noise-val\" class=\"pill\">2</span>\n    <button id=\"w-lwe-go\">resample</button>\n  </div>\n  <div class=\"readout\" id=\"w-lwe-out\"></div>\n  <svg id=\"w-lwe-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\" aria-label=\"LWE samples scatter\"></svg>",
-            "bodyScript": "  const out = $(\"#w-lwe-out\"), svg = $(\"#w-lwe-svg\"), nVal = $(\"#w-lwe-noise-val\");\n  function go(){\n    const q = parseInt($(\"#w-lwe-q\").value, 10);\n    const s = parseInt($(\"#w-lwe-s\").value, 10);\n    const noise = parseInt($(\"#w-lwe-noise\").value, 10);\n    nVal.textContent = noise;\n    svg.innerHTML = \"\";\n    if(!Number.isFinite(q) || q < 5 || s < 0 || s >= q){\n      out.textContent = `need q ≥ 5 and 0 ≤ s < q`;\n      return;\n    }\n    const samples = [];\n    const N = 12;\n    for(let i=0;i<N;i++){\n      const a = Math.floor(Math.random()*q);\n      const e = Math.floor(Math.random()*(2*noise+1)) - noise;\n      const b = ((a*s + e) % q + q) % q;\n      samples.push({a,b,e});\n    }\n    out.textContent =\n      `q = ${q},  secret s = ${s},  noise bound = ${noise}\\n` +\n      `samples (a,  a*s + e mod q):\\n` +\n      samples.map(({a,b,e}) => `  a=${String(a).padStart(2)}    b=${String(b).padStart(2)}    (e=${e>=0?\"+\":\"\"}${e})`).join(\"\\n\") +\n      `\\n\\nNoise=0 ⇒ b/a recovers s exactly (when gcd(a,q)=1).\\nNoise>0 ⇒ every sample looks uniformly random; recovery is LWE-hard.`;\n    // scatter plot of (a, b)\n    const W = 720, H = 220, pad = 28;\n    const x = a => pad + a/q * (W - 2*pad);\n    const y = b => H - pad - b/q * (H - 2*pad - 30);\n    // axes\n    svg.appendChild(SVG(\"line\", {x1: pad, y1: H-pad, x2: W-pad, y2: H-pad, stroke: \"var(--line)\"}));\n    svg.appendChild(SVG(\"line\", {x1: pad, y1: pad, x2: pad, y2: H-pad, stroke: \"var(--line)\"}));\n    // ideal line b = a*s mod q (drawn as wrapped points)\n    for(let a=0;a<q;a++){\n      const bIdeal = (a*s) % q;\n      svg.appendChild(SVG(\"circle\", {cx: x(a), cy: y(bIdeal), r: 2, fill: \"var(--mute)\", opacity: 0.6}));\n    }\n    // samples\n    samples.forEach(({a,b}) => {\n      svg.appendChild(SVG(\"circle\", {cx: x(a), cy: y(b), r: 5, fill: \"var(--yellow)\", opacity: 0.85}));\n    });\n    const t1 = SVG(\"text\", {x: pad, y: 16, \"font-size\": 11, fill: \"var(--mute)\"});\n    t1.textContent = `gray = ideal lattice line b=a·s; yellow = noisy samples`;\n    svg.appendChild(t1);\n    const t2 = SVG(\"text\", {x: W-pad, y: H-10, \"font-size\": 11, fill: \"var(--mute)\", \"text-anchor\": \"end\"});\n    t2.textContent = `axes: a horizontally, b = a*s + e mod q vertically`;\n    svg.appendChild(t2);\n  }\n  $(\"#w-lwe-go\").addEventListener(\"click\", go);\n  [\"#w-lwe-q\",\"#w-lwe-s\",\"#w-lwe-noise\"].forEach(s => {\n    $(s).addEventListener(\"input\", go);\n    $(s).addEventListener(\"change\", go);\n  });\n  go();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lwe"
+          "html": "<section id=\"lattice\">\n<h2>5. A secret behind noise</h2>\n<p>In 1994 Peter Shor found a fast method for <a href=\"./quantum-information.html#algorithms\">quantum computers</a> that factors numbers and computes discrete logarithms, also on elliptic curves. No quantum computer today is large enough for the numbers in use. But a message that is recorded today could be read later. So we need problems of a different kind.</p>\n<p>Here is one. Bob has a secret number $s$ modulo $29$. He publishes samples: random numbers $a$ together with $b\\equiv as+e$, where $e$ is a small random error, the noise. The noise level $E$ says how large $|e|$ can be. For a guess $g$ we compute $b-ag$ modulo $29$, as a number between $-14$ and $14$. If the guess is right, all these numbers are small.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cipher-planes",
+          "params": {
+            "widgetId": "w-kc-noise",
+            "title": "Can you find the secret?",
+            "hint": "choose the noise level $E$ and a guess $g$; each dot is a sample; its height is $b-ag$; the green band shows the heights from $-E$ to $E$",
+            "figure": "noise",
+            "controls": "<div class=\"row\"><label for=\"kc-l\">$E$</label><input id=\"kc-l\" type=\"range\" min=\"0\" max=\"14\" step=\"1\" value=\"3\" aria-label=\"The noise level\"><span id=\"kc-l-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kc-g\">$g$</label><input id=\"kc-g\" type=\"range\" min=\"0\" max=\"28\" step=\"1\" value=\"0\" aria-label=\"The guess\"><span id=\"kc-g-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With one secret number we can try everything. Now let the secret be a list $s=(s_1,\\dots,s_k)$ of several hundred numbers, and each sample <p style=\"text-align:center\">$\\displaystyle b\\equiv a_1s_1+\\dots+a_ks_k+e\\pmod q .$</p> Without noise this is a system of linear equations, and $k$ independent samples are enough. With noise each step of the elimination makes the errors larger, until they cover everything. To find $s$ from such samples is called <strong>learning with errors</strong>, or LWE.</p>\n<p><strong>Where are the lattices?</strong> A <a href=\"./geometry-of-numbers.html#lattice\">lattice</a> is the set of all whole combinations of some independent vectors. The samples define a lattice, and the list of all $b$ is a point near one of its points. To find $s$ is to find this lattice point. In the plane this is easy. In high dimension all known methods take a time that grows exponentially, or give only points that are much too far away.</p>\n<div class=\"ok\"><strong>Theorem (Regev 2005).</strong> For suitable $q$ and suitable noise: whoever can solve random samples of LWE fast can also find, with a quantum computer, $k$ independent vectors that are nearly as short as possible in <em>each</em> lattice of dimension $k$ fast.</div>\n<p>Here \"nearly\" means up to a factor that grows like a power of $k$. This theorem is remarkable. Usually a problem can have a few hard cases, while a random case is easy. Here random cases are as hard as the worst ones of the other problem. But the theorem does not say that the other problem is hard. This is an assumption. To find the exact shortest vector is NP-hard in a certain sense, but for the factors in the theorem nobody expects this.</p>\n<p>In August 2024 NIST published three standards that should resist quantum computers. ML-KEM is for the exchange of keys, and ML-DSA is for signatures. Both use a variant of LWE where the numbers are polynomials. This makes the keys short. The third standard, SLH-DSA, makes signatures without lattices.</p>\n<p>The variant has more structure, and this could help an attacker. In November 2026 a quantum method for some of these structured lattices was published that is much faster for very large sizes. A group of experts <a href=\"https://cirg.org/statements/1/\" target=\"_blank\" rel=\"noopener\">wrote</a> that it is far too slow to threaten the standards.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -209,15 +284,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#np-complete\">NP-completeness and Cook–Levin</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#lll\">Computational number theory</a> · LLL &amp; lattice reduction</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./geometry-of-numbers.html#lattice\">Lattices, bases and cells</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#lll\">Computational number theory</a> · Lattice reduction and LLL</div>\n    <div><a href=\"./mathematics-and-cryptography.html#claims\">Mathematics and cryptography</a> · Proofs and assumptions in cryptography</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -226,30 +313,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"zk\">\n<h2>6. Zero-knowledge proofs</h2>\n\n<p>Goldwasser, Micali, and Rackoff (1985) introduced <strong>interactive proofs</strong>: a randomized protocol between a prover $P$ and a verifier $V$, with three properties for a language $L$:</p>\n<ul>\n  <li><strong>Completeness.</strong> $x \\in L$ ⇒ honest $P$ convinces $V$ with probability $\\ge 2/3$.</li>\n  <li><strong>Soundness.</strong> $x \\notin L$ ⇒ no cheating prover $P^*$ convinces $V$ with probability $> 1/3$.</li>\n  <li><strong>Zero-knowledge.</strong> The verifier's transcript can be simulated from $x$ alone — $V$ learns <em>only</em> the truth of the statement.</li>\n</ul>\n\n<p>The canonical example is <strong>Schnorr's protocol</strong> (1989) for proving knowledge of a discrete log $x$ with $h = g^x$:</p>\n<ol>\n  <li>Prover picks random $r$, sends commitment $t = g^r$.</li>\n  <li>Verifier sends random challenge $c$.</li>\n  <li>Prover sends response $s = r + cx$.</li>\n  <li>Verifier accepts iff $g^s = t \\cdot h^c$.</li>\n</ol>\n<p>Soundness: a prover who can answer two distinct challenges $c \\ne c'$ for the same $t$ leaks $x = (s - s') / (c - c')$, where the inverse is taken modulo the order of $g$. Zero-knowledge: a simulator chooses $s$ and $c$ first, then sets $t = g^s / h^c$ — the resulting transcript is indistinguishable from a real one.</p>\n\n<div class=\"note\"><strong>Group order, in production.</strong> The extractor needs $(c-c')$ to be invertible modulo the order of $g$. Real Schnorr therefore works in a <em>prime-order subgroup</em> of order $q\\mid p-1$, so every nonzero difference is invertible. The toy widget below uses the full group $(\\mathbb{Z}/p)^\\times$ of order $p-1=22$ for clarity — composite, so for some $c\\ne c'$ pairs the literal extractor formula isn't invertible, even though the protocol itself still completes correctly.</div>\n\n<p>Modern <strong>zk-SNARKs</strong> (Groth16 (2016), PLONK (2019), STARKs) compile <em>any</em> NP statement into a few-kilobyte non-interactive proof verifiable in milliseconds. They are the engine of Zcash's shielded transactions, Ethereum zk-rollups, and verifiable computation services. The <strong>Fiat–Shamir transform</strong> turns any honest-verifier interactive ZK protocol into a non-interactive one by replacing the verifier's random challenge with a hash of the transcript so far — a structural bridge from Schnorr to SNARK.</p>\n\n"
+          "html": "<section id=\"zk\">\n<h2>6. Proving without telling</h2>\n<p>Peggy knows a secret number $x$, and everybody knows $h\\equiv g^x$. She wants to convince Victor that she knows $x$. But she does not want to tell him anything about it. In the figure we use the powers of $g=2$ modulo $23$. The order of $2$ is $11$, because $2^{11}=2048\\equiv1$. So we compute with the exponents modulo $11$. Here $h=13$.</p>\n<p>The method of Claus Schnorr of 1989 has three steps.</p>\n<ol><li>Peggy chooses a random number $r$ and sends $t\\equiv g^r$.</li><li>Victor chooses a random question $c$ between $0$ and $10$.</li><li>Peggy sends the answer $s\\equiv r+cx$ modulo $11$.</li></ol>\n<p>Victor accepts if $g^s\\equiv t\\,h^c$. This holds for the right answer, because $g^{r+cx}=g^r(g^x)^c$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "crypto-schnorr-protocol",
+          "slug": "cipher-planes",
           "params": {
-            "widgetId": "w-schnorr",
-            "title": "W6 · Schnorr protocol — honest run",
-            "hint": "advance the protocol step by step",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-sch-p\">$p=$</label><input type=\"number\" id=\"w-sch-p\" value=\"23\" min=\"5\" step=\"1\" style=\"width:80px\">\n    <label for=\"w-sch-g\">$g=$</label><input type=\"number\" id=\"w-sch-g\" value=\"5\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w-sch-x\">secret $x=$</label><input type=\"number\" id=\"w-sch-x\" value=\"6\" min=\"1\" step=\"1\" style=\"width:80px\">\n    <button id=\"w-sch-step\">step</button>\n    <button id=\"w-sch-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"w-sch-out\"></div>\n  <svg id=\"w-sch-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\" aria-label=\"schnorr exchange diagram\"></svg>",
-            "bodyScript": "  const out = $(\"#w-sch-out\"), svg = $(\"#w-sch-svg\");\n  let step = 0, state = null;\n  function reset(){\n    step = 0;\n    state = null;\n    render();\n  }\n  function advance(){\n    const p = parseInt($(\"#w-sch-p\").value, 10);\n    const g = parseInt($(\"#w-sch-g\").value, 10);\n    const x = parseInt($(\"#w-sch-x\").value, 10);\n    if(!isPrimeSmall(p) || g < 2 || g >= p || x < 1 || x >= p){\n      out.textContent = \"need prime p, 2 ≤ g < p, 1 ≤ x < p\";\n      return;\n    }\n    if(step === 0){\n      // commit\n      const r = 1 + Math.floor(Math.random() * (p - 2));\n      const t = modPow(g, r, p);\n      const h = modPow(g, x, p);\n      state = {p, g, x, r, t, h, c: null, s: null};\n      step = 1;\n    } else if(step === 1){\n      // challenge\n      state.c = 1 + Math.floor(Math.random() * (p - 2));\n      step = 2;\n    } else if(step === 2){\n      // response\n      const order = p - 1;\n      state.s = ((state.r + state.c * state.x) % order + order) % order;\n      step = 3;\n    } else {\n      reset();\n      return;\n    }\n    render();\n  }\n  function render(){\n    svg.innerHTML = \"\";\n    if(!state){\n      out.textContent = \"Click \\\"step\\\" to begin Schnorr's protocol.\";\n      drawNode(svg,  90, 80, \"Prover\",   {r: 32, stroke: \"var(--cyan)\", fontSize: 11});\n      drawNode(svg, 630, 80, \"Verifier\", {r: 32, stroke: \"var(--pink)\", fontSize: 11});\n      return;\n    }\n    const {p, g, x, r, t, h, c, s} = state;\n    let report =\n      `public:  p = ${p},  g = ${g},  h = g^x mod p = ${h}    (x is secret)\\n`;\n    if(step >= 1) report += `» step 1 (commit):  prover picks r=${r}, sends t = g^r mod p = ${t}\\n`;\n    if(step >= 2) report += `» step 2 (challenge): verifier sends random c = ${c}\\n`;\n    if(step >= 3){\n      const lhs = modPow(g, s, p);\n      const rhs = (t * modPow(h, c, p)) % p;\n      report += `» step 3 (response):  prover sends s = r + c*x mod (p-1) = ${s}\\n`;\n      report += `» verify:  g^s mod p = ${lhs}    t * h^c mod p = ${rhs}    ${(lhs===rhs)?\"✓ accept\":\"✗ reject\"}\\n`;\n      report += `(zero-knowledge: x never appears in the transcript)`;\n    }\n    out.textContent = report;\n    // diagram\n    drawNode(svg,  90, 60, \"Prover\",   {r: 32, stroke: \"var(--cyan)\", fontSize: 11});\n    drawNode(svg, 630, 60, \"Verifier\", {r: 32, stroke: \"var(--pink)\", fontSize: 11});\n    if(step >= 1) drawArrow(svg, [122, 60], [598, 60], {color: \"var(--yellow)\", label: `t = ${t}`, markerId: \"arr-sch-t\"});\n    if(step >= 2) drawArrow(svg, [598, 110], [122, 110], {color: \"var(--violet)\", label: `c = ${c}`, markerId: \"arr-sch-c\"});\n    if(step >= 3) drawArrow(svg, [122, 160], [598, 160], {color: \"var(--green)\", label: `s = ${s}`, markerId: \"arr-sch-s\"});\n  }\n  $(\"#w-sch-step\").addEventListener(\"click\", advance);\n  $(\"#w-sch-reset\").addEventListener(\"click\", reset);\n  [\"#w-sch-p\",\"#w-sch-g\",\"#w-sch-x\"].forEach(s => $(s).addEventListener(\"change\", reset));\n  reset();"
+            "widgetId": "w-kc-proof",
+            "title": "What does an answer reveal?",
+            "hint": "choose $r$, a question $c$ (to the right) and an answer $s$ (upwards); left side: $2^s$; right side: $t\\cdot13^c$; green: accepted; pink: rejected; a new $r$ clears the picture",
+            "figure": "proof",
+            "controls": "<div class=\"row\"><label for=\"kc-r\">$r$</label><input id=\"kc-r\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"3\" aria-label=\"The random number r\"><span id=\"kc-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kc-c\">$c$</label><input id=\"kc-c\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"4\" aria-label=\"The question c\"><span id=\"kc-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kc-s\">$s$</label><input id=\"kc-s\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"0\" aria-label=\"The answer s\"><span id=\"kc-s-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-schnorr"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Three things make this a good proof.</p>\n<p><strong>It is complete.</strong> If Peggy knows $x$, she can answer each question.</p>\n<p><strong>It is sound.</strong> Suppose that somebody can answer two different questions $c_1$ and $c_2$ after the same first message. From $s_1-s_2\\equiv(c_1-c_2)x$ we get $x$. So this person can compute $x$. Whoever can't do this can answer at most one question for each $t$, and passes with the probability $\\frac1{11}$ at most. In practice there are about $2^{256}$ questions.</p>\n<p><strong>It tells nothing new.</strong> Victor can make such conversations alone. He chooses $c$ and $s$ at random, and then computes $t\\equiv g^sh^{-c}$. This looks exactly like a real conversation with an honest Victor: $c$ and $s$ are random and independent, and $t$ fits. So he learns nothing from the real one that he could not make himself. This is the idea of <strong>zero knowledge</strong>, from Shafi Goldwasser, Silvio Micali and Charles Rackoff (1985). It is no contradiction to soundness. Victor chose $t$ last, but Peggy must send it first.</p>\n<p>The second goal of the figure shows a danger. If Peggy uses the same $r$ for two questions, everybody can compute $x$. Signatures work in a similar way. In 2010 it became public that the maker of a game console had always used the same number $r$ in its signatures. So its secret key could be computed.</p>\n<p>How far does the idea reach? In 1986 Oded Goldreich, Silvio Micali and Avi Wigderson showed: if there are functions that are easy to compute and hard to invert, then each statement with a short proof has a proof with zero knowledge. In the language of the <a href=\"./complexity-theory.html#p-np\">classes P and NP</a>, this holds for all problems in NP.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#np-complete\">NP-completeness and Cook–Levin</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -258,16 +349,72 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro.\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematics-and-cryptography.html#claims\">Mathematics and cryptography</a> · Proofs and assumptions in cryptography</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "connections",
+      "id": "claims",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Cryptography is one of the few places where unproved hardness conjectures cash out as deployed engineering. The settled-looking landscape — RSA, ECC, lattices — sits on a small pile of <em>conjectured</em> separations: factoring is conjecturally not in $\\mathsf{P}$, the discrete log is conjecturally hard on $E(\\mathbb{F}_p)$, average-case LWE conjecturally reduces from worst-case lattice problems. Open frontiers: a fault-tolerant quantum computer large enough to run Shor end-to-end on $2048$-bit RSA, post-quantum signature standardisation beyond Dilithium, succinct proofs without trusted setup, and obfuscation built on plausible primitives.</p>\n\n<ul>\n  <li><a href=\"./algebra.html#intro\">Abstract algebra — groups, rings, fields</a> — the unit group $(\\mathbb{Z}/n)^\\times$ and Lagrange's theorem are the foundation under Fermat–Euler.</li>\n  <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves</a> — the chord-tangent group law is the algebraic substrate of ECDH and ECDSA.</li>\n  <li><a href=\"./complexity-theory.html#p-np\">Complexity theory — P vs NP</a> — every cryptographic hardness assumption is a refusal to believe a polynomial-time algorithm exists.</li>\n  <li><a href=\"./complexity-theory.html#np-complete\">NP-completeness</a> — lattice problems join the hardness web through Karp reductions; the Cook–Levin paradigm underwrites SNARK soundness via reductions to circuit-SAT.</li>\n  <li><a href=\"./p-adic-numbers.html#localglobal\">p-adics — local-global</a> — the Hasse principle organises the same \"study a Diophantine problem prime-by-prime\" mindset that index-calculus attacks exploit.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"claims\">\n<h2>7. What is proved, and what is hoped?</h2>\n<p>\"This cipher is secure\" can mean very different things. It can be a <strong>theorem</strong>. It can be an <strong>assumption</strong>: we believe that no fast method exists, because many people have searched for one. Or it can be a promise about <strong>one program</strong> on one machine. Here are eight statements to sort.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cipher-planes",
+          "params": {
+            "widgetId": "w-kc-claims",
+            "title": "Proved, assumed or promised?",
+            "hint": "go through the statements and choose a box for each one; a dot is green if its statement is in the right box",
+            "figure": "claims",
+            "controls": "<div class=\"row\" id=\"kc-b\" role=\"group\" aria-label=\"The box\"><button type=\"button\" data-v=\"p\">proved</button><button type=\"button\" data-v=\"a\">assumed</button><button type=\"button\" data-v=\"i\">depends on the program</button></div><div class=\"row\"><label for=\"kc-i\">statement</label><input id=\"kc-i\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"0\" aria-label=\"The statement\"><span id=\"kc-i-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The one-time pad is the only cipher here that is secret without an assumption. Add a random digit to each digit of the message modulo $10$. Then each message of this length is possible, and all of them fit equally well to what the attacker sees. The price is a key as long as the message.</p>\n<p>For all other methods on this page the typical theorem has the form \"if this problem is hard, then this cipher is secure\". It moves the question to one clean problem that many people can study. But no one has proved that factoring, discrete logarithms or LWE are hard. Such a proof would even show $\\mathrm P\\ne\\mathrm{NP}$, because an attacker could check a guessed factor or exponent fast.</p>\n<p>And a theorem speaks about the numbers that are sent. It says nothing about the time a program takes, or about a random number that is used twice. In 1996 Paul Kocher showed that the running time alone can reveal a secret exponent.</p>\n<div class=\"note\">This page explains the mathematics. A real program needs much more care. Don't write your own cipher for real secrets. Use a well tested library.</div>\n<p>From here you can go on to <a href=\"./computational-number-theory.html\">computational number theory</a>, where the methods for primes, factors and short vectors are explained, or to <a href=\"./complexity-theory.html\">complexity theory</a>, which asks what \"hard\" means.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#p-np\">P and NP</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "crypto-claims",
+          "html": "<div class=\"quiz\" data-concept=\"crypto-claims\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

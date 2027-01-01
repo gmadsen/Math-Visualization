@@ -1,45 +1,41 @@
 {
   "topic": "quaternions-octonions-and-division-algebras",
   "title": "Quaternions, octonions, and division algebras",
-  "hero": "<section class=\"hero\">\n  <h1>Quaternions, octonions, and division algebras</h1>\n  <p class=\"sub\">Hamilton carved $i^2=j^2=k^2=ijk=-1$ on a Dublin bridge in 1843. Doubling that algebra one more time gives the octonions; doubling again breaks. Frobenius and Hurwitz tell us why the tower stops at $\\mathbb{O}$ — and why $1,2,4,8$ are the only dimensions where multiplication can preserve length.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Quaternions, octonions, and division algebras</h1>\n  <p class=\"sub\">With <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> we can calculate in the plane, and we can divide. Is there something like this for points in space? In dimension three it is impossible. But in dimension four it works, if we accept that $pq$ and $qp$ may be different. In dimension eight it works once more, if we also give up moving brackets. And then it is over.</p>\n</section>",
   "sections": [
     {
       "id": "quaternions",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"quaternions\">\n<h2>1. Quaternions $\\mathbb{H}$</h2>\n<p>The <strong>quaternions</strong> $\\mathbb{H}=\\mathbb{R}\\langle 1,i,j,k\\rangle$ form a 4-dimensional real algebra defined by the single bracelet of relations Hamilton carved on Brougham Bridge:</p>\n<p>$$i^2 = j^2 = k^2 = ijk = -1.$$</p>\n<p>From these one derives $ij=k$, $jk=i$, $ki=j$ — and reversing any factor flips the sign: $ji=-k$, $kj=-i$, $ik=-j$. Multiplication is associative (one realisation: $\\mathbb{H}\\hookrightarrow M_2(\\mathbb{C})$, sending $1,i,j,k$ to specific Pauli-like matrices) but emphatically <em>not</em> commutative. Every element $q=a+bi+cj+dk$ has a <strong>conjugate</strong> $\\overline q=a-bi-cj-dk$ and <strong>norm</strong>\n$$|q|^2 = q\\,\\overline q = a^2+b^2+c^2+d^2,$$\ngiving $\\mathbb{H}$ the underlying inner-product space $\\mathbb{R}^4$. For $q\\neq 0$ the inverse is $q^{-1}=\\overline q/|q|^2$, so $\\mathbb{H}$ is a (skew) division algebra.</p>\n\n"
+          "html": "<section id=\"quaternions\">\n<h2>1. Numbers with four parts</h2>\n<p>A <strong>quaternion</strong> is $q=a+bi+cj+dk$ with <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> $a,b,c,d$. For the product we need only the rules that William Rowan Hamilton found in 1843 on a walk in Dublin: <p style=\"text-align:center\">$\\displaystyle i^2=j^2=k^2=ijk=-1 .$</p></p>\n<p>They give $ij=k$, $jk=i$, $ki=j$, and in the other order $ji=-k$, $kj=-i$, $ik=-j$. The quaternions form the algebra $\\mathbb H$. We call $a$ the real part, and $bi+cj+dk$ an arrow in space. Let us multiply two arrows that have only $i$ and $j$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quaternions-multiplication-tester",
+          "slug": "division-planes",
           "params": {
-            "widgetId": "quat-mult",
-            "title": "Quaternion multiplication tester",
-            "hint": "enter two quaternions $p,q$ and inspect $pq$, $qp$, the commutator, $|pq|$ vs $|p||q|$.",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$p$ = <input type=\"text\" id=\"qm-p\" value=\"1+2i+0j+1k\" size=\"14\"></label>\n    <label>$q$ = <input type=\"text\" id=\"qm-q\" value=\"0+1i+1j+0k\" size=\"14\"></label>\n    <button id=\"qm-rand\">randomise</button>\n  </div>\n  <div class=\"readout\" id=\"qm-out\">click <em>multiply</em> to compute.</div>\n  <p class=\"small\" style=\"margin:.4rem 0 0\">Format: <code>a+bi+cj+dk</code> with integer or decimal coefficients (signs and zero terms optional).</p>",
-            "bodyScript": "  const root = document.getElementById('quat-mult');\n  if(!root) return;\n  function parseQ(s){\n    s = s.replace(/\\s+/g,'').replace(/-/g,'+-');\n    if(s.startsWith('+')) s = s.slice(1);\n    const out = [0,0,0,0];\n    const keys = {'':0,'i':1,'j':2,'k':3};\n    s.split('+').filter(Boolean).forEach(t => {\n      const m = t.match(/^(-?\\d*\\.?\\d*)([ijk]?)$/);\n      if(!m) return;\n      let coef = m[1];\n      if(coef === '' || coef === '+') coef = 1;\n      else if(coef === '-') coef = -1;\n      else coef = parseFloat(coef);\n      out[keys[m[2]]] += coef;\n    });\n    return out;\n  }\n  function mul(p,q){\n    const [a,b,c,d] = p, [e,f,g,h] = q;\n    return [\n      a*e - b*f - c*g - d*h,\n      a*f + b*e + c*h - d*g,\n      a*g - b*h + c*e + d*f,\n      a*h + b*g - c*f + d*e\n    ];\n  }\n  function norm2(q){ return q.reduce((s,x)=>s+x*x,0); }\n  function fmt(q){\n    const labels = ['','i','j','k'];\n    const parts = [];\n    q.forEach((c,k)=>{\n      if(Math.abs(c) < 1e-9) return;\n      const sign = c < 0 ? '-' : (parts.length ? '+' : '');\n      const mag = Math.abs(Math.abs(c) - 1) < 1e-9 && k > 0 ? '' : Math.abs(c).toFixed(2).replace(/\\.?0+$/,'');\n      parts.push(sign + mag + labels[k]);\n    });\n    return parts.join('') || '0';\n  }\n  function go(){\n    const p = parseQ(document.getElementById('qm-p').value);\n    const q = parseQ(document.getElementById('qm-q').value);\n    const pq = mul(p,q), qp = mul(q,p);\n    const comm = pq.map((x,i)=>x-qp[i]);\n    const np = Math.sqrt(norm2(p)), nq = Math.sqrt(norm2(q)), npq = Math.sqrt(norm2(pq));\n    document.getElementById('qm-out').innerHTML =\n      'pq = ' + fmt(pq) + '\\n' +\n      'qp = ' + fmt(qp) + '\\n' +\n      '[p,q] = pq − qp = ' + fmt(comm) + '\\n' +\n      '|p| = ' + np.toFixed(3) + ',  |q| = ' + nq.toFixed(3) + ',  |pq| = ' + npq.toFixed(3) + '\\n' +\n      '|p||q| = ' + (np*nq).toFixed(3) + '   ✓ multiplicativity holds';\n  }\n  ['qm-p', 'qm-q'].forEach((id) => document.getElementById(id).addEventListener('input', go));\n  document.getElementById('qm-rand').addEventListener('click', ()=>{\n    const r = ()=> (Math.random()*4-2).toFixed(1);\n    document.getElementById('qm-p').value = r()+'+'+r()+'i+'+r()+'j+'+r()+'k';\n    document.getElementById('qm-q').value = r()+'+'+r()+'i+'+r()+'j+'+r()+'k';\n    go();\n  });\n  go();"
+            "widgetId": "w-hq-product",
+            "title": "What is the product of two arrows?",
+            "hint": "$p=ai+bj$ (blue) and $q=ci+dj$ (yellow); green: the region between them",
+            "figure": "product",
+            "controls": "<div class=\"row\"><label for=\"hq-a\">$a$</label><input id=\"hq-a\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The part of p with i\"><span id=\"hq-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-b\">$b$</label><input id=\"hq-b\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The part of p with j\"><span id=\"hq-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-c\">$c$</label><input id=\"hq-c\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The part of q with i\"><span id=\"hq-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-d\">$d$</label><input id=\"hq-d\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The part of q with j\"><span id=\"hq-d-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "quat-mult"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The <strong>imaginary quaternions</strong> $\\mathrm{Im}\\,\\mathbb{H}=\\{bi+cj+dk\\}$ form a 3-dimensional subspace, naturally identified with $\\mathbb{R}^3$. Restricted to imaginaries, the bracket $[u,v]=uv-vu$ is twice the cross product $2(u\\times v)$, and $u\\overline v + v\\overline u = 2\\langle u,v\\rangle$ recovers the dot product. The quaternions therefore package both products of $\\mathbb{R}^3$ into a single associative law.</p>\n\n"
+          "html": "<p>The rules give <p style=\"text-align:center\">$\\displaystyle (ai+bj)(ci+dj)=-(ac+bd)+(ad-bc)\\,k .$</p> The first part is the negative scalar product. The second part is the area of the green region with a sign. For any two arrows $u,v$ in space <p style=\"text-align:center\">$\\displaystyle uv=-u\\cdot v+u\\times v .$</p> So one product contains both the scalar product and the cross product. If we exchange $u$ and $v$, only the cross product changes its sign.</p>\n<p>The <strong>conjugate</strong> is $\\bar q=a-bi-cj-dk$. One calculates $\\overline{pq}=\\bar q\\,\\bar p$ and <p style=\"text-align:center\">$\\displaystyle q\\bar q=a^2+b^2+c^2+d^2=|q|^2 .$</p></p>\n<div class=\"ok\"><strong>Theorem.</strong> $|pq|=|p|\\cdot|q|$. And every $q\\ne0$ has the inverse $q^{-1}=\\frac{\\bar q}{|q|^2}$.</div>\n<p><strong>Proof.</strong> $|pq|^2=pq\\,\\overline{pq}=p\\,(q\\bar q)\\,\\bar p=|q|^2\\,p\\bar p=|p|^2|q|^2$. In the third step we use that the real number $q\\bar q$ commutes with everything. And in the second step we move brackets. This is allowed in $\\mathbb H$, because $(pq)r=p(qr)$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#frobenius\">Quaternions, octonions, and division algebras</a> · Frobenius's theorem</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#cayley-dickson\">Quaternions, octonions, and division algebras</a> · The Cayley–Dickson tower</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#rotations\">Quaternions, octonions, and division algebras</a> · Unit quaternions and $\\mathrm{SU}(2)\\to\\mathrm{SO}(3)$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -48,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#frobenius\">Quaternions, octonions, and division algebras</a> · Frobenius’ theorem on real division algebras</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#cayley-dickson\">Quaternions, octonions, and division algebras</a> · The construction of Cayley and Dickson</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#rotations\">Quaternions, octonions, and division algebras</a> · Unit quaternions and rotations of space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,30 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rotations\">\n<h2>2. Unit quaternions and the cover $\\mathrm{SU}(2)\\to\\mathrm{SO}(3)$</h2>\n<p>The unit quaternions $\\mathrm{Sp}(1)=\\{q\\in\\mathbb{H}:|q|=1\\}$ are the 3-sphere $S^3\\subset\\mathbb{R}^4$, equipped with quaternion multiplication. They form a compact Lie group, isomorphic as a Lie group to $\\mathrm{SU}(2)$ via $a+bi+cj+dk\\mapsto\\bigl(\\begin{smallmatrix}a+bi&c+di\\\\-c+di&a-bi\\end{smallmatrix}\\bigr)$. The Lie algebra is $\\mathrm{Im}\\,\\mathbb{H}\\cong\\mathfrak{su}(2)\\cong\\mathfrak{so}(3)$ — three dimensions of pure imaginary, with bracket = quaternion commutator.</p>\n<p>Each unit $q$ acts on $\\mathrm{Im}\\,\\mathbb{H}\\cong\\mathbb{R}^3$ by <strong>conjugation</strong>:\n$$\\rho_q\\colon v\\longmapsto q\\,v\\,q^{-1}=q\\,v\\,\\overline q.$$\nThe map $q\\mapsto\\rho_q$ is a smooth group homomorphism $\\mathrm{Sp}(1)\\to\\mathrm{SO}(3)$. If $q=\\cos(\\theta/2)+\\sin(\\theta/2)\\,\\hat n$ for a unit imaginary $\\hat n$, then $\\rho_q$ is the rotation through angle $\\theta$ about $\\hat n$. The half-angle is the source of the famous <strong>double cover</strong>: $q$ and $-q$ implement the same rotation, so $\\ker\\rho=\\{\\pm 1\\}$ and $\\mathrm{SO}(3)\\cong\\mathrm{Sp}(1)/\\{\\pm 1\\}\\cong\\mathbb{RP}^3$.</p>\n\n"
+          "html": "<section id=\"rotations\">\n<h2>2. Turning things in space</h2>\n<p>Today quaternions are used to turn objects, in games, in robots and in satellites. Take a quaternion $q$ with $|q|=1$ and an arrow $v$, and form $qvq^{-1}$. This is an arrow again, and it has the same length as $v$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $n$ be an arrow of length $1$ and $q=\\cos\\frac\\theta2+\\sin\\frac\\theta2\\;n$. Then $v\\mapsto qvq^{-1}$ is the rotation by the angle $\\theta$ around $n$.</div>\n<p>We look at $n=k$ from above. The shape lies in the plane of $i$ and $j$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quaternions-rotation-visualizer",
+          "slug": "division-planes",
           "params": {
-            "widgetId": "rot-widget",
-            "title": "Quaternion rotation visualiser",
-            "hint": "drag the angle slider; the cube rotates by $\\rho_q$ about the chosen axis.",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>axis:\n      <select id=\"rot-axis\">\n        <option value=\"x\">$i$</option>\n        <option value=\"y\">$j$</option>\n        <option value=\"z\" selected>$k$</option>\n        <option value=\"d\">diagonal $(i+j+k)/\\sqrt 3$</option>\n      </select>\n    </label>\n    <label>θ (full angle): <input type=\"range\" id=\"rot-theta\" min=\"0\" max=\"360\" value=\"60\" step=\"1\"></label>\n    <span id=\"rot-theta-val\" class=\"small\">60°</span>\n  </div>\n  <svg id=\"rot-svg\" viewBox=\"0 0 520 280\" width=\"520\" height=\"280\"><title>Quaternion rotation visualiser</title></svg>\n  <div class=\"readout\" id=\"rot-out\"></div>",
-            "bodyScript": "  const svg = document.getElementById('rot-svg');\n  if(!svg) return;\n  const cx = 260, cy = 140, sc = 60;\n  // cube vertices\n  const verts = [];\n  for(let x=-1;x<=1;x+=2) for(let y=-1;y<=1;y+=2) for(let z=-1;z<=1;z+=2) verts.push([x,y,z]);\n  const edges = [];\n  for(let i=0;i<8;i++) for(let j=i+1;j<8;j++){\n    let d = 0; for(let k=0;k<3;k++) if(verts[i][k]!==verts[j][k]) d++;\n    if(d===1) edges.push([i,j]);\n  }\n  function project(p){\n    // simple isometric-ish projection\n    const [x,y,z] = p;\n    return [cx + sc*(x*0.95 - z*0.55), cy + sc*(-y + z*0.30)];\n  }\n  function rotate(q, v){\n    // v = [0, vx, vy, vz] ; conjugation q v q^-1\n    const [a,b,c,d] = q;\n    // q * v\n    const t0 =       - b*v[0] - c*v[1] - d*v[2];\n    const t1 =   a*v[0]       + c*v[2] - d*v[1];\n    const t2 =   a*v[1] - b*v[2]       + d*v[0];\n    const t3 =   a*v[2] + b*v[1] - c*v[0]      ;\n    // (q*v) * conj(q) = (q*v) * (a,-b,-c,-d)\n    const r1 =  t0*(-b) + t1*a   + t2*(-d) - t3*(-c);\n    const r2 =  t0*(-c) - t1*(-d) + t2*a   + t3*(-b);\n    const r3 =  t0*(-d) + t1*(-c) - t2*(-b) + t3*a;\n    return [r1,r2,r3];\n  }\n  function axisVec(){\n    const k = document.getElementById('rot-axis').value;\n    if(k==='x') return [1,0,0];\n    if(k==='y') return [0,1,0];\n    if(k==='z') return [0,0,1];\n    const s = 1/Math.sqrt(3);\n    return [s,s,s];\n  }\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes\n    const axes = [['var(--pink)','x',[1.6,0,0]],['var(--green)','y',[0,1.6,0]],['var(--blue)','z',[0,0,1.6]]];\n    axes.forEach(([col,lbl,p])=>{\n      const [u,v] = project(p);\n      const [u0,v0] = project([0,0,0]);\n      const ln = SVG('line',{x1:u0,y1:v0,x2:u,y2:v,stroke:col,'stroke-width':1,opacity:0.55});\n      svg.appendChild(ln);\n      const t = SVG('text',{x:u+6,y:v+4,'font-size':11,fill:col}); t.textContent=lbl; svg.appendChild(t);\n    });\n    // axis of rotation\n    const ax = axisVec();\n    const [au,av] = project([ax[0]*1.7, ax[1]*1.7, ax[2]*1.7]);\n    const [au0,av0] = project([-ax[0]*1.7,-ax[1]*1.7,-ax[2]*1.7]);\n    svg.appendChild(SVG('line',{x1:au0,y1:av0,x2:au,y2:av,stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'4,3',opacity:0.7}));\n    // build q from theta\n    const theta = +document.getElementById('rot-theta').value * Math.PI/180;\n    const half = theta/2;\n    const q = [Math.cos(half), Math.sin(half)*ax[0], Math.sin(half)*ax[1], Math.sin(half)*ax[2]];\n    // rotate verts\n    const R = verts.map(v => rotate(q,v));\n    const P = R.map(project);\n    // edges\n    edges.forEach(([i,j])=>{\n      svg.appendChild(SVG('line',{x1:P[i][0],y1:P[i][1],x2:P[j][0],y2:P[j][1],stroke:'var(--cyan)','stroke-width':1.6,opacity:0.85}));\n    });\n    // verts\n    P.forEach(([u,v])=> svg.appendChild(SVG('circle',{cx:u,cy:v,r:2.5,fill:'var(--violet)'})));\n    // mark a tagged vertex\n    svg.appendChild(SVG('circle',{cx:P[7][0],cy:P[7][1],r:5,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.2}));\n    // readout\n    const fmt = x => (x>=0?'+':'') + x.toFixed(3);\n    document.getElementById('rot-out').textContent =\n      'q = '+q[0].toFixed(3)+fmt(q[1])+'i'+fmt(q[2])+'j'+fmt(q[3])+'k\\n' +\n      '|q| = '+Math.sqrt(q.reduce((s,x)=>s+x*x,0)).toFixed(4)+\n      '   (rotation angle = '+(+document.getElementById('rot-theta').value)+'° about ('+ax.map(x=>x.toFixed(2)).join(', ')+'))\\n' +\n      'note q and −q give the same rotation — the SU(2) → SO(3) double cover.';\n    document.getElementById('rot-theta-val').textContent = document.getElementById('rot-theta').value+'°';\n  }\n  document.getElementById('rot-axis').addEventListener('change', redraw);\n  document.getElementById('rot-theta').addEventListener('input', redraw);\n  redraw();"
+            "widgetId": "w-hq-turn",
+            "title": "When is everything back at its place?",
+            "hint": "choose the angle $\\theta$; left: $q$ on the circle through $1$ and $k$; right: the shape, turned by $v\\mapsto qvq^{-1}$; dashed: its first position",
+            "figure": "turn",
+            "controls": "<div class=\"row\"><label for=\"hq-t\">$\\theta$</label><input id=\"hq-t\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"2\" aria-label=\"The angle in steps of 45 degrees\"><span id=\"hq-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "rot-widget"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\">Half-angles, full rotations: setting $\\theta=2\\pi$ in the slider sends $q\\to-1$, but the cube is back where it started. You need $\\theta=4\\pi$ for $q$ itself to return to $1$ — the spinor's signature.</div>\n\n"
+          "html": "<p><strong>Proof for $n=k$.</strong> Let $c=\\cos\\frac\\theta2$ and $s=\\sin\\frac\\theta2$. The arrow $k$ commutes with $q$, so it stays. And <p style=\"text-align:center\">$\\displaystyle q\\,i\\,q^{-1}=(c+sk)\\,i\\,(c-sk)=(c^2-s^2)\\,i+2cs\\,j=\\cos\\theta\\;i+\\sin\\theta\\;j .$</p> In the same way $j$ is turned by $\\theta$. For another $n$ take two perpendicular arrows that are perpendicular to $n$ and use them in place of $i$ and $j$.</p>\n<p>So each rotation belongs to exactly two quaternions, $q$ and $-q$. The quaternions of length $1$ form the sphere $S^3$ in dimension four. Therefore the group of rotations is this sphere with opposite points identified: <p style=\"text-align:center\">$\\displaystyle \\mathrm{SO}(3)\\cong S^3/\\{\\pm1\\} .$</p> With matrices, $S^3$ is the group $\\mathrm{SU}(2)$: <p style=\"text-align:center\">$\\displaystyle a+bi+cj+dk\\ \\longmapsto\\ \\begin{pmatrix}a+bi&c+di\\\\-c+di&a-bi\\end{pmatrix} .$</p></p>\n<p><strong>Two rotations one after another.</strong> First turn by $90^\\circ$ around $k$, and then by $90^\\circ$ around $i$. We multiply <p style=\"text-align:center\">$\\displaystyle \\frac{1+i}{\\sqrt2}\\cdot\\frac{1+k}{\\sqrt2}=\\frac{1+i-j+k}2=\\cos60^\\circ+\\sin60^\\circ\\;\\frac{i-j+k}{\\sqrt3} .$</p> So together this is one rotation by $120^\\circ$ around a diagonal of the cube. In the other order we get $\\frac{1+i+j+k}2$, a rotation around another diagonal.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -93,7 +113,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -102,30 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cayley-dickson\">\n<h2>3. The Cayley–Dickson tower</h2>\n<p>Given a real $*$-algebra $A$ (associative, with conjugation $a\\mapsto a^*$), the <strong>Cayley–Dickson construction</strong> produces a new algebra $A'=A\\oplus A$ with</p>\n<p>$$(a,b)(c,d) = (ac - d^*b,\\ da + bc^*),\\qquad (a,b)^* = (a^*,-b).$$</p>\n<p>Iterating from $A_0=\\mathbb{R}$ (where $a^*=a$) generates the canonical chain</p>\n<p>$$\\mathbb{R}\\subset\\mathbb{C}\\subset\\mathbb{H}\\subset\\mathbb{O}\\subset\\mathbb{S}\\subset\\cdots,$$</p>\n<p>each step doubling dimension. At every doubling something is sacrificed, and the loss is sharp: once a property fails, no later algebra recovers it.</p>\n\n"
+          "html": "<section id=\"cayley-dickson\">\n<h2>3. Doubling again and again</h2>\n<p>A complex number is a pair of real numbers. A quaternion is a pair of complex numbers: $a+bi+cj+dk=(a+bi)+(c+di)j$. Can we always go on like this? Let $A$ be an algebra with a conjugation. On the pairs we define <p style=\"text-align:center\">$\\displaystyle (a,b)(c,d)=(ac-\\bar d\\,b,\\ da+b\\,\\bar c),\\qquad\\overline{(a,b)}=(\\bar a,-b) .$</p> This is the <strong>construction of Cayley and Dickson</strong>. It gives the chain <p style=\"text-align:center\">$\\displaystyle \\mathbb R\\subset\\mathbb C\\subset\\mathbb H\\subset\\mathbb O\\subset\\mathbb S\\subset\\cdots$</p> of the dimensions $1,2,4,8,16,\\dots$. Here $\\mathbb O$ are the <strong>octonions</strong> and $\\mathbb S$ the <strong>sedenions</strong>.</p>\n<p>In this section we number the units by doubling: $e_1=i$, $e_2=j$, $e_3=k$, and with each doubling $e_{n+m}=(0,e_m)$, where $n$ is the old dimension and $e_0=1$. We multiply $x=e_1+e_b$ by $y=e_c\\pm e_d$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quaternions-cayley-dickson-ladder",
+          "slug": "division-planes",
           "params": {
-            "widgetId": "cd-tower",
-            "title": "Cayley–Dickson ladder",
-            "hint": "click a rung to inspect the algebra and what it lost.",
-            "bodyMarkup": "  <svg id=\"cd-svg\" viewBox=\"0 0 600 240\" width=\"600\" height=\"240\"><title>Cayley–Dickson ladder</title></svg>\n  <div class=\"readout\" id=\"cd-out\">click a rung above.</div>",
-            "bodyScript": "  const svg = document.getElementById('cd-svg');\n  if(!svg) return;\n  const rungs = [\n    {x:60,  name:'ℝ', dim:1,  props:['real','self-conj','comm','assoc','alt','div','norm-mult'], lost:''},\n    {x:170, name:'ℂ', dim:2,  props:['—','—','comm','assoc','alt','div','norm-mult'], lost:'self-conjugation x* = x'},\n    {x:290, name:'ℍ', dim:4,  props:['—','—','—','assoc','alt','div','norm-mult'], lost:'commutativity (ij ≠ ji)'},\n    {x:410, name:'𝕆', dim:8,  props:['—','—','—','—','alt','div','norm-mult'], lost:'associativity'},\n    {x:530, name:'𝕊', dim:16, props:['—','—','—','—','—','—','—'],          lost:'alternativity, division (zero divisors!), norm-mult'}\n  ];\n  // backbone line\n  svg.appendChild(SVG('line',{x1:30,y1:120,x2:570,y2:120,stroke:'var(--line)','stroke-width':1}));\n  rungs.forEach((r,i)=>{\n    const fill = i<=3 ? 'var(--cyan)' : 'var(--pink)';\n    const c = SVG('circle',{cx:r.x,cy:120,r:24,fill:'var(--panel2)',stroke:fill,'stroke-width':2.4,style:'cursor:pointer'});\n    c.dataset.idx = i;\n    svg.appendChild(c);\n    const t = SVG('text',{x:r.x,y:126,'text-anchor':'middle','font-size':17,fill:'var(--ink)','font-weight':600,style:'cursor:pointer'});\n    t.textContent = r.name; t.dataset.idx = i;\n    svg.appendChild(t);\n    const dim = SVG('text',{x:r.x,y:165,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    dim.textContent = 'dim '+r.dim;\n    svg.appendChild(dim);\n    if(i>0){\n      const prev = rungs[i-1];\n      drawArrow(svg, [prev.x+24, 120], [r.x-24, 120], {color:'var(--mute)',markerId:'cd-a',width:1.2});\n      const lt = SVG('text',{x:(prev.x+r.x)/2, y:104,'text-anchor':'middle','font-size':10,fill:'var(--pink)','font-style':'italic'});\n      lt.textContent = '×2'; svg.appendChild(lt);\n    }\n  });\n  // section title\n  const head = SVG('text',{x:300,y:30,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n  head.textContent = 'each doubling adds dimension and loses one structure';\n  svg.appendChild(head);\n  function pick(i){\n    const r = rungs[i];\n    const checks = ['self-conj','comm','assoc','alt','div','norm-mult'];\n    const labels = {\n      'self-conj':'x* = x',\n      'comm':'commutative',\n      'assoc':'associative',\n      'alt':'alternative (x(xy) = (xx)y)',\n      'div':'division algebra',\n      'norm-mult':'|xy| = |x||y|'\n    };\n    const lines = ['Algebra: '+r.name+'   (dim_ℝ = '+r.dim+')'];\n    if(r.lost) lines.push('Newly lost: '+r.lost);\n    lines.push('');\n    checks.forEach(p=>{\n      const idx = r.props.indexOf(p);\n      const has = idx >= 0;\n      lines.push((has?'  ✓ ':'  ✗ ') + labels[p]);\n    });\n    document.getElementById('cd-out').textContent = lines.join('\\n');\n  }\n  svg.addEventListener('click', ev => {\n    const i = ev.target && ev.target.dataset && ev.target.dataset.idx;\n    if(i !== undefined) pick(+i);\n  });\n  pick(2);"
+            "widgetId": "w-hq-zero",
+            "title": "Can a product of two numbers other than 0 be 0?",
+            "hint": "choose the algebra and $y$; each box is a coordinate of $xy$; blue: positive; pink: negative",
+            "figure": "zero",
+            "controls": "<div class=\"row\" id=\"hq-k\" role=\"group\" aria-label=\"The algebra\"><button type=\"button\" data-v=\"o\">octonions</button><button type=\"button\" data-v=\"s\">sedenions</button></div><div class=\"row\" id=\"hq-g\" role=\"group\" aria-label=\"The sign in y\"><span class=\"small\">sign</span><button type=\"button\" data-v=\"+\">+</button><button type=\"button\" data-v=\"-\">−</button></div><div class=\"row\"><label for=\"hq-e\">$c$</label><input id=\"hq-e\" type=\"range\" min=\"1\" max=\"15\" step=\"1\" value=\"3\" aria-label=\"The index c\"><span id=\"hq-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-f\">$d$</label><input id=\"hq-f\" type=\"range\" min=\"1\" max=\"15\" step=\"1\" value=\"5\" aria-label=\"The index d\"><span id=\"hq-f-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "cd-tower"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<table class=\"plain\" style=\"margin-top:.6rem\">\n  <thead><tr><th>algebra</th><th>$\\dim_{\\mathbb{R}}$</th><th>commutative</th><th>associative</th><th>alternative</th><th>division</th></tr></thead>\n  <tbody>\n    <tr><td>$\\mathbb{R}$</td><td>$1$</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>\n    <tr><td>$\\mathbb{C}$</td><td>$2$</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>\n    <tr><td>$\\mathbb{H}$</td><td>$4$</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>\n    <tr><td>$\\mathbb{O}$</td><td>$8$</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>\n    <tr><td>$\\mathbb{S}$ (sedenions)</td><td>$16$</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>\n  </tbody>\n</table>\n\n"
+          "html": "<p>With each step we lose something:</p>\n<table class=\"plain small\">\n<tr><th></th><th>dimension</th><th>$xy=yx$</th><th>$(xy)z=x(yz)$</th><th>$x(xy)=(xx)y$</th><th>$|xy|=|x||y|$</th></tr>\n<tr><td>$\\mathbb R$</td><td>1</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>\n<tr><td>$\\mathbb C$</td><td>2</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>\n<tr><td>$\\mathbb H$</td><td>4</td><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr>\n<tr><td>$\\mathbb O$</td><td>8</td><td>no</td><td>no</td><td>yes</td><td>yes</td></tr>\n<tr><td>$\\mathbb S$</td><td>16</td><td>no</td><td>no</td><td>no</td><td>no</td></tr>\n</table>\n<p>In $\\mathbb R$ we also have $\\bar x=x$. This is the first thing that is lost.</p>\n<p><strong>Each loss causes the next one.</strong> If $\\bar x\\ne x$ for some $x$ in $A$, then the doubled algebra is not commutative: $(0,1)(x,0)=(0,\\bar x)$, but $(x,0)(0,1)=(0,x)$. If $A$ is not commutative, then the doubled algebra is not associative. And if $A$ is not associative, then in the doubled algebra $|xy|=|x||y|$ is false.</p>\n<div class=\"ok\"><strong>Definition.</strong> An algebra of finite dimension over $\\mathbb R$ is a <strong>division algebra</strong> if $xy=0$ only for $x=0$ or $y=0$. Then all equations $ax=b$ and $xa=b$ with $a\\ne0$ have exactly one solution.</div>\n<p>So $\\mathbb S$ is not a division algebra. All later algebras contain $\\mathbb S$, so they are not division algebras either.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -134,11 +166,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#octonions\">Quaternions, octonions, and division algebras</a> · Octonions $\\mathbb{O}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#octonions\">Quaternions, octonions, and division algebras</a> · Octonions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -147,30 +187,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"octonions\">\n<h2>4. Octonions $\\mathbb{O}$</h2>\n<p>The octonions $\\mathbb{O}$ are the Cayley–Dickson double of $\\mathbb{H}$. As a real vector space they are $\\mathbb{R}^8$ with basis $\\{1,e_1,\\dots,e_7\\}$, and the multiplication is conveniently encoded by the <strong>Fano plane</strong>: a triangle with three medians and an inscribed circle, whose seven oriented lines list the seven triples that multiply like $\\{i,j,k\\}$.</p>\n<p>If a directed line passes through $e_a\\to e_b\\to e_c$, then</p>\n<p>$$e_a e_b = e_c,\\quad e_b e_c = e_a,\\quad e_c e_a = e_b,\\qquad e_b e_a = -e_c,\\quad\\text{etc.}$$</p>\n<p>Each of the 7 oriented lines therefore generates a copy of the quaternions $\\mathbb{H}\\hookrightarrow\\mathbb{O}$. But triples that <em>don't</em> lie on a common line associate badly: $e_1(e_2 e_3) \\neq (e_1 e_2)e_3$ in general (these three indices are not collinear in the Fano plane). What survives is the <strong>alternative law</strong>:\n$$x(xy)=(xx)y,\\qquad (yx)x = y(xx).$$\nEquivalently (Artin's theorem), every subalgebra of $\\mathbb{O}$ generated by two elements is associative.</p>\n\n"
+          "html": "<section id=\"octonions\">\n<h2>4. A picture for the octonions</h2>\n<p>John Graves found the octonions in 1843, two months after Hamilton’s discovery, and Arthur Cayley found them again in 1845. There are seven units $e_1,\\dots,e_7$ with $e_i^2=-1$. We can read their products from a picture with seven points and seven lines, the plane of Fano. One of the lines is drawn as a circle.</p>\n<p><strong>The convention.</strong> Here we use other numbers than in section 3, so that the rule is easy: <p style=\"text-align:center\">$\\displaystyle e_ie_{i+1}=e_{i+3}\\quad\\text{(indices modulo }7).$</p> For example $e_1e_2=e_4$. If you go along a line in the direction of its arrows, the product of two neighbours is the third point, and from the end you jump to the beginning. Against the arrows there is a minus sign.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quaternions-fano-plane-oracle",
+          "slug": "division-planes",
           "params": {
-            "widgetId": "fano",
-            "title": "Fano plane multiplication oracle",
-            "hint": "click two basis vectors; the oracle reads the product off the unique line through them.",
-            "bodyMarkup": "  <svg id=\"fano-svg\" viewBox=\"0 0 360 320\" width=\"360\" height=\"320\"><title>Fano plane multiplication oracle</title></svg>\n  <div class=\"row\">\n    <label>$x$ = <span id=\"fano-x\" class=\"pill\">—</span></label>\n    <label>$y$ = <span id=\"fano-y\" class=\"pill\">—</span></label>\n    <button id=\"fano-clear\">clear</button>\n  </div>\n  <div class=\"readout\" id=\"fano-out\">click two distinct $e_i$.</div>",
-            "bodyScript": "  const svg = document.getElementById('fano-svg');\n  if(!svg) return;\n  // place 7 points: 3 corners, 3 midpoints, 1 centre\n  const w = 320, h = 280, ox = 20, oy = 25;\n  const A = [ox + w/2, oy], B = [ox, oy+h], C = [ox+w, oy+h];\n  const mAB = [(A[0]+B[0])/2, (A[1]+B[1])/2];\n  const mBC = [(B[0]+C[0])/2, (B[1]+C[1])/2];\n  const mCA = [(C[0]+A[0])/2, (C[1]+A[1])/2];\n  const O = [(A[0]+B[0]+C[0])/3, (A[1]+B[1]+C[1])/3];\n  // labels: choose a standard convention\n  // lines (index triples), each oriented x→y→z meaning xy=z, yz=x, zx=y\n  // we use: e1 = A, e2 = B, e3 = C, e4 = mAB, e5 = mBC, e6 = mCA, e7 = O\n  const pts = { e1:A, e2:B, e3:C, e4:mAB, e5:mBC, e6:mCA, e7:O };\n  const lines = [\n    ['e1','e2','e4'], // side AB through midpt mAB\n    ['e2','e3','e5'],\n    ['e3','e1','e6'],\n    ['e1','e5','e7'], // median A → mBC through centre\n    ['e2','e6','e7'],\n    ['e3','e4','e7'],\n    ['e4','e5','e6']  // inscribed circle\n  ];\n  // draw triangle sides\n  function drawLine(p, q, opts={}){\n    svg.appendChild(SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:opts.stroke||'var(--cyan)','stroke-width':opts.w||1.5,opacity:opts.o||0.6}));\n  }\n  drawLine(A,B); drawLine(B,C); drawLine(C,A);\n  drawLine(A, mBC,{stroke:'var(--violet)',w:1.4,o:0.55});\n  drawLine(B, mCA,{stroke:'var(--violet)',w:1.4,o:0.55});\n  drawLine(C, mAB,{stroke:'var(--violet)',w:1.4,o:0.55});\n  // inscribed circle (the line e4-e5-e6)\n  // approximate: centre at O, radius = distance from O to mAB\n  const rad = Math.hypot(mAB[0]-O[0], mAB[1]-O[1]);\n  svg.appendChild(SVG('circle',{cx:O[0],cy:O[1],r:rad,fill:'none',stroke:'var(--yellow)','stroke-width':1.4,opacity:0.55}));\n  // points\n  const labelOff = { e1:[0,-12], e2:[-14,4], e3:[14,4], e4:[-14,-2], e5:[14,-2], e6:[0,-12], e7:[0,-14] };\n  Object.entries(pts).forEach(([k,p])=>{\n    const c = SVG('circle',{cx:p[0],cy:p[1],r:8,fill:'var(--panel2)',stroke:'var(--blue)','stroke-width':1.6,style:'cursor:pointer'});\n    c.dataset.id = k;\n    svg.appendChild(c);\n    const off = labelOff[k] || [10,4];\n    const t = SVG('text',{x:p[0]+off[0],y:p[1]+off[1],'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-weight':600,style:'pointer-events:none'});\n    t.textContent = k.replace('e','e');\n    svg.appendChild(t);\n  });\n  // selection state\n  let sel = [];\n  function lookup(a,b){\n    if(a===b) return {prod:'-1', line:'(e_i² = -1)'};\n    for(const [x,y,z] of lines){\n      const set = [x,y,z];\n      if(set.includes(a) && set.includes(b)){\n        // determine orientation\n        const seq = [x,y,z,x,y,z];\n        for(let i=0;i<3;i++){\n          if(seq[i]===a && seq[i+1]===b) return {prod:seq[i+2], line:`${x}→${y}→${z}`, sign:'+'};\n        }\n        // reverse\n        for(let i=0;i<3;i++){\n          if(seq[i]===b && seq[i+1]===a) return {prod:seq[i+2], line:`${x}→${y}→${z}`, sign:'-'};\n        }\n      }\n    }\n    return null;\n  }\n  function update(){\n    const $x = document.getElementById('fano-x'), $y = document.getElementById('fano-y');\n    $x.textContent = sel[0] || '—';\n    $y.textContent = sel[1] || '—';\n    if(sel.length<2){ document.getElementById('fano-out').textContent='click two distinct e_i.'; return; }\n    const r = lookup(sel[0], sel[1]);\n    if(!r){ document.getElementById('fano-out').textContent='not on a common Fano line.'; return; }\n    const sign = r.sign === '-' ? '−' : '+';\n    document.getElementById('fano-out').textContent =\n      sel[0]+' · '+sel[1]+' = '+sign+r.prod+'\\n'+\n      'line: '+r.line+'\\n'+\n      'reverse: '+sel[1]+' · '+sel[0]+' = '+(r.sign==='-'?'+':'−')+r.prod+'   (anti-commute)';\n  }\n  svg.addEventListener('click', ev=>{\n    const id = ev.target && ev.target.dataset && ev.target.dataset.id;\n    if(!id) return;\n    if(sel.length>=2) sel = [];\n    sel.push(id);\n    update();\n  });\n  document.getElementById('fano-clear').addEventListener('click', ()=>{ sel = []; update(); });"
+            "widgetId": "w-hq-fano",
+            "title": "Do the brackets matter?",
+            "hint": "choose three units: $a$ (blue), $b$ (green) and $c$ (pink); yellow: a line with all three, and the two results",
+            "figure": "fano",
+            "controls": "<div class=\"row\"><label for=\"hq-m\">$a$</label><input id=\"hq-m\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The index of the first unit\"><span id=\"hq-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-n\">$b$</label><input id=\"hq-n\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The index of the second unit\"><span id=\"hq-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-o\">$c$</label><input id=\"hq-o\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"2\" aria-label=\"The index of the third unit\"><span id=\"hq-o-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "fano"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\">Twelve facts encoded in seven lines. Listing the multiplication table by hand requires $7\\cdot 6=42$ entries; the Fano plane compresses them to seven oriented triples, each generating a quaternion subalgebra.</div>\n\n"
+          "html": "<p>Two different units never commute, as in the quaternions: $ab=-ba$. What is new: three units that are not on one line do not associate: $(ab)c=-a(bc)$.</p>\n<p>Each line with its three points and $1$ gives a copy of the quaternions. Two units always lie on a common line. This is a special case of a general fact.</p>\n<div class=\"ok\"><strong>Theorem (Emil Artin).</strong> Any two octonions generate an associative algebra. So $x(xy)=(xx)y$ and $(yx)x=y(xx)$.</div>\n<p>With this we can prove $|xy|=|x||y|$ as in section 1, since only $x$ and $y$ and their conjugates occur, and $\\bar x=2\\operatorname{Re}(x)-x$.</p>\n<p><strong>Symmetries.</strong> The linear maps of $\\mathbb O$ that respect the product form a group of dimension $14$. This is the smallest exceptional <a href=\"./lie-groups.html\">Lie group</a> $G_2$. The symmetries of $\\mathbb H$ are the rotations of section 2, a group of dimension $3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -179,11 +223,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#hurwitz\">Quaternions, octonions, and division algebras</a> · Hurwitz's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#hurwitz\">Quaternions, octonions, and division algebras</a> · Hurwitz’ theorem on sums of squares</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -192,38 +244,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"frobenius\">\n<h2>5. Frobenius's theorem</h2>\n<p><strong>Theorem (Frobenius, 1877).</strong> <em>The only finite-dimensional associative division algebras over $\\mathbb{R}$ are $\\mathbb{R}$, $\\mathbb{C}$, and $\\mathbb{H}$.</em></p>\n<p><em>Sketch.</em> Let $D$ be such an algebra. Pick $x\\in D\\setminus\\mathbb{R}$. Its minimal polynomial is real and irreducible, hence linear or an irreducible quadratic — so $\\mathbb{R}[x]\\cong\\mathbb{R}$ or $\\mathbb{C}$. If $D=\\mathbb{R}[x]$ we are done. Otherwise the orthogonal complement $V=\\{x:\\tr(x)=0,\\,x^2\\le 0\\}$ to $\\mathbb{R}\\cdot 1$ is a real Euclidean space (use the trace as inner product). For $u,v\\in V$ unit vectors, $u^2=-1$ and $(uv+vu)\\in\\mathbb{R}$. Anti-commuting unit pairs $u,v$ generate a subalgebra $\\cong\\mathbb{C}$ extended by $v$, i.e. $\\cong\\mathbb{H}$. A third unit vector $w$ anti-commuting with $u,v$ forces $w=\\pm uv$ by associativity — there is no room for a fourth. So $\\dim V\\in\\{0,1,3\\}$ and $\\dim D\\in\\{1,2,4\\}$.</p>\n\n"
+          "html": "<section id=\"frobenius\">\n<h2>5. With brackets there are only three</h2>\n<p>Are there more algebras in which we can divide? We first ask that $(xy)z=x(yz)$ holds. The key is a look at squares.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quaternions-frobenius-case-tree",
+          "slug": "division-planes",
           "params": {
-            "widgetId": "frob-tree",
-            "title": "The case-tree of Frobenius",
-            "hint": "click a leaf to see why no fourth unit imaginary fits.",
-            "bodyMarkup": "  <svg id=\"frob-svg\" viewBox=\"0 0 600 320\" width=\"600\" height=\"320\"><title>The case-tree of Frobenius</title></svg>\n  <div class=\"readout\" id=\"frob-out\">click a node above.</div>",
-            "bodyScript": "  const svg = document.getElementById('frob-svg');\n  if(!svg) return;\n  const root = [300, 40];\n  const n2  = [300, 110];\n  const n3a = [120, 200], n3b = [300, 200], n3c = [480, 200];\n  const n4a = [200, 280], n4b = [400, 280];\n  const explain = {\n    R: 'D = ℝ.   No element outside ℝ — done.',\n    C: 'D = ℝ[x] for some x ∉ ℝ.   Then x² ∈ ℝ_{<0}, so ℝ[x] ≅ ℂ.',\n    Hcase: 'Pick u ∈ V with u² = -1, then a second unit v ∈ V ⊥ u with v² = -1 and uv = -vu.   The subalgebra ⟨1,u,v,uv⟩ has dimension 4 and the quaternion relations: D ⊇ ℍ.',\n    Hexact: 'D = ⟨1,u,v,uv⟩ ≅ ℍ — and we are done.',\n    nofourth: 'A third unit imaginary w ⊥ {u,v}, anti-commuting with both.   Then uw and vw are both unit imaginaries anti-commuting with one of u,v.   Associativity forces w = ±uv, contradicting w ⊥ uv.   So no fourth dimension fits.'\n  };\n  const arr = (p,q)=> drawArrow(svg, p, q, {color:'var(--mute)', markerId:'frob-a', width:1.2});\n  arr(root, n2);\n  arr(n2, n3a); arr(n2, n3b); arr(n2, n3c);\n  arr(n3c, n4a); arr(n3c, n4b);\n  function node(p, label, key, fill){\n    const r = SVG('rect',{x:p[0]-70, y:p[1]-18, width:140, height:36, rx:8, ry:8,\n      fill:'var(--panel2)', stroke:fill||'var(--blue)','stroke-width':1.4, style:'cursor:pointer'});\n    r.dataset.k = key;\n    svg.appendChild(r);\n    const t = SVG('text',{x:p[0],y:p[1]+5,'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-weight':600,style:'pointer-events:none'});\n    t.textContent = label;\n    svg.appendChild(t);\n  }\n  node(root, 'Pick x ∈ D \\\\ ℝ', 'top');\n  node(n2, 'm.p.(x) deg ≤ 2', 'mp');\n  node(n3a, 'D = ℝ', 'R', 'var(--cyan)');\n  node(n3b, 'D = ℝ[x] ≅ ℂ', 'C', 'var(--cyan)');\n  node(n3c, 'D ⊋ ℝ[x]', 'Hcase', 'var(--yellow)');\n  node(n4a, 'D = ℍ', 'Hexact', 'var(--yellow)');\n  node(n4b, 'no 4th unit', 'nofourth', 'var(--pink)');\n  svg.addEventListener('click', ev=>{\n    const k = ev.target && ev.target.dataset && ev.target.dataset.k;\n    if(k && explain[k]) document.getElementById('frob-out').textContent = explain[k];\n  });\n  document.getElementById('frob-out').textContent = explain.Hcase;"
+            "widgetId": "w-hq-roots",
+            "title": "How many square roots does a quaternion have?",
+            "hint": "$x=a+bi+cj$; blue: the arrow $bi+cj$; green: arrows of length $1$",
+            "figure": "roots",
+            "controls": "<div class=\"row\"><label for=\"hq-u\">$a$</label><input id=\"hq-u\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The real part in fifths\"><span id=\"hq-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-v\">$b$</label><input id=\"hq-v\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"5\" aria-label=\"The part with i in fifths\"><span id=\"hq-v-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-w\">$c$</label><input id=\"hq-w\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The part with j in fifths\"><span id=\"hq-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "frob-tree"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Drop associativity and the result fails: the octonions are an 8-dimensional real division algebra. Drop \"division\" and the result fails: $\\mathbb{R}\\oplus\\mathbb{R}$ is a 2-dimensional commutative associative real algebra with zero divisors. Frobenius's theorem balances on exactly the conditions stated.</p>\n\n"
+          "html": "<p>In the readout you can compare $x^2$ with $2a\\cdot x$ and $|x|^2$. Always <p style=\"text-align:center\">$\\displaystyle x^2=2a\\,x-|x|^2 .$</p> So each $x$ satisfies a quadratic equation with real coefficients. An equation like $x^2=-1$ can have infinitely many solutions, because the usual argument for at most two needs $xy=yx$.</p>\n<div class=\"ok\"><strong>Theorem (Ferdinand Georg Frobenius, 1877).</strong> An associative division algebra of finite dimension over $\\mathbb R$ is isomorphic to $\\mathbb R$, $\\mathbb C$ or $\\mathbb H$.</div>\n<p><strong>Proof.</strong> Let $D$ be such an algebra.</p>\n<ol>\n<li>Each $x$ in $D$ satisfies a polynomial equation over $\\mathbb R$. Real polynomials are products of factors of degree $1$ and $2$. Since there are no zero divisors, $x$ satisfies an equation of degree at most $2$. So $x=a+v$, where $a$ is real and $v^2\\le0$.</li>\n<li>Let $V$ be the set of all $v$ whose square is a real number $\\le0$. One checks that $V$ is a vector space. For $u,v\\in V$ the number $u\\cdot v=-\\frac12(uv+vu)$ is real, and it is a scalar product. Perpendicular arrows satisfy $uv=-vu$.</li>\n<li>If $V=0$, then $D=\\mathbb R$. If $V$ has the dimension $1$, then $D=\\mathbb C$.</li>\n<li>Otherwise take perpendicular arrows $i,j$ of length $1$, and $k=ij$. Then $k^2=ijij=-iijj=-1$, and $k$ is perpendicular to $i$ and $j$. So $D$ contains $\\mathbb H$.</li>\n<li>Suppose that there is another arrow $w\\ne0$ perpendicular to $i,j,k$. Then $wk=w\\,ij=-i\\,w\\,j=ij\\,w=kw$. But $w$ and $k$ are perpendicular, so $wk=-kw$. Hence $kw=0$, and this is impossible. So $D=\\mathbb H$.</li>\n</ol>\n<p>Step 5 uses associativity again and again. In $\\mathbb O$ there is room for four more units.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#hurwitz\">Quaternions, octonions, and division algebras</a> · Hurwitz's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -232,7 +280,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quaternions-octonions-and-division-algebras.html#hurwitz\">Quaternions, octonions, and division algebras</a> · Hurwitz’ theorem on sums of squares</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -241,30 +309,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hurwitz\">\n<h2>6. Hurwitz's theorem</h2>\n<p>A <strong>composition algebra</strong> over $\\mathbb{R}$ is a (not-necessarily-associative) unital algebra equipped with a non-degenerate quadratic form $N$ satisfying the multiplicative law</p>\n<p>$$N(xy) = N(x)\\,N(y)\\qquad\\text{for all }x,y.$$</p>\n<p><strong>Theorem (Hurwitz, 1898).</strong> <em>The only finite-dimensional real composition algebras are $\\mathbb{R}$, $\\mathbb{C}$, $\\mathbb{H}$, and $\\mathbb{O}$, of dimensions $1$, $2$, $4$, and $8$.</em></p>\n<p>The dimensions $1,2,4,8$ are exactly the ones at which Cayley–Dickson still produces a division algebra. They also coincide with the dimensions $n$ for which $\\mathbb{R}^n$ admits a continuous bilinear product without zero divisors — a deep theorem of Bott–Milnor and Kervaire (independently, 1958), proved using the cohomology of real projective spaces.</p>\n<p>The norm-multiplicativity in $\\mathbb{H}$ is the famous <strong>four-square identity</strong> of Euler:</p>\n<p>$$\\bigl(a^2+b^2+c^2+d^2\\bigr)\\bigl(e^2+f^2+g^2+h^2\\bigr) = (ae-bf-cg-dh)^2+(af+be+ch-dg)^2+(ag-bh+ce+df)^2+(ah+bg-cf+de)^2.$$</p>\n<p>The eight-square identity follows similarly from $\\mathbb{O}$. A nine-square identity does not exist; this is one of the most striking elementary consequences of Hurwitz's theorem.</p>\n\n"
+          "html": "<section id=\"hurwitz\">\n<h2>6. Products of sums of squares</h2>\n<p>For complex numbers $|zw|^2=|z|^2|w|^2$ says: <p style=\"text-align:center\">$\\displaystyle (a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2 .$</p> So a product of two sums of two squares is again a sum of two squares. Is this also true for three squares?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quaternions-hurwitz-tower-bar",
+          "slug": "division-planes",
           "params": {
-            "widgetId": "hurwitz-bar",
-            "title": "Where the tower stands",
-            "hint": "click an algebra; the bar shows which classification each lives in.",
-            "bodyMarkup": "  <svg id=\"hurwitz-svg\" viewBox=\"0 0 560 240\" width=\"560\" height=\"240\"><title>Where the tower stands</title></svg>\n  <div class=\"readout\" id=\"hurwitz-out\">click an algebra above.</div>",
-            "bodyScript": "  const svg = document.getElementById('hurwitz-svg');\n  if(!svg) return;\n  const xs = [70, 180, 290, 400, 510];\n  const algs = ['ℝ','ℂ','ℍ','𝕆','𝕊'];\n  const dims = [1,2,4,8,16];\n  const bands = [\n    {y: 60, label:'Frobenius (assoc. division algebras over ℝ)', col:'var(--cyan)',  ok:[true,true,true,false,false]},\n    {y:110, label:'Hurwitz (composition algebras over ℝ)',       col:'var(--yellow)',ok:[true,true,true,true,false]},\n    {y:160, label:'division algebra (allow non-assoc)',          col:'var(--green)', ok:[true,true,true,true,false]},\n    {y:210, label:'Cayley–Dickson tower',                        col:'var(--violet)',ok:[true,true,true,true,true]}\n  ];\n  // header\n  algs.forEach((a,i)=>{\n    const r = SVG('rect',{x:xs[i]-32, y:18, width:64, height:30, rx:7, ry:7,\n      fill:'var(--panel2)', stroke:'var(--blue)','stroke-width':1.4, style:'cursor:pointer'});\n    r.dataset.idx = i;\n    svg.appendChild(r);\n    const t = SVG('text',{x:xs[i],y:38,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600,style:'pointer-events:none'});\n    t.textContent = a; svg.appendChild(t);\n  });\n  // bands\n  bands.forEach(b=>{\n    // band text\n    const lt = SVG('text',{x:20,y:b.y+5,'font-size':11,fill:'var(--mute)'});\n    lt.textContent = b.label;\n    svg.appendChild(lt);\n    // dots\n    b.ok.forEach((ok,i)=>{\n      svg.appendChild(SVG('circle',{cx:xs[i], cy:b.y, r:9,\n        fill: ok? b.col : 'transparent',\n        stroke: ok? b.col : 'var(--line)','stroke-width':1.6}));\n    });\n  });\n  function pick(i){\n    const lines = [\n      'algebra: '+algs[i]+'   (dim_ℝ = '+dims[i]+')',\n      ''\n    ];\n    bands.forEach(b => lines.push((b.ok[i]?'  ✓ ':'  ✗ ') + b.label));\n    if(i===4) lines.push('\\n𝕊 has zero divisors: (e_1+e_{10})(e_5-e_{14}) = 0 in one basis.');\n    if(i===3) lines.push('\\n𝕆 is the largest composition algebra — Hurwitz stops here.');\n    if(i===2) lines.push('\\nℍ is the largest associative one — Frobenius stops here.');\n    document.getElementById('hurwitz-out').textContent = lines.join('\\n');\n  }\n  svg.addEventListener('click', ev=>{\n    const i = ev.target && ev.target.dataset && ev.target.dataset.idx;\n    if(i!==undefined) pick(+i);\n  });\n  pick(3);"
+            "widgetId": "w-hq-squares",
+            "title": "Is a product of sums of squares a sum of squares?",
+            "hint": "choose $m$, $n$ and the number of squares, where $0^2$ is allowed; blue: $m$; yellow: $n$; green: $mn$",
+            "figure": "squares",
+            "controls": "<div class=\"row\" id=\"hq-z\" role=\"group\" aria-label=\"The number of squares\"><span class=\"small\">squares</span><button type=\"button\" data-v=\"2\">two</button><button type=\"button\" data-v=\"3\">three</button><button type=\"button\" data-v=\"4\">four</button></div><div class=\"row\"><label for=\"hq-r\">$m$</label><input id=\"hq-r\" type=\"range\" min=\"1\" max=\"15\" step=\"1\" value=\"2\" aria-label=\"The number m\"><span id=\"hq-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hq-s\">$n$</label><input id=\"hq-s\" type=\"range\" min=\"1\" max=\"15\" step=\"1\" value=\"5\" aria-label=\"The number n\"><span id=\"hq-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "hurwitz-bar"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\">The four classifications nest: $\\{\\mathbb{R},\\mathbb{C},\\mathbb{H}\\}\\subset\\{\\mathbb{R},\\mathbb{C},\\mathbb{H},\\mathbb{O}\\}\\subset\\text{division algebras}\\subset\\text{Cayley–Dickson tower}$. Each step is a strict inclusion, and each strict inclusion costs a structural property.</div>\n\n"
+          "html": "<p>For four squares Leonhard Euler knew a formula already in 1748. Today we read it as $|pq|^2=|p|^2|q|^2$ for quaternions. The octonions give one for eight squares. Here the parts on the right side depend linearly on $a,b,\\dots$ and also linearly on $c,d,\\dots$.</p>\n<div class=\"ok\"><strong>Theorem (Adolf Hurwitz, 1898).</strong> A formula <p style=\"text-align:center\">$\\displaystyle (x_1^2+\\dots+x_n^2)(y_1^2+\\dots+y_n^2)=z_1^2+\\dots+z_n^2 ,$</p> where each $z_i$ is linear in $x$ and linear in $y$, exists only for $n=1,2,4,8$. So $\\mathbb R,\\mathbb C,\\mathbb H,\\mathbb O$ are the only algebras of finite dimension over $\\mathbb R$ with a $1$ and a length from a scalar product, so that $|xy|=|x||y|$.</div>\n<p><strong>The idea of the proof.</strong> Let $B$ be such an algebra and $A$ a smaller one inside it, closed under conjugation. Take $u$ of length $1$ perpendicular to $A$. Then the rule $|xy|=|x||y|$ forces that $A+Au$ has exactly the product of section 3. And one calculates: the doubled algebra satisfies the rule only if $A$ is associative. Start with $A=\\mathbb R$. We get $\\mathbb C$, then $\\mathbb H$, then $\\mathbb O$. Since $\\mathbb O$ is not associative, we cannot go on.</p>\n<p><strong>And without lengths?</strong> If we only ask that we can divide, there are many more algebras. But their dimensions are the same:</p>\n<div class=\"ok\"><strong>Theorem (Raoul Bott and John Milnor; Michel Kervaire, 1958).</strong> A division algebra of finite dimension over $\\mathbb R$ has the dimension $1$, $2$, $4$ or $8$.</div>\n<p>All known proofs use topology. The reason is a statement about spheres: only on $S^1$, $S^3$ and $S^7$ can we choose as many tangent directions as the dimension, independent at each point and continuous. Frank Adams proved a still stronger result on maps between spheres in 1960. Later he and Michael Atiyah found a short proof with <a href=\"./k-theory.html\">K-theory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -273,7 +345,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -282,7 +358,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>The 1, 2, 4, 8 phenomenon reaches well beyond algebra. The same dimensions parametrise the parallelisable spheres ($S^0,S^1,S^3,S^7$), the Hopf fibrations $S^1\\to S^3\\to S^2$ and $S^3\\to S^7\\to S^4$ and $S^7\\to S^{15}\\to S^8$, and the exceptional Lie group $G_2=\\operatorname{Aut}(\\mathbb{O})$. Open frontiers include the role of $\\mathbb{O}$ in $11$-dimensional supergravity, the $E_8$ lattice realised inside $\\mathbb{O}\\otimes\\mathbb{O}$, and the non-commutative geometry of quaternionic and octonionic projective spaces.</p>\n\n<ul>\n<li><a href=\"./lie-algebras.html#axioms\">Lie algebras — axioms</a> — $\\mathrm{Im}\\,\\mathbb{H}$ with quaternion commutator $[u,v]=uv-vu$ is exactly $\\mathfrak{so}(3)\\cong\\mathfrak{su}(2)$.</li>\n<li><a href=\"./lie-groups.html#so3su2\">Lie groups — SO(3) vs SU(2)</a> — the unit quaternions are the Lie group $\\mathrm{Sp}(1)\\cong\\mathrm{SU}(2)$, double-covering $\\mathrm{SO}(3)$.</li>\n<li><a href=\"./representation-theory.html\">Representation theory</a> — $\\mathbb{H}$ is the unique non-commutative irreducible real division algebra, and underlies the type-H representations in real Schur theory.</li>\n<li><a href=\"./algebra.html#extensions\">Abstract algebra — field extensions</a> — Frobenius's theorem refines the algebraic-closure fact \"$[\\mathbb{C}:\\mathbb{R}]=2$\" to a classification of associative <em>division</em> algebras.</li>\n<li><a href=\"./galois-cohomology-and-brauer.html\">Galois cohomology &amp; Brauer</a> — over $\\mathbb{R}$ the Brauer group is $\\mathrm{Br}(\\mathbb{R})=\\mathbb{Z}/2$, with non-trivial class represented by $\\mathbb{H}$ — Frobenius read cohomologically.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./lie-groups.html\">Lie groups</a>: the sphere $S^3$ is the group $\\mathrm{SU}(2)$.</li>\n<li><a href=\"./algebra.html\">Groups, rings and fields</a>: the quaternions are a ring in which we can divide, but not a field.</li>\n<li><a href=\"./geometry-of-numbers.html#squares\">The geometry of numbers</a>: which whole numbers are sums of two, three or four squares?</li>\n</ul>\n</section>"
         }
       ]
     }

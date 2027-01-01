@@ -1680,6 +1680,583 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Group cohomology, on the teaching patterns.
+    page: 'group-cohomology.html',
+    interact: [
+      { widget: 'w-gc-fixed', range: '#gc-n' },
+      { widget: 'w-gc-derive', range: '#gc-f1' },
+      { widget: 'w-gc-period', range: '#gc-g' },
+      { widget: 'w-gc-kummer', range: '#gc-r' },
+    ],
+    quiz: 'h0-fixed-points',
+  },
+  {
+    // Group schemes, on the teaching patterns.
+    page: 'group-schemes.html',
+    interact: [
+      { widget: 'w-gh-points', range: '#gh-m' },
+      { widget: 'w-gh-clock', range: '#gh-n' },
+      { widget: 'w-gh-hopf', range: '#gh-d' },
+      { widget: 'w-gh-torsor', range: '#gh-r' },
+    ],
+    quiz: 'group-scheme-definition',
+  },
+  {
+    // Singular cubics, on the teaching patterns.
+    page: 'singular-cubics-reduction.html',
+    interact: [
+      { widget: 'w-nd-family', range: '#nd-a' },
+      { widget: 'w-nd-lines', range: '#nd-t' },
+      { widget: 'w-nd-law', range: '#nd-p' },
+      { widget: 'w-nd-kinds', range: '#nd-x' },
+      { widget: 'w-nd-census', range: '#nd-g' },
+      { widget: 'w-nd-scale', range: '#nd-i' },
+    ],
+    quiz: 'singular-cubic-types',
+  },
+  {
+    // Quadratic forms, on the teaching patterns.
+    page: 'quadratic-forms-genus-theory.html',
+    interact: [
+      { widget: 'w-gn-table', range: '#gn-d' },
+      { widget: 'w-gn-genus', range: '#gn-g' },
+    ],
+    quiz: 'binary-forms-basics',
+  },
+  {
+    // Abelian varieties, on the teaching patterns.
+    page: 'abelian-varieties.html',
+    interact: [
+      { widget: 'w-av-theta', range: '#av-b' },
+      { widget: 'w-av-kernel', range: '#av-n' },
+    ],
+    quiz: 'av-definition',
+  },
+  {
+    // Analytic number theory, on the teaching patterns.
+    page: 'analytic-number-theory.html',
+    interact: [
+      { widget: 'w-nt-waves', range: '#nt-k' },
+      { widget: 'w-nt-comet', range: '#nt-n' },
+    ],
+    quiz: 'ant-prime-counting',
+  },
+  {
+    // Mathematics and cryptography, on the teaching patterns.
+    page: 'mathematics-and-cryptography.html',
+    interact: [
+      { widget: 'w-kc-powers', range: '#kc-n' },
+      { widget: 'w-kc-curve', range: '#kc-j' },
+    ],
+    quiz: 'crypto-rsa',
+  },
+  {
+    // Cobordism, on the teaching patterns.
+    page: 'cobordism.html',
+    interact: [
+      { widget: 'w-cb-levels', range: '#cb-a' },
+      { widget: 'w-cb-saddle', range: '#cb-l' },
+    ],
+    quiz: 'cob-equivalence',
+  },
+  {
+    // Resolution of singularities, on the teaching patterns.
+    page: 'resolution-of-singularities.html',
+    interact: [
+      { widget: 'w-rz-blowup', range: '#rz-t' },
+      { widget: 'w-rz-euclid', range: '#rz-a' },
+    ],
+    quiz: 'ros-singular-vs-smooth',
+  },
+  {
+    // Surgery theory, on the teaching patterns.
+    page: 'surgery-theory.html',
+    interact: [
+      { widget: 'w-su-framing', range: '#su-n' },
+      { widget: 'w-su-clock', range: '#su-s' },
+    ],
+    quiz: 'surg-handles',
+  },
+  {
+    // Positivity and ample line bundles, on the teaching patterns.
+    page: 'positivity-and-ample-line-bundles.html',
+    interact: [
+      { widget: 'w-pl-poles', range: '#pl-a' },
+      { widget: 'w-pl-cone', range: '#pl-x' },
+    ],
+    quiz: 'pal-picard',
+  },
+  {
+    // Positive-characteristic algebraic geometry, on the teaching patterns.
+    page: 'positive-characteristic-ag.html',
+    interact: [
+      { widget: 'w-pq-powers', range: '#pq-i' },
+      { widget: 'w-pq-witt', range: '#pq-s' },
+    ],
+    quiz: 'pchar-absolute-frobenius',
+  },
+  {
+    // The etale fundamental group, on the teaching patterns.
+    page: 'etale-fundamental-group.html',
+    interact: [
+      { widget: 'w-fg-roots', range: '#fg-w' },
+      { widget: 'w-fg-frob', range: '#fg-p' },
+    ],
+    quiz: 'finite-etale-covers',
+  },
+  {
+    // Moonshine, on the teaching patterns.
+    page: 'moonshine.html',
+    interact: [
+      { widget: 'w-mn-grow', range: '#mn-n' },
+      { widget: 'w-mn-ogg', range: '#mn-o' },
+    ],
+    quiz: 'j-invariant-q-expansion',
+  },
+  {
+    // Galois cohomology, on the teaching patterns.
+    page: 'galois-cohomology-and-brauer.html',
+    interact: [
+      { widget: 'w-bu-norm', range: '#bu-a' },
+      { widget: 'w-bu-places', range: '#bu-g' },
+    ],
+    quiz: 'gcb-cocycle-cohomology',
+  },
+  {
+    // Vertex operator algebras, on the teaching patterns.
+    page: 'vertex-operator-algebras.html',
+    interact: [
+      { widget: 'w-vx-expand', range: '#vx-n' },
+      { widget: 'w-vx-kac', range: '#vx-c' },
+    ],
+    quiz: 'voa-vertex-operators',
+  },
+  {
+    // MMP and birational geometry, on the teaching patterns.
+    page: 'mmp-and-birational-geometry.html',
+    interact: [
+      { widget: 'w-nm-genera', range: '#nm-d' },
+      { widget: 'w-nm-flip', range: '#nm-u' },
+    ],
+    quiz: 'mmp-kodaira-dimension',
+  },
+  {
+    // Geometric invariant theory, on the teaching patterns.
+    page: 'geometric-invariant-theory.html',
+    interact: [
+      { widget: 'w-gv-orbits', range: '#gv-x' },
+      { widget: 'w-gv-hull', range: '#gv-t' },
+    ],
+    quiz: 'git-invariants',
+  },
+  {
+    // Ergodic theory, on the teaching patterns.
+    page: 'ergodic-theory.html',
+    interact: [
+      { widget: 'w-ey-before', range: '#ey-a' },
+      { widget: 'w-ey-shares', range: '#ey-n' },
+    ],
+    quiz: 'et-measure-preserving',
+  },
+  {
+    // Arithmetic statistics, on the teaching patterns.
+    page: 'arithmetic-statistics.html',
+    interact: [
+      { widget: 'w-ap-cubic', range: '#ap-x' },
+      { widget: 'w-ap-ranks', range: '#ap-r' },
+    ],
+    quiz: 'as-counting-fields',
+  },
+  {
+    // Zeta values, on the teaching patterns.
+    page: 'zeta-values.html',
+    interact: [
+      { widget: 'w-zv-product', range: '#zv-n' },
+      { widget: 'w-zv-mirror', range: '#zv-m' },
+    ],
+    quiz: 'basel-problem',
+  },
+  {
+    // Motives, on the teaching patterns.
+    page: 'motives.html',
+    interact: [
+      { widget: 'w-mv-fix', range: '#mv-n' },
+      { widget: 'w-mv-periods', range: '#mv-m' },
+    ],
+    quiz: 'cohomology-zoo',
+  },
+  {
+    // Several complex variables, on the teaching patterns.
+    page: 'several-complex-variables.html',
+    interact: [
+      { widget: 'w-hv-slice', range: '#hv-x' },
+      { widget: 'w-hv-hull', range: '#hv-s' },
+    ],
+    quiz: 'scv-hartogs',
+  },
+  {
+    // Complex multiplication, on the teaching patterns.
+    page: 'complex-multiplication.html',
+    interact: [
+      { widget: 'w-cw-lattice', range: '#cw-n' },
+      { widget: 'w-cw-split', range: '#cw-p' },
+    ],
+    quiz: 'cm-elliptic-c',
+  },
+  {
+    // Algebraic K-theory, on the teaching patterns.
+    page: 'algebraic-k-theory-foundations.html',
+    interact: [
+      { widget: 'w-qk-sum', range: '#qk-n1' },
+      { widget: 'w-qk-divisor', range: '#qk-p' },
+    ],
+    quiz: 'ak-k0-projective',
+  },
+  {
+    // The Langlands program, on the teaching patterns.
+    page: 'langlands-program.html',
+    interact: [
+      { widget: 'w-lp-zeros', range: '#lp-p' },
+      { widget: 'w-lp-curve', range: '#lp-c' },
+    ],
+    quiz: 'langlands-philosophy',
+  },
+  {
+    // Toric varieties, on the teaching patterns.
+    page: 'toric-varieties.html',
+    interact: [
+      { widget: 'w-tv-limit', range: '#tv-a' },
+      { widget: 'w-tv-dual', range: '#tv-q' },
+    ],
+    quiz: 'tv-fans',
+  },
+  {
+    // Quantum groups, on the teaching patterns.
+    page: 'quantum-groups.html',
+    interact: [
+      { widget: 'w-uq-copy', range: '#uq-a' },
+      { widget: 'w-uq-twist', range: '#uq-t' },
+    ],
+    quiz: 'qg-hopf-algebras',
+  },
+  {
+    // Microlocal analysis, on the teaching patterns.
+    page: 'microlocal-analysis.html',
+    interact: [
+      { widget: 'w-wv-probe', range: '#wv-t' },
+      { widget: 'w-wv-front', range: '#wv-f' },
+    ],
+    quiz: 'ml-wavefront',
+  },
+  {
+    // Cluster algebras, on the teaching patterns.
+    page: 'cluster-algebras.html',
+    interact: [
+      { widget: 'w-zc-newton', range: '#zc-n' },
+      { widget: 'w-zc-minors', range: '#zc-a' },
+    ],
+    quiz: 'ca-quivers-and-seeds',
+  },
+  {
+    // Optimal transport, on the teaching patterns.
+    page: 'optimal-transport.html',
+    interact: [
+      { widget: 'w-ox-prices', range: '#ox-p' },
+      { widget: 'w-ox-turn', range: '#ox-t' },
+    ],
+    quiz: 'ot-monge-kantorovich',
+  },
+  {
+    // Computational number theory, on the teaching patterns.
+    page: 'computational-number-theory.html',
+    interact: [
+      { widget: 'w-cq-chain', range: '#cq-n' },
+      { widget: 'w-cq-chain', range: '#cq-a' },
+    ],
+    quiz: 'cnt-modular-arithmetic-algorithms',
+  },
+  {
+    // Shimura varieties, on the teaching patterns.
+    page: 'shimura-varieties.html',
+    interact: [
+      { widget: 'w-sj-quarter', range: '#sj-p' },
+      { widget: 'w-sj-gram', range: '#sj-o' },
+    ],
+    quiz: 'shim-datum',
+  },
+  {
+    // D-modules, on the teaching patterns.
+    page: 'd-modules.html',
+    interact: [
+      { widget: 'w-dw-circuit', range: '#dw-p' },
+      { widget: 'w-dw-roots', range: '#dw-r' },
+    ],
+    quiz: 'dm-weyl',
+  },
+  {
+    // Iwasawa theory, on the teaching patterns.
+    page: 'iwasawa-theory.html',
+    interact: [
+      { widget: 'w-iw-limit', range: '#iw-c' },
+      { widget: 'w-iw-polygon', range: '#iw-v1' },
+      { widget: 'w-iw-irregular', range: '#iw-p' },
+    ],
+    quiz: 'iw-cyclotomic',
+  },
+  {
+    // Donaldson–Thomas and Gromov–Witten invariants, on the teaching patterns.
+    page: 'donaldson-thomas-and-gw-invariants.html',
+    interact: [
+      { widget: 'w-qv-signs', range: '#qv-a' },
+      { widget: 'w-qv-covers', range: '#qv-n' },
+      { widget: 'w-qv-series', range: '#qv-v' },
+    ],
+    quiz: 'dtgw-moduli-ideal-sheaves',
+  },
+  {
+    // Tropical geometry, on the teaching patterns.
+    page: 'tropical-geometry.html',
+    interact: [
+      { widget: 'w-tq-bends', range: '#tq-a' },
+      { widget: 'w-tq-conic', range: '#tq-r' },
+      { widget: 'w-tq-meet', range: '#tq-s' },
+    ],
+    quiz: 'trop-semiring',
+  },
+  {
+    // Numerical analysis, on the teaching patterns.
+    page: 'numerical-analysis.html',
+    interact: [
+      { widget: 'w-nq-newton', range: '#nq-x' },
+      { widget: 'w-nq-lines', range: '#nq-a' },
+      { widget: 'w-nq-energy', range: '#nq-v' },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight', 'ArrowUp', 'Shift+ArrowLeft'], verify: handleAt({ x: 130.5, y: 200.6, says: 'x = -0.72' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['Home', 'ArrowLeft'], verify: handleAt({ x: 54, y: 200.6, says: 'x = -0.99' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight'], verify: tabsThrough(7) },
+    ],
+    quiz: 'na-floating-point',
+  },
+  {
+    // Geometric measure theory, on the teaching patterns.
+    page: 'geometric-measure-theory.html',
+    interact: [
+      { widget: 'w-gq-stairs', range: '#gq-n' },
+      { widget: 'w-gq-shadow', range: '#gq-s' },
+      { widget: 'w-gq-film', range: '#gq-x' },
+    ],
+    quiz: 'gmt-bv-functions',
+  },
+  {
+    // Ricci flow, on the teaching patterns.
+    page: 'ricci-flow.html',
+    interact: [
+      { widget: 'w-rk-neck', range: '#rk-u' },
+      { widget: 'w-rk-cigar', range: '#rk-x' },
+      { widget: 'w-rk-squash', range: '#rk-h' },
+    ],
+    quiz: 'rf-equation',
+  },
+  {
+    // Infinity-topoi, on the teaching patterns.
+    page: 'infinity-topoi.html',
+    interact: [
+      { widget: 'w-jt-caps', range: '#jt-m' },
+      { widget: 'w-jt-pull', range: '#jt-r' },
+      { widget: 'w-jt-roots', range: '#jt-i' },
+    ],
+    quiz: 'presheaf-infty-topos',
+  },
+  {
+    // Quaternions and octonions, on the teaching patterns.
+    page: 'quaternions-octonions-and-division-algebras.html',
+    interact: [
+      { widget: 'w-hq-turn', range: '#hq-t' },
+      { widget: 'w-hq-fano', range: '#hq-o' },
+      { widget: 'w-hq-roots', range: '#hq-w' },
+    ],
+    quiz: 'qoda-quaternions',
+  },
+  {
+    // Mostow rigidity, on the teaching patterns.
+    page: 'mostow-rigidity.html',
+    interact: [
+      { widget: 'w-mw-solid', range: '#mw-w' },
+      { widget: 'w-mw-walk', range: '#mw-a' },
+      { widget: 'w-mw-volume', range: '#mw-x' },
+    ],
+    quiz: 'mr-statement',
+  },
+  {
+    // Model categories, on the teaching patterns.
+    page: 'model-categories.html',
+    interact: [
+      { widget: 'w-mq-lift', range: '#mq-v' },
+      { widget: 'w-mq-path', range: '#mq-e' },
+      { widget: 'w-mq-glue', range: '#mq-s' },
+    ],
+    quiz: 'mc-axioms',
+  },
+  {
+    // Mathematical chaos, on the teaching patterns.
+    page: 'mathematical-chaos.html',
+    interact: [
+      { widget: 'w-mh-forecast', range: '#mh-k' },
+      { widget: 'w-mh-strips', range: '#mh-n' },
+      { widget: 'w-mh-visits', range: '#mh-m' },
+    ],
+    quiz: 'mchaos-lyapunov',
+  },
+  {
+    // Maass forms, on the teaching patterns.
+    page: 'maass-forms.html',
+    interact: [
+      { widget: 'w-mz-match', range: '#mz-r' },
+      { widget: 'w-mz-wave', range: '#mz-q' },
+      { widget: 'w-mz-sum', range: '#mz-t' },
+    ],
+    quiz: 'maa-definition',
+  },
+  {
+    // Kähler geometry, on the teaching patterns.
+    page: 'kahler-geometry.html',
+    interact: [
+      { widget: 'w-kg-quarter', range: '#kg-a' },
+      { widget: 'w-kg-diamond', range: '#kg-h' },
+      { widget: 'w-kg-volume', range: '#kg-s' },
+    ],
+    quiz: 'kg-complex-structure',
+  },
+  {
+    // Heegaard Floer homology, on the teaching patterns.
+    page: 'heegaard-floer.html',
+    interact: [
+      { widget: 'w-fh-lens', range: '#fh-p' },
+      { widget: 'w-fh-disks', click: '#fh-z [data-v="o"]' },
+      { widget: 'w-fh-torus', range: '#fh-b' },
+    ],
+    quiz: 'hf-splittings',
+  },
+  {
+    // Half-integral weight, on the teaching patterns.
+    page: 'half-integral-weight-forms.html',
+    interact: [
+      { widget: 'w-hw-branch', range: '#hw-x' },
+      { widget: 'w-hw-lift', range: '#hw-m' },
+      { widget: 'w-hw-area', range: '#hw-t' },
+    ],
+    quiz: 'hiw-metaplectic-cocycle',
+  },
+  {
+    // The unit theorem, on the teaching patterns.
+    page: 'dirichlet-unit-theorem.html',
+    interact: [
+      { widget: 'w-ud-line', range: '#ud-a' },
+      { widget: 'w-ud-mesh', range: '#ud-f' },
+      { widget: 'w-ud-steps', range: '#ud-s' },
+    ],
+    quiz: 'du-log-embedding',
+  },
+  {
+    // Crystalline cohomology, on the teaching patterns.
+    page: 'crystalline-cohomology.html',
+    interact: [
+      { widget: 'w-cs-torsion', range: '#cs-a' },
+      { widget: 'w-cs-divide', range: '#cs-n' },
+      { widget: 'w-cs-slopes', range: '#cs-g' },
+    ],
+    quiz: 'cc-motivation',
+  },
+  {
+    // Algebraic spaces, on the teaching patterns.
+    page: 'algebraic-spaces.html',
+    interact: [
+      { widget: 'w-as-periodic', range: '#as-a' },
+      { widget: 'w-as-relation', range: '#as-x' },
+      { widget: 'w-as-hironaka', range: '#as-l' },
+    ],
+    quiz: 'why-algebraic-spaces',
+  },
+  {
+    // Condensed mathematics, on the teaching patterns.
+    page: 'condensed-mathematics.html',
+    interact: [
+      { widget: 'w-cm-probe', range: '#cm-m' },
+      { widget: 'w-cm-steps', range: '#cm-n' },
+      { widget: 'w-cm-balls', range: '#cm-p' },
+    ],
+    quiz: 'cm-condensed-sets',
+  },
+  {
+    // Conformal and CR geometry, on the teaching patterns.
+    page: 'conformal-and-cr-geometry.html',
+    interact: [
+      { widget: 'w-cn-angles', range: '#cn-s' },
+      { widget: 'w-cn-euler', range: '#cn-t' },
+      { widget: 'w-cn-climb', range: '#cn-r' },
+    ],
+    quiz: 'ccr-conformal-class',
+  },
+  {
+    // Brill–Noether theory, on the teaching patterns.
+    page: 'brill-noether.html',
+    interact: [
+      { widget: 'w-cz-pairs', range: '#cz-a' },
+      { widget: 'w-cz-mirror', range: '#cz-d' },
+      { widget: 'w-cz-boxes', range: '#cz-h' },
+    ],
+    quiz: 'special-divisors-linear-series',
+  },
+  {
+    // Wavelets, on the teaching patterns.
+    page: 'wavelets.html',
+    interact: [
+      { widget: 'w-wt-coarse', range: '#wt-j' },
+      { widget: 'w-wt-jump', range: '#wt-a' },
+      { widget: 'w-wt-filter', range: '#wt-t' },
+    ],
+    quiz: 'w-multiresolution',
+  },
+  {
+    // Cocartesian fibrations, on the teaching patterns.
+    page: 'cocartesian-fibrations.html',
+    interact: [
+      { widget: 'w-gf-back', range: '#gf-f' },
+      { widget: 'w-gf-least', range: '#gf-x' },
+      { widget: 'w-gf-images', range: '#gf-i' },
+    ],
+    quiz: 'left-right-fibrations',
+  },
+  {
+    // Gröbner bases, on the teaching patterns.
+    page: 'groebner-bases.html',
+    interact: [
+      { widget: 'w-gb-order', range: '#gb-a' },
+      { widget: 'w-gb-stairs', range: '#gb-p' },
+      { widget: 'w-gb-shadow', range: '#gb-x' },
+    ],
+    quiz: 'monomial-orders',
+  },
+  {
+    // Khovanov homology, on the teaching patterns.
+    page: 'khovanov-homology.html',
+    interact: [
+      { widget: 'w-kh-smooth', click: '#kh-a [data-v="1"]' },
+      { widget: 'w-kh-table', range: '#kh-i' },
+      { widget: 'w-kh-halves', range: '#kh-t' },
+    ],
+    quiz: 'khov-cube',
+  },
+  {
+    // Semigroups of operators, on the teaching patterns.
+    page: 'semigroup-theory-evolution-equations.html',
+    interact: [
+      { widget: 'w-ev-twice', range: '#ev-s' },
+      { widget: 'w-ev-steps', range: '#ev-n' },
+      { widget: 'w-ev-burst', range: '#ev-y' },
+    ],
+    quiz: 'sg-c0-semigroups',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -3456,15 +4033,6 @@ const PAGES = [
     ],
     quiz: 'kf-problem',
   },
-  {
-    // Its points on a line: the two end nodes are pinned, so they are not tab stops, and Home stops at the bound.
-    page: 'numerical-analysis.html',
-    interact: [
-      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight', 'ArrowUp', 'Shift+ArrowLeft'], verify: handleAt({ x: 130.5, y: 200.6, says: 'x = -0.72' }) },
-      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['Home', 'ArrowLeft'], verify: handleAt({ x: 54, y: 200.6, says: 'x = -0.99' }) },
-      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight'], verify: tabsThrough(7) },
-    ],
-  },
 ];
 
 // Figure-state checks for the category-theory teaching patterns.
@@ -4427,7 +4995,6 @@ const PHONE_PAGES = [
   { page: 'linear-algebra.html', phone: true, check: async (page) => { await phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det'); await phoneVerdictCheck(page); } },
   // Figures run by controls outside them, whose two ends have to be seen together.
   { page: 'probability-theory.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-dml', slider: 'w-dml-scrub', press: 'w-dml-play' }) },
-  { page: 'ricci-flow.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-surgery', slider: 'sg-t', press: 'sg-cut', reset: 'sg-reset' }) },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
@@ -4492,10 +5059,7 @@ const PHONE_PAGES = [
   { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
   { page: 'category-theory.html', phone: true, check: phoneOpeningCheck },
   { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
-  { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
-  { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
-  { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
-  { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },
+  { page: 'microlocal-analysis.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-wv-symbol') },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
@@ -4695,30 +5259,6 @@ async function sliderWidthCheck(page) {
     .map((e) => `#${e.id} of #${e.closest('.widget').id} (${Math.round(e.getBoundingClientRect().width)} px)`), MIN_TRACK_PX);
   await page.setViewportSize(VIEWPORT);
   assert(!short.length, `at 375px wide these sliders have collapsed below ${MIN_TRACK_PX}px: ${short.join(', ')}`);
-}
-
-// Microlocal analysis: every label and curve stays inside the frame, and no
-// exponent is left as markup, in both modes at the ends of both orders.
-async function symbolFigureCheck(page) {
-  for (const width of [320, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    for (const mode of ['classical', 'noncl']) for (const m1 of [-2, 3]) for (const m2 of [-2, 3]) {
-      const bad = await page.evaluate(([mode, m1, m2]) => {
-        document.getElementById(`ml-sym-${mode}`).click();
-        for (const [id, v] of [['ml-sym-m1', m1], ['ml-sym-m2', m2]]) {
-          const e = document.getElementById(id);
-          e.value = v;
-          e.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        const svg = document.getElementById('ml-sym-svg'), f = svg.viewBox.baseVal;
-        return [...svg.querySelectorAll('text, path')].filter((n) => {
-          const b = n.getBBox();
-          return b.x < f.x || b.y < f.y || b.x + b.width > f.x + f.width || b.y + b.height > f.y + f.height || /[\^{}$]/.test(n.textContent);
-        }).map((n) => n.textContent || 'a curve');
-      }, [mode, m1, m2]);
-      assert(!bad.length, `ml-symbol at ${width}px, ${mode}, orders ${m1} and ${m2}: cut off or raw markup: ${bad.join(', ')}`);
-    }
-  }
 }
 
 // A topic's opening on a phone: the title at the phone size, each line of

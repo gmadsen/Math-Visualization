@@ -221,56 +221,6 @@ const DRIVERS = {
     assert.equal(svg.querySelectorAll('[tabindex]').length, draggable.length, 'pinned points are not tab stops');
   },
 
-  // Sketch a stroke across the plot: pointerdown + pointermove set sampled
-  // columns and call the author's draw(ys); assert the widget re-rendered.
-  'sketch-curve-2d'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const host = doc.getElementById(params.widgetId);
-    const vb = parseViewBox(svg);
-    const padL = params.padL != null ? params.padL : 48;
-    const padR = params.padR != null ? params.padR : 24;
-    const padT = params.padT != null ? params.padT : 24;
-    const padB = params.padB != null ? params.padB : 40;
-    const bx0 = padL;
-    const bx1 = vb.w - padR;
-    const by1 = padT;
-    const by0 = vb.h - padB;
-    const before = host.innerHTML;
-    ptr(w, svg, 'pointerdown', bx0 + 0.3 * (bx1 - bx0), by1 + 0.25 * (by0 - by1));
-    ptr(w, w, 'pointermove', bx0 + 0.55 * (bx1 - bx0), by1 + 0.6 * (by0 - by1));
-    ptr(w, w, 'pointerup', bx0 + 0.55 * (bx1 - bx0), by1 + 0.6 * (by0 - by1));
-    assert.notEqual(host.innerHTML, before, 'sketching a stroke should re-render the widget');
-  },
-
-  // Scrub the timeline (deterministic, no rAF) and toggle Play/Pause labels.
-  'animated-svg-2d'({ w, doc, params }) {
-    const host = doc.getElementById(params.widgetId);
-    const scrub = doc.getElementById(`${params.widgetId}-scrub`);
-    const playBtn = doc.getElementById(`${params.widgetId}-play`);
-    const steps = params.steps != null ? params.steps : 120;
-    const scrubTo = (k) => {
-      scrub.value = String(k);
-      scrub.dispatchEvent(new w.Event('input', { bubbles: true }));
-    };
-    const at0 = host.innerHTML;
-    const k1 = Math.max(1, Math.round(steps / 2));
-    scrubTo(k1);
-    const atHalf = host.innerHTML;
-    assert.notEqual(atHalf, at0, 'scrubbing to mid-timeline should re-render frame(t)');
-    // a second, distinct scrub catches a frame(t) that ignores t after the
-    // first render; steps can be as small as 3, so pick an adjacent tick
-    const k2 = k1 < steps ? k1 + 1 : k1 - 1;
-    if (k2 > 0 && k2 !== k1) {
-      scrubTo(k2);
-      assert.notEqual(host.innerHTML, atHalf, 'scrubbing one tick further should re-render again');
-    }
-    const playLabel = params.playLabel || '▶ Play';
-    const pauseLabel = params.pauseLabel || '⏸ Pause';
-    playBtn.click();
-    assert.equal(playBtn.textContent, pauseLabel, 'Play click should flip the button to Pause');
-    playBtn.click();
-    assert.equal(playBtn.textContent, playLabel, 'Pause click should flip the button back');
-  },
 };
 
 // ---------------------------------------------------------------------------
@@ -279,14 +229,11 @@ const DRIVERS = {
 // to DRIVERS when a slug grows homes or a regression motivates a driver.
 // ---------------------------------------------------------------------------
 const BOOT_ONLY = [
-  'algorithm-stepper',
   'bayes-mass-updater',
   'belief-grid-localization',
   'build-a-formula',
-  'complex-map-2d',
   'q-learning-grid-world',
   'sampling-box',
-  'torus-orbit-explorer',
   'unroll-the-cover',
 ];
 
@@ -297,9 +244,6 @@ const BOOT_ONLY = [
 // Exempt from the guard below; don't add new gesture engines here.
 const CLASSIC_FAMILIES = new Set([
   'button-stepper',
-  'slider-svg-2d',
-  'clickable-diagram',
-  'parametric-plot',
   'svg-illustration',
 ]);
 

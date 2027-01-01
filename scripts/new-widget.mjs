@@ -10,7 +10,7 @@
 //                used by `{ type: "widget", slug: "<slug>", params: {...} }`
 //                blocks inside content/<topic>.json.
 //   --family     meta.family; default = slug. Shared-renderer widgets typically
-//                set this to the family name (e.g. "clickable-diagram").
+//                set this to the family name (e.g. "button-stepper").
 //   --dimension  meta.dimension; default = "2d".
 //   --gesture    meta.gesture; default = "click".
 //   --role       meta.role;    default = "exploratory".
@@ -60,7 +60,7 @@ function usage() {
     '  --help                show this message',
     '',
     'Example:',
-    '  node scripts/new-widget.mjs my-widget --family clickable-diagram --dimension 2d',
+    '  node scripts/new-widget.mjs my-widget --family button-stepper --dimension 2d',
   ];
   console.log(lines.join('\n'));
 }

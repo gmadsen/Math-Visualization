@@ -9,10 +9,10 @@ Match the reader’s action to a renderer. Each `widgets/<slug>/README.md` docum
 | Reader action | Renderer or runtime |
 | --- | --- |
 | Inspect a static diagram | `svg-illustration` |
-| Step through a construction or proof | `button-stepper`, `algorithm-stepper`, `proof-scrubber` |
-| Vary a parameter | `slider-svg-2d`, `parametric-plot`, `recurrence-plotter`, `modular-arithmetic-clock` |
-| Drag a point or sketch a curve | `draggable-points-2d`, `sketch-curve-2d` |
-| Select a region or node | `clickable-diagram` |
+| Step through a construction or proof | `button-stepper`, `proof-scrubber` |
+| Vary a parameter | A [figure module](figures.md), `recurrence-plotter`, `modular-arithmetic-clock` |
+| Drag a point | `draggable-points-2d` |
+| Select a region or node | A [figure module](figures.md) |
 | Rotate a surface | [Three.js stage](figures.md#choose-the-drawing-api) |
 | Compare cases or run JavaScript | `counterexample-explorer`, `inline-code-cell` |
 | Make a prediction, construct an example or find a boundary | [Teaching patterns](#teaching-patterns) |

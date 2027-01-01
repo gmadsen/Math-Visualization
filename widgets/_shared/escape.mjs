@@ -10,7 +10,7 @@
 // Used by the `<topic>-*` bespoke slug families (hamiltonians-*, three-body-*,
 // matroid-*, schrodinger-figure) where renderMarkup interpolates `title` and
 // `hint` directly into HTML and a corpus-wide escape pass is otherwise
-// inconsistent. The shared registry slugs (parametric-plot, etc.) already
+// inconsistent. The shared registry slugs (button-stepper, etc.) already
 // escape inline.
 
 const HTML_ESC = {

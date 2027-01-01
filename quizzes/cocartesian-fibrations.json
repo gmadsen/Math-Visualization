@@ -5,74 +5,58 @@
       "title": "Left and right fibrations",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Which horn-extension property characterizes a <strong>left fibration</strong> $p: \\mathcal{E} \\to \\mathcal{B}$?",
-          "choices": [
-            "Every inner horn $\\Lambda^n_k$ ($0 < k < n$) extends.",
-            "Every left horn $\\Lambda^n_0$ ($n \\geq 1$) extends.",
-            "Every right horn $\\Lambda^n_n$ ($n \\geq 1$) extends.",
-            "Every horn (inner or outer) extends — i.e. $p$ is a Kan fibration."
-          ],
-          "answer": 1,
-          "explain": "By definition, $p$ is a left fibration iff every diagram $\\Lambda^n_0 \\to \\mathcal{E}$ together with a chosen extension $\\Delta^n \\to \\mathcal{B}$ admits a filler $\\Delta^n \\to \\mathcal{E}$ for every $n \\geq 1$. Inner horns characterize <em>inner</em> fibrations (and quasi-categories when $\\mathcal{B} = *$); right horns characterize right fibrations.",
-          "hint": "$\\Lambda^n_0$ is the horn missing the face <em>opposite</em> the initial vertex."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select every map that is a <strong>left fibration</strong>.",
-          "choices": [
-            "The constant map $\\Delta^0 \\to \\Delta^0$.",
-            "The fold $\\Delta^1 \\sqcup \\Delta^1 \\to \\Delta^1$ identifying the two copies vertex-to-vertex.",
-            "Any Kan fibration.",
-            "The unique map from a Kan complex $X$ to $\\Delta^0$.",
-            "The boundary inclusion $\\partial \\Delta^2 \\hookrightarrow \\Delta^2$."
-          ],
-          "answer": [
-            0,
-            2,
-            3
-          ],
-          "explain": "Identity-style maps and Kan fibrations satisfy <em>every</em> horn condition, so they are left fibrations a fortiori. A Kan complex over a point is the same data as a Kan fibration to $\\Delta^0$. The boundary inclusion is not even surjective in dimension $2$ — it does not extend the constant horn at the missing $2$-simplex. The fold map is not a fibration of any kind.",
-          "hint": "Every Kan fibration is a left fibration; a left fibration over a point is precisely a Kan complex."
+          "type": "numeric",
+          "q": "Over $a$ lie $5$ points, over $b$ lie $3$ points, and $f$ is a function between them. How many arrows lie over $e$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "One for each point over $a$."
         },
         {
           "type": "mcq",
-          "q": "Under straightening, a <strong>left fibration</strong> over $\\mathcal{B}$ corresponds to:",
+          "q": "What is given when we lift an arrow in a left fibration?",
           "choices": [
-            "A functor $\\mathcal{B} \\to \\mathrm{Cat}_\\infty$.",
-            "A functor $\\mathcal{B}^{\\mathrm{op}} \\to \\mathcal{S}$ (a presheaf of spaces).",
-            "A functor $\\mathcal{B} \\to \\mathcal{S}$ (a covariant family of spaces).",
-            "A functor $\\mathcal{B}^{\\mathrm{op}} \\to \\mathrm{Cat}_\\infty$ (a contravariant family of $\\infty$-categories)."
+            "The end of the lift",
+            "Both ends of the lift",
+            "The start of the lift",
+            "Nothing"
           ],
           "answer": 2,
-          "explain": "Left fibrations over $\\mathcal{B}$ straighten to functors $\\mathcal{B} \\to \\mathcal{S}$. Right fibrations over $\\mathcal{B}$ straighten to $\\mathcal{B}^{\\mathrm{op}} \\to \\mathcal{S}$, recovering the classical Yoneda picture of presheaves of spaces. Cocartesian / cartesian fibrations are the $\\mathrm{Cat}_\\infty$-valued versions.",
-          "hint": "The fibers of a left fibration are <em>spaces</em>, not categories; covariance comes from $\\Lambda^n_0$."
+          "explain": "For a right fibration the end is given."
+        },
+        {
+          "type": "mcq",
+          "q": "What are the fibers of a left fibration?",
+          "choices": [
+            "Spaces",
+            "Arbitrary categories",
+            "Single points",
+            "Groups"
+          ],
+          "answer": 0,
+          "explain": "All arrows in the fiber can be inverted."
         }
       ],
       "hard": [
         {
-          "type": "spot-the-error",
-          "q": "Below is a sketch that 'every left fibration is a right fibration.' Find the false step.",
-          "steps": [
-            "Suppose $p: \\mathcal{E} \\to \\mathcal{B}$ is a left fibration: every $\\Lambda^n_0$-horn lifts.",
-            "Reverse every $1$-simplex in $\\mathcal{B}$ and in $\\mathcal{E}$ — i.e. apply the $\\mathrm{op}$ functor coordinatewise.",
-            "Since $\\Lambda^n_0$ becomes $\\Lambda^n_n$ under $\\mathrm{op}$, $p^{\\mathrm{op}}$ is a right fibration; this proves the claim for $p^{\\mathrm{op}}$, hence for $p$.",
-            "Therefore $p$ itself is a right fibration."
+          "type": "mcq",
+          "q": "The function $f$ is not onto. What does this mean for lifts of $e$?",
+          "choices": [
+            "Some point over $a$ has no lift",
+            "Some point over $a$ has two lifts",
+            "Nothing at all",
+            "At some point over $b$ no lift ends"
           ],
           "answer": 3,
-          "explain": "Steps 1–3 are correct: $p$ a left fibration is equivalent to $p^{\\mathrm{op}}$ a right fibration. Step 4 silently identifies $p$ with $p^{\\mathrm{op}}$, which is wrong: the two are <em>opposite</em> maps, not equal. The true statement is the duality between left and right fibrations, not their coincidence."
+          "explain": "A point $y$ without $x$ with $f(x)=y$.",
+          "hint": "What does “not onto” say about points $y$?"
         },
         {
-          "type": "mcq",
-          "q": "Joyal's recognition theorem says: a left fibration $p: \\mathcal{E} \\to \\mathcal{B}$ is a <em>trivial</em> Kan fibration iff…",
-          "choices": [
-            "$\\mathcal{E}$ and $\\mathcal{B}$ are both Kan complexes.",
-            "Every fiber $\\mathcal{E}_b$ is a contractible Kan complex.",
-            "$p$ admits a section.",
-            "$\\mathcal{B}$ is the nerve of an ordinary category."
-          ],
-          "answer": 1,
-          "explain": "A left fibration with contractible fibers is a trivial Kan fibration: contractibility kills all higher homotopy, so the fibration is in fact an equivalence. Existence of a section is necessary but far from sufficient; the base being a $1$-categorical nerve has no bearing on triviality."
+          "type": "numeric",
+          "q": "How many categories above $B$ of this kind are there, if over $a$ lie the points $1,2$ and over $b$ the points $1,2,3$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$3^2$ functions.",
+          "hint": "Count the functions."
         }
       ]
     },
@@ -80,42 +64,58 @@
       "title": "Cocartesian edges",
       "questions": [
         {
-          "type": "mcq",
-          "q": "An edge $e: x \\to y$ in $\\mathcal{E}$ over $\\bar{e}: \\bar{x} \\to \\bar{y}$ is <strong>$p$-cocartesian</strong> iff:",
-          "choices": [
-            "For every $z \\in \\mathcal{E}$, post-composition with $e$ induces an equivalence $\\mathrm{Map}_\\mathcal{E}(y, z) \\to \\mathrm{Map}_\\mathcal{E}(x, z) \\times_{\\mathrm{Map}_\\mathcal{B}(\\bar{x}, p(z))} \\mathrm{Map}_\\mathcal{B}(\\bar{y}, p(z))$.",
-            "$e$ is invertible in $\\mathcal{E}$.",
-            "$e$ projects to an isomorphism in $\\mathcal{B}$.",
-            "$\\bar{e}$ is the identity edge of $\\bar{x}$."
-          ],
-          "answer": 0,
-          "explain": "The cocartesian condition is exactly the universal lifting property: $e$ is cocartesian over $\\bar{e}$ iff for every $z$, the induced square on mapping spaces is a pullback in spaces. Equivalently, every $\\Lambda^{n+1}_0$-horn whose initial edge is $e$ lifts uniquely (up to contractible choice). Cocartesian edges need not be invertible.",
-          "hint": "The defining property is universal: extending $e$ to higher simplices upstairs is determined by the same data downstairs."
-        },
-        {
-          "type": "spot-the-error",
-          "q": "A claimed proof that 'every edge over an identity is cocartesian' goes:",
-          "steps": [
-            "Let $\\bar{e} = \\mathrm{id}_{\\bar{x}}$ and let $e: x \\to y$ in $\\mathcal{E}$ with $p(e) = \\bar{e}$.",
-            "Then $e$ lies in the fiber $\\mathcal{E}_{\\bar{x}}$, which is an $\\infty$-subcategory of $\\mathcal{E}$.",
-            "An edge inside the fiber is automatically a 'fiberwise' edge, i.e. lifts every horn whose base is in $\\mathcal{E}_{\\bar{x}}$.",
-            "Therefore $e$ is $p$-cocartesian for every such fibration $p$."
-          ],
-          "answer": 3,
-          "explain": "Step 4 confuses 'fiberwise lifting' with the cocartesian condition. The cocartesian property concerns horns whose base extends <em>off</em> the fiber — i.e. into edges of $\\mathcal{B}$ starting from $\\bar{x}$. A fiber-internal edge is cocartesian iff it is an <em>equivalence</em> in the fiber $\\mathcal{E}_{\\bar{x}}$ (HTT 2.4.1.5). A non-equivalence in the fiber is a perfectly valid edge over $\\mathrm{id}_{\\bar{x}}$ and is not cocartesian."
+          "type": "numeric",
+          "q": "The rule is $y\\ge3x$. Where does the cocartesian arrow from $x=4$ end?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "The smallest allowed $y$."
         },
         {
           "type": "mcq",
-          "q": "If $e_1, e_2: x \\to y$ are both $p$-cocartesian over the same $\\bar{e}: \\bar{x} \\to \\bar{y}$, what is the relationship between them?",
+          "q": "What makes a lift $x\\to y$ of $e$ cocartesian?",
           "choices": [
-            "They are equal as $1$-simplices of $\\mathcal{E}$.",
-            "They are equivalent in the fiber $\\mathcal{E}_{\\bar{y}}$ via a canonical equivalence in $\\mathrm{Map}_{\\mathcal{E}_{\\bar{y}}}(y, y)$.",
-            "They are equivalent in $\\mathcal{E}$, but the equivalence need not lie in any fiber.",
-            "They become equal after passing to the homotopy category $h(\\mathcal{E})$."
+            "It is the only lift",
+            "Each other arrow from $x$ over $e$ goes through it in exactly one way",
+            "It ends at the largest object",
+            "It can be inverted"
           ],
           "answer": 1,
-          "hint": "Cocartesian lifts of $\\bar{e}$ starting at $x$ are unique up to a contractible space of choices. What does that give between their endpoints, and in which fiber?",
-          "explain": "Cocartesian lifts are unique up to a <em>contractible</em> space of choices, so any two cocartesian lifts of $\\bar{e}$ starting at $x$ are linked by an equivalence between their endpoints — and that equivalence sits in the fiber $\\mathcal{E}_{\\bar{y}}$ (since both endpoints live there). Equality on the nose is far too strong; the homotopy-category quotient is too coarse."
+          "explain": "The same must hold for arrows over longer paths."
+        },
+        {
+          "type": "mcq",
+          "q": "When is an arrow inside one fiber cocartesian?",
+          "choices": [
+            "Always",
+            "Exactly if it is an isomorphism",
+            "Never",
+            "Exactly if it is an identity"
+          ],
+          "answer": 1,
+          "explain": "The identity of its start must go through it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The fiber over $b$ consists of all rational numbers $y$, and there is an arrow from $x=2$ to $y$ if $y\\gt0$ and $y^2\\ge2$. Is there a cocartesian lift?",
+          "choices": [
+            "Yes, $y=2$",
+            "Yes, but there are two",
+            "Yes, $y=1$",
+            "No, no smallest $y$ exists"
+          ],
+          "answer": 3,
+          "explain": "Below each allowed $y$ there is a smaller one, since $\\sqrt2$ is not rational.",
+          "hint": "Is there a smallest positive rational number with $y^2\\ge2$?"
+        },
+        {
+          "type": "numeric",
+          "q": "The rule is $y^2\\ge x$ with whole $y\\ge0$. From how many $x$ with $0\\le x\\le30$ does the cocartesian arrow end at $y=5$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$16\\lt x\\le25$ gives $9$ for $y=5$.",
+          "hint": "For which $x$ is $5$ the smallest $y$ with $y^2\\ge x$?"
         }
       ]
     },
@@ -123,85 +123,58 @@
       "title": "Cocartesian fibrations",
       "questions": [
         {
-          "type": "mcq",
-          "q": "$p: \\mathcal{E} \\to \\mathcal{B}$ is a <strong>cocartesian fibration</strong> iff $p$ is an inner fibration <em>and</em>:",
-          "choices": [
-            "Every edge of $\\mathcal{E}$ is cocartesian.",
-            "For every edge $\\bar{e}: \\bar{x} \\to \\bar{y}$ of $\\mathcal{B}$ and every $x \\in \\mathcal{E}_{\\bar{x}}$, there exists a $p$-cocartesian edge $e: x \\to y$ with $p(e) = \\bar{e}$.",
-            "$p$ admits a section.",
-            "Every fiber $\\mathcal{E}_{\\bar{b}}$ is a Kan complex."
-          ],
-          "answer": 1,
-          "explain": "The standard definition (HTT 2.4.2.1, Kerodon 5.1.4): inner fibration plus the cocartesian-lift existence axiom. The fibers being Kan complexes characterizes <em>left</em> fibrations among cocartesian ones; every-edge-cocartesian forces $p$ to factor through an equivalence onto its image.",
-          "hint": "Two clauses: 'inner fibration' (so fibers are $\\infty$-categories) and 'cocartesian lifts always exist'."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following are <strong>cocartesian fibrations</strong>?",
-          "choices": [
-            "The target map $t = \\mathrm{ev}_1: \\mathrm{Fun}(\\Delta^1, \\mathcal{C}) \\to \\mathcal{C}$ for an $\\infty$-category $\\mathcal{C}$.",
-            "The product projection $\\mathcal{C} \\times \\mathcal{D} \\to \\mathcal{C}$.",
-            "The forgetful $\\mathrm{Mod}_R \\to \\mathrm{CAlg}$ from modules to commutative ring spectra.",
-            "The diagonal $\\mathcal{C} \\to \\mathcal{C} \\times \\mathcal{C}$.",
-            "The equalizer inclusion $\\mathrm{eq}(f, g) \\hookrightarrow \\mathcal{C}$ for parallel functors $f, g: \\mathcal{C} \\to \\mathcal{D}$."
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "Target-of-an-arrow, product projection, and the modules-over-CAlg fibration are the three canonical examples (HTT 2.4.7.11 / Kerodon Tag 01VK; Kerodon 5.1.5). Note the source map $s = \\mathrm{ev}_0$ is <em>cartesian</em>, not cocartesian — it's the dual case. The diagonal is generally not even an inner fibration. An equalizer inclusion is a <em>monomorphism</em>, not a fibration; it has no nontrivial cocartesian lifts.",
-          "hint": "Cocartesian fibrations classify covariant families of $\\infty$-categories — projections and arrow-target maps fit; arrow-source map is cartesian (the dual)."
+          "type": "numeric",
+          "q": "The rule is $y_1+y_2\\ge6$ for pairs of whole numbers that are at least $0$. How many smallest ends are there?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "$(0,6),(1,5),\\dots,(6,0)$."
         },
         {
           "type": "mcq",
-          "q": "For the projection $p: \\mathcal{C} \\times \\mathcal{D} \\to \\mathcal{C}$, what is the transport functor along $\\bar{e}: c \\to c'$?",
+          "q": "What does a cocartesian fibration need?",
           "choices": [
-            "The identity functor on $\\mathcal{D}$.",
-            "Postcomposition with $\\bar{e}$, viewed as a functor $\\mathcal{D} \\to \\mathcal{D}$.",
-            "The constant functor $\\mathcal{D} \\to \\mathcal{D}$ at the initial object.",
-            "Pullback along $\\bar{e}$ — only defined when $\\mathcal{D}$ has fiber products."
+            "A cocartesian lift for each arrow of the base and each start over its start",
+            "Exactly one lift for each arrow of the base",
+            "Fibers that are spaces",
+            "A base with only one arrow"
           ],
           "answer": 0,
-          "explain": "The fiber over each $c$ is $\\mathcal{D}$ itself, and the cocartesian lift of $\\bar{e}: c \\to c'$ at $(c, d)$ is the edge $(\\bar{e}, \\mathrm{id}_d): (c, d) \\to (c', d)$. So $\\bar{e}_!: \\mathcal{D} \\to \\mathcal{D}$ is the identity, and the straightening is the constant functor $\\mathcal{C} \\to \\mathrm{Cat}_\\infty$ with value $\\mathcal{D}$.",
-          "hint": "A constant family of fibers ought to have constant transport."
+          "explain": "For ∞-categories it must also be an inner fibration."
+        },
+        {
+          "type": "mcq",
+          "q": "Modules over rings: where does the best arrow over $R\\to S$ from $M$ end?",
+          "choices": [
+            "At $M$",
+            "At $\\operatorname{Hom}_R(M,S)$",
+            "At $S\\otimes_RM$",
+            "At $S$"
+          ],
+          "answer": 2,
+          "explain": "This is the universal property of the tensor product."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "If $p: \\mathcal{E} \\to \\mathcal{B}$ is both a cocartesian fibration <em>and</em> a cartesian fibration, then $p$ encodes:",
+          "q": "Each fiber of a cocartesian fibration is a space. What follows?",
           "choices": [
-            "An $\\infty$-equivalence $\\mathcal{E} \\simeq \\mathcal{B}$.",
-            "An adjunction in the sense of HTT 5.2 — both fibrations together package the unit and counit.",
-            "Necessarily a Kan fibration (so all fibers are Kan complexes).",
-            "Nothing nontrivial — every cocartesian fibration is automatically cartesian."
+            "The base is a point",
+            "It is a right fibration",
+            "It is a left fibration",
+            "All fibers are equal"
           ],
-          "answer": 1,
-          "explain": "A <em>biCartesian</em> fibration $p: \\mathcal{M} \\to \\Delta^1$ is exactly Lurie's encoding of an $\\infty$-adjunction (HTT 5.2.2.1): the cocartesian transport $0 \\to 1$ supplies the left adjoint, and the cartesian transport $1 \\to 0$ supplies the right adjoint, with the joint structure encoding the unit + counit. Over a more general base it encodes a <em>fiberwise</em> adjunction."
+          "answer": 2,
+          "explain": "Then each arrow is cocartesian.",
+          "hint": "Each arrow over $e$ is the best lift, followed by an arrow in a fiber. What is known about that arrow?"
         },
         {
-          "type": "matching",
-          "q": "Match each cocartesian fibration $p$ to the corresponding straightened functor $\\mathcal{B} \\to \\mathrm{Cat}_\\infty$.",
-          "left": [
-            "Constant functor $\\mathcal{C} \\to \\mathrm{Cat}_\\infty$ at $\\mathcal{D}$",
-            "Over-category functor $c \\mapsto \\mathcal{C}_{/c}$",
-            "Module functor $R \\mapsto \\mathrm{Mod}_R$",
-            "$BG$-action on a space $X$"
-          ],
-          "right": [
-            "$\\mathrm{Mod}_{(-)} \\to \\mathrm{CAlg}$",
-            "$\\mathrm{Fun}(\\Delta^1, \\mathcal{C}) \\xrightarrow{t = \\mathrm{ev}_1} \\mathcal{C}$",
-            "$X /\\!\\!/ G \\to BG$",
-            "$\\mathcal{C} \\times \\mathcal{D} \\to \\mathcal{C}$"
-          ],
-          "answer": [
-            2,
-            1,
-            3,
-            0
-          ],
-          "explain": "The intended pairs are: 'constant $\\mathcal{D}$' ↔ '$\\mathcal{C} \\times \\mathcal{D} \\to \\mathcal{C}$', 'over-category $c \\mapsto \\mathcal{C}_{/c}$' ↔ '$t = \\mathrm{ev}_1: \\mathrm{Fun}(\\Delta^1,\\mathcal{C}) \\to \\mathcal{C}$' (target map, HTT 2.4.7.11 — covariant postcomposition transport), 'modules $R \\mapsto \\mathrm{Mod}_R$' ↔ '$\\mathrm{Mod} \\to \\mathrm{CAlg}$', 'BG-action on $X$' ↔ '$X /\\!\\!/ G \\to BG$'."
+          "type": "numeric",
+          "q": "$R=\\mathbb Z$, $S=\\mathbb Z/12$ and $M=\\mathbb Z/8$. How many elements does the end of the best arrow have?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$\\mathbb Z/12\\otimes\\mathbb Z/8$ has $\\gcd(12,8)=4$ elements.",
+          "hint": "$\\mathbb Z/m\\otimes\\mathbb Z/n=\\mathbb Z/\\gcd(m,n)$."
         }
       ]
     },
@@ -209,69 +182,58 @@
       "title": "Fibers and transport functors",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For the source map $s = \\mathrm{ev}_0: \\mathrm{Fun}(\\Delta^1, \\mathcal{C}) \\to \\mathcal{C}$, what is the fiber over an object $x \\in \\mathcal{C}$?",
-          "choices": [
-            "The mapping space $\\mathrm{Map}_\\mathcal{C}(x, x)$.",
-            "The slice $\\mathcal{C}_{x/}$ — arrows out of $x$.",
-            "The slice $\\mathcal{C}_{/x}$ — arrows into $x$.",
-            "The whole of $\\mathcal{C}$ shifted by $x$."
-          ],
-          "answer": 1,
-          "explain": "An object of $\\mathrm{Fun}(\\Delta^1, \\mathcal{C})$ is an arrow $f: a \\to b$; the source map sends $f$ to $a$. The fiber over $x$ is therefore the $\\infty$-category of arrows with source $x$, i.e. the slice $\\mathcal{C}_{x/}$. (The <em>target</em> map $t = \\mathrm{ev}_1$ gives $\\mathcal{C}_{/x}$ as fiber.) Note: the source map is in fact a <em>cartesian</em> fibration (HTT 2.4.7.11), with contravariant precomposition transport $\\mathcal{C}_{x'/} \\to \\mathcal{C}_{x/}$ along $\\bar{e}: x \\to x'$; the cocartesian dual is the target map.",
-          "hint": "An arrow $f: a \\to b$ has source $a$; the source-fiber over $x$ is what one builds out of arrows starting at $x$."
+          "type": "numeric",
+          "q": "$f(x)=x^2$ for whole numbers, and $A=\\{-2,-1,0,1,2\\}$. How many points does $f_!A=f(A)$ have?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\{0,1,4\\}$."
         },
         {
           "type": "mcq",
-          "q": "Given $\\bar{e}: \\bar{x} \\to \\bar{y}$ and $\\bar{f}: \\bar{y} \\to \\bar{z}$ in $\\mathcal{B}$, the transport functor $(\\bar{f} \\circ \\bar{e})_!$ is canonically equivalent to:",
+          "q": "How are $(g\\circ e)_!$ and $g_!\\circ e_!$ related?",
           "choices": [
-            "$\\bar{e}_! \\circ \\bar{f}_!$",
-            "$\\bar{f}_! \\circ \\bar{e}_!$",
-            "Neither — the transport is only well-defined on individual edges, not on compositions.",
-            "$\\mathrm{id}$ — composition cancels in transport."
+            "They are isomorphic",
+            "They have nothing in common",
+            "One is the inverse of the other",
+            "They go in different directions"
           ],
-          "answer": 1,
-          "explain": "Transport is a (lax / pseudo) functorial assignment: composition of edges in $\\mathcal{B}$ becomes composition of transport functors in $\\mathrm{Cat}_\\infty$, $\\bar{f}_! \\bar{e}_!$, with a coherent equivalence — this is one face of the straightening equivalence. The order $\\bar{f}_! \\circ \\bar{e}_!$ matches the order of edges $\\bar{x} \\to \\bar{y} \\to \\bar{z}$.",
-          "hint": "Same composition order as the underlying edges in $\\mathcal{B}$."
+          "answer": 0,
+          "explain": "Two cocartesian arrows one after the other form a cocartesian arrow."
         },
         {
           "type": "mcq",
-          "q": "If $\\bar{e}: \\bar{x} \\to \\bar{y}$ is an <strong>equivalence</strong> in $\\mathcal{B}$, then $\\bar{e}_!: \\mathcal{E}_{\\bar{x}} \\to \\mathcal{E}_{\\bar{y}}$ is:",
+          "q": "Between which categories does $e_!$ go, for $e\\colon a\\to b$?",
           "choices": [
-            "The constant functor at the initial object.",
-            "An $\\infty$-equivalence of fibers.",
-            "Always the identity (after identifying the fibers).",
-            "Defined only up to a non-trivial 2-cell, not as a functor."
+            "From $B$ to $E$",
+            "From $E_b$ to $E_a$",
+            "From $E$ to $B$",
+            "From $E_a$ to $E_b$"
           ],
-          "answer": 1,
-          "explain": "Functoriality of transport sends equivalences in $\\mathcal{B}$ to equivalences in $\\mathrm{Cat}_\\infty$, so $\\bar{e}_!$ is itself an equivalence with inverse $\\bar{e}^{-1}_!$. Identifying it with the literal identity requires choosing a path between $\\bar{x}$ and $\\bar{y}$ — the equivalence depends on the chosen lift."
+          "answer": 3,
+          "explain": "It moves objects along the arrow."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For the modules fibration $\\mathrm{Mod}_R \\to \\mathrm{CAlg}$, what is the transport functor $\\bar{f}_!$ along a ring map $\\bar{f}: R \\to S$?",
+          "q": "$p$ is cocartesian and cartesian. What holds for $e_!$ and $e^*$?",
           "choices": [
-            "The forgetful functor $\\mathrm{Mod}_S \\to \\mathrm{Mod}_R$ (restriction of scalars).",
-            "The base-change functor $S \\otimes_R (-): \\mathrm{Mod}_R \\to \\mathrm{Mod}_S$.",
-            "The internal-Hom $\\operatorname{Hom}_R(S, -): \\mathrm{Mod}_R \\to \\mathrm{Mod}_S$.",
-            "Tensoring with the kernel of $\\bar{f}$."
+            "They are inverse to each other",
+            "$e_!$ is left adjoint to $e^*$",
+            "$e_!$ is right adjoint to $e^*$",
+            "They are equal"
           ],
           "answer": 1,
-          "explain": "Cocartesian transport along $R \\to S$ in the modules fibration is base change $S \\otimes_R^{\\mathbb{L}} -$. Restriction of scalars goes the <em>other</em> way (it's the <em>cartesian</em> transport, since the fibration is also cartesian — modules-over-CAlg is a biCartesian fibration whose two transports are an adjoint pair $S \\otimes_R - \\dashv \\mathrm{res}$).",
-          "hint": "Base change is left adjoint to restriction; cocartesian = left adjoint side."
+          "explain": "Arrows $e_!x\\to y$ are the same as arrows $x\\to e^*y$.",
+          "hint": "Both describe the arrows from $x$ to $y$ over $e$."
         },
         {
-          "type": "spot-the-error",
-          "q": "Find the false step in this 'computation' of the fiber of the target map $t: \\mathrm{Fun}(\\Delta^1, \\mathcal{C}) \\to \\mathcal{C}$ over $y$:",
-          "steps": [
-            "An object of $\\mathrm{Fun}(\\Delta^1, \\mathcal{C})$ is an edge $f: a \\to b$.",
-            "$t(f) = b$ — the target.",
-            "So $t^{-1}(y)$ consists of edges $f$ with $b = y$, i.e. arrows ending at $y$.",
-            "These form the slice $\\mathcal{C}_{y/}$ — arrows out of $y$."
-          ],
-          "answer": 3,
-          "explain": "Step 4 mislabels the slice. Arrows <em>ending</em> at $y$ — i.e. $a \\to y$ — form $\\mathcal{C}_{/y}$, the over-category of $y$. The slice $\\mathcal{C}_{y/}$ contains arrows <em>starting</em> at $y$. So the target-fiber is $\\mathcal{C}_{/y}$ (and the source-fiber is $\\mathcal{C}_{y/}$); confusing the two is the standard slip."
+          "type": "numeric",
+          "q": "$f\\colon X\\to Y$ is a function with $|X|=6$, and each point of $Y$ that has a preimage has exactly two. $A$ has one point. How many points does $f^{-1}(f(A))$ have?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "All points with the same image as the one in $A$.",
+          "hint": "$f(A)$ is one point."
         }
       ]
     },
@@ -279,69 +241,58 @@
       "title": "Straightening / unstraightening: the Grothendieck construction",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Lurie's <strong>straightening</strong> equivalence sends a cocartesian fibration $p: \\mathcal{E} \\to \\mathcal{B}$ to:",
-          "choices": [
-            "A functor $\\mathrm{St}(p): \\mathcal{B} \\to \\mathrm{Cat}_\\infty$.",
-            "A functor $\\mathrm{St}(p): \\mathcal{B}^{\\mathrm{op}} \\to \\mathrm{Cat}_\\infty$.",
-            "A functor $\\mathrm{St}(p): \\mathcal{E} \\to \\mathrm{Cat}_\\infty$.",
-            "A pair of adjoint functors between $\\mathcal{E}$ and $\\mathcal{B}$."
-          ],
-          "answer": 0,
-          "explain": "The cocartesian-fibration straightening is covariant: $\\mathrm{St}(p): \\mathcal{B} \\to \\mathrm{Cat}_\\infty$, $\\bar{b} \\mapsto \\mathcal{E}_{\\bar{b}}$, $\\bar{e} \\mapsto \\bar{e}_!$. Cartesian fibrations straighten contravariantly — to $\\mathcal{B}^{\\mathrm{op}} \\to \\mathrm{Cat}_\\infty$.",
-          "hint": "Cocartesian = covariant; cartesian = contravariant."
+          "type": "numeric",
+          "q": "$B$ has one arrow $e\\colon a\\to b$ and two identities. $F(a)$ has $3$ objects and $F(b)$ has $4$, and both have only identity arrows. How many arrows does $\\int F$ have, with the identities?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$3+4$ identities, and $3$ arrows over $e$."
         },
         {
           "type": "mcq",
-          "q": "Restricted to <em>ordinary</em> categories (not $\\infty$-categories), the Grothendieck construction recovers:",
+          "q": "What is an arrow $(a,x)\\to(b,y)$ in $\\int F$?",
           "choices": [
-            "The ordinary nerve functor $N: \\mathrm{Cat} \\to \\mathrm{sSet}$.",
-            "The classical equivalence between Grothendieck fibrations over $\\mathcal{C}$ and pseudofunctors $\\mathcal{C} \\to \\mathrm{Cat}$.",
-            "The Yoneda embedding $\\mathcal{C} \\to \\mathrm{PSh}(\\mathcal{C})$.",
-            "The Quillen equivalence between simplicial sets and topological spaces."
+            "Only an arrow $a\\to b$",
+            "An arrow $x\\to y$",
+            "An arrow $e\\colon a\\to b$ and an arrow $F(e)(x)\\to y$",
+            "An arrow $e\\colon a\\to b$ and an arrow $y\\to F(e)(x)$"
           ],
-          "answer": 1,
-          "explain": "Restricting both sides to nerves of ordinary categories recovers the classical statement (Grothendieck SGA 1, Exp. VI): Grothendieck (op-)fibrations over $\\mathcal{C}$ = pseudofunctors $\\mathcal{C} \\to \\mathrm{Cat}$. The $\\infty$-version is its homotopy-coherent generalization with strict pseudofunctoriality replaced by coherence-up-to-higher-simplices."
+          "answer": 2,
+          "explain": "First move $x$ to $F(b)$, and compare it with $y$ there."
         },
         {
           "type": "mcq",
-          "q": "<strong>Unstraightening</strong> applied to the constant functor $\\mathcal{B} \\to \\mathrm{Cat}_\\infty$ at $\\mathcal{D}$ produces:",
+          "q": "What does unstraightening do?",
           "choices": [
-            "The fold map $\\mathcal{D} \\sqcup \\mathcal{D} \\to \\mathcal{D}$.",
-            "The product projection $\\mathcal{B} \\times \\mathcal{D} \\to \\mathcal{B}$.",
-            "The diagonal $\\mathcal{B} \\to \\mathcal{B} \\times \\mathcal{D}$.",
-            "The mapping space $\\mathrm{Fun}(\\mathcal{B}, \\mathcal{D})$."
+            "It makes a fibration into a functor",
+            "It makes a functor to categories into a fibration",
+            "It inverts arrows",
+            "It forgets the base"
           ],
           "answer": 1,
-          "explain": "A constant family of fibers all equal to $\\mathcal{D}$ unstraightens to the trivial fibration $\\mathcal{B} \\times \\mathcal{D} \\to \\mathcal{B}$, with all transport functors equal to $\\mathrm{id}_\\mathcal{D}$.",
-          "hint": "Constant fiber = product."
+          "explain": "It is the Grothendieck construction for ∞-categories."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "A morphism $p \\to q$ of cocartesian fibrations over $\\mathcal{B}$ — i.e. a commuting triangle $\\mathcal{E} \\to \\mathcal{F}$ over $\\mathcal{B}$ that <em>preserves cocartesian edges</em> — corresponds under straightening to:",
+          "q": "Which fibration belongs to the functor with the constant value $D$?",
           "choices": [
-            "An arbitrary natural transformation $\\mathrm{St}(p) \\to \\mathrm{St}(q)$.",
-            "Strictly nothing — only the fibrations themselves correspond, not their morphisms.",
-            "A natural transformation that is an equivalence on every component.",
-            "A morphism in $\\mathrm{Fun}(\\mathcal{B}, \\mathrm{Cat}_\\infty)$."
+            "The identity of $B$",
+            "$D\\to B$",
+            "The empty one",
+            "The projection $B\\times D\\to B$"
           ],
           "answer": 3,
-          "explain": "Straightening is a functor of $\\infty$-categories, sending the $\\infty$-category $\\mathrm{coCart}(\\mathcal{B})$ of cocartesian fibrations and cocartesian-edge-preserving maps to $\\mathrm{Fun}(\\mathcal{B}, \\mathrm{Cat}_\\infty)$. The cocartesian-preservation hypothesis is essential — without it, one obtains an arbitrary morphism over $\\mathcal{B}$, which corresponds to a lax natural transformation rather than a genuine one.",
-          "hint": "It's an equivalence of $\\infty$-categories, so morphisms correspond to morphisms — between functor $\\infty$-categories."
+          "explain": "An arrow is an arrow of $B$ with an arrow of $D$.",
+          "hint": "Write down the objects of $\\int F$."
         },
         {
-          "type": "mcq",
-          "q": "How does straightening interact with the Cartesian product of fibrations? Concretely: if $p: \\mathcal{E} \\to \\mathcal{B}$ and $q: \\mathcal{F} \\to \\mathcal{B}$ are cocartesian, the fiberwise product $p \\times_\\mathcal{B} q: \\mathcal{E} \\times_\\mathcal{B} \\mathcal{F} \\to \\mathcal{B}$ corresponds to:",
-          "choices": [
-            "$\\mathrm{St}(p) \\times \\mathrm{St}(q)$, the pointwise product of functors $\\mathcal{B} \\to \\mathrm{Cat}_\\infty$.",
-            "$\\mathrm{St}(p) \\sqcup \\mathrm{St}(q)$, the pointwise coproduct.",
-            "$\\mathrm{Fun}(\\mathrm{St}(p), \\mathrm{St}(q))$, the internal mapping object.",
-            "Generally undefined — fiberwise products of cocartesian fibrations need not be cocartesian."
-          ],
-          "answer": 0,
-          "explain": "Straightening preserves limits (it's an equivalence of presentable $\\infty$-categories), so the fiber product over $\\mathcal{B}$ corresponds to the pointwise product of the straightenings as objects of $\\mathrm{Fun}(\\mathcal{B}, \\mathrm{Cat}_\\infty)$. The fiberwise product is automatically cocartesian whenever both factors are."
+          "type": "numeric",
+          "q": "The chains are $0\\to1\\to2$ and $0\\to1\\to2\\to3$, as in the figure. How many functors $F$ are there between them?",
+          "answer": 20,
+          "tol": 0.001,
+          "explain": "The lists with $0\\le F(0)\\le F(1)\\le F(2)\\le3$: $\\binom63=20$.",
+          "hint": "Count lists of three numbers from $0$ to $3$ that do not fall."
         }
       ]
     },
@@ -349,69 +300,58 @@
       "title": "Left fibrations ↔ presheaves of spaces",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Restricting straightening to <em>left</em> fibrations gives an equivalence of $\\infty$-categories:",
-          "choices": [
-            "$\\mathrm{LFib}(\\mathcal{B}) \\simeq \\mathrm{Fun}(\\mathcal{B}, \\mathrm{Cat}_\\infty)$.",
-            "$\\mathrm{LFib}(\\mathcal{B}) \\simeq \\mathrm{Fun}(\\mathcal{B}, \\mathcal{S})$.",
-            "$\\mathrm{LFib}(\\mathcal{B}) \\simeq \\mathrm{Fun}(\\mathcal{B}^{\\mathrm{op}}, \\mathcal{S})$ (i.e. presheaves of spaces).",
-            "$\\mathrm{LFib}(\\mathcal{B}) \\simeq \\mathcal{B}$ itself."
-          ],
-          "answer": 1,
-          "explain": "Left fibrations have <em>spaces</em> as fibers (their inner-fibration property + every-edge-cocartesian forces the fibers to be Kan complexes), so straightening lands in $\\mathrm{Fun}(\\mathcal{B}, \\mathcal{S})$ — covariant functors to spaces. <em>Right</em> fibrations give $\\mathcal{B}^{\\mathrm{op}} \\to \\mathcal{S}$, i.e. presheaves.",
-          "hint": "Left fibration ↔ covariant; presheaf is contravariant — that's right fibrations."
+          "type": "numeric",
+          "q": "A graph has $4$ vertices and $7$ edges. How many maps are there from the single edge to it?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "One for each edge."
         },
         {
           "type": "mcq",
-          "q": "Yoneda's $\\infty$-categorical embedding $\\mathcal{B} \\to \\mathcal{P}(\\mathcal{B}) = \\mathrm{Fun}(\\mathcal{B}^{\\mathrm{op}}, \\mathcal{S})$ factors through:",
+          "q": "What is the fiber of $B_{b/}\\to B$ over $c$?",
           "choices": [
-            "The cocartesian target map $\\mathrm{ev}_1: \\mathrm{Fun}(\\Delta^1, \\mathcal{B}) \\to \\mathcal{B}$ — directly a right fibration.",
-            "The family of slice right-fibrations $\\{\\mathcal{B}_{/b} \\to \\mathcal{B}\\}_{b \\in \\mathcal{B}}$, each pulled back from the universal right fibration $\\mathcal{S}_{*/}^{\\mathrm{op}} \\to \\mathcal{S}^{\\mathrm{op}}$.",
-            "The forgetful functor $\\mathrm{Cat}_\\infty \\to \\mathcal{S}$.",
-            "The classifying space functor $|-|: \\mathrm{sSet} \\to \\mathcal{S}$."
-          ],
-          "answer": 1,
-          "explain": "An object $b \\in \\mathcal{B}$ is sent to the slice $\\mathcal{B}_{/b} \\to \\mathcal{B}$ — itself a right fibration with mapping-space fibers $\\mathrm{Map}_\\mathcal{B}(-, b)$ — which is the pullback of the universal right fibration $\\mathcal{S}_{*/}^{\\mathrm{op}} \\to \\mathcal{S}^{\\mathrm{op}}$ along the representable $\\mathrm{Map}_\\mathcal{B}(-, b): \\mathcal{B}^{\\mathrm{op}} \\to \\mathcal{S}$. The target-evaluation map $\\mathrm{ev}_1: \\mathrm{Fun}(\\Delta^1, \\mathcal{B}) \\to \\mathcal{B}$ has the slices $\\mathcal{B}_{/b}$ as fibers but is itself <em>cocartesian</em>, not a right fibration — its fibers are $\\infty$-categories rather than spaces (HTT 2.4.7.11 / nLab \"coCartesian fibration\").",
-          "hint": "$\\mathcal{B}_{/b}$ = the representable presheaf at $b$, viewed as the fiber of a (right) fibration."
-        },
-        {
-          "type": "mcq",
-          "q": "A <strong>left fibration</strong> $p: \\mathcal{E} \\to \\mathcal{B}$ is the same data as a cocartesian fibration whose:",
-          "choices": [
-            "Fibers are all Kan complexes (i.e. $\\infty$-groupoids).",
-            "Fibers are all the same $\\infty$-category.",
-            "Fibers are empty for all but one object of $\\mathcal{B}$.",
-            "Base $\\mathcal{B}$ is a Kan complex."
+            "The arrows $b\\to c$",
+            "The object $c$",
+            "The arrows $c\\to b$",
+            "All of $B$"
           ],
           "answer": 0,
-          "explain": "A cocartesian fibration with $\\mathcal{S}$-valued fibers — equivalently, all fibers being Kan complexes — is exactly a left fibration. The straightening lands in $\\mathrm{Fun}(\\mathcal{B}, \\mathcal{S})$ rather than $\\mathrm{Fun}(\\mathcal{B}, \\mathrm{Cat}_\\infty)$ when this happens (HTT 2.1.1.2)."
+          "explain": "The objects of $B_{b/}$ over $c$ are these arrows."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the fiber of $\\mathcal S_*\\to\\mathcal S$ over a space $X$?",
+          "choices": [
+            "A single point",
+            "All subsets of $X$",
+            "The space $X$",
+            "All maps $X\\to X$"
+          ],
+          "answer": 2,
+          "explain": "A chosen point can be any point of $X$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "For $\\mathcal{B} = \\Delta^0$ (the point), which $\\infty$-categories admit the structure of <em>any</em> left fibration over $\\Delta^0$?",
-          "choices": [
-            "Only the trivial $\\infty$-category $\\Delta^0$.",
-            "All $\\infty$-categories.",
-            "Exactly the Kan complexes (i.e. $\\infty$-groupoids).",
-            "Exactly the nerves of ordinary categories."
-          ],
-          "answer": 2,
-          "explain": "A left fibration over a point is the same data as a Kan complex — its fiber, which is forced to be an $\\infty$-groupoid by the every-edge-cocartesian condition specialized to $\\mathcal{B} = \\Delta^0$. This recovers the equivalence $\\mathrm{LFib}(\\Delta^0) \\simeq \\mathcal{S}$.",
-          "hint": "$\\mathrm{Fun}(\\Delta^0, \\mathcal{S}) = \\mathcal{S}$."
+          "type": "numeric",
+          "q": "A graph has $4$ vertices and $7$ edges. How many maps are there to it from the graph with one vertex and no edge?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "One for each vertex. This is the Yoneda lemma for the object $v$.",
+          "hint": "Where can the vertex go?"
         },
         {
           "type": "mcq",
-          "q": "The <em>universal</em> left fibration is:",
+          "q": "Why is a map $B_{b/}\\to E$ over $B$ determined by the image of the identity $b\\to b$?",
           "choices": [
-            "$\\mathcal{S}_*/ \\to \\mathcal{S}$: the slice of pointed spaces over the $\\infty$-category of spaces.",
-            "$\\mathrm{id}: \\mathcal{S} \\to \\mathcal{S}$.",
-            "$\\Delta^1 \\to \\Delta^0$ — every left fibration pulls back from this.",
-            "There is no universal left fibration; the moduli of left fibrations is too large."
+            "$E$ has only one object",
+            "$B_{b/}$ has only one object",
+            "Each object $b\\to c$ of $B_{b/}$ is the end of an arrow from the identity, and lifts with a given start are unique",
+            "The identity is the last object of $B_{b/}$"
           ],
-          "answer": 0,
-          "explain": "The forgetful $\\mathcal{S}_{*/} \\to \\mathcal{S}$ from pointed spaces (or 'spaces with a chosen basepoint') to spaces is the universal left fibration: every left fibration $\\mathcal{E} \\to \\mathcal{B}$ is the pullback of this universal one along its straightening $\\mathcal{B} \\to \\mathcal{S}$. This is a key tool in HTT §3.3."
+          "answer": 2,
+          "explain": "The identity is the first object of $B_{b/}$.",
+          "hint": "Which arrow leads from the identity to $b\\to c$?"
         }
       ]
     },
@@ -419,57 +359,58 @@
       "title": "Examples: arrow categories, modules, classifying spaces",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each canonical fibration to the functor $\\mathcal{B} \\to \\mathrm{Cat}_\\infty$ (or $\\mathcal{S}$) that it straightens to.",
-          "left": [
-            "$c \\mapsto \\mathcal{C}_{/c}$ (over-category $\\infty$-category, with postcomposition functoriality)",
-            "$R \\mapsto \\mathrm{Mod}_R$ (with base change as functoriality)",
-            "$* \\mapsto X$ (a $G$-space, viewed via the $G$-action functor $BG \\to \\mathcal{S}$)",
-            "$c \\mapsto \\{c\\}$ (constant singleton)"
-          ],
-          "right": [
-            "$X /\\!\\!/ G \\to BG$ — the homotopy quotient as a left fibration over $BG$",
-            "$\\mathrm{id}: \\mathcal{C} \\to \\mathcal{C}$ — every object's fiber is a singleton",
-            "$\\mathrm{Mod} \\to \\mathrm{CAlg}$ — the universal modules fibration",
-            "$t = \\mathrm{ev}_1: \\mathrm{Fun}(\\Delta^1, \\mathcal{C}) \\to \\mathcal{C}$ — the target map of the arrow category"
-          ],
-          "answer": [
-            2,
-            3,
-            1,
-            0
-          ],
-          "explain": "Over-category functor (covariant via postcomposition) straightens to the cocartesian target map $t = \\mathrm{ev}_1$ (HTT 2.4.7.11 / Kerodon Tag 01VK). Modules functor straightens to the modules fibration. $G$-action straightens to homotopy quotient. Constant singleton functor unstraightens to the identity. The dual slice functor $c \\mapsto \\mathcal{C}_{c/}$ is contravariant and straightens the <em>cartesian</em> source map $s = \\mathrm{ev}_0$, not a cocartesian fibration."
-        },
-        {
-          "type": "multi-select",
-          "q": "Among the following projections, which are <strong>left fibrations</strong>?",
-          "choices": [
-            "$\\mathcal{C}_{x/} \\to \\mathcal{C}$ — the slice 'forget the source' map (for fixed $x \\in \\mathcal{C}$).",
-            "$\\mathcal{C}_{/x} \\to \\mathcal{C}$ — the slice 'forget the target' map (for fixed $x$).",
-            "$\\mathrm{Fun}(\\Delta^1, \\mathcal{C}) \\xrightarrow{t = \\mathrm{ev}_1} \\mathcal{C}$ — the target map of the arrow category.",
-            "$X /\\!\\!/ G \\to BG$ — homotopy quotient projection.",
-            "$\\mathcal{C} \\times \\mathcal{D} \\to \\mathcal{C}$ — product projection where $\\mathcal{D}$ is an $\\infty$-category but not a Kan complex."
-          ],
-          "answer": [
-            0,
-            3
-          ],
-          "explain": "$\\mathcal{C}_{x/} \\to \\mathcal{C}$ has Kan-complex fibers $\\mathrm{Map}_\\mathcal{C}(x, -)$, so it is a left fibration. $X /\\!\\!/ G \\to BG$ has fibers all equivalent to the space $X$, so it is a left fibration. The arrow target-map $t = \\mathrm{ev}_1$ has $\\infty$-category fibers $\\mathcal{C}_{/y}$ (not Kan complexes in general), so it's cocartesian but not left. The slice 'forget target' map $\\mathcal{C}_{/x} \\to \\mathcal{C}$ is a <em>right</em> fibration (the dual). A product projection with an $\\infty$-category factor is cocartesian, not left.",
-          "hint": "Left fibration = cocartesian + Kan-complex fibers = $\\mathcal{S}$-valued straightening."
+          "type": "numeric",
+          "q": "A group with $12$ elements acts on a set with $30$ points. What is the mass of the quotient?",
+          "answer": 2.5,
+          "tol": 0.001,
+          "explain": "$30/12$."
         },
         {
           "type": "mcq",
-          "q": "For the modules fibration $\\mathrm{Mod}_R \\to \\mathrm{CAlg}$, why is base change $S \\otimes_R^{\\mathbb{L}} -$ rather than ordinary tensor $S \\otimes_R -$ the correct transport?",
+          "q": "A group $G$ acts on $X$. Which arrows does the category above $BG$ have?",
           "choices": [
-            "Ordinary tensor doesn't even make sense in spectra.",
-            "The fibration is cocartesian in the $\\infty$-categorical sense, which builds in the higher coherence that derived (= homotopy-invariant) tensoring provides.",
-            "The two functors agree, so it doesn't matter.",
-            "Base change is computed using $\\mathrm{Tor}$, but the fibration only sees its $0$th cohomology."
+            "An arrow $x\\to gx$ for each $x$ in $X$ and each $g$ in $G$",
+            "Only identities",
+            "One arrow between each two points",
+            "The points of $X$"
           ],
-          "answer": 1,
-          "hint": "The base-change functor that comes from cocartesian lifts must respect equivalences of module spectra or complexes. Which version of the tensor product does?",
-          "explain": "The cocartesian-fibration formalism is intrinsically homotopy-coherent: cocartesian lifts are unique only up to (a contractible space of) higher homotopy, so the corresponding base-change functor is the derived (= $\\mathbb{L}$-tensor) one. Plain $\\otimes_R$ would be the wrong functor on $\\mathrm{Mod}_R$ at the chain-level, breaking homotopy invariance and failing to give a cocartesian fibration."
+          "answer": 0,
+          "explain": "The transport along $g$ sends $x$ to $gx$."
+        },
+        {
+          "type": "mcq",
+          "q": "The functor sends an arrow $c\\to d$ to $d$. What is its transport along $e\\colon d\\to d^\\prime$?",
+          "choices": [
+            "The pullback along $e$",
+            "It forgets $c$",
+            "The composition with $e$",
+            "It inverts $e$"
+          ],
+          "answer": 2,
+          "explain": "$c\\to d$ becomes $c\\to d\\to d^\\prime$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "All sets with three elements and their bijections form a category. What is its mass?",
+          "answer": 0.1666667,
+          "tol": 0.001,
+          "explain": "There is one class of isomorphic objects with $3!=6$ symmetries, so $\\frac16$.",
+          "hint": "How many bijections does such a set have to itself?"
+        },
+        {
+          "type": "mcq",
+          "q": "When is the functor $(c\\to d)\\mapsto d$ also a cartesian fibration?",
+          "choices": [
+            "If $\\mathcal C$ has pullbacks",
+            "If $\\mathcal C$ has only one object",
+            "If each arrow of $\\mathcal C$ can be inverted, and only then",
+            "Always"
+          ],
+          "answer": 0,
+          "explain": "The best arrow over $e\\colon d\\to d^\\prime$ that ends at $c\\to d^\\prime$ starts at the pullback.",
+          "hint": "What is the best lift with the end $c\\to d^\\prime$?"
         }
       ]
     }

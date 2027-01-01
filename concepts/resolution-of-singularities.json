@@ -5,69 +5,79 @@
   "concepts": [
     {
       "id": "ros-singular-vs-smooth",
-      "title": "Singular vs smooth points",
+      "title": "Singular points and multiplicity",
       "anchor": "singular",
       "prereqs": [
-        "geometric-fibers",
-        "scheme-morphisms"
+        "intersection-multiplicity"
       ],
-      "blurb": "A point $p$ on a variety $X = V(f_1,\\ldots,f_r) \\subset \\mathbb{A}^n$ is smooth iff the Jacobian $(\\partial f_i / \\partial x_j)(p)$ has the expected rank $n - \\dim X$. The tangent space $T_pX = \\ker J(p)$ jumps in dimension precisely at singular points. The tangent cone $C_pX$ — the lowest-degree term of $f_i$ at $p$ — refines this: at a smooth point $T_pX = C_pX$, but at a node both lines of the cone live inside the bigger tangent space.",
-      "tags": ["foundation"]
+      "blurb": "A point of a curve $f=0$ is singular if both derivatives of $f$ are $0$. The multiplicity is the degree of the lowest terms of $f$. Every line through a singular point counts at least twice there.",
+      "tags": [
+        "foundation"
+      ]
     },
     {
       "id": "ros-blow-up",
-      "title": "Blowing up a subvariety",
+      "title": "Blow-up at a point",
       "anchor": "blowup",
       "prereqs": [
         "ros-singular-vs-smooth",
-        "fiber-products"
+        "projective-points-lines"
       ],
-      "blurb": "The blow-up $\\mathrm{Bl}_Z X \\to X$ replaces a closed subvariety $Z \\subset X$ by its projectivized normal directions: $\\mathrm{Bl}_p \\mathbb{A}^n = \\{(x, \\ell) : x \\in \\ell\\} \\subset \\mathbb{A}^n \\times \\mathbb{P}^{n-1}$. It is a proper birational morphism, an iso away from $Z$, and is universal: any map to $X$ along which the ideal of $Z$ becomes locally principal factors uniquely through $\\mathrm{Bl}_Z X$. Each blow-up tries to convert a singularity into a milder one — possibly smooth.",
-      "tags": ["universal-property", "functoriality"]
+      "blurb": "The blow-up replaces a point by all directions through it. With $y=xm$ the slope $m$ becomes a coordinate. Branches with different directions are separated.",
+      "tags": [
+        "universal-property",
+        "functoriality"
+      ]
     },
     {
       "id": "ros-resolution-statement",
       "title": "Hironaka's theorem",
       "anchor": "statement",
       "prereqs": [
-        "ros-blow-up",
-        "separated-proper-morphisms"
+        "ros-blow-up"
       ],
-      "blurb": "For any variety $X$ over a characteristic-zero field, there exists a proper birational morphism $\\pi : \\tilde X \\to X$ with $\\tilde X$ smooth and $\\pi$ an isomorphism over the smooth locus of $X$. Hironaka (1964) proved this by an inductive sequence of blow-ups along smooth centres lying inside the singular locus, with an invariant that strictly decreases. In characteristic $p$ the analogous statement is open in dimension $\\ge 4$.",
-      "tags": ["foundation", "compactness"]
+      "blurb": "In characteristic $0$ each variety has a smooth model that is the same over all smooth points. One finds it by blow-ups, and a number that measures the singularity goes down.",
+      "tags": [
+        "foundation",
+        "compactness"
+      ]
     },
     {
       "id": "ros-curves",
-      "title": "Curves: nodes, cusps, normalisation",
+      "title": "Normalization of curves",
       "anchor": "curves",
       "prereqs": [
-        "ros-blow-up",
-        "smooth-projective-curve"
+        "ros-blow-up"
       ],
-      "blurb": "For a curve, resolution is classical and one-step: the normalisation $\\tilde C \\to C$ replaces $C$'s coordinate ring by its integral closure in the function field, separating branches at every singular point. A node $y^2 = x^2$ blows up to two disjoint smooth points; a cusp $y^2 = x^3$ to one smooth point with a Newton–Puiseux parametrisation $t \\mapsto (t^2, t^3)$. Normalisation, blow-up at the singularity, and Puiseux series all give the same answer in dimension one.",
-      "tags": ["classification"]
+      "blurb": "For a curve one can add all quotients of functions that satisfy an equation with leading coefficient $1$. The new ring belongs to a smooth curve. $\\delta$ counts the missing functions.",
+      "tags": [
+        "classification"
+      ]
     },
     {
       "id": "ros-surfaces",
-      "title": "Surfaces and ADE",
+      "title": "Du Val singularities of surfaces",
       "anchor": "surfaces",
       "prereqs": [
-        "ros-resolution-statement",
-        "cech-cohomology"
+        "ros-resolution-statement"
       ],
-      "blurb": "For surfaces, the simplest singularities are the rational double points (Du Val, ADE): $A_n: x^2 + y^2 + z^{n+1}$, $D_n$, $E_6, E_7, E_8$. Their minimal resolutions have exceptional divisor a tree of $\\mathbb{P}^1$'s whose intersection graph is the Dynkin diagram of the same name. Brieskorn realised them as quotients $\\mathbb{C}^2 / \\Gamma$ for finite subgroups $\\Gamma \\subset \\mathrm{SL}_2(\\mathbb{C})$; the McKay correspondence matches irreducible $\\Gamma$-representations with exceptional curves.",
-      "tags": ["classification", "duality"]
+      "blurb": "Some surface singularities are resolved by a tree of spheres with self-intersection $-2$. The possible trees are $A_n,D_n,E_6,E_7,E_8$, and the surfaces are $\\mathbb C^2$ divided by finite groups.",
+      "tags": [
+        "classification",
+        "duality"
+      ]
     },
     {
       "id": "ros-applications",
-      "title": "Applications and frontiers",
+      "title": "Log canonical threshold",
       "anchor": "applications",
       "prereqs": [
-        "ros-resolution-statement",
-        "ros-surfaces"
+        "ros-resolution-statement"
       ],
-      "blurb": "Resolution is the entry point to the minimal model program (Mori): contract redundant exceptional curves to find a canonical birational model. Log resolutions — making both $X$ and a divisor simple normal crossing — power motivic integration (Kontsevich) and weak factorisation. Characteristic-$p$ resolution, de Jong's alterations, and resolution of foliations remain active frontiers.",
-      "tags": ["classification"]
+      "blurb": "With normal crossings an integral of $|f|^{-s}$ can be decided curve by curve: it is finite if $Ns\\lt k+1$ for all curves. The smallest of the numbers $\\frac{k+1}N$ measures the singularity.",
+      "tags": [
+        "classification"
+      ]
     }
   ]
 }

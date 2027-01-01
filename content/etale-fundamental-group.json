@@ -1,27 +1,29 @@
 {
   "topic": "etale-fundamental-group",
   "title": "The étale fundamental group",
-  "hero": "<section class=\"hero\">\n  <h1>The étale fundamental group</h1>\n  <p class=\"sub\">$\\pi_1^{\\acute{e}t}(X, \\bar{x})$: Grothendieck's Galois theory unifying covers and fields.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The étale fundamental group</h1>\n  <p class=\"sub\">A loop in a space moves the sheets of every covering. For equations over the rational numbers or over a finite field there are no loops. But there are coverings, and they are enough to find the group. In this way the symmetries of the roots of a polynomial and the loops around a hole become the same thing.</p>\n</section>",
   "sections": [
     {
       "id": "finite-etale-covers",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"finite-etale-covers\">\n<h2>1. Finite étale covers</h2>\n<p>A finite étale cover $f\\colon Y \\to X$ is a morphism of schemes that is <strong>finite</strong>, <strong>flat</strong>, and <strong>unramified</strong> — equivalently, finite and smooth of relative dimension zero. Locally on $X$, the structure sheaf $f_*\\mathcal{O}_Y$ is a locally free $\\mathcal{O}_X$-algebra of constant rank $n$ (the <em>degree</em> of the cover), and at every geometric point $\\bar{x}$ the fiber $Y_{\\bar{x}}$ is a finite étale $\\bar{k}(\\bar{x})$-algebra — a product of $n$ copies of the residue field $\\bar{k}(\\bar{x})$.</p>\n\n<p>Why these three conditions? <em>Finite</em> ensures fibers are 0-dimensional, i.e. honest finite sets; <em>flat</em> guarantees that the rank of $f_*\\mathcal{O}_Y$ is locally constant, so the cover doesn't gain or lose sheets as we move; and <em>unramified</em> means the relative cotangent sheaf $\\Omega^1_{Y/X}$ vanishes — there is no ramification, no infinitesimal collapse of sheets at any point. Together, étaleness is the algebro-geometric translation of \"local homeomorphism with finite fibers.\" Over $\\mathbb{C}$, an étale morphism between smooth varieties induces a topological covering map on $\\mathbb{C}$-points (Riemann existence).</p>\n\n<p>The category $\\mathrm{F\\acute{E}t}/X$ — finite étale covers of $X$ with morphisms over $X$ — is closed under fiber products, disjoint unions, quotients by finite group actions, and contains the trivial covers $\\bigsqcup_{i=1}^n X \\to X$. It is a <em>Galois category</em> in Grothendieck's sense once we choose a geometric point: that structure is what powers the fundamental group.</p>\n\n<p><strong>Worked example.</strong> Take $X = \\Spec\\,k[t, t^{-1}] = \\mathbb{G}_{m,k}$, the multiplicative group over a field $k$ with $\\mathrm{char}(k) \\nmid n$. The map $Y \\to X$, $Y = \\Spec\\,k[s, s^{-1}]$ with $s^n = t$, is finite étale of degree $n$ — the algebraic version of the $n$-th-power covering of the circle by itself. The fiber over a geometric point $t = a$ is the set of $n$-th roots of $a$ in $\\bar{k}$, a torsor under $\\mu_n(\\bar{k})$. Over $\\mathbb{F}_p$ this fails for $n = p$ (the cover $s^p = t$ is purely inseparable, hence not étale) — a foreshadowing of the wild-ramification subtleties that don't arise in characteristic 0.</p>\n\n"
+          "html": "<section id=\"finite-etale-covers\">\n<h2>1. Coverings from equations</h2>\n<p>Take the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> without $0$. For $n\\ge1$ the equation <p style=\"text-align:center\">$\\displaystyle y^n=x$</p> has $n$ solutions $y$ for each $x\\ne0$. If $x$ moves a little, the solutions move a little too. So we get a <a href=\"./algebraic-topology.html#covers\">covering</a> with $n$ sheets. It is given by an equation, and not by gluing.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "etale-fundamental-group-fet-cover",
+          "slug": "sheet-planes",
           "params": {
-            "widgetId": "w-fet-cover",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-fet-cover\">\n  <div class=\"hd\"><div class=\"ttl\">A degree-3 étale cover and its fibers</div><div class=\"hint\">click any base point in $X$ to see the fiber in $Y$</div></div>\n  <svg id=\"svg-fet-cover\" viewBox=\"0 0 460 280\" width=\"460\" height=\"280\" role=\"img\" aria-label=\"An étale cover with three sheets — clicking a base point reveals the three-element fiber.\">\n    <title>Three-sheeted étale cover with clickable base points</title>\n  </svg>\n  <div class=\"readout\" id=\"ro-fet-cover\">click any colored point on the lower curve $X$ to highlight its three-element fiber in the upper curve $Y$.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-fet-cover');\n  const out = document.getElementById('ro-fet-cover');\n  if(!svg || !out) return;\n  // Build the cover figure. Lower curve = X (a smooth affine \"S\"), upper curve = Y = three sheets.\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(tag, attrs){ const e = document.createElementNS(NS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }\n  // lower curve points (the base X)\n  const baseX = [70, 130, 200, 270, 340, 400];\n  const baseY = 220;\n  function lowerCurveY(x){ return baseY + 8*Math.sin((x-70)/60); }\n  // three sheets above\n  function sheetY(x, k){ // k=0,1,2\n    const dy = [-110, -75, -40][k];\n    const wob = [4, -3, 2][k];\n    return baseY + dy + wob*Math.sin((x-70)/45);\n  }\n  // draw smooth path through baseX along bottom curve and the three sheets\n  function smoothPath(yFn){\n    let d = '';\n    const N = 80;\n    for(let i=0; i<=N; i++){\n      const x = 50 + (430-50)*i/N;\n      const y = yFn(x);\n      d += (i===0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';\n    }\n    return d;\n  }\n  svg.appendChild(el('path', {d: smoothPath(lowerCurveY), fill:'none', stroke:'var(--blue)', 'stroke-width':2}));\n  for(let k=0; k<3; k++){\n    svg.appendChild(el('path', {d: smoothPath(x=>sheetY(x,k)), fill:'none', stroke:'var(--violet)', 'stroke-width':1.6, opacity:0.85}));\n  }\n  // labels\n  const lblX = el('text', {x:30, y:226, 'font-size':14, fill:'var(--ink)', 'font-style':'italic'}); lblX.textContent = 'X'; svg.appendChild(lblX);\n  const lblY = el('text', {x:30, y:90, 'font-size':14, fill:'var(--ink)', 'font-style':'italic'}); lblY.textContent = 'Y'; svg.appendChild(lblY);\n  const lblF = el('text', {x:438, y:160, 'font-size':12, fill:'var(--mute)'}); lblF.textContent = 'f'; svg.appendChild(lblF);\n  // fiber group + base points (clickable)\n  const fiberGroup = el('g', {}); svg.appendChild(fiberGroup);\n  const colors = ['var(--yellow)','var(--green)','var(--cyan)','var(--pink)','var(--violet)','var(--blue)'];\n  const dots = [];\n  baseX.forEach((x,i) => {\n    const c = el('circle', {cx:x, cy:lowerCurveY(x), r:7, fill:colors[i], stroke:'var(--ink)', 'stroke-width':1.5, style:'cursor:pointer'});\n    c.addEventListener('click', () => showFiber(i));\n    svg.appendChild(c);\n    const lbl = el('text', {x:x, y:lowerCurveY(x)+22, 'font-size':11, fill:'var(--mute)', 'text-anchor':'middle'});\n    lbl.textContent = 'x' + (i+1);\n    svg.appendChild(lbl);\n    dots.push(c);\n  });\n  function showFiber(i){\n    fiberGroup.innerHTML = '';\n    const x = baseX[i];\n    // three vertical dashed lines from the base point up through each sheet\n    for(let k=0; k<3; k++){\n      const sy = sheetY(x, k);\n      const ln = el('line', {x1:x, y1:lowerCurveY(x), x2:x, y2:sy, stroke:colors[i], 'stroke-width':1.4, 'stroke-dasharray':'3 3', opacity:0.85});\n      fiberGroup.appendChild(ln);\n      const dot = el('circle', {cx:x, cy:sy, r:5, fill:colors[i], stroke:'var(--ink)', 'stroke-width':1.2});\n      fiberGroup.appendChild(dot);\n    }\n    // tag the fiber\n    const tag = el('text', {x:x, y:sheetY(x,2)-12, 'font-size':11, fill:colors[i], 'text-anchor':'middle', 'font-weight':600});\n    tag.textContent = 'Y_x' + ['₁','₂','₃','₄','₅','₆','₇','₈','₉'][i] + ' (3 points)';\n    fiberGroup.appendChild(tag);\n    out.textContent = 'fiber over x' + ['₁','₂','₃','₄','₅','₆','₇','₈','₉'][i] + ' has 3 geometric points — a torsor under ℤ/3 acting by deck transformation. degree of the cover is constant: ' + 'rank f_*O_Y = 3 everywhere.';\n    if(window.renderMathInElement) window.renderMathInElement(out, {throwOnError:false,\n      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn', delimiters:[{left:'$',right:'$',display:false}]});\n  }\n  // open with x3 highlighted to advertise the affordance\n  showFiber(2);\n})();\n</script>"
+            "widgetId": "w-fg-roots",
+            "title": "What do the roots do when x goes around?",
+            "hint": "choose the number $n$ of sheets, the way of $x$ and its distance from $0$; orange ring: $x$; blue: all $y$ with $y^n=x$; yellow: one of them, which we follow",
+            "figure": "roots",
+            "controls": "<div class=\"row\"><label for=\"fg-n\">$n$</label><input id=\"fg-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number of sheets n\"><span id=\"fg-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fg-w\">turns</label><input id=\"fg-w\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"3\" aria-label=\"The turns of x\"><span id=\"fg-w-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fg-r\">$|x|$</label><input id=\"fg-r\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"4\" aria-label=\"The distance of x from 0\"><span id=\"fg-r-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fet-cover"
         },
         {
           "type": "raw",
@@ -29,11 +31,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#covers\">Covering spaces</a></li>\n    <li><a href=\"./etale-cohomology.html#etale\">Étale morphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>How can we say \"covering\" for equations over any field? A map $Y\\to X$ is called <strong>finite étale</strong> if $Y$ is given over $X$ by finitely many monic equations, and if near each point of $Y$ a coordinate system of $X$ is a coordinate system of $Y$. For one equation $f(x,y)=0$ this means: $f$ is monic in $y$, and the derivative of $f$ by $y$ is not $0$ at any point of $Y$. For $y^n=x$ the derivative is $ny^{n-1}$. So we must leave out $y=0$, and $n$ must not be $0$ in the field.</p>\n<p>If $X$ is connected, the number of points over each point is the same, if we count them over a field that is large enough. This number is called the <strong>degree</strong> of the cover. The <a href=\"./etale-cohomology.html#etale\">étale maps</a> on the page on étale cohomology are more general: they need not be finite.</p>\n<div class=\"ok\"><strong>Theorem (Riemann's existence theorem, in the form of Grauert and Remmert 1958).</strong> Let $X$ be a variety over $\\mathbb C$. Every covering of $X$ with finitely many sheets is given by equations, in exactly one way.</div>\n<p>For coverings with infinitely many sheets this is false. The map $e^z$ from $\\mathbb C$ to $\\mathbb C\\setminus\\{0\\}$ is a covering, but no polynomial describes it.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -46,11 +48,23 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#fiber-functor\">The étale fundamental group</a> · The fiber functor at a geometric point</div>\n    <div><a href=\"./perfectoid-spaces.html#almost\">Perfectoid spaces</a> · Almost mathematics of Faltings</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#covers\">Covering spaces</a></li>\n    <li><a href=\"./etale-cohomology.html#etale\">Étale morphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#fiber-functor\">The étale fundamental group</a> · The fiber functor</div>\n    <div><a href=\"./perfectoid-spaces.html#almost\">Perfectoid spaces</a> · Almost mathematics of Faltings</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -59,20 +73,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fiber-functor\">\n<h2>2. The fiber functor at a geometric point</h2>\n<p>A <strong>geometric point</strong> of $X$ is a morphism $\\bar{x}\\colon \\Spec\\,\\Omega \\to X$ where $\\Omega$ is a separably closed field — concretely, the choice of an algebraic-closure point lying over a scheme-theoretic point of $X$. It plays the role of a topological basepoint, but with the extra data of an embedding of residue fields into a fixed algebraic closure (different geometric points over the same scheme-theoretic point give canonically isomorphic, non-equal fiber functors).</p>\n\n<p>Each geometric point $\\bar{x}$ defines the <strong>fiber functor</strong>\n$$F_{\\bar{x}}\\colon \\mathrm{F\\acute{E}t}/X \\to \\mathrm{FinSet}, \\qquad (Y \\to X)\\;\\mapsto\\;\\Hom_X(\\bar{x}, Y) = Y_{\\bar{x}}(\\Omega).$$\nOn objects, $F_{\\bar{x}}(Y)$ is the (finite) set of $\\Omega$-points of $Y$ lying over $\\bar{x}$. On morphisms, $F_{\\bar{x}}(g\\colon Y\\to Y')$ is the induced map of fibers. Faithfulness, exactness, and the fact that the values are <em>finite</em> sets are exactly what make $\\mathrm{F\\acute{É}t}/X$ a <strong>Galois category</strong> (SGA 1, V).</p>\n\n<p>The functor packs all the cover data into a single combinatorial gadget: knowing $F_{\\bar{x}}$ on every cover plus how $F_{\\bar{x}}$ acts on morphisms determines the cover up to isomorphism. The étale fundamental group is then the <em>symmetry</em> of this packaging — the automorphisms of $F_{\\bar{x}}$ as a functor.</p>\n\n<p><strong>Worked example.</strong> Take $X = \\Spec\\,\\mathbb{Q}$, $\\bar{x} = \\Spec\\,\\overline{\\mathbb{Q}}$. Then $F_{\\bar{x}}(\\Spec\\,L) = \\Hom_{\\mathbb{Q}\\text{-alg}}(L, \\overline{\\mathbb{Q}})$ — the set of embeddings of the finite separable extension $L/\\mathbb{Q}$ into $\\overline{\\mathbb{Q}}$. By the primitive-element theorem, $|F_{\\bar{x}}(\\Spec\\,L)| = [L:\\mathbb{Q}]$. An automorphism of $F_{\\bar{x}}$ must permute these embedding sets compatibly across all $L$ — exactly an element of $\\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$.</p>\n\n"
+          "html": "<section id=\"fiber-functor\">\n<h2>2. The points over one point</h2>\n<p>We choose a base point $x$ in $X$. The points of $Y$ over $x$ form a finite set $F(Y)$, the <strong>fiber</strong>. A loop at $x$ permutes the fiber: we follow the points while $x$ goes around. This works for all covers $Y$ at the same time.</p>\n<p>In the figure $X$ is the plane without two points. The loop $a$ goes around the first point, and $b$ around the second one. The figure shows three of the covers with three sheets.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "etale-fundamental-group-fiber-functor",
+          "slug": "sheet-planes",
           "params": {
-            "widgetId": "w-fiber-fnctr",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-fiber-fnctr\">\n  <div class=\"hd\"><div class=\"ttl\">$F_{\\bar{x}}$ on three covers of $\\Spec\\,\\mathbb{Q}$</div><div class=\"hint\">click a cover — see its image under $F_{\\bar{x}}$</div></div>\n  <svg id=\"svg-fiber-fnctr\" viewBox=\"0 0 460 240\" width=\"460\" height=\"240\" role=\"img\" aria-label=\"Fiber functor applied to three example covers of Spec Q.\">\n    <title>Fiber functor on covers of Spec Q</title>\n  </svg>\n  <div class=\"readout\" id=\"ro-fiber-fnctr\">click a labeled cover on the left to compute $F_{\\bar{x}}(Y)$.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-fiber-fnctr');\n  const out = document.getElementById('ro-fiber-fnctr');\n  if(!svg || !out) return;\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(tag, attrs, text){\n    const e = document.createElementNS(NS, tag);\n    for(const k in attrs) e.setAttribute(k, attrs[k]);\n    if(text != null) e.textContent = text;\n    return e;\n  }\n  // Three cover labels on the left, fiber displays on the right\n  const covers = [\n    { id: 'A', label: 'Spec Q[x]/(x²−2)',   blurb: 'L = Q(√2)',      fiber: ['+√2','−√2'],   note: 'F_x̄ = {+√2, −√2}, |·|=2 = [L:Q]' },\n    { id: 'B', label: 'Spec Q[x]/(x³−2)',   blurb: 'L = Q(∛2)',      fiber: ['∛2','ω·∛2','ω²·∛2'], note: 'F_x̄ = {∛2, ω·∛2, ω²·∛2}, |·|=3 = [L:Q] (note: not Galois over Q, but F_x̄ still has 3 points)' },\n    { id: 'C', label: 'Spec Q × Spec Q (trivial deg-2)', blurb: 'L = Q × Q', fiber: ['•','•'], note: 'F_x̄ on the trivial cover X⊔X = a 2-element set with no Gal action (every embedding fixed).' }\n  ];\n  // headers\n  svg.appendChild(el('text', {x:90, y:30, 'font-size':13, fill:'var(--ink)', 'font-weight':600, 'text-anchor':'middle'}, 'FÉt/Spec Q'));\n  svg.appendChild(el('text', {x:360, y:30, 'font-size':13, fill:'var(--ink)', 'font-weight':600, 'text-anchor':'middle'}, 'FinSet'));\n  svg.appendChild(el('text', {x:225, y:30, 'font-size':14, fill:'var(--yellow)', 'text-anchor':'middle', 'font-style':'italic'}, 'F_x̄'));\n  // arrow from category to FinSet\n  svg.appendChild(el('line', {x1:155, y1:26, x2:295, y2:26, stroke:'var(--mute)', 'stroke-width':1.2, 'marker-end':'url(#arr-ff)'}));\n  const defs = el('defs');\n  const mk = el('marker', {id:'arr-ff', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n  mk.appendChild(el('path', {d:'M0,0 L10,5 L0,10 z', fill:'var(--mute)'}));\n  defs.appendChild(mk); svg.appendChild(defs);\n  // cover boxes\n  const fiberLayer = el('g', {}); svg.appendChild(fiberLayer);\n  let activeId = null;\n  covers.forEach((c, i) => {\n    const y = 60 + i*55;\n    const box = el('rect', {x:18, y:y-18, width:170, height:36, rx:6, fill:'var(--panel2)', stroke:'var(--line)', 'stroke-width':1, style:'cursor:pointer'});\n    box.addEventListener('click', () => render(c.id));\n    svg.appendChild(box);\n    const t1 = el('text', {x:103, y:y-3, 'font-size':11, fill:'var(--ink)', 'text-anchor':'middle', style:'pointer-events:none'}, c.label);\n    svg.appendChild(t1);\n    const t2 = el('text', {x:103, y:y+12, 'font-size':10, fill:'var(--mute)', 'text-anchor':'middle', style:'pointer-events:none'}, c.blurb);\n    svg.appendChild(t2);\n  });\n  function render(id){\n    activeId = id;\n    fiberLayer.innerHTML = '';\n    const c = covers.find(x => x.id === id);\n    const idx = covers.findIndex(x => x.id === id);\n    const y0 = 60 + idx*55;\n    // arrow from cover box to fiber\n    fiberLayer.appendChild(el('line', {x1:190, y1:y0, x2:300, y2:y0, stroke:'var(--yellow)', 'stroke-width':1.5, 'marker-end':'url(#arr-ff)'}));\n    // fiber dots\n    const dx = c.fiber.length === 1 ? 0 : 30;\n    const cx = 360, cy = y0;\n    c.fiber.forEach((f, k) => {\n      const x = cx + (k - (c.fiber.length-1)/2) * dx;\n      fiberLayer.appendChild(el('circle', {cx:x, cy:cy, r:5, fill:'var(--yellow)', stroke:'var(--ink)', 'stroke-width':1.2}));\n      fiberLayer.appendChild(el('text', {x:x, y:cy+18, 'font-size':10, fill:'var(--ink)', 'text-anchor':'middle'}, f));\n    });\n    out.textContent = c.note;\n  }\n  render('A');\n})();\n</script>"
+            "widgetId": "w-fg-walk",
+            "title": "Where do the loops lead?",
+            "hint": "choose a cover, then add loops; orange arrows: what $a$ does; violet arrows: what $b$ does; yellow: where the sheet $1$ is now; a cover button starts again",
+            "figure": "walk",
+            "controls": "<div class=\"row\" id=\"fg-k\" role=\"group\" aria-label=\"The cover\"><span class=\"small\">cover</span><button type=\"button\" data-v=\"A\">A</button><button type=\"button\" data-v=\"B\">B</button><button type=\"button\" data-v=\"C\">C</button></div><div class=\"row\" id=\"fg-l\" role=\"group\" aria-label=\"Add a loop\"><span class=\"small\">add</span><button type=\"button\" data-v=\"a\">loop $a$</button><button type=\"button\" data-v=\"b\">loop $b$</button></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fiber-fnctr"
         },
         {
           "type": "raw",
@@ -80,11 +96,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Let $g\\colon Y\\to Z$ be a map between two covers of $X$, so that points over $x$ go to points over $x$. Then $g$ respects the walk: it does not matter whether we first walk and then apply $g$, or the other way round. So a loop $\\gamma$ gives a permutation $\\gamma_Y$ of $F(Y)$ for each cover $Y$, with <p style=\"text-align:center\">$\\displaystyle g(\\gamma_Y(y))=\\gamma_Z(g(y))\\qquad\\text{for all maps }g\\colon Y\\to Z .$</p></p>\n<p>The rule $Y\\mapsto F(Y)$ is called the <strong>fiber functor</strong>. It can be defined over any field. For the base point we need a field that contains all solutions, for example the algebraic closure. A point with coordinates in such a field is called a <strong>geometric point</strong>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -97,36 +113,6 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#etale-pi1\">The étale fundamental group</a> · $\\pi_1^{\\acute{e}t}(X, \\bar{x}) = \\mathrm{Aut}(F_{\\bar{x}})$</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "etale-pi1",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"etale-pi1\">\n<h2>3. $\\pi_1^{\\acute{e}t}(X, \\bar{x}) = \\mathrm{Aut}(F_{\\bar{x}})$</h2>\n<p>The étale fundamental group is defined as\n$$ \\pi_1^{\\acute{e}t}(X, \\bar{x}) \\;:=\\; \\mathrm{Aut}(F_{\\bar{x}}), $$\nthe group of natural automorphisms of the fiber functor. An element $\\sigma$ is the data of a permutation $\\sigma_Y\\in\\mathrm{Sym}(F_{\\bar{x}}(Y))$ for every cover $Y\\to X$, compatibly with morphisms of covers — i.e. for $g\\colon Y\\to Y'$, the square $F_{\\bar{x}}(g)\\circ\\sigma_Y = \\sigma_{Y'}\\circ F_{\\bar{x}}(g)$ commutes.</p>\n\n<p><strong>Topology.</strong> Each $\\mathrm{Sym}(F_{\\bar{x}}(Y))$ is a finite group, and $\\pi_1^{\\acute{e}t}$ embeds into the inverse limit $\\varprojlim_Y \\mathrm{Sym}(F_{\\bar{x}}(Y))$ as $Y$ ranges over $\\mathrm{F\\acute{É}t}/X$. With the inverse-limit topology this makes $\\pi_1^{\\acute{e}t}(X,\\bar{x})$ a <strong>profinite group</strong> — compact, totally disconnected, Hausdorff. Continuous group homomorphisms out of it correspond to compatible families of finite permutations; this is why every cover automatically receives a continuous action.</p>\n\n<p><strong>Grothendieck's main theorem (SGA 1, Exp. V).</strong> The fiber functor lifts to an equivalence of categories\n$$ F_{\\bar{x}}\\colon \\mathrm{F\\acute{E}t}/X \\;\\xrightarrow{\\;\\sim\\;}\\; \\pi_1^{\\acute{e}t}(X,\\bar{x})\\text{-}\\mathrm{FinSet}, $$\nwhere the right-hand side is finite sets with continuous left $\\pi_1^{\\acute{e}t}$-action. Connected covers correspond to transitive actions; under this dictionary, a connected cover $Y\\to X$ of degree $n$ corresponds to a continuous transitive action on an $n$-element set, equivalently an open subgroup $H\\le\\pi_1^{\\acute{e}t}$ of index $n$ (the stabilizer of a chosen point of $F_{\\bar{x}}(Y)$). Universal covers are not schemes in general; they are <em>pro-objects</em> in $\\mathrm{F\\acute{É}t}/X$ — but the profinite group always exists.</p>\n\n<p>The proof-scrubber below walks through the construction of this equivalence: assemble all covers, take a compatible system of fiber points, read off the Galois group, and recover each cover from its $\\pi_1^{\\acute{e}t}$-set.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "etale-fundamental-group-pi1-construct",
-          "params": {
-            "widgetId": "w-pi1-construct",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-pi1-construct\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  MVProofScrubber.init('#w-pi1-construct', {\n    title: \"Building $\\\\pi_1^{\\\\acute{e}t}(X,\\\\bar{x}) = \\\\mathrm{Aut}(F_{\\\\bar{x}})$\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 360 200\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"1. Fix the geometric basepoint\",\n        body: \"Pick a geometric point $\\\\bar{x}\\\\colon \\\\Spec\\\\,\\\\Omega \\\\to X$. This anchors a basepoint in the role of an algebraic-closure embedding; different choices give canonically isomorphic functors but not equal ones.\",\n        svgInner: \"<circle cx='180' cy='130' r='44' fill='none' stroke='var(--blue)' stroke-width='1.6'/><text x='180' y='180' font-size='13' fill='var(--ink)' text-anchor='middle'>X</text><circle cx='220' cy='130' r='6' fill='var(--yellow)' stroke='var(--ink)' stroke-width='1.5'/><text x='240' y='133' font-size='12' fill='var(--mute)'>x̄ : Spec Ω → X</text>\",\n      },\n      {\n        title: \"2. Form the fiber functor\",\n        body: \"For every finite étale cover $Y\\\\to X$ assign the finite set $F_{\\\\bar{x}}(Y) = Y_{\\\\bar{x}}(\\\\Omega)$. This is functorial: a cover map $g\\\\colon Y\\\\to Y'$ goes to a set map of fibers.\",\n        svgInner: \"<rect x='30' y='80' width='110' height='80' rx='8' fill='var(--panel2)' stroke='var(--line)'/><text x='85' y='110' text-anchor='middle' font-size='11' fill='var(--ink)'>FÉt/X</text><text x='85' y='128' text-anchor='middle' font-size='10' fill='var(--mute)'>covers Y→X</text><rect x='220' y='80' width='110' height='80' rx='8' fill='var(--panel2)' stroke='var(--line)'/><text x='275' y='110' text-anchor='middle' font-size='11' fill='var(--ink)'>FinSet</text><text x='275' y='128' text-anchor='middle' font-size='10' fill='var(--mute)'>finite sets</text><line x1='148' y1='120' x2='212' y2='120' stroke='var(--yellow)' stroke-width='1.6' marker-end='url(#arr-pi1)'/><text x='180' y='110' text-anchor='middle' font-size='12' fill='var(--yellow)' font-style='italic'>F_x̄</text><defs><marker id='arr-pi1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--yellow)'/></marker></defs>\",\n      },\n      {\n        title: \"3. Compatible permutations of fibers\",\n        body: \"An element $\\\\sigma\\\\in\\\\mathrm{Aut}(F_{\\\\bar{x}})$ is a system $(\\\\sigma_Y)$ of permutations of $F_{\\\\bar{x}}(Y)$, one per cover, commuting with the maps $F_{\\\\bar{x}}(g)$ for every $g\\\\colon Y\\\\to Y'$. Naturality.\",\n        svgInner: \"<circle cx='90' cy='80' r='4' fill='var(--yellow)'/><circle cx='130' cy='80' r='4' fill='var(--yellow)'/><circle cx='90' cy='160' r='4' fill='var(--cyan)'/><circle cx='130' cy='160' r='4' fill='var(--cyan)'/><circle cx='170' cy='160' r='4' fill='var(--cyan)'/><text x='110' y='65' font-size='10' fill='var(--mute)' text-anchor='middle'>F(Y)</text><text x='130' y='185' font-size='10' fill='var(--mute)' text-anchor='middle'>F(Y′)</text><line x1='90' y1='86' x2='90' y2='154' stroke='var(--mute)' stroke-dasharray='3 3'/><line x1='130' y1='86' x2='130' y2='154' stroke='var(--mute)' stroke-dasharray='3 3'/><path d='M 90 75 Q 110 55 130 75' fill='none' stroke='var(--pink)' stroke-width='1.5' marker-end='url(#arr-pi1b)'/><path d='M 90 165 Q 110 175 130 165' fill='none' stroke='var(--pink)' stroke-width='1.5' marker-end='url(#arr-pi1b)'/><text x='225' y='80' font-size='10' fill='var(--pink)'>σ_Y permutes F(Y)</text><text x='225' y='160' font-size='10' fill='var(--pink)'>σ_Y′ permutes F(Y′)</text><defs><marker id='arr-pi1b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--pink)'/></marker></defs>\",\n      },\n      {\n        title: \"4. Profinite topology\",\n        body: \"Each $\\\\mathrm{Sym}(F_{\\\\bar{x}}(Y))$ is finite. The collection of $(\\\\sigma_Y)$ defines a closed subgroup of $\\\\prod_Y \\\\mathrm{Sym}(F_{\\\\bar{x}}(Y))$. With the inverse-limit topology, $\\\\pi_1^{\\\\acute{e}t}(X,\\\\bar{x})$ is profinite — compact, totally disconnected.\",\n        svgInner: \"<text x='180' y='80' text-anchor='middle' font-size='12' fill='var(--ink)'>π₁^ét(X, x̄)  =  lim Sym(F_x̄(Y))</text><text x='180' y='100' text-anchor='middle' font-size='10' fill='var(--mute)'>over all covers Y → X</text><text x='180' y='150' text-anchor='middle' font-size='12' fill='var(--yellow)' font-weight='600'>profinite group</text>\",\n      },\n      {\n        title: \"5. Equivalence of categories\",\n        body: \"Grothendieck: $F_{\\\\bar{x}}\\\\colon \\\\mathrm{F\\\\acute{E}t}/X \\\\xrightarrow{\\\\;\\\\sim\\\\;} \\\\pi_1^{\\\\acute{e}t}(X,\\\\bar{x})\\\\text{-FinSet}$. Connected covers ↔ transitive actions ↔ open subgroups (via stabilizers). Galois (= regular) covers ↔ open <em>normal</em> subgroups.\",\n        svgInner: \"<rect x='25' y='80' width='120' height='80' rx='8' fill='var(--panel2)' stroke='var(--line)'/><text x='85' y='115' text-anchor='middle' font-size='11' fill='var(--ink)'>FÉt/X</text><text x='85' y='135' text-anchor='middle' font-size='10' fill='var(--mute)'>covers</text><rect x='215' y='80' width='130' height='80' rx='8' fill='var(--panel2)' stroke='var(--line)'/><text x='280' y='110' text-anchor='middle' font-size='11' fill='var(--ink)'>π₁^ét-FinSet</text><text x='280' y='128' text-anchor='middle' font-size='10' fill='var(--mute)'>continuous</text><text x='280' y='142' text-anchor='middle' font-size='10' fill='var(--mute)'>finite G-sets</text><line x1='150' y1='120' x2='210' y2='120' stroke='var(--yellow)' stroke-width='1.8' marker-end='url(#arr-pi1c)'/><text x='180' y='110' text-anchor='middle' font-size='13' fill='var(--yellow)' font-style='italic'>≃</text><defs><marker id='arr-pi1c' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--yellow)'/></marker></defs>\",\n      },\n      {\n        title: \"6. Read off subgroups\",\n        body: \"Connected cover of degree $n$ ↔ open subgroup $H\\\\le\\\\pi_1^{\\\\acute{e}t}$ of index $n$ (stabilizer of a fiber point). Conjugate subgroups give isomorphic covers. Galois covers correspond to <em>normal</em> $H$, with deck group $\\\\pi_1^{\\\\acute{e}t}/H$.\",\n        svgInner: \"<text x='180' y='80' text-anchor='middle' font-size='12' fill='var(--ink)'>connected cover of deg n  ⇄  open H ≤ π₁ of index n</text><text x='180' y='130' text-anchor='middle' font-size='12' fill='var(--ink)'>Galois cover  ⇄  open H ◁ π₁</text><text x='180' y='170' text-anchor='middle' font-size='11' fill='var(--mute)'>deck group = π₁ / H</text>\",\n      },\n    ],\n  });\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pi1-construct"
-        },
-        {
-          "type": "raw",
           "html": "\n"
         },
         {
@@ -135,7 +121,51 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#etale-pi1\">The étale fundamental group</a> · The étale fundamental group</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "etale-pi1",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"etale-pi1\">\n<h2>3. The group without loops</h2>\n<p>Now Alexander Grothendieck turns the idea around. We forget the loops and keep only what they do.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $X$ be connected, with a geometric point $x$. An element of the <strong>étale fundamental group</strong> $\\pi_1^{\\text{ét}}(X,x)$ is a choice of a permutation $\\sigma_Y$ of $F(Y)$ for each finite étale cover $Y$, so that $g\\circ\\sigma_Y=\\sigma_Z\\circ g$ for all maps $g\\colon Y\\to Z$ of covers.</div>\n<p>We compute it for $X=\\mathbb C\\setminus\\{0\\}$. The connected covers are $y^n=x$ for $n=1,2,3,\\dots$ A permutation that is compatible with all maps of the cover to itself is a turn by $k_n$ places, for a $k_n$ modulo $n$. If $m$ divides $n$, there is a map from the cover with $n$ sheets to the one with $m$ sheets: $y\\mapsto y^{n/m}$. So we need $k_n=k_m$ modulo $m$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sheet-planes",
+          "params": {
+            "widgetId": "w-fg-clocks",
+            "title": "Which positions belong together?",
+            "hint": "choose a position for each of the covers with $4$, $6$ and $12$ sheets; green: it fits the position on $12$ sheets; pink: it does not fit",
+            "figure": "clocks",
+            "controls": "<div class=\"row\"><label for=\"fg-a\">$4$ sheets</label><input id=\"fg-a\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The position on 4 sheets\"><span id=\"fg-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fg-b\">$6$ sheets</label><input id=\"fg-b\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The position on 6 sheets\"><span id=\"fg-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fg-c\">$12$ sheets</label><input id=\"fg-c\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The position on 12 sheets\"><span id=\"fg-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A compatible choice of $k_n$ modulo $n$ for all $n$ is an element of the group $\\widehat{\\mathbb Z}$. Each whole number $k$ gives such a choice, namely $k$ itself modulo $n$. This is the loop that goes around $k$ times. But there are more. By the <a href=\"./algebra.html\">Chinese remainder theorem</a> we may choose the powers of each prime on their own: for example $1$ modulo all powers of $2$, and $0$ modulo all odd numbers. No whole number does this. So <p style=\"text-align:center\">$\\displaystyle \\pi_1^{\\text{ét}}(\\mathbb C\\setminus\\{0\\})=\\widehat{\\mathbb Z}=\\prod_p\\mathbb Z_p ,$</p> with the <a href=\"./p-adic-numbers.html\">p-adic whole numbers</a> $\\mathbb Z_p$.</p>\n<p>In general the group is the limit of finite groups. Such groups are called <strong>profinite</strong>. A homomorphism to a finite group is called continuous if it only looks at finitely many covers.</p>\n<div class=\"ok\"><strong>Theorem (Grothendieck, SGA 1, 1961).</strong> The finite étale covers of $X$ are the same as the finite sets on which $\\pi_1^{\\text{ét}}(X,x)$ acts continuously. Connected covers belong to sets with a single orbit.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -148,11 +178,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#spec-field-galois\">The étale fundamental group</a> · $\\pi_1^{\\acute{e}t}(\\Spec\\,k) = \\Gal(\\bar{k}/k)$</div>\n    <div><a href=\"./etale-fundamental-group.html#comparison-topological\">The étale fundamental group</a> · Comparison with topological $\\pi_1$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#comparison-topological\">The étale fundamental group</a> · Étale and topological fundamental group</div>\n    <div><a href=\"./etale-fundamental-group.html#spec-field-galois\">The étale fundamental group</a> · Galois groups as fundamental groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -161,20 +199,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spec-field-galois\">\n<h2>4. $\\pi_1^{\\acute{e}t}(\\Spec\\,k) = \\Gal(\\bar{k}/k)$</h2>\n<p>The single most important worked example. Take $X = \\Spec\\,k$ for $k$ a field, and choose $\\bar{x} = \\Spec\\,k^{\\mathrm{sep}}$ as a geometric point (we use the separable closure rather than the full algebraic closure — they agree in characteristic 0 and for perfect fields). Then:\n$$ \\pi_1^{\\acute{e}t}(\\Spec\\,k, \\bar{x}) \\;\\cong\\; \\Gal(k^{\\mathrm{sep}}/k), $$\nthe absolute Galois group of $k$, viewed with its profinite topology as $\\varprojlim_{L/k\\text{ finite Galois}}\\Gal(L/k)$.</p>\n\n<p><strong>Why this works.</strong> A finite étale cover of $\\Spec\\,k$ is, by definition unwound, a finite étale $k$-algebra $A$. By the structure theorem, $A\\cong \\prod_i L_i$ where each $L_i/k$ is a finite separable extension. So a connected cover is exactly $\\Spec\\,L$ for a finite separable extension $L/k$. The fiber functor at $\\bar{x}$ sends $\\Spec\\,L$ to $\\Hom_{k\\text{-alg}}(L, k^{\\mathrm{sep}})$ — a finite set of size $[L:k]$ on which $\\Gal(k^{\\mathrm{sep}}/k)$ acts continuously by post-composition. This action is transitive (any two embeddings differ by a Galois element), so the connected covers correspond to open subgroups; under the dictionary, a connected cover of degree $n$ ↔ an open subgroup of index $n$ ↔ a finite separable extension $L\\subset k^{\\mathrm{sep}}$ with $[L:k]=n$. That is exactly the classical Galois correspondence.</p>\n\n<p>Conversely, every continuous transitive action of $\\Gal(k^{\\mathrm{sep}}/k)$ on a finite set arises from a unique (up to iso) finite separable $k$-algebra. So Grothendieck's equivalence collapses to the textbook fundamental theorem of Galois theory:\n$$ \\{\\text{finite separable }L/k\\} \\;\\xleftrightarrow{\\;1{:}1\\;}\\; \\{\\text{open subgroups of }\\Gal(k^{\\mathrm{sep}}/k)\\}. $$</p>\n\n<p><strong>Worked example.</strong> $\\pi_1^{\\acute{e}t}(\\Spec\\,\\mathbb{R}) = \\Gal(\\mathbb{C}/\\mathbb{R}) = \\mathbb{Z}/2$, generated by complex conjugation. Connected covers: only $\\Spec\\,\\mathbb{R}$ (trivial, $H = \\pi_1$, index 1) and $\\Spec\\,\\mathbb{C}$ ($H = 1$, index 2). Disconnected covers: products of these. There are no other finite étale extensions of $\\mathbb{R}$ — checked directly against the corresponding subgroup lattice $\\{1\\}\\subset\\mathbb{Z}/2$.</p>\n\n"
+          "html": "<section id=\"spec-field-galois\">\n<h2>4. A point can have a large group</h2>\n<p>Let $k$ be a field, and let $X=\\operatorname{Spec}k$. As a space this is a single point. Its connected covers are the finite separable field extensions $L$ of $k$. The fiber of $L$ is the set of all maps from $L$ to the algebraic closure. If $L=k(\\alpha)$, such a map is given by the image of $\\alpha$. So the fiber is the set of roots of the minimal polynomial of $\\alpha$.</p>\n<p>We look at $x^4-2$ over $\\mathbb Q$ with the roots $\\alpha=\\sqrt[4]2$, $i\\alpha$, $-\\alpha$ and $-i\\alpha$. All symmetries of the roots that respect sums and products come from two of them: a turn with $\\alpha\\mapsto i\\alpha$, $i\\mapsto i$ and a flip with $\\alpha\\mapsto\\alpha$, $i\\mapsto-i$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "etale-fundamental-group-galois-equiv",
+          "slug": "sheet-planes",
           "params": {
-            "widgetId": "w-galois-equiv",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-galois-equiv\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  MVProofScrubber.init('#w-galois-equiv', {\n    title: \"From Grothendieck's equivalence to classical Galois theory\",\n    hint: \"drag the slider to walk through the chain\",\n    viewBox: \"0 0 380 200\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"1. Start: étale covers of Spec k\",\n        body: \"Take $X = \\\\Spec\\\\,k$, $\\\\bar{x} = \\\\Spec\\\\,k^{\\\\mathrm{sep}}$. A finite étale cover is $\\\\Spec\\\\,A$ for a finite étale $k$-algebra $A$.\",\n        svgInner: \"<rect x='80' y='80' width='200' height='40' rx='6' fill='var(--panel2)' stroke='var(--line)'/><text x='180' y='105' text-anchor='middle' font-size='12' fill='var(--ink)'>FÉt / Spec k</text><text x='180' y='150' text-anchor='middle' font-size='11' fill='var(--mute)'>Spec A → Spec k, A finite étale k-algebra</text>\",\n      },\n      {\n        title: \"2. Decompose: A = ∏ L_i\",\n        body: \"Structure theorem for finite étale algebras: $A \\\\cong \\\\prod_i L_i$ with each $L_i/k$ a finite <em>separable</em> field extension. So connected covers are $\\\\Spec\\\\,L$ for finite separable $L/k$.\",\n        svgInner: \"<text x='190' y='60' text-anchor='middle' font-size='13' fill='var(--ink)'>A  ≅  L₁ × L₂ × ⋯ × Lᵣ</text><text x='190' y='100' text-anchor='middle' font-size='11' fill='var(--mute)'>(structure theorem)</text><text x='190' y='130' text-anchor='middle' font-size='12' fill='var(--yellow)'>connected ⇔ A is a single field</text>\",\n      },\n      {\n        title: \"3. Fiber = embeddings into k^sep\",\n        body: \"$F_{\\\\bar{x}}(\\\\Spec\\\\,L) = \\\\Hom_{k\\\\text{-alg}}(L, k^{\\\\mathrm{sep}})$. By the primitive-element theorem, this set has size $[L:k]$.\",\n        svgInner: \"<text x='190' y='70' text-anchor='middle' font-size='12' fill='var(--ink)'>F_x̄(Spec L) = Hom_{k-alg}(L, k^sep)</text><text x='190' y='110' text-anchor='middle' font-size='12' fill='var(--ink)'>|F_x̄(Spec L)| = [L : k]</text>\",\n      },\n      {\n        title: \"4. Gal acts on embeddings\",\n        body: \"Any $\\\\sigma\\\\in\\\\Gal(k^{\\\\mathrm{sep}}/k)$ acts on $\\\\Hom_{k}(L, k^{\\\\mathrm{sep}})$ by post-composition: $(\\\\sigma\\\\cdot\\\\iota)(x) = \\\\sigma(\\\\iota(x))$. The action is continuous and transitive on each $\\\\Hom(L, k^{\\\\mathrm{sep}})$.\",\n        svgInner: \"<text x='190' y='60' text-anchor='middle' font-size='12' fill='var(--ink)'>σ ∈ Gal(k^sep / k) :  ι  ↦  σ ∘ ι</text><circle cx='100' cy='130' r='5' fill='var(--yellow)'/><circle cx='150' cy='130' r='5' fill='var(--yellow)'/><circle cx='200' cy='130' r='5' fill='var(--yellow)'/><circle cx='250' cy='130' r='5' fill='var(--yellow)'/><path d='M 100 130 Q 125 110 150 130' fill='none' stroke='var(--pink)' stroke-width='1.4' marker-end='url(#arr-gal)'/><path d='M 150 130 Q 175 110 200 130' fill='none' stroke='var(--pink)' stroke-width='1.4' marker-end='url(#arr-gal)'/><path d='M 200 130 Q 225 110 250 130' fill='none' stroke='var(--pink)' stroke-width='1.4' marker-end='url(#arr-gal)'/><text x='180' y='160' text-anchor='middle' font-size='10' fill='var(--mute)'>transitive action on embeddings</text><defs><marker id='arr-gal' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--pink)'/></marker></defs>\",\n      },\n      {\n        title: \"5. Subgroups ↔ subfields\",\n        body: \"Open subgroup $H = \\\\mathrm{stab}(\\\\iota_0)\\\\le\\\\Gal(k^{\\\\mathrm{sep}}/k)$ corresponds to the fixed-field $L = (k^{\\\\mathrm{sep}})^H$. This is the classical Galois correspondence.\",\n        svgInner: \"<text x='190' y='60' text-anchor='middle' font-size='12' fill='var(--ink)'>{open H ≤ Gal(k^sep/k)}</text><text x='190' y='80' text-anchor='middle' font-size='14' fill='var(--mute)'>↕ ↕</text><text x='190' y='110' text-anchor='middle' font-size='12' fill='var(--ink)'>{finite separable L ⊂ k^sep}</text><text x='190' y='150' text-anchor='middle' font-size='11' fill='var(--mute)'>H ↦ (k^sep)^H · L ↦ Gal(k^sep/L)</text>\",\n      },\n      {\n        title: \"6. Conclusion\",\n        body: \"Combining: $\\\\pi_1^{\\\\acute{e}t}(\\\\Spec\\\\,k,\\\\bar{x}) \\\\cong \\\\Gal(k^{\\\\mathrm{sep}}/k)$, and Grothendieck's equivalence specializes to classical Galois theory. Galois (regular) covers correspond to <em>normal</em> open subgroups, i.e. Galois extensions $L/k$.\",\n        svgInner: \"<text x='190' y='90' text-anchor='middle' font-size='15' fill='var(--yellow)' font-weight='600'>π₁^ét(Spec k, x̄) ≅ Gal(k^sep / k)</text><text x='190' y='140' text-anchor='middle' font-size='11' fill='var(--mute)'>Grothendieck's Galois theory contains classical Galois theory</text>\",\n      },\n    ],\n  });\n})();\n</script>"
+            "widgetId": "w-fg-square",
+            "title": "Which symmetries do the roots have?",
+            "hint": "press the buttons to move the roots; yellow: the root $\\alpha$; blue: the other three",
+            "figure": "square",
+            "controls": "<div class=\"row\" id=\"fg-g\" role=\"group\" aria-label=\"Move the roots\"><span class=\"small\">move</span><button type=\"button\" data-v=\"r\">turn</button><button type=\"button\" data-v=\"s\">flip</button></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-galois-equiv"
         },
         {
           "type": "raw",
@@ -182,11 +222,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#solvable\">Fundamental theorem of Galois theory</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $k$ be a perfect field, for example one of characteristic $0$, with the algebraic closure $\\bar k$. Then <p style=\"text-align:center\">$\\displaystyle \\pi_1^{\\text{ét}}(\\operatorname{Spec}k)=\\operatorname{Gal}(\\bar k/k) .$</p></div>\n<p>So the theorem of section 3 contains the <a href=\"./galois.html\">main theorem of Galois theory</a>. The two theories, coverings and Galois theory, are one theory. A field extension is a cover of a point, and its Galois group is the group of the cover.</p>\n<p>The group $\\operatorname{Gal}(\\overline{\\mathbb Q}/\\mathbb Q)$ is one of the main objects of number theory. In contrast to $\\widehat{\\mathbb Z}$ we cannot write it down. We do not even know if every finite group is a quotient of it.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -199,11 +239,23 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#frobenius-and-pi1\">The étale fundamental group</a> · Frobenius generates $\\pi_1^{\\acute{e}t}(\\Spec\\,\\mathbb{F}_q)$</div>\n    <div><a href=\"./perfectoid-spaces.html#galois\">Perfectoid spaces</a> · Fontaine–Wintenberger theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#solvable\">Fundamental theorem of Galois theory</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#frobenius-and-pi1\">The étale fundamental group</a> · The Frobenius map as a loop</div>\n    <div><a href=\"./perfectoid-spaces.html#galois\">Perfectoid spaces</a> · Fontaine–Wintenberger theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -212,32 +264,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"frobenius-and-pi1\">\n<h2>5. Frobenius generates $\\pi_1^{\\acute{e}t}(\\Spec\\,\\mathbb{F}_q)$</h2>\n<p>The cleanest non-trivial étale fundamental group. Take $k = \\mathbb{F}_q$, $q = p^r$. The separable closure $\\overline{\\mathbb{F}_q} = \\bigcup_{n\\ge 1}\\mathbb{F}_{q^n}$ is the union of all finite extensions, each $\\mathbb{F}_{q^n}/\\mathbb{F}_q$ is Galois with cyclic Galois group of order $n$, and the Galois group is generated by the <strong>Frobenius automorphism</strong>\n$$\\mathrm{Frob}_q \\colon \\overline{\\mathbb{F}_q} \\to \\overline{\\mathbb{F}_q}, \\qquad x\\mapsto x^q.$$\nPassing to the inverse limit:\n$$ \\pi_1^{\\acute{e}t}(\\Spec\\,\\mathbb{F}_q) \\;=\\; \\Gal(\\overline{\\mathbb{F}_q}/\\mathbb{F}_q) \\;=\\; \\varprojlim_n \\mathbb{Z}/n \\;=\\; \\hat{\\mathbb{Z}}, $$\ntopologically generated by $\\mathrm{Frob}_q$.</p>\n\n<p><strong>What this group looks like.</strong> $\\hat{\\mathbb{Z}} = \\prod_{\\ell\\text{ prime}}\\mathbb{Z}_\\ell$ is the profinite completion of $\\mathbb{Z}$. Continuous homomorphisms $\\hat{\\mathbb{Z}}\\to G$ to a finite group $G$ correspond to elements of $G$ (the image of the topological generator $\\mathrm{Frob}_q$). So a finite étale cover of $\\Spec\\,\\mathbb{F}_q$ of degree $n$ is the data of a permutation of an $n$-element set — namely, the action of $\\mathrm{Frob}_q$ on the fiber. Connected covers correspond to single-cycle permutations: $\\Spec\\,\\mathbb{F}_{q^n}\\to\\Spec\\,\\mathbb{F}_q$ is the unique connected cover of degree $n$, and $\\mathrm{Frob}_q$ acts on its $n$-point fiber as an $n$-cycle.</p>\n\n<p>This is the structural reason that varieties over $\\mathbb{F}_q$ are tractable: <em>all</em> étale-cover information is summarized by the action of a single element. The same picture, scaled up, drives the Lefschetz trace formula in étale cohomology — point counts of $X(\\mathbb{F}_{q^n})$ are traces of $\\mathrm{Frob}_q^n$.</p>\n\n<p>The clock below shows the cyclic group $\\mathbb{Z}/n$ — the Galois group of the unique connected degree-$n$ cover $\\Spec\\,\\mathbb{F}_{q^n}\\to\\Spec\\,\\mathbb{F}_q$. The \"multiplication by $a$\" map plays the role of $\\mathrm{Frob}_q^a$ on the $n$-point fiber: when $\\gcd(a,n)=1$, $\\mathrm{Frob}_q^a$ still generates the cyclic group (the cover is still connected); when $\\gcd(a,n)>1$, the $a$-th iterate fixes a proper subgroup — the orbits collapse, mirroring how the cover decomposes when restricted to an intermediate $\\mathbb{F}_{q^d}$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "etale-fundamental-group-frob-clock",
-          "params": {
-            "widgetId": "w-frob-clock",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-frob-clock\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVModularArithmeticClock) return;\n  MVModularArithmeticClock.init('#w-frob-clock', {\n    kind: \"multiplication\",\n    title: \"Frobenius on the fiber over Spec F_q\",\n    hint: \"n = degree of cover, a = power of Frobenius\",\n    params: {n: 7, a: 1},\n  });\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-frob-clock"
+          "html": "<section id=\"frobenius-and-pi1\">\n<h2>5. The loop of a prime number</h2>\n<p>For a finite field $\\mathbb F_q$ there is exactly one extension of each degree $n$, the field $\\mathbb F_{q^n}$. Its Galois group is cyclic of order $n$ and consists of the powers of <p style=\"text-align:center\">$\\displaystyle \\mathrm{Frob}(x)=x^q .$</p> So $\\pi_1^{\\text{ét}}(\\operatorname{Spec}\\mathbb F_q)=\\widehat{\\mathbb Z}$. This is the same group as for the plane without $0$. A finite field looks like a circle, and the Frobenius map is the loop that goes around once.</p>\n<p>Now take the whole numbers. A polynomial like $x^3-2$ gives a cover of $\\operatorname{Spec}\\mathbb Z$, but only outside of the primes for which two roots become equal. Each other prime $p$ is a small circle in this space. If we go around it, the three roots modulo $p$ are permuted. A root that lies in $\\mathbb F_p$ stays fixed, because $x^p=x$ for $x\\in\\mathbb F_p$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The slider $n$ picks the cover $\\Spec\\,\\mathbb{F}_{q^n}\\to\\Spec\\,\\mathbb{F}_q$; $a$ picks an element $\\mathrm{Frob}_q^a\\in\\hat{\\mathbb{Z}}/n\\mathbb{Z}=\\mathbb{Z}/n$. The cover is connected iff $a$ generates $\\mathbb{Z}/n$, i.e. $\\gcd(a,n)=1$ — exactly when $\\mathrm{Frob}_q^a$ permutes the $n$-point fiber as a single cycle.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sheet-planes",
+          "params": {
+            "widgetId": "w-fg-frob",
+            "title": "How does the Frobenius map move the roots?",
+            "hint": "choose a polynomial and a prime $p$; full disks: the roots in $\\mathbb F_p$; empty disks: roots in a larger field; yellow arrows: $x\\mapsto x^p$; pink: two roots are equal",
+            "figure": "frob",
+            "controls": "<div class=\"row\" id=\"fg-f\" role=\"group\" aria-label=\"The polynomial\"><button type=\"button\" data-v=\"u\">$x^3-2$</button><button type=\"button\" data-v=\"v\">$x^3-x-1$</button><button type=\"button\" data-v=\"w\">$x^3-3x+1$</button></div><div class=\"row\"><label for=\"fg-p\">$p$</label><input id=\"fg-p\" type=\"range\" min=\"0\" max=\"14\" step=\"1\" value=\"2\" aria-label=\"The prime p\"><span id=\"fg-p-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $x^3-2$ all three kinds of permutations appear, and the group has $6$ elements. For $x^3-3x+1$ only $3$ elements appear. By the <a href=\"./frobenius-and-reciprocity.html#chebotarev\">theorem of Chebotarev</a> every element of the Galois group belongs to infinitely many primes. So we can guess the group from a table of primes.</p>\n<p>And what is the group of $\\operatorname{Spec}\\mathbb Z$ itself, if no prime is left out? Hermann Minkowski proved in 1891 that every number field different from $\\mathbb Q$ has a prime at which roots become equal. So $\\operatorname{Spec}\\mathbb Z$ has no connected cover except itself, and <p style=\"text-align:center\">$\\displaystyle \\pi_1^{\\text{ét}}(\\operatorname{Spec}\\mathbb Z)=1 .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./frobenius-and-reciprocity.html#frobenius\">Frobenius elements</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -246,7 +304,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -255,20 +321,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"comparison-topological\">\n<h2>6. Comparison with topological $\\pi_1$</h2>\n<p>Over $\\mathbb{C}$ we have two fundamental groups available — the topological $\\pi_1^{\\mathrm{top}}(X(\\mathbb{C}), x)$ from algebraic topology, and the étale $\\pi_1^{\\acute{e}t}(X, \\bar{x})$ from §3. Riemann's existence theorem links them:\n$$ \\pi_1^{\\acute{e}t}(X, \\bar{x}) \\;\\cong\\; \\widehat{\\pi_1^{\\mathrm{top}}(X(\\mathbb{C}), x)} \\;=\\; \\varprojlim_{N\\triangleleft\\pi_1^{\\mathrm{top}},\\,[\\pi_1^{\\mathrm{top}}:N]<\\infty} \\pi_1^{\\mathrm{top}}/N, $$\nthe <strong>profinite completion</strong> of the topological $\\pi_1$.</p>\n\n<p><strong>Why.</strong> A finite topological cover of $X(\\mathbb{C})$ corresponds to a subgroup of finite index in $\\pi_1^{\\mathrm{top}}$. By Riemann's existence theorem (<a href=\"./complex-analysis.html#analytic-continuation\" data-auto-inline-link=\"1\" data-concept-id=\"analytic-continuation\" data-blurb=\"The identity theorem lets a holomorphic germ extend uniquely along paths; loops around branch points produce monodromy, and $\\log z$ or $\\sqrt z$ live naturally on a Riemann surface rather than $\\mathbb{C}\\setminus\\{0\\}$.\">analytic continuation</a> of regular maps along finite topological covers gives algebraic structure), every such finite topological cover is the analytification of a finite étale cover of $X$, and conversely. So the two categories of finite covers — étale-algebraic and finite-topological — agree, and finite quotients of $\\pi_1^{\\mathrm{top}}$ match finite quotients of $\\pi_1^{\\acute{e}t}$.</p>\n\n<p><strong>Examples.</strong> $X = \\mathbb{G}_m = \\mathbb{A}^1\\setminus\\{0\\}$ over $\\mathbb{C}$: topologically $\\mathbb{C}^\\times \\simeq S^1$, so $\\pi_1^{\\mathrm{top}} = \\mathbb{Z}$, and $\\pi_1^{\\acute{e}t}(\\mathbb{G}_{m,\\mathbb{C}}) = \\hat{\\mathbb{Z}}$. The connected degree-$n$ étale cover is $\\mathbb{G}_m \\to \\mathbb{G}_m$, $z\\mapsto z^n$ — exactly the algebraic incarnation of the $n$-fold cover $S^1\\to S^1$. For an elliptic curve $E$ over $\\mathbb{C}$, $\\pi_1^{\\mathrm{top}}(E(\\mathbb{C})) = \\mathbb{Z}^2$, so $\\pi_1^{\\acute{e}t}(E_{\\mathbb{C}}) = \\hat{\\mathbb{Z}}^2$, and connected finite étale covers correspond to <em>arbitrary</em> finite-index subgroups of $\\hat{\\mathbb{Z}}^2$. The multiplication-by-$n$ map $[n]\\colon E\\to E$ is the cover attached to $n\\hat{\\mathbb{Z}}^2$ and has degree $n^2$; cyclic isogenies $E \\to E/\\langle P\\rangle$ for $P$ an $n$-torsion point are also étale, but only of degree $n$ (their corresponding subgroup is index $n$, not $n^2$). Cover degree equals subgroup index — together these recover the Tate-module data.</p>\n\n<p><strong>What goes wrong in characteristic $p$.</strong> In positive characteristic, $\\pi_1^{\\acute{e}t}$ is sensitive to wild ramification — Artin–Schreier covers $y^p - y = f$ are étale but have no characteristic-zero analogue, so $\\pi_1^{\\acute{e}t}(\\mathbb{A}^1_{\\mathbb{F}_p}) \\neq \\{1\\}$ even though $\\mathbb{A}^1_{\\mathbb{C}}$ is simply connected (in both senses). Comparison only makes the étale side equal a profinite completion in characteristic 0, or after passing to <em>tame</em> quotients in $\\mathrm{char}\\,p$.</p>\n\n"
+          "html": "<section id=\"comparison-topological\">\n<h2>6. What does the group remember?</h2>\n<p>Let $X$ be a connected variety over $\\mathbb C$, and let $\\pi_1(X)$ be the usual <a href=\"./algebraic-topology.html#pi1\">fundamental group</a>. By Riemann's existence theorem the finite covers are the same on both sides. So $\\pi_1^{\\text{ét}}(X)$ is the limit of all finite quotients of $\\pi_1(X)$. This limit is called the <strong>profinite completion</strong>. We test it on a torus $\\mathbb C/\\mathbb Z^2$, an <a href=\"./elliptic-curves.html#complex\">elliptic curve</a>. Here $\\pi_1=\\mathbb Z^2$, and a cover with $n$ sheets is a smaller grid $\\Lambda$ with $n$ elements in $\\mathbb Z^2/\\Lambda$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "etale-fundamental-group-cmp-square",
+          "slug": "sheet-planes",
           "params": {
-            "widgetId": "w-cmp-square",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-cmp-square\">\n  <div class=\"hd\"><div class=\"ttl\">The comparison square — click any vertex or edge</div><div class=\"hint\">$\\pi_1^{\\mathrm{top}}\\to\\hat{\\pi_1^{\\mathrm{top}}} = \\pi_1^{\\acute{e}t}$</div></div>\n  <svg id=\"svg-cmp-square\" viewBox=\"0 0 460 280\" width=\"460\" height=\"280\" role=\"img\" aria-label=\"Comparison square between topological and étale fundamental groups.\">\n    <title>Comparison square: topological pi_1, finite covers, etale pi_1</title>\n  </svg>\n  <div class=\"readout\" id=\"ro-cmp-square\">click any node or arrow to read its role.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-cmp-square');\n  const out = document.getElementById('ro-cmp-square');\n  if(!svg || !out) return;\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(tag, attrs, text){\n    const e = document.createElementNS(NS, tag);\n    for(const k in attrs) e.setAttribute(k, attrs[k]);\n    if(text != null) e.textContent = text;\n    return e;\n  }\n  // marker\n  const defs = el('defs', {});\n  const mk = el('marker', {id:'arr-cmp', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n  mk.appendChild(el('path', {d:'M0,0 L10,5 L0,10 z', fill:'var(--mute)'}));\n  defs.appendChild(mk);\n  svg.appendChild(defs);\n  // Four vertices of the square\n  const verts = [\n    {id:'tl', x:130, y:80,  label:'π₁^top(X(ℂ), x)',  role:'topological fundamental group of the underlying complex manifold X(ℂ); generally an abstract (non-profinite) finitely-presented group, e.g. ℤ for ℂ^×, ℤ² for an elliptic curve.'},\n    {id:'tr', x:340, y:80,  label:'π₁^ét(X, x̄)',     role:'étale fundamental group: profinite, encodes finite étale covers via Aut(F_x̄). For X smooth over ℂ, equal to the profinite completion of the top row.'},\n    {id:'bl', x:130, y:200, label:'finite covers (top)', role:'category of finite topological covering spaces of X(ℂ). Each such cover corresponds to a finite-index subgroup of π₁^top.'},\n    {id:'br', x:340, y:200, label:'finite étale covers', role:'category FÉt/X of finite étale covers of the scheme X. By Riemann existence, this category is equivalent to the bottom-left.'},\n  ];\n  // edges\n  const edges = [\n    {id:'top',   from:'tl', to:'tr', dy:-22, label:'profinite completion', role:'every finite quotient of π₁^top is a finite quotient of π₁^ét and vice versa — the canonical map G ↦ Ĝ identifies them after passing to finite quotients.'},\n    {id:'left',  from:'tl', to:'bl', dx:-44, label:'classify by H',         role:'Galois correspondence for topological covers: (connected cover, basepoint) ↔ subgroup H ≤ π₁^top of finite index.'},\n    {id:'right', from:'tr', to:'br', dx:36,  label:'Grothendieck',          role:'Grothendieck Galois theory: FÉt/X ≃ π₁^ét-FinSet. Connected cover of degree n ↔ open subgroup of index n.'},\n    {id:'bot',   from:'bl', to:'br', dy:24,  label:'Riemann existence',     role:'Riemann existence theorem: every finite topological cover of X(ℂ) underlies a unique finite étale cover of the scheme X (in characteristic 0).'},\n  ];\n  function find(id){ return verts.find(v => v.id === id); }\n  // draw edges\n  edges.forEach(e => {\n    const a = find(e.from), b = find(e.to);\n    const isHoriz = a.y === b.y;\n    const x1 = a.x + (b.x>a.x ? 70 : (b.x<a.x ? -70 : 0));\n    const y1 = a.y + (b.y>a.y ? 22 : (b.y<a.y ? -22 : 0));\n    const x2 = b.x - (b.x>a.x ? 70 : (b.x<a.x ? -70 : 0));\n    const y2 = b.y - (b.y>a.y ? 22 : (b.y<a.y ? -22 : 0));\n    const ln = el('line', {x1, y1, x2, y2, stroke:'var(--mute)', 'stroke-width':1.5, 'marker-end':'url(#arr-cmp)', style:'cursor:pointer'});\n    ln.addEventListener('click', () => out.textContent = '['+e.label+']  '+e.role);\n    svg.appendChild(ln);\n    const lx = (x1+x2)/2 + (e.dx||0);\n    const ly = (y1+y2)/2 + (e.dy||0);\n    const lbl = el('text', {x:lx, y:ly, 'font-size':11, fill:'var(--yellow)', 'text-anchor':'middle', 'font-style':'italic', style:'cursor:pointer'}, e.label);\n    lbl.addEventListener('click', () => out.textContent = '['+e.label+']  '+e.role);\n    svg.appendChild(lbl);\n  });\n  // draw vertices\n  verts.forEach(v => {\n    const r = el('rect', {x:v.x-70, y:v.y-22, width:140, height:44, rx:8, fill:'var(--panel2)', stroke:'var(--blue)', 'stroke-width':1.4, style:'cursor:pointer'});\n    r.addEventListener('click', () => out.textContent = '['+v.label+']  '+v.role);\n    svg.appendChild(r);\n    const t = el('text', {x:v.x, y:v.y+4, 'font-size':11.5, fill:'var(--ink)', 'text-anchor':'middle', style:'pointer-events:none'}, v.label);\n    svg.appendChild(t);\n  });\n  // initial readout\n  out.textContent = '['+verts[1].label+']  '+verts[1].role;\n})();\n</script>"
+            "widgetId": "w-fg-lattice",
+            "title": "Which covers does a torus have?",
+            "hint": "choose the grid spanned by $(a,0)$ and $(b,d)$; blue: the smaller grid; yellow: its cell; orange rings: the points $n\\cdot v$ with $v$ in the large grid, where $n$ is the number of sheets",
+            "figure": "lattice",
+            "controls": "<div class=\"row\"><label for=\"fg-x\">$a$</label><input id=\"fg-x\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"fg-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fg-y\">$b$</label><input id=\"fg-y\" type=\"range\" min=\"0\" max=\"1\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"fg-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fg-z\">$d$</label><input id=\"fg-z\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The number d\"><span id=\"fg-z-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-cmp-square"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So it is enough to know the covers \"multiplication by $n$\". They are given by equations with coefficients in the field of the curve. We get $\\pi_1^{\\text{ét}}=\\widehat{\\mathbb Z}\\times\\widehat{\\mathbb Z}$ over every algebraically closed field of characteristic $0$.</p>\n<p>What is lost? A group and its completion can be very different.</p>\n<ul><li>Graham Higman found an infinite group in 1951 that is given by finitely many relations and has no finite quotient except the trivial one. The completion does not see it at all.</li>\n<li>Jean-Pierre Serre found equations in 1964 for which another choice of the roots in the coefficients changes the usual fundamental group of the complex variety. The étale group stays the same, because it only knows the equations.</li>\n<li>In characteristic $p$ even the affine line has a very large étale fundamental group. The page on <a href=\"./positive-characteristic-ag.html#artin-schreier\">geometry in positive characteristic</a> shows its covers with $p$ sheets.</li></ul>\n<p>And what is remembered? Let $X$ be a smooth projective curve over $\\mathbb Q$ of genus at least $2$. Its group contains the loops of the complex curve, and it maps onto $\\operatorname{Gal}(\\overline{\\mathbb Q}/\\mathbb Q)$. Grothendieck guessed in 1983 that this map knows the curve completely. Shinichi Mochizuki proved this in the 1990s. A second guess is still open: the <strong>section conjecture</strong>. Every rational point of $X$ gives a map back from the Galois group. Do all such maps come from rational points?</p>\n<div class=\"note\"><strong>News.</strong> In autumn 2026 OpenAI published a manuscript that claims the section conjecture over $p$-adic fields, with consequences for some curves over $\\mathbb Q$. Experts are <a href=\"https://www.minhyongkim.net/home/p-adic-section-conjecture\" target=\"_blank\" rel=\"noopener\">studying</a> it in a seminar. A draft of 21 December 2026 builds on it and claims the conjecture for all number fields. A group is checking this draft in the language Lean. The work is <a href=\"https://github.com/AnabLab/section-conjecture\" target=\"_blank\" rel=\"noopener\">not finished</a>, and its authors ask us to treat the proof as unverified until then. This is the state of 31 December 2026.</div>"
         },
         {
           "type": "raw",
@@ -281,16 +357,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "outro",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Grothendieck’s étale $\\pi_1$ is the precise sense in which \"Galois theory is topology of arithmetic\". The bridges below are the main places it surfaces.</p>\n\n<h3>Galois theory of fields</h3>\n\n<p>For a field $k$ with separable closure $\\bar k$, $\\pi_1^{\\text{ét}}(\\Spec\\,k) = \\Gal(\\bar k/k)$. <a href=\"./galois.html\">Galois theory</a> is the dimension-0 case; for $k = \\mathbb{Q}$ this becomes the absolute Galois group of $\\mathbb{Q}$, the great unknown of arithmetic.</p>\n\n<h3>Topology and the comparison theorem</h3>\n\n<p>For a smooth complex variety $X$, the étale $\\pi_1$ is the profinite completion of the topological $\\pi_1$ from <a href=\"./algebraic-topology.html\">algebraic topology</a>. This is Grauert–Remmert / Grothendieck’s \"Riemann existence theorem\" — the bridge is exact.</p>\n\n<h3>Étale cohomology</h3>\n\n<p><a href=\"./etale-cohomology.html\">Étale cohomology</a> of a constant sheaf $\\mathbb{Z}/n$ becomes group cohomology of $\\pi_1^{\\text{ét}}$ on the stalk; the entire arithmetic-topology dictionary (Frobenius eigenvalues, Weil conjectures, Tate’s conjecture) ultimately rests on this fundamental-group description.</p>\n\n<h3>Schemes and finite étale covers</h3>\n\n<p>A finite étale cover of <a href=\"./schemes.html\">schemes</a> is the geometric incarnation of a separable extension of fields; étale fundamental groups classify them by the same Galois-correspondence pattern as for fields.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: anabelian geometry (Mochizuki–Tamagawa: when does $\\pi_1^{\\text{ét}}$ recover the variety?), Grothendieck’s section conjecture, and the geometric Langlands program (a representation-theoretic recasting of $\\pi_1^{\\text{ét}}$ for curves over function fields).</p>\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     }

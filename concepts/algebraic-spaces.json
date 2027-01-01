@@ -5,13 +5,13 @@
   "concepts": [
     {
       "id": "why-algebraic-spaces",
-      "title": "Why schemes aren't enough",
+      "title": "Why schemes are not enough",
       "anchor": "why-algebraic-spaces",
       "prereqs": [
         "spectrum-primes",
         "locally-ringed-space"
       ],
-      "blurb": "Some natural quotients (e.g. $\\mathbb{A}^1 / \\mathbb{Z}$ over a field, or non-free group actions on schemes) are not schemes. Algebraic spaces are the smallest enlargement of schemes that closes the category under such étale quotients while keeping a representable definition.",
+      "blurb": "Over a field of characteristic $0$ the affine line with $x$ glued to $x+1$ is not a scheme, because only constant polynomials keep their value under the step.",
       "tags": [
         "foundation"
       ]
@@ -24,21 +24,21 @@
         "why-algebraic-spaces",
         "etale-morphism"
       ],
-      "blurb": "An étale equivalence relation on a scheme $U$ is a monomorphism $R \\hookrightarrow U \\times U$ which is an equivalence relation in the categorical sense, with both projections étale. Quotients of these are exactly algebraic spaces.",
+      "blurb": "An equivalence relation $R\\subset U\\times U$ is étale if both projections to $U$ are étale. Groups that act freely give examples. A fixed point destroys the property.",
       "tags": [
         "descent"
       ]
     },
     {
       "id": "algebraic-space-definition",
-      "title": "Algebraic spaces as étale sheaves",
+      "title": "Algebraic spaces",
       "anchor": "definition",
       "prereqs": [
         "etale-equivalence-relation",
         "etale-morphism",
         "sheaves-on-a-site"
       ],
-      "blurb": "An algebraic space is a sheaf $X$ on the étale site of schemes whose diagonal $X \\to X \\times X$ is representable and which admits an étale surjection $U \\twoheadrightarrow X$ from a scheme. Equivalently, $X = U/R$ for an étale equivalence relation $R \\rightrightarrows U$.",
+      "blurb": "An algebraic space is a sheaf in the étale topology with a representable diagonal and an étale map from a scheme onto it. These are exactly the quotients of schemes by étale equivalence relations.",
       "tags": [
         "descent",
         "foundation"
@@ -46,38 +46,38 @@
     },
     {
       "id": "morphisms-of-algebraic-spaces",
-      "title": "Morphisms of algebraic spaces",
+      "title": "Maps of algebraic spaces",
       "anchor": "morphisms",
       "prereqs": [
         "algebraic-space-definition",
         "scheme-morphisms"
       ],
-      "blurb": "Morphisms of algebraic spaces are morphisms of étale sheaves; étale-locally on the source and target they reduce to scheme morphisms. Most scheme-morphism properties (étale, smooth, proper, finite type) extend verbatim.",
+      "blurb": "A map from $U/R$ is a map from the chart $U$ that is equal on both projections of $R$. Many properties of maps can be tested after an étale cover of the target.",
       "tags": [
         "functoriality"
       ]
     },
     {
       "id": "examples-of-algebraic-spaces",
-      "title": "Examples: free quotients and a non-scheme",
+      "title": "Hironaka’s example",
       "anchor": "examples",
       "prereqs": [
         "algebraic-space-definition"
       ],
-      "blurb": "Any scheme is an algebraic space. The free $\\mathbb{Z}$-action on $\\mathbb{A}^1$ over a field has quotient an algebraic space that is not a scheme (no separated quasi-projective representative exists). Hironaka's example gives a smooth proper algebraic space over $\\mathbb{C}$ that isn't a scheme.",
+      "blurb": "Hironaka built a smooth proper scheme of dimension $3$ in which two curves have degrees with the sum $0$. A quotient of it by a group with two elements is an algebraic space, but not a scheme.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "between-schemes-and-stacks",
-      "title": "Algebraic spaces sit between schemes and DM stacks",
+      "title": "Algebraic spaces between schemes and stacks",
       "anchor": "between-schemes-and-stacks",
       "prereqs": [
         "algebraic-space-definition",
         "dm-stacks-coarse-space"
       ],
-      "blurb": "An algebraic space is a stack with trivial automorphism groups; a DM stack with trivial automorphism groups is an algebraic space. The hierarchy schemes ⊂ algebraic spaces ⊂ DM stacks ⊂ Artin stacks tracks how much non-trivial isotropy the geometric object can carry.",
+      "blurb": "An algebraic space is a stack whose points have no symmetries. Deligne–Mumford stacks have étale charts and allow symmetries, Artin stacks have smooth charts.",
       "tags": [
         "classification"
       ]

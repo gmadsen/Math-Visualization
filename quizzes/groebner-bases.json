@@ -6,45 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Under lex order with $x>y$, what is $\\mathrm{LM}(f)$ for $f = 3x y^2 + 5 x^2 + 7 y^5$?",
+          "q": "We look at $x$ first. Which monomial is the largest?",
           "choices": [
-            "$y^5$",
+            "$y^{100}$",
+            "$xy^2$",
             "$x^2$",
-            "$x y^2$",
-            "$5 x^2$"
+            "$xy^{50}$"
           ],
-          "answer": 1,
-          "explain": "Under lex with $x > y$, monomials are compared by exponent of $x$ first. $x^2$ has $x$-exponent $2$; $xy^2$ and $y^5$ have $x$-exponents $1$ and $0$. So $\\mathrm{LM}(f) = x^2$. Choosing $y^5$ confuses lex with grlex (which orders by total degree). $xy^2$ is just second in line. $5x^2$ confuses leading **term** (coefficient × monomial) with leading **monomial** — the LM is the monomial $x^2$, and the LT is $5 x^2$.",
-          "hint": "Lex sorts by the exponent of the first variable, breaking ties with the next."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which conditions must a monomial order $>$ on $k[x_1,\\dots,x_n]$ satisfy?",
-          "choices": [
-            "It is a total order on the set of monomials.",
-            "$\\alpha > \\beta \\;\\Rightarrow\\; \\alpha + \\gamma > \\beta + \\gamma$ for all $\\gamma\\in\\mathbb{N}^n$.",
-            "It is a well-ordering: every nonempty set of monomials has a least element.",
-            "It refines the usual ordering by total degree."
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "A monomial order is total, multiplicative ($\\alpha+\\gamma$ comparison preserved), and a well-ordering. Refining total degree is an extra property — grlex and grevlex have it, but lex does not (e.g. $x > y^{100}$ in lex)."
+          "answer": 2,
+          "explain": "It has the largest power of $x$."
         },
         {
           "type": "mcq",
-          "q": "Compare the monomials $x^2 y^2$ and $x y^4$ under grevlex with $x > y$.",
+          "q": "We look at the degree first. What is the leading monomial of $x^2+xy^3+y^3$?",
           "choices": [
-            "$x^2 y^2 > x y^4$ because $x^2 y^2$ has a higher power of $x$.",
-            "$x y^4 > x^2 y^2$ because the total degrees differ in favor of $x y^4$.",
-            "$x y^4 > x^2 y^2$: same total degree $5$; grevlex breaks ties by smallest right-most exponent winning, and $x y^4$ has the larger $y$-exponent.",
-            "They are equal under grevlex."
+            "$xy^3$",
+            "$x^2$",
+            "$y^3$",
+            "All three"
           ],
-          "answer": 1,
-          "explain": "$x^2 y^2$ has total degree $4$; $xy^4$ has total degree $5$. Grlex and grevlex both order by total degree first, so $xy^4 > x^2 y^2$ — the higher-degree monomial wins outright. The grevlex tie-breaker (right-most exponent) only applies when total degrees agree, which they don't here. Preferring $x^2y^2$ for its higher power of $x$ confuses grevlex with lex (lex would compare $x$-exponent first). The answer with 'same total degree $5$' invokes the tie-break rule but the degrees aren't tied. Nor can the two be equal — distinct monomials never are under any monomial order (orders are total).",
-          "hint": "Compute the total degree of each monomial first; if they differ under grlex/grevlex, that's already decisive."
+          "answer": 0,
+          "explain": "The degree of $xy^3$ is $4$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many monomials $x^ay^b$ have a degree of at most $2$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$1,x,y,x^2,xy,y^2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Someone compares monomials in $x$ alone with the rule “the smaller power is larger”. Which rule of an order is broken?",
+          "choices": [
+            "Each two can be compared",
+            "The comparison stays the same after multiplication",
+            "$1$ is the smallest monomial",
+            "None"
+          ],
+          "answer": 2,
+          "explain": "Here $1\\gt x\\gt x^2\\gt\\cdots$, and a division would never end.",
+          "hint": "Where is $1$ in this order?"
+        },
+        {
+          "type": "numeric",
+          "q": "Degree first, then $x$: how many monomials are smaller than $x^2y$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "Six with a degree below $3$, and $y^3$, $xy^2$.",
+          "hint": "First count all monomials with a degree below $3$."
         }
       ]
     },
@@ -53,45 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why does the remainder produced by the multivariable division algorithm depend on the order in which the divisors are listed?",
+          "q": "When is a term moved to the remainder?",
           "choices": [
-            "Because polynomial multiplication in $k[x_1,\\dots,x_n]$ is non-commutative when $n\\ge 2$.",
-            "Because at each step the algorithm picks the first $g_i$ whose leading term divides the current leading term, so different orderings consume different intermediate monomials.",
-            "Because the leading term of $f$ changes when the divisor list is reordered.",
-            "It actually doesn't — like single-variable division, the remainder is always unique."
+            "If its coefficient is $1$",
+            "If it is no multiple of a leading term of a divisor",
+            "If it is the last term",
+            "Never"
           ],
           "answer": 1,
-          "explain": "The standard algorithm scans $(g_1,\\dots,g_s)$ in order and reduces by the first divisor whose leading term divides; reordering changes which generator gets used at each step, and hence the trailing remainder. Non-uniqueness is the failure that Gröbner bases repair."
+          "explain": "Then no divisor can remove it."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps of the standard multivariable division algorithm at one iteration.",
-          "items": [
-            "Replace $f$ by $f - (\\mathrm{LT}(f)/\\mathrm{LT}(g_i)) g_i$.",
-            "Identify the leading term $\\mathrm{LT}(f)$ under the chosen monomial order.",
-            "Scan $(g_1,\\dots,g_s)$ for the first $g_i$ with $\\mathrm{LT}(g_i)\\mid\\mathrm{LT}(f)$.",
-            "If no such $g_i$ exists, move $\\mathrm{LT}(f)$ to the remainder $r$ and subtract it from $f$."
-          ],
-          "answer": [
-            1,
-            2,
-            0,
-            3
-          ],
-          "explain": "Each iteration: (1) find the leading term, (2) scan divisors for the first that divides it, (3) if found, subtract the appropriate multiple of $g_i$, (4) if not, push the leading term into the remainder."
+          "type": "numeric",
+          "q": "We divide $x^2y^2$ by $g_1=xy-1$ alone. What is the remainder?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$x^2y^2\\to xy\\to1$."
         },
         {
           "type": "mcq",
-          "q": "Divide $f = x^2 y + 1$ by $g_1 = xy + 1$ and $g_2 = y + 1$ under lex with $x > y$, in the divisor order $(g_1, g_2)$. What is the remainder?",
+          "q": "The remainder of $f$ after division by $g_1,g_2$ is $0$. What follows?",
           "choices": [
-            "$0$",
-            "$-x + 1$",
-            "$x + 1$",
-            "$2$"
+            "$f$ lies in the ideal $(g_1,g_2)$",
+            "Nothing",
+            "$f=0$",
+            "$f$ is a multiple of $g_1$"
           ],
-          "answer": 1,
-          "explain": "Step 1: $\\mathrm{LT}(f) = x^2 y$ is divisible by $\\mathrm{LT}(g_1) = xy$ with multiplier $x$, so $f - x g_1 = x^2 y + 1 - (x^2 y + x) = -x + 1$. Step 2: now $\\mathrm{LT}(-x+1) = -x$, not divisible by $xy$ or $y$, so $-x$ moves to the remainder. Step 3: $\\mathrm{LT}(1) = 1$, also not divisible, so $1$ joins the remainder. Final remainder $r = -x + 1$.",
-          "hint": "Watch the cancellation: $x \\cdot g_1 = x^2 y + x$, so $f - x g_1 = 1 - x$."
+          "answer": 0,
+          "explain": "$f=q_1g_1+q_2g_2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The remainder of $f$ is not $0$. Does it follow that $f$ does not lie in the ideal?",
+          "choices": [
+            "No, $xy^2-x$ is an example",
+            "Yes, always",
+            "Yes, if $f$ has two variables",
+            "No, but only if the remainder is constant"
+          ],
+          "answer": 0,
+          "explain": "With $g_1$ first its remainder is $y-x$, although it is $x\\cdot g_2$.",
+          "hint": "Look at the second polynomial in the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the division end?",
+          "choices": [
+            "The coefficients become smaller",
+            "There are only finitely many divisors",
+            "The remainder has a limited length",
+            "The leading monomial of what is left becomes smaller at each step"
+          ],
+          "answer": 3,
+          "explain": "There is no endless chain of smaller and smaller monomials.",
+          "hint": "What changes at each step?"
         }
       ]
     },
@@ -99,45 +128,58 @@
       "title": "Gröbner bases — definition",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $I\\subset k[x,y]$ be a nonzero ideal and fix a monomial order. Which statement is the definition of a Gröbner basis $G=\\{g_1,\\dots,g_s\\}$ for $I$?",
-          "choices": [
-            "$G$ generates $I$ as an ideal.",
-            "$G\\subset I$ and $\\langle\\mathrm{LT}(g_1),\\dots,\\mathrm{LT}(g_s)\\rangle = \\langle\\mathrm{LT}(I)\\rangle$.",
-            "$G$ generates $I$ and every $g_i$ is monic.",
-            "$\\mathrm{LT}(g_i)$ are pairwise coprime."
-          ],
-          "answer": 1,
-          "explain": "The defining condition is that the leading terms of $G$ generate the entire leading-term ideal $\\langle\\mathrm{LT}(I)\\rangle$. Together with $G\\subset I$ this forces $G$ to generate $I$ (an easy consequence of the division algorithm), so generation is automatic — but the converse fails: an arbitrary generating set need not be a Gröbner basis."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which properties hold for any Gröbner basis $G$ of $I$ under a fixed monomial order?",
-          "choices": [
-            "Division of $f\\in k[x_1,\\dots,x_n]$ by $G$ produces a unique remainder, regardless of how the elements of $G$ are ordered.",
-            "$f\\in I$ iff the remainder of $f$ on division by $G$ is $0$.",
-            "$G$ is automatically a generating set for $I$ as an ideal.",
-            "Every monomial of every $g\\in G$ is a standard monomial (not in $\\langle\\mathrm{LT}(I)\\rangle$)."
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "Uniqueness of remainder, the ideal-membership algorithm, and generation of $I$ are all standard consequences of the GB property. The fourth claim is false: $\\mathrm{LT}(g)$ itself is by definition not a standard monomial — it lies in $\\langle\\mathrm{LT}(I)\\rangle$.",
-          "hint": "Three of these are theorems; one confuses leading terms with standard monomials."
+          "type": "numeric",
+          "q": "The leading monomials of a Gröbner basis are $x^2$ and $y^3$. What is the dimension of $k[x,y]/I$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "The monomials $x^ay^b$ with $a\\lt2$ and $b\\lt3$."
         },
         {
           "type": "mcq",
-          "q": "Why is the existence of a finite Gröbner basis for every ideal $I\\subset k[x_1,\\dots,x_n]$ guaranteed?",
+          "q": "$G$ is a Gröbner basis of $I$. How do we check whether $f$ lies in $I$?",
           "choices": [
-            "Because $k$ is a field, so $I$ is principal.",
-            "Because the leading-term ideal $\\langle\\mathrm{LT}(I)\\rangle$ is monomial, hence finitely generated by Dickson's lemma — equivalently, $k[x_1,\\dots,x_n]$ is Noetherian by Hilbert's basis theorem.",
-            "Because Buchberger's algorithm always terminates after $n$ steps.",
-            "It is not guaranteed in general; only for principal ideals."
+            "We compare the degrees",
+            "We divide $f$ by $G$ and see whether the remainder is $0$",
+            "We look for $f$ in $G$",
+            "This cannot be checked"
           ],
           "answer": 1,
-          "explain": "Existence is non-constructive: $\\langle\\mathrm{LT}(I)\\rangle$ is a monomial ideal, and Dickson's lemma says monomial ideals are finitely generated. Pick polynomials in $I$ whose leading terms generate $\\langle\\mathrm{LT}(I)\\rangle$; that finite set is a Gröbner basis. $k$ being a field doesn't make $I$ principal once $n \\ge 2$ — e.g. $\\langle x, y\\rangle\\subset k[x,y]$ is not principal. Buchberger has no $n$-step bound — Mayr–Meyer shows the running time is doubly exponential in $n$. And existence is guaranteed for *all* ideals, not only principal ones."
+          "explain": "For a Gröbner basis the remainder decides."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are $xy-1$ and $y^2-1$ no Gröbner basis?",
+          "choices": [
+            "They have two variables",
+            "$x-y$ lies in the ideal, and its leading monomial is new",
+            "Their coefficients are negative",
+            "They have no common solution"
+          ],
+          "answer": 1,
+          "explain": "$x$ is no multiple of $xy$ or $y^2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The leading monomials are $x^3$, $xy$ and $y^2$. How many monomials are not multiples of them?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$1,x,x^2,y$.",
+          "hint": "Draw the staircase."
+        },
+        {
+          "type": "mcq",
+          "q": "The leading monomials are $x^2$ and $xy$. What is the dimension of $k[x,y]/I$?",
+          "choices": [
+            "$4$",
+            "$2$",
+            "$3$",
+            "Infinite"
+          ],
+          "answer": 3,
+          "explain": "All powers of $y$ are left.",
+          "hint": "Is there a pure power of $y$?"
         }
       ]
     },
@@ -146,40 +188,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For $f = x^2 y + x$ and $g = x y^2 + y$ in $k[x,y]$ with lex order $x>y$, what is $S(f,g)$?",
+          "q": "What is the least common multiple of $x^2y$ and $xy^3$?",
           "choices": [
-            "$x^2 y^2 + x y - x^2 y^2 - x y = 0$",
-            "$x\\cdot f - y\\cdot g = x(x^2 y + x) - y(xy^2 + y) = x^3 y + x^2 - xy^3 - y^2$  (multipliers swapped)",
-            "$y\\cdot f - x\\cdot g = y(x^2 y + x) - x(x y^2 + y) = x y - x y = 0$",
-            "$y\\cdot f - x\\cdot g = y \\cdot x - x \\cdot y = 0$"
+            "$x^2y^3$",
+            "$x^3y^4$",
+            "$xy$",
+            "$x^2y^2$"
           ],
-          "answer": 2,
-          "explain": "$\\mathrm{LM}(f)=x^2 y$, $\\mathrm{LM}(g)=x y^2$, $\\gamma = \\mathrm{lcm} = x^2 y^2$, multipliers $\\gamma/\\mathrm{LT}(f) = y$ and $\\gamma/\\mathrm{LT}(g) = x$. So $S(f,g) = y(x^2 y + x) - x(x y^2 + y) = (x^2 y^2 + xy) - (x^2 y^2 + xy) = 0$. The leading terms cancel by construction; here so does everything else, so $S(f,g)=0$ — Buchberger's criterion is automatic for this pair. The first line shows the right cancellation arithmetic but omits the multipliers. The line marked 'multipliers swapped' uses the wrong ones ($x\\cdot f$ vs $y\\cdot g$) and gets a nonzero polynomial — testing whether the student internalized $\\gamma/\\mathrm{LT}(f)$ vs $\\gamma/\\mathrm{LT}(g)$. $y\\cdot x - x\\cdot y$ multiplies single variables instead of the lcm-quotient, missing the design entirely.",
-          "hint": "Compute $\\mathrm{lcm}$ of the leading monomials, divide, multiply, subtract."
-        },
-        {
-          "type": "spot-the-error",
-          "q": "Find the flaw in this proof that $G=\\{xy-1, y^2-1\\}\\subset k[x,y]$ (lex, $x>y$) is a Gröbner basis.",
-          "steps": [
-            "$\\mathrm{LM}(g_1) = xy$ and $\\mathrm{LM}(g_2) = y^2$.",
-            "$\\mathrm{lcm}(xy, y^2) = xy^2$, so $S(g_1,g_2) = y \\cdot g_1 - x \\cdot g_2 = (xy^2 - y) - (xy^2 - x) = x - y$.",
-            "Since neither $\\mathrm{LM}(g_1) = xy$ nor $\\mathrm{LM}(g_2) = y^2$ divides any monomial of $x - y$, the remainder $x - y$ is fully reduced modulo $G$.",
-            "Therefore the S-polynomial reduces to $x-y \\ne 0$, so by Buchberger's criterion $G$ is a Gröbner basis."
-          ],
-          "answer": 3,
-          "explain": "Buchberger's criterion says $G$ is a Gröbner basis iff every $S(g_i, g_j)$ reduces to ZERO modulo $G$. A nonzero remainder means $G$ is *not* yet a Gröbner basis — the correct conclusion is the opposite of what step 4 claims. We must adjoin $x - y$ to $G$ and continue Buchberger. (Steps 1–3 are correct: the leading monomials, the S-polynomial computation, and the irreducibility of the remainder are all sound.)"
+          "answer": 0,
+          "explain": "Take the larger power of each variable."
         },
         {
           "type": "mcq",
-          "q": "What is the design principle behind the S-polynomial $S(f,g)$?",
+          "q": "What is $S(x^2-1,\\,xy-1)$?",
           "choices": [
-            "It computes the GCD of $f$ and $g$ in $k[x_1,\\dots,x_n]$.",
-            "It is the unique smallest polynomial in the ideal $(f,g)$.",
-            "Its construction forces the leading terms of $f$ and $g$ to cancel, exposing whatever new leading term lies hidden in the syzygy module.",
-            "It is the resultant of $f$ and $g$ with respect to the largest variable."
+            "$x^2y$",
+            "$0$",
+            "$x-y$",
+            "$y-1$"
           ],
           "answer": 2,
-          "explain": "Multiplying $f$ by $\\gamma/\\mathrm{LT}(f)$ and $g$ by $\\gamma/\\mathrm{LT}(g)$ rescales both polynomials so that they share the leading monomial $\\gamma$; subtracting kills it. Whatever survives is a polynomial in $I$ whose leading monomial was previously invisible — the obstruction to $G$ being a Gröbner basis."
+          "explain": "$y(x^2-1)-x(xy-1)=-y+x$."
+        },
+        {
+          "type": "numeric",
+          "q": "A list consists of $4$ polynomials. How many pairs does one have to check?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$\\frac{4\\cdot3}2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The leading monomials of $f$ and $g$ are $x^3$ and $y^2$. What do we know about $S(f,g)$?",
+          "choices": [
+            "It is always $0$",
+            "Its leading monomial is $x^3y^2$",
+            "Its remainder is $0$",
+            "Its remainder is never $0$"
+          ],
+          "answer": 2,
+          "explain": "They have no variable in common.",
+          "hint": "Look at the impossible goal of the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "All polynomials in a list are monomials. Is the list a Gröbner basis of its ideal?",
+          "choices": [
+            "Always",
+            "Only if there are two",
+            "Only with one variable",
+            "Never"
+          ],
+          "answer": 0,
+          "explain": "The S-polynomial of two monomials is $0$.",
+          "hint": "Calculate an S-polynomial of two monomials."
         }
       ]
     },
@@ -187,43 +251,58 @@
       "title": "Buchberger's algorithm",
       "questions": [
         {
-          "type": "ordering",
-          "q": "Arrange the inner-loop steps of Buchberger's algorithm.",
-          "items": [
-            "Replace $G$ by $G\\cup\\{r\\}$ and re-enter the pair loop.",
-            "Pick a pair $(g_i, g_j)$ from $G$ that has not yet been processed.",
-            "Compute the S-polynomial $S(g_i, g_j)$.",
-            "Reduce $S(g_i, g_j)$ modulo $G$ to a remainder $r$; if $r=0$, mark the pair done.",
-            "If every pair reduces to $0$, output $G$ as a Gröbner basis and halt."
+          "type": "mcq",
+          "q": "The remainder of an S-polynomial is not $0$. What does the algorithm do?",
+          "choices": [
+            "It stops",
+            "It changes the order",
+            "It removes both polynomials",
+            "It adds the remainder to the list"
           ],
-          "answer": [
-            1,
-            2,
-            3,
-            0,
-            4
-          ],
-          "explain": "Pick a pair, compute the S-polynomial, reduce it, and either discard (zero remainder) or append (nonzero remainder) — repeat until all pairs are clean."
+          "answer": 3,
+          "explain": "The remainder lies in the ideal and has a new leading monomial."
         },
         {
           "type": "mcq",
-          "q": "Why does Buchberger's algorithm terminate?",
+          "q": "Why does the algorithm end?",
           "choices": [
-            "Because the S-polynomials shrink in degree at every step.",
-            "Because the leading-term ideals form a strictly ascending chain $\\langle\\mathrm{LT}(G_0)\\rangle\\subsetneq\\langle\\mathrm{LT}(G_1)\\rangle\\subsetneq\\cdots$ in the Noetherian ring $k[x_1,\\dots,x_n]$, which must stabilize.",
-            "Because the algorithm bounds the number of pairs by $\\binom{|F|}{2}$ at the start.",
-            "Because the field $k$ is finite."
+            "The list can have at most ten elements",
+            "The region of multiples cannot grow infinitely often",
+            "All polynomials become linear",
+            "The coefficients become $0$"
           ],
           "answer": 1,
-          "explain": "Each time a nonzero remainder $r$ is appended, $\\mathrm{LT}(r)\\notin\\langle\\mathrm{LT}(G)\\rangle$ (otherwise $r$ would have reduced further), so the chain of leading-term ideals strictly grows. By the Noetherian property of $k[x_1,\\dots,x_n]$ (Hilbert basis theorem), this chain must terminate. Termination has nothing to do with pair-count or field cardinality."
+          "explain": "This is the lemma of Dickson."
         },
         {
           "type": "numeric",
-          "q": "The Mayr–Meyer construction shows that the worst-case running time of Buchberger's algorithm is bounded by $d^{2^{cn}}$ for some constant $c$ and inputs of degree $\\le d$ in $n$ variables. With $d = 2$ and $c = 1$, by what factor does this worst-case bound grow when $n$ increases from 4 to 5?",
-          "answer": 65536,
-          "tol": 0.5,
-          "explain": "With $d=2$ and $c=1$, the bound at $n$ is $2^{2^n}$. At $n=4$: $2^{16}$. At $n=5$: $2^{32}$. Ratio: $2^{32}/2^{16} = 2^{16} = 65536$. This is the doubly-exponential blowup: each extra variable *squares* the bound. The takeaway is that Buchberger's worst case is impractical for large $n$ — actual implementations use heuristics (signature-based algorithms like F4/F5, sugar-cube selection, etc.) to stay tractable on instances that arise in practice.",
-          "hint": "Compute the ratio $2^{2^5} / 2^{2^4} = 2^{32-16}$. The exponent doubles each step."
+          "q": "A system has the complete list $x^2-y$, $y^2-1$ with the leading monomials $x^2$ and $y^2$. How many complex solutions does it have?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$1,x,y,xy$ are left, and $y=\\pm1$, $x^2=y$ gives four different solutions."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For one system we look at $x$ first and get a staircase with $9$ monomials outside the region. How many are there if we look at the degree first?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "The number is the dimension of $k[x,y]/I$, and this does not depend on the order.",
+          "hint": "What does this number mean?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is known about the worst case?",
+          "choices": [
+            "The algorithm may never end",
+            "The degrees can grow like $2^{2^{cn}}$ with the number $n$ of variables",
+            "It always takes $n$ steps",
+            "The degrees stay below the degrees of the given polynomials"
+          ],
+          "answer": 1,
+          "explain": "Mayr and Meyer, 1982.",
+          "hint": "The algorithm always ends, but it can take long."
         }
       ]
     },
@@ -231,44 +310,68 @@
       "title": "Reduced Gröbner bases",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "A Gröbner basis $G$ is reduced when which conditions hold?",
+          "type": "mcq",
+          "q": "Is $2x-2y,\\;y^2-1$ a reduced Gröbner basis?",
           "choices": [
-            "Every $g\\in G$ is monic (leading coefficient $1$).",
-            "For each $g\\in G$, no monomial of $g$ is divisible by $\\mathrm{LT}(g')$ for any other $g'\\in G$.",
-            "Every $g\\in G$ has degree $\\le \\deg I$.",
-            "The number of elements of $G$ is minimal among all Gröbner bases."
+            "Yes",
+            "No: it is not a Gröbner basis",
+            "No: a leading coefficient is $2$",
+            "No: $y$ occurs twice"
           ],
-          "answer": [
-            0,
-            1
-          ],
-          "explain": "Reducedness is exactly: monic + no monomial in any $g$ is dividable by another generator's leading term. Minimality (no redundant generators) follows automatically — a reduced Gröbner basis has the smallest possible cardinality — but it is not the defining condition. Degree bounds are not part of the definition."
+          "answer": 2,
+          "explain": "Divide the first polynomial by $2$."
         },
         {
           "type": "mcq",
-          "q": "The reduced Gröbner basis under a fixed monomial order is:",
+          "q": "Two ideals have the same reduced Gröbner basis for the same order. What follows?",
           "choices": [
-            "Unique, providing a canonical computational representative for each ideal.",
-            "Defined only up to multiplication by units.",
-            "Unique only when the ideal is principal.",
-            "Dependent on the choice of generators used to start Buchberger's algorithm."
+            "They are both $0$",
+            "They have the same degree, but can be different",
+            "Nothing",
+            "They are equal"
           ],
-          "answer": 0,
-          "explain": "For a fixed monomial order, every nonzero ideal $I\\subset k[x_1,\\dots,x_n]$ has a unique reduced Gröbner basis. This is the canonical normal form: two ideals are equal iff their reduced Gröbner bases under the same order are literally identical sets of polynomials. Changing the monomial order can change the basis (sometimes dramatically), but the reduced GB itself is order-determined."
+          "answer": 3,
+          "explain": "A Gröbner basis generates its ideal."
         },
         {
           "type": "mcq",
-          "q": "You compute Buchberger's algorithm on $\\{f_1, f_2\\}$ and obtain a Gröbner basis $G = \\{g_1, g_2, g_3\\}$ with $\\mathrm{LT}(g_1) = x^2$, $\\mathrm{LT}(g_2) = x y$, $\\mathrm{LT}(g_3) = x^3$. What is the first reduction step?",
+          "q": "What is the reduced Gröbner basis of $(x^2-1,\\;x^3-1)$ with one variable?",
           "choices": [
-            "Drop $g_3$ because $\\mathrm{LT}(g_3) = x^3 = x\\cdot\\mathrm{LT}(g_1)$, so $g_3$ contributes nothing to $\\langle\\mathrm{LT}(I)\\rangle$.",
-            "Drop $g_1$ because $\\mathrm{LT}(g_1)$ is the smallest leading monomial.",
-            "Multiply $g_1$ by $y$ to make $\\mathrm{LT}(g_1)$ match $\\mathrm{LT}(g_2)$.",
-            "Replace $g_2$ by $g_2 - g_1$."
+            "$x-1$",
+            "$x^3-1$",
+            "$1$",
+            "$x^2-1$"
           ],
           "answer": 0,
-          "explain": "Minimization: drop any generator whose leading term is divisible by another's. Here $\\mathrm{LT}(g_3) = x^3$ is divisible by $\\mathrm{LT}(g_1) = x^2$, so $g_3$ is redundant — its leading term contributes no new generator to $\\langle\\mathrm{LT}(I)\\rangle$. After this minimization, the second step (interreduction) replaces each remaining $g_i$ by its remainder modulo the others, then normalizes leading coefficients to $1$. Dropping $g_1$ is backwards — minimization keeps the smallest leading-monomial generator and drops the redundant larger ones, not the other way around. Making $\\mathrm{LT}(g_1)$ match $\\mathrm{LT}(g_2)$ is impossible: monomial orders are total, so two distinct monomials cannot become equal under any rescaling. The last choice confuses minimization with interreduction — replacing $g_2$ by $g_2 - g_1$ is the second-phase concern (interreduction), not minimization.",
-          "hint": "Reduction has two phases: minimize (drop redundant generators) then interreduce (clean tails)."
+          "explain": "It is the greatest common divisor."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is the reduced Gröbner basis of $(x+y-3,\\;x-y-1)$ with $x$ first?",
+          "choices": [
+            "$x+y-3$",
+            "$x-2,\\;y-1$",
+            "$x-1,\\;y-2$",
+            "$x-y-1$"
+          ],
+          "answer": 1,
+          "explain": "The reduced row echelon form gives the solution $x=2$, $y=1$.",
+          "hint": "Solve the two linear equations."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of uniqueness: why is $g-g^\\prime$ equal to $0$?",
+          "choices": [
+            "Both have the same degree",
+            "Both have two terms",
+            "It lies in $I$, and none of its monomials is a multiple of a leading monomial",
+            "It is constant"
+          ],
+          "answer": 2,
+          "explain": "So it is its own remainder, and the remainder of an element of $I$ is $0$.",
+          "hint": "What is its remainder?"
         }
       ]
     },
@@ -277,44 +380,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $I\\subset k[x,y,z]$ and let $G$ be a Gröbner basis of $I$ under lex order with $x>y>z$. Which subset of $G$ is a Gröbner basis of $I\\cap k[y,z]$?",
+          "q": "The basis with $x$ first is $x-y^2,\\;y^3-2$. Which equation holds for $y$ alone?",
           "choices": [
-            "All elements $g\\in G$ with $\\deg_x(g) = 0$ (i.e. $x$ does not appear in $g$).",
-            "All elements $g\\in G$ with $\\deg_x(g) > 0$.",
-            "The first half of $G$ in lex order.",
-            "The reduced normal forms of all $g\\in G$."
+            "$y^3=2$",
+            "$y^2=0$",
+            "There is none",
+            "$y=x$"
           ],
           "answer": 0,
-          "explain": "The Elimination Theorem: under lex with $x>y>z$, $G\\cap k[y,z] = \\{g\\in G : x\\text{ does not appear in }g\\}$ is a Gröbner basis of the elimination ideal $I\\cap k[y,z]$. The lex order is essential — an arbitrary monomial order won't have this property; only orders that 'eliminate $x$' (lex, or block orders putting $x$ first) work."
+          "explain": "Keep the polynomials without $x$."
         },
         {
-          "type": "ordering",
-          "q": "Given two ideals $I, J\\subset k[x_1,\\dots,x_n]$, arrange the steps to compute $I\\cap J$ via elimination.",
-          "items": [
-            "Compute a Gröbner basis of $K$ under lex with $t > x_1 > \\cdots > x_n$.",
-            "Form the ideal $K = t I + (1-t) J\\subset k[t, x_1,\\dots,x_n]$.",
-            "Extract the elements of the Gröbner basis with $\\deg_t = 0$.",
-            "Those elements form a Gröbner basis (in lex on $x_1,\\dots,x_n$) of $I\\cap J$."
-          ],
-          "answer": [
-            1,
-            0,
-            2,
-            3
-          ],
-          "explain": "The trick: a polynomial $f$ lies in $I\\cap J$ iff $tf \\in tI$ and $(1-t)f\\in (1-t)J$, hence $f = tf + (1-t)f \\in tI + (1-t)J$. Conversely $K\\cap k[x_1,\\dots,x_n] = I\\cap J$. So intersection becomes elimination of $t$, and the Elimination Theorem under lex extracts it."
+          "type": "numeric",
+          "q": "The line $x=3$ and the circle $x^2+y^2=25$: what is the positive solution $y$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$9+y^2=25$."
         },
         {
           "type": "mcq",
-          "q": "Why do grlex and grevlex generally fail to have the elimination property that lex enjoys?",
+          "q": "Why do we look at $x$ first if we want to remove $x$?",
           "choices": [
-            "Because they are not well-orderings.",
-            "Because under grlex/grevlex, total degree dominates: a low-degree polynomial in $k[y,z]$ may be hidden behind higher-degree polynomials involving $x$, so the leading-term subset doesn't isolate $x$-free elements.",
-            "Because grlex and grevlex don't respect multiplication.",
-            "They actually do — the Elimination Theorem holds for every monomial order."
+            "It is faster",
+            "Then a polynomial whose leading monomial has no $x$ contains no $x$ at all",
+            "Otherwise there is no Gröbner basis",
+            "The coefficients become smaller"
           ],
           "answer": 1,
-          "explain": "Lex separates variables strictly by 'most significant' — anything with $x$ outranks everything without $x$, so leading terms cleanly partition $G$ into 'has $x$' and 'doesn't have $x$'. Under grlex and grevlex, total degree is checked first; an $x$-free polynomial of high degree can dominate an $x$-bearing polynomial of low degree, breaking the partition. Block orders (e.g. lex on $\\{x\\} \\cup_{\\text{block}}$ grevlex on $\\{y,z\\}$) restore the elimination property without paying lex's full price."
+          "explain": "Each monomial with $x$ would be larger."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is the set of all $y$ for points on the curve $xy=1$?",
+          "choices": [
+            "All $y$",
+            "Only $y=1$",
+            "All $y\\ne0$",
+            "All $y$ with $y\\gt0$"
+          ],
+          "answer": 2,
+          "explain": "No equation in $y$ alone describes this set, so the shadow has a gap.",
+          "hint": "For which $y$ is there an $x$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The system is $x^2=y$ and $x^2=-y$. Which equation in $y$ alone follows?",
+          "choices": [
+            "$y=0$",
+            "$y^2=-1$",
+            "$y=1$",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "Subtract: $2y=0$.",
+          "hint": "Subtract one equation from the other."
         }
       ]
     },
@@ -322,45 +443,58 @@
       "title": "Solving polynomial systems & implicitization",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $I = \\langle x^2 + y^2 - 1,\\; x y - 1\\rangle\\subset \\mathbb{Q}[x,y]$. Under lex with $x>y$, the reduced Gröbner basis is $\\{x + y^3 - y,\\; y^4 - y^2 + 1\\}$. How many solutions does $V(I)\\subset\\overline{\\mathbb{Q}}^2$ have, counted with multiplicity?",
-          "choices": [
-            "1",
-            "2",
-            "4",
-            "8"
-          ],
+          "type": "numeric",
+          "q": "The basis is $x-y^2,\\;y^2-3y+2$. How many solutions does the system have?",
           "answer": 2,
-          "explain": "Under lex, the elimination ideal $I\\cap k[y]$ is generated by $y^4 - y^2 + 1$, a degree-4 polynomial. By the elimination theorem its roots are exactly the $y$-coordinates of $V(I)$, and each $y$-root determines a unique $x$ via $x = y - y^3$ (from the first generator $x + y^3 - y = 0$). So $|V(I)| = 4$ counted with multiplicity in $\\overline{\\mathbb{Q}}$. Geometrically these are the four intersection points of the unit circle and the hyperbola $xy=1$ — none of them are real (set $u = y^2$; then $u^2 - u + 1 = 0$ has discriminant $1 - 4 = -3 < 0$), so $V_{\\mathbb{R}}(I) = \\emptyset$.",
-          "hint": "Count the roots of the univariate polynomial in $y$; each one back-substitutes to a unique $x$ via the first generator."
+          "tol": 0.001,
+          "explain": "$y=1$ or $y=2$, and each gives one $x$."
         },
         {
           "type": "mcq",
-          "q": "Implicitize the parametrization $\\phi: t \\mapsto (t,\\, t^2,\\, t^3)$ in $\\mathbb{A}^3$ — i.e. find the ideal of the curve in $k[x,y,z]$.",
+          "q": "Which equation does the curve $x=t^2$, $y=t^3$ satisfy?",
           "choices": [
-            "$\\langle y - x^2,\\; z - x^3 \\rangle$",
-            "$\\langle x - t,\\; y - t^2,\\; z - t^3 \\rangle$",
-            "$\\langle x z - y^2,\\; y^3 - z^2 \\rangle$",
-            "$\\langle y - x^2,\\; xz - y^2\\rangle$"
+            "$x^2=y^3$",
+            "$xy=1$",
+            "$x=y$",
+            "$x^3=y^2$"
           ],
-          "answer": 0,
-          "explain": "Take $J = \\langle x - t,\\; y - t^2,\\; z - t^3\\rangle\\subset k[t,x,y,z]$ and eliminate $t$ under lex with $t > x > y > z$. Substituting $t = x$ (from $x - t = 0$) into the other generators gives $\\{y - x^2,\\; z - x^3\\}$ as the elements of $J$ that lie in $k[x,y,z]$, and these generate the twisted-cubic ideal. (Caveat: $\\{t - x,\\; y - x^2,\\; z - x^3\\}$ is *not* itself a reduced lex Gröbner basis of $J$ — Buchberger on the pair $(t - x,\\; y - x^2)$ gives a non-zero residue $xy - z$, so the full reduced lex GB is strictly larger. Only the eliminated piece $J\\cap k[x,y,z] = \\langle y - x^2,\\; z - x^3\\rangle$ matters here, and that part is correct.) The other distractors: $\\langle x - t,\\; y - t^2,\\; z - t^3 \\rangle$ is $J$ itself (in $k[t,x,y,z]$, not yet eliminated). $\\langle xz - y^2,\\; y^3 - z^2\\rangle$ vanishes on the twisted cubic but its zero set is the union of the twisted cubic and the $x$-axis $\\{y = z = 0\\}$ (any point $(a, 0, 0)$ satisfies both equations) — a union of two curves, strictly larger than the cubic. $\\langle y - x^2,\\; xz - y^2\\rangle$ vanishes on the twisted cubic, but $V$ of this ideal is the twisted cubic *together with the $z$-axis* $\\{x=y=0\\}$ (since at $x=0,\\; y=0$ both generators vanish for any $z$); so the elimination ideal is strictly larger than this."
+          "answer": 3,
+          "explain": "Both sides are $t^6$."
         },
         {
-          "type": "multi-select",
-          "q": "Which features of the lex Gröbner basis make zero-dimensional polynomial systems solvable by back-substitution?",
+          "type": "mcq",
+          "q": "The reduced Gröbner basis of a system is $1$. What does this mean?",
           "choices": [
-            "The basis contains a univariate polynomial in the smallest variable, whose roots can be found numerically.",
-            "Each subsequent generator introduces exactly one more variable, so each step is a polynomial equation in one unknown given the others.",
-            "Every generator is linear in the variables.",
-            "The basis is automatically of size $n$ in $n$ variables."
+            "There is exactly one solution",
+            "There is no solution",
+            "The system is linear",
+            "All points are solutions"
           ],
-          "answer": [
-            0,
-            1
+          "answer": 1,
+          "explain": "The equation $1=0$ follows from the system."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The curve $x=t^2$, $y=t^4$ satisfies $y=x^2$. Which real points of this parabola are missing?",
+          "choices": [
+            "None",
+            "Those with $x\\lt0$",
+            "Those with $y\\gt1$",
+            "The point $(0,0)$"
           ],
-          "explain": "For zero-dimensional ideals, the lex Gröbner basis has the 'shape lemma' form (in good position): the smallest variable's elimination ideal is principal in $k[x_n]$, and as we step back through the variables each generator is polynomial in one new variable with coefficients in the previously-solved ones. Triangularity in this sense — not linearity — is what enables back-substitution. The basis size and degrees depend on the geometry of $V(I)$.",
-          "hint": "Triangularity over the chain of elimination ideals — not linear, but resolvable one variable at a time."
+          "answer": 1,
+          "explain": "$t^2$ is never negative for real $t$.",
+          "hint": "Which values can $t^2$ have?"
+        },
+        {
+          "type": "numeric",
+          "q": "$x=t+1$ and $y=t^2$. The equation is $y=x^2+cx+1$. What is $c$?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "$y=(x-1)^2$.",
+          "hint": "Solve the first equation for $t$."
         }
       ]
     }

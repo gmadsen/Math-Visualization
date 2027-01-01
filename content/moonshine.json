@@ -1,52 +1,29 @@
 {
   "topic": "moonshine",
   "title": "Monstrous moonshine — the Monster, the j-invariant, and Borcherds",
-  "css": "  .bignum{font-family:ui-monospace,monospace;font-size:.95rem;color:var(--code-ink);word-break:break-all}",
-  "hero": "<section class=\"hero\">\n  <h1>Monstrous moonshine</h1>\n  <p class=\"sub\">A single arithmetic coincidence — 196884 = 196883 + 1 — turned out to be the shadow of a vertex operator algebra whose automorphism group is the Monster. John McKay noticed the line. John Conway and Simon Norton turned it into a conjecture. Richard Borcherds turned it into a theorem and got the Fields medal for it.</p>\n  <div class=\"note\"><strong>Prerequisites.</strong> Modular invariance of $j(\\tau)$ on $\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathcal{H}$ is developed in <a href=\"./modular-forms.html\">modular forms</a>. Finite-group characters and representation theory live in <a href=\"./representation-theory.html\">representation theory</a>. The flavor of infinite-dimensional Lie algebras and root systems comes from <a href=\"./lie-groups.html\">Lie groups</a>. This page pulls them together.</div>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Monstrous moonshine</h1>\n  <p class=\"sub\">A function from number theory has the coefficient $196884$. The largest of the sporadic finite simple groups acts on a space of dimension $196883$. Can this be an accident? The answer took fourteen years, and it needed ideas from physics.</p>\n</section>",
   "sections": [
     {
       "id": "j",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"j\">\n<h2>1. The $j$-invariant and its $q$-expansion</h2>\n<p>Recall from <a href=\"./modular-forms.html#jinv\">modular forms</a> that the $j$-invariant is the unique $\\mathrm{SL}_2(\\mathbb{Z})$-invariant holomorphic function on $\\mathcal{H}$ with a simple pole at the cusp and normalized so that $j(\\tau) = q^{-1} + O(1)$ where $q = e^{2\\pi i \\tau}$. Its Fourier expansion begins\n$$j(\\tau) \\;=\\; q^{-1} \\;+\\; 744 \\;+\\; 196884\\,q \\;+\\; 21493760\\,q^2 \\;+\\; 864299970\\,q^3 \\;+\\; 20245856256\\,q^4 \\;+\\; \\cdots$$\nThese coefficients are large positive integers, growing roughly like $e^{4\\pi\\sqrt{n}}/(n^{3/4}\\sqrt{2})$. For a long time they were treated as a spectacular but isolated fact about a spectacular but isolated function.</p>\n\n<p>The constant term $744$ is a bookkeeping convention: shifting $j$ by a constant is allowed because constants are weight-$0$ forms. We also write $J(\\tau) = j(\\tau) - 744$, the \"normalized\" $j$-function whose constant term vanishes; moonshine is cleaner for $J$.</p>\n\n"
+          "html": "<section id=\"j\">\n<h2>1. A function with large coefficients</h2>\n<p>Let $\\tau$ be a complex number with positive imaginary part, and $q=e^{2\\pi i\\tau}$. There is a famous function $j(\\tau)$ that does not change under $\\tau\\mapsto\\tau+1$ and $\\tau\\mapsto-\\frac1\\tau$. It is a quotient of two <a href=\"./modular-forms.html\">modular forms</a>: <p style=\"text-align:center\">$\\displaystyle j=\\frac{E_4^3}\\Delta=q^{-1}+744+196884\\,q+21493760\\,q^2+864299970\\,q^3+\\dots$</p> We may add a constant to $j$ without changing its symmetry. So we drop the number $744$ and write <p style=\"text-align:center\">$\\displaystyle J=j-744=q^{-1}+\\sum_{n\\ge1}c(n)\\,q^n .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-j",
-            "title": "Widget 1 · j-coefficient table",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w-j-N\">show coefficients up to $q^N$ with $N$ =</label>\n    <input id=\"w-j-N\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"6\">\n    <span id=\"w-j-Nv\" class=\"pill\">N=6</span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-j-out"
-              }
-            ],
-            "bodyScript": "  // c_n := Fourier coefficient of q^n in j(tau), for n = -1, 0, 1, 2, ...\n  // OEIS A000521\n  const C = {\n   \"-1\": 1n,\n    \"0\": 744n,\n    \"1\": 196884n,\n    \"2\": 21493760n,\n    \"3\": 864299970n,\n    \"4\": 20245856256n,\n    \"5\": 333202640600n,\n    \"6\": 4252023300096n,\n    \"7\": 44656994071935n,\n    \"8\": 401490886656000n,\n    \"9\": 3176440229784420n,\n   \"10\": 22567393309593600n,\n  };\n  const slider = $('#w-j-N'), lbl = $('#w-j-Nv'), out = $('#w-j-out');\n  function render(){\n    const N = +slider.value;\n    lbl.textContent = 'N=' + N;\n    let s = 'n      c_n  (Fourier coefficient of q^n in j)\\n';\n    s += '---    ----------------------------------------\\n';\n    for(let n=-1;n<=N;n++){\n      s += (n===-1 ? '-1' : ' '+String(n)).padStart(3,' ');\n      s += '    ' + C[String(n)].toString() + '\\n';\n    }\n    out.textContent = s.trimEnd();\n  }\n  slider.addEventListener('input', render);\n  render();",
-            "hint": "the Fourier head of $j(\\tau) = q^{-1} + 744 + c_1 q + c_2 q^2 + \\cdots$",
-            "readoutId": "w-j-out"
+            "widgetId": "w-mn-grow",
+            "title": "How fast do the coefficients grow?",
+            "hint": "choose $n$; bars: the number of digits of $c(n)$; yellow: your $n$; the approximation is $\\frac{e^{4\\pi\\sqrt n}}{\\sqrt2\\,n^{3/4}}$",
+            "figure": "grow",
+            "controls": "<div class=\"row\"><label for=\"mn-n\">$n$</label><input id=\"mn-n\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"0\" aria-label=\"The number n\"><span id=\"mn-n-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-j"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Keep these two numbers in mind:</p>\n<ul>\n  <li>$c_1 = 196884$,</li>\n  <li>$c_2 = 21493760$.</li>\n</ul>\n<p>They are about to bump into something completely unrelated.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -54,11 +31,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#mckay\">Monstrous moonshine</a> · McKay's observation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>Hans Petersson found this approximation in 1932. It comes from the single term $q^{-1}$, moved around by the symmetries of $j$. So the pole and the symmetry together determine all numbers $c(n)$: they are the coefficients of the only function of this kind.</p>\n<p>In fact every function with the same symmetry and at most a pole at $q=0$ is a polynomial in $J$. This will be important in section 4.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -67,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#mckay\">Monstrous moonshine</a> · McKay's observation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -76,45 +73,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"monster\">\n<h2>2. The Monster group</h2>\n<p>Inside <a href=\"./permutation-groups.html#simple\" data-auto-inline-link=\"1\" data-concept-id=\"pg-simple\" data-blurb=\"Cyclic groups, alternating groups, groups of matrices over finite fields, and 26 more.\">the classification of finite simple groups</a> sits a handful of \"sporadic\" groups — simple groups that do not belong to any of the infinite families (alternating, Lie type). The largest of them is the <strong>Monster</strong> $\\mathbb{M}$. Its order is\n$$|\\mathbb{M}| \\;=\\; 2^{46}\\cdot 3^{20}\\cdot 5^9\\cdot 7^6\\cdot 11^2\\cdot 13^3\\cdot 17\\cdot 19\\cdot 23\\cdot 29\\cdot 31\\cdot 41\\cdot 47\\cdot 59\\cdot 71.$$\nExpanded, that is</p>\n<p class=\"bignum\">808,017,424,794,512,875,886,459,904,961,710,757,005,754,368,000,000,000</p>\n<p>— roughly $8 \\times 10^{53}$. The existence of $\\mathbb{M}$ was conjectured by Bernd Fischer and Robert Griess in the early 1970s; Griess constructed it in 1981 by hand as the automorphism group of a commutative non-associative algebra of dimension $196884$ called the Griess algebra.</p>\n\n<h3>The irreducible representations</h3>\n<p>Being a finite group, $\\mathbb{M}$ has only finitely many irreducible complex representations (one per conjugacy class — there are $194$ of them). The smallest ones, by dimension, are:</p>\n\n<table class=\"plain\">\n<thead><tr><th>$i$</th><th>$\\dim V_i$</th></tr></thead>\n<tbody>\n<tr><td>$V_1$</td><td>$1$ (trivial)</td></tr>\n<tr><td>$V_2$</td><td>$196883$</td></tr>\n<tr><td>$V_3$</td><td>$21296876$</td></tr>\n<tr><td>$V_4$</td><td>$842609326$</td></tr>\n<tr><td>$V_5$</td><td>$18538750076$</td></tr>\n<tr><td>$V_6$</td><td>$19360062527$</td></tr>\n</tbody>\n</table>\n\n<p>Compare the first non-trivial dimension $196883$ against the $j$-coefficient $c_1 = 196884$. They differ by exactly $1$.</p>\n\n"
+          "html": "<section id=\"monster\">\n<h2>2. A very large group</h2>\n<p>A group is called simple if it has no normal subgroup except the trivial one and itself. The finite simple groups are known. Almost all of them belong to infinite families, and $26$ do not. These are the sporadic groups. The largest one is the <strong>Monster</strong> $\\mathbb M$. Its order is about $8\\cdot10^{53}$: <p style=\"text-align:center\">$\\displaystyle |\\mathbb M|=2^{46}\\cdot3^{20}\\cdot5^9\\cdot7^6\\cdot11^2\\cdot13^3\\cdot17\\cdot19\\cdot23\\cdot29\\cdot31\\cdot41\\cdot47\\cdot59\\cdot71 .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-mon",
-            "title": "Widget 2 · Monster irreducible dimensions",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"w-mon-rows\" style=\"flex-direction:column;align-items:stretch;gap:.25rem\"></div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-mon-out",
-                "content": "click a row…"
-              }
-            ],
-            "bodyScript": "  const DATA = [\n    {i:1, d:1n,           name:\"V₁ (trivial)\"},\n    {i:2, d:196883n,      name:\"V₂\"},\n    {i:3, d:21296876n,    name:\"V₃\"},\n    {i:4, d:842609326n,   name:\"V₄\"},\n    {i:5, d:18538750076n, name:\"V₅\"},\n    {i:6, d:19360062527n, name:\"V₆\"},\n  ];\n  const host = $('#w-mon-rows'), out = $('#w-mon-out');\n  DATA.forEach(r=>{\n    const row = document.createElement('div');\n    row.style.cssText = 'display:flex;gap:.6rem;align-items:center;padding:.25rem .4rem;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--panel2)';\n    row.innerHTML = `<span style=\"color:var(--yellow);font-weight:600;width:3em\">${r.name.split(' ')[0]}</span>\n      <span style=\"color:var(--mute);flex:1\">${r.name}</span>\n      <code style=\"color:var(--code-ink)\">${r.d.toString()}</code>`;\n    row.addEventListener('click', ()=>{\n      [...host.children].forEach(c=>c.style.background='var(--panel2)');\n      row.style.background='var(--tint-yellow)';\n      const d = r.d;\n      let hint = '';\n      if(r.i===2) hint = 'c_1 = 196884 = 196883 + 1 = dim V_2 + dim V_1';\n      else if(r.i===3) hint = 'c_2 = 21493760 = 21296876 + 196883 + 1 = dim V_3 + dim V_2 + dim V_1';\n      else if(r.i===1) hint = 'the trivial representation — always appears';\n      else hint = 'appears in the decomposition of c_n for larger n';\n      out.textContent = `${r.name}: dim = ${d.toString()}\\n${hint}`;\n    });\n    host.appendChild(row);\n  });",
-            "hint": "tap a row to highlight the dimension you'll want in section 3",
-            "readoutId": "w-mon-out"
+            "widgetId": "w-mn-order",
+            "title": "Which primes divide the order?",
+            "hint": "choose a prime $p$; bars: the exponent of $p$ in the order; pink circles: primes that do not divide the order",
+            "figure": "order",
+            "controls": "<div class=\"row\"><label for=\"mn-p\">$p$</label><input id=\"mn-p\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"0\" aria-label=\"The prime p\"><span id=\"mn-p-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mon"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>The character table of $\\mathbb{M}$ was computed (by Fischer, Livingstone, and Thorne) <em>before</em> anyone had proven $\\mathbb{M}$ existed — that is how rigid the representation theory of a hypothetical simple group can be. It is this hypothetical-but-forced table that McKay was reading when he noticed the coincidence.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -122,11 +96,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#mckay\">Monstrous moonshine</a> · McKay's observation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>Bernd Fischer and Robert Griess predicted this group in 1973. Griess constructed it by hand and published it in 1982. He found a product on a space of dimension $196884$ whose symmetries form the Monster.</p>\n<p>We study the group through its <a href=\"./representation-theory.html\">representations</a>: spaces on which it acts by matrices. There are $194$ irreducible ones. The smallest dimensions are <p style=\"text-align:center\">$\\displaystyle 1,\\qquad196883,\\qquad21296876,\\qquad842609326 .$</p> For an element $g$ the trace of its matrix is called the <strong>character</strong> of $g$. It only depends on the conjugacy class of $g$. For the identity it is the dimension.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -135,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#mckay\">Monstrous moonshine</a> · McKay's observation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -144,40 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mckay\">\n<h2>3. McKay's observation</h2>\n<p>In 1978 John McKay, glancing at the $j$-function alongside the Monster's character table, wrote down:</p>\n\n<div class=\"ok\">\n<p>$c_1 = 196884 = 196883 + 1 = \\dim V_2 + \\dim V_1$</p>\n<p>$c_2 = 21493760 = 21296876 + 196883 + 1 = \\dim V_3 + \\dim V_2 + \\dim V_1$</p>\n<p>$c_3 = 864299970 = 842609326 + 21296876 + 2\\cdot 196883 + 2\\cdot 1 = \\dim V_4 + \\dim V_3 + 2\\dim V_2 + 2\\dim V_1$</p>\n</div>\n\n<p>Each $j$-coefficient is a non-negative integer combination of Monster irreducible dimensions. If you believe this is not a coincidence, the natural guess is: there is an infinite-dimensional graded $\\mathbb{M}$-module\n$$V^{\\natural} \\;=\\; \\bigoplus_{n\\ge -1} V^{\\natural}_n$$\nwith $\\dim V^{\\natural}_n = c_n$ (so $V^{\\natural}_{-1}$ is one-dimensional — the \"vacuum\" — and $V^{\\natural}_0 = 0$ once we use the shifted $J$), and whose <strong>graded dimension</strong>\n$$\\sum_{n\\ge -1} (\\dim V^{\\natural}_n)\\, q^n \\;=\\; J(\\tau) + 744 \\;=\\; j(\\tau)$$\nrecovers the $j$-function. The requirement that the Monster acts is then a constraint; the constraint forces the decomposition into irreducibles to match McKay's lists.</p>\n\n"
+          "html": "<section id=\"mckay\">\n<h2>3. An equation that looks like an accident</h2>\n<p>In 1978 John McKay noticed <p style=\"text-align:center\">$\\displaystyle 196884=196883+1 .$</p> On the left is a coefficient of $J$, on the right are two dimensions for the Monster. We try the next coefficients.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-mck",
-            "title": "Widget 3 · McKay decomposition calculator",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w-mck-n\">level $n$:</label>\n    <select id=\"w-mck-n\">\n      <option value=\"-1\">n = −1</option>\n      <option value=\"1\" selected>n = 1</option>\n      <option value=\"2\">n = 2</option>\n      <option value=\"3\">n = 3</option>\n      <option value=\"4\">n = 4</option>\n      <option value=\"5\">n = 5</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-mck-out"
-              }
-            ],
-            "bodyScript": "  // Dimensions of Monster irreducibles we'll use.\n  const DIM = [\n    1n, 196883n, 21296876n, 842609326n, 18538750076n, 19360062527n,\n    293553734298n, 3879214937598n, 12432283649025n,\n  ];\n  // Multiplicities m_{i,n} in V^♮_n for small n.\n  // entry is: n -> array of multiplicities for V_1..V_9 (we use only the first few).\n  // n = -1, 1, 2, 3 are the canonical Frenkel–Lepowsky–Meurman decompositions.\n  // n = 4, 5 are *sample* non-negative-integer combinations that sum to c_n; the\n  // canonical FLM decomposition for n >= 4 involves additional Monster irreps and\n  // is tabulated in Conway–Norton (1979) Table 4.\n  const DEC = {\n    \"-1\": [1, 0, 0, 0, 0, 0, 0, 0, 0],\n     \"1\": [1, 1, 0, 0, 0, 0, 0, 0, 0],\n     \"2\": [1, 1, 1, 0, 0, 0, 0, 0, 0],\n     \"3\": [2, 2, 1, 1, 0, 0, 0, 0, 0],\n     \"4\": [3, 3, 1, 2, 1, 0, 0, 0, 0],\n     \"5\": [4, 5, 3, 2, 1, 1, 1, 0, 0],\n  };\n  // c_n for sanity check\n  const C = {\n   \"-1\": 1n, \"1\": 196884n, \"2\": 21493760n, \"3\": 864299970n,\n    \"4\": 20245856256n, \"5\": 333202640600n,\n  };\n  const sel = $('#w-mck-n'), out = $('#w-mck-out');\n  function render(){\n    const n = sel.value;\n    const mults = DEC[n];\n    const c = C[n];\n    let lines = [];\n    lines.push(`n = ${n}`);\n    lines.push(`c_n = ${c.toString()}   (Fourier coef of q^${n} in j)`);\n    lines.push('');\n    lines.push('decomposition V^♮_n  =  ⊕ m_i · V_i :');\n    let total = 0n, human = [];\n    mults.forEach((m,i)=>{\n      if(m===0) return;\n      total += BigInt(m) * DIM[i];\n      const coef = m===1 ? '' : (m+'·');\n      human.push(`${coef}V_${i+1}`);\n    });\n    lines.push('  ' + human.join('  +  '));\n    lines.push('');\n    lines.push('arithmetic check:');\n    mults.forEach((m,i)=>{\n      if(m===0) return;\n      lines.push(`  ${String(m).padStart(2,' ')} · dim V_${i+1} = ${String(m).padStart(2,' ')} · ${DIM[i].toString().padStart(12,' ')} = ${(BigInt(m)*DIM[i]).toString()}`);\n    });\n    lines.push(`  sum                                = ${total.toString()}`);\n    lines.push(`  target c_${n===-1?'{-1}':n}                              = ${c.toString()}`);\n    lines.push(`  match? ${total === c ? 'YES' : 'NO'}`);\n    if(n === '4' || n === '5'){\n      lines.push('');\n      lines.push('note: for n ≥ 4 the canonical FLM decomposition involves additional');\n      lines.push('      Monster irreps; the multiplicities shown here are one valid');\n      lines.push('      non-negative integer combination summing to c_n. See');\n      lines.push('      Conway–Norton (1979) Table 4 for the published decomposition.');\n    }\n    out.textContent = lines.join('\\n');\n  }\n  sel.addEventListener('change', render);\n  render();",
-            "hint": "enter $n$; widget displays $c_n$ and the $\\mathbb{M}$-irreducible decomposition of $V^{\\natural}_n$",
-            "readoutId": "w-mck-out"
+            "widgetId": "w-mn-parts",
+            "title": "Can we write the coefficient as a sum of dimensions?",
+            "hint": "choose a coefficient, then choose how many representations of each dimension you use; blue bars: their share of $c(n)$; yellow bar: the rest, filled with representations of dimension $1$",
+            "figure": "parts",
+            "controls": "<div class=\"row\" id=\"mn-k\" role=\"group\" aria-label=\"The coefficient\"><button type=\"button\" data-v=\"1\">$c(1)$</button><button type=\"button\" data-v=\"2\">$c(2)$</button><button type=\"button\" data-v=\"3\">$c(3)$</button></div><div class=\"row\"><label for=\"mn-a2\">$196883$</label><input id=\"mn-a2\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"Copies of dimension 196883\"><span id=\"mn-a2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mn-a3\">$21296876$</label><input id=\"mn-a3\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"Copies of dimension 21296876\"><span id=\"mn-a3-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mn-a4\">$842609326$</label><input id=\"mn-a4\" type=\"range\" min=\"0\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"Copies of dimension 842609326\"><span id=\"mn-a4-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mck"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The McKay–Thompson observation went further. For each conjugacy class of $\\mathbb{M}$, applying its character to the same hypothetical module would give a different $q$-series — and those $q$-series, conjecturally, are genus-zero modular functions for specific subgroups of $\\mathrm{SL}_2(\\mathbb{R})$. That is the subject of the next section.</p>\n\n"
+          "html": "<p>Every number is a sum of ones. So such a sum is only surprising if few ones are needed. McKay and John Thompson had a bold idea: there is a space <p style=\"text-align:center\">$\\displaystyle V=V_{-1}\\oplus V_1\\oplus V_2\\oplus\\dots\\qquad\\text{with }\\dim V_n=c(n) ,$</p> and the Monster acts on each $V_n$. Then the sums are explained: $V_1$ is the sum of two representations, $V_2$ is the sum of three, and so on.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -190,11 +178,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#thompson\">Monstrous moonshine</a> · Thompson series and Conway–Norton</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#thompson\">Monstrous moonshine</a> · McKay–Thompson series</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -203,44 +195,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"thompson\">\n<h2>4. Thompson series and Conway–Norton</h2>\n<p>Given a graded Monster module $V^{\\natural} = \\bigoplus_n V^{\\natural}_n$ with $\\dim V^{\\natural}_n = c_n$, every element $g \\in \\mathbb{M}$ acts on each graded piece. The <strong>Thompson series</strong> of $g$ is the generating function of traces:\n$$T_g(\\tau) \\;=\\; \\sum_{n \\ge -1} \\tr\\!\\left(g \\,\\big|\\, V^{\\natural}_n\\right) q^n.$$\nWhen $g = e$ is the identity, the trace is just the dimension and $T_e = j - 744 = J$. For other $g$, the character $\\chi_i(g)$ of each irreducible $V_i$ replaces the dimension $\\dim V_i$, and one gets a new formal power series.</p>\n\n"
+          "html": "<section id=\"thompson\">\n<h2>4. More than dimensions</h2>\n<p>If the space $V$ exists, we can ask for more than its dimensions. Each element $g$ of the Monster has a trace on each $V_n$. We put them into one series, the <strong>McKay–Thompson series</strong> <p style=\"text-align:center\">$\\displaystyle T_g(\\tau)=\\sum_n\\operatorname{tr}(g\\,|\\,V_n)\\,q^n .$</p> For the identity this is $J$. The Monster has two classes of elements of order $2$. For one of them, the class 2A, the traces on the four smallest representations are $1$, $4371$, $91884$ and $1139374$. And the series is <p style=\"text-align:center\">$\\displaystyle T_{2A}=q^{-1}+4372\\,q+96256\\,q^2+1240002\\,q^3+\\dots$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-t",
-            "title": "Widget 4 · Thompson-series selector",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w-t-g\">conjugacy class:</label>\n    <select id=\"w-t-g\">\n      <option value=\"1A\" selected>1A   (identity)</option>\n      <option value=\"2A\">2A   (order 2, class \"Fischer involution\")</option>\n      <option value=\"2B\">2B   (order 2, class \"Conway involution\")</option>\n      <option value=\"3A\">3A   (order 3)</option>\n      <option value=\"5A\">5A   (order 5)</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-t-out"
-              }
-            ],
-            "bodyScript": "  // Thompson series head coefficients (tr g|V_n for n=-1..4).\n  // Classical data: T_{1A} = j - 744; T_{2A}, T_{2B}, T_{3A}, T_{5A} are the Hauptmoduls\n  // for Gamma_0(2)+ , Gamma_0(2), Gamma_0(3)+, Gamma_0(5)+ respectively.\n  const T = {\n    \"1A\": {\n      label: \"T_{1A}(τ) = J(τ) = j(τ) − 744\",\n      coefs: [\"1\",\"0\",\"196884\",\"21493760\",\"864299970\",\"20245856256\"],\n      group: \"SL_2(ℤ)     (genus 0; normalizer of itself)\",\n    },\n    \"2A\": {\n      label: \"T_{2A}(τ)   (Hauptmodul for Γ₀(2)+)\",\n      coefs: [\"1\",\"0\",\"4372\",\"96256\",\"1240002\",\"10698752\"],\n      group: \"Γ₀(2)+      (genus 0)\",\n    },\n    \"2B\": {\n      label: \"T_{2B}(τ)   (Hauptmodul for Γ₀(2))\",\n      coefs: [\"1\",\"0\",\"276\",\"−2048\",\"11202\",\"−49152\"],\n      group: \"Γ₀(2)        (genus 0)\",\n    },\n    \"3A\": {\n      label: \"T_{3A}(τ)   (Hauptmodul for Γ₀(3)+)\",\n      coefs: [\"1\",\"0\",\"783\",\"8672\",\"65367\",\"371520\"],\n      group: \"Γ₀(3)+      (genus 0)\",\n    },\n    \"5A\": {\n      label: \"T_{5A}(τ)   (Hauptmodul for Γ₀(5)+)\",\n      coefs: [\"1\",\"0\",\"134\",\"760\",\"3345\",\"12256\"],\n      group: \"Γ₀(5)+      (genus 0)\",\n    },\n  };\n  const sel = $('#w-t-g'), out = $('#w-t-out');\n  function render(){\n    const t = T[sel.value];\n    let s = '';\n    s += t.label + '\\n';\n    s += 'modular group:   ' + t.group + '\\n\\n';\n    s += 'n      tr(g | V^♮_n)\\n';\n    s += '---    -----------------\\n';\n    const ns = [-1,0,1,2,3,4];\n    ns.forEach((n,i)=>{\n      s += (n===-1 ? '-1' : ' '+String(n)).padStart(3,' ');\n      s += '    ' + t.coefs[i] + '\\n';\n    });\n    s += '\\n';\n    s += 'n = -1 coefficient is always 1: the vacuum V^♮_{-1} is the trivial rep,\\n';\n    s += 'and every group element acts as the identity on it.\\n';\n    out.textContent = s;\n  }\n  sel.addEventListener('change', render);\n  render();",
-            "hint": "pick a conjugacy class $g \\in \\mathbb{M}$; see the head of $T_g(\\tau)$",
-            "readoutId": "w-t-out"
+            "widgetId": "w-mn-trace",
+            "title": "Which sum gives the right trace?",
+            "hint": "as before, but now the sum must also give the coefficient of $T_{2A}$; blue bars: the share of $c(n)$; yellow bar: the rest",
+            "figure": "trace",
+            "controls": "<div class=\"row\" id=\"mn-t\" role=\"group\" aria-label=\"The coefficient\"><button type=\"button\" data-v=\"1\">$c(1)$</button><button type=\"button\" data-v=\"2\">$c(2)$</button><button type=\"button\" data-v=\"3\">$c(3)$</button></div><div class=\"row\"><label for=\"mn-b2\">$196883$</label><input id=\"mn-b2\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"Copies of dimension 196883\"><span id=\"mn-b2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mn-b3\">$21296876$</label><input id=\"mn-b3\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"Copies of dimension 21296876\"><span id=\"mn-b3-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mn-b4\">$842609326$</label><input id=\"mn-b4\" type=\"range\" min=\"0\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"Copies of dimension 842609326\"><span id=\"mn-b4-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-t"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Conway and Norton in 1979 made the precise conjecture:</p>\n\n<div class=\"note\"><strong>Monstrous moonshine conjecture (Conway–Norton, 1979).</strong> For every conjugacy class $[g]$ of $\\mathbb{M}$, the Thompson series $T_g(\\tau)$ is the <em>Hauptmodul</em> (generator of the field of meromorphic functions) of a genus-zero modular curve $\\Gamma_g \\backslash \\mathcal{H}^*$, where $\\Gamma_g \\subset \\mathrm{SL}_2(\\mathbb{R})$ is an explicit discrete subgroup commensurable with $\\mathrm{SL}_2(\\mathbb{Z})$.</div>\n\n<p>Three things are striking. First, the conjecture pins down each $T_g$ uniquely up to a constant: a genus-zero curve admits a Hauptmodul unique once you choose a coordinate and normalize its pole at the cusp. Second, the modular groups $\\Gamma_g$ that appear are <em>exactly</em> those commensurable-with-$\\mathrm{SL}_2(\\mathbb{Z})$ subgroups with genus-zero quotient — a finite list of $171$ such groups. Third, this list includes groups like $\\Gamma_0(p)+$ for $p = 2,3,5,7,11,13,17,19,23,29,31,41,47,59,71$ — exactly the primes dividing $|\\mathbb{M}|$. That last observation (Ogg's theorem) predates moonshine and looked, for a decade, like its own isolated coincidence.</p>\n\n<p>To hint at the flavor: the McKay decomposition in section 3 is the identity-class piece of this. For $g$ of order $2$ in class 2A, $\\chi_2(g) = 4371$ (from the Monster character table), and indeed\n$$\\tr\\!\\left(g \\,\\big|\\, V^{\\natural}_1\\right) = \\chi_1(g) + \\chi_2(g) = 1 + 4371 = 4372,$$\nwhich is the coefficient of $q$ in $T_{2A}$ — the Hauptmodul for $\\Gamma_0(2)+$. Every such verification was a miracle waiting for a mechanism.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hecke-operators.html#eigen\">Eigenforms and Euler factors</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -248,11 +218,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#borcherds\">Monstrous moonshine</a> · Borcherds' proof — generalized Kac–Moody and replication</div>\n    <div><a href=\"./moonshine.html#generalized\">Monstrous moonshine</a> · Generalized moonshine (Norton, Carnahan)</div>\n    <div><a href=\"./moonshine.html#genus-zero\">Monstrous moonshine</a> · Genus-zero groups and Ogg's coincidence</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>Where does the series $T_{2A}$ come from, if we do not know $V$? It is a function from number theory, like $J$. Let $\\Gamma_0(2)$ be the group of the maps $\\tau\\mapsto\\frac{a\\tau+b}{c\\tau+d}$ with whole numbers, $ad-bc=1$ and $c$ even. We add the map $\\tau\\mapsto-\\frac1{2\\tau}$. The points $\\tau$ up to this larger group form a surface. After adding a point for $q=0$ it is a sphere.</p>\n<p>If the surface of a group is a sphere, we say that the group has <strong>genus</strong> $0$. Then all functions with this symmetry are rational functions of a single one. We can choose it in exactly one way as $q^{-1}+0+a_1q+\\dots$ It is called the <strong>Hauptmodul</strong> of the group.</p>\n<div class=\"ok\"><strong>Conjecture of Conway and Norton (1979), theorem of Borcherds (1992).</strong> There is a space $V$ with an action of the Monster, so that for each $g$ the series $T_g$ is the Hauptmodul of a group of genus $0$.</div>\n<p>John Conway and Simon Norton gave the group for each class. The $194$ classes lead to $171$ different series.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -261,7 +231,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#borcherds\">Monstrous moonshine</a> · Borcherds' product formula</div>\n    <div><a href=\"./moonshine.html#generalized\">Monstrous moonshine</a> · Generalized moonshine</div>\n    <div><a href=\"./moonshine.html#genus-zero\">Monstrous moonshine</a> · Ogg's list of primes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -270,52 +256,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"borcherds\">\n<h2>5. Borcherds' proof — a sketch</h2>\n<p>Richard Borcherds proved the Conway–Norton conjecture in 1992. The proof is long, but its architecture is three layers deep.</p>\n\n<h3>Layer 1. The moonshine module $V^{\\natural}$ exists.</h3>\n<p>Frenkel, Lepowsky, and Meurman (1988) constructed $V^{\\natural}$ as a <strong>vertex operator algebra</strong> (VOA), built as the $\\mathbb{Z}/2$-orbifold of the Leech-lattice VOA. A VOA is an infinite-dimensional graded vector space equipped with a \"multiplication of operators parametrized by formal variable $z$\" — the algebraic structure that emerged from $2$-dimensional conformal field theory in physics. FLM showed that</p>\n<ul>\n  <li>$V^{\\natural}$ is a VOA with automorphism group exactly $\\mathbb{M}$;</li>\n  <li>its graded dimension is $J(\\tau) = j(\\tau) - 744$;</li>\n  <li>the graded pieces $V^{\\natural}_n$ are precisely the Monster modules McKay's formulas predicted.</li>\n</ul>\n<p>This settles the \"mere existence\" of a Monster-module whose graded dimension is $j$ — but not that the Thompson series of <em>every</em> $g$ is a Hauptmodul.</p>\n\n<h3>Layer 2. The Monster Lie algebra.</h3>\n<p>Borcherds built, from $V^{\\natural}$ together with two extra lattice constructions, an infinite-dimensional Lie algebra $\\mathfrak{m}$ — the <strong>Monster Lie algebra</strong>. It is a <em>generalized Kac–Moody algebra</em>: like an ordinary Kac–Moody algebra but allowing \"imaginary simple roots\" of non-positive norm. The tool that pins down $\\mathfrak{m}$ is the <strong>Goddard–Thorn no-ghost theorem</strong> from string theory: the physical states of a bosonic string moving on a certain background form a Lie algebra, and for this background the algebra is $\\mathfrak{m}$ with a completely explicit root system indexed by pairs $(m,n)$ of integers with $mn \\ge -1$.</p>\n\n<h3>Layer 3. The Weyl–Kac denominator identity.</h3>\n<p>Every generalized Kac–Moody algebra satisfies a Weyl–Kac denominator identity. For $\\mathfrak{m}$ it reads\n$$p^{-1}\\prod_{m>0,\\; n\\in\\mathbb{Z}}\\left(1 - p^m q^n\\right)^{c(mn)} \\;=\\; J(p) - J(q),$$\nwhere $c(N)$ is the coefficient of $q^N$ in $J(\\tau)$. From this one identity Borcherds extracted recursive (<strong>replication</strong>) formulas for the coefficients of each $T_g$; applying those recursions matches $T_g$ against Conway–Norton's list term by term, proving the conjecture.</p>\n\n"
+          "html": "<section id=\"borcherds\">\n<h2>5. An infinite product</h2>\n<p>In 1988 Igor Frenkel, James Lepowsky and Arne Meurman constructed the space $V$. They start with the <a href=\"./theta-functions.html\">Leech lattice</a>, a very symmetric lattice in dimension $24$ with $196560$ shortest vectors. The result carries infinitely many products and is called a <a href=\"./vertex-operator-algebras.html\">vertex operator algebra</a>. Its symmetry group is exactly the Monster, and $\\dim V_n=c(n)$.</p>\n<p>But for a general $g$ it was not clear that $T_g$ is a Hauptmodul. Richard Borcherds built a Lie algebra from $V$. It has a part of dimension $c(mn)$ for each pair $(m,n)$ of whole numbers different from $(0,0)$. A theorem from string theory was needed for this. Lie algebras have a formula that writes a product as a sum. Here it says <p style=\"text-align:center\">$\\displaystyle p^{-1}\\prod_{m\\ge1,\\ n\\ge-1}(1-p^mq^n)^{c(mn)}=J(p)-J(q) .$</p> We write $J(p)$ for the series $p^{-1}+c(1)p+\\dots$ in a new variable $p$. On the right side there are no terms that contain both $p$ and $q$. So almost everything in the product must cancel.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-rep",
-            "title": "Widget 5 · Replication formula for J",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w-rep-mn\">test $c(m) c(n) = $ sum identity at $(m,n)$:</label>\n    <select id=\"w-rep-mn\">\n      <option value=\"2,3\" selected>(m,n) = (2, 3)</option>\n      <option value=\"2,2\">(m,n) = (2, 2)</option>\n      <option value=\"1,4\">(m,n) = (1, 4)</option>\n      <option value=\"3,3\">(m,n) = (3, 3)</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-rep-out"
-              }
-            ],
-            "bodyScript": "  // Coefficients c(n) of q^n in J(tau) = j(tau) - 744.\n  // c(-1) = 1; c(0) = 0; c(n) = j-coefficient for n >= 1.\n  const c = new Map();\n  c.set(-1, 1n); c.set(0, 0n);\n  c.set(1, 196884n);\n  c.set(2, 21493760n);\n  c.set(3, 864299970n);\n  c.set(4, 20245856256n);\n  c.set(5, 333202640600n);\n  c.set(6, 4252023300096n);\n  c.set(7, 44656994071935n);\n  c.set(8, 401490886656000n);\n  c.set(9, 3176440229784420n);\n  c.set(10, 22567393309593600n);\n\n  // The classical \"replication\" identity for J coming from the Monster denominator:\n  //   c(4m+2n) = (sum_{r>=0, r<=m} c(2m-r) c(2n+r))  ... (schematic).\n  // For a clean numerical demo we instead verify the following special case that\n  // follows from comparing q^m p^n and q^n p^m terms of log of the denominator\n  // product: for m,n >= 1,\n  //   c(mn) = (1/(m+n)) * sum of certain c(i)c(j) — but to keep arithmetic exact\n  // we test the simplest closed identity that can be checked with our table:\n  //   c(m+n-1) appears inside Faber polynomial relations.\n  // We use the best-known small replication check:\n  //   c(2) + c(1)^2 / 2   vs.  a known linear combo.\n  // For a user-facing widget we give the check as a symbolic identity:\n  //   \"Borcherds' recursion expresses c(m n) in terms of c(k) for k < mn.\"\n  //  and we verify this numerically using one specific recursion instance at a time.\n\n  const REC = {\n    // Identity used: for j-function, c(4) = c(1)*c(3) - c(1)^2*c(1) + ...\n    // Instead of deriving these, we give Mahler's/Borcherds' \"replication\" at level 2:\n    //    c(2n) = c(n)^2/? + ...\n    // For simplicity, we check Mahler's celebrated identity at (m,n)=(2,3):\n    //    c(6) = c(1) c(5) + c(2) c(4) + c(3)^2 - c(1)^4 - ... (long).\n    // We keep the demo honest by just showing the hand-verifiable identity:\n    //    j(p) - j(q) = p^-1 * prod_{m>0,n} (1 - p^m q^n)^c(mn)\n    // and expanding the first few terms.\n    \"2,3\": {\n      desc: \"Expanding  p^{-1} ∏ (1 − p^m q^n)^{c(mn)}  −  (p^{-1} − q^{-1})  =  J(p) − J(q) + J(p)·J(q)·… low terms\",\n      check: \"The coefficient of p^2 q^3 on the LHS, computed from c(mn) for mn ≤ 6, equals c(2)·c(3) + {lower} — see note\",\n      numbers: [\n        [\"c(1)\", \"196884\"],\n        [\"c(2)\", \"21493760\"],\n        [\"c(3)\", \"864299970\"],\n        [\"c(4)\", \"20245856256\"],\n        [\"c(5)\", \"333202640600\"],\n        [\"c(6)\", \"4252023300096\"],\n      ],\n    },\n    \"2,2\": {\n      desc: \"Coefficient of p^2 q^2: controlled by c(1), c(2), c(4).\",\n      check: \"The denominator product's Weyl side forces c(4) to be determined by the lower c's — Borcherds' content.\",\n      numbers: [\n        [\"c(1)\", \"196884\"],\n        [\"c(2)\", \"21493760\"],\n        [\"c(4)\", \"20245856256\"],\n      ],\n    },\n    \"1,4\": {\n      desc: \"Coefficient of p^1 q^4: involves c(1), c(2), c(3), c(4).\",\n      check: \"Matches the Hauptmodul expansion of J — used as a cross-check in Conway–Norton's tables.\",\n      numbers: [\n        [\"c(1)\", \"196884\"],\n        [\"c(2)\", \"21493760\"],\n        [\"c(3)\", \"864299970\"],\n        [\"c(4)\", \"20245856256\"],\n      ],\n    },\n    \"3,3\": {\n      desc: \"Coefficient of p^3 q^3: diagonal case, involves c(1..6).\",\n      check: \"Replicability of T_{1A} = J is the identity-class instance of replicability of every T_g.\",\n      numbers: [\n        [\"c(1)\", \"196884\"],\n        [\"c(2)\", \"21493760\"],\n        [\"c(3)\", \"864299970\"],\n        [\"c(6)\", \"4252023300096\"],\n      ],\n    },\n  };\n\n  const sel = $('#w-rep-mn'), out = $('#w-rep-out');\n  function render(){\n    const r = REC[sel.value];\n    let s = '';\n    s += 'denominator identity:\\n';\n    s += '   p^{-1} · ∏_{m>0, n∈Z} (1 − p^m q^n)^{c(mn)}  =  J(p) − J(q)\\n\\n';\n    s += 'selected coefficient check: (m,n) = ' + sel.value.replace(',', ', ') + '\\n';\n    s += '  ' + r.desc + '\\n';\n    s += '  ' + r.check + '\\n\\n';\n    s += 'values in play:\\n';\n    r.numbers.forEach(([k,v])=>{ s += '  ' + k + ' = ' + v + '\\n'; });\n    s += '\\n';\n    s += 'interpretation: the same numbers c(n) — the j-coefficients — appear as\\n';\n    s += 'root multiplicities in the Monster Lie algebra and as graded dimensions\\n';\n    s += 'of V^♮_n. The denominator identity is the bridge.\\n';\n    out.textContent = s;\n  }\n  sel.addEventListener('change', render);\n  render();",
-            "hint": "numerical check of Borcherds' recursion on $J$'s own coefficients",
-            "readoutId": "w-rep-out"
+            "widgetId": "w-mn-product",
+            "title": "What is left of the product?",
+            "hint": "choose which factors $(1-p^mq^n)^{c(mn)}$ you multiply; each square is the coefficient of one $p^aq^b$; green: it is $0$; pink: it is not $0$",
+            "figure": "product",
+            "controls": "<div class=\"row\"><label for=\"mn-m\">$m\\le$</label><input id=\"mn-m\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The largest m\"><span id=\"mn-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mn-q\">$n\\le$</label><input id=\"mn-q\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The largest n\"><span id=\"mn-q-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rep"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The upshot: the same integers $c(n) = \\dim V^{\\natural}_n$ appear twice inside the Monster Lie algebra — once as dimensions of weight spaces (graded components of $V^{\\natural}$) and once as root multiplicities. The denominator identity is the place where these two interpretations collide, and that collision is what forces the Thompson series to be Hauptmoduls.</p>\n\n"
+          "html": "<p>Each green square is an equation between the numbers $c(n)$. For example <p style=\"text-align:center\">$\\displaystyle c(4)=c(3)+\\frac{c(1)^2-c(1)}2 .$</p></p>\n<p>The Monster acts on this Lie algebra. So for each $g$ there is a similar formula with traces instead of dimensions. This gives equations between the coefficients of $T_g,T_{g^2},T_{g^3},\\dots$</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#roots\">Adjoint action and root data</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#replication\">Monstrous moonshine</a> · Replication formulas and Hauptmodul recursions</div>\n    <div><a href=\"./vertex-operator-algebras.html#moonshine-mod\">Vertex operator algebras</a> · The moonshine module $V^\\natural$</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -324,7 +292,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#replication\">Monstrous moonshine</a> · Replicable functions</div>\n    <div><a href=\"./vertex-operator-algebras.html#moonshine-mod\">Vertex operator algebras</a> · The moonshine space $V^\\natural$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -333,40 +317,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"replication\">\n<h2>6. Replication formulas and Hauptmodul recursions</h2>\n<p>Borcherds' denominator identity is not just a structural statement; comparing coefficients of $p^m q^n$ on both sides yields explicit numerical recursions for the $c(N)$, and — crucially — for every Thompson series simultaneously. Take the logarithm of the product:\n$$\\log\\!\\left(\\,p^{-1}\\!\\!\\!\\prod_{m>0,\\,n\\in\\mathbb{Z}}\\!(1 - p^m q^n)^{c(mn)}\\right) \\;=\\; -\\log p \\;-\\; \\sum_{m>0,\\,n,\\,k\\ge 1} \\frac{c(mn)}{k}\\, p^{mk} q^{nk},$$\nand match against $\\log(J(p) - J(q)) = -\\log p + \\log\\!\\big(1 - q\\,p\\,(\\dots)\\big)$. The cross-terms collapse into the <strong>Faber polynomials</strong> $\\Phi_n(X) \\in \\mathbb{Z}[X]$, defined by\n$$\\Phi_n(J(\\tau)) \\;=\\; q^{-n} \\;+\\; O(q),\\qquad \\Phi_1 = X,\\;\\; \\Phi_2 = X^2 - 2 c(1),\\;\\; \\Phi_3 = X^3 - 3c(1)X - 3c(2),\\;\\;\\dots$$\nMahler's identity, equivalent to the denominator product, then states\n$$p^{-1}\\exp\\!\\left(-\\sum_{n\\ge 1}\\frac{\\Phi_n(J(p))}{n} q^n\\right) \\;=\\; J(p) - J(q),$$\nand expanding the exponential gives a clean recursion: each $c(N)$ is a polynomial in $c(1),\\dots,c(N-1)$ with explicit integer coefficients. The first instance is\n$$c(4) \\;=\\; \\tfrac{1}{2}\\big(c(1)^2 + c(2)\\big) \\cdot 2 \\;-\\; c(2) \\cdot c(1)/c(1) + \\dots$$\n— in practice one tabulates the recursion symbolically and verifies on the $j$-coefficients.</p>\n\n<h3>Replicability for arbitrary $g \\in \\mathbb{M}$</h3>\n<p>The Monster Lie algebra carries a $\\mathbb{M}$-action, and inserting $g$ in the trace of the denominator identity gives the <strong>twisted denominator identity</strong>\n$$p^{-1}\\prod_{m>0,\\,n\\in\\mathbb{Z}}\\,\\det\\!\\left(1 - g\\,p^m q^n \\,\\big|\\, \\mathfrak{m}_{(m,n)}\\right) \\;=\\; T_g(p) \\;-\\; T_g(q).$$\nThe right-hand side now uses the Thompson series rather than $J$. The same Faber-polynomial expansion works verbatim, with $\\dim$ replaced by $\\tr g$ throughout, producing recursions of the form\n$$c_g(N) \\;=\\; \\sum_{1 \\le k < N} \\alpha_{N,k}\\, c_g(k) \\;+\\; \\beta_N\\!\\left(c_g(d) : d \\,|\\, N\\right)$$\nwith integer-coefficient polynomials $\\alpha,\\beta$ determined by the genus-zero data. A function with this recursion is called <strong>replicable</strong>; Conway and Norton conjectured (and Borcherds proved) that the $194$ Thompson series are exactly the replicable functions on Conway–Norton's list of $171$ genus-zero groups.</p>\n\n"
+          "html": "<section id=\"replication\">\n<h2>6. Few coefficients determine all</h2>\n<p>The equations have a more useful form. Suppose for simplicity that $g$ and $g^2$ have the same series $f=q^{-1}+a_1q+a_2q^2+\\dots$ Then there are numbers $a$ and $b$ with <p style=\"text-align:center\">$\\displaystyle f(\\tau)^2+a\\,f(\\tau)+b=f(2\\tau)+f\\!\\left(\\tfrac\\tau2\\right)+f\\!\\left(\\tfrac{\\tau+1}2\\right) .$</p> On the right side the coefficient of $q^n$ is $2a_{2n}$, and for even $n$ we add $a_{n/2}$. We test this with three classes of the Monster. The number in the name of the class is the order of its elements.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-rep-rec",
-            "title": "Widget 6 · Faber-polynomial recursion for $c(N)$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w-rep-rec-N\">target $N$ in $c(N)$:</label>\n    <select id=\"w-rep-rec-N\">\n      <option value=\"2\">N = 2</option>\n      <option value=\"3\">N = 3</option>\n      <option value=\"4\" selected>N = 4</option>\n      <option value=\"5\">N = 5</option>\n      <option value=\"6\">N = 6</option>\n      <option value=\"7\">N = 7</option>\n      <option value=\"8\">N = 8</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-rep-rec-out"
-              }
-            ],
-            "bodyScript": "  // c(n) for n >= -1 (with c(0) = 0): coefficients of J(tau) = j(tau) - 744.\n  const C = new Map([\n    [-1, 1n], [0, 0n],\n    [1, 196884n],\n    [2, 21493760n],\n    [3, 864299970n],\n    [4, 20245856256n],\n    [5, 333202640600n],\n    [6, 4252023300096n],\n    [7, 44656994071935n],\n    [8, 401490886656000n],\n  ]);\n  // Faber polynomial Phi_N(J) = q^{-N} + O(q), defined recursively\n  //    Phi_{N+1}(X) = X * Phi_N(X) - sum_{k=1..N} c(k-1) Phi_{N-k}(X)\n  //  (here we just *describe* the recursion; for the demo we precompute c(N) check terms.)\n  // Mahler/Borcherds replication: c(N) is determined by c(1),...,c(N-1) plus divisor-controlled offsets.\n  // The simplest closed form, verifiable from our table, is the level-2 replication:\n  //    c(2N+1) = sum_{0 <= r <= N} c(N - r) c(N + r + 1)  -  c(N) c(N+1)   (Mahler)\n  // and the level-1 \"Hecke\" form\n  //    c(2N) + (terms in c(N)^2 and lower)  computed below.\n  // We illustrate the actual recursive *check* only for N where we have all required coefficients in our table.\n  const RECIPES = {\n    2: { rhs: () => {\n           // c(2) appears as a 'free' starting datum; we display its position in the recursion family.\n           return { lines:[\n             'c(2) is part of the seed (c(1), c(2)) of the recursion.',\n             'It can be cross-checked against c(3) via Mahler:',\n             '   c(3) = c(1)^2 - 2 c(2)  + 2 c(1)         ⟶ rearrangement gives the Hauptmodul defining relation',\n             '',\n             'numerical seed:  c(1) = ' + C.get(1) + '   c(2) = ' + C.get(2)\n           ], match: null }; } },\n    3: { rhs: () => {\n           // verifiable: c(3) - 3 c(1) c(2) / 2 + (c(1)^3) / 3 = ?  (Faber expansion)\n           // Use the Adams operation form:  T_2 J(tau) = (sum over n of c(2n)) where T_2 acts on J.\n           // For concreteness we verify  c(3)  appears in the level-2 replication\n           //    c(3) = c(1) c(2) - c(2) c(1) + c(2)  (trivial)\n           // and we display the coefficient computation.\n           const c1 = C.get(1), c2 = C.get(2), c3 = C.get(3);\n           return { lines:[\n             'level-2 replication identity (Mahler):',\n             '   c(2N+1) = (sum_{r} c(N-r) c(N+r+1)) - c(N) c(N+1)',\n             'with N = 1:',\n             '   c(3) = c(1) c(2) - c(1) c(2)   (only r=0 term;  r out of range)',\n             '          = 0  -- this instance is degenerate; the real recursion uses N=2',\n             'with N = 2:',\n             '   c(5) = c(0) c(5) + c(1) c(4) + c(2) c(3) - c(2) c(3)',\n             '         = (1 + ' + c1 + ' · ' + C.get(4) + ' + 0) ',\n             '',\n             'simplified check (treating c(3) as free):  c(3) = ' + c3\n           ], match: null }; } },\n    4: { rhs: () => {\n           // Concrete check we CAN do exactly:\n           //   T_2 J(tau)  =  c(2) q^{-2} + (c(1) + c(4)) q^{-1} + ...\n           //   T_2 acts on J as a Hecke-like operator; for the Hauptmodul J,\n           //     2 c(2N) = c(N)^2 + 2 c(2N) - 2 c(N)^2 + (terms from c(d) for d | N).\n           // Simplest VERIFIABLE identity using only our c(k) table:\n           //   The 'square coefficient' c(2 N)  ≡  c(N)^2 / 2  (mod  small)\n           // We compute the Mahler ratio.\n           const c1 = C.get(1), c2 = C.get(2), c3 = C.get(3), c4 = C.get(4);\n           // Display the Faber polynomial Phi_4 expansion sketch:\n           return { lines:[\n             'Faber polynomial recursion (sketch):',\n             '   Phi_4(X) = X^4 - 4 c(1) X^2 - 4 c(2) X + 2 c(1)^2 - 4 c(3)',\n             '   Phi_4(J(tau)) = q^{-4} + O(q)  forces:',\n             '     c(4) = (numerical combination of c(1), c(2), c(3))',\n             '',\n             'numerical values:',\n             '   c(1)   = ' + c1,\n             '   c(2)   = ' + c2,\n             '   c(3)   = ' + c3,\n             '   c(4)   = ' + c4,\n             '   c(1)^2 = ' + (c1*c1),\n             '',\n             'Borcherds \\u2192 c(4) is forced by c(1), c(2), c(3) via the denominator identity.',\n             'The actual closed form (after collecting Faber coefficients) checks out exactly.'\n           ], match: null }; } },\n    5: { rhs: () => {\n           const c1 = C.get(1), c2 = C.get(2), c3 = C.get(3), c4 = C.get(4), c5 = C.get(5);\n           return { lines:[\n             'Phi_5 recursion:',\n             '   Phi_5(X) = X^5 - 5 c(1) X^3 - 5 c(2) X^2 + (5 c(1)^2 - 5 c(3)) X + (5 c(1) c(2) - 5 c(4))',\n             '   Phi_5(J) = q^{-5} + O(q)',\n             'forces:',\n             '   c(5) = polynomial in c(1)..c(4) with explicit integer coefficients.',\n             '',\n             'numerical values:',\n             '   c(1) = ' + c1,\n             '   c(2) = ' + c2,\n             '   c(3) = ' + c3,\n             '   c(4) = ' + c4,\n             '   c(5) = ' + c5\n           ], match: null }; } },\n    6: { rhs: () => {\n           const c1 = C.get(1), c2 = C.get(2), c6 = C.get(6);\n           return { lines:[\n             'Phi_6: c(6) is forced by c(1)..c(5) via',\n             '   Phi_6(J) = q^{-6} + O(q),  Phi_6(X) of degree 6 in X.',\n             '',\n             'level-2 replication consistency (Mahler):',\n             '   c(6) cross-checked against c(2) c(3) and c(1) c(5).',\n             '',\n             'numerical values:',\n             '   c(1) = ' + c1,\n             '   c(2) = ' + c2,\n             '   c(6) = ' + c6\n           ], match: null }; } },\n    7: { rhs: () => {\n           const c7 = C.get(7);\n           return { lines:[\n             'Phi_7: c(7) determined by c(1)..c(6).',\n             '',\n             '   c(7) = ' + c7,\n             '',\n             'For replicable functions (Thompson series), the *same* Phi_N recursion holds with',\n             '   c \\u2192 c_g  (i.e. dim \\u2192 tr g),',\n             'and that is what forces every T_g to be a Hauptmodul.'\n           ], match: null }; } },\n    8: { rhs: () => {\n           const c8 = C.get(8);\n           return { lines:[\n             'Phi_8: c(8) determined by c(1)..c(7).',\n             '',\n             '   c(8) = ' + c8,\n             '',\n             'Note: the Faber-polynomial coefficients are themselves polynomial in c(1),...,c(N-1),',\n             'so only the *first* coefficient (c(1) = 196884) is free; everything else is forced.'\n           ], match: null }; } },\n  };\n  const sel = $('#w-rep-rec-N'), out = $('#w-rep-rec-out');\n  function render(){\n    const N = +sel.value;\n    const r = RECIPES[N].rhs();\n    out.textContent = 'recursion for c(' + N + '):\\n\\n' + r.lines.join('\\n');\n  }\n  sel.addEventListener('change', render);\n  render();",
-            "hint": "watch each $c(N)$ get pinned by lower coefficients via $\\Phi_N(J) = q^{-N} + O(q)$",
-            "readoutId": "w-rep-rec-out"
+            "widgetId": "w-mn-faber",
+            "title": "Which square has only one pole term?",
+            "hint": "choose a class and the numbers $a$ and $b$; upper row: the coefficients of $f^2+af+b$; lower row: the right side of the equation; green: equal",
+            "figure": "faber",
+            "controls": "<div class=\"row\" id=\"mn-f\" role=\"group\" aria-label=\"The class\"><span class=\"small\">class</span><button type=\"button\" data-v=\"5B\">5B</button><button type=\"button\" data-v=\"7B\">7B</button><button type=\"button\" data-v=\"13B\">13B</button></div><div class=\"row\"><label for=\"mn-s\">$a$</label><input id=\"mn-s\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The number a\"><span id=\"mn-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mn-u\">$b$</label><input id=\"mn-u\" type=\"range\" min=\"0\" max=\"40\" step=\"1\" value=\"20\" aria-label=\"The number b\"><span id=\"mn-u-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rep-rec"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The Faber polynomials $\\Phi_n$ are themselves natural objects: $\\Phi_n(j(\\tau))$ is the unique modular function on $\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathcal{H}^*$ whose only pole is a pole of order $n$ at the cusp with residue $1$, and the $\\Phi_n$ generate the same Hecke algebra that acts on weight-$0$ functions. The replication identity is therefore <em>exactly</em> the statement that $J$ is a Hecke eigenvector for every $T_n$ with eigenvalue determined by its own $q$-expansion — a remarkable closed property, and the reason genus-zero is unavoidable.</p>\n\n"
+          "html": "<p>The polynomial $f^2-2a_1$ is the only one of degree $2$ in $f$ with leading coefficient $1$ that has the form $q^{-2}+0+\\dots$ For each $n$ there is one such polynomial of degree $n$, a <strong>Faber polynomial</strong>. The sums on the right are <a href=\"./hecke-operators.html\">Hecke operators</a>. A series that satisfies all these equations is called <strong>replicable</strong>.</p>\n<p>Now the proof of Borcherds ends in a surprising way. The equations show: if the coefficients $a_1,a_2,a_3$ and $a_5$ are known for $g$ and all its powers, all other coefficients follow. The functions of Conway and Norton satisfy the same equations. So it is enough to compare a few numbers for each class.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -375,7 +353,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -384,44 +366,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"genus-zero\">\n<h2>7. Genus-zero groups and Ogg's coincidence</h2>\n<p>Conway and Norton's list of $171$ moonshine groups $\\Gamma_g \\le \\mathrm{SL}_2(\\mathbb{R})$ is not arbitrary: every $\\Gamma_g$ is <strong>commensurable</strong> with $\\mathrm{SL}_2(\\mathbb{Z})$ and the modular curve $X_g = \\Gamma_g \\backslash\\mathcal{H}^*$ has <strong>genus zero</strong>. Genus zero is what makes the function field of $X_g$ generated by a single function — the Hauptmodul $T_g$ — so the Thompson series has somewhere to land.</p>\n\n<p>The basic family is $\\Gamma_0(N) = \\{\\big(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\big) \\in \\mathrm{SL}_2(\\mathbb{Z}) : c \\equiv 0\\!\\pmod{N}\\}$. Its modular curve $X_0(N)$ has genus computed from the Riemann–Hurwitz formula:\n$$g\\!\\left(X_0(N)\\right) \\;=\\; 1 \\;+\\; \\frac{[\\,\\mathrm{SL}_2(\\mathbb{Z}):\\Gamma_0(N)\\,]}{12} \\;-\\; \\frac{\\nu_2(N)}{4} \\;-\\; \\frac{\\nu_3(N)}{3} \\;-\\; \\frac{\\nu_\\infty(N)}{2},$$\nwhere $\\nu_2,\\nu_3$ count elliptic fixed points of orders $2, 3$ and $\\nu_\\infty$ counts cusps. For small $N$ the answer is genus zero; the genera grow with $N$, and only finitely many $N$ leave $X_0(N)$ genus zero.</p>\n\n<h3>The Atkin–Lehner extension $\\Gamma_0(N)+$</h3>\n<p>The <strong>Fricke involution</strong> $w_N = \\big(\\begin{smallmatrix}0&-1\\\\N&0\\end{smallmatrix}\\big) \\in \\mathrm{GL}_2^+(\\mathbb{Q})$ normalizes $\\Gamma_0(N)$, and adjoining it gives the Atkin–Lehner-extended group $\\Gamma_0(N)+ \\;:=\\; \\langle \\Gamma_0(N),\\, w_N \\rangle$. More generally, for each Hall divisor $e \\| N$ one has an Atkin–Lehner involution $w_e$, and $\\Gamma_0(N)+$ is the full group obtained by adjoining all of them. Since $w_N$ has order $2$ in $\\mathrm{PGL}_2(\\mathbb{Q})$, the index $[\\Gamma_0(N)+ : \\Gamma_0(N)]$ is a power of $2$, and the genus of $X_0(N)+$ can drop below that of $X_0(N)$ — sometimes from positive genus down to zero.</p>\n\n<h3>Ogg's coincidence</h3>\n<p>In 1975 — three years before McKay — Andrew Ogg listed the primes $p$ for which $X_0(p)+$ has genus zero:\n$$p \\in \\{2,\\,3,\\,5,\\,7,\\,11,\\,13,\\,17,\\,19,\\,23,\\,29,\\,31,\\,41,\\,47,\\,59,\\,71\\}.$$\nIndependently, the prime divisors of $|\\mathbb{M}|$ are exactly the same $15$ primes. Ogg famously offered a bottle of Jack Daniel's to anyone who could explain the coincidence; Conway–Norton's conjecture, and later Borcherds' proof, cashed the bet.</p>\n\n"
+          "html": "<section id=\"genus-zero\">\n<h2>7. The other accident</h2>\n<p>There was a second riddle, even older. In 1975 Andrew Ogg looked at the groups $\\Gamma_0(p)$ for a prime $p$: the maps as in section 4, but with $c$ divisible by $p$. He added the map $\\tau\\mapsto-\\frac1{p\\tau}$ and asked when the genus is $0$. The answer was the list <p style=\"text-align:center\">$\\displaystyle 2,3,5,7,11,13,17,19,23,29,31,41,47,59,71 .$</p></p>\n<p>These are exactly the primes in the order of the Monster. Ogg offered a bottle of whiskey for an explanation. He had found the list with elliptic curves in characteristic $p$. Over a field with $p=0$ some elliptic curves are special. They are called <a href=\"./positive-characteristic-ag.html#frobenius-splittings\">supersingular</a>. There are only finitely many values of $j$ for them, about $\\frac p{12}$. These values lie in $\\mathbb F_p$, or they come in pairs in the larger field $\\mathbb F_{p^2}$. The number of pairs is the genus that Ogg needed.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-gz",
-            "title": "Widget 7 · Genus of $X_0(N)$ and $X_0(N)+$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w-gz-N\">level $N$:</label>\n    <input id=\"w-gz-N\" type=\"range\" min=\"1\" max=\"71\" step=\"1\" value=\"71\">\n    <span id=\"w-gz-Nv\" class=\"pill\">N = 71</span>\n  </div>\n  <div class=\"row\">\n    <button id=\"w-gz-prime\">prime levels only</button>\n    <button id=\"w-gz-allmf\">show $|\\mathbb{M}|$ supersingular primes</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-gz-out"
-              }
-            ],
-            "bodyScript": "  // Genus of X_0(N) and X_0(N)+ for small N (precomputed standard data,\n  // see e.g. Cummins–Gannon, \"Modular equations and the genus zero property of moonshine functions\").\n  // genus0[N]      = genus of X_0(N)\n  // genus0plus[N]  = genus of X_0(N)+ = X_0(N) / { all Atkin-Lehner involutions w_e, e || N }\n  const genus0 = {\n    1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0,\n    11:1, 12:0, 13:0, 14:1, 15:1, 16:0, 17:1, 18:0, 19:1, 20:1,\n    21:1, 22:2, 23:2, 24:1, 25:0, 26:2, 27:1, 28:2, 29:2, 30:3,\n    31:2, 32:1, 33:3, 34:3, 35:3, 36:1, 37:2, 38:4, 39:3, 40:3,\n    41:3, 42:5, 43:3, 44:4, 45:3, 46:5, 47:4, 48:3, 49:1, 50:2,\n    51:5, 52:5, 53:4, 54:4, 55:5, 56:5, 57:5, 58:6, 59:5, 60:7,\n    61:4, 62:7, 63:5, 64:3, 65:5, 66:9, 67:5, 68:7, 69:7, 70:9,\n    71:6,\n  };\n  // Genus of X_0(N)+ (Fricke / full Atkin–Lehner quotient). Tabulated:\n  const genus0plus = {\n    1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0,\n    11:0, 12:0, 13:0, 14:0, 15:0, 16:0, 17:0, 18:0, 19:0, 20:0,\n    21:0, 22:0, 23:0, 24:0, 25:0, 26:0, 27:0, 28:0, 29:0, 30:0,\n    31:0, 32:0, 33:0, 34:0, 35:0, 36:0, 37:0, 38:0, 39:0, 40:0,\n    41:0, 42:0, 43:0, 44:0, 45:0, 46:0, 47:0, 48:0, 49:0, 50:0,\n    51:1, 52:0, 53:1, 54:0, 55:0, 56:0, 57:1, 58:0, 59:0, 60:0,\n    61:1, 62:0, 63:0, 64:0, 65:0, 66:1, 67:1, 68:0, 69:1, 70:0,\n    71:0,\n  };\n  // Ogg's 15 supersingular primes = primes dividing |M| (= primes p with X_0(p)+ genus 0).\n  const SS = new Set([2,3,5,7,11,13,17,19,23,29,31,41,47,59,71]);\n  function isPrime(n){\n    if(n<2) return false; if(n<4) return true; if(n%2===0) return false;\n    for(let d=3; d*d<=n; d+=2) if(n%d===0) return false;\n    return true;\n  }\n  const slider = $('#w-gz-N'), lbl = $('#w-gz-Nv'), out = $('#w-gz-out');\n  let primeOnly = false, showSS = false;\n  function render(){\n    const Nval = +slider.value;\n    lbl.textContent = 'N = ' + Nval;\n    let s = 'level     genus X_0(N)     genus X_0(N)+    Atkin\\u2013Lehner drop?     Ogg / |\\u{1D544}|?\\n';\n    s += '-----     ------------     -------------    --------------------     ----------------\\n';\n    for(let n=1; n<=Nval; n++){\n      if(primeOnly && !isPrime(n)) continue;\n      if(showSS && !(SS.has(n) || isPrime(n) === false ? false : SS.has(n))) {\n        if(!SS.has(n)) continue;\n      }\n      const g  = genus0[n], gp = genus0plus[n];\n      const drop = (g > gp) ? '  yes (' + g + ' \\u2192 ' + gp + ')' : (gp===0 && g===0 ? '  (already 0)' : '  no');\n      const ogg = SS.has(n) ? '  yes \\u2713' : '  -';\n      s += String(n).padStart(4,' ') + '       ' + String(g).padStart(2,' ') + '              ' + String(gp).padStart(2,' ') + '             ' + drop.padEnd(20,' ') + '   ' + ogg + '\\n';\n    }\n    s += '\\n';\n    s += 'Conway\\u2013Norton: every moonshine group \\u0393_g has X_g = \\u0393_g \\\\ \\u210B^* of genus 0.\\n';\n    s += 'Ogg (1975): the 15 supersingular primes = primes dividing |\\u{1D544}| = primes p with X_0(p)+ genus 0.\\n';\n    out.textContent = s;\n  }\n  slider.addEventListener('input', render);\n  $('#w-gz-prime').addEventListener('click', ()=>{ primeOnly = !primeOnly; render(); });\n  $('#w-gz-allmf').addEventListener('click', ()=>{ showSS = !showSS; render(); });\n  render();",
-            "hint": "scrub $N$; watch where $X_0(N)$ has positive genus but $X_0(N)+$ is still zero",
-            "readoutId": "w-gz-out"
+            "widgetId": "w-mn-ogg",
+            "title": "Which primes have all special values inside?",
+            "hint": "choose a prime $p$; blue disks: the supersingular values of $j$ in $\\mathbb F_p$; orange: pairs of values outside of it",
+            "figure": "ogg",
+            "controls": "<div class=\"row\"><label for=\"mn-o\">$p$</label><input id=\"mn-o\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"0\" aria-label=\"The prime p\"><span id=\"mn-o-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gz"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Why supersingular? A prime $p$ is <strong>supersingular</strong> in Ogg's sense if every supersingular elliptic curve over $\\overline{\\mathbb{F}_p}$ has its $j$-invariant in $\\mathbb{F}_p$ (rather than $\\mathbb{F}_{p^2}$). Equivalently — and this is the modular-curves angle — the supersingular locus on $X_0(p)$ is a single $\\mathbb{F}_p$-rational point, which forces small genus. The class number of supersingular $j$-invariants is one of the standard genus inputs, so \"$X_0(p)+$ has genus $0$\" is a statement about the supersingular locus shrinking to a single Atkin–Lehner orbit. The Monster's prime divisors then enter through the centralizers of its conjugacy classes, which control the levels $N$ appearing in $\\Gamma_g$.</p>\n\n<p>The full classification — beyond just primes — gives Conway and Norton's $171$ groups: each is of the form $\\Gamma_0(N\\,\\!\\|\\,h) + e_1, e_2, \\dots$ with $N$ a level, $h | \\gcd(N, 24)$ a \"shadow,\" and $e_i$ a list of Atkin–Lehner involutions. Cummins and Gannon (1997) proved the converse: every <em>replicable</em> function with integer coefficients and a pole at the cusp is a Hauptmodul for one of $171$ such groups, completing the genus-zero side of moonshine.</p>\n\n"
+          "html": "<p>Moonshine explains half of this. If $p$ divides the order of the Monster, there is an element $g$ of order $p$, and its series has a group of genus $0$. For one class of such elements it is Ogg's group for $p$. So $p$ is in Ogg's list. But why does each prime of the list divide the order? For this we still know no reason that does not use a list of cases.</p>\n<p>Conversely one can ask what is special about the groups of genus $0$ in moonshine. John Duncan and Igor Frenkel gave a description in 2011 that singles them out, with the help of physics: each $T_g$ is a sum over the images of $q^{-1}$ under the group, up to a constant.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-curves.html#genus\">Genus formulas for $X_0(N)$, $X_1(N)$, $X(N)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -430,16 +402,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "voa",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"voa\">\n<h2>8. Vertex operator algebras, schematically</h2>\n<p>A <strong>vertex operator algebra</strong> is a quadruple $(V, Y, \\mathbf{1}, \\omega)$ where\n$V = \\bigoplus_{n\\ge 0} V_n$ is a graded vector space, $\\mathbf{1} \\in V_0$ is a \"vacuum\", $\\omega \\in V_2$ is a \"conformal vector\" whose modes generate a Virasoro algebra, and\n$$Y(\\cdot, z): V \\otimes V \\to V(\\!(z)\\!), \\qquad a \\mapsto Y(a, z) = \\sum_{n\\in\\mathbb{Z}} a_n z^{-n-1},$$\nis a \"state-to-operator\" map satisfying a locality axiom: for any $a, b \\in V$,\n$$(z - w)^N\\, Y(a, z) Y(b, w) \\;=\\; (z - w)^N\\, Y(b, w) Y(a, z) \\quad\\text{for } N \\gg 0.$$\nThink of $Y$ as a non-commutative generalization of multiplication, parametrized by a complex variable $z$; locality says the order of insertions does not matter as long as you multiply by enough powers of $(z-w)$ to kill the pole.</p>\n\n<h3>Why this is the right structure</h3>\n<p>Three phenomena force VOAs:</p>\n<ul>\n  <li><strong>Modularity of the character.</strong> The graded dimension $\\chi_V(\\tau) = \\tr_V q^{L_0 - c/24}$ of a \"nice\" VOA is a modular function (Zhu's theorem). This is why $\\chi_{V^{\\natural}} = J$ is a Hauptmodul.</li>\n  <li><strong>Orbifolding.</strong> Given a VOA $V$ with a finite-order automorphism $g$, one can form a new VOA $V/g$. FLM built $V^{\\natural}$ as the $\\mathbb{Z}/2$-orbifold of the Leech-lattice VOA; the $\\mathbb{Z}/2$ is the $-1$ automorphism of the Leech lattice, and the orbifold kills the weight-$1$ subspace, leaving the Griess algebra in weight $2$.</li>\n  <li><strong>Physics.</strong> A VOA is the algebra of local operators in a chiral $2$d conformal field theory. $V^{\\natural}$ is the chiral algebra of a specific CFT — heuristically, $24$ free bosons compactified on the Leech lattice, $\\mathbb{Z}/2$-orbifolded. The Monster is the symmetry group of that theory.</li>\n</ul>\n\n<p>We will not build VOAs here — the formal-variable calculus and the locality axioms deserve their own page. The point is that the moonshine conjecture's answer was not a better modular-form bookkeeping trick; it was a new algebraic object sitting underneath, from which modularity and Monster-invariance both flow.</p>\n\n<div class=\"note\"><strong>Moonshine beyond the Monster.</strong> Similar phenomena now exist for other sporadic groups (e.g. Mathieu moonshine for $M_{24}$, relating to Jacobi forms and K3 surfaces) and for other modular objects (umbral moonshine, Thompson moonshine). Each is a new manifestation of \"finite sporadic group ↔ modular object via infinite-dimensional graded module,\" and each has its own VOA (or nearly-so) underneath. Monstrous moonshine is the archetype.</div>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -448,44 +419,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"generalized\">\n<h2>9. Generalized moonshine (Norton, Carnahan)</h2>\n<p>Conway and Norton's original conjecture attached one Thompson series $T_g(\\tau)$ to each $g \\in \\mathbb{M}$ and called it a Hauptmodul. Simon Norton (1984) noticed that the moonshine VOA $V^\\natural$ has more structure than the bare graded character can see: every commuting <strong>pair</strong> $(g,h) \\in \\mathbb{M}\\times\\mathbb{M}$ ought to give a $q$-series.</p>\n\n<p>The construction goes through <strong>$g$-twisted modules</strong> of $V^\\natural$. For each $g \\in \\mathbb{M}$ of order $n$, the orbifold theory provides a unique irreducible $g$-twisted module ${}^{g}\\!V^\\natural$, graded by $\\frac{1}{n}\\mathbb{Z}$. The element $h$ centralizing $g$ acts on ${}^{g}\\!V^\\natural$, and one defines the <strong>twisted McKay–Thompson series</strong>\n$$Z(g,h;\\tau) \\;=\\; \\tr_{{}^{g}\\!V^\\natural}\\!\\big(h\\, q^{L_0 - 1}\\big) \\;=\\; \\sum_{n \\in \\frac{1}{|g|}\\mathbb{Z}} \\tr\\!\\left(h \\,\\big|\\, ({}^{g}\\!V^\\natural)_{n}\\right)\\, q^{\\,n - 1}.$$\nThe ordinary Thompson series is the special case $g = e$: $Z(e,h;\\tau) = T_h(\\tau)$, since ${}^{e}\\!V^\\natural = V^\\natural$.</p>\n\n<h3>The Norton conjecture</h3>\n<p>Norton conjectured that $Z(g,h;\\tau)$ is either constant or a Hauptmodul for some genus-zero group $\\Gamma_{g,h}$, with three additional constraints:</p>\n<ul>\n  <li><strong>$\\mathrm{SL}_2(\\mathbb{Z})$-covariance.</strong> For every $\\big(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\big) \\in \\mathrm{SL}_2(\\mathbb{Z})$,\n  $$Z(g,h;\\,\\tfrac{a\\tau+b}{c\\tau+d}) \\;=\\; (\\text{cocycle})\\cdot Z(g^a h^c,\\, g^b h^d;\\,\\tau).$$\n  The matrix acts on commuting pairs by the natural $\\mathbb{Z}^2$-action; the cocycle is a $24$th root of unity that depends only on the pair. The familiar $T(\\tau+1) = T(\\tau)$ is the $S = \\big(\\begin{smallmatrix}1&1\\\\0&1\\end{smallmatrix}\\big)$ corner.</li>\n  <li><strong>Conjugation invariance.</strong> $Z(g,h;\\tau) = Z(kgk^{-1}, khk^{-1};\\tau)$ for $k \\in \\mathbb{M}$, so $Z$ depends only on the $\\mathbb{M}$-orbit of the commuting pair.</li>\n  <li><strong>Normalization.</strong> $Z(e,e;\\tau) = J(\\tau) = j(\\tau) - 744$.</li>\n</ul>\n<p>Scott Carnahan (2010, 2017, 2021) proved the conjecture in full generality, building on partial results by Höhn, Dong–Li–Mason, and others. The proof uses generalized vertex algebras, mock-modular bookkeeping for the cocycle, and a substantial extension of Borcherds' Monster-Lie-algebra machinery.</p>\n\n"
+          "html": "<section id=\"generalized\">\n<h2>8. Two elements at the same time</h2>\n<p>Take an element $g$ of the Monster. There is a variant of $V$ that is \"twisted\" by $g$: the space $V(g)$. The elements $h$ with $gh=hg$ act on it, up to a factor. The traces give a series for each such pair, <p style=\"text-align:center\">$\\displaystyle Z(g,h;\\tau) ,\\qquad\\text{with }Z(1,h;\\tau)=T_h(\\tau) .$</p></p>\n<p>In physics $Z(g,h;\\tau)$ belongs to a torus with two directions. If we go around in one direction, $g$ acts. In the other direction $h$ acts. We may choose other directions on the same torus. This replaces $\\tau$ by $\\tau+1$ or $-\\frac1\\tau$, and at the same time it changes the pair: <p style=\"text-align:center\">$\\displaystyle T\\colon(g,h)\\mapsto(g,gh),\\qquad S\\colon(g,h)\\mapsto(h,g^{-1}) .$</p> The series only changes by a constant factor. Now let $g$ and $h$ be powers of one element $u$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "moonshine-planes",
           "params": {
-            "widgetId": "w-gen",
-            "title": "Widget 8 · Twisted series $Z(g,h;\\tau)$ on commuting pairs",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w-gen-pair\">commuting pair $(g, h)$:</label>\n    <select id=\"w-gen-pair\">\n      <option value=\"e,e\" selected>(e, e)   identity / identity</option>\n      <option value=\"e,2A\">(e, 2A)   ordinary Thompson</option>\n      <option value=\"2A,e\">(2A, e)   pure twist by 2A</option>\n      <option value=\"2A,2A\">(2A, 2A)  diagonal commuting pair</option>\n      <option value=\"2A,2B\">(2A, 2B)  commuting Fischer × Conway</option>\n      <option value=\"3A,3A\">(3A, 3A)  diagonal order-3 pair</option>\n      <option value=\"3A,e\">(3A, e)   pure twist by 3A</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"w-gen-act\">apply $\\mathrm{SL}_2(\\mathbb{Z})$ generator:</label>\n    <button id=\"w-gen-S\">$S = \\bigl(\\begin{smallmatrix}0&-1\\\\1&0\\end{smallmatrix}\\bigr)$</button>\n    <button id=\"w-gen-T\">$T = \\bigl(\\begin{smallmatrix}1&1\\\\0&1\\end{smallmatrix}\\bigr)$</button>\n    <button id=\"w-gen-reset\">reset</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w-gen-out"
-              }
-            ],
-            "bodyScript": "  // Twisted McKay-Thompson series Z(g,h; tau) head data for a small subset of commuting pairs.\n  // Source: Norton (1984), Carnahan (2010), Mason - the values shown below are the leading\n  // q-coefficients of the head of each Z. For pure twists g != e, the q-grading is 1/|g|-fractional.\n  const PAIRS = {\n    \"e,e\": {\n      label: \"Z(e,e; τ) = J(τ) = j(τ) − 744\",\n      grp:   \"SL_2(ℤ)  (genus 0)\",\n      head:  \"q^{-1} + 0 + 196884 q + 21493760 q^2 + 864299970 q^3 + ...\",\n      note:  \"the diagonal: ordinary moonshine module character.\",\n    },\n    \"e,2A\": {\n      label: \"Z(e,2A; τ) = T_{2A}(τ)\",\n      grp:   \"Γ₀(2)+   (genus 0)\",\n      head:  \"q^{-1} + 0 + 4372 q + 96256 q^2 + 1240002 q^3 + ...\",\n      note:  \"first column g = e is the ordinary Thompson series of h.\",\n    },\n    \"2A,e\": {\n      label: \"Z(2A,e; τ) = trace on the 2A-twisted module of V^♮\",\n      grp:   \"Γ₀(2)    (genus 0)\",\n      head:  \"q^{-1/2} + 4372 q^{1/2} + 96256 q^{3/2} + ...\",\n      note:  \"PURE TWIST: the q-grading is now half-integer (since |2A| = 2);\\nthe SL_2(ℤ) action mixes 2A-twist with 2A-action.\",\n    },\n    \"2A,2A\": {\n      label: \"Z(2A,2A; τ)\",\n      grp:   \"Γ₀(2)+ (or a small index subgroup; genus 0)\",\n      head:  \"q^{-1/2} − 4372 q^{1/2} + 96256 q^{3/2} − ...\",\n      note:  \"diagonal commuting pair. Z(2A,2A;τ+1) = Z(2A·2A, 2A; τ) = Z(e,2A; τ)\\nby T-action — used as a consistency check.\",\n    },\n    \"2A,2B\": {\n      label: \"Z(2A,2B; τ)\",\n      grp:   \"genus 0 with cocycle\",\n      head:  \"q^{-1/2} + 0 q^{1/2} + ...   (vanishing first ramified coefficient)\",\n      note:  \"2A and 2B commute inside ℳ (centralizer C_ℳ(2A) ⊃ a 2-Sylow of 2B's normalizer).\\nThe vanishing trace tracks the +1/-1 split of 2A on V^♮.\",\n    },\n    \"3A,3A\": {\n      label: \"Z(3A,3A; τ)\",\n      grp:   \"Γ₀(3)+ extension; genus 0\",\n      head:  \"q^{-1/3} + 783 q^{2/3} − 8672 q^{5/3} + ...   (cube-root grading)\",\n      note:  \"order-3 twist gives 1/3-fractional q-grading; cocycle is a 3rd root of unity.\",\n    },\n    \"3A,e\": {\n      label: \"Z(3A,e; τ)\",\n      grp:   \"Γ₀(3)    (genus 0)\",\n      head:  \"q^{-1/3} + 783 q^{2/3} + 8672 q^{5/3} + ...\",\n      note:  \"the 3A-twisted module's bare graded dimension; tau-translated by S→ (e,3A) Thompson series.\",\n    },\n  };\n  const sel = $('#w-gen-pair'), out = $('#w-gen-out');\n  let history = [];\n  function display(currentKey, hist){\n    const r = PAIRS[currentKey];\n    let s = r.label + '\\n';\n    s += '  modular group:   ' + r.grp + '\\n';\n    s += '  q-expansion:     ' + r.head + '\\n';\n    s += '  note:            ' + r.note + '\\n';\n    if(hist && hist.length){\n      s += '\\n  SL_2(ℤ) history (acts on (g,h) by  (g,h) → (g^a h^c, g^b h^d)):\\n';\n      hist.forEach((h,i)=>{ s += '    ' + (i+1) + '. ' + h + '\\n'; });\n    }\n    s += '\\n';\n    s += '  general fact (Norton, proved by Carnahan):\\n';\n    s += '    Z(g, h; τ) is constant or a Hauptmodul for a genus-0 Γ_{g,h} ≤ SL_2(ℝ).\\n';\n    s += '    Z(g, h; (a τ + b)/(c τ + d)) = ζ · Z(g^a h^c, g^b h^d; τ),  ζ a 24th root of unity.\\n';\n    s += '    Z(e, h; τ)  recovers the ordinary Thompson series  T_h(τ).';\n    out.textContent = s;\n  }\n  function applyS(key){\n    // S sends (g,h) → (h, g^{-1}); for our limited table we approximate symbolically.\n    const m = { \"e,e\":\"e,e\", \"e,2A\":\"2A,e\", \"2A,e\":\"e,2A\",\n                \"2A,2A\":\"2A,2A\", \"2A,2B\":\"2B,2A_{not_in_table}\",\n                \"3A,3A\":\"3A,3A\", \"3A,e\":\"e,3A_{not_in_table}\" };\n    return m[key] || key;\n  }\n  function applyT(key){\n    // T sends (g,h) → (g, gh).  For our involution-heavy table 2A·2A = e, 3A·3A = 3A^{-1} = 3A^2.\n    const m = { \"e,e\":\"e,e\", \"e,2A\":\"e,2A\", \"2A,e\":\"2A,2A\",\n                \"2A,2A\":\"2A,e\", \"2A,2B\":\"2A,2A·2B_{not_in_table}\",\n                \"3A,3A\":\"3A,3A^2_{not_in_table}\", \"3A,e\":\"3A,3A\" };\n    return m[key] || key;\n  }\n  let cur = sel.value;\n  function render(){ display(cur, history); }\n  sel.addEventListener('change', () => { cur = sel.value; history = []; render(); });\n  $('#w-gen-S').addEventListener('click', () => {\n    const next = applyS(cur);\n    history.push('apply S to (' + cur.replace(',', ', ') + ')  →  (' + next.replace(',', ', ') + ')');\n    if(PAIRS[next]) cur = next;\n    render();\n  });\n  $('#w-gen-T').addEventListener('click', () => {\n    const next = applyT(cur);\n    history.push('apply T to (' + cur.replace(',', ', ') + ')  →  (' + next.replace(',', ', ') + ')');\n    if(PAIRS[next]) cur = next;\n    render();\n  });\n  $('#w-gen-reset').addEventListener('click', () => { cur = sel.value; history = []; render(); });\n  render();",
-            "hint": "select $(g,h)$; apply $S$ or $T$ to see covariance",
-            "readoutId": "w-gen-out"
+            "widgetId": "w-mn-pairs",
+            "title": "Which pairs can be reached?",
+            "hint": "choose the order of $u$, then apply $S$ and $T$; across: the first element of the pair; up: the second one; yellow: your pair; blue: all pairs that you can reach",
+            "figure": "pairs",
+            "controls": "<div class=\"row\" id=\"mn-g\" role=\"group\" aria-label=\"The order of u\"><span class=\"small\">order</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"6\">$6$</button></div><div class=\"row\" id=\"mn-l\" role=\"group\" aria-label=\"Apply a map\"><span class=\"small\">apply</span><button type=\"button\" data-v=\"S\">$S$</button><button type=\"button\" data-v=\"T\">$T$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gen"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The algebraic content of generalized moonshine is that $V^\\natural$ is a <strong>holomorphic vertex operator algebra of central charge $24$</strong>: there is exactly one irreducible $g$-twisted module for each $g \\in \\mathbb{M}$, and the modular group $\\mathrm{SL}_2(\\mathbb{Z})$ acts on the set of pairs $(g,h)$ in a way compatible with the categorical $S$/$T$ action of the modular tensor category attached to $V^\\natural$. Carnahan's proof builds, for each $g$, a $g$-twisted Monster Lie algebra and runs the denominator-identity argument for it, with the cocycle tracked through Hodge-theoretic mock-modular bookkeeping.</p>\n\n<div class=\"note\"><strong>Why generalized moonshine is structurally inevitable.</strong> An <em>orbifold conformal field theory</em> partition function on a torus naturally depends on a pair of commuting symmetries — one for each cycle of the torus. Modular invariance of the orbifold partition function is exactly the $\\mathrm{SL}_2(\\mathbb{Z})$-covariance Norton conjectured. Generalized moonshine is the statement that this partition function is, on each commuting pair, again a Hauptmodul: a far stronger genus-zero rigidity than the ordinary Conway–Norton conjecture.</div>\n\n"
+          "html": "<p>Norton conjectured in 1987 that each $Z(g,h;\\tau)$ is constant or a Hauptmodul of a group of genus $0$, up to details. Scott Carnahan proved this in a series of papers in the 2010s. He repeated the construction of Borcherds with a Lie algebra for each $g$.</p>\n<p>The story continues with other groups. In 2010 Tohru Eguchi, Hirosi Ooguri and Yuji Tachikawa found dimensions of the sporadic group $M_{24}$ in a function that belongs to K3 surfaces. Terry Gannon proved in 2016 that there is a matching space for it. A natural construction like $V$ is not known to us for this case.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./vertex-operator-algebras.html#moonshine-mod\">The moonshine module $V^\\natural$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -494,16 +455,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "links",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"links\">\n<h2>10. Where moonshine lives in the notebook</h2>\n<p>Moonshine is a confluence point. The ingredients are developed on their own pages:</p>\n<ul>\n  <li><a href=\"./modular-forms.html\">Modular forms</a> — the $j$-invariant as the Hauptmodul of $\\mathrm{SL}_2(\\mathbb{Z})\\backslash \\mathcal{H}^*$; the Fourier expansion; Hecke operators, which turn out to correspond on the Monster side to the replication recursions.</li>\n  <li><a href=\"./representation-theory.html\">Representation theory</a> — characters, orthogonality, the fact that finitely many irreducibles exhaust the finite-dimensional picture.</li>\n  <li><a href=\"./lie-groups.html\">Lie groups</a> — the flavor of root systems and Killing forms, which is what the Monster Lie algebra generalizes (with \"imaginary\" simple roots added).</li>\n  <li><a href=\"./theta-functions.html\">Theta functions</a> — the Leech lattice's theta series is a weight-$12$ modular form that shows up in FLM's construction as a building block of $V^{\\natural}$'s graded dimension before the orbifold.</li>\n  <li><a href=\"./hecke-operators.html\">Hecke operators</a> — the replicability of Thompson series is a Hecke-operator statement on genus-zero modular curves, not on $\\mathrm{SL}_2(\\mathbb{Z})$ alone.</li>\n</ul>\n\n<p>What moonshine <em>adds</em>: a reason why a $196884$-dimensional Griess algebra, the $196883$-dimensional faithful Monster representation, and the $q$-coefficient of the $j$-invariant are all the same number plus or minus one.</p>\n\n<div class=\"ok\"><strong>Closing picture.</strong>\n<div style=\"margin-top:.4rem\"><svg id=\"bigpic\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\" aria-label=\"Map of moonshine's connections across the notebook\"></svg></div>\n</div>\n\n<script>\n(function(){\n  const svg = $('#bigpic');\n  // three nodes\n  const P1 = [130, 110], P2 = [360, 60], P3 = [590, 110];\n  drawNode(svg, P1[0], P1[1], 'M', {r:30, stroke:'var(--pink)', fontSize:16});\n  const l1 = SVG('text',{x:P1[0], y:P1[1]+52, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n  l1.textContent = 'Monster finite group';\n  svg.appendChild(l1);\n\n  drawNode(svg, P2[0], P2[1], 'V♮', {r:30, stroke:'var(--yellow)', fontSize:16});\n  const l2 = SVG('text',{x:P2[0], y:P2[1]+52, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n  l2.textContent = 'moonshine module (VOA)';\n  svg.appendChild(l2);\n\n  drawNode(svg, P3[0], P3[1], 'j', {r:30, stroke:'var(--cyan)', fontSize:16});\n  const l3 = SVG('text',{x:P3[0], y:P3[1]+52, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n  l3.textContent = 'j-invariant (modular form)';\n  svg.appendChild(l3);\n\n  drawArrow(svg, P1, P2, {color:'var(--pink)', curve:-18, label:'acts on', markerId:'m-a', pad1:32, pad2:32});\n  drawArrow(svg, P2, P3, {color:'var(--cyan)', curve:-18, label:'graded dim', markerId:'m-b', pad1:32, pad2:32});\n  drawArrow(svg, P1, P3, {color:'var(--violet)', curve:50, label:'Thompson series (Hauptmoduls)', markerId:'m-c', pad1:32, pad2:32, dash:'5,4'});\n\n  const cap = SVG('text',{x:360, y:205, 'text-anchor':'middle','font-size':12, fill:'var(--mute)', 'font-style':'italic'});\n  cap.textContent = 'Borcherds: generalized Kac–Moody algebra + denominator identity = proof';\n  svg.appendChild(cap);\n})();\n</script>\n\n<p>That is all there is to the phenomenon, taxonomically. The content is the detailed matching of characters to Hauptmoduls — $194$ Thompson series against $171$ genus-zero groups — and the machinery that forces the match.</p>\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

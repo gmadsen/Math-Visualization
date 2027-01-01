@@ -1,31 +1,28 @@
 {
   "topic": "positive-characteristic-ag",
   "title": "Positive-characteristic algebraic geometry — Frobenius, splittings, Witt",
-  "hero": "<section class=\"hero\">\n  <h1>Positive-characteristic algebraic geometry</h1>\n  <p class=\"sub\">Frobenius is the central operator. It splits sheaves (Mehta–Ramanathan), defines $F$-singularities, ramifies wildly (Artin–Schreier), and lifts to the de Rham–Witt complex over Witt vectors. A catalog of phenomena that distinguish characteristic-$p$ geometry from characteristic $0$, and a reminder that \"the same theorem, but in characteristic $p$\" is rarely the same theorem.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Positive-characteristic algebraic geometry</h1>\n  <p class=\"sub\">In some fields $1+1+\\dots+1=0$ with a prime number $p$ of ones. Curves and surfaces over such fields have a map that no complex surface has: every coordinate is raised to the power $p$. Some old theorems become easy with it, others become false.</p>\n</section>",
   "sections": [
     {
       "id": "absolute-frobenius",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"absolute-frobenius\">\n<h2>1. The absolute Frobenius and its pushforward</h2>\n\n<p>Let $k$ be a perfect field of characteristic $p$ and $X$ a scheme over $k$. The <strong>absolute Frobenius</strong> is the map $F_X\\colon X\\to X$ that is the identity on the underlying topological space and acts on sections of $\\mathcal{O}_X$ by $f\\mapsto f^p$. Over the affine piece $\\Spec\\,A$, $A$ a $k$-algebra, this is $\\Spec$ of the ring map $\\varphi\\colon A\\to A$, $a\\mapsto a^p$ — a ring map only because the binomial coefficients $\\binom{p}{i}$ vanish mod $p$ for $0&lt;i&lt;p$, so $(a+b)^p=a^p+b^p$.</p>\n\n<p>The absolute Frobenius is not a morphism over $k$ — it is the identity on residue fields only because $k$ is perfect, and even then it is $k$-<em>semilinear</em>: $\\varphi(\\lambda a)=\\lambda^p a^p$, not $\\lambda\\varphi(a)$. To get a genuine $k$-morphism one introduces a base change. Write $X^{(p)} := X\\times_{k,\\sigma} k$, the Frobenius twist of $X$, where $\\sigma\\colon k\\to k$ is the Frobenius of the base field. The <strong>relative Frobenius</strong> $F_{X/k}\\colon X\\to X^{(p)}$ is the unique $k$-morphism filling the square below; composing with the structure projection $X^{(p)}\\to X$ recovers the absolute $F_X$.</p>\n\n"
+          "html": "<section id=\"absolute-frobenius\">\n<h2>1. Raising to the power p</h2>\n<p>Let $k$ be a field in which $p=0$ for a prime $p$. We say that $k$ has <strong>characteristic</strong> $p$. The simplest example is $\\mathbb F_p$, the whole numbers modulo $p$. For $0\\lt i\\lt p$ the number $\\binom pi$ is divisible by $p$. So <p style=\"text-align:center\">$\\displaystyle (f+g)^p=f^p+g^p\\qquad\\text{and}\\qquad(fg)^p=f^pg^p .$</p> The map $f\\mapsto f^p$ respects sums and products. It is called the <strong>Frobenius map</strong> $F$. It exists on every ring of characteristic $p$, and so on every <a href=\"./schemes.html\">scheme</a> over $k$.</p>\n<p>Derivatives are strange too: $(x^p)'=px^{p-1}=0$. A function with the derivative $0$ need not be constant. We always assume that $k$ is <strong>perfect</strong>: every element of $k$ is a $p$-th power. Then the $p$-th powers in $k[x,y]$ are exactly the polynomials in $x^p$ and $y^p$. How much larger is the whole ring?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "charp-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-frob-sq",
-            "title": "The Frobenius factorization",
-            "svgId": "frob-sq-svg",
-            "svgViewBox": "0 0 560 320",
-            "svgWidthAttr": "560",
-            "svgHeightAttr": "320",
-            "svgTitle": "Absolute and relative Frobenius square",
-            "hint": "click a node to see what it parametrises",
-            "outputId": "frob-sq-out",
-            "readoutContent": "click a node to inspect; the diagonal composition is the absolute Frobenius $F_X$.",
-            "scriptBodyLiteral": "(function(){\n  const svg=document.getElementById('frob-sq-svg'), out=document.getElementById('frob-sq-out');\n  if(!svg||!out) return;\n  const nodes = {\n    X:    {x:120, y:80,  label:'X',          info:'$X/k$ — the scheme. Frobenius on sections: $f\\\\mapsto f^p$.'},\n    Xp:   {x:380, y:80,  label:'X^{(p)}',    info:'$X^{(p)}=X\\\\times_{k,\\\\sigma}k$ — Frobenius twist; same underlying topological space, but structure sheaf has coefficients pulled along $\\\\sigma\\\\colon k\\\\to k$, $\\\\lambda\\\\mapsto\\\\lambda^p$.'},\n    Xback:{x:380, y:240, label:'X',           info:'second copy of $X/k$, the target of the absolute $F_X$.'},\n    Sk:   {x:120, y:240, label:'\\\\Spec\\\\,k', info:'base $\\\\Spec\\\\,k$. The structure map $X\\\\to\\\\Spec\\\\,k$ is what makes $X$ a $k$-scheme.'}\n  };\n  svg.innerHTML='';\n  const idKey = {X:'X', Xp:'Xp', Xback:'Xb', Sk:'Sk'};\n  Object.entries(nodes).forEach(([k,n])=>{\n    const r = SVG('rect',{x:n.x-46, y:n.y-22, width:92, height:44, rx:8,\n      fill:'var(--panel2)', stroke:'var(--green)','stroke-width':1.5, 'data-node':k, style:'cursor:pointer'});\n    svg.appendChild(r);\n    const t = SVG('text',{x:n.x, y:n.y+5, 'text-anchor':'middle','font-size':16, fill:'var(--ink)', 'data-node':k, style:'cursor:pointer; user-select:none'});\n    t.textContent = n.label.replace(/\\^\\{?\\(p\\)\\}?/,'⁽ᵖ⁾').replace(/\\\\operatorname\\{Spec\\}/,'Spec').replace(/\\\\Spec/g,'Spec').replace(/\\\\,/g,' ');\n    svg.appendChild(t);\n  });\n  // edges\n  drawArrow(svg,[nodes.X.x+46,nodes.X.y],[nodes.Xp.x-46,nodes.Xp.y],{color:'var(--yellow)',label:'F_{X/k} (relative)',markerId:'arr-fxk'});\n  drawArrow(svg,[nodes.Xp.x,nodes.Xp.y+22],[nodes.Xback.x,nodes.Xback.y-22],{color:'var(--cyan)',label:'pr (structure)',markerId:'arr-pr',labelSide:0});\n  drawArrow(svg,[nodes.X.x,nodes.X.y+22],[nodes.Sk.x,nodes.Sk.y-22],{color:'var(--mute)',label:'structure',markerId:'arr-st',labelSide:0});\n  drawArrow(svg,[nodes.Sk.x+46,nodes.Sk.y],[nodes.Xback.x-46,nodes.Xback.y],{color:'var(--mute)',label:'σ via base',markerId:'arr-sig'});\n  // diagonal absolute Frobenius\n  drawArrow(svg,[nodes.X.x+30,nodes.X.y+22],[nodes.Xback.x-30,nodes.Xback.y-22],{color:'var(--pink)',curve:30,label:'F_X (absolute)',markerId:'arr-fx',width:2,dash:'5 3',labelSide:1});\n  // click handler\n  function info(k){\n    const map = {X:'X', Xp:'X^{(p)}', Xback:'X (target of F_X)', Sk:'\\\\Spec\\\\,k'};\n    out.textContent = `${k}: ${nodes[k].info.replace(/\\\\operatorname\\{([^}]*)\\}/g,'$1').replace(/\\\\mathrm\\{([^}]*)\\}/g,'$1').replace(/\\\\Spec/g,'Spec').replace(/\\\\to/g,'→').replace(/\\\\mapsto/g,'↦').replace(/\\\\times/g,'×').replace(/\\\\sigma/g,'σ').replace(/\\\\lambda/g,'λ').replace(/\\\\colon/g,':').replace(/\\\\,/g,' ').replace(/[{}]/g,'').replace(/\\$/g,'')}`;\n  }\n  svg.addEventListener('click', e=>{\n    const k = e.target.getAttribute('data-node');\n    if(k) info(k);\n  });\n})();"
+            "widgetId": "w-pq-powers",
+            "title": "Which monomials are p-th powers?",
+            "hint": "choose $p$ and the exponents of $x^iy^j$; blue: $p$-th powers; yellow square: the monomials with both exponents below $p$; orange: your monomial",
+            "figure": "powers",
+            "controls": "<div class=\"row\" id=\"pq-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div><div class=\"row\"><label for=\"pq-i\">$i$</label><input id=\"pq-i\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"4\" aria-label=\"The exponent of x\"><span id=\"pq-i-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pq-j\">$j$</label><input id=\"pq-j\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The exponent of y\"><span id=\"pq-j-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -33,66 +30,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-frob-sq"
+          "type": "raw",
+          "html": "<p>Every monomial is a $p$-th power times exactly one yellow monomial. So $k[x,y]$ is a free module over the ring of $p$-th powers, with $p^2$ basis elements. For a smooth variety $X$ of dimension $n$ the same is true near each point, with $p^n$ basis elements. We write $F_*\\mathcal O_X$ for the functions on $X$, seen as a module over the functions by the rule: $g$ acts as multiplication by $g^p$.</p>\n<p>Ernst Kunz showed in 1969 that this describes smoothness: over a perfect field $X$ is smooth exactly if $F_*\\mathcal O_X$ is free near each point. So the Frobenius map sees every singular point. The next sections use this in several ways.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For $X=\\Spec\\,A$ smooth over $k$ of dimension $n$, the <strong>Frobenius pushforward</strong> $F_*\\mathcal{O}_X$ is locally the $A$-module $A$, but with the new action given by Frobenius — that is, $a\\cdot m := a^p m$. Equivalently, $F_*\\mathcal{O}_X$ is a sheaf of $\\mathcal{O}_X$-algebras locally free of rank $p^n$, with basis given by the monomials $x_1^{i_1}\\cdots x_n^{i_n}$ for $0\\le i_j&lt;p$ (in a local étale coordinate system). It is finite locally free <em>only</em> for $F$ finite, which on smooth varieties is automatic; over a non-perfect field the picture deteriorates and many statements below require working over a perfect base.</p>\n\n<div class=\"note\"><strong>Frobenius is finite of degree $p^{\\dim X}$.</strong> On a smooth $n$-fold the rank is $p^n$, so $F$ has degree $p^n$. This is the algebraic shadow of \"raising to the $p$-th power is a $p$-to-$1$ map on the affine line.\"</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-frob-rank",
-            "title": "Rank of $F_*\\mathcal{O}_X$",
-            "hint": "pick $p$ and $\\dim X$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "fr-p",
-                "label": "$p$",
-                "optionsHtml": "<option value=\"2\">2</option><option value=\"3\" selected>3</option><option value=\"5\">5</option><option value=\"7\">7</option>"
-              },
-              {
-                "type": "slider",
-                "id": "fr-n",
-                "label": "$n=\\dim X$",
-                "min": 1,
-                "max": 4,
-                "value": 1,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "fr-n-val",
-                "class": "readout small",
-                "text": "1"
-              }
-            ],
-            "readout": {
-              "id": "fr-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ps=document.getElementById('fr-p'), ns=document.getElementById('fr-n'),\n    nv=document.getElementById('fr-n-val'), out=document.getElementById('fr-out');\n  if(!ps||!ns||!out) return;\n  function render(){\n    const p=+ps.value, n=+ns.value;\n    nv.textContent = String(n);\n    const rk = Math.pow(p,n);\n    const basis = (n===1)\n      ? `1, x, x², …, x^{${p-1}}`\n      : (n===2)\n        ? `x^{i₁}y^{i₂}, 0 ≤ iⱼ < ${p}`\n        : `x_1^{i_1}…x_${n}^{i_${n}}, 0 ≤ i_j < ${p}`;\n    out.textContent = `p=${p}, n=${n} · rank of F_*𝒪_X is p^n = ${rk}\\nlocal basis (over a smooth point): ${basis}`;\n  }\n  ps.addEventListener('change',render); ns.addEventListener('input',render); render();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-frob-rank"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>The Frobenius pushforward is the basic vehicle for everything in this topic: splittings exploit how $\\mathcal{O}_X$ sits as a direct summand of $F_*\\mathcal{O}_X$; the Cartier operator is built from the Frobenius on differentials; $F$-singularities ask when $F_*\\mathcal{O}_X$ is a \"nice\" $\\mathcal{O}_X$-module.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morphisms-fiber-products.html#fiber\">Fiber products and base change</a></li>\n    <li><a href=\"./morphisms-fiber-products.html#morphism\">Morphisms of schemes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./perfectoid-spaces.html#frobenius\">Perfectoid spaces</a> · Definition of a perfectoid field</div>\n    <div><a href=\"./positive-characteristic-ag.html#f-singularities\">Positive-characteristic algebraic geometry</a> · $F$-singularities</div>\n    <div><a href=\"./positive-characteristic-ag.html#frobenius-splittings\">Positive-characteristic algebraic geometry</a> · Frobenius splittings and Mehta–Ramanathan vanishing</div>\n    <div><a href=\"./positive-characteristic-ag.html#cartier-operator\">Positive-characteristic algebraic geometry</a> · The Cartier operator and Cartier isomorphism</div>\n    <div><a href=\"./positive-characteristic-ag.html#artin-schreier\">Positive-characteristic algebraic geometry</a> · Wild ramification and Artin–Schreier covers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -101,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morphisms-fiber-products.html#morphism\">Morphisms of schemes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./perfectoid-spaces.html#frobenius\">Perfectoid spaces</a> · Definition of a perfectoid field</div>\n    <div><a href=\"./positive-characteristic-ag.html#artin-schreier\">Positive-characteristic algebraic geometry</a> · Artin–Schreier covers</div>\n    <div><a href=\"./positive-characteristic-ag.html#frobenius-splittings\">Positive-characteristic algebraic geometry</a> · Frobenius splittings</div>\n    <div><a href=\"./positive-characteristic-ag.html#cartier-operator\">Positive-characteristic algebraic geometry</a> · The Cartier operator</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -110,55 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"frobenius-splittings\">\n<h2>2. Frobenius splittings and Mehta–Ramanathan vanishing</h2>\n\n<p>The natural map $\\mathcal{O}_X\\to F_*\\mathcal{O}_X$ sending $f$ to $f$ (as an element of the pushforward, where $\\mathcal{O}_X$ acts by $a\\cdot f=a^pf$) is the algebraic incarnation of the inclusion of constants into degree-$p$ monomials. A scheme $X$ is <strong>Frobenius split</strong> if this map admits an $\\mathcal{O}_X$-linear retraction $\\varphi\\colon F_*\\mathcal{O}_X\\to\\mathcal{O}_X$ with $\\varphi(1)=1$.</p>\n\n<div class=\"ok\"><strong>Equivalent local form.</strong> On a smooth affine $\\Spec\\,A$ with étale coordinates $x_1,\\ldots,x_n$, a splitting is an $A$-linear map $\\varphi\\colon A\\to A$ (where the source $A$ is the rank-$p^n$ module $F_*A$) with $\\varphi(1)=1$ and $\\varphi(a^p f)=a\\varphi(f)$. The \"trace\" splitting $\\varphi(x_1^{i_1}\\cdots x_n^{i_n})=$ the monomial obtained by replacing each $x_j^{i_j}$ by $x_j^{(i_j-(p-1))/p}$ when all $i_j=p-1$ and zero otherwise has $\\varphi(x_1^{p-1}\\cdots x_n^{p-1})=1$.</div>\n\n<p>Frobenius splittings are not generic: most smooth varieties are not split. But many natural examples are: smooth toric varieties, flag varieties $G/B$, Schubert varieties, and ordinary abelian varieties all carry canonical splittings. The reason such splittings are useful is a vanishing theorem that mimics Kodaira's in any characteristic:</p>\n\n"
+          "html": "<section id=\"frobenius-splittings\">\n<h2>2. A way back</h2>\n<p>The $p$-th powers sit inside the ring of all functions. Is there a map back, from $F_*\\mathcal O_X$ to $\\mathcal O_X$? We want an additive map $\\varphi$ with <p style=\"text-align:center\">$\\displaystyle \\varphi(g^pf)=g\\,\\varphi(f)\\qquad\\text{and}\\qquad\\varphi(1)=1 .$</p> Then $\\varphi(g^p)=g$. On the plane this is easy: send $x^{pa}y^{pb}$ to $x^ay^b$ and all other monomials to $0$. If such a $\\varphi$ exists on all of $X$, then $X$ is called <strong>Frobenius split</strong>, in short: split.</p>\n<div class=\"ok\"><strong>Theorem (Mehta and Ramanathan 1985).</strong> Let $X$ be smooth, projective and split, and $L$ an ample line bundle. Then $H^i(X,L^{-1})=0$ for all $i\\lt\\dim X$.</div>\n<p><strong>Proof.</strong> Frobenius gives a map $H^i(X,L^{-1})\\to H^i(X,L^{-p})$, because the $p$-th power of a section of $L^{-1}$ is a section of $L^{-p}$. The map $\\varphi$ gives a way back, so the first map is injective. We repeat this and get $H^i(X,L^{-1})\\subseteq H^i(X,L^{-p^r})$ for all $r$. By <a href=\"./sheaf-cohomology.html#serre\">Serre duality</a> and Serre's vanishing theorem the group on the right is $0$ for large $r$. ∎</p>\n<p>By duality this is the <a href=\"./positivity-and-ample-line-bundles.html#vanishing\">vanishing theorem of Kodaira</a>. Projective spaces are split, and so are toric varieties and flag varieties. For cubic curves it depends on the curve. Let $p\\ge5$. A smooth curve $y^2=x^3+ax+b$, together with its point at infinity, is split exactly if the coefficient of $x^{p-1}$ in $(x^3+ax+b)^{(p-1)/2}$ is not $0$ in $\\mathbb F_p$. This coefficient has a second meaning. If $N$ is the number of points over $\\mathbb F_p$, it equals $p+1-N$ modulo $p$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "charp-planes",
           "params": {
-            "widgetId": "w-mr",
-            "title": "Mehta–Ramanathan proof scrub",
-            "hint": "step through the splitting-implies-vanishing argument",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "mr-step",
-                "label": "step",
-                "min": 0,
-                "max": 4,
-                "value": 0,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "mr-step-lbl",
-                "class": "readout small",
-                "text": "0 / 4"
-              }
-            ],
-            "readout": {
-              "id": "mr-body"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sl=document.getElementById('mr-step'), lbl=document.getElementById('mr-step-lbl'), body=document.getElementById('mr-body');\n  if(!sl||!body) return;\n  const steps=[\n    {t:'Set-up', b:'$X/k$ smooth projective, $L$ an ample line bundle, $\\\\varphi\\\\colon F_*\\\\mathcal{O}_X\\\\to\\\\mathcal{O}_X$ a Frobenius splitting. Goal: $H^i(X,L^{-1})=0$ for $i<\\\\dim X$ (Kodaira-type vanishing in characteristic $p$).'},\n    {t:'Step 1 — pushforward and twist', b:'Apply $F_*$ to $L^{-1}$. By the projection formula, $F_*(F^*L^{-1}\\\\otimes\\\\mathcal{O}_X) = L^{-1}\\\\otimes F_*\\\\mathcal{O}_X$. On the other hand $F^*L = L^p$ as line bundles (Frobenius pulls back to $p$-th tensor power), so $F^*L^{-1} = L^{-p}$ and $F_*(L^{-p}) = L^{-1}\\\\otimes F_*\\\\mathcal{O}_X$.'},\n    {t:'Step 2 — splitting gives summand', b:'The splitting $\\\\varphi$ exhibits $L^{-1}$ as a direct summand of $L^{-1}\\\\otimes F_*\\\\mathcal{O}_X = F_*L^{-p}$. Therefore $H^i(X,L^{-1})$ is a direct summand of $H^i(X, F_*L^{-p}) = H^i(X, L^{-p})$ (since $F$ is affine, pushforward preserves cohomology).'},\n    {t:'Step 3 — iterate', b:'Iterating the splitting argument $r$ times exhibits $H^i(X,L^{-1})$ as a summand of $H^i(X,L^{-p^r})$ for every $r\\\\ge 1$. Now Serre vanishing says ampleness of $L$ implies $H^i(X,L^{-p^r})=0$ for $r\\\\gg 0$ once $i<\\\\dim X$.'},\n    {t:'Conclusion', b:'A summand of zero is zero, so $H^i(X,L^{-1})=0$ for all $i<\\\\dim X$. Serre duality gives the dual statement $H^j(X,L\\\\otimes\\\\omega_X)=0$ for $j>0$, which is Kodaira vanishing in characteristic $p$ — for Frobenius-split $X$. Raynaud (1978) showed unsplit smooth projective $X$ for which Kodaira vanishing fails, so the splitting hypothesis is essential.'}\n  ];\n  function render(){\n    const i=+sl.value;\n    lbl.textContent = `${i} / ${steps.length-1}`;\n    body.textContent = `${steps[i].t} — ${steps[i].b.replace(/\\\\[A-Za-z]+/g,m=>({\"\\\\mathcal\":\"𝓞\",\"\\\\to\":\"→\",\"\\\\otimes\":\"⊗\",\"\\\\dim\":\"dim\",\"\\\\ge\":\"≥\",\"\\\\gg\":\"≫\",\"\\\\colon\":\":\",\"\\\\varphi\":\"φ\"}[m]||m)).replace(/[{}]/g,'').replace(/\\$/g,'').replace(/\\\\/g,'')}`;\n  }\n  sl.addEventListener('input',render); render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-pq-curve",
+            "title": "How many points has the curve?",
+            "hint": "choose $p$, $a$ and $b$; blue: the points $(x,y)$ over $\\mathbb F_p$; $N$ counts them and the point at infinity",
+            "figure": "curve",
+            "controls": "<div class=\"row\" id=\"pq-q\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button></div><div class=\"row\"><label for=\"pq-a\">$a$</label><input id=\"pq-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"pq-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pq-b\">$b$</label><input id=\"pq-b\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"pq-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mr"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why this matters.</strong> Mehta–Ramanathan (1985) used Frobenius splittings to prove the Borel–Weil–Bott theorem and to construct cohomology vanishing on flag and Schubert varieties in arbitrary characteristic. Brion–Kumar's book is the canonical reference; the technique generalises to <em>compatible</em> splittings of pairs $(X,D)$ and underlies many positive-characteristic analogs of Kawamata–Viehweg.</div>\n\n"
+          "html": "<p>Why does counting know this coefficient? For $x\\in\\mathbb F_p$ let $f=x^3+ax+b$. The number $f^{(p-1)/2}$ is $1$ if $f$ is a square different from $0$, it is $-1$ if $f$ is not a square, and $0$ if $f=0$. So there are $1+f^{(p-1)/2}$ values $y$, modulo $p$. We add this up over all $x$. The sum of $x^j$ over $\\mathbb F_p$ is $-1$ for $j=p-1$, and it is $0$ for the other $j$ that occur here. So only the coefficient of $x^{p-1}$ is left.</p>\n<p>Split cubic curves are called <strong>ordinary</strong>, the others <strong>supersingular</strong>. For each $p$ there are only finitely many supersingular curves, up to a change of coordinates over a larger field.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaf-cohomology.html#serre\">Picard groups and Serre duality signals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./positive-characteristic-ag.html#pathologies\">Positive-characteristic algebraic geometry</a> · Pathologies of positive characteristic</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -167,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaf-cohomology.html#serre\">Picard groups and Serre duality signals</a></li>\n    <li><a href=\"./singular-cubics-reduction.html#counting\">Points modulo $p$ and the bound of Hasse</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./positive-characteristic-ag.html#f-singularities\">Positive-characteristic algebraic geometry</a> · Fedder's test and $F$-regular points</div>\n    <div><a href=\"./positive-characteristic-ag.html#pathologies\">Positive-characteristic algebraic geometry</a> · Theorems that fail in characteristic $p$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -176,51 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cartier-operator\">\n<h2>3. The Cartier operator</h2>\n\n<p>The de Rham complex $\\Omega^\\bullet_{X/k}$ behaves strangely in characteristic $p$. Its cohomology is the algebraic de Rham cohomology, but the Frobenius action introduces an extra structure: although $d(f^p)=pf^{p-1}df=0$, the form $f^{p-1}df$ is genuinely closed and not always exact. The <strong>Cartier operator</strong> packages this into an isomorphism.</p>\n\n<div class=\"ok\"><strong>Cartier isomorphism (1957).</strong> For $X/k$ smooth of dimension $n$ with $k$ perfect, there is a canonical isomorphism of $\\mathcal{O}_{X^{(p)}}$-modules\n$$C^{-1}\\colon\\,\\Omega^i_{X^{(p)}/k}\\;\\xrightarrow{\\;\\sim\\;}\\;\\mathcal{H}^i(F_*\\Omega^\\bullet_{X/k})$$\ncharacterised on degree-$1$ generators by $C^{-1}(d\\bar x)=[x^{p-1}dx]$ in the cohomology of the Frobenius pushforward of the de Rham complex.</div>\n\n<p>The <em>Cartier operator</em> proper is its inverse $C\\colon\\mathcal{H}^i(F_*\\Omega^\\bullet_{X/k})\\to\\Omega^i_{X^{(p)}/k}$. The point: in characteristic $0$ the de Rham complex of a smooth affine is exact in positive degrees (Poincaré lemma); in characteristic $p$ it is <em>not</em>, and the Cartier operator measures the failure exactly. The kernel of $C$ is generated by exact differentials, but the image of $C$ identifies the de Rham cohomology with a Frobenius twist of the original differential forms.</p>\n\n"
+          "html": "<section id=\"cartier-operator\">\n<h2>3. Which forms are derivatives?</h2>\n<p>Over $\\mathbb C$ every form $f(x)\\,dx$ with a polynomial $f$ is the derivative of a polynomial: we integrate. In characteristic $p$ the rule <p style=\"text-align:center\">$\\displaystyle x^n\\,dx=d\\!\\left(\\frac{x^{n+1}}{n+1}\\right)$</p> fails if $p$ divides $n+1$. So the <a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">de Rham cohomology</a> of a line is not $0$. It even has an infinite basis: the classes of $x^{p-1}dx$, $x^{2p-1}dx$, $x^{3p-1}dx$ and so on.</p>\n<p>Pierre Cartier found a good description of what is left. Let $C$ be the additive map with <p style=\"text-align:center\">$\\displaystyle C\\left(x^{p(m+1)-1}\\,dx\\right)=x^m\\,dx$</p> and $C(x^n\\,dx)=0$ for all other $n$, and with $C(g^p\\omega)=g\\,C(\\omega)$ for functions $g$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "charp-planes",
           "params": {
-            "widgetId": "w-cartier",
-            "title": "Cartier action on $f^{p-1}\\,df$",
-            "hint": "pick $p$ and a polynomial $f$; watch $C$ extract its \"Frobenius-typical\" part",
-            "controls": [
-              {
-                "type": "select",
-                "id": "ca-p",
-                "label": "$p$",
-                "optionsHtml": "<option value=\"2\">2</option><option value=\"3\" selected>3</option><option value=\"5\">5</option><option value=\"7\">7</option>"
-              },
-              {
-                "type": "select",
-                "id": "ca-f",
-                "label": "$f$",
-                "optionsHtml": "\n      <option value=\"x\">$x$</option>\n      <option value=\"x+1\" selected>$x+1$</option>\n      <option value=\"x^2+x\">$x^2+x$</option>\n      <option value=\"x^2-1\">$x^2-1$</option>\n    "
-              }
-            ],
-            "readout": {
-              "id": "ca-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ps=document.getElementById('ca-p'), fs=document.getElementById('ca-f'), out=document.getElementById('ca-out');\n  if(!ps||!fs||!out) return;\n  // For demo: f a polynomial, compute the trace/Cartier action on f^{p-1} df,\n  // exploiting C(g^p df) = g (when df is the chosen differential), C(df) = 0,\n  // and bilinearity. We expand f^{p-1} df symbolically as a sum of terms a_k x^k dx,\n  // identify which k have form (p*j - 1) (i.e. x^{pj-1} dx = (1/p)*d(x^{pj}), but in char p,\n  // x^{pj-1} dx = (x^{j})^p / x * (1/p) is messier — instead just identify monomials\n  // x^{p*m + p-1} dx whose Cartier image is x^m d x.\n  function expandPoly(s, p){\n    // toy parser: handles \"x\", \"x+1\", \"x^2+x\", \"x^2-1\"\n    const t = s.replace(/\\s+/g,'');\n    if(t==='x') return {1:1};\n    if(t==='x+1') return {0:1,1:1};\n    if(t==='x^2+x') return {1:1,2:1};\n    if(t==='x^2-1') return {0:-1,2:1};\n    return {0:1};\n  }\n  function modp(n,p){ return ((n%p)+p)%p; }\n  function polyAdd(a,b){ const r={...a}; for(const k of Object.keys(b)) r[k]=(r[k]||0)+b[k]; return r; }\n  function polyScale(a,c){ const r={}; for(const k of Object.keys(a)) r[k]=a[k]*c; return r; }\n  function polyMul(a,b){ let r={}; for(const i of Object.keys(a)) for(const j of Object.keys(b)) { const k=+i+ +j; r[k]=(r[k]||0)+a[i]*b[j]; } return r; }\n  function polyPow(a,e){ let r={0:1}; for(let i=0;i<e;i++) r=polyMul(r,a); return r; }\n  function polyToString(a,p){\n    const terms=[];\n    const keys = Object.keys(a).map(Number).sort((u,v)=>v-u);\n    for(const k of keys){\n      let c=modp(a[k],p);\n      if(c===0) continue;\n      const cs = c===1 ? '' : c+'·';\n      const xs = k===0 ? '1' : k===1 ? 'x' : `x^${k}`;\n      terms.push(c===1 && k===0 ? '1' : (cs+xs));\n    }\n    return terms.length? terms.join(' + ') : '0';\n  }\n  function render(){\n    const p=+ps.value;\n    const fStr=fs.value;\n    const fPoly = expandPoly(fStr,p);\n    const fp1 = polyPow(fPoly,p-1);\n    // f^{p-1} df = f^{p-1} * f'(x) dx; treat dx as a token.\n    // f'(x) symbolically: differentiate fPoly\n    const fp = {};\n    for(const k of Object.keys(fPoly)){ const kk=+k; if(kk>=1) fp[kk-1] = (fp[kk-1]||0)+fPoly[k]*kk; }\n    const expr = polyMul(fp1, fp);\n    // Now apply Cartier: C(a_k x^k dx) = a_k^{1/p} * x^m dx if k = p*m + (p-1) [i.e. mod p == p-1], else 0.\n    // Over F_p, a^{1/p} = a (Frobenius is an automorphism on the residue, but here we're really pulling back to X^{(p)}).\n    const cartImg = {};\n    for(const k of Object.keys(expr)){\n      const kk=+k, c=modp(expr[k],p);\n      if(c===0) continue;\n      if(modp(kk,p)===p-1){\n        const m=(kk-(p-1))/p;\n        cartImg[m]=(cartImg[m]||0)+c;\n      }\n    }\n    out.textContent =\n      `p=${p}, f=${fStr}\\n` +\n      `f^{p-1}·df = (${polyToString(expr,p)})·dx     (mod ${p})\\n` +\n      `C( f^{p-1}·df ) = (${polyToString(cartImg,p)})·dx     ← the Frobenius-typical part survives\\n` +\n      `(degrees with k ≡ p−1 = ${p-1} mod ${p} are kept; everything else is in the image of d and hence vanishes under C.)`;\n  }\n  ps.addEventListener('change',render); fs.addEventListener('change',render); render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-pq-forms",
+            "title": "Which forms are derivatives?",
+            "hint": "choose $p$ and $n$; blue numbers above: the forms $x^n\\,dx$ that are not derivatives; arrows: the map $C$; yellow: your form",
+            "figure": "forms",
+            "controls": "<div class=\"row\" id=\"pq-r\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div><div class=\"row\"><label for=\"pq-n\">$n$</label><input id=\"pq-n\" type=\"range\" min=\"0\" max=\"14\" step=\"1\" value=\"4\" aria-label=\"The number n\"><span id=\"pq-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-cartier"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The widget exhibits the core mechanism: the Cartier operator extracts the \"$x^{p-1}\\,dx$\"-type terms (the genuinely $p$-typical differentials) and discards the rest (which lie in the image of $d$ and hence vanish in cohomology). The Cartier isomorphism is the Hodge-to-de-Rham degeneration in characteristic $p$, and the Deligne–Illusie theorem (1987) lifts it to a quasi-isomorphism $\\bigoplus_i\\Omega^i_{X/k}[-i]\\xrightarrow{\\sim}F_*\\Omega^\\bullet_{X/k}$ when $X$ admits a $W_2(k)$-lift — proving Hodge-to-de-Rham degeneration without complex-analytic methods.</p>\n\n"
+          "html": "<p>The result has the same shape as the space we started with: the classes of forms modulo derivatives look like all forms $h(x)\\,dx$ again. This holds in all dimensions.</p>\n<div class=\"ok\"><strong>Theorem (Cartier 1957).</strong> Let $X$ be smooth over a perfect field $k$ of characteristic $p$. Then, near each point, $C$ gives an isomorphism from the closed $i$-forms modulo derivatives to all $i$-forms, for each $i$. For functions $C(f^p)=f$, and $C(f^{p-1}df)=df$.</div>\n<p>In dimension $1$ the figure is almost a proof. In higher dimensions one treats one variable after the other.</p>\n<p>In 1987 Pierre Deligne and Luc Illusie used this for a famous proof. Suppose that the equations of a smooth projective $X$ with $\\dim X\\le p$ can be lifted to numbers modulo $p^2$, so that $X$ stays smooth. Then the numbers $\\dim H^j(X,\\Omega^i)$ with $i+j=n$ add up to the dimension of the $n$-th de Rham cohomology, and the vanishing theorem of Kodaira holds for $X$. A variety over $\\mathbb C$ has equations with finitely many coefficients, and these can be reduced modulo almost all primes. So the two theorems follow over $\\mathbb C$, without any <a href=\"./hodge-theory.html#harmonic\">analysis</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">The algebraic de Rham complex $\\Omega^\\bullet_{X/k}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./positive-characteristic-ag.html#witt-vectors\">Positive-characteristic algebraic geometry</a> · Witt vectors and the de Rham–Witt complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -229,7 +174,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">The algebraic de Rham complex</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./positive-characteristic-ag.html#pathologies\">Positive-characteristic algebraic geometry</a> · Theorems that fail in characteristic $p$</div>\n    <div><a href=\"./positive-characteristic-ag.html#witt-vectors\">Positive-characteristic algebraic geometry</a> · Witt vectors</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -238,47 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"f-singularities\">\n<h2>4. $F$-singularities</h2>\n\n<p>The Frobenius pushforward is a finite-rank $\\mathcal{O}_X$-module whose structure detects how singular $X$ is. The \"$F$-singularity\" zoo classifies local rings by how nicely $F_*\\mathcal{O}_X$ behaves — a positive-characteristic analog of the singularities-of-the-MMP hierarchy (klt, log-canonical, rational, terminal) but defined intrinsically by Frobenius rather than by resolutions.</p>\n\n<table class=\"plain\">\n<thead><tr><th>$F$-class</th><th>local condition</th><th>char-$0$ analog</th></tr></thead>\n<tbody>\n<tr><td>$F$-pure</td><td>Frobenius $F: R\\to R^{1/p}$ (equivalently $\\mathcal{O}_X\\hookrightarrow F_*\\mathcal{O}_X$) is a <em>pure</em> inclusion: tensoring with any $R$-module $M$ keeps $M\\hookrightarrow M\\otimes_R R^{1/p}$ injective</td><td>log-canonical (for $p\\gg 0$)</td></tr>\n<tr><td>$F$-split</td><td>that same inclusion is a <em>split</em> injection of $R$-modules (a retraction $R^{1/p}\\twoheadrightarrow R$ exists). Implies $F$-pure; equivalent for $F$-finite rings</td><td>log-canonical (for $p\\gg 0$)</td></tr>\n<tr><td>$F$-regular</td><td>$I^{*}=I$ for <em>every</em> ideal $I$ (in every localization): the tight closure $I^{*}=\\{x:\\exists\\,c\\notin\\text{min. primes},\\ cx^{p^e}\\in I^{[p^e]}\\ \\forall e\\gg 0\\}$ adds nothing (Hochster–Huneke)</td><td>klt (Kawamata log terminal, for $p\\gg 0$)</td></tr>\n<tr><td>$F$-rational</td><td>$\\mathfrak{q}^{*}=\\mathfrak{q}$ for every <em>parameter</em> ideal $\\mathfrak{q}$ in a Cohen–Macaulay local ring (parameter ideals are tightly closed)</td><td>rational singularities (Smith 1997; Hara 1998 for the equivalence under reduction mod $p$)</td></tr>\n</tbody>\n</table>\n\n"
+          "html": "<section id=\"f-singularities\">\n<h2>4. A test for singular points</h2>\n<p>We can ask for a splitting near a single point. At a smooth point there is always one. At a singular point this is a measure of how bad the point is. For a surface $f(x,y,z)=0$ there is a simple test.</p>\n<div class=\"ok\"><strong>Theorem (Fedder 1983).</strong> Let $f(0,0,0)=0$. The surface $f=0$ is split near the origin exactly if $f^{p-1}$ contains a term $x^iy^jz^l$ with $i,j,l\\lt p$, with a coefficient that is not $0$.</div>\n<p>We test $f=x^a+y^b+z^c$. The terms of $f^{p-1}$ are $x^{ai}y^{bj}z^{cl}$ with $i+j+l=p-1$. Their coefficients $\\frac{(p-1)!}{i!\\,j!\\,l!}$ are not divisible by $p$. So we need $ai\\lt p$, $bj\\lt p$ and $cl\\lt p$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "charp-planes",
           "params": {
-            "widgetId": "w-fsing",
-            "title": "$F$-singularity browser",
-            "hint": "pick a hypersurface; check which $F$-class it lands in",
-            "controls": [
-              {
-                "type": "select",
-                "id": "fs-r",
-                "label": "ring",
-                "optionsHtml": "\n      <option value=\"reg\" selected>$k[x,y]$ (regular)</option>\n      <option value=\"A1\">$k[x,y]/(xy)$ (node, $A_1$)</option>\n      <option value=\"cusp\">$k[x,y]/(y^2-x^3)$ (cusp)</option>\n      <option value=\"cone\">$k[x,y,z]/(xy-z^p)$</option>\n      <option value=\"A2\">$k[x,y,z]/(x^2+y^2+z^2)$ (ordinary double point)</option>\n    "
-              },
-              {
-                "type": "select",
-                "id": "fs-p",
-                "label": "$p$",
-                "optionsHtml": "<option value=\"2\">2</option><option value=\"3\" selected>3</option><option value=\"5\">5</option>"
-              }
-            ],
-            "readout": {
-              "id": "fs-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const rs=document.getElementById('fs-r'), ps=document.getElementById('fs-p'), out=document.getElementById('fs-out');\n  if(!rs||!ps||!out) return;\n  const data = {\n    reg:    {p2:['F-regular','F-rational','F-split','F-pure'], p3:['F-regular','F-rational','F-split','F-pure'], p5:['F-regular','F-rational','F-split','F-pure'], note:'A regular local ring is F-regular (hence everything weaker). Frobenius is flat — Kunz’s theorem.'},\n    A1:     {p2:['F-split','F-pure'], p3:['F-split','F-pure'], p5:['F-split','F-pure'], note:'Nodes are F-pure (Stanley–Reisner-ish, monomial ideal). Not F-regular: the ideal (x+y) is tightly closed only after adjusting; in MMP terms a node is log-canonical, not klt.'},\n    cusp:   {p2:[], p3:[], p5:[], note:'The cuspidal cubic y²=x³ is NEVER F-pure in characteristic p ≥ 3. Fedder’s criterion: k[x,y]/(f) is F-pure iff f^{p−1} ∉ (x^p, y^p). For f = y²−x³ the binomial term needs (p−1)/2 ≤ k < p/3, an empty range for p ≥ 3. (p = 2 also fails directly.) Char-0 analog: cusp is log-canonical but not klt — and even the log-canonical analog only holds in the asymptotic-p sense, not at any specific small prime.'},\n    cone:   {p2:['F-pure','F-split'], p3:['F-pure','F-split'], p5:['F-pure','F-split'], note:'Hypersurface xy − z^p (p = char k): Fedder’s criterion gives the term (xy)^{p−1} = x^{p−1}y^{p−1} in (xy − z^p)^{p−1}, which is NOT in (x^p, y^p, z^p). So this cone IS F-pure (and F-split, since it is F-finite) in every characteristic. It fails to be F-regular: tight closure adds new elements to parameter ideals. Char-0 analog: log-canonical, not klt.'},\n    A2:     {p2:['F-pure'], p3:['F-regular','F-split','F-pure','F-rational'], p5:['F-regular','F-split','F-pure','F-rational'], note:'Quadric cone has different F-behaviour for p=2 (degenerate) vs p odd (F-regular, matches the rational double point picture of Lipman–Rieman).'},\n  };\n  function render(){\n    const k=rs.value, p=ps.value;\n    const e = data[k];\n    const list = e['p'+p] || [];\n    out.textContent = `ring: ${rs.options[rs.selectedIndex].text.replace(/\\$/g,'')}\\np = ${p}\\nF-classes satisfied: ${list.length? list.join(', ') : '(none of F-pure, F-split, F-regular, F-rational)'}\\n${e.note.replace(/\\$/g,'')}`;\n  }\n  rs.addEventListener('change',render); ps.addEventListener('change',render); render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-pq-terms",
+            "title": "Is the surface split at the origin?",
+            "hint": "choose $p$ and the three exponents; each point of the triangle is one term of $f^{p-1}$; green: all its exponents are below $p$",
+            "figure": "terms",
+            "controls": "<div class=\"row\" id=\"pq-e\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button></div><div class=\"row\"><label for=\"pq-x\">$a$</label><input id=\"pq-x\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The exponent a\"><span id=\"pq-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pq-y\">$b$</label><input id=\"pq-y\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The exponent b\"><span id=\"pq-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pq-z\">$c$</label><input id=\"pq-z\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The exponent c\"><span id=\"pq-z-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-fsing"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Reduction mod $p$ as a bridge.</strong> Hara–Watanabe (klt $\\Leftrightarrow$ $F$-regular for $p\\gg 0$), Smith and Hara independently (rational $\\Leftrightarrow$ $F$-rational for $p\\gg 0$): the MMP hierarchy in characteristic $0$ <em>is</em> the $F$-singularity hierarchy under reduction mod $p$, the equivalence holding in the asymptotic-$p$ sense (a fixed singularity may be klt yet $F$-singular at finitely many bad primes). The positive-characteristic side is intrinsic (no resolution required); the bridge is mediated by the asymptotic behaviour of Frobenius. Tight closure (Hochster–Huneke 1990) is the technical engine.</div>\n\n"
+          "html": "<p>The sum $s=\\frac1a+\\frac1b+\\frac1c$ decides:</p>\n<ul><li>For $s\\gt1$ the surface is split for all large primes. Over $\\mathbb C$ these surfaces have the mildest singular points. They are among the quotients $\\mathbb C^2/\\Gamma$ on the page on <a href=\"./resolution-of-singularities.html#surfaces\">resolution of singularities</a>.</li>\n<li>For $s=1$ the surface is split for infinitely many primes, but not for all.</li>\n<li>For $s\\lt1$ it is never split.</li></ul>\n<p>This is a pattern. The <a href=\"./mmp-and-birational-geometry.html#singularities\">minimal model program</a> sorts singular points over $\\mathbb C$ with a resolution. The case $s\\gt1$ belongs to a class called <em>klt</em>. Around 1998 several people, among them Nobuo Hara, Karen Smith and Kei-ichi Watanabe, showed: a point is klt exactly if after reduction modulo large primes it is <em>$F$-regular</em>. This is a stronger form of being split. For the step from $F$-regular to klt, a multiple of the canonical divisor must be given by one equation near the point. This holds for every surface $f=0$. It comes from the theory of tight closure by Melvin Hochster and Craig Huneke. So the Frobenius map knows a class that was defined by a resolution.</p>\n<p>The case $s=1$ belongs to the larger class called <em>log canonical</em>. It is a conjecture that such points are split for infinitely many primes. We know of no proof in general (December 2026).</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./singular-cubics-reduction.html#reduction\">Reduction modulo p</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -287,7 +239,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -296,54 +256,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"artin-schreier\">\n<h2>5. Wild ramification and Artin–Schreier covers</h2>\n\n<p>The completion of a discrete valuation ring of mixed or equal characteristic $p$ admits Galois extensions of a fundamentally different shape than its characteristic-$0$ analog. The basic example: <strong>Artin–Schreier covers</strong>.</p>\n\n<div class=\"ok\"><strong>Definition.</strong> Let $k$ be a field of characteristic $p$ and $f(x)\\in k[x]$. The <em>Artin–Schreier curve</em> is the affine plane curve $\\mathcal{C}_f\\colon\\, y^p-y=f(x)$ over $k$. The projection $\\mathcal{C}_f\\to\\mathbb{A}^1_k$, $(x,y)\\mapsto x$, is a finite étale Galois cover of degree $p$ with Galois group $\\mathbb{Z}/p$ generated by $\\tau\\colon y\\mapsto y+1$, away from the locus where $f$ has poles after compactification.</div>\n\n<p>What happens at the poles of $f$ on $\\mathbb{P}^1$ is dramatic: the cover is <em>wildly ramified</em>. The ramification jump (Swan conductor) records not just whether $f$ has a pole but the order of the pole, after stripping out a \"tame\" piece via the Artin–Schreier symbol $f\\sim f+\\wp(g)$ where $\\wp(g)=g^p-g$. The genus computation reflects this — Riemann–Hurwitz gives $g(\\overline{\\mathcal{C}_f})$ as a function of the Swan conductors at each pole.</p>\n\n"
+          "html": "<section id=\"artin-schreier\">\n<h2>5. Covers of the line</h2>\n<p>The complex plane $\\mathbb C$ has no holes. So it has no <a href=\"./algebraic-topology.html#covers\">covering</a> with several sheets that is connected. In characteristic $p$ the line behaves differently. Consider the curve <p style=\"text-align:center\">$\\displaystyle y^p-y=x^m+c$</p> with the map $(x,y)\\mapsto x$ to the line. The derivative by $y$ is $py^{p-1}-1=-1$. It is never $0$, so near each point $x$ is a good coordinate: the map has no branch point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "charp-planes",
           "params": {
-            "widgetId": "w-as",
-            "title": "Artin–Schreier genus as $p$ and $f$ vary",
-            "hint": "$y^p-y=f(x)$ — wild ramification only at poles of $f$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "as-p",
-                "label": "$p$",
-                "optionsHtml": "<option value=\"2\">2</option><option value=\"3\" selected>3</option><option value=\"5\">5</option><option value=\"7\">7</option>"
-              },
-              {
-                "type": "select",
-                "id": "as-f",
-                "label": "$f$",
-                "optionsHtml": "\n      <option value=\"x\" selected>$x$ (pole order 1 at ∞)</option>\n      <option value=\"x2\">$x^2$ (pole order 2)</option>\n      <option value=\"x3\">$x^3$ (pole order 3)</option>\n      <option value=\"x4\">$x^4$ (pole order 4)</option>\n      <option value=\"x5\">$x^5$ (pole order 5)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "as-svg",
-              "viewBox": "0 0 580 220",
-              "width": 580,
-              "height": 220,
-              "title": "Artin–Schreier genus diagram"
-            },
-            "readout": {
-              "id": "as-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ps=document.getElementById('as-p'), fs=document.getElementById('as-f'), svg=document.getElementById('as-svg'), out=document.getElementById('as-out');\n  if(!ps||!fs||!svg||!out) return;\n  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}\n  function render(){\n    const p=+ps.value;\n    const fname=fs.value;\n    // pole order m = parsed from name\n    const m = ({x:1,x2:2,x3:3,x4:4,x5:5})[fname];\n    // Artin–Schreier reduction: replace m by m' = the smallest representative of m mod p that is coprime to p,\n    // or — more carefully — we can absorb wp-derivatives. Standard result: if gcd(m,p)=1 the cover is genuinely\n    // wildly ramified of conductor m+1; if p | m the cover reduces.\n    let mReduced = m;\n    let reducedNote='';\n    if (m % p === 0) {\n      // y^p - y = x^{pj} has the Artin–Schreier reduction y ↦ y - x^j giving a trivial cover — genus drops to 0.\n      mReduced = 0;\n      reducedNote = ` · pole order divisible by p ⇒ cover reduces to trivial (substitute y → y−x^(m/p)); genus drops.`;\n    }\n    // Genus formula for AS cover y^p - y = f(x) where f has pole order m coprime to p at ∞ on P^1:\n    // g = (p-1)(m-1)/2.\n    const g = (mReduced === 0) ? 0 : ((p-1)*(mReduced-1))/2;\n    // draw: P^1 base, p-sheeted cover with wild branch at ∞\n    svg.innerHTML='';\n    // base line\n    svg.appendChild(SVG('line',{x1:60, y1:170, x2:520, y2:170, stroke:'var(--mute)', 'stroke-width':1.2}));\n    const baseL = SVG('text',{x:60, y:190, 'font-size':12, fill:'var(--mute)'}); baseL.textContent='P^1 (base, x)'; svg.appendChild(baseL);\n    // p sheets above\n    const sheetGap = 18, top = 170 - p*sheetGap;\n    for(let i=0;i<p;i++){\n      const y = top + i*sheetGap;\n      svg.appendChild(SVG('line',{x1:60, y1:y, x2:480, y2:y, stroke:'var(--cyan)', 'stroke-width':1.2, opacity:0.7}));\n    }\n    // wild ramification point at right\n    if (mReduced > 0) {\n      svg.appendChild(SVG('circle',{cx:520, cy:170, r:5, fill:'var(--pink)'}));\n      // sheets coalesce\n      for(let i=0;i<p;i++){\n        const y = top + i*sheetGap;\n        svg.appendChild(SVG('path',{d:`M 480 ${y} Q 510 ${y}, 520 170`, fill:'none', stroke:'var(--pink)', 'stroke-width':1.3, opacity:0.85}));\n      }\n      const wl = SVG('text',{x:520, y:200, 'text-anchor':'middle','font-size':11, fill:'var(--pink)'}); wl.textContent='∞ (wild)'; svg.appendChild(wl);\n      const wt = SVG('text',{x:520, y:215, 'text-anchor':'middle','font-size':9, fill:'var(--mute)'}); wt.textContent=`conductor ${mReduced+1}`; svg.appendChild(wt);\n    } else {\n      const tl = SVG('text',{x:520, y:170, 'text-anchor':'end','font-size':11, fill:'var(--green)'}); tl.textContent='trivial cover'; svg.appendChild(tl);\n    }\n    const sl = SVG('text',{x:42, y:top+p*sheetGap/2, 'text-anchor':'end','font-size':11, fill:'var(--cyan)'});\n    sl.textContent=`${p} sheets`; svg.appendChild(sl);\n    const gl = SVG('text',{x:230, y:30, 'font-size':14, fill:'var(--yellow)'}); gl.textContent=`genus g = (p−1)(m−1)/2 = ${g}`; svg.appendChild(gl);\n    out.textContent = `y^${p} − y = ${fname.replace(/x(\\d)/,'x^$1')} · pole order m=${m} at ∞${reducedNote}\\nReduced pole order m' = ${mReduced} (after Artin–Schreier substitution if p|m).\\nRiemann–Hurwitz with wild branching only at ∞:  g = (p−1)(m'−1)/2 = ${g}.`;\n  }\n  ps.addEventListener('change',render); fs.addEventListener('change',render); render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-pq-cover",
+            "title": "How many points lie over x?",
+            "hint": "choose $p$, $m$ and $c$; blue: the points $(x,y)$ over $\\mathbb F_p$; the genus is that of the closed curve",
+            "figure": "cover",
+            "controls": "<div class=\"row\" id=\"pq-g\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\"><label for=\"pq-m\">$m$</label><input id=\"pq-m\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The exponent m\"><span id=\"pq-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pq-c\">$c$</label><input id=\"pq-c\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number c\"><span id=\"pq-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-as"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The genus jumps in unfamiliar steps: holding $f=x^3$ and varying $p\\in\\{2,3,5,7\\}$, the genus goes $1\\to 0\\to 4\\to 6$. The drop at $p=3$ comes from $p\\mid m$ — the Artin–Schreier substitution $y\\to y-x$ trivialises the cover. Wild ramification is sensitive to the residue characteristic in a way no tame cover is: in characteristic $0$ the genus depends only on the degree and the branch profile, not on which prime \"is\" the characteristic.</p>\n\n<div class=\"note\"><strong>Why \"wild\".</strong> The inertia group at a wild ramification point has a nontrivial $p$-part. Higher-ramification filtration of inertia (upper numbering) gives the Swan conductor as an integer-valued invariant; it is the \"right\" measure of wildness and enters the Grothendieck–Ogg–Shafarevich Euler-characteristic formula on a curve.</div>\n\n"
+          "html": "<p>So $y\\mapsto y+1$ permutes the points over each $x$. Over a larger field each $x$ has exactly $p$ points above it. If $p$ does not divide $m$, the curve is connected.</p>\n<div class=\"ok\"><strong>Theorem (Artin and Schreier 1927).</strong> Let $K$ be a field of characteristic $p$. Every <a href=\"./galois.html\">Galois extension</a> of degree $p$ has the form $K(y)$ with $y^p-y=f$ for some $f\\in K$. We may replace $f$ by $f+g^p-g$ for any $g\\in K$.</div>\n<p>What happens at infinity? There all $p$ sheets come together. Over $\\mathbb C$ such a point would add $p-1$ to the <a href=\"./riemann-surfaces.html#rh\">formula of Riemann and Hurwitz</a>. Here it adds more, namely $(p-1)(m+1)$ if $p$ does not divide $m$. So <p style=\"text-align:center\">$\\displaystyle 2g-2=-2p+(p-1)(m+1),\\qquad g=\\frac{(p-1)(m-1)}2 .$</p> This is called <strong>wild ramification</strong>. It appears if $p$ divides the number of sheets that come together. The number $m$ measures how wild the point is, and it is not visible in the number of sheets.</p>\n<p>Different $m$ that are not divisible by $p$ give different covers. So the affine line has infinitely many connected covers with $p$ sheets. The <a href=\"./etale-fundamental-group.html\">étale fundamental group</a> of the line is huge, while the complex line has the trivial group.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#galois\">Field extensions and automorphisms</a></li>\n    <li><a href=\"./p-adic-numbers.html#padic-ramification\">Extensions of Q_p and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#galois\">Field extensions and automorphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -352,7 +296,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -361,43 +313,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"witt-vectors\">\n<h2>6. Witt vectors and the de Rham–Witt complex</h2>\n\n<p>The Witt vectors $W(k)$ are the universal characteristic-$0$ DVR with residue field $k$: for $k=\\mathbb{F}_p$, $W(\\mathbb{F}_p)=\\mathbb{Z}_p$; for $k=\\mathbb{F}_{p^n}$, $W(\\mathbb{F}_{p^n})$ is the unique unramified extension of $\\mathbb{Z}_p$ of degree $n$. The construction is striking: as a set, $W_n(A)=A^n$, but the ring operations are given by universal Witt polynomials that look insane (the addition formula for $W_2(\\mathbb{F}_p)$ involves a \"carry bit\" $C_p(a_0,b_0)=\\frac{(a_0+b_0)^p-a_0^p-b_0^p}{p}$ that is genuinely a polynomial over $\\mathbb{Z}$).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "pchar-w7",
-          "params": {
-            "widgetId": "w-witt-add",
-            "title": "Witt-vector arithmetic in $W_2(\\mathbb{F}_p)$",
-            "hint": "change $p$, $a$ and $b$, or drop the carry term: does the sum still agree with $\\mathbb{Z}/p^2$?",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-witt-add\">\n  <div class=\"hd\"><div class=\"ttl\">Witt-vector arithmetic in $W_2(\\mathbb{F}_p)$</div><div class=\"hint\">change $p$, $a$ and $b$, or drop the carry term: does the sum still agree with $\\mathbb{Z}/p^2$?</div></div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  if (window.MVInlineCodeCell) {\n    MVInlineCodeCell.init('#w-witt-add', {\n      title: 'Witt-vector arithmetic in $W_2(\\\\mathbb{F}_p)$',\n      hint: 'change $p$, $a$ and $b$, or drop the carry term: does the sum still agree with $\\\\mathbb{Z}/p^2$?',\n      initialCode: '// Witt-vector addition in W_2(F_p):\\n// (a0,a1) + (b0,b1) = (a0+b0,  a1 + b1 - C(a0,b0))\\n// where C(a0,b0) = ((a0+b0)^p - a0^p - b0^p) / p  (mod p),\\n// a polynomial with integer coefficients — exhibit it as one!\\n// The minus sign: the ghost component w1 = a0^p + p*a1 must add,\\n// so p*S1 = a0^p + b0^p - (a0+b0)^p + p*(a1+b1).\\n\\nconst p = 5;\\n\\nfunction carry(a, b, p) {\\n  // exact integer formula\\n  return (Math.pow(a+b, p) - Math.pow(a, p) - Math.pow(b, p)) / p;\\n}\\n\\nconst Cmod = (a,b) => mod(carry(a,b,p), p);\\n\\n// Example: (1,0) + (1,0) in W_2(F_p)\\nconst a = [1,0], b = [1,0];\\nconst sum = [\\n  mod(a[0]+b[0], p),\\n  mod(a[1]+b[1] - Cmod(a[0],b[0]), p)\\n];\\n\\nconsole.log(`p = ${p}`);\\nconsole.log(`C(1,1) = ${carry(1,1,p)}    // exact integer`);\\nconsole.log(`C(1,1) mod p = ${Cmod(1,1)}`);\\nconsole.log(`(1,0) + (1,0) in W_2 = (${sum[0]}, ${sum[1]})`);\\nconsole.log(\"\");\\n// Check in Z/p^2, which W_2(F_p) is, by (a0,a1) -> a0^p + p*a1.\\nconst toZ = v => mod(Math.pow(v[0], p) + p*v[1], p*p);\\nconst direct = mod(toZ(a) + toZ(b), p*p);\\nconsole.log(`In Z/${p*p}: ${toZ(a)} + ${toZ(b)} = ${direct}, and (${sum}) maps to ${toZ(sum)}: ` + (toZ(sum) === direct ? \"agrees\" : \"DISAGREES\"));\\nconsole.log(\"\");\\nconsole.log(\"// The carry C(a0,b0) is what distinguishes W_2 from F_p x F_p.\");\\nconsole.log(\"// In F_p x F_p componentwise: would be (\" + sum[0] + \",0). In W_2: (\" + sum[0] + \",\" + sum[1] + \").\");\\n\\n// The cell\\'s value is its last expression: the Witt sum.\\nsum\\n',\n      prelude: 'math'\n    });\n  }\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-witt-add"
+          "html": "<section id=\"witt-vectors\">\n<h2>6. From characteristic p to characteristic 0</h2>\n<p>Can we go back from $\\mathbb F_p$ to numbers in which $p$ is not $0$? The first step is the numbers modulo $p^2$. For $a\\in\\mathbb F_p$ there are $p$ numbers modulo $p^2$ that leave the remainder $a$. One of them is special: <p style=\"text-align:center\">$\\displaystyle [a]=a^p\\quad\\text{modulo }p^2 .$</p> It does not matter which $a$ we take. If we replace $a$ by $a+pb$, the power $(a+pb)^p$ stays the same modulo $p^2$. Every number modulo $p^2$ has the form $[c_0]+p\\,c_1$ with exactly one pair $c_0,c_1$ from $0$ to $p-1$. We call $c_1$ the second number.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The de Rham–Witt complex $W_n\\Omega^\\bullet_X$ of Bloch–Illusie is the \"right\" cohomology that interpolates between de Rham and crystalline: $W_1\\Omega^\\bullet_X = \\Omega^\\bullet_X$, and $H^*_{\\mathrm{cris}}(X/W) = \\varprojlim_n H^*(X, W_n\\Omega^\\bullet_X)$. Each $W_n\\Omega^j_X$ is a sheaf of $W_n(k)$-modules, and the complex carries three operators interlocking on a bicomplex: differential $d$, Frobenius $F\\colon W_{n+1}\\Omega^j\\to W_n\\Omega^j$ (raising slopes by $p$), and Verschiebung $V\\colon W_n\\Omega^j\\to W_{n+1}\\Omega^j$ (the \"shift\" embedding lower levels). $F$ and $V$ satisfy $FV=p=VF$ on slopes, and the slope filtration recovers the Newton polygon of Frobenius on crystalline cohomology.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "charp-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-drw",
-            "title": "The de Rham–Witt bicomplex grading",
-            "svgId": "drw-svg",
-            "svgViewBox": "0 0 580 360",
-            "svgWidthAttr": "580",
-            "svgHeightAttr": "360",
-            "svgTitle": "de Rham–Witt bicomplex",
-            "hint": "click a cell to inspect $W_n\\Omega^j_X$",
-            "outputId": "drw-out",
-            "readoutContent": "click a cell to inspect",
-            "scriptBodyLiteral": "(function(){\n  const svg=document.getElementById('drw-svg'), out=document.getElementById('drw-out');\n  if(!svg||!out) return;\n  svg.innerHTML='';\n  const nMax = 4, jMax = 3, cell = 70, x0 = 80, y0 = 50;\n  // grid cells: row n = 1..nMax, col j = 0..jMax\n  for(let n=1;n<=nMax;n++){\n    for(let j=0;j<=jMax;j++){\n      const x = x0 + j*cell, y = y0 + (nMax-n)*cell;\n      const r = SVG('rect',{x:x, y:y, width:cell-6, height:cell-6, rx:6,\n        fill:'var(--panel2)', stroke:'var(--green)','stroke-width':1.2,\n        'data-n':n, 'data-j':j, style:'cursor:pointer'});\n      svg.appendChild(r);\n      const t = SVG('text',{x:x+(cell-6)/2, y:y+(cell-6)/2+5, 'text-anchor':'middle',\n        'font-size':14, fill:'var(--ink)', 'data-n':n, 'data-j':j, style:'cursor:pointer; user-select:none'});\n      t.textContent = `W_${n}Ω^${j}`;\n      svg.appendChild(t);\n    }\n  }\n  // axis labels\n  const xl = SVG('text',{x:x0+(jMax+1)*cell/2, y:y0+nMax*cell+22,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n  xl.textContent='differential degree j →'; svg.appendChild(xl);\n  const yl = SVG('text',{x:x0-50, y:y0+nMax*cell/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)','transform':`rotate(-90 ${x0-50} ${y0+nMax*cell/2})`});\n  yl.textContent='Witt level n →'; svg.appendChild(yl);\n  // F (downward) and V (upward) arrows between levels at j=jMax+0.5\n  const arrX = x0 + (jMax+1)*cell + 10;\n  for(let n=1;n<nMax;n++){\n    const yLow = y0 + (nMax-n)*cell + cell/2;\n    const yHigh = y0 + (nMax-(n+1))*cell + cell/2;\n    drawArrow(svg,[arrX, yHigh+18],[arrX, yLow-18],{color:'var(--cyan)', markerId:'drw-F'+n, label:'F', labelSide:1});\n    drawArrow(svg,[arrX+30, yLow-18],[arrX+30, yHigh+18],{color:'var(--yellow)', markerId:'drw-V'+n, label:'V', labelSide:0});\n  }\n  // d (rightward) arrows\n  for(let n=1;n<=nMax;n++){\n    for(let j=0;j<jMax;j++){\n      const xL = x0 + j*cell + cell - 6, yL = y0 + (nMax-n)*cell + (cell-6)/2;\n      const xR = x0 + (j+1)*cell, yR = yL;\n      drawArrow(svg,[xL, yL],[xR, yR],{color:'var(--violet)', markerId:`drw-d-${n}-${j}`,\n        pad1:0, pad2:4, label: j===0 ? 'd' : '', labelSide:0});\n    }\n  }\n  function describe(n,j){\n    if(n===1) return `W_1 Ω^${j} = Ω^${j}_X — the ordinary de Rham complex.`;\n    if(j===0) return `W_${n}Ω^0 = W_n𝒪_X — the Witt-vector structure sheaf, length-${n} Witt vectors of regular functions.`;\n    return `W_${n}Ω^${j}: degree-${j} Witt differential forms at level ${n}.\nF: W_${n}Ω^${j} → W_${n-1}Ω^${j} is the Frobenius (compatibility with ordinary Frobenius at n=1).\nV: W_${n-1}Ω^${j} → W_${n}Ω^${j} is the Verschiebung (shift). FV = VF = multiplication by p.`;\n  }\n  svg.addEventListener('click', e=>{\n    const n = e.target.getAttribute('data-n'), j = e.target.getAttribute('data-j');\n    if(n!==null && j!==null) out.textContent = `W_${n} Ω^${j}: ${describe(+n,+j)}`;\n  });\n})();"
+            "widgetId": "w-pq-witt",
+            "title": "How do we calculate with the special numbers?",
+            "hint": "choose $p$, $a$ and $b$; violet: the special numbers; yellow: $[a]$; orange: $[b]$; green: the sum; blue: the product",
+            "figure": "witt",
+            "controls": "<div class=\"row\" id=\"pq-h\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\"><label for=\"pq-s\">$a$</label><input id=\"pq-s\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"pq-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pq-t\">$b$</label><input id=\"pq-t\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number b\"><span id=\"pq-t-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -405,20 +335,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-drw"
+          "type": "raw",
+          "html": "<p>Products are simple: $[a][b]=[ab]$. For sums there is a formula: <p style=\"text-align:center\">$\\displaystyle [a]+[b]=[a+b]+p\\cdot\\frac{a^p+b^p-(a+b)^p}p .$</p> The fraction is a polynomial in $a$ and $b$ with whole coefficients, because $p$ divides $\\binom pi$. For $p=5$ and $a=b=1$ it is $\\frac{2-32}5=-6$, and this is $4$ modulo $5$.</p>\n<p>Ernst Witt saw in 1936 that this works for all powers $p^n$ and for every perfect field $k$. The elements are sequences $(c_0,c_1,c_2,\\dots)$ with $c_i\\in k$, and the rules for sums and products are fixed polynomials with whole coefficients. The result is the ring $W(k)$ of <strong>Witt vectors</strong>. In it $p$ is not $0$, and $W(k)/p=k$. For $k=\\mathbb F_p$ we get the <a href=\"./p-adic-numbers.html\">p-adic whole numbers</a>: $W(\\mathbb F_p)=\\mathbb Z_p$.</p>\n<p>What is this good for? De Rham cohomology over $k$ consists of vector spaces over $k$, so it only counts modulo $p$. We would like numbers of characteristic $0$, for example to count points. Alexander Grothendieck and Pierre Berthelot constructed <a href=\"./crystalline-cohomology.html\">crystalline cohomology</a> with values in $W(k)$. Spencer Bloch and Luc Illusie found a complex that computes it, the <strong>de Rham–Witt complex</strong> (Illusie 1979). It consists of forms with Witt vectors as coefficients. Its first level is the usual de Rham complex. The Frobenius map acts on it, together with a second map $V$, and $FV=VF=p$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For $X/k$ smooth proper the Bloch–Illusie–Deligne theorem says $H^*_{\\mathrm{cris}}(X/W) = H^*(X_{\\mathrm{Zar}}, W\\Omega^\\bullet_X)$ — crystalline cohomology is the hypercohomology of the de Rham–Witt complex. The Newton polygon decomposition of $\\varphi$ on crystalline cohomology corresponds exactly to the slope decomposition of $W\\Omega^\\bullet$. So the de Rham–Witt complex is the computational engine of crystalline cohomology, just as the de Rham complex is the engine of algebraic de Rham cohomology.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./perfectoid-spaces.html#untilt\">Perfectoid spaces</a> · Untilts and the Fargues–Fontaine curve</div>\n    <div><a href=\"./positive-characteristic-ag.html#pathologies\">Positive-characteristic algebraic geometry</a> · Pathologies of positive characteristic</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -427,7 +349,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./perfectoid-spaces.html#untilt\">Perfectoid spaces</a> · Untilts and the Fargues–Fontaine curve</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -436,37 +378,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pathologies\">\n<h2>7. Pathologies of positive characteristic</h2>\n\n<p>Many theorems that hold in characteristic $0$ fail in characteristic $p$, sometimes in spectacular ways. The pathology catalog is part of the subject — these are not bugs to be patched but features that constrain what theorems can possibly be true.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-path",
-            "title": "Pathology browser",
-            "hint": "pick a char-0 theorem; see how it breaks in char $p$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "path-th",
-                "label": "theorem",
-                "optionsHtml": "\n      <option value=\"kodaira\" selected>Kodaira vanishing</option>\n      <option value=\"bertini\">Bertini smoothness</option>\n      <option value=\"hodge\">Hodge symmetry $h^{p,q}=h^{q,p}$</option>\n      <option value=\"lift\">existence of $W$-lifts</option>\n      <option value=\"resolution\">resolution of singularities</option>\n      <option value=\"mmp\">termination of the MMP</option>\n    "
-              }
-            ],
-            "readout": {
-              "id": "path-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ts=document.getElementById('path-th'), out=document.getElementById('path-out');\n  if(!ts||!out) return;\n  const data = {\n    kodaira: `KODAIRA VANISHING (X smooth projective over k, L ample ⇒ H^i(X, L^{-1}) = 0 for i < dim X)\\n\\nIn char 0: theorem (Kodaira 1953).\\nIn char p: FALSE in general (Raynaud 1978).\\nCounterexample: there is a smooth projective surface in char p with an ample L such that H^1(X, L^{-1}) ≠ 0.\\nFix: requires Frobenius splitting (Mehta–Ramanathan) or a W_2-lift (Deligne–Illusie). Without either hypothesis, vanishing is genuinely open.`,\n    bertini: `BERTINI'S SMOOTHNESS THEOREM (general hyperplane section of a smooth variety is smooth)\\n\\nIn char 0: theorem.\\nIn char p: the classical statement (generic hyperplane section of a smooth projective variety in P^n is smooth) STILL HOLDS. What CAN FAIL is Bertini for arbitrary base-point-free linear systems coming from inseparable morphisms — e.g. pullback along the Frobenius P^n → P^n produces a covering whose \"general member\" is everywhere singular, even though no actual hyperplane in the original P^n behaves that way.\\nKleiman–Altman discuss the corrected statements; the upshot is that Bertini-type theorems in char p must distinguish separable from inseparable situations.`,\n    hodge:    `HODGE SYMMETRY h^{p,q} = h^{q,p}\\n\\nIn char 0: theorem (Hodge 1941 via harmonic analysis on Kähler manifolds).\\nIn char p: CAN FAIL. There exist smooth projective surfaces in char p with h^{0,1} ≠ h^{1,0}, i.e. Picard variety and Albanese variety having different dimensions.\\nMumford constructed smooth projective surfaces in char 2 and 3 exhibiting this asymmetry (typically h^{1,0} > h^{0,1}); the precise numerical values depend on which construction one consults — see Mumford, “Pathologies of modular algebraic surfaces” (1961), and Mumford, “Enriques’ classification of surfaces in char p, II–III.”`,\n    lift:     `EXISTENCE OF W-LIFTS (every X_0/k smooth proper lifts to a smooth scheme over W = W(k))\\n\\nIn char 0: trivial (X already exists).\\nIn char p: FALSE. Hirokado (1999), Schröer (2003) gave smooth projective varieties in char 2, 3 with no lift to W.\\nEven the weaker question of W_2-lifts is subtle: such lifts are unobstructed for smooth proper curves (dim 1) and smooth proper surfaces (Deligne–Illusie), but non-W_2-liftable smooth projective threefolds exist in char 2 (Liedtke and others), so a blanket “dim ≤ 3” statement is too strong. Liedtke–Satriano analyze W_2-obstructions case by case rather than guaranteeing existence.`,\n    resolution: `RESOLUTION OF SINGULARITIES\\n\\nIn char 0: theorem (Hironaka 1964 in any dimension).\\nIn char p: OPEN in dimension > 3.\\nKnown in char p for surfaces (Abhyankar–Lipman) and threefolds (Abhyankar; Cossart–Piltant). For ≥ 4-folds it is the major open problem of birational geometry in positive characteristic.`,\n    mmp:      `TERMINATION OF THE MINIMAL MODEL PROGRAM\\n\\nIn char 0: known in dim ≤ 3 (Mori), expected in all dimensions (Birkar–Cascini–Hacon–McKernan handle the finite-generation side).\\nIn char p: OPEN in dim ≥ 3. The MMP exists conjecturally; many key steps depend on Kodaira vanishing which fails. Some work-arounds via F-singularities (Patakfalvi, Schwede–Smith). Active research frontier.`,\n  };\n  function render(){ out.textContent = data[ts.value]; }\n  ts.addEventListener('change',render); render();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-path"
+          "html": "<section id=\"pathologies\">\n<h2>7. Which theorems fail?</h2>\n<p>Over $\\mathbb C$ there is a rule that is used all the time: if a smooth variety is divided into a family of curves, almost all curves of the family are smooth. This follows from the theorem of <a href=\"./smooth-manifolds.html\">Sard</a>. We test the family <p style=\"text-align:center\">$\\displaystyle y^2=x^3+t .$</p> All points $(x,y,t)$ together form a smooth surface, because $t=y^2-x^3$ is a function of $x$ and $y$. For each $t$ we get one curve. A point of it is singular if both derivatives $2y$ and $3x^2$ are $0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>The Bloch–Kato conjecture's positive-char roots.</strong> Many of the deepest results in $p$-adic Hodge theory (Bloch–Kato, Fontaine–Mazur, the Voevodsky proof of Milnor's conjecture) are positive-characteristic origin stories — the $p$-adic completions and motivic structures necessary to even <em>state</em> the conjectures came out of trying to fix the gaps that characteristic-$p$ pathologies opened. Failure modes are productive: they force new invariants.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "charp-planes",
+          "params": {
+            "widgetId": "w-pq-fibre",
+            "title": "Which curves have a singular point?",
+            "hint": "choose $p$ and $t$; blue: the points over $\\mathbb F_p$; pink: a singular point; the number of points includes the one at infinity",
+            "figure": "fibre",
+            "controls": "<div class=\"row\" id=\"pq-u\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\"><label for=\"pq-f\">$t$</label><input id=\"pq-f\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number t\"><span id=\"pq-f-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $p=2$ and $p=3$ every curve of the family is singular, though the surface is smooth. The Frobenius map is the reason: for $p=3$ the expression $x^3+t$ is a third power, and for $p=2$ the expression $y^2-t$ is a square.</p>\n<p>Here are some more theorems from characteristic $0$ that fail.</p>\n<ul><li><strong>Hodge symmetry.</strong> Over $\\mathbb C$ we have $\\dim H^1(X,\\mathcal O)=\\dim H^0(X,\\Omega^1)$. David Mumford found a surface in 1961 for which the two numbers differ.</li>\n<li><strong>Lifting.</strong> Jean-Pierre Serre found a smooth projective variety in 1961 that does not come from any variety in characteristic $0$.</li>\n<li><strong>Kodaira's vanishing theorem.</strong> Michel Raynaud found a surface in 1978 for which it fails. By sections 2 and 3 such a surface is not split, and it cannot be lifted to numbers modulo $p^2$.</li></ul>\n<p>For other theorems we only lack a proof, or it is new.</p>\n<ul><li><strong>Resolution of singularities</strong> was known up to dimension $3$. In December 2026 a long computer proof for all dimensions was published, from an anonymous author. The page on <a href=\"./resolution-of-singularities.html#statement\">resolution of singularities</a> says what is known about it.</li>\n<li><strong>The minimal model program</strong> works in dimension $3$ for $p\\gt3$. This is due to Christopher Hacon and Chenyang Xu (2015) and Caucher Birkar (2016) for $p\\gt5$, and to Hacon and Jakub Witaszek for $p=5$. For $p=2$, $p=3$ and for higher dimensions only parts are known.</li></ul>\n<p>The failures have been useful. They show which condition a theorem needs: a splitting, a lift modulo $p^2$, or a point that is $F$-regular.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -475,16 +414,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Positive-characteristic algebraic geometry is partly a closed theory (Frobenius splittings, $F$-singularities, Cartier operator, de Rham–Witt) and partly a programmable bridge into adjacent areas. Open frontiers include resolution of singularities in characteristic $p$ for dimension $\\ge 4$, the full positive-characteristic MMP, the precise correspondence between $F$-singularities and MMP singularities for all primes, and structural understanding of liftability obstructions.</p>\n\n<ul>\n<li><a href=\"./crystalline-cohomology.html#motivation\">Crystalline cohomology — the $\\ell=p$ gap</a> — the de Rham–Witt complex computes crystalline cohomology; that's the direct downstream consumer.</li>\n<li><a href=\"./etale-cohomology.html#weil\">Étale cohomology — Frobenius trace</a> — Frobenius eigenvalues on $\\ell$-adic and crystalline match (Katz–Messing), closing the Weil-conjectures package at every prime.</li>\n<li><a href=\"./frobenius-and-reciprocity.html#frobenius\">Frobenius elements</a> — the Galois-theoretic and geometric Frobenius are the same operator viewed two ways; Artin–Schreier covers exhibit the geometric side.</li>\n<li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">Algebraic de Rham complex</a> — Cartier isomorphism is the de Rham-of-Frobenius-pushforward; Deligne–Illusie lifts it.</li>\n<li><a href=\"./singular-cubics-reduction.html#reduction\">Reduction mod $p$</a> — the route by which characteristic-$0$ varieties enter positive-characteristic geometry; $F$-singularities probe the resulting fibres.</li>\n<li><a href=\"./resolution-of-singularities.html#statement\">Resolution of singularities</a> — Hironaka's theorem holds in characteristic $0$; in characteristic $p$ it is the major open problem for $\\dim\\ge 4$.</li>\n</ul>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     }

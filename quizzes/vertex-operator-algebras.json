@@ -6,34 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A vertex operator $Y(a, z)$ associated to a state $a$ in a VOA is:",
+          "q": "Why are the two series of $\\frac1{z-w}$ different as formal series?",
           "choices": [
-            "a single linear operator on the state space $V$",
-            "a formal Laurent series $\\sum_n a_n z^{-n-1}$ whose coefficients are linear operators on $V$",
-            "a holomorphic function on the punctured disc valued in $V$",
-            "an element of the Lie algebra of automorphisms of $V$"
-          ],
-          "answer": 1,
-          "explain": "$Y(\\cdot, z) : V \\to \\mathrm{End}(V)[[z, z^{-1}]]$ is a state–field correspondence: each $a \\in V$ gives the formal series $Y(a, z) = \\sum_{n \\in \\mathbb{Z}} a_n z^{-n-1}$. The mode $a_n$ is the coefficient of $z^{-n-1}$, so $a_{-1}\\mathbf{1} = a$ recovers the state."
-        },
-        {
-          "type": "mcq",
-          "q": "The locality axiom for two vertex operators $Y(a, z)$ and $Y(b, w)$ says:",
-          "choices": [
-            "$[Y(a, z), Y(b, w)] = 0$ identically",
-            "$Y(a, z) Y(b, w) = Y(b, w) Y(a, z)$ as formal series",
-            "there exists $N \\gg 0$ with $(z - w)^N [Y(a, z), Y(b, w)] = 0$",
-            "$Y(a, z) Y(b, w)$ converges absolutely for $|z| > |w|$"
+            "They converge to different functions",
+            "One of them is wrong",
+            "They have different coefficients",
+            "They have different lengths"
           ],
           "answer": 2,
-          "explain": "Two fields are mutually local if some power $(z-w)^N$ kills their commutator. This is weaker than commutativity: it allows OPE singularities at $z = w$ but forces them to be of finite order, recovering an algebraic shadow of the physicists' radial-ordering."
+          "explain": "One contains only powers $w^n$ with $n\\ge0$, the other one only powers $z^n$ with $n\\ge0$."
         },
         {
           "type": "numeric",
-          "q": "If $Y(a, z) = \\sum_n a_n z^{-n-1}$, what is the index $n$ of the mode whose action on the vacuum returns $a$ — i.e. the $n$ for which $a_n \\mathbf{1} = a$?",
-          "answer": -1,
-          "tol": 0,
-          "explain": "By the creation axiom, $Y(a, z)\\mathbf{1}|_{z=0} = a$. Reading off the constant term in $z$ (the coefficient of $z^0$) and matching against $\\sum_n a_n z^{-n-1}$ forces $-n - 1 = 0$, so $n = -1$. Thus $a = a_{-1}\\mathbf{1}$, the standard 'state-from-mode' identification."
+          "q": "What is the smallest $N$ for which $(z-w)^N$ removes the difference of the two series of $\\frac1{(z-w)^4}$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "After multiplication by $(z-w)^4$ both series become $1$. With a smaller power a pole is left."
+        },
+        {
+          "type": "mcq",
+          "q": "When are two fields local to each other?",
+          "choices": [
+            "If a power of $z-w$ removes the difference of $A(z)B(w)$ and $B(w)A(z)$",
+            "If they commute for $z=w$",
+            "If both are polynomials",
+            "If their product is $0$"
+          ],
+          "answer": 0,
+          "explain": "So the difference is concentrated at $z=w$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which formula holds for a polynomial $f$?",
+          "choices": [
+            "$f(z)\\,\\delta(z,w)=0$",
+            "$f(z)\\,\\delta(z,w)=\\delta(z,w)$",
+            "$f(z)\\,\\delta(z,w)=f(z-w)$",
+            "$f(z)\\,\\delta(z,w)=f(w)\\,\\delta(z,w)$"
+          ],
+          "answer": 3,
+          "explain": "$f(z)-f(w)$ is divisible by $z-w$, and $(z-w)\\,\\delta(z,w)=0$.",
+          "hint": "What is $(z-w)\\,\\delta(z,w)$?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the coefficient of $z^{-4}w^{2}$ in the series of $\\frac1{(z-w)^2}$ for $|z|\\gt|w|$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The series is $\\sum_{m\\ge1}m\\,z^{-m-1}w^{m-1}$. Here $m=3$.",
+          "hint": "The derivative of $\\frac1{z-w}$ with respect to $w$."
         }
       ]
     },
@@ -42,39 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The vacuum axiom of a VOA requires that:",
+          "q": "Which field belongs to the vacuum $\\mathbf 1$?",
           "choices": [
-            "$Y(\\mathbf{1}, z) = \\mathrm{id}_V$, the constant series of the identity operator",
-            "$Y(a, z)\\mathbf{1} = 0$ for every $a \\in V$",
-            "$\\mathbf{1}$ is annihilated by every mode $a_n$",
-            "$Y(\\mathbf{1}, z) = z^{-1}\\, \\mathrm{id}_V$"
+            "The field $0$",
+            "The identity",
+            "$a(z)$",
+            "$\\delta(z,w)$"
           ],
-          "answer": 0,
-          "explain": "The vacuum vector $\\mathbf{1}$ is the unit: $Y(\\mathbf{1}, z) = \\mathrm{id}_V$ (no $z$-dependence). The companion axiom $Y(a, z)\\mathbf{1} \\in V[[z]]$ with $Y(a, z)\\mathbf{1}|_{z=0} = a$ encodes the state–field correspondence."
+          "answer": 1,
+          "explain": "$Y(\\mathbf 1,z)$ is the identity, for every $z$."
         },
         {
           "type": "mcq",
-          "q": "The translation operator $T$ in a VOA satisfies:",
+          "q": "For which $z$ and $w$ does the series of $a(z)a(w)$ converge?",
           "choices": [
-            "$[T, Y(a, z)] = z\\, Y(a, z)$",
-            "$[T, Y(a, z)] = \\partial_z Y(a, z)$",
-            "$T \\cdot Y(a, z) = Y(Ta, z)$",
-            "$T = L_{-1} L_1$"
+            "For all $z\\ne w$",
+            "For $|z|\\lt|w|$",
+            "For $|z|\\gt|w|$",
+            "For no $z$ and $w$"
           ],
-          "answer": 1,
-          "explain": "Translation covariance: differentiating with respect to the formal variable $z$ is realised by the inner derivation $[T, -]$. The infinitesimal translation $T$ is identified with $L_{-1}$ once a Virasoro element is fixed."
+          "answer": 2,
+          "explain": "The operator on the right acts first, and it belongs to the smaller number."
         },
         {
           "type": "mcq",
-          "q": "Why is the Borcherds–Jacobi identity often preferred over locality plus the vacuum axiom as the definition of a VOA?",
+          "q": "What does normal order do?",
           "choices": [
-            "It is strictly weaker, allowing more examples",
-            "It packages locality, associativity, and skew-symmetry into a single equation among modes, which is convenient for proofs",
-            "It avoids any reference to formal power series",
-            "It is the only axiom that makes sense in positive characteristic"
+            "It sorts the variables by their names",
+            "It lets the operators that remove particles act first",
+            "It removes all operators $a_n$ with $n\\gt0$",
+            "It multiplies by $(z-w)^2$"
           ],
           "answer": 1,
-          "explain": "The Jacobi identity $\\sum (\\cdots) Y(a, z_1) Y(b, z_2) c = \\cdots$ is equivalent to locality plus weak associativity (under standard hypotheses) and reduces to a single mode-level relation. It makes algebraic manipulations — computing OPE coefficients, deriving commutator formulas — purely combinatorial."
+          "explain": "Then each sum is finite when it acts on a polynomial."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$a(z)a(w)-a(w)a(z)$ is removed by $(z-w)^N$. What is the smallest $N$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The difference comes from the two series of $\\frac1{(z-w)^2}$.",
+          "hint": "Which function appears in the product?"
+        },
+        {
+          "type": "mcq",
+          "q": "In a vertex algebra all products $Y(u,z)v$ have no negative powers of $z$. What is it?",
+          "choices": [
+            "A Lie algebra",
+            "A commutative ring with a derivation",
+            "The Fock space",
+            "The zero space"
+          ],
+          "answer": 1,
+          "explain": "The product is $u_{-1}v$, the constant term of $Y(u,z)v$. The other terms come from $T$.",
+          "hint": "Then all fields commute."
         }
       ]
     },
@@ -82,35 +128,58 @@
       "title": "Virasoro algebra and central charge",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Virasoro algebra commutation relation in a VOA reads:",
-          "choices": [
-            "$[L_m, L_n] = (m + n) L_{m+n}$",
-            "$[L_m, L_n] = (m - n) L_{m+n} + \\tfrac{c}{12}(m^3 - m)\\,\\delta_{m+n, 0}$",
-            "$[L_m, L_n] = m\\, L_{m+n} + c\\, \\delta_{m+n, 0}$",
-            "$[L_m, L_n] = (m - n) L_{m+n}$ (no central term)"
-          ],
-          "answer": 1,
-          "explain": "The Virasoro algebra is the unique non-trivial central extension of the Witt algebra of vector fields on $S^1$. The cocycle $\\tfrac{c}{12}(m^3 - m)\\,\\delta_{m+n,0}$ scales with the central charge $c$, vanishing on $L_{-1}, L_0, L_1$ (the $\\mathfrak{sl}_2$ subalgebra) since $m^3 - m = m(m-1)(m+1)$."
+          "type": "numeric",
+          "q": "Which central charge do $24$ free bosons have together?",
+          "answer": 24,
+          "tol": 0.001,
+          "explain": "Each of them has $c=1$, and the numbers add up."
         },
+        {
+          "type": "mcq",
+          "q": "What does $L_0$ do in the Fock space?",
+          "choices": [
+            "It removes a particle",
+            "It moves the point $z$",
+            "It is the identity",
+            "It multiplies a state by its degree"
+          ],
+          "answer": 3,
+          "explain": "For example $L_0x_3=3x_3$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which central charge is not possible with a positive scalar product?",
+          "choices": [
+            "$c=\\frac13$",
+            "$c=\\frac12$",
+            "$c=\\frac7{10}$",
+            "$c=24$"
+          ],
+          "answer": 0,
+          "explain": "Below $1$ only the values $1-\\frac6{m(m+1)}$ are possible. $\\frac13$ lies between $0$ and $\\frac12$."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "For the central charge of the moonshine module $V^\\natural$, what is $c$?",
-          "answer": 24,
-          "tol": 0,
-          "explain": "$V^\\natural$ has central charge $c = 24$. This is forced by modular invariance: the graded character $\\operatorname{tr} q^{L_0 - c/24}$ must transform like a weight-$0$ modular function on $\\mathrm{SL}_2(\\mathbb{Z})$, which requires the shift $-c/24 = -1$ so that $L_0 - c/24$ has integer eigenvalues starting at $-1$, matching $J(\\tau) = q^{-1} + 196884\\, q + \\cdots$."
+          "q": "Compute $L_2L_{-2}\\mathbf 1$ for $c=24$. Which multiple of $\\mathbf 1$ is it?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "$L_2\\mathbf 1=0$, so it is $4L_0\\mathbf 1+\\frac{c}{12}\\cdot6\\cdot\\mathbf 1=\\frac c2\\mathbf 1$.",
+          "hint": "$L_2\\mathbf 1=0$ and $L_0\\mathbf 1=0$. Use the relation with $m=2$ and $n=-2$."
         },
         {
           "type": "mcq",
-          "q": "The conformal vector $\\omega \\in V$ supplies the operators $L_n$ via:",
+          "q": "$L_0v=hv$ and $L_1v=0$. What is $|L_{-1}v|^2$ for $|v|^2=1$?",
           "choices": [
-            "$Y(\\omega, z) = \\sum_n L_n z^{-n}$",
-            "$Y(\\omega, z) = \\sum_n L_n z^{-n - 2}$",
-            "$L_n = \\omega \\cdot (-z)^n$",
-            "$L_n$ is unrelated to $\\omega$"
+            "$h$",
+            "$h^2$",
+            "$2h$",
+            "$\\frac c2$"
           ],
-          "answer": 1,
-          "explain": "By convention $Y(\\omega, z) = \\sum_n L_n z^{-n - 2}$ — the shift by $2$ comes from $\\omega$ having conformal weight $2$ (it is the stress–energy tensor in CFT language). Then $L_0$ is the coefficient of $z^{-2}$ and acts as the grading operator."
+          "answer": 2,
+          "explain": "$\\langle v,L_1L_{-1}v\\rangle=\\langle v,2L_0v\\rangle=2h$.",
+          "hint": "Use $L_1L_{-1}-L_{-1}L_1=2L_0$."
         }
       ]
     },
@@ -118,40 +187,58 @@
       "title": "Modular invariance — Zhu's theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Zhu's theorem (1996) states that for a $C_2$-cofinite rational VOA $V$, the graded characters $\\mathrm{ch}_M(\\tau) = \\operatorname{tr}_M q^{L_0 - c/24}$ of irreducible modules:",
-          "choices": [
-            "are individually modular forms for $\\mathrm{SL}_2(\\mathbb{Z})$",
-            "form the components of a vector-valued modular form for $\\mathrm{SL}_2(\\mathbb{Z})$, with the modules permuted by the modular action",
-            "are constant in $\\tau$",
-            "are Dirichlet series rather than $q$-series"
-          ],
-          "answer": 1,
-          "explain": "Zhu showed that the span of the graded characters of irreducible $V$-modules is preserved by the $\\mathrm{SL}_2(\\mathbb{Z})$-action $\\tau \\mapsto (a\\tau + b)/(c\\tau + d)$; together they assemble into a vector-valued modular form. Individual characters mix under $S : \\tau \\mapsto -1/\\tau$ — that mixing is the fusion-rules data."
+          "type": "numeric",
+          "q": "What is the dimension of $V_1$ for the lattice $E_8$?",
+          "answer": 248,
+          "tol": 0.001,
+          "explain": "$8$ variables and $240$ shortest vectors."
         },
         {
           "type": "mcq",
-          "q": "The shift by $-c/24$ in $\\operatorname{tr} q^{L_0 - c/24}$ is necessary because:",
+          "q": "What is the factor $q^{-c/24}$ good for?",
           "choices": [
-            "without it the trace diverges",
-            "it adjusts the modular weight so the character has good $\\mathrm{SL}_2(\\mathbb{Z})$ transformation properties (the $\\eta$-function shift)",
-            "it makes the leading coefficient equal $1$",
-            "it is a normalisation choice with no mathematical content"
+            "It makes the series converge",
+            "It makes all coefficients positive",
+            "With it the character has a simple behavior under $\\tau\\mapsto-\\frac1\\tau$",
+            "It removes the vacuum"
           ],
-          "answer": 1,
-          "explain": "The $-c/24$ shift comes from the Casimir of the Virasoro vacuum representation; it is exactly the shift in $\\eta(\\tau) = q^{1/24} \\prod(1 - q^n)$. Without it, the character is a $q$-series with no good modular transformation; with it, the character lives on the modular curve $X(1)$ rather than its universal cover."
+          "answer": 2,
+          "explain": "In the figure the two curves agree only with this shift."
         },
         {
           "type": "mcq",
-          "q": "$C_2$-cofiniteness is the requirement that:",
+          "q": "Why does Zhu's theorem not apply to the free boson?",
           "choices": [
-            "$V$ has finite central charge",
-            "the quotient $V / C_2(V)$ is finite-dimensional, where $C_2(V)$ is spanned by $a_{-2} b$ for $a, b \\in V$",
-            "$V$ has only countably many irreducible modules",
-            "$V$ admits a non-degenerate invariant bilinear form"
+            "It has infinitely many irreducible modules",
+            "Its central charge is not whole",
+            "It has no vacuum",
+            "Its states can't be counted"
           ],
-          "answer": 1,
-          "explain": "$C_2(V)$ is the span of $\\{a_{-2} b : a, b \\in V\\}$; finite-dimensionality of $V / C_2(V)$ is a strong finiteness condition that, combined with rationality, gives Zhu's theorem and the Verlinde formula. Every VOA appearing in moonshine satisfies it."
+          "answer": 0,
+          "explain": "There is one for each value of $a_0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A vertex operator algebra satisfies the assumptions of Zhu and has only one irreducible module, itself. How does $\\chi$ change under $\\tau\\mapsto-\\frac1\\tau$?",
+          "choices": [
+            "Not in a predictable way",
+            "It becomes $0$",
+            "By a factor $\\sqrt\\tau$",
+            "By a constant factor $S$ with $S^2=1$"
+          ],
+          "answer": 3,
+          "explain": "There is only one number $S_{11}$. If we apply the map twice, we come back.",
+          "hint": "How many numbers $S_{ij}$ are there?"
+        },
+        {
+          "type": "numeric",
+          "q": "Two copies of $E_8$: $V_1$ has the dimension $496$. How many shortest vectors with $|\\lambda|^2=2$ does the lattice $E_8\\oplus E_8$ have?",
+          "answer": 480,
+          "tol": 0.001,
+          "explain": "$496-16$, and also $2\\cdot240$.",
+          "hint": "Subtract the variables of degree $1$."
         }
       ]
     },
@@ -159,40 +246,58 @@
       "title": "The moonshine module $V^\\natural$",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The moonshine module $V^\\natural$ of Frenkel–Lepowsky–Meurman is:",
-          "choices": [
-            "a finite-dimensional representation of the Monster",
-            "a $\\mathbb{Z}$-graded VOA of central charge $24$ whose graded dimension is $J(\\tau) = j(\\tau) - 744$",
-            "the Lie algebra of the Monster",
-            "the affinisation of the Leech lattice"
-          ],
-          "answer": 1,
-          "explain": "$V^\\natural$ is built as a $\\mathbb{Z}/2$-orbifold of the lattice VOA on the Leech lattice. Its graded dimension is $\\sum_n (\\dim V^\\natural_n)\\, q^n = J(\\tau)$, and the Monster $\\mathbb{M}$ acts as its full automorphism group — the cleanest realisation of McKay's observation."
-        },
-        {
-          "type": "mcq",
-          "q": "The Conway–Norton conjecture, proved by Borcherds, asserts that for each $g \\in \\mathbb{M}$ the McKay–Thompson series $T_g(\\tau) = \\sum_n \\operatorname{tr}(g \\mid V^\\natural_n)\\, q^n$ is:",
-          "choices": [
-            "a polynomial in $j(\\tau)$",
-            "the Hauptmodul of a genus-zero subgroup of $\\mathrm{SL}_2(\\mathbb{R})$ commensurable with $\\mathrm{SL}_2(\\mathbb{Z})$",
-            "always equal to $J(\\tau)$",
-            "a cusp form of weight $24$"
-          ],
-          "answer": 1,
-          "explain": "For each conjugacy class $[g] \\subset \\mathbb{M}$, $T_g$ is the Hauptmodul of a specific genus-zero subgroup $\\Gamma_g \\subset \\mathrm{SL}_2(\\mathbb{R})$. The 'genus-zero' constraint is what made the conjecture so striking: it pins out a finite list of subgroups out of an infinite family."
-        },
-        {
-          "type": "mcq",
-          "q": "Borcherds' proof routes through the Monster Lie algebra, which is built from $V^\\natural$ via:",
-          "choices": [
-            "the BRST cohomology of the Goddard–Thorn no-ghost theorem",
-            "Lie's third theorem applied to $V^\\natural$",
-            "the universal enveloping algebra of $V^\\natural$",
-            "the Drinfeld–Jimbo quantum-group construction"
-          ],
+          "type": "numeric",
+          "q": "How large is $V_1$ for the moonshine space?",
           "answer": 0,
-          "explain": "Borcherds tensors $V^\\natural$ with a rank-$2$ Lorentzian-lattice VOA, then applies the Goddard–Thorn no-ghost theorem to extract a generalised Kac–Moody (Borcherds–Kac–Moody) Lie algebra. Its denominator identity furnishes the replication formulas that pin each Thompson series to its Conway–Norton Hauptmodul."
+          "tol": 0.001,
+          "explain": "Its character is $j-744=q^{-1}+0+196884q+\\dots$"
+        },
+        {
+          "type": "mcq",
+          "q": "Which pieces form the moonshine space?",
+          "choices": [
+            "The even and the odd piece",
+            "The even and the twisted piece",
+            "The odd and the twisted piece",
+            "All three"
+          ],
+          "answer": 1,
+          "explain": "The odd piece contains the $24$ states of degree $1$ that we want to remove."
+        },
+        {
+          "type": "mcq",
+          "q": "Which group is the symmetry group of $V^\\natural$?",
+          "choices": [
+            "The symmetry group of the Leech lattice",
+            "The Monster",
+            "A group with two elements",
+            "An infinite Lie group"
+          ],
+          "answer": 1,
+          "explain": "This is why the coefficients of $j$ are dimensions of representations of the Monster."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$24$ variables of degree $1$: how many products of two of them are there, if a variable may appear twice?",
+          "answer": 300,
+          "tol": 0.001,
+          "explain": "$\\frac{24\\cdot25}2$.",
+          "hint": "Count $x_i x_j$ with $i\\le j$."
+        },
+        {
+          "type": "mcq",
+          "q": "The lattice algebra of the Leech lattice has the character $j-720$. Why is its symmetry group infinite?",
+          "choices": [
+            "Because the lattice is infinite",
+            "Because $720$ is not $744$",
+            "Because its central charge is $24$",
+            "Because $V_1$ is not $0$, and it gives continuous families of symmetries"
+          ],
+          "answer": 3,
+          "explain": "For $u\\in V_1$ the operators $e^{tu_0}$ are symmetries.",
+          "hint": "What does a vector of degree $1$ give?"
         }
       ]
     },
@@ -201,39 +306,111 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In two-dimensional conformal field theory, a vertex operator algebra encodes:",
+          "q": "What is $\\sigma\\times\\sigma$ in the Ising example?",
           "choices": [
-            "the full physical Hilbert space",
-            "the chiral (holomorphic) half of the theory; the antichiral half is a separate VOA",
-            "the partition function only",
-            "the spectrum of conformal weights up to integer shifts"
-          ],
-          "answer": 1,
-          "explain": "A 2D CFT factorises (subject to modular invariance) into a chiral and an antichiral half. Each half is a VOA — the same axioms that codify locality of fields on $S^1$ at fixed time. The full theory is a tensor product of the two halves modulo gluing data."
-        },
-        {
-          "type": "mcq",
-          "q": "Beilinson–Drinfeld's chiral algebras generalise VOAs by:",
-          "choices": [
-            "replacing formal power series with $\\mathcal{D}$-modules on an algebraic curve",
-            "passing to characteristic $p$",
-            "dropping the conformal vector",
-            "adding a second translation operator"
+            "$1+\\varepsilon$",
+            "$1$",
+            "$\\sigma$",
+            "$2\\sigma$"
           ],
           "answer": 0,
-          "explain": "A chiral algebra on a curve $X$ is a $\\mathcal{D}$-module on $X$ with a chiral product on $\\mathcal{A} \\boxtimes \\mathcal{A}$ over $X \\times X$ off the diagonal. Restriction to the formal disc near a point recovers a VOA; the global data is what makes geometric Langlands work."
+          "explain": "The sizes fit too: $\\sqrt2\\cdot\\sqrt2=1+1$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many summands does $\\sigma\\times\\sigma\\times\\sigma\\times\\sigma$ have?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$(1+\\varepsilon)\\times(1+\\varepsilon)=2+2\\varepsilon$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is NOT an example of a vertex operator algebra?",
+          "q": "What determines the fusion rules by Verlinde's formula?",
           "choices": [
-            "the lattice VOA $V_L$ for an even positive-definite lattice $L$",
-            "the affine Kac–Moody VOA at a positive integer level",
-            "the Heisenberg (free-boson) VOA",
-            "the universal enveloping algebra of an arbitrary finite-dimensional Lie algebra"
+            "The dimension of $V_1$",
+            "The central charge alone",
+            "The behavior of the characters under $\\tau\\mapsto-\\frac1\\tau$",
+            "The vacuum"
+          ],
+          "answer": 2,
+          "explain": "The numbers $S_{ij}$ are enough."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Another example has the irreducible modules $1$ and $x$ with $x\\times x=1+x$. What is the size of $x$?",
+          "answer": 1.618,
+          "tol": 0.01,
+          "explain": "$s^2=1+s$ and $s\\gt0$ give $s=\\frac{1+\\sqrt5}2$.",
+          "hint": "The sizes multiply and add like the modules."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is fusion not the tensor product of vector spaces?",
+          "choices": [
+            "Because it is not commutative",
+            "Because modules have no dimension",
+            "Because the central charge would add up, but both modules and their product have the same $c$",
+            "Because it is only defined for $c\\lt1$"
+          ],
+          "answer": 2,
+          "explain": "On the usual tensor product the algebra would act with $2c$.",
+          "hint": "What happens with $c$ in a tensor product?"
+        }
+      ]
+    },
+    "voa-free-boson": {
+      "title": "The free boson",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $a_3a_{-3}1$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$a_{-3}1=x_3$, and $3\\,\\frac{\\partial}{\\partial x_3}x_3=3$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many monomials have the degree $4$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$x_4$, $x_3x_1$, $x_2^2$, $x_2x_1^2$ and $x_1^4$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which two operators do not commute?",
+          "choices": [
+            "$a_2$ and $a_{-2}$",
+            "$a_{-1}$ and $a_{-2}$",
+            "$a_1$ and $a_{-2}$",
+            "$a_1$ and $a_2$"
+          ],
+          "answer": 0,
+          "explain": "Only $a_n$ and $a_{-n}$ do not commute, for $n\\ne0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is $a_1a_1a_1\\,x_1^3$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "Three derivatives of $x_1^3$ give $3\\cdot2\\cdot1$.",
+          "hint": "$a_1$ is the derivative with respect to $x_1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $a(z)$ a field, although it has infinitely many terms?",
+          "choices": [
+            "Because it converges for each $z$",
+            "Because all $a_n$ commute",
+            "Because $a_0=0$",
+            "Because each polynomial contains only finitely many variables, so $a_nv=0$ for all large $n$"
           ],
           "answer": 3,
-          "explain": "Lattice, affine Kac–Moody (at admissible levels), and Heisenberg VOAs are the standard VOA constructions. The universal enveloping algebra $U(\\mathfrak{g})$ of an arbitrary finite-dimensional Lie algebra is an associative algebra, not a VOA — to get a VOA from $\\mathfrak{g}$ you affinise to $\\widehat{\\mathfrak{g}}$ and pass to a vacuum module at a chosen level."
+          "explain": "This is the condition in the definition of a field.",
+          "hint": "Apply $a_n$ to a fixed polynomial."
         }
       ]
     }

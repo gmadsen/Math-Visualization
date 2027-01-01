@@ -6,34 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why is Fermat's little theorem alone insufficient as a primality test?",
+          "q": "$a^{n-1}\\not\\equiv1$ modulo $n$, and $n$ does not divide $a$. What do we know?",
           "choices": [
-            "It is too slow to compute $a^{n-1} \\bmod n$.",
-            "Carmichael numbers like $561$ satisfy $a^{n-1}\\equiv 1\\pmod n$ for every $a$ coprime to $n$ yet are composite.",
-            "It only works when $n$ is even.",
-            "It requires factoring $n-1$ in advance."
+            "$n$ is prime",
+            "A factor of $n$",
+            "$n$ is composite",
+            "Nothing"
           ],
-          "answer": 1,
-          "explain": "Carmichael numbers are composite Fermat liars for every base coprime to $n$. Miller–Rabin strengthens the test by also checking square roots of $1$, ruling these out."
-        },
-        {
-          "type": "numeric",
-          "q": "Run a single Miller–Rabin round on $n=15$ with base $a=2$. Write $n-1 = 14 = 2 \\cdot 7$, so $d=7,\\ s=1$. Compute $2^7 \\bmod 15$.",
-          "answer": 8,
-          "tol": 0.5,
-          "explain": "$2^7 = 128 = 8\\cdot 15 + 8$, so $2^7 \\equiv 8 \\pmod{15}$. Since $8 \\not\\equiv \\pm 1$ and $s=1$ leaves no further squarings, $a=2$ is a Miller–Rabin witness — $15$ is composite."
+          "answer": 2,
+          "explain": "For a prime the result would be $1$. But we learn no factor."
         },
         {
           "type": "mcq",
-          "q": "What is the asymptotic running time of the AKS deterministic primality test in $\\log n$?",
+          "q": "Which fact about primes does the stronger test use in addition?",
           "choices": [
-            "$O((\\log n)^{1/2})$",
-            "Exponential in $\\log n$",
-            "$O((\\log n)^{6+\\epsilon})$ — polynomial in $\\log n$",
-            "Subexponential, $L_n[1/3,c]$"
+            "Only $1$ and $-1$ have the square $1$ modulo a prime",
+            "Primes are odd",
+            "There are infinitely many primes",
+            "Primes have no square roots"
           ],
-          "answer": 2,
-          "explain": "AKS (2002) was the first deterministic, unconditional, polynomial-time primality test. Tighter analyses bring the exponent down toward $6$; Miller–Rabin remains faster in practice but is probabilistic."
+          "answer": 0,
+          "explain": "So the last number before the first $1$ must be $-1$."
+        },
+        {
+          "type": "numeric",
+          "q": "$n-1=2^sd$ with an odd $d$. What is $d$ for $n=97$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$96=32\\cdot3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For $n=341$ and $a=2$ the boxes are $32,1,1$. What follows?",
+          "choices": [
+            "$341$ is composite, because $32^2\\equiv1$ and $32\\not\\equiv\\pm1$",
+            "$341$ is prime",
+            "Nothing",
+            "$32$ divides $341$"
+          ],
+          "answer": 0,
+          "explain": "Modulo a prime this is impossible. And $32-1=31$ even gives a factor: $341=11\\cdot31$.",
+          "hint": "Which numbers have the square $1$ modulo a prime?"
+        },
+        {
+          "type": "mcq",
+          "q": "An odd composite number passes the stronger test for a random base. How likely is this at most?",
+          "choices": [
+            "$\\frac12$",
+            "$\\frac1{100}$",
+            "$1$",
+            "$\\frac14$"
+          ],
+          "answer": 3,
+          "explain": "So with several random bases the probability falls very fast.",
+          "hint": "Recall the theorem of Rabin."
         }
       ]
     },
@@ -41,35 +69,58 @@
       "title": "Integer factoring",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Pollard's $\\rho$ method for factoring $n$ iterates $x \\mapsto x^2 + c \\bmod n$ and looks for a collision. Why does it work?",
-          "choices": [
-            "By the birthday paradox, two iterates coincide modulo a prime factor $p$ in roughly $\\sqrt{p}$ steps; their difference shares a factor with $n$.",
-            "Because $x^2+c$ has no real roots when $c>0$.",
-            "Because every quadratic polynomial is irreducible modulo a prime.",
-            "Because the iteration enumerates all residues mod $n$ in order."
-          ],
-          "answer": 0,
-          "explain": "The sequence reduced mod $p$ is shorter than mod $n$, so a cycle appears in $O(\\sqrt p)$ steps. Floyd's tortoise–hare detector finds two iterates with $x_i \\equiv x_j \\pmod p$ but $x_i \\not\\equiv x_j \\pmod n$, so $\\gcd(x_i-x_j, n)$ is a nontrivial factor."
+          "type": "numeric",
+          "q": "$X=10$, $Y=3$ and $n=91$. What is the greatest common divisor of $X-Y$ and $n$?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "$100-9=91$, and $91=7\\cdot13$."
         },
         {
           "type": "mcq",
-          "q": "The general number-field sieve runs in time approximately:",
+          "q": "Why do we add exponents modulo $2$?",
           "choices": [
-            "$\\exp\\!\\big((\\log n)^{1/2}\\big)$",
-            "$L_n[1/3, (64/9)^{1/3}]$ (subexponential)",
-            "Polynomial in $\\log n$",
-            "$\\exp(n)$"
+            "To make the numbers smaller",
+            "Because a product is a square exactly if all exponents are even",
+            "Because $n$ is odd",
+            "To find primes"
           ],
           "answer": 1,
-          "explain": "GNFS achieves $L_n[1/3, c]$ with $c=(64/9)^{1/3}\\approx 1.923$ for general integers. This is the current asymptotic record; no polynomial-time classical factoring algorithm is known."
+          "explain": "Only even or odd matters."
         },
         {
+          "type": "mcq",
+          "q": "What is known about fast factoring on ordinary computers?",
+          "choices": [
+            "It is impossible, and this is proved",
+            "No fast method is known, and nobody has proved that there is none",
+            "There is a fast method",
+            "It is possible only for even numbers"
+          ],
+          "answer": 1,
+          "explain": "The best known methods lie between the powers of the number of digits and the powers of $n$."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "Run Pollard's $\\rho$ with $f(x)=x^2+1$, $x_0=2$ on $n=91$. After two steps the sequence is $x_1=5, x_2=26$. Compute $\\gcd(x_2-x_1,\\ 91)$.",
-          "answer": 7,
-          "tol": 0.5,
-          "explain": "$x_2 - x_1 = 21$, and $\\gcd(21, 91) = 7$. So $91 = 7 \\cdot 13$."
+          "q": "We use $10$ primes. How many rows are enough to be sure of a product that is a square?",
+          "answer": 11,
+          "tol": 0.001,
+          "explain": "More than $10$ vectors in a space of dimension $10$ are linearly dependent.",
+          "hint": "Think of vectors over the field with two elements."
+        },
+        {
+          "type": "mcq",
+          "q": "$X\\equiv-Y$ modulo $n$. What do we learn about the factors?",
+          "choices": [
+            "$n$ is a square",
+            "$n$ is prime",
+            "$X$ is a factor",
+            "Nothing: $n$ divides $X+Y$"
+          ],
+          "answer": 3,
+          "explain": "Then the greatest common divisor of $X-Y=2X$ and $n$ is usually $1$. We need another relation.",
+          "hint": "Look at $(X-Y)(X+Y)$."
         }
       ]
     },
@@ -78,39 +129,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does LLL guarantee about its output basis $b_1, \\dots, b_n$?",
+          "q": "Which step changes the lattice?",
           "choices": [
-            "$b_1$ is the shortest vector in the lattice.",
-            "$\\|b_1\\| \\le 2^{(n-1)/2}\\, \\lambda_1(L)$ where $\\lambda_1$ is the shortest-vector length, and the algorithm runs in polynomial time.",
-            "All $b_i$ are pairwise orthogonal.",
-            "$\\|b_1\\| \\le \\log n \\cdot \\lambda_1(L)$."
+            "Replacing $b_2$ by $2b_2$",
+            "Exchanging $b_1$ and $b_2$",
+            "Replacing $b_2$ by $b_2+3b_1$",
+            "Replacing $b_2$ by $b_2-b_1$"
           ],
-          "answer": 1,
-          "explain": "LLL trades exact shortness for polynomial-time computability: the first basis vector is within a factor $2^{(n-1)/2}$ of optimal — exponentially loose, but enough to break many cryptosystems and find integer relations."
+          "answer": 0,
+          "explain": "Then only half of the points remain."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the area of the parallelogram of $(4,1)$ and $(7,3)$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$4\\cdot3-1\\cdot7$."
         },
         {
           "type": "mcq",
-          "q": "Coppersmith's theorem uses LLL to find:",
+          "q": "What does LLL guarantee for the first vector?",
           "choices": [
-            "Eigenvalues of integer matrices.",
-            "Small roots of a polynomial $f(x)$ modulo $N$ when $|x| < N^{1/d}$, where $d=\\deg f$.",
-            "The factorization of $N$ given just $N$.",
-            "Discrete logarithms in finite fields."
+            "It is a shortest vector",
+            "It is at most $2^{(n-1)/2}$ times as long as a shortest one",
+            "It has the length $1$",
+            "It is perpendicular to the others"
           ],
           "answer": 1,
-          "explain": "Coppersmith builds a lattice from shifted multiples of $f$ and applies LLL; a short vector encodes a polynomial with the same small roots over $\\mathbb{Z}$, which are then findable. Used in stereotyped-message attacks on low-exponent RSA."
+          "explain": "In practice it is often much shorter than that."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$b_1=(1,0)$ and $b_2=(7.3,\\,1)$. How often should we subtract $b_1$ from $b_2$ to make $b_2$ as short as possible?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "This leaves $(0.3,1)$.",
+          "hint": "Round $b_1\\cdot b_2$ divided by $b_1\\cdot b_1$."
         },
         {
           "type": "mcq",
-          "q": "Which is NOT a standard application of LLL?",
+          "q": "Why must $C$ be large when we look for an equation of $\\alpha$?",
           "choices": [
-            "Detecting integer relations among real numbers (e.g. $\\zeta(3)$ vs powers of $\\pi$).",
-            "Cryptanalysis of knapsack cryptosystems.",
-            "Polynomial-time integer factoring.",
-            "Reducing the lattice of relations in Buchmann's class-group algorithm."
+            "So that the coefficients get large",
+            "So that the lattice has no short vectors",
+            "So that a short vector forces $a_0+a_1\\alpha+a_2\\alpha^2$ to be extremely small",
+            "So that $\\alpha$ gets whole"
           ],
           "answer": 2,
-          "explain": "LLL accelerates many sub-routines in factoring (Coppersmith) but no polynomial-time factoring algorithm is known — the other three are textbook applications."
+          "explain": "The last entry is this number times $C$.",
+          "hint": "What does a small last entry say?"
         }
       ]
     },
@@ -119,29 +188,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $7^{13} \\bmod 11$ by repeated squaring. (Binary: $13 = 1101_2$.)",
-          "answer": 2,
-          "tol": 0.5,
-          "explain": "$7^2\\equiv 5$, $7^4\\equiv 25\\equiv 3$, $7^8\\equiv 9$. So $7^{13}=7^8\\cdot 7^4\\cdot 7^1 \\equiv 9\\cdot 3\\cdot 7 = 189 \\equiv 2\\pmod{11}$."
+          "q": "How many multiplications does the rule need for $a^{16}$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$1,2,4,8,16$."
         },
         {
           "type": "mcq",
-          "q": "Tonelli–Shanks computes $\\sqrt{a} \\bmod p$ when $\\left(\\tfrac{a}{p}\\right)=1$. The simple case $p\\equiv 3\\pmod 4$ has the closed form:",
+          "q": "What do we do for a binary digit $1$ after the first one?",
           "choices": [
-            "$a^{(p-1)/2} \\bmod p$",
-            "$a^{(p+1)/4} \\bmod p$",
-            "$a^{p} \\bmod p$",
-            "$a^{(p-1)/4} \\bmod p$"
+            "Only square",
+            "Only multiply by $a$",
+            "Square, then multiply by $a$",
+            "Nothing"
           ],
+          "answer": 2,
+          "explain": "The exponent goes from $e$ to $2e+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "When do we call a method for a number $n$ fast?",
+          "choices": [
+            "If its steps are bounded by $\\sqrt n$",
+            "If its steps are bounded by $n$",
+            "If its steps are bounded by a power of the number of digits",
+            "If it is written in a fast language"
+          ],
+          "answer": 2,
+          "explain": "$\\sqrt n$ is already enormous for a number with $300$ digits."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is $2^{340}$ modulo $11$?",
           "answer": 1,
-          "explain": "If $p\\equiv 3\\pmod 4$, set $r = a^{(p+1)/4}$. Then $r^2 = a^{(p+1)/2} = a\\cdot a^{(p-1)/2} \\equiv a$ since $a$ is a QR. The general algorithm handles $p\\equiv 1\\pmod 4$ with extra work."
+          "tol": 0.001,
+          "explain": "$2^{10}\\equiv1$ and $340=10\\cdot34$.",
+          "hint": "Use the theorem of Fermat for $11$."
         },
         {
           "type": "numeric",
-          "q": "Solve $x \\equiv 2 \\pmod 3,\\ x \\equiv 3 \\pmod 5,\\ x \\equiv 2 \\pmod 7$ via CRT. Give the smallest non-negative $x$.",
-          "answer": 23,
-          "tol": 0.5,
-          "explain": "Modulus $3\\cdot 5\\cdot 7=105$. $x=23$ satisfies all three: $23=7\\cdot 3+2$, $23=4\\cdot 5+3$, $23=3\\cdot 7+2$."
+          "q": "$t\\equiv2$ modulo $3$ and $t\\equiv3$ modulo $5$. What is $t$ modulo $15$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$8=2\\cdot3+2=5+3$.",
+          "hint": "Try $3,8,13$."
         }
       ]
     },
@@ -149,40 +241,58 @@
       "title": "Schoof & point counting",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Schoof's algorithm computes $\\#E(\\mathbb{F}_p)=p+1-t$ by determining $t \\bmod \\ell$ for several small primes $\\ell$. Why does this suffice?",
-          "choices": [
-            "Because $t$ is always a small prime.",
-            "By Hasse's bound $|t|\\le 2\\sqrt p$, so $t$ is recovered via CRT once $\\prod \\ell > 4\\sqrt p$.",
-            "Because Frobenius has order $\\ell$ on every torsion subgroup.",
-            "Because $t = p+1$ always."
-          ],
-          "answer": 1,
-          "explain": "Hasse bounds $t$ to a window of width $4\\sqrt p$. Combining residues mod enough small $\\ell$ via CRT pins $t$ down uniquely; the resulting algorithm is polynomial in $\\log p$."
+          "type": "numeric",
+          "q": "$p=97$ and $t=18$. How many points does the curve have?",
+          "answer": 80,
+          "tol": 0.001,
+          "explain": "$97+1-18$."
         },
         {
           "type": "mcq",
-          "q": "On what does Schoof compute the action of Frobenius $\\phi_p:(x,y)\\mapsto(x^p,y^p)$?",
+          "q": "What does Schoof calculate?",
           "choices": [
-            "The full curve $E$ — infeasible.",
-            "The $\\ell$-torsion subgroup $E[\\ell]$, represented by the $\\ell$-th division polynomial.",
-            "The $\\ell$-adic completion of $E$.",
-            "Only the identity element $\\mathcal O$."
+            "All points of the curve",
+            "The zeros of $x^3+ax+b$",
+            "The remainders of $t$ modulo small primes",
+            "The factors of $p$"
           ],
-          "answer": 1,
-          "explain": "Computing in $\\mathbb{F}_p[x,y]/(\\psi_\\ell, E)$ where $\\psi_\\ell$ is the $\\ell$-th division polynomial keeps everything finite-dimensional. Schoof then matches $\\phi_p^2 - t\\phi_p + p \\equiv 0$ on $E[\\ell]$ to extract $t \\bmod \\ell$."
+          "answer": 2,
+          "explain": "They are put together with the Chinese remainder theorem."
         },
         {
           "type": "mcq",
-          "q": "The SEA improvement to Schoof exploits:",
+          "q": "When is $t$ determined for sure?",
           "choices": [
-            "Faster matrix inversion.",
-            "Modular polynomials $\\Phi_\\ell(X,Y)$ to work on a kernel subgroup of $E[\\ell]$ rather than all of $E[\\ell]$, when $\\ell$ is an Elkies prime.",
-            "Quantum computation.",
-            "Replacing $\\mathbb{F}_p$ by $\\mathbb R$."
+            "If the product of the small primes is larger than the number of possible values",
+            "If we use $2$, $3$ and $5$",
+            "If $p$ is odd",
+            "After $p$ steps"
           ],
-          "answer": 1,
-          "explain": "Schoof–Elkies–Atkin uses the modular polynomial $\\Phi_\\ell$ to detect when Frobenius has rational eigenvectors on $E[\\ell]$ (Elkies primes), reducing the work from degree $\\ell^2-1$ to roughly $\\ell$."
+          "answer": 0,
+          "explain": "Then no two possible values have the same remainders."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$x^3+ax+b$ has no zero in the field with $p$ elements, where $p$ is odd. What follows?",
+          "choices": [
+            "$t$ is even",
+            "$t=0$",
+            "The curve has no points",
+            "$t$ is odd"
+          ],
+          "answer": 3,
+          "explain": "There is no point of order $2$, so the number of points $p+1-t$ is odd. And $p+1$ is even.",
+          "hint": "Is the number of points even or odd?"
+        },
+        {
+          "type": "numeric",
+          "q": "$t\\equiv0$ modulo $2$, $t\\equiv0$ modulo $3$, $t\\equiv4$ modulo $7$, and $|t|\\le19$. What is $t$?",
+          "answer": 18,
+          "tol": 0.001,
+          "explain": "The multiples of $6$ are $-18,-12,-6,0,6,12,18$. Only $18$ has the remainder $4$ modulo $7$.",
+          "hint": "List the multiples of $6$."
         }
       ]
     },
@@ -190,35 +300,58 @@
       "title": "Class & unit group computation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Buchmann's algorithm computes the class group of a number field $K$ in subexponential time, but only conditionally. On what?",
-          "choices": [
-            "The Riemann hypothesis for $\\zeta$.",
-            "The generalized Riemann hypothesis (GRH) for Hecke $L$-functions of $K$.",
-            "$P=NP$.",
-            "The Birch–Swinnerton-Dyer conjecture."
-          ],
-          "answer": 1,
-          "explain": "GRH is needed to bound the size of generators of the class group: under GRH, prime ideals up to $(\\log |\\Delta_K|)^{2}$ generate $\\mathrm{Cl}(K)$, making the factor-base relation method provably correct in subexponential time."
+          "type": "numeric",
+          "q": "What is the norm of $1+\\sqrt{-14}$?",
+          "answer": 15,
+          "tol": 0.001,
+          "explain": "$1^2+14\\cdot1^2$."
         },
         {
           "type": "mcq",
-          "q": "Where does LLL enter Buchmann's algorithm?",
+          "q": "Why does a number give a relation between ideals?",
           "choices": [
-            "It is used to test primality of the discriminant.",
-            "It reduces the lattice of relations among factor-base ideals to extract the Smith normal form, recovering both the class group structure and the regulator.",
-            "It computes the Galois group of $K$.",
-            "It evaluates the zeta function at $s=1$."
+            "Because it is a unit",
+            "Because its ideal is trivial in the class group",
+            "Because it is prime",
+            "Because its norm is $1$"
           ],
           "answer": 1,
-          "explain": "Each relation among factor-base prime ideals lives in $\\mathbb{Z}^{|S|}$ together with a logarithm vector for units. LLL reduces this combined lattice; its Smith normal form yields the class group invariants and a basis of fundamental units (hence the regulator)."
+          "explain": "So the product of the prime ideals in its factorization is trivial."
         },
         {
           "type": "numeric",
-          "q": "The class number of $\\mathbb{Q}(\\sqrt{-5})$ is:",
-          "answer": 2,
-          "tol": 0.5,
-          "explain": "The ring of integers $\\mathbb{Z}[\\sqrt{-5}]$ is the canonical example of a non-PID: $6 = 2\\cdot 3 = (1+\\sqrt{-5})(1-\\sqrt{-5})$ are two essentially different factorizations. The class group is $\\mathbb{Z}/2\\mathbb{Z}$, so $h=2$."
+          "q": "The relations are $(3,0)$ and $(1,2)$. How many classes remain?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$3\\cdot2-0\\cdot1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We have found too few relations. What can we say about the number of classes that we get?",
+          "choices": [
+            "It is too small",
+            "It is a multiple of the true number, or infinite",
+            "It is correct",
+            "It is $1$"
+          ],
+          "answer": 1,
+          "explain": "More relations identify more classes.",
+          "hint": "What happens to the classes if we add a relation?"
+        },
+        {
+          "type": "mcq",
+          "q": "The class group is generated by $\\mathfrak p_2$, $\\mathfrak p_3$ with the relations $(2,0)$ and $(1,2)$. What is the order of $\\mathfrak p_3$?",
+          "choices": [
+            "$1$",
+            "$2$",
+            "$3$",
+            "$4$"
+          ],
+          "answer": 3,
+          "explain": "$2\\cdot(1,2)-(2,0)=(0,4)$, and no smaller multiple $(0,y)$ is a relation.",
+          "hint": "Combine the relations to $(0,y)$."
         }
       ]
     }

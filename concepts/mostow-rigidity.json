@@ -5,79 +5,79 @@
   "concepts": [
     {
       "id": "mr-statement",
-      "title": "Mostow's rigidity theorem",
+      "title": "Mostow’s rigidity theorem",
       "anchor": "statement",
       "prereqs": [
         "riemannian-metrics",
         "fundamental-group",
         "hyperbolic-metric"
       ],
-      "blurb": "For closed hyperbolic $n$-manifolds with $n\\ge 3$, an isomorphism of fundamental groups is induced by a unique isometry. The hyperbolic metric is a topological invariant.",
+      "blurb": "For complete hyperbolic manifolds of finite volume and of dimension $n\\ge3$, each isomorphism of the fundamental groups comes from exactly one isometry. For surfaces this is false: they can be deformed.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "mr-hyperbolic-3-mflds",
-      "title": "Hyperbolic 3-manifolds",
+      "title": "Hyperbolic manifolds of dimension three",
       "anchor": "hyp3",
       "prereqs": [
         "mr-statement",
         "hyperbolic-metric",
         "mobius-transformations"
       ],
-      "blurb": "Closed hyperbolic 3-manifolds are quotients $\\mathbb{H}^3/\\Gamma$ by torsion-free discrete subgroups $\\Gamma\\subset\\mathrm{PSL}_2(\\mathbb{C})$; rigidity says the lattice $\\Gamma$ is determined by its abstract isomorphism type.",
+      "blurb": "Quotients $\\mathbb H^3/\\Gamma$ by groups of complex $2\\times2$ matrices. An example is a dodecahedron of exactly the right size with its opposite faces glued together.",
       "tags": [
         "group-action"
       ]
     },
     {
       "id": "mr-quasi-isometry",
-      "title": "Quasi-isometry and boundary extension",
+      "title": "Quasi-isometries and the sphere at infinity",
       "anchor": "quasi-iso",
       "prereqs": [
         "mr-hyperbolic-3-mflds"
       ],
-      "blurb": "A quasi-isometry of $\\mathbb{H}^n$ extends continuously to a quasi-conformal homeomorphism of the sphere at infinity $S^{n-1}$ — the analytic engine that converts coarse group data into conformal boundary data.",
+      "blurb": "An isomorphism of the groups gives a map of $\\mathbb H^n$ that may crumple the space in the small, but keeps large distances up to bounded errors. Such a map sends lines near lines, so it gives a map of the sphere at infinity.",
       "tags": [
         "lifting"
       ]
     },
     {
       "id": "mr-ergodicity-of-action",
-      "title": "Ergodicity of the boundary action",
+      "title": "Ergodic action on the sphere at infinity",
       "anchor": "ergodic",
       "prereqs": [
         "mr-quasi-isometry",
         "lie-group-definition",
         "lebesgue-measure"
       ],
-      "blurb": "A cocompact lattice $\\Gamma$ acts ergodically on $S^{n-1}\\times S^{n-1}$ with respect to Lebesgue measure; combined with quasi-conformality this forces the boundary map to be Möbius, hence the bulk map to be an isometry.",
+      "blurb": "If $\\mathbb H^n/\\Gamma$ has finite volume, each measurable function on the sphere at infinity that $\\Gamma$ leaves unchanged is constant almost everywhere. For $n\\ge3$ this forces the map at infinity to be a Möbius transformation.",
       "tags": [
         "group-action"
       ]
     },
     {
       "id": "mr-arithmetic-lattices",
-      "title": "Margulis arithmeticity",
+      "title": "Arithmetic lattices and Margulis’ theorem",
       "anchor": "arithmetic",
       "prereqs": [
         "mr-ergodicity-of-action"
       ],
-      "blurb": "In higher-rank irreducible symmetric spaces every lattice is arithmetic — defined as the integer points of an algebraic group. Margulis's superrigidity refines and strengthens Mostow's theorem.",
+      "blurb": "Whole points of a semisimple group form a lattice. In rank at least $2$ every irreducible lattice is arithmetic (Margulis). For hyperbolic spaces, which have rank $1$, this is false.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "mr-applications",
-      "title": "Volume, simplicial volume, and geometrisation",
+      "title": "Hyperbolic volume as a topological invariant",
       "anchor": "applications",
       "prereqs": [
         "mr-statement",
         "mr-hyperbolic-3-mflds"
       ],
-      "blurb": "Hyperbolic volume becomes a topological invariant; Gromov's simplicial norm $\\|M\\|$ equals $\\mathrm{Vol}(M)/v_n$, and Thurston's geometrisation places the hyperbolic pieces of any 3-manifold into Mostow's rigid catalogue.",
+      "blurb": "For $n\\ge3$ the volume of a hyperbolic manifold depends only on its topology. It is $v_n$ times the simplicial volume of Gromov, and this leads to a second proof of rigidity.",
       "tags": [
         "classification"
       ]

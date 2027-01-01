@@ -6,8 +6,7 @@ the widget re-evaluate declared relations (commutative squares, exact
 sequences) live: each relation is reported as ✓ (satisfied), ✗ (violated),
 or ? (indeterminate — some referenced arrow is toggled off).
 
-Where [`clickable-diagram`](../clickable-diagram/README.md) shows a fixed
-diagram and lets the reader pick objects, and
+Where
 [`composition-explorer`](../composition-explorer/README.md) walks a static
 composition table, this widget puts the diagram itself under the reader's
 hand: rearranging makes a square's commutativity visually obvious,
@@ -36,7 +35,7 @@ this arrow" is the pedagogical move. Concrete cases:
 For a *static* picture the reader only inspects, use
 [`svg-illustration`](../svg-illustration/README.md). For a *click-driven*
 selection out of a fixed picture, use
-[`clickable-diagram`](../clickable-diagram/README.md). For the
+a [figure module](../figures.md). For the
 **branching** case where alternatives are tactical (proof by
 contradiction vs. construction), use
 [`branching-proof-scrubber`](../branching-proof-scrubber/README.md) instead

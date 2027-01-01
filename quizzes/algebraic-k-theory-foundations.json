@@ -6,57 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "$K_0(R)$ is the abelian group with one generator $[P]$ for each isomorphism class of finitely generated projective $R$-module, modulo which relation?",
+          "q": "What does $[P]=[Q]$ in $K_0(R)$ mean?",
           "choices": [
-            "$[P\\oplus Q]=[P]+[Q]$ — direct sum decomposes additively.",
-            "$[P\\otimes_R Q]=[P]\\cdot[Q]$ — tensor product decomposes multiplicatively (and only that).",
-            "$[P]=[Q]$ whenever $P,Q$ have the same rank.",
-            "$[P]=0$ whenever $P$ is free."
+            "$P$ and $Q$ are isomorphic",
+            "$P$ and $Q$ have the same number of elements",
+            "$P\\oplus R^n\\cong Q\\oplus R^n$ for some $n$",
+            "$P\\oplus Q$ is free"
+          ],
+          "answer": 2,
+          "explain": "They may become isomorphic only after we add free modules."
+        },
+        {
+          "type": "numeric",
+          "q": "$F$ is a field. What is the class of $F^3\\oplus F^4$ in $K_0(F)\\cong\\mathbb Z$?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "Only the dimension is left."
+        },
+        {
+          "type": "mcq",
+          "q": "In the example of the figure, when is a sum of ideals free?",
+          "choices": [
+            "If the product of the classes is $1$",
+            "If its rank is even",
+            "Always",
+            "Only if all summands are $\\mathcal O$"
           ],
           "answer": 0,
-          "hint": "Two of the four choices conflate $K_0$ with a different invariant ($K^0$ ring structure or naive rank), and one strictly restricts the generators rather than imposing the universal additive identification.",
-          "explain": "$K_0(R)$ is the Grothendieck group of the abelian monoid (f.g. projective $R$-modules, $\\oplus$), so the defining relation is $[P\\oplus Q]=[P]+[Q]$. Tensor product gives a separate ring structure, not the defining relation. Setting $[P]=[Q]$ whenever the ranks agree is too coarse — it forgets non-free projectives over Dedekind domains. Setting $[P]=0$ for free $P$ is wrong: free modules give a copy of $\\mathbb{Z}$ inside $K_0$ via rank, not zero."
-        },
+          "explain": "By Steinitz the module is $\\mathcal O^{r-1}\\oplus I$ with the product $I$ of the ideals."
+        }
+      ],
+      "hard": [
         {
-          "type": "matching",
-          "q": "Match each ring on the left to its $K_0$ group on the right.",
-          "left": [
-            "A field $k$",
-            "$\\mathbb{Z}$",
-            "$\\mathbb{Z}[\\sqrt{-5}]$ (a Dedekind domain with class number $2$)",
-            "A polynomial ring $k[x_1,\\dots,x_n]$ over a field"
-          ],
-          "right": [
-            "$\\mathbb{Z}\\oplus\\mathbb{Z}/2$ — the rank summand plus the nontrivial class group of order $2$.",
-            "$\\mathbb{Z}$ — every f.g. module, projective or not, is free of a definite rank.",
-            "$\\mathbb{Z}$ — every f.g. projective is free (Quillen-Suslin) so only rank survives.",
-            "$\\mathbb{Z}$ — every f.g. projective over a PID is free, only rank survives."
-          ],
-          "answer": [
-            2,
-            0,
-            3,
-            1
-          ],
-          "hint": "Three of these four rings have a structural reason every f.g. projective is free; one does not. Sort first by which rings are PIDs (or PID-like) versus which fail that property — only one row needs an extra summand beyond rank.",
-          "explain": "Over a field every module is free, $K_0=\\mathbb{Z}$. $\\mathbb{Z}$ is a PID; projectives are free; rank classifies. $\\mathbb{Z}[\\sqrt{-5}]$ is Dedekind with class number $2$; the non-principal ideal $(2,1+\\sqrt{-5})$ gives the nontrivial class, so $K_0=\\mathbb{Z}\\oplus\\mathrm{Cl}\\cong\\mathbb{Z}\\oplus\\mathbb{Z}/2$. Quillen-Suslin says projective over $k[x_1,\\dots,x_n]$ implies free. The Dedekind decomposition $K_0=\\mathbb{Z}\\oplus\\mathrm{Cl}(R)$ is the canonical example where K-theory sees more than rank."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select all true statements about stable equivalence in $K_0(R)$.",
+          "type": "mcq",
+          "q": "$I$ is an ideal of a Dedekind domain, and its class has order $2$. What is $I\\oplus I$?",
           "choices": [
-            "$[P]=[Q]$ in $K_0(R)$ iff $P\\oplus R^n\\cong Q\\oplus R^n$ for some $n\\ge 0$.",
-            "$[P]=[Q]$ in $K_0(R)$ iff $P\\cong Q$ as $R$-modules.",
-            "Every element of $K_0(R)$ has the form $[P]-[R^n]$ for some f.g. projective $P$ and some $n$.",
-            "If $R$ is a field, $K_0(R)\\to\\mathbb{Z}$ by $[V]\\mapsto\\dim V$ is an isomorphism."
+            "$I$",
+            "Never free",
+            "$0$",
+            "$R\\oplus R$"
           ],
-          "answer": [
-            0,
-            2,
-            3
-          ],
-          "hint": "Recall the universal property of the Grothendieck group of a commutative monoid: which equivalence does it impose, and which (stronger or weaker) does it not? Test each option against that universal property.",
-          "explain": "The universal property of the Grothendieck group identifies $[P]$ with $[Q]$ only after a free-summand cancellation — \"stable\" not \"naive\" isomorphism — and every element is a formal difference of a projective and a free. Over a field this gives $K_0\\cong\\mathbb{Z}$ by dimension. That $[P]=[Q]$ forces $P\\cong Q$ is false in general: $\\mathbb{Z}[\\sqrt{-5}]$ has non-isomorphic projectives $\\mathfrak{p}\\oplus\\mathfrak{p}\\cong R\\oplus R$ that become equal in $K_0$, since the ideal class has order 2."
+          "answer": 3,
+          "explain": "$I\\oplus I\\cong R\\oplus I^2$, and $I^2$ is generated by one element.",
+          "hint": "Use $I\\oplus J\\cong R\\oplus IJ$."
+        },
+        {
+          "type": "numeric",
+          "q": "The class group of $R$ has $5$ elements. How many projective modules of rank $3$ are there, up to isomorphism?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "One for each class of $I$ in $R^2\\oplus I$.",
+          "hint": "Use the theorem of Steinitz."
         }
       ]
     },
@@ -65,58 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a commutative ring $R$, the determinant map $K_1(R)\\to R^\\times$ is:",
+          "q": "What does adding one row to another do with the determinant?",
           "choices": [
-            "An isomorphism for every $R$.",
-            "Always surjective, with kernel $SK_1(R)=SL(R)/[GL(R),GL(R)]\\cap SL(R)$.",
-            "Never surjective for noncommutative $R$.",
-            "An isomorphism only when $R$ has trivial Picard group."
+            "It doubles it",
+            "Nothing",
+            "It changes the sign",
+            "It makes it $0$"
           ],
           "answer": 1,
-          "hint": "The diagonal embedding $r\\mapsto\\mathrm{diag}(r,1,\\ldots)$ realizes any $r\\in R^\\times$ as an element of $K_1$; consider how this constrains surjectivity vs. injectivity separately. Which of the four claims correctly characterizes the failure of one of those two properties?",
-          "explain": "The determinant map $\\det\\colon K_1(R)\\to R^\\times$ is split surjective via $r\\mapsto[\\mathrm{diag}(r,1,\\ldots)]$, so $K_1(R)\\cong R^\\times\\oplus SK_1(R)$ where $SK_1(R)$ is the special-linear summand. For fields $SK_1=0$ and the determinant is an iso (Whitehead determinant theorem); for rings of integers of number fields $SK_1$ vanishes too (Bass-Milnor-Serre). In general it can be nonzero: for $R=\\mathbb{R}[x,y]/(x^2+y^2-1)$, the polynomial functions on the circle, $SK_1(R)\\cong\\mathbb{Z}/2$."
+          "explain": "So a matrix with determinant $-1$ cannot be reduced to the identity in this way."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps in the proof that $K_1(F) = F^\\times$ for a field $F$ (Whitehead determinant theorem).",
-          "items": [
-            "Conclude: $K_1(F)=GL(F)/E(F)\\cong F^\\times$ via the determinant, since elementary matrices have determinant 1 and the determinant of $\\mathrm{diag}(a,1,\\ldots,1)$ is $a$.",
-            "Show every elementary matrix $I+a\\,e_{ij}$ ($i\\ne j$) is a commutator: $I+a\\,e_{ij}=[I+a\\,e_{ik},I+e_{kj}]$ for any third index $k$.",
-            "Use Gauss elimination over $F$ to write any $A\\in GL_n(F)$ as a product of elementary matrices times a single diagonal matrix $\\mathrm{diag}(\\det A,1,\\ldots,1)$.",
-            "Conclude that $E(F)=[GL(F),GL(F)]$ — the elementary subgroup is exactly the commutator subgroup (Whitehead lemma)."
-          ],
-          "answer": [
-            1,
-            3,
-            2,
-            0
-          ],
-          "hint": "Each step has a precondition: which step's hypothesis is just a commutator-bracket identity (no quotient yet)? Which one needs that identity to identify a subgroup? Which one needs that subgroup identification to compute a quotient? Sort by dependency, not by intuitive significance.",
-          "explain": "(1) Recognize each elementary matrix structurally as a commutator — this is the input to (2) which then identifies $E(F)$ as the full commutator subgroup. (3) Reduce any $A$ to a single diagonal $\\mathrm{diag}(\\det A,1,\\ldots,1)$ via Gauss elimination; this is the surjectivity step for $\\det$ on the abelianization. (4) Read off $K_1(F)=GL/E\\cong F^\\times$. Skipping (1) leaves $E$ structurally vague; skipping (2) leaves the abelianization unidentified; skipping (3) fails to compute the quotient explicitly."
+          "type": "numeric",
+          "q": "How many elements does $K_1(\\mathbb Z)$ have?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$1$ and $-1$, the possible determinants."
         },
         {
-          "type": "matching",
-          "q": "Match each invariant on the left to its $K_1$-theoretic interpretation on the right.",
-          "left": [
-            "The Whitehead torsion of a homotopy equivalence $f\\colon X\\to Y$ of finite connected CW complexes with $\\pi_1=G$",
-            "The obstruction for an h-cobordism of dimension at least $6$ between closed connected manifolds with $\\pi_1=G$",
-            "A unit $u\\in R^\\times$ for $R$ commutative",
-            "The isomorphism class of a line bundle on $\\operatorname{Spec}R$ for $R$ commutative"
+          "type": "mcq",
+          "q": "What is $K_1(F)$ for a field $F$?",
+          "choices": [
+            "$\\mathbb Z$",
+            "$F^\\times$",
+            "$0$",
+            "$F$ with the addition"
           ],
-          "right": [
-            "The class in $K_1(R)$ of the $1\\times 1$ matrix $(u)$, which $\\det\\colon K_1(R)\\to R^\\times$ sends back to $u$.",
-            "An element of $\\mathrm{Wh}(G) = K_1(\\mathbb{Z}[G])/(\\pm G^{\\mathrm{ab}})$ that vanishes exactly when the map is a simple homotopy equivalence.",
-            "Not a $K_1$ invariant: an element of $\\operatorname{Pic}(R)$, reached from $K_0(R)$ by the determinant.",
-            "An element of $\\mathrm{Wh}(G)$ that vanishes exactly when the cobordism is a product $M\\times[0,1]$."
+          "answer": 1,
+          "explain": "The determinant gives the isomorphism."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $K_1(R)$ abelian?",
+          "choices": [
+            "Because matrices commute",
+            "Because $R$ is commutative",
+            "Because $E(R)$ is trivial",
+            "Because $E(R)$ contains all commutators"
           ],
-          "answer": [
-            2,
-            0,
-            3,
-            1
+          "answer": 3,
+          "explain": "This is Whitehead's lemma, and it holds for every ring.",
+          "hint": "When is a quotient of a group abelian?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we use matrices of all sizes?",
+          "choices": [
+            "Because the proof needs room: $\\begin{pmatrix}A&0\\\\0&A^{-1}\\end{pmatrix}$ is twice as large as $A$",
+            "Because small matrices are not invertible",
+            "Because the determinant needs it",
+            "Because $R$ is infinite"
           ],
-          "hint": "Sort by the kind of input: a map of complexes, a cobordism, an invertible element, or a projective module of rank $1$. The first two land in the same group, so read what the vanishing of each one means.",
-          "explain": "Whitehead torsion and the h-cobordism obstruction both lie in the Whitehead group $\\mathrm{Wh}(G)$, the quotient of $K_1(\\mathbb{Z}[G])$ by the units $\\pm g$. The first measures whether a homotopy equivalence of complexes is simple. The second is the content of the s-cobordism theorem: an h-cobordism is a product exactly when its torsion vanishes. A unit $u$ of a commutative ring gives the simplest kind of $K_1$ class, and $\\det$ shows that $R^\\times\\to K_1(R)$ is injective. A line bundle is a projective module of rank $1$, so it belongs to $K_0$, not $K_1$."
+          "answer": 0,
+          "explain": "Inside $GL_n(R)$ for a fixed $n$ the lemma can fail.",
+          "hint": "Look at the size of the matrices in the proof."
         }
       ]
     },
@@ -125,37 +129,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Matsumoto's theorem identifies $K_2(F)$ for a field $F$ with the abelian group on symbols $\\{a,b\\}$ for $a,b\\in F^\\times$ modulo bilinearity and:",
+          "q": "What does $K_2(R)$ measure?",
           "choices": [
-            "$\\{a,a\\}=1$ for every $a\\in F^\\times$ (the alternating condition).",
-            "$\\{a,1-a\\}=1$ for every $a\\in F^\\times\\setminus\\{1\\}$ (the Steinberg relation).",
-            "$\\{a,b\\}=\\{b,a\\}$ for every $a,b$ (commutativity).",
-            "$\\{a,b\\}=0$ whenever $a=b^n$ for some $n$ (the divisibility relation)."
+            "The rank of modules",
+            "The number of prime ideals",
+            "Relations between elementary matrices that do not follow from the obvious ones",
+            "Determinants"
           ],
-          "answer": 1,
-          "hint": "Bilinearity uses only multiplication in $F$. Which of the four relations also uses addition, and so could carry new information about the field?",
-          "explain": "Matsumoto's relation is $\\{a,1-a\\}=1$ when both $a$ and $1-a$ are in $F^\\times$. Together with bilinearity it gives $\\{a,-a\\}=1$, and from that $\\{a,b\\}=\\{b,a\\}^{-1}$ and $\\{a,a\\}=\\{a,-1\\}$. So the symbol is anticommutative, not commutative, and $\\{a,a\\}$ has order $1$ or $2$ but need not be trivial: $\\{-1,-1\\}\\ne 1$ in $K_2(\\mathbb{Q})$. That example also rules out the divisibility relation, with $n=1$."
+          "answer": 2,
+          "explain": "It is the kernel of $\\mathrm{St}(R)\\to E(R)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which symbol is always trivial?",
+          "choices": [
+            "$\\{a,2\\}$",
+            "$\\{a,a\\}$",
+            "$\\{a,1-a\\}$",
+            "$\\{-1,-1\\}$"
+          ],
+          "answer": 2,
+          "explain": "This is the relation of Steinberg."
         },
         {
           "type": "numeric",
-          "q": "What is the order of $K_2(\\mathbb{Z})$ as an abelian group? (Enter a positive integer.)",
+          "q": "What is the value of $\\{5,3\\}$ at $p=5$, as a number from $1$ to $4$?",
           "answer": 2,
-          "tol": 0.5,
-          "hint": "Tate's localization sequence pins $K_2(\\mathbb{Z})$ down as the kernel of the tame-symbol residue map $K_2(\\mathbb{Q})\\to\\bigoplus_p\\mathbb{F}_p^\\times$. The answer is the order of a small finite cyclic group; consult Tate's calculation in any K-theory reference.",
-          "explain": "$K_2(\\mathbb{Z})\\cong\\mathbb{Z}/2$, generated by the symbol $\\{-1,-1\\}$. This drops out of the localization long exact sequence for $\\mathbb{Z}\\to\\mathbb{Q}$: $K_2(\\mathbb{Q})\\to\\bigoplus_p K_1(\\mathbb{F}_p)$ has image $\\bigoplus_p\\mathbb{F}_p^\\times$ via tame symbols, and the kernel intersected with classes not coming from primes pins down a $\\mathbb{Z}/2$ summand."
+          "tol": 0.001,
+          "explain": "$m=1$ and $n=0$. The value is $\\frac13$, and $3\\cdot2=6$ is $1$ modulo $5$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\{a,-a\\}=1$ for $a\\ne1$?",
+          "choices": [
+            "Because $-a=\\frac{1-a}{1-a^{-1}}$ and both parts give a trivial symbol with $a$",
+            "Because $a$ and $-a$ have the same square",
+            "Because $a+(-a)=0$ is a relation of Steinberg",
+            "It is not true"
+          ],
+          "answer": 0,
+          "explain": "$\\{a,1-a\\}=1$ and $\\{a,1-a^{-1}\\}=\\{a^{-1},1-a^{-1}\\}^{-1}=1$.",
+          "hint": "Write $-a$ as a quotient."
         },
         {
-          "type": "spot-the-error",
-          "q": "Find the error in this attempted argument about $\\{a,a\\}$ in $K_2(F)$, written additively: \"Step 1: Bilinearity gives $\\{a,bc\\}=\\{a,b\\}+\\{a,c\\}$. Step 2: The symbol is anticommutative, $\\{a,b\\}=-\\{b,a\\}$. Step 3: Steinberg's relation is $\\{a,1-a\\}=0$, so taking $b=1-a$ and $c=a$ in step 1 yields $\\{a,(1-a)a\\}=\\{a,1-a\\}+\\{a,a\\}=\\{a,a\\}$. Step 4: But $(1-a)a=a-a^2$, so $\\{a,a-a^2\\}=\\{a,a\\}$. Conclude: $\\{a,a\\}$ depends only on the value $a-a^2$, not on $a$ itself.\"",
-          "steps": [
-            "Bilinearity: $\\{a,bc\\}=\\{a,b\\}+\\{a,c\\}$.",
-            "Anticommutativity: $\\{a,b\\}=-\\{b,a\\}$.",
-            "Apply Steinberg: $\\{a,1-a\\}=0$ and substitute $b=1-a, c=a$: $\\{a,(1-a)a\\}=\\{a,a\\}$.",
-            "Conclude: $\\{a,a\\}$ depends only on $a-a^2$."
-          ],
-          "answer": 3,
-          "hint": "Three of the steps only substitute into a known relation. Which one claims more than the equation in front of it says? Compare $a=2$ and $a=-1$.",
-          "explain": "Step 4 is wrong. The identity $\\{a,a\\}=\\{a,a-a^2\\}$ still has $a$ in its first entry, so it does not say that $a-a^2$ alone determines $\\{a,a\\}$. In $K_2(\\mathbb{Q})$, $a=2$ and $a=-1$ both give $a-a^2=-2$. But $\\{2,2\\}=\\{2,-1\\}=\\{2,1-2\\}=0$, while $\\{-1,-1\\}\\ne 0$. Steps 1 to 3 are correct."
+          "type": "numeric",
+          "q": "How many elements does the part of $K_2(\\mathbb Q)$ for the prime $11$ have?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$\\mathbb F_{11}^\\times$.",
+          "hint": "Look at the theorem of Tate."
         }
       ]
     },
@@ -164,58 +188,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Quillen's higher K-theory of a ring $R$ is defined as $K_n(R) = $:",
+          "q": "What is an arrow $0\\to Y$ in the category $Q$?",
           "choices": [
-            "$\\pi_n(BGL_\\infty(R))$ — the homotopy groups of the classifying space, no plus.",
-            "$\\pi_n(BGL(R)^+)$ for $n\\ge 1$, where $^+$ is Quillen's plus-construction killing the perfect normal subgroup $E(R)\\trianglelefteq GL(R)$.",
-            "$H_n(GL(R);\\mathbb{Z})$ — the integer group homology of the stable general linear group.",
-            "$\\pi_n(BR^\\times)$ — the homotopy groups of the classifying space of the units."
+            "A vector of $Y$",
+            "There is only one",
+            "A basis of $Y$",
+            "A submodule of $Y$"
+          ],
+          "answer": 3,
+          "explain": "$W=Z$, because $Z/W$ must be $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "$K_n(R)=\\pi_m(BQ)$. What is $m$ for $n=0$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$m=n+1$. The fundamental group of $BQ$ is $K_0(R)$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements does $K_3(\\mathbb F_3)$ have?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$3=2i-1$ gives $i=2$, and $3^2-1=8$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which relation comes from the composition $0\\to X\\to Y$?",
+          "choices": [
+            "All values are $0$",
+            "The value of the composition is the sum of the values",
+            "The values are multiplied",
+            "The larger value counts"
           ],
           "answer": 1,
-          "hint": "The naive $\\pi_n(BGL_\\infty(R))$ is too big in degree $1$ — $\\pi_1=GL_\\infty(R)$, not $K_1=GL/E$. Quillen's fix kills a perfect normal subgroup without changing homology. Among the four choices, look for the right functor with the right adjustment; the others are the right functor without the adjustment, the wrong functor (homology vs. homotopy), and too small a classifying space.",
-          "explain": "Quillen's plus-construction $X\\to X^+$ kills a perfect normal subgroup of $\\pi_1$ without changing homology. Applied to $BGL_\\infty(R)$ killing $E(R)$ (perfect by Whitehead), it produces a space whose $\\pi_1 = K_1(R) = GL/E$, and higher $\\pi_n$ define $K_n(R)$. Leaving out the plus is wrong: $\\pi_1 BGL = GL$, not $K_1$. Group homology is the wrong functor — it gives a different invariant though there is a Hurewicz map $K_n\\to H_n$. The classifying space $BR^\\times$ of the units sees the abelianization-of-$\\det$ piece only."
+          "explain": "This gives $[Y]=[W]+[Y/W]$ in the fundamental group.",
+          "hint": "Look at the figure."
         },
         {
-          "type": "multi-select",
-          "q": "Select all true statements about the Q-construction $Q\\mathcal{P}$ of an exact category $\\mathcal{P}$.",
-          "choices": [
-            "Objects of $Q\\mathcal{P}$ are the same as objects of $\\mathcal{P}$.",
-            "Morphisms $X\\to Y$ in $Q\\mathcal{P}$ are equivalence classes of zigzags $X\\twoheadleftarrow Z\\hookrightarrow Y$ — admissible epi followed by admissible mono.",
-            "$\\pi_1(BQ\\mathcal{P})\\cong K_0(\\mathcal{P})$ — the first homotopy group recovers the Grothendieck group.",
-            "The Q-construction agrees with Quillen's plus-construction definition for $\\mathcal{P}=\\mathrm{Proj}_R$ in every degree (the plus-equals-Q theorem)."
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "hint": "Ask for each statement what would go wrong if it failed: would $K_0$ become unrecoverable? Would the two definitions cease to agree? Each option targets one definitional bullet; check each one independently.",
-          "explain": "All four are correct. The same objects and zigzag morphisms are the data of $Q\\mathcal{P}$. The consistency check is $\\pi_1(BQ\\mathcal{P})\\cong K_0(\\mathcal{P})$, since $K_0$ shifts by $1$ in $Q$ — which is why Quillen's definition uses $K_n(\\mathcal{P})=\\pi_{n+1}BQ\\mathcal{P}$. The plus-equals-Q theorem makes the two definitions equivalent for projective modules in every degree."
-        },
-        {
-          "type": "matching",
-          "q": "Match each Quillen K-theory definition style on the left to its natural input category on the right.",
-          "left": [
-            "Plus-construction $K_n=\\pi_n(BGL(R)^+)$",
-            "Q-construction $K_n=\\pi_{n+1}BQ\\mathcal{E}$",
-            "Waldhausen $S_\\bullet$-construction",
-            "Group completion of $\\bigsqcup_n B\\mathrm{Aut}(P_n)$"
-          ],
-          "right": [
-            "An exact category (objects + admissible mono/epi pairs).",
-            "A category with cofibrations and weak equivalences (most general — includes complexes with quasi-isos).",
-            "A symmetric-monoidal groupoid (the discrete \"isomorphisms only\" picture).",
-            "A ring $R$, encoded via stable invertible matrices $GL(R)$."
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "Match by INPUT, not output: each definition consumes a different structure. Some need full ring data, others only an exact-category structure, others only a monoidal groupoid. Read each option's required input and pair it with the definition that consumes that input.",
-          "explain": "The plus-construction takes a ring and forms $BGL(R)^+$. Q is built on exact categories — objects with admissible monos/epis. $S_\\bullet$ generalizes further to categories with cofibrations + weak equivalences (so chain complexes, simplicial objects all fit). Group completion takes a symmetric-monoidal groupoid (the most permissive: just isomorphisms and a sum bifunctor). Each definition trades generality for accessibility — Q sits in the middle."
+          "type": "numeric",
+          "q": "$K_5(\\mathbb F_q)$ has $7$ elements. What is $q$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$i=3$ and $q^3-1=7$.",
+          "hint": "$5=2i-1$."
         }
       ]
     },
@@ -224,50 +242,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For the localization $\\mathbb{Z}\\to\\mathbb{Q}$, the residue map $K_1(\\mathbb{Q})\\to\\bigoplus_p K_0(\\mathbb{F}_p)$ takes a unit $a\\in\\mathbb{Q}^\\times = K_1(\\mathbb{Q})$ to:",
+          "q": "Which numbers of $F^\\times$ go to $0$ in $\\bigoplus\\mathbb Z$?",
           "choices": [
-            "The constant function $p\\mapsto 1$ for every $p$.",
-            "The tuple of $p$-adic valuations $(v_p(a))_p$, identifying $K_0(\\mathbb{F}_p)\\cong\\mathbb{Z}$.",
-            "The image of $a$ under the canonical $\\mathbb{Q}\\to\\mathbb{F}_p$ (which doesn't exist, so the map is undefined).",
-            "The Hilbert symbol $(a,p)_p$ at each prime $p$."
+            "Only $1$",
+            "The invertible elements of $R$",
+            "None",
+            "All whole numbers"
           ],
           "answer": 1,
-          "hint": "Each prime $p$ contributes a single $\\mathbb{Z}$ summand on the right. The localization theorem dictates that this summand records *what fails* when you invert just $p$ — i.e. what data is lost when you go from $\\mathbb{Z}_{(p)}$ down to $\\mathbb{F}_p$. Two of the four choices are not even integer-valued; one mistakes $K_1$ for $K_2$.",
-          "explain": "Tate's residue map at the prime $p$ sends $a\\in\\mathbb{Q}^\\times$ to its $p$-adic valuation $v_p(a)\\in\\mathbb{Z}=K_0(\\mathbb{F}_p)$. The localization sequence $K_1(\\mathbb{Z})\\to K_1(\\mathbb{Q})\\to\\bigoplus_p K_0(\\mathbb{F}_p)\\to K_0(\\mathbb{Z})\\to K_0(\\mathbb{Q})\\to 0$ unwinds via these residue maps; the kernel is exactly $\\mathbb{Z}^\\times=\\{\\pm 1\\}=K_1(\\mathbb{Z})$. The Hilbert symbol is a $K_2$-invariant, not $K_1$."
+          "explain": "They contain no prime ideal."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps to compute $K_0(\\mathbb{Z})$ from the localization long exact sequence at $\\mathbb{Z}\\to\\mathbb{Q}$.",
-          "items": [
-            "Identify the cokernel of the residue map $K_1(\\mathbb{Q})\\to\\bigoplus_p K_0(\\mathbb{F}_p)$: every $\\mathbb{Z}\\hookrightarrow\\bigoplus_p\\mathbb{Z}$ class is hit because each prime has $p$ as a $K_1(\\mathbb{Q})$-class, so the cokernel is $0$.",
-            "Identify each $K_0(\\mathbb{F}_p)$: a finite field is a field, so $K_0(\\mathbb{F}_p)=\\mathbb{Z}$.",
-            "Conclude $K_0(\\mathbb{Z})\\cong\\mathbb{Z}$ from the exact sequence cokernel-plus-image structure: the map $K_0(\\mathbb{Z})\\to K_0(\\mathbb{Q})=\\mathbb{Z}$ is surjective and its kernel is the cokernel of the residue map, which is $0$.",
-            "Write the relevant snippet of the localization sequence: $K_1(\\mathbb{Q})\\to\\bigoplus_p K_0(\\mathbb{F}_p)\\to K_0(\\mathbb{Z})\\to K_0(\\mathbb{Q})\\to 0$."
-          ],
-          "answer": [
-            3,
-            1,
-            0,
-            2
-          ],
-          "hint": "For any exact-sequence calculation the first useful move is purely notational, not algebraic. After that, sort by which steps depend on having concrete groups (vs. abstract symbols) and which depend on having boundary maps already evaluated. Each later step needs the previous ones' outputs as inputs.",
-          "explain": "(1) Write the sequence with the unknown $K_0(\\mathbb{Z})$ in the middle. (2) Identify the elementary terms $K_0(\\mathbb{F}_p)=\\mathbb{Z}$ (and $K_0(\\mathbb{Q})=\\mathbb{Z}$). (3) Compute the cokernel/image of the residue map — surjective onto $\\bigoplus_p\\mathbb{Z}$ hence cokernel $0$. (4) Read off $K_0(\\mathbb{Z})\\cong\\mathbb{Z}$. Skipping any step leaves the next one ungrounded — an exact sequence is only useful after each term is concrete."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select all true statements about the localization long exact sequence in algebraic K-theory, for $S$ a multiplicative set of central nonzerodivisors in $R$.",
+          "type": "mcq",
+          "q": "Why does $\\mathfrak p_2$ in $\\mathbb Z[\\sqrt{-5}]$ not come from a number?",
           "choices": [
-            "It is established by applying dévissage to a filtration of the inclusion $\\mathcal{P}(R)\\hookrightarrow\\mathcal{P}(S^{-1}R)$, identifying successive quotients with $\\mathcal{P}(R/p)$ for primes $p\\in S$.",
-            "It requires the multiplicative subset $S$ to satisfy a smoothness/regularity condition (e.g. $S^{-1}R$ regular when $R$ is) for the sequence to be exact.",
-            "Applied to $\\mathbb{Z}\\to\\mathbb{Q}$ in degree $1$, the map $K_1(\\mathbb{Z})=\\{\\pm 1\\}\\to K_1(\\mathbb{Q})=\\mathbb{Q}^\\times$ is the natural inclusion.",
-            "For a Dedekind domain $R$, the sequence ends at $K_0$, with the last map $K_0(R)\\to K_0(S^{-1}R)$ surjective."
+            "Because $\\sqrt{-5}$ is not real",
+            "Because $2$ is even",
+            "Because $\\mathfrak p_2$ is not prime",
+            "Because $x^2+5y^2=2$ has no whole solution"
           ],
-          "answer": [
-            2,
-            3
+          "answer": 3,
+          "explain": "A generator would have the norm $2$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the norm of $1+\\sqrt{-5}$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$1+5$. It is $\\mathfrak p_2\\mathfrak p_3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$R$ has the class group $0$. What can we say about $F^\\times\\to\\bigoplus\\mathbb Z$?",
+          "choices": [
+            "It is surjective",
+            "It is $0$",
+            "It is injective",
+            "Nothing"
           ],
-          "hint": "Test each option against the bare statement of the theorem (\"for any ring $R$ and any multiplicative set $S$ of central nonzerodivisors, ...\"): does it require extra regularity?",
-          "explain": "The degree-$1$ map for $\\mathbb{Z}\\to\\mathbb{Q}$ and the ending at $K_0$ are correct. The first statement misuses dévissage, which is a separate Quillen technique (filtration of an exact subcategory whose successive quotients have computable K-theory), and while it appears in the proof of related theorems, the localization long exact sequence comes from the cofiber sequence of $K$-theory spectra $K(\\mathcal{H}_S(R))\\to K(R)\\to K(S^{-1}R)$ — not from a dévissage filtration of the inclusion. No regularity is needed: the sequence is exact for any multiplicative set $S$ of central nonzerodivisors. In degree $1$ the map for $\\mathbb{Z}\\to\\mathbb{Q}$ reads $\\pm 1\\hookrightarrow\\mathbb{Q}^\\times$. For a Dedekind domain the last map is surjective, because every finitely generated projective module over $S^{-1}R$ is the localization of one over $R$. For a general ring this fails, and the sequence continues into the negative groups $K_{-1}, K_{-2},\\dots$"
+          "answer": 0,
+          "explain": "Then every ideal is generated by one element. An example is $R=\\mathbb Z$.",
+          "hint": "What follows in the sequence?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which map in the sequence is the value of a symbol at $p$?",
+          "choices": [
+            "$K_1(\\mathbb Z)\\to K_1(\\mathbb Q)$",
+            "$K_1(\\mathbb Q)\\to K_0(\\mathbb F_p)$",
+            "$K_2(\\mathbb Q)\\to K_1(\\mathbb F_p)$",
+            "$K_0(\\mathbb Z)\\to K_0(\\mathbb Q)$"
+          ],
+          "answer": 2,
+          "explain": "$K_1(\\mathbb F_p)=\\mathbb F_p^\\times$.",
+          "hint": "Symbols are elements of $K_2$."
         }
       ]
     },
@@ -276,57 +306,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Bass-Quillen conjecture (Serre's conjecture for regular Noetherian rings) says: for $R$ a regular Noetherian ring, every finitely generated projective $R[t]$-module is:",
+          "q": "What did Quillen and Suslin prove?",
           "choices": [
-            "Free of finite rank.",
-            "Extended from $R$ — i.e. of the form $P\\otimes_R R[t]$ for some f.g. projective $R$-module $P$.",
-            "A direct sum of finitely many invertible ideals.",
-            "Trivial: zero unless $R[t]$ has trivial Picard group."
+            "Every ring is a field",
+            "Every projective module is free",
+            "Finitely generated projective modules over $k[x_1,\\dots,x_n]$ are free",
+            "$K_0(\\mathbb Z)=0$"
+          ],
+          "answer": 2,
+          "explain": "This answered the question of Serre from 1955."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these groups is infinite?",
+          "choices": [
+            "$K_5(\\mathbb Z)$",
+            "$K_4(\\mathbb Z)$",
+            "$K_3(\\mathbb Z)$",
+            "$K_7(\\mathbb Z)$"
+          ],
+          "answer": 0,
+          "explain": "The infinite groups are those with $n=0$ and $n=5,9,13,\\dots$"
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements does $K_3(\\mathbb Z)$ have?",
+          "answer": 48,
+          "tol": 0.001,
+          "explain": "It is cyclic of order $48$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Where does Wall's obstruction lie?",
+          "choices": [
+            "In the homology of $X$",
+            "In $\\pi_1X$",
+            "In $K_1(\\mathbb Z)$",
+            "In $K_0(\\mathbb Z[\\pi_1X])$ without the free part"
+          ],
+          "answer": 3,
+          "explain": "If $\\pi_1X$ is trivial, this group is $0$, and $X$ is equivalent to a finite complex.",
+          "hint": "Which group sees projective modules that are not free?"
+        },
+        {
+          "type": "mcq",
+          "q": "What would the conjecture of Kummer and Vandiver give?",
+          "choices": [
+            "$K_n(\\mathbb Z)$ is infinite for all $n$",
+            "$K_n(\\mathbb Z)=0$ for all $n\\gt0$ that are multiples of $4$",
+            "$K_{22}(\\mathbb Z)=0$",
+            "$K_3(\\mathbb Z)=0$"
           ],
           "answer": 1,
-          "hint": "Three of the four phrasings are statements specific to a more restricted class — fields, Dedekind, or zero rank — but Bass-Quillen explicitly addresses adding a polynomial variable to a regular ring. The right answer expresses the conjecture in functorial language.",
-          "explain": "The conjecture says every f.g. projective $R[t]$-module is extended from $R$ (it is proved when $\\dim R\\le 2$ and in many other cases): $P_{R[t]} \\cong P_R\\otimes_R R[t]$. Being free is the stronger Serre conjecture (Quillen-Suslin) for $R=k[x_1,\\dots,x_n]$ (a polynomial ring over a field, where extension also forces freeness). A direct sum of invertible ideals is the Dedekind characterization. Triviality is wrong even for $\\mathbb{Z}[t]$, where projectives are free of nonzero rank."
-        },
-        {
-          "type": "matching",
-          "q": "Match each application area on the left to the K-theory group it lives in on the right.",
-          "left": [
-            "Wall's finiteness obstruction for a finitely-dominated CW complex with $\\pi_1=G$",
-            "For $R$ regular Noetherian: is every projective $R[t]$-module extended from $R$, at least stably?",
-            "The tame symbols of $\\mathbb{Q}$, one for each prime $p$",
-            "Higher K-theory of a smooth variety $X$ over a field, with rational coefficients"
-          ],
-          "right": [
-            "The map $K_2(\\mathbb{Q})\\to\\bigoplus_p\\mathbb{F}_p^\\times$ in the localization sequence.",
-            "$K_n(X)\\otimes\\mathbb{Q}\\cong\\bigoplus_i H^{2i-n}(X,\\mathbb{Q}(i))$, a sum of motivic cohomology groups.",
-            "The reduced Grothendieck group $\\widetilde{K}_0(\\mathbb{Z}[G])$ — the kernel of the augmentation $K_0(\\mathbb{Z}[G])\\to\\mathbb{Z}$.",
-            "The quotient $K_0(R[t])/K_0(R)$, which is $0$."
-          ],
-          "answer": [
-            2,
-            3,
-            0,
-            1
-          ],
-          "hint": "Sort by which $K_n$ each application uses. Two of the four are about $K_0$: one is an obstruction that can be nonzero, the other a quotient that vanishes. The other two use $K_2$ and all higher $K_n$.",
-          "explain": "Wall's obstruction in $\\widetilde{K}_0(\\mathbb{Z}[G])$ vanishes exactly when $X$ is homotopy equivalent to a finite CW complex. For $R$ regular Noetherian, Grothendieck's theorem $K_0(R[t])\\cong K_0(R)$ says that projective $R[t]$-modules are stably extended from $R$. That they are extended outright is the Bass–Quillen conjecture, which is open in general. The tame symbols together form the map $K_2(\\mathbb{Q})\\to\\bigoplus_p\\mathbb{F}_p^\\times$, which is surjective with kernel $K_2(\\mathbb{Z})\\cong\\mathbb{Z}/2$. For a smooth variety, motivic cohomology leads to K-theory through a spectral sequence, and after tensoring with $\\mathbb{Q}$ it splits into the direct sum shown."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select all true statements about the connections between K-theory and arithmetic / topology.",
-          "choices": [
-            "Borel's theorem computes $K_n(\\mathcal{O}_F)\\otimes\\mathbb{Q}$ for a number field $F$ in terms of the number of real and complex places — the ranks alternate by degree mod 4.",
-            "The Bloch-Kato conjecture (now Voevodsky's theorem, with Rost) identifies $K^M_n(F)/\\ell$ with $H^n_{\\text{ét}}(F,\\mu_\\ell^{\\otimes n})$ for prime $\\ell$ — Milnor K-theory of a field equals étale cohomology mod $\\ell$.",
-            "Quillen-Lichtenbaum: for a smooth variety $X$ over a field, after inverting a prime $\\ell$, algebraic K-theory agrees with étale K-theory in degrees above the cohomological dimension.",
-            "Wall's finiteness obstruction is always trivial when $\\pi_1$ is finite cyclic, because $K_0$ of the group ring of a cyclic group is always $\\mathbb{Z}$."
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "Three of the four statements have proper attribution to a named theorem (Borel; Voevodsky-Rost; Quillen-Lichtenbaum). The remaining claim is a uniform-vanishing statement about a family parameterized by a prime — test it against any small prime where the relevant arithmetic is computable, and see whether the theorem actually applies in full generality.",
-          "explain": "The correct ones are the Borel rank theorem, Bloch-Kato (Voevodsky-Rost), and Quillen-Lichtenbaum statements respectively — three central conjectures-now-theorems linking K-theory to L-functions, étale cohomology, and arithmetic geometry. Wall's obstruction is not always trivial: $K_0(\\mathbb{Z}[C_p])$ for a cyclic group of prime order $p\\ge 23$ has nontrivial reduced part — class numbers of cyclotomic fields enter, and Wall's obstruction can be nontrivial."
+          "explain": "Both statements are equivalent, by Kurihara.",
+          "hint": "Which groups in the table are marked as depending on a conjecture?"
         }
       ]
     }

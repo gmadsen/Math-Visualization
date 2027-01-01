@@ -3,7 +3,7 @@
 //
 //   node scripts/migrate-to-button-stepper.mjs <topic> <verbatim-slug> [...]
 //
-// Unlike migrate-to-slider-svg-2d's --normalize path, this tool defaults to a
+// This tool defaults to a
 // STRICT byte-identity guard: it parses each verbatim `bodyMarkup` into typed
 // button-stepper params, re-renders, and refuses to migrate unless the output
 // is byte-for-byte identical to the original. button-stepper's renderer was
@@ -44,7 +44,7 @@ const argv = process.argv.slice(2);
 // class-first). Attr order doesn't render and an added DOM id is inert, so the
 // page is visually/behaviourally unchanged; the SCRIPT byte-identity guard is
 // still enforced (the driving script is untouched), and migrated widgets are
-// browser-verified. Mirrors migrate-to-slider-svg-2d's --normalize.
+// browser-verified.
 const NORMALIZE = argv.includes('--normalize');
 const positional = argv.filter((a) => !a.startsWith('--'));
 if (positional.length < 2) {
