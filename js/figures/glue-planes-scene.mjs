@@ -130,8 +130,8 @@ export const FIGURES = {
         state: () => [p, g],
         targets: [
           { goal: 'Take all $6$ turns, so that the set still remembers every arrow.', setup: start, check: () => (g !== '6' ? 'take all $6$ turns.' : X().seen === X().arrows || `the set remembers $${X().seen}$ of $${X().arrows}$ arrows.`), why: 'The corners. Each turn but the trivial one moves every corner. So for two corners there is exactly one arrow, and the set forgets nothing.' },
-          { goal: 'Get a quotient with one piece and the size $\\frac13$.', setup: start, check: () => (X().orbits > 1 ? `there are $${X().orbits}$ pieces.` : N() / M() === 1 / 3 || `the size is not $\\\\frac13$.`), why: 'The centre, with $3$ turns. All three fix it. As a set this is one element. As a space it is one point with a group of three loops, and we count it as $\\frac13$.' },
-          { goal: 'Get a quotient space with a size that is not (points) : (turns).', setup: start, impossible: true, check: () => (X().orbits / X().stab !== N() / M() || 'the size is $\\\\frac{\\\\text{points}}{\\\\text{turns}}$.'), why: 'A piece with $s$ fixing turns has the size $\\frac1s$, and the orbit has (turns)$:s$ points. So each point adds exactly $1:$(turns).' },
+          { goal: 'Get a quotient with one piece and the size $\\frac13$.', setup: start, check: () => (X().orbits > 1 ? `there are $${X().orbits}$ pieces.` : N() / M() === 1 / 3 || `the size is not $\\frac13$.`), why: 'The centre, with $3$ turns. All three fix it. As a set this is one element. As a space it is one point with a group of three symmetries, and we count it as $\\frac13$.' },
+          { goal: 'Get a quotient space with a size that is not (points) : (turns).', setup: start, impossible: true, check: () => (X().orbits / X().stab !== N() / M() || 'the size is $\\frac{\\text{points}}{\\text{turns}}$.'), why: 'A piece with $s$ fixing turns has the size $\\frac1s$, and the orbit has (turns)$:s$ points. So each point adds exactly $1:$(turns).' },
         ],
         onSelect: () => draw(),
       });
@@ -234,8 +234,8 @@ export const FIGURES = {
         state: () => [n, I.v],
         targets: [
           { goal: 'Take the $7$ roots of $z^7=1$, and find a prime that fixes them all.', setup: start, check: () => (n !== '7' ? 'take $z^7=1$.' : bad() ? '$p=7$ is not allowed.' : fixed(7, p()) === 7 || `the number of fixed roots is $${fixed(7, p())}$.`), why: '$p=29$ or $p=43$. All roots are fixed exactly if $7$ divides $p-1$.' },
-          { goal: 'Take $z^5=1$, and find a prime with exactly $3$ pieces.', setup: start, check: () => (n !== '5' ? 'take $z^5=1$.' : bad() ? '$p=5$ is not allowed.' : X().length === 3 || `the number of pieces is $${X().length}$.`), why: '$p=19$ or $p=29$. They leave the rest $4$ modulo $5$, so each root goes to its inverse.' },
-          { goal: 'Take $z^8=1$, and find a cycle of length $4$.', setup: start, impossible: true, check: () => (n !== '8' ? 'take $z^8=1$.' : Math.max(...X().map((c) => c.length)) === 4 || `the longest cycle has the length $${Math.max(...X().map((c) => c.length))}$.`), why: 'The square of every odd number leaves the rest $1$ modulo $8$. So after two steps every root is back.' },
+          { goal: 'Take $z^5=1$, and find a prime with exactly $3$ pieces.', setup: start, check: () => (n !== '5' ? 'take $z^5=1$.' : bad() ? '$p=5$ is not allowed.' : X().length === 3 || `the number of pieces is $${X().length}$.`), why: '$p=19$ or $p=29$. They leave the remainder $4$ modulo $5$, so each root goes to its inverse.' },
+          { goal: 'Take $z^8=1$, and find a cycle of length $4$.', setup: start, impossible: true, check: () => (n !== '8' ? 'take $z^8=1$.' : Math.max(...X().map((c) => c.length)) === 4 || `the longest cycle has the length $${Math.max(...X().map((c) => c.length))}$.`), why: 'The square of every odd number leaves the remainder $1$ modulo $8$. So after two steps every root is back.' },
         ],
         onSelect: () => draw(),
       });
