@@ -2157,6 +2157,16 @@ const PAGES = [
     quiz: 'du-log-embedding',
   },
   {
+    // Crystalline cohomology, on the teaching patterns.
+    page: 'crystalline-cohomology.html',
+    interact: [
+      { widget: 'w-cs-torsion', range: '#cs-a' },
+      { widget: 'w-cs-divide', range: '#cs-n' },
+      { widget: 'w-cs-slopes', range: '#cs-g' },
+    ],
+    quiz: 'cc-motivation',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
