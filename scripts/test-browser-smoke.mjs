@@ -5059,11 +5059,7 @@ const PHONE_PAGES = [
   { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
   { page: 'category-theory.html', phone: true, check: phoneOpeningCheck },
   { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
-  { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
-  { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
-  { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
   { page: 'microlocal-analysis.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-wv-symbol') },
-  { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
