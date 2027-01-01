@@ -38,7 +38,7 @@
       "concept": "mobius-circles",
       "learningGoal": "See stereographic projection turn lines and circles in C into circles on the Riemann sphere, unifying them as clines.",
       "representationKind": "sphere-3d",
-      "expectedDecision": "Drag the complex plane cline and rotate the sphere to predict when an image passes through infinity and becomes a line.",
+      "expectedDecision": "Move the cutting plane on the sphere until it passes through the north pole so the stereographic shadow becomes a straight line, and rotate the 3D view.",
       "invariant": "Every circle on S^2 through the north pole projects to a Euclidean line, and all other circles on S^2 project to finite circles.",
       "independentCheck": "scripts/test-mobius-circles.mjs"
     },
@@ -48,7 +48,7 @@
       "concept": "mobius-three-point-rigidity",
       "learningGoal": "Experience that a Mobius transformation is uniquely determined by the images of three distinct points via cross-ratio invariance.",
       "representationKind": "multi-chart-panels",
-      "expectedDecision": "Place the three target images and predict where a fourth test point z lands.",
+      "expectedDecision": "Move the domain and codomain triples and place a guess for the image of a fourth point, then check it against the unique Mobius image.",
       "invariant": "The complex cross-ratio (z1, z2; z3, z4) is preserved identically between domain and codomain.",
       "independentCheck": "scripts/test-mobius-three-points.mjs"
     },
@@ -58,28 +58,28 @@
       "concept": "fourier-series-circle",
       "learningGoal": "Link each harmonic term in a Fourier partial sum to its rotating phasor and isolate how high frequencies create the Gibbs overshoot.",
       "representationKind": "coordinated-svg",
-      "expectedDecision": "Step N, mute or isolate individual harmonics, and commit to a prediction about the discontinuity overshoot height.",
-      "invariant": "The partial sum S_N(x) equals the real/imaginary projection of the tip of the summed phasor chain at every x and N.",
+      "expectedDecision": "Step N, mute or select individual harmonic terms, scrub phase x, and commit to a prediction before revealing it.",
+      "invariant": "The partial sum S_N(x) equals the vertical projection of the tip of the summed rotating phasor chain at every x and N.",
       "independentCheck": "scripts/test-fourier-harmonics.mjs"
     },
     {
       "topic": "probability-theory",
       "widgetId": "w-dml",
       "concept": "central-limit-theorem",
-      "learningGoal": "Observe discrete binomial coin-flip bars converge to the fixed standard normal density only after centering by np and scaling by sqrt(npq).",
+      "learningGoal": "Observe discrete fair-coin binomial bars converge to the fixed standard normal density only after centering by n/2 and scaling by sqrt(n)/2.",
       "representationKind": "coordinated-svg",
-      "expectedDecision": "Step flip count n and commit to whether the unscaled or standardized distribution stabilizes on a fixed curve.",
-      "invariant": "Rescaled binomial bar areas sum to 1 and match the exact binomial probabilities C(n, k) p^k (1-p)^(n-k).",
+      "expectedDecision": "Step flip count n, pin a reference snapshot, and commit to a prediction about convergence to the fixed normal curve.",
+      "invariant": "Rescaled binomial bar areas sum to 1 and match the exact fair-coin binomial probabilities C(n, k) * 2^(-n).",
       "independentCheck": "scripts/test-dml-coins.mjs"
     },
     {
       "topic": "differential-geometry",
       "widgetId": "w-hol",
       "concept": "gauss-bonnet",
-      "learningGoal": "Feel parallel transport around a spherical triangle rotate a tangent vector by an angle equal to the enclosed solid angle (spherical excess).",
+      "learningGoal": "Feel parallel transport around a closed spherical loop rotate a tangent vector by an angle equal to the enclosed solid angle.",
       "representationKind": "sphere-3d",
-      "expectedDecision": "Adjust the geodesic triangle vertices and predict the holonomy turn angle before completing the transport loop.",
-      "invariant": "Holonomy angle modulo 2*pi equals the spherical excess alpha + beta + gamma - pi = area on the unit sphere.",
+      "expectedDecision": "Choose a fixed spherical-triangle preset or the latitude loop, vary colatitude (for latitude loops) and scrub progress around the loop, and commit to a holonomy prediction before revealing it.",
+      "invariant": "On the unit sphere, holonomy turn angle modulo 2*pi equals the enclosed area: alpha + beta + gamma - pi for geodesic triangle presets and 2*pi*(1 - cos(theta)) for latitude circles of colatitude theta.",
       "independentCheck": "scripts/test-holonomy-sphere.mjs"
     },
     {
