@@ -1,24 +1,28 @@
 {
   "topic": "quantum-groups",
   "title": "Quantum groups",
-  "hero": "<section class=\"hero\">\n  <h1>Quantum groups</h1>\n  <p class=\"sub\">Deform the universal enveloping algebra $U(\\mathfrak{g})$ by a single parameter $q$ and the cocommutativity of group multiplication breaks: tensor products of representations no longer commute, but they almost do, witnessed by an $R$-matrix that satisfies the Yang–Baxter equation. The shadow of that single failure of symmetry runs through knot polynomials, integrable lattice models, and categorification.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Quantum groups</h1>\n  <p class=\"sub\">Is there a deformation of the group of $2\\times2$ matrices? The group itself cannot be deformed, but a certain algebra attached to it can. The result depends on a number $q$, and for $q=1$ we get the old algebra back. For other $q$ the two factors of a tensor product can no longer be exchanged in the obvious way. The right way to exchange them gives polynomials that tell knots apart.</p>\n</section>",
   "sections": [
     {
       "id": "hopf",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hopf\">\n<h2>1. Hopf algebras</h2>\n<p>A <strong>Hopf algebra</strong> $(H,m,\\eta,\\Delta,\\varepsilon,S)$ over a field $k$ has five structure maps:</p>\n<table class=\"plain\">\n  <thead><tr><th>Map</th><th>Type</th><th>Role</th></tr></thead>\n  <tbody>\n    <tr><td>$m\\colon H\\otimes H\\to H$</td><td>multiplication</td><td>associative</td></tr>\n    <tr><td>$\\eta\\colon k\\to H$</td><td>unit</td><td>$\\eta(1)=1_H$</td></tr>\n    <tr><td>$\\Delta\\colon H\\to H\\otimes H$</td><td>comultiplication</td><td>coassociative</td></tr>\n    <tr><td>$\\varepsilon\\colon H\\to k$</td><td>counit</td><td>$(\\varepsilon\\otimes\\mathrm{id})\\Delta=(\\mathrm{id}\\otimes\\varepsilon)\\Delta=\\mathrm{id}$</td></tr>\n    <tr><td>$S\\colon H\\to H$</td><td>antipode</td><td>convolution-inverse of $\\mathrm{id}$</td></tr>\n  </tbody>\n</table>\n<p>Bialgebra axioms force $\\Delta$ and $\\varepsilon$ to be algebra homomorphisms. The antipode is the unique map satisfying $m\\circ(S\\otimes\\mathrm{id})\\circ\\Delta = m\\circ(\\mathrm{id}\\otimes S)\\circ\\Delta = \\eta\\circ\\varepsilon$ — by abstract nonsense this forces $S$ to be an algebra <em>anti</em>-homomorphism.</p>\n\n<h3>Two prototypes</h3>\n<p>For a finite group $G$, the <strong>group algebra</strong> $\\mathbb{C}[G]$ is a Hopf algebra with</p>\n<p>$$\\Delta(g)=g\\otimes g,\\qquad \\varepsilon(g)=1,\\qquad S(g)=g^{-1}\\quad (g\\in G).$$</p>\n<p>It is cocommutative ($\\tau\\circ\\Delta=\\Delta$, where $\\tau$ is the flip). For a Lie algebra $\\mathfrak{g}$, the <strong>universal enveloping algebra</strong> $U(\\mathfrak{g})$ is also Hopf with</p>\n<p>$$\\Delta(x)=x\\otimes 1+1\\otimes x,\\qquad \\varepsilon(x)=0,\\qquad S(x)=-x\\quad (x\\in\\mathfrak{g}),$$</p>\n<p>extended as algebra maps. Both are cocommutative — quantization will break this.</p>\n\n"
+          "html": "<section id=\"hopf\">\n<h2>1. An algebra that remembers its group</h2>\n<p>Let $G$ be a finite group. Its <a href=\"./representation-theory.html#def\">representations</a> are the modules of the algebra $\\mathbb C[G]$, whose elements are sums $\\sum a_g\\,g$ with <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> $a_g$. But representations of $G$ can do more than modules of any algebra. We can form <a href=\"./representation-theory.html#tensor-dual\">tensor products</a>, by the rule $g(x\\otimes y)=gx\\otimes gy$. There is a trivial representation, with $gx=x$. And there is a dual, for which we need $g^{-1}$.</p>\n<p>These three rules are three linear maps on $H=\\mathbb C[G]$: <p style=\"text-align:center\">$\\displaystyle \\Delta(g)=g\\otimes g,\\qquad\\varepsilon(g)=1,\\qquad S(g)=g^{-1}\\qquad(g\\in G).$</p> They are called <strong>comultiplication</strong>, <strong>counit</strong> and <strong>antipode</strong>.</p>\n<p>Take the group with two elements $1$ and $s$, where $s^2=1$. An element of $H$ is $h=a+bs$. We write an element of $H\\otimes H$ as a table with its four coefficients.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quantum-groups-hopf-axioms-inspector",
+          "slug": "strand-planes",
           "params": {
-            "widgetId": "hopf-axioms",
-            "title": "Hopf axiom inspector",
-            "hint": "pick an axiom; see the commutative square it asserts",
-            "bodyMarkup": "  <div class=\"row\">\n    <button data-ax=\"assoc\" class=\"active\">associativity</button>\n    <button data-ax=\"coassoc\">coassociativity</button>\n    <button data-ax=\"bialg\">$\\Delta$ is an algebra map</button>\n    <button data-ax=\"antipode\">antipode</button>\n  </div>\n  <svg id=\"hopf-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\" aria-label=\"Hopf algebra commutative diagram\"></svg>\n  <div class=\"readout\" id=\"hopf-out\"></div>",
-            "bodyScript": "  const svg = document.querySelector(\"#hopf-svg\");\n  const out = document.querySelector(\"#hopf-out\");\n  if(!svg || !out) return;\n  const buttons = document.querySelectorAll(\"#hopf-axioms button[data-ax]\");\n  const diagrams = {\n    assoc: {\n      nodes: [\n        {x:120,y:50,label:\"H⊗H⊗H\"},\n        {x:580,y:50,label:\"H⊗H\"},\n        {x:120,y:170,label:\"H⊗H\"},\n        {x:580,y:170,label:\"H\"}\n      ],\n      arrows: [\n        {a:0,b:1,label:\"m⊗id\"},\n        {a:0,b:2,label:\"id⊗m\"},\n        {a:1,b:3,label:\"m\"},\n        {a:2,b:3,label:\"m\"}\n      ],\n      caption: \"Associativity: m∘(m⊗id) = m∘(id⊗m).  The multiplication square commutes.\"\n    },\n    coassoc: {\n      nodes: [\n        {x:120,y:50,label:\"H\"},\n        {x:580,y:50,label:\"H⊗H\"},\n        {x:120,y:170,label:\"H⊗H\"},\n        {x:580,y:170,label:\"H⊗H⊗H\"}\n      ],\n      arrows: [\n        {a:0,b:1,label:\"Δ\"},\n        {a:0,b:2,label:\"Δ\"},\n        {a:1,b:3,label:\"id⊗Δ\"},\n        {a:2,b:3,label:\"Δ⊗id\"}\n      ],\n      caption: \"Coassociativity: (id⊗Δ)∘Δ = (Δ⊗id)∘Δ.  Comultiplication is unambiguous up to triple-tensor.\"\n    },\n    bialg: {\n      nodes: [\n        {x:120,y:50,label:\"H⊗H\"},\n        {x:580,y:50,label:\"H\"},\n        {x:120,y:170,label:\"H⊗H⊗H⊗H\"},\n        {x:580,y:170,label:\"H⊗H\"}\n      ],\n      arrows: [\n        {a:0,b:1,label:\"m\"},\n        {a:0,b:2,label:\"Δ⊗Δ\"},\n        {a:2,b:3,label:\"id⊗τ⊗id ; m⊗m\"},\n        {a:1,b:3,label:\"Δ\"}\n      ],\n      caption: \"Bialgebra compatibility: Δ(ab) = Δ(a)Δ(b).  The flip τ is the only obstruction to cocommutativity.\"\n    },\n    antipode: {\n      nodes: [\n        {x:120,y:50,label:\"H\"},\n        {x:350,y:50,label:\"H⊗H\"},\n        {x:580,y:50,label:\"H⊗H\"},\n        {x:580,y:170,label:\"H\"},\n        {x:120,y:170,label:\"k\"}\n      ],\n      arrows: [\n        {a:0,b:1,label:\"Δ\"},\n        {a:1,b:2,label:\"S⊗id\"},\n        {a:2,b:3,label:\"m\"},\n        {a:0,b:4,label:\"ε\"},\n        {a:4,b:3,label:\"η\"}\n      ],\n      caption: \"Antipode axiom: m∘(S⊗id)∘Δ = η∘ε.  S is convolution-inverse to id_H.\"\n    }\n  };\n  function render(key){\n    const d = diagrams[key];\n    svg.innerHTML = \"\";\n    d.nodes.forEach(n => {\n      const t = SVG(\"text\",{x:n.x,y:n.y,\"text-anchor\":\"middle\",\"font-size\":15,\"font-family\":\"ui-monospace,monospace\",fill:\"var(--ink)\"});\n      t.textContent = n.label;\n      svg.appendChild(t);\n    });\n    d.arrows.forEach((arr,i) => {\n      const a = d.nodes[arr.a], b = d.nodes[arr.b];\n      const color = [\"var(--blue)\",\"var(--yellow)\",\"var(--cyan)\",\"var(--violet)\",\"var(--green)\"][i%5];\n      drawArrow(svg, [a.x, a.y+8], [b.x, b.y-12], {color, label:arr.label, markerId:\"hopf-\"+key+\"-\"+i, curve: (a.y===b.y)?0:8, pad1:24, pad2:24});\n    });\n    out.textContent = d.caption;\n  }\n  buttons.forEach(btn => {\n    btn.addEventListener(\"click\", () => {\n      buttons.forEach(b => b.classList.remove(\"active\"));\n      btn.classList.add(\"active\");\n      render(btn.dataset.ax);\n    });\n  });\n  render(\"assoc\");"
+            "widgetId": "w-uq-copy",
+            "title": "When are the two tables equal?",
+            "hint": "choose $h=a+bs$; blue: the coefficients of $\\Delta(h)=a\\,1\\otimes1+b\\,s\\otimes s$; yellow: the coefficients of $h\\otimes h$",
+            "figure": "copy",
+            "controls": "<div class=\"row\"><label for=\"uq-a\">$a$</label><input id=\"uq-a\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"2\" aria-label=\"The number a\"><span id=\"uq-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"uq-b\">$b$</label><input id=\"uq-b\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"2\" aria-label=\"The number b\"><span id=\"uq-b-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -26,12 +30,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "hopf-axioms"
+          "type": "raw",
+          "html": "<p>So the group can be found again inside the algebra: it consists of all $h\\ne0$ with $\\Delta(h)=h\\otimes h$. The same is true for all finite groups.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Hopf algebra</strong> is an algebra $H$ with linear maps $\\Delta\\colon H\\to H\\otimes H$, $\\varepsilon\\colon H\\to\\mathbb C$ and $S\\colon H\\to H$. The maps $\\Delta$ and $\\varepsilon$ respect the multiplication. With $\\Delta(h)=\\sum h'\\otimes h''$ we have\n<ul><li>$(\\Delta\\otimes\\mathrm{id})\\Delta=(\\mathrm{id}\\otimes\\Delta)\\Delta$,</li>\n<li>$\\sum\\varepsilon(h')h''=h=\\sum h'\\varepsilon(h'')$,</li>\n<li>$\\sum S(h')h''=\\varepsilon(h)1=\\sum h'S(h'')$.</li></ul></div>\n<p>The second example is the algebra $U(\\mathfrak g)$ of a <a href=\"./lie-algebras.html#axioms\">Lie algebra</a> $\\mathfrak g$. It is generated by the elements of $\\mathfrak g$ with the relations $xy-yx=[x,y]$. Here <p style=\"text-align:center\">$\\displaystyle \\Delta(x)=x\\otimes1+1\\otimes x,\\qquad\\varepsilon(x)=0,\\qquad S(x)=-x\\qquad(x\\in\\mathfrak g).$</p> This is the product rule for derivatives: $x$ acts first on one factor, then on the other.</p>\n<p>In both examples $\\Delta(h)$ does not change if we exchange the two factors. So the exchange $x\\otimes y\\mapsto y\\otimes x$ is a map of modules. A <strong>quantum group</strong> is a Hopf algebra for which this fails, but in a controlled way.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\">A commutative algebra of functions on a group $G$ ($\\mathbb{C}[G]$ if $G$ is finite) is dual to the cocommutative $\\mathbb{C}[G]$: the Hopf structure is a single algebraic object that simultaneously sees the algebra of functions and the group operation. Quantum groups are the deformations where neither side is commutative anymore.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -40,15 +44,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./category-theory.html#cat\">Categories and morphisms</a></li>\n    <li><a href=\"./representation-theory.html#tensor-dual\">Tensor products and dual representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#uq-sl2\">Quantum groups</a> · Drinfeld–Jimbo $U_q(\\mathfrak{sl}_2)$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#uq-sl2\">Quantum groups</a> · The quantum group of $\\mathfrak{sl}_2$</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,17 +73,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"uq-sl2\">\n<h2>2. Drinfeld–Jimbo $U_q(\\mathfrak{sl}_2)$</h2>\n<p>Fix a nonzero $q\\in\\mathbb{C}$ with $q\\ne\\pm 1$. The <strong>quantized enveloping algebra</strong> $U_q(\\mathfrak{sl}_2)$ is generated by $E$, $F$, $K$, $K^{-1}$ subject to</p>\n<p>$$KK^{-1}=K^{-1}K=1,\\qquad KEK^{-1}=q^2 E,\\qquad KFK^{-1}=q^{-2} F,$$</p>\n<p>$$[E,F] \\;=\\; \\dfrac{K-K^{-1}}{q-q^{-1}}.$$</p>\n<p>The Hopf structure is determined by</p>\n<p>$$\\Delta(K)=K\\otimes K,\\qquad \\Delta(E)=E\\otimes 1+K\\otimes E,\\qquad \\Delta(F)=F\\otimes K^{-1}+1\\otimes F,$$</p>\n<p>$$S(K)=K^{-1},\\quad S(E)=-K^{-1}E,\\quad S(F)=-FK,\\quad \\varepsilon(K)=1,\\;\\varepsilon(E)=\\varepsilon(F)=0.$$</p>\n\n<h3>Why this is a deformation</h3>\n<p>Set $K=q^H$ formally and expand in $\\hbar=\\log q$:</p>\n<p>$$KEK^{-1}=q^2 E \\;\\Rightarrow\\; (1+\\hbar H+\\cdots)E(1-\\hbar H+\\cdots) = (1+2\\hbar+\\cdots)E,$$</p>\n<p>which to first order is $[H,E]=2E$. Similarly $[E,F] = (K-K^{-1})/(q-q^{-1}) \\to H$ in the limit. So $U_q(\\mathfrak{sl}_2)\\rightsquigarrow U(\\mathfrak{sl}_2)$ as $q\\to 1$ — a smooth deformation of the classical relations.</p>\n\n"
+          "html": "<section id=\"uq-sl2\">\n<h2>2. The first quantum group</h2>\n<p>The Lie algebra $\\mathfrak{sl}_2$ has a <a href=\"./lie-algebras.html#sl2-roots\">basis</a> $E,F,H$ with $[H,E]=2E$, $[H,F]=-2F$ and $[E,F]=H$. We replace $H$ by an element $K$, which we should think of as $q^H$.</p>\n<div class=\"ok\"><strong>Definition (Vladimir Drinfeld, Michio Jimbo 1985).</strong> Let $q\\ne0,1,-1$ be a complex number. The algebra $U_q(\\mathfrak{sl}_2)$ has the generators $E,F,K,K^{-1}$ and the relations <p style=\"text-align:center\">$\\displaystyle KEK^{-1}=q^2E,\\qquad KFK^{-1}=q^{-2}F,\\qquad EF-FE=\\frac{K-K^{-1}}{q-q^{-1}} .$</p> Its comultiplication is <p style=\"text-align:center\">$\\displaystyle \\Delta(K)=K\\otimes K,\\quad\\Delta(E)=E\\otimes1+K\\otimes E,\\quad\\Delta(F)=F\\otimes K^{-1}+1\\otimes F .$</p></div>\n<p>If $q\\to1$ and $K=q^H$, then $\\frac{K-K^{-1}}{q-q^{-1}}\\to H$, and we get the old relations back. What do the modules look like? In them the whole numbers are replaced by the <strong>q-numbers</strong> <p style=\"text-align:center\">$\\displaystyle [m]=\\frac{q^m-q^{-m}}{q-q^{-1}}=q^{m-1}+q^{m-3}+\\dots+q^{1-m} .$</p></p>\n<p>The module $V_n$ has the basis $v_0,\\dots,v_n$ with <p style=\"text-align:center\">$\\displaystyle Kv_j=q^{n-2j}v_j,\\qquad Fv_j=[j+1]\\,v_{j+1},\\qquad Ev_j=[n-j+1]\\,v_{j-1} .$</p> At the ends $Fv_n=0$ and $Ev_0=0$. We choose $q$ on the unit circle, $q=\\cos t+i\\sin t$. Then the q-numbers are real.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quantum-groups-qsl2-deformation-slider",
+          "slug": "strand-planes",
           "params": {
-            "widgetId": "qsl2-deform",
-            "title": "$q$-deformation slider",
-            "hint": "watch $[E,F]$ interpolate between the quantum and classical bracket",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$q =$ <input type=\"range\" id=\"q-slider\" min=\"0.50\" max=\"1.50\" step=\"0.01\" value=\"1.20\"></label>\n    <span class=\"readout\" id=\"q-val\" style=\"display:inline-block;min-width:120px\"></span>\n  </div>\n  <svg id=\"qsl2-svg\" viewBox=\"0 0 700 220\" width=\"700\" height=\"220\" aria-label=\"quantum deformation of [E,F]\"></svg>\n  <div class=\"readout\" id=\"qsl2-out\"></div>",
-            "bodyScript": "  const svg = document.querySelector(\"#qsl2-svg\");\n  const out = document.querySelector(\"#qsl2-out\");\n  const slider = document.querySelector(\"#q-slider\");\n  const qval = document.querySelector(\"#q-val\");\n  if(!svg || !out || !slider) return;\n  const W = 700, H = 220;\n  const x0 = 60, x1 = W - 30;\n  const y0 = 30, y1 = H - 40;\n  function plot(q){\n    svg.innerHTML = \"\";\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:y1,x2:x1,y2:y1,stroke:\"var(--line)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:y0,x2:x0,y2:y1,stroke:\"var(--line)\",\"stroke-width\":1}));\n    // baseline H = log eigenvalue (n=1..6)\n    const ns = [1,2,3,4,5,6];\n    const xs = ns.map((n,i) => x0 + (i+0.5)*((x1-x0)/ns.length));\n    // classical: [E,F] eigenvalue on a weight-n vector is n\n    // quantum: [n]_q = (q^n - q^(-n))/(q - q^(-1))\n    const qbr = (n) => {\n      if(Math.abs(q-1) < 1e-6) return n;\n      return (Math.pow(q,n) - Math.pow(q,-n)) / (q - 1/q);\n    };\n    const classicals = ns;\n    const quantums = ns.map(qbr);\n    const allVals = [...classicals, ...quantums];\n    const ymax = Math.max(...allVals.map(Math.abs)) * 1.2 + 0.5;\n    const ymin = -1;\n    function yOf(v){ return y1 - (v - ymin) / (ymax - ymin) * (y1 - y0); }\n    // x-axis labels\n    ns.forEach((n,i) => {\n      const t = SVG(\"text\",{x:xs[i],y:y1+18,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n      t.textContent = \"n=\"+n;\n      svg.appendChild(t);\n    });\n    // y-axis label\n    const ylab = SVG(\"text\",{x:30,y:y0+12,\"font-size\":12,fill:\"var(--mute)\"});\n    ylab.textContent = \"eigval\";\n    svg.appendChild(ylab);\n    // bars: classical (yellow) and quantum (cyan)\n    const barW = (x1-x0)/ns.length * 0.32;\n    classicals.forEach((v,i) => {\n      const yc = yOf(v);\n      svg.appendChild(SVG(\"rect\",{x:xs[i]-barW-2, y:Math.min(yc,yOf(0)), width:barW, height:Math.abs(yc-yOf(0)),\n        fill:\"var(--yellow)\", opacity:0.8}));\n    });\n    quantums.forEach((v,i) => {\n      const yc = yOf(v);\n      svg.appendChild(SVG(\"rect\",{x:xs[i]+2, y:Math.min(yc,yOf(0)), width:barW, height:Math.abs(yc-yOf(0)),\n        fill:\"var(--cyan)\", opacity:0.8}));\n    });\n    // legend\n    const lg = SVG(\"g\",{transform:\"translate(\" + (x1-180) + \", \" + (y0+10) + \")\"});\n    lg.appendChild(SVG(\"rect\",{x:0,y:0,width:14,height:10,fill:\"var(--yellow)\"}));\n    const t1 = SVG(\"text\",{x:20,y:9,\"font-size\":12,fill:\"var(--ink)\"});\n    t1.textContent = \"classical n\";\n    lg.appendChild(t1);\n    lg.appendChild(SVG(\"rect\",{x:0,y:18,width:14,height:10,fill:\"var(--cyan)\"}));\n    const t2 = SVG(\"text\",{x:20,y:27,\"font-size\":12,fill:\"var(--ink)\"});\n    t2.textContent = \"quantum [n]_q\";\n    lg.appendChild(t2);\n    svg.appendChild(lg);\n    // axes baseline at zero\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:yOf(0),x2:x1,y2:yOf(0),stroke:\"var(--mute)\",\"stroke-width\":0.7,\"stroke-dasharray\":\"3 3\"}));\n  }\n  function update(){\n    const q = parseFloat(slider.value);\n    qval.textContent = \"q = \" + q.toFixed(2);\n    plot(q);\n    const dist = Math.abs(q - 1);\n    let msg = \"[E,F] acts on the weight-n vector by [n]_q = (q^n-q^(-n))/(q-q^(-1));\";\n    if(dist < 0.02) msg += \"\\nat q=1 this collapses to n — the classical eigenvalue of H.\";\n    else msg += `\\nat q=${q.toFixed(2)} the spacing q-deforms but stays positive integer at n=1.`;\n    out.textContent = msg;\n  }\n  slider.addEventListener(\"input\", update);\n  update();"
+            "widgetId": "w-uq-ladder",
+            "title": "When does a ladder break?",
+            "hint": "choose $n$ and the angle $t$ of $q$; blue: the arrows of $F$ with their numbers; yellow: the arrows of $E$; an arrow with the number $0$ (pink) disappears",
+            "figure": "ladder",
+            "controls": "<div class=\"row\"><label for=\"uq-n\">$n$</label><input id=\"uq-n\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number n\"><span id=\"uq-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"uq-k\">$t$</label><input id=\"uq-k\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"1\" aria-label=\"The angle of q\"><span id=\"uq-k-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -75,24 +95,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "qsl2-deform"
+          "type": "raw",
+          "html": "<p>As long as no number is $0$, we can go from each $v_j$ to every other. So $V_n$ is irreducible: it contains no smaller module, except $0$. If an arrow is missing, a part of the ladder is a module of its own.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Suppose that $q$ is not a root of unity, that is, $q^k\\ne1$ for all $k\\ge1$. Then the $V_n$ with $n=0,1,2,\\dots$ are the irreducible modules of finite dimension on which the eigenvalues of $K$ are powers of $q$ with whole exponents. All modules of this kind are direct sums of them.</div>\n<p>So there are two ways to leave the deformation. For $q\\to1$ nothing dramatic happens: the arrows get their old numbers $1,2,3,\\dots$ At a root of unity the modules break, however close to $1$ it may be. This second case is not a defect. We use it in section 6.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#axioms\">Lie algebras — axioms and matrix examples</a></li>\n    <li><a href=\"./lie-algebras.html#sl2-roots\">Lie algebras — $\\mathfrak{sl}_2$-triples and weights</a></li>\n    <li><a href=\"./category-theory.html#cat\">Category theory — categories and morphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#reps\">Quantum groups</a> · Representations and crystal bases</div>\n    <div><a href=\"./quantum-groups.html#r-matrix\">Quantum groups</a> · Universal $R$-matrix and Yang–Baxter</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -101,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#axioms\">Axioms and matrix examples</a></li>\n    <li><a href=\"./lie-algebras.html#sl2-roots\">$\\mathfrak{sl}_2$-triples, root spaces, weights</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#reps\">Quantum groups</a> · Crystals and tensor products</div>\n    <div><a href=\"./quantum-groups.html#r-matrix\">Quantum groups</a> · R-matrices and the Yang–Baxter equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -110,17 +138,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"r-matrix\">\n<h2>3. The universal $R$-matrix and Yang–Baxter</h2>\n<p>$U_q(\\mathfrak{g})$ is <strong>quasitriangular</strong>: there is an invertible element $R\\in U_q(\\mathfrak{g})\\widehat\\otimes U_q(\\mathfrak{g})$ — the <em>universal $R$-matrix</em> — that intertwines the comultiplication with its opposite,</p>\n<p>$$\\Delta^{op}(x) \\;=\\; R\\,\\Delta(x)\\,R^{-1}\\qquad\\text{for all }x\\in U_q(\\mathfrak{g}),$$</p>\n<p>and satisfies the <strong>Yang–Baxter equation</strong></p>\n<p>$$R_{12}\\,R_{13}\\,R_{23} \\;=\\; R_{23}\\,R_{13}\\,R_{12} \\quad\\text{in } U_q(\\mathfrak{g})^{\\otimes 3}.$$</p>\n<p>Here $R_{ij}$ is $R$ inserted in the $i$-th and $j$-th tensor slots and identity elsewhere. For $U_q(\\mathfrak{sl}_2)$ on $V_1\\otimes V_1$ (with $V_1$ the 2-dimensional standard rep) the matrix in the basis $\\{v\\otimes v, v\\otimes w, w\\otimes v, w\\otimes w\\}$ reads</p>\n<p>$$R \\;=\\; \\begin{pmatrix} q & 0 & 0 & 0 \\\\ 0 & 1 & q-q^{-1} & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & q \\end{pmatrix}.$$</p>\n\n<h3>Geometric meaning: the third Reidemeister move</h3>\n<p>Read each $R_{ij}$ as a positive crossing of strands $i$ and $j$. The Yang–Baxter relation is then exactly Reidemeister III, the move that allows sliding a strand across a crossing. So $R$ furnishes a representation of the braid group $B_n$ on $V^{\\otimes n}$.</p>\n\n"
+          "html": "<section id=\"r-matrix\">\n<h2>3. How to exchange two factors</h2>\n<p>Let $V=V_1$ with the basis $v=v_0$, $w=v_1$. The map $x\\otimes y\\mapsto y\\otimes x$ on $V\\otimes V$ does not commute with $F$: we have <p style=\"text-align:center\">$\\displaystyle F(v\\otimes w)=q\\,w\\otimes w,\\qquad F(w\\otimes v)=w\\otimes w .$</p> There is a better map $R$: <p style=\"text-align:center\">$\\displaystyle \\begin{aligned}R(v\\otimes v)&=q\\,v\\otimes v,&R(w\\otimes w)&=q\\,w\\otimes w,\\\\R(w\\otimes v)&=v\\otimes w,&R(v\\otimes w)&=w\\otimes v+(q-q^{-1})\\,v\\otimes w .\\end{aligned}$</p> It commutes with $E$, $F$ and $K$. For $q=1$ it is the simple exchange. But $R^2$ is not the identity: exchanging twice does not lead back to the start.</p>\n<p>On $V\\otimes V\\otimes V$ we write $R_1$ for $R$ on the first two factors, and $R_2$ for $R$ on the last two. We draw them as crossings of strands. In the figure $q=2$, so $q-q^{-1}=\\frac32$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quantum-groups-yang-baxter-reidemeister",
+          "slug": "strand-planes",
           "params": {
-            "widgetId": "ybe-vis",
-            "title": "Yang–Baxter as Reidemeister III",
-            "hint": "flip the side: both sides equal $R_{12}R_{13}R_{23} = R_{23}R_{13}R_{12}$",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ybe-left\" class=\"active\">left side: $R_{12}R_{13}R_{23}$</button>\n    <button id=\"ybe-right\">right side: $R_{23}R_{13}R_{12}$</button>\n  </div>\n  <svg id=\"ybe-svg\" viewBox=\"0 0 600 260\" width=\"600\" height=\"260\" aria-label=\"Yang-Baxter braid diagram\"></svg>\n  <div class=\"readout\" id=\"ybe-out\"></div>",
-            "bodyScript": "  const svg = document.querySelector(\"#ybe-svg\");\n  const out = document.querySelector(\"#ybe-out\");\n  const bL = document.querySelector(\"#ybe-left\");\n  const bR = document.querySelector(\"#ybe-right\");\n  if(!svg || !out) return;\n  const W = 600, H = 260;\n  const lanes = [120, 300, 480];\n  const colors = [\"var(--cyan)\",\"var(--yellow)\",\"var(--pink)\"];\n  // crossing helper: strand a goes over strand b at vertical center y\n  function crossing(svg, xa, xb, y, h, over, color1, color2){\n    // strand from (xa, y - h/2) -> (xb, y + h/2): goes over if `over`\n    // strand from (xb, y - h/2) -> (xa, y + h/2): goes under if `over`\n    const ya = y - h/2, yb = y + h/2;\n    const drawStrand = (x1,x2,col,under) => {\n      const path = SVG(\"path\",{\n        d: `M${x1} ${ya} C ${x1} ${y}, ${x2} ${y}, ${x2} ${yb}`,\n        fill:\"none\", stroke: col, \"stroke-width\":4, \"stroke-linecap\":\"round\"\n      });\n      if(under){\n        // gap effect: draw a thicker bg first\n        const bg = SVG(\"path\",{\n          d: `M${x1} ${ya} C ${x1} ${y}, ${x2} ${y}, ${x2} ${yb}`,\n          fill:\"none\", stroke: \"var(--panel)\", \"stroke-width\":10\n        });\n        svg.appendChild(bg);\n      }\n      svg.appendChild(path);\n    };\n    // first draw the under strand fully, then over with gap\n    if(over){\n      // strand b -> a is over; strand a -> b is under\n      drawStrand(xa, xb, color1, true);\n      drawStrand(xb, xa, color2, false);\n    } else {\n      drawStrand(xb, xa, color2, true);\n      drawStrand(xa, xb, color1, false);\n    }\n  }\n  function straight(svg, x, y1, y2, color){\n    svg.appendChild(SVG(\"line\",{x1:x,y1:y1,x2:x,y2:y2,stroke:color,\"stroke-width\":4,\"stroke-linecap\":\"round\"}));\n  }\n  function render(side){\n    svg.innerHTML = \"\";\n    // top labels\n    [0,1,2].forEach(i => {\n      const t = SVG(\"text\",{x:lanes[i],y:18,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--mute)\"});\n      t.textContent = \"V\"+(i+1);\n      svg.appendChild(t);\n    });\n    // three crossings stacked vertically\n    // left side: R12 (between lane 0 and 1), R13 (between lane 0 and 2), R23 (between lane 1 and 2)\n    // right side: R23, R13, R12\n    const yTop = 40, h = 60;\n    let crossings;\n    if(side === \"L\"){\n      crossings = [\n        {a:0,b:1, y:yTop+h/2, label:\"R₁₂\"},\n        {a:0,b:2, y:yTop+h+h/2, label:\"R₁₃\"},\n        {a:1,b:2, y:yTop+2*h+h/2, label:\"R₂₃\"}\n      ];\n    } else {\n      crossings = [\n        {a:1,b:2, y:yTop+h/2, label:\"R₂₃\"},\n        {a:0,b:2, y:yTop+h+h/2, label:\"R₁₃\"},\n        {a:0,b:1, y:yTop+2*h+h/2, label:\"R₁₂\"}\n      ];\n    }\n    // We need to track strand color through the diagram.  We'll permute colors\n    // at each crossing.  Initial strand colors:\n    let strands = [colors[0], colors[1], colors[2]];\n    // Draw straight passing strands above the first crossing\n    for(let i=0;i<3;i++){\n      straight(svg, lanes[i], yTop, yTop+h-1, strands[i]);\n    }\n    // Wait — instead, render each crossing as a self-contained box with three lanes.\n    // We split each crossing into a box of height h centered at .y.\n    svg.innerHTML = \"\";\n    // re-render labels\n    [0,1,2].forEach(i => {\n      const t = SVG(\"text\",{x:lanes[i],y:18,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--mute)\"});\n      t.textContent = \"V\"+(i+1);\n      svg.appendChild(t);\n    });\n    let curColors = [colors[0], colors[1], colors[2]];\n    for(let k=0;k<crossings.length;k++){\n      const c = crossings[k];\n      const yMid = c.y;\n      const yA = yMid - h/2, yB = yMid + h/2;\n      // identify which lanes are crossing and which is straight\n      const passLanes = [0,1,2].filter(i => i !== c.a && i !== c.b);\n      // draw straight strands\n      passLanes.forEach(i => straight(svg, lanes[i], yA, yB, curColors[i]));\n      // draw crossing on c.a / c.b\n      crossing(svg, lanes[c.a], lanes[c.b], yMid, h, true, curColors[c.a], curColors[c.b]);\n      // swap colors\n      const tmp = curColors[c.a];\n      curColors[c.a] = curColors[c.b];\n      curColors[c.b] = tmp;\n      // label on the right\n      const lab = SVG(\"text\",{x:W-30,y:yMid+4,\"text-anchor\":\"end\",\"font-size\":13,fill:\"var(--mute)\"});\n      lab.textContent = c.label;\n      svg.appendChild(lab);\n    }\n    // bottom labels (final permutation)\n    [0,1,2].forEach(i => {\n      const t = SVG(\"text\",{x:lanes[i],y:H-8,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--mute)\"});\n      t.textContent = (curColors[i] === colors[0]) ? \"V1\" : (curColors[i] === colors[1]) ? \"V2\" : \"V3\";\n      svg.appendChild(t);\n    });\n    out.textContent = (side === \"L\"\n      ? \"Left side: R12 then R13 then R23 — strand 1 weaves first.\"\n      : \"Right side: R23 then R13 then R12 — strand 3 weaves first.\")\n      + \"\\nBoth produce the permutation (1 2 3) → (3 2 1) and equal operators.  Yang–Baxter says the two stacks of crossings are isotopic.\";\n  }\n  bL.addEventListener(\"click\", () => { bL.classList.add(\"active\"); bR.classList.remove(\"active\"); render(\"L\"); });\n  bR.addEventListener(\"click\", () => { bR.classList.add(\"active\"); bL.classList.remove(\"active\"); render(\"R\"); });\n  render(\"L\");"
+            "widgetId": "w-uq-strands",
+            "title": "When are two braids the same operator?",
+            "hint": "add crossings from top to bottom; each crossing is $R_1$, $R_2$ or an inverse; the text shows what happens to $v\\otimes w\\otimes w$; equal operators are compared on all $8$ basis vectors",
+            "figure": "strands",
+            "controls": "<div class=\"row\" id=\"uq-s\" role=\"group\" aria-label=\"Add a crossing\"><span class=\"small\">add</span><button type=\"button\" data-v=\"1+\">$R_1$</button><button type=\"button\" data-v=\"2+\">$R_2$</button><button type=\"button\" data-v=\"1-\">$R_1^{-1}$</button><button type=\"button\" data-v=\"2-\">$R_2^{-1}$</button></div><div class=\"row\" id=\"uq-c\" role=\"group\" aria-label=\"Remove\"><button type=\"button\" data-v=\"c\">remove the last one</button></div>"
           }
         },
         {
@@ -128,12 +160,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "ybe-vis"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> $R_1R_2R_1=R_2R_1R_2$. This is the <strong>equation of Yang and Baxter</strong>.</div>\n<p>In the picture we may move the middle strand from one side of a crossing to the other. It is one of the moves that do not change a knot. So the operator depends only on the braid, not on how we draw it.</p>\n<p>Such an operator exists for any two modules $V,W$ of finite dimension (of the kind in section 2). It is a map of modules $V\\otimes W\\to W\\otimes V$. Drinfeld found the reason: one element $\\mathcal R$ gives all of them at once. It satisfies <p style=\"text-align:center\">$\\displaystyle \\mathcal R\\,\\Delta(h)=\\Delta^{\\mathrm{op}}(h)\\,\\mathcal R\\qquad\\text{for all }h,$</p> where $\\Delta^{\\mathrm{op}}$ is $\\Delta$ with the two factors exchanged. (It is an infinite sum, so it lies in a completion of $U_q\\otimes U_q$.)</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\">When $q=1$ the formula $R = q\\,P_+ + q^{-1}P_- + (q-q^{-1})\\,(\\text{off-diag})$ collapses to the identity flip — symmetric monoidal, no braiding. The $R$-matrix is exactly the obstruction to symmetric, and that obstruction is what makes knot invariants nontrivial.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -142,11 +174,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#knots\">Quantum groups</a> · Reshetikhin–Turaev knot invariants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#knots\">Quantum groups</a> · Knot invariants from quantum groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -155,17 +195,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reps\">\n<h2>4. Representations and crystal bases</h2>\n<p>Over generic $q$ (i.e. $q$ not a root of unity), finite-dimensional <em>type-1</em> $U_q(\\mathfrak{sl}_2)$-modules look classical: the irreducibles $V_n$ for $n\\in\\mathbb{Z}_{\\ge 0}$ have dimension $n+1$ with weight basis $\\{v_n, v_{n-2}, \\dots, v_{-n}\\}$, where</p>\n<p>$$Kv_k = q^k v_k,\\qquad Ev_k = [\\,(n+k)/2 + 1\\,]_q\\, v_{k+2},\\qquad Fv_k = [\\,(n-k)/2 + 1\\,]_q\\, v_{k-2},$$</p>\n<p>and $[m]_q = (q^m - q^{-m})/(q-q^{-1})$ is the <em>$q$-integer</em>. Tensor products decompose by a quantum Clebsch–Gordan rule</p>\n<p>$$V_m \\otimes V_n \\;\\cong\\; \\bigoplus_{k=0}^{\\min(m,n)} V_{\\,m+n-2k}.$$</p>\n\n<h3>Crystals — the $q\\to 0$ shadow</h3>\n<p>Kashiwara's crystal basis $B(V_n)$ for $V_n$ is the set $\\{v_n, v_{n-2}, \\dots, v_{-n}\\}$ regarded as the vertices of a coloured graph with one $F$-arrow between consecutive weight vectors. Tensor products of crystals are computed by an explicit combinatorial rule on pairs of arrow strings: irreducible components match irreducible factors of the quantum tensor product.</p>\n\n"
+          "html": "<section id=\"reps\">\n<h2>4. Hooks in a grid</h2>\n<p>What is inside $V_m\\otimes V_n$? For $q=1$ this is a classical question. Its answer stays the same for all $q$ that are not roots of unity. There is a limit $q\\to0$ in which the answer can be drawn.</p>\n<p>In this limit, with a suitable basis, the operator $F$ does something very simple: it takes each basis vector to another one or to $0$. So each module becomes a drawing with points and arrows. Masaki Kashiwara called it a <strong>crystal</strong>. The crystal of $V_n$ is a string with $n+1$ points.</p>\n<p>For a tensor product the points are pairs $(i,j)$ with $0\\le i\\le m$ and $0\\le j\\le n$. The rule for the arrow is: if $m-i\\gt j$, go to $(i+1,j)$. If not, go to $(i,j+1)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quantum-groups-crystal-tensor-product",
+          "slug": "strand-planes",
           "params": {
-            "widgetId": "crystal-vis",
-            "title": "Crystal-graph tensor product for $\\mathfrak{sl}_2$",
-            "hint": "pick highest weights — see $V_m\\otimes V_n$ decompose into a sum of crystals",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$m =$ <input type=\"number\" id=\"cr-m\" min=\"1\" max=\"5\" value=\"2\" style=\"width:60px\"></label>\n    <label>$n =$ <input type=\"number\" id=\"cr-n\" min=\"1\" max=\"5\" value=\"3\" style=\"width:60px\"></label>\n  </div>\n  <svg id=\"crystal-svg\" viewBox=\"0 0 700 240\" width=\"700\" height=\"240\" aria-label=\"crystal graph decomposition\"></svg>\n  <div class=\"readout\" id=\"crystal-out\"></div>",
-            "bodyScript": "  const svg = document.querySelector(\"#crystal-svg\");\n  const out = document.querySelector(\"#crystal-out\");\n  const inM = document.querySelector(\"#cr-m\");\n  const inN = document.querySelector(\"#cr-n\");\n  if(!svg || !out) return;\n  function render(){\n    const m = Math.max(1, Math.min(5, parseInt(inM.value)||2));\n    const n = Math.max(1, Math.min(5, parseInt(inN.value)||3));\n    svg.innerHTML = \"\";\n    // decomposition: V_{m+n}, V_{m+n-2}, ..., V_{|m-n|}\n    const components = [];\n    for(let k=Math.abs(m-n); k<=m+n; k+=2) components.push(k);\n    components.reverse(); // largest first\n    // layout: each component as a horizontal row of dots with arrows\n    const padX = 60, rowH = 40;\n    const yStart = 30;\n    const maxNodes = m+n+1;\n    const dx = (700 - 2*padX) / maxNodes;\n    components.forEach((d, i) => {\n      const y = yStart + i*rowH;\n      const numNodes = d+1;\n      const xStart = padX + ((maxNodes - numNodes)/2) * dx;\n      // arrows\n      for(let j=0;j<numNodes-1;j++){\n        const x1 = xStart + j*dx;\n        const x2 = xStart + (j+1)*dx;\n        drawArrow(svg, [x1,y], [x2,y], {color:\"var(--cyan)\", markerId:\"cr-\"+i+\"-\"+j, pad1:8, pad2:10});\n      }\n      // nodes\n      for(let j=0;j<numNodes;j++){\n        const x = xStart + j*dx;\n        svg.appendChild(SVG(\"circle\",{cx:x,cy:y,r:6,fill:\"var(--yellow)\",stroke:\"var(--ink)\",\"stroke-width\":1}));\n      }\n      // label on left\n      const lab = SVG(\"text\",{x:padX-10, y:y+4, \"text-anchor\":\"end\",\"font-size\":13,fill:\"var(--ink)\"});\n      lab.textContent = \"V_\" + d;\n      svg.appendChild(lab);\n    });\n    out.textContent = `V_${m} ⊗ V_${n}  =  ${components.map(d => \"V_\"+d).join(\"  ⊕  \")}\\n` +\n                      `dimensions: ${(m+1)}·${(n+1)} = ${(m+1)*(n+1)} = ` +\n                      components.map(d => d+1).join(\" + \");\n  }\n  inM.addEventListener(\"input\", render);\n  inN.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-uq-crystal",
+            "title": "Which modules are inside a tensor product?",
+            "hint": "choose $m$ and $n$; across: $i$; down: $j$; each color is one string, which starts at its large point",
+            "figure": "crystal",
+            "controls": "<div class=\"row\"><label for=\"uq-m\">$m$</label><input id=\"uq-m\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The number m\"><span id=\"uq-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"uq-l\">$n$</label><input id=\"uq-l\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The number n\"><span id=\"uq-l-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -173,24 +217,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "crystal-vis"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Alfred Clebsch, Paul Gordan).</strong> For $q$ not a root of unity <p style=\"text-align:center\">$\\displaystyle V_m\\otimes V_n\\cong V_{m+n}\\oplus V_{m+n-2}\\oplus\\dots\\oplus V_{|m-n|} .$</p></div>\n<p>For every <a href=\"./lie-algebras.html#cartan-killing\">simple Lie algebra</a> $\\mathfrak g$ there is an algebra $U_q(\\mathfrak g)$, with one triple $E_i,F_i,K_i$ for each simple root. Its modules have crystals with arrows of several colors. The rule for tensor products is the same for each color. So one can decompose tensor products by following arrows.</p>\n<p>Kashiwara and George Lusztig found around 1990 that crystals come from a true basis of the modules. It exists for all $q$, also for $q=1$, but nobody had seen it before the deformation. If we multiply two of its elements, the coefficients of the product are positive in many important cases.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Lusztig's canonical basis</h3>\n<p>Lusztig constructed a distinguished $\\mathbb{Z}[q,q^{-1}]$-basis $\\mathbf{B}$ of the integral form of $U_q^-(\\mathfrak{g})$ that is</p>\n<ul>\n<li>bar-invariant: $\\overline q = q^{-1}$ fixes each basis element,</li>\n<li>has positive integer structure constants for multiplication and the bar involution,</li>\n<li>compatible with all highest-weight modules: each $V_\\lambda$ has a canonical basis subset of $\\mathbf{B}$.</li>\n</ul>\n<p>The positivity of these structure constants is a deep theorem; it was an early hint that there should be a categorification — vector-space dimensions whose Euler characteristic is the basis element. KLR algebras supply exactly such a categorification.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#cartan-killing\">Lie algebras — Cartan, Killing, semisimplicity</a></li>\n    <li><a href=\"./representation-theory.html#def\">Representation theory — group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#knots\">Quantum groups</a> · Reshetikhin–Turaev knot invariants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -199,7 +231,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#cartan-killing\">Cartan, Killing, and semisimplicity</a></li>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#knots\">Quantum groups</a> · Knot invariants from quantum groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -208,17 +260,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"knots\">\n<h2>5. Reshetikhin–Turaev knot invariants</h2>\n<p>A <strong>framed oriented tangle</strong> is a 1-manifold with boundary in $\\mathbb{R}^2\\times[0,1]$ whose endpoints lie on $\\mathbb{R}\\times\\{0,1\\}$. Reshetikhin and Turaev built a tensor functor</p>\n<p>$$F\\colon \\mathbf{Tang}_V \\;\\to\\; \\mathrm{Rep}\\bigl(U_q(\\mathfrak{g})\\bigr)$$</p>\n<p>from the category of $V$-labelled tangles to $U_q(\\mathfrak{g})$-modules. The functor is forced by three pieces of data:</p>\n<ul>\n<li><strong>Crossing</strong> $\\mapsto$ braiding $c_{V,V} = \\tau\\circ R_{V,V}$,</li>\n<li><strong>Cup / cap</strong> $\\mapsto$ evaluation / coevaluation on $V\\otimes V^*$ (rigid duality),</li>\n<li><strong>Framing twist</strong> $\\mapsto$ the ribbon element $\\theta$.</li>\n</ul>\n<p>For an oriented knot $K$ closed up to a 1-tangle from $\\mathbb{C}\\to\\mathbb{C}$, the functor returns a scalar — the <strong>quantum knot invariant</strong>:</p>\n<p>$$J_K(q) \\;=\\; F(K) \\;\\in\\; \\mathbb{Z}[q^{\\pm 1/2}].$$</p>\n\n<h3>Three families</h3>\n<table class=\"plain\">\n  <thead><tr><th>Quantum group</th><th>Representation</th><th>Polynomial</th></tr></thead>\n  <tbody>\n    <tr><td>$U_q(\\mathfrak{sl}_2)$</td><td>standard $V_1$</td><td>Jones $V_K(q)$</td></tr>\n    <tr><td>$U_q(\\mathfrak{sl}_n)$</td><td>standard $\\mathbb{C}^n$</td><td>HOMFLY $P_K(q,a)$ at $a=q^n$</td></tr>\n    <tr><td>$U_q(\\mathfrak{so}_n),\\,U_q(\\mathfrak{sp}_{2n})$</td><td>standard</td><td>Kauffman two-variable</td></tr>\n  </tbody>\n</table>\n\n"
+          "html": "<section id=\"knots\">\n<h2>5. From strands to knots</h2>\n<p>If we close a braid to a ring, we get a knot or several rings. To close an operator means to take a trace. The ordinary trace would change when we add a twist at the side. The right one is the <strong>quantum trace</strong>: first multiply by $K$ on each factor, then take the trace. For the identity of $V_n$ it gives $[n+1]$ in place of the dimension $n+1$.</p>\n<p>Take two strands with $n$ crossings. By section 4, $V\\otimes V=V_2\\oplus V_0$. On $V_2$ the operator $R$ is $q$, and on $V_0$ it is $-q^{-1}$. So the quantum trace of $R^n$ is $q^n[3]+(-1)^nq^{-n}$. We multiply by $q^{-2n}$, so that a simple twist does not count, and divide by $[2]$, the value of a ring that is not knotted: <p style=\"text-align:center\">$\\displaystyle J_n=q^{-2n}\\,\\frac{q^n[3]+(-1)^nq^{-n}}{[2]} .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quantum-groups-reshetikhin-turaev-knots",
+          "slug": "strand-planes",
           "params": {
-            "widgetId": "rt-vis",
-            "title": "Reshetikhin–Turaev on Hopf-link / trefoil",
-            "hint": "step through the assignment crossing $\\mapsto R$, cap $\\mapsto$ ev",
-            "bodyMarkup": "  <div class=\"row\">\n    <button data-knot=\"hopf\" class=\"active\">Hopf link</button>\n    <button data-knot=\"trefoil\">Trefoil $3_1$</button>\n    <button data-knot=\"unknot\">Unknot</button>\n  </div>\n  <svg id=\"rt-svg\" viewBox=\"0 0 600 280\" width=\"600\" height=\"280\" aria-label=\"knot diagram\"></svg>\n  <div class=\"readout\" id=\"rt-out\"></div>",
-            "bodyScript": "  const svg = document.querySelector(\"#rt-svg\");\n  const out = document.querySelector(\"#rt-out\");\n  if(!svg || !out) return;\n  const buttons = document.querySelectorAll(\"#rt-vis button[data-knot]\");\n  function arc(svg, x, y, r, start, end, color, ccw=false){\n    // draw arc from angle start to angle end (radians), centered at (x,y)\n    const x1 = x + r*Math.cos(start), y1 = y + r*Math.sin(start);\n    const x2 = x + r*Math.cos(end), y2 = y + r*Math.sin(end);\n    let large = (end - start) > Math.PI ? 1 : 0;\n    let sweep = ccw ? 0 : 1;\n    svg.appendChild(SVG(\"path\",{d:`M${x1} ${y1} A ${r} ${r} 0 ${large} ${sweep} ${x2} ${y2}`,\n      fill:\"none\",stroke:color,\"stroke-width\":4,\"stroke-linecap\":\"round\"}));\n  }\n  function strand(svg, x1, y1, x2, y2, color, withGap=false){\n    if(withGap){\n      svg.appendChild(SVG(\"line\",{x1,y1,x2,y2,stroke:\"var(--panel)\",\"stroke-width\":10}));\n    }\n    svg.appendChild(SVG(\"line\",{x1,y1,x2,y2,stroke:color,\"stroke-width\":4,\"stroke-linecap\":\"round\"}));\n  }\n  function curve(svg, x1, y1, cx1, cy1, cx2, cy2, x2, y2, color, withGap=false){\n    if(withGap){\n      svg.appendChild(SVG(\"path\",{d:`M${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`,\n        fill:\"none\", stroke:\"var(--panel)\",\"stroke-width\":10}));\n    }\n    svg.appendChild(SVG(\"path\",{d:`M${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`,\n      fill:\"none\", stroke:color, \"stroke-width\":4, \"stroke-linecap\":\"round\"}));\n  }\n  function render(knot){\n    svg.innerHTML = \"\";\n    const cyan = \"var(--cyan)\", yel = \"var(--yellow)\", pink = \"var(--pink)\";\n    if(knot === \"unknot\"){\n      // simple ellipse\n      svg.appendChild(SVG(\"ellipse\",{cx:300,cy:140,rx:120,ry:90,fill:\"none\",stroke:cyan,\"stroke-width\":4}));\n      out.textContent = \"Unknot.  No crossings ⇒ R-matrix never appears.\\nF(unknot) = qdim(V) = [n+1]_q for V = V_n.\";\n      return;\n    }\n    if(knot === \"hopf\"){\n      // two interlocking ellipses\n      svg.appendChild(SVG(\"ellipse\",{cx:230,cy:140,rx:100,ry:70,fill:\"none\",stroke:cyan,\"stroke-width\":4}));\n      // second ellipse with two arcs to fake under-over\n      // top arc\n      svg.appendChild(SVG(\"path\",{d:\"M 240 140 A 100 70 0 0 1 440 140\",fill:\"none\",stroke:yel,\"stroke-width\":4}));\n      svg.appendChild(SVG(\"path\",{d:\"M 240 140 A 100 70 0 0 0 440 140\",fill:\"none\",stroke:\"var(--panel)\",\"stroke-width\":10}));\n      svg.appendChild(SVG(\"path\",{d:\"M 240 140 A 100 70 0 0 0 440 140\",fill:\"none\",stroke:yel,\"stroke-width\":4}));\n      // labels\n      const t1 = SVG(\"text\",{x:230,y:30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n      t1.textContent = \"component A\"; svg.appendChild(t1);\n      const t2 = SVG(\"text\",{x:440,y:30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n      t2.textContent = \"component B\"; svg.appendChild(t2);\n      // crossing labels\n      const r1 = SVG(\"text\",{x:250,y:150,\"font-size\":11,fill:\"var(--cyan)\",\"font-style\":\"italic\"});\n      r1.textContent = \"R\"; svg.appendChild(r1);\n      const r2 = SVG(\"text\",{x:420,y:150,\"font-size\":11,fill:\"var(--cyan)\",\"font-style\":\"italic\"});\n      r2.textContent = \"R\"; svg.appendChild(r2);\n      out.textContent = \"Hopf link: 2 positive crossings.\\nF(Hopf) = (qtr ⊗ qtr)(R₂₁ R₁₂)\\nFor V_1 of U_q(sl_2): F(Hopf) = q² + q⁻²  (Jones up to normalization).\";\n      return;\n    }\n    if(knot === \"trefoil\"){\n      // stylized trefoil: three lobes around a center\n      const cx = 300, cy = 150;\n      const R = 90;\n      // three lobes at angles 90°, 210°, 330° (in degrees)\n      // simpler: draw three crossings around the center with arcs\n      // Use a parametric trefoil: x = sin(t) + 2 sin(2t), y = cos(t) - 2 cos(2t)\n      let pts = [];\n      const N = 200;\n      for(let i=0;i<=N;i++){\n        const t = i/N * Math.PI * 2;\n        const x = cx + 30 * (Math.sin(t) + 2*Math.sin(2*t));\n        const y = cy + 30 * (Math.cos(t) - 2*Math.cos(2*t));\n        pts.push([x,y]);\n      }\n      // draw under-arcs first (background gap), then over-arcs.  Simpler: just draw the curve as one path.\n      let d = \"M\" + pts[0][0] + \" \" + pts[0][1];\n      for(let i=1;i<pts.length;i++) d += \" L \" + pts[i][0] + \" \" + pts[i][1];\n      svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:cyan,\"stroke-width\":4,\"stroke-linecap\":\"round\"}));\n      // mark three crossings\n      [0, Math.PI*2/3, Math.PI*4/3].forEach((th,i) => {\n        const xx = cx + 60*Math.cos(th + Math.PI/2);\n        const yy = cy + 60*Math.sin(th + Math.PI/2);\n        svg.appendChild(SVG(\"circle\",{cx:xx,cy:yy,r:14,fill:\"none\",stroke:yel,\"stroke-width\":1.5,\"stroke-dasharray\":\"3 2\"}));\n        const t = SVG(\"text\",{x:xx,y:yy+4,\"text-anchor\":\"middle\",\"font-size\":11,fill:yel,\"font-style\":\"italic\"});\n        t.textContent = \"R\";\n        svg.appendChild(t);\n      });\n      out.textContent = \"Trefoil 3_1: 3 positive crossings ⇒ each contributes one R.\\nF(3_1) = qtr( c_{V,V} c_{V,V} c_{V,V} )\\nJones polynomial: V(3_1) = -q⁻⁴ + q⁻³ + q⁻¹ (sign / normalization conventions vary).\";\n    }\n  }\n  buttons.forEach(b => b.addEventListener(\"click\", () => {\n    buttons.forEach(x => x.classList.remove(\"active\"));\n    b.classList.add(\"active\");\n    render(b.dataset.knot);\n  }));\n  render(\"hopf\");"
+            "widgetId": "w-uq-twist",
+            "title": "Which polynomial belongs to the knot?",
+            "hint": "choose the number $n$ of crossings (negative: the inverse crossings); above: the closed braid; below: the coefficients of $J_n$ over the exponents of $q$, green above the line if positive, pink below if negative",
+            "figure": "twist",
+            "controls": "<div class=\"row\"><label for=\"uq-t\">$n$</label><input id=\"uq-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"10\" aria-label=\"The number of crossings n\"><span id=\"uq-t-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -226,12 +282,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "rt-vis"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Vaughan Jones 1985; Nicolai Reshetikhin, Vladimir Turaev 1990).</strong> Close a braid with any number of strands. Take the quantum trace of its operator, multiply by $q^{-2e}$, where $e$ is the number of positive crossings minus the number of negative ones, and divide by $[2]$. The result depends only on the knot. It is the <a href=\"./knot-polynomials.html#jones\">Jones polynomial</a>, with $q^2=t^{-1}$ or $q^2=t$ depending on the conventions, and up to the sign for several rings.</div>\n<p><strong>Why does it not depend on the braid?</strong> Two braids give the same knot exactly if they are connected by two kinds of moves (Andrei Markov). One takes a piece from the end of the braid to its beginning, and a trace does not notice this. The other adds a new strand with one crossing. This multiplies the quantum trace by $q^2$ or $q^{-2}$, and the factor $q^{-2e}$ removes it.</p>\n<p>Other modules and other Lie algebras give more polynomials. With $V_n$ one gets the colored Jones polynomials, and with $U_q(\\mathfrak{sl}_N)$ special cases of the <a href=\"./knot-polynomials.html\">HOMFLY polynomial</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\">Witten subsequently realized the Jones polynomial as an expectation value of a Wilson loop in 3d Chern–Simons gauge theory at level $k$ with $q=e^{2\\pi i/(k+2)}$ — a path-integral derivation of the same algebraic invariant. Reshetikhin–Turaev is the rigorous, finite-dimensional shadow of that quantum field theory.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -240,11 +296,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#applications\">Quantum groups</a> · Affine, KZ, and categorification</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-groups.html#applications\">Quantum groups</a> · The ice model and roots of unity</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -253,17 +317,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Affine quantum groups, KZ, and categorification</h2>\n<p>The Drinfeld–Jimbo construction extends to the <strong>affine</strong> Lie algebras $\\widehat{\\mathfrak{g}}$, giving $U_q(\\widehat{\\mathfrak{g}})$. Its representations sit on top of an evaluation map $V(z) = V\\otimes\\mathbb{C}[z,z^{-1}]$ and the spectral $R$-matrix $R(z/w)$ depends on the ratio of evaluation parameters.</p>\n\n<h3>Integrable lattice models</h3>\n<p>For the six-vertex model, the Boltzmann weights of a vertex configuration are exactly the entries of the spectral $R$-matrix of $U_q(\\widehat{\\mathfrak{sl}_2})$ on $V_1\\otimes V_1$. Yang–Baxter $R_{12}(u)R_{13}(u+v)R_{23}(v) = R_{23}(v)R_{13}(u+v)R_{12}(u)$ implies that transfer matrices at different spectral parameters commute, which is the algebraic source of integrability.</p>\n\n<h3>Drinfeld–Kohno: KZ monodromy</h3>\n<p>The Knizhnik–Zamolodchikov flat connection on $\\mathrm{Conf}_n(\\mathbb{C})$ with values in $\\mathfrak{g}^{\\otimes n}$ is</p>\n<p>$$\\nabla \\;=\\; d \\;-\\; \\hbar\\sum_{i&lt;j}\\,\\dfrac{\\Omega_{ij}}{z_i - z_j}\\,d(z_i-z_j),$$</p>\n<p>where $\\Omega = \\sum_a x_a\\otimes x^a$ is the Casimir element. <strong>Drinfeld–Kohno</strong>: the monodromy representation of the braid group $B_n$ on $\\bigl(V_1\\otimes\\cdots\\otimes V_n\\bigr)$ is canonically equivalent to the representation defined by the $R$-matrix of $U_q(\\mathfrak{g})$ at $q = e^{i\\pi\\hbar}$. Differential geometry on configuration space matches the algebra of quantum groups.</p>\n\n<h3>Categorification</h3>\n<p>Khovanov–Lauda–Rouquier (KLR) constructed a graded 2-category $\\mathcal{U}$ whose Grothendieck group is $U_q(\\mathfrak{g})_{\\mathbb{Z}[q,q^{-1}]}$. Each $q^k$ becomes a grading shift; multiplication becomes composition of 1-morphisms; canonical-basis elements lift to indecomposable 1-morphisms. Khovanov homology categorifies <a href=\"./knot-polynomials.html#jones\" data-auto-inline-link=\"1\" data-concept-id=\"kp-jones-polynomial\" data-blurb=\"With the factor $(-A^3)^{-w}$ and $t=A^{-4}$ the bracket becomes an invariant $V(t)$. In the mirror $t$ becomes $t^{-1}$. So the two trefoils are different knots.\">the Jones polynomial</a>: $V_K(q)$ becomes the Euler characteristic of a bigraded chain complex $\\mathrm{Kh}^{\\bullet,\\bullet}(K)$, and the latter is a strictly stronger invariant (it detects the unknot).</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>6. Ice, roots of unity and more</h2>\n<p><strong>Where the equation comes from.</strong> In a sheet of ice each oxygen atom has four neighbours, and two hydrogen atoms are close to it. On a square grid this gives six patterns at each point. Give them the weights $a$, $a$, $b$, $b$, $c$, $c$. One row of the grid becomes a matrix. The sum over all patterns of the whole grid is a trace of a product of such matrices.</p>\n<p>Elliott Lieb computed it for large grids in 1967. The key is that many of these matrices commute, so that they have common eigenvectors. When does this happen? Let $\\delta=\\frac{a^2+b^2-c^2}{2ab}$. We compare the row $A$ with the weights $(1,1,1)$ and the row $B$ with the weights $(a,b,7)$, both with four columns that are closed to a ring.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "quantum-groups-applications-map",
+          "slug": "strand-planes",
           "params": {
-            "widgetId": "application-map",
-            "title": "Where quantum groups appear",
-            "hint": "click a node — read where the $R$-matrix shows up",
-            "bodyMarkup": "  <svg id=\"app-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\" aria-label=\"quantum group applications map\"></svg>\n  <div class=\"readout\" id=\"app-out\">Click a node.</div>",
-            "bodyScript": "  const svg = document.querySelector(\"#app-svg\");\n  const out = document.querySelector(\"#app-out\");\n  if(!svg || !out) return;\n  const center = {x:360, y:160, label:\"U_q(g)\", color:\"var(--yellow)\", info:\"Drinfeld–Jimbo quantum group: braided Hopf algebra with universal R.\"};\n  const sat = [\n    {x:140, y:80, label:\"6-vertex / XXZ\", color:\"var(--cyan)\",\n      info:\"Affine U_q(sl_2-hat).  Boltzmann weights = R(z/w).  Commuting transfer matrices ⇒ integrability.\"},\n    {x:580, y:80, label:\"Jones / HOMFLY\", color:\"var(--pink)\",\n      info:\"Reshetikhin–Turaev: F(crossing) = c = τ∘R.  Closes a braid into a knot polynomial.\"},\n    {x:140, y:240, label:\"KZ monodromy\", color:\"var(--violet)\",\n      info:\"Drinfeld–Kohno: monodromy of KZ on Conf_n(C) ≅ R-matrix braid action at q = e^{iπħ}.\"},\n    {x:580, y:240, label:\"Khovanov / KLR\", color:\"var(--green)\",\n      info:\"Categorification: K_0(KLR-mod) = U_q(g).  Khovanov homology categorifies Jones.\"}\n  ];\n  // edges\n  sat.forEach(s => drawArrow(svg, [center.x, center.y], [s.x, s.y], {color:\"var(--mute)\", markerId:\"app-\"+s.label.replace(/\\W/g,\"\"), pad1:30, pad2:34, width:1.2, dash:\"4 4\"}));\n  // central node\n  const allNodes = [center, ...sat];\n  allNodes.forEach((n, i) => {\n    const g = SVG(\"g\",{class:\"app-node\",\"data-i\":i,style:\"cursor:pointer\"});\n    g.appendChild(SVG(\"circle\",{cx:n.x,cy:n.y,r:30,fill:\"var(--panel2)\",stroke:n.color,\"stroke-width\":2}));\n    const t = SVG(\"text\",{x:n.x,y:n.y+4,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--ink)\",\"font-weight\":600});\n    t.textContent = n.label;\n    g.appendChild(t);\n    g.addEventListener(\"click\", () => { out.textContent = n.info; });\n    svg.appendChild(g);\n  });\n  out.textContent = \"Click any node to see the role of the R-matrix there.\";"
+            "widgetId": "w-uq-ice",
+            "title": "When do two rows commute?",
+            "hint": "choose the weights $a$ and $b$ of the second row; blue: the points with $\\delta=\\frac12$, the value of the first row; green point: the matrices commute; pink: they do not",
+            "figure": "ice",
+            "controls": "<div class=\"row\"><label for=\"uq-x\">$a$</label><input id=\"uq-x\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The weight a\"><span id=\"uq-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"uq-y\">$b$</label><input id=\"uq-y\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"6\" aria-label=\"The weight b\"><span id=\"uq-y-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -271,12 +339,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "application-map"
+          "type": "raw",
+          "html": "<p>Rodney Baxter explained this with the equation of section 3, for operators $R(u)$ with an additional parameter $u$. The weights $a,b,c$ are the entries of $R(u)$, and $\\delta=\\frac{q+q^{-1}}2$ up to the sign. Rows with the same $q$ and different $u$ commute. The operators $R(u)$ belong to a larger quantum group, for the affine Lie algebra $\\widehat{\\mathfrak{sl}}_2$.</p>\n<p><strong>Roots of unity.</strong> If $q$ is a root of unity, the modules whose quantum dimension $[n+1]$ is not $0$, before the first zero, are a finite list. After small changes, tensor products stay in this list. With finitely many modules one can sum over all labels of a link. Edward Witten predicted in 1989 that this gives invariants of three-dimensional spaces, and Reshetikhin and Turaev constructed them in 1991.</p>\n<p><strong>Differential equations.</strong> Drinfeld and Toshitake Kohno found the operator $R$ in another place. A system of differential equations by Vadim Knizhnik and Alexander Zamolodchikov describes functions of $n$ points in the plane. If two points move around each other, the solutions change by the operators of a braid. These are, up to a change of basis, those of $U_q(\\mathfrak g)$.</p>\n<p><strong>One level higher.</strong> Some of these polynomials are shadows of richer objects. Mikhail Khovanov found in 2000 groups whose Euler characteristic is the Jones polynomial. The page on <a href=\"./khovanov-homology.html\">Khovanov homology</a> describes them.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./category-theory.html#mon\">Category theory — monoidal categories</a></li>\n    <li><a href=\"./representation-theory.html#tensor-dual\">Representation theory — tensor and dual reps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -285,7 +353,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -294,7 +370,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Quantum groups sit at the intersection of three live frontiers: the <em>quantum geometric Langlands program</em> (Gaitsgory–Lurie) replaces the classical Langlands sheaf-on-$\\mathrm{Bun}_G$ picture with categories of $U_q(\\mathfrak{g})$-modules and predicts a duality interchanging $q$ and the Langlands dual; <em>2-Kac–Moody algebras</em> (Rouquier) categorify the entire Drinfeld–Jimbo machinery and link knot homology to derived categories of Lie-algebra representations; and <em>quantum cluster algebras</em> propose that canonical bases come from cluster monomials, but this is open in general type.</p>\n\n<ul>\n<li><a href=\"./lie-algebras.html#cartan-killing\">Lie algebras — root systems and Cartan classification</a> — quantize root data, get a quantum group.</li>\n<li><a href=\"./representation-theory.html#tensor-dual\">Representation theory — tensor and dual reps</a> — the braided monoidal category $\\mathrm{Rep}(U_q(\\mathfrak{g}))$ is the deformation of $\\mathrm{Rep}(G)$.</li>\n<li><a href=\"./category-theory.html#mon\">Category theory — monoidal categories</a> — the natural home for braidings, ribbon structures, and quantum traces.</li>\n<li><a href=\"./algebraic-topology.html#intro\">Algebraic topology</a> — knot polynomials and their categorifications connect 3-manifold topology back to algebra.</li>\n<li><a href=\"./moonshine.html#j\">Monstrous moonshine</a> — vertex operator algebras and their quantum-group cousins govern modular characters; affine $U_q(\\widehat{\\mathfrak{g}})$ is closely related.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./lie-algebras.html\">Lie algebras</a> are the case $q=1$: the same modules, the same tensor products.</li>\n<li><a href=\"./knot-polynomials.html\">Knot polynomials</a> constructs the Jones polynomial without algebra, by resolving crossings.</li>\n<li><a href=\"./category-theory.html#mon\">Categories</a> with a tensor product give the general language for strands and crossings.</li>\n<li><a href=\"./cluster-algebras.html\">Cluster algebras</a> began as an attempt to understand the bases of section 4.</li>\n<li><a href=\"./statistical-mechanics.html\">Statistical mechanics</a> studies sums over patterns like those of the ice.</li>\n</ul>\n</section>"
         }
       ]
     }

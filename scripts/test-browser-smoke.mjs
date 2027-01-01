@@ -1679,6 +1679,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Quantum groups, on the teaching patterns.
+    page: 'quantum-groups.html',
+    interact: [
+      { widget: 'w-uq-copy', range: '#uq-a' },
+      { widget: 'w-uq-twist', range: '#uq-t' },
+    ],
+    quiz: 'qg-hopf-algebras',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
