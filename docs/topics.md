@@ -85,7 +85,7 @@
 - [Harmonic functions](https://gmadsen.github.io/Math-Visualization/harmonic-functions.html) — mean-value, maximum principle, Harnack, Poisson integral, capacity
 - [Spectral theory](https://gmadsen.github.io/Math-Visualization/spectral-theory.html) — bounded vs unbounded operators, spectrum, Stone's theorem, functional calculus
 - [Wavelets](https://gmadsen.github.io/Math-Visualization/wavelets.html) — multiresolution, Haar / Daubechies / CDF, lifting, fast wavelet transform
-- [Numerical analysis](https://gmadsen.github.io/Math-Visualization/numerical-analysis.html) — floating point, conditioning, finite differences, quadrature, iterative solvers
+- [Numerical analysis](https://gmadsen.github.io/Math-Visualization/numerical-analysis.html) — lost digits, jumps along a tangent, areas from finitely many values, two lines that are almost parallel, a calculation that explodes, the best broken line
 - [Approximation theory](https://gmadsen.github.io/Math-Visualization/approximation-theory.html) — Weierstrass's theorem and Bernstein polynomials, Runge's phenomenon, Chebyshev polynomials, equioscillation, Lebesgue constants, Jackson and Bernstein rates, rational approximation, approximation in the mean, Stone–Weierstrass
 - [Variational methods](https://gmadsen.github.io/Math-Visualization/variational-methods.html) — first and second variation, Euler–Lagrange, direct method, $\Gamma$-convergence, mountain passes, isoperimetric inequality, soap films
 - [Fixed-point theorems](https://gmadsen.github.io/Math-Visualization/fixed-point-theorems.html) — Banach, Brouwer, Schauder, Kakutani, Caristi, KKM
