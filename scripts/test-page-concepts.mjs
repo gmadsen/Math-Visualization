@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
-import { graphWithoutBlurbs, linkedConceptIds, pageConcepts, storyPageConcepts } from './lib/page-concepts.mjs';
+import { graphWithoutBlurbs, linkedConceptIds, pageConcepts, pageMigrations, storyPageConcepts } from './lib/page-concepts.mjs';
 import { storiesDir, storySlugs } from './lib/site-files.mjs';
 import { storyConcepts } from './lib/story-shell.mjs';
 
@@ -172,4 +172,56 @@ test('every story renders identical readiness and inline concept metadata from i
       }
     }
   }
+});
+
+test('pageMigrations includes concept migrations for external prerequisite IDs referenced by a slice', async () => {
+  // Story slice includes `mine` (m1 requires b1) and inline-linked `f2` (requires f1) and `n1` (requires m2, b2);
+  // neither `f1`, `b1`, nor `b2` is present as a concept in the slice itself.
+  const slice = storyPageConcepts(topics, order, ['mine'], new Set(['f2', 'n1']));
+  const mig = pageMigrations(slice, 'stories/demo.html', {
+    pages: {},
+    fragments: {},
+    concepts: {
+      'f1-old': 'f1',
+      'b1-old': 'b1',
+      'b2-old': 'b2',
+      'unrelated-old': 'unrelated',
+    },
+  });
+  assert.deepEqual(mig, {
+    concepts: {
+      'f1-old': 'f1',
+      'b1-old': 'b1',
+      'b2-old': 'b2',
+    },
+  });
+
+  // Verify end-to-end with js/progress.js: stored mastery under `f1-old` migrates to `f1`
+  // so MVProgress.stateOf('f2') reports `ready` rather than `locked`.
+  const progressJs = read('js', 'progress.js');
+  const dom = new JSDOM('<!doctype html><html><body></body></html>', {
+    runScripts: 'outside-only',
+    url: 'https://mv.test/stories/demo.html',
+  });
+  const { window } = dom;
+  if (window.document.readyState !== 'complete') await new Promise((done) => window.addEventListener('load', done));
+  window.localStorage.setItem('mvnb.progress.v1', JSON.stringify({ 'f1-old': { v1: true, at: 1 } }));
+  window.__MVConcepts = { ...slice, migrations: mig };
+  window.eval(progressJs);
+  const byId = new Map();
+  for (const t of Object.values(slice.topics)) for (const c of t.concepts) byId.set(c.id, c);
+  assert.equal(window.MVProgress.stateOf('f2', byId).state, 'ready');
+
+  // Conflicting fragment aliases collapsing onto the same canonical page#hash must throw
+  assert.throws(
+    () => pageMigrations(slice, 'mine.html', {
+      pages: { 'old-mine.html': 'mine.html' },
+      fragments: {
+        'old-mine.html#old': 'mine.html#s-m2',
+        'mine.html#old': '#s-m1',
+      },
+      concepts: {},
+    }),
+    /conflicting fragment migration for "mine\.html#old"/,
+  );
 });
