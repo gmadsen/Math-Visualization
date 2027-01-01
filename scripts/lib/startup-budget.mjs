@@ -176,14 +176,231 @@ export function extractStartupAssets(pageRel, html) {
   return assets;
 }
 
-/** Extract static local JS/JSON data fetches referenced by a script (e.g. fetch/loadJSON of search-index.json). */
-function extractStaticDataFetches(fromRel, jsText) {
-  const out = [];
-  for (const m of jsText.matchAll(/\b(?:fetch|loadJSON)\s*\(\s*(['"])([^'"\n]+\.(?:json|js))\1/g)) {
-    const target = resolveSiteTarget(fromRel, m[2]);
-    if (target) out.push(target);
+/**
+ * Extract recursive stylesheet dependencies from CSS text:
+ * - `@import` targets (resolved relative to `cssRel`)
+ * - Preferred font URL per `@font-face` block (preferring `.woff2` when multiple formats exist)
+ */
+export function extractCssDependencies(cssRel, cssText) {
+  const clean = String(cssText || '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const imports = [];
+  const fonts = [];
+  const seenImports = new Set();
+  const seenFonts = new Set();
+
+  for (const m of clean.matchAll(/@import\s+(?:url\(\s*)?(['"]?)([^'")\s]+)\1\s*\)?[^;]*;/gi)) {
+    const target = resolveSiteTarget(cssRel, m[2]);
+    if (target && !seenImports.has(target)) {
+      seenImports.add(target);
+      imports.push(target);
+    }
+  }
+
+  for (const m of clean.matchAll(/@font-face\s*\{([\s\S]*?)\}/gi)) {
+    const body = m[1];
+    const candidates = [];
+    for (const u of body.matchAll(/url\(\s*(['"]?)([^'")\s]+)\1\s*\)/gi)) {
+      const target = resolveSiteTarget(cssRel, u[2]);
+      if (target) candidates.push(target);
+    }
+    if (!candidates.length) continue;
+    // Modern browsers select the first supported format (preferring woff2 over legacy woff/ttf fallbacks).
+    const chosen = candidates.find((p) => /\.woff2$/i.test(p))
+      || candidates.find((p) => /\.woff$/i.test(p))
+      || candidates[0];
+    if (!seenFonts.has(chosen)) {
+      seenFonts.add(chosen);
+      fonts.push(chosen);
+    }
+  }
+
+  return { imports, fonts };
+}
+
+function stripJsComments(js) {
+  // Remove block comments and line comments while leaving string literals intact.
+  return String(js || '').replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (m, str) => (str ? str : ' '));
+}
+
+function extractTopLevelRegions(src) {
+  // Unwrap a single outer IIFE like `(function(){ ... })();` or `(() => { ... })();`
+  // so declarations inside the page's IIFE are analyzed at its top level.
+  const trimmed = src.trim();
+  const iife = trimmed.match(/^(?:void\s+|!)?\(\s*(?:async\s+)?(?:function\s*\([^)]*\)|\([^)]*\)\s*=>)\s*\{([\s\S]*)\}\s*\)\s*\([^)]*\)\s*;?$/);
+  return iife ? iife[1] : trimmed;
+}
+
+function unconditionalStatements(src) {
+  // Linear-time O(N) scanner keeping statements that execute unconditionally:
+  // descends into `try { ... }` blocks, skips conditional/callback `{ ... }` blocks
+  // (`if`, `else`, `catch`, loops, nested functions/arrows), and skips single-statement `if (...) ...;`.
+  let out = '';
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    // Check for keyword `if` followed by `(...)` and a single non-block statement.
+    if (
+      src[i] === 'i' && src[i + 1] === 'f'
+      && (i === 0 || !/[\w$]/.test(src[i - 1]))
+      && (i + 2 >= n || !/[\w$]/.test(src[i + 2]))
+    ) {
+      let j = i + 2;
+      while (j < n && /\s/.test(src[j])) j++;
+      if (src[j] === '(') {
+        let p = 1;
+        j++;
+        while (j < n && p > 0) {
+          if (src[j] === '(') p++;
+          else if (src[j] === ')') p--;
+          j++;
+        }
+        while (j < n && /\s/.test(src[j])) j++;
+        if (src[j] === '{') {
+          const blockStart = j + 1;
+          let b = 1;
+          j++;
+          while (j < n && b > 0) {
+            if (src[j] === '{') b++;
+            else if (src[j] === '}') b--;
+            j++;
+          }
+          const branchBody = src.slice(blockStart, j - 1);
+          if (/\breturn\b/.test(branchBody)) break;
+          out += ' ';
+          i = j;
+          continue;
+        }
+        // Single-statement `if (...) stmt;` — skip to end of statement/line; if it returns, the remainder is guarded.
+        const stmtStart = j;
+        while (j < n && src[j] !== ';' && src[j] !== '\n') j++;
+        const stmt = src.slice(stmtStart, j);
+        if (/\breturn\b/.test(stmt)) break;
+        if (j < n && src[j] === ';') j++;
+        out += ' ';
+        i = j;
+        continue;
+      }
+    }
+    const ch = src[i];
+    if (ch !== '{') {
+      out += ch;
+      i++;
+      continue;
+    }
+    const before = out.trimEnd();
+    if (/\btry$/.test(before)) {
+      // Unwrap try { ... } body so statements inside try remain unconditional.
+      out += ' ';
+      i++;
+      continue;
+    }
+    // Skip balanced { ... } block for else/catch/for/while/function/arrow/object literal.
+    let d = 1;
+    i++;
+    while (i < n && d > 0) {
+      if (src[i] === '{') d++;
+      else if (src[i] === '}') d--;
+      i++;
+    }
+    out += ' ';
   }
   return out;
+}
+
+/**
+ * Partition static local data/script fetches (`fetch`, `loadJSON`, `loadScript`) into
+ * `startup` (unconditionally executed at script load) vs `deferred` (interaction- or condition-gated).
+ */
+export function extractScriptFetches(baseRel, jsText) {
+  const body = extractTopLevelRegions(stripJsComments(jsText));
+  const startup = [];
+  const deferred = [];
+  const seenStartup = new Set();
+  const seenDeferred = new Set();
+
+  // Identify top-level named function declarations and their brace-balanced bodies.
+  const fnRanges = [];
+  const fnRe = /\b(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{/g;
+  let fm;
+  while ((fm = fnRe.exec(body))) {
+    // Only record functions declared at brace depth 0 of the script/IIFE body.
+    let depth = 0;
+    for (let i = 0; i < fm.index; i++) {
+      if (body[i] === '{') depth++;
+      else if (body[i] === '}') depth--;
+    }
+    if (depth !== 0) continue;
+    const openIdx = fm.index + fm[0].length - 1;
+    let d = 0;
+    let endIdx = body.length;
+    for (let i = openIdx; i < body.length; i++) {
+      if (body[i] === '{') d++;
+      else if (body[i] === '}') {
+        d--;
+        if (d === 0) {
+          endIdx = i + 1;
+          break;
+        }
+      }
+    }
+    const inner = body.slice(openIdx + 1, endIdx - 1);
+    fnRanges.push({ name: fm[1], start: fm.index, end: endIdx, unconditional: unconditionalStatements(inner) });
+  }
+
+  // Build top-level code excluding named function declarations.
+  let topLevelOutsideFns = '';
+  let cursor = 0;
+  for (const r of fnRanges) {
+    topLevelOutsideFns += body.slice(cursor, r.start) + ' ';
+    cursor = r.end;
+  }
+  topLevelOutsideFns += body.slice(cursor);
+
+  const unconditionalTop = unconditionalStatements(topLevelOutsideFns);
+
+  // Collect functions invoked unconditionally at top level (and unconditionally by them).
+  const startupFns = new Set();
+  const fnMap = new Map(fnRanges.map((r) => [r.name, r]));
+  const scanCalls = (code) => {
+    for (const cm of code.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)) {
+      const name = cm[1];
+      if (fnMap.has(name) && !startupFns.has(name)) {
+        startupFns.add(name);
+        scanCalls(fnMap.get(name).unconditional);
+      }
+    }
+  };
+  scanCalls(unconditionalTop);
+
+  const fetchCallRe = /\b(?:fetch|loadJSON|loadScript)\s*\(\s*(['"])([^'"\n]+\.(?:json|js|mjs))\1/g;
+
+  const pushStartup = (target) => {
+    if (!target || seenStartup.has(target)) return;
+    seenStartup.add(target);
+    startup.push(target);
+  };
+  const pushDeferred = (target) => {
+    if (!target || seenStartup.has(target) || seenDeferred.has(target)) return;
+    seenDeferred.add(target);
+    deferred.push(target);
+  };
+
+  // 1. Unconditional top-level fetches.
+  for (const m of unconditionalTop.matchAll(fetchCallRe)) {
+    pushStartup(resolveSiteTarget(baseRel, m[2]));
+  }
+  // 2. Unconditional fetches inside functions invoked unconditionally at startup.
+  for (const name of startupFns) {
+    for (const m of fnMap.get(name).unconditional.matchAll(fetchCallRe)) {
+      pushStartup(resolveSiteTarget(baseRel, m[2]));
+    }
+  }
+  // 3. Any remaining fetches anywhere in the script (event listeners, conditional blocks, lazy helpers) are deferred.
+  for (const m of body.matchAll(fetchCallRe)) {
+    pushDeferred(resolveSiteTarget(baseRel, m[2]));
+  }
+
+  return { startup, deferred };
 }
 
 function emptyBuckets() {
@@ -230,6 +447,7 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
 
   const buckets = emptyBuckets();
   const included = new Map();
+  const deferredMap = new Map();
   const missing = [];
 
   const record = (siteRel, entry) => {
@@ -241,11 +459,18 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     buckets[bucket].files += 1;
   };
 
+  const recordDeferred = (siteRel, entry) => {
+    if (included.has(siteRel) || deferredMap.has(siteRel)) return;
+    const bucket = classifyAsset(siteRel);
+    deferredMap.set(siteRel, { path: siteRel, bucket, raw: entry.raw, gzip: entry.gzip });
+  };
+
   record(rel, htmlEntry);
 
   const initial = extractStartupAssets(rel, htmlEntry.text || '');
   const baseRel = resolveDocumentBase(rel, stripNonReferenceBlocks(htmlEntry.text || ''));
   const moduleQueue = [];
+  const cssQueue = [];
   const scriptQueue = [];
   const seenAssets = new Set([rel]);
 
@@ -259,7 +484,40 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     }
     record(asset.path, entry);
     if (asset.module) moduleQueue.push(asset.path);
+    else if (/\.css$/i.test(asset.path)) cssQueue.push(asset.path);
     else if (/\.(?:js|mjs)$/i.test(asset.path)) scriptQueue.push(asset.path);
+  }
+
+  // Follow CSS @import chains and @font-face font assets recursively.
+  const seenCss = new Set();
+  while (cssQueue.length) {
+    const cssRel = cssQueue.shift();
+    if (seenCss.has(cssRel)) continue;
+    seenCss.add(cssRel);
+    const cssEntry = measureFile(cssRel);
+    if (!cssEntry?.text) continue;
+    const { imports, fonts } = extractCssDependencies(cssRel, cssEntry.text);
+    for (const imp of imports) {
+      if (seenAssets.has(imp)) continue;
+      seenAssets.add(imp);
+      const entry = measureFile(imp);
+      if (!entry) {
+        missing.push(imp);
+        continue;
+      }
+      record(imp, entry);
+      if (/\.css$/i.test(imp)) cssQueue.push(imp);
+    }
+    for (const fontRel of fonts) {
+      if (seenAssets.has(fontRel)) continue;
+      seenAssets.add(fontRel);
+      const entry = measureFile(fontRel);
+      if (!entry) {
+        missing.push(fontRel);
+        continue;
+      }
+      record(fontRel, entry);
+    }
   }
 
   // Follow imports declared inside inline <script type="module"> blocks (e.g. Astro built pages).
@@ -303,7 +561,7 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     }
   }
 
-  // Follow explicit static local JSON/JS fetches inside inline or external scripts.
+  // Classify static local data/script fetches inside inline or external scripts into startup vs deferred.
   // In browsers, fetch() resolves relative to the document base URL, not the script file URL.
   const fetchTexts = [];
   if (htmlEntry.text) {
@@ -316,11 +574,16 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     if (entry?.text) fetchTexts.push(entry.text);
   }
   for (const jsText of fetchTexts) {
-    for (const target of extractStaticDataFetches(baseRel, jsText)) {
+    const { startup, deferred } = extractScriptFetches(baseRel, jsText);
+    for (const target of startup) {
       if (seenAssets.has(target)) continue;
       seenAssets.add(target);
       const fetched = measureFile(target);
       if (fetched) record(target, fetched);
+    }
+    for (const target of deferred) {
+      const fetched = measureFile(target);
+      if (fetched) recordDeferred(target, fetched);
     }
   }
 
@@ -332,6 +595,9 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
   }
 
   const assets = [...included.values()].sort((a, b) => b.gzip - a.gzip);
+  const deferredAssets = [...deferredMap.values()].sort((a, b) => b.gzip - a.gzip);
+  const deferredRaw = deferredAssets.reduce((s, a) => s + a.raw, 0);
+  const deferredGzip = deferredAssets.reduce((s, a) => s + a.gzip, 0);
   return {
     page: rel,
     kind: classifyPageKind(root, rel),
@@ -340,6 +606,9 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     fileCount: assets.length,
     buckets,
     assets,
+    deferredRaw,
+    deferredGzip,
+    deferredAssets,
     missing,
     loadsWholeGraph: included.has('concepts/bundle.js'),
     loadsSearchIndex: included.has('search-index.json'),
@@ -492,10 +761,24 @@ export function formatStartupMarkdown(report) {
   lines.push('');
   lines.push('## Graph & search bundle isolation');
   lines.push('');
-  lines.push(`- Pages loading whole graph (\`concepts/bundle.js\`): **${report.wholeGraphPages.length}**${report.wholeGraphPages.length ? ` (${report.wholeGraphPages.map((p) => `\`${p}\``).join(', ')})` : ''}`);
-  lines.push(`- Topic pages loading whole graph: **${report.wholeGraphTopics.length}**`);
-  lines.push(`- Pages statically fetching \`search-index.json\`: **${report.searchIndexPages.length}**${report.searchIndexPages.length ? ` (${report.searchIndexPages.map((p) => `\`${p}\``).join(', ')})` : ''}`);
+  lines.push(`- Pages loading whole graph (\`concepts/bundle.js\`) at startup: **${report.wholeGraphPages.length}**${report.wholeGraphPages.length ? ` (${report.wholeGraphPages.map((p) => `\`${p}\``).join(', ')})` : ''}`);
+  lines.push(`- Topic pages loading whole graph at startup: **${report.wholeGraphTopics.length}**`);
+  lines.push(`- Pages fetching \`search-index.json\` at startup: **${report.searchIndexPages.length}**${report.searchIndexPages.length ? ` (${report.searchIndexPages.map((p) => `\`${p}\``).join(', ')})` : ''}`);
+
+  const withDeferred = report.pages.filter((p) => p.deferredAssets?.length);
+  if (withDeferred.length) {
+    lines.push('');
+    lines.push('## Deferred / interaction-triggered payloads (excluded from cold start)');
+    lines.push('');
+    lines.push('| Page | Deferred gz | Deferred assets |');
+    lines.push('| --- | ---: | --- |');
+    for (const p of withDeferred) {
+      const list = p.deferredAssets.map((a) => `\`${a.path}\` (${fmtKb(a.gzip)})`).join(', ');
+      lines.push(`| \`${p.page}\` | ${fmtKb(p.deferredGzip)} | ${list} |`);
+    }
+  }
   if (report.missingAssets.length) {
+    lines.push('');
     lines.push(`- Missing referenced assets: **${report.missingAssets.length}** page(s)`);
   }
   lines.push('');

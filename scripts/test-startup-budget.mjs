@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import {
   classifyAsset,
   evaluateBudgets,
+  extractCssDependencies,
+  extractScriptFetches,
   extractStartupAssets,
   formatStartupMarkdown,
   measurePageStartup,
@@ -25,6 +27,7 @@ function makeFixtureCheckout() {
   mkdirSync(join(base, 'content'), { recursive: true });
   mkdirSync(join(base, 'stories'), { recursive: true });
   mkdirSync(join(base, 'css'), { recursive: true });
+  mkdirSync(join(base, 'fonts'), { recursive: true });
   mkdirSync(join(base, 'js', 'figures'), { recursive: true });
   mkdirSync(join(base, 'concepts', 'pages'), { recursive: true });
   mkdirSync(join(base, 'quizzes'), { recursive: true });
@@ -34,27 +37,58 @@ function makeFixtureCheckout() {
   mkdirSync(topicPagesDir(base), { recursive: true });
   mkdirSync(storyPagesDir(base), { recursive: true });
 
-  writeFileSync(join(base, 'css', 'notebook.css'), 'body { margin: 0; }\n'.repeat(20));
+  writeFileSync(join(base, 'fonts', 'body.woff2'), 'woff2-binary-bytes'.repeat(20));
+  writeFileSync(join(base, 'fonts', 'body.ttf'), 'ttf-fallback-bytes'.repeat(40));
+  writeFileSync(join(base, 'css', 'notebook.css'), `@font-face {
+  font-family: 'Body';
+  src: url('../fonts/body.woff2') format('woff2'), url('../fonts/body.ttf') format('truetype');
+}
+body { margin: 0; }
+`);
+  writeFileSync(join(base, 'css', 'colour-schemes.css'), ':root { --a: #fff; }\n'.repeat(10));
+  writeFileSync(join(base, 'css', 'theme-light.css'), `@import url('./notebook.css');
+@import './colour-schemes.css';
+html[data-theme="light"] { --bg: #fff; }
+`);
   writeFileSync(join(base, 'vendor', 'katex', 'katex.min.css'), '.katex { font-size: 1em; }\n');
   writeFileSync(join(base, 'vendor', 'katex', 'katex.min.js'), 'window.katex = {};\n'.repeat(40));
   writeFileSync(join(base, 'vendor', 'jsxgraph', 'jsxgraphcore.mjs'), 'export const JXG = {};\n'.repeat(100));
   writeFileSync(join(base, 'js', 'figures', 'mvt.mjs'), 'import { JXG } from "../../vendor/jsxgraph/jsxgraphcore.mjs";\nexport const init = () => JXG;\n');
-  writeFileSync(join(base, 'js', 'search.js'), 'async function boot() { return fetch("./search-index.json"); }\n');
+  writeFileSync(join(base, 'js', 'search.js'), `(function(){
+    async function load() {
+      try { await loadJSON('./search-index.json'); } catch (e) { return; }
+      onReady();
+    }
+    async function loadQuestions() {
+      return loadJSON('./search-questions.json');
+    }
+    function onReady() {
+      if (location.search) { loadQuestions(); }
+    }
+    const p = load();
+  })();`);
   writeFileSync(join(base, 'home-index.js'), 'window.HOME = [];\n');
   writeFileSync(join(base, 'concepts', 'bundle.js'), 'window.CONCEPTS = ' + JSON.stringify(Array(200).fill('c')) + ';\n');
   writeFileSync(join(base, 'concepts', 'pages', 'galois.js'), 'window.CONCEPTS = ["galois"];\n');
   writeFileSync(join(base, 'quizzes', 'galois.js'), 'window.QUIZZES = {};\n');
   writeFileSync(join(base, 'changelogs', 'galois.js'), 'window.CHANGELOG = [];\n');
-  writeFileSync(join(base, 'search-index.json'), JSON.stringify({ items: Array(300).fill('topic') }));
+  writeFileSync(join(base, 'search-index.json'), JSON.stringify({ items: Array(100).fill('topic') }));
+  writeFileSync(join(base, 'search-questions.json'), JSON.stringify({ questions: Array(500).fill('q') }));
 
   writeFileSync(join(base, 'index.html'), `<!doctype html>
 <link rel="icon" href="./favicon.ico">
-<link rel="stylesheet" href="./css/notebook.css">
-<script src="./home-index.js"></script>
+<link rel="stylesheet" href="./css/theme-light.css">
+<script>(function(){
+  function showContinue() {
+    if (!window.hasProgress) return;
+    loadScript('./concepts/bundle.js');
+  }
+  showContinue();
+})();</script>
 <h1>Home</h1>`);
 
   writeFileSync(join(base, 'search.html'), `<!doctype html>
-<link rel="stylesheet" href="./css/notebook.css">
+<link rel="stylesheet" href="./css/theme-light.css">
 <script src="./js/search.js"></script>
 <h1>Search</h1>`);
 
@@ -71,7 +105,7 @@ function makeFixtureCheckout() {
 
   writeFileSync(join(base, 'content', 'galois.json'), '{}');
   writeFileSync(topicPagePath(base, 'galois'), `<!doctype html>
-<link rel="stylesheet" href="./css/notebook.css">
+<link rel="stylesheet" href="./css/theme-light.css">
 <link rel="stylesheet" href="./vendor/katex/katex.min.css">
 <script defer src="./vendor/katex/katex.min.js"></script>
 <script src="./concepts/pages/galois.js"></script>
@@ -104,7 +138,7 @@ test('classifyAsset maps site paths into canonical startup buckets', () => {
   assert.equal(classifyAsset('js/progress.js'), 'scripts');
 });
 
-test('extractStartupAssets skips navigation links and icons while keeping stylesheets, scripts, and base href', () => {
+test('extractStartupAssets, extractCssDependencies, and extractScriptFetches separate startup from deferred assets', () => {
   const html = `
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./css/notebook.css">
@@ -123,11 +157,43 @@ test('extractStartupAssets skips navigation links and icons while keeping styles
   assert.deepEqual(extractStartupAssets('stories/waves.html', storyWithBase), [
     { path: 'css/story.css', module: false },
   ]);
+
+  const cssDeps = extractCssDependencies('css/theme-light.css', `
+    /* @import './commented.css'; */
+    @import url('./notebook.css');
+    @import './colour-schemes.css';
+    @font-face { src: url('../fonts/a.woff2') format('woff2'), url('../fonts/a.ttf') format('truetype'); }
+  `);
+  assert.deepEqual(cssDeps.imports, ['css/notebook.css', 'css/colour-schemes.css']);
+  assert.deepEqual(cssDeps.fonts, ['fonts/a.woff2']);
+
+  const fetches = extractScriptFetches('search.html', `(function(){
+    async function load() { try { await loadJSON('./search-index.json'); } catch (e) { return; } }
+    async function loadQuestions() { await loadJSON('./search-questions.json'); }
+    function guarded() { if (!ok) return; loadScript('./concepts/bundle.js'); }
+    load();
+    guarded();
+  })();`);
+  assert.deepEqual(fetches.startup, ['search-index.json']);
+  assert.deepEqual(fetches.deferred, ['search-questions.json', 'concepts/bundle.js']);
 });
 
-test('measureSiteStartup resolves transitive ES modules, static data fetches, and graph isolation', () => {
+test('measureSiteStartup follows CSS imports/fonts, ES modules, and separates deferred fetches from cold start', () => {
   const base = makeFixtureCheckout();
   try {
+    const home = measurePageStartup(base, 'index.html');
+    assert.equal(home.loadsWholeGraph, false, 'guarded concepts/bundle.js must stay deferred');
+    assert.deepEqual(home.deferredAssets.map((a) => a.path), ['concepts/bundle.js']);
+    assert.ok(home.assets.some((a) => a.path === 'css/notebook.css'), '@import css/notebook.css counted');
+    assert.ok(home.assets.some((a) => a.path === 'css/colour-schemes.css'), '@import css/colour-schemes.css counted');
+    assert.ok(home.assets.some((a) => a.path === 'fonts/body.woff2'), '@font-face preferred woff2 counted');
+    assert.ok(!home.assets.some((a) => a.path === 'fonts/body.ttf'), 'ttf fallback omitted when woff2 exists');
+
+    const search = measurePageStartup(base, 'search.html');
+    assert.equal(search.loadsSearchIndex, true, 'search-index.json is fetched at startup');
+    assert.ok(!search.assets.some((a) => a.path === 'search-questions.json'), 'deferred search-questions.json excluded from cold start');
+    assert.deepEqual(search.deferredAssets.map((a) => a.path), ['search-questions.json']);
+
     const galois = measurePageStartup(base, 'galois.html');
     assert.equal(galois.kind, 'topic');
     assert.equal(galois.loadsWholeGraph, false);
@@ -136,6 +202,7 @@ test('measureSiteStartup resolves transitive ES modules, static data fetches, an
     assert.ok(galois.buckets.graph.raw > 0, 'per-topic concepts slice counted in graph bucket');
     assert.ok(galois.buckets.quizzes.raw > 0, 'quiz bundle counted in quizzes bucket');
     assert.ok(galois.buckets.changelogs.raw > 0, 'changelog counted in changelogs bucket');
+    assert.ok(galois.buckets.fonts.raw > 0, 'CSS-referenced font counted in fonts bucket');
     assert.deepEqual(galois.missing, []);
 
     const widgetsPage = measurePageStartup(base, 'widgets.html');
@@ -157,7 +224,8 @@ test('measureSiteStartup resolves transitive ES modules, static data fetches, an
 
     const md = formatStartupMarkdown(report);
     assert.match(md, /Cold Offline Startup Payload Report/);
-    assert.match(md, /concepts\/bundle\.js/);
+    assert.match(md, /Deferred \/ interaction-triggered payloads/);
+    assert.match(md, /search-questions\.json/);
 
     // CLI JSON output works end-to-end on the fixture tree.
     const rawJson = execFileSync(process.execPath, [cliPath, '--root', base, '--json', '--forbid-topic-bundle'], {
