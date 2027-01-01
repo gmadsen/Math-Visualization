@@ -208,3 +208,18 @@ for (const { step, max } of [{ step: 1, max: 110 }, { step: 2, max: 100 }]) {
     assert.deepEqual([at(), s.$(play).textContent, s.loops()], [max, 'play', 0]);
   });
 }
+
+test('dragSurface sets touch-action:none and prevents single-finger touchmove scroll without blocking two-finger pinch', () => {
+  const s = stage('<svg id="fig"></svg>', 'dragSurface($("#fig"));', 60);
+  const svg = s.$('#fig');
+  assert.equal(svg.style.touchAction, 'none');
+  const one = new s.w.Event('touchmove', { bubbles: true, cancelable: true });
+  one.touches = [{ clientX: 20, clientY: 30 }];
+  svg.dispatchEvent(one);
+  assert.equal(one.defaultPrevented, true, 'single-finger touchmove is prevented');
+
+  const two = new s.w.Event('touchmove', { bubbles: true, cancelable: true });
+  two.touches = [{ clientX: 20, clientY: 30 }, { clientX: 60, clientY: 70 }];
+  svg.dispatchEvent(two);
+  assert.equal(two.defaultPrevented, false, 'two-finger pinch touchmove is not prevented');
+});
