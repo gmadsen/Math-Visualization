@@ -1,84 +1,41 @@
 {
   "topic": "condensed-mathematics",
   "title": "Condensed mathematics",
-  "katexMacros": {
-    "\\liq": "\\mathrm{liq}"
-  },
-  "hero": "<section class=\"hero\">\n  <h1>Condensed mathematics</h1>\n  <p class=\"sub\">Clausen and Scholze's foundational reset: replace topological abelian groups (which fail to form an abelian category) with sheaves on the pro-étale site of a point. The result — condensed, solid, and liquid theories — gives algebraic topology, $p$-adic Hodge theory, and functional analysis a single derived-category home, climaxing in the formally verified Liquid Tensor Experiment.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Condensed mathematics</h1>\n  <p class=\"sub\">Algebra with <a href=\"./locally-compact-groups.html#groups\" data-auto-inline-link=\"1\" data-concept-id=\"ha-groups\" data-blurb=\"Groups with a topology in which product and inverse are continuous. Locally compact ones have a compact neighbourhood of the identity.\">topological groups</a> has a strange defect: a map can be one-to-one and onto, and still have no inverse. Dustin Clausen and Peter Scholze repair this with a simple idea. They do not describe a space by its open sets, but by all continuous maps from certain small test spaces into it. Then the usual algebra works, and analysis becomes a part of it.</p>\n</section>",
   "sections": [
     {
       "id": "condensed-sets",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"condensed-sets\">\n<h2>1. Condensed sets: sheaves on the pro-étale site of a point</h2>\n\n<p><a href=\"./point-set-topology.html#open\" data-auto-inline-link=\"1\" data-concept-id=\"open-sets\" data-blurb=\"A topology as a family of open sets closed under arbitrary unions and finite intersections; bases, subspace and product topologies.\">Topological spaces</a> are awkward as a categorical foundation. Quotients fail to be Hausdorff, products with infinite factors are too coarse, the category of topological abelian groups is <em>not</em> abelian — surjections like $\\mathbb{Z}_{\\mathrm{disc}} \\to \\mathbb{Z}_p$ have zero cokernel on the underlying group level but a nontrivial topology, so the first isomorphism theorem breaks. Clausen and Scholze (2018–2019) propose to replace $\\mathbf{Top}$ with a category of sheaves on a Grothendieck site whose covers are designed to make exactly the homological algebra one wants work.</p>\n\n<p>Let $*$ be a point and consider its <strong>pro-étale site</strong>: objects are <em>extremally disconnected</em> profinite sets (Stonean spaces — compact Hausdorff totally disconnected spaces in which the closure of every open set is open), morphisms are continuous maps, covers are finite jointly-surjective families. A <strong>condensed set</strong> is a sheaf on this site — equivalently a presheaf $X\\colon \\mathrm{ExtrDisc}^{\\mathrm{op}} \\to \\mathrm{Set}$ satisfying the descent condition</p>\n\n$$X(S \\sqcup T) \\;=\\; X(S) \\times X(T)$$\n\n<p>and similarly for nonempty profinite covers (which one reduces to the sum case using extremal disconnectedness). Up to set-theoretic size issues, this is the same data as a sheaf for the pro-étale topology on $*$.</p>\n\n<p>Topological spaces $T$ embed into condensed sets via the <strong>underlying-condensed-set</strong> functor</p>\n\n$$\\underline T(S) \\;:=\\; \\mathrm{Cont}(S, T),$$\n\n<p>the set of continuous maps from a profinite $S$ into $T$. The functor $T \\mapsto \\underline T$ is fully faithful on compactly generated weak Hausdorff spaces — the standard convenient category — so condensed sets are a <em>genuine enlargement</em> of $\\mathbf{CGWH}$ rather than a replacement that drops information. Discrete sets sit inside as locally constant sheaves; profinite sets sit inside as the representables themselves.</p>\n\n<p>Why extremally disconnected and not arbitrary profinite? Two reasons: (i) every profinite set has a surjection from an extremally disconnected one (the Stone–Čech compactification of its underlying discrete set works), so the smaller site has the same sheaves; (ii) on extremally disconnected $S$ the sheaf condition trivializes for finite covers (because Stonean spaces are projective in compact Hausdorff), so one only needs the disjoint-union axiom. The category $\\mathrm{Cond}(\\mathrm{Set})$ has all small <a href=\"./category-theory.html#lim-deep\" data-auto-inline-link=\"1\" data-concept-id=\"limits-colimits\" data-blurb=\"A (co)limit is the universal (co)cone on a diagram; products, equalizers, pullbacks and their duals are all special cases of the same representability problem.\">limits and colimits</a>, is Cartesian closed, and — modulo a single set-theoretic universe choice — is locally small.</p>\n\n"
+          "html": "<section id=\"condensed-sets\">\n<h2>1. Test a space with other spaces</h2>\n<p>Take the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> with their usual topology, and the same numbers with the discrete topology, where each set is open. Both have the same points. What distinguishes them? We cannot see it with single points. We need <em>families</em> of points.</p>\n<p>A simple test space is $S=\\{1,2,3,\\dots,\\infty\\}$, where the numbers come closer and closer to $\\infty$. A continuous map from $S$ to $T$ is a sequence in $T$ together with its limit. In the figure the limit is the point $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "condense-planes",
           "params": {
-            "widgetId": "cm-yoneda",
-            "title": "$T \\mapsto \\underline T$: pick a space, pick a profinite probe, see $\\underline T(S)$",
-            "hint": "computes $\\mathrm{Cont}(S, T)$ for representative profinites",
-            "controls": [
-              {
-                "type": "button",
-                "id": "cm-y-circ",
-                "text": "$T = S^1$ (circle)",
-                "class": "active"
-              },
-              {
-                "type": "button",
-                "id": "cm-y-zp",
-                "text": "$T = \\mathbb{Z}_p$ ($p$-adic integers)"
-              },
-              {
-                "type": "button",
-                "id": "cm-y-r",
-                "text": "$T = \\mathbb{R}$"
-              },
-              {
-                "type": "button",
-                "id": "cm-y-disc",
-                "text": "$T = \\{0,1,2\\}$ discrete"
-              },
-              {
-                "type": "select",
-                "id": "cm-y-probe",
-                "label": "probe profinite $S$:",
-                "optionsHtml": "\n      <option value=\"pt\">$S = *$ (one point)</option>\n      <option value=\"2pt\">$S = \\{a, b\\}$ (two points)</option>\n      <option value=\"cantor\" selected>$S = \\{0,1\\}^{\\mathbb{N}}$ (Cantor set)</option>\n      <option value=\"zp\">$S = \\mathbb{Z}_p$ (profinite as a set)</option>\n    ",
-                "style": "min-width:240px"
-              }
-            ],
-            "svg": {
-              "id": "cm-y-svg",
-              "viewBox": "-260 -130 520 260",
-              "width": "100%",
-              "height": 280,
-              "title": "Underlying-condensed-set functor: continuous maps from a profinite probe S into a topological space T form the value of underline T at S"
-            },
-            "readout": {
-              "id": "cm-y-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('cm-y-svg');\n  const out = document.getElementById('cm-y-out');\n  const bC = document.getElementById('cm-y-circ');\n  const bZ = document.getElementById('cm-y-zp');\n  const bR = document.getElementById('cm-y-r');\n  const bD = document.getElementById('cm-y-disc');\n  const sel = document.getElementById('cm-y-probe');\n  let target = 'circ';\n  function setT(t){\n    target = t;\n    bC.classList.toggle('active', t === 'circ');\n    bZ.classList.toggle('active', t === 'zp');\n    bR.classList.toggle('active', t === 'r');\n    bD.classList.toggle('active', t === 'disc');\n    draw();\n  }\n  bC.addEventListener('click', function(){ setT('circ'); });\n  bZ.addEventListener('click', function(){ setT('zp'); });\n  bR.addEventListener('click', function(){ setT('r'); });\n  bD.addEventListener('click', function(){ setT('disc'); });\n  sel.addEventListener('change', draw);\n  function describe(t, s){\n    if(s === 'pt'){\n      return {\n        size:'underlying set of T',\n        formula:'underline T(*) = T',\n        notes:'Probing at the point recovers the underlying set of T. This is the underlying-set functor part of the embedding.'\n      };\n    }\n    if(s === '2pt'){\n      return {\n        size:'T x T',\n        formula:'underline T({a,b}) = T x T',\n        notes:'A continuous map from a discrete 2-point space is a pair of values in T -- the descent axiom in action: underline T({a} sqcup {b}) = underline T({a}) x underline T({b}) = T x T.'\n      };\n    }\n    if(s === 'cantor'){\n      const tnotes = {\n        circ: 'Cont(Cantor, S^1): S^1 is path-connected and Cantor is totally disconnected, so every such map is locally constant on each connected component of Cantor (each point is its own component); the global structure is set-theoretic of cardinality 2^aleph_0.',\n        zp:   'Cont(Cantor, Z_p) = continuous Z_p-valued functions on Cantor. Total disconnectedness of the target Z_p is NOT enough to force locally constant -- the identity Z_p -> Z_p is the standard continuous-but-not-locally-constant example. Continuous Cantor -> Z_p maps form the uniform completion of the locally constant ones; the locally constant subset corresponds to maps factoring through some finite quotient.',\n        r:    'Cont(Cantor, R) = continuous R-valued functions on Cantor. By Stone-Weierstrass these are uniform limits of step functions; topology of R sees more than locally constant.',\n        disc: 'Cont(Cantor, {0,1,2}) = locally constant 3-valued functions on Cantor = colim_n {0,1,2}^{2^n} (functions on the underlying countable system of finite quotients of Cantor).'\n      };\n      return {\n        size: target === 'r' ? 'large; uniform limits of step functions' : (target === 'disc' ? 'colim of 3^{2^n}, locally constant' : 'locally constant or worse'),\n        formula: 'underline T(Cantor) = Cont({0,1}^N, T)',\n        notes: tnotes[t]\n      };\n    }\n    if(s === 'zp'){\n      const tnotes = {\n        circ: 'Cont(Z_p, S^1) = continuous maps from Z_p to S^1; Z_p is profinite and S^1 is path-connected, so each map is determined by its restriction to a finite quotient Z/p^n composed with a continuous map Z/p^n -> S^1. The continuous *homomorphisms* form a much smaller subspace: Hom_cts(Z_p, S^1) = colim_n mu_{p^n} = mu_{p^infty}, the Pruefer p-group (the Pontryagin dual of Z_p).',\n        zp:   'Cont(Z_p, Z_p) = continuous self-maps. By Mahler theorem the explicit basis is the binomial-coefficient functions binom(x,n); locally constant elements correspond to maps factoring through finite Z/p^k quotients.',\n        r:    'Cont(Z_p, R) = continuous functions from a profinite space to R. By Stone-Weierstrass dense in C(Z_p, R); concretely uniform limits of locally constant functions.',\n        disc: 'Cont(Z_p, {0,1,2}) = locally constant maps = colim_n Hom(Z/p^n, {0,1,2}). Discrete target collapses every continuous map to a finite-quotient datum.'\n      };\n      return {\n        size: target === 'r' ? 'continuous functions Z_p -> R' : (target === 'disc' ? 'locally constant 3-valued' : 'profinitely-presented'),\n        formula: 'underline T(Z_p) = Cont(Z_p, T)',\n        notes: tnotes[t]\n      };\n    }\n    // Unknown probe: surface as a visible readout error rather than\n    // a silent empty-string render that looks like a layout bug.\n    return {\n      size: '(unknown probe \"' + s + '\")',\n      formula: '(no description for this probe)',\n      notes: 'A probe was selected that this widget does not enumerate. Add a branch to describe(t, s) for s=\"' + s + '\".'\n    };\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = target;\n    const s = sel.value;\n    const lblTop = SVG('text',{x:0, y:-105, 'text-anchor':'middle', 'font-size':13, fill:'var(--cyan)','font-weight':600});\n    lblTop.textContent = 'condensed-set value of T at probe S';\n    svg.appendChild(lblTop);\n    drawNode(svg, -150, 0, 'S', {stroke:'var(--green)', r:32, fontSize:18});\n    drawNode(svg,  150, 0, 'T', {stroke:'var(--yellow)', r:32, fontSize:18});\n    drawArrow(svg, [-150, 0], [150, 0], {color:'var(--cyan)', label:'continuous', markerId:'cmY-arr', width:1.8});\n    const subS = SVG('text', {x:-150, y:50, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});\n    const labS = ({pt:'point *', '2pt':'2 disjoint points', cantor:'Cantor {0,1}^N', zp:'Z_p (profinite)'})[s];\n    subS.textContent = labS;\n    svg.appendChild(subS);\n    const subT = SVG('text', {x:150, y:50, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});\n    const labT = ({circ:'S^1 circle', zp:'Z_p', r:'R real line', disc:'{0,1,2} discrete'})[t];\n    subT.textContent = labT;\n    svg.appendChild(subT);\n    const d = describe(t, s);\n    const labV = SVG('text', {x:0, y:75, 'text-anchor':'middle', 'font-size':13, fill:'var(--green)','font-weight':600});\n    labV.textContent = 'value: ' + d.size;\n    svg.appendChild(labV);\n    const f = SVG('text', {x:0, y:95, 'text-anchor':'middle', 'font-size':12, fill:'var(--ink)','font-style':'italic'});\n    f.textContent = d.formula;\n    svg.appendChild(f);\n    const lines = [];\n    lines.push('Probe S = ' + labS + ',   Target T = ' + labT);\n    lines.push('Value of underline T at S:  ' + d.size);\n    lines.push('');\n    lines.push(d.notes);\n    lines.push('');\n    lines.push('Descent check: any S splits into extremally-disconnected covers; values on the cover paste back via underline T(S) = lim underline T(cover_i). For Cantor this is automatic since Cantor itself is extremally disconnected.');\n    out.textContent = lines.join('\\n');\n  }\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-cm-probe",
+            "title": "Is this a continuous family of points?",
+            "hint": "blue: the values at the steps $1,2,3,\\dots$; the last point: the value $0$ at $\\infty$, green if the map is continuous; $m$: the step at which the third sequence becomes $0$",
+            "figure": "probe",
+            "controls": "<div class=\"row\" id=\"cm-k\" role=\"group\" aria-label=\"The sequence\"><span class=\"small\">sequence</span><button type=\"button\" data-v=\"near\">$1/k$</button><button type=\"button\" data-v=\"jump\">$1,0,1,0,\\dots$</button><button type=\"button\" data-v=\"stop\">$1/k$, then $0$</button></div><div class=\"row\" id=\"cm-t\" role=\"group\" aria-label=\"The topology\"><span class=\"small\">topology</span><button type=\"button\" data-v=\"u\">usual</button><button type=\"button\" data-v=\"d\">discrete</button></div><div class=\"row\"><label for=\"cm-m\">$m$</label><input id=\"cm-m\" type=\"range\" min=\"2\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The step m\"><span id=\"cm-m-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "cm-yoneda"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The space $S$ is a limit of finite sets: for each $n$ we can treat all numbers from $n$ on as one point. Spaces that are limits of finite sets are called <strong>profinite</strong>. Other examples are the Cantor set and the <a href=\"./p-adic-numbers.html\">$p$-adic integers</a>. Each compact Hausdorff space is the image of a profinite one. So these spaces are good enough as tests.</p>\n<div class=\"ok\"><strong>Definition (Clausen and Scholze, 2018).</strong> A <strong>condensed set</strong> $X$ gives a set $X(S)$ for each profinite space $S$, and for each continuous map $S^\\prime\\to S$ a map $X(S)\\to X(S^\\prime)$. Two conditions must hold. A family over two separate pieces is a pair of families. And if $S^\\prime\\to S$ is onto, then a family over $S$ is the same as a family over $S^\\prime$ that agrees on all points with the same image.</div>\n<p>In other words, it is a <a href=\"./grothendieck-topologies-sites.html\">sheaf</a> on profinite spaces. Each space $T$ gives one: $\\underline T(S)$ is the set of continuous maps $S\\to T$. For compact Hausdorff spaces, <a href=\"./point-set-topology.html#metric\" data-auto-inline-link=\"1\" data-concept-id=\"metric-spaces\" data-blurb=\"Distance axioms, open balls, ε-continuity, Cauchy sequences and completeness — the ε–δ archetype before topology gets abstracted.\">metric spaces</a> and many others nothing is lost: the continuous maps $T\\to T^\\prime$ are exactly the maps $\\underline T\\to\\underline{T^\\prime}$.</p>\n<p><strong>A question of size.</strong> There are too many profinite spaces to form a set. One can limit their size. In the newer “light” version one uses only those with a metric. Clark Barwick and Peter Haine developed a very similar theory at the same time and call it pyknotic.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./etale-cohomology.html#etale\">Étale morphisms</a></li>\n    <li><a href=\"./grothendieck-topologies-sites.html#sheaves-on-a-site\">Sheaves and sheafification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#condensed-abelian\">Condensed mathematics</a> · Condensed abelian groups and homological algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -87,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./etale-cohomology.html#etale\">Étale morphisms</a></li>\n    <li><a href=\"./grothendieck-topologies-sites.html#sheaves-on-a-site\">Sheaves and sheafification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#condensed-abelian\">Condensed mathematics</a> · Condensed abelian groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -96,52 +73,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"condensed-abelian\">\n<h2>2. Condensed abelian groups and homological algebra</h2>\n\n<p>Apply the same recipe to abelian groups: a <strong>condensed abelian group</strong> is a sheaf $M\\colon \\mathrm{ExtrDisc}^{\\mathrm{op}} \\to \\mathrm{Ab}$ with the same descent axiom $M(S \\sqcup T) = M(S) \\oplus M(T)$. The category $\\mathrm{Cond}(\\mathrm{Ab})$ has two crucial properties that topological abelian groups never had:</p>\n\n<ul>\n<li><strong>It is abelian in the strict sense.</strong> Kernels, cokernels, images, and coimages all exist and the canonical map $\\mathrm{coim}\\,f \\to \\mathrm{im}\\,f$ is an isomorphism for every morphism $f$. The first isomorphism theorem holds verbatim. Snake lemma, five lemma, and long exact sequence all carry over from $\\mathrm{Ab}$.</li>\n<li><strong>It has enough projectives and injectives.</strong> Sheafification of the free-module functor on extremally disconnected sets supplies projectives; an injective-resolution argument analogous to Grothendieck's tohoku theorem (every Grothendieck abelian category has enough injectives) supplies injectives.</li>\n</ul>\n\n<p>The contrast with topological abelian groups is sharp. Topological $\\mathrm{Ab}$ is only <em>quasi-abelian</em> in Schneiders's sense: it has kernels and cokernels, but the canonical comparison $\\mathrm{coim}\\,f \\to \\mathrm{im}\\,f$ is generally not an iso. The standard counterexample: the inclusion $\\mathbb{Q} \\hookrightarrow \\mathbb{R}$ as topological abelian groups has trivial kernel (so coimage is $\\mathbb{Q}$ with the subspace topology) and non-closed dense image (so image is $\\mathbb{R}$); the comparison from coimage to image is injective with dense, non-closed image — not an isomorphism. In $\\mathrm{Cond}(\\mathrm{Ab})$ this pathology disappears because the underlying functor records only the descent data, not a fixed point-set topology.</p>\n\n<p>Topological subcategories embed cleanly: condensed Banach spaces, condensed locally compact abelian groups, and condensed finite-dimensional vector spaces are full subcategories. On Banach spaces the embedding is fully faithful as condensed abelian groups, and $\\mathrm{Ext}^*$ in $\\mathrm{Cond}(\\mathrm{Ab})$ recovers continuous group cohomology. On locally compact abelian groups one recovers Pontryagin duality at the derived level — the duality $M \\mapsto \\underline{\\mathrm{Hom}}(M, \\mathbb{T})$ is exact in $\\mathrm{Cond}(\\mathrm{Ab})$ where it was only a left-exact mess in topological $\\mathrm{Ab}$.</p>\n\n<p>Why this matters for downstream theory: every classical homological-algebra technique — derived functors, <a href=\"./homological.html#spectral\" data-auto-inline-link=\"1\" data-concept-id=\"spectral-sequences-ha\" data-blurb=\"Spectral sequences stage difficult computations into successive approximation pages.\">spectral sequences</a>, Tor and Ext computations, six-functor formalism — runs on $D(\\mathrm{Cond}(\\mathrm{Ab}))$ without the case-by-case \"is the limit complete? is the quotient Hausdorff?\" hypotheses that bedevil functional analysis. The price is one universe-size axiom (Grothendieck universes for the site).</p>\n\n"
+          "html": "<section id=\"condensed-abelian\">\n<h2>2. A quotient that no point can see</h2>\n<p>Let $\\mathbb R_{\\rm d}$ be the real numbers with the discrete topology. The map $\\mathbb R_{\\rm d}\\to\\mathbb R$, $x\\mapsto x$, is a continuous homomorphism. Its kernel is $0$, and it is onto. In <a href=\"./homological.html#exact\">homological algebra</a> such a map should have an inverse. But the inverse is not continuous. So topological groups do not form an <strong>abelian category</strong>, and its theorems are not available.</p>\n<p>Condensed groups do form one. What is the quotient $Q=\\underline{\\mathbb R}/\\underline{\\mathbb R_{\\rm d}}$ there? Over one point it is $\\mathbb R/\\mathbb R=0$. Over a profinite space $S$ it is the group of continuous maps $S\\to\\mathbb R$ modulo the locally constant ones. We take the Cantor set for $S$. Its points are sequences of digits $0$ and $1$, and we read them as binary numbers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "condense-planes",
           "params": {
-            "widgetId": "cm-snake",
-            "title": "Snake lemma in $\\mathrm{Cond}(\\mathrm{Ab})$ vs. topological $\\mathrm{Ab}$",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "cm-sn-disc",
-                    "className": "active",
-                    "label": "$0 \\to \\mathbb{Z} \\to \\mathbb{Z} \\to \\mathbb{Z}/n \\to 0$ (discrete)"
-                  },
-                  {
-                    "id": "cm-sn-padic",
-                    "label": "$0 \\to \\mathbb{Z} \\to \\mathbb{Z}_p \\to \\mathbb{Z}_p / \\mathbb{Z} \\to 0$"
-                  },
-                  {
-                    "id": "cm-sn-rcirc",
-                    "label": "$0 \\to \\mathbb{Z} \\to \\mathbb{R} \\to \\mathbb{R}/\\mathbb{Z} \\to 0$"
-                  },
-                  {
-                    "id": "cm-sn-qr",
-                    "label": "$0 \\to \\mathbb{Q} \\to \\mathbb{R} \\to \\mathbb{R}/\\mathbb{Q} \\to 0$"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "cm-sn-svg",
-                "viewBox": "-280 -150 560 300",
-                "width": "100%",
-                "height": 320,
-                "titleText": "Snake-lemma comparison: in Cond(Ab) the connecting map exists for every short exact sequence, in topological Ab some short exact sequences fail"
-              },
-              {
-                "kind": "readout",
-                "id": "cm-sn-out"
-              }
-            ],
-            "hint": "pick a short exact sequence; verify the connecting map exists in Cond, fails in TopAb",
-            "bodyScript": "  const svg = document.getElementById('cm-sn-svg');\n  const out = document.getElementById('cm-sn-out');\n  const bD = document.getElementById('cm-sn-disc');\n  const bP = document.getElementById('cm-sn-padic');\n  const bR = document.getElementById('cm-sn-rcirc');\n  const bQ = document.getElementById('cm-sn-qr');\n  let mode = 'disc';\n  const CASES = {\n    'disc': {\n      ses: '0 -> Z -> Z -> Z/n -> 0  (multiplication by n in degree 0)',\n      condNote: 'All three terms are discrete (so condensed = discrete = topological as far as this sequence sees). Snake lemma works classically and in Cond.',\n      topNote: 'Same -- discrete topology causes no issue. Both frameworks agree here.',\n      contrast: false\n    },\n    'padic': {\n      ses: '0 -> Z (discrete) -> Z_p (with p-adic top) -> Z_p / Z -> 0',\n      condNote: 'In Cond(Ab) the cokernel Z_p / Z is a perfectly fine condensed abelian group, the SES is exact, and any associated snake connecting map works.',\n      topNote: 'In topological Ab the inclusion Z (discrete) -> Z_p (p-adic) has dense image, so the topological cokernel is the trivial group while the algebraic cokernel is Z_p/Z. The image vs. coimage comparison fails -- coimage = Z (discrete), image = closure of Z in Z_p = Z_p, not iso. So this is NOT a short exact sequence in topological Ab in the abelian-category sense.',\n      contrast: true\n    },\n    'rcirc': {\n      ses: '0 -> Z -> R -> R/Z = S^1 -> 0  (universal cover of the circle)',\n      condNote: 'Z -> R is closed (Z is discrete in R), so the topological quotient R/Z is also the categorical quotient. Snake works in both Cond and TopAb.',\n      topNote: 'A genuine SES in topological Ab too -- one of the few classical cases where everything cleanly aligns. R/Z = S^1 with quotient topology is exactly the topological circle.',\n      contrast: false\n    },\n    'qr': {\n      ses: '0 -> Q (discrete) -> R -> R/Q -> 0',\n      condNote: 'In Cond(Ab) all three are good condensed abelian groups; R/Q makes sense as a sheaf even though it has horrible point-set topology (every coset is dense).',\n      topNote: 'In topological Ab the quotient R/Q has the indiscrete topology (no nonempty proper open subgroups: every coset of Q is dense in R). The closure of {0} in R/Q is the entire group, so R/Q is not Hausdorff. The pathology now sits at the inclusion Q -> R: coimage = Q with the subspace topology, image = closure of Q in R = R itself, so the canonical comparison coim -> im is injective with dense, non-closed image -- not an isomorphism. As in the p-adic case, the topological enrichment fails to make the SES exact in the abelian-category sense.',\n      contrast: true\n    },\n  };\n  function set(m){ mode = m;\n    bD.classList.toggle('active', m==='disc');\n    bP.classList.toggle('active', m==='padic');\n    bR.classList.toggle('active', m==='rcirc');\n    bQ.classList.toggle('active', m==='qr');\n    draw();\n  }\n  bD.addEventListener('click', function(){ set('disc'); });\n  bP.addEventListener('click', function(){ set('padic'); });\n  bR.addEventListener('click', function(){ set('rcirc'); });\n  bQ.addEventListener('click', function(){ set('qr'); });\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const c = CASES[mode];\n    const lblTop = SVG('text',{x:0, y:-115, 'text-anchor':'middle', 'font-size':13, fill:'var(--cyan)','font-weight':600});\n    lblTop.textContent = 'Short exact sequence: ' + c.ses;\n    svg.appendChild(lblTop);\n    function badge(x, y, label, ok){\n      const r = SVG('rect',{x:x-90,y:y-22,width:180,height:44,rx:6,\n        fill: ok ? 'var(--panel2)' : 'var(--bg)',\n        stroke: ok ? 'var(--green)' : 'var(--pink)','stroke-width':2});\n      svg.appendChild(r);\n      const t = SVG('text',{x:x, y:y+6, 'text-anchor':'middle', 'font-size':14,\n        fill: ok ? 'var(--green)' : 'var(--pink)', 'font-weight':600});\n      t.textContent = label;\n      svg.appendChild(t);\n    }\n    badge(-130, -50, 'Cond(Ab): WORKS', true);\n    badge( 130, -50, c.contrast ? 'TopAb: BROKEN' : 'TopAb: WORKS',  !c.contrast);\n    drawArrow(svg, [-130, -25], [-130, 30], {color:'var(--green)', label:'snake delta', labelSide:1, markerId:'cmSn-c', width:1.8});\n    if(!c.contrast){\n      drawArrow(svg, [130, -25], [130, 30], {color:'var(--green)', label:'snake delta', labelSide:1, markerId:'cmSn-t', width:1.8});\n    } else {\n      const x1=130, y1=-22, y2=30;\n      const ln1 = SVG('line',{x1:x1-12,y1:y1+2,x2:x1+12,y2:y2-2,stroke:'var(--pink)','stroke-width':2.2});\n      const ln2 = SVG('line',{x1:x1+12,y1:y1+2,x2:x1-12,y2:y2-2,stroke:'var(--pink)','stroke-width':2.2});\n      svg.appendChild(ln1); svg.appendChild(ln2);\n      const tt = SVG('text',{x:148, y:8, 'text-anchor':'start', 'font-size':12, fill:'var(--pink)','font-style':'italic'});\n      tt.textContent = 'no delta -- not abelian';\n      svg.appendChild(tt);\n    }\n    const lblK = SVG('text',{x:-130, y:60, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    lblK.textContent = 'ker / coker / six-term SES';\n    svg.appendChild(lblK);\n    const lblK2 = SVG('text',{x:130, y:60, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    lblK2.textContent = c.contrast ? 'image vs coimage mismatch' : 'ker / coker exist';\n    svg.appendChild(lblK2);\n    const lines = [];\n    lines.push('SES: ' + c.ses);\n    lines.push('');\n    lines.push('In Cond(Ab):  ' + c.condNote);\n    lines.push('');\n    lines.push('In TopAb:     ' + c.topNote);\n    lines.push('');\n    if(c.contrast){\n      lines.push('Punchline: this is precisely the kind of pathology that motivated the condensed framework. The map of classical underlying groups survives, but the topological enrichment fails to assemble into an abelian-category SES. Cond(Ab) keeps the topology data without paying the abelianness price.');\n    } else {\n      lines.push('Both frameworks agree: this is a clean SES in either. Use Cond(Ab) when you want UNIFORM behaviour; for individual nice cases topological Ab is fine.');\n    }\n    out.textContent = lines.join('\\n');\n  }\n  draw();"
+            "widgetId": "w-cm-steps",
+            "title": "Is the map locally constant?",
+            "hint": "blue: a map from the Cantor set to $\\mathbb R$, below it the points of the set; yellow: a locally constant map that knows only the first $n$ digits",
+            "figure": "steps",
+            "controls": "<div class=\"row\" id=\"cm-f\" role=\"group\" aria-label=\"The map\"><span class=\"small\">read</span><button type=\"button\" data-v=\"all\">all digits</button><button type=\"button\" data-v=\"three\">three digits</button></div><div class=\"row\"><label for=\"cm-n\">$n$</label><input id=\"cm-n\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The number of digits n\"><span id=\"cm-n-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -149,20 +95,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "cm-snake"
+          "type": "raw",
+          "html": "<p>So $Q$ is not $0$, although $Q$ of a point is $0$. It remembers that the two topologies are different. This is the new freedom: a condensed group can be very large and have only one point.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Condensed abelian groups form an abelian category. All sums, products, limits and quotients exist, and infinite products and sums of exact sequences are exact again.</div>\n<p>The last sentence is as good as for ordinary abelian groups. For sheaves on most spaces products are not exact. Here it holds because there are special test spaces $S$: each map from another profinite space onto them has a continuous section. They are called <strong>extremally disconnected</strong>, and there are enough of them. Every sheaf condition becomes trivial on them except the one for separate pieces.</p>\n<p>Now <a href=\"./derived-categories.html\">derived categories</a> are available. For a compact Hausdorff space $T$ one gets the usual cohomology: $H^i(\\underline T,\\mathbb Z)$ is the <a href=\"./sheaf-cohomology.html#derived\">sheaf cohomology</a> of $T$, and $H^i(\\underline T,\\mathbb R)=0$ for $i\\gt0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./derived-categories.html#derived-category\">The derived category $D(\\mathcal{A})$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#liquid\">Condensed mathematics</a> · Liquid $\\mathbb{R}$-vector spaces</div>\n    <div><a href=\"./condensed-mathematics.html#solid\">Condensed mathematics</a> · Solid abelian groups: the closed monoidal subcategory</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -171,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./derived-categories.html#derived-category\">The derived category $D(\\mathcal{A})$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#liquid\">Condensed mathematics</a> · Liquid vector spaces</div>\n    <div><a href=\"./condensed-mathematics.html#solid\">Condensed mathematics</a> · Solid abelian groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -180,71 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"solid\">\n<h2>3. Solid abelian groups: the closed monoidal subcategory</h2>\n\n<p>Inside $\\mathrm{Cond}(\\mathrm{Ab})$ Clausen and Scholze isolate a full subcategory tailored to <em>completed</em> arithmetic and $p$-adic algebra: the <strong>solid abelian groups</strong>. Define the free condensed abelian group on a profinite set $S$ as $\\mathbb{Z}[S]$ (the sheafification of the presheaf $T \\mapsto \\bigoplus_{S(T)} \\mathbb{Z}$). One has a canonical comparison map</p>\n\n$$\\alpha_S\\colon \\mathbb{Z}[S] \\otimes M \\;\\longrightarrow\\; \\mathrm{Maps}(S, M)$$\n\n<p>from the levelwise tensor product to the condensed mapping object. A condensed abelian group $M$ is <strong>solid</strong> if $\\alpha_S$ is an isomorphism for every profinite $S$ — equivalently, the <em>completed</em> tensor product $\\widehat{\\bigoplus}_{S}\\mathbb{Z}\\,\\widehat\\otimes\\, M$ agrees with the genuine continuous-functions object.</p>\n\n<p>The solidity condition picks out exactly those condensed abelian groups whose values on profinite probes reflect a complete topology in the appropriate sense. Concrete examples that are solid:</p>\n\n<ul>\n<li>Every <strong>profinite abelian group</strong> ($\\mathbb{Z}_p$, $\\widehat{\\mathbb{Z}}$, finite groups, Galois groups);</li>\n<li><strong>Formal-power-series rings</strong> $\\mathbb{Z}[[x]], \\mathbb{Z}_p[[x]]$ as condensed abelian groups;</li>\n<li>Mittag-Leffler $\\lim$'s of solid groups (closure under sequential limits with surjective transitions);</li>\n<li>$\\mathbb{Q}_p, \\mathbb{C}_p$ — the field of $p$-adic numbers and its completed algebraic closure.</li>\n</ul>\n\n<p>And examples that are <em>not</em> solid:</p>\n\n<ul>\n<li>$\\mathbb{R}$ as a condensed abelian group (it has a non-discrete <em>archimedean</em> topology — solidity is fundamentally non-archimedean);</li>\n<li>Complex Banach spaces (also archimedean).</li>\n</ul>\n\n<p>The key theorem (Clausen–Scholze): $\\mathrm{Solid}(\\mathrm{Ab}) \\subset \\mathrm{Cond}(\\mathrm{Ab})$ is a <strong>closed monoidal abelian subcategory</strong>. It is closed under all small limits and colimits computed in $\\mathrm{Cond}(\\mathrm{Ab})$, under extensions in short <a href=\"./homological.html#exact\" data-auto-inline-link=\"1\" data-concept-id=\"exact-sequences\" data-blurb=\"Exactness at B means im f = ker g; short exact sequences 0→A→B→C→0 are the atomic building blocks of homological algebra.\">exact sequences</a>, and carries a \"solid tensor product\" $\\otimes^{\\blacksquare}$ that derives correctly. $\\mathrm{Solid} \\hookrightarrow \\mathrm{Cond}$ is a reflective subcategory: solidification ${}^{\\blacksquare}$ is left adjoint to the inclusion.</p>\n\n<p>Operationally this means: <em>the derived category $D(\\mathrm{Solid}(\\mathrm{Ab}))$ is the right home for completed/profinite topological algebra</em>. Tensor products of $\\mathbb{Z}_p$ with itself give $\\mathbb{Z}_p$ (idempotence of solid completion), $\\mathrm{RHom}_{\\mathrm{Solid}}(\\mathbb{Z}, \\mathbb{Z}_p)$ recovers $\\mathbb{Z}_p$, and the Mayer–Vietoris / Čech sequences for solid sheaves on a $p$-adic ring all behave as a working algebraist would expect — and as classical topological-Ab homological algebra absolutely did not.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "cm-solid-test",
-            "title": "Solidity test: $\\mathbb{Z}[S] \\otimes M \\xrightarrow{\\alpha_S} \\mathrm{Maps}(S, M)$ — iso or not?",
-            "hint": "pick a condensed abelian group; pick a profinite probe; widget computes both sides",
-            "controls": [
-              {
-                "type": "button",
-                "id": "cm-st-zp",
-                "text": "$M = \\mathbb{Z}_p$",
-                "class": "active"
-              },
-              {
-                "type": "button",
-                "id": "cm-st-zppx",
-                "text": "$M = \\mathbb{Z}_p[[x]]$"
-              },
-              {
-                "type": "button",
-                "id": "cm-st-r",
-                "text": "$M = \\mathbb{R}$"
-              },
-              {
-                "type": "button",
-                "id": "cm-st-qp",
-                "text": "$M = \\mathbb{Q}_p$"
-              },
-              {
-                "type": "button",
-                "id": "cm-st-prof",
-                "text": "$M = \\widehat{\\mathbb{Z}}$ (profinite)"
-              },
-              {
-                "type": "select",
-                "id": "cm-st-probe",
-                "label": "probe profinite $S$:",
-                "optionsHtml": "\n      <option value=\"2pt\">$S = \\{0,1\\}$ (2 pts)</option>\n      <option value=\"cantor\" selected>$S = \\{0,1\\}^{\\mathbb{N}}$ (Cantor)</option>\n      <option value=\"zp\">$S = \\mathbb{Z}_p$ (profinite as set)</option>\n    ",
-                "style": "min-width:200px"
-              }
-            ],
-            "svg": {
-              "id": "cm-st-svg",
-              "viewBox": "-280 -130 560 260",
-              "width": "100%",
-              "height": 280,
-              "title": "Solidity test: comparison map alpha_S between completed-tensor and continuous-maps; iso means M is solid"
-            },
-            "readout": {
-              "id": "cm-st-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('cm-st-svg');\n  const out = document.getElementById('cm-st-out');\n  const bZ = document.getElementById('cm-st-zp');\n  const bX = document.getElementById('cm-st-zppx');\n  const bR = document.getElementById('cm-st-r');\n  const bQ = document.getElementById('cm-st-qp');\n  const bP = document.getElementById('cm-st-prof');\n  const sel = document.getElementById('cm-st-probe');\n  let mode = 'zp';\n  const SOLID = {zp:true, zppx:true, r:false, qp:true, prof:true};\n  function set(m){ mode = m;\n    bZ.classList.toggle('active', m==='zp');\n    bX.classList.toggle('active', m==='zppx');\n    bR.classList.toggle('active', m==='r');\n    bQ.classList.toggle('active', m==='qp');\n    bP.classList.toggle('active', m==='prof');\n    draw();\n  }\n  bZ.addEventListener('click', function(){ set('zp'); });\n  bX.addEventListener('click', function(){ set('zppx'); });\n  bR.addEventListener('click', function(){ set('r'); });\n  bQ.addEventListener('click', function(){ set('qp'); });\n  bP.addEventListener('click', function(){ set('prof'); });\n  sel.addEventListener('change', draw);\n  function describe(m, s){\n    const pretty = {zp:'Z_p', zppx:'Z_p[[x]]', r:'R', qp:'Q_p', prof:'Zhat'}[m];\n    const sName = ({'2pt':'two-point set {0,1}', cantor:'Cantor set {0,1}^N', zp:'profinite Z_p as a set'})[s];\n    if(m === 'r'){\n      const lhs = 'Z[S] tensor R  =  finite formal R-linear combinations of elements of S';\n      const rhs = (s === '2pt') ? 'Maps({0,1}, R) = R x R' : (s === 'cantor' ? 'Maps(Cantor, R) = continuous R-valued functions on Cantor (uncountably many, including all uniform limits of step functions)' : 'Maps(Z_p, R) = continuous R-valued functions, dense in but bigger than the formal-tensor side');\n      const verdict = (s === '2pt') ? 'iso (the discrete probe is too small to detect failure; for finite S any condensed abelian group has Z[S] tensor M = Maps(S, M))' : 'NOT iso -- formal tensor produces only finite-rank elements but Maps(S,R) contains uncountable-rank limits';\n      return {\n        lhs, rhs,\n        iso: (s === '2pt'),\n        verdict,\n        full: 'M = ' + pretty + ' is NOT solid because R is archimedean. Solidity for an archimedean group fails on any non-finite profinite probe -- the canonical comparison loses the uniform-limit content. (This is precisely why Clausen-Scholze invented the LIQUID variant for R-vector spaces in section 4.)'\n      };\n    } else {\n      const lhs = (s === '2pt') ? 'Z[{0,1}] tensor ' + pretty + ' = ' + pretty + ' (+) ' + pretty :\n                  (s === 'cantor') ? 'Z[Cantor] (completed) tensor ' + pretty + ' = continuous ' + pretty + '-valued functions on Cantor (uniform limits of locally constant)' :\n                                     'Z[Z_p] (completed) tensor ' + pretty + ' = continuous ' + pretty + '-valued functions on Z_p';\n      const rhs = (s === '2pt') ? 'Maps({0,1}, ' + pretty + ') = ' + pretty + ' x ' + pretty :\n                  (s === 'cantor') ? 'Maps(Cantor, ' + pretty + ') = continuous ' + pretty + '-valued functions on Cantor (NOT all locally constant -- e.g. limits of locally constant tend to non-locally-constant continuous targets)' :\n                                     'Maps(Z_p, ' + pretty + ') = continuous ' + pretty + '-valued functions on Z_p';\n      let extra = '';\n      if(m === 'zp')   extra = 'Z_p is a profinite ring; profinite groups are solid by definition. Solidity uses the COMPLETED tensor product (Z[S]^solid = lim Z[S/U]) so both sides match continuous-not-just-locally-constant maps.';\n      if(m === 'zppx') extra = 'Z_p[[x]] is the inverse limit lim_n Z_p[x]/(x^{n+1}), each level finite-rank free over Z_p. Solid by closure under limits with surjective transitions (Mittag-Leffler).';\n      if(m === 'qp')   extra = 'Q_p is solid as a Z_p-module (and a fortiori as a Z-module). The completed tensor takes Z_p tensor (Q_p over Z_p) = Q_p directly.';\n      if(m === 'prof') extra = 'Profinite groups are the prototype of solid: Zhat = lim_n Z/n.';\n      return {\n        lhs, rhs,\n        iso: true,\n        verdict: 'ISO -- both sides equal locally constant ' + pretty + '-valued functions on ' + sName + '.',\n        full: 'M = ' + pretty + ' is solid; the comparison map alpha_S is an isomorphism. ' + extra\n      };\n    }\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const m = mode, s = sel.value;\n    const d = describe(m, s);\n    const lblTop = SVG('text',{x:0,y:-105,'text-anchor':'middle','font-size':13,fill:'var(--cyan)','font-weight':600});\n    lblTop.textContent = 'Z[S] tensor M  vs  Maps(S, M)';\n    svg.appendChild(lblTop);\n    function box(x, y, w, h, label, color){\n      const r = SVG('rect',{x:x-w/2, y:y-h/2, width:w, height:h, rx:6,\n        fill:'var(--panel2)', stroke:color,'stroke-width':1.8});\n      svg.appendChild(r);\n      const t = SVG('text',{x:x, y:y+5, 'text-anchor':'middle', 'font-size':12, fill:color, 'font-weight':600});\n      t.textContent = label;\n      svg.appendChild(t);\n    }\n    box(-130, -10, 200, 60, 'Z[S] tensor M', 'var(--yellow)');\n    box( 130, -10, 200, 60, 'Maps(S, M)',    'var(--cyan)');\n    if(d.iso){\n      drawArrow(svg, [-30, -10], [30, -10], {color:'var(--green)', label:'iso', markerId:'cmST-iso', width:2});\n    } else {\n      drawArrow(svg, [-30, -10], [30, -10], {color:'var(--pink)', label:'NOT iso', markerId:'cmST-no', dash:'5 4', width:2});\n      const ln = SVG('line',{x1:-5,y1:-25,x2:5,y2:5,stroke:'var(--pink)','stroke-width':2.5});\n      svg.appendChild(ln);\n    }\n    const verdictColor = d.iso ? 'var(--green)' : 'var(--pink)';\n    const status = SOLID[m] ? 'SOLID' : 'NOT SOLID';\n    const sBadge = SVG('text',{x:0,y:50,'text-anchor':'middle','font-size':14,fill:verdictColor,'font-weight':600});\n    sBadge.textContent = status + (d.iso ? '' : '  -- alpha_S fails on this probe');\n    svg.appendChild(sBadge);\n    const lines = [];\n    lines.push('Test: alpha_S : Z[S] tensor M -> Maps(S, M)');\n    lines.push('LHS: ' + d.lhs);\n    lines.push('RHS: ' + d.rhs);\n    lines.push('');\n    lines.push('Verdict at this probe: ' + d.verdict);\n    lines.push('');\n    lines.push(d.full);\n    out.textContent = lines.join('\\n');\n  }\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "cm-solid-test"
+          "html": "<section id=\"solid\">\n<h2>3. Solid: small terms can be added</h2>\n<p>Many groups in analysis are complete. What does this mean without a metric? We begin with infinite sums. Over the real numbers $1+\\frac12+\\frac13+\\dots$ has terms that go to $0$, but no sum. Over the <a href=\"./p-adic-numbers.html#abs\">$2$-adic numbers</a> a number is small if it is divisible by a high power of $2$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "condense-planes",
+          "params": {
+            "widgetId": "w-cm-sums",
+            "title": "When can we add infinitely many numbers?",
+            "hint": "a bar: the size of the $k$th term, for $k=1,\\dots,10$, cut off at the top; green: the terms go to $0$; pink: they do not; dashed: the size $1$",
+            "figure": "sums",
+            "controls": "<div class=\"row\" id=\"cm-s\" role=\"group\" aria-label=\"The terms\"><span class=\"small\">terms</span><button type=\"button\" data-v=\"one\">$1/k$</button><button type=\"button\" data-v=\"half\">$1/2^k$</button><button type=\"button\" data-v=\"two\">$2^k$</button><button type=\"button\" data-v=\"fact\">$k!$</button></div><div class=\"row\" id=\"cm-r\" role=\"group\" aria-label=\"The numbers\"><span class=\"small\">numbers</span><button type=\"button\" data-v=\"r\">real</button><button type=\"button\" data-v=\"p\">$2$-adic</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A group in which each sequence that goes to $0$ can be added, also with whole coefficients, is the idea of a <strong>solid</strong> group. In general we replace sequences by all profinite spaces $S=\\varprojlim S_i$. Let $\\mathbb Z[S]$ be the free condensed group on $S$, and let <p style=\"text-align:center\">$\\displaystyle \\mathbb Z[S]^\\blacksquare=\\varprojlim\\mathbb Z[S_i]$</p> be its completion. Here $\\mathbb Z[S_i]$ is the group of all sums of points of the finite set $S_i$ with whole coefficients.</p>\n<div class=\"ok\"><strong>Definition.</strong> A condensed abelian group $M$ is <strong>solid</strong> if each map $S\\to M$ from a profinite space extends in exactly one way to $\\mathbb Z[S]^\\blacksquare\\to M$.</div>\n<p>The groups $\\mathbb Z$, $\\mathbb Z_p$, $\\mathbb Q_p$ and $\\mathbb Z[[x]]$ are solid. The group $\\mathbb R$ is not, and even worse: each homomorphism from $\\mathbb R$ to a solid group is $0$.</p>\n<div class=\"ok\"><strong>Theorem (Clausen and Scholze).</strong> The solid groups form an abelian category that is closed under limits, sums, quotients and extensions. There is a completed tensor product $\\otimes^\\blacksquare$ on it.</div>\n<p>This tensor product gives what one expects: $\\mathbb Z_p\\otimes^\\blacksquare\\mathbb Z_p=\\mathbb Z_p$, and $\\mathbb Z[[x]]\\otimes^\\blacksquare\\mathbb Z[[y]]=\\mathbb Z[[x,y]]$. For two different primes $\\mathbb Z_p\\otimes^\\blacksquare\\mathbb Z_\\ell=0$. The ordinary tensor product of $\\mathbb Z_p$ with itself is a huge group that nobody wants.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -253,11 +174,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#applications\">Condensed mathematics</a> · Applications: analytic geometry, $p$-adic Hodge theory, analytic stacks</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#applications\">Condensed mathematics</a> · Analytic rings and analytic geometry</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -266,74 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"liquid\">\n<h2>4. Liquid $\\mathbb{R}$-vector spaces</h2>\n\n<p>Solid theory is built around <em>non-archimedean</em> completion — Mittag-Leffler limits of finite-rank pieces. It is precisely the wrong setting for $\\mathbb{R}$-vector spaces, which are the home of classical functional analysis. The category of <strong>condensed real vector spaces</strong> $\\mathrm{Cond}(\\mathrm{Vect}_{\\mathbb{R}})$ is abelian (good), but does not have a satisfactory tensor product (bad — for analogous reasons that solid was needed: archimedean subtleties).</p>\n\n<p>The fix: <strong>liquid</strong> structures, parameterised by a real number $0 < p \\le 1$. A condensed real vector space $V$ is <strong>$p$-liquid</strong> if it admits a measure-like structure: a continuous bilinear pairing</p>\n\n$$\\mu\\colon \\mathcal{M}_p(V) \\;\\to\\; V$$\n\n<p>where $\\mathcal{M}_p(V)$ is the space of <em>$p$-summable measures with values in $V$</em>, satisfying axioms generalising \"you can integrate a $p$-summable measure against a continuous function\". When $p < 1$ the condition genuinely strengthens what $V$ is, and one obtains:</p>\n\n<ul>\n<li>$\\mathrm{Liquid}_p(\\mathbb{R})$ is a full abelian subcategory of $\\mathrm{Cond}(\\mathrm{Vect}_{\\mathbb{R}})$.</li>\n<li>It is closed under (small) limits and colimits, kernels, cokernels, and extensions.</li>\n<li>It carries a <em>liquid tensor product</em> $\\otimes^{\\liq}$ (depending on $p$) that is symmetric monoidal and exact (so derives correctly to a derived tensor on $D(\\mathrm{Liquid}_p(\\mathbb{R}))$).</li>\n</ul>\n\n<p>The classical Banach tensor product $\\widehat{\\otimes}_\\pi$ — the projective tensor product of Grothendieck — fails to be exact: there exist short exact sequences of Banach spaces $0 \\to V' \\to V \\to V'' \\to 0$ for which $0 \\to V' \\widehat\\otimes_\\pi W \\to V \\widehat\\otimes_\\pi W \\to V'' \\widehat\\otimes_\\pi W \\to 0$ is not exact on the left. This pathology forces functional analysts to work with bornological / quasi-abelian replacements rather than honest derived categories. The liquid tensor product $\\otimes^{\\liq}$ fixes this — for Banach spaces in the appropriate range of $p$, the liquid tensor matches the projective tensor up to a controlled error and is exact.</p>\n\n<p>Classical objects sit inside $\\mathrm{Liquid}_p(\\mathbb{R})$ as full subcategories:</p>\n\n<ul>\n<li><strong>Banach spaces</strong> are $p$-liquid for every $0 < p \\le 1$;</li>\n<li><strong>Fréchet spaces</strong> (countable inverse limits of Banach) are $p$-liquid;</li>\n<li><strong>Bornological vector spaces</strong> with reasonable boundedness structure;</li>\n<li><strong>$L^p$ spaces</strong> ($1 \\le p < \\infty$, as Banach spaces) embed into $\\mathrm{Liquid}_{p'}(\\mathbb{R})$ for every $0 < p' \\le 1$;</li>\n<li>$C(X, \\mathbb{R})$ for $X$ compact, locally convex topological vector spaces in general — the entire functional-analysis cast.</li>\n</ul>\n\n<p>Why parameterise by $p$? The property strengthens as $p$ approaches $1$: $1$-liquid is the weakest condition (everything reasonable is $1$-liquid but the tensor product breaks at the boundary), and small $p$ is the most permissive end of the range (more spaces qualify, the tensor structure is well-behaved). The sweet spot for the theory is some $p_0 < 1$; for the headline theorem in §5, both the input and output sit in this $p$-liquid range, with a strict inequality $p' < p$ supplying the room to manoeuvre the proof requires.</p>\n\n"
+          "html": "<section id=\"liquid\">\n<h2>4. Liquid: the real numbers</h2>\n<p>For the real numbers we need another notion of completeness. In <a href=\"./functional-analysis.html\">functional analysis</a> one uses convex sets: if the unit ball is convex, means of its points stay inside. So one could demand that each probability measure on $S$ has a mean in $V$. But this condition is not stable. There are extensions of two such spaces that are not of this kind. Martin Ribe found one in 1979.</p>\n<p>The way out is to allow shapes that are less than convex. For $p\\gt0$ take the plane with the size $|x|^p+|y|^p$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "condense-planes",
           "params": {
-            "widgetId": "cm-liquid-tensor",
-            "title": "Classical $\\widehat{\\otimes}_\\pi$ vs liquid $\\otimes^{\\liq}$",
-            "hint": "slide $p$; watch the liquid tensor change while the classical projective tensor stays fixed",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cm-lt-V",
-                "label": "$V$:",
-                "optionsHtml": "\n      <option value=\"r\" selected>$V = \\mathbb{R}$</option>\n      <option value=\"c01\">$V = C[0,1]$</option>\n      <option value=\"ell2\">$V = \\ell^2$</option>\n      <option value=\"L1\">$V = L^1[0,1]$</option>\n    ",
-                "style": "min-width:140px"
-              },
-              {
-                "type": "select",
-                "id": "cm-lt-W",
-                "label": "$W$:",
-                "optionsHtml": "\n      <option value=\"r\">$W = \\mathbb{R}$</option>\n      <option value=\"c01\" selected>$W = C[0,1]$</option>\n      <option value=\"ell2\">$W = \\ell^2$</option>\n      <option value=\"L1\">$W = L^1[0,1]$</option>\n    ",
-                "style": "min-width:140px"
-              },
-              {
-                "type": "slider",
-                "id": "cm-lt-p",
-                "label": "$p$ (liquidity):",
-                "min": 0.05,
-                "max": 0.99,
-                "value": 0.6,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "cm-lt-p-out"
-              }
-            ],
-            "svg": {
-              "id": "cm-lt-svg",
-              "viewBox": "-280 -120 560 240",
-              "width": "100%",
-              "height": 240,
-              "title": "Comparison of classical projective tensor product with the liquid tensor product as the parameter p varies"
-            },
-            "readout": {
-              "id": "cm-lt-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('cm-lt-svg');\n  const out = document.getElementById('cm-lt-out');\n  const vSel = document.getElementById('cm-lt-V');\n  const wSel = document.getElementById('cm-lt-W');\n  const pIn = document.getElementById('cm-lt-p');\n  const pOut = document.getElementById('cm-lt-p-out');\n  const SPACE_NAMES = {r:'R', c01:'C[0,1]', ell2:'ell^2', L1:'L^1[0,1]'};\n  function classical(V, W){\n    if(V === 'r') return SPACE_NAMES[W];\n    if(W === 'r') return SPACE_NAMES[V];\n    if(V === 'c01' && W === 'c01') return 'C([0,1] x [0,1])  (joint continuity)';\n    if((V === 'ell2' && W === 'ell2')) return 'trace-class operators (S^1)  -- exhibits exactness failure of pi-tensor';\n    if((V === 'L1' && W === 'L1')) return 'L^1([0,1] x [0,1])  -- Fubini';\n    if((V === 'c01' && W === 'L1') || (V === 'L1' && W === 'c01')) return 'pi-tensor of C with L^1: a Banach space, but well-known to fail Grothendieck approximation property';\n    if((V === 'ell2' && W === 'L1') || (V === 'L1' && W === 'ell2')) return 'a Banach space realised as nuclear operators ell^2 -> L^1';\n    if((V === 'c01' && W === 'ell2') || (V === 'ell2' && W === 'c01')) return 'projective Banach tensor C tensor ell^2; failure of approximation property (Enflo 1973) localises here';\n    return 'projective Banach tensor';\n  }\n  function liquid(V, W, p){\n    const cl = classical(V, W);\n    if(V === 'r' || W === 'r') return 'identical to classical: ' + cl + ' (any 1-d factor passes through both tensor products unchanged)';\n    if(p < 0.3) return 'liquid_p with p strict: noticeably smaller than projective; only ' + p.toFixed(2) + '-summable measures contribute. Gives a clean exact tensor at the price of admitting fewer Banach inputs as p-liquid.';\n    if(p < 0.7) return 'liquid_p tensor in the design sweet spot: exact monoidal structure; matches projective tensor on Banach spaces up to a quantified continuity correction.';\n    return 'liquid_p with p close to 1: very close to projective; just barely enough p < 1 to gain exactness over the classical case. The strict inequality p < 1 is essential -- p = 1 reverts to the failed projective case.';\n  }\n  function exactness(V, W){\n    if(V === 'r' || W === 'r') return 'EXACT (1-d tensor is always exact in any reasonable setting)';\n    return 'liquid_p tensor is EXACT for 0 < p < 1; classical pi-tensor is NOT (this is the whole point)';\n  }\n  function refresh(){ pOut.textContent = 'p = ' + (+pIn.value).toFixed(2); draw(); }\n  vSel.addEventListener('change', refresh);\n  wSel.addEventListener('change', refresh);\n  pIn.addEventListener('input', refresh);\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const V = vSel.value, W = wSel.value, p = +pIn.value;\n    const lblTop = SVG('text',{x:0,y:-95,'text-anchor':'middle','font-size':13,fill:'var(--cyan)','font-weight':600});\n    lblTop.textContent = 'V tensor W : classical pi vs liquid_p';\n    svg.appendChild(lblTop);\n    function pill(x, y, w, h, label, color){\n      const r = SVG('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:6,fill:'var(--panel2)',stroke:color,'stroke-width':1.8});\n      svg.appendChild(r);\n      const t = SVG('text',{x:x,y:y+5,'text-anchor':'middle','font-size':12,fill:color,'font-weight':600});\n      t.textContent = label; svg.appendChild(t);\n    }\n    pill(-130, -45, 240, 50, 'classical pi-tensor', 'var(--yellow)');\n    pill( 130, -45, 240, 50, 'liquid_p tensor (p='+p.toFixed(2)+')', 'var(--green)');\n    pill(-130, 45, 240, 36, 'NOT exact', 'var(--pink)');\n    pill( 130, 45, 240, 36, 'EXACT (for 0 < p < 1)', 'var(--green)');\n    drawArrow(svg, [-10, -45], [10, -45], {color:'var(--mute)', label:'compared on V tensor W', markerId:'cmLT-cmp', width:1.4});\n    const lines = [];\n    lines.push('V = ' + SPACE_NAMES[V] + ',  W = ' + SPACE_NAMES[W] + ',  p = ' + p.toFixed(2));\n    lines.push('');\n    lines.push('Classical projective tensor V piTensor W:  ' + classical(V, W));\n    lines.push('Liquid_p tensor V liquidTensor_p W:        ' + liquid(V, W, p));\n    lines.push('');\n    lines.push('Exactness as a bifunctor of variables: ' + exactness(V, W));\n    lines.push('');\n    if(V === 'ell2' && W === 'ell2') lines.push('Special case ell^2 tensor ell^2: classical pi-tensor gives the trace-class operators -- exactness fails because the inclusion of finite-rank into trace-class is not split. Liquid_p restores exactness, and the comparison piTensor -> liquid_p Tensor differs by a controlled correction.');\n    if(p > 0.95) lines.push('p approaching 1 from below: the liquid tensor smoothly approaches the projective tensor, but at p = 1 the gain disappears. The strict inequality 0 < p < 1 is what buys exactness.');\n    if(p < 0.2) lines.push('Very small p: the liquid tensor restricts to a much smaller class of inputs; only those Banach spaces with finite p-summable mass admit a liquid structure at this p.');\n    out.textContent = lines.join('\\n');\n  }\n  refresh();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-cm-balls",
+            "title": "Does the middle stay inside?",
+            "hint": "blue: all points with $|x|^p+|y|^p\\le1$; yellow: two points on its edge, at the angles $a$ and $b$; the last point: their middle, green if it lies inside; $p$: the exponent",
+            "figure": "balls",
+            "controls": "<div class=\"row\"><label for=\"cm-p\">$p$</label><input id=\"cm-p\" type=\"range\" min=\"3\" max=\"20\" step=\"1\" value=\"10\" aria-label=\"The exponent p in tenths\"><span id=\"cm-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cm-a\">$a$</label><input id=\"cm-a\" type=\"range\" min=\"0\" max=\"350\" step=\"10\" value=\"30\" aria-label=\"The angle a\"><span id=\"cm-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cm-b\">$b$</label><input id=\"cm-b\" type=\"range\" min=\"0\" max=\"350\" step=\"10\" value=\"60\" aria-label=\"The angle b\"><span id=\"cm-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "cm-liquid-tensor"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>For $p\\lt1$ the middle can leave the shape. But another rule holds: if $|s|^p+|t|^p\\le1$, then with $x$ and $y$ also $sx+ty$ lies inside. The coefficients must be smaller than for a mean.</p>\n<p>So fix a number $0\\lt p\\le1$. Let $\\mathcal M_q(S)$ be the space of all measures on $S$ whose $q$th powers have a finite sum, in the same sense. A condensed real vector space $V$ is called <strong>$p$-liquid</strong> if for each $q\\lt p$ each map $S\\to V$ extends in exactly one way to $\\mathcal M_q(S)\\to V$.</p>\n<div class=\"ok\"><strong>Theorem (Clausen and Scholze).</strong> For each $0\\lt p\\le1$ the $p$-liquid vector spaces form an abelian category that is closed under limits, sums, quotients and extensions. There is a completed tensor product on it.</div>\n<p>All Banach spaces are $p$-liquid for each such $p$. The sharp inequality $q\\lt p$ is important. It leaves a little room, and this room makes the extensions work.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#applications\">Condensed mathematics</a> · Applications: analytic geometry, $p$-adic Hodge theory, analytic stacks</div>\n    <div><a href=\"./condensed-mathematics.html#liquid-tensor-experiment\">Condensed mathematics</a> · The Liquid Tensor Experiment</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -342,7 +231,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#applications\">Condensed mathematics</a> · Analytic rings and analytic geometry</div>\n    <div><a href=\"./condensed-mathematics.html#liquid-tensor-experiment\">Condensed mathematics</a> · Liquid Tensor Experiment</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -351,60 +260,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"liquid-tensor-experiment\">\n<h2>5. The Liquid Tensor Experiment</h2>\n\n<p>The homological cornerstone of the liquid theory is a concrete vanishing statement. Fix $0 < p' < p \\le 1$, let $V$ be a $p$-liquid real vector space, and let $M_{p'}(S)$ denote the space of $p'$-summable measures on a profinite set $S$ with values in $\\mathbb{R}$ (an explicit \"completed measure\" object). The theorem (Clausen–Scholze):</p>\n\n$$\\mathrm{Ext}^i_{\\mathrm{Cond}(\\mathbb{R})}\\bigl(M_{p'}(S),\\, V\\bigr) \\;=\\; 0 \\qquad \\text{for all } i \\ge 1.$$\n\n<p>Equivalently $M_{p'}(S)$ is \"compact-projective\" relative to $V$ — every short exact sequence ending in a $p$-liquid space splits when probed against $M_{p'}$. This is the technical engine that powers exactness of the liquid tensor product and the existence of well-behaved derived functors on $\\mathrm{Liquid}(\\mathbb{R})$. Without it the liquid theory collapses.</p>\n\n<p>The proof is a tour de force of $50$+ pages, with intricate inequalities about $p'$-summable norms and a delicate induction whose base case relies on a real-analytic estimate Scholze called \"the most fragile thing I have ever proved\". In December 2020 Scholze posted a challenge on Kevin Buzzard's <em>Xena</em> blog: <em>formally verify this theorem in Lean</em>. None of his collaborators believed it was right; all of them lacked confidence in their own line-by-line check.</p>\n\n<p>A community led by Johan Commelin (Utrecht/Mainz) took the bait. Using Lean's <code>mathlib</code> library and a careful translation of Scholze's manuscript, the team — Adam Topaz, Riccardo Brasca, Patrick Massot, Damiano Testa, Filippo Nuccio, Kevin Buzzard, Bhavik Mehta, and many others — formalised the proof step by step over 18 months. The main theorem (the inductive heart of the result) was discharged in May 2022; the full statement, including the technically painful base case, was complete by July 2022; further generalisations and tightenings landed through 2023.</p>\n\n<p>The cultural significance went well beyond the theorem itself. <strong>This was the first time a major living mathematician used Lean to gain confidence in a theorem they personally doubted.</strong> Formal verification graduated from \"proves things you already know\" to \"proves things you don't know yet\", crossing a working-mathematician acceptability threshold that the field had been near for years but had never quite reached. The infrastructure built — Lean tactics for limits of profinite spaces, a $p$-summable-measure formalisation, a working derived-category framework — became foundational to subsequent <code>mathlib</code> efforts.</p>\n\n"
+          "html": "<section id=\"liquid-tensor-experiment\">\n<h2>5. A theorem checked by a computer</h2>\n<p>Everything about liquid spaces depends on one statement: for $0\\lt q\\lt p\\le1$, a profinite $S$ and a $p$-Banach space $V$ we have <p style=\"text-align:center\">$\\displaystyle \\operatorname{Ext}^i(\\mathcal M_q(S),V)=0\\qquad(i\\ge1) .$</p> A $p$-Banach space is complete for a size that behaves like $|x|^p$. The groups $\\operatorname{Ext}^i$ measure what goes wrong with extensions.</p>\n<p>The proof has a surprising idea. It writes real numbers with whole digits. Take $\\frac12\\lt r\\lt1$, and look at series $\\sum a_nT^n$ with whole $a_n$ for which $\\sum|a_n|r^n$ is finite. If we put $T=\\frac12$, each real number appears. So the real numbers become a quotient of a group that is built from whole numbers only. What does a number cost?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "condense-planes",
           "params": {
-            "widgetId": "cm-lte",
-            "title": "Liquid Tensor Experiment timeline",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "cm-lte-m1",
-                    "className": "active",
-                    "label": "Dec 2020 — challenge"
-                  },
-                  {
-                    "id": "cm-lte-m2",
-                    "label": "Mar 2021 — repo, blueprint"
-                  },
-                  {
-                    "id": "cm-lte-m3",
-                    "label": "Jul 2021 — base lemmas"
-                  },
-                  {
-                    "id": "cm-lte-m4",
-                    "label": "May 2022 — main thm"
-                  },
-                  {
-                    "id": "cm-lte-m5",
-                    "label": "Jul 2022 — full thm"
-                  },
-                  {
-                    "id": "cm-lte-m6",
-                    "label": "2023 — generalisations"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "cm-lte-svg",
-                "viewBox": "-280 -110 560 220",
-                "width": "100%",
-                "height": 240,
-                "titleText": "Timeline of the Liquid Tensor Experiment from December 2020 challenge through 2023 generalisations"
-              },
-              {
-                "kind": "readout",
-                "id": "cm-lte-out"
-              }
-            ],
-            "hint": "click a milestone for what was completed and who pushed it",
-            "bodyScript": "  const svg = document.getElementById('cm-lte-svg');\n  const out = document.getElementById('cm-lte-out');\n  const buttons = [1,2,3,4,5,6].map(function(k){ return document.getElementById('cm-lte-m'+k); });\n  let active = 0;\n  const MILESTONES = [\n    {\n      date: 'December 5, 2020',\n      title: 'The challenge',\n      who: 'Peter Scholze posts on Kevin Buzzard Xena blog',\n      body: 'Scholze publishes his liquid-vector-space theorem in unrefereed-preprint form and asks publicly whether Lean can verify it. He frames the request as a way to check a manuscript he is not yet fully confident in -- some technical steps are sketched -- and the formal-methods community responds. The LTE is launched on the premise that a formal check would either confirm or expose any gaps.'\n    },\n    {\n      date: 'March 2021',\n      title: 'Project repo, blueprint, first contributors',\n      who: 'Johan Commelin (Utrecht) leads, with Adam Topaz, Riccardo Brasca, Patrick Massot, Damiano Testa, Filippo Nuccio joining early',\n      body: 'A Lean repository is created. The blueprint PDF maps each step of Scholze manuscript to a precise Lean theorem statement. The blueprint diagram becomes a community working tool: nodes coloured by formalisation status update live as PRs land. Initial focus on definitions and the topological-vector-space prerequisites in mathlib.'\n    },\n    {\n      date: 'July 2021',\n      title: 'Base lemmas: locally compact abelian, profinite measures',\n      who: 'Bhavik Mehta, Kevin Buzzard, Yael Dillies and many others contribute infrastructure',\n      body: 'The technical preliminaries -- p-summable measures on profinite sets, the long-exact-sequence machinery in Cond(Ab), the basic homological algebra in mathlib (Ext, derived functors, profinite Z-modules) -- come online. Mathlib grows substantially in homological algebra and topology to accommodate the project.'\n    },\n    {\n      date: 'May 28, 2022',\n      title: 'The main theorem (induction core)',\n      who: 'Commelin announces successful Lean proof of the inductive theorem',\n      body: 'After about six months of community work, the main inductive statement -- the technical heart of the liquid Ext-vanishing -- is verified. Scholze blogs (\"Half a year of LTE\") that the proof stands up. The formalisation surfaces one step in the original manuscript that was sketched in a way that did not type-check; Commelin and Scholze collaboratively patch it.'\n    },\n    {\n      date: 'July 14, 2022',\n      title: 'Full theorem complete',\n      who: 'Commelin, Topaz, Brasca, Massot, et al.',\n      body: 'The remaining base-case steps -- including the analytic inequality Scholze called the most fragile -- are discharged. The LTE is formally complete. Total: about 100k lines of Lean across mathlib and the LTE-specific repo, with substantial new infrastructure for condensed sets, p-Banach spaces, and the liquid framework now permanent in mathlib.'\n    },\n    {\n      date: '2023',\n      title: 'Generalisations and downstream',\n      who: 'Continued work on mathlib4 port, integration into broader formalisation efforts',\n      body: 'The infrastructure built for the LTE -- particularly the homological-algebra framework, the condensed-sets formalisation, and the blueprint-driven community-formalisation technique -- becomes a template for subsequent ambitious projects, including parts of the Langlands programme and the ongoing FLT formalisation effort. The cultural shift -- mathematicians using Lean to gain confidence in their own work -- is the LTE most lasting consequence.'\n    }\n  ];\n  function set(k){ active = k;\n    for(let i=0;i<buttons.length;i++){ buttons[i].classList.toggle('active', i===k); }\n    draw();\n  }\n  buttons.forEach(function(b, k){ b.addEventListener('click', function(){ set(k); }); });\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const lblTop = SVG('text',{x:0,y:-90,'text-anchor':'middle','font-size':13,fill:'var(--cyan)','font-weight':600});\n    lblTop.textContent = 'Liquid Tensor Experiment timeline (Dec 2020 - 2023)';\n    svg.appendChild(lblTop);\n    const N = MILESTONES.length;\n    for(let i=0;i<N;i++){\n      const x = -240 + (480/(N-1))*i;\n      const isActive = (i === active);\n      const c = SVG('circle',{cx:x, cy:0, r:isActive?14:9,\n        fill: isActive ? 'var(--yellow)' : 'var(--panel2)',\n        stroke: isActive ? 'var(--yellow)' : 'var(--mute)','stroke-width':1.8});\n      svg.appendChild(c);\n      const lbl = SVG('text',{x:x, y:-25,'text-anchor':'middle','font-size':10,\n        fill: isActive ? 'var(--yellow)' : 'var(--mute)','font-weight':isActive?600:500});\n      lbl.textContent = MILESTONES[i].date.split(',')[0];\n      svg.appendChild(lbl);\n      const sub = SVG('text',{x:x, y:30,'text-anchor':'middle','font-size':10,\n        fill: isActive ? 'var(--ink)' : 'var(--mute)'});\n      const t = MILESTONES[i].title;\n      sub.textContent = t.length > 22 ? t.slice(0,20) + '...' : t;\n      svg.appendChild(sub);\n      if(i < N-1){\n        const x2 = -240 + (480/(N-1))*(i+1);\n        const ln = SVG('line',{x1:x+9, y1:0, x2:x2-9, y2:0, stroke:'var(--mute)','stroke-width':1.2});\n        svg.appendChild(ln);\n      }\n    }\n    const m = MILESTONES[active];\n    const lblBot = SVG('text',{x:0,y:75,'text-anchor':'middle','font-size':13,fill:'var(--green)','font-weight':600});\n    lblBot.textContent = m.title;\n    svg.appendChild(lblBot);\n    const lines = [];\n    lines.push(m.date + ' -- ' + m.title);\n    lines.push('Who: ' + m.who);\n    lines.push('');\n    lines.push(m.body);\n    out.textContent = lines.join('\\n');\n  }\n  draw();"
+            "widgetId": "w-cm-digits",
+            "title": "How cheaply can we write a number?",
+            "hint": "the four digits $a,b,c,d$ count for $1,\\frac12,\\frac14,\\frac18$; blue: the value $a+\\frac b2+\\frac c4+\\frac d8$; yellow: the weight $|a|+|b|r+|c|r^2+|d|r^3$",
+            "figure": "digits",
+            "controls": "<div class=\"row\" id=\"cm-w\" role=\"group\" aria-label=\"The number r\"><span class=\"small\">$r$</span><button type=\"button\" data-v=\"6\">$0.6$</button><button type=\"button\" data-v=\"7\">$0.7$</button><button type=\"button\" data-v=\"8\">$0.8$</button></div><div class=\"row\"><label for=\"cm-d0\">$a$</label><input id=\"cm-d0\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The digit a\"><span id=\"cm-d0-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cm-d1\">$b$</label><input id=\"cm-d1\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The digit b\"><span id=\"cm-d1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cm-d2\">$c$</label><input id=\"cm-d2\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The digit c\"><span id=\"cm-d2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cm-d3\">$d$</label><input id=\"cm-d3\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The digit d\"><span id=\"cm-d3-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -412,12 +282,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "cm-lte"
+          "type": "raw",
+          "html": "<p>If we write $r=2^{-q}$, the cheapest weight of a number $x$ is about $|x|^q$. So the size $|x|^q$ with $q\\lt1$, which looked strange in section 4, comes from weights of whole digits.</p>\n<p><strong>The experiment.</strong> The proof is long and uses many estimates at the same time. In December 2020 Scholze wrote that he was not completely sure of it, and that perhaps nobody had looked at all details. He asked for a proof that a computer can check. A group led by Johan Commelin, with Adam Topaz and many others, wrote it in the language Lean. After half a year the most difficult part was done, and Scholze said that his doubts were gone. On 14 July 2022 the whole theorem was finished.</p>\n<p>During this work the proof itself became simpler. A heavy tool about resolutions, which Scholze had used, could be replaced by an elementary one that Commelin found. So the computer did not only say “correct”. The work with it also showed what the proof really needs. Read more in the <a href=\"https://leanprover-community.github.io/blog/posts/lte-final/\">final report</a>, and see <a href=\"./type-theory-and-hott.html\">type theory</a> for the language behind such programs.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -430,7 +300,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -439,52 +317,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications: analytic geometry, $p$-adic Hodge theory, analytic stacks</h2>\n\n<p>Condensed mathematics is not an end in itself but a foundation for several adjacent enterprises that previously suffered the same \"topological abelian groups don't form an abelian category\" pathology. Three programmes have been explicitly rebuilt on condensed/solid/liquid foundations:</p>\n\n<h3>Analytic geometry over $\\mathbb{Q}_p$</h3>\n\n<p>Classical $p$-adic analytic geometry — rigid-analytic spaces (Tate), formal schemes (Raynaud), adic spaces (Huber), Berkovich spaces — each compromise differently between \"preserve $p$-adic topology\" and \"have a tractable category of sheaves\". Solid abelian groups give the first uniform answer: an <strong>analytic ring</strong> over $\\mathbb{Q}_p$ is, in the Clausen–Scholze rebuild, a condensed ring $R$ together with a class of \"discrete\" $R$-modules (a full subcategory of $\\mathrm{Cond}(R\\text{-mod})$ closed under suitable operations). The classical rigid/adic/Berkovich examples all assemble into analytic rings; the resulting derived categories of completed coherent sheaves admit a six-functor formalism with proper-base-change, projection formula, Verdier duality — all the machinery $p$-adic Hodge theory needs but classical rigid-analytic frameworks struggled to provide.</p>\n\n<h3>Prismatic cohomology and $p$-adic Hodge theory</h3>\n\n<p>Bhatt–Morrow–Scholze's <em>prismatic cohomology</em> $\\mathrm{R}\\Gamma_{\\mathbb{\\Delta}}(X/\\mathbb{Z}_p)$ unifies étale, de Rham, and crystalline $p$-adic cohomology theories into one sheaf-theoretic object. Its natural derived-category home is solid abelian groups: prismatic cohomology lands in $D(\\mathrm{Solid}(\\mathbb{Z}_p))$, and the integral comparison theorems (étale-vs-prismatic, crystalline-vs-prismatic, de Rham-vs-prismatic) all become statements about quasi-isomorphisms in this fixed solid derived category, removing case-by-case \"now we choose a topology / completion\" passes.</p>\n\n<h3>Analytic stacks</h3>\n\n<p>The newest output: Clausen and Scholze's program on <strong>analytic stacks</strong>, building on solid theory the same way Deligne–Mumford stacks build on schemes. An analytic stack is, roughly, a stack on the category of analytic rings with an étale-style topology — it includes rigid-analytic spaces, adic spaces, formal stacks, and entirely new objects unifying all three. Lectures by Scholze at the IHÉS in 2023–2024 sketched the framework; Clausen's 2024 series at Bonn carried the technical core. Open frontier: integrating this with the Fargues–Scholze geometric Langlands programme, and connecting to Lurie's analytic $\\infty$-topoi.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>6. Geometry with analysis built in</h2>\n<p>In <a href=\"./schemes.html\">algebraic geometry</a> a space is built from rings. In analysis the functions are power series, and we must say where they converge. Here is an example over the $2$-adic numbers. Let $x$ have the height $h$, so it contains the factor $2^h$ and has the size $2^{-h}$. A series converges if the heights of its terms go to infinity.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "condense-planes",
           "params": {
-            "widgetId": "cm-analytic-rings",
-            "title": "Analytic-ring zoo: pick a base; see its analytic ring + derived category",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "cm-ar-paff",
-                    "className": "active",
-                    "label": "$\\mathbb{A}^1_{\\mathbb{Q}_p}$ ($p$-adic affine line)"
-                  },
-                  {
-                    "id": "cm-ar-raff",
-                    "label": "$\\mathbb{A}^1_{\\mathbb{R}}$ (real affine line)"
-                  },
-                  {
-                    "id": "cm-ar-disk",
-                    "label": "$\\bar D = \\mathrm{Spa}\\,\\mathbb{Z}_p\\langle x\\rangle$ (rigid disk)"
-                  },
-                  {
-                    "id": "cm-ar-formal",
-                    "label": "$\\mathrm{Spf}\\,\\mathbb{Z}_p[[x]]$ (formal disk)"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "cm-ar-svg",
-                "viewBox": "-280 -130 560 260",
-                "width": "100%",
-                "height": 280,
-                "titleText": "Analytic-ring assembly: classical structure plus discrete modules class plus derived category"
-              },
-              {
-                "kind": "readout",
-                "id": "cm-ar-out"
-              }
-            ],
-            "hint": "demonstrates how solid theory unifies $p$-adic, real-analytic, and rigid-adic frameworks",
-            "bodyScript": "  const svg = document.getElementById('cm-ar-svg');\n  const out = document.getElementById('cm-ar-out');\n  const bP = document.getElementById('cm-ar-paff');\n  const bR = document.getElementById('cm-ar-raff');\n  const bD = document.getElementById('cm-ar-disk');\n  const bF = document.getElementById('cm-ar-formal');\n  let mode = 'paff';\n  const RINGS = {\n    'paff': {\n      name: 'A^1_{Q_p} = Spec Q_p[t]',\n      classical: 'Classical: a smooth Q_p-scheme; coherent sheaves form an abelian category but global sections of an O-module on the analytic A^1_{Q_p} (rigid-analytic) require choice of an admissible topology.',\n      condensed: 'As a solid analytic ring: the underlying ring is condensed Q_p[t], the discrete modules are solid Q_p[t]-modules with a continuity condition over the parameter t.',\n      derivedCategory: 'D(Solid(Q_p[t]))  -- a stable infinity-category. RHom and tensor are both well-defined, derived. Bhatt-Morrow-Scholze prismatic comparison embeds Z_p[t] into this picture.',\n      classicalIssue: 'Classical issue: which topology on Q_p[t]? p-adic topology on coefficients leaves ambiguity in the t direction; rigid-analytic conventions (Tate algebras Q_p<t>) lose the polynomial information.',\n      solidFix: 'Solid fix: solid Q_p[t]-modules naturally include all completions Q_p<t>, Q_p[[t]], and various overconvergent variants as full subcategories. One derived category subsumes all the classical rigid-analytic models.'\n    },\n    'raff': {\n      name: 'A^1_R = Spec R[t]',\n      classical: 'Classical: a smooth R-scheme. Real-analytic sheaves on R live in the C^infty / sub-analytic / Whitney function frameworks, none compatible with each other or with classical algebraic geometry.',\n      condensed: 'As a liquid analytic ring: condensed R[t] with the LIQUID (not solid) modules class -- because R is archimedean, the right notion is liquid_p modules for some 0 < p < 1.',\n      derivedCategory: 'D(Liquid_p(R[t]))  -- a derived stable infinity-category that contains C^infty(R), L^p(R), and Whitney function spaces all as full subcategories.',\n      classicalIssue: 'Classical issue: real-analytic sheaves do not derive cleanly. C^infty cohomology fails Mayer-Vietoris in the strict abelian sense; sub-analytic sheaves (Kashiwara-Schapira) repair this but at the cost of leaving classical functional analysis.',\n      solidFix: 'Liquid fix: Liquid_p(R) IS abelian, derives correctly, and contains the classical real-analytic objects as full subcategories. Programme is younger than the p-adic side -- Clausen-Scholze 2024 lectures sketched the framework; full development ongoing.'\n    },\n    'disk': {\n      name: 'Bar D = Spa Z_p<x>  (rigid open disk)',\n      classical: 'Classical: a rigid-analytic Q_p-space (Tate). Coherent O_X-modules form an abelian category on each affinoid, but globalising requires Cech cohomology with carefully chosen admissible covers.',\n      condensed: 'As a solid analytic ring: discrete modules are FINITE solid Z_p<x>-modules (Tate algebra version). Pro-coherent sheaves and the entire six-functor formalism (incl. RHom, Verdier dual) descend to D(Solid).',\n      derivedCategory: 'D(Solid(Z_p<x>))  -- the rigid-analytic disk derived category, with proper-base-change for the projection bar D -> Spa Z_p.',\n      classicalIssue: 'Classical issue: rigid-analytic sheaf cohomology (Kiehl) requires admissible Cech covers and proper-base-change is delicate; six-functor formalism for adic spaces (Huber) repairs this but introduces a separate machinery.',\n      solidFix: 'Solid fix: solid Z_p<x>-modules unify Kiehl, Huber, and Berkovich approaches; the derived category D(Solid) is the natural target of pi^* and pi_! for any proper morphism of analytic rings.'\n    },\n    'formal': {\n      name: 'Spf Z_p[[x]]  (formal disk)',\n      classical: 'Classical: a Noetherian formal scheme (Grothendieck). Adic completion is built into the definition; coherent sheaves on Spf Z_p[[x]] are finitely generated continuous Z_p[[x]]-modules.',\n      condensed: 'As a solid analytic ring: discrete modules are SOLID Z_p[[x]]-modules. The condition x^k -> 0 in the topology recovers exactly the formal-scheme convention.',\n      derivedCategory: 'D(Solid(Z_p[[x]]))  -- contains classical formal-coherent sheaves as a full subcategory; the embedding extends to admit non-Noetherian completions cleanly.',\n      classicalIssue: 'Classical issue: derived category of formal-coherent sheaves on Spf Z_p[[x]] is technical; Mittag-Leffler conditions appear everywhere; pi_! is not generally defined for non-proper morphisms.',\n      solidFix: 'Solid fix: D(Solid(Z_p[[x]])) is a clean stable infinity-category; Mittag-Leffler conditions become automatic from the solid axiom; pi_! for solid analytic rings exists for all morphisms in the appropriate locally-compact range.'\n    },\n  };\n  function set(m){ mode = m;\n    bP.classList.toggle('active', m==='paff');\n    bR.classList.toggle('active', m==='raff');\n    bD.classList.toggle('active', m==='disk');\n    bF.classList.toggle('active', m==='formal');\n    draw();\n  }\n  bP.addEventListener('click', function(){ set('paff'); });\n  bR.addEventListener('click', function(){ set('raff'); });\n  bD.addEventListener('click', function(){ set('disk'); });\n  bF.addEventListener('click', function(){ set('formal'); });\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const r = RINGS[mode];\n    const lblTop = SVG('text',{x:0,y:-105,'text-anchor':'middle','font-size':13,fill:'var(--cyan)','font-weight':600});\n    lblTop.textContent = 'Analytic ring: ' + r.name;\n    svg.appendChild(lblTop);\n    function box(x, y, w, h, label, color){\n      const rc = SVG('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:6,fill:'var(--panel2)',stroke:color,'stroke-width':1.8});\n      svg.appendChild(rc);\n      const t = SVG('text',{x:x,y:y+5,'text-anchor':'middle','font-size':12,fill:color,'font-weight':600});\n      t.textContent = label; svg.appendChild(t);\n    }\n    const isLiq = (mode === 'raff');\n    // Three boxes side by side within the frame (x from -280 to 280), arrows in the gaps.\n    box(-195, -45, 140, 50, 'condensed ring R', 'var(--yellow)');\n    box(   0, -45, 150, 50, isLiq ? 'liquid_p modules' : 'solid modules', 'var(--cyan)');\n    box( 195, -45, 140, 50, 'derived cat', 'var(--green)');\n    drawArrow(svg, [-125, -45], [-75, -45], {color:'var(--mute)', label:'discrete', markerId:'cmAR-d', width:1.4, pad1:4, pad2:4});\n    drawArrow(svg, [75, -45], [125, -45], {color:'var(--mute)', label:'D(...)', markerId:'cmAR-D', width:1.4, pad1:4, pad2:4});\n    // Only the category's name: the sentence after it is in the readout.\n    const lblD = SVG('text',{x:0, y:25, 'text-anchor':'middle', 'font-size':12, fill:'var(--ink)','font-style':'italic'});\n    lblD.textContent = r.derivedCategory.split(' -- ')[0];\n    svg.appendChild(lblD);\n    const lines = [];\n    lines.push('Analytic ring: ' + r.name);\n    lines.push('');\n    lines.push('Classical viewpoint: ' + r.classical);\n    lines.push('');\n    lines.push('Condensed/' + (isLiq ? 'liquid' : 'solid') + ' viewpoint: ' + r.condensed);\n    lines.push('');\n    lines.push('Derived category: ' + r.derivedCategory);\n    lines.push('');\n    lines.push('Classical issue: ' + r.classicalIssue);\n    lines.push('');\n    lines.push((isLiq ? 'Liquid' : 'Solid') + ' fix: ' + r.solidFix);\n    out.textContent = lines.join('\\n');\n  }\n  draw();"
+            "widgetId": "w-cm-disks",
+            "title": "On which disk does a series converge?",
+            "hint": "a bar: the height of the $n$th term, for $n=0,\\dots,16$; green: the heights go to infinity; $h$: the height of $x$",
+            "figure": "disks",
+            "controls": "<div class=\"row\" id=\"cm-e\" role=\"group\" aria-label=\"The series\"><span class=\"small\">$\\sum$</span><button type=\"button\" data-v=\"one\">$x^n$</button><button type=\"button\" data-v=\"pow\">$2^nx^n$</button><button type=\"button\" data-v=\"exp\">$x^n/n!$</button><button type=\"button\" data-v=\"sq\">$2^{n^2/4}x^n$</button></div><div class=\"row\"><label for=\"cm-h\">$h$</label><input id=\"cm-h\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The height h\"><span id=\"cm-h-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -492,12 +339,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "cm-analytic-rings"
+          "type": "raw",
+          "html": "<p>For the last series the height $\\frac{n^2}4$ is rounded down if $4$ does not divide $n^2$.</p>\n<p>So to each disk belongs another ring of functions, and another notion of completeness for modules over it. Clausen and Scholze make this the definition.</p>\n<div class=\"ok\"><strong>Idea.</strong> An <strong>analytic ring</strong> is a condensed ring $A$ together with the choice which $A$-modules count as complete. Solid and liquid modules are two examples. From such rings one builds spaces.</div>\n<p>In this way algebraic geometry, complex geometry and $p$-adic geometry become parts of one theory. Some old theorems get new proofs. An example is the comparison of Serre between algebraic and analytic sheaves on a projective variety, and that the cohomology of a compact complex manifold has finite dimension. These proofs hardly use any estimates.</p>\n<p>Laurent Fargues and Scholze use solid sheaves in their work on the <a href=\"./langlands-program.html\">Langlands program</a> over $p$-adic fields. And since 2023 Clausen and Scholze work on <strong>analytic stacks</strong>, which go one step further. Their lecture notes are free to read: <a href=\"https://arxiv.org/abs/2605.03658\">Condensed Mathematics</a> and <a href=\"https://arxiv.org/abs/2605.03655\">Analytic Geometry</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -506,7 +353,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -515,7 +366,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Condensed mathematics is the algebraic foundation Clausen and Scholze proposed to give topology, $p$-adic analysis, and functional analysis a single derived-category home. Open frontiers: the analytic-stacks programme is still under construction (Bonn lectures 2024 onward); the Fargues–Scholze geometric Langlands relies on condensed methods that the broader community is still digesting; integrating liquid theory with motivic cohomology for $\\mathbb{R}$-coefficients is largely open. The Liquid Tensor Experiment closed one specific question while opening a much larger one — how much of working mathematics could profitably be ported to the condensed framework, and how much will be?</p>\n\n<ul>\n<li><a href=\"./grothendieck-topologies-sites.html#sheaves-on-a-site\">Grothendieck topologies &amp; sites — sheaves on $(C, J)$</a> — condensed sets are sheaves on the pro-étale site of a point; the entire framework is a sheaf-theoretic enlargement of $\\mathbf{Top}$.</li>\n<li><a href=\"./derived-categories.html#derived-category\">Derived categories — $D(\\mathcal{A})$</a> — solid and liquid theories are designed so that $D(\\mathrm{Solid})$ and $D(\\mathrm{Liquid})$ are well-behaved derived categories, replacing the failed $D(\\mathrm{TopAb})$.</li>\n<li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a> — Banach spaces sit inside $\\mathrm{Liquid}_p(\\mathbb{R})$ as a full subcategory; the liquid tensor product replaces the projective tensor where exactness is needed.</li>\n<li><a href=\"./etale-cohomology.html#comparison\">Comparison theorems: étale vs. singular, de Rham, crystalline</a> — prismatic cohomology lives naturally in $D(\\mathrm{Solid}(\\mathbb{Z}_p))$ and the integral comparison isomorphisms are statements there.</li>\n<li><a href=\"./type-theory-and-hott.html#models\">Models of HoTT</a> — the Liquid Tensor Experiment was formalised in Lean's <code>mathlib</code>; formal verification's cultural shift toward \"verifying things mathematicians don't yet trust\" arguably dates from this project.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Connections</h2>\n<ul>\n<li><a href=\"./point-set-topology.html\">Point-set topology</a>: the old language, with its compact Hausdorff spaces.</li>\n<li><a href=\"./topological-vector-spaces.html\">Topological vector spaces</a>: the classical way to do algebra with infinite sums.</li>\n<li><a href=\"./etale-cohomology.html\">Étale cohomology</a>: its variant with profinite covers is where the idea came from.</li>\n<li><a href=\"./crystalline-cohomology.html\">Crystalline cohomology</a>: one of the theories for $p$-adic spaces.</li>\n</ul>\n</section>"
         }
       ]
     }

@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Condensed mathematics, on the teaching patterns.
+    page: 'condensed-mathematics.html',
+    interact: [
+      { widget: 'w-cm-probe', range: '#cm-m' },
+      { widget: 'w-cm-steps', range: '#cm-n' },
+      { widget: 'w-cm-balls', range: '#cm-p' },
+    ],
+    quiz: 'cm-condensed-sets',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
