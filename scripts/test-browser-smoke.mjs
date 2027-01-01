@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Heegaard Floer homology, on the teaching patterns.
+    page: 'heegaard-floer.html',
+    interact: [
+      { widget: 'w-fh-lens', range: '#fh-p' },
+      { widget: 'w-fh-disks', click: '#fh-z [data-v="o"]' },
+      { widget: 'w-fh-torus', range: '#fh-b' },
+    ],
+    quiz: 'hf-splittings',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

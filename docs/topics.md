@@ -145,7 +145,7 @@
 - [Mapping class groups & 4-manifolds](https://gmadsen.github.io/Math-Visualization/mapping-class-groups.html) — closed curves on the torus, Dehn twists, the three kinds of maps, the space of shapes, intersection forms, smooth 4-manifolds, Casson's number
 - [Teichmüller theory](https://gmadsen.github.io/Math-Visualization/teichmueller-theory.html) — conformal shapes of tori, markings and moduli, quasiconformal maps, Grötzsch's problem, Teichmüller's theorem, pants and Fenchel–Nielsen coordinates, the collar lemma, mapping classes as isometries, Weil–Petersson volumes
 - [Surgery theory](https://gmadsen.github.io/Math-Visualization/surgery-theory.html) — cut out a solid torus and glue it back via a different diffeomorphism: the surgery exact sequence + Wall obstructions classify smooth/PL/TOP manifold structures, with Casson, Browder–Quinn, and the Kirby calculus at the technical core.
-- [Heegaard Floer homology](https://gmadsen.github.io/Math-Visualization/heegaard-floer.html) — cut a 3-manifold along a Heegaard surface, count holomorphic disks between two Lagrangian tori in the symmetric product, and out drops $\widehat{HF}$, $HF^\pm$, the $d$-invariant, and a smooth slice-genus bound for knots.
+- [Heegaard Floer homology](https://gmadsen.github.io/Math-Visualization/heegaard-floer.html) — two solid pieces, crossings that cannot disappear, disks that count, two points that see a knot, a number for each class, three spaces in a circle, surfaces in dimension four
 - [Convex geometry](https://gmadsen.github.io/Math-Visualization/convex-geometry.html) — Convex bodies & supporting hyperplanes, Minkowski sum & mixed volumes, Brunn–Minkowski inequality
 
 ### Number theory
