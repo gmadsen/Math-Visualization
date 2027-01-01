@@ -6,32 +6,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $3 \\oplus 5$ in the (min,+) tropical semiring.",
+          "q": "What is $3\\oplus(1\\odot4)$?",
           "answer": 3,
-          "tol": 0,
-          "explain": "Tropical addition is the minimum: $3 \\oplus 5 = \\min(3,5) = 3$.",
-          "hint": "$\\oplus$ is $\\min$, not ordinary $+$."
-        },
-        {
-          "type": "numeric",
-          "q": "Compute $3 \\otimes 5$ in the tropical semiring.",
-          "answer": 8,
-          "tol": 0,
-          "explain": "Tropical multiplication is ordinary addition: $3 \\otimes 5 = 3 + 5 = 8$.",
-          "hint": "$\\otimes$ is ordinary $+$."
+          "tol": 0.001,
+          "explain": "$\\min(3,\\,1+4)$."
         },
         {
           "type": "mcq",
-          "q": "Why does the tropical semiring not form a ring?",
+          "q": "Where are the zeros of $\\min(6,\\,2+x,\\,1+2x)$?",
           "choices": [
-            "It has no multiplicative identity.",
-            "Tropical addition $\\min$ is not commutative.",
-            "Tropical addition has no inverses: there is no $b$ with $\\min(a,b) = \\infty$ except $a=\\infty$ itself.",
-            "Tropical multiplication is not associative."
+            "At $2$ and $6$",
+            "At $0$ and $3$",
+            "At $1$ and $4$",
+            "At $2.5$, twice"
           ],
           "answer": 2,
-          "explain": "$(\\mathbb{R}\\cup\\{\\infty\\}, \\min)$ is a commutative monoid with identity $\\infty$, but no element has an additive inverse — $\\min(a,b) = \\infty$ forces both $a$ and $b$ to be $\\infty$. So we get a semiring, not a ring.",
-          "hint": "Try to invert $a = 3$ for the operation $\\min$."
+          "explain": "$1+2x=2+x$ gives $1$, and $2+x=6$ gives $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which rule of ordinary arithmetic is missing?",
+          "choices": [
+            "We can subtract",
+            "$a\\odot(b\\oplus c)=a\\odot b\\oplus a\\odot c$",
+            "$a\\odot b=b\\odot a$",
+            "$a\\oplus b=b\\oplus a$"
+          ],
+          "answer": 0,
+          "explain": "From $\\min(a,b)=a$ we cannot find $b$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The zeros of $\\min(a,\\,b+x,\\,2x)$ are $1$ and $5$. What is $a$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$f(x)=\\min(x,1)+\\min(x,5)$, and for large $x$ this is $6$.",
+          "hint": "What is the product of the two linear factors for large $x$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The coefficients of $x^2+bx+c$ are divisible by $3$ with the exponents $0$, $1$ and $5$. What are the exponents of its two zeros?",
+          "choices": [
+            "$1$ and $5$",
+            "$0$ and $5$",
+            "$2.5$ and $2.5$",
+            "$1$ and $4$"
+          ],
+          "answer": 3,
+          "explain": "The bends of $\\min(5,\\,1+x,\\,2x)$ are at $1$ and $4$.",
+          "hint": "Find the bends of $\\min(5,\\,1+x,\\,2x)$."
         }
       ]
     },
@@ -40,32 +65,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "A tropical line $f(x,y) = \\min(x, y, 0)$ has a single trivalent vertex at the origin. The three primitive outgoing edge directions are $(1,0)$, $(0,1)$, and $(a,b)$ with weight 1 each. Find $a + b$.",
-          "answer": -2,
-          "tol": 0,
-          "explain": "Balancing demands $(1,0) + (0,1) + (a,b) = (0,0)$, so $(a,b) = (-1,-1)$ and $a+b = -2$. The third edge points into the third quadrant.",
-          "hint": "The three primitive direction vectors must sum to zero."
+          "q": "What is the weight of the edge between the terms $(0,0)$ and $(4,6)$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$\\gcd(4,6)$."
         },
         {
           "type": "mcq",
-          "q": "Which is the correct statement of the balancing condition at a vertex $v$ of a tropical curve?",
+          "q": "Three edges of weight $1$ meet at a corner. Two have the directions $(1,0)$ and $(1,2)$. What is the third one?",
           "choices": [
-            "The number of incoming edges equals the number of outgoing edges.",
-            "The weighted sum $\\sum_e w_e \\cdot u_e$ of primitive outgoing direction vectors $u_e$ (with weights $w_e$) is zero.",
-            "All edges incident to $v$ have the same slope.",
-            "Each edge has integer slope."
+            "$(-1,-1)$",
+            "$(2,2)$",
+            "$(-2,-2)$",
+            "It is not possible with weight $1$"
+          ],
+          "answer": 3,
+          "explain": "The sum must be $0$. So the third is $(-2,-2)$, which is $(-1,-1)$ with weight $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What belongs to a corner of the curve?",
+          "choices": [
+            "A point of the triangle",
+            "A part of the triangle",
+            "A side of the triangle",
+            "The whole plane"
           ],
           "answer": 1,
-          "explain": "Balancing is the discrete analog of being a 1-cycle: the weighted sum of primitive outgoing edge directions vanishes at every vertex. Integer slopes are required separately, but balancing is the conservation law.",
-          "hint": "Think of each edge as a 'flow' with magnitude $w_e$ in direction $u_e$."
+          "explain": "The points of the triangle belong to the regions."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many corners can a tropical curve of degree $3$ have at most?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "The triangle has the area $\\frac92$, and each part has at least $\\frac12$.",
+          "hint": "What is the area of the triangle with sides of length $3$?"
         },
         {
           "type": "numeric",
-          "q": "A tropical conic in $\\mathbb{R}^2$ is the corner locus of a degree-2 tropical polynomial. How many edges go to infinity (i.e. how many unbounded rays does it have generically)?",
-          "answer": 6,
-          "tol": 0,
-          "explain": "A generic tropical conic has 3 unbounded rays in each of two 'fan' directions on opposite sides, totalling 6 — two each in the directions $(1,0)$, $(0,1)$, $(-1,-1)$, matching the 3 sides of the Newton polygon (the simplex of degree 2) each contributing 2 rays.",
-          "hint": "The Newton polygon is the triangle with vertices $(0,0), (2,0), (0,2)$; the unbounded rays correspond to edges of this polygon, with multiplicity equal to lattice length."
+          "q": "How many rays (counted with their weights) does a tropical curve of degree $4$ have, if all three corners of the triangle are used?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "Each of the three sides has the length $4$.",
+          "hint": "The rays belong to the sides of the triangle."
         }
       ]
     },
@@ -73,43 +118,63 @@
       "title": "Tropicalization and the valuation map",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$v$ counts the factors $2$. What is $v\\bigl(\\frac{24}5\\bigr)$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$24=8\\cdot3$."
+        },
+        {
           "type": "mcq",
-          "q": "Let $K = \\mathbb{C}\\{\\!\\{t\\}\\!\\}$ be the field of Puiseux series with valuation $v(\\sum c_q t^q) = \\min\\{q : c_q \\neq 0\\}$. What is $v(3t^{1/2} + 2t + t^2)$?",
+          "q": "$v(x)=2$ and $v(y)=5$. What is $v(x+y)$?",
           "choices": [
-            "$0$",
-            "$1/2$",
-            "$1$",
-            "$2$"
+            "$7$",
+            "$2$",
+            "$5$",
+            "We cannot know it"
           ],
           "answer": 1,
-          "explain": "The valuation picks out the smallest exponent appearing with non-zero coefficient. Here that is $1/2$.",
-          "hint": "Read off the smallest exponent $q$ with $c_q \\neq 0$."
+          "explain": "If the exponents are different, the smaller one wins."
         },
         {
           "type": "mcq",
-          "q": "Bieri–Groves: if $X \\subset (K^*)^n$ is an irreducible subvariety of dimension $d$, then $\\mathrm{Trop}(X) \\subset \\mathbb{R}^n$ is a polyhedral complex of pure dimension equal to:",
+          "q": "$x+y=1$ and $v(x)=-3$. What is $v(y)$?",
           "choices": [
-            "$d$ (tropicalization preserves dimension).",
-            "$n - d$ (tropicalization is dual to dimension).",
-            "always $n$ (the whole ambient space).",
-            "always $1$, regardless of $\\dim X$."
+            "$4$",
+            "$0$",
+            "$3$",
+            "$-3$"
+          ],
+          "answer": 3,
+          "explain": "The smallest of $v(x),v(y),0$ occurs twice."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We look at $x+y=4$ and $v$ counts factors $2$. Where is the corner of the tropical line?",
+          "choices": [
+            "At $(2,2)$",
+            "At $(0,0)$",
+            "At $(4,4)$",
+            "At $(-2,-2)$"
           ],
           "answer": 0,
-          "explain": "Bieri–Groves: $\\dim \\mathrm{Trop}(X) = \\dim X = d$. Tropicalization preserves the dimension of the variety.",
-          "hint": "Tropicalization preserves dimension."
+          "explain": "The line is $\\min(x,y,2)$, because $v(4)=2$.",
+          "hint": "What is the exponent of the constant term?"
         },
         {
           "type": "mcq",
-          "q": "The Newton polytope of a Laurent polynomial $f = \\sum c_\\alpha x^\\alpha$ is:",
+          "q": "$v(x)=v(y)=1$. What can we say about $v(x+y)$?",
           "choices": [
-            "the convex hull in $\\mathbb{R}^n$ of the exponent vectors $\\alpha$ for which $c_\\alpha \\neq 0$.",
-            "the support of the corresponding tropical polynomial in $\\mathbb{R}^n$.",
-            "the dual fan of $\\mathrm{Trop}(V(f))$.",
-            "the zero set of $f$."
+            "It is $1$",
+            "It is $2$",
+            "It is at least $1$",
+            "It is $0$"
           ],
-          "answer": 0,
-          "explain": "The Newton polytope $\\mathrm{Newt}(f)$ is the convex hull of the exponent vectors with non-zero coefficient. The tropical hypersurface $\\mathrm{Trop}(V(f))$ is dual to the regular subdivision of $\\mathrm{Newt}(f)$ induced by the coefficient valuations.",
-          "hint": "Recall the convex-hull definition of $\\mathrm{Newt}(f)$."
+          "answer": 2,
+          "explain": "For example $2+2=4$ has the exponent $2$, and $2+(-2)=0$ is divisible by every power.",
+          "hint": "Try $2+2$ and $2+6$."
         }
       ]
     },
@@ -118,32 +183,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Two tropical lines in $\\mathbb{R}^2$ in general position intersect (with multiplicity) in how many points?",
-          "answer": 1,
-          "tol": 0,
-          "explain": "Mixed volume $\\mathrm{MV}(\\Delta_1, \\Delta_1) = 1$ where $\\Delta_1$ is the standard 2-simplex, so two generic tropical lines meet in $1 \\cdot 1 = 1$ point — recovering classical Bézout for two lines in $\\mathbb{P}^2$.",
-          "hint": "How many points do two lines in the projective plane meet in?"
+          "q": "In how many points do tropical curves of degrees $3$ and $4$ meet, counted with multiplicity?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "$3\\cdot4$."
         },
         {
           "type": "numeric",
-          "q": "Bernstein–Kushnirenko: the number of solutions in $(\\mathbb{C}^*)^2$ of a generic system $f_1 = f_2 = 0$ with Newton polygons $\\Delta_1, \\Delta_2$ both equal to the $d$-th dilated simplex (i.e. degree $d$ curves) equals the mixed volume $\\mathrm{MV}(\\Delta_d, \\Delta_d) = d^2$. What is the mixed volume for $d = 4$?",
-          "answer": 16,
-          "tol": 0,
-          "explain": "$\\mathrm{MV}(\\Delta_4, \\Delta_4) = 4 \\cdot 4 = 16$. This recovers Bézout: two plane curves of degree 4 intersect in $16$ points generically.",
-          "hint": "Mixed volume of the same simplex with itself dilated by $d$ is $d^2$."
+          "q": "Two edges of weight $1$ with the directions $(1,2)$ and $(2,1)$ cross. What is the multiplicity?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$|1\\cdot1-2\\cdot2|=3$."
         },
         {
           "type": "mcq",
-          "q": "Why is 'stable intersection' needed in tropical geometry?",
+          "q": "What do we do if both curves share a whole piece?",
           "choices": [
-            "Two tropical curves can intersect along a 1-dimensional set (a shared edge), so the naive set-theoretic intersection is not 0-dimensional.",
-            "Tropical curves have no notion of intersection multiplicity.",
-            "Tropical Bézout's theorem requires the use of Puiseux series.",
-            "Tropical intersections always depend on the choice of valuation."
+            "The number is infinite",
+            "We do not count",
+            "We move one curve a little and look where the points go",
+            "We count only the corners of the first curve"
           ],
-          "answer": 0,
-          "explain": "Generic tropical curves meet in finitely many points, but special configurations meet along edges. The stable intersection is defined as the limit of $C_1 \\cap (C_2 + \\epsilon v)$ as $\\epsilon \\to 0$ for generic $v$ — this always gives the right (mixed-volume) count.",
-          "hint": "What goes wrong when two tropical lines share a common ray?"
+          "answer": 2,
+          "explain": "This is the stable intersection."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$f$ has the exponents in the rectangle with the corners $(0,0)$ and $(2,3)$, $g$ those in the square with the corners $(0,0)$ and $(1,1)$. How many solutions with $x,y\\ne0$ do we expect?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$3\\cdot4-2\\cdot3-1\\cdot1$.",
+          "hint": "$P+Q$ is a rectangle with the sides $3$ and $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the triangle for the union of two curves, which parts belong to the crossings?",
+          "choices": [
+            "Triangles",
+            "The corners",
+            "Parallelograms",
+            "The sides"
+          ],
+          "answer": 2,
+          "explain": "Each has the area $|\\det|$ times the weights.",
+          "hint": "At a crossing two straight lines meet. What shape has four such sides?"
         }
       ]
     },
@@ -152,32 +237,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "The tropical moduli space $M^{\\mathrm{trop}}_g$ of stable tropical curves of genus $g \\ge 2$ is a polyhedral complex; its dimension matches the classical $\\dim \\mathcal{M}_g$. For $g = 4$, what is $\\dim M^{\\mathrm{trop}}_4$?",
-          "answer": 9,
-          "tol": 0,
-          "explain": "$\\dim M^{\\mathrm{trop}}_g = \\dim \\mathcal{M}_g = 3g - 3$. For $g = 4$: $3 \\cdot 4 - 3 = 9$.",
-          "hint": "Use $3g - 3$."
-        },
-        {
-          "type": "numeric",
-          "q": "Baker–Norine Riemann–Roch on a metric graph $\\Gamma$ of genus $g$ states $r(D) - r(K_\\Gamma - D) = \\deg D - g + 1$. For a divisor $D$ of degree $7$ on a metric graph of genus $3$, what is $r(D) - r(K_\\Gamma - D)$?",
-          "answer": 5,
-          "tol": 0,
-          "explain": "$\\deg D - g + 1 = 7 - 3 + 1 = 5$. (Note: in tropical Riemann–Roch the genus of a graph is its first Betti number $g = |E| - |V| + 1$.)",
-          "hint": "$\\deg D - g + 1$."
+          "q": "A connected graph has $6$ vertices and $8$ edges. What is its genus?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$8-6+1$."
         },
         {
           "type": "mcq",
-          "q": "The genus of a (loopless connected) metric graph $\\Gamma$ in tropical geometry is defined as:",
+          "q": "What never changes in the game with coins?",
           "choices": [
-            "the number of vertices.",
-            "the number of edges.",
-            "the first Betti number $b_1(\\Gamma) = |E| - |V| + 1$ (number of independent cycles).",
-            "the maximum vertex degree."
+            "The sum of all coins",
+            "The coins at $A$",
+            "The number of debts",
+            "The largest number"
           ],
-          "answer": 2,
-          "explain": "Genus = first Betti number = $|E| - |V| + 1$ for a connected graph. A tree has genus 0; a single loop has genus 1; the theta-graph has genus 2; etc. This is the analog of the topological genus of a curve.",
-          "hint": "Match the analogy with Riemann surfaces: genus = number of independent cycles."
+          "answer": 0,
+          "explain": "Each coin only moves along an edge."
+        },
+        {
+          "type": "mcq",
+          "q": "A graph has genus $4$. Which sum of coins always allows us to remove all debts?",
+          "choices": [
+            "$3$",
+            "$0$",
+            "$1$",
+            "$4$"
+          ],
+          "answer": 3,
+          "explain": "If the sum is at least $g$, it always works."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the degree of $K$ on a graph of genus $5$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$2\\cdot\\text{edges}-2\\cdot\\text{vertices}=2g-2$.",
+          "hint": "Add $K(v)$ over all vertices."
+        },
+        {
+          "type": "numeric",
+          "q": "On a graph of genus $2$ the divisor $D$ has the degree $5$. What is $r(D)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$K-D$ has a negative degree, so $r(K-D)=-1$. And $5+1-2=4$.",
+          "hint": "What is the degree of $K-D$?"
         }
       ]
     },
@@ -186,37 +291,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Mikhalkin's theorem counts plane tropical curves of degree $d$ and genus $0$ through $3d - 1$ generic points and equates this to the Gromov–Witten invariant $N_d$ of $\\mathbb{P}^2$. For $d = 2$, how many points are required?",
+          "q": "How many points do we fix to get finitely many rational curves of degree $4$?",
+          "answer": 11,
+          "tol": 0.001,
+          "explain": "$3\\cdot4-1$."
+        },
+        {
+          "type": "numeric",
+          "q": "Two edges have the directions $(1,3)$ and $(2,1)$, with weight $1$. What is the multiplicity of the corner?",
           "answer": 5,
-          "tol": 0,
-          "explain": "$3d - 1 = 3 \\cdot 2 - 1 = 5$. The classical fact $N_2 = 1$ (one conic through 5 generic points) is recovered tropically.",
-          "hint": "$3d - 1$."
+          "tol": 0.001,
+          "explain": "$|1\\cdot1-3\\cdot2|$."
         },
         {
           "type": "mcq",
-          "q": "In the Strominger–Yau–Zaslow (SYZ) picture, mirror symmetry corresponds (heuristically) to:",
+          "q": "A curve has corners with the multiplicities $1$, $2$, $2$ and $1$. How often does it count?",
           "choices": [
-            "T-duality on the fibers of a special Lagrangian fibration $X \\to B$, with $B$ being the tropicalization / affine base.",
-            "Replacing complex multiplication by addition in the structure sheaf.",
-            "Taking the dual graph of a stable curve.",
-            "Reversing orientation on the Riemann surface."
+            "$6$",
+            "$4$",
+            "$1$",
+            "$2$"
           ],
-          "answer": 0,
-          "explain": "SYZ proposes that a mirror pair $(X, X^\\vee)$ arises from a special Lagrangian torus fibration over the same affine base $B$, with the mirror obtained by dualizing the torus fibers. The base $B$ is a tropical / integral affine manifold — exactly the setting of Gross–Siebert reconstruction.",
-          "hint": "Mirror symmetry as fiberwise T-duality on a torus fibration."
-        },
+          "answer": 1,
+          "explain": "We multiply."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "Outside enumerative geometry and mirror symmetry, tropical methods have applied to:",
+          "q": "Why does it not matter which two edges we take for the multiplicity?",
           "choices": [
-            "phylogenetic trees, where space of trees is a fan in tropical projective space.",
-            "the Riemann hypothesis for Dirichlet $L$-functions.",
-            "the proof of the Hodge conjecture.",
-            "constructing the étale fundamental group of a curve."
+            "All three directions are equal",
+            "Because $u+v+w=0$, so $\\det(u,w)=-\\det(u,v)$",
+            "The multiplicity is always $1$",
+            "Because the weights are equal"
           ],
-          "answer": 0,
-          "explain": "The Billera–Holmes–Vogtmann space of phylogenetic trees is naturally a tropical Grassmannian (Speyer–Sturmfels). Other applications include scheduling / shortest-path optimization (Bellman–Ford and Floyd–Warshall are min-plus matrix powers) and economic auctions (Baldwin–Klemperer).",
-          "hint": "Phylogenetics: discrete tree distances form a tropical structure."
+          "answer": 1,
+          "explain": "$w=-u-v$ and $\\det(u,u)=0$.",
+          "hint": "Insert $w=-u-v$."
+        },
+        {
+          "type": "numeric",
+          "q": "Through $8$ points go nine rational tropical cubics. Eight count once. How often does the last one count?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The sum must be $12$.",
+          "hint": "What is $N_3$?"
         }
       ]
     }
