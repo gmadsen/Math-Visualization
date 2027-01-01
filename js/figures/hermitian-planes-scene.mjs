@@ -93,9 +93,9 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [+f, +g],
         targets: [
-          { goal: 'Make $\\omega$ closed, with $f$ and $g$ both not constant.', setup: start, check: () => (f === '0' || g === '0' ? 'a function is constant.' : bad() === 0 || 'something flows out.'), why: '$f=1+x_1^2$ and $g=1+x_2^2$. Each coefficient may change only in its own plane.' },
-          { goal: 'Let something flow out of both boxes.', setup: start, check: () => (bad() === 2 || `it flows out of ${bad() ? 'one box' : 'no box'}.`), why: '$f=1+x_2^2$ and $g=1+x_1^2$. This is a good metric with lengths and angles, but it is not a Kähler metric.' },
-          { goal: 'Take $f=1+x_2^2$, and make $\\omega$ closed.', setup: start, impossible: true, check: () => (f !== '2' ? 'take another $f$.' : bad() === 0 || 'something flows out.'), why: 'The area at the top of the left box is larger than at the bottom, and $g$ plays no role for this box. So $\\partial f/\\partial x_2$ must be $0$.' },
+          { goal: 'Make $\\omega$ closed, with $f$ and $h$ both not constant.', setup: start, check: () => (f === '0' || g === '0' ? 'a function is constant.' : bad() === 0 || 'something flows out.'), why: '$f=1+x_1^2$ and $h=1+x_2^2$. Each coefficient may change only in its own plane.' },
+          { goal: 'Let something flow out of both boxes.', setup: start, check: () => (bad() === 2 || `it flows out of ${bad() ? 'one box' : 'no box'}.`), why: '$f=1+x_2^2$ and $h=1+x_1^2$. This is a good metric with lengths and angles, but it is not a Kähler metric.' },
+          { goal: 'Take $f=1+x_2^2$, and make $\\omega$ closed.', setup: start, impossible: true, check: () => (f !== '2' ? 'take another $f$.' : bad() === 0 || 'something flows out.'), why: 'The area at the top of the left box is larger than at the bottom, and $h$ plays no role for this box. So $\\partial f/\\partial x_2$ must be $0$.' },
         ],
         onSelect: () => draw(),
       });
@@ -116,8 +116,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [A.v, B.v, C.v],
         targets: [
-          { goal: 'Get $b_1=4$ and $b_2=6$, with $h^{2,0}=1$.', setup: start, check: () => (B.v !== 1 ? 'choose $p=1$.' : b1() === 4 && b2() === 6 || `here $b_1=${b1()}$ and $b_2=${b2()}$.`), why: '$q=2$, $p=1$, $h=4$. These are the numbers of a torus $\\mathbb C^2/\\Lambda$.' },
-          { goal: 'Get the Euler number $24$, with $b_1=0$ and $h^{2,0}=1$.', setup: start, check: () => (B.v !== 1 ? 'choose $p=1$.' : b1() !== 0 ? 'choose $q=0$.' : b2() === 22 || `the Euler number is $${2 + b2()}$.`), why: '$h=20$. These are the numbers of a K3 surface, for example $x^4+y^4+z^4+w^4=0$ in $\\mathbb P^3$.' },
+          { goal: 'Get $b_1=4$ and $b_2=6$, with $h^{2,0}=1$.', setup: start, check: () => (B.v !== 1 ? 'choose $c=1$.' : b1() === 4 && b2() === 6 || `here $b_1=${b1()}$ and $b_2=${b2()}$.`), why: '$a=2$, $c=1$, $h=4$. These are the numbers of a torus $\\mathbb C^2/\\Lambda$.' },
+          { goal: 'Get the Euler number $24$, with $b_1=0$ and $h^{2,0}=1$.', setup: start, check: () => (B.v !== 1 ? 'choose $c=1$.' : b1() !== 0 ? 'choose $a=0$.' : b2() === 22 || `the Euler number is $${2 + b2()}$.`), why: '$h=20$. These are the numbers of a K3 surface, for example $x^4+y^4+z^4+w^4=0$ in $\\mathbb P^3$.' },
           { goal: 'Get $b_1=3$.', setup: start, impossible: true, check: () => (b1() === 3 || `here $b_1=${b1()}$.`), why: 'Conjugation exchanges $H^{1,0}$ and $H^{0,1}$. So $b_1$ is even for each compact Kähler manifold.' },
         ],
         onSelect: () => draw(),
