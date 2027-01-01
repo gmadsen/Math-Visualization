@@ -1985,6 +1985,15 @@ const PAGES = [
     quiz: 'shim-datum',
   },
   {
+    // D-modules, on the teaching patterns.
+    page: 'd-modules.html',
+    interact: [
+      { widget: 'w-dw-circuit', range: '#dw-p' },
+      { widget: 'w-dw-roots', range: '#dw-r' },
+    ],
+    quiz: 'dm-weyl',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
