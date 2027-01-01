@@ -1,83 +1,50 @@
 {
   "topic": "geometric-measure-theory",
   "title": "Geometric measure theory",
-  "hero": "<section class=\"hero\">\n  <h1>Geometric measure theory</h1>\n  <p class=\"sub\">Measure theory with geometric content: BV functions, sets of finite perimeter, rectifiable sets, currents, and the existence theorems for minimal surfaces and image segmentation that fall out of one compactness machine.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Geometric measure theory</h1>\n  <p class=\"sub\">A soap film has edges where three sheets meet. The border of a cloud is not a smooth surface. Still they have an area, and we want to compare them, take limits and find the smallest one. Smooth surfaces are not enough for this. So we need surfaces that may be rough, and a way to measure them.</p>\n</section>",
   "sections": [
     {
       "id": "bv-functions",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bv-functions\">\n<h2>1. Functions of bounded variation</h2>\n\n<p>A function $u\\in L^1(\\Omega)$ on an open set $\\Omega\\subset\\mathbb{R}^n$ is of <strong>bounded variation</strong> when its distributional gradient is a finite vector-valued Radon measure: there exists $Du=(D_1u,\\dots,D_nu)$, finite signed Borel measures, with</p>\n\n$$\\int_\\Omega u\\,\\partial_i\\phi\\,dx \\;=\\; -\\int_\\Omega \\phi\\,d(D_iu)\\qquad\\text{for every }\\phi\\in C^1_c(\\Omega).$$\n\n<p>The <strong>total variation</strong> $|Du|(\\Omega)$ — the variation measure of the vector measure $Du$ — equals the dual norm</p>\n\n$$|Du|(\\Omega)\\;=\\;\\sup\\Bigl\\{\\,\\int_\\Omega u\\,\\mathrm{div}\\,\\phi\\,dx \\,:\\, \\phi\\in C^1_c(\\Omega;\\mathbb{R}^n),\\,|\\phi(x)|\\le 1\\,\\Bigr\\}.$$\n\n<p>Why widen $W^{1,1}$ to $\\mathrm{BV}$? Because $W^{1,1}$ requires the gradient measure to be <em>absolutely continuous</em> with respect to <a href=\"./measure-theory.html#lebesgue\" data-auto-inline-link=\"1\" data-concept-id=\"lebesgue-measure\" data-blurb=\"Apply Carathéodory to the length premeasure on intervals to get a translation-invariant complete measure on R; null sets and outer/inner regularity; non-measurable Vitali sets.\">Lebesgue measure</a>, ruling out jumps. The Heaviside on $\\mathbb{R}$ has $u'=\\delta_0$ — a finite Radon measure but not in $L^1$ — so $H\\in\\mathrm{BV}_{\\mathrm{loc}}\\setminus W^{1,1}_{\\mathrm{loc}}$. Every BV function admits a Radon-Nikodym-style decomposition</p>\n\n$$Du \\;=\\; \\nabla u\\,\\mathcal{L}^n \\;+\\; (u^+-u^-)\\,\\nu_u\\,\\mathcal{H}^{n-1}\\restriction J_u \\;+\\; D^c u,$$\n\n<p>splitting the gradient measure into an absolutely continuous part (the classical $\\nabla u\\in L^1$), a jump part concentrated on the rectifiable jump set $J_u$ with two-sided traces $u^\\pm$ and unit normal $\\nu_u$, and a Cantor part $D^c u$ — singular with respect to Lebesgue measure but vanishing on every $\\mathcal{H}^{n-1}$-finite set. The Cantor staircase $u(x)=$ Cantor function has $\\nabla u\\equiv 0$, no jumps, yet $|Du|([0,1])=1$ — the canonical $\\mathrm{BV}\\setminus W^{1,1}$ counterexample whose entire variation lives in $D^c u$.</p>\n\n<p>Three properties make $\\mathrm{BV}$ the natural setting for variational problems with discontinuities. <strong>Lower semicontinuity</strong>: if $u_k\\to u$ in $L^1$ then $|Du|(\\Omega)\\le\\liminf_k|Du_k|(\\Omega)$. <strong>Compactness</strong>: bounded sequences in $\\mathrm{BV}(\\Omega)$ have $L^1$-convergent subsequences (a Rellich-type embedding). <strong>Coarea</strong>: $|Du|(\\Omega)=\\int_\\mathbb{R}|D\\chi_{\\{u>t\\}}|(\\Omega)\\,dt$ — total variation as integrated level-set perimeter, which is the bridge to §2 and §4.</p>\n\n"
+          "html": "<section id=\"bv-functions\">\n<h2>1. How much does a function go up and down?</h2>\n<p>A hiker walks over hills. How many metres do they go up and down in total? For a differentiable height $u$ on a line the answer is $\\int|u^\\prime(x)|\\,dx$. This number is called the <strong>total variation</strong> of $u$. Now let the function jump. Then there is no derivative, but the question still makes sense: each jump counts with its height.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "rough-planes",
           "params": {
-            "widgetId": "gmt-bv",
-            "title": "BV decomposition: absolutely continuous + jump + Cantor",
-            "hint": "slide jump amplitude and Cantor weight; the readout splits $|Du|$ three ways",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "gmt-bv-jumps",
-                "label": "number of jumps:",
-                "min": 0,
-                "max": 6,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "gmt-bv-jumps-out"
-              },
-              {
-                "type": "slider",
-                "id": "gmt-bv-amp",
-                "label": "jump amplitude:",
-                "min": 0,
-                "max": 1.2,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "gmt-bv-amp-out"
-              },
-              {
-                "type": "slider",
-                "id": "gmt-bv-cantor",
-                "label": "Cantor staircase weight:",
-                "min": 0,
-                "max": 1,
-                "value": 0.3,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "gmt-bv-cantor-out"
-              }
-            ],
-            "svg": {
-              "id": "gmt-bv-svg",
-              "viewBox": "-260 -150 520 280",
-              "width": "100%",
-              "height": 320,
-              "title": "BV function on [0,1] with adjustable AC, jump, and Cantor parts"
-            },
-            "readout": {
-              "id": "gmt-bv-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gmt-bv-svg');\n  const out = document.getElementById('gmt-bv-out');\n  const sJ = document.getElementById('gmt-bv-jumps');\n  const sJo = document.getElementById('gmt-bv-jumps-out');\n  const sA = document.getElementById('gmt-bv-amp');\n  const sAo = document.getElementById('gmt-bv-amp-out');\n  const sC = document.getElementById('gmt-bv-cantor');\n  const sCo = document.getElementById('gmt-bv-cantor-out');\n  if(!svg || !out) return;\n\n  // viewBox = -260 -150 520 280; map x in [0,1] to [-220, 220], y values flipped\n  const X0 = -220, X1 = 220, Y0 = 100, Y1 = -100;\n  const xMap = t => X0 + t * (X1 - X0);\n  const yMap = v => Y0 + v * (Y1 - Y0); // v in [0,1]\n\n  // Cantor staircase value at t (depth k)\n  function cantor(t, depth){\n    if(depth <= 0) return t; // base: identity (smooth fallback)\n    let lo = 0, hi = 1, vlo = 0, vhi = 1;\n    for(let i = 0; i < depth; i++){\n      const a = lo + (hi - lo)/3;\n      const b = lo + 2*(hi - lo)/3;\n      const vmid = (vlo + vhi)/2;\n      if(t < a){ hi = a; vhi = vmid; }\n      else if(t > b){ lo = b; vlo = vmid; }\n      else { return vmid; }\n    }\n    // linear interp on the remaining sub-interval (treat as flat at vmid average)\n    const span = hi - lo;\n    if(span <= 0) return (vlo + vhi)/2;\n    return vlo + (t - lo)/span * (vhi - vlo);\n  }\n\n  function draw(){\n    const N = parseInt(sJ.value, 10);\n    const A = parseFloat(sA.value);\n    const C = parseFloat(sC.value);\n    const cantorDepth = 5;\n    sJo.textContent = String(N);\n    sAo.textContent = A.toFixed(2);\n    sCo.textContent = C.toFixed(2);\n\n    // AC component: smooth ramp 0.4*t  (derivative 0.4)\n    const acSlope = 0.4;\n    const acTV = acSlope; // ∫_0^1 |0.4| dt = 0.4\n\n    // Jump locations evenly spaced\n    const jumps = [];\n    for(let i = 1; i <= N; i++){\n      jumps.push({ x: i / (N + 1), amp: A });\n    }\n    const jumpTV = N * Math.abs(A);\n\n    // Cantor part: scaled by C\n    const cantorTV = C; // total variation of (C * Cantor) on [0,1] is C\n\n    // Build samples\n    const M = 401;\n    const xs = new Float64Array(M);\n    const ys = new Float64Array(M);\n    for(let i = 0; i < M; i++){\n      const t = i / (M - 1);\n      let v = acSlope * t;\n      // jumps\n      for(const j of jumps){\n        if(t >= j.x) v += j.amp;\n      }\n      // cantor\n      v += C * cantor(t, cantorDepth);\n      xs[i] = t;\n      ys[i] = v;\n    }\n\n    // Normalize y for display: map [vmin, vmax] to [0,1]\n    let vmin = Infinity, vmax = -Infinity;\n    for(let i = 0; i < M; i++){\n      if(ys[i] < vmin) vmin = ys[i];\n      if(ys[i] > vmax) vmax = ys[i];\n    }\n    if(vmax - vmin < 1e-9) vmax = vmin + 1;\n    const norm = v => (v - vmin) / (vmax - vmin);\n\n    // Clear SVG (keep <title>)\n    while(svg.firstChild){\n      if(svg.firstChild.nodeName === 'title') break;\n      svg.removeChild(svg.firstChild);\n    }\n    [...svg.querySelectorAll('g.gmt-bv-layer,path.gmt-bv-line,line.gmt-bv-axis,text.gmt-bv-label,circle.gmt-bv-jump')].forEach(n => n.remove());\n    // also nuke residue: simplest, remove every child except <title>\n    [...svg.children].forEach(n => { if(n.nodeName !== 'title') svg.removeChild(n); });\n\n    // axes\n    const ax = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n    ax.setAttribute('x1', X0); ax.setAttribute('x2', X1);\n    ax.setAttribute('y1', Y0); ax.setAttribute('y2', Y0);\n    ax.setAttribute('stroke', 'var(--line)'); ax.setAttribute('stroke-width', '1');\n    svg.appendChild(ax);\n    const ay = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n    ay.setAttribute('x1', X0); ay.setAttribute('x2', X0);\n    ay.setAttribute('y1', Y0); ay.setAttribute('y2', Y1);\n    ay.setAttribute('stroke', 'var(--line)'); ay.setAttribute('stroke-width', '1');\n    svg.appendChild(ay);\n\n    // Draw piecewise: the function has discontinuities at jump locations,\n    // so draw segments separately so we don't connect across jumps.\n    const cuts = [0, ...jumps.map(j => j.x), 1];\n    cuts.sort((a,b)=>a-b);\n    let segStart = 0;\n    for(let s = 0; s < cuts.length - 1; s++){\n      const a = cuts[s], b = cuts[s+1];\n      const iA = Math.round(a * (M - 1));\n      const iB = Math.round(b * (M - 1));\n      let d = '';\n      // sample from iA up to but not including jump-at-b crossing\n      for(let i = iA; i <= iB; i++){\n        // Skip the immediate post-jump sample at exactly t = jump.x which already includes jump\n        const t = xs[i];\n        // Recompute \"left side\" v for points before next jump: ignore jumps with x === b\n        // Simpler: at i = iB exactly, this sample sits at b which already has the jump added.\n        // Instead, build the left-limit value:\n        let v = acSlope * t;\n        for(const j of jumps){\n          if(t > j.x || (t === j.x && j.x !== b)) v += j.amp;\n        }\n        v += C * cantor(t, cantorDepth);\n        const X = xMap(t);\n        const Y = yMap(norm(v));\n        d += (i === iA ? 'M' : 'L') + X.toFixed(2) + ' ' + Y.toFixed(2) + ' ';\n      }\n      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n      path.setAttribute('d', d.trim());\n      path.setAttribute('fill', 'none');\n      path.setAttribute('stroke', 'var(--cyan)');\n      path.setAttribute('stroke-width', '2');\n      svg.appendChild(path);\n    }\n\n    // Draw jump risers as dashed pink verticals, plus end-point dots\n    for(const j of jumps){\n      let leftV = acSlope * j.x;\n      for(const jj of jumps){ if(jj.x < j.x) leftV += jj.amp; }\n      leftV += C * cantor(j.x, cantorDepth);\n      const rightV = leftV + j.amp;\n      const X = xMap(j.x);\n      const Y1p = yMap(norm(leftV));\n      const Y2p = yMap(norm(rightV));\n      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      ln.setAttribute('x1', X); ln.setAttribute('x2', X);\n      ln.setAttribute('y1', Y1p); ln.setAttribute('y2', Y2p);\n      ln.setAttribute('stroke', 'var(--pink)'); ln.setAttribute('stroke-width', '1.5');\n      ln.setAttribute('stroke-dasharray', '4,3');\n      svg.appendChild(ln);\n      const c1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n      c1.setAttribute('cx', X); c1.setAttribute('cy', Y1p); c1.setAttribute('r', 2.5);\n      c1.setAttribute('fill', 'var(--pink)');\n      svg.appendChild(c1);\n      const c2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n      c2.setAttribute('cx', X); c2.setAttribute('cy', Y2p); c2.setAttribute('r', 2.5);\n      c2.setAttribute('fill', 'var(--pink)');\n      svg.appendChild(c2);\n    }\n\n    // axis labels\n    const lbl0 = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n    lbl0.setAttribute('x', X0 - 10); lbl0.setAttribute('y', Y0 + 14);\n    lbl0.setAttribute('font-size', '11'); lbl0.setAttribute('fill', 'var(--mute)');\n    lbl0.textContent = '0';\n    svg.appendChild(lbl0);\n    const lbl1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n    lbl1.setAttribute('x', X1 - 5); lbl1.setAttribute('y', Y0 + 14);\n    lbl1.setAttribute('font-size', '11'); lbl1.setAttribute('fill', 'var(--mute)');\n    lbl1.textContent = '1';\n    svg.appendChild(lbl1);\n\n    // Legend\n    const lg = document.createElementNS('http://www.w3.org/2000/svg', 'g');\n    lg.setAttribute('transform', `translate(${X0 + 6},${Y1 + 8})`);\n    const lgItems = [\n      { color: 'var(--cyan)', label: 'u(x) (AC + Cantor + jumps)' },\n      { color: 'var(--pink)', label: 'jump risers' },\n    ];\n    lgItems.forEach((it, i) => {\n      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      ln.setAttribute('x1', 0); ln.setAttribute('x2', 18);\n      ln.setAttribute('y1', i*14); ln.setAttribute('y2', i*14);\n      ln.setAttribute('stroke', it.color); ln.setAttribute('stroke-width', '2');\n      lg.appendChild(ln);\n      const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n      tx.setAttribute('x', 24); tx.setAttribute('y', i*14 + 4);\n      tx.setAttribute('font-size', '11'); tx.setAttribute('fill', 'var(--mute)');\n      tx.textContent = it.label;\n      lg.appendChild(tx);\n    });\n    svg.appendChild(lg);\n\n    const total = acTV + jumpTV + cantorTV;\n    out.textContent =\n      `|Du|_AC      = ${acTV.toFixed(3)}  (∫|u'_smooth| dt for slope ${acSlope.toFixed(2)})\\n` +\n      `|Du|_Jump    = ${jumpTV.toFixed(3)}  (${N} jumps × |${A.toFixed(2)}|)\\n` +\n      `|Du|_Cantor  = ${cantorTV.toFixed(3)}  (Cantor weight ${C.toFixed(2)})\\n` +\n      `|Du|([0,1])  = ${total.toFixed(3)}`;\n  }\n\n  sJ.addEventListener('input', draw);\n  sA.addEventListener('input', draw);\n  sC.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-gq-jumps",
+            "title": "How much does a function go up and down?",
+            "hint": "choose the three values $a,b,c$; outside the function is $0$; blue: the function; pink: its jumps",
+            "figure": "jumps",
+            "controls": "<div class=\"row\"><label for=\"gq-a\">$a$</label><input id=\"gq-a\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The first value\"><span id=\"gq-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gq-b\">$b$</label><input id=\"gq-b\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The second value\"><span id=\"gq-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gq-c\">$c$</label><input id=\"gq-c\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The third value\"><span id=\"gq-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "gmt-bv"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In more dimensions we need a definition without derivatives of $u$. The idea is to move the derivative to a smooth test function, as for <a href=\"./sobolev-spaces-distributions.html#weak-derivative\">weak derivatives</a>.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $u$ be integrable on an open set $\\Omega\\subset\\mathbb R^n$. Its total variation is <p style=\"text-align:center\">$\\displaystyle |Du|(\\Omega)=\\sup\\Bigl\\{\\int_\\Omega u\\,\\operatorname{div}\\varphi\\,dx\\Bigr\\} ,$</p> where $\\varphi$ runs through the smooth vector fields that are $0$ near the border of $\\Omega$ and have $|\\varphi(x)|\\le1$ everywhere. If this is finite, $u$ has <strong>bounded variation</strong>.</div>\n<p>For smooth $u$ this gives $\\int|\\nabla u|\\,dx$. To see it, integrate by parts and let $\\varphi$ point against the gradient. For a jump we get its height times the length or area of the place where it happens.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $u_k\\to u$ in the mean, that is $\\int|u_k-u|\\to0$, then $|Du|(\\Omega)\\le\\liminf|Du_k|(\\Omega)$. And if $\\Omega$ is a ball and the numbers $\\int|u_k|+|Du_k|(\\Omega)$ are bounded, some subsequence has a limit in the mean.</div>\n<p><strong>Proof of the first part.</strong> For each fixed $\\varphi$ we have $\\int u\\operatorname{div}\\varphi=\\lim\\int u_k\\operatorname{div}\\varphi\\le\\liminf|Du_k|(\\Omega)$. Now take the supremum over $\\varphi$.</p>\n<p>This is used to remove noise from pictures. Noise goes up and down everywhere, so it has a large variation. An edge in the picture costs only its length. So one looks for a function near the noisy picture with a small variation. Leonid Rudin, Stanley Osher and Emad Fatemi proposed this in 1992.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "gmt-bv-functions",
+          "html": "<div class=\"quiz\" data-concept=\"gmt-bv-functions\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -89,16 +56,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#perimeter\">Geometric measure theory</a> · Sets of finite perimeter and reduced boundary</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "gmt-bv-functions",
-          "html": "<div class=\"quiz\" data-concept=\"gmt-bv-functions\"></div>"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#perimeter\">Geometric measure theory</a> · Sets of finite perimeter</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -107,59 +73,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"perimeter\">\n<h2>2. Sets of finite perimeter and reduced boundary</h2>\n\n<p>A measurable set $E\\subset\\mathbb{R}^n$ has <strong>finite perimeter</strong> when $\\chi_E\\in\\mathrm{BV}_{\\mathrm{loc}}(\\mathbb{R}^n)$, and its <strong>perimeter</strong> is</p>\n\n$$P(E)\\;=\\;|D\\chi_E|(\\mathbb{R}^n)\\;=\\;\\sup\\Bigl\\{\\,\\int_E\\mathrm{div}\\,\\phi\\,dx \\,:\\, \\phi\\in C^1_c(\\mathbb{R}^n;\\mathbb{R}^n),\\,|\\phi|\\le 1\\,\\Bigr\\}.$$\n\n<p>For $E$ with smooth boundary the divergence theorem gives $P(E)=\\mathcal{H}^{n-1}(\\partial E)$, recovering classical surface area. The point of GMT is that this dual definition makes sense — and is finite — for sets whose topological boundary is fractal, has corners, or is wildly non-smooth, while the surface area $\\mathcal{H}^{n-1}(\\partial E)$ is sharp only on the <em>reduced</em> part of the boundary.</p>\n\n<p>The <strong>reduced boundary</strong> $\\partial^*E$ is the set of points $x$ where the outward unit normal exists in the measure-theoretic sense:</p>\n\n$$\\nu_E(x)\\;=\\;-\\lim_{r\\to 0}\\frac{D\\chi_E(B_r(x))}{|D\\chi_E|(B_r(x))} \\;\\in\\; S^{n-1},\\qquad |D\\chi_E|(B_r(x))>0\\text{ for all }r>0.$$\n\n<p><strong>De Giorgi's structure theorem</strong> is the central result: if $P(E)<\\infty$ then $\\partial^*E$ is countably $(n-1)$-rectifiable (a countable union of $C^1$-hypersurface pieces, modulo $\\mathcal{H}^{n-1}$-null), $\\nu_E$ is a Borel measurable unit-vector field, $|D\\chi_E|=\\mathcal{H}^{n-1}\\restriction\\partial^*E$, and</p>\n\n$$P(E)\\;=\\;\\mathcal{H}^{n-1}(\\partial^*E),\\qquad D\\chi_E\\;=\\;-\\nu_E\\,\\mathcal{H}^{n-1}\\restriction\\partial^*E.$$\n\n<p>This is the divergence theorem extended to corner-y, fractal, and disconnected sets — with the caveat that the <em>topological</em> boundary may be larger than $\\partial^*E$. The Koch snowflake is the textbook bad case: it has finite Lebesgue measure but infinite perimeter ($P(E)=\\infty$, the limit of perimeters of the pre-fractal approximants), so finite-perimeter regularity forbids it. A square has $\\partial^*E$ = the four open edges (the four corners drop out as $\\mathcal{H}^{n-1}$-null — they are the genuinely non-smooth points). The whole isoperimetric story — $P(E)\\ge n\\omega_n^{1/n}|E|^{(n-1)/n}$ with equality only on balls — lives natively in this class.</p>\n\n"
+          "html": "<section id=\"perimeter\">\n<h2>2. The length of a rough border</h2>\n<p>Let $E$ be a set, and let $\\chi_E$ be the function that is $1$ on $E$ and $0$ outside. It jumps by $1$ along the border. So its total variation should be the length of the border, or the area in space.</p>\n<div class=\"ok\"><strong>Definition (Renato Caccioppoli, Ennio De Giorgi).</strong> The <strong>perimeter</strong> of $E$ is $P(E)=|D\\chi_E|(\\mathbb R^n)$.</div>\n<p>What happens in a limit? In the figure a region below stairs comes close to a triangle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "rough-planes",
           "params": {
-            "widgetId": "gmt-perim",
-            "title": "Perimeter as boundary roughness varies",
-            "hint": "slider drives Koch-style refinement; slider→∞ shows $P\\to\\infty$ with area bounded",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "gmt-perim-depth",
-                "label": "refinement depth $k$:",
-                "min": 0,
-                "max": 5,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "gmt-perim-depth-out"
-              },
-              {
-                "type": "button",
-                "id": "gmt-perim-square",
-                "text": "smooth start: square",
-                "class": "active"
-              },
-              {
-                "type": "button",
-                "id": "gmt-perim-disk",
-                "text": "smooth start: disk (16-gon approx)"
-              }
-            ],
-            "svg": {
-              "id": "gmt-perim-svg",
-              "viewBox": "-260 -150 520 280",
-              "width": "100%",
-              "height": 320,
-              "title": "Set of finite perimeter as fractal refinement depth grows"
-            },
-            "readout": {
-              "id": "gmt-perim-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gmt-perim-svg');\n  const out = document.getElementById('gmt-perim-out');\n  const sD = document.getElementById('gmt-perim-depth');\n  const sDo = document.getElementById('gmt-perim-depth-out');\n  const bSq = document.getElementById('gmt-perim-square');\n  const bDk = document.getElementById('gmt-perim-disk');\n  if(!svg || !out) return;\n\n  let mode = 'square';\n  function setMode(m){\n    mode = m;\n    bSq.classList.toggle('active', m === 'square');\n    bDk.classList.toggle('active', m === 'disk');\n    draw();\n  }\n  bSq.addEventListener('click', () => setMode('square'));\n  bDk.addEventListener('click', () => setMode('disk'));\n\n  // Koch-style refinement: replace each edge with a 4-segment bump (4/3 length factor).\n  // factor*L for total perimeter, area gain is bounded.\n  function kochSubdivide(verts){\n    const out = [];\n    for(let i = 0; i < verts.length; i++){\n      const a = verts[i];\n      const b = verts[(i + 1) % verts.length];\n      const dx = b[0] - a[0], dy = b[1] - a[1];\n      const p1 = [a[0] + dx/3, a[1] + dy/3];\n      const p3 = [a[0] + 2*dx/3, a[1] + 2*dy/3];\n      // bump outward (right-hand normal of (b-a) with CCW traversal points outward for CW polygon\n      // For our drawing y is screen-down so flip):\n      const nx = -dy, ny = dx; // perpendicular; choose this direction for outward bump\n      const len = Math.hypot(nx, ny) || 1;\n      const h = (Math.hypot(dx, dy) / 3) * Math.sqrt(3) / 2;\n      const p2 = [(p1[0] + p3[0])/2 + (nx/len) * h, (p1[1] + p3[1])/2 + (ny/len) * h];\n      out.push(a, p1, p2, p3);\n    }\n    return out;\n  }\n\n  function polyPerimeter(verts){\n    let P = 0;\n    for(let i = 0; i < verts.length; i++){\n      const a = verts[i];\n      const b = verts[(i + 1) % verts.length];\n      P += Math.hypot(b[0] - a[0], b[1] - a[1]);\n    }\n    return P;\n  }\n  function polyArea(verts){\n    let A = 0;\n    for(let i = 0; i < verts.length; i++){\n      const a = verts[i];\n      const b = verts[(i + 1) % verts.length];\n      A += a[0] * b[1] - b[0] * a[1];\n    }\n    return Math.abs(A) / 2;\n  }\n\n  function startSquare(){\n    // unit square, centered at origin, side length 1.0 in math coords\n    return [[-0.5,-0.5],[0.5,-0.5],[0.5,0.5],[-0.5,0.5]];\n  }\n  function startDisk(){\n    const out = [];\n    const N = 16;\n    for(let i = 0; i < N; i++){\n      const t = (i / N) * 2 * Math.PI;\n      out.push([0.5 * Math.cos(t), 0.5 * Math.sin(t)]);\n    }\n    return out;\n  }\n\n  function draw(){\n    const k = parseInt(sD.value, 10);\n    sDo.textContent = `k = ${k}`;\n\n    let verts = mode === 'square' ? startSquare() : startDisk();\n    const baseP = polyPerimeter(verts);\n    const baseA = polyArea(verts);\n    for(let i = 0; i < k; i++) verts = kochSubdivide(verts);\n\n    const P = polyPerimeter(verts);\n    const A = polyArea(verts);\n\n    // Clear\n    [...svg.children].forEach(n => { if(n.nodeName !== 'title') svg.removeChild(n); });\n\n    // Fit polygon into viewBox area: compute bbox, scale to ~340 width\n    let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;\n    for(const v of verts){\n      if(v[0] < xmin) xmin = v[0]; if(v[0] > xmax) xmax = v[0];\n      if(v[1] < ymin) ymin = v[1]; if(v[1] > ymax) ymax = v[1];\n    }\n    const w = xmax - xmin || 1, h = ymax - ymin || 1;\n    const scale = Math.min(340 / w, 220 / h);\n    const cx = (xmin + xmax) / 2, cy = (ymin + ymax) / 2;\n    const proj = v => [(v[0] - cx) * scale, -(v[1] - cy) * scale];\n    let d = '';\n    verts.forEach((v, i) => {\n      const p = proj(v);\n      d += (i === 0 ? 'M' : 'L') + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + ' ';\n    });\n    d += 'Z';\n    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n    path.setAttribute('d', d.trim());\n    path.setAttribute('fill', 'color-mix(in srgb, var(--violet) 18%, transparent)');\n    path.setAttribute('stroke', 'var(--violet)');\n    path.setAttribute('stroke-width', '1.5');\n    path.setAttribute('stroke-linejoin', 'round');\n    svg.appendChild(path);\n\n    // Readout\n    out.textContent =\n      `Refinement depth k = ${k} (${mode})\\n` +\n      `Perimeter P(E_k) = ${P.toFixed(4)}  (base ${baseP.toFixed(4)}, factor ≈ ${(P/baseP).toFixed(3)} ≈ (4/3)^${k} = ${Math.pow(4/3,k).toFixed(3)})\\n` +\n      `Area     |E_k|    = ${A.toFixed(4)}  (base ${baseA.toFixed(4)})\\n` +\n      `As k → ∞: P → ∞, area → finite limit. Koch-type sets fail finite-perimeter.`;\n  }\n\n  sD.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-gq-stairs",
+            "title": "Do short distances mean nearly equal length?",
+            "hint": "choose the number $n$ of steps and cut off a part $c$ of each corner; yellow: the stairs; green: the diagonal; blue: the region below the stairs",
+            "figure": "stairs",
+            "controls": "<div class=\"row\"><label for=\"gq-n\">$n$</label><input id=\"gq-n\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The number of steps\"><span id=\"gq-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gq-k\">$c$</label><input id=\"gq-k\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The part of a corner that is cut, in eighths\"><span id=\"gq-k-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "gmt-perim"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This is what the theorem of section 1 says. In the limit the perimeter can only jump down. If we look for a smallest perimeter, this is the good direction: a limit of better and better sets is at least as good.</p>\n<p>A set of finite perimeter can look wild. Take all points with rational coordinates in a square, and put around the $k$-th one a disk of radius $\\varepsilon2^{-k}$. The union of the disks has a perimeter of at most $2\\pi\\varepsilon\\cdot2$. But it is dense, so its usual topological border contains almost the whole square! Which part of the border does the perimeter see?</p>\n<div class=\"ok\"><strong>Theorem (De Giorgi 1955).</strong> Let $P(E)$ be finite. Then there is a part $\\partial^*E$ of the border, the <strong>reduced boundary</strong>, where $E$ has an outer direction $\\nu$ of length $1$. If we zoom in at such a point, $E$ looks more and more like a half-space. The perimeter is the $(n-1)$-dimensional measure of $\\partial^*E$, and for smooth vector fields $\\varphi$ with bounded support <p style=\"text-align:center\">$\\displaystyle \\int_E\\operatorname{div}\\varphi\\,dx=\\int_{\\partial^*E}\\varphi\\cdot\\nu\\ d\\mathcal H^{n-1} .$</p></div>\n<p>So the theorem of Gauss holds for all these sets. Here $\\mathcal H^{n-1}$ is the <a href=\"./measure-theory.html#hausdorff\">Hausdorff measure</a>. It gives the length, area or volume for sets of any shape.</p>\n<p>De Giorgi also proved with these tools: among all sets with the same volume the ball has the smallest perimeter, and it is the only one, up to sets of volume $0$. See <a href=\"./variational-methods.html#isoperimetric\">the isoperimetric problem</a>.</p>"
         },
         {
           "type": "raw",
@@ -172,11 +109,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#rectifiability\">Geometric measure theory</a> · Rectifiable sets and Hausdorff measure</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#rectifiability\">Geometric measure theory</a> · Rectifiable sets and density</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -185,59 +130,66 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rectifiability\">\n<h2>3. Rectifiable sets and Hausdorff measure</h2>\n\n<p>A subset $S\\subset\\mathbb{R}^n$ is <strong>countably $k$-rectifiable</strong> when $\\mathcal{H}^k$-almost all of $S$ is contained in a countable union of Lipschitz images of subsets of $\\mathbb{R}^k$:</p>\n\n$$S\\;\\subset\\;S_0\\,\\cup\\,\\bigcup_{j=1}^\\infty f_j(A_j),\\qquad \\mathcal{H}^k(S_0)=0,\\;f_j:A_j\\subset\\mathbb{R}^k\\to\\mathbb{R}^n\\text{ Lipschitz}.$$\n\n<p>This is the geometric measure-theoretic upgrade of \"smooth $k$-submanifold up to a measure-zero exceptional set\". Three structural facts pin down the class:</p>\n\n<p><strong>Approximate tangent planes.</strong> At $\\mathcal{H}^k$-almost every $x\\in S$ there is a unique $k$-plane $T_xS\\subset\\mathbb{R}^n$ such that $S$ has density $1$ in $T_xS$ near $x$ (in the precise $r\\to 0$ blow-up sense). So rectifiable sets carry a measurable tangent-plane field even when no parameterization is differentiable in the classical sense — a corner point of a Lipschitz curve has tangent direction defined $\\mathcal{H}^1$-a.e., just not at the corner itself.</p>\n\n<p><strong>Besicovitch–Federer projection theorem.</strong> A purely $k$-unrectifiable set $S$ (no $\\mathcal{H}^k$-positive piece is rectifiable) projects to a set of $\\mathcal{L}^k$-measure zero on $\\mathcal{H}^{k\\cdot(n-k)}$-almost every $k$-plane. Rectifiable sets project to positive measure on most planes; purely unrectifiable sets are invisible to most projections. The 2D test: a smooth curve has positive projected length onto almost every line, while the 4-corner Cantor set in the plane projects to a Lebesgue-null set on every line except a Hausdorff-dimension-1 sparse family.</p>\n\n<p><strong>Densities classify.</strong> The $k$-dimensional density $\\Theta^k(S,x)=\\lim_{r\\to 0}\\mathcal{H}^k(S\\cap B_r(x))/(\\omega_k r^k)$ exists and equals $1$ at $\\mathcal{H}^k$-a.e. point of a rectifiable $S$ (Besicovitch, Marstrand, Mattila). Conversely, $\\mathcal{H}^k$-positive sets where the density exists and is positive a.e. are rectifiable. So rectifiability $\\Leftrightarrow$ existence of a unit density a.e. — measure-theoretic smoothness reduces to a one-dimensional limit at almost every point.</p>\n\n<p>De Giorgi's structure theorem for finite-perimeter sets is exactly: the reduced boundary is countably $(n-1)$-rectifiable. So §2's $\\partial^*E$ is the canonical example of a rectifiable set, and the \"surface area equals $\\mathcal{H}^{n-1}$\" identity is a consequence of the density theorem applied to it.</p>\n\n"
+          "html": "<section id=\"rectifiability\">\n<h2>3. What do we see if we zoom in?</h2>\n<p>A smooth curve looks like a line if we zoom in. Which sets have this property at almost all of their points? We look at a set $S$ of finite length and at the disk of radius $r$ around a point of $S$. We measure the length of $S$ in the disk and divide by $2r$, the length of a line in this disk.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "rough-planes",
           "params": {
-            "widgetId": "gmt-rect",
-            "title": "Rectifiable vs purely unrectifiable: project onto a rotating line",
-            "hint": "slide θ; the bottom strip is the projection. Cantor's projection collapses to a sparse set on most θ.",
-            "controls": [
-              {
-                "type": "button",
-                "id": "gmt-rect-circle",
-                "text": "smooth curve (unit circle)",
-                "class": "active"
-              },
-              {
-                "type": "button",
-                "id": "gmt-rect-cantor",
-                "text": "4-corner Cantor (purely unrectifiable)"
-              },
-              {
-                "type": "slider",
-                "id": "gmt-rect-theta",
-                "label": "projection angle $\\theta$:",
-                "min": 0,
-                "max": 3.14159,
-                "value": 0.6,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "gmt-rect-theta-out"
-              }
-            ],
-            "svg": {
-              "id": "gmt-rect-svg",
-              "viewBox": "-260 -150 520 280",
-              "width": "100%",
-              "height": 320,
-              "title": "Rectifiable vs purely unrectifiable set under a rotating projection"
-            },
-            "readout": {
-              "id": "gmt-rect-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gmt-rect-svg');\n  const out = document.getElementById('gmt-rect-out');\n  const sT = document.getElementById('gmt-rect-theta');\n  const sTo = document.getElementById('gmt-rect-theta-out');\n  const bC = document.getElementById('gmt-rect-circle');\n  const bX = document.getElementById('gmt-rect-cantor');\n  if(!svg || !out) return;\n\n  let mode = 'circle';\n  function setMode(m){\n    mode = m;\n    bC.classList.toggle('active', m === 'circle');\n    bX.classList.toggle('active', m === 'cantor');\n    draw();\n  }\n  bC.addEventListener('click', () => setMode('circle'));\n  bX.addEventListener('click', () => setMode('cantor'));\n\n  // Build 4-corner Cantor set sample points (depth-3, unit square [-0.5,0.5]^2)\n  function buildCantor(){\n    // start with one cell [(-0.5,-0.5),(0.5,0.5)]\n    let cells = [[-0.5,-0.5,0.5,0.5]];\n    const depth = 4;\n    for(let d = 0; d < depth; d++){\n      const next = [];\n      for(const c of cells){\n        const x0 = c[0], y0 = c[1], x1 = c[2], y1 = c[3];\n        const w = (x1 - x0) / 4;\n        const h = (y1 - y0) / 4;\n        // 4 corner sub-squares: [x0,x0+w] × [y0,y0+h] and the three corners\n        next.push([x0, y0, x0 + w, y0 + h]);\n        next.push([x1 - w, y0, x1, y0 + h]);\n        next.push([x0, y1 - h, x0 + w, y1]);\n        next.push([x1 - w, y1 - h, x1, y1]);\n      }\n      cells = next;\n    }\n    // Sample center of each cell as a representative point\n    return cells.map(c => [(c[0]+c[2])/2, (c[1]+c[3])/2]);\n  }\n  const cantorPts = buildCantor();\n\n  function buildCirclePts(){\n    const pts = [];\n    const N = 240;\n    for(let i = 0; i < N; i++){\n      const t = (i / N) * 2 * Math.PI;\n      pts.push([0.5 * Math.cos(t), 0.5 * Math.sin(t)]);\n    }\n    return pts;\n  }\n  const circlePts = buildCirclePts();\n\n  // Map math units (~[-0.7,0.7]) to screen pixels\n  const SCALE = 180;\n\n  function projectionMeasure(pts, theta){\n    // project onto unit vector (cos θ, sin θ)\n    const u = [Math.cos(theta), Math.sin(theta)];\n    const proj = pts.map(p => p[0]*u[0] + p[1]*u[1]);\n    proj.sort((a,b)=>a-b);\n    if(mode === 'circle'){\n      // circle of radius 0.5 projects to interval of length 1 for any θ\n      return { min: -0.5, max: 0.5, len: 1.0, occupied: 1.0 };\n    } else {\n      // For a discrete point cloud sampling the cantor set, count occupied \"buckets\"\n      // bucket size scaled to depth-4: 1/4^depth = 1/256, but we use coarser bins for visibility\n      const binW = 1 / 100;\n      const min = proj[0], max = proj[proj.length-1];\n      const bins = new Set();\n      for(const v of proj) bins.add(Math.floor(v / binW));\n      const occupied = bins.size * binW;\n      return { min, max, len: max - min, occupied };\n    }\n  }\n\n  function draw(){\n    const theta = parseFloat(sT.value);\n    sTo.textContent = `θ = ${theta.toFixed(2)} rad (${(theta * 180 / Math.PI).toFixed(0)}°)`;\n\n    const pts = mode === 'circle' ? circlePts : cantorPts;\n    const meas = projectionMeasure(pts, theta);\n\n    [...svg.children].forEach(n => { if(n.nodeName !== 'title') svg.removeChild(n); });\n\n    // Draw set on left half (centered at -90, 0 in viewBox coords)\n    const setCx = -90, setCy = 0;\n    if(mode === 'circle'){\n      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n      c.setAttribute('cx', setCx); c.setAttribute('cy', setCy);\n      c.setAttribute('r', 0.5 * SCALE);\n      c.setAttribute('fill', 'none');\n      c.setAttribute('stroke', 'var(--cyan)');\n      c.setAttribute('stroke-width', '2');\n      svg.appendChild(c);\n    } else {\n      for(const p of cantorPts){\n        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n        dot.setAttribute('cx', setCx + p[0] * SCALE);\n        dot.setAttribute('cy', setCy - p[1] * SCALE);\n        dot.setAttribute('r', 1);\n        dot.setAttribute('fill', 'var(--pink)');\n        svg.appendChild(dot);\n      }\n    }\n\n    // Draw projection direction ray through set center\n    const rayLen = 100;\n    const ray = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n    ray.setAttribute('x1', setCx - rayLen * Math.cos(theta));\n    ray.setAttribute('y1', setCy + rayLen * Math.sin(theta));\n    ray.setAttribute('x2', setCx + rayLen * Math.cos(theta));\n    ray.setAttribute('y2', setCy - rayLen * Math.sin(theta));\n    ray.setAttribute('stroke', 'var(--yellow)');\n    ray.setAttribute('stroke-width', '1');\n    ray.setAttribute('stroke-dasharray', '4,3');\n    svg.appendChild(ray);\n\n    // Draw projected set on right half (axis horizontal centered at 100, 0)\n    const projCx = 100, projCy = 0;\n    const axis = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n    axis.setAttribute('x1', projCx - 110); axis.setAttribute('x2', projCx + 110);\n    axis.setAttribute('y1', projCy); axis.setAttribute('y2', projCy);\n    axis.setAttribute('stroke', 'var(--line)'); axis.setAttribute('stroke-width', '1');\n    svg.appendChild(axis);\n\n    // Project each point of the set onto the axis and place a tick\n    const u = [Math.cos(theta), Math.sin(theta)];\n    for(const p of pts){\n      const v = p[0]*u[0] + p[1]*u[1];\n      const tk = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      tk.setAttribute('x1', projCx + v * SCALE);\n      tk.setAttribute('x2', projCx + v * SCALE);\n      tk.setAttribute('y1', projCy - 8);\n      tk.setAttribute('y2', projCy + 8);\n      tk.setAttribute('stroke', mode === 'circle' ? 'var(--cyan)' : 'var(--pink)');\n      tk.setAttribute('stroke-width', mode === 'circle' ? '0.6' : '0.8');\n      tk.setAttribute('opacity', '0.8');\n      svg.appendChild(tk);\n    }\n\n    // Labels\n    const lblL = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n    lblL.setAttribute('x', setCx); lblL.setAttribute('y', setCy + 110);\n    lblL.setAttribute('text-anchor', 'middle');\n    lblL.setAttribute('font-size', '12'); lblL.setAttribute('fill', 'var(--mute)');\n    lblL.textContent = mode === 'circle' ? 'unit circle (rectifiable)' : '4-corner Cantor (purely unrectifiable)';\n    svg.appendChild(lblL);\n\n    const lblR = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n    lblR.setAttribute('x', projCx); lblR.setAttribute('y', projCy + 110);\n    lblR.setAttribute('text-anchor', 'middle');\n    lblR.setAttribute('font-size', '12'); lblR.setAttribute('fill', 'var(--mute)');\n    lblR.textContent = `projection onto angle θ = ${theta.toFixed(2)}`;\n    svg.appendChild(lblR);\n\n    out.textContent =\n      `Mode: ${mode === 'circle' ? 'unit circle (1-rectifiable)' : '4-corner Cantor (purely 1-unrectifiable, dim_H = 1)'}\\n` +\n      `θ = ${theta.toFixed(3)} rad\\n` +\n      `H¹(π_θ(S)) ≈ ${meas.occupied.toFixed(4)}  (length of occupied projection)\\n` +\n      (mode === 'circle'\n        ? 'Circle: H¹ of projection = 1 (diameter) for every θ.'\n        : 'Cantor: occupied length collapses for almost every θ (Besicovitch–Federer).');\n  }\n\n  sT.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-gq-zoom",
+            "title": "What do we see if we zoom in?",
+            "hint": "choose a point and the radius $r$; left: the set, with the disk in yellow; right: the same disk, enlarged",
+            "figure": "zoom",
+            "controls": "<div class=\"row\" id=\"gq-p\" role=\"group\" aria-label=\"The point\"><span class=\"small\">point on</span><button type=\"button\" data-v=\"c\">circle</button><button type=\"button\" data-v=\"k\">corner</button><button type=\"button\" data-v=\"e\">end</button><button type=\"button\" data-v=\"y\">three lines</button><button type=\"button\" data-v=\"x\">crossing</button></div><div class=\"row\"><label for=\"gq-r\">$r$</label><input id=\"gq-r\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"How often the radius is halved\"><span id=\"gq-r-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "gmt-rect"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The limit for $r\\to0$ is called the <strong>density</strong> at the point. Corners, ends and crossings are special, but there are only finitely many of them. Single points have the length $0$, so we do not care.</p>\n<div class=\"ok\"><strong>Definition.</strong> A map is <strong>Lipschitz</strong> if it makes distances at most $L$ times larger, for some number $L$. A set $S\\subset\\mathbb R^n$ is <strong>rectifiable</strong> of dimension $k$ if countably many Lipschitz images of $\\mathbb R^k$ cover it, up to a part with $\\mathcal H^k=0$.</div>\n<div class=\"ok\"><strong>Theorem (Abram Besicovitch; David Preiss 1987).</strong> Let $0\\lt\\mathcal H^k(S)\\lt\\infty$. Then $S$ is rectifiable exactly if the density exists and is $1$ at almost every point of $S$. In this case $S$ has an approximate tangent plane at almost every point.</div>\n<p>Are there sets of finite length that are not rectifiable at all? Yes. Divide a square into $16$ equal squares and keep the four in the corners. Repeat this with each of them, again and again. The limit is a dust. It has the length $\\sqrt2$, as one can prove. What does it look like from the side?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "rough-planes",
+          "params": {
+            "widgetId": "w-gq-shadow",
+            "title": "How long is the shadow of a dust?",
+            "hint": "choose the number $n$ of steps and the slope $s$ of the line; blue: $4^n$ squares; yellow: their shadow on the line",
+            "figure": "shadow",
+            "controls": "<div class=\"row\"><label for=\"gq-m\">$n$</label><input id=\"gq-m\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number of steps\"><span id=\"gq-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gq-s\">$s$</label><input id=\"gq-s\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The slope of the line in eighths\"><span id=\"gq-s-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Besicovitch 1939; Herbert Federer 1947).</strong> Suppose that $S$ has finite length, and that no part of it with positive length is rectifiable. Then in almost every direction its shadow has the length $0$.</div>\n<p>A smooth curve is the opposite: it has a long shadow in almost every direction.</p>\n<p><strong>An open question.</strong> Besicovitch asked: how large must the density be, so that $S$ has to be rectifiable? He conjectured that a lower density above $\\frac12$ at almost every point is enough. Preiss and Jaroslav Tišer proved this with about $0.732$ in 1992. Camillo De Lellis and others improved it to $0.7$ in a <a href=\"https://arxiv.org/abs/2404.17536\">paper of 2024</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "gmt-rectifiability",
+          "html": "<div class=\"quiz\" data-concept=\"gmt-rectifiability\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -249,16 +201,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#area-coarea\">Geometric measure theory</a> · Area and coarea formulas</div>\n    <div><a href=\"./geometric-measure-theory.html#currents\">Geometric measure theory</a> · Currents and Federer–Fleming compactness</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "gmt-rectifiability",
-          "html": "<div class=\"quiz\" data-concept=\"gmt-rectifiability\"></div>"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#area-coarea\">Geometric measure theory</a> · Area and coarea formulas</div>\n    <div><a href=\"./geometric-measure-theory.html#currents\">Geometric measure theory</a> · Currents and their boundaries</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -267,54 +218,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"area-coarea\">\n<h2>4. Area and coarea formulas</h2>\n\n<p>Two formulas tie together Lipschitz maps, Hausdorff measures, and integration on rectifiable sets. Both hold for Lipschitz $f$ — far broader than $C^1$ — because Rademacher's theorem gives differentiability $\\mathcal{L}^k$-almost everywhere.</p>\n\n<p><strong>Area formula.</strong> For Lipschitz $f:\\mathbb{R}^k\\to\\mathbb{R}^n$ with $k\\le n$ and Borel $A\\subset\\mathbb{R}^k$:</p>\n\n$$\\int_A J_f(x)\\,d\\mathcal{L}^k(x) \\;=\\; \\int_{\\mathbb{R}^n} \\mathcal{H}^0\\bigl(A\\cap f^{-1}(y)\\bigr)\\,d\\mathcal{H}^k(y),$$\n\n<p>where $J_f(x)=\\sqrt{\\det(Df(x)^T Df(x))}$ is the $k$-Jacobian. Read right-to-left: integrate the cardinality of preimage fibres against the $k$-dimensional Hausdorff measure on the image, and you recover the Jacobian-weighted <a href=\"./measure-theory.html#integral\" data-auto-inline-link=\"1\" data-concept-id=\"lebesgue-integral\" data-blurb=\"Integrate by partitioning the range, not the domain; agrees with the Riemann integral of a bounded function on [a,b], but handles far more functions.\">Lebesgue integral</a> on the source. When $f$ is injective and $A$ is a parameter region, the right side reduces to $\\mathcal{H}^k(f(A))$ and the area formula becomes the classical change-of-variables / surface-area formula: $\\mathcal{H}^k(f(A))=\\int_A J_f\\,d\\mathcal{L}^k$. Non-injective $f$ multiply-covers parts of the image; the multiplicity factor $\\mathcal{H}^0(A\\cap f^{-1}(y))$ is exactly the correction.</p>\n\n<p><strong>Coarea formula.</strong> For Lipschitz $u:\\mathbb{R}^n\\to\\mathbb{R}^m$ with $m\\le n$ and integrable $g$:</p>\n\n$$\\int_{\\mathbb{R}^n} g(x)\\,J_u(x)\\,d\\mathcal{L}^n(x) \\;=\\; \\int_{\\mathbb{R}^m}\\Bigl(\\int_{u^{-1}(y)} g\\,d\\mathcal{H}^{n-m}\\Bigr)\\,d\\mathcal{L}^m(y).$$\n\n<p>The level set $u^{-1}(y)$ is $(n-m)$-rectifiable for $\\mathcal{L}^m$-a.e. $y$ (the GMT-form of Sard's theorem), and the formula slices a top-dimensional integral by integrating against level-set integrals. The most-cited special case is $m=1$, $g=1$:</p>\n\n$$\\int_\\Omega |\\nabla u|\\,dx \\;=\\; \\int_{-\\infty}^\\infty \\mathcal{H}^{n-1}(\\Omega\\cap\\{u=t\\})\\,dt.$$\n\n<p>Total variation of a smooth $u$ as integrated level-set perimeter — the bridge that, extended to $u\\in\\mathrm{BV}$, identifies $|Du|(\\Omega)=\\int|D\\chi_{\\{u>t\\}}|(\\Omega)\\,dt$ with the integrated perimeter of superlevel sets. Read this as: every BV function is a continuous combination of indicator functions of finite-perimeter sets, weighted by the height of the level. This decomposition is what makes the BV-perimeter equivalence (a Cavalieri-style integration) the operational core of GMT — minimizing $\\int|\\nabla u|$ over $u$ reduces to simultaneously minimizing $\\mathcal{H}^{n-1}(\\partial^*\\{u>t\\})$ for almost every $t$.</p>\n\n"
+          "html": "<section id=\"area-coarea\">\n<h2>4. Cutting a region into lines</h2>\n<p>A map shows a mountain by lines of equal height. Where the lines are dense, the mountain is steep. This is more than a picture. If we add the lengths of all these lines, we get the area, where each place counts with its steepness.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "rough-planes",
           "params": {
-            "widgetId": "gmt-coarea",
-            "title": "Coarea formula: ∫|∇u| as integrated level-set perimeter",
-            "hint": "pick u; sum H¹ over a t-grid; running sum should approach ∫|∇u| dx",
-            "controls": [
-              {
-                "type": "select",
-                "id": "gmt-coarea-u",
-                "label": "function u(x,y):",
-                "optionsHtml": "\n      <option value=\"paraboloid\">$u = x^2 + y^2$ (paraboloid)</option>\n      <option value=\"saddle\">$u = x^2 - y^2$ (saddle)</option>\n      <option value=\"cone\">$u = \\sqrt{x^2+y^2}$ (cone)</option>\n      <option value=\"ridge\">$u = |x|$ (ridge)</option>\n    "
-              },
-              {
-                "type": "slider",
-                "id": "gmt-coarea-t",
-                "label": "level value $t$:",
-                "min": -1,
-                "max": 1,
-                "value": 0.4,
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "span",
-                "id": "gmt-coarea-t-out"
-              }
-            ],
-            "svg": {
-              "id": "gmt-coarea-svg",
-              "viewBox": "-260 -150 520 280",
-              "width": "100%",
-              "height": 320,
-              "title": "Level set u^{-1}(t) and Cavalieri sum approximating ∫|∇u|"
-            },
-            "readout": {
-              "id": "gmt-coarea-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gmt-coarea-svg');\n  const out = document.getElementById('gmt-coarea-out');\n  const sU = document.getElementById('gmt-coarea-u');\n  const sT = document.getElementById('gmt-coarea-t');\n  const sTo = document.getElementById('gmt-coarea-t-out');\n  if(!svg || !out) return;\n\n  const SCALE = 110; // math unit -> px\n  const cx0 = 0, cy0 = 0; // domain center for plotting\n\n  // Each model returns:\n  //   levelCurves(t): array of SVG path d-strings to draw {u = t} ∩ unit-disk\n  //   H1Level(t): H¹ length of the level set (analytic)\n  //   integralAbsGrad(): ∫_{B_1}|∇u| dx\n  //   tRange: domain for the t slider (used for Cavalieri sweep)\n  function model(name){\n    if(name === 'paraboloid'){\n      // u = x²+y² ; level set { x²+y² = t } is circle radius √t (only for t ≥ 0).\n      return {\n        name,\n        tRange: [0, 1],\n        levelPaths: t => {\n          if(t <= 0) return [];\n          const r = Math.sqrt(Math.min(t, 1));\n          return [arcCirclePath(0, 0, r * SCALE)];\n        },\n        H1: t => {\n          if(t < 0 || t > 1) return 0;\n          return 2 * Math.PI * Math.sqrt(t);\n        },\n        intAbsGrad: () => {\n          // ∫_{B_1} 2r * r dr dθ = 2π * 2/3 = 4π/3\n          return 4 * Math.PI / 3;\n        },\n      };\n    }\n    if(name === 'saddle'){\n      // u = x² - y² ; level set is hyperbola pair\n      return {\n        name,\n        tRange: [-1, 1],\n        levelPaths: t => {\n          // x² - y² = t inside unit disk. Param: y = sinh(s), x = ± cosh(s) * sign? Use t = x²-y²\n          // For t > 0: x² = t + y² → x = ±√(t+y²). y ranges so x²+y² ≤ 1.\n          // For t < 0: y² = -t + x² → y = ±√(-t+x²). x ranges similarly.\n          const paths = [];\n          if(Math.abs(t) < 1e-6){\n            // two diagonals y = ±x ∩ disk\n            paths.push(`M ${(-Math.SQRT1_2)*SCALE} ${-(Math.SQRT1_2)*SCALE} L ${(Math.SQRT1_2)*SCALE} ${(Math.SQRT1_2)*SCALE}`);\n            paths.push(`M ${(-Math.SQRT1_2)*SCALE} ${(Math.SQRT1_2)*SCALE} L ${(Math.SQRT1_2)*SCALE} ${-(Math.SQRT1_2)*SCALE}`);\n            return paths;\n          }\n          if(t > 0){\n            // two branches x = ±√(t+y²)\n            for(const sgn of [+1, -1]){\n              let d = '';\n              let started = false;\n              for(let y = -1; y <= 1.001; y += 0.02){\n                const x2 = t + y*y;\n                if(x2 < 0) continue;\n                const x = sgn * Math.sqrt(x2);\n                if(x*x + y*y > 1) continue;\n                d += (started ? 'L' : 'M') + (x*SCALE).toFixed(2) + ' ' + (-y*SCALE).toFixed(2) + ' ';\n                started = true;\n              }\n              if(d) paths.push(d.trim());\n            }\n          } else {\n            const tt = -t;\n            for(const sgn of [+1, -1]){\n              let d = '';\n              let started = false;\n              for(let x = -1; x <= 1.001; x += 0.02){\n                const y2 = tt + x*x;\n                if(y2 < 0) continue;\n                const y = sgn * Math.sqrt(y2);\n                if(x*x + y*y > 1) continue;\n                d += (started ? 'L' : 'M') + (x*SCALE).toFixed(2) + ' ' + (-y*SCALE).toFixed(2) + ' ';\n                started = true;\n              }\n              if(d) paths.push(d.trim());\n            }\n          }\n          return paths;\n        },\n        H1: t => {\n          // numerical integration along hyperbola arc inside unit disk\n          // Arc length element for x²-y² = t: parametrize (x,y) and compute |∂_s|\n          // We'll just numerically scan the curve and sum segment lengths.\n          if(Math.abs(t) > 1) return 0;\n          const eps = 1e-6;\n          let total = 0;\n          if(Math.abs(t) < eps){\n            // length of two chords through origin clipped to disk: each chord is 2 (diameter sqrt(2)*1?)\n            // actually y = ±x clipped to x²+y²=1 gives chord length 2 (from (-√½,-√½) to (√½,√½)) = 2*√(2*½) = √2.\n            return 2 * Math.sqrt(2);\n          }\n          if(t > 0){\n            for(const sgn of [+1, -1]){\n              let prev = null;\n              for(let y = -1; y <= 1.0001; y += 0.005){\n                const x2 = t + y*y;\n                if(x2 < 0) continue;\n                const x = sgn * Math.sqrt(x2);\n                if(x*x + y*y > 1) continue;\n                if(prev) total += Math.hypot(x - prev[0], y - prev[1]);\n                prev = [x, y];\n              }\n            }\n          } else {\n            const tt = -t;\n            for(const sgn of [+1, -1]){\n              let prev = null;\n              for(let x = -1; x <= 1.0001; x += 0.005){\n                const y2 = tt + x*x;\n                if(y2 < 0) continue;\n                const y = sgn * Math.sqrt(y2);\n                if(x*x + y*y > 1) continue;\n                if(prev) total += Math.hypot(x - prev[0], y - prev[1]);\n                prev = [x, y];\n              }\n            }\n          }\n          return total;\n        },\n        intAbsGrad: () => {\n          // |∇u| = 2√(x²+y²) = 2r ; same as paraboloid → 4π/3\n          return 4 * Math.PI / 3;\n        },\n      };\n    }\n    if(name === 'cone'){\n      // u = √(x²+y²) = r ; |∇u| = 1 a.e. (singular at origin); level r=t is circle radius t (t in [0,1])\n      return {\n        name,\n        tRange: [0, 1],\n        levelPaths: t => {\n          if(t <= 0 || t > 1) return [];\n          return [arcCirclePath(0, 0, t * SCALE)];\n        },\n        H1: t => (t < 0 || t > 1) ? 0 : 2 * Math.PI * t,\n        intAbsGrad: () => Math.PI, // ∫_{B_1} 1 dx = π\n      };\n    }\n    if(name === 'ridge'){\n      // u = |x|, |∇u| = 1 a.e. on B_1, singular at x=0. Level sets {|x| = t} = two vertical lines\n      return {\n        name,\n        tRange: [0, 1],\n        levelPaths: t => {\n          if(t <= 0 || t > 1) return [];\n          const yMax = Math.sqrt(Math.max(0, 1 - t*t));\n          // vertical chords at x = ±t inside unit disk\n          return [\n            `M ${(t*SCALE).toFixed(2)} ${(-yMax*SCALE).toFixed(2)} L ${(t*SCALE).toFixed(2)} ${(yMax*SCALE).toFixed(2)}`,\n            `M ${(-t*SCALE).toFixed(2)} ${(-yMax*SCALE).toFixed(2)} L ${(-t*SCALE).toFixed(2)} ${(yMax*SCALE).toFixed(2)}`,\n          ];\n        },\n        H1: t => {\n          if(t < 0 || t > 1) return 0;\n          // Two chords each of length 2√(1-t²)\n          return 4 * Math.sqrt(Math.max(0, 1 - t*t));\n        },\n        intAbsGrad: () => Math.PI, // ∫_{B_1} 1 = π\n      };\n    }\n    return null;\n  }\n\n  function arcCirclePath(cx, cy, r){\n    if(r <= 0.5) return `M ${(cx+r).toFixed(2)} ${cy} A ${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(cx-r).toFixed(2)} ${cy} A ${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(cx+r).toFixed(2)} ${cy}`;\n    return `M ${(cx+r).toFixed(2)} ${cy} A ${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(cx-r).toFixed(2)} ${cy} A ${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(cx+r).toFixed(2)} ${cy}`;\n  }\n\n  function cavalieriSum(m, N){\n    // Riemann sum of H¹(u^{-1}(t)) over t in tRange with N subintervals (skipping singular t)\n    const [a, b] = m.tRange;\n    const dt = (b - a) / N;\n    let sum = 0;\n    for(let i = 0; i < N; i++){\n      const t = a + (i + 0.5) * dt;\n      const v = m.H1(t);\n      if(Number.isFinite(v)) sum += v * dt;\n    }\n    return sum;\n  }\n\n  function draw(){\n    const name = sU.value;\n    const m = model(name);\n    const t = parseFloat(sT.value);\n    sTo.textContent = `t = ${t.toFixed(2)}`;\n\n    [...svg.children].forEach(n => { if(n.nodeName !== 'title') svg.removeChild(n); });\n\n    // Draw unit disk outline\n    const disk = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n    disk.setAttribute('cx', cx0); disk.setAttribute('cy', cy0);\n    disk.setAttribute('r', SCALE);\n    disk.setAttribute('fill', 'none');\n    disk.setAttribute('stroke', 'var(--line)');\n    disk.setAttribute('stroke-width', '1');\n    disk.setAttribute('stroke-dasharray', '3,3');\n    svg.appendChild(disk);\n\n    // Background gradient field via subsampled streamlines (just a hint of |∇u| variation)\n    // Skip for clarity; instead show a faint contour at several t values.\n    for(let tt = m.tRange[0] + 0.1; tt <= m.tRange[1] - 0.05; tt += 0.2){\n      for(const dStr of m.levelPaths(tt)){\n        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n        p.setAttribute('d', dStr);\n        p.setAttribute('fill', 'none');\n        p.setAttribute('stroke', 'var(--line)');\n        p.setAttribute('stroke-width', '0.8');\n        p.setAttribute('opacity', '0.55');\n        svg.appendChild(p);\n      }\n    }\n\n    // Highlighted level set at current t\n    for(const dStr of m.levelPaths(t)){\n      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n      p.setAttribute('d', dStr);\n      p.setAttribute('fill', 'none');\n      p.setAttribute('stroke', 'var(--yellow)');\n      p.setAttribute('stroke-width', '2.4');\n      svg.appendChild(p);\n    }\n\n    const H1t = m.H1(t);\n    const N = 64;\n    const cavSum = cavalieriSum(m, N);\n    const trueIntegral = m.intAbsGrad();\n\n    out.textContent =\n      `u(x,y) = ${({paraboloid:'x²+y²', saddle:'x²-y²', cone:'√(x²+y²)', ridge:'|x|'})[name]}\\n` +\n      `Level set u⁻¹(${t.toFixed(2)}) ∩ B₁: H¹ ≈ ${H1t.toFixed(4)}\\n` +\n      `Cavalieri sum  ∫ H¹(u⁻¹(t)) dt  (N=${N}) ≈ ${cavSum.toFixed(4)}\\n` +\n      `∫_{B₁} |∇u| dx (analytic)            = ${trueIntegral.toFixed(4)}\\n` +\n      `coarea identity: the two should match (small N introduces discretization error).`;\n  }\n\n  sU.addEventListener('change', draw);\n  sT.addEventListener('input', draw);\n  // also handle the katex-select shim button changes via same change event on hidden select\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-gq-levels",
+            "title": "Can we find the area from the lines of equal height?",
+            "hint": "a square with side $2$; choose the height function $f$ and the height $t$; yellow: the line of height $t$; blue: lines below it; the sum is $\\int_0^t(\\text{length of the line of height }z)\\,dz$; $r$ is the distance from the centre",
+            "figure": "levels",
+            "controls": "<div class=\"row\" id=\"gq-f\" role=\"group\" aria-label=\"The height function\"><span class=\"small\">$f$</span><button type=\"button\" data-v=\"r\">$r$</button><button type=\"button\" data-v=\"s\">$|x|+|y|$</button><button type=\"button\" data-v=\"d\">$2r$</button></div><div class=\"row\"><label for=\"gq-t\">$t$</label><input id=\"gq-t\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"5\" aria-label=\"The height in twentieths of the largest height\"><span id=\"gq-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "gmt-coarea"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Coarea formula (Federer 1959).</strong> Let $f:\\mathbb R^n\\to\\mathbb R$ be Lipschitz and $A$ a measurable set. Then <p style=\"text-align:center\">$\\displaystyle \\int_A|\\nabla f|\\,dx=\\int_{-\\infty}^\\infty\\mathcal H^{n-1}\\bigl(A\\cap\\{f=t\\}\\bigr)\\,dt .$</p></div>\n<p><strong>Why?</strong> Between the lines of the heights $t$ and $t+dt$ there is a strip. Its width is $dt/|\\nabla f|$. So the area of a small piece of the strip, times $|\\nabla f|$, is the length of the piece times $dt$. The gradient exists at almost every point, by a theorem of Hans Rademacher.</p>\n<p>With $f=r$ this is integration in polar coordinates. For functions of bounded variation there is a similar formula: the variation of $u$ is the sum of the perimeters of its layers, <p style=\"text-align:center\">$\\displaystyle |Du|(\\mathbb R^n)=\\int_{-\\infty}^\\infty P\\bigl(\\{u\\gt t\\}\\bigr)\\,dt .$</p> In section 1 we can see it: each horizontal line meets the jumps in an even number of points.</p>\n<p>The second formula goes in the other direction. Let $f:\\mathbb R^k\\to\\mathbb R^n$ with $k\\le n$, for example the parametrization of a surface.</p>\n<div class=\"ok\"><strong>Area formula.</strong> If $f$ is Lipschitz, then <p style=\"text-align:center\">$\\displaystyle \\int_A\\sqrt{\\det\\bigl(Df^TDf\\bigr)}\\,dx=\\int_{\\mathbb R^n}\\#\\{x\\in A:f(x)=y\\}\\,d\\mathcal H^k(y) .$</p></div>\n<p>So a parametrization measures the area of its image, and places that are covered twice count twice.</p>"
         },
         {
           "type": "raw",
@@ -327,11 +254,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#applications\">Geometric measure theory</a> · Applications: Plateau, minimal surfaces, and Mumford–Shah</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#applications\">Geometric measure theory</a> · Plateau’s problem and soap films</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -340,22 +275,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"currents\">\n<h2>5. Currents and Federer–Fleming compactness</h2>\n\n<p>De Rham's currents generalize oriented submanifolds the way distributions generalize functions: a <strong>$k$-current</strong> $T$ is a continuous linear functional on the space $\\mathcal{D}^k(\\mathbb{R}^n)$ of smooth, compactly supported $k$-forms. An oriented $k$-submanifold $M$ defines its <strong>integration current</strong> $[M]$ by</p>\n\n$$\\langle [M],\\omega\\rangle \\;=\\; \\int_M\\omega,\\qquad\\omega\\in\\mathcal{D}^k(\\mathbb{R}^n).$$\n\n<p>Currents have a <strong>boundary</strong>: $\\partial T$ is the $(k-1)$-current with $\\langle\\partial T,\\eta\\rangle=\\langle T,d\\eta\\rangle$. For an integration current $[M]$ this recovers Stokes' theorem: $\\partial[M]=[\\partial M]$. Currents have a <strong>mass</strong></p>\n\n$$\\mathbf{M}(T)\\;=\\;\\sup\\bigl\\{\\,\\langle T,\\omega\\rangle\\,:\\,\\omega\\in\\mathcal{D}^k,\\,\\|\\omega\\|_\\infty\\le 1\\,\\bigr\\},$$\n\n<p>which generalizes $\\mathcal{H}^k$-measure: $\\mathbf{M}([M])=\\mathcal{H}^k(M)$ for an oriented submanifold. The class of <strong>integral currents</strong> $\\mathbf{I}_k(\\mathbb{R}^n)$ consists of locally rectifiable $k$-currents $T$ (carried by an $\\mathcal{H}^k$-rectifiable set with integer-valued multiplicity and $\\mathcal{H}^k$-measurable orientation) for which $\\partial T$ is itself locally rectifiable. They are the GMT replacement for oriented Lipschitz chains.</p>\n\n<p><strong>Federer–Fleming compactness theorem.</strong> Let $\\{T_j\\}\\subset\\mathbf{I}_k(\\mathbb{R}^n)$ be a sequence with $\\mathrm{spt}(T_j)\\subset K$ (a fixed compact set) and uniform bounds $\\mathbf{M}(T_j)+\\mathbf{M}(\\partial T_j)\\le C$. Then there is a subsequence $T_{j_l}$ converging weakly (i.e., $\\langle T_{j_l},\\omega\\rangle\\to\\langle T,\\omega\\rangle$ for every $\\omega\\in\\mathcal{D}^k$) to an integral current $T\\in\\mathbf{I}_k(\\mathbb{R}^n)$, with $\\mathbf{M}(T)\\le\\liminf\\mathbf{M}(T_{j_l})$ and $\\mathbf{M}(\\partial T)\\le\\liminf\\mathbf{M}(\\partial T_{j_l})$.</p>\n\n<p>This is the engine of GMT existence theory. Compactness in classical function spaces (Arzelà-Ascoli on $C^0$, Rellich on $W^{1,p}$) cannot extract a limit from a minimizing sequence of surfaces: equiboundedness in $\\mathcal{H}^k$ alone is too weak, and the limit can fail to be a manifold. Integral currents — measure-theoretic generalized surfaces with quantized multiplicity — form a class large enough to be closed under weak limits of mass-bounded minimizing sequences and small enough to retain a coherent boundary calculus. The Plateau-problem proof is now mechanical: take a minimizing sequence of currents with prescribed boundary, extract a weakly convergent subsequence by Federer-Fleming, and the limit minimizes mass.</p>\n\n"
+          "html": "<section id=\"currents\">\n<h2>5. Surfaces that can cancel</h2>\n<p>To find a surface with a given boundary and the smallest area, we need a good notion of boundary, also for limits. Georges de Rham had the idea: a surface is something over which we can <a href=\"./differential-forms.html#integration\">integrate forms</a>. So we describe an oriented surface $M$ of dimension $k$ by the map $\\omega\\mapsto\\int_M\\omega$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>current</strong> $T$ of dimension $k$ assigns a number $T(\\omega)$ to each smooth $k$-form $\\omega$ with bounded support, in a linear and continuous way. Its <strong>boundary</strong> is the current <p style=\"text-align:center\">$\\displaystyle \\partial T(\\eta)=T(d\\eta) .$</p> Its <strong>mass</strong> is the supremum of $T(\\omega)$ over all $\\omega$ that have at most the size $1$ at each point.</div>\n<p>For a surface the <a href=\"./differential-forms.html#stokes\">theorem of Stokes</a> says that this is the usual boundary, and the mass is the area. Now we can add surfaces and multiply them by numbers. We try it in dimension $1$, with the three sides of a triangle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gmt-currents",
+          "slug": "rough-planes",
           "params": {
-            "widgetId": "gmt-currents",
-            "title": "Build an oriented chain; watch boundary and mass",
-            "hint": "click to add segments; tail→head sets orientation. Boundary = signed endpoints.",
-            "bodyMarkup": "<div class=\"widget\" id=\"gmt-currents\">\n  <div class=\"hd\"><div class=\"ttl\">Build an oriented chain; watch boundary and mass</div><div class=\"hint\">click to add segments; tail→head sets orientation. Boundary = signed endpoints.</div></div>\n  <div class=\"row\">\n    <button id=\"gmt-currents-clear\">clear chain</button>\n    <button id=\"gmt-currents-loop\">add closed loop (∂T = 0)</button>\n  </div>\n  <svg id=\"gmt-currents-svg\" viewBox=\"-260 -150 520 280\" width=\"100%\" height=\"320\" style=\"cursor:crosshair\"><title>1-current as oriented polygonal chain with computed boundary and mass</title></svg>\n  <div id=\"gmt-currents-out\" class=\"readout\"></div>\n</div>",
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gmt-currents-svg');\n  const out = document.getElementById('gmt-currents-out');\n  const bClear = document.getElementById('gmt-currents-clear');\n  const bLoop = document.getElementById('gmt-currents-loop');\n  if(!svg || !out) return;\n\n  // segments: array of {from:[x,y], to:[x,y]} in viewBox coords\n  let segments = [];\n  let pending = null; // first click is the tail; second click is the head\n\n  function clear(){\n    segments = [];\n    pending = null;\n    redraw();\n  }\n  bClear.addEventListener('click', clear);\n\n  bLoop.addEventListener('click', () => {\n    // add a closed triangle near the center; ∂T should cancel\n    const cx = 0, cy = 0, r = 60;\n    const A = [cx + r, cy + 0];\n    const B = [cx - r/2, cy - r * Math.sqrt(3)/2];\n    const C = [cx - r/2, cy + r * Math.sqrt(3)/2];\n    segments.push({ from: A, to: B });\n    segments.push({ from: B, to: C });\n    segments.push({ from: C, to: A });\n    pending = null;\n    redraw();\n  });\n\n  // Convert pointer event to viewBox coordinates\n  function ptInVB(evt){\n    const pt = svg.createSVGPoint();\n    pt.x = evt.clientX;\n    pt.y = evt.clientY;\n    const ctm = svg.getScreenCTM();\n    if(!ctm) return null;\n    const v = pt.matrixTransform(ctm.inverse());\n    return [v.x, v.y];\n  }\n\n  svg.addEventListener('click', (evt) => {\n    const p = ptInVB(evt);\n    if(!p) return;\n    if(!pending){\n      pending = p;\n    } else {\n      segments.push({ from: pending, to: p });\n      pending = null;\n    }\n    redraw();\n  });\n\n  function vertexKey(p){\n    // bucket nearby endpoints together to detect cancellation\n    const k = 6; // px snap radius\n    return `${Math.round(p[0]/k)},${Math.round(p[1]/k)}`;\n  }\n\n  function boundaryAndMass(){\n    // mass = sum of segment lengths\n    // ∂T at each vertex = (incoming - outgoing) signed multiplicity\n    const tally = new Map(); // key -> { x, y, count }\n    let mass = 0;\n    for(const s of segments){\n      const dx = s.to[0] - s.from[0], dy = s.to[1] - s.from[1];\n      mass += Math.hypot(dx, dy);\n      // tail contributes -1; head contributes +1\n      const kFrom = vertexKey(s.from);\n      const kTo = vertexKey(s.to);\n      if(!tally.has(kFrom)) tally.set(kFrom, { x: s.from[0], y: s.from[1], count: 0 });\n      tally.get(kFrom).count -= 1;\n      if(!tally.has(kTo)) tally.set(kTo, { x: s.to[0], y: s.to[1], count: 0 });\n      tally.get(kTo).count += 1;\n    }\n    let bdyMass = 0;\n    const verts = [];\n    for(const v of tally.values()){\n      if(v.count !== 0){\n        bdyMass += Math.abs(v.count);\n        verts.push(v);\n      }\n    }\n    return { mass, bdyMass, verts };\n  }\n\n  function redraw(){\n    [...svg.children].forEach(n => { if(n.nodeName !== 'title') svg.removeChild(n); });\n\n    // arrow marker\n    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');\n    const mkP = document.createElementNS('http://www.w3.org/2000/svg', 'marker');\n    mkP.setAttribute('id', 'gmt-cur-arrow');\n    mkP.setAttribute('viewBox', '0 0 10 10');\n    mkP.setAttribute('refX', '9'); mkP.setAttribute('refY', '5');\n    mkP.setAttribute('markerWidth', '5'); mkP.setAttribute('markerHeight', '5');\n    mkP.setAttribute('orient', 'auto');\n    const mkPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n    mkPath.setAttribute('d', 'M0,0 L10,5 L0,10 z');\n    mkPath.setAttribute('fill', 'var(--cyan)');\n    mkP.appendChild(mkPath);\n    defs.appendChild(mkP);\n    svg.appendChild(defs);\n\n    // light grid\n    for(let gx = -240; gx <= 240; gx += 60){\n      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      ln.setAttribute('x1', gx); ln.setAttribute('x2', gx);\n      ln.setAttribute('y1', -130); ln.setAttribute('y2', 130);\n      ln.setAttribute('stroke', 'var(--line)'); ln.setAttribute('stroke-width', '0.4');\n      svg.appendChild(ln);\n    }\n    for(let gy = -120; gy <= 120; gy += 60){\n      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      ln.setAttribute('x1', -240); ln.setAttribute('x2', 240);\n      ln.setAttribute('y1', gy); ln.setAttribute('y2', gy);\n      ln.setAttribute('stroke', 'var(--line)'); ln.setAttribute('stroke-width', '0.4');\n      svg.appendChild(ln);\n    }\n\n    // segments\n    for(const s of segments){\n      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      ln.setAttribute('x1', s.from[0]); ln.setAttribute('y1', s.from[1]);\n      ln.setAttribute('x2', s.to[0]); ln.setAttribute('y2', s.to[1]);\n      ln.setAttribute('stroke', 'var(--cyan)'); ln.setAttribute('stroke-width', '2');\n      ln.setAttribute('marker-end', 'url(#gmt-cur-arrow)');\n      svg.appendChild(ln);\n    }\n\n    // pending tail marker\n    if(pending){\n      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n      c.setAttribute('cx', pending[0]); c.setAttribute('cy', pending[1]);\n      c.setAttribute('r', 4);\n      c.setAttribute('fill', 'var(--yellow)');\n      svg.appendChild(c);\n    }\n\n    // boundary tally as filled circles\n    const { mass, bdyMass, verts } = boundaryAndMass();\n    for(const v of verts){\n      const r = 3 + Math.min(Math.abs(v.count) * 1.5, 8);\n      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n      c.setAttribute('cx', v.x); c.setAttribute('cy', v.y);\n      c.setAttribute('r', r);\n      c.setAttribute('fill', v.count > 0 ? 'var(--green)' : 'var(--pink)');\n      c.setAttribute('opacity', '0.8');\n      svg.appendChild(c);\n      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n      t.setAttribute('x', v.x + r + 4); t.setAttribute('y', v.y + 3);\n      t.setAttribute('font-size', '10'); t.setAttribute('fill', 'var(--mute)');\n      t.textContent = (v.count > 0 ? '+' : '') + v.count;\n      svg.appendChild(t);\n    }\n\n    out.textContent =\n      `Segments: ${segments.length}` + (pending ? '  (waiting for head — click again)' : '') + '\\n' +\n      `Mass M(T)         = ${mass.toFixed(2)}  (px; sum of segment lengths)\\n` +\n      `Boundary mass M(∂T) = ${bdyMass.toFixed(2)}  (sum |signed multiplicities|)\\n` +\n      (bdyMass === 0 && segments.length > 0\n        ? '∂T = 0 — closed cycle (Federer–Fleming weak limit class).'\n        : '∂T ≠ 0 — open chain. Adding closing edges cancels endpoints.');\n  }\n\n  redraw();\n})();\n</script>"
+            "widgetId": "w-gq-flow",
+            "title": "Which paths have the same boundary?",
+            "hint": "$T=a\\,[AB]+b\\,[BC]+c\\,[AC]$; the sides have the lengths $4$, $3$ and $5$; each arrow shows the direction, and its thickness shows the number; green and pink: the boundary at the corners",
+            "figure": "flow",
+            "controls": "<div class=\"row\"><label for=\"gq-u\">$a$</label><input id=\"gq-u\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number of AB\"><span id=\"gq-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gq-v\">$b$</label><input id=\"gq-v\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number of BC\"><span id=\"gq-v-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gq-w\">$c$</label><input id=\"gq-w\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number of AC\"><span id=\"gq-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "gmt-currents"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A general current can be very strange. We allow only those that come from rectifiable sets with an orientation and with whole numbers as multiplicities, and whose boundary is of the same kind. They are called <strong>integral currents</strong>.</p>\n<div class=\"ok\"><strong>Theorem (Herbert Federer and Wendell Fleming, 1960).</strong> Let $T_j$ be integral currents in a fixed ball, and let the masses of all $T_j$ and $\\partial T_j$ be bounded. Then some subsequence converges to an integral current $T$, that is $T_j(\\omega)\\to T(\\omega)$ for every $\\omega$. And the mass of $T$ is at most $\\liminf$ of the masses of the $T_j$.</div>\n<p>The surprising part is that the limit is again made of rectifiable pieces with whole numbers. The rest is general: bounded families always have such limits, and a supremum of continuous functions can only jump down.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "gmt-currents",
+          "html": "<div class=\"quiz\" data-concept=\"gmt-currents\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -367,16 +323,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#applications\">Geometric measure theory</a> · Applications: Plateau, minimal surfaces, and Mumford–Shah</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "gmt-currents",
-          "html": "<div class=\"quiz\" data-concept=\"gmt-currents\"></div>"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#applications\">Geometric measure theory</a> · Plateau’s problem and soap films</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -385,73 +340,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications: Plateau, minimal surfaces, and Mumford–Shah</h2>\n\n<p>Three flagship arenas where GMT replaces ad-hoc PDE / variational tools with a uniform existence theorem:</p>\n\n<p><strong>Plateau's problem.</strong> Given a closed $(k-1)$-current $\\Gamma$ in $\\mathbb{R}^n$ with finite mass, find a $k$-current $T$ with $\\partial T=\\Gamma$ minimizing mass — the higher-dimensional soap-film problem. Federer-Fleming (§5) does the heavy lifting: a minimizing sequence $T_j$ has uniformly bounded mass (any competitor is an upper bound) and fixed boundary mass $\\mathbf{M}(\\Gamma)$; pass to a weakly convergent subsequence with limit $T$ satisfying $\\partial T=\\Gamma$ and $\\mathbf{M}(T)=\\inf$. Existence is mechanical.</p>\n\n<p>Regularity is delicate, and clean statements need a slightly larger object than a current. A <strong>varifold</strong> is a Radon measure on the Grassmannian bundle $\\mathbb{R}^n\\times G(n,k)$ — informally, a current with orientation forgotten but tangent-plane data retained. Currents lose embedded-vs-immersed information (a soap film that self-touches has $\\partial T=\\Gamma$ degenerate to nothing meaningful at the contact); varifolds keep the unsigned mass and the tangent-plane field. An <strong>integral varifold</strong> is the rectifiable, integer-multiplicity sub-class. A varifold is <strong>stationary</strong> when <a href=\"./variational-methods.html#functional-derivative\" data-auto-inline-link=\"1\" data-concept-id=\"vm-functional-derivative\" data-blurb=\"A functional gives a number for each function. Its first variation $J&#39;(u)[h]$ is the derivative of $J(u+\\varepsilon h)$ at $\\varepsilon=0$. If it is $0$ for all allowed $h$, then $u$ is stationary. Each minimum is stationary.\">the first variation</a> of mass under any compactly-supported diffeomorphism vanishes — the variational analogue of vanishing mean curvature. <em>Allard's regularity theorem</em> says the support of a stationary integral varifold is a $C^{1,\\alpha}$-submanifold $\\mathcal{H}^k$-almost everywhere. A celebrated chain of results (Fleming, De Giorgi, Almgren, Simons) shows that codimension-1 minimizers are $C^\\infty$ in dimensions $n\\le 7$, with the <strong>Simons cone</strong> $\\{x_1^2+\\cdots+x_4^2=x_5^2+\\cdots+x_8^2\\}$ giving the first singular minimizer in $\\mathbb{R}^8$.</p>\n\n<p><strong>Mumford-Shah image segmentation.</strong> The functional</p>\n\n$$\\mathcal{E}(u,K)\\;=\\;\\int_{\\Omega\\setminus K}(u-g)^2\\,dx \\;+\\;\\alpha\\int_{\\Omega\\setminus K}|\\nabla u|^2\\,dx\\;+\\;\\beta\\,\\mathcal{H}^{n-1}(K)$$\n\n<p>is minimized over pairs $(u,K)$ with $K\\subset\\Omega$ a closed singular set and $u\\in C^1(\\Omega\\setminus K)$: a piecewise-smooth approximation $u$ to the noisy data $g$, paired with an edge set $K$ whose total $(n-1)$-measure is penalized. Direct minimization on closed-set pairs fails because the obvious topology on closed sets is bad — Hausdorff convergence does not control $\\mathcal{H}^{n-1}$. The fix is to lift $K$ into the BV decomposition. <strong>Special BV</strong> functions $\\mathrm{SBV}(\\Omega)$ are the subspace of $\\mathrm{BV}(\\Omega)$ cut out by $D^c u=0$: only the absolutely-continuous and jump parts survive, with $K=J_u$ then a rectifiable jump set. Ambrosio's <strong>SBV compactness theorem</strong> (1989) is the version of Federer-Fleming for this class: bounded sequences in SBV with bounded $\\mathcal{H}^{n-1}(J_u)$ have $L^1$-convergent subsequences whose limit lies in SBV with the diffuse Cantor singularities zero'd out — exactly what makes Mumford-Shah well-posed. De Giorgi-Carriero-Leaci then close the singular set $K=\\overline{J_u}$ via density estimates: GMT making a computer-vision functional rigorous.</p>\n\n<p><strong>Mean-curvature flow and Cheeger inequalities.</strong> A <strong>Brakke flow</strong> is a weak solution of mean-curvature flow defined as a one-parameter family $\\{V_t\\}$ of varifolds whose mass decreases at the squared mean curvature: $\\frac{d}{dt}\\mathbf{M}(V_t)\\le -\\int|H|^2\\,dV_t$. Past pinch-off / topology-change singularities the smooth flow ceases to make sense; the varifold formulation continues. The <strong>Cheeger constant</strong> $h(\\Omega)=\\inf_E P(E)/\\min(|E|,|\\Omega\\setminus E|)$ — a perimeter-volume isoperimetric quotient — gives the Cheeger inequality $\\lambda_1(\\Omega)\\ge h(\\Omega)^2/4$, an isoperimetric lower bound on the Laplacian spectral gap. Cheeger uses the coarea bridge directly (level-set perimeter argument); Brakke flow uses varifold tangent-measure rectifiability and Allard-style regularity rather than coarea.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>6. Soap films</h2>\n<p>Dip a closed wire into soap water. The film that appears tries to have the smallest possible area. This is <strong>Plateau’s problem</strong>, named after the physicist Joseph Plateau. Jesse Douglas and Tibor Radó solved it around 1930 for films that are images of a disk. With currents the answer is short, and it works in all dimensions:</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\Gamma$ be the boundary of some integral current with bounded support. Then among all integral currents $T$ with $\\partial T=\\Gamma$ there is one with the smallest mass.</div>\n<p><strong>Proof.</strong> Take $T_j$ with $\\partial T_j=\\Gamma$ whose masses tend to the infimum. We may assume that they lie in a fixed ball, because moving all points outside to the nearest point of the ball does not increase the mass. By section 5 a subsequence converges to some $T$. We have $\\partial T=\\Gamma$, and the mass of $T$ is at most the infimum.</p>\n<p>But real films can have edges where three sheets meet. In a current with multiplicity $1$ three sheets cannot meet without a boundary. So we need other models for them. We look at the problem one dimension lower: connect the corners of a rectangle by a net.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "rough-planes",
           "params": {
-            "widgetId": "gmt-plateau",
-            "title": "Plateau in 2D / Mumford-Shah toggle",
-            "hint": "boundary points are fixed in this demo; the widget shows the minimal connecting curve, then toggle to MS edge detection",
-            "controls": [
-              {
-                "type": "button",
-                "id": "gmt-plat-plateau",
-                "text": "Plateau: minimize length over chains with fixed boundary",
-                "class": "active"
-              },
-              {
-                "type": "button",
-                "id": "gmt-plat-ms",
-                "text": "Mumford-Shah: edge-set $K$ on a 1D signal"
-              },
-              {
-                "type": "slider",
-                "id": "gmt-plat-noise",
-                "label": "noise level (MS only):",
-                "min": 0,
-                "max": 0.6,
-                "value": 0.15,
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "span",
-                "id": "gmt-plat-noise-out"
-              },
-              {
-                "type": "slider",
-                "id": "gmt-plat-beta",
-                "label": "edge penalty $\\beta$ (MS only):",
-                "min": 0.01,
-                "max": 0.6,
-                "value": 0.12,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "gmt-plat-beta-out"
-              }
-            ],
-            "svg": {
-              "id": "gmt-plat-svg",
-              "viewBox": "-260 -150 520 280",
-              "width": "100%",
-              "height": 320,
-              "title": "Plateau-style minimal chain or Mumford-Shah edge set"
-            },
-            "readout": {
-              "id": "gmt-plat-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gmt-plat-svg');\n  const out = document.getElementById('gmt-plat-out');\n  const bP = document.getElementById('gmt-plat-plateau');\n  const bM = document.getElementById('gmt-plat-ms');\n  const sN = document.getElementById('gmt-plat-noise');\n  const sNo = document.getElementById('gmt-plat-noise-out');\n  const sB = document.getElementById('gmt-plat-beta');\n  const sBo = document.getElementById('gmt-plat-beta-out');\n  if(!svg || !out) return;\n\n  let mode = 'plateau';\n  function setMode(m){\n    mode = m;\n    bP.classList.toggle('active', m === 'plateau');\n    bM.classList.toggle('active', m === 'ms');\n    draw();\n  }\n  bP.addEventListener('click', () => setMode('plateau'));\n  bM.addEventListener('click', () => setMode('ms'));\n\n  // Generate ground-truth signal (3-step staircase) plus noise\n  const N = 80;\n  function buildSignal(noise){\n    // staircase: levels 0.2 on [0,30), 0.7 on [30,55), 0.4 on [55, 80)\n    // Use a deterministic pseudo-RNG so results are reproducible per noise level\n    const g = new Float64Array(N);\n    let seed = 1234567;\n    function rand(){\n      seed = (seed * 1664525 + 1013904223) | 0;\n      return ((seed >>> 0) / 0xffffffff) - 0.5;\n    }\n    for(let i = 0; i < N; i++){\n      let v;\n      if(i < 30) v = 0.2;\n      else if(i < 55) v = 0.7;\n      else v = 0.4;\n      v += noise * rand() * 2;\n      g[i] = v;\n    }\n    return g;\n  }\n\n  // Mumford-Shah-on-1D dynamic program.\n  // J(i) = min over j < i of [ J(j) + segCost(j+1, i) ] + β if j ≥ 0\n  // segCost(a,b) = sum_{k=a..b} (g[k] - mean_{a..b})^2\n  // ground state J(-1) = 0 ; result builds optimal break-set.\n  function runDP(g, beta){\n    const n = g.length;\n    // prefix sums for O(1) variance\n    const ps = new Float64Array(n + 1);\n    const ps2 = new Float64Array(n + 1);\n    for(let i = 0; i < n; i++){\n      ps[i+1] = ps[i] + g[i];\n      ps2[i+1] = ps2[i] + g[i]*g[i];\n    }\n    function segCost(a, b){\n      // [a, b] inclusive, length L = b - a + 1\n      const L = b - a + 1;\n      if(L <= 0) return 0;\n      const sum = ps[b+1] - ps[a];\n      const sumSq = ps2[b+1] - ps2[a];\n      const mean = sum / L;\n      const cost = sumSq - L * mean * mean;\n      return Math.max(0, cost);\n    }\n    // J[i] = best cost ending at index i (segment last contains i)\n    // back[i] = the start index of the last segment\n    const J = new Float64Array(n);\n    const back = new Int32Array(n);\n    for(let i = 0; i < n; i++){\n      let best = Infinity, bestStart = 0;\n      for(let a = 0; a <= i; a++){\n        const prev = (a === 0) ? 0 : (J[a-1] + beta); // each break costs β\n        const c = segCost(a, i) + prev;\n        if(c < best){ best = c; bestStart = a; }\n      }\n      J[i] = best;\n      back[i] = bestStart;\n    }\n    // backtrack\n    const breaks = [];\n    let cur = n - 1;\n    while(cur >= 0){\n      const start = back[cur];\n      if(start > 0) breaks.unshift(start);\n      cur = start - 1;\n    }\n    // segment-wise mean signal u\n    const u = new Float64Array(n);\n    let segStart = 0;\n    const segEdges = [...breaks, n];\n    for(const e of segEdges){\n      const a = segStart, b = e - 1;\n      let s = 0;\n      for(let k = a; k <= b; k++) s += g[k];\n      const mean = s / (b - a + 1);\n      for(let k = a; k <= b; k++) u[k] = mean;\n      segStart = e;\n    }\n    return { J, breaks, u };\n  }\n\n  function draw(){\n    const noise = parseFloat(sN.value);\n    const beta = parseFloat(sB.value);\n    sNo.textContent = noise.toFixed(2);\n    sBo.textContent = beta.toFixed(2);\n\n    [...svg.children].forEach(n => { if(n.nodeName !== 'title') svg.removeChild(n); });\n\n    // viewBox: -260 -150 520 280\n    const X0 = -220, X1 = 220, Y0 = 100, Y1 = -100;\n    const xMap = i => X0 + (i / (N - 1)) * (X1 - X0);\n\n    if(mode === 'plateau'){\n      // 2D: render two boundary points and the chord (the linear length-minimizer).\n      // Show that the \"minimal connecting chain\" with given boundary is the straight segment.\n      const A = [-130, 60], B = [140, -50];\n      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      ln.setAttribute('x1', A[0]); ln.setAttribute('y1', A[1]);\n      ln.setAttribute('x2', B[0]); ln.setAttribute('y2', B[1]);\n      ln.setAttribute('stroke', 'var(--cyan)'); ln.setAttribute('stroke-width', '2');\n      svg.appendChild(ln);\n      // Wiggly competitor (longer)\n      let d = `M ${A[0]} ${A[1]}`;\n      const seg = 12;\n      for(let i = 1; i <= seg; i++){\n        const t = i / seg;\n        const x = A[0] + t * (B[0] - A[0]);\n        const y = A[1] + t * (B[1] - A[1]) + 30 * Math.sin(t * Math.PI * 3);\n        d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;\n      }\n      const wig = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n      wig.setAttribute('d', d);\n      wig.setAttribute('fill', 'none');\n      wig.setAttribute('stroke', 'var(--mute)');\n      wig.setAttribute('stroke-width', '1.2');\n      wig.setAttribute('stroke-dasharray', '4,3');\n      svg.appendChild(wig);\n      for(const P of [A, B]){\n        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n        c.setAttribute('cx', P[0]); c.setAttribute('cy', P[1]);\n        c.setAttribute('r', 4);\n        c.setAttribute('fill', 'var(--pink)');\n        svg.appendChild(c);\n      }\n      const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n      lbl.setAttribute('x', 0); lbl.setAttribute('y', -110);\n      lbl.setAttribute('text-anchor', 'middle');\n      lbl.setAttribute('font-size', '12'); lbl.setAttribute('fill', 'var(--mute)');\n      lbl.textContent = 'Plateau in 2D: minimize length over chains with boundary {A, B}';\n      svg.appendChild(lbl);\n      const massStraight = Math.hypot(B[0]-A[0], B[1]-A[1]);\n      // estimate wiggly length\n      let wL = 0; let prev = A;\n      for(let i = 1; i <= seg; i++){\n        const t = i / seg;\n        const x = A[0] + t * (B[0] - A[0]);\n        const y = A[1] + t * (B[1] - A[1]) + 30 * Math.sin(t * Math.PI * 3);\n        wL += Math.hypot(x - prev[0], y - prev[1]); prev = [x, y];\n      }\n      out.textContent =\n        `Plateau (2D, k=1): minimize mass over 1-currents with ∂T = δ_B − δ_A.\\n` +\n        `Straight segment (cyan): mass M = ${massStraight.toFixed(2)} px (the unique minimizer).\\n` +\n        `Wiggly competitor (dashed): mass M = ${wL.toFixed(2)} px.\\n` +\n        `Federer–Fleming guarantees a weakly-convergent minimizing subsequence; here it converges to the chord.`;\n    } else {\n      const g = buildSignal(noise);\n      const { breaks, u } = runDP(g, beta);\n\n      // axis\n      const ax = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n      ax.setAttribute('x1', X0); ax.setAttribute('x2', X1);\n      ax.setAttribute('y1', Y0 + 6); ax.setAttribute('y2', Y0 + 6);\n      ax.setAttribute('stroke', 'var(--line)'); ax.setAttribute('stroke-width', '1');\n      svg.appendChild(ax);\n\n      // map signal value [vmin, vmax] to [Y0, Y1]\n      let vmin = Infinity, vmax = -Infinity;\n      for(let i = 0; i < N; i++){\n        if(g[i] < vmin) vmin = g[i];\n        if(g[i] > vmax) vmax = g[i];\n        if(u[i] < vmin) vmin = u[i];\n        if(u[i] > vmax) vmax = u[i];\n      }\n      if(vmax - vmin < 1e-6) vmax = vmin + 1;\n      const yMap = v => Y0 - ((v - vmin) / (vmax - vmin)) * (Y0 - Y1);\n\n      // raw signal as small dots\n      for(let i = 0; i < N; i++){\n        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n        dot.setAttribute('cx', xMap(i)); dot.setAttribute('cy', yMap(g[i]));\n        dot.setAttribute('r', 1.6);\n        dot.setAttribute('fill', 'var(--mute)');\n        svg.appendChild(dot);\n      }\n      // segmented u as step function (cyan)\n      let dStr = '';\n      for(let i = 0; i < N; i++){\n        const x = xMap(i);\n        const y = yMap(u[i]);\n        // draw horizontal then vertical at break\n        if(i === 0){ dStr += `M ${x.toFixed(1)} ${y.toFixed(1)}`; }\n        else {\n          const xPrev = xMap(i-1);\n          if(u[i] !== u[i-1]){\n            dStr += ` L ${x.toFixed(1)} ${yMap(u[i-1]).toFixed(1)}`;\n          }\n          dStr += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;\n        }\n      }\n      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');\n      path.setAttribute('d', dStr);\n      path.setAttribute('fill', 'none');\n      path.setAttribute('stroke', 'var(--cyan)');\n      path.setAttribute('stroke-width', '2');\n      svg.appendChild(path);\n      // edges (vertical pink dashed at each break)\n      for(const k of breaks){\n        const x = xMap(k);\n        const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');\n        ln.setAttribute('x1', x); ln.setAttribute('x2', x);\n        ln.setAttribute('y1', Y1); ln.setAttribute('y2', Y0);\n        ln.setAttribute('stroke', 'var(--pink)'); ln.setAttribute('stroke-width', '1');\n        ln.setAttribute('stroke-dasharray', '3,3');\n        svg.appendChild(ln);\n      }\n\n      // legend\n      const lblL = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n      lblL.setAttribute('x', X0); lblL.setAttribute('y', Y1 - 4);\n      lblL.setAttribute('font-size', '11'); lblL.setAttribute('fill', 'var(--mute)');\n      lblL.textContent = `noisy signal g (mute) | recovered piecewise-constant u (cyan) | edge set K = J_u (pink dashed)`;\n      svg.appendChild(lblL);\n\n      const fidelity = (() => { let s = 0; for(let i = 0; i < N; i++) s += (u[i]-g[i])*(u[i]-g[i]); return s; })();\n      out.textContent =\n        `Mode: Mumford–Shah (1D) on N=${N} samples; noise σ ≈ ${noise.toFixed(2)}; β = ${beta.toFixed(2)}.\\n` +\n        `DP recovered K = J_u at indices [${breaks.join(', ')}]  (|K| = ${breaks.length})\\n` +\n        `Energy ≈ Σ(u−g)² + β·|K| = ${fidelity.toFixed(3)} + ${(beta*breaks.length).toFixed(3)} = ${(fidelity + beta*breaks.length).toFixed(3)}\\n` +\n        `Ground truth has 2 internal jumps at i=30 and i=55 — increase β to merge spurious edges, decrease to over-segment.`;\n    }\n  }\n\n  sN.addEventListener('input', draw);\n  sB.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-gq-film",
+            "title": "Which net is the shortest?",
+            "hint": "green: the corners $(\\pm1,\\pm h)$; yellow: the inner points $(\\pm s,0)$; choose $s$ and $h$",
+            "figure": "film",
+            "controls": "<div class=\"row\"><label for=\"gq-x\">$s$</label><input id=\"gq-x\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"0\" aria-label=\"The place of the inner points in tenths\"><span id=\"gq-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gq-h\">$h$</label><input id=\"gq-h\" type=\"range\" min=\"3\" max=\"10\" step=\"1\" value=\"10\" aria-label=\"Half of the height in tenths\"><span id=\"gq-h-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "gmt-plateau"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Jean Taylor, 1976).</strong> In a soap film there are only two kinds of singular places: curves where three sheets meet with angles of $120^\\circ$, and points where four such curves meet, like the lines from the centre of a regular tetrahedron to its corners.</div>\n<p>Plateau had found both rules by experiment. Taylor used a model of Frederick Almgren for such films.</p>\n<p><strong>How smooth are the smallest currents?</strong></p>\n<ul>\n<li>Of dimension $n-1$ in $\\mathbb R^n$ with $n\\le7$: smooth away from the boundary. In $\\mathbb R^8$ the first singular example appears, the cone $x_1^2+\\dots+x_4^2=x_5^2+\\dots+x_8^2$. Enrico Bombieri, De Giorgi and Enrico Giusti proved in 1969 that it is a smallest one.</li>\n<li>In higher codimension: the singular places have at most the dimension $k-2$, if the current has the dimension $k$. Almgren’s proof had about $1700$ pages. De Lellis and Emanuele Spadaro gave a shorter one.</li>\n</ul>\n<p><strong>Edges in pictures.</strong> David Mumford and Jayant Shah proposed in 1989 to divide a picture $g$ into regions by curves $K$, so that <p style=\"text-align:center\">$\\displaystyle \\int_{\\Omega\\setminus K}|\\nabla u|^2dx+\\int_\\Omega(u-g)^2dx+\\operatorname{length}(K)$</p> is as small as possible. De Giorgi and others proved that a best pair $(u,K)$ exists. Mumford and Shah conjectured what $K$ looks like: finitely many smooth curves that meet only in threes with angles of $120^\\circ$, or end somewhere. In September 2026 Francesco Deangelis published a <a href=\"https://arxiv.org/abs/2609.26732\">preprint</a> with a proof, and wrote that it was found with the help of ChatGPT. We know of no version in a journal yet (January 2027).</p>"
         },
         {
           "type": "raw",
@@ -464,7 +376,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -473,7 +389,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Geometric measure theory is the analytic toolkit for problems where the natural class of competitors is rougher than smooth submanifolds: minimal surfaces with corners, BV functions with jumps, edge sets in noisy images, fractal boundary phenomena. Open frontiers include the regularity of solutions to higher-codimension Plateau problems (Almgren's $Q$-valued functions, the De Lellis-Spadaro program), GMT on metric measure spaces (Cheeger differentiation, Ambrosio-Kirchheim currents in metric spaces, Heisenberg-group GMT), the Mumford-Shah conjecture on the regularity of singular sets in image segmentation, and Brakke-flow weak solutions for mean-curvature flow past singularities. Below the headline names, the field is still actively producing new compactness theorems for variant function classes (BD, GSBV, GBD).</p>\n\n<ul>\n<li><a href=\"./measure-theory.html#hausdorff\">Measure theory — Hausdorff measure &amp; dimension</a> — supplies $\\mathcal{H}^k$, the substrate for rectifiability, currents, and the area / coarea formulas. The s-dimensional Hausdorff measure introduced there becomes the unit of mass for integration currents and the way perimeter is even defined.</li>\n<li><a href=\"./sobolev-spaces-distributions.html#weak-derivative\">Sobolev spaces &amp; distributions — distributional / weak derivatives</a> — the BV space sits one rung above $W^{1,1}$: the gradient is a Radon measure (allowing jumps and Cantor parts) rather than an $L^1$ function. Section 1's BV decomposition is exactly the Radon-Nikodym refinement of the distributional derivative.</li>\n<li><a href=\"./real-analysis.html#bounded-variation\">Real analysis — bounded variation</a> — the 1D classical $\\mathrm{BV}([a,b])$ via Jordan's monotone-difference theorem is the point of departure. GMT's BV is the multivariable measure-valued upgrade, and the Cantor function reappears here as the canonical $\\mathrm{BV}\\setminus\\mathrm{AC}$ counterexample.</li>\n<li><a href=\"./differential-forms.html#deRham\">Differential forms — Stokes &amp; de Rham</a> — currents are the distributional dual of compactly-supported smooth forms, and Stokes' theorem $\\partial[M]=[\\partial M]$ is built into the very definition of $\\partial T$ on currents. Federer-Fleming's existence theorem is essentially de Rham's theory done with rectifiable carriers and integer multiplicities.</li>\n<li><a href=\"./variational-methods.html#direct-method\">Variational methods — direct method</a> — every existence theorem in §6 (Plateau, Mumford-Shah) is the direct method of the calculus of variations carried out in a function class (currents, SBV) chosen so that the requisite lower semicontinuity + compactness pair both hold. GMT is what enables the direct method to land outside Sobolev space.</li>\n<li><a href=\"./atiyah-singer-index-theorem.html#elliptic\">Atiyah-Singer index theorem</a> — Allard's regularity theorem and the regularity theory of minimal currents lean on elliptic estimates for the linearization of the area functional; the geometric-analytic regularity story for stationary varifolds is in the same intellectual neighborhood as parametrix-driven regularity in microlocal analysis.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./measure-theory.html#hausdorff\">Hausdorff measure</a> is the ruler for all sets on this page.</li>\n<li><a href=\"./variational-methods.html#direct-method\">The direct method</a>: bounded families have limits, and the quantity can only jump down. Sections 5 and 6 are examples.</li>\n<li><a href=\"./real-analysis.html#bounded-variation\">Bounded variation on a line</a> is the oldest part of this theory.</li>\n<li><a href=\"./differential-forms.html\">Differential forms</a> are what currents eat.</li>\n</ul>\n</section>"
         }
       ]
     }
