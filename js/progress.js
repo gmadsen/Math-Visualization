@@ -197,5 +197,153 @@
     return { state, v1: r.v1, hard: r.hard, expert: r.expert };
   }
 
-  global.MVProgress = { load, save, isMastered, setMastered, clearAll, stateOf, recordOf, entries, masteredSet };
+  // migrateKeys(aliasMap) -> Array<[fromId, toId]>
+  // Migrates renamed concept progress keys in mvnb.progress.v1 according to a
+  // legacy-id -> canonical-id map (concepts/migrations.json). Follows multi-hop
+  // chains safely (skipping cycles), merges mastery tiers via logical OR while
+  // enforcing expert => hard => v1, preserves the newest timestamp, and writes
+  // back to localStorage only when at least one stored key changes. Idempotent.
+  function migrateKeys(aliasMap){
+    if(!aliasMap || typeof aliasMap !== 'object') return [];
+    const resolveTarget = (start) => {
+      let cur = start;
+      const seen = new Set([cur]);
+      while(Object.prototype.hasOwnProperty.call(aliasMap, cur)){
+        const next = aliasMap[cur];
+        if(typeof next !== 'string' || !next || next === cur) break;
+        if(seen.has(next)) return null; // cycle: refuse to lose data
+        seen.add(next);
+        cur = next;
+      }
+      return cur === start ? null : cur;
+    };
+    const s = load();
+    const moved = [];
+    for(const oldId of Object.keys(s)){
+      if(!Object.prototype.hasOwnProperty.call(aliasMap, oldId)) continue;
+      const targetId = resolveTarget(oldId);
+      if(!targetId) continue;
+      const oldRaw = s[oldId];
+      const curRaw = s[targetId];
+      const oldT = coerce(oldRaw);
+      const curT = coerce(curRaw);
+      const expert = oldT.expert || curT.expert;
+      const hard   = oldT.hard   || curT.hard   || expert;
+      const v1     = oldT.v1     || curT.v1     || hard;
+      const oldAt  = (oldRaw && typeof oldRaw === 'object' && typeof oldRaw.at === 'number') ? oldRaw.at : 0;
+      const curAt  = (curRaw && typeof curRaw === 'object' && typeof curRaw.at === 'number') ? curRaw.at : 0;
+      delete s[oldId];
+      if(v1 || hard || expert){
+        const at = Math.max(oldAt, curAt) || Date.now();
+        s[targetId] = { v1, hard, expert, at };
+      }
+      moved.push([oldId, targetId]);
+    }
+    if(moved.length) save(s);
+    return moved;
+  }
+
+  // resolveFragmentMigration(fragmentMap, page, hash) -> { page, hash } | null
+  // Follows legacy fragment aliases ("page.html#old" -> "#new" or "other.html#new")
+  // with cycle protection.
+  function resolveFragmentMigration(fragmentMap, page, hash){
+    if(!fragmentMap || typeof fragmentMap !== 'object' || !page || !hash) return null;
+    const cleanPage = String(page).replace(/^\.\//, '');
+    const split = (spec, fallbackPage) => {
+      const i = String(spec).indexOf('#');
+      if(i === -1) return null;
+      const p = String(spec).slice(0, i).replace(/^\.\//, '') || fallbackPage;
+      const h = String(spec).slice(i + 1);
+      return (p && h) ? { page: p, hash: h, key: p + '#' + h } : null;
+    };
+    const startKey = cleanPage + '#' + hash;
+    if(!Object.prototype.hasOwnProperty.call(fragmentMap, startKey)) return null;
+    let cur = { page: cleanPage, hash, key: startKey };
+    const seen = new Set([startKey]);
+    while(Object.prototype.hasOwnProperty.call(fragmentMap, cur.key)){
+      const next = split(fragmentMap[cur.key], cur.page);
+      if(!next || next.key === cur.key || seen.has(next.key)) return null;
+      seen.add(next.key);
+      cur = next;
+    }
+    return cur.key === startKey ? null : { page: cur.page, hash: cur.hash };
+  }
+
+  // applyMigrations(migrations) -> { concepts: Array<[string,string]>, fragment: {page,hash} | null }
+  // Applies concept progress key migrations and resolves a legacy location.hash
+  // if the current document has no matching element id.
+  function applyMigrations(migrations){
+    const out = { concepts: [], fragment: null };
+    if(!migrations || typeof migrations !== 'object') return out;
+    if(migrations.concepts) out.concepts = migrateKeys(migrations.concepts);
+    if(migrations.fragments && typeof document !== 'undefined' && typeof location !== 'undefined' && location.hash){
+      let rawHash = location.hash.slice(1);
+      try { rawHash = decodeURIComponent(rawHash); } catch(_) {}
+      if(rawHash && !document.getElementById(rawHash)){
+        const rootAttr = (document.documentElement && document.documentElement.getAttribute('data-root')) || './';
+        const parts = (location.pathname || '').split('/').filter(Boolean);
+        const page = rootAttr === '../' && parts.length >= 2
+          ? parts.slice(-2).join('/')
+          : (parts[parts.length - 1] || 'index.html');
+        const target = resolveFragmentMigration(migrations.fragments, page, rawHash);
+        if(target){
+          out.fragment = target;
+          if(target.page === page){
+            const el = document.getElementById(target.hash);
+            if(typeof history !== 'undefined' && history.replaceState){
+              history.replaceState(null, '', '#' + encodeURIComponent(target.hash));
+            }
+            if(el && typeof el.scrollIntoView === 'function') el.scrollIntoView();
+          } else if(typeof location.replace === 'function'){
+            location.replace(rootAttr + target.page + (location.search || '') + '#' + encodeURIComponent(target.hash));
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  if(typeof document !== 'undefined'){
+    const applyForCurrentConcepts = (concepts, runFragmentNow) => {
+      const m = concepts && concepts.migrations;
+      if(!m || typeof m !== 'object') return;
+      if(m.concepts) migrateKeys(m.concepts);
+      if(runFragmentNow && m.fragments) applyMigrations({ fragments: m.fragments });
+    };
+    const autoMigrate = () => applyForCurrentConcepts(global.__MVConcepts, true);
+
+    // Hook window.__MVConcepts assignment so migrations run immediately when
+    // concepts/bundle.js or concepts/pages/*.js executes — whether loaded
+    // synchronously, via <script defer> during readyState === 'interactive'
+    // (e.g. topics.html), or injected dynamically after load (e.g. index.html).
+    let conceptsValue = global.__MVConcepts;
+    try {
+      const desc = Object.getOwnPropertyDescriptor(global, '__MVConcepts');
+      if(!desc || desc.configurable){
+        Object.defineProperty(global, '__MVConcepts', {
+          configurable: true,
+          enumerable: true,
+          get(){ return conceptsValue; },
+          set(v){
+            conceptsValue = v;
+            applyForCurrentConcepts(v, document.readyState !== 'loading');
+          },
+        });
+      }
+    } catch(_) {
+      // Non-configurable global in a restricted host; DOMContentLoaded/hashchange still run.
+    }
+
+    if(conceptsValue && conceptsValue.migrations){
+      applyForCurrentConcepts(conceptsValue, document.readyState !== 'loading');
+    }
+    if(document.readyState !== 'complete'){
+      document.addEventListener('DOMContentLoaded', autoMigrate, { once: true });
+    }
+    if(typeof global.addEventListener === 'function'){
+      global.addEventListener('hashchange', autoMigrate);
+    }
+  }
+
+  global.MVProgress = { load, save, isMastered, setMastered, clearAll, stateOf, recordOf, entries, masteredSet, migrateKeys, resolveFragmentMigration, applyMigrations };
 })(window);

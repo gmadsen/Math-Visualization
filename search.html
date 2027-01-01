@@ -232,7 +232,15 @@
   // per concept, which the sort comparator would multiply into seconds for a
   // learner with hundreds of mastered concepts (PR #515 benchmark).
   let masteredSet = null;
+  let conceptMigrations = null;
+  let conceptMigrationsApplied = false;
+  function applyConceptMigrations(){
+    if(conceptMigrationsApplied || !conceptMigrations || !window.MVProgress || typeof MVProgress.migrateKeys !== 'function') return;
+    MVProgress.migrateKeys(conceptMigrations);
+    conceptMigrationsApplied = true;
+  }
   function refreshMasterySnapshot(){
+    applyConceptMigrations();
     masteredSet = masteryModel() ? MVProgress.masteredSet('v1') : null;
   }
   function conceptState(id){
@@ -268,8 +276,14 @@
   }
 
   async function load(){
+    const migP = loadJSON('./concepts/migrations.json').catch(() => null);
     try { records = await loadJSON('./search-index.json'); }
     catch(err){ onError(err); return; }
+    const mig = await migP;
+    if(mig && mig.concepts && typeof mig.concepts === 'object'){
+      conceptMigrations = mig.concepts;
+      applyConceptMigrations();
+    }
     onReady();
   }
 

@@ -2,8 +2,7 @@
 // ABOUTME: and mount each, leaving a widget whose mount fails with its static form.
 // @ts-check
 
-/** Accent text readable on the panel in every theme (AGENTS.md § House conventions → SVG). @param {string} hue */
-export const accentText = (hue) => `color-mix(in srgb, var(--${hue}) var(--accent-text-mix), var(--ink))`;
+export { accentText } from './tokens.mjs';
 
 /**
  * Runs `mount(widget)` for each widget on the page that names `figure` in

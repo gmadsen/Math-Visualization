@@ -11,6 +11,7 @@ import { MAX_ZOOM, MIN_ZOOM, clampView, viewOfBBox } from './layout.mjs';
 
 export { JXG };
 export { accentText, mountAll } from './mount.mjs';
+export { ANNOTATIONS, FEEDBACK, GEOMETRY, paint, wash } from './tokens.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {[number, number, number, number]} BBox  [xmin, ymax, xmax, ymin], JSXGraph's order */
