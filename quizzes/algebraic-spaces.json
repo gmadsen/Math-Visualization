@@ -5,46 +5,63 @@
       "title": "Why schemes aren't enough",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$f$ is a polynomial with $f(x+1)=f(x)$ for all $x$, and $f(0)=7$. What is $f(100)$?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "$f$ is constant."
+        },
+        {
           "type": "mcq",
-          "q": "Why does the étale-sheaf quotient $X = \\mathbb{A}^1 / \\mathbb{Z}$ fail to be a scheme over a field $k$?",
+          "q": "Why is a polynomial with $f(x+1)=f(x)$ constant over $\\mathbb C$?",
           "choices": [
-            "Because the action is not free.",
-            "Because $\\mathbb{Z}$ is not a finite group, so the quotient cannot be a scheme by general principles.",
-            "Because the diagonal $\\Delta_X$ pulls back to $\\mathbb{Z} \\times \\mathbb{A}^1$ along $\\mathbb{A}^1 \\times \\mathbb{A}^1 \\to X \\times X$, which is an infinite disjoint union and so $X$ fails to be quasi-separated.",
-            "Because $\\mathbb{A}^1$ is not proper."
+            "Polynomials are never equal",
+            "$f$ is not continuous",
+            "$f(x)-f(0)$ would have infinitely many zeros",
+            "$f$ has no zeros"
           ],
           "answer": 2,
-          "explain": "The pullback of $\\Delta_X$ to $\\mathbb{A}^1 \\times \\mathbb{A}^1$ is the equivalence relation $R = \\mathbb{Z} \\times \\mathbb{A}^1$. For $X$ to be a scheme, $\\Delta_X$ would need to be quasi-compact (in fact, locally closed); but $R$ is an infinite disjoint union of $\\mathbb{A}^1$'s and so not quasi-compact. The action <em>is</em> free; finiteness of the group is irrelevant; properness of $\\mathbb{A}^1$ is unrelated."
+          "explain": "All whole numbers would be zeros."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following statements about $\\mathbb{A}^1 / \\mathbb{Z}$ over $k$ are true? (select all)",
+          "type": "mcq",
+          "q": "Which open parts does the affine line over $\\mathbb C$ have, other than the empty one?",
           "choices": [
-            "It is a sheaf on the étale site of schemes over $k$.",
-            "It admits an étale surjection from a scheme.",
-            "It is a quasi-separated algebraic space.",
-            "It is an algebraic space."
+            "The line without finitely many points",
+            "All disks",
+            "Only the whole line",
+            "All intervals"
           ],
-          "answer": [
-            0,
-            1,
-            3
+          "answer": 0,
+          "explain": "The missing points are the zeros of a polynomial."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The field has $3$ elements. Which polynomial keeps its value under $x\\mapsto x+1$?",
+          "choices": [
+            "$x^3+x$",
+            "$x^3$",
+            "$x^2$",
+            "$x^3-x$"
           ],
-          "hint": "Test each condition separately: is the projection $\\mathbb{A}^1 \\to \\mathbb{A}^1/\\mathbb{Z}$ étale and surjective, what is the pullback $R = \\mathbb{A}^1\\times_X \\mathbb{A}^1$, and is the diagonal quasi-compact when the group is infinite?",
-          "explain": "It is a sheaf (étale-sheafification of the presheaf quotient), and the natural projection $\\mathbb{A}^1 \\twoheadrightarrow \\mathbb{A}^1/\\mathbb{Z}$ is étale and surjective; combined with the diagonal pullback $R = \\mathbb{Z}\\times\\mathbb{A}^1$ being a scheme, $X$ is an algebraic space. It is <em>not</em> quasi-separated, because $\\Delta_X$ is not quasi-compact."
+          "answer": 3,
+          "explain": "$(x+1)^3-(x+1)=x^3+1-x-1=x^3-x$.",
+          "hint": "In characteristic $3$ we have $(x+1)^3=x^3+1$."
         },
         {
-          "type": "spot-the-error",
-          "q": "Spot the flawed step in the following \"proof\" that $\\mathbb{A}^1 / \\mathbb{Z}$ is a scheme.",
-          "steps": [
-            "$\\mathbb{Z}$ acts freely on $\\mathbb{A}^1_k$ by $n \\cdot x = x + n$.",
-            "Étale-locally on $\\mathbb{A}^1$, the action is trivial — pick a small étale neighbourhood of any closed point and at most one orbit element passes through it.",
-            "Since the action is free and étale-locally trivial, by the GAGA principle the quotient is automatically a smooth quasi-projective variety over $k$.",
-            "In particular, the quotient is a scheme.",
-            "QED."
+          "type": "mcq",
+          "q": "Why is the quotient of $\\mathbb C$ by $x\\mapsto x+1$ no problem in complex analysis?",
+          "choices": [
+            "There all quotients are empty",
+            "The function $e^{2\\pi ix}$ does not change and gives a coordinate",
+            "The step has a fixed point there",
+            "Polynomials are enough there"
           ],
-          "answer": 2,
-          "explain": "Step 3 invokes \"GAGA\" — a comparison theorem between projective complex-analytic and projective algebraic geometry — to conclude something is quasi-projective. GAGA does not produce schemes from étale quotient sheaves, and a free étale action on a scheme need not produce a scheme quotient (e.g. $\\mathbb{A}^1/\\mathbb{Z}$ itself). The correct conclusion is only that the quotient is an algebraic space."
+          "answer": 1,
+          "explain": "The quotient is $\\mathbb C$ without $0$. But $e^{2\\pi ix}$ is not a polynomial.",
+          "hint": "Which function has the period $1$?"
         }
       ]
     },
@@ -53,50 +70,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following data does <em>not</em> define an étale equivalence relation on a scheme $U$?",
+          "q": "What is the fiber of $R\\to U$, $(x,y)\\mapsto x$, over a point $x$?",
           "choices": [
-            "$R = \\Delta_U \\subset U \\times U$ — the trivial relation.",
-            "$R = G \\times U \\subset U \\times U$ via $(g,u) \\mapsto (u, g\\cdot u)$, where $G$ is a finite group acting freely on $U$.",
-            "$R = U \\times U$ itself — i.e. \"all points equivalent.\"",
-            "$R \\subset \\mathbb{A}^1 \\times \\mathbb{A}^1$ defined by $\\{(x, y) : y = x + 1\\}$ alone."
+            "The whole of $U$",
+            "The class of $x$",
+            "The point $(x,x)$ alone",
+            "The empty set"
           ],
-          "answer": 3,
-          "explain": "Three of the four are valid étale equivalence relations: the diagonal (trivial), free finite group action, and the codiagonal (i.e. $\\pi_0$ collapses to a point). The relation $y = x+1$ alone fails transitivity — $x \\sim x+1$ and $x+1 \\sim x+2$ should imply $x \\sim x+2$, but $(x, x+2) \\not\\in R$. To make this an equivalence relation you would need $R = \\bigcup_{n \\in \\mathbb{Z}} \\{(x, x+n)\\} = \\mathbb{Z} \\times \\mathbb{A}^1$ — the relation generating $\\mathbb{A}^1/\\mathbb{Z}$."
-        },
-        {
-          "type": "matching",
-          "q": "Match each scheme-theoretic gadget with its role in an étale equivalence relation $j = (s,t)\\colon R \\hookrightarrow U \\times U$.",
-          "left": [
-            "Reflexivity",
-            "Symmetry",
-            "Transitivity",
-            "Étale projections"
-          ],
-          "right": [
-            "swap involution $\\sigma$ on $U \\times U$ restricts to an automorphism of $R$",
-            "$R \\times_{s, U, t} R \\to U \\times U$ factors through $j$",
-            "both $s, t$ are étale morphisms from $R$ to $U$",
-            "$\\Delta_U \\colon U \\to U \\times U$ factors through $j$"
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "explain": "Reflexivity = diagonal factors through $R$. Symmetry = swap restricts. Transitivity = the fibre product $R \\times_U R$ (composing equivalences) lands in $R$. Étale projections is the topology condition that makes the quotient an <em>algebraic space</em> rather than just any sheaf."
+          "answer": 1,
+          "explain": "It consists of all $y$ with $x\\sim y$."
         },
         {
           "type": "mcq",
-          "q": "Let $G$ be a finite group acting on a scheme $U$. The associated map $G \\times U \\to U \\times U$, $(g,u) \\mapsto (u, g\\cdot u)$, defines an étale equivalence relation if and only if which condition holds?",
+          "q": "Why is $y=\\pm x$ on the whole line not étale?",
           "choices": [
-            "$G$ is abelian.",
-            "$G$ acts freely on $U$ in the étale-topology sense (trivial geometric stabilisers).",
-            "$U$ is quasi-projective.",
-            "$|G|$ is invertible on $U$."
+            "It is not symmetric",
+            "It has too many points",
+            "It is not transitive",
+            "The two lines meet at $0$"
           ],
-          "answer": 1,
-          "explain": "The map $G \\times U \\to U \\times U$ is automatically a monomorphism iff the action is free. Each projection $G \\times U \\to U$ is a disjoint union of $|G|$ copies of $U$, which is étale exactly when the source is reduced and the action is free in the geometric sense. Abelian-ness, quasi-projectivity, and invertibility of $|G|$ are unrelated to whether the relation is étale; they affect properties of the quotient (e.g. tameness) but not the equivalence-relation structure itself."
+          "answer": 3,
+          "explain": "The two partners $x$ and $-x$ come together there."
+        },
+        {
+          "type": "numeric",
+          "q": "A group with $12$ elements acts freely on $U$. How many points does each class have?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "Different elements move $x$ to different points."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "On the line over $\\mathbb C$ without $0$ we glue $x$ to $\\frac1x$. Is this étale?",
+          "choices": [
+            "No, $x=1$ and $x=-1$ are fixed points",
+            "Yes, since $0$ is missing",
+            "Yes, each such rule is étale",
+            "No, it is not symmetric"
+          ],
+          "answer": 0,
+          "explain": "At $x=\\pm1$ the curves $y=x$ and $y=\\frac1x$ meet.",
+          "hint": "Solve $x=\\frac1x$."
+        },
+        {
+          "type": "numeric",
+          "q": "On the line over $\\mathbb C$ without $0$ we glue $x$ to $-\\frac1x$. At how many points do the two parts of $R$ meet?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$x^2=-1$, so $x=\\pm i$. They are not visible in a real picture.",
+          "hint": "Solve $x=-\\frac1x$ over $\\mathbb C$."
         }
       ]
     },
@@ -105,72 +129,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is the cleanest characterisation of an algebraic space?",
+          "q": "What is a chart of an algebraic space $X$?",
           "choices": [
-            "A scheme that admits a Zariski cover by affines.",
-            "A sheaf on the étale site whose diagonal is representable by schemes and which admits an étale surjection from a scheme.",
-            "A stack whose automorphism groups are finite.",
-            "A locally ringed space with a covering by spectra of commutative rings."
+            "An open subset of $X$",
+            "A function on $X$",
+            "A scheme $U$ with an étale map onto $X$",
+            "A point of $X$"
           ],
-          "answer": 1,
-          "explain": "By definition (Knutson, after Artin), an algebraic space is exactly a sheaf $X$ on $(\\mathrm{Sch})_{\\acute e t}$ with (1) representable diagonal and (2) an étale-surjective scheme atlas. A Zariski cover by affines is the definition of (a quasi-affine) scheme. A stack with finite automorphism groups describes DM stacks. A locally ringed space covered by spectra is the classical definition of a scheme."
-        },
-        {
-          "type": "ordering",
-          "q": "Arrange the following arrows / objects in the order in which they appear in the definition of an algebraic space (atlas first, equivalence relation second, etc.).",
-          "items": [
-            "the étale equivalence relation $R = U \\times_X U \\rightrightarrows U$",
-            "an étale surjection $U \\twoheadrightarrow X$ from a scheme $U$",
-            "the diagonal $\\Delta_X \\colon X \\to X \\times X$, representable by schemes",
-            "the étale sheaf $X \\colon (\\mathrm{Sch})_{\\acute e t}^{\\mathrm{op}} \\to \\mathrm{Set}$"
-          ],
-          "answer": [
-            3,
-            2,
-            1,
-            0
-          ],
-          "hint": "Each condition needs the one before it to make sense: you need a sheaf before you can speak of its diagonal, and a representable diagonal before you can say what an étale map from a scheme is.",
-          "explain": "Logical order: first $X$ is required to be an étale sheaf; then $\\Delta_X$ is asked to be representable; this turns any test atlas $U$ into a representable picture, with $R = U\\times_X U$ a scheme; and finally the existence of an étale surjective $U \\twoheadrightarrow X$ closes the definition. (Some textbooks phrase it as $X = U/R$ for an étale equivalence relation; that's the equivalent étale-quotient form.)"
+          "answer": 2,
+          "explain": "It replaces the affine open parts of a scheme."
         },
         {
           "type": "mcq",
-          "q": "If $X$ is an algebraic space and $U \\twoheadrightarrow X$ is an étale atlas, what is $R := U \\times_X U$ as a scheme?",
+          "q": "Why is $U(T)/R(T)$ not yet the right answer for $X(T)$?",
           "choices": [
-            "The disjoint union $U \\sqcup U$.",
-            "The étale equivalence relation on $U$ realising $X = U/R$; both projections to $U$ are étale.",
-            "The diagonal $\\Delta_U$ inside $U \\times U$.",
-            "The same as $X$ — there is no extra information."
+            "It is too large",
+            "It is not a set",
+            "It is too small: some maps come from $U$ only after an étale cover of $T$",
+            "It does not depend on $T$"
           ],
-          "answer": 1,
-          "explain": "Pulling back $\\Delta_X$ along the atlas $U \\times U \\to X \\times X$ gives $R = U \\times_X U \\hookrightarrow U \\times U$. This is the étale equivalence relation, and $X = U/R$ as étale sheaves. It is generally <em>not</em> $\\Delta_U$ (that would force the atlas to be an isomorphism) and only equals $U \\sqcup U$ in trivial cases."
+          "answer": 2,
+          "explain": "For example $t=2$ over $\\mathbb Q$, where $\\sqrt2$ is missing."
+        },
+        {
+          "type": "numeric",
+          "q": "$X$ is the line without $0$, glued by $x\\sim-x$, over $\\mathbb C$. How many points of the chart lie over each point of $X$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The two square roots."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Suppose $X$ is an algebraic space with representable diagonal $\\Delta_X$. Which extra hypothesis on $\\Delta_X$ recovers the notion of <em>quasi-separated</em>?",
+          "q": "$X=U/R$. What is $U\\times_XU$?",
           "choices": [
-            "$\\Delta_X$ is a closed immersion.",
-            "$\\Delta_X$ is étale.",
-            "$\\Delta_X$ is quasi-compact.",
-            "$\\Delta_X$ is proper."
+            "$R$",
+            "$U$",
+            "$X\\times X$",
+            "The empty scheme"
           ],
-          "answer": 2,
-          "explain": "By definition, $X$ is quasi-separated iff $\\Delta_X$ is quasi-compact. \"$\\Delta_X$ a closed immersion\" gives the strictly stronger condition <em>separated</em>; étale or proper diagonals are different conditions altogether. The example $\\mathbb{A}^1 / \\mathbb{Z}$ from §1 fails quasi-separatedness exactly because $\\Delta_X$ is not quasi-compact."
+          "answer": 0,
+          "explain": "It consists of the pairs of points of $U$ with the same image in $X$.",
+          "hint": "When do two points of $U$ have the same image?"
         },
         {
-          "type": "spot-the-error",
-          "q": "Spot the flawed step in the following \"proof\" that every algebraic space $X$ is a scheme.",
-          "steps": [
-            "Let $X$ be an algebraic space with étale atlas $U \\twoheadrightarrow X$ and diagonal $\\Delta_X \\colon X \\to X \\times X$.",
-            "$\\Delta_X$ is representable by schemes; in particular, the fibre product $R = U \\times_X U$ is a scheme.",
-            "Since $R \\rightrightarrows U$ is an étale equivalence relation of schemes, the categorical quotient $U/R$ exists as a scheme.",
-            "Therefore $X = U/R$ is a scheme.",
-            "QED."
-          ],
-          "answer": 2,
-          "explain": "Step 3 is exactly where schemes fail: étale equivalence relations of schemes do <em>not</em> in general have scheme quotients — that's the whole reason algebraic spaces were invented. The classical theorem only guarantees a scheme quotient under extra hypotheses (e.g. all orbits in a single affine, or finite flat $G$-action with quasi-projective $U$). Without such hypotheses, $U/R$ is only an algebraic space."
+          "type": "numeric",
+          "q": "$X$ is the line without $0$ with the coordinate $t=x^2$, over $\\mathbb R$. How many of the points $t=-2,-1,1,2,3$ come from real points of the chart?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The positive ones.",
+          "hint": "When is $t$ the square of a real number?"
         }
       ]
     },
@@ -179,47 +188,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $f \\colon X \\to Y$ be a morphism of algebraic spaces, presented by $\\tilde f \\colon U \\to V$ on étale atlases. Which property of $f$ is <em>not</em> determined by the corresponding property of $\\tilde f$?",
+          "q": "When does $f\\colon U\\to Y$ give a map $U/R\\to Y$?",
           "choices": [
-            "étale",
-            "smooth",
-            "separated",
-            "locally of finite presentation"
+            "Always",
+            "Only if $f$ is étale",
+            "Only if $Y$ is a scheme",
+            "If equivalent points have the same image"
           ],
-          "answer": 2,
-          "explain": "Étale, smooth, and locally of finite presentation are all étale-local on the target, so $f$ has the property iff $\\tilde f$ does. Separatedness is more subtle: it is the condition that $\\Delta_f \\colon X \\to X \\times_Y X$ is a closed immersion, which involves the relation $R \\rightrightarrows U$ and is <em>not</em> determined by $\\tilde f$ alone."
+          "answer": 3,
+          "explain": "More exactly, the two maps $R\\to U\\to Y$ must be equal."
         },
         {
-          "type": "multi-select",
-          "q": "Select all properties of scheme morphisms that are étale-local on the target (and hence transfer verbatim to morphisms of algebraic spaces).",
-          "choices": [
-            "étale",
-            "flat",
-            "proper",
-            "separated",
-            "finite",
-            "isomorphism"
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            4,
-            5
-          ],
-          "explain": "Étale, flat, proper, finite, and isomorphism are all étale-local on the target. Separated is the exception — it is a condition on the diagonal $\\Delta_f$ rather than on $f$ itself, and depends on the equivalence relation in the algebraic-space presentation."
+          "type": "numeric",
+          "q": "$f(x)=5x+\\frac13$ on the rolled line. By how much does the value change from $x$ to $x+1$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$5(x+1)-5x=5$, a whole number."
         },
         {
           "type": "mcq",
-          "q": "Suppose $X$ and $Y$ are both schemes, viewed as algebraic spaces. A morphism of algebraic spaces $f \\colon X \\to Y$ is the same data as which of the following?",
+          "q": "Which property can be tested on a chart of $X$, for a map $X\\to Y$?",
           "choices": [
-            "An étale equivalence relation on $X$.",
-            "A morphism of schemes $X \\to Y$ — the embedding (Schemes) $\\hookrightarrow$ (AlgSpaces) is fully faithful.",
-            "Any continuous map of underlying topological spaces.",
-            "A morphism of locally ringed spaces, but only up to étale localisation."
+            "Proper",
+            "Smooth",
+            "Closed immersion",
+            "Finite"
           ],
           "answer": 1,
-          "explain": "The Yoneda embedding (schemes) $\\hookrightarrow$ (étale sheaves) is fully faithful, and the further inclusion into algebraic spaces is too. So a morphism between two schemes-as-algebraic-spaces is exactly a morphism of schemes — no extra data, no quotient by anything."
+          "explain": "A chart $U\\to X$ is étale, so it does not change whether the map is smooth."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which $f$ gives a map from the rolled line to the usual line $\\mathbb A^1$?",
+          "choices": [
+            "$f(x)=x$",
+            "Only constant polynomials",
+            "$f(x)=x^2-x$",
+            "$f(x)=2x$"
+          ],
+          "answer": 1,
+          "explain": "Here equivalent points need equal images, so $f(x+1)=f(x)$.",
+          "hint": "Which relation does the target have here?"
+        },
+        {
+          "type": "numeric",
+          "q": "The map $f(x)=3x$ of the rolled line to itself: how many classes go to the class of $0$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$3x$ must be whole: the classes of $0,\\frac13,\\frac23$.",
+          "hint": "For which $x$ is $3x$ a whole number?"
         }
       ]
     },
@@ -227,71 +246,58 @@
       "title": "Examples: free quotients and a non-scheme",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Why is the quotient $\\mathbb{A}^1/\\mathbb{Z}$ over a field <em>not</em> a separated, quasi-projective scheme?",
-          "choices": [
-            "Because $\\mathbb{Z}$ is not a finite group.",
-            "Because $\\mathbb{A}^1$ is not proper.",
-            "Because the diagonal $\\Delta_X$ is not quasi-compact — its pullback is the disjoint union $\\mathbb{Z}\\times\\mathbb{A}^1$, with infinitely many components.",
-            "Because $\\mathbb{A}^1$ is not affine."
-          ],
-          "answer": 2,
-          "explain": "Quasi-projective schemes are quasi-separated, so their diagonals must be quasi-compact. But the diagonal of $\\mathbb{A}^1/\\mathbb{Z}$ pulls back along $\\mathbb{A}^1 \\times \\mathbb{A}^1 \\to X\\times X$ to $\\mathbb{Z}\\times\\mathbb{A}^1$ — an infinite disjoint union, not quasi-compact. The other choices are either false ($\\mathbb{A}^1$ <em>is</em> affine and one would expect properness to be unrelated to schemehood of a quotient) or red herrings."
+          "type": "numeric",
+          "q": "At $P$ the curve $C$ was replaced first. $l=5$ and $m=2$. What is the degree of the new part?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$l-m$."
         },
         {
           "type": "mcq",
-          "q": "In Hironaka's smooth proper non-scheme example, what is the obstruction to being a scheme?",
+          "q": "Why is $H$ not projective?",
           "choices": [
-            "The space is non-reduced.",
-            "There is a proper curve $C$ such that no line bundle on the space restricts to one of positive degree on $C$ — i.e., no ample line bundle exists.",
-            "The space is not separated.",
-            "The space has dimension 0."
+            "It has singular points",
+            "It is not proper",
+            "It has dimension $3$",
+            "Two curves in it have degrees with the sum $0$"
           ],
-          "answer": 1,
-          "explain": "Hironaka's space $H$ is smooth and proper, but it contains a proper curve $C$ (the descended image of $\\tilde C_0$) on which every line bundle has degree zero. This forbids the existence of an ample line bundle, hence projectivity, hence (for proper smooth 3-folds over $\\mathbb{C}$) schemehood. The space is reduced, separated, and 3-dimensional."
+          "answer": 3,
+          "explain": "In a projective space each curve has a positive degree."
         },
         {
-          "type": "multi-select",
-          "q": "Select all examples of algebraic spaces that are <em>not</em> schemes.",
+          "type": "mcq",
+          "q": "When is the quotient of a scheme by a finite group a scheme?",
           "choices": [
-            "$\\operatorname{Spec}\\mathbb{Z}$",
-            "$\\mathbb{A}^1_k / \\mathbb{Z}$ over a field $k$",
-            "$\\mathbb{P}^n_k$",
-            "Hironaka's smooth proper 3-fold $H$",
-            "An étale double cover of $\\mathbb{P}^1$ (when the cover is connected)"
+            "If each orbit lies in an affine open part",
+            "Never",
+            "Only if the group acts freely",
+            "Always"
           ],
-          "answer": [
-            1,
-            3
-          ],
-          "explain": "$\\operatorname{Spec}\\mathbb{Z}$ and $\\mathbb{P}^n$ are obviously schemes. An étale double cover of $\\mathbb{P}^1$ is also a scheme (it's a smooth curve). Only $\\mathbb{A}^1/\\mathbb{Z}$ (not quasi-separated) and Hironaka's $H$ (smooth proper non-projective) are genuine non-scheme algebraic spaces."
+          "answer": 0,
+          "explain": "For projective schemes this is always true."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $G$ be a finite group acting freely on a quasi-projective scheme $U$ over a field. Why is the quotient $U/G$ <em>always</em> a scheme in this case?",
+          "q": "Where does the proof use that $s$ exchanges the two new curves?",
           "choices": [
-            "Because finite groups act trivially on étale cohomology.",
-            "Because every $G$-orbit on $U$ lies in a $G$-stable affine open subset, so the quotient can be glued from $\\operatorname{Spec}$s of $G$-invariants.",
-            "Because $\\mathbb{A}^1/\\mathbb{Z}$ is a scheme.",
-            "Because $G$ acts on cohomology by an automorphism."
-          ],
-          "answer": 1,
-          "explain": "The classical theorem (SGA 1 or [EGA III]) says that if $G$ is finite and every orbit on $U$ is contained in some affine open (which is automatic for quasi-projective $U$, since one can take a $G$-stable affine using ample-line-bundle averaging), then $U/G$ exists as a scheme. The Zariski-local structure is $\\operatorname{Spec}(R^G)$. Without quasi-projectivity, the conclusion can fail."
-        },
-        {
-          "type": "spot-the-error",
-          "q": "Spot the flawed step in this attempted proof that Hironaka's space $H$ is projective.",
-          "steps": [
-            "$H$ is a smooth proper algebraic space over $\\mathbb{C}$ of dimension 3.",
-            "By Chow's lemma, $H$ admits a proper birational map from a projective variety $\\tilde H$.",
-            "The pullback of an ample line bundle on $\\tilde H$ to $H$ is again ample (ampleness is preserved under proper birational pullback).",
-            "Hence $H$ admits an ample line bundle, and so is projective.",
-            "QED."
+            "To show that $s$ has no fixed points",
+            "To show that $H$ is smooth",
+            "The point $x$ lies on one curve and $s(x)$ on the other, so the surface contains neither of them",
+            "To show that $H$ has dimension $3$"
           ],
           "answer": 2,
-          "explain": "Step 3 is false. Ampleness is <em>not</em> preserved under proper birational pullback — it can become only nef, and in Hironaka's example precisely this happens: the pullback restricts to degree zero on the descended curve $C$ that obstructs schemehood. Chow's lemma exists for algebraic spaces (giving a projective birational cover), but the pulled-back line bundle is only nef, not ample, so the conclusion fails."
+          "explain": "Then both numbers of meeting points are at least $0$.",
+          "hint": "Which points does the surface $F$ miss?"
+        },
+        {
+          "type": "numeric",
+          "q": "The order is $C$ first at $P$ and $D$ first at $Q$. The new part at $P$ has the degree $4$. What is the degree of the new part at $Q$?",
+          "answer": -4,
+          "tol": 0.001,
+          "explain": "The sum is $0$.",
+          "hint": "$(l-m)+(m-l)$."
         }
       ]
     },
@@ -300,82 +306,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which condition characterises algebraic spaces among Artin stacks?",
+          "q": "When is a stack an algebraic space?",
           "choices": [
-            "All geometric stabilisers are finite.",
-            "All geometric stabilisers are trivial; equivalently, the diagonal is a monomorphism.",
-            "There exists an étale atlas by a scheme.",
-            "The stack is quasi-compact."
+            "If it is smooth",
+            "If it is compact",
+            "If no point has a symmetry other than the identity",
+            "If it has a chart"
           ],
-          "answer": 1,
-          "explain": "An Artin stack is an algebraic space iff every geometric stabiliser is trivial — iff $\\Delta_{\\mathcal X}$ is a monomorphism. Finite stabilisers characterise DM stacks; an étale atlas by a scheme is necessary but not sufficient (DM stacks also have étale atlases by schemes, e.g. $B(\\mathbb{Z}/2)$ has the trivial étale cover from a point times $\\mathbb{Z}/2$); quasi-compactness is unrelated."
+          "answer": 2,
+          "explain": "Then there is nothing that only the stack remembers."
         },
         {
-          "type": "matching",
-          "q": "Match each rung of the hierarchy with the condition on its diagonal.",
-          "left": [
-            "Schemes",
-            "Algebraic spaces",
-            "DM stacks",
-            "Artin stacks"
-          ],
-          "right": [
-            "$\\Delta$ is a monomorphism (representable by schemes)",
-            "$\\Delta$ is unramified (representable, equivalently finite + unramified)",
-            "$\\Delta$ is representable by algebraic spaces",
-            "$\\Delta$ is a locally closed immersion (and Zariski atlas exists)"
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "The more automorphisms the points may have, the weaker the condition on the diagonal. Order the four kinds of object from fewest automorphisms to most.",
-          "explain": "The hierarchy is fully captured by progressively weaker conditions on the diagonal: locally closed immersion (schemes) $\\Rightarrow$ monomorphism (algebraic spaces) $\\Rightarrow$ unramified (DM) $\\Rightarrow$ representable (Artin). Each weakening corresponds to allowing more structure in the geometric stabilisers (none, none, finite étale, any algebraic group)."
+          "type": "numeric",
+          "q": "The group of all $x\\mapsto\\pm x$ acts on the line. How many symmetries does the point $3$ have?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "Only the identity. The other map leads to $-3$."
         },
         {
           "type": "mcq",
-          "q": "Let $\\mathcal X = [\\mathbb{A}^1 / \\mathbb{Z}/2]$ where $\\mathbb{Z}/2$ acts by $x \\mapsto -x$. What kind of geometric object is $\\mathcal X$?",
+          "q": "Which charts does an Artin stack need?",
           "choices": [
-            "An algebraic space (in fact, a scheme): the quotient $\\mathbb{A}^1 / (\\mathbb{Z}/2) = \\operatorname{Spec} k[x^2]$.",
-            "An algebraic space but not a scheme — like Hironaka's example.",
-            "A DM stack but not an algebraic space — the action has a fixed point at $0$, so the geometric stabiliser there is nontrivial.",
-            "An Artin stack but not a DM stack."
+            "Smooth ones",
+            "Étale ones",
+            "Open ones",
+            "Finite ones"
           ],
-          "answer": 2,
-          "explain": "The action is <em>not</em> free: the origin $0 \\in \\mathbb{A}^1$ is fixed, with stabiliser $\\mathbb{Z}/2$. So $\\mathcal X = [\\mathbb{A}^1/(\\mathbb{Z}/2)]$ has nontrivial isotropy at the origin, making it a DM stack, not an algebraic space. (The naïve geometric quotient $\\operatorname{Spec} k[x^2] \\cong \\mathbb{A}^1$ is the <em>coarse moduli space</em>, which loses the stabiliser information.)"
+          "answer": 0,
+          "explain": "Étale charts are possible only for Deligne–Mumford stacks."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Suppose $\\mathcal X$ is an Artin stack with diagonal $\\Delta$. Which characterisation is correct?",
-          "choices": [
-            "$\\mathcal X$ is DM iff $\\Delta$ is unramified iff every geometric stabiliser is a finite étale group scheme.",
-            "$\\mathcal X$ is an algebraic space iff $\\Delta$ is étale.",
-            "$\\mathcal X$ is a scheme iff $\\Delta$ is finite.",
-            "$\\mathcal X$ is DM iff its coarse moduli space is a scheme."
-          ],
-          "answer": 0,
-          "explain": "The clean characterisation is: $\\mathcal X$ is DM $\\Leftrightarrow$ $\\Delta_{\\mathcal X}$ is unramified $\\Leftrightarrow$ all geometric stabilisers are finite étale group schemes (and an étale atlas exists). An étale $\\Delta$ is the wrong condition for an algebraic space: algebraic spaces have $\\Delta$ a <em>monomorphism</em>, not étale (étale + mono = open immersion, too strong). The claims about finite $\\Delta$ and about the coarse moduli space are unrelated to the standard characterisations."
+          "type": "numeric",
+          "q": "The group of all $x\\mapsto cx$ with $c^6=1$ acts on the line over $\\mathbb C$. How many symmetries does the point $0$ have?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "All six numbers $c$ keep it.",
+          "hint": "Which $c$ satisfy $c\\cdot0=0$?"
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are DM stacks but <em>not</em> algebraic spaces?",
+          "type": "mcq",
+          "q": "Each elliptic curve has the symmetry $P\\mapsto-P$. What follows for the space of all elliptic curves?",
           "choices": [
-            "$B(\\mathbb{Z}/n)$ for $n \\ge 2$",
-            "$\\overline{\\mathcal{M}}_{1,1}$, the moduli of elliptic curves with one marked point",
-            "$\\mathbb{P}^1$ as a scheme",
-            "$BGL_n$ for $n \\ge 1$",
-            "$\\mathcal{M}_g$ for $g \\ge 2$"
+            "It is a scheme with a universal curve",
+            "It is empty",
+            "It is an algebraic space",
+            "It is a stack, but not an algebraic space"
           ],
-          "answer": [
-            0,
-            1,
-            4
-          ],
-          "explain": "$B(\\mathbb{Z}/n)$, $\\overline{\\mathcal M}_{1,1}$ (with $\\mathbb{Z}/2$ stabiliser at the $j=1728$ point), and $\\mathcal M_g$ for $g \\ge 2$ are all DM stacks with nontrivial finite stabilisers, hence not algebraic spaces. $\\mathbb{P}^1$ is a scheme. $BGL_n$ has positive-dimensional stabiliser $GL_n$, so it is an Artin stack that is <em>not</em> DM."
+          "answer": 3,
+          "explain": "Each point has at least two symmetries.",
+          "hint": "Use the theorem of section 6."
         }
       ]
     }

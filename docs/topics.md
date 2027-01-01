@@ -211,7 +211,7 @@
 - [Sheaf cohomology](https://gmadsen.github.io/Math-Visualization/sheaf-cohomology.html) — Čech cohomology, $H^i(\mathbb{P}^n,\mathcal{O}(d))$, $\mathrm{Pic}(\mathbb{P}^n)=\mathbb{Z}$
 - [Algebraic de Rham cohomology](https://gmadsen.github.io/Math-Visualization/algebraic-de-rham-cohomology.html) — Kähler differentials, $H^*_{dR}$, Hodge filtration, Hodge diamond
 - [Moduli spaces](https://gmadsen.github.io/Math-Visualization/moduli-spaces.html) — $j$-line, stable curves, Deligne–Mumford compactification
-- [Algebraic spaces](https://gmadsen.github.io/Math-Visualization/algebraic-spaces.html) — étale equivalence relations, the rung between schemes and DM stacks
+- [Algebraic spaces](https://gmadsen.github.io/Math-Visualization/algebraic-spaces.html) — a line that cannot be rolled up, a good rule for gluing, the quotient as a sheaf, maps between quotients, a compact example, between schemes and stacks
 - [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — Orbits with symmetries, gluing families, $BG$, quotient stacks, $\mathcal{M}_{1,1}$ and its weighted count
 - [Intersection theory & Chow groups](https://gmadsen.github.io/Math-Visualization/intersection-theory-chow.html) — cycles modulo rational equivalence, Chow ring of $\mathbb{P}^n$, Chern classes, GRR
 - [Group schemes](https://gmadsen.github.io/Math-Visualization/group-schemes.html) — $\mathbb{G}_a, \mathbb{G}_m, \mu_n, \alpha_p$, Hopf algebras, étale-vs-connected, $\mathrm{Lie}(G)$, torsors
