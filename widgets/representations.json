@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "description": "Selective representation manifest for flagship independently checked widgets (#637 item 7). Widget slugs, section anchors, concept titles, and corpus counts are derived live from content/, concepts/, and widgets/ by scripts/validate-representations.mjs rather than stored here.",
+  "entries": [
+    {
+      "topic": "linear-algebra",
+      "widgetId": "w-map",
+      "concept": "lin-maps",
+      "learningGoal": "See a linear map T(x) = x1*T(e1) + x2*T(e2) as completely determined by the images of the two basis vectors.",
+      "representationKind": "multi-chart-panels",
+      "expectedDecision": "Drag x and toggle basis-combination steps to predict and verify T(x) as a linear combination of T(e1) and T(e2).",
+      "invariant": "T(a*u + b*v) = a*T(u) + b*T(v) for every reachable grid point x and matrix preset.",
+      "independentCheck": "scripts/test-linear-plane.mjs"
+    },
+    {
+      "topic": "linear-algebra",
+      "widgetId": "w-kernel",
+      "concept": "lin-kernel-rank",
+      "learningGoal": "Connect rank collapse to every fibre T^-1(y) being a parallel translate of the kernel ker(T).",
+      "representationKind": "multi-chart-panels",
+      "expectedDecision": "Move the domain point along and across the kernel line to verify which displacements leave T(x) unchanged.",
+      "invariant": "For rank-1 matrices every point on the pink fibre maps to the exact same image point T(x) on the green image line.",
+      "independentCheck": "scripts/test-linear-plane.mjs"
+    },
+    {
+      "topic": "linear-algebra",
+      "widgetId": "w-det",
+      "concept": "lin-determinant",
+      "learningGoal": "Read |det(A)| as signed area scaling and sign(det(A)) as orientation preservation or reversal.",
+      "representationKind": "multi-chart-panels",
+      "expectedDecision": "Deform the basis columns to construct a target determinant and identify when orientation flips or area collapses to zero.",
+      "invariant": "Signed parallelogram area of (T(e1), T(e2)) equals a*d - b*c across all presets and shears.",
+      "independentCheck": "scripts/test-math-qa.mjs"
+    },
+    {
+      "topic": "mobius-transformations",
+      "widgetId": "w-sphere",
+      "concept": "mobius-circles",
+      "learningGoal": "See stereographic projection turn lines and circles in C into circles on the Riemann sphere, unifying them as clines.",
+      "representationKind": "sphere-3d",
+      "expectedDecision": "Move the cutting plane on the sphere until it passes through the north pole so the stereographic shadow becomes a straight line, and rotate the 3D view.",
+      "invariant": "Every circle on S^2 through the north pole projects to a Euclidean line, and all other circles on S^2 project to finite circles.",
+      "independentCheck": "scripts/test-mobius-circles.mjs"
+    },
+    {
+      "topic": "mobius-transformations",
+      "widgetId": "w-rigid",
+      "concept": "mobius-three-point-rigidity",
+      "learningGoal": "Experience that a Mobius transformation is uniquely determined by the images of three distinct points via cross-ratio invariance.",
+      "representationKind": "multi-chart-panels",
+      "expectedDecision": "Move the domain and codomain triples and place a guess for the image of a fourth point, then check it against the unique Mobius image.",
+      "invariant": "The complex cross-ratio (z1, z2; z3, z4) is preserved identically between domain and codomain.",
+      "independentCheck": "scripts/test-mobius-three-points.mjs"
+    },
+    {
+      "topic": "harmonic-analysis-fourier",
+      "widgetId": "w-ha-series",
+      "concept": "fourier-series-circle",
+      "learningGoal": "Link each harmonic term in a Fourier partial sum to its rotating phasor and isolate how high frequencies create the Gibbs overshoot.",
+      "representationKind": "coordinated-svg",
+      "expectedDecision": "Step N, mute or select individual harmonic terms, scrub phase x, and commit to a prediction before revealing it.",
+      "invariant": "The partial sum S_N(x) equals the vertical projection of the tip of the summed rotating phasor chain at every x and N.",
+      "independentCheck": "scripts/test-fourier-harmonics.mjs"
+    },
+    {
+      "topic": "probability-theory",
+      "widgetId": "w-dml",
+      "concept": "central-limit-theorem",
+      "learningGoal": "Observe discrete fair-coin binomial bars converge to the fixed standard normal density only after centering by n/2 and scaling by sqrt(n)/2.",
+      "representationKind": "coordinated-svg",
+      "expectedDecision": "Step flip count n, pin a reference snapshot, and commit to a prediction about convergence to the fixed normal curve.",
+      "invariant": "Rescaled binomial bar areas sum to 1 and match the exact fair-coin binomial probabilities C(n, k) * 2^(-n).",
+      "independentCheck": "scripts/test-dml-coins.mjs"
+    },
+    {
+      "topic": "differential-geometry",
+      "widgetId": "w-hol",
+      "concept": "gauss-bonnet",
+      "learningGoal": "Feel parallel transport around a closed spherical loop rotate a tangent vector by an angle equal to the enclosed solid angle.",
+      "representationKind": "sphere-3d",
+      "expectedDecision": "Choose a fixed spherical-triangle preset or the latitude loop, vary colatitude (for latitude loops) and scrub progress around the loop, and commit to a holonomy prediction before revealing it.",
+      "invariant": "On the unit sphere, holonomy turn angle modulo 2*pi equals the enclosed area: alpha + beta + gamma - pi for geodesic triangle presets and 2*pi*(1 - cos(theta)) for latitude circles of colatitude theta.",
+      "independentCheck": "scripts/test-holonomy-sphere.mjs"
+    },
+    {
+      "topic": "real-analysis",
+      "widgetId": "w-mvt",
+      "concept": "real-differentiation",
+      "learningGoal": "Find an interior point c where the tangent slope f'(c) matches the secant slope (f(b) - f(a)) / (b - a).",
+      "representationKind": "plot-frame",
+      "expectedDecision": "Drag c across (a, b) to match the secant slope and see why differentiability on (a, b) cannot be dropped.",
+      "invariant": "Displayed secant slope equals (f(b) - f(a)) / (b - a) and tangent slope equals exact f'(c) within the clamped plot frame.",
+      "independentCheck": "scripts/test-figure-layout.mjs"
+    },
+    {
+      "topic": "percolation",
+      "widgetId": "w-build",
+      "concept": "perc-open-clusters",
+      "learningGoal": "Construct open bond clusters on a finite lattice and distinguish local connectivity from a left-to-right crossing.",
+      "representationKind": "cell-board",
+      "expectedDecision": "Toggle lattice bonds by pointer or arrow keys to meet graded connectivity and impossibility targets.",
+      "invariant": "Connected components and crossing verdicts are recomputed directly from the open-bond adjacency graph.",
+      "independentCheck": "scripts/test-percolation-grid.mjs"
+    },
+    {
+      "topic": "percolation",
+      "widgetId": "w-paths",
+      "concept": "perc-path-counting",
+      "learningGoal": "Compare self-avoiding path growth against exponential decay p^n to locate where the Peierls upper bound forces subcriticality.",
+      "representationKind": "multi-chart-panels",
+      "expectedDecision": "Vary bond probability p to find the threshold p = 1/3 where the Peierls upper bound (4/3)*(3p)^n stops blowing up and compare it against the tighter mu-based self-avoiding asymptotic.",
+      "invariant": "Peierls upper-bound curve equals 4 * 3^(n - 1) * p^n = (4/3) * (3p)^n (decaying for p < 1/3), kept distinct from the connective-constant self-avoiding asymptotic mu^n * p^n (mu ≈ 2.638), with both clipped inside the plot frame.",
+      "independentCheck": "scripts/test-percolation-curves.mjs"
+    },
+    {
+      "topic": "online-learning",
+      "widgetId": "w-leader",
+      "concept": "ol-regret",
+      "learningGoal": "Experience how deterministic follow-the-leader suffers linear regret against an adaptive adversary who alternates losses.",
+      "representationKind": "cell-board",
+      "expectedDecision": "Pick adversarial loss sequences in the cell board to force maximum regret against follow-the-leader.",
+      "invariant": "Cumulative regret equals learner loss minus best-fixed-expert loss recomputed from the exact cell table.",
+      "independentCheck": "scripts/test-online-experts.mjs"
+    },
+    {
+      "topic": "online-learning",
+      "widgetId": "w-hedge",
+      "concept": "ol-hedge",
+      "learningGoal": "See multiplicative weights (Hedge) trade off responsiveness against stability via the learning rate eta.",
+      "representationKind": "cell-board",
+      "expectedDecision": "Adjust eta and toggle expert losses to keep multiplicative-weights regret bounded by sqrt(T ln N).",
+      "invariant": "Normalized expert weights stay positive, sum to 1, and update by w_i * exp(-eta * loss_i) at every round.",
+      "independentCheck": "scripts/test-online-experts.mjs"
+    }
+  ]
+}
