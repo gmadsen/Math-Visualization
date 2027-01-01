@@ -98,7 +98,7 @@ export const FIGURES = {
         state: () => [S.v],
         targets: [
           { goal: 'Let the carrier earn as much as the cheapest plan costs.', setup: start, check: () => (v() === 10 || `the carrier earns $${neg(v())}$.`), why: '$p=-1$, with the prices $1,2,3$ for the shops. So no plan can cost less than $10$.' },
-          { goal: 'Find $p$ for which shop $3$ pays $4$.', setup: start, check: () => (q()[2] === 4 || `shop $3$ pays $${neg(q()[2])}$.`), why: '$p\\le-2$. Then only $A$ is as cheap as the carrier for shop $3$. But $B$ gets too much money back, and the carrier earns less.' },
+          { goal: 'Find $p$ for which shop $3$ pays $4$.', setup: start, check: () => (q()[2] === 4 || `shop $3$ pays $${neg(q()[2])}$.`), why: '$p\\le-2$. Then $A$ is as cheap as the carrier for shop $3$. But $B$ gets too much money back, and the carrier earns less.' },
           { goal: 'Let the carrier earn more than $10$.', setup: start, impossible: true, check: () => (v() === 10 ? 'this is exactly $10$.' : `the carrier earns $${neg(v())}$.`), why: 'The offer must not be more expensive than driving oneself, for each loaf. So the sum cannot be larger than the cost of any plan.' },
         ],
         onSelect: () => draw(),
@@ -113,7 +113,7 @@ export const FIGURES = {
     draw(fig) {
       const P = fig.plane(152, 140, 1, 142, 126, true), S = slider(fig, 'ox-s', 12, () => change()), T = slider(fig, 'ox-w', 4, () => change()); const change = () => { goals.update(); draw(); }; const s = () => (S.v - 8) / 2, w = () => T.v / 2, d = () => distances(s(), w());
       function draw() {
-        S.show(neg(s())); T.show(dec(w(), 1)); fig.clear(); frame(P, 142, 126); const X = (/** @type {number} */ x) => -43 + 19 * (x - 1); P.path([[-136, 24], [136, 24]], { stroke: paint('mute') }); P.path([[-136, -44], [136, -44]], { stroke: paint('mute') }); for (const x of range(-3, 10)) { P.path([[X(x), 21], [X(x), 27]], { stroke: paint('mute') }); P.path([[X(x), -47], [X(x), -41]], { stroke: paint('mute') }); } const many = [0, 1, 2].map((i) => [0, 1, 2].filter((j) => j < i && Math.abs(w() * (i - j)) < 1e-9).length); [0, 1, 2].forEach((i) => { P.path(corners(X(i) - 8, 24, 16, 26), { close: 1, fill: paint('blue'), stroke: 'var(--inset)' }); P.path(corners(X(s() + w() * i) - 8, -70 - 26 * many[i] + (many[i] ? 6 * many[i] : 0), 16, many[i] ? 20 : 26), { close: 1, fill: paint('yellow'), stroke: 'var(--inset)' }); P.path([[X(i), 20], [X(s() + w() * i), -40]], { stroke: paint('green'), 'stroke-width': 2 }); });
+        S.show(neg(s())); T.show(dec(w(), 1)); fig.clear(); frame(P, 142, 126); const X = (/** @type {number} */ x) => -34 + 18.4 * (x - 1); P.path([[-136, 24], [136, 24]], { stroke: paint('mute') }); P.path([[-136, -44], [136, -44]], { stroke: paint('mute') }); for (const x of range(-3, 10)) { P.path([[X(x), 21], [X(x), 27]], { stroke: paint('mute') }); P.path([[X(x), -47], [X(x), -41]], { stroke: paint('mute') }); } const many = [0, 1, 2].map((i) => [0, 1, 2].filter((j) => j < i && Math.abs(w() * (i - j)) < 1e-9).length); [0, 1, 2].forEach((i) => { P.path(corners(X(i) - 8, 24, 16, 26), { close: 1, fill: paint('blue'), stroke: 'var(--inset)' }); P.path(corners(X(s() + w() * i) - 8, -70 - 26 * many[i] + (many[i] ? 6 * many[i] : 0), 16, many[i] ? 20 : 26), { close: 1, fill: paint('yellow'), stroke: 'var(--inset)' }); P.path([[X(i), 20], [X(s() + w() * i), -40]], { stroke: paint('green'), 'stroke-width': 2 }); });
         const l = lines(fig, 312), D = d(); l(48, `W₁ = ${dec(D.one, 3)}`, bold('green')); l(72, `W₂ = ${dec(D.two, 3)}`, bold('green')); l(108, `different mass: ${dec(D.total, 3)}`, BOLD);
       }
       const start = () => { S.v = 12; T.v = 4; };
@@ -189,7 +189,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [tau, W.length, note.length],
         targets: [
-          { goal: 'Reach the time $2$ with an error below $0.1$.', setup: start, check: () => (time() !== 2 ? `the time is $${dec(time(), 2)}$.` : off() < 0.1 || `the error is $${dec(off(), 3)}$.`), why: 'Take $\\tau=\\frac14$ and eight steps. The smaller $\\tau$ is, the better is the result.' },
+          { goal: 'Reach the time $2$ with an error below $0.1$.', setup: start, check: () => (time() !== 2 ? `the time is $${dec(time(), 2)}$.` : off() < 0.1 || `the error is $${dec(off(), 3)}$.`), why: 'Take $\\tau=\\frac14$ and eight steps. The smaller $\\tau$ is, the better the result.' },
           { goal: 'Reach a width above $2.5$.', setup: start, check: () => (width() > 2.5 || `the width is $${dec(width(), 3)}$.`), why: 'For example four steps with $\\tau=1$. The steps follow the heat, but too slowly.' },
           { goal: 'Find a step that makes the width smaller.', setup: start, impossible: true, check: () => 'each step makes the width larger.', why: 'For a smaller width the term $-\\log r$ grows, and the distance to the old distribution grows too. So this is never the minimum.' },
         ],
