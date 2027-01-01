@@ -231,14 +231,4 @@ function keep(have, list, make) {
   for (const x of list) have[x.id] ??= make(x);
 }
 
-/** Writes a readout, typesetting its $…$. @param {HTMLElement} out @param {string} tex */
-export function setReadout(out, tex) {
-  const setMath = /** @type {any} */ (globalThis).setMathHTML;
-  if (typeof setMath === 'function') setMath(out, tex); else out.textContent = tex;
-}
-
-/** Publishes what the reader did (widgets/README.md § "Outcome events"). @param {HTMLElement} widget @param {string} kind @param {string} outcome @param {number} [n] */
-export function publish(widget, kind, outcome, n) {
-  const item = n ? `${widget.id}#${n}` : widget.id;
-  widget.dispatchEvent(new CustomEvent('mv:outcome', { bubbles: true, detail: { kind, widget: widget.id, item, outcome } }));
-}
+export { publish, setReadout } from './mount.mjs';
