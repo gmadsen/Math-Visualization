@@ -90,7 +90,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [K.v, J.v],
         targets: [
-          { goal: 'Keep both errors below $1$ until the time $15$.', setup: start, check: () => (Math.min(...T()) >= 15 || (T()[0] < 15 ? 'the error at the start grows too fast.' : 'the steps are too large.')), why: '$k\\ge7$, and the step $0.003125$ or a smaller one. Both are needed.' },
+          { goal: 'Keep both errors below $1$ until the time $15$.', setup: start, check: () => (Math.min(...T()) >= 15 || (T()[0] < 15 ? 'the error at the start grows too fast.' : 'the steps are too large.')), why: '$k\\ge6$, and the step $0.003125$ or a smaller one. Both are needed.' },
           { goal: 'Take the step $0.0125$, and let the error at the start win the race to $1$.', setup: start, check: () => (J.v !== 2 ? 'take the step $0.0125$.' : T()[0] < T()[1] || 'the error of the solver is faster.'), why: '$k\\le3$. Then a better solver would not help: the start is not known well enough.' },
           { goal: 'Take $k\\le5$, and keep both errors below $1$ until the time $20$.', setup: start, impossible: true, check: () => (K.v > 5 ? 'take $k\\le5$.' : Math.min(...T()) >= 20 || (T()[0] < 20 ? 'the error at the start grows too fast.' : 'the steps are too large.')), why: 'The error at the start grows about like $e^{0.9\\,t}$. Smaller steps do not change this. Each further digit of the start gives only about $2.5$ units of time.' },
         ],
