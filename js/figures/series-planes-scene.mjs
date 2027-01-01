@@ -75,7 +75,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Choose three different points with $r(D)=1$.', setup: start, check: () => (new Set(D()).size < 3 ? 'two of the points are equal.' : r() === 1 || 'no two points lie above each other.'), why: 'Two points above each other have the same $x$. They move together with $x$, and the third point stays.' },
           { goal: 'Get $r(D)=1$ with one point that counts at least twice.', setup: start, check: () => (new Set(D()).size === 3 ? 'the three points are different.' : r() === 1 || 'there is no pair.'), why: 'For example the point $0$ twice. There the curve meets the axis, and the point is its own partner.' },
-          { goal: 'Get $r(D)=2$ with three points.', setup: start, impossible: true, check: () => (r() ? 'there is only one pair.' : 'there is no pair.'), why: 'Two pairs need four points. In general $r(D)$ is at most half of the degree.' },
+          { goal: 'Get $r(D)=2$ with three points.', setup: start, impossible: true, check: () => (r() ? 'there is only one pair.' : 'there is no pair.'), why: 'Two pairs need four points. In general $r(D)$ is at most half of the degree, if the degree is at most $2g$.' },
         ],
         onSelect: () => draw(),
       });
