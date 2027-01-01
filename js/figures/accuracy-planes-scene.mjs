@@ -21,7 +21,7 @@ const range = (/** @type {number} */ a, /** @type {number} */ b) => Array.from({
 /** A number with only d digits. @param {number} x @param {number} d */
 export const round = (x, d) => Number(x.toPrecision(d));
 /** √(n+1) − √n on a machine with d digits: both roots, their difference, 1 / (sum of the roots), and the true value. @param {number} n @param {number} d */
-export const twoWays = (n, d) => { const a = round(Math.sqrt(n + 1), d), b = round(Math.sqrt(n), d); return { a, b, minus: round(a - b, d), sum: round(1 / round(a + b, d), d), exact: 1 / (Math.sqrt(n + 1) + Math.sqrt(n)) }; };
+export const twoWays = (n, d) => { const a = round(Math.sqrt(n + 1), d), b = round(Math.sqrt(n), d); return { a, b, minus: Number((a - b).toFixed(Math.max(0, d - 1 - Math.floor(Math.log10(a))))), sum: round(1 / round(a + b, d), d), exact: 1 / (Math.sqrt(n + 1) + Math.sqrt(n)) }; };
 /** The number of correct digits. @param {number} x @param {number} y @param {number} d */
 export const good = (x, y, d) => (x === y ? d : Math.max(0, Math.min(d, Math.floor(-Math.log10(Math.abs(x - y) / Math.abs(y)) + 1e-9))));
 export const cubic = (/** @type {number} */ x) => x ** 3 - 2 * x + 2;
