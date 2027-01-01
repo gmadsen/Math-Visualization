@@ -5,26 +5,26 @@
   "concepts": [
     {
       "id": "presheaf-infty-topos",
-      "title": "$\\mathcal{P}(C)$: presheaf $\\infty$-topoi",
+      "title": "Presheaves of spaces",
       "anchor": "presheaf-infty-topos",
       "prereqs": [
         "quasi-category",
         "presheaf-topos"
       ],
-      "blurb": "The $\\infty$-category $\\mathcal{P}(C) = \\mathrm{Fun}(C^{\\mathrm{op}}, \\mathcal{S})$ of $\\infty$-presheaves on a small $\\infty$-category $C$, valued in spaces $\\mathcal{S}$, is the universal cocomplete $\\infty$-category receiving $C$. It is the prototypical $\\infty$-topos.",
+      "blurb": "A presheaf of spaces on $C$ is a functor $C^{\\mathrm{op}}\\to\\mathcal S$. They form $\\mathcal P(C)$, which adds all colimits to $C$ in a free way. For a point this gives the anima $\\mathcal S$.",
       "tags": [
         "universal-property"
       ]
     },
     {
       "id": "infty-topos-definition",
-      "title": "$\\infty$-topos via accessible left exact localization",
+      "title": "$\\infty$-topoi as left exact localizations",
       "anchor": "infty-topos-definition",
       "prereqs": [
         "presheaf-infty-topos",
         "infty-limits"
       ],
-      "blurb": "An $\\infty$-topos is an $\\infty$-category equivalent to an accessible left-exact localization of a presheaf $\\infty$-topos $\\mathcal{P}(C)$. The localization mimics sheafification — it forces a Grothendieck-type covering condition to be invertible up to higher homotopy.",
+      "blurb": "An $\\infty$-topos is a part of some $\\mathcal P(C)$ such that the inclusion has a left adjoint that preserves finite limits, with a condition on sizes. Sheaves of spaces are the main example.",
       "tags": [
         "foundation",
         "descent"
@@ -32,13 +32,13 @@
     },
     {
       "id": "giraud-infty",
-      "title": "$\\infty$-Giraud axioms",
+      "title": "Giraud’s axioms for $\\infty$-topoi",
       "anchor": "giraud-infty",
       "prereqs": [
         "infty-topos-definition",
         "topos-of-sheaves"
       ],
-      "blurb": "Lurie's $\\infty$-categorical version of Giraud's axioms characterizes $\\infty$-topoi intrinsically: presentability + descent for groupoid objects + universal disjoint coproducts. Generalizes the 1-Giraud axioms in homotopy-coherent form.",
+      "blurb": "An $\\infty$-topos is presentable, colimits in it are universal, sums are disjoint, and every groupoid object is effective: its quotient remembers all arrows.",
       "tags": [
         "classification",
         "descent"
@@ -53,19 +53,19 @@
         "infty-adjunctions",
         "geometric-morphisms-intro"
       ],
-      "blurb": "A geometric morphism $\\mathcal{F} \\to \\mathcal{E}$ of $\\infty$-topoi is an adjoint pair $f^* \\dashv f_*$ with $f^*$ left exact, exactly as in the 1-categorical case. Étale geometric morphisms model open inclusions; surjective ones model covers.",
+      "blurb": "A geometric morphism $f:\\mathcal Y\\to\\mathcal X$ is an adjunction with $f^*:\\mathcal X\\to\\mathcal Y$ on the left and $f_*:\\mathcal Y\\to\\mathcal X$ on the right, where $f^*$ preserves finite limits.",
       "tags": [
         "functoriality"
       ]
     },
     {
       "id": "hypercompletion",
-      "title": "Hypercompletion and Whitehead's theorem",
+      "title": "Hypercompletion and Whitehead’s theorem",
       "anchor": "hypercompletion",
       "prereqs": [
         "infty-topos-definition"
       ],
-      "blurb": "An $\\infty$-topos is hypercomplete if Whitehead's theorem holds internally: a map inducing iso on all homotopy sheaves is an equivalence. Most naturally occurring $\\infty$-topoi are hypercomplete; pathological non-hypercomplete examples come from infinite Krull dimension.",
+      "blurb": "An $\\infty$-topos is hypercomplete if a map that is an isomorphism on all homotopy sheaves is an equivalence. For sheaves this means that they respect hypercovers, where the overlaps are covered again.",
       "tags": [
         "classification",
         "refinement"
@@ -73,7 +73,7 @@
     },
     {
       "id": "internal-logic-of-infty-topos",
-      "title": "Internal logic: homotopy type theory and ∞-toposes",
+      "title": "Univalent families in an $\\infty$-topos",
       "anchor": "internal-logic",
       "prereqs": [
         "infty-topos-definition",
@@ -81,7 +81,7 @@
         "tt-higher-inductive-types",
         "tt-univalence"
       ],
-      "blurb": "Every $\\infty$-topos has an internal type theory — Martin-Löf-style with univalent universes and higher inductive types — modeled by the $\\infty$-category itself. This is the connection between $\\infty$-topoi and homotopy type theory (HoTT).",
+      "blurb": "In an $\\infty$-topos a universe $\\mathcal U$ classifies families with small fibers, and a path in $\\mathcal U$ is an equivalence. So homotopy type theory has a meaning in every $\\infty$-topos.",
       "tags": [
         "foundation"
       ]
@@ -94,7 +94,7 @@
         "infty-topos-definition",
         "geometric-morphisms-of-sites"
       ],
-      "blurb": "The $\\infty$-categorical refinement of the étale topos $\\mathrm{Sh}_{\\mathrm{ét}}(X)$ keeps higher homotopical information — its hypercompletion is the natural home for $\\ell$-adic sheaves and derived étale cohomology. Bridges classical étale theory and derived algebraic geometry.",
+      "blurb": "The sheaves of spaces for the étale topology of a scheme. Cohomology is a space of maps to $K(A,n)$, and the shape gives the étale homotopy type. For $\\operatorname{Spec}\\mathbb F_p$ it is like a circle.",
       "tags": [
         "cohomology",
         "descent"
