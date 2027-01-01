@@ -14,6 +14,7 @@ import { chromium, firefox } from 'playwright';
 import { blockExternalRequests } from './lib/block-external.mjs';
 import {
   analyzeKeyboardTraversal,
+  classifyTabStep,
   formatKeyboardMarkdown,
   summarizeKeyboardReport,
 } from './lib/keyboard-traversal.mjs';
@@ -160,8 +161,10 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
       });
     }
 
+    const totalPageFocusable = [...document.querySelectorAll(CONTROL_SEL)].filter(isVisible).length;
     return {
       svgElementCount: document.querySelectorAll(SVG_SEL).length,
+      totalPageFocusable,
       widgets,
     };
   });
@@ -175,7 +178,6 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
   });
 
   const tabOrder = [];
-  let firstNodeId = null;
   let trapped = false;
   let trapWidgetId = null;
   let trapDetail = '';
@@ -188,17 +190,23 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
       if (!el || el === document.body || el === document.documentElement) {
         return { isBody: true };
       }
+      const isVisiblePaint = (val) => Boolean(val && val !== 'none' && val !== 'transparent' && val !== 'rgba(0, 0, 0, 0)');
       const st = getComputedStyle(el);
       const inSvg = Boolean(el.closest('svg'));
       const hasOutline = st.outlineStyle !== 'none' && parseFloat(st.outlineWidth || '0') > 0;
       const hasShadow = Boolean(st.boxShadow && st.boxShadow !== 'none');
       const hasFilter = Boolean(st.filter && st.filter !== 'none');
-      // SVG handles (js/figures/panels.mjs, widgets/draggable-points-2d) render
-      // their focus ring via a thicker SVG stroke or sibling .drag-ring.
-      const hasSvgStrokeFocus = inSvg && (
-        parseFloat(st.strokeWidth || '0') >= 2.5 ||
-        Boolean(el.nextElementSibling && el.nextElementSibling.classList?.contains('drag-ring'))
-      );
+      // SVG controls show focus via their own stroke (.mv-handle), a child ring/pad
+      // (.mv-hit > .mv-ring, .mv-cell > .mv-cell-pad, .mv-link > rect), or an
+      // adjacent sibling .drag-ring (widgets/draggable-points-2d).
+      const hasOwnSvgStroke = inSvg && isVisiblePaint(st.stroke) && parseFloat(st.strokeWidth || '0') >= 2.5;
+      const hasChildSvgCue = inSvg && [...el.querySelectorAll('.mv-ring, .mv-cell-pad, .drag-ring, rect')].some((child) => {
+        const cst = getComputedStyle(child);
+        return (isVisiblePaint(cst.stroke) && parseFloat(cst.strokeWidth || '0') > 0) || isVisiblePaint(cst.fill);
+      });
+      const sib = inSvg ? el.nextElementSibling : null;
+      const sibSt = sib && sib.classList?.contains('drag-ring') ? getComputedStyle(sib) : null;
+      const hasSiblingRing = Boolean(sibSt && isVisiblePaint(sibSt.stroke) && parseFloat(sibSt.strokeWidth || '0') > 0);
       return {
         isBody: false,
         nodeId: window.__mvKbIdOf(el),
@@ -207,7 +215,7 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
         role: el.getAttribute('role') || '',
         label: window.__mvKbNameOf(el),
         inSvg,
-        hasFocusCue: hasOutline || hasShadow || hasFilter || hasSvgStrokeFocus,
+        hasFocusCue: hasOutline || hasShadow || hasFilter || hasOwnSvgStroke || hasChildSvgCue || hasSiblingRing,
       };
     });
 
@@ -216,32 +224,16 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
       continue;
     }
 
-    const prev = tabOrder[tabOrder.length - 1];
-    if (firstNodeId === null) {
-      firstNodeId = info.nodeId;
-    } else if (prev && prev.nodeId !== firstNodeId && info.nodeId === firstNodeId) {
+    const decision = classifyTabStep(tabOrder, info, meta.totalPageFocusable);
+    if (decision.action === 'wrapped') {
       wrapped = true;
       break;
     }
-
-    // Trap detection: same node focused twice in a row, or 2-node oscillation A -> B -> A -> B
-    if (prev && prev.nodeId === info.nodeId) {
+    if (decision.action === 'trapped') {
       trapped = true;
-      trapWidgetId = info.widgetId || '(page)';
-      trapDetail = `focus stuck on <${info.tag}> ("${info.label}") at step ${step}`;
+      trapWidgetId = decision.trapWidgetId;
+      trapDetail = `${decision.trapDetail} at step ${step}`;
       break;
-    }
-    if (tabOrder.length >= 3) {
-      const n = tabOrder.length;
-      if (
-        tabOrder[n - 2].nodeId === info.nodeId &&
-        tabOrder[n - 3].nodeId === tabOrder[n - 1].nodeId
-      ) {
-        trapped = true;
-        trapWidgetId = info.widgetId || '(page)';
-        trapDetail = `focus oscillating between <${tabOrder[n - 1].tag}> and <${info.tag}> at step ${step}`;
-        break;
-      }
     }
 
     tabOrder.push({ step, ...info });

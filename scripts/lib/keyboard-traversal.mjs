@@ -75,6 +75,46 @@ export function inspectDensePageFocusMarkup(html, slug = '') {
 }
 
 /**
+ * Decide whether the next focused element in a Tab walk should be recorded,
+ * treated as a full-document wrap, or flagged as a keyboard trap (stuck focus
+ * or 2-node oscillation A -> B -> A -> B, including when the trap starts at
+ * the very first recorded element).
+ */
+export function classifyTabStep(tabOrder, nextInfo, totalPageFocusable = 0) {
+  const prev = tabOrder[tabOrder.length - 1];
+  if (prev && prev.nodeId === nextInfo.nodeId) {
+    return {
+      action: 'trapped',
+      trapWidgetId: nextInfo.widgetId || '(page)',
+      trapDetail: `focus stuck on <${nextInfo.tag}> ("${nextInfo.label}")`,
+    };
+  }
+  if (tabOrder.length >= 3) {
+    const n = tabOrder.length;
+    if (
+      tabOrder[n - 2].nodeId === nextInfo.nodeId &&
+      tabOrder[n - 3].nodeId === tabOrder[n - 1].nodeId
+    ) {
+      return {
+        action: 'trapped',
+        trapWidgetId: nextInfo.widgetId || '(page)',
+        trapDetail: `focus oscillating between <${tabOrder[n - 1].tag}> and <${nextInfo.tag}>`,
+      };
+    }
+  }
+  if (tabOrder.length >= 2 && nextInfo.nodeId === tabOrder[0].nodeId) {
+    // Returning to the first element after only 2 stops (A -> B -> A) could be
+    // a 2-node focus trap rather than a real document wrap; only accept it as a
+    // wrap when the page genuinely has <= 2 focusable controls, otherwise let
+    // the next Tab step confirm whether focus oscillates (A -> B -> A -> B).
+    if (tabOrder.length >= 3 || (totalPageFocusable > 0 && totalPageFocusable <= 2)) {
+      return { action: 'wrapped' };
+    }
+  }
+  return { action: 'record' };
+}
+
+/**
  * Analyze a recorded Playwright Tab-traversal session on one page.
  *
  * Recording shape:

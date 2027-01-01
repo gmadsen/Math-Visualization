@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import { readTopicPage } from './lib/site-files.mjs';
 import {
   analyzeKeyboardTraversal,
+  classifyTabStep,
   formatKeyboardMarkdown,
   inspectDensePageFocusMarkup,
   summarizeKeyboardReport,
@@ -169,4 +170,24 @@ test('dense corpus pages have hundreds of SVG elements with zero positive tabind
     assert.ok(res.svgElementCount >= 200, `${slug}: expected dense SVG page (>=200 primitives), saw ${res.svgElementCount}`);
     assert.deepEqual(res.findings, [], `${slug}: ${res.findings.map((f) => f.detail).join('; ')}`);
   }
+});
+
+test('classifyTabStep distinguishes early A->B->A->B focus trap from genuine document wrap', () => {
+  const A = { nodeId: 1, widgetId: 'w-1', tag: 'button', label: 'A' };
+  const B = { nodeId: 2, widgetId: 'w-1', tag: 'button', label: 'B' };
+  const C = { nodeId: 3, widgetId: 'w-2', tag: 'button', label: 'C' };
+
+  // On a page with 10 controls, A -> B -> A must NOT be called wrapped; next B triggers trapped!
+  const trapWalk = [A, B];
+  assert.equal(classifyTabStep(trapWalk, A, 10).action, 'record');
+  trapWalk.push(A);
+  const trapped = classifyTabStep(trapWalk, B, 10);
+  assert.equal(trapped.action, 'trapped');
+  assert.match(trapped.trapDetail, /oscillating/);
+
+  // On a genuinely 2-control page, A -> B -> A wraps cleanly
+  assert.equal(classifyTabStep([A, B], A, 2).action, 'wrapped');
+
+  // On a normal multi-control page, A -> B -> C -> A wraps cleanly
+  assert.equal(classifyTabStep([A, B, C], A, 10).action, 'wrapped');
 });
