@@ -197,6 +197,72 @@ test('validateDeepLinks catches broken pages, broken fragments, bad section redi
   }
 });
 
+test('build-concepts-bundle emits migrations into bundle.js and pages/*.js and js/progress.js applies them on load and hashchange', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { readFileSync } = await import('node:fs');
+  const { JSDOM } = await import('jsdom');
+  const dir = makeFixture((write) => {
+    write('concepts/capstones.json', JSON.stringify({ capstones: [] }));
+    write('concepts/migrations.json', JSON.stringify({
+      version: 1,
+      pages: { 'old-alpha.html': 'alpha.html' },
+      fragments: {
+        'alpha.html#old-intro': '#intro',
+        'old-alpha.html#legacy-sec': 'alpha.html#details',
+      },
+      concepts: { 'alpha-v0': 'alpha-core' },
+    }));
+  });
+  try {
+    execFileSync(process.execPath, [join(repoRoot, 'scripts', 'build-concepts-bundle.mjs')], {
+      env: { ...process.env, MV_REPO_ROOT: dir },
+      encoding: 'utf8',
+    });
+    const bundleCode = readFileSync(join(dir, 'concepts', 'bundle.js'), 'utf8');
+    const pageCode = readFileSync(join(dir, 'concepts', 'pages', 'alpha.js'), 'utf8');
+    const progressCode = readFileSync(join(repoRoot, 'js', 'progress.js'), 'utf8');
+
+    const bundleWin = {};
+    new Function('window', bundleCode)(bundleWin);
+    assert.deepEqual(bundleWin.__MVConcepts.migrations.concepts, { 'alpha-v0': 'alpha-core' });
+    assert.equal(bundleWin.__MVConcepts.migrations.fragments['alpha.html#old-intro'], '#intro');
+    assert.equal(bundleWin.__MVConcepts.migrations.fragments['alpha.html#legacy-sec'], 'alpha.html#details');
+
+    const dom = new JSDOM(
+      '<!doctype html><html data-root="./"><body><section id="intro"></section><section id="details"></section></body></html>',
+      { runScripts: 'outside-only', url: 'https://mv.test/alpha.html#old-intro' },
+    );
+    const { window } = dom;
+    window.localStorage.setItem('mvnb.progress.v1', JSON.stringify({ 'alpha-v0': { v1: true, hard: true, at: 42 } }));
+    const scrolled = [];
+    for (const id of ['intro', 'details']) {
+      window.document.getElementById(id).scrollIntoView = () => scrolled.push(id);
+    }
+    window.eval(progressCode);
+    window.eval(pageCode);
+    if (window.document.readyState === 'loading') {
+      await new Promise((done) => window.document.addEventListener('DOMContentLoaded', done, { once: true }));
+    } else {
+      window.MVProgress.applyMigrations(window.__MVConcepts.migrations);
+    }
+
+    // Initial load migrates both stored concept key and initial legacy hash
+    assert.equal(window.MVProgress.isMastered('alpha-core', 'hard'), true);
+    assert.equal('alpha-v0' in window.MVProgress.load(), false);
+    assert.equal(window.location.hash, '#intro');
+    assert.deepEqual(scrolled, ['intro']);
+
+    // Subsequent in-page hashchange to another legacy alias resolves live
+    window.history.pushState(null, '', '#legacy-sec');
+    window.dispatchEvent(new window.Event('hashchange'));
+    assert.equal(window.location.hash, '#details');
+    assert.deepEqual(scrolled, ['intro', 'details']);
+    window.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('real repository has zero broken deep links, fragments, redirects, or invalid migrations', () => {
   const res = validateDeepLinks(repoRoot, { failOnLegacyLinks: true });
   assert.deepEqual(res.errors, [], res.errors.join('\n'));

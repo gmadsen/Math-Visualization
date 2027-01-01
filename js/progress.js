@@ -310,6 +310,9 @@
     };
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoMigrate);
     else autoMigrate();
+    if(typeof global.addEventListener === 'function'){
+      global.addEventListener('hashchange', autoMigrate);
+    }
   }
 
   global.MVProgress = { load, save, isMastered, setMastered, clearAll, stateOf, recordOf, entries, masteredSet, migrateKeys, resolveFragmentMigration, applyMigrations };
