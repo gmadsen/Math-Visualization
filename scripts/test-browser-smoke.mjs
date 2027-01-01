@@ -1796,6 +1796,15 @@ const PAGES = [
     quiz: 'pchar-absolute-frobenius',
   },
   {
+    // The etale fundamental group, on the teaching patterns.
+    page: 'etale-fundamental-group.html',
+    interact: [
+      { widget: 'w-fg-roots', range: '#fg-w' },
+      { widget: 'w-fg-frob', range: '#fg-p' },
+    ],
+    quiz: 'finite-etale-covers',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

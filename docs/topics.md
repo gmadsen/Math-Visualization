@@ -215,7 +215,7 @@
 - [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — Orbits with symmetries, gluing families, $BG$, quotient stacks, $\mathcal{M}_{1,1}$ and its weighted count
 - [Intersection theory & Chow groups](https://gmadsen.github.io/Math-Visualization/intersection-theory-chow.html) — cycles modulo rational equivalence, Chow ring of $\mathbb{P}^n$, Chern classes, GRR
 - [Group schemes](https://gmadsen.github.io/Math-Visualization/group-schemes.html) — one equation, many groups: $\mu_n$ and $\alpha_p$ in characteristic $p$, Hopf algebras and duality, étale and connected parts, tangent directions, torsors
-- [The étale fundamental group](https://gmadsen.github.io/Math-Visualization/etale-fundamental-group.html) — finite étale covers, fiber functor, $\pi_1^{\acute{e}t}(\mathrm{Spec}\,k) = \mathrm{Gal}(\bar{k}/k)$
+- [The étale fundamental group](https://gmadsen.github.io/Math-Visualization/etale-fundamental-group.html) — finite étale covers, the points over a base point, the group without loops, Galois groups, the Frobenius map as a loop, comparison with topology
 - [Deformation theory](https://gmadsen.github.io/Math-Visualization/deformation-theory.html) — dual numbers, deformations of singular points, gluing and $H^1(T)$, obstructions, small rings and Schlessinger, the cotangent complex, counting curves
 - [Étale cohomology](https://gmadsen.github.io/Math-Visualization/etale-cohomology.html) — étale morphisms, $\ell$-adic cohomology, the Weil conjectures
 - [Calabi–Yau manifolds](https://gmadsen.github.io/Math-Visualization/calabi-yau-manifolds.html) — Ricci-flat Kähler, holonomy $\mathrm{SU}(n)$, mirror pairs, string compactifications
