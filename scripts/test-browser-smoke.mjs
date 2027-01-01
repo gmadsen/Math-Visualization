@@ -2077,6 +2077,16 @@ const PAGES = [
     quiz: 'qoda-quaternions',
   },
   {
+    // Mostow rigidity, on the teaching patterns.
+    page: 'mostow-rigidity.html',
+    interact: [
+      { widget: 'w-mw-solid', range: '#mw-w' },
+      { widget: 'w-mw-walk', range: '#mw-a' },
+      { widget: 'w-mw-volume', range: '#mw-x' },
+    ],
+    quiz: 'mr-statement',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
