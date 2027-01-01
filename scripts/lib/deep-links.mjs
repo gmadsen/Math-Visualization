@@ -340,8 +340,11 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
   // Combined verified legacy page map (only entries backed by a working redirect)
   const allLegacyPages = { ...Object.fromEntries(storyLegacyMap), ...validPageAliases };
 
-  // Normalize migrations.fragments and validate
+  // Normalize migrations.fragments and expand canonical source keys before
+  // resolving alias chains, matching expandFragmentMigrations() / js/progress.js.
   const fragmentAliases = {};
+  const canonicalSourceByKey = new Map();
+  const canonicalImmediateOwners = new Map();
   for (const [fromRaw, toRaw] of Object.entries(migrations.fragments)) {
     const from = splitFragmentSpec(fromRaw);
     if (!from) {
@@ -357,12 +360,28 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       continue;
     }
     fragmentAliases[from.key] = to.key;
+    const canonicalSourceKey = `${canonicalFromPage}#${from.hash}`;
+    canonicalSourceByKey.set(from.key, { from, canonicalFromPage, canonicalSourceKey });
+    const owners = canonicalImmediateOwners.get(canonicalSourceKey) || [];
+    owners.push({ fromKey: from.key, target: to.key });
+    canonicalImmediateOwners.set(canonicalSourceKey, owners);
+  }
+  const lookupFragmentAliases = { ...fragmentAliases };
+  for (const [canonicalSourceKey, owners] of canonicalImmediateOwners) {
+    if (Object.prototype.hasOwnProperty.call(lookupFragmentAliases, canonicalSourceKey)) continue;
+    const { canonicalFromPage, from } = canonicalSourceByKey.get(owners[0].fromKey);
+    if (pageMap.has(canonicalFromPage) && idsByPage.get(canonicalFromPage).has(from.hash)) continue;
+    const distinctTargets = new Set(owners.map((o) => o.target));
+    if (distinctTargets.size === 1) {
+      lookupFragmentAliases[canonicalSourceKey] = owners[0].target;
+    }
   }
   const validFragmentAliases = {};
   const canonicalFragmentOwner = new Map();
   for (const fromKey of Object.keys(fragmentAliases)) {
-    const from = splitFragmentSpec(fromKey);
-    const res = resolveAlias(fragmentAliases, fromKey);
+    const { from, canonicalFromPage, canonicalSourceKey } = canonicalSourceByKey.get(fromKey);
+    const immediateTarget = fragmentAliases[fromKey];
+    const res = resolveAlias(lookupFragmentAliases, fromKey);
     if (res.cycle) {
       errors.push(`migrations.fragments: cycle detected (${res.chain.join(' -> ')})`);
       continue;
@@ -377,10 +396,6 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       errors.push(`migrations.fragments: "${fromKey}" resolves to missing fragment #${target.hash} on ${target.page}`);
       bad = true;
     }
-    const canonicalFromPage = Object.prototype.hasOwnProperty.call(allLegacyPages, from.page)
-      ? resolveAlias(allLegacyPages, from.page).target
-      : from.page;
-    const canonicalSourceKey = `${canonicalFromPage}#${from.hash}`;
     if (!pageMap.has(canonicalFromPage)) {
       errors.push(`migrations.fragments: "${fromKey}" references missing source page "${canonicalFromPage}"`);
       bad = true;
@@ -398,16 +413,30 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       }
     }
     const prev = canonicalFragmentOwner.get(canonicalSourceKey);
-    if (prev && prev.target !== res.target) {
+    if (prev && (prev.target !== res.target || prev.immediateTarget !== immediateTarget)) {
+      const destA = prev.target !== res.target ? res.target : immediateTarget;
+      const destB = prev.target !== res.target ? prev.target : prev.immediateTarget;
       errors.push(
-        `migrations.fragments: "${fromKey}" and "${prev.fromKey}" collide on "${canonicalSourceKey}" with conflicting destinations ("${res.target}" vs "${prev.target}")`,
+        `migrations.fragments: "${fromKey}" and "${prev.fromKey}" collide on "${canonicalSourceKey}" with conflicting destinations ("${destA}" vs "${destB}")`,
       );
+      prev.conflicted = true;
       delete validFragmentAliases[prev.fromKey];
+      delete validFragmentAliases[canonicalSourceKey];
+      bad = true;
+    } else if (prev && prev.conflicted) {
       bad = true;
     } else if (!prev) {
-      canonicalFragmentOwner.set(canonicalSourceKey, { fromKey, target: res.target });
+      canonicalFragmentOwner.set(canonicalSourceKey, {
+        fromKey,
+        immediateTarget,
+        target: res.target,
+        conflicted: false,
+      });
     }
-    if (!bad) validFragmentAliases[fromKey] = res.target;
+    if (!bad) {
+      validFragmentAliases[fromKey] = res.target;
+      validFragmentAliases[canonicalSourceKey] = res.target;
+    }
   }
 
   // Validate migrations.concepts
@@ -479,7 +508,8 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
         const resolvedTarget = validFragmentAliases[fragKey];
         const mapped = splitFragmentSpec(resolvedTarget);
         const servedPageDir = join(siteBase, dirname(targetPage));
-        const hasRuntimeMapping = pageSupportsFragmentAlias(htmlByPage.get(targetPage), servedPageDir, fragKey);
+        const runtimeKey = `${targetPage}#${hash}`;
+        const hasRuntimeMapping = pageSupportsFragmentAlias(htmlByPage.get(targetPage), servedPageDir, runtimeKey);
         if (hasRuntimeMapping && mapped && pageMap.has(mapped.page) && idsByPage.get(mapped.page).has(mapped.hash)) {
           legacyLinks.push({ from: p.name, href, kind: 'fragment', resolvedTo: resolvedTarget });
           continue;

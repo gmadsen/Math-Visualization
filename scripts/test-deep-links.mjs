@@ -71,6 +71,8 @@ test('validateDeepLinks passes on a clean fixture with working redirect files (i
         'alpha.html#old-intro': '#intro',
         'old-alpha.html#legacy-sec': 'alpha.html#details',
         'old-alpha.html#shorthand-intro': '#intro',
+        'old-alpha.html#hop1': 'alpha.html#hop2',
+        'old-alpha.html#hop2': 'alpha.html#intro',
       },
       concepts: { 'alpha-v0': 'alpha-core' },
     }));
@@ -79,12 +81,13 @@ test('validateDeepLinks passes on a clean fixture with working redirect files (i
     write('old-alpha.html', '<!doctype html><html><head><script>location.replace("./alpha.html" + location.search + location.hash);</script></head><body><a href="./alpha.html">Alpha</a></body></html>');
     // Runtime fragment migration loaded by alpha.html alongside js/progress.js
     write('js/progress.js', '// progress stub');
-    write('concepts/pages/alpha.js', 'window.__MVConcepts = { migrations: { fragments: { "alpha.html#old-intro": "#intro", "old-alpha.html#legacy-sec": "alpha.html#details", "alpha.html#legacy-sec": "alpha.html#details", "old-alpha.html#shorthand-intro": "#intro", "alpha.html#shorthand-intro": "#intro" } } };\n');
+    write('concepts/pages/alpha.js', 'window.__MVConcepts = { migrations: { fragments: { "alpha.html#old-intro": "#intro", "old-alpha.html#legacy-sec": "alpha.html#details", "alpha.html#legacy-sec": "alpha.html#details", "old-alpha.html#shorthand-intro": "#intro", "alpha.html#shorthand-intro": "#intro", "old-alpha.html#hop1": "alpha.html#hop2", "alpha.html#hop1": "alpha.html#hop2", "old-alpha.html#hop2": "alpha.html#intro", "alpha.html#hop2": "alpha.html#intro" } } };\n');
     write('build/pages/alpha.html', '<!doctype html><html><head><script src="./js/progress.js"></script><script src="./concepts/pages/alpha.js"></script></head><body><section id="intro"><a href="#details">More</a></section><section id="details"><a href="./index.html">Home</a></section></body></html>');
     write('index.html', '<!doctype html><html><body>' +
       '<a href="./older-alpha.html#intro">Two-hop moved</a>' +
       '<a href="./old-alpha.html#legacy-sec">Legacy moved</a>' +
       '<a href="./old-alpha.html#shorthand-intro">Shorthand moved</a>' +
+      '<a href="./old-alpha.html#hop1">Chained legacy frag</a>' +
       '<a href="./alpha.html#old-intro">Legacy frag</a>' +
       '<a href="./capstone-arc-story.html#s1">Legacy story</a>' +
       '<a href="./sections/algebra.html">Legacy section</a>' +
@@ -96,10 +99,11 @@ test('validateDeepLinks passes on a clean fixture with working redirect files (i
     assert.deepEqual(ok.errors, []);
     assert.equal(ok.storyRedirects, 1);
     assert.equal(ok.sectionRedirects, 1);
-    assert.equal(ok.legacyLinks.length, 9);
+    assert.equal(ok.legacyLinks.length, 11);
+    assert.ok(ok.legacyLinks.some((l) => l.href === './old-alpha.html#hop1' && l.kind === 'fragment' && l.resolvedTo === 'alpha.html#intro'));
 
     const strict = validateDeepLinks(dir, { failOnLegacyLinks: true });
-    assert.equal(strict.errors.length, 9);
+    assert.equal(strict.errors.length, 11);
     assert.ok(strict.errors.some((e) => e.includes('sections/algebra.html') && e.includes('topics.html#algebra')));
   } finally {
     rmSync(dir, { recursive: true, force: true });
