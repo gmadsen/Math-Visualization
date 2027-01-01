@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Khovanov homology, on the teaching patterns.
+    page: 'khovanov-homology.html',
+    interact: [
+      { widget: 'w-kh-smooth', click: '#kh-a [data-v="1"]' },
+      { widget: 'w-kh-table', range: '#kh-i' },
+      { widget: 'w-kh-halves', range: '#kh-t' },
+    ],
+    quiz: 'khov-cube',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
