@@ -1769,6 +1769,15 @@ const PAGES = [
     quiz: 'ros-singular-vs-smooth',
   },
   {
+    // Surgery theory, on the teaching patterns.
+    page: 'surgery-theory.html',
+    interact: [
+      { widget: 'w-su-framing', range: '#su-n' },
+      { widget: 'w-su-clock', range: '#su-s' },
+    ],
+    quiz: 'surg-handles',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
