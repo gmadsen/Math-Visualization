@@ -312,6 +312,9 @@ function unconditionalStatements(src) {
  * `startup` (unconditionally executed at script load) vs `deferred` (interaction- or condition-gated).
  */
 export function extractScriptFetches(baseRel, jsText) {
+  if (!/\b(?:fetch|loadJSON|loadScript)\s*\(/.test(String(jsText || ''))) {
+    return { startup: [], deferred: [] };
+  }
   const body = extractTopLevelRegions(stripJsComments(jsText));
   const startup = [];
   const deferred = [];
@@ -447,6 +450,7 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
 
   const buckets = emptyBuckets();
   const included = new Map();
+  const declaredFontsMap = new Map();
   const deferredMap = new Map();
   const missing = [];
 
@@ -457,6 +461,12 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     buckets[bucket].raw += entry.raw;
     buckets[bucket].gzip += entry.gzip;
     buckets[bucket].files += 1;
+  };
+
+  const recordDeclaredFont = (siteRel, entry) => {
+    if (included.has(siteRel) || declaredFontsMap.has(siteRel)) return;
+    const bucket = classifyAsset(siteRel);
+    declaredFontsMap.set(siteRel, { path: siteRel, bucket, raw: entry.raw, gzip: entry.gzip });
   };
 
   const recordDeferred = (siteRel, entry) => {
@@ -488,8 +498,10 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     else if (/\.(?:js|mjs)$/i.test(asset.path)) scriptQueue.push(asset.path);
   }
 
-  // Follow CSS @import chains and @font-face font assets recursively.
+  // Follow CSS @import chains recursively into cold-start totals; track unpreloaded
+  // `@font-face` declarations separately since browsers fetch faces on demand when glyphs match.
   const seenCss = new Set();
+  const seenDeclaredFonts = new Set();
   while (cssQueue.length) {
     const cssRel = cssQueue.shift();
     if (seenCss.has(cssRel)) continue;
@@ -509,14 +521,14 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
       if (/\.css$/i.test(imp)) cssQueue.push(imp);
     }
     for (const fontRel of fonts) {
-      if (seenAssets.has(fontRel)) continue;
-      seenAssets.add(fontRel);
+      if (included.has(fontRel) || seenDeclaredFonts.has(fontRel)) continue;
+      seenDeclaredFonts.add(fontRel);
       const entry = measureFile(fontRel);
       if (!entry) {
         missing.push(fontRel);
         continue;
       }
-      record(fontRel, entry);
+      recordDeclaredFont(fontRel, entry);
     }
   }
 
@@ -595,6 +607,9 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
   }
 
   const assets = [...included.values()].sort((a, b) => b.gzip - a.gzip);
+  const declaredFonts = [...declaredFontsMap.values()].sort((a, b) => b.gzip - a.gzip);
+  const declaredFontsRaw = declaredFonts.reduce((s, a) => s + a.raw, 0);
+  const declaredFontsGzip = declaredFonts.reduce((s, a) => s + a.gzip, 0);
   const deferredAssets = [...deferredMap.values()].sort((a, b) => b.gzip - a.gzip);
   const deferredRaw = deferredAssets.reduce((s, a) => s + a.raw, 0);
   const deferredGzip = deferredAssets.reduce((s, a) => s + a.gzip, 0);
@@ -606,6 +621,9 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     fileCount: assets.length,
     buckets,
     assets,
+    declaredFontsRaw,
+    declaredFontsGzip,
+    declaredFonts,
     deferredRaw,
     deferredGzip,
     deferredAssets,
@@ -626,6 +644,7 @@ function summarizeGroup(pages) {
   if (!pages.length) return null;
   const gzs = pages.map((p) => p.totalGzip).sort((a, b) => a - b);
   const raws = pages.map((p) => p.totalRaw).sort((a, b) => a - b);
+  const fontGzs = pages.map((p) => p.declaredFontsGzip || 0).sort((a, b) => a - b);
   const avgBuckets = Object.fromEntries(BUCKETS.map((b) => [
     b,
     {
@@ -649,6 +668,7 @@ function summarizeGroup(pages) {
     gzipMedian: percentile(gzs, 50),
     gzipP95: percentile(gzs, 95),
     gzipMax: gzs[gzs.length - 1],
+    declaredFontsGzipMedian: percentile(fontGzs, 50),
     avgBuckets,
     heaviest,
   };
@@ -726,12 +746,13 @@ export function formatStartupMarkdown(report) {
   lines.push('');
   lines.push(`Measured **${report.pageCount}** served page(s) in \`${report.root}\`.`);
   lines.push('');
-  lines.push('## Summary by page class (gzip / raw)');
+  lines.push('## Summary by page class (cold start gzip / raw; declared `@font-face` pool shown separately)');
   lines.push('');
-  lines.push('| Class | Pages | Median gz | p95 gz | Max gz | Median raw |');
-  lines.push('| --- | ---: | ---: | ---: | ---: | ---: |');
+  lines.push('| Class | Pages | Median gz | p95 gz | Max gz | Median raw | Declared fonts gz |');
+  lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
   for (const [kind, stats] of Object.entries(report.byKind)) {
-    lines.push(`| ${kind} | ${stats.count} | ${fmtKb(stats.gzipMedian)} | ${fmtKb(stats.gzipP95)} | ${fmtKb(stats.gzipMax)} | ${fmtKb(stats.rawMedian)} |`);
+    const fontsCell = stats.declaredFontsGzipMedian ? fmtKb(stats.declaredFontsGzipMedian) : '—';
+    lines.push(`| ${kind} | ${stats.count} | ${fmtKb(stats.gzipMedian)} | ${fmtKb(stats.gzipP95)} | ${fmtKb(stats.gzipMax)} | ${fmtKb(stats.rawMedian)} | ${fontsCell} |`);
   }
 
   lines.push('');

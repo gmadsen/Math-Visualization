@@ -39,9 +39,15 @@ function makeFixtureCheckout() {
 
   writeFileSync(join(base, 'fonts', 'body.woff2'), 'woff2-binary-bytes'.repeat(20));
   writeFileSync(join(base, 'fonts', 'body.ttf'), 'ttf-fallback-bytes'.repeat(40));
+  writeFileSync(join(base, 'fonts', 'accents.woff2'), 'woff2-accents-bytes'.repeat(10));
   writeFileSync(join(base, 'css', 'notebook.css'), `@font-face {
   font-family: 'Body';
   src: url('../fonts/body.woff2') format('woff2'), url('../fonts/body.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Accents';
+  src: url('../fonts/accents.woff2') format('woff2');
+  unicode-range: U+00C0-024F;
 }
 body { margin: 0; }
 `);
@@ -77,6 +83,7 @@ html[data-theme="light"] { --bg: #fff; }
 
   writeFileSync(join(base, 'index.html'), `<!doctype html>
 <link rel="icon" href="./favicon.ico">
+<link rel="preload" href="./fonts/body.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/theme-light.css">
 <script>(function(){
   function showContinue() {
@@ -105,6 +112,7 @@ html[data-theme="light"] { --bg: #fff; }
 
   writeFileSync(join(base, 'content', 'galois.json'), '{}');
   writeFileSync(topicPagePath(base, 'galois'), `<!doctype html>
+<link rel="preload" href="./fonts/body.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/theme-light.css">
 <link rel="stylesheet" href="./vendor/katex/katex.min.css">
 <script defer src="./vendor/katex/katex.min.js"></script>
@@ -178,7 +186,7 @@ test('extractStartupAssets, extractCssDependencies, and extractScriptFetches sep
   assert.deepEqual(fetches.deferred, ['search-questions.json', 'concepts/bundle.js']);
 });
 
-test('measureSiteStartup follows CSS imports/fonts, ES modules, and separates deferred fetches from cold start', () => {
+test('measureSiteStartup follows CSS imports, separates declared fonts and deferred fetches from cold start', () => {
   const base = makeFixtureCheckout();
   try {
     const home = measurePageStartup(base, 'index.html');
@@ -186,8 +194,10 @@ test('measureSiteStartup follows CSS imports/fonts, ES modules, and separates de
     assert.deepEqual(home.deferredAssets.map((a) => a.path), ['concepts/bundle.js']);
     assert.ok(home.assets.some((a) => a.path === 'css/notebook.css'), '@import css/notebook.css counted');
     assert.ok(home.assets.some((a) => a.path === 'css/colour-schemes.css'), '@import css/colour-schemes.css counted');
-    assert.ok(home.assets.some((a) => a.path === 'fonts/body.woff2'), '@font-face preferred woff2 counted');
-    assert.ok(!home.assets.some((a) => a.path === 'fonts/body.ttf'), 'ttf fallback omitted when woff2 exists');
+    assert.ok(home.assets.some((a) => a.path === 'fonts/body.woff2'), 'preloaded font counted in cold start');
+    assert.ok(!home.assets.some((a) => a.path === 'fonts/accents.woff2'), 'unpreloaded @font-face must not inflate cold start');
+    assert.deepEqual(home.declaredFonts.map((a) => a.path), ['fonts/accents.woff2'], 'unpreloaded @font-face tracked separately');
+    assert.ok(!home.declaredFonts.some((a) => a.path === 'fonts/body.ttf'), 'ttf fallback omitted when woff2 exists');
 
     const search = measurePageStartup(base, 'search.html');
     assert.equal(search.loadsSearchIndex, true, 'search-index.json is fetched at startup');
@@ -202,7 +212,8 @@ test('measureSiteStartup follows CSS imports/fonts, ES modules, and separates de
     assert.ok(galois.buckets.graph.raw > 0, 'per-topic concepts slice counted in graph bucket');
     assert.ok(galois.buckets.quizzes.raw > 0, 'quiz bundle counted in quizzes bucket');
     assert.ok(galois.buckets.changelogs.raw > 0, 'changelog counted in changelogs bucket');
-    assert.ok(galois.buckets.fonts.raw > 0, 'CSS-referenced font counted in fonts bucket');
+    assert.ok(galois.buckets.fonts.raw > 0, 'preloaded font counted in fonts bucket');
+    assert.deepEqual(galois.declaredFonts.map((a) => a.path), ['fonts/accents.woff2']);
     assert.deepEqual(galois.missing, []);
 
     const widgetsPage = measurePageStartup(base, 'widgets.html');
