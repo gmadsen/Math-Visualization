@@ -108,8 +108,8 @@
       "concept": "perc-path-counting",
       "learningGoal": "Compare self-avoiding path growth against exponential decay p^n to locate where the Peierls upper bound forces subcriticality.",
       "representationKind": "multi-chart-panels",
-      "expectedDecision": "Vary bond probability p to find the threshold where expected open-path counts stop blowing up.",
-      "invariant": "Path-count bound curve matches mu^n * p^n and stays clipped inside the plot frame across desktop and phone widths.",
+      "expectedDecision": "Vary bond probability p to find the threshold p = 1/3 where the Peierls upper bound (4/3)*(3p)^n stops blowing up and compare it against the tighter mu-based self-avoiding asymptotic.",
+      "invariant": "Peierls upper-bound curve equals 4 * 3^(n - 1) * p^n = (4/3) * (3p)^n (decaying for p < 1/3), kept distinct from the connective-constant self-avoiding asymptotic mu^n * p^n (mu ≈ 2.638), with both clipped inside the plot frame.",
       "independentCheck": "scripts/test-percolation-curves.mjs"
     },
     {
