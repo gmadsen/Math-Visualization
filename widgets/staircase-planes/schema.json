@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/staircase-planes/schema.json",
+  "title": "staircase-planes widget params",
+  "description": "A figure of the page on Gröbner bases: planes with points to drag, cells to click, buttons and goals. A figure module (js/figures/staircase-planes.mjs, on JSXGraph through plane.mjs): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/staircase-planes-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "title",
+    "hint",
+    "figure"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-teach`)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    },
+    "figure": {
+      "enum": ["order", "divide", "stairs", "pair", "grow", "tidy", "shadow", "track"],
+      "description": "Which figure of js/figures/staircase-planes-scene.mjs."
+    },
+    "controls": {
+      "type": "string",
+      "description": "HTML of the figure's buttons and sliders; the figure names them by id. Leave out for a figure that has none."
+    }
+  }
+}

@@ -2227,6 +2227,16 @@ const PAGES = [
     quiz: 'left-right-fibrations',
   },
   {
+    // Gröbner bases, on the teaching patterns.
+    page: 'groebner-bases.html',
+    interact: [
+      { widget: 'w-gb-order', range: '#gb-a' },
+      { widget: 'w-gb-stairs', range: '#gb-p' },
+      { widget: 'w-gb-shadow', range: '#gb-x' },
+    ],
+    quiz: 'monomial-orders',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
