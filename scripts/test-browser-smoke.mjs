@@ -1895,6 +1895,15 @@ const PAGES = [
     quiz: 'scv-hartogs',
   },
   {
+    // Complex multiplication, on the teaching patterns.
+    page: 'complex-multiplication.html',
+    interact: [
+      { widget: 'w-cw-lattice', range: '#cw-n' },
+      { widget: 'w-cw-split', range: '#cw-p' },
+    ],
+    quiz: 'cm-elliptic-c',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

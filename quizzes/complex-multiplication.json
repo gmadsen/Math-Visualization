@@ -6,34 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $E = \\mathbb{C}/\\Lambda$ be an elliptic curve over $\\mathbb{C}$ with $\\Lambda = \\mathbb{Z} + \\mathbb{Z}\\tau$. Which condition on $\\tau$ makes $E$ have complex multiplication?",
+          "q": "When does $\\mathbb C/(\\mathbb Z+\\mathbb Z\\tau)$ have complex multiplication?",
           "choices": [
-            "$\\tau$ is transcendental",
-            "$\\tau$ is a real number",
-            "$\\tau$ is a quadratic irrationality with $\\Im(\\tau) > 0$",
-            "$\\tau$ has rational real and imaginary parts"
+            "If $\\tau$ is real",
+            "If $\\tau$ is a zero of a quadratic polynomial with whole coefficients",
+            "If $\\tau$ is transcendental",
+            "Always"
           ],
-          "answer": 2,
-          "explain": "$E$ has CM iff some non-integer $\\alpha \\in \\mathbb{C}$ satisfies $\\alpha\\Lambda \\subseteq \\Lambda$, equivalently iff $\\tau$ generates a quadratic extension of $\\mathbb{Q}$. Since $\\Im(\\tau) > 0$, that extension is imaginary quadratic."
+          "answer": 1,
+          "explain": "Then $a\\tau$ respects the lattice, where $a$ is the first coefficient."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are TRUE for an elliptic curve $E/\\mathbb{C}$ with complex multiplication by $\\mathcal{O}_K$?",
+          "type": "mcq",
+          "q": "Which $\\tau$ gives a curve with complex multiplication?",
           "choices": [
-            "$\\mathrm{End}(E)$ is an order in an imaginary quadratic field $K$",
-            "$j(E) \\in \\overline{\\mathbb{Q}}$ is an algebraic integer",
-            "$E$ is defined over $\\mathbb{Q}$ for every CM order",
-            "$\\mathrm{End}(E) \\otimes \\mathbb{Q} \\cong K$"
+            "$i\\pi$",
+            "$i\\sqrt[3]2$",
+            "$i\\sqrt5$",
+            "$i\\,e$"
           ],
-          "answer": [0, 1, 3],
-          "explain": "The two statements about $\\mathrm{End}(E)$ and the integrality of $j(E)$ are core CM facts. Being defined over $\\mathbb{Q}$ fails in general: $j(E) \\in \\mathbb{Q}$ only when $h_K = 1$ (there are exactly nine such $K$), so most CM curves are defined only over the Hilbert class field $H \\supsetneq \\mathbb{Q}$."
+          "answer": 2,
+          "explain": "$\\tau^2+5=0$. The other three are not zeros of quadratic polynomials with whole coefficients."
         },
         {
           "type": "numeric",
-          "q": "What is $j(E)$ for $E = \\mathbb{C}/\\mathbb{Z}[i]$ (the lattice of Gaussian integers, CM by $\\mathbb{Z}[i]$)?",
-          "answer": 1728,
-          "tol": 0.5,
-          "explain": "$j(i) = 1728$. The Weierstrass model is $y^2 = x^3 - x$, with $a = -1$, $b = 0$, so $j = 1728 \\cdot 4a^3 / (4a^3 + 27b^2) = 1728$."
+          "q": "$\\tau=i$ and $\\alpha=2+i$. How many times fewer points does $\\alpha\\Lambda$ have than $\\Lambda$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$|\\alpha|^2=4+1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\tau=\\frac i2$. What is $\\operatorname{End}(E)$?",
+          "choices": [
+            "$\\mathbb Z+2i\\,\\mathbb Z$",
+            "$\\mathbb Z+i\\,\\mathbb Z$",
+            "$\\mathbb Z$",
+            "$\\mathbb Z+\\frac i2\\mathbb Z$"
+          ],
+          "answer": 0,
+          "explain": "$4\\tau^2+1=0$, so $4\\tau=2i$ respects the lattice. But $i\\cdot\\tau=-\\frac12$ is not in $\\Lambda$.",
+          "hint": "Test $i$ and $2i$ on the two basis elements."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is every multiplier $\\alpha$ a whole number of its field?",
+          "choices": [
+            "Because it is real",
+            "Because $|\\alpha|=1$",
+            "Because it is an eigenvalue of a $2\\times2$ matrix with whole entries",
+            "Because $\\Lambda$ contains all whole numbers of the field"
+          ],
+          "answer": 2,
+          "explain": "The matrix describes $\\alpha$ in the basis $1,\\tau$. Its characteristic polynomial has whole coefficients and the first coefficient $1$.",
+          "hint": "Write $\\alpha$ as a matrix in the basis $1,\\tau$."
         }
       ]
     },
@@ -42,45 +70,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Hilbert class polynomial $H_K(X) = \\prod_{[\\mathfrak{a}]} (X - j(E_\\mathfrak{a}))$ has coefficients in:",
+          "q": "How many curves over $\\mathbb C$ have $\\operatorname{End}(E)=\\mathcal O_K$?",
           "choices": [
-            "$K$ (the imaginary quadratic field itself)",
-            "$\\mathcal{O}_K$ (the ring of integers of $K$)",
-            "$\\mathbb{Z}$ (the rational integers)",
-            "$\\overline{\\mathbb{Q}}$ but generally not $\\mathbb{Q}$"
+            "Infinitely many",
+            "Always one",
+            "$|D|$",
+            "As many as the class number of $K$"
           ],
-          "answer": 2,
-          "explain": "Galois conjugation over $\\mathbb{Q}$ permutes the $j(E_\\mathfrak{a})$ — they are the full Galois orbit of $j(E_{\\mathcal{O}_K})$ — so the elementary symmetric functions, and hence the coefficients of $H_K$, lie in $\\mathbb{Q}$. Algebraic integrality forces them into $\\mathbb{Z}$."
+          "answer": 3,
+          "explain": "Up to stretching, the lattices are the ideals of $\\mathcal O_K$."
         },
         {
-          "type": "matching",
-          "q": "Match each discriminant $D$ to its class number $h_K$ (using Gauss's tables for imaginary quadratic $K = \\mathbb{Q}(\\sqrt{D})$).",
-          "left": [
-            "$h = 1$",
-            "$h = 2$",
-            "$h = 3$",
-            "$h = 4$"
-          ],
-          "right": [
-            "$D = -7$",
-            "$D = -15$",
-            "$D = -23$",
-            "$D = -39$"
-          ],
-          "answer": [0, 1, 2, 3],
-          "explain": "$h(-7) = 1$, $h(-15) = 2$, $h(-23) = 3$, $h(-39) = 4$. The Hilbert class polynomial degrees are $1, 2, 3, 4$ respectively, so $H_{Q(\\sqrt{-7})}$ is linear, $H_{Q(\\sqrt{-15})}$ quadratic, etc."
+          "type": "numeric",
+          "q": "$K$ has the class number $3$. What is the degree of $H_K(x)$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "One factor for each lattice."
         },
         {
           "type": "mcq",
-          "q": "Why is $K(j(E)) = H$, the Hilbert class field of $K$?",
+          "q": "$K$ has the class number $1$. What do we know about $j(E)$?",
           "choices": [
-            "$j(E)$ is rational, so $K(j(E)) = K$ itself",
-            "Galois action factors through the class group via $\\sigma_\\mathfrak{a} \\cdot j(\\mathbb{C}/\\mathfrak{b}) = j(\\mathbb{C}/\\mathfrak{a}^{-1}\\mathfrak{b})$, giving $\\operatorname{Gal}(K(j)/K) \\cong \\mathrm{Cl}(\\mathcal{O}_K)$",
-            "$K(j(E))/K$ is wildly ramified at $\\mathfrak{p} = (j(E))$",
-            "$j(E)$ is transcendental over $K$, so the extension is infinite"
+            "It is $0$",
+            "It is a whole number",
+            "It is transcendental",
+            "It is not real"
           ],
           "answer": 1,
-          "explain": "By the main theorem of CM, the action of an ideal $\\mathfrak{a}$ on $j$-values factors through the class group. So $\\operatorname{Gal}(K(j)/K)$ surjects onto $\\mathrm{Cl}(\\mathcal{O}_K)$; degree count shows it is an isomorphism. Adjoining $j$ to $K$ gives a Galois extension whose group is the class group — that's the defining property of the Hilbert class field."
+          "explain": "$H_K(x)=x-j$ has whole coefficients."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $j(E)$ the zero of a rational polynomial?",
+          "choices": [
+            "Because $j$ is always rational",
+            "Because field automorphisms can send it only to finitely many numbers",
+            "Because $E$ has torsion points",
+            "Because $\\tau$ is a zero of one"
+          ],
+          "answer": 1,
+          "explain": "They keep $\\operatorname{End}(E)$, and only $h_K$ curves have this ring.",
+          "hint": "What does an automorphism of $\\mathbb C$ do with $\\operatorname{End}(E)$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$D=-15$. How large is the sum of the two numbers $j$?",
+          "answer": -191025,
+          "tol": 0.5,
+          "explain": "It is the negative of the coefficient of $x$ in $H_K(x)=x^2+191025x-121287375$.",
+          "hint": "Look at the coefficient of $x$."
         }
       ]
     },
@@ -89,40 +129,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the Heegner hypothesis for an imaginary quadratic field $K$ relative to a level $N$?",
+          "q": "What is a Heegner point on $X_0(N)$?",
           "choices": [
-            "$N$ is prime in $\\mathcal{O}_K$",
-            "Every prime $p \\mid N$ splits in $K$",
-            "$N$ divides the discriminant of $K$",
-            "$N$ is coprime to the class number $h_K$"
+            "A cusp",
+            "A map between two curves with $N$ points",
+            "A point of order $N$",
+            "A pair of a curve $E$ and a cyclic subgroup $C$, where $E$ and $E/C$ have the same ring $\\mathcal O_K$"
           ],
-          "answer": 1,
-          "explain": "The Heegner hypothesis is that every prime $p \\mid N$ splits in $\\mathcal{O}_K$. This guarantees the existence of an ideal $\\mathfrak{n} \\subset \\mathcal{O}_K$ with $\\mathcal{O}_K / \\mathfrak{n} \\cong \\mathbb{Z}/N$ — the data needed for a Heegner pair $(E_\\mathfrak{a}, \\mathfrak{a}\\mathfrak{n}^{-1}/\\mathfrak{a})$ on $X_0(N)$."
+          "answer": 3,
+          "explain": "This is the definition of section 3."
         },
         {
           "type": "mcq",
-          "q": "For a modular elliptic curve $E/\\mathbb{Q}$ of conductor $N$ and an imaginary quadratic $K$ satisfying the Heegner hypothesis, what does the Gross–Zagier formula compute?",
+          "q": "$N$ and $D$ have no common factor. When is there a Heegner point?",
           "choices": [
-            "The order of $\\text{Ш}(E/\\mathbb{Q})$",
-            "The Néron–Tate height $\\hat h(y_K)$ of the trace of a Heegner point, in terms of $L'(E/K, 1)$",
-            "The number of rational torsion points of $E$",
-            "The leading Taylor coefficient of $L(E, s)$ at $s = 0$"
+            "If every prime that divides $N$ splits in $K$",
+            "If $N$ is prime",
+            "If $h_K=1$",
+            "Always"
           ],
-          "answer": 1,
-          "explain": "Gross–Zagier (1986): $L'(E/K, 1)$ equals an explicit positive multiple of $\\hat h(y_K)$, where $y_K \\in E(K)$ is the trace of a Heegner point under the modular parametrization. Combined with Kolyvagin's Euler-system, this proves BSD's rank-1 case."
+          "answer": 0,
+          "explain": "Then there is an ideal $\\mathfrak n$ with a cyclic quotient of $N$ elements."
         },
         {
-          "type": "spot-the-error",
-          "q": "Below is an attempted proof that $E/\\mathbb{Q}$ has rank $\\ge 1$ over $K$ whenever the Heegner hypothesis holds. Find the unjustified step.",
-          "steps": [
-            "Pick an imaginary quadratic $K$ satisfying the Heegner hypothesis for the conductor $N$ of $E$",
-            "Construct a Heegner point $P_K \\in X_0(N)(H)$ where $H$ is the Hilbert class field of $K$",
-            "Push $P_K$ through the modular parametrization $\\varphi : X_0(N) \\to E$ and trace down to get $y_K = \\mathrm{Tr}_{H/K}\\varphi(P_K) \\in E(K)$",
-            "By Gross–Zagier, $\\hat h(y_K)$ is a positive multiple of $L'(E/K, 1)$, so $y_K$ is non-torsion",
-            "Hence $E(K)$ has positive rank"
+          "type": "numeric",
+          "q": "$N$ has three prime factors, all of them split in $K$. How many ideals $\\mathfrak n$ are there?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$2^3$: two choices for each prime."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why do we add up the $h_K$ conjugates of the point?",
+          "choices": [
+            "To make it larger",
+            "To get a cusp",
+            "To get a point over $K$ from a point over $H$",
+            "Because the point is $0$"
           ],
-          "answer": 3,
-          "explain": "Step 4 is wrong as stated: $\\hat h(y_K)$ equals a positive multiple of $L'(E/K, 1)$, which only forces $y_K$ to be non-torsion when $L'(E/K, 1) \\ne 0$. If $\\mathrm{ord}_{s=1} L(E/K, s) \\ne 1$ then $y_K$ may be torsion. The full theorem requires the analytic rank to be exactly $1$."
+          "answer": 2,
+          "explain": "The sum does not change under the Galois group of $H$ over $K$.",
+          "hint": "Over which field are the coordinates of one Heegner point?"
+        },
+        {
+          "type": "numeric",
+          "q": "$K=\\mathbb Q(\\sqrt{-23})$ has class number $3$, and $N=6$. Both $2$ and $3$ split. How many Heegner points are there?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "$3\\cdot2^2$.",
+          "hint": "Multiply the class number by the number of ideals."
         }
       ]
     },
@@ -131,39 +188,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $E/\\mathbb{C}$ have CM by $\\mathcal{O}_K$. According to the main theorem of CM, the ray class field $K(\\mathfrak{f})$ of conductor $\\mathfrak{f}$ is generated over $K$ by:",
+          "q": "What does the Frobenius of $\\mathfrak p$ do with $j(\\mathfrak a)$?",
           "choices": [
-            "$j(E)$ alone, for any $\\mathfrak{f}$",
-            "$j(E)$ and the values $h(P)$ of the Weber function on $\\mathfrak{f}$-torsion $P \\in E[\\mathfrak{f}]$",
-            "The trace $\\mathrm{Tr}(\\mathrm{Frob}_\\mathfrak{p})$ as $\\mathfrak{p}$ ranges over primes",
-            "A primitive root of unity of order $|\\mathcal{O}_K / \\mathfrak{f}|$"
+            "It sends it to $0$",
+            "It sends it to $p\\cdot j(\\mathfrak a)$",
+            "It sends it to $j(\\mathfrak p^{-1}\\mathfrak a)$",
+            "It never changes it"
           ],
-          "answer": 1,
-          "explain": "$K(j(E))$ is the Hilbert class field $H$ — it sees only the unramified abelian extension. To capture ramified abelian extensions of conductor $\\mathfrak{f}$, one adjoins the Weber function (essentially $x$-coordinates) at $\\mathfrak{f}$-torsion. Together they generate $K(\\mathfrak{f})$, and as $\\mathfrak{f}$ varies, $K^{\\mathrm{ab}}$."
+          "answer": 2,
+          "explain": "So primes act on the lattices by multiplication with ideals."
         },
         {
           "type": "mcq",
-          "q": "How does an ideal $\\mathfrak{a} \\subset \\mathcal{O}_K$ (via Artin reciprocity) act on $j$-values of CM curves?",
+          "q": "$\\mathfrak p$ is generated by one number. What does its Frobenius do on $H$?",
           "choices": [
-            "Trivially — $j$ is invariant under all of $\\operatorname{Gal}(\\bar K / K)$",
-            "$\\sigma_\\mathfrak{a} \\cdot j(\\mathbb{C}/\\mathfrak{b}) = j(\\mathbb{C}/\\mathfrak{a}\\mathfrak{b})$",
-            "$\\sigma_\\mathfrak{a} \\cdot j(\\mathbb{C}/\\mathfrak{b}) = j(\\mathbb{C}/\\mathfrak{a}^{-1}\\mathfrak{b})$",
-            "$\\sigma_\\mathfrak{a} \\cdot j(\\mathbb{C}/\\mathfrak{b}) = j(\\mathbb{C}/(\\mathfrak{a} + \\mathfrak{b}))$"
+            "Nothing",
+            "It exchanges two zeros",
+            "It is the complex conjugation",
+            "It sends all $j$ to one of them"
           ],
-          "answer": 2,
-          "explain": "The classical formula is $\\sigma_\\mathfrak{a} \\cdot j(\\mathbb{C}/\\mathfrak{b}) = j(\\mathbb{C}/\\mathfrak{a}^{-1}\\mathfrak{b})$. The inverse appears because Artin reciprocity sends $\\mathfrak{a}$ to a Frobenius element acting on lattices by ideal multiplication on the dual side. The minus sign is the same as the convention $\\mathrm{Frob}_p$ vs. $\\mathrm{Frob}_p^{-1}$ in algebraic geometry."
+          "answer": 0,
+          "explain": "$\\mathfrak p^{-1}\\mathfrak a$ is $\\mathfrak a$, stretched and rotated."
         },
         {
-          "type": "ordering",
-          "q": "Order these statements logically, starting from a CM curve and ending at the maximal abelian extension $K^{\\mathrm{ab}}$.",
-          "items": [
-            "$j(E) \\in H$, the Hilbert class field of $K$",
-            "$K(\\mathfrak{f}) = K(j(E), h(E[\\mathfrak{f}]))$ for the ray class field of conductor $\\mathfrak{f}$",
-            "$E = \\mathbb{C}/\\mathcal{O}_K$ has CM by $\\mathcal{O}_K$",
-            "$K^{\\mathrm{ab}} = \\bigcup_\\mathfrak{f} K(\\mathfrak{f})$"
+          "type": "mcq",
+          "q": "What generates the abelian extensions of $\\mathbb Q$?",
+          "choices": [
+            "The numbers $j$",
+            "Square roots only",
+            "Logarithms",
+            "Roots of unity"
           ],
-          "answer": [2, 0, 1, 3],
-          "explain": "The logical chain: start with the CM curve (step 1), get its $j$-invariant in the Hilbert class field (2), include torsion to climb to ray class fields (3), exhaust the maximal abelian extension as conductor grows (4)."
+          "answer": 3,
+          "explain": "This is the theorem of Kronecker and Weber."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$D=-23$ and $p=2x^2+xy+3y^2$. What happens to $t^3-t-1$ modulo $p$?",
+          "choices": [
+            "It has three zeros",
+            "It has no zero",
+            "It has one zero",
+            "It is a cube"
+          ],
+          "answer": 1,
+          "explain": "The Frobenius permutes the three zeros in a circle, so it fixes none of them.",
+          "hint": "How does the Frobenius act on the zeros?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we take $x^2$ in place of $x$ for $j=1728$?",
+          "choices": [
+            "Because $x$ is not defined",
+            "Because the curve has the extra symmetry $i$, which changes the sign of $x$",
+            "Because $x$ is negative",
+            "Because $x$ is always $0$"
+          ],
+          "answer": 1,
+          "explain": "On $y^2=x^3+ax$ the map $i$ is $(x,y)\\mapsto(-x,iy)$. The function $x^2$ does not depend on such choices.",
+          "hint": "What does multiplication by $i$ do with $x$?"
         }
       ]
     },
@@ -171,36 +256,58 @@
       "title": "CM abelian varieties",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A CM field $L$ (in the sense of Shimura–Taniyama) is, by definition:",
-          "choices": [
-            "Any imaginary quadratic field",
-            "Any totally imaginary number field",
-            "A totally imaginary quadratic extension of a totally real number field",
-            "A field $L$ such that $\\operatorname{Gal}(L/\\mathbb{Q})$ is abelian"
-          ],
-          "answer": 2,
-          "explain": "A CM field is by definition a totally imaginary quadratic extension of a totally real subfield $L_0$. Equivalently, complex conjugation lies in the centre of $\\operatorname{Gal}(\\bar L / L_0)$ and acts non-trivially on $L$. Examples: $\\mathbb{Q}(i)$, $\\mathbb{Q}(\\zeta_n)$ for $n \\ge 3$, biquadratic $\\mathbb{Q}(\\sqrt{-2}, \\sqrt{-7})$."
+          "type": "numeric",
+          "q": "An abelian variety of dimension $3$ has complex multiplication by $L$. What is the degree of $L$ over $\\mathbb Q$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$2g$."
         },
         {
           "type": "numeric",
-          "q": "If $A$ is an abelian variety of dimension $g = 3$ with CM by a number field $L$ (acting as a maximal commutative subalgebra of $\\mathrm{End}^0(A)$), what must $[L : \\mathbb{Q}]$ equal?",
-          "answer": 6,
-          "tol": 0.0001,
-          "hint": "Take $g = 3$; recall $[L:\\mathbb{Q}] = 2g$ for a CM type to make sense.",
-          "explain": "For a CM type $\\Phi$ to give an embedding $\\mathbb{C}^g / \\Phi(\\mathcal{O}_L) \\cong A$, one needs $|\\Phi| = g$ embeddings out of the total $|\\mathrm{Hom}(L, \\mathbb{C})| = [L:\\mathbb{Q}]$, with $\\Phi \\sqcup \\bar\\Phi$ exhausting them. So $[L:\\mathbb{Q}] = 2g = 6$ for $g = 3$. (In general, $[L:\\mathbb{Q}] = 2g$.)"
+          "q": "$L$ has degree $6$. How many CM types does it have?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "Two choices for each of three pairs."
         },
         {
           "type": "mcq",
-          "q": "What does the Shimura–Taniyama formula compute?",
+          "q": "Why is $\\{1,2,4\\}$ for $n=7$ not simple?",
           "choices": [
-            "The dimension of the moduli space of CM abelian varieties",
-            "Frobenius at a prime $\\mathfrak{p}$ of the reflex field $L^*$, in terms of the reflex norm",
-            "The genus of a CM curve",
-            "The L-function of a CM elliptic curve"
+            "Because it contains no pair",
+            "Because $1+2+4=7$",
+            "Because $4$ is even",
+            "Because $2\\cdot\\{1,2,4\\}=\\{1,2,4\\}$ modulo $7$"
           ],
-          "answer": 1,
-          "explain": "Shimura–Taniyama: for a CM abelian variety of type $(L, \\Phi)$, $\\mathrm{Frob}_\\mathfrak{p}$ acts on $A$ via $N_{\\Phi^*}(\\mathfrak{p})$, the reflex norm of $\\mathfrak{p}$ from $L^*$ to $L$. This recovers $\\mathrm{Frob} = \\pi$ for CM elliptic curves and underpins the dictionary between CM abelian varieties and algebraic Hecke characters."
+          "answer": 3,
+          "explain": "$2\\cdot4=8$, which is $1$ modulo $7$. The type comes from the field $\\mathbb Q(\\sqrt{-7})$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$E$ has complex multiplication by $\\mathcal O_K$ and $p$ does not split in $K$. What does the formula give?",
+          "choices": [
+            "$\\frac12$",
+            "$2$",
+            "$0$ and $1$",
+            "$\\frac13$"
+          ],
+          "answer": 0,
+          "explain": "One prime $w$ has both embeddings, and $\\Phi$ contains one of them.",
+          "hint": "How many embeddings belong to $w$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$n=7$ and $\\Phi=\\{1,2,3\\}$. A prime $w$ belongs to the embeddings $\\{1,2,4\\}$. What is $\\frac{\\operatorname{ord}_w(\\pi)}{\\operatorname{ord}_w(q)}$?",
+          "choices": [
+            "$\\frac13$",
+            "$1$",
+            "$\\frac23$",
+            "$\\frac12$"
+          ],
+          "answer": 2,
+          "explain": "$\\Phi\\cap S_w=\\{1,2\\}$ has two of the three elements.",
+          "hint": "Which elements do both sets share?"
         }
       ]
     },
@@ -209,34 +316,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "How many imaginary quadratic fields $K = \\mathbb{Q}(\\sqrt{D})$ (with $D < 0$ squarefree) have class number $h_K = 1$? (Heegner's theorem)",
+          "q": "How many imaginary quadratic fields have class number $1$?",
           "answer": 9,
-          "tol": 0.5,
-          "explain": "Exactly nine: $D \\in \\{-3, -4, -7, -8, -11, -19, -43, -67, -163\\}$. Heegner proved this in 1952; the gaps were filled by Birch and Stark. The largest is $-163$, source of the famous Heegner number $e^{\\pi\\sqrt{163}}$."
+          "tol": 0.001,
+          "explain": "This is the theorem of Heegner, Baker and Stark."
         },
         {
           "type": "mcq",
-          "q": "Why is $e^{\\pi\\sqrt{163}}$ very close to an integer?",
+          "q": "Why is $e^{\\pi\\sqrt{163}}$ almost a whole number?",
           "choices": [
-            "Coincidence — the result of $\\pi$ and $\\sqrt{163}$ being incommensurable",
-            "Because $j((1+\\sqrt{-163})/2) = -640320^3$ is an integer (since $h_K(\\mathbb{Q}(\\sqrt{-163})) = 1$), and the $q$-expansion of $j$ forces $e^{\\pi\\sqrt{163}}$ near $744 - j$",
             "Because $163$ is prime",
-            "Because $e^{\\pi\\sqrt{|D|}}$ is approximately integer for every imaginary quadratic discriminant $D$"
+            "Because $\\sqrt{163}$ is almost a whole number",
+            "Because $j$ is a whole number and the other terms are tiny",
+            "By pure chance"
           ],
-          "answer": 1,
-          "explain": "The mechanism: $j(\\tau) = q^{-1} + 744 + O(q)$ with $q = e^{2\\pi i\\tau}$. At $\\tau = (1+\\sqrt{-163})/2$ we get $q = -e^{-\\pi\\sqrt{163}}$, so $j = -e^{\\pi\\sqrt{163}} + 744 + O(e^{-\\pi\\sqrt{163}})$. Class number $1$ forces $j$ to be the rational integer $-640320^3$, so $e^{\\pi\\sqrt{163}} \\approx 744 + 640320^3$ to within $10^{-12}$."
+          "answer": 2,
+          "explain": "$e^{\\pi\\sqrt{163}}=744-j+196884\\,q+\\dots$ with a very small $q$."
         },
         {
           "type": "mcq",
-          "q": "What does the combination Gross–Zagier (1986) + Kolyvagin (1989) yield for a modular elliptic curve $E/\\mathbb{Q}$?",
+          "q": "Is $e^{\\pi\\sqrt{163}}$ a whole number?",
           "choices": [
-            "A proof of the full BSD conjecture for all $E$",
-            "A proof of BSD's rank conjecture when $\\mathrm{ord}_{s=1} L(E,s) \\le 1$, and finiteness of $\\text{Ш}$ in those cases",
-            "A proof of the Riemann hypothesis for $L(E, s)$",
-            "A proof of the modularity theorem"
+            "No, it is transcendental",
+            "No, but it is rational",
+            "Yes",
+            "Nobody knows"
           ],
-          "answer": 1,
-          "explain": "Gross–Zagier expresses $L'(E/K, 1)$ as a height of a Heegner point; Kolyvagin's Euler-system argument then bounds the rank and Sha. Together they prove BSD's rank conjecture (rank = analytic rank) when the analytic rank is $0$ or $1$, plus finiteness of $\\text{Ш}$ in those cases. They say nothing about higher rank."
+          "answer": 0,
+          "explain": "This follows from the theorem of Gelfond and Schneider."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$D=-15$. Why is $e^{\\pi\\sqrt{15}}$ not close to a whole number for the same reason?",
+          "choices": [
+            "Because $q$ is $0$",
+            "Because $D$ is odd",
+            "Because $15$ is too large",
+            "Because there are two lattices, so $j$ is not a whole number"
+          ],
+          "answer": 3,
+          "explain": "$j$ solves an equation of degree $2$ that cannot be factored.",
+          "hint": "What is the class number?"
+        },
+        {
+          "type": "numeric",
+          "q": "$4p=x^2+|D|y^2$ with $p=107$, $x=20$ and $D=-7$. A curve with complex multiplication by $\\mathcal O_K$ has more than $p+1$ points modulo $p$. How many?",
+          "answer": 128,
+          "tol": 0.001,
+          "explain": "$107+1+20$. Indeed $428=400+7\\cdot2^2$.",
+          "hint": "$p+1-x$ or $p+1+x$."
         }
       ]
     }

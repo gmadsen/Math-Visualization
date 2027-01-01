@@ -1,42 +1,42 @@
 {
   "topic": "complex-multiplication",
   "title": "Complex multiplication",
-  "hero": "<section class=\"hero\">\n  <h1>Complex multiplication of elliptic curves</h1>\n  <p class=\"sub\">A handful of elliptic curves carry an unreasonably large endomorphism ring — an order in an imaginary quadratic field $K$. These <em>CM curves</em> turn the explicit class field theory of $K$ into geometry: the $j$-invariant generates the Hilbert class field, torsion points generate ray class fields, and Heegner points on $X_0(N)$ encode rational points of analytic rank one on a modular elliptic curve. Heegner numbers, the Gross–Zagier formula, and Stark's conjectures are downstream applications of one quietly remarkable fact.</p>\n</section>",
-  "intro": "<p class=\"small\"><em>Reader's note.</em> This page assumes comfort with <a href=\"./elliptic-curves.html\">elliptic curves</a> (Weierstrass form, the chord-tangent law, and the $j$-invariant), with <a href=\"./algebraic-number-theory.html\">imaginary quadratic fields</a> (orders, ideal class groups), and with <a href=\"./class-field-theory.html\">class field theory</a> at the level of \"Artin reciprocity says <a href=\"./class-field-theory.html#cls\" data-auto-inline-link=\"1\" data-concept-id=\"idele-class-groups\" data-blurb=\"The ideal class group $\\operatorname{Cl}(K)$ is the group of fractional ideals modulo the principal ones. It is finite. For an imaginary quadratic field a class is the shape of a lattice in the plane.\">the ideal class group</a> governs unramified abelian extensions\". The story here is that a single elliptic curve $E/\\mathbb{C}$ with $\\mathrm{End}(E)$ bigger than $\\mathbb{Z}$ can carry the entire CFT of $K$ on its torsion.</p>",
+  "hero": "<section class=\"hero\">\n  <h1>Complex multiplication</h1>\n  <p class=\"sub\">An elliptic curve over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> comes from a lattice. For most lattices only the whole numbers stretch the lattice into itself. A few lattices have more: a square, for example, has a quarter turn. These special curves connect geometry with number theory. Their numbers $j$ and their torsion points solve a problem about all number fields, which is still open for most other fields.</p>\n</section>",
+  "intro": "<p class=\"small\"><em>Reader's note.</em> This page assumes comfort with <a href=\"./elliptic-curves.html\">elliptic curves</a> (Weierstrass form, the chord-tangent law, and the $j$-invariant), with <a href=\"./algebraic-number-theory.html\">imaginary quadratic fields</a> (orders, ideal class groups), and with <a href=\"./class-field-theory.html\">class field theory</a> at the level of \"Artin reciprocity says the ideal class group governs unramified abelian extensions\". The story here is that a single elliptic curve $E/\\mathbb{C}$ with $\\mathrm{End}(E)$ bigger than $\\mathbb{Z}$ can carry the entire CFT of $K$ on its torsion.</p>",
   "sections": [
     {
       "id": "cm-elliptic-c",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cm-elliptic-c\">\n<h2>1. CM elliptic curves over $\\mathbb{C}$</h2>\n\n<p>Every elliptic curve over $\\mathbb{C}$ is uniformized as a complex torus $E = \\mathbb{C}/\\Lambda$ for some lattice $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ with $\\tau = \\omega_2/\\omega_1 \\in \\mathbb{H}$. Its endomorphism ring is</p>\n\n$$\\mathrm{End}(E) \\;=\\; \\{\\alpha \\in \\mathbb{C} : \\alpha \\Lambda \\subseteq \\Lambda\\}.$$\n\n<p>For a generic lattice the only $\\alpha$ that scales $\\Lambda$ into itself is an integer, so $\\mathrm{End}(E) = \\mathbb{Z}$. But if $\\tau$ satisfies a quadratic relation $a\\tau^2 + b\\tau + c = 0$ with $a, b, c \\in \\mathbb{Z}$ and discriminant $b^2 - 4ac < 0$, then $\\tau$ generates an imaginary quadratic field $K = \\mathbb{Q}(\\tau)$, and any $\\alpha = u + v\\tau \\in \\mathcal{O}_K$ with $\\alpha \\Lambda \\subseteq \\Lambda$ becomes an honest endomorphism. We say $E$ has <em>complex multiplication</em> (CM) by an order $\\mathcal{O} \\subseteq \\mathcal{O}_K$ when</p>\n\n$$\\mathrm{End}(E) \\;=\\; \\mathcal{O} \\;\\supsetneq\\; \\mathbb{Z}.$$\n\n<h3>$j$-invariants of CM points are algebraic integers</h3>\n\n<p>The CM locus in $\\mathbb{H}$ — the set of $\\tau$ generating an imaginary quadratic field — is countable and dense, but not arbitrary. Theorem (Kronecker–Weber–Hasse–Deuring, classical CM theory): if $E/\\mathbb{C}$ has CM, then $j(E) \\in \\overline{\\mathbb{Q}}$ is an algebraic integer. (Schneider's 1937 theorem is the converse-flavored transcendence statement: $j(\\tau)$ is transcendental whenever $\\tau$ is algebraic and non-CM.) The standard examples:</p>\n\n<table class=\"plain\">\n<thead><tr><th>$\\tau$</th><th>order</th><th>$j(E)$</th></tr></thead>\n<tbody>\n<tr><td>$i$</td><td>$\\mathbb{Z}[i]$ in $\\mathbb{Q}(i)$</td><td>$1728$</td></tr>\n<tr><td>$\\rho = e^{2\\pi i/3}$</td><td>$\\mathbb{Z}[\\rho]$ in $\\mathbb{Q}(\\sqrt{-3})$</td><td>$0$</td></tr>\n<tr><td>$\\tfrac{1+\\sqrt{-7}}{2}$</td><td>$\\mathbb{Z}[\\tfrac{1+\\sqrt{-7}}{2}]$</td><td>$-3375$</td></tr>\n<tr><td>$\\sqrt{-2}$</td><td>$\\mathbb{Z}[\\sqrt{-2}]$</td><td>$8000$</td></tr>\n</tbody>\n</table>\n\n<p>These integer values are not coincidences. Each corresponds to an imaginary quadratic field of class number $1$, where every fractional ideal is principal — there is essentially only one curve up to isomorphism with that endomorphism ring.</p>\n\n"
+          "html": "<section id=\"cm-elliptic-c\">\n<h2>1. Lattices with extra multipliers</h2>\n<p>Let $\\Lambda=\\mathbb Z+\\mathbb Z\\tau$ be a lattice, with $\\operatorname{Im}\\tau\\gt0$. The <a href=\"./elliptic-curves.html#complex\">elliptic curve</a> $E=\\mathbb C/\\Lambda$ has the maps $z\\mapsto mz$ to itself, for each whole number $m$. Are there others?</p>\n<p>Every holomorphic map $E\\to E$ that sends $0$ to $0$ has the form $z\\mapsto\\alpha z$ with a complex number $\\alpha$ for which $\\alpha\\Lambda\\subset\\Lambda$. These numbers $\\alpha$ form a ring, the <strong>endomorphism ring</strong> $\\operatorname{End}(E)$. Because $1\\in\\Lambda$, such an $\\alpha$ is itself a point of $\\Lambda$, so $\\alpha=m+n\\tau$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "complex-multiplication-w1",
+          "slug": "multiplier-planes",
           "params": {
-            "widgetId": "cm-tau",
-            "title": "CM lattice viewer: drag $\\tau$ in the upper half-plane",
-            "hint": "$j(\\tau)$ updates live; CM points are flagged",
-            "bodyMarkup": "<div class=\"widget\" id=\"cm-tau\">\n<div class=\"hd\"><div class=\"ttl\">CM lattice viewer: drag $\\tau$ in the upper half-plane</div><div class=\"hint\">$j(\\tau)$ updates live; CM points are flagged</div></div>\n<svg id=\"cm-tau-svg\" viewBox=\"-180 0 360 240\" width=\"100%\" height=\"240\" style=\"touch-action:none;cursor:crosshair\"><title>Upper half plane lattice viewer with j-invariant readout</title></svg>\n<div class=\"row\" style=\"justify-content:space-between\">\n  <div class=\"readout\" id=\"cm-tau-out\" style=\"flex:1;margin-right:.5rem\"></div>\n  <button id=\"cm-tau-i\">$\\tau = i$</button>\n  <button id=\"cm-tau-rho\">$\\tau = \\rho$</button>\n  <button id=\"cm-tau-7\">$\\tau = (1+\\sqrt{-7})/2$</button>\n</div>\n<p class=\"small\">The $q$-expansion $j(\\tau) = 1/q + 744 + 196884 q + \\cdots$ with $q = e^{2\\pi i \\tau}$ is truncated to a few terms, so the readout is most accurate when $\\Im(\\tau) \\gtrsim 0.5$.</p>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('cm-tau-svg');\n  const out = document.getElementById('cm-tau-out');\n  const W = 360, H = 240, X0 = -180;\n  // viewBox: x in [-180,180] = Re(tau)*100 ish, y in [0,240] = -Im(tau)*100 (flipped)\n  // Map: pixel (px,py) <-> tau = ((px+180)/180 - 1, (240-py)/120)  giving Re in [-1,1], Im in [0,2]\n  function pxToTau(px, py){\n    const re = (px - 0)/120;\n    const im = (H - py)/120;\n    return [re, im];\n  }\n  function tauToPx(re, im){\n    return [re*120, H - im*120];\n  }\n  let tau = [0, 1.0];\n  // q-expansion of j(tau): 1/q + 744 + 196884 q + 21493760 q^2 + 864299970 q^3 + ...\n  // qCoeffs holds the q^1, q^2, ... coefficients (constant 744 is added separately above)\n  const qCoeffs = [196884, 21493760, 864299970, 20245856256];\n  function jApprox(re, im){\n    if(im < 0.05) return null;\n    // q = exp(2 pi i tau)\n    const a = -2*Math.PI*im;       // |q| = exp(-2 pi Im tau), arg q = 2 pi Re tau\n    const r = Math.exp(a);\n    const ang = 2*Math.PI*re;\n    // Sum 1/q + 744 + sum c_n q^n, n>=1\n    let re_sum = Math.cos(-ang)/r + 744;\n    let im_sum = Math.sin(-ang)/r;\n    for(let n=1;n<=qCoeffs.length;n++){\n      const cn = qCoeffs[n-1];\n      const rn = Math.pow(r, n);\n      re_sum += cn * rn * Math.cos(n*ang);\n      im_sum += cn * rn * Math.sin(n*ang);\n    }\n    return [re_sum, im_sum];\n  }\n  function nearCM(re, im){\n    // Detect CM by: does |tau|^2 = m and |2 Re(tau)| = n with m,n small integers?\n    const norm = re*re + im*im;\n    const trace = 2*re;\n    const nN = Math.round(norm);\n    const tN = Math.round(trace);\n    if(Math.abs(norm - nN) < 0.025 && Math.abs(trace - tN) < 0.025 && nN >= 1){\n      // tau is root of x^2 - tN x + nN = 0; disc = tN^2 - 4 nN\n      const D = tN*tN - 4*nN;\n      if(D < 0) return D;\n    }\n    return null;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes\n    svg.appendChild(SVG('line',{x1:X0,y1:H,x2:X0+W,y2:H,stroke:'var(--mute)','stroke-width':0.5}));\n    svg.appendChild(SVG('line',{x1:0,y1:0,x2:0,y2:H,stroke:'var(--mute)','stroke-width':0.5,'stroke-dasharray':'2,3'}));\n    // fundamental domain |tau|>=1, |Re tau|<=1/2\n    const fd = SVG('path',{\n      d:`M ${-60} ${H} L ${-60} ${tauToPx(-0.5, Math.sqrt(3)/2)[1]} A 120 120 0 0 1 ${60} ${tauToPx(0.5, Math.sqrt(3)/2)[1]} L ${60} ${H} Z`,\n      fill:'color-mix(in srgb, var(--yellow) 6%, transparent)', stroke:'var(--yellow)', 'stroke-width':0.6, 'stroke-dasharray':'3,2'\n    });\n    svg.appendChild(fd);\n    // Mark a few CM points\n    const cm = [\n      {re:0, im:1, lbl:'i'},\n      {re:-0.5, im:Math.sqrt(3)/2, lbl:'ρ'},\n      {re:0.5, im:Math.sqrt(7)/2, lbl:'(1+√-7)/2'}\n    ];\n    for(const p of cm){\n      const [px,py] = tauToPx(p.re, p.im);\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:3.5,fill:'var(--cyan)','fill-opacity':0.6}));\n    }\n    // Current tau\n    const [px,py] = tauToPx(tau[0], tau[1]);\n    svg.appendChild(SVG('circle',{cx:px,cy:py,r:6,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.5}));\n    const lbl = SVG('text',{x:px+9,y:py-9,'font-size':11,fill:'var(--ink)'});\n    lbl.textContent = `τ = ${tau[0].toFixed(3)} + ${tau[1].toFixed(3)}i`;\n    svg.appendChild(lbl);\n    // Readout\n    const j = jApprox(tau[0], tau[1]);\n    let msg;\n    if(!j){\n      msg = 'τ too close to real axis; j(τ) diverges as Im(τ) → 0.';\n    } else {\n      msg = `j(τ) ≈ ${j[0].toFixed(2)} + ${j[1].toFixed(2)}i`;\n      const D = nearCM(tau[0], tau[1]);\n      if(D !== null){\n        msg += `\\nCM point detected: τ generates Q(√${D}); End(E) ⊇ Z[τ].`;\n        msg += `\\nj(τ) is an algebraic integer.`;\n      } else {\n        msg += `\\nGeneric τ: End(E) = Z (no CM).`;\n      }\n    }\n    out.textContent = msg;\n  }\n  // pointer drag\n  let dragging = false;\n  svg.addEventListener('pointerdown', e=>{\n    dragging = true;\n    svg.setPointerCapture(e.pointerId);\n    handleMove(e);\n  });\n  svg.addEventListener('pointermove', e=>{ if(dragging) handleMove(e); });\n  svg.addEventListener('pointerup', e=>{ dragging=false; });\n  svg.addEventListener('pointercancel', e=>{ dragging=false; });\n  function handleMove(e){\n    const r = svg.getBoundingClientRect();\n    const xp = (e.clientX - r.left)/r.width * W + X0;\n    const yp = (e.clientY - r.top)/r.height * H;\n    const [re, im] = pxToTau(xp, yp);\n    if(im > 0.05 && im < 1.95){\n      tau = [Math.max(-1.5, Math.min(1.5, re)), im];\n      draw();\n    }\n  }\n  document.getElementById('cm-tau-i').addEventListener('click', ()=>{ tau=[0,1]; draw(); });\n  document.getElementById('cm-tau-rho').addEventListener('click', ()=>{ tau=[-0.5, Math.sqrt(3)/2]; draw(); });\n  document.getElementById('cm-tau-7').addEventListener('click', ()=>{ tau=[0.5, Math.sqrt(7)/2]; draw(); });\n  draw();\n})();\n</script>"
+            "widgetId": "w-cw-lattice",
+            "title": "Which multipliers respect the lattice?",
+            "hint": "choose $\\tau$ and $\\alpha=m+n\\tau$; gray: the lattice $\\Lambda$; large points: $\\alpha\\Lambda$, green if the point lies in $\\Lambda$ and pink if not; the index says how many times fewer points $\\alpha\\Lambda$ has",
+            "figure": "lattice",
+            "controls": "<div class=\"row\" id=\"cw-t\" role=\"group\" aria-label=\"The number tau\"><span class=\"small\">$\\tau^2=$</span><button type=\"button\" data-v=\"i\">$-1$</button><button type=\"button\" data-v=\"r\">$-2$</button><button type=\"button\" data-v=\"w\">$-\\tau-1$</button><button type=\"button\" data-v=\"e\">$-\\tau-\\frac32$</button><button type=\"button\" data-v=\"g\">$-\\sqrt[3]4$</button></div><div class=\"row\"><label for=\"cw-m\">$m$</label><input id=\"cw-m\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number m\"><span id=\"cw-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cw-n\">$n$</label><input id=\"cw-n\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number n\"><span id=\"cw-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "cm-tau"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The \"CM detection\" in the widget is heuristic — it spots small integer minimal polynomials. The honest statement is: $\\tau \\in \\mathbb{H}$ generates an imaginary quadratic field iff $\\tau$ is a quadratic irrationality, iff $E_\\tau = \\mathbb{C}/(\\mathbb{Z} + \\mathbb{Z}\\tau)$ has CM. Among the $2$-parameter family of lattices, the CM ones form a countable subset, but they are exactly the ones whose $j$-values land in $\\overline{\\mathbb{Q}}$.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> $\\operatorname{End}(E)$ is larger than $\\mathbb Z$ exactly if $a\\tau^2+b\\tau+c=0$ for whole numbers $a,b,c$ with $a\\ne0$. Then $\\operatorname{End}(E)$ is a subring of the <a href=\"./algebraic-number-theory.html\">whole numbers of the field</a> $K=\\mathbb Q(\\tau)$, and $E$ is said to have <strong>complex multiplication</strong> by this ring.</div>\n<p><strong>Proof.</strong> Let $\\alpha=m+n\\tau$ with $n\\ne0$ and $\\alpha\\Lambda\\subset\\Lambda$. Then $\\alpha\\tau=r+s\\tau$ with whole numbers $r,s$. This says $n\\tau^2+(m-s)\\tau-r=0$. So $\\tau$ satisfies such an equation. Conversely, from $a\\tau^2+b\\tau+c=0$ it follows that $a\\tau$ respects $\\Lambda$, because $a\\tau\\cdot\\tau=-b\\tau-c$. Finally, $\\alpha$ maps the basis $1,\\tau$ to $m+n\\tau$ and $r+s\\tau$. So $\\alpha$ is a zero of $x^2-(m+s)x+(ms-nr)$, and hence a whole number of the field $K$.</p>\n<p>The equation has no real zeros, so $K=\\mathbb Q(\\sqrt D)$ with a negative number $D$. Such a field is called imaginary quadratic.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#units\">Class group and units</a></li>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n    <li><a href=\"./elliptic-curves.html#j\">The j-invariant and isomorphism classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-class-poly\">Complex multiplication</a> · Hilbert class polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -45,7 +45,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#units\">Class group and units</a></li>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n    <li><a href=\"./elliptic-curves.html#j\">The j-invariant and isomorphism classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-class-poly\">Complex multiplication</a> · The Hilbert class polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -54,38 +74,47 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cm-class-poly\">\n<h2>2. The Hilbert class polynomial</h2>\n\n<p>Fix an imaginary quadratic field $K = \\mathbb{Q}(\\sqrt{D})$ with discriminant $d_K < 0$ and ring of integers $\\mathcal{O}_K$. There is a bijection</p>\n\n$$\\{\\text{ideal classes}\\,[\\mathfrak{a}]\\,\\text{of}\\,\\mathcal{O}_K\\} \\;\\longleftrightarrow\\; \\{\\text{isomorphism classes of}\\,E/\\mathbb{C}\\,\\text{with}\\,\\mathrm{End}(E) = \\mathcal{O}_K\\}, \\qquad [\\mathfrak{a}] \\longmapsto E_\\mathfrak{a} = \\mathbb{C}/\\mathfrak{a}.$$\n\n<p>The set on the right is finite of size $h_K$ (the <em>class number</em>). Their $j$-invariants $j(E_\\mathfrak{a})$ are conjugate algebraic integers; the polynomial they all share — the <em>Hilbert class polynomial</em> — is</p>\n\n$$H_K(X) \\;=\\; \\prod_{[\\mathfrak{a}]\\in\\mathrm{Cl}(\\mathcal{O}_K)} \\bigl(X - j(E_\\mathfrak{a})\\bigr) \\;\\in\\; \\mathbb{Z}[X].$$\n\n<p>That the coefficients are <em>rational integers</em> (rather than algebraic integers) is itself a theorem: $H_K$ is the minimal polynomial of $j(E_\\mathfrak{a})$ over $\\mathbb{Q}$, and Galois acts transitively on the set of $j$-values via the class group itself.</p>\n\n<h3>The Hilbert class field</h3>\n\n<p>Adjoining one root produces the <em>Hilbert class field</em> $H = K(j(E_\\mathcal{O_K}))$:</p>\n\n$$H \\;=\\; K\\bigl(j(E_\\mathfrak{a})\\bigr) \\;=\\; \\text{maximal unramified abelian extension of}\\,K.$$\n\n<p>Its Galois group $\\Gal(H/K) \\cong \\mathrm{Cl}(\\mathcal{O}_K)$ — the class group itself — and the splitting of primes $\\mathfrak{p}$ of $\\mathcal{O}_K$ in $H$ is governed by their image in the class group. This is the explicit class field theory of $K$: <em>the Hilbert class field is generated by a single $j$-value of a CM curve</em>. No abstract Frobenius gymnastics — just compute one transcendental function at one quadratic irrationality.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "cm-hcp",
-            "title": "Hilbert class polynomial explorer",
-            "hint": "pick a discriminant; see $h_K$, $H_K(X)$, and its roots",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cm-hcp-d",
-                "label": "discriminant $D$:",
-                "optionsHtml": "\n    <option value=\"-3\">−3 (h=1)</option>\n    <option value=\"-4\">−4 (h=1)</option>\n    <option value=\"-7\">−7 (h=1)</option>\n    <option value=\"-8\" selected>−8 (h=1)</option>\n    <option value=\"-11\">−11 (h=1)</option>\n    <option value=\"-15\">−15 (h=2)</option>\n    <option value=\"-20\">−20 (h=2)</option>\n    <option value=\"-23\">−23 (h=3)</option>\n    <option value=\"-24\">−24 (h=2)</option>\n    <option value=\"-31\">−31 (h=3)</option>\n    <option value=\"-71\">−71 (h=7)</option>\n  "
-              }
-            ],
-            "readout": {
-              "id": "cm-hcp-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sel = document.getElementById('cm-hcp-d');\n  const out = document.getElementById('cm-hcp-out');\n  // Hand-tabulated Hilbert class polynomials for small |D|.\n  // Source: standard CM tables (e.g. Cohen, GTM 138, §5.10).\n  const HCPdata = {\n    '-3':  {h:1, poly:'X', roots:'j = 0 (E: y^2 = x^3 + 1, CM by Z[ρ])'},\n    '-4':  {h:1, poly:'X − 1728', roots:'j = 1728 (E: y^2 = x^3 − x, CM by Z[i])'},\n    '-7':  {h:1, poly:'X + 3375', roots:'j = −3375 (CM by Z[(1+√−7)/2])'},\n    '-8':  {h:1, poly:'X − 8000', roots:'j = 8000 (CM by Z[√−2])'},\n    '-11': {h:1, poly:'X + 32768', roots:'j = −32768 (CM by Z[(1+√−11)/2])'},\n    '-15': {h:2, poly:'X² + 191025·X − 121287375', roots:'j = (−191025 ± 85995√5)/2; H = K(√5)'},\n    '-20': {h:2, poly:'X² − 1264000·X − 681472000', roots:'j ≈ 1.27·10⁶ or −538.4… ; quadratic over K'},\n    '-23': {h:3, poly:'X³ + 3491750·X² − 5151296875·X + 12771880859375', roots:'three real roots; H/K cyclic of order 3'},\n    '-24': {h:2, poly:'X² − 4834944·X + 14670139392', roots:'two roots in H = K(√3)'},\n    '-31': {h:3, poly:'X³ + 39491307·X² − 58682638134·X + 1566028350940383', roots:'cubic; H/K cyclic of order 3'},\n    '-71': {h:7, poly:'X⁷ + 313645809715·X⁶ + … (degree-7, integer coeffs)', roots:'seven roots; H/K cyclic of order 7'}\n  };\n  function upd(){\n    const D = sel.value;\n    const r = HCPdata[D];\n    if(!r){ out.textContent = 'No data'; return; }\n    let msg = `D = ${D}     class number h_K = ${r.h}\\n`;\n    msg += `H_K(X) = ${r.poly}\\n`;\n    msg += `\\nRoots: ${r.roots}\\n`;\n    msg += `\\nDeg H_K = h_K = ${r.h} = [H : K], where H is the Hilbert class field of K = Q(√${D < 0 ? D : ''}).`;\n    out.textContent = msg;\n  }\n  sel.addEventListener('change', upd);\n  upd();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "The class numbers ramp up quickly: $h(-71)=7$, $h(-103)=5$, etc. For $h=1$ the polynomial $H_K$ is linear — there is only one CM curve up to isomorphism, and its $j$-invariant is rational. For $h \\ge 2$, $j(E_\\mathfrak{a}) \\notin \\mathbb{Q}$ but generates the Hilbert class field $H/K$ of degree $h$."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "cm-hcp"
+          "html": "<section id=\"cm-class-poly\">\n<h2>2. Finitely many curves for each field</h2>\n<p>Fix an imaginary quadratic field $K$ and let $\\mathcal O_K$ be the ring of all its whole numbers. How many curves have exactly this ring as $\\operatorname{End}(E)$?</p>\n<p>We count lattices up to stretching and rotation, since $\\Lambda$ and $c\\Lambda$ give the same curve. Each class contains one $\\tau$ in the region $|\\tau|\\ge1,\\ |\\operatorname{Re}\\tau|\\le\\frac12$, if we count opposite points on its edge only once. If $a\\tau^2+b\\tau+c=0$ with coprime numbers $a\\gt0,b,c$, the lattice has $\\operatorname{End}(E)=\\mathcal O_K$ exactly if $b^2-4ac=D$, where $D$ is the <a href=\"./algebraic-number-theory.html\">discriminant</a> of $K$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The number-theoretic punchline: <em>every unramified abelian extension of $K$ is built from $j$-values of CM curves with $\\mathrm{End}(E) = \\mathcal{O}_K$.</em> Ramified abelian extensions need torsion data too — that's the next topic but one.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "multiplier-planes",
+          "params": {
+            "widgetId": "w-cw-classes",
+            "title": "How many different lattices are there?",
+            "hint": "choose the discriminant $D$ of a field; yellow: the points $\\tau$ with $a\\tau^2+b\\tau+c=0$ and $b^2-4ac=D$; the height is drawn smaller than the width",
+            "figure": "classes",
+            "controls": "<div class=\"row\"><label for=\"cw-d\">$D$</label><input id=\"cw-d\" type=\"range\" min=\"0\" max=\"51\" step=\"1\" value=\"5\" aria-label=\"The discriminant D\"><span id=\"cw-d-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The lattices are, up to stretching, the ideals of $\\mathcal O_K$. So their number is the <a href=\"./class-field-theory.html#cls\">class number</a> $h_K$.</p>\n<p>Each curve has a number $j(E)$, and two curves over $\\mathbb C$ are isomorphic exactly if their $j$ agree. If we apply a field automorphism of $\\mathbb C$ to the coefficients of $E$, the ring $\\operatorname{End}(E)$ does not change. So $j(E)$ can go only to one of $h_K$ numbers. Hence $j(E)$ is a zero of a polynomial with rational coefficients. More is true:</p>\n<div class=\"ok\"><strong>Theorem (Leopold Kronecker, Heinrich Weber).</strong> Let $j_1,\\dots,j_h$ be the numbers $j$ of the $h=h_K$ curves. The polynomial $H_K(x)=(x-j_1)\\cdots(x-j_h)$ has whole coefficients and cannot be factored over $K$. The field $H=K(j_1)$ is the largest extension of $K$ that is abelian and ramified nowhere. It is called the <a href=\"./class-field-theory.html#hcf\">Hilbert class field</a> of $K$.</div>\n<p>If $h_K=1$, then $j$ is a whole number. For example, $j=1728$ for the square lattice and $j=0$ for the lattice with a rotation by $60^\\circ$. For $D=-15$ there are two lattices, and <p style=\"text-align:center\">$\\displaystyle H_K(x)=x^2+191025\\,x-121287375 .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cm-class-poly",
+          "html": "<div class=\"quiz\" data-concept=\"cm-class-poly\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -96,13 +125,12 @@
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-heegner\">Complex multiplication</a> · Heegner points on modular curves</div>\n    <div><a href=\"./complex-multiplication.html#cm-main-theorem\">Complex multiplication</a> · Main theorem of complex multiplication</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "cm-class-poly",
-          "html": "<div class=\"quiz\" data-concept=\"cm-class-poly\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -111,51 +139,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cm-heegner\">\n<h2>3. Heegner points on modular curves</h2>\n\n<p>The modular curve $X_0(N)$ parametrizes pairs $(E, C)$ where $E$ is an elliptic curve and $C \\subset E$ is a cyclic subgroup of order $N$. Its $\\mathbb{C}$-points are $\\Gamma_0(N) \\backslash \\mathbb{H}^*$, and special points on it are the cusps and the <em>Heegner points</em>. The coordinates of a Heegner point in general do not lie in $\\mathbb{Q}$, but in the Hilbert class field of an imaginary quadratic field.</p>\n\n<p>A <em>Heegner point</em> on $X_0(N)$ for an imaginary quadratic $K = \\mathbb{Q}(\\sqrt{D})$ is a pair $(E, C)$ such that <em>both</em> $E$ and $E/C$ have CM by the same order $\\mathcal{O}_K$. Equivalently, $\\tau \\in \\mathbb{H}$ satisfies a primitive integer quadratic with $\\Gamma_0(N)$-equivalent $\\tau$ and $N\\tau$ both lying on the CM locus of $K$.</p>\n\n<p>Such points exist exactly if $\\mathcal{O}_K$ has an ideal $\\mathfrak{n}$ with $\\mathcal{O}_K/\\mathfrak{n} \\cong \\mathbb{Z}/N$. This holds if $K$ satisfies the <em>Heegner hypothesis</em>: every prime $p \\mid N$ splits in $K$. The hypothesis is sufficient but not necessary: for $N = 11$ and $D = -11$ there is a Heegner point although $11$ is ramified. The Heegner points are</p>\n\n$$\\{(\\mathbb{C}/\\mathfrak{a},\\,\\mathfrak{a}\\mathfrak{n}^{-1}/\\mathfrak{a}) : [\\mathfrak{a}] \\in \\mathrm{Cl}(\\mathcal{O}_K),\\,\\mathfrak{n} \\subset \\mathcal{O}_K\\,\\text{with}\\,\\mathcal{O}_K/\\mathfrak{n} \\cong \\mathbb{Z}/N\\}.$$\n\n<h3>Why they matter for BSD</h3>\n\n<p>Now suppose $E/\\mathbb{Q}$ is a modular elliptic curve of conductor $N$ with modular parametrization $\\varphi : X_0(N) \\to E$. Push a Heegner point $P_K \\in X_0(N)(H)$ (where $H$ is the Hilbert class field of $K$) through $\\varphi$, and trace down to $E(K)$:</p>\n\n$$y_K \\;=\\; \\mathrm{Tr}_{H/K}\\,\\varphi(P_K) \\;\\in\\; E(K).$$\n\n<p>The <em>Gross–Zagier formula</em> (1986) asserts that the Néron–Tate height $\\hat h(y_K)$ equals an explicit positive multiple of $L'(E/K, 1)$. So:</p>\n\n$$L'(E/K, 1) \\ne 0 \\;\\Longleftrightarrow\\; y_K\\,\\text{is non-torsion} \\;\\Longrightarrow\\; \\mathrm{rank}\\,E(K) \\ge 1.$$\n\n<p>Combined with Kolyvagin's Euler-system argument, this proves BSD when $\\mathrm{ord}_{s=1} L(E/K, s) \\le 1$: from a single Heegner point, one constructs the entire rational-points group up to finite index.</p>\n\n"
+          "html": "<section id=\"cm-heegner\">\n<h2>3. Special points on modular curves</h2>\n<p>A point of the <a href=\"./modular-curves.html#y0-x0\">modular curve</a> $X_0(N)$, if it is not a cusp, is a pair: an elliptic curve $E$ with a cyclic subgroup $C$ of $N$ elements. In other words, it is a map $E\\to E'=E/C$. A <strong>Heegner point</strong> is such a pair for which $E$ and $E'$ both have the same ring $\\mathcal O_K$. Which $N$ have one?</p>\n<p>If $E=\\mathbb C/\\mathfrak a$, then $E'=\\mathbb C/\\mathfrak a\\mathfrak n^{-1}$ with an ideal $\\mathfrak n$ for which $\\mathcal O_K/\\mathfrak n$ is cyclic with $N$ elements. If $N$ and $D$ have no common factor, these ideals correspond to the solutions of <p style=\"text-align:center\">$\\displaystyle b^2\\equiv D\\pmod{4N},\\qquad b\\ \\text{modulo}\\ 2N.$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "multiplier-planes",
           "params": {
-            "widgetId": "cm-heegner-w",
-            "title": "Heegner-point construction on $X_0(N)$",
-            "hint": "pick $N$ and $K$; see Heegner hypothesis check + how many Heegner points",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cm-heeg-N",
-                "label": "level $N$:",
-                "optionsHtml": "\n    <option value=\"11\">11</option>\n    <option value=\"14\">14</option>\n    <option value=\"17\">17</option>\n    <option value=\"19\">19</option>\n    <option value=\"37\" selected>37</option>\n    <option value=\"43\">43</option>\n  "
-              },
-              {
-                "type": "select",
-                "id": "cm-heeg-D",
-                "label": "disc $D$ of $K$:",
-                "optionsHtml": "\n    <option value=\"-3\">−3</option>\n    <option value=\"-4\">−4</option>\n    <option value=\"-7\" selected>−7</option>\n    <option value=\"-8\">−8</option>\n    <option value=\"-11\">−11</option>\n    <option value=\"-15\">−15</option>\n    <option value=\"-23\">−23</option>\n    <option value=\"-31\">−31</option>\n  "
-              }
-            ],
-            "readout": {
-              "id": "cm-heeg-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const N = document.getElementById('cm-heeg-N');\n  const D = document.getElementById('cm-heeg-D');\n  const out = document.getElementById('cm-heeg-out');\n  // Class numbers for our test discriminants\n  const hData = {'-3':1,'-4':1,'-7':1,'-8':1,'-11':1,'-15':2,'-23':3,'-31':3};\n  function legendre(a, p){\n    if(p === 2) return null;\n    // (a / p) for odd prime p, a integer. Naive Euler criterion.\n    if(p === 2) return null; // caller must handle p=2 (Hensel-style D mod 8 test)\n    a = ((a % p) + p) % p;\n    if(a === 0) return 0;\n    const r = modPow(a, (p-1)/2, p);\n    return r === 1 ? 1 : -1;\n  }\n  function modPow(b, e, m){\n    let r = 1n;\n    b = BigInt(b); e = BigInt(e); m = BigInt(m);\n    b %= m;\n    while(e > 0n){\n      if(e & 1n) r = (r*b) % m;\n      e >>= 1n;\n      b = (b*b) % m;\n    }\n    return Number(r);\n  }\n  function primeFactors(n){\n    const out = [];\n    for(let p=2; p*p<=n; p++){\n      if(n%p===0){ out.push(p); while(n%p===0) n/=p; }\n    }\n    if(n>1) out.push(n);\n    return out;\n  }\n  function splitsIn(p, d){\n    // p splits in Q(√d) iff d is a nonzero QR mod p (for odd p, p∤d)\n    if(p === 2){\n      // 2 splits in Q(√d) iff d ≡ 1 (mod 8)\n      const dmod = ((d % 8) + 8) % 8;\n      return dmod % 2 === 0 ? null : dmod === 1;\n    }\n    if(d % p === 0) return null; // ramifies\n    return legendre(d, p) === 1;\n  }\n  function upd(){\n    const Nv = +N.value, Dv = +D.value;\n    const ps = primeFactors(Nv);\n    let allSplit = true;\n    let breakdown = '';\n    for(const p of ps){\n      const r = splitsIn(p, Dv);\n      const tag = r === true ? 'splits' : (r === false ? 'inert' : 'ramifies');\n      breakdown += `  p = ${p}: ${tag}\\n`;\n      if(r !== true) allSplit = false;\n    }\n    let msg = `K = Q(√${Dv}),  N = ${Nv}\\n`;\n    msg += `Primes of N: ${ps.join(', ')}\\n`;\n    msg += breakdown;\n    if(allSplit){\n      const h = hData[Dv] || '?';\n      msg += `\\n✓ Heegner hypothesis satisfied. Number of Heegner points (mod Γ_0(N))\\n   = h_K · 2^{ω(N)} = ${h} · 2^${ps.length}.`;\n      msg += `\\nThe Heegner point P_K ∈ X_0(N)(H) maps to a candidate non-torsion point\\nin E(K) for any modular E/Q of conductor N.`;\n    } else {\n      const none = ps.some((p) => splitsIn(p, Dv) === false || (splitsIn(p, Dv) !== true && Nv % (p * p) === 0));\n      msg += `\\n✗ Heegner hypothesis fails: at least one prime p | N is inert or ramifies in K.\\n` + (none ? `There is no ideal n with O_K/n ≅ Z/N, so there are no such points.` : `The other primes split, and N contains the ramified ones only once:\\nthere are still Heegner points.`);\n    }\n    out.textContent = msg;\n  }\n  N.addEventListener('change', upd);\n  D.addEventListener('change', upd);\n  upd();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-cw-heegner",
+            "title": "When does the number D have a root?",
+            "hint": "choose $D$ and $N$; circle: the numbers $b$ modulo $2N$; yellow: the solutions; a prime $p$ splits if $D$ has a root modulo $4p$",
+            "figure": "heegner",
+            "controls": "<div class=\"row\" id=\"cw-k\" role=\"group\" aria-label=\"The discriminant D\"><span class=\"small\">$D=$</span><button type=\"button\" data-v=\"3\">$-3$</button><button type=\"button\" data-v=\"4\">$-4$</button><button type=\"button\" data-v=\"7\">$-7$</button><button type=\"button\" data-v=\"8\">$-8$</button><button type=\"button\" data-v=\"11\">$-11$</button></div><div class=\"row\"><label for=\"cw-l\">$N$</label><input id=\"cw-l\" type=\"range\" min=\"2\" max=\"30\" step=\"1\" value=\"5\" aria-label=\"The number N\"><span id=\"cw-l-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "cm-heegner-w"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The widget computes whether the Heegner hypothesis is satisfied and counts the Heegner points modulo $\\Gamma_0(N)$. For $N$ prime and split in $K$, the count is $2h_K$: there are two ideals $\\mathfrak{n}$ of norm $N$, and $h_K$ classes $[\\mathfrak{a}]$ for each. The stem of the Gross–Zagier–Kolyvagin theorem is that <em>every</em> entry yielding \"Heegner hypothesis satisfied\" gives a candidate proof of BSD for the corresponding modular elliptic curve, conditional only on $L'(E/K, 1) \\ne 0$ — which one can check numerically from the $L$-series.</p>\n\n"
+          "html": "<p>So there is a Heegner point exactly if every prime $p$ that divides $N$ splits in $K$, that is, $p\\mathcal O_K$ is a product of two different prime ideals. (We still assume that $N$ and $D$ have no common factor.) Then there are $2^k$ ideals $\\mathfrak n$, where $k$ is the number of these primes, and $h_K\\cdot2^k$ Heegner points. All of them have coordinates in the Hilbert class field $H$.</p>\n<p><strong>Why are they useful?</strong> Let $E$ be an elliptic curve over $\\mathbb Q$ with conductor $N$. By the <a href=\"./modularity-and-flt.html\">modularity theorem</a> there is a map $X_0(N)\\to E$. It sends a Heegner point to a point of $E$ over $H$. We add up its $h_K$ conjugates and get a point $y_K$ of $E$ over $K$.</p>\n<div class=\"ok\"><strong>Theorem (Benedict Gross and Don Zagier 1986; Victor Kolyvagin).</strong> The <a href=\"./heights-arithmetic-geometry.html\">height</a> of $y_K$ is $L'(E/K,1)$ times a positive number. If $y_K$ has infinite order, the group $E(K)$ has rank $1$.</div>\n<p>This is the basis for much of what is known on the <a href=\"./bsd.html#bsd-rank-equality\">conjecture of Birch and Swinnerton-Dyer</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-curves.html#heegner\">Heegner points and CM</a></li>\n    <li><a href=\"./modular-curves.html#y0-x0\">Y0(N), X0(N), and the cusps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-applications\">Complex multiplication</a> · Applications: Heegner numbers, Gross–Zagier, Stark</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -164,7 +175,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-curves.html#heegner\">Heegner points and CM</a></li>\n    <li><a href=\"./modular-curves.html#y0-x0\">Y0(N), X0(N), and the cusps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-applications\">Complex multiplication</a> · Imaginary quadratic fields with class number one</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -173,53 +204,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cm-main-theorem\">\n<h2>4. The main theorem of complex multiplication</h2>\n\n<p>Class field theory describes abelian extensions of any number field abstractly via the idele class group. For imaginary quadratic $K$ the description becomes <em>explicit</em> — one can write down generators in terms of CM data. This is the content of the main theorem of complex multiplication.</p>\n\n<p><strong>Theorem (Shimura–Taniyama, sharpened from Kronecker, Weber, Hasse).</strong> Let $E/\\mathbb{C}$ be an elliptic curve with CM by $\\mathcal{O}_K$ (so $j(E) \\in H$, the Hilbert class field of $K$), and let $\\mathfrak{f}$ be an ideal of $\\mathcal{O}_K$. Then</p>\n\n$$K(\\mathfrak{f}) \\;=\\; K\\bigl(j(E),\\, h(E[\\mathfrak{f}])\\bigr)$$\n\n<p>where $K(\\mathfrak{f})$ is the <em>ray class field</em> of conductor $\\mathfrak{f}$, and $h$ is the Weber function (essentially the $x$-coordinate, normalized to be Galois-invariant under automorphisms of $E$). The Galois action of $\\sigma_\\mathfrak{a} = (\\mathfrak{a}, K(\\mathfrak{f})/K) \\in \\Gal(K(\\mathfrak{f})/K)$ via Artin reciprocity is</p>\n\n$$\\sigma_\\mathfrak{a} \\cdot j(\\mathbb{C}/\\mathfrak{b}) \\;=\\; j(\\mathbb{C}/\\mathfrak{a}^{-1}\\mathfrak{b}), \\qquad \\sigma_\\mathfrak{a} \\cdot P \\;=\\; \\mathfrak{a}^{-1} \\cdot P\\,\\,(P \\in E[\\mathfrak{f}]).$$\n\n<h3>Reading the formula</h3>\n\n<p>Two parallel facts: ideals act on $j$-values by translation in the class group, and on torsion points by ideal multiplication (using the natural $\\mathcal{O}_K$-module structure on $E[\\mathfrak{f}] \\cong \\mathcal{O}_K/\\mathfrak{f}$). The first generates $H/K$; the second extends to ray class fields. So:</p>\n\n<ul>\n<li>$j$-values give the unramified abelian extension (Hilbert class field).</li>\n<li>$x$-coordinates of $\\mathfrak{f}$-torsion give ramified abelian extensions of conductor $\\mathfrak{f}$.</li>\n<li>Together they exhaust the maximal abelian extension $K^{\\mathrm{ab}}/K$.</li>\n</ul>\n\n"
+          "html": "<section id=\"cm-main-theorem\">\n<h2>4. Primes move lattices</h2>\n<p>The Hilbert class field $H$ has a Galois group over $K$ with $h_K$ elements. What does this group do with the numbers $j$?</p>\n<p>Take $D=-23$ with its three lattices. The field $H$ is also generated by the zeros of $t^3-t-1$. For a prime $p\\ne23$ we ask how many zeros this polynomial has modulo $p$. A prime $p$ that splits in $K$ is a value of one of the forms $x^2+xy+6y^2$ and $2x^2+xy+3y^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "multiplier-planes",
           "params": {
-            "widgetId": "cm-frob",
-            "title": "Frobenius–Artin dictionary",
-            "hint": "pick a prime $\\mathfrak{p}$ of $K$; see its action on $j$ and on torsion",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cm-frob-K",
-                "label": "field $K$:",
-                "optionsHtml": "\n    <option value=\"-15\" selected>$\\mathbb{Q}(\\sqrt{-15})$ (h=2)</option>\n    <option value=\"-23\">$\\mathbb{Q}(\\sqrt{-23})$ (h=3)</option>\n    <option value=\"-31\">$\\mathbb{Q}(\\sqrt{-31})$ (h=3)</option>\n  "
-              },
-              {
-                "type": "numinput",
-                "id": "cm-frob-p",
-                "label": "prime $p$:",
-                "inputHtml": "<input type=\"number\" id=\"cm-frob-p\" value=\"2\" min=\"2\" max=\"97\" style=\"width:70px\">",
-                "format": "separate"
-              }
-            ],
-            "readout": {
-              "id": "cm-frob-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const Ksel = document.getElementById('cm-frob-K');\n  const psel = document.getElementById('cm-frob-p');\n  const out = document.getElementById('cm-frob-out');\n  function isPrime(n){\n    if(n<2) return false;\n    if(n<4) return true;\n    if(n%2===0) return false;\n    for(let i=3; i*i<=n; i+=2) if(n%i===0) return false;\n    return true;\n  }\n  function modPow(b, e, m){\n    let r = 1n;\n    b = BigInt(b); e = BigInt(e); m = BigInt(m);\n    b %= m;\n    while(e > 0n){\n      if(e & 1n) r = (r*b) % m;\n      e >>= 1n;\n      b = (b*b) % m;\n    }\n    return Number(r);\n  }\n  function legendre(a, p){\n    if(p === 2) return null;\n    if(p === 2) return null; // caller must handle p=2 separately (this widget does)\n    a = ((a%p)+p)%p;\n    if(a===0) return 0;\n    return modPow(a, (p-1)/2, p) === 1 ? 1 : -1;\n  }\n  function classData(D){\n    if(D === -15) return {h:2, name:'Q(√-15)', principal: '[(1)]', nonprincipal:'[𝔮] generates Cl, 𝔮² = (1)'};\n    if(D === -23) return {h:3, name:'Q(√-23)', principal: '[(1)]', nonprincipal:'[𝔮] generates Cl ≅ Z/3'};\n    if(D === -31) return {h:3, name:'Q(√-31)', principal: '[(1)]', nonprincipal:'[𝔮] generates Cl ≅ Z/3'};\n    return null;\n  }\n  function upd(){\n    const D = +Ksel.value;\n    const p = +psel.value;\n    const data = classData(D);\n    if(!isPrime(p)){\n      out.textContent = `${p} is not prime. Pick a prime ≤ 97.`;\n      return;\n    }\n    let msg = `K = ${data.name},  h_K = ${data.h}\\np = ${p}\\n`;\n    if(D % p === 0){\n      msg += `\\n• ${p} ramifies in K (since ${p} | disc).\\n  Frobenius element σ_𝔭 has order 2 in Gal(K/Q), trivial on H/K only if 𝔭² = (p) is principal.`;\n    } else {\n      const leg = legendre(D, p);\n      if(p === 2){\n        const dmod8 = ((D % 8) + 8) % 8;\n        const split = dmod8 === 1;\n        msg += `\\n• ${p} ${split ? 'splits' : 'inert'} in K (D ≡ ${dmod8} mod 8).`;\n        if(split){\n          msg += `\\n  (p) = 𝔭·𝔭̄.  σ_𝔭 acts on j by 𝔭 → 𝔭⁻¹·(·) in Cl(O_K).`;\n        } else {\n          msg += `\\n  (p) = (p) is inert. σ_(p) trivial on H/K (principal).`;\n        }\n      } else if(leg === 1){\n        msg += `\\n• ${p} splits in K (Legendre (D/p) = +1).\\n  (p) = 𝔭·𝔭̄.  Class of 𝔭 in Cl(O_K) determines σ_𝔭.\\n  Action on j: σ_𝔭(j(E_𝔞)) = j(E_{𝔭⁻¹𝔞}).`;\n      } else {\n        msg += `\\n• ${p} inert in K (Legendre (D/p) = −1).\\n  (p) is prime in O_K, [𝔭] = [(p)] = trivial in Cl.\\n  σ_𝔭 acts trivially on H but acts on torsion via Artin reciprocity at conductor 𝔭.`;\n      }\n    }\n    msg += `\\n\\n${data.nonprincipal}.`;\n    out.textContent = msg;\n  }\n  Ksel.addEventListener('change', upd);\n  psel.addEventListener('input', upd);\n  upd();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "For $p$ split in $K$, one gets $\\mathfrak{p}\\bar{\\mathfrak{p}} = (p)$. The class $[\\mathfrak{p}] \\in \\mathrm{Cl}(\\mathcal{O}_K)$ determines $\\sigma_{\\mathfrak{p}}$ acting on $j(E_\\mathfrak{a}) \\mapsto j(E_{\\mathfrak{p}^{-1}\\mathfrak{a}})$. For $p$ inert, $\\mathfrak{p} = (p)$ is principal, so $\\sigma_\\mathfrak{p}$ is trivial on $H$ but non-trivial on extensions involving torsion."
+            "widgetId": "w-cw-split",
+            "title": "Which primes make the equation split?",
+            "hint": "choose a prime $p$; the curve shows where the form has the value $p$; large points: whole solutions; the zeros of $t^3-t-1$ are counted modulo $p$",
+            "figure": "split",
+            "controls": "<div class=\"row\"><label for=\"cw-p\">$p$</label><input id=\"cw-p\" type=\"range\" min=\"0\" max=\"44\" step=\"1\" value=\"2\" aria-label=\"The prime p\"><span id=\"cw-p-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "cm-frob"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The bridge being made here: <em>analytic data</em> (a CM curve, its $j$-invariant, its torsion points) realizes <em>Galois-theoretic data</em> (generators of $K^{\\mathrm{ab}}$, with Frobenius acting through ideal multiplication). This is what \"explicit class field theory for imaginary quadratic fields\" means, and why CM is the cleanest case — the analogue for general number fields is Hilbert's 12th problem and is still open.</p>\n\n"
+          "html": "<p>A prime ideal $\\mathfrak p$ of $K$ acts on lattices: it sends $\\mathfrak a$ to $\\mathfrak p^{-1}\\mathfrak a$. If $\\mathfrak p$ is generated by one number, this only stretches and rotates the lattice, so the curve stays the same.</p>\n<div class=\"ok\"><strong>Main theorem, first part.</strong> The Frobenius $\\sigma_{\\mathfrak p}$ of $H$ over $K$ satisfies $\\sigma_{\\mathfrak p}\\bigl(j(\\mathfrak a)\\bigr)=j(\\mathfrak p^{-1}\\mathfrak a)$. So the Galois group of $H$ over $K$ is the <a href=\"./class-field-theory.html#artin\">class group</a>, and we see its action.</div>\n<p>In the example, the form $x^2+xy+6y^2$ is the norm of a number in $\\mathcal O_K$. So $p=x^2+xy+6y^2$ means that $\\mathfrak p$ is generated by one number, the Frobenius does nothing, and the polynomial has all its zeros modulo $p$. For $2x^2+xy+3y^2$ the Frobenius permutes the three zeros in a circle.</p>\n<p>To get larger abelian extensions we use torsion points, that is, points $P$ of $E$ with $\\alpha P=0$ for all $\\alpha$ in an ideal $\\mathfrak f$.</p>\n<div class=\"ok\"><strong>Main theorem, second part.</strong> Let $E$ have complex multiplication by $\\mathcal O_K$ and be defined over $H$. The field <p style=\"text-align:center\">$\\displaystyle K\\bigl(j(E),\\,w(P)\\ \\text{for all }P\\in E[\\mathfrak f]\\bigr)$</p> is the <a href=\"./class-field-theory.html#ray\">ray class field</a> of $K$ for $\\mathfrak f$. Here $w$ is the coordinate $x$ of a Weierstrass equation over $H$. For $j=1728$ we take $x^2$ in its place, and for $j=0$ we take $x^3$.</div>\n<p>Every abelian extension of $K$ lies in such a field. So all of them are generated by values of two functions, $j$ and $w$. Over $\\mathbb Q$ the roots of unity play this role: by the theorem of Kronecker and Weber every abelian extension of $\\mathbb Q$ lies in a field $\\mathbb Q(e^{2\\pi i/n})$. Kronecker called this his dearest dream of youth. Hilbert’s twelfth problem asks for such functions for every number field.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./class-field-theory.html#artin\">Artin reciprocity map</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-abelian\">Complex multiplication</a> · CM abelian varieties (Shimura–Taniyama)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -228,7 +240,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./class-field-theory.html#artin\">Artin reciprocity map</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-abelian\">Complex multiplication</a> · CM types and abelian varieties</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -237,37 +269,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cm-abelian\">\n<h2>5. CM abelian varieties (Shimura–Taniyama)</h2>\n\n<p>Generalizing from CM elliptic curves to higher dimension: an <em>abelian variety</em> $A$ of dimension $g$ has CM by a number field $L$ of degree $2g$ if $L \\hookrightarrow \\mathrm{End}^0(A) := \\mathrm{End}(A) \\otimes \\mathbb{Q}$ as a maximal commutative subalgebra. The field $L$ — called a <em>CM field</em> — must be a totally imaginary quadratic extension of a totally real field $L_0$ (so $[L:\\mathbb{Q}] = 2g$, $[L_0:\\mathbb{Q}] = g$).</p>\n\n<p>The CM type is the choice of $g$ embeddings $\\Phi = \\{\\varphi_1, \\ldots, \\varphi_g\\} \\subset \\Hom(L, \\mathbb{C})$ such that $\\Phi \\sqcup \\bar\\Phi = \\Hom(L, \\mathbb{C})$ — a way to pick out which half of the embeddings to use to realise $A$ as $\\mathbb{C}^g/\\Phi(\\mathcal{O}_L)$.</p>\n\n<h3>The reflex field and the Shimura–Taniyama formula</h3>\n\n<p>Each CM type $(L, \\Phi)$ has a <em>reflex field</em> $L^* \\subset \\overline{\\mathbb{Q}}$, the field generated by the elementary <a href=\"./algebraic-combinatorics.html#symmetric\" data-auto-inline-link=\"1\" data-concept-id=\"ac-symmetric-functions\" data-blurb=\"A symmetric polynomial does not change when its variables are exchanged. Each one is a polynomial in the elementary ones $e_1,\\dots,e_n$. Newton’s identities connect these with the power sums $p_k$.\">symmetric functions</a> of $\\{\\varphi_i(\\alpha)\\}$ as $\\alpha$ ranges over $L$. The reflex defines an \"inverse\" CM type $(L^*, \\Phi^*)$. The main theorem (Shimura–Taniyama 1961) says that if $A$ has CM type $(L,\\Phi)$ over $\\bar{\\mathbb{Q}}$, then $A$ is defined over an explicit number field, and Frobenius at a prime $\\mathfrak{p}$ of $L^*$ acts on $A$ via</p>\n\n$$\\mathrm{Frob}_\\mathfrak{p} \\;=\\; \\prod_{\\varphi^* \\in \\Phi^*} \\varphi^*(\\mathfrak{p})$$\n\n<p>(viewed as an ideal of $L$ via the reflex norm). This recovers all of CM elliptic curve theory when $g = 1, L = K$ imaginary quadratic, $\\Phi = \\{\\mathrm{id}\\}$, $L^* = K$. The formula is the bridge from Galois representations of CM abelian varieties to algebraic Hecke characters of the reflex field.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "cm-cmtype",
-            "title": "CM type explorer",
-            "hint": "pick a CM field; see its reflex field and CM types",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cm-cmtype-L",
-                "label": "CM field $L$:",
-                "optionsHtml": "\n    <option value=\"i\">$L = \\mathbb{Q}(i)$, $g=1$</option>\n    <option value=\"rho\">$L = \\mathbb{Q}(\\rho)$, $g=1$</option>\n    <option value=\"cyc5\" selected>$L = \\mathbb{Q}(\\zeta_5)$, $g=2$</option>\n    <option value=\"cyc7\">$L = \\mathbb{Q}(\\zeta_7)$, $g=3$</option>\n    <option value=\"biquad\">$L = \\mathbb{Q}(\\sqrt{-2}, \\sqrt{-7})$, $g=2$</option>\n  "
-              }
-            ],
-            "readout": {
-              "id": "cm-cmtype-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sel = document.getElementById('cm-cmtype-L');\n  const out = document.getElementById('cm-cmtype-out');\n  const tbl = {\n    i:    {g:1, L:'Q(i)',          L0:'Q',          reflex:'Q(i)',      types:'1 type up to conjugation: Φ = {id}', summary:'Standard CM elliptic curve E = C/Z[i], j(E) = 1728.'},\n    rho:  {g:1, L:'Q(ρ) = Q(√-3)', L0:'Q',          reflex:'Q(ρ)',      types:'1 type up to conjugation: Φ = {id}', summary:'CM elliptic curve E = C/Z[ρ], j(E) = 0.'},\n    cyc5: {g:2, L:'Q(ζ₅)',         L0:'Q(√5)',      reflex:'Q(ζ₅)',     types:'2 inequivalent types: Φ = {id, σ²} or {id, σ}', summary:'Jacobian of y² = x⁵ − 1 has CM by Z[ζ₅] over Q(√5).'},\n    cyc7: {g:3, L:'Q(ζ₇)',         L0:'Q(ζ₇ + ζ₇⁻¹)', reflex:'Q(ζ₇)',  types:'3 types up to conjugation', summary:'Jacobian of y² = x⁷ − 1; the totally real subfield Q(ζ₇)⁺ is cubic.'},\n    biquad:{g:2, L:'Q(√-2,√-7)',   L0:'Q(√14)',     reflex:'Q(√-2,√-7)',types:'2 types: pair embeddings agree on √-2 or √-7', summary:'Biquadratic CM type — abelian surface with End⁰ = L, simple over Q.'}\n  };\n  function upd(){\n    const k = sel.value;\n    const r = tbl[k];\n    let msg = `L = ${r.L}\\n`;\n    msg += `dim A = g = ${r.g},   [L : Q] = ${2*r.g}\\n`;\n    msg += `Maximal totally real subfield L₀ = ${r.L0}\\n`;\n    msg += `Reflex field L* = ${r.reflex}\\n`;\n    msg += `\\n${r.types}\\n\\n${r.summary}\\n`;\n    msg += `\\nShimura–Taniyama: Frob_𝔭 acts on A via N_{Φ*}(𝔭),\\nthe reflex norm of 𝔭 in L*.`;\n    out.textContent = msg;\n  }\n  sel.addEventListener('change', upd);\n  upd();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "cm-cmtype"
+          "html": "<section id=\"cm-abelian\">\n<h2>5. More dimensions</h2>\n<p>An <a href=\"./abelian-varieties.html\">abelian variety</a> of dimension $g$ is $A=\\mathbb C^g/\\Lambda$, where $\\Lambda$ has rank $2g$. How large can a field of multipliers be now? It can have the degree $2g$ over $\\mathbb Q$ and no more.</p>\n<p>If $A$ contains no smaller abelian variety except $0$, such a field is a <strong>CM field</strong>: $L=L_0(\\sqrt{-\\delta})$, where all embeddings of $L_0$ into $\\mathbb C$ are real and $\\delta$ is positive in all of them. The $2g$ embeddings of $L$ into $\\mathbb C$ form $g$ pairs of complex conjugates. A <strong>CM type</strong> $\\Phi$ contains one embedding of each pair. It gives the abelian variety $\\mathbb C^g/\\Phi(\\mathcal O_L)$, with <p style=\"text-align:center\">$\\displaystyle \\Phi(x)=\\bigl(\\varphi_1(x),\\dots,\\varphi_g(x)\\bigr).$</p></p>\n<p>For example, let $L=\\mathbb Q(\\zeta_n)$ with $n=5$ or $7$ and $\\zeta_n=e^{2\\pi i/n}$. The embedding number $a$ sends $\\zeta_n$ to $\\zeta_n^a$. The numbers $a$ and $n-a$ form a pair. For $m$ prime to $n$ let $m\\Phi$ be the set of all products $ma$ modulo $n$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The output is sometimes startling: the Jacobian of $y^2 = x^5 - 1$ is a $2$-dimensional abelian variety over $\\mathbb{Q}$ which, after a finite extension, acquires CM by $\\mathbb{Z}[\\zeta_5]$ — its endomorphism algebra grows from $\\mathbb{Z}$ to a degree-$4$ ring. CM abelian varieties supply the \"extra\" Galois representations that show up in the Langlands program for $\\mathrm{GL}_n$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "multiplier-planes",
+          "params": {
+            "widgetId": "w-cw-types",
+            "title": "Which choices have a symmetry?",
+            "hint": "choose $n$ and switch the pairs; yellow: the type $\\Phi$; dashed: the pairs; the type is simple if the abelian variety contains no smaller one, except $0$",
+            "figure": "types",
+            "controls": "<div class=\"row\" id=\"cw-f\" role=\"group\" aria-label=\"The number n\"><span class=\"small\">$n=$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\" id=\"cw-s\" role=\"group\" aria-label=\"Switch a pair\"><span class=\"small\">switch</span><button type=\"button\" data-v=\"0\">first pair</button><button type=\"button\" data-v=\"1\">second pair</button><button type=\"button\" data-v=\"2\">third pair</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If $m\\Phi=\\Phi$ for some $m\\ne1$, then $\\Phi$ comes from a smaller CM field, and $A$ is a power of a smaller abelian variety, up to a map with a finite kernel. In our example the converse is also true.</p>\n<p>Such varieties come from curves. The curve $y^2=x^n+1$ has the symmetry $x\\mapsto\\zeta_nx$. Its <a href=\"./algebraic-curves-higher-genus.html\">Jacobian</a> has complex multiplication by $\\mathbb Q(\\zeta_n)$. The differentials $\\frac{x^{a-1}dx}y$ with $1\\le a\\le\\frac{n-1}2$ are multiplied by $\\zeta_n^a$. So the type is $\\{1,2\\}$ for $n=5$ and $\\{1,2,3\\}$ for $n=7$, and both Jacobians are simple.</p>\n<p>Goro Shimura and Yutaka Taniyama extended the main theorem to these varieties. Part of it is a formula for the <a href=\"./galois-representations.html#rep\">Frobenius</a> modulo a prime. Let $A$ have good reduction over a finite field with $q$ elements. Then the Frobenius is multiplication by a number $\\pi\\in L$.</p>\n<div class=\"ok\"><strong>Formula of Shimura and Taniyama.</strong> For each prime $w$ of $L$ above $p$ let $S_w$ be the set of the embeddings that belong to $w$, after we fix an embedding of the algebraic numbers into $\\overline{\\mathbb Q_p}$. Then <p style=\"text-align:center\">$\\displaystyle \\frac{\\operatorname{ord}_w(\\pi)}{\\operatorname{ord}_w(q)}=\\frac{|\\Phi\\cap S_w|}{|S_w|}\\,.$</p></div>\n<p>For an elliptic curve this gives a result of Max Deuring. If $p$ splits in $K$, there are two $w$ with one embedding each, and the values are $1$ and $0$. Then the reduction has points of order $p$. If $p$ does not split, the only value is $\\frac12$, and there are no such points.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -280,7 +309,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -289,38 +326,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cm-applications\">\n<h2>6. Applications: Stark, Heegner numbers, Gross–Zagier</h2>\n\n<p>Three landmark consequences of CM theory.</p>\n\n<h3>Heegner's class-number-one theorem</h3>\n\n<p>Gauss conjectured in 1801 that there are exactly nine imaginary quadratic fields with class number $1$:</p>\n\n$$d \\in \\{-3,\\,-4,\\,-7,\\,-8,\\,-11,\\,-19,\\,-43,\\,-67,\\,-163\\}.$$\n\n<p>Heegner proved this in 1952 (with a small gap repaired by Birch and Stark in the 1960s) by an ingenious argument using <em>modular equations</em> $\\Phi_n(j(\\tau), j(n\\tau)) = 0$ — direct relations between $j$-values at CM points. The argument runs: if a tenth class-number-1 discriminant existed, $j$-values of CM curves with that discriminant would satisfy modular equations forcing impossible integer factorizations.</p>\n\n<h3>The Heegner numbers and $e^{\\pi\\sqrt{163}}$</h3>\n\n<p>For $d \\in \\{-7, -11, -19, -43, -67, -163\\}$ one has $h_K = 1$, so $H_K(X) = X - j(E)$ has a single integer root. Recall $j(\\tau) = q^{-1} + 744 + 196884 q + \\ldots$ where $q = e^{2\\pi i\\tau}$. For $\\tau = (1+\\sqrt{-d})/2$,</p>\n\n$$q = e^{2\\pi i \\cdot (1+i\\sqrt{d})/2} = -e^{-\\pi\\sqrt{d}}.$$\n\n<p>Substituting into $j$:</p>\n\n$$-e^{\\pi\\sqrt{d}} + 744 + 196884 \\cdot e^{-\\pi\\sqrt{d}} + \\ldots \\;=\\; j\\bigl((1+\\sqrt{-d})/2\\bigr) \\in \\mathbb{Z}.$$\n\n<p>For large $d$ the higher-order terms vanish and one gets $e^{\\pi\\sqrt{d}} \\approx 744 - j$, an integer to within $e^{-\\pi\\sqrt{d}}$. For $d = 163$, $j = -640320^3 = -262537412640768000$, and</p>\n\n$$e^{\\pi\\sqrt{163}} \\;=\\; 262{,}537{,}412{,}640{,}768{,}744 - \\underbrace{7.5 \\times 10^{-13}}_{\\text{tiny remainder}}.$$\n\n<h3>Gross–Zagier and Stark</h3>\n\n<p>The Gross–Zagier formula (1986) computes $L'(E/K, 1)$ for modular elliptic curves twisted by an imaginary quadratic $K$ in terms of the Néron–Tate height of a Heegner point:</p>\n\n$$L'(E/K, 1) \\;=\\; \\frac{8\\pi^2 (\\varphi, \\varphi)}{\\sqrt{|d_K|}} \\cdot \\hat h(y_K).$$\n\n<p>Combined with Kolyvagin's theorem (1989), this proves: for $E/\\mathbb{Q}$ modular, if $\\mathrm{ord}_{s=1} L(E, s) \\le 1$, then BSD's rank conjecture holds. Stark's conjectures pursue the analogous link for $L'(0, \\chi)$ and units in abelian extensions; in the imaginary quadratic case (rank-1 abelian Stark) the conjecture is a theorem, and the units are <em>elliptic units</em> built from CM-curve torsion.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "cm-heeg-num",
-            "title": "Heegner number explorer: $e^{\\pi\\sqrt{|D|}}$ near-integers",
-            "hint": "six class-number-one discriminants with $D < -3$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cm-hn-d",
-                "label": "discriminant:",
-                "optionsHtml": "\n    <option value=\"-7\">−7</option>\n    <option value=\"-11\">−11</option>\n    <option value=\"-19\">−19</option>\n    <option value=\"-43\">−43</option>\n    <option value=\"-67\">−67</option>\n    <option value=\"-163\" selected>−163</option>\n  "
-              }
-            ],
-            "readout": {
-              "id": "cm-hn-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sel = document.getElementById('cm-hn-d');\n  const out = document.getElementById('cm-hn-out');\n  // j-invariants for class-number-1 discriminants D = -7, -11, -19, -43, -67, -163\n  // corresponding to tau = (1+sqrt(-|D|))/2\n  const jVals = {\n    '-7':   -3375,\n    '-11':  -32768,\n    '-19':  -884736,\n    '-43':  -884736000,\n    '-67':  -147197952000,\n    '-163': -262537412640768000\n  };\n  // Precomputed remainders r = e^(pi sqrt|D|) - (744 - j) for each Heegner number.\n  // For |D| in {43, 67, 163} direct subtraction of two ~10^9 / 10^12 / 10^17 doubles\n  // would lose every digit of the near-integer remainder, so we use known values\n  // from extended precision (Mathematica / mpmath).\n  const remainders = {\n    '-7':  -4.7067905e+1,         // not near-integer\n    '-11': -5.856934e+0,          // not near-integer\n    '-19': -2.197901e-1,           // close-ish but small |D|\n    '-43': -2.225507e-4,\n    '-67': -1.339113e-6,\n    '-163':-7.499274e-13\n  };\n  function upd(){\n    const D = sel.value;\n    const dAbs = -+D;\n    const j = jVals[D];\n    const integerEst = 744 - j;\n    const remainder = remainders[D];\n    // Reconstruct e^(pi sqrt d) = (744 - j) + remainder when subtraction loses precision.\n    // For large |D|, integerEst + remainder exactly recovers (744 - j) at double precision.\n    const e_pi = integerEst + remainder;\n    let msg = `|D| = ${dAbs}\\n`;\n    msg += `j((1+√${D})/2) = ${j}\\n`;\n    msg += `\\n744 − j = ${integerEst}\\n`;\n    msg += `e^(π√${dAbs})  ≈ ${e_pi.toExponential(15)}\\n`;\n    msg += `difference   ≈ ${remainder.toExponential(3)}\\n`;\n    if(Math.abs(remainder) < 1){\n      msg += `\\nNear-integer to within ${Math.abs(remainder).toExponential(2)}.`;\n      msg += `\\nHeegner-number phenomenon: q-expansion of j(τ) at\\nτ = (1+√${D})/2 forces e^(π√${dAbs}) ≈ 744 − j.`;\n    } else {\n      msg += `\\n(Higher-order q-terms still significant for small |D|.)`;\n    }\n    out.textContent = msg;\n  }\n  sel.addEventListener('change', upd);\n  upd();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "For each discriminant in Gauss's class-number-1 list, $j((1+\\sqrt{-|D|})/2)$ is a rational integer (since $h_K=1$). The remainder $e^{\\pi\\sqrt{|D|}} - (744 - j)$ is bounded by $|196884 \\cdot e^{-\\pi\\sqrt{|D|}}|$ — exponentially small once $|D| \\gtrsim 20$."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "cm-heeg-num"
+          "html": "<section id=\"cm-applications\">\n<h2>6. Nine fields and a strange number</h2>\n<p>In section 2 the number $j$ was a whole number for the fields with only one lattice. For large $|D|$ this has a surprising effect. With $q=e^{2\\pi i\\tau}$ we have <p style=\"text-align:center\">$\\displaystyle j(\\tau)=\\frac1q+744+196884\\,q+\\dots$</p> For odd $D$ the lattice $\\mathcal O_K$ has $\\tau=\\frac{1+\\sqrt D}2$, so $\\frac1q=-e^{\\pi\\sqrt{|D|}}$. Hence <p style=\"text-align:center\">$\\displaystyle e^{\\pi\\sqrt{|D|}}=744-j+196884\\,q+\\dots$</p> If $j$ is a whole number and $q$ is tiny, the left side is almost a whole number.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The \"almost-integer\" $e^{\\pi\\sqrt{163}}$ is a popular curiosity, but the underlying mechanism is mathematically deep: the only way $e^{\\pi\\sqrt{|D|}}$ can land near an integer is if $j((1+\\sqrt{-|D|})/2)$ <em>is</em> an integer, which is the case iff $h_K = 1$. Gauss's nine fields make exactly six near-integers (the smaller three are too close to the cusp for the trick to be visible).</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "multiplier-planes",
+          "params": {
+            "widgetId": "w-cw-near",
+            "title": "How close is this number to a whole number?",
+            "hint": "choose one of the seven odd discriminants with one lattice; up: the distance from $e^{\\pi\\sqrt{|D|}}$ to the nearest whole number",
+            "figure": "near",
+            "controls": "<div class=\"row\"><label for=\"cw-h\">$D$</label><input id=\"cw-h\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The discriminant D\"><span id=\"cw-h-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Kurt Heegner 1952, Alan Baker 1966, Harold Stark 1967).</strong> There are exactly nine imaginary quadratic fields with class number $1$, those with $D=-3,-4,-7,-8,-11,-19,-43,-67,-163$.</div>\n<p>Gauss had guessed this. Heegner’s proof uses complex multiplication: if $h_K=1$, then $j$ and some related numbers are whole numbers, and they satisfy equations with only a few whole solutions. His paper was believed to have a gap. Stark showed later that the proof is essentially right.</p>\n<p>What about other class numbers? In 1976 Dorian Goldfeld showed that one elliptic curve with a triple zero of its L-function would give a lower bound for $h_K$ that can be computed. The formula of Gross and Zagier produced such a curve. Mark Watkins used this in 2004 to find all imaginary quadratic fields with $h_K\\le100$.</p>\n<p>Complex multiplication is also used in computing. To prove that a large number $p$ is prime one wants an elliptic curve modulo $p$ with a known number of points. If $4p=x^2+|D|y^2$, a curve with complex multiplication by $\\mathcal O_K$ has, for $D\\lt-4$, exactly $p+1-x$ or $p+1+x$ points. We find it from a zero of $H_K$ modulo $p$.</p>\n<p><strong>What about other fields?</strong> For most of them no functions like $j$ are known. Stark conjectured that values of L-functions give units that generate abelian extensions. For fields with only real embeddings Samit Dasgupta and Mahesh Kakde found $p$-adic formulas for generators. The varieties of section 5 are the special points of <a href=\"./shimura-varieties.html\">Shimura varieties</a>, which bring these ideas to higher dimension.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -333,16 +366,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Complex multiplication is the meeting place of three theories that otherwise speak different languages: the explicit class field theory of imaginary quadratic fields (Kronecker's <em>Jugendtraum</em>), the arithmetic of elliptic curves, and the analytic theory of modular forms. The frontier here is Hilbert's 12th problem — generalize the Kronecker–Weber and CM theorems to <em>arbitrary</em> number fields. CM abelian varieties + Shimura varieties give a theory for CM fields; for totally real fields one has Hilbert modular forms and Stark's conjectures, mostly still conjectural.</p>\n\n<ul>\n<li><a href=\"./elliptic-curves.html#complex\">Elliptic curves — Complex uniformization</a> — the $E = \\mathbb{C}/\\Lambda$ description used throughout this page.</li>\n<li><a href=\"./class-field-theory.html#hcf\">Class field theory — Hilbert class field</a> — abstract description of the field generated here by $j(E)$.</li>\n<li><a href=\"./modular-curves.html#heegner\">Modular curves — Heegner points</a> — the Gross–Zagier construction's natural home.</li>\n<li><a href=\"./bsd.html\">Birch and Swinnerton-Dyer</a> — Heegner points are the classical path to BSD for modular curves of analytic rank $1$.</li>\n<li><a href=\"./galois-representations.html\">Galois representations</a> — CM curves carry abelian Galois representations (algebraic Hecke characters), the \"easy case\" of Langlands.</li>\n<li><a href=\"./iwasawa-theory.html\">Iwasawa theory</a> — Coates–Wiles proved the Iwasawa main conjecture in the CM case before the general case was open.</li>\n</ul>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
