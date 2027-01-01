@@ -346,62 +346,78 @@
         attachDrag(g, circle, o);
       }
 
-      function attachDrag(g, circle, o){
-        let dragging = false;
-        let startPt = null, startObj = null;
-
-        function svgPointFromEvent(ev){
-          // convert screen → svg user coords.
-          // Primary path: SVG's createSVGPoint + screenCTM.inverse. Fallback
-          // (jsdom, unusual environments): scale clientXY by the svg's bounding
-          // rect vs its viewBox.
-          if(typeof svg.createSVGPoint === 'function'){
-            try{
-              const pt = svg.createSVGPoint();
-              pt.x = ev.clientX; pt.y = ev.clientY;
-              const ctm = svg.getScreenCTM && svg.getScreenCTM();
-              if(ctm){
-                const inv = ctm.inverse();
-                const p = pt.matrixTransform(inv);
-                return { x: p.x, y: p.y };
-              }
-            }catch(_){ /* fall through */ }
-          }
-          const rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
-          if(rect && rect.width > 0 && rect.height > 0){
-            const sx = width / rect.width, sy = height / rect.height;
-            return { x: (ev.clientX - rect.left) * sx, y: (ev.clientY - rect.top) * sy };
-          }
-          // Last-resort: interpret clientXY directly as user coords (test-env only).
-          return { x: ev.clientX, y: ev.clientY };
+      // Active object drag lives on persistent svg/window rather than the
+      // transient <circle> elements rebuilt by draw(), so drags survive redraws
+      // and iPadOS Safari capture quirks instead of stopping after one nudge.
+      svg.style.webkitUserSelect = 'none';
+      svg.style.webkitTouchCallout = 'none';
+      let activeDrag = null;
+      function svgPointFromEvent(ev){
+        if(typeof svg.createSVGPoint === 'function'){
+          try{
+            const pt = svg.createSVGPoint();
+            pt.x = ev.clientX; pt.y = ev.clientY;
+            const ctm = svg.getScreenCTM && svg.getScreenCTM();
+            if(ctm){
+              const inv = ctm.inverse();
+              const p = pt.matrixTransform(inv);
+              return { x: p.x, y: p.y };
+            }
+          }catch(_){ /* fall through */ }
         }
+        const rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+        if(rect && rect.width > 0 && rect.height > 0){
+          const sx = width / rect.width, sy = height / rect.height;
+          return { x: (ev.clientX - rect.left) * sx, y: (ev.clientY - rect.top) * sy };
+        }
+        return { x: ev.clientX, y: ev.clientY };
+      }
+      function onDragMove(ev){
+        if(!activeDrag) return;
+        if(activeDrag.pointerId != null && ev.pointerId != null && ev.pointerId !== activeDrag.pointerId) return;
+        const p = svgPointFromEvent(ev);
+        const o = activeDrag.obj;
+        const nx = activeDrag.startObj.x + (p.x - activeDrag.startPt.x);
+        const ny = activeDrag.startObj.y + (p.y - activeDrag.startPt.y);
+        o.x = Math.max(o.r + 2, Math.min(width  - o.r - 2, nx));
+        o.y = Math.max(o.r + 2, Math.min(height - o.r - 2, ny));
+        draw();
+      }
+      function onDragTouchMove(ev){
+        if(activeDrag && ev.touches && ev.touches.length === 1 && ev.cancelable !== false) ev.preventDefault();
+      }
+      function endActiveDrag(ev){
+        if(!activeDrag) return;
+        if(ev && activeDrag.pointerId != null && ev.pointerId != null && ev.pointerId !== activeDrag.pointerId) return;
+        const pid = activeDrag.pointerId;
+        activeDrag = null;
+        svg.style.cursor = '';
+        window.removeEventListener('pointermove', onDragMove);
+        window.removeEventListener('pointerup', endActiveDrag);
+        window.removeEventListener('pointercancel', endActiveDrag);
+        window.removeEventListener('touchmove', onDragTouchMove);
+        if(pid != null) try{ svg.releasePointerCapture(pid); }catch(_){}
+      }
+      svg.addEventListener('touchmove', onDragTouchMove, { passive: false });
 
+      function attachDrag(g, circle, o){
         circle.addEventListener('pointerdown', (ev) => {
-          dragging = true;
+          if(ev.isPrimary === false) return;
+          activeDrag = {
+            obj: o,
+            pointerId: ev.pointerId != null ? ev.pointerId : null,
+            startPt: svgPointFromEvent(ev),
+            startObj: { x:o.x, y:o.y }
+          };
           g.style.cursor = 'grabbing';
-          try{ circle.setPointerCapture(ev.pointerId); }catch(_){}
-          startPt  = svgPointFromEvent(ev);
-          startObj = { x:o.x, y:o.y };
+          svg.style.cursor = 'grabbing';
+          if(ev.pointerId != null) try{ svg.setPointerCapture(ev.pointerId); }catch(_){}
+          window.addEventListener('pointermove', onDragMove);
+          window.addEventListener('pointerup', endActiveDrag);
+          window.addEventListener('pointercancel', endActiveDrag);
+          window.addEventListener('touchmove', onDragTouchMove, { passive: false });
           ev.preventDefault();
         });
-        circle.addEventListener('pointermove', (ev) => {
-          if(!dragging) return;
-          const p = svgPointFromEvent(ev);
-          const nx = startObj.x + (p.x - startPt.x);
-          const ny = startObj.y + (p.y - startPt.y);
-          // clamp to viewBox (with a little margin)
-          o.x = Math.max(o.r + 2, Math.min(width  - o.r - 2, nx));
-          o.y = Math.max(o.r + 2, Math.min(height - o.r - 2, ny));
-          draw();
-        });
-        const end = (ev) => {
-          if(!dragging) return;
-          dragging = false;
-          g.style.cursor = 'grab';
-          try{ circle.releasePointerCapture(ev.pointerId); }catch(_){}
-        };
-        circle.addEventListener('pointerup', end);
-        circle.addEventListener('pointercancel', end);
       }
 
       // Interactions --------------------------------------------------------

@@ -49,7 +49,7 @@ function make3DDraggable(svg, draw, opts={}){
   const sens = opts.sensitivity ?? 0.01;
   const pitchMin = opts.pitchMin ?? -Math.PI/2 + 0.05;
   const pitchMax = opts.pitchMax ??  Math.PI/2 - 0.05;
-  let start = null, rafId = 0, pending = false;
+  let start = null, dragId = null, rafId = 0, pending = false;
   const schedule = () => {
     if(pending) return;
     pending = true;
@@ -57,28 +57,46 @@ function make3DDraggable(svg, draw, opts={}){
   };
   svg.style.cursor = 'grab';
   svg.style.touchAction = 'none';
-  svg.addEventListener('pointerdown', e => {
-    start = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch };
-    state.dragging = true;
-    svg.style.cursor = 'grabbing';
-    try { svg.setPointerCapture(e.pointerId); } catch(_) {}
-    e.preventDefault();
-  });
-  svg.addEventListener('pointermove', e => {
+  svg.style.userSelect = svg.style.webkitUserSelect = 'none';
+  svg.style.webkitTouchCallout = 'none';
+  const onMove = e => {
     if(!state.dragging || !start) return;
+    if(dragId != null && e.pointerId != null && e.pointerId !== dragId) return;
     state.yaw   = start.yaw   + (e.clientX - start.x) * sens;
     let p = start.pitch + (e.clientY - start.y) * sens;
     state.pitch = Math.max(pitchMin, Math.min(pitchMax, p));
     schedule();
-  });
+  };
+  const onTouchMove = e => {
+    if(state.dragging && e.touches && e.touches.length === 1 && e.cancelable !== false) e.preventDefault();
+  };
   const end = e => {
     if(!state.dragging) return;
+    if(e && dragId != null && e.pointerId != null && e.pointerId !== dragId) return;
+    const pid = dragId;
     state.dragging = false;
+    dragId = null;
     svg.style.cursor = 'grab';
-    try { svg.releasePointerCapture(e.pointerId); } catch(_) {}
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', end);
+    window.removeEventListener('pointercancel', end);
+    window.removeEventListener('touchmove', onTouchMove);
+    if(pid != null) try { svg.releasePointerCapture(pid); } catch(_) {}
     schedule();   // final full-resolution redraw at rest
   };
-  svg.addEventListener('pointerup', end);
-  svg.addEventListener('pointercancel', end);
+  svg.addEventListener('touchmove', onTouchMove, { passive: false });
+  svg.addEventListener('pointerdown', e => {
+    if(e.isPrimary === false) return;
+    start = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch };
+    state.dragging = true;
+    dragId = e.pointerId != null ? e.pointerId : null;
+    svg.style.cursor = 'grabbing';
+    if(e.pointerId != null) try { svg.setPointerCapture(e.pointerId); } catch(_) {}
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    e.preventDefault();
+  });
   return state;
 }

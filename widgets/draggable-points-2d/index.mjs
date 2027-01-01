@@ -23,7 +23,7 @@ export function renderMarkup(params) {
   return (
     `<div class="widget" id="${widgetId}">\n` +
     `  <div class="hd"><div class="ttl">${title}</div>${hintHtml}</div>\n` +
-    `  <svg id="${svgId}" viewBox="${viewBox}" width="${svgWidth}" height="${svgHeight}"><title>${svgTitle}</title></svg>\n` +
+    `  <svg id="${svgId}" viewBox="${viewBox}" width="${svgWidth}" height="${svgHeight}" style="touch-action:none"><title>${svgTitle}</title></svg>\n` +
     (movable
       ? `  <p class="drag-keys" id="${svgId}-keys">Keyboard: Tab to a point and move it with the arrow keys, more finely with Shift. Tab goes on to the next point, then out of the figure.</p>\n`
       : '') +
@@ -70,7 +70,7 @@ export function renderScript(params) {
     `      if(p.lockX) p.y=end?b.y0:b.y1; else p.x=end?b.x1:b.x0; }\n` +
     `    else return;\n` +
     `    ev.preventDefault(); clampPt(p); render(); }\n` +
-    `  const handles=[]; let drag=null;\n` +
+    `  const handles=[]; let drag=null, dragId=null;\n` +
     `  function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }\n` +
     `  pts.forEach(function(p,i){ const r=p.r||7;\n` +
     `    const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});\n` +
@@ -86,13 +86,13 @@ export function renderScript(params) {
     `    if(!pinned){ ring=SVG('circle',{'class':'drag-ring',fill:'none',cx:p.x,cy:p.y,r:r+4}); HL.appendChild(ring); }\n` +
     `    let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }\n` +
     `    handles.push({h:h,ring:ring,lab:lab,p:p,r:r});\n` +
-    `    // The press takes focus, so the arrow keys carry on from the drag.\n` +
-    `    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); h.focus({preventScroll:true}); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });\n` +
+    `    // The press takes focus, so the arrow keys carry on from the drag. Capture on persistent svg so iPadOS Safari keeps tracking.\n` +
+    `    if(!pinned) h.addEventListener('pointerdown',function(ev){ if(ev.isPrimary===false) return; ev.preventDefault(); h.focus({preventScroll:true}); drag=p; dragId=ev.pointerId!=null?ev.pointerId:null; h.style.cursor='grabbing'; if(ev.pointerId!=null) try{svg.setPointerCapture(ev.pointerId);}catch(e){} });\n` +
     `  });\n` +
-    `  window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });\n` +
+    `  window.addEventListener('pointermove',function(ev){ if(!drag) return; if(dragId!=null&&ev.pointerId!=null&&ev.pointerId!==dragId) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });\n` +
     // A touch drag the browser takes over (scroll, pinch) ends with pointercancel, never pointerup.
     // Without it the drag stays armed and the next touch anywhere moves the point.
-    `  function endDrag(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; }\n` +
+    `  function endDrag(ev){ if(!drag) return; if(ev&&dragId!=null&&ev.pointerId!=null&&ev.pointerId!==dragId) return; const pid=dragId; drag=null; dragId=null; if(pid!=null) try{svg.releasePointerCapture(pid);}catch(e){} for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; }\n` +
     `  window.addEventListener('pointerup',endDrag); window.addEventListener('pointercancel',endDrag);\n` +
     `  function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.ring){ o.ring.setAttribute('cx',o.p.x); o.ring.setAttribute('cy',o.p.y); say(o.h,o.p); } if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }\n` +
     `  dragSurface(svg);\n` +
