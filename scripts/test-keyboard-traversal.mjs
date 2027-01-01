@@ -6,9 +6,11 @@ import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { JSDOM } from 'jsdom';
 import { readTopicPage } from './lib/site-files.mjs';
 import {
   analyzeKeyboardTraversal,
+  catalogPageControls,
   classifyTabStep,
   formatKeyboardMarkdown,
   inspectDensePageFocusMarkup,
@@ -190,4 +192,74 @@ test('classifyTabStep distinguishes early A->B->A->B focus trap from genuine doc
 
   // On a normal multi-control page, A -> B -> C -> A wraps cleanly
   assert.equal(classifyTabStep([A, B, C], A, 10).action, 'wrapped');
+});
+
+test('catalogPageControls catches standalone SVG controls outside tab order while excusing active roving-tabindex groups', () => {
+  const dom = new JSDOM(`<!doctype html><html><body>
+    <div class="widget" id="w-standalone">
+      <svg viewBox="0 0 100 100">
+        <circle role="slider" tabindex="-1" aria-label="Move point" cx="50" cy="50" r="6"></circle>
+        <g role="button" aria-label="Toggle arc"></g>
+      </svg>
+      <button>Reset</button>
+      <select><option>One</option><option>Two</option></select>
+    </div>
+    <div class="widget" id="w-roving-ok">
+      <svg viewBox="0 0 100 40">
+        <g role="button" class="mv-cell" data-cell="0" tabindex="0" aria-label="Cell 0"></g>
+        <g role="button" class="mv-cell" data-cell="1" tabindex="-1" aria-label="Cell 1"></g>
+        <g role="button" class="mv-cell" data-cell="2" tabindex="-1" aria-label="Cell 2"></g>
+      </svg>
+    </div>
+    <div class="widget" id="w-roving-broken">
+      <svg viewBox="0 0 100 40">
+        <g role="button" class="mv-cell" data-cell="0" tabindex="-1" aria-label="Broken cell 0"></g>
+        <g role="button" class="mv-cell" data-cell="1" tabindex="-1" aria-label="Broken cell 1"></g>
+      </svg>
+    </div>
+  </body></html>`);
+
+  const meta = catalogPageControls({ checkLayout: false }, dom.window);
+  // Only Reset, select, and Cell 0 are tab-eligible
+  assert.equal(meta.totalPageFocusable, 3);
+
+  const wStandalone = meta.widgets.find((w) => w.widgetId === 'w-standalone');
+  assert.deepEqual(
+    wStandalone.controls.map((c) => [c.tag, c.label]),
+    [['circle', 'Move point'], ['g', 'Toggle arc'], ['button', 'Reset'], ['select', '']],
+  );
+
+  // Roving group with an active tabindex="0" peer only catalogs that entry stop
+  const wRovingOk = meta.widgets.find((w) => w.widgetId === 'w-roving-ok');
+  assert.deepEqual(wRovingOk.controls.map((c) => c.label), ['Cell 0']);
+
+  // Roving group where every peer lost tabindex="0" catalogs them so the regression is reported
+  const wRovingBroken = meta.widgets.find((w) => w.widgetId === 'w-roving-broken');
+  assert.deepEqual(wRovingBroken.controls.map((c) => c.label), ['Broken cell 0', 'Broken cell 1']);
+
+  // Feeding a Tab walk that only reached the 3 tab-eligible controls catches both standalone SVG regressions and the broken roving group
+  const reset = wStandalone.controls.find((c) => c.tag === 'button');
+  const sel = wStandalone.controls.find((c) => c.tag === 'select');
+  const cell0 = wRovingOk.controls[0];
+  const analysis = analyzeKeyboardTraversal({
+    slug: 'demo',
+    svgElementCount: meta.svgElementCount,
+    totalTabSteps: 3,
+    truncated: false,
+    trapped: false,
+    tabOrder: [
+      { step: 1, nodeId: reset.nodeId, widgetId: 'w-standalone', tag: 'button', role: '', label: reset.label, inSvg: false, hasFocusCue: true },
+      { step: 2, nodeId: sel.nodeId, widgetId: 'w-standalone', tag: 'select', role: '', label: sel.label, inSvg: false, hasFocusCue: true },
+      { step: 3, nodeId: cell0.nodeId, widgetId: 'w-roving-ok', tag: 'g', role: 'button', label: cell0.label, inSvg: true, hasFocusCue: true },
+    ],
+    widgets: meta.widgets,
+  });
+
+  const unreachable = analysis.findings.filter((f) => f.kind === 'unreachable-control');
+  assert.equal(unreachable.length, 4);
+  assert.ok(unreachable.some((f) => f.widgetId === 'w-standalone' && /Move point/.test(f.detail)));
+  assert.ok(unreachable.some((f) => f.widgetId === 'w-standalone' && /Toggle arc/.test(f.detail)));
+  assert.ok(unreachable.every((f) => f.widgetId !== 'w-roving-ok'));
+  assert.ok(unreachable.some((f) => f.widgetId === 'w-roving-broken' && /Broken cell 0/.test(f.detail)));
+  assert.ok(analysis.findings.some((f) => f.kind === 'unnamed-focus-stop' && f.widgetId === 'w-standalone'));
 });

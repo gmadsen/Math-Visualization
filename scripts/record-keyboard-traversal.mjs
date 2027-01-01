@@ -14,6 +14,7 @@ import { chromium, firefox } from 'playwright';
 import { blockExternalRequests } from './lib/block-external.mjs';
 import {
   analyzeKeyboardTraversal,
+  catalogPageControls,
   classifyTabStep,
   formatKeyboardMarkdown,
   summarizeKeyboardReport,
@@ -98,79 +99,10 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
   }
   await page.waitForTimeout(250);
 
-  // Assign stable in-memory WeakMap IDs and catalog every visible widget control.
-  const meta = await page.evaluate(() => {
-    const ids = new WeakMap();
-    let seq = 1;
-    const idOf = (el) => {
-      if (!el) return 0;
-      if (!ids.has(el)) ids.set(el, seq++);
-      return ids.get(el);
-    };
-    window.__mvKbIdOf = idOf;
-
-    const isVisible = (el) => {
-      if (!el || el.hidden) return false;
-      if (typeof el.checkVisibility === 'function' && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
-        return false;
-      }
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0;
-    };
-
-    const nameOf = (el) => {
-      const aria = el.getAttribute('aria-label');
-      if (aria && aria.trim()) return aria.trim();
-      const labelledBy = el.getAttribute('aria-labelledby');
-      if (labelledBy) {
-        const joined = labelledBy.split(/\s+/).map((id) => document.getElementById(id)?.textContent?.trim() || '').filter(Boolean).join(' ');
-        if (joined) return joined;
-      }
-      if (el.id) {
-        const lbl = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
-        if (lbl && lbl.textContent?.trim()) return lbl.textContent.trim();
-      }
-      const wrappingLabel = el.closest('label');
-      if (wrappingLabel && wrappingLabel.textContent?.trim()) return wrappingLabel.textContent.trim();
-      const tag = el.tagName.toLowerCase();
-      if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') {
-        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
-        if (txt) return txt.slice(0, 80);
-      }
-      return (el.getAttribute('title') || el.getAttribute('placeholder') || '').trim();
-    };
-    window.__mvKbNameOf = nameOf;
-
-    const SVG_SEL = 'svg path, svg line, svg rect, svg circle, svg ellipse, svg polygon, svg polyline, svg text';
-    const CONTROL_SEL = 'button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), a[href], .mv-handle[tabindex="0"], .mv-hit[tabindex="0"], [role="button"][tabindex="0"], [role="slider"][tabindex="0"]';
-
-    const widgets = [];
-    for (const w of document.querySelectorAll('.widget[id]')) {
-      const controls = [];
-      for (const el of w.querySelectorAll(CONTROL_SEL)) {
-        if (!isVisible(el)) continue;
-        controls.push({
-          nodeId: idOf(el),
-          tag: el.tagName.toLowerCase(),
-          role: el.getAttribute('role') || '',
-          label: nameOf(el),
-          inSvg: Boolean(el.closest('svg')),
-        });
-      }
-      widgets.push({
-        widgetId: w.id,
-        svgElementCount: w.querySelectorAll(SVG_SEL).length,
-        controls,
-      });
-    }
-
-    const totalPageFocusable = [...document.querySelectorAll(CONTROL_SEL)].filter(isVisible).length;
-    return {
-      svgElementCount: document.querySelectorAll(SVG_SEL).length,
-      totalPageFocusable,
-      widgets,
-    };
-  });
+  // Assign stable in-memory WeakMap IDs and catalog every visible widget control
+  // (including standalone SVG controls outside the tab order, while excusing
+  // intentional roving-tabindex siblings with an active tabindex="0" peer).
+  const meta = await page.evaluate(catalogPageControls, { checkLayout: true });
 
   // Start at top of document and press Tab repeatedly until wrap or maxSteps.
   await page.evaluate(() => {

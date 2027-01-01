@@ -115,6 +115,156 @@ export function classifyTabStep(tabOrder, nextInfo, totalPageFocusable = 0) {
 }
 
 /**
+ * Self-contained DOM cataloger that runs identically in Playwright
+ * (`page.evaluate(catalogPageControls, ...)`) and in Node JSDOM tests
+ * (`catalogPageControls({ checkLayout: false }, dom.window)`).
+ *
+ * Catalogs every visible interactive control per `.widget[id]` independently
+ * of its current `tabindex`, so standalone SVG buttons/sliders that lose
+ * `tabindex="0"` or receive `tabindex="-1"` are still cataloged and reported
+ * as `unreachable-control`, while intentional roving-tabindex groups (where a
+ * visible peer in the same composite/cell/link/pressed group holds
+ * `tabindex="0"`) are not falsely flagged.
+ */
+export function catalogPageControls(opts = {}, winOverride = null) {
+  const win = winOverride || window;
+  const doc = win.document;
+  const checkLayout = opts.checkLayout !== false;
+  const ids = new WeakMap();
+  let seq = 1;
+  const idOf = (el) => {
+    if (!el) return 0;
+    if (!ids.has(el)) ids.set(el, seq++);
+    return ids.get(el);
+  };
+  win.__mvKbIdOf = idOf;
+
+  const isVisible = (el) => {
+    if (!el || el.hidden || el.closest('[hidden], [aria-hidden="true"], svg.mv-static')) return false;
+    if (checkLayout) {
+      if (typeof el.checkVisibility === 'function' && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
+        return false;
+      }
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+    return true;
+  };
+
+  const nameOf = (el) => {
+    const aria = el.getAttribute('aria-label');
+    if (aria && aria.trim()) return aria.trim();
+    const labelledBy = el.getAttribute('aria-labelledby');
+    if (labelledBy) {
+      const joined = labelledBy.split(/\s+/).map((id) => doc.getElementById(id)?.textContent?.trim() || '').filter(Boolean).join(' ');
+      if (joined) return joined;
+    }
+    if (el.id) {
+      const esc = win.CSS && typeof win.CSS.escape === 'function' ? win.CSS.escape(el.id) : el.id.replace(/(["\\])/g, '\\$1');
+      const lbl = doc.querySelector(`label[for="${esc}"]`);
+      if (lbl && lbl.textContent?.trim()) return lbl.textContent.trim();
+    }
+    const wrappingLabel = el.closest('label');
+    if (wrappingLabel && wrappingLabel.textContent?.trim()) return wrappingLabel.textContent.trim();
+    const tag = el.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') {
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt) return txt.slice(0, 80);
+    }
+    return (el.getAttribute('title') || el.getAttribute('placeholder') || '').trim();
+  };
+  win.__mvKbNameOf = nameOf;
+
+  const NATIVE_TAGS = new Set(['button', 'input', 'select', 'textarea', 'a']);
+  const isTabEligible = (el) => {
+    const ti = el.getAttribute('tabindex');
+    if (ti !== null) {
+      const n = Number(ti);
+      return Number.isFinite(n) && n >= 0;
+    }
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'a') return el.hasAttribute('href');
+    return NATIVE_TAGS.has(tag);
+  };
+
+  const isRovingInactiveSibling = (el) => {
+    if (isTabEligible(el)) return false;
+    if (el.getAttribute('tabindex') !== '-1') return false;
+    const svg = el.closest('svg');
+    if (svg) {
+      if (el.classList.contains('mv-cell') || el.hasAttribute('data-cell')) {
+        return [...svg.querySelectorAll('.mv-cell[tabindex="0"], [data-cell][tabindex="0"]')].some(isVisible);
+      }
+      if (el.classList.contains('mv-link') || el.hasAttribute('data-link')) {
+        return [...svg.querySelectorAll('.mv-link[tabindex="0"], [data-link][tabindex="0"]')].some(isVisible);
+      }
+      if (el.getAttribute('role') === 'button' && el.hasAttribute('aria-pressed')) {
+        const scope = el.parentElement || svg;
+        return [...scope.querySelectorAll('[role="button"][aria-pressed][tabindex="0"]')].some(isVisible);
+      }
+    }
+    const composite = el.closest('[role="radiogroup"], [role="tablist"], [role="listbox"], [role="menu"], [role="toolbar"], [role="grid"]');
+    if (composite) {
+      return [...composite.querySelectorAll('[tabindex="0"]')].some(isVisible);
+    }
+    return false;
+  };
+
+  const SVG_SEL = 'svg path, svg line, svg rect, svg circle, svg ellipse, svg polygon, svg polyline, svg text';
+  const CONTROL_SEL = [
+    'button:not([disabled])',
+    'input:not([disabled]):not([type="hidden"])',
+    'select:not([disabled])',
+    'textarea:not([disabled])',
+    'a[href]',
+    '.mv-handle',
+    '.drag-handle',
+    '.mv-hit',
+    '.mv-cell',
+    '.mv-link',
+    '[role="button"]',
+    '[role="slider"]',
+    '[role="checkbox"]',
+    '[role="radio"]',
+    '[role="switch"]',
+    '[role="tab"]',
+    '[role="spinbutton"]',
+  ].join(', ');
+
+  const widgets = [];
+  for (const w of doc.querySelectorAll('.widget[id]')) {
+    const controls = [];
+    for (const el of w.querySelectorAll(CONTROL_SEL)) {
+      if (!isVisible(el)) continue;
+      if (el.getAttribute('aria-disabled') === 'true' && !isTabEligible(el)) continue;
+      if (isRovingInactiveSibling(el)) continue;
+      controls.push({
+        nodeId: idOf(el),
+        tag: el.tagName.toLowerCase(),
+        role: el.getAttribute('role') || '',
+        label: nameOf(el),
+        inSvg: Boolean(el.closest('svg')),
+      });
+    }
+    widgets.push({
+      widgetId: w.id,
+      svgElementCount: w.querySelectorAll(SVG_SEL).length,
+      controls,
+    });
+  }
+
+  const totalPageFocusable = [...doc.querySelectorAll(CONTROL_SEL)]
+    .filter((el) => isVisible(el) && isTabEligible(el))
+    .length;
+
+  return {
+    svgElementCount: doc.querySelectorAll(SVG_SEL).length,
+    totalPageFocusable,
+    widgets,
+  };
+}
+
+/**
  * Analyze a recorded Playwright Tab-traversal session on one page.
  *
  * Recording shape:
