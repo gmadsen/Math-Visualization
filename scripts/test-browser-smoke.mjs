@@ -1680,6 +1680,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Optimal transport, on the teaching patterns.
+    page: 'optimal-transport.html',
+    interact: [
+      { widget: 'w-ox-prices', range: '#ox-p' },
+      { widget: 'w-ox-turn', range: '#ox-t' },
+    ],
+    quiz: 'ot-monge-kantorovich',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

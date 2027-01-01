@@ -6,34 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why does Kantorovich relax Monge's problem from transport maps to couplings $\\pi\\in\\Pi(\\mu,\\nu)$?",
+          "q": "What can a plan do that a map cannot?",
           "choices": [
-            "A transport map cannot split the mass sitting at a single point, so a Monge map may fail to exist; couplings allow a source point's mass to be spread over several targets",
-            "Couplings are cheaper to transport than maps for the same configuration",
-            "Maps are not measurable in general, whereas couplings always are",
-            "The Monge cost $\\int c(x,T(x))\\,d\\mu$ is non-linear, while the coupling cost is quadratic"
+            "Leave mass at its place",
+            "Move mass over long distances",
+            "Divide the mass of one place",
+            "Create mass"
           ],
-          "answer": 0,
-          "explain": "A map $T$ sends all the mass at $x$ to the single point $T(x)$. If $\\mu=\\delta_0$ and $\\nu=\\tfrac12\\delta_{-1}+\\tfrac12\\delta_{1}$, no map can push $\\mu$ to $\\nu$ — the atom must split. The Kantorovich coupling $\\pi$ records how much mass goes from $x$ to $y$, so splitting is allowed and the problem (a linear program) always has a minimizer."
-        },
-        {
-          "type": "mcq",
-          "q": "A coupling $\\pi$ on $X\\times Y$ belongs to $\\Pi(\\mu,\\nu)$ exactly when:",
-          "choices": [
-            "its two marginals are $\\mu$ and $\\nu$: $\\pi(A\\times Y)=\\mu(A)$ and $\\pi(X\\times B)=\\nu(B)$",
-            "it is the product measure $\\mu\\otimes\\nu$",
-            "it is supported on the diagonal $\\{x=y\\}$",
-            "it minimizes $\\int c\\,d\\pi$ among all probability measures on $X\\times Y$"
-          ],
-          "answer": 0,
-          "explain": "$\\Pi(\\mu,\\nu)$ is the set of all probability measures on $X\\times Y$ with first marginal $\\mu$ and second marginal $\\nu$ — the transportation polytope. The product measure $\\mu\\otimes\\nu$ is always one such coupling (independent transport), so $\\Pi$ is never empty; optimality is a separate condition."
+          "answer": 2,
+          "explain": "A map sends everything at $x$ to one place $T(x)$."
         },
         {
           "type": "numeric",
-          "q": "Two unit masses sit at sources $s_1,s_2$; two unit sinks $t_1,t_2$ must each receive one unit. The cost matrix is $c=\\begin{pmatrix}1&3\\\\4&2\\end{pmatrix}$ (entry $c_{ij}$ = cost to move $s_i\\to t_j$). What is the minimum total transport cost?",
+          "q": "Two places have the masses $3$ and $4$, and two others want $5$ and $2$. The first sends $2$ to the first target. How much does the second send to the first target?",
           "answer": 3,
           "tol": 0.001,
-          "explain": "With unit masses the optimum is a permutation (Birkhoff: the assignment polytope's vertices are permutation matrices). Compare the identity assignment $c_{11}+c_{22}=1+2=3$ against the swap $c_{12}+c_{21}=3+4=7$. The minimum is $3$."
+          "explain": "The first target wants $5$, so $5-2$ are missing."
+        },
+        {
+          "type": "mcq",
+          "q": "All mass of $\\mu$ is at one point, and $\\nu$ has mass at two points. How many plans are there?",
+          "choices": [
+            "Exactly one",
+            "Infinitely many",
+            "None",
+            "Two"
+          ],
+          "answer": 0,
+          "explain": "Everything starts at the same point, so $\\nu$ already says how much goes where."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The costs are $c_{11}=5$, $c_{12}=2$, $c_{21}=1$, $c_{22}=4$. By how much does the cost change if we add $1$ at $(1,2)$ and $(2,1)$ and subtract $1$ at $(1,1)$ and $(2,2)$?",
+          "answer": -6,
+          "tol": 0.001,
+          "explain": "$2+1-5-4$.",
+          "hint": "Add the costs at two corners and subtract the others."
+        },
+        {
+          "type": "mcq",
+          "q": "The cost is the same number $c$ for all ways. Which plans are optimal?",
+          "choices": [
+            "Only plans from maps",
+            "None",
+            "Exactly one plan",
+            "All plans"
+          ],
+          "answer": 3,
+          "explain": "Each plan costs $c$ times the total mass.",
+          "hint": "Calculate the cost of any plan."
         }
       ]
     },
@@ -42,34 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "At the optimum of the transport LP, the dual potentials satisfy $\\varphi(x)+\\psi(y)\\le c(x,y)$ everywhere. What does complementary slackness say about where this is an equality?",
+          "q": "What does an offer with $\\varphi_i+\\psi_j\\le c_{ij}$ tell us?",
           "choices": [
-            "Equality holds exactly on the support of the optimal plan $\\pi$",
-            "Equality holds nowhere unless $\\mu=\\nu$",
-            "Equality holds on the diagonal $x=y$ only",
-            "Equality holds on a set of full $\\mu\\otimes\\nu$ measure"
+            "A plan",
+            "A lower bound for the cost of every plan",
+            "An upper bound for the cost of every plan",
+            "The masses"
           ],
-          "answer": 0,
-          "explain": "Strong duality forces $\\int(\\varphi\\oplus\\psi)\\,d\\pi=\\int c\\,d\\pi$ at the optimum. Since $\\varphi(x)+\\psi(y)\\le c(x,y)$ pointwise and $\\pi$ has the right marginals, the integrands can only agree where $\\varphi(x)+\\psi(y)=c(x,y)$. Hence $\\pi$ is concentrated on that tight set — this is what locates the optimal transport geometrically."
-        },
-        {
-          "type": "mcq",
-          "q": "Kantorovich–Rubinstein duality writes $W_1(\\mu,\\nu)$ as a supremum over which class of test functions?",
-          "choices": [
-            "$1$-Lipschitz functions $f$, maximizing $\\int f\\,d\\mu-\\int f\\,d\\nu$",
-            "bounded continuous functions with $\\|f\\|_\\infty\\le1$",
-            "smooth functions with $\\int f=0$",
-            "convex functions $f$ with $f(0)=0$"
-          ],
-          "answer": 0,
-          "explain": "For the cost $c(x,y)=|x-y|$ the $c$-transform forces $\\psi=-\\varphi$ with $\\varphi$ being $1$-Lipschitz, collapsing the two-potential dual to $W_1(\\mu,\\nu)=\\sup_{\\mathrm{Lip}(f)\\le1}\\int f\\,d(\\mu-\\nu)$. This is why $W_1$ is also called the earth-mover / Kantorovich–Rubinstein distance and appears as the metric dual to Lipschitz functions."
+          "answer": 1,
+          "explain": "Each loaf costs at least as much as the carrier wants for it."
         },
         {
           "type": "numeric",
-          "q": "On the real line with cost $c(x,y)=|x-y|$, let $\\mu=\\delta_0$ and $\\nu=\\delta_3$. What is $W_1(\\mu,\\nu)$?",
+          "q": "$c_{11}=4$, $c_{21}=3$, $\\varphi_1=1$, $\\varphi_2=-1$. What is the largest allowed $\\psi_1$?",
           "answer": 3,
           "tol": 0.001,
-          "explain": "There is only one coupling of two Diracs, so $W_1=\\int|x-y|\\,d\\pi=|0-3|=3$. Dually, the $1$-Lipschitz potential $f(x)=-x$ gives $\\int f\\,d\\mu-\\int f\\,d\\nu=0-(-3)=3$, attaining the bound."
+          "explain": "$\\min(4-1,\\,3+1)=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "An optimal plan moves mass from $i$ to $j$. What is true for optimal prices?",
+          "choices": [
+            "$\\varphi_i+\\psi_j\\lt c_{ij}$",
+            "$\\varphi_i+\\psi_j=c_{ij}$",
+            "$\\varphi_i=\\psi_j$",
+            "$\\varphi_i+\\psi_j=0$"
+          ],
+          "answer": 1,
+          "explain": "Otherwise the carrier would earn less than the cost of the plan."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A plan costs $20$, and a carrier can earn $18$ with an acceptable offer. What do we know about the smallest cost?",
+          "choices": [
+            "It is $18$",
+            "It is $20$",
+            "It is less than $18$",
+            "It is between $18$ and $20$"
+          ],
+          "answer": 3,
+          "explain": "Each plan is an upper bound and each offer a lower bound.",
+          "hint": "Which of the two numbers bounds the cost from below?"
+        },
+        {
+          "type": "mcq",
+          "q": "The carrier adds $1$ to both $\\varphi_i$ and subtracts $1$ from all $\\psi_j$. What happens to the income?",
+          "choices": [
+            "It does not change",
+            "It falls",
+            "It doubles",
+            "It grows"
+          ],
+          "answer": 0,
+          "explain": "The total mass of the bakeries is equal to that of the shops. This is why we could choose $\\varphi_A=0$.",
+          "hint": "Compare the total masses."
         }
       ]
     },
@@ -78,29 +129,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "In one dimension, $W_2$ between two Gaussians is $W_2^2=|m_1-m_2|^2+(\\sigma_1-\\sigma_2)^2$. Compute $W_2\\big(\\mathcal{N}(0,1),\\mathcal{N}(3,1)\\big)$ (here the second argument is the variance, so $\\sigma=1$ for both).",
-          "answer": 3,
+          "q": "$\\mu$ is the mass $1$ at $0$, and $\\nu$ is the mass $1$ at $5$. What is $W_2(\\mu,\\nu)$?",
+          "answer": 5,
           "tol": 0.001,
-          "explain": "Means $0$ and $3$, equal standard deviations $\\sigma_1=\\sigma_2=1$. So $W_2^2=(3-0)^2+(1-1)^2=9$ and $W_2=3$. With equal shape, transport is a pure translation and $W_2$ equals the distance the mean moves."
+          "explain": "There is only one plan, and $\\sqrt{5^2}=5$."
         },
         {
           "type": "numeric",
-          "q": "Same formula, now equal means but different spreads: compute $W_2\\big(\\mathcal{N}(0,1),\\mathcal{N}(0,4)\\big)$ (variances $1$ and $4$, so $\\sigma_1=1,\\sigma_2=2$).",
-          "answer": 1,
+          "q": "$\\mu$ has the mass $\\frac12$ at $0$ and at $1$, and $\\nu$ at $1$ and at $4$. What is $W_1(\\mu,\\nu)$?",
+          "answer": 2,
           "tol": 0.001,
-          "explain": "$W_2^2=(0-0)^2+(1-2)^2=1$, so $W_2=1$. Even with matched means, $W_2$ sees the difference in spread — the optimal map stretches the standard normal by a factor of $2$ about the mean."
+          "explain": "$0\\to1$ and $1\\to4$: $\\frac12\\cdot1+\\frac12\\cdot3$."
         },
         {
           "type": "mcq",
-          "q": "Take $\\mu=\\delta_0$ and $\\mu_\\varepsilon=\\delta_\\varepsilon$ with $\\varepsilon\\to0$. How do total variation and $W_2$ behave?",
+          "q": "How does the best plan on a line look for $W_2$?",
           "choices": [
-            "$\\mathrm{TV}(\\mu,\\mu_\\varepsilon)=1$ for every $\\varepsilon>0$, while $W_2(\\mu,\\mu_\\varepsilon)=\\varepsilon\\to0$",
-            "both tend to $0$ at the same linear rate",
-            "$W_2$ stays $1$ while TV $\\to0$",
-            "both stay equal to $1$ for all $\\varepsilon$"
+            "It turns the order around",
+            "It sends everything to the center",
+            "It keeps the order",
+            "It is random"
           ],
-          "answer": 0,
-          "explain": "Two distinct Diracs are mutually singular, so $\\mathrm{TV}=1$ no matter how close they are — TV is blind to geometry. $W_2$ measures the actual displacement, $W_2(\\delta_0,\\delta_\\varepsilon)=\\varepsilon$, so it $\\to0$. This is exactly why $W_p$ metrizes weak convergence and TV does not."
+          "answer": 2,
+          "explain": "Exchanging two targets that are in the wrong order makes the plan cheaper."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We move a distribution with a density by $0.001$. What happens?",
+          "choices": [
+            "$W_1$ is $0$",
+            "$W_1$ is $1$",
+            "$W_1$ is $0.001$",
+            "$W_1$ is not defined"
+          ],
+          "answer": 2,
+          "explain": "Every point moves by $0.001$. Since the center moves by $0.001$ too, no plan is better.",
+          "hint": "How far does each point move?"
+        },
+        {
+          "type": "numeric",
+          "q": "Two normal distributions have the centers $0$ and $3$ and the widths $1$ and $5$. What is $W_2$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$\\sqrt{3^2+4^2}$.",
+          "hint": "Use the formula for normal distributions."
         }
       ]
     },
@@ -109,34 +183,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For quadratic cost $\\tfrac12|x-y|^2$ with $\\mu$ absolutely continuous, Brenier's theorem says the optimal transport map has what special form?",
+          "q": "What form does the best map have for the cost $|x-y|^2$?",
           "choices": [
-            "$T=\\nabla\\varphi$ for a convex potential $\\varphi$, and this $T$ is unique $\\mu$-a.e.",
-            "$T$ is an orthogonal (distance-preserving) map",
-            "$T$ is the gradient of an arbitrary smooth function",
-            "$T$ is affine, $T(x)=Ax+b$, in general"
+            "It is the gradient of a convex function",
+            "It is a turn",
+            "It is linear",
+            "It is constant"
           ],
           "answer": 0,
-          "explain": "Brenier: the $c$-concave Kantorovich potential $\\psi$ makes $x\\mapsto\\tfrac12|x|^2-\\psi(x)=\\varphi(x)$ convex, and the optimal map is $T=\\nabla\\varphi$, unique $\\mu$-a.e. So the relaxed Kantorovich problem collapses back to a genuine Monge map — but only because the cost is quadratic and $\\mu$ has no atoms."
+          "explain": "This is Brenier’s theorem."
         },
         {
           "type": "mcq",
-          "q": "In one dimension, the Brenier (quadratic-cost) optimal map from $\\mu$ to $\\nu$ is:",
+          "q": "Which map is the gradient of a convex function?",
           "choices": [
-            "$T=F_\\nu^{-1}\\circ F_\\mu$, the monotone increasing rearrangement",
-            "any measurable bijection matching the supports",
-            "$T(x)=\\mathbb{E}_\\nu[Y]$, a constant map to the target mean",
-            "the decreasing rearrangement $T=F_\\nu^{-1}\\circ(1-F_\\mu)$"
+            "$(x,y)\\mapsto(-y,x)$",
+            "$(x,y)\\mapsto(-x,-y)$",
+            "$(x,y)\\mapsto(y,-x)$",
+            "$(x,y)\\mapsto(3x,2y)$"
           ],
-          "answer": 0,
-          "explain": "Convexity of $\\varphi$ in 1D means $T=\\varphi'$ is non-decreasing. The unique non-decreasing map pushing $\\mu$ to $\\nu$ is the quantile coupling $T=F_\\nu^{-1}\\circ F_\\mu$: it sends the $q$-quantile of $\\mu$ to the $q$-quantile of $\\nu$. The decreasing rearrangement is in fact the worst (cost-maximizing) coupling."
+          "answer": 3,
+          "explain": "It is the gradient of $\\frac32x^2+y^2$."
         },
         {
+          "type": "mcq",
+          "q": "What do we need for $\\mu$ in the theorem?",
+          "choices": [
+            "Finitely many points",
+            "A density",
+            "The center $0$",
+            "Symmetry"
+          ],
+          "answer": 1,
+          "explain": "Without it, mass at one point may have to be divided."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "Let $\\mu=\\mathrm{Unif}[0,1]$ and $\\nu=\\mathrm{Unif}[0,3]$. The 1D Brenier map is $T=F_\\nu^{-1}\\circ F_\\mu$. Evaluate $T(0.5)$.",
-          "answer": 1.5,
+          "q": "What is the smallest cost to stretch the symmetric normal distribution in the plane by the factor $a=4$ in one direction?",
+          "answer": 9,
           "tol": 0.001,
-          "explain": "$F_\\mu(x)=x$ on $[0,1]$ and $F_\\nu^{-1}(q)=3q$ on $[0,1]$, so $T(x)=3x$. Then $T(0.5)=1.5$ — the map stretches $[0,1]$ uniformly onto $[0,3]$, which is exactly the monotone increasing rearrangement."
+          "explain": "$(a-1)^2$, because $2+a^2+1-2(a+1)=(a-1)^2$.",
+          "hint": "Put $\\cos t=1$ in the formula from the third goal."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the turn by $180^\\circ$ not optimal from $\\mu$ to itself?",
+          "choices": [
+            "It changes $\\mu$",
+            "The map that moves nothing has the cost $0$",
+            "It has no inverse",
+            "It is not continuous"
+          ],
+          "answer": 1,
+          "explain": "$x\\mapsto-x$ is the gradient of $-\\frac12|x|^2$, which is not convex.",
+          "hint": "Which map from $\\mu$ to $\\mu$ is the cheapest?"
         }
       ]
     },
@@ -145,34 +247,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which curve is the constant-speed geodesic between $\\mu$ and $\\nu$ in $(\\mathcal{P}_2,W_2)$?",
+          "q": "All mass is at $0$ at the start and at $4$ at the end. Where is it for $t=\\frac14$ if we move?",
           "choices": [
-            "displacement interpolation $\\mu_t=((1-t)\\,\\mathrm{id}+t\\,T)_\\#\\mu$, transporting mass along straight lines",
-            "linear interpolation $\\mu_t=(1-t)\\mu+t\\nu$, fading one measure out and the other in",
-            "the geometric mean of the densities, $\\mu_t\\propto\\rho_\\mu^{1-t}\\rho_\\nu^{t}$",
-            "the heat-flow regularization of $\\mu$ run for time $t$"
+            "$\\frac34$ of it at $0$ and $\\frac14$ at $4$",
+            "Everywhere between",
+            "All of it at $2$",
+            "All of it at $1$"
           ],
-          "answer": 0,
-          "explain": "McCann's displacement interpolation uses the Brenier map $T$ and moves each particle along the segment from $x$ to $T(x)$. The linear interpolation $(1-t)\\mu+t\\nu$ is the geodesic for the flat $L^2$/TV geometry, not $W_2$: it just dims one bump and brightens another instead of sliding mass across."
+          "answer": 3,
+          "explain": "Each point has done a quarter of its way."
         },
         {
           "type": "mcq",
-          "q": "For two point masses, the $W_2$ geodesic between $\\delta_a$ and $\\delta_b$ is:",
+          "q": "And if we mix?",
           "choices": [
-            "$\\delta_{(1-t)a+tb}$ — a single atom travelling along the segment $[a,b]$",
-            "$(1-t)\\delta_a+t\\delta_b$ — two atoms with shifting weights",
-            "a Gaussian centred at $(1-t)a+tb$",
-            "$\\delta_a$ for $t<\\tfrac12$, then $\\delta_b$ for $t>\\tfrac12$"
+            "$\\frac34$ of it at $0$ and $\\frac14$ at $4$",
+            "All of it at $1$",
+            "All of it at $4$",
+            "Half of it at $2$"
           ],
           "answer": 0,
-          "explain": "The only coupling of two Diracs sends $a\\mapsto b$, so the displacement geodesic is $\\delta_{(1-t)a+tb}$: the atom moves at constant speed along the line. The weighted version $(1-t)\\delta_a+t\\delta_b$ is the (non-geodesic in $W_2$) linear interpolation and has length-mismatched, non-constant Wasserstein speed."
+          "explain": "$(1-t)\\mu+t\\nu$ with $t=\\frac14$."
         },
         {
           "type": "numeric",
-          "q": "Displacement interpolation between $\\mathcal{N}(0,1)$ and $\\mathcal{N}(4,1)$ stays Gaussian with linearly interpolated mean and standard deviation. What is the mean of $\\mu_{t}$ at $t=\\tfrac12$?",
+          "q": "$W_2(\\mu_0,\\mu_1)=6$. What is $W_2(\\mu_{1/3},\\mu_{1/2})$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$\\left(\\frac12-\\frac13\\right)\\cdot6$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The two humps have the widths $1$ and $3$. What is the width in the middle, if we move?",
           "answer": 2,
           "tol": 0.001,
-          "explain": "Means interpolate linearly: $m_t=(1-t)\\cdot0+t\\cdot4=4t$, so $m_{1/2}=2$. The standard deviation stays $1$ throughout (both endpoints have $\\sigma=1$), so $\\mu_{1/2}=\\mathcal{N}(2,1)$ — a single bump that has slid halfway, not two half-height bumps."
+          "explain": "The map is linear, so the widths grow linearly: $\\frac{1+3}2$.",
+          "hint": "How does a linear map change the width?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does convexity of $H$ along all these ways say about a curved space?",
+          "choices": [
+            "It is compact",
+            "It is flat",
+            "Its Ricci curvature is not negative",
+            "It has dimension $2$"
+          ],
+          "answer": 2,
+          "explain": "This leads to a definition of curvature bounds for spaces that are not smooth.",
+          "hint": "Look at the paragraph on entropy."
         }
       ]
     },
@@ -181,39 +306,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In Otto's picture, the heat equation $\\partial_t\\rho=\\Delta\\rho$ is the $W_2$ gradient flow of which functional?",
+          "q": "What are the two terms of one step?",
           "choices": [
-            "the Boltzmann entropy $F(\\rho)=\\int\\rho\\log\\rho$",
-            "the Dirichlet energy $\\int|\\nabla\\rho|^2$",
-            "the second moment $\\int|x|^2\\rho$",
-            "the total mass $\\int\\rho$"
+            "Mass and speed",
+            "Time and temperature",
+            "The distance to the last position, and the function that should fall",
+            "Two entropies"
           ],
-          "answer": 0,
-          "explain": "The general $W_2$ gradient flow of $F$ is $\\partial_t\\rho=\\nabla\\!\\cdot(\\rho\\,\\nabla F'(\\rho))$. For $F(\\rho)=\\int\\rho\\log\\rho$ we have $F'(\\rho)=\\log\\rho+1$, so $\\rho\\nabla F'(\\rho)=\\rho\\,\\nabla\\log\\rho=\\nabla\\rho$ and the flow is $\\partial_t\\rho=\\Delta\\rho$. This is the Jordan–Kinderlehrer–Otto discovery: diffusion = steepest entropy descent in Wasserstein geometry."
+          "answer": 2,
+          "explain": "The first term keeps the step small."
         },
         {
           "type": "mcq",
-          "q": "The JKO minimizing-movement scheme builds the flow by iterating which step (time-step $\\tau$)?",
+          "q": "Which equation do we get from the entropy with the distance $W_2$?",
           "choices": [
-            "$\\mu_{k+1}=\\arg\\min_\\rho\\;\\tfrac{1}{2\\tau}W_2^2(\\rho,\\mu_k)+F(\\rho)$",
-            "$\\mu_{k+1}=\\mu_k-\\tau\\,\\nabla F(\\mu_k)$ in the $L^2$ sense",
-            "$\\mu_{k+1}=\\arg\\min_\\rho\\;\\tfrac{1}{2\\tau}\\|\\rho-\\mu_k\\|_{L^2}^2+F(\\rho)$",
-            "$\\mu_{k+1}=$ heat-kernel convolution of $\\mu_k$ at scale $\\tau$"
+            "The wave equation",
+            "The equation of Monge and Ampère",
+            "The heat equation",
+            "The equation of Laplace"
+          ],
+          "answer": 2,
+          "explain": "This is the theorem of Jordan, Kinderlehrer and Otto."
+        },
+        {
+          "type": "numeric",
+          "q": "A normal distribution has the width $0$ at the start. What is its width after one step with $\\tau=4$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$\\frac{0+\\sqrt{0+16}}2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which distribution do particles approach if they spread and are pulled by $V(x)=\\frac{x^2}2$?",
+          "choices": [
+            "The normal distribution with the width $1$",
+            "All mass at $0$",
+            "A uniform distribution",
+            "None"
           ],
           "answer": 0,
-          "explain": "JKO is the implicit Euler / minimizing-movement step but with the metric being $W_2$ instead of an $L^2$ norm: each step trades off proximity to $\\mu_k$ (measured by $W_2^2/2\\tau$) against decreasing the energy $F$. As $\\tau\\to0$ the piecewise-constant interpolation converges to the gradient flow $\\partial_t\\rho=\\nabla\\!\\cdot(\\rho\\nabla F'(\\rho))$."
+          "explain": "The density is proportional to $e^{-x^2/2}$.",
+          "hint": "The limit is proportional to $e^{-V}$."
         },
         {
           "type": "mcq",
-          "q": "Adding a confining potential energy $\\int V\\,\\rho$ to the entropy functional yields which PDE as its $W_2$ gradient flow?",
+          "q": "Why are the steps narrower than the heat for large $\\tau$?",
           "choices": [
-            "the Fokker–Planck equation $\\partial_t\\rho=\\Delta\\rho+\\nabla\\!\\cdot(\\rho\\,\\nabla V)$",
-            "the wave equation $\\partial_{tt}\\rho=\\Delta\\rho$",
-            "the porous-medium equation $\\partial_t\\rho=\\Delta(\\rho^m)$",
-            "the inviscid transport equation $\\partial_t\\rho+\\nabla\\!\\cdot(\\rho\\,\\nabla V)=0$"
+            "Because the steps lose mass",
+            "Because $H$ grows",
+            "Because $W_2$ is too small",
+            "Because each step uses the slope at its end, where it is smaller"
           ],
-          "answer": 0,
-          "explain": "With $F(\\rho)=\\int\\rho\\log\\rho+\\int V\\rho$, the first variation is $F'(\\rho)=\\log\\rho+1+V$, so $\\rho\\nabla F'(\\rho)=\\nabla\\rho+\\rho\\nabla V$ and the flow is $\\partial_t\\rho=\\Delta\\rho+\\nabla\\!\\cdot(\\rho\\nabla V)$ — the Fokker–Planck equation, whose stationary state is the Gibbs measure $\\rho_\\infty\\propto e^{-V}$. The porous-medium equation comes instead from the nonlinear energy $\\int\\rho^m/(m-1)$."
+          "answer": 3,
+          "explain": "The minimum satisfies $r-s=\\frac\\tau r$, and $\\frac1r\\lt\\frac1s$.",
+          "hint": "Set the derivative of the expression in $r$ to $0$."
         }
       ]
     }
