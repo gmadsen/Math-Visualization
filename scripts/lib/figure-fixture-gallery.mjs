@@ -138,21 +138,36 @@ function renderPlotFrameFixture(stressCase, w) {
     const [lw, lh] = measureText('sec', 11);
     labelReqs.push({ id: 'sec', label: 'sec', w: lw, h: lh, candidates: alongSegment(clippedSeg[0], clippedSeg[1], lw, lh, 4, [0.5, 0.35, 0.65]) });
   }
+  const clippedCurveLines = pixelCurves.flatMap((pts) => {
+    const segs = [];
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const seg = clipSegment(pts[i], pts[i + 1], f.plot);
+      if (seg) segs.push(seg);
+    }
+    return segs;
+  });
+
   const placements = placeLabels({
     frame: frameBox,
     prefer: f.plot,
-    lines: pixelCurves,
+    lines: clippedCurveLines,
     boxes: f.tickLabels.map((t) => t.box),
     points: pixelPts.map(({ p }) => boxAt(p[0], p[1], 10, 10)),
     labels: labelReqs,
   });
 
-  const parts = [
-    `<title>Plot frame fixture (${stressCase})</title>`,
-    svgPlotFrame(f, 11),
+  const clipId = `fix-plot-${stressCase}-${w}`;
+  const curveParts = [
     ...pixelCurves.map((pts, idx) => svgPolyline(pts, { stroke: idx === 0 ? 'var(--blue)' : 'var(--violet)', 'stroke-width': 2 })),
     ...(clippedLine ? [svgLine(clippedLine, { stroke: 'var(--mute)', 'stroke-dasharray': '4 4' })] : []),
     ...(clippedSeg ? [svgLine(clippedSeg, { stroke: 'var(--green)', 'stroke-width': 1.5 })] : []),
+  ];
+
+  const parts = [
+    `<title>Plot frame fixture (${stressCase})</title>`,
+    `<defs><clipPath id="${clipId}"><rect x="${f.plot.x}" y="${f.plot.y}" width="${f.plot.w}" height="${f.plot.h}"/></clipPath></defs>`,
+    svgPlotFrame(f, 11),
+    ...(curveParts.length ? [`<g clip-path="url(#${clipId})">${curveParts.join('')}</g>`] : []),
     ...pixelPts.map(({ p }) => svgCircle(p, 4.5, { fill: 'var(--yellow)', stroke: 'var(--panel)', 'stroke-width': 1.5 })),
     ...labelReqs.map((r) => svgText(placements[r.id].cx, placements[r.id].cy, escapeHtml(r.label), 12, { fill: accentText('yellow') })),
   ];

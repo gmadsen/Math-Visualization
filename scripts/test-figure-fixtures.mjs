@@ -23,6 +23,10 @@ test('all adopted figure families render near-empty, ordinary, crowded, and dege
   assert.match(md, /# Adopted Figure Family Fixture Gallery/);
   for (const fam of FAMILIES) assert.match(md, new RegExp(`\`${fam.id}\``));
   for (const sc of STRESS_CASES) assert.match(md, new RegExp(`\`${sc}\``));
+
+  const plotOrdinary = report.results.find((r) => r.family === 'plot-frame' && r.stressCase === 'ordinary' && r.width === 640);
+  assert.match(plotOrdinary.svg, /<clipPath id="fix-plot-ordinary-640"><rect x="42" y="18" width="582" height="250"\/><\/clipPath>/);
+  assert.match(plotOrdinary.svg, /<g clip-path="url\(#fix-plot-ordinary-640\)">.*<polyline/);
 });
 
 test('renderFixtureGalleryHtml produces a self-contained offline gallery with theme and grayscale controls', () => {
