@@ -190,20 +190,22 @@ test('extractStartupAssets, extractCssDependencies, splitModuleImports, and extr
     /** @typedef {import('./jsdoc-only.mjs').Pt} Pt */
     import { a } from './static.mjs';
     const eager = await import('./eager.mjs');
+    button.addEventListener('click', () => import('./click-lazy.mjs'));
     export function lazy() { return import('../../vendor/three/three.mjs'); }
   `);
   assert.deepEqual(modDeps.startup, ['./static.mjs', './eager.mjs']);
-  assert.deepEqual(modDeps.deferred, ['../../vendor/three/three.mjs']);
+  assert.deepEqual(modDeps.deferred, ['./click-lazy.mjs', '../../vendor/three/three.mjs']);
 
   const fetches = extractScriptFetches('search.html', `(function(){
     async function load() { try { await loadJSON('./search-index.json'); } catch (e) { return; } }
     async function loadQuestions() { await loadJSON('./search-questions.json'); }
+    const onHover = () => fetch('./hover-data.json');
     function guarded() { if (!ok) return; loadScript('./concepts/bundle.js'); }
     load();
     guarded();
   })();`);
   assert.deepEqual(fetches.startup, ['search-index.json']);
-  assert.deepEqual(fetches.deferred, ['search-questions.json', 'concepts/bundle.js']);
+  assert.deepEqual(fetches.deferred, ['search-questions.json', 'hover-data.json', 'concepts/bundle.js']);
 });
 
 test('measureSiteStartup follows CSS imports, separates declared fonts, lazy dynamic imports, and deferred fetches from cold start', () => {

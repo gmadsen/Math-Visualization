@@ -321,6 +321,49 @@ function unconditionalStatements(src) {
         continue;
       }
     }
+    // Skip expression-bodied arrow function bodies (`=> <expr>` without `{ ... }`),
+    // such as `btn.addEventListener('click', () => import('./lazy.mjs'))` or `const f = () => fetch('./x.json')`.
+    if (src[i] === '=' && src[i + 1] === '>') {
+      let j = i + 2;
+      while (j < n && /\s/.test(src[j])) j++;
+      if (src[j] !== '{') {
+        let p = 0;
+        let b = 0;
+        let c = 0;
+        while (j < n) {
+          const ch = src[j];
+          if (ch === "'" || ch === '"' || ch === '`') {
+            const q = ch;
+            j++;
+            while (j < n && src[j] !== q) {
+              if (src[j] === '\\') j++;
+              j++;
+            }
+            if (j < n) j++;
+            continue;
+          }
+          if (ch === '(') p++;
+          else if (ch === ')') {
+            if (p === 0) break;
+            p--;
+          } else if (ch === '[') b++;
+          else if (ch === ']') {
+            if (b === 0) break;
+            b--;
+          } else if (ch === '{') c++;
+          else if (ch === '}') {
+            if (c === 0) break;
+            c--;
+          } else if (p === 0 && b === 0 && c === 0 && (ch === ',' || ch === ';' || ch === '\n')) {
+            break;
+          }
+          j++;
+        }
+        out += ' ';
+        i = j;
+        continue;
+      }
+    }
     const ch = src[i];
     if (ch !== '{') {
       out += ch;
