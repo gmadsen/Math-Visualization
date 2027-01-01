@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Infinity-topoi, on the teaching patterns.
+    page: 'infinity-topoi.html',
+    interact: [
+      { widget: 'w-jt-caps', range: '#jt-m' },
+      { widget: 'w-jt-pull', range: '#jt-r' },
+      { widget: 'w-jt-roots', range: '#jt-i' },
+    ],
+    quiz: 'presheaf-infty-topos',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

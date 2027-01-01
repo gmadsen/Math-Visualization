@@ -71,7 +71,7 @@ uses these to populate "See also" asides).
 | heyting-algebras-toposes | `heyting-implication` | Implication in a Heyting algebra | `heyting-algebra` |
 | heyting-algebras-toposes | `kripke-worlds` | Worlds of Kripke | `heyting-implication` |
 | heyting-algebras-toposes | `lem-failure` | Double negation and excluded middle | `internal-language`, `kripke-joyal-semantics` |
-| infinity-topoi | `hypercompletion` | Hypercompletion and Whitehead's theorem | `infty-topos-definition` |
+| infinity-topoi | `hypercompletion` | Hypercompletion and Whitehead’s theorem | `infty-topos-definition` |
 | simplicial-sets-and-nerve | `horn-filling` | Inner-horn filling and quasi-categorical nerves | `kan-complex`, `nerve-of-category` |
 | simplicial-sets-and-nerve | `kan-complex` | Kan complexes | `simplicial-set` |
 
