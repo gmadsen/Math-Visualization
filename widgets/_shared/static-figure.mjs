@@ -10,14 +10,14 @@
 // page with such a widget (scripts/lib/topic-shell.mjs).
 
 import { escapeHtml } from './escape.mjs';
+import { ANNOTATIONS, GEOMETRY, accentText, paint } from '../../js/figures/tokens.mjs';
+
+export { accentText };
 
 const STATIC_NOTE = 'This is a still picture: the interactive figure has not loaded.';
 
 /** One decimal is finer than a pixel at any size the figure is drawn. */
 const n = (v) => String(Math.round(v * 10) / 10);
-
-/** Accent text that stays readable on the panel in every theme (AGENTS.md § House conventions → SVG). */
-export const accentText = (hue) => `color-mix(in srgb, var(--${hue}) var(--accent-text-mix), var(--ink))`;
 
 export function svgPolyline(points, attrs) {
   return `<polyline points="${points.map(([x, y]) => `${n(x)},${n(y)}`).join(' ')}" fill="none"${attrString(attrs)}/>`;
@@ -46,9 +46,9 @@ export function svgText(cx, cy, html, px, attrs) {
  * spines with their ticks, and the tick numbers.
  */
 export function svgPlotFrame({ spines, ticks, zero, tickLabels }, tickPx) {
-  const out = zero ? [svgLine(zero, { stroke: 'var(--line)' })] : [];
-  for (const seg of [...spines, ...ticks]) out.push(svgLine(seg, { stroke: 'var(--mute)' }));
-  for (const t of tickLabels) out.push(svgText(t.cx, t.cy, escapeHtml(t.text), tickPx, { fill: 'var(--mute)' }));
+  const out = zero ? [svgLine(zero, { stroke: GEOMETRY.zeroLine })] : [];
+  for (const seg of [...spines, ...ticks]) out.push(svgLine(seg, { stroke: GEOMETRY.axis }));
+  for (const t of tickLabels) out.push(svgText(t.cx, t.cy, escapeHtml(t.text), tickPx, { fill: ANNOTATIONS.mute }));
   return out.join('');
 }
 
@@ -84,11 +84,11 @@ export function staticPanels({ id, title, desc, w, h, scene, marks, dotR, labelP
       continue;
     }
     const x = c.left === undefined ? w - c.right : c.left;
-    parts.push(`<text x="${n(x)}" y="${n(c.cy + 4)}" font-size="13" text-anchor="${c.left === undefined ? 'end' : 'start'}"${c.italic ? ' font-style="italic"' : ''} fill="var(--ink)">${escapeHtml(c.text)}</text>`);
+    parts.push(`<text x="${n(x)}" y="${n(c.cy + 4)}" font-size="13" text-anchor="${c.left === undefined ? 'end' : 'start'}"${c.italic ? ' font-style="italic"' : ''} fill="${ANNOTATIONS.ink}">${escapeHtml(c.text)}</text>`);
   }
   for (const m of marks) {
     const d = scene.dots.find((x) => x.id === m.id);
-    if (d) parts.push(svgCircle(d.p, m.size ?? dotR, m.hollow ? { fill: 'var(--panel)', stroke: `var(--${d.color})`, 'stroke-width': 2.5 } : { fill: `var(--${d.color})`, stroke: 'var(--panel)', 'stroke-width': 1.5 }));
+    if (d) parts.push(svgCircle(d.p, m.size ?? dotR, m.hollow ? { fill: GEOMETRY.surface, stroke: paint(d.color), 'stroke-width': 2.5 } : { fill: paint(d.color), stroke: GEOMETRY.surface, 'stroke-width': 1.5 }));
   }
   for (const l of scene.labels) parts.push(svgText(l.cx, l.cy, `<i>${escapeHtml(l.text)}</i>`, labelPx, { fill: accentText(l.color), class: 'halo' }));
   return `<svg class="mv-static" viewBox="0 0 ${w} ${h}" role="img">${parts.join('')}</svg>`;
