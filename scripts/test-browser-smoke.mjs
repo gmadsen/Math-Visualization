@@ -2187,6 +2187,16 @@ const PAGES = [
     quiz: 'cm-condensed-sets',
   },
   {
+    // Conformal and CR geometry, on the teaching patterns.
+    page: 'conformal-and-cr-geometry.html',
+    interact: [
+      { widget: 'w-cn-angles', range: '#cn-s' },
+      { widget: 'w-cn-euler', range: '#cn-t' },
+      { widget: 'w-cn-climb', range: '#cn-r' },
+    ],
+    quiz: 'ccr-conformal-class',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

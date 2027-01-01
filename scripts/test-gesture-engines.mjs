@@ -252,7 +252,6 @@ const BOOT_ONLY = [
   'bayes-mass-updater',
   'belief-grid-localization',
   'build-a-formula',
-  'complex-map-2d',
   'q-learning-grid-world',
   'sampling-box',
   'unroll-the-cover',
