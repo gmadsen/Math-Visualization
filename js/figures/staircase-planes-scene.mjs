@@ -162,7 +162,7 @@ export const FIGURES = {
         state: () => [A.v, B.v, C.v, D.v],
         targets: [
           { goal: 'Let $S$ be different from $0$, but its remainder $0$.', setup: start, check: () => (X().s.length === 0 ? '$S=0$.' : X().r.length === 0 || 'the remainder is not $0$.'), why: 'For example $f=x^2-1$ and $g=y-1$. Then $S=x^2-y=f-g$.' },
-          { goal: 'Get the remainder $y^2-1$.', setup: start, check: () => (show(X().r) === 'y² − 1' || 'the remainder is different.'), why: 'For example $f=xy^3-1$ and $g=xy-1$: $y^2g-f=-y^2+1$. This polynomial has a new leading monomial that neither $f$ nor $g$ could show.' },
+          { goal: 'Get the remainder $y^2-1$.', setup: start, check: () => (show(X().r) === 'y² − 1' || 'the remainder is different.'), why: 'For example $f=xy^3-1$ and $g=xy-1$: $f-y^2g=y^2-1$. This polynomial has a new leading monomial that neither $f$ nor $g$ could show.' },
           { goal: 'Take $f$ without $y$ and $g$ without $x$, and get a remainder other than $0$.', setup: start, impossible: true, check: () => (B.v || C.v ? 'take $f$ without $y$ and $g$ without $x$.' : 'the remainder is $0$.'), why: 'If the leading monomials have no variable in common, then $S=f-g$ here, and the division gives $0$. In general this is a rule that saves much work.' },
         ],
         onSelect: () => draw(),
