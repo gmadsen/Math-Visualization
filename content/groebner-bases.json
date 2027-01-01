@@ -1,37 +1,41 @@
 {
   "topic": "groebner-bases",
   "title": "Gröbner bases — computational commutative algebra",
-  "hero": "<section class=\"hero\">\n  <h1>Gröbner bases &amp; computational commutative algebra</h1>\n  <p class=\"sub\">Monomial orders, the multivariable division algorithm, Buchberger's S-polynomial criterion, and the elimination theorem — the algorithmic core that turns ideals in $k[x_1,\\dots,x_n]$ into a working solver for polynomial systems and implicit equations.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Gröbner bases</h1>\n  <p class=\"sub\">Does one equation follow from some others? Do two systems of equations have the same solutions? With one unknown, division with remainder gives the answer. With several unknowns the remainder is not even unique. Bruno Buchberger repaired this in 1965: he showed how to complete a list of polynomials until division works. Today each computer algebra system uses his method.</p>\n</section>",
   "sections": [
     {
       "id": "monomial-orders",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"monomial-orders\">\n<h2>1. Polynomial rings &amp; monomial orders</h2>\n<p>Fix a field $k$ and the polynomial ring $R = k[x_1,\\dots,x_n]$. A <strong>monomial</strong> is $x^\\alpha = x_1^{\\alpha_1}\\cdots x_n^{\\alpha_n}$ for some exponent vector $\\alpha\\in\\mathbb{N}^n$. Every $f\\in R$ has a unique expansion $f = \\sum_\\alpha c_\\alpha\\, x^\\alpha$ with $c_\\alpha\\in k$ and finite support — the entire ring is a free $k$-module on the monomials.</p>\n\n<p>To talk about a \"leading term\" we need a way to compare monomials. A <strong>monomial order</strong> on $R$ is a total order $>$ on the set of monomials satisfying:</p>\n\n<div class=\"note\">\n<ul>\n  <li><strong>Total:</strong> any two distinct monomials are comparable.</li>\n  <li><strong>Multiplicative:</strong> if $\\alpha > \\beta$ then $\\alpha + \\gamma > \\beta + \\gamma$ for every $\\gamma\\in\\mathbb{N}^n$.</li>\n  <li><strong>Well-ordering:</strong> every nonempty set of monomials has a least element.</li>\n</ul>\n</div>\n\n<p>Equivalently (assuming totality and multiplicativity), the well-ordering condition is the same as $1 \\le x^\\alpha$ for all $\\alpha$ — every variable has positive \"weight\". The three orders that matter in practice:</p>\n\n<table class=\"plain\">\n<thead><tr><th>order</th><th>compare $x^\\alpha$ vs $x^\\beta$</th><th>geometric flavor</th></tr></thead>\n<tbody>\n<tr><td><strong>lex</strong></td><td>compare $\\alpha_1$ vs $\\beta_1$; tie ⇒ $\\alpha_2$ vs $\\beta_2$; etc.</td><td>variable-elimination order</td></tr>\n<tr><td><strong>grlex</strong></td><td>compare $|\\alpha|$ vs $|\\beta|$ (total degree); tie ⇒ lex</td><td>degree-prioritizing</td></tr>\n<tr><td><strong>grevlex</strong></td><td>compare $|\\alpha|$ vs $|\\beta|$; tie ⇒ rightmost differing coordinate, with the <em>smaller</em> exponent winning</td><td>fastest in practice for generic ideals</td></tr>\n</tbody>\n</table>\n\n<p>For any $f = \\sum c_\\alpha x^\\alpha$ with $c_\\alpha\\ne 0$, the chosen order picks out a maximum exponent $\\alpha^*$ — the <strong>leading monomial</strong> $\\mathrm{LM}(f) = x^{\\alpha^*}$, with <strong>leading coefficient</strong> $\\mathrm{LC}(f) = c_{\\alpha^*}$ and <strong>leading term</strong> $\\mathrm{LT}(f) = c_{\\alpha^*} x^{\\alpha^*}$. All three depend on the order; switch from lex to grevlex and the same polynomial can have a different leading term.</p>\n\n<div class=\"note\"><strong>Why lex differs so radically.</strong> Under lex with $x>y$, the comparison $x > y^{1000}$ holds — any positive $x$-exponent dominates any $y$-exponent. Under grlex, $y^{1000}$ wins because total degree is checked first. This single fact is why lex is the right order for elimination (§7) and the wrong order for nearly everything else.</div>\n\n"
+          "html": "<section id=\"monomial-orders\">\n<h2>1. Which monomial is larger?</h2>\n<p>When we divide polynomials in one variable, we look at the highest power of $x$. With two variables, which of $x$, $y^2$ and $xy$ is the highest? We have to decide. Two rules are common:</p>\n<ul>\n<li><strong>$x$ first</strong> (lexicographic): the larger power of $x$ wins. If they are equal, the larger power of $y$ wins.</li>\n<li><strong>Degree first</strong>: the larger degree wins. If the degrees are equal, compare as before.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gb-monorder",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-monorder",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-monorder\">\n  <div class=\"hd\"><div class=\"ttl\">Monomial-order explorer</div><div class=\"hint\">$f = x^3 + x^2 y + x y^2 + y^3$ — see how the leading term shifts</div></div>\n  <div class=\"row\">\n    <label for=\"mo-pick\">order:</label>\n    <select id=\"mo-pick\">\n      <option value=\"lex\">lex (x &gt; y)</option>\n      <option value=\"grlex\">grlex (degree, then lex)</option>\n      <option value=\"grevlex\">grevlex (degree, then reversed lex)</option>\n    </select>\n    <button id=\"mo-poly1\" class=\"active\" data-poly=\"0\">$f_1$</button>\n    <button id=\"mo-poly2\" data-poly=\"1\">$f_2$</button>\n    <button id=\"mo-poly3\" data-poly=\"2\">$f_3$</button>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 290px;gap:1rem;align-items:start\">\n    <svg id=\"mo-svg\" viewBox=\"0 0 360 280\" width=\"100%\" style=\"max-width:360px\"><title>Monomial order on the exponent lattice</title></svg>\n    <div class=\"readout\" id=\"mo-out\" style=\"min-height:11em\"></div>\n  </div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 1: monomial-order explorer =============================== */\n(function(){\n  const POLYS = [\n    { name:'$f_1 = x^3 + x^2y + xy^2 + y^3$',\n      mons:[[3,0],[2,1],[1,2],[0,3]] },\n    { name:'$f_2 = x^2y + xy^2 + x^3 + y^3$',\n      mons:[[2,1],[1,2],[3,0],[0,3]] },\n    { name:'$f_3 = x + y^4 + x^2y^2$',\n      mons:[[1,0],[0,4],[2,2]] }\n  ];\n  function cmp(order){\n    return (A,B)=>{\n      const [a1,a2]=A, [b1,b2]=B;\n      if(order==='lex'){\n        if(a1!==b1) return a1-b1;\n        return a2-b2;\n      }\n      const dA=a1+a2, dB=b1+b2;\n      if(dA!==dB) return dA-dB;\n      if(order==='grlex'){\n        if(a1!==b1) return a1-b1;\n        return a2-b2;\n      }\n      // grevlex: same total degree; compare rightmost differing coord, smaller wins\n      // for two variables (a,b), the rightmost differing coordinate is b if a2!==b2.\n      if(a2!==b2) return b2-a2;     // smaller right exp wins\n      return b1-a1;\n    };\n  }\n  function monStr(a,b){\n    if(a===0 && b===0) return '1';\n    let s='';\n    if(a>0) s += (a===1)?'x':'x^'+a;\n    if(b>0) s += (b===1)?'y':'y^'+b;\n    return s;\n  }\n  let polyIdx = 0;\n  const svg = $('#mo-svg'), out = $('#mo-out'), pick = $('#mo-pick');\n  function draw(){\n    svg.innerHTML='';\n    const order = pick.value;\n    const P = POLYS[polyIdx];\n    const sorted = [...P.mons].sort(cmp(order));\n    // viewBox 360x280 with left/bottom margins\n    // Right margin holds the rank label (#n) of a monomial on the last column.\n    const ML=36, MR=34, MT=24, MB=36;\n    const W = 360 - ML - MR, H = 280 - MT - MB;\n    const maxA = Math.max(...P.mons.map(m=>m[0]),3);\n    const maxB = Math.max(...P.mons.map(m=>m[1]),3);\n    const sx = W / Math.max(maxA,1);\n    const sy = H / Math.max(maxB,1);\n    const X = a => ML + a*sx;\n    const Y = b => MT + H - b*sy;\n    // grid\n    for(let a=0;a<=maxA;a++){\n      svg.appendChild(SVG('line',{x1:X(a),y1:MT,x2:X(a),y2:MT+H,stroke:'var(--line)','stroke-width':0.5}));\n    }\n    for(let b=0;b<=maxB;b++){\n      svg.appendChild(SVG('line',{x1:ML,y1:Y(b),x2:ML+W,y2:Y(b),stroke:'var(--line)','stroke-width':0.5}));\n    }\n    // axes\n    svg.appendChild(SVG('line',{x1:ML,y1:MT+H,x2:ML+W+8,y2:MT+H,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:ML,y1:MT+H,x2:ML,y2:MT-8,stroke:'var(--mute)','stroke-width':1}));\n    const xl = SVG('text',{x:ML+W,y:MT+H+22,'text-anchor':'end','font-size':12,fill:'var(--mute)'}); xl.textContent='exponent of x'; svg.appendChild(xl);\n    const yl = SVG('text',{x:ML-6,y:MT-10,'text-anchor':'start','font-size':12,fill:'var(--mute)'}); yl.textContent='exponent of y'; svg.appendChild(yl);\n    // polyline through sorted monomials\n    if(sorted.length>1){\n      let d = `M ${X(sorted[0][0])} ${Y(sorted[0][1])}`;\n      for(let i=1;i<sorted.length;i++) d += ` L ${X(sorted[i][0])} ${Y(sorted[i][1])}`;\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':1.5,'stroke-dasharray':'4 3'}));\n    }\n    // dots\n    sorted.forEach((m,i)=>{\n      const [a,b] = m;\n      const isLead = (i===sorted.length-1);\n      svg.appendChild(SVG('circle',{cx:X(a),cy:Y(b),r:isLead?9:6,\n        fill: isLead?'var(--yellow)':'var(--blue)', stroke:'#111','stroke-width':1}));\n      const lab = SVG('text',{x:X(a),y:Y(b)-12,'text-anchor':'middle','font-size':11,\n        fill: isLead?'var(--yellow)':'var(--ink)'});\n      lab.textContent = monStr(a,b);\n      svg.appendChild(lab);\n      // rank number\n      const rk = SVG('text',{x:X(a)+10,y:Y(b)+14,'text-anchor':'start','font-size':11,fill:'var(--mute)'});\n      rk.textContent = '#'+(i+1);\n      svg.appendChild(rk);\n    });\n    // readout\n    const lead = sorted[sorted.length-1];\n    const ascending = sorted.map(m=>monStr(m[0],m[1])).join(' < ');\n    out.textContent = `polynomial: ${P.name.replace(/\\$/g,'')}\\norder: ${order}\\n\\nascending order:\\n  ${ascending}\\n\\nleading monomial: ${monStr(lead[0],lead[1])}`;\n  }\n  pick.addEventListener('change', draw);\n  $$('#w-monorder button[data-poly]').forEach(b=>{\n    b.addEventListener('click', ()=>{\n      polyIdx = parseInt(b.dataset.poly,10);\n      $$('#w-monorder button[data-poly]').forEach(x=>x.classList.remove('active'));\n      b.classList.add('active');\n      draw();\n    });\n  });\n  draw();\n})();\n</script>"
+            "widgetId": "w-gb-order",
+            "title": "Which monomials are smaller?",
+            "hint": "the dot in column $a$ and row $b$ is the monomial $x^ay^b$; pink: the chosen one; yellow: the smaller ones; gray: the larger ones",
+            "figure": "order",
+            "controls": "<div class=\"row\" id=\"gb-o\" role=\"group\" aria-label=\"The order\"><span class=\"small\">first</span><button type=\"button\" data-v=\"lex\">$x$</button><button type=\"button\" data-v=\"deg\">degree</button></div><div class=\"row\"><label for=\"gb-a\">$a$</label><input id=\"gb-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The power a of x\"><span id=\"gb-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-b\">$b$</label><input id=\"gb-b\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The power b of y\"><span id=\"gb-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Each dot is a monomial $x^a y^b$ at lattice point $(a,b)$. The polyline connects them in the chosen order, smallest to largest; the leading monomial is the last node, highlighted yellow.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#polyrings\">Polynomial rings and irreducibility</a></li>\n    <li><a href=\"./commutative-algebra.html#ideals\">Ideals and quotient rings</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>monomial order</strong> compares all monomials such that\n<ol><li>of two different monomials, one is larger;</li>\n<li>if $m\\lt n$, then $mp\\lt np$ for each monomial $p$;</li>\n<li>$1$ is the smallest monomial.</li></ol></div>\n<p>From these rules it follows that there is no endless chain $m_1\\gt m_2\\gt m_3\\gt\\cdots$. So each procedure that makes the largest monomial smaller at each step must stop. This is true although infinitely many monomials can lie below $x$.</p>\n<p>The largest monomial in a polynomial $f$ is called its <strong>leading monomial</strong>, and together with its coefficient it is the <strong>leading term</strong>. For $f=x+y^2$ it is $x$ if we look at $x$ first, and $y^2$ if we look at the degree first.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#multivariable-division\">Gröbner bases</a> · The multivariable division algorithm</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -40,15 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-monorder"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#polyrings\">Polynomial rings and irreducibility</a></li>\n    <li><a href=\"./commutative-algebra.html#ideals\">Ideals and quotient rings</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#multivariable-division\">Gröbner bases</a> · Division by several polynomials</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,22 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"multivariable-division\">\n<h2>2. The multivariable division algorithm</h2>\n<p>Given a monomial order and an <em>ordered</em> tuple of divisors $(g_1,\\dots,g_s)$, the <strong>multivariable division algorithm</strong> rewrites any $f\\in k[x_1,\\dots,x_n]$ as</p>\n\n<p style=\"text-align:center\">$f = a_1 g_1 + a_2 g_2 + \\cdots + a_s g_s + r$</p>\n\n<p>where the <strong>quotients</strong> $a_i\\in k[x_1,\\dots,x_n]$ and the <strong>remainder</strong> $r$ have one definite property: no monomial appearing in $r$ is divisible by any $\\mathrm{LT}(g_i)$.</p>\n\n<p>The procedure is a direct generalization of polynomial long division: at each step, look at the current $\\mathrm{LT}$ of the dividend; scan $(g_1,\\dots,g_s)$ in order for the first $g_i$ whose leading term divides it; if found, subtract the appropriate multiple of $g_i$; if not found, peel that monomial off into the remainder $r$ and continue. Repeat until the dividend is zero.</p>\n\n<div class=\"note\"><strong>The single-variable case is a deceptive special case.</strong> In $k[x]$ the remainder of $f$ on division by $g$ is unique — a fact every undergraduate proves as part of the Euclidean algorithm. In $k[x,y]$ this fails. Try $f = x^2 y + xy^2 + y^2$ divided by $(g_1,g_2) = (xy-1,\\, y^2-1)$ versus $(g_2,g_1)$ under lex: the order $(g_1, g_2)$ produces remainder $r = x + y + 1$, while $(g_2, g_1)$ produces $r = 2x + 1$. Both satisfy the no-monomial-divisible-by-any-$\\mathrm{LT}(g_i)$ invariant, but they're different polynomials. The remainder depends on the ordering of the divisor list. Gröbner bases (§3) are exactly the divisor sets for which this defect disappears.</div>\n\n"
+          "html": "<section id=\"multivariable-division\">\n<h2>2. Division with several divisors</h2>\n<p>We divide $f$ by a list $g_1,g_2,\\dots$ of polynomials. Look at the leading term of $f$. If it is a multiple of the leading term of some $g_i$, subtract a multiple of the first such $g_i$, so that the term disappears. Otherwise move it to the remainder. Repeat until nothing is left.</p>\n<p>In the figure, $g_1=xy-1$ and $g_2=y^2-1$. We look at $x$ first. You can choose which of them is tried first.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gb-mvdiv",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-mvdiv",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-mvdiv\">\n  <div class=\"hd\"><div class=\"ttl\">Multivariable division — order matters</div><div class=\"hint\">$f = x^2 y + xy^2 + y^2$ in $k[x,y]$, lex with $x &gt; y$</div></div>\n  <div class=\"row\">\n    <label>divisor order:</label>\n    <button id=\"mv-ord-a\" class=\"active\">$(g_1, g_2) = (xy-1,\\; y^2-1)$</button>\n    <button id=\"mv-ord-b\">$(g_2, g_1) = (y^2-1,\\; xy-1)$</button>\n  </div>\n  <div class=\"row\">\n    <button id=\"mv-step\">step ▶</button>\n    <button id=\"mv-run\">run to end</button>\n    <button id=\"mv-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"mv-out\" style=\"min-height:13em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 2: multivariable division =============================== */\n(function(){\n  // monomial ops in two variables (a,b) under lex with x>y\n  const cmp = (A,B)=>{ if(A[0]!==B[0]) return A[0]-B[0]; return A[1]-B[1]; };\n  // polynomial = array of [coef, [a,b]] terms, kept sorted descending by lex\n  function normalize(p){\n    // combine same exponents\n    const map = new Map();\n    for(const [c,e] of p){\n      const k = e[0]+','+e[1];\n      const v = (map.get(k)||0) + c;\n      map.set(k,v);\n    }\n    const out=[];\n    for(const [k,v] of map){\n      if(Math.abs(v) < 1e-12) continue;\n      const [a,b] = k.split(',').map(Number);\n      out.push([v,[a,b]]);\n    }\n    out.sort((A,B)=>cmp(B[1],A[1])); // descending\n    return out;\n  }\n  function lt(p){ return p.length ? p[0] : null; }\n  function divides(A,B){ return A[0]<=B[0] && A[1]<=B[1]; } // A | B\n  function sub(B,A){ return [B[0]-A[0], B[1]-A[1]]; }\n  function scaleAdd(p, coef, exp){\n    return p.map(([c,e])=>[c*coef, [e[0]+exp[0], e[1]+exp[1]]]);\n  }\n  function diff(p,q){\n    const out = p.slice();\n    for(const [c,e] of q) out.push([-c,[...e]]);\n    return normalize(out);\n  }\n  function termStr(c,e){\n    const [a,b] = e;\n    let m = '';\n    if(a===0 && b===0) m='1';\n    else {\n      if(a>0) m += (a===1)?'x':'x^'+a;\n      if(b>0) m += (b===1)?'y':'y^'+b;\n    }\n    if(c===1 && m!=='1') return m;\n    if(c===-1 && m!=='1') return '-'+m;\n    if(m==='1') return ''+c;\n    return c+'·'+m;\n  }\n  function polyStr(p){\n    if(!p.length) return '0';\n    let s='';\n    p.forEach(([c,e],i)=>{\n      const t = termStr(Math.abs(c),e);\n      if(i===0){ s += (c<0?'-':'') + t; }\n      else { s += (c<0?' - ':' + ') + t; }\n    });\n    return s;\n  }\n  // the dividend and divisors\n  const F = [[1,[2,1]],[1,[1,2]],[1,[0,2]]]; // x^2 y + xy^2 + y^2\n  const G1 = [[1,[1,1]],[-1,[0,0]]]; // xy - 1\n  const G2 = [[1,[0,2]],[-1,[0,0]]]; // y^2 - 1\n\n  let order = 'A';   // 'A' = (G1,G2), 'B' = (G2,G1)\n  let cur, rem, steps, divs, stepIdx, done;\n\n  function reset(){\n    cur = F.map(t=>[t[0],[...t[1]]]);\n    rem = [];\n    steps = [];\n    stepIdx = 0;\n    done = false;\n    divs = order==='A' ? [{name:'g₁=xy-1', p:G1},{name:'g₂=y²-1', p:G2}]\n                      : [{name:'g₂=y²-1', p:G2},{name:'g₁=xy-1', p:G1}];\n    log(`initial dividend: f = ${polyStr(cur)}\\ndivisor order: ${order==='A'?'(g₁, g₂)':'(g₂, g₁)'}`);\n    draw();\n  }\n\n  function log(msg){ steps.push(msg); }\n\n  function step(){\n    if(done) return;\n    if(!cur.length){ done=true; log('\\n→ dividend is 0; algorithm terminates.\\n→ remainder r = '+polyStr(rem)); draw(); return; }\n    const head = lt(cur);\n    let used = false;\n    for(let i=0;i<divs.length;i++){\n      const ld = lt(divs[i].p);\n      if(divides(ld[1], head[1])){\n        const coef = head[0]/ld[0];\n        const exp = sub(head[1], ld[1]);\n        const sub_ = scaleAdd(divs[i].p, coef, exp);\n        cur = diff(cur, sub_);\n        log(`step ${stepIdx+1}: LT(f) = ${termStr(head[0],head[1])} divisible by LT(${divs[i].name}); subtract ${termStr(coef,exp)}·${divs[i].name}\\n  new f = ${polyStr(cur)}`);\n        used = true;\n        break;\n      }\n    }\n    if(!used){\n      // move LT to remainder\n      rem.push([head[0],[...head[1]]]);\n      cur = cur.slice(1);\n      log(`step ${stepIdx+1}: LT(f) = ${termStr(head[0],head[1])} not divisible by any LT(gᵢ); move to remainder.\\n  new r = ${polyStr(rem)}\\n  new f = ${polyStr(cur)}`);\n    }\n    stepIdx++;\n    if(!cur.length){ done=true; log('\\n→ dividend is 0; algorithm terminates.\\n→ remainder r = '+polyStr(rem)); }\n    draw();\n  }\n\n  function run(){\n    let safety = 50;\n    while(!done && safety-->0) step();\n  }\n\n  function draw(){\n    $('#mv-out').textContent = steps.join('\\n\\n');\n  }\n\n  $('#mv-ord-a').addEventListener('click', ()=>{ order='A';\n    $('#mv-ord-a').classList.add('active'); $('#mv-ord-b').classList.remove('active'); reset(); });\n  $('#mv-ord-b').addEventListener('click', ()=>{ order='B';\n    $('#mv-ord-b').classList.add('active'); $('#mv-ord-a').classList.remove('active'); reset(); });\n  $('#mv-step').addEventListener('click', step);\n  $('#mv-run').addEventListener('click', run);\n  $('#mv-reset').addEventListener('click', reset);\n  reset();\n})();\n</script>"
+            "widgetId": "w-gb-divide",
+            "title": "Does the order of the divisors matter?",
+            "hint": "the number in column $a$ and row $b$ is the coefficient of $x^ay^b$; yellow: the next leading term; green: terms of the remainder; blue cells: multiples of the leading monomials $xy$ and $y^2$",
+            "figure": "divide",
+            "controls": "<div class=\"row\" id=\"gb-f\" role=\"group\" aria-label=\"The polynomial\"><span class=\"small\">divide</span><button type=\"button\" data-v=\"a\">$x^2y+xy^2+y^2$</button><button type=\"button\" data-v=\"b\">$xy^2-x$</button><button type=\"button\" data-v=\"c\">$x^2y^2$</button></div><div class=\"row\" id=\"gb-g\" role=\"group\" aria-label=\"The order of the divisors\"><span class=\"small\">try first</span><button type=\"button\" data-v=\"12\">$g_1$</button><button type=\"button\" data-v=\"21\">$g_2$</button></div><div class=\"row\"><label for=\"gb-s\">step</label><input id=\"gb-s\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The number of steps\"><span id=\"gb-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Watch how the same dividend, with the same divisor set in two different orders, produces two different remainders. The \"no monomial of $r$ divisible by any $\\mathrm{LT}(g_i)$\" condition holds in both runs — that's the only invariant.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The division ends, and gives $f=q_1g_1+\\dots+q_sg_s+r$. No monomial of the remainder $r$ is a multiple of a leading monomial of some $g_i$.</div>\n<p><strong>Proof.</strong> The sum of the three parts is $f$ at each step. The leading monomial of what is left becomes smaller at each step. By section 1 this cannot go on forever.</p>\n<p>But the remainder depends on the order of the divisors. This is bad. The polynomial $xy^2-x$ lies in the <a href=\"./algebra.html#ideals\">ideal</a> $I=(g_1,g_2)$, the set of all combinations $q_1g_1+q_2g_2$. Still we can get a remainder other than $0$. So the division does not tell us whether $f$ lies in $I$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -81,19 +109,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#groebner-basis-definition\">Gröbner bases</a> · Gröbner bases: definition</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mvdiv"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#groebner-basis-definition\">Gröbner bases</a> · Gröbner basis</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -102,48 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"groebner-basis-definition\">\n<h2>3. Gröbner bases: definition</h2>\n<p>The flaw in §2's division algorithm — non-uniqueness of the remainder — is structural, not procedural. We can fix it, but only by demanding that the divisor set carry enough leading terms to detect every leading term that the ideal could conceivably produce.</p>\n\n<p>For an ideal $I\\subset k[x_1,\\dots,x_n]$, write $\\mathrm{LT}(I) = \\{\\mathrm{LT}(f) : f\\in I\\setminus\\{0\\}\\}$ (a set of monomials with coefficients) and $\\langle\\mathrm{LT}(I)\\rangle$ for the ideal generated by them. Because $\\mathrm{LT}(I)$ is closed under multiplication by all of $k\\setminus\\{0\\}$, the ideal $\\langle\\mathrm{LT}(I)\\rangle$ is in fact a <strong>monomial ideal</strong> — generated by the leading monomials, ignoring coefficients.</p>\n\n<div class=\"note\"><strong>Definition.</strong> Fix a monomial order on $R = k[x_1,\\dots,x_n]$. A finite subset $G = \\{g_1,\\dots,g_s\\}\\subset I$ is a <strong>Gröbner basis</strong> for $I$ when\n$$\\langle \\mathrm{LT}(g_1), \\dots, \\mathrm{LT}(g_s)\\rangle \\;=\\; \\langle \\mathrm{LT}(I)\\rangle.$$\nEquivalently: for every $f\\in I\\setminus\\{0\\}$, some $\\mathrm{LT}(g_i)$ divides $\\mathrm{LT}(f)$.</div>\n\n<p>Three immediate consequences justify the definition:</p>\n\n<p><span class=\"pill\">generates</span> Any Gröbner basis $G$ of $I$ generates $I$ as an ideal. (Proof: divide any $f\\in I$ by $G$ — the remainder $r$ lies in $I$ but has no monomial divisible by any $\\mathrm{LT}(g_i)$, so $\\mathrm{LT}(r)\\notin\\langle\\mathrm{LT}(G)\\rangle = \\langle\\mathrm{LT}(I)\\rangle$, forcing $r=0$.)</p>\n\n<p><span class=\"pill\">unique remainder</span> The division algorithm applied to any $f$ produces the same remainder regardless of the ordering of $G$. (The same argument: two different remainders $r_1, r_2$ would differ by an element of $I$, and that difference's leading term would have to be divisible by some $\\mathrm{LT}(g_i)$ — contradicting that neither $r_i$ has any monomial divisible by any $\\mathrm{LT}(g_i)$.)</p>\n\n<p><span class=\"pill\">ideal membership</span> $f\\in I$ if and only if the remainder of $f$ on division by $G$ is zero.</p>\n\n<p>Existence is guaranteed by Hilbert's basis theorem applied to the leading-term ideal: $\\langle\\mathrm{LT}(I)\\rangle$ is a monomial ideal in a Noetherian ring, hence finitely generated, and any finite subset $G\\subset I$ whose leading terms generate $\\langle\\mathrm{LT}(I)\\rangle$ is a Gröbner basis. The proof is non-constructive — it tells us $G$ exists but not how to find it. That is the gap §4–§5 fill.</p>\n\n"
+          "html": "<section id=\"groebner-basis-definition\">\n<h2>3. Enough leading monomials</h2>\n<p>What went wrong? The two remainders of $xy^2-x$ are $y-x$ and $0$. Their difference $x-y$ lies in $I$. But its leading monomial $x$ is no multiple of $xy$ or $y^2$. So the list $g_1,g_2$ does not show all leading monomials that occur in $I$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A finite list $g_1,\\dots,g_s$ in an ideal $I$ is a <strong>Gröbner basis</strong> of $I$ if the leading monomial of each $f\\in I$ other than $0$ is a multiple of the leading monomial of some $g_i$.</div>\n<p>The multiples of a few monomials form a region with the border of a staircase.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-staircase",
-            "title": "Staircase &amp; standard monomials",
-            "hint": "a leading-term ideal $\\langle\\mathrm{LT}(I)\\rangle\\subset k[x,y]$ partitions $\\mathbb{N}^2$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "st-pick",
-                "label": "leading monomials of $I$:",
-                "optionsHtml": "\n      <option value=\"A\">$\\{x^3,\\; x y,\\; y^2\\}$</option>\n      <option value=\"B\">$\\{x^2,\\; xy^2,\\; y^4\\}$</option>\n      <option value=\"C\">$\\{x^2,\\; y^3\\}$</option>\n      <option value=\"D\">$\\{xy\\}$ (only one)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "st-svg",
-              "viewBox": "0 0 360 280",
-              "width": "100%",
-              "style": "max-width:360px",
-              "title": "Staircase of a monomial ideal"
-            },
-            "readout": {
-              "id": "st-out"
-            },
-            "bodyScript": "<script>\n/* =============================== SECTION 3: staircase of leading-term ideal =============================== */\n(function(){\n  const PRESETS = {\n    A: { lts:[[3,0],[1,1],[0,2]], desc:'$\\\\langle x^3, xy, y^2\\\\rangle$ — staircase descends $(0,2),(1,1),(3,0)$',\n        standard:'$\\\\{1,\\\\, x,\\\\, x^2,\\\\, y\\\\}$ — dim$_k$ R/I = 4' },\n    B: { lts:[[2,0],[1,2],[0,4]], desc:'$\\\\langle x^2, xy^2, y^4\\\\rangle$ — three corners',\n        standard:'$\\\\{1,\\\\, y,\\\\, y^2,\\\\, y^3,\\\\, xy,\\\\, x\\\\}$ — see staircase below' },\n    C: { lts:[[2,0],[0,3]],       desc:'$\\\\langle x^2, y^3\\\\rangle$ — coordinate-axis ideal',\n        standard:'$\\\\{1,\\\\, x,\\\\, y,\\\\, xy,\\\\, y^2,\\\\, xy^2\\\\}$ — dim$_k$ R/I = 6' },\n    D: { lts:[[1,1]],             desc:'$\\\\langle xy\\\\rangle$ — single corner',\n        standard:'all $x^a, y^b$ with $a=0$ or $b=0$ — infinite (1-dim ideal)' }\n  };\n  const svg = $('#st-svg'), out = $('#st-out'), pick = $('#st-pick');\n  function inIdeal(a,b, lts){ return lts.some(([la,lb])=> a>=la && b>=lb); }\n  function draw(){\n    svg.innerHTML='';\n    const P = PRESETS[pick.value];\n    const lts = P.lts;\n    const NMAX = 6; // grid size\n    const ML=36, MR=12, MT=12, MB=36;\n    const W = 360 - ML - MR, H = 280 - MT - MB;\n    const sx = W / NMAX, sy = H / NMAX;\n    const X = a => ML + a*sx, Y = b => MT + H - b*sy;\n    // shaded ideal cells\n    for(let a=0;a<NMAX;a++){\n      for(let b=0;b<NMAX;b++){\n        if(inIdeal(a,b,lts)){\n          svg.appendChild(SVG('rect',{x:X(a)-sx*0.42,y:Y(b)-sy*0.42,width:sx*0.84,height:sy*0.84,\n            fill:'var(--violet)',opacity:0.18,stroke:'var(--violet)','stroke-width':0.5}));\n        }\n      }\n    }\n    // grid\n    for(let a=0;a<=NMAX;a++) svg.appendChild(SVG('line',{x1:X(a),y1:MT,x2:X(a),y2:MT+H,stroke:'var(--line)','stroke-width':0.5}));\n    for(let b=0;b<=NMAX;b++) svg.appendChild(SVG('line',{x1:ML,y1:Y(b),x2:ML+W,y2:Y(b),stroke:'var(--line)','stroke-width':0.5}));\n    // dots: corner generators yellow, standard monomials cyan, others muted\n    const standard = [];\n    for(let a=0;a<NMAX;a++){\n      for(let b=0;b<NMAX;b++){\n        const isCorner = lts.some(([la,lb])=>la===a && lb===b);\n        const inI = inIdeal(a,b,lts);\n        const isStd = !inI;\n        if(isStd) standard.push([a,b]);\n        let color, r;\n        if(isCorner){ color='var(--yellow)'; r=7; }\n        else if(isStd){ color='var(--cyan)'; r=4; }\n        else { color='var(--mute)'; r=2.5; }\n        svg.appendChild(SVG('circle',{cx:X(a),cy:Y(b),r,fill:color,stroke:'#111','stroke-width':0.5}));\n      }\n    }\n    // axes\n    svg.appendChild(SVG('line',{x1:ML,y1:MT+H,x2:ML+W+8,y2:MT+H,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:ML,y1:MT+H,x2:ML,y2:MT-2,stroke:'var(--mute)','stroke-width':1}));\n    const xl = SVG('text',{x:ML+W,y:MT+H+22,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); xl.textContent='x-exponent'; svg.appendChild(xl);\n    // legend\n    const lg = SVG('g',{transform:`translate(${ML+W-110},${MT+8})`});\n    lg.appendChild(SVG('circle',{cx:0,cy:0,r:6,fill:'var(--yellow)'}));\n    const t1 = SVG('text',{x:10,y:4,'font-size':10,fill:'var(--ink)'}); t1.textContent='generator'; lg.appendChild(t1);\n    lg.appendChild(SVG('circle',{cx:0,cy:16,r:4,fill:'var(--cyan)'}));\n    const t2 = SVG('text',{x:10,y:20,'font-size':10,fill:'var(--ink)'}); t2.textContent='standard mon'; lg.appendChild(t2);\n    svg.appendChild(lg);\n    // readout\n    const stdStr = standard.length<=12 ? standard.map(([a,b])=>{\n      if(a===0 && b===0) return '1';\n      let m=''; if(a>0) m+= (a===1?'x':'x^'+a); if(b>0) m+= (b===1?'y':'y^'+b);\n      return m;\n    }).join(', ') : `${standard.length} (in window) — extends infinitely`;\n    out.textContent = `selected: ${P.desc.replace(/\\\\langle/g,'⟨').replace(/\\\\rangle/g,'⟩').replace(/\\\\\\\\/g,'').replace(/\\$/g,'')}\\n\\nstandard monomials (basis of R/I):\\n  ${stdStr}\\n\\ngenerators of <LT(I)>: ${lts.map(([a,b])=>{\n      if(a===0 && b===0) return '1';\n      let m=''; if(a>0) m+=(a===1?'x':'x^'+a); if(b>0) m+=(b===1?'y':'y^'+b);\n      return m;\n    }).join(', ')}`;\n  }\n  pick.addEventListener('change', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-gb-stairs",
+            "title": "Which monomials are not multiples?",
+            "hint": "green rings: the three monomials $x^p$, $x^qy^u$ and $y^t$, pink if the middle one is not needed; blue: their multiples; yellow: the monomials that are not multiples",
+            "figure": "stairs",
+            "controls": "<div class=\"row\"><label for=\"gb-p\">$p$</label><input id=\"gb-p\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"5\" aria-label=\"The power p of x\"><span id=\"gb-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-q\">$q$</label><input id=\"gb-q\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The power q of x in the middle\"><span id=\"gb-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-r\">$u$</label><input id=\"gb-r\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The power u of y in the middle\"><span id=\"gb-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-t\">$t$</label><input id=\"gb-t\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"4\" aria-label=\"The power t of y\"><span id=\"gb-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The shaded region is $\\langle\\mathrm{LT}(I)\\rangle$ — every monomial it contains. The unshaded region (below the staircase) is the set of <strong>standard monomials</strong>, which form a $k$-basis of the quotient $k[x,y]/I$ when $I$ is the original ideal. Vector-space dimension $\\dim_k k[x,y]/I$ equals the count of standard monomials — finite iff the staircase reaches both axes (zero-dimensional ideal).</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./commutative-algebra.html#noetherian\">Noetherian rings and Hilbert basis</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $g_1,\\dots,g_s$ be a Gröbner basis of $I$.\n<ol><li>The remainder of each polynomial is unique. It does not depend on the order of the list.</li>\n<li>$f$ lies in $I$ exactly if its remainder is $0$.</li>\n<li>The monomials that are not multiples of leading monomials are a basis of the vector space $k[x,y]/I$.</li></ol></div>\n<p><strong>Proof.</strong> Let $r$ and $r^\\prime$ be two remainders of $f$. Then $r-r^\\prime$ lies in $I$. If it were not $0$, its leading monomial would be a multiple of a leading monomial of some $g_i$. But it occurs in $r$ or $r^\\prime$, where no such monomial is allowed. So $r=r^\\prime$. The other two statements follow.</p>\n<p><strong>Existence.</strong> Each ideal has a Gröbner basis. The set of all leading monomials in $I$ is closed under multiplication. And in each such set finitely many monomials are enough to get all the others as multiples. This is a lemma of Leonard Dickson from 1913. It also gives a new proof of <a href=\"./commutative-algebra.html#noetherian\">Hilbert’s theorem</a> that each ideal is generated by finitely many polynomials.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#s-polynomials-buchberger\">Gröbner bases</a> · S-polynomials &amp; Buchberger's criterion</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -152,15 +166,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-staircase"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./commutative-algebra.html#noetherian\">Noetherian rings and Hilbert basis</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#s-polynomials-buchberger\">Gröbner bases</a> · S-polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -169,22 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"s-polynomials-buchberger\">\n<h2>4. S-polynomials &amp; Buchberger's criterion</h2>\n<p>To turn the abstract definition of §3 into an algorithm, we need a <em>local</em> test for whether a candidate $G = \\{g_1,\\dots,g_s\\}$ already generates the entire leading-term ideal of $\\langle G\\rangle$. Buchberger's insight: the only obstruction comes from pairs.</p>\n\n<p>For nonzero $f, g\\in k[x_1,\\dots,x_n]$, let $\\gamma = \\mathrm{lcm}(\\mathrm{LM}(f),\\mathrm{LM}(g))$ — the smallest monomial divisible by both leading monomials. The <strong>S-polynomial</strong> is</p>\n\n<p style=\"text-align:center\">$S(f,g) \\;=\\; \\dfrac{\\gamma}{\\mathrm{LT}(f)} f \\;-\\; \\dfrac{\\gamma}{\\mathrm{LT}(g)} g.$</p>\n\n<p>By construction, the leading terms of the two summands are both equal to $\\gamma$ (with cancellable coefficients), so they cancel; whatever survives is a polynomial in $\\langle f,g\\rangle$ whose leading monomial is strictly smaller than $\\gamma$ — a \"syzygy\" exposing structure that neither $f$ nor $g$ revealed alone.</p>\n\n<div class=\"note\"><strong>Buchberger's criterion.</strong> Fix a monomial order. A finite generating set $G = \\{g_1,\\dots,g_s\\}$ of an ideal $I$ is a Gröbner basis if and only if for every pair $(i,j)$ with $i&lt;j$, the remainder of $S(g_i,g_j)$ on division by $G$ is zero:\n$$\\overline{S(g_i,g_j)}^G = 0 \\quad\\text{for all }i&lt;j.$$</div>\n\n<p>The \"only if\" direction is straightforward: if $G$ is a Gröbner basis then $S(g_i,g_j)\\in I$ has all leading terms divisible by some $\\mathrm{LT}(g_k)$, so division reduces it to $0$. The \"if\" direction is the content — it says S-polynomial obstructions are the <em>only</em> obstructions. The proof reorganizes any element of $I$ as a linear combination of $g_i$ in which cancellations between leading terms factor through S-polynomials.</p>\n\n"
+          "html": "<section id=\"s-polynomials-buchberger\">\n<h2>4. Where new leading monomials come from</h2>\n<p>How can we check that a list is a Gröbner basis? The ideal has infinitely many elements. A new leading monomial can only appear if the large terms in a combination cancel. The simplest cancellation uses two polynomials.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $f$ and $g$ have the leading coefficient $1$. Let $m$ be the least common multiple of their leading monomials $v$ and $w$. The <strong>S-polynomial</strong> is $S(f,g)=\\frac mv\\,f-\\frac mw\\,g$.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gb-spoly",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-spoly",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-spoly\">\n  <div class=\"hd\"><div class=\"ttl\">S-polynomial computer</div><div class=\"hint\">cancellation of leading terms, exposed</div></div>\n  <div class=\"row\">\n    <label>example:</label>\n    <button id=\"sp-a\" class=\"active\">$f = x^3 - 2xy,\\; g = x^2 y - 2y^2 + x$</button>\n  </div>\n  <div class=\"row\">\n    <button id=\"sp-b\">$f = xy - 1,\\; g = y^2 - 1$ (lex)</button>\n    <button id=\"sp-c\">$f = x^2 + y^2 - 1,\\; g = xy - 1$</button>\n  </div>\n  <div class=\"readout\" id=\"sp-out\" style=\"min-height:11em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 4: S-polynomial =============================== */\n(function(){\n  // shared poly utilities (lex with x>y)\n  const cmp = (A,B)=>{ if(A[0]!==B[0]) return A[0]-B[0]; return A[1]-B[1]; };\n  function normalize(p){\n    const map = new Map();\n    for(const [c,e] of p){ const k=e[0]+','+e[1]; map.set(k,(map.get(k)||0)+c); }\n    const out=[];\n    for(const [k,v] of map){ if(Math.abs(v)<1e-12) continue;\n      const [a,b]=k.split(',').map(Number); out.push([v,[a,b]]); }\n    out.sort((A,B)=>cmp(B[1],A[1]));\n    return out;\n  }\n  function lt(p){ return p.length?p[0]:null; }\n  function divides(A,B){ return A[0]<=B[0] && A[1]<=B[1]; }\n  function sub(B,A){ return [B[0]-A[0], B[1]-A[1]]; }\n  function lcm(A,B){ return [Math.max(A[0],B[0]), Math.max(A[1],B[1])]; }\n  function scaleAdd(p,coef,exp){ return p.map(([c,e])=>[c*coef,[e[0]+exp[0],e[1]+exp[1]]]); }\n  function diff(p,q){ return normalize([...p, ...q.map(([c,e])=>[-c,[...e]])]); }\n  function termStr(c,e){\n    const [a,b]=e; let m='';\n    if(a===0 && b===0) m='1';\n    else { if(a>0) m+=(a===1?'x':'x^'+a); if(b>0) m+=(b===1?'y':'y^'+b); }\n    if(c===1 && m!=='1') return m;\n    if(c===-1 && m!=='1') return '-'+m;\n    if(m==='1') return ''+c;\n    return c+'·'+m;\n  }\n  function polyStr(p){\n    if(!p.length) return '0';\n    let s='';\n    p.forEach(([c,e],i)=>{\n      const t = termStr(Math.abs(c),e);\n      if(i===0) s += (c<0?'-':'')+t;\n      else      s += (c<0?' - ':' + ')+t;\n    });\n    return s;\n  }\n  function divideBy(f, divs){\n    let cur = f.map(t=>[t[0],[...t[1]]]);\n    let rem = [];\n    let safety=80;\n    while(cur.length && safety-->0){\n      const head = lt(cur);\n      let used=false;\n      for(const d of divs){\n        const ld = lt(d);\n        if(divides(ld[1], head[1])){\n          const c = head[0]/ld[0];\n          const e = sub(head[1], ld[1]);\n          cur = diff(cur, scaleAdd(d, c, e));\n          used=true; break;\n        }\n      }\n      if(!used){ rem.push([head[0],[...head[1]]]); cur = cur.slice(1); }\n    }\n    return rem;\n  }\n\n  const EX = {\n    'a':{ f:[[1,[3,0]],[-2,[1,1]]], g:[[1,[2,1]],[-2,[0,2]],[1,[1,0]]],\n          fname:'f = x³ - 2xy', gname:'g = x²y - 2y² + x' },\n    'b':{ f:[[1,[1,1]],[-1,[0,0]]], g:[[1,[0,2]],[-1,[0,0]]],\n          fname:'f = xy - 1', gname:'g = y² - 1' },\n    'c':{ f:[[1,[2,0]],[1,[0,2]],[-1,[0,0]]], g:[[1,[1,1]],[-1,[0,0]]],\n          fname:'f = x² + y² - 1', gname:'g = xy - 1' }\n  };\n  let key='a';\n  function go(){\n    const E = EX[key];\n    const ltf = lt(E.f), ltg = lt(E.g);\n    const gam = lcm(ltf[1], ltg[1]);\n    const m1 = sub(gam, ltf[1]); const c1 = 1/ltf[0];\n    const m2 = sub(gam, ltg[1]); const c2 = 1/ltg[0];\n    const part1 = scaleAdd(E.f, c1, m1);\n    const part2 = scaleAdd(E.g, c2, m2);\n    const S = diff(part1, part2);\n    const rem = divideBy(S, [E.f, E.g]);\n    let msg = `${E.fname}\\n${E.gname}\\n\\n`;\n    msg += `LT(f) = ${termStr(ltf[0],ltf[1])}\\nLT(g) = ${termStr(ltg[0],ltg[1])}\\n`;\n    msg += `γ = lcm(LM(f), LM(g)) = ${termStr(1,gam)}\\n\\n`;\n    msg += `S(f,g) = (γ/LT(f))·f − (γ/LT(g))·g\\n`;\n    msg += `       = (${termStr(c1,m1)})·f − (${termStr(c2,m2)})·g\\n`;\n    msg += `       = ${polyStr(S)}\\n\\n`;\n    if(!rem.length) msg += `→ S(f,g) reduces to 0 modulo {f, g} ✓ (Buchberger criterion satisfied for this pair)`;\n    else msg += `→ S(f,g) reduces to ${polyStr(rem)} ≠ 0\\n  ✗ Buchberger criterion FAILS — must adjoin this remainder to G and continue.`;\n    $('#sp-out').textContent = msg;\n  }\n  $('#sp-a').addEventListener('click', ()=>{ key='a'; setActive('sp-a'); go(); });\n  $('#sp-b').addEventListener('click', ()=>{ key='b'; setActive('sp-b'); go(); });\n  $('#sp-c').addEventListener('click', ()=>{ key='c'; setActive('sp-c'); go(); });\n  function setActive(id){\n    ['sp-a','sp-b','sp-c'].forEach(x=>$('#'+x).classList.remove('active'));\n    $('#'+id).classList.add('active');\n  }\n  go();\n})();\n</script>"
+            "widgetId": "w-gb-pair",
+            "title": "What appears when the leading terms cancel?",
+            "hint": "green: the leading monomial of $f=x^ay^b-1$; orange: the one of $g=x^cy^d-1$; pink ring: their least common multiple; yellow frames: the monomials of $S(f,g)$; the remainder is the one after division by $f$ and $g$, with $x$ first",
+            "figure": "pair",
+            "controls": "<div class=\"row\"><label for=\"gb-u\">$a$</label><input id=\"gb-u\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The power a\"><span id=\"gb-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-v\">$b$</label><input id=\"gb-v\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The power b\"><span id=\"gb-v-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-w\">$c$</label><input id=\"gb-w\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The power c\"><span id=\"gb-w-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-k\">$d$</label><input id=\"gb-k\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The power d\"><span id=\"gb-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">In the third example, $S(f,g)$ does <em>not</em> reduce to zero modulo $\\{f,g\\}$ — Buchberger's criterion fails, so $\\{f,g\\}$ is not yet a Gröbner basis. We have to adjoin the remainder and continue. That is exactly what §5 does.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Buchberger, 1965).</strong> A list $g_1,\\dots,g_s$ is a Gröbner basis of the ideal that it generates exactly if the remainder of $S(g_i,g_j)$ is $0$ for all pairs $i,j$.</div>\n<p><strong>Proof idea.</strong> If the list is a Gröbner basis, then the remainders are $0$, since $S(g_i,g_j)$ lies in $I$. Now let all remainders be $0$. Write some $f\\in I$ as a sum of products $q_ig_i$. Let $m$ be the largest monomial that occurs as a leading monomial of these products. If $m$ is the leading monomial of $f$, we are done. Otherwise the terms with $m$ cancel. Each such cancellation consists of cancellations between two products, and these are multiples of S-polynomials. Replace them by what the division gives. This is a sum of the same kind with a smaller $m$. After finitely many steps $m$ is the leading monomial of $f$.</p>\n<p>So finitely many divisions are enough for an infinite set of polynomials.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -193,19 +231,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#buchberger-algorithm\">Gröbner bases</a> · Buchberger's algorithm</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-spoly"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#buchberger-algorithm\">Gröbner bases</a> · Buchberger’s algorithm</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -214,22 +252,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"buchberger-algorithm\">\n<h2>5. Buchberger's algorithm</h2>\n<p>Buchberger's criterion is a test, not yet an algorithm. The algorithm turns the criterion into a closure procedure: when an S-polynomial fails to reduce to zero, append its remainder to the basis and repeat.</p>\n\n<div class=\"note\">\n<strong>Algorithm (Buchberger).</strong> Input: a finite generating set $F = \\{f_1,\\dots,f_t\\}\\subset k[x_1,\\dots,x_n]$ for an ideal $I$, plus a monomial order. Output: a Gröbner basis $G$ for $I$.\n\n<ol>\n<li>Set $G \\leftarrow F$.</li>\n<li>Repeat: for each pair $(g_i, g_j)\\in G$ with $i&lt;j$, compute $r_{ij} = \\overline{S(g_i, g_j)}^G$. If some $r_{ij}\\ne 0$, set $G \\leftarrow G\\cup\\{r_{ij}\\}$ and repeat from the beginning.</li>\n<li>If every pair gives $r_{ij} = 0$, return $G$.</li>\n</ol>\n</div>\n\n<p><strong>Termination.</strong> Each time we adjoin a nonzero $r_{ij}$, we are adding a polynomial whose leading term lies in $\\langle\\mathrm{LT}(I)\\rangle$ but <em>not</em> in $\\langle\\mathrm{LT}(G_{\\text{old}})\\rangle$ (otherwise the division would have reduced it). So the chain of monomial ideals\n$\\langle\\mathrm{LT}(G_0)\\rangle \\subsetneq \\langle\\mathrm{LT}(G_1)\\rangle \\subsetneq \\cdots$\nstrictly ascends. By Hilbert's basis theorem, $k[x_1,\\dots,x_n]$ is Noetherian, so this chain stabilizes after finitely many steps and the algorithm halts.</p>\n\n<p><strong>Correctness.</strong> When the loop terminates, every $S(g_i,g_j)$ reduces to zero modulo $G$, so by Buchberger's criterion $G$ is a Gröbner basis of the ideal it generates — which is $\\langle F\\rangle = I$, since we only added polynomials already in $I$.</p>\n\n<p><strong>Complexity.</strong> The algorithm is correct and terminating, but it can be slow. Mayr and Meyer constructed ideals in $k[x_1,\\dots,x_n]$ generated by polynomials of bounded degree whose Gröbner bases contain elements of degree doubly exponential in $n$. Improvements — Buchberger's two pair-elimination criteria, F4 (Faugère 1999), F5 (Faugère 2002), signature-based algorithms — chip away at the constants and prune dead pairs, but the worst-case complexity class is irreducibly $\\mathrm{EXPSPACE}$-complete.</p>\n\n"
+          "html": "<section id=\"buchberger-algorithm\">\n<h2>5. Completing the list</h2>\n<p>The theorem also says what to do if a remainder $r$ is not $0$: it lies in $I$, and its leading monomial is new. So add $r$ to the list, and check all pairs again. This is <strong>Buchberger's algorithm</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gb-buch",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-buch",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-buch\">\n  <div class=\"hd\"><div class=\"ttl\">Buchberger run on $\\{x^2 + y^2 - 1,\\; xy - 1\\}$</div><div class=\"hint\">unit circle ∩ hyperbola — lex with $x &gt; y$</div></div>\n  <div class=\"row\">\n    <button id=\"bu-step\">step ▶</button>\n    <button id=\"bu-run\">run to end</button>\n    <button id=\"bu-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"bu-out\" style=\"min-height:14em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 5: Buchberger run =============================== */\n(function(){\n  const cmp = (A,B)=>{ if(A[0]!==B[0]) return A[0]-B[0]; return A[1]-B[1]; };\n  function normalize(p){\n    const map = new Map();\n    for(const [c,e] of p){ const k=e[0]+','+e[1]; map.set(k,(map.get(k)||0)+c); }\n    const out=[];\n    for(const [k,v] of map){ if(Math.abs(v)<1e-12) continue;\n      const [a,b]=k.split(',').map(Number); out.push([v,[a,b]]); }\n    out.sort((A,B)=>cmp(B[1],A[1]));\n    return out;\n  }\n  function lt(p){ return p.length?p[0]:null; }\n  function divides(A,B){ return A[0]<=B[0] && A[1]<=B[1]; }\n  function sub(B,A){ return [B[0]-A[0], B[1]-A[1]]; }\n  function lcm(A,B){ return [Math.max(A[0],B[0]), Math.max(A[1],B[1])]; }\n  function scaleAdd(p,coef,exp){ return p.map(([c,e])=>[c*coef,[e[0]+exp[0],e[1]+exp[1]]]); }\n  function diff(p,q){ return normalize([...p, ...q.map(([c,e])=>[-c,[...e]])]); }\n  function termStr(c,e){\n    const [a,b]=e; let m='';\n    if(a===0 && b===0) m='1';\n    else { if(a>0) m+=(a===1?'x':'x^'+a); if(b>0) m+=(b===1?'y':'y^'+b); }\n    if(c===1 && m!=='1') return m;\n    if(c===-1 && m!=='1') return '-'+m;\n    if(m==='1') return ''+c;\n    if(Math.abs(c-Math.round(c))<1e-9){ c=Math.round(c); }\n    return c+'·'+m;\n  }\n  function polyStr(p){\n    if(!p.length) return '0';\n    let s='';\n    p.forEach(([c,e],i)=>{\n      const t = termStr(Math.abs(c),e);\n      if(i===0) s += (c<0?'-':'')+t;\n      else      s += (c<0?' - ':' + ')+t;\n    });\n    return s;\n  }\n  function divideBy(f, divs){\n    let cur = f.map(t=>[t[0],[...t[1]]]);\n    let rem = [];\n    let safety=80;\n    while(cur.length && safety-->0){\n      const head = lt(cur);\n      let used=false;\n      for(const d of divs){\n        const ld = lt(d);\n        if(divides(ld[1], head[1])){\n          const c = head[0]/ld[0];\n          const e = sub(head[1], ld[1]);\n          cur = diff(cur, scaleAdd(d, c, e));\n          used=true; break;\n        }\n      }\n      if(!used){ rem.push([head[0],[...head[1]]]); cur = cur.slice(1); }\n    }\n    return rem;\n  }\n  function spoly(f,g){\n    const ltf=lt(f), ltg=lt(g);\n    const gam = lcm(ltf[1], ltg[1]);\n    const part1 = scaleAdd(f, 1/ltf[0], sub(gam,ltf[1]));\n    const part2 = scaleAdd(g, 1/ltg[0], sub(gam,ltg[1]));\n    return diff(part1,part2);\n  }\n  // initial F: x^2 + y^2 - 1, xy - 1\n  const F0 = [\n    [[1,[2,0]],[1,[0,2]],[-1,[0,0]]],\n    [[1,[1,1]],[-1,[0,0]]]\n  ];\n  let G, pairs, log, done;\n  function reset(){\n    G = F0.map(p=>p.map(([c,e])=>[c,[...e]]));\n    pairs = [];\n    for(let i=0;i<G.length;i++) for(let j=i+1;j<G.length;j++) pairs.push([i,j]);\n    log = [];\n    done = false;\n    log.push(`initial G:\\n  g₁ = ${polyStr(G[0])}\\n  g₂ = ${polyStr(G[1])}\\npairs to check: ${pairs.length}`);\n    draw();\n  }\n  function step(){\n    if(done) return;\n    if(!pairs.length){ done=true; log.push(`\\n→ all pairs reduce to 0 — Buchberger criterion satisfied.\\n→ Gröbner basis G has ${G.length} elements:`);\n      G.forEach((p,k)=>log.push(`  g${k+1} = ${polyStr(p)}`)); draw(); return; }\n    const [i,j] = pairs.shift();\n    const S = spoly(G[i],G[j]);\n    const rem = divideBy(S, G);\n    log.push(`\\nstep: S(g${i+1}, g${j+1})\\n  γ = lcm(LM(g${i+1}), LM(g${j+1}))\\n  S = ${polyStr(S)}\\n  reduce mod G → r = ${polyStr(rem)}`);\n    if(rem.length){\n      G.push(rem);\n      log.push(`  ✗ remainder ≠ 0 — append to G as g${G.length}\\n    queue ${G.length-1} new pairs (g_k, g_${G.length}) for k < ${G.length}`);\n      for(let k=0;k<G.length-1;k++) pairs.push([k, G.length-1]);\n    } else {\n      log.push(`  ✓ remainder = 0 — pair settled`);\n    }\n    draw();\n  }\n  function run(){ let safety=20; while(!done && safety-->0) step(); }\n  function draw(){ $('#bu-out').textContent = log.join('\\n'); }\n  $('#bu-step').addEventListener('click', step);\n  $('#bu-run').addEventListener('click', run);\n  $('#bu-reset').addEventListener('click', reset);\n  reset();\n})();\n</script>"
+            "widgetId": "w-gb-grow",
+            "title": "When is the list complete?",
+            "hint": "the numbered dots: the leading monomials of the list, yellow for the added ones; blue: their multiples; “pair”: $xy-1$ and $y^2-1$; “circle”: $x^2+y^2-1$ and the hyperbola $xy-1$; “parabola”: $x^2-y$ and $y^2-1$",
+            "figure": "grow",
+            "controls": "<div class=\"row\" id=\"gb-j\" role=\"group\" aria-label=\"The system\"><span class=\"small\">start</span><button type=\"button\" data-v=\"two\">pair</button><button type=\"button\" data-v=\"hyp\">circle</button><button type=\"button\" data-v=\"par\">parabola</button></div><div class=\"row\" id=\"gb-h\" role=\"group\" aria-label=\"The order\"><span class=\"small\">first</span><button type=\"button\" data-v=\"lex\">$x$</button><button type=\"button\" data-v=\"deg\">degree</button></div><div class=\"row\"><label for=\"gb-z\">step</label><input id=\"gb-z\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number of steps\"><span id=\"gb-z-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The algorithm appends the S-polynomial remainder $x + y^3 - y$ as a third generator, then the further S-polynomial yields the univariate $y^4 - y^2 + 1$. After minimization the reduced lex Gröbner basis is $\\{x + y^3 - y,\\; y^4 - y^2 + 1\\}$ — a triangular shape that solves the system in §8.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Why does it end?</strong> With each added polynomial, the blue region grows. By the lemma of Dickson a growing chain of such regions must stop.</p>\n<p>The number of monomials outside of the region is the dimension of $k[x,y]/I$. If it is finite, the system has only finitely many solutions. Over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>, it is the number of solutions, counted with multiplicity. The circle and the hyperbola of the figure have four common points. None of them is real.</p>\n<p><strong>How long does it take?</strong> In the worst case very long. Ernst Mayr and Albert Meyer showed in 1982 that the degrees in a Gröbner basis can grow like $2^{2^{cn}}$ with the number $n$ of variables. Most systems from practice are much better. And usually it is faster to look at the degree first. The methods F4 and F5 of Jean-Charles Faugère (1999 and 2002) treat many pairs at once as rows of a large matrix, and avoid pairs that would give $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -238,19 +288,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#reduced-groebner-basis\">Gröbner bases</a> · Reduced Gröbner bases</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-buch"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#reduced-groebner-basis\">Gröbner bases</a> · Reduced Gröbner basis</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -259,22 +309,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reduced-groebner-basis\">\n<h2>6. Reduced Gröbner bases</h2>\n<p>Buchberger's algorithm produces <em>a</em> Gröbner basis, but the output depends on bookkeeping choices: which pairs are processed first, in what order divisors are scanned. Different runs on the same ideal can return different bases. To get a canonical representative, we trim.</p>\n\n<div class=\"note\"><strong>Definition.</strong> A Gröbner basis $G$ is <strong>reduced</strong> when:\n<ul>\n  <li>every $g\\in G$ is monic ($\\mathrm{LC}(g) = 1$);</li>\n  <li>for each $g\\in G$, no monomial of $g$ is divisible by $\\mathrm{LT}(g')$ for any other $g'\\in G\\setminus\\{g\\}$.</li>\n</ul>\n</div>\n\n<p>The first condition is a normalization; the second says no generator carries any tail term that another generator could \"explain\". Together they squeeze all redundancy out of the basis.</p>\n\n<div class=\"note\"><strong>Theorem.</strong> For a fixed monomial order, every nonzero ideal $I\\subset k[x_1,\\dots,x_n]$ has a <em>unique</em> reduced Gröbner basis.</div>\n\n<p>This is the canonical representative theorem. Two ideals $I, J\\subset k[x_1,\\dots,x_n]$ are equal if and only if their reduced Gröbner bases under the same order are identical sets of polynomials. Ideal equality — a priori an existential question — becomes a literal string comparison.</p>\n\n<p>The reduction procedure is mechanical. Starting from any Gröbner basis $G$:</p>\n\n<ol>\n<li><strong>Minimize.</strong> Drop any $g$ whose leading term is divisible by another generator's leading term (it is redundant for $\\langle\\mathrm{LT}(I)\\rangle$).</li>\n<li><strong>Interreduce.</strong> Replace each remaining $g$ by its remainder on division by $G\\setminus\\{g\\}$ — this kills any tail term divisible by another's leading term.</li>\n<li><strong>Normalize.</strong> Divide each $g$ by its leading coefficient to make it monic.</li>\n</ol>\n\n<p>The output is independent of the starting basis: any two Gröbner bases of $I$ pass through the same reduced form.</p>\n\n"
+          "html": "<section id=\"reduced-groebner-basis\">\n<h2>6. One basis for each ideal</h2>\n<p>The algorithm can give different lists, depending on the order in which we treat the pairs. We can add multiples of one polynomial to another one, too. Is there a best list?</p>\n<div class=\"ok\"><strong>Definition.</strong> A Gröbner basis is <strong>reduced</strong> if all leading coefficients are $1$, and no monomial of one polynomial is a multiple of the leading monomial of another one.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gb-reduce",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-reduce",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-reduce\">\n  <div class=\"hd\"><div class=\"ttl\">Reduce two non-canonical Gröbner bases</div><div class=\"hint\">two messy starting bases of the same ideal — both reduce to the same canonical form</div></div>\n  <div class=\"row\">\n    <button id=\"rd-show\">apply reduction</button>\n    <button id=\"rd-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"rd-out\" style=\"min-height:14em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 6: reduced GB =============================== */\n(function(){\n  // Two starting non-reduced GBs of <xy-1, y^2-1>, lex x>y.\n  // Basis A: {2(xy-1), y^2-1, xy-1+y(y^2-1)} = {2xy-2, y^2-1, xy-1+y^3-y}\n  // Basis B: {xy-1, y^2-1, x-y}  -- canonical includes a redundant generator\n  // Actually let us be careful: <xy-1, y^2-1> = <x-y, y^2-1> (since y^2=1 ⇒ x = 1/y = y).\n  // So the unique reduced GB (lex x>y) is {x-y, y^2-1}.\n  const log = [];\n  function show(label, bases){\n    log.push(`\\n--- ${label} ---`);\n    bases.forEach((p,i)=>log.push(`  g${i+1} = ${p}`));\n  }\n\n  function reset(){\n    log.length = 0;\n    log.push('Both starting bases generate the SAME ideal I = ⟨xy-1, y²-1⟩ in k[x,y], lex with x > y.\\nThe unique reduced GB will be {x - y, y² - 1}.');\n    show('Starting basis A (non-monic, has redundant generator)',\n      ['2xy - 2',  'y² - 1',  'x - y',  'xy - 1']);\n    show('Starting basis B (with messy tails)',\n      ['xy - 1', 'y² - 1', 'x - y + y² - 1', 'xy + y² - y - 1']);\n    $('#rd-out').textContent = log.join('\\n');\n  }\n\n  function applyReduce(){\n    log.push('\\n=== REDUCE BASIS A ===');\n    log.push('starting: {2xy-2, y²-1, x-y, xy-1}');\n    log.push('\\nstep 1 — minimize: scan leading terms');\n    log.push('  LT(2xy-2)=2xy, LT(y²-1)=y², LT(x-y)=x, LT(xy-1)=xy');\n    log.push('  • LT(2xy-2) = 2xy is divisible by LT(x-y) = x  → drop 2xy-2');\n    log.push('  • LT(xy-1)  = xy  is divisible by LT(x-y) = x  → drop xy-1');\n    log.push('  remaining: {y²-1, x-y}');\n    log.push('\\nstep 2 — interreduce: each g mod the others');\n    log.push('  y²-1 mod {x-y}: no monomial of y²-1 has an x-factor → unchanged');\n    log.push('  x-y  mod {y²-1}: no monomial has y² → unchanged');\n    log.push('  remaining: {y²-1, x-y}');\n    log.push('\\nstep 3 — normalize: leading coefficients are already 1');\n    log.push('  → reduced GB = {x - y, y² - 1}');\n\n    log.push('\\n=== REDUCE BASIS B ===');\n    log.push('starting: {xy-1, y²-1, x-y+y²-1, xy+y²-y-1}');\n    log.push('\\nstep 1 — minimize:');\n    log.push('  LT(xy-1) = xy, LT(y²-1) = y², LT(x-y+y²-1) = x, LT(xy+y²-y-1) = xy');\n    log.push('  • LT(xy-1) = xy divisible by LT(x-y+y²-1) = x → drop xy-1');\n    log.push('  • LT(xy+y²-y-1) = xy divisible by x → drop xy+y²-y-1');\n    log.push('  remaining: {y²-1, x-y+y²-1}');\n    log.push('\\nstep 2 — interreduce:');\n    log.push('  reduce x-y+y²-1 mod {y²-1}: the y² monomial is divisible by LT(y²-1)=y²');\n    log.push('    x-y+y²-1 - 1·(y²-1) = x - y');\n    log.push('  reduce y²-1 mod {x-y}: no monomial divisible by x → unchanged');\n    log.push('  remaining: {y²-1, x-y}');\n    log.push('\\nstep 3 — normalize: leading coefficients = 1');\n    log.push('  → reduced GB = {x - y, y² - 1}');\n\n    log.push('\\n✓ both bases converge to the SAME reduced GB — uniqueness confirmed.');\n    $('#rd-out').textContent = log.join('\\n');\n  }\n\n  $('#rd-show').addEventListener('click', applyReduce);\n  $('#rd-reset').addEventListener('click', reset);\n  reset();\n})();\n</script>"
+            "widgetId": "w-gb-tidy",
+            "title": "When is the basis reduced?",
+            "hint": "left: $f=\\lambda\\cdot\\bigl(x-y+\\mu\\,(y^2-1)\\bigr)$; right: $g=y^2-1$; each cell belongs to one monomial; yellow: the leading term; blue cells: multiples of the leading monomial of the other polynomial; pink: a term in such a cell",
+            "figure": "tidy",
+            "controls": "<div class=\"row\"><label for=\"gb-m\">$\\lambda$</label><input id=\"gb-m\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The factor lambda\"><span id=\"gb-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-n\">$\\mu$</label><input id=\"gb-n\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The factor mu\"><span id=\"gb-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Both starting bases are valid (non-reduced) Gröbner bases of $\\langle xy - 1,\\; y^2 - 1\\rangle$ under lex with $x>y$. Minimization, interreduction, and normalization converge to the unique reduced basis $\\{x - y,\\; y^2 - 1\\}$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For a fixed monomial order, each ideal other than $0$ has exactly one reduced Gröbner basis.</div>\n<p><strong>Proof.</strong> To get one, remove each polynomial whose leading monomial is a multiple of another leading monomial. Then replace each polynomial by its remainder after division by the others, and divide by the leading coefficient.</p>\n<p>Now take two reduced bases. Both have the same leading monomials, namely those on the corners of the staircase. Let $g$ and $g^\\prime$ have the same one. Then $g-g^\\prime$ lies in $I$. The leading terms cancel, and all other monomials lie outside of the staircase region. So $g-g^\\prime$ is its own remainder, and therefore $0$.</p>\n<p>So two ideals are equal exactly if their reduced Gröbner bases are equal. For polynomials in one variable, this is the greatest common divisor. For linear equations, it is the reduced row echelon form of the matrix.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -283,19 +345,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#elimination-ideals\">Gröbner bases</a> · Elimination ideals</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-reduce"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#elimination-ideals\">Gröbner bases</a> · Elimination of variables</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -304,22 +366,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"elimination-ideals\">\n<h2>7. Elimination ideals</h2>\n<p>Now the payoff. Let $I\\subset k[x_1,\\dots,x_n]$. The <strong>$\\ell$-th elimination ideal</strong> is</p>\n<p style=\"text-align:center\">$I_\\ell = I \\cap k[x_{\\ell+1},\\dots,x_n].$</p>\n\n<p>Geometrically, if $V(I)\\subset\\mathbb{A}^n$ is the variety of $I$, then $V(I_\\ell)\\subset\\mathbb{A}^{n-\\ell}$ is the Zariski closure of the projection $\\pi_\\ell\\colon V(I)\\to\\mathbb{A}^{n-\\ell}$ onto the last $n-\\ell$ coordinates. Eliminating $x_1,\\dots,x_\\ell$ from the equations of $V(I)$ describes the shadow of $V(I)$ on the lower-dimensional space.</p>\n\n<div class=\"note\"><strong>Elimination Theorem.</strong> Let $G$ be a Gröbner basis of $I$ under <em>lex</em> order with $x_1 > x_2 > \\cdots > x_n$. Then for every $\\ell\\in\\{0,1,\\dots,n\\}$,\n$$G_\\ell := G\\cap k[x_{\\ell+1},\\dots,x_n]$$\nis a Gröbner basis of the elimination ideal $I_\\ell$.</div>\n\n<p>The proof is short. Take $f\\in I_\\ell$. Its leading term $\\mathrm{LT}(f)\\in k[x_{\\ell+1},\\dots,x_n]$ — only the small variables appear. By the Gröbner basis property, $\\mathrm{LT}(f)$ is divisible by some $\\mathrm{LT}(g_i)$ for $g_i\\in G$. Under lex with $x_1>\\cdots>x_n$, if $g_i$ contains any of $x_1,\\dots,x_\\ell$ then $\\mathrm{LT}(g_i)$ contains one of those variables — but $\\mathrm{LT}(g_i)\\mid\\mathrm{LT}(f)\\in k[x_{\\ell+1},\\dots,x_n]$ then forces a contradiction. So $g_i\\in k[x_{\\ell+1},\\dots,x_n]$, i.e. $g_i\\in G_\\ell$. Thus the leading terms of $G_\\ell$ generate $\\langle\\mathrm{LT}(I_\\ell)\\rangle$, and $G_\\ell$ is a Gröbner basis.</p>\n\n<p><strong>Why lex.</strong> The argument depends on the dichotomy \"$x_1,\\dots,x_\\ell$ outranks anything $x_1,\\dots,x_\\ell$-free\". Lex makes this dichotomy literal: a single nonzero exponent in any of $x_1,\\dots,x_\\ell$ dominates every $x_1,\\dots,x_\\ell$-free monomial. Grlex and grevlex weigh total degree first, so a high-degree polynomial in $x_{\\ell+1},\\dots,x_n$ can outrank a low-degree polynomial that involves $x_1$. The cleanest cure when one wants both elimination and grevlex's speed is a <strong>block order</strong>: lex on the elimination block, grevlex on the rest.</p>\n\n<div class=\"note\"><strong>Application — intersection of ideals.</strong> Given $I, J\\subset k[x_1,\\dots,x_n]$, introduce a fresh variable $t$ and form the ideal $K = tI + (1-t)J\\subset k[t, x_1,\\dots,x_n]$. Then $K\\cap k[x_1,\\dots,x_n] = I\\cap J$. Compute a lex Gröbner basis with $t > x_1 > \\cdots > x_n$ and read off $K\\cap k[x_1,\\dots,x_n]$.</div>\n\n"
+          "html": "<section id=\"elimination-ideals\">\n<h2>7. Getting rid of an unknown</h2>\n<p>A line and a circle are given by two equations with $x$ and $y$. We want an equation for $y$ alone. In the figure we put $x=\\alpha y+\\beta$ into $x^2+y^2=4$. What does the result tell us?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gb-elim",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-elim",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-elim\">\n  <div class=\"hd\"><div class=\"ttl\">Eliminate $x$ from $I = \\langle x^2+y^2-1,\\; xy-1\\rangle$</div><div class=\"hint\">lex with $x &gt; y$ — projection to the $y$-axis</div></div>\n  <div class=\"row\">\n    <button id=\"el-show\">reveal lex GB</button>\n    <button id=\"el-reset\">reset</button>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start\">\n    <svg id=\"el-svg\" viewBox=\"-150 -150 300 300\" width=\"100%\" style=\"max-width:340px\"><title>Unit circle and hyperbola xy=1 — both real and complex intersections</title></svg>\n    <div class=\"readout\" id=\"el-out\" style=\"min-height:13em\"></div>\n  </div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 7: elimination =============================== */\n(function(){\n  // The reduced lex Gröbner basis of <x^2+y^2-1, xy-1> under x>y is\n  //   { x + y^3 - y,  y^4 - y^2 + 1 }\n  // (verified by hand and by §5's live Buchberger run on the same input).\n  // The elimination ideal I ∩ k[y] is generated by the y-only element y^4 - y^2 + 1.\n  // This widget displays that result; the §5 widget computes it live from scratch.\n  function show(){\n    let s = 'I = ⟨x² + y² - 1, xy - 1⟩\\n\\n';\n    s += 'Run Buchberger under lex with x > y; reduce.\\n\\n';\n    s += 'Reduced lex Gröbner basis G:\\n';\n    s += '  g₁ = x + y³ - y      (LT: x)\\n';\n    s += '  g₂ = y⁴ - y² + 1     (LT: y⁴)\\n\\n';\n    s += '(NB: xy-1 reduces to 0 modulo {g₁, g₂}, so it disappears from the reduced form.)\\n\\n';\n    s += 'Elimination Theorem: G₁ = G ∩ k[y] is a Gröbner basis of I ∩ k[y]:\\n';\n    s += '  G₁ = { y⁴ - y² + 1 }\\n\\n';\n    s += 'So the projection of V(I) onto the y-axis is V(y⁴ - y² + 1).\\n';\n    s += 'Set u = y²: u² - u + 1 = 0 ⟹ u = (1 ± √-3)/2. Discriminant = -3 < 0.\\n';\n    s += 'All four roots are complex; V(I) has no real points.';\n    $('#el-out').textContent = s;\n  }\n  function svgInit(){\n    const svg = $('#el-svg');\n    svg.innerHTML = '';\n    // axes\n    svg.appendChild(SVG('line',{x1:-150,y1:0,x2:150,y2:0,stroke:'var(--mute)','stroke-width':0.5}));\n    svg.appendChild(SVG('line',{x1:0,y1:-150,x2:0,y2:150,stroke:'var(--mute)','stroke-width':0.5}));\n    // unit circle (radius 100)\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:100,fill:'none',stroke:'var(--cyan)','stroke-width':1.5}));\n    // hyperbola xy=1 — sample\n    function hyperbola(sgn){\n      const pts=[];\n      for(let t=-3;t<=3;t+=0.05){\n        const x = sgn*Math.exp(t), y = sgn*Math.exp(-t);\n        const X = x*100, Y = -y*100;\n        if(Math.abs(X)<150 && Math.abs(Y)<150) pts.push([X,Y]);\n      }\n      let d = pts.length? `M ${pts[0][0]} ${pts[0][1]}` : '';\n      for(let i=1;i<pts.length;i++) d += ` L ${pts[i][0]} ${pts[i][1]}`;\n      return d;\n    }\n    svg.appendChild(SVG('path',{d:hyperbola(1), fill:'none',stroke:'var(--yellow)','stroke-width':1.5}));\n    svg.appendChild(SVG('path',{d:hyperbola(-1),fill:'none',stroke:'var(--yellow)','stroke-width':1.5}));\n    // labels\n    const t1 = SVG('text',{x:72,y:-72,'font-size':12,fill:'var(--cyan)'}); t1.textContent='x²+y²=1'; svg.appendChild(t1);\n    const t2 = SVG('text',{x:35,y:-30,'font-size':12,fill:'var(--yellow)'}); t2.textContent='xy=1'; svg.appendChild(t2);\n    const t3 = SVG('text',{x:140,y:-5,'font-size':11,fill:'var(--mute)','text-anchor':'end'}); t3.textContent='x'; svg.appendChild(t3);\n    const t4 = SVG('text',{x:5,y:-140,'font-size':11,fill:'var(--mute)'}); t4.textContent='y'; svg.appendChild(t4);\n    // note: no real intersection\n    const t5 = SVG('text',{x:-148,y:140,'font-size':11,fill:'var(--mute)'}); t5.textContent='no real intersection'; svg.appendChild(t5);\n  }\n  function reset(){\n    svgInit();\n    $('#el-out').textContent = 'Click \"reveal lex GB\" to display the reduced Gröbner basis under lex (x > y) and read off the elimination ideal I ∩ k[y]. (The basis was computed by §5\\'s live Buchberger run on the same input; this widget displays the result and visualizes the elimination geometrically.)';\n  }\n  $('#el-show').addEventListener('click', show);\n  $('#el-reset').addEventListener('click', reset);\n  reset();\n})();\n</script>"
+            "widgetId": "w-gb-shadow",
+            "title": "What is left of a system without x?",
+            "hint": "blue: the circle $x^2+y^2=4$ and the line $x=\\alpha y+\\beta$; yellow: the common points; green: their shadows on the $y$-axis, the solutions of the equation on the right",
+            "figure": "shadow",
+            "controls": "<div class=\"row\"><label for=\"gb-x\">$\\alpha$</label><input id=\"gb-x\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number alpha\"><span id=\"gb-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-y\">$\\beta$</label><input id=\"gb-y\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number beta\"><span id=\"gb-y-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The unit circle $x^2+y^2=1$ and the hyperbola $xy=1$ have no real intersection. Eliminating $x$ produces the univariate $y^4 - y^2 + 1$, whose discriminant for $u=y^2$ is $1-4 = -3 < 0$ — confirming all four intersection $y$-coordinates are non-real. The elimination ideal is exactly the ideal of the projection of $V(I)\\subset\\mathbb{A}^2_{\\overline{k}}$ onto the $y$-axis.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Look at $x$ first. If $G$ is a Gröbner basis of $I$, then the polynomials in $G$ without $x$ are a Gröbner basis of the ideal of all polynomials in $I$ without $x$.</div>\n<p><strong>Proof.</strong> Let $f\\in I$ contain only $y$. Its leading monomial is a multiple of the leading monomial of some $g\\in G$. So this one contains no $x$. Since we look at $x$ first, a polynomial whose leading monomial has no $x$ contains no $x$ at all. So $g$ is one of the polynomials that we kept.</p>\n<p>The same works with more variables: choose an order that looks at those variables first that should disappear.</p>\n<p><strong>The shadow.</strong> Over the complex numbers, the equations without $x$ describe the shadow of the solutions on the $y$-axis, up to finitely many points. Some points can be missing: the shadow of the hyperbola $xy=1$ is the whole axis without $0$, but there is no equation for $y$ alone. To see such gaps, one has to look at the other polynomials of the basis.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -328,19 +402,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#solving-polynomial-systems\">Gröbner bases</a> · Solving polynomial systems &amp; implicitization</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-elim"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./groebner-bases.html#solving-polynomial-systems\">Gröbner bases</a> · Solving polynomial systems</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -349,22 +423,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"solving-polynomial-systems\">\n<h2>8. Solving polynomial systems &amp; implicitization</h2>\n<p>The elimination theorem gives Gröbner bases their two most consequential applications. Both reduce a multivariate problem to a chain of univariate problems by exploiting lex's variable-by-variable ordering.</p>\n\n<h3>Solving a zero-dimensional system</h3>\n<p>An ideal $I\\subset k[x_1,\\dots,x_n]$ is <strong>zero-dimensional</strong> when $V(I)\\subset\\overline{k}^n$ is finite — equivalently, $\\dim_k k[x_1,\\dots,x_n]/I < \\infty$. For such ideals the lex Gröbner basis $G$ has a triangular shape: the elimination ideal $I_{n-1} = I\\cap k[x_n]$ is principal, generated by some $h_n(x_n)$. Solve $h_n(x_n) = 0$ — a univariate polynomial — to get finitely many values for $x_n$. For each such value, the next elimination ideal $I_{n-2} = I\\cap k[x_{n-1}, x_n]$ becomes a univariate problem in $x_{n-1}$ once $x_n$ is fixed. Continue inductively. This is <strong>back-substitution</strong>, identical in spirit to solving a triangular linear system but with polynomial unknowns.</p>\n\n<div class=\"note\"><strong>Shape lemma.</strong> Generic enough zero-dimensional radical ideals admit a \"shape\" reduced lex Gröbner basis $\\{x_n^d + \\cdots,\\; x_{n-1} - h_{n-1}(x_n),\\; \\dots,\\; x_1 - h_1(x_n)\\}$ — a univariate polynomial in the smallest variable plus an explicit formula for each other variable as a polynomial in $x_n$. Computing the variety reduces to univariate root-finding.</div>\n\n<h3>Implicitization</h3>\n<p>Given a parametrization $\\phi\\colon \\mathbb{A}^m \\to \\mathbb{A}^n$, $(t_1,\\dots,t_m)\\mapsto (f_1(\\mathbf{t}),\\dots,f_n(\\mathbf{t}))$, the implicit equations of the closure of the image are the elimination ideal:</p>\n<p style=\"text-align:center\">$\\text{ideal of }\\overline{\\phi(\\mathbb{A}^m)} \\;=\\; \\langle x_1 - f_1, \\dots, x_n - f_n\\rangle \\;\\cap\\; k[x_1,\\dots,x_n].$</p>\n<p>Compute a Gröbner basis under lex with $t_1, \\dots, t_m > x_1, \\dots, x_n$ and extract the elements with no $t$. Geometrically: parametric \"draw\" → Gröbner elimination → implicit \"carve\".</p>\n\n"
+          "html": "<section id=\"solving-polynomial-systems\">\n<h2>8. Solving and describing</h2>\n<p><strong>Solving.</strong> Take a system with finitely many solutions, and look at $x$ first. The basis contains a polynomial in $y$ alone. Solve it. Then put each solution into the other polynomials, and solve for $x$. For the circle and the hyperbola of section 5 the reduced basis is <p style=\"text-align:center\">$\\displaystyle x+y^3-y,\\qquad y^4-y^2+1 .$</p> So for each of the four solutions $y$ there is exactly one $x=y-y^3$. In this way a system becomes a chain of equations with one unknown, as with triangular matrices.</p>\n<p><strong>Describing.</strong> The opposite question: a curve is given by a formula with a parameter, $x=p(t)$, $y=q(t)$. Which equation does it satisfy? Take the ideal $(x-p(t),\\,y-q(t))$, and remove $t$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gb-solve",
+          "slug": "staircase-planes",
           "params": {
-            "widgetId": "w-solve",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-solve\">\n  <div class=\"hd\"><div class=\"ttl\">Two case studies — solve &amp; implicitize</div><div class=\"hint\">$\\{x^2+y^2-1,\\; xy-1\\}$ and the rational normal cubic $(t,t^2,t^3)$</div></div>\n  <div class=\"row\">\n    <button id=\"sv-a\" class=\"active\">solve $\\{x^2+y^2-1,\\; xy-1\\}$</button>\n    <button id=\"sv-b\">implicitize $(x,y,z) = (t, t^2, t^3)$</button>\n  </div>\n  <div class=\"readout\" id=\"sv-out\" style=\"min-height:14em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 8: solve & implicitize =============================== */\n(function(){\n  function showA(){\n    let s = '';\n    s += '╔═══ SOLVE: V(x²+y²-1, xy-1) ⊂ A²_C ═══╗\\n\\n';\n    s += 'Step 1 — lex Gröbner basis (x > y):\\n';\n    s += '  G = { x + y³ - y,   y⁴ - y² + 1 }\\n\\n';\n    s += 'Step 2 — extract elimination ideal I ∩ k[y]:\\n';\n    s += '  G ∩ k[y] = { y⁴ - y² + 1 }\\n\\n';\n    s += 'Step 3 — solve the univariate y⁴ - y² + 1 = 0:\\n';\n    s += '  let u = y²:  u² - u + 1 = 0\\n';\n    s += '  u = (1 ± √-3)/2 = primitive 6th roots of unity\\n';\n    s += '  y = ±√u — four complex y-values, none real.\\n\\n';\n    s += 'Step 4 — back-substitute via x = y - y³  (from g₁ = x + y³ - y = 0):\\n';\n    s += '  for each y-value, x is uniquely determined.\\n\\n';\n    s += '⟹ V(I) = 4 points in C², all non-real ⇒ V_R(I) = ∅.\\n';\n    s += '   (geometrically: unit circle and hyperbola xy=1 do not meet over R.)\\n';\n    $('#sv-out').textContent = s;\n  }\n  function showB(){\n    let s = '';\n    s += '╔═══ IMPLICITIZE: φ(t) = (t, t², t³) ⊂ A³ ═══╗\\n\\n';\n    s += 'The image is the twisted cubic. To find its ideal:\\n\\n';\n    s += 'Step 1 — form J = ⟨x - t, y - t², z - t³⟩ ⊂ k[t, x, y, z].\\n\\n';\n    s += 'Step 2 — eliminate t under lex with t > x > y > z.\\n';\n    s += '  Use t = x (from x - t = 0) to substitute into the other generators:\\n';\n    s += '    y - t² ↦ y - x²\\n';\n    s += '    z - t³ ↦ z - x³\\n';\n    s += '  (NB: {t - x, y - x², z - x³} generates J as an ideal, but is *not* a reduced\\n';\n    s += '   lex Gröbner basis — Buchberger on (t - x, y - x²) gives residue xy - z. The\\n';\n    s += '   full reduced lex GB is strictly larger; here we only need the part that\\n';\n    s += '   survives elimination, which is what falls out below.)\\n\\n';\n    s += 'Step 3 — extract J ∩ k[x, y, z] (no t):\\n';\n    s += '  J_{t} = ⟨ y - x², z - x³ ⟩\\n\\n';\n    s += '⟹ implicit ideal of the twisted cubic = ⟨ y - x², z - x³ ⟩.\\n';\n    s += '   The two equations carve the parametrized curve out of A³ as an intersection of\\n';\n    s += '   two hypersurfaces — a parabolic cylinder and a cubic cylinder.';\n    $('#sv-out').textContent = s;\n  }\n  function setActive(id){\n    ['sv-a','sv-b'].forEach(x=>$('#'+x).classList.remove('active'));\n    $('#'+id).classList.add('active');\n  }\n  $('#sv-a').addEventListener('click', ()=>{ setActive('sv-a'); showA(); });\n  $('#sv-b').addEventListener('click', ()=>{ setActive('sv-b'); showB(); });\n  showA();\n})();\n</script>"
+            "widgetId": "w-gb-track",
+            "title": "Which equation does the curve satisfy?",
+            "hint": "blue: the points $(t^c,t^d)$ for real $t$; gray, wide: all real points of the curve with the equation on the right; yellow: the point for $t=1$; green: the one for $t=-1$",
+            "figure": "track",
+            "controls": "<div class=\"row\"><label for=\"gb-c\">$c$</label><input id=\"gb-c\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The power c\"><span id=\"gb-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gb-d\">$d$</label><input id=\"gb-d\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The power d\"><span id=\"gb-d-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Both examples are small enough to compute and verify by hand. The first is zero-dimensional (four complex solutions, no real ones); the second is one-dimensional (a curve in $\\mathbb{A}^3$ — the twisted cubic — recovered by eliminating the parameter $t$).</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Other uses.</strong></p>\n<ul>\n<li><strong>Common parts.</strong> The intersection of two ideals $I$ and $J$ consists of the polynomials without $t$ in the ideal generated by $t\\,I$ and $(1-t)\\,J$.</li>\n<li><strong>Proofs in geometry.</strong> A statement about points and lines becomes: one polynomial lies in an ideal given by others, or at least a power of it.</li>\n<li><strong>Integer solutions.</strong> Binomials like those in section 4 stand for moves between solutions of linear equations with whole numbers.</li>\n<li><strong>No solution.</strong> A system has no complex solution exactly if its reduced basis is $1$. This is <a href=\"./commutative-algebra.html#zariski\">Hilbert’s</a> Nullstellensatz.</li>\n</ul>\n<p>Since a basis is often easy to calculate with the degree first, but useful with $x$ first, one calculates it in the easy order and then changes it. For systems with finitely many solutions, this was described by Jean-Charles Faugère, Patrizia Gianni, Daniel Lazard and Teo Mora in 1993.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -373,15 +459,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-solve"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -390,7 +472,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Gröbner bases are the computational frontier of commutative algebra: every theoretical statement about ideals in $k[x_1,\\dots,x_n]$ becomes, in principle, a computation — but the doubly-exponential worst case keeps the area lively. Modern research pushes algorithms (F4, F5, signature-based, FGLM order conversion) and hybrid numeric–symbolic methods (homotopy continuation) into regimes Buchberger's original procedure cannot reach. Theoretical commutative algebra continues to find new structural homes for the leading-term machinery — initial ideals, SAGBI bases for subalgebras, tropical geometry as the \"logarithmic shadow\" of Gröbner degenerations.</p>\n\n<ul>\n  <li><a href=\"./commutative-algebra.html#noetherian\">Commutative algebra — Noetherian rings &amp; Hilbert basis</a> — the existence half of \"every ideal has a finite Gröbner basis\" lives here; ascending chain conditions on $\\langle\\mathrm{LT}(F)\\rangle$ are what make Buchberger terminate.</li>\n  <li><a href=\"./algebra.html#polyrings\">Abstract algebra — polynomial rings &amp; irreducibility</a> — the single-variable Euclidean algorithm is the historical seed; multivariable division and Gröbner bases are its honest generalization.</li>\n  <li><a href=\"./schemes.html\">Schemes</a> &amp; <a href=\"./bezout.html\">Bézout's theorem</a> — the elimination theorem computes set-theoretic projections of varieties; reduced Gröbner bases give Hilbert series, dimension, and degree of $V(I)$ algorithmically.</li>\n  <li><a href=\"./galois.html\">Galois theory</a> — solving zero-dimensional polynomial systems is exactly what the resolvent constructions of classical Galois theory wanted; lex Gröbner bases give a uniform algorithmic surface.</li>\n  <li><a href=\"./computational-number-theory.html\">Computational number theory</a> — Gröbner bases over $\\mathbb{Z}$ and $\\mathbb{F}_p$ underpin polynomial-system solvers used in cryptanalysis (HFE, multivariate signature schemes) and ideal arithmetic in number fields.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>9. Connections</h2>\n<ul>\n<li><a href=\"./commutative-algebra.html\">Commutative algebra</a>: ideals in polynomial rings, and the theorems of Hilbert.</li>\n<li><a href=\"./bezout.html#resultant\">Bézout’s theorem</a>: the resultant is another way to remove one unknown from two equations.</li>\n<li><a href=\"./computational-number-theory.html\">Computational number theory</a>: other basic calculations with polynomials and lattices.</li>\n<li><a href=\"./mathematics-and-cryptography.html\">Cryptography</a>: some codes are broken by solving systems of polynomial equations.</li>\n</ul>\n<p><strong>The name.</strong> Buchberger found the method for his doctoral thesis in Innsbruck, and named the bases after his teacher Wolfgang Gröbner. Heisuke Hironaka used similar bases for power series in 1964. Already in 1927, Francis Macaulay had replaced an ideal by its leading monomials to count dimensions.</p>\n</section>"
         }
       ]
     }
