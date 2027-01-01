@@ -124,7 +124,7 @@ export const FIGURES = {
         state: () => [N.v, R.v, T.v],
         targets: [
           { goal: 'Make the neck vanish exactly at $t=0.5$.', setup: start, check: () => (T.v !== 8 ? 'go to $t=0.5$.' : n() === 1 || 'the neck does not vanish at this moment.'), why: 'The radius $1$. The square of the radius falls by $2$ in each unit of time, because only two of the three directions are curved.' },
-          { goal: 'Choose the radii so that the balls vanish first.', setup: start, check: () => (Tr() < Tn() || 'the neck vanishes first.'), why: 'For example $n=1.5$ and $r=2$. The balls shrink twice as fast, so they can lose if they are only a little thicker.' },
+          { goal: 'Choose the radii so that the balls vanish first.', setup: start, check: () => (Tr() < Tn() || 'the neck vanishes first.'), why: 'For example $n=1.5$ and $r=2$. The balls shrink twice as fast, so they can vanish first even if they are a little thicker.' },
           { goal: 'Take balls at least twice as thick as the neck, which vanish first.', setup: start, impossible: true, check: () => (r() < 2 * n() ? 'the balls are not twice as thick.' : Tr() < Tn() || 'the neck vanishes first.'), why: 'If $r\\ge2n$, then $\\frac{r^2}4\\ge n^2$. This is twice the life $\\frac{n^2}2$ of the neck.' },
         ],
         onSelect: () => draw(),
@@ -166,7 +166,7 @@ export const FIGURES = {
       fig.press('rk-e', (/** @type {string} */ v) => { if (CUT.has(v)) CUT.delete(v); else CUT.add(v); change(); });
       function draw() {
         fig.clear(); frame(P, 142, 126); const V = /** @type {Pt[]} */ ([[-94, 62], [-94, -62], [0, 0], [98, 0]]), x = X(), HUE = ['blue', 'green', 'violet', 'orange'], of = (/** @type {number} */ i) => paint(HUE[x.root[i]]);
-        for (const k of Object.keys(E)) { const [p, q] = E[k].map((i) => V[i]), d = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / d, (q[1] - p[1]) / d], at = (/** @type {number} */ s) => /** @type {Pt} */ ([p[0] + e[0] * s, p[1] + e[1] * s]); if (CUT.has(k)) { P.path([at(20), at(d / 2 - 15)], { stroke: of(E[k][0]), 'stroke-width': 14, 'stroke-linecap': 'round' }); P.path([at(d / 2 + 15), at(d - 20)], { stroke: of(E[k][1]), 'stroke-width': 14, 'stroke-linecap': 'round' }); } else P.path([at(20), at(d - 20)], { stroke: of(E[k][0]), 'stroke-width': 14 }); const m = at(d / 2), s = k === 'c' ? 1 : -1; P.text([m[0] + 20 * e[1] * s, m[1] - 20 * e[0] * s], k, { ...NUM, fill: 'var(--ink)' }, 0, 5); }
+        for (const k of Object.keys(E)) { const [p, q] = E[k].map((i) => V[i]), d = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / d, (q[1] - p[1]) / d], at = (/** @type {number} */ s) => /** @type {Pt} */ ([p[0] + e[0] * s, p[1] + e[1] * s]); if (CUT.has(k)) { P.path([at(20), at(d / 2 - 15)], { stroke: of(E[k][0]), 'stroke-width': 14, 'stroke-linecap': 'round' }); P.path([at(d / 2 + 15), at(d - 20)], { stroke: of(E[k][1]), 'stroke-width': 14, 'stroke-linecap': 'round' }); } else P.path([at(20), at(d - 20)], { stroke: of(E[k][0]), 'stroke-width': 14 }); const m = at(d / 2), s = k === 'c' || k === 'd' ? -1 : 1; P.text([m[0] + 20 * e[1] * s, m[1] - 20 * e[0] * s], k, { ...NUM, fill: 'var(--ink)' }, 0, 5); }
         V.forEach((z, i) => P.dot(z, 27, of(i)));
         const l = lines(fig, 312); l(48, `cuts: ${CUT.size}`, START); l(72, pts(x.n, 'piece'), BOLD); l(96, x.loops ? 'one piece has a closed way' : 'no piece has a closed way', bold(x.loops ? 'pink' : 'green'));
       }
