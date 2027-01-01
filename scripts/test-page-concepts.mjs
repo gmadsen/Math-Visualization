@@ -211,4 +211,17 @@ test('pageMigrations includes concept migrations for external prerequisite IDs r
   const byId = new Map();
   for (const t of Object.values(slice.topics)) for (const c of t.concepts) byId.set(c.id, c);
   assert.equal(window.MVProgress.stateOf('f2', byId).state, 'ready');
+
+  // Conflicting fragment aliases collapsing onto the same canonical page#hash must throw
+  assert.throws(
+    () => pageMigrations(slice, 'mine.html', {
+      pages: { 'old-mine.html': 'mine.html' },
+      fragments: {
+        'old-mine.html#old': 'mine.html#s-m2',
+        'mine.html#old': '#s-m1',
+      },
+      concepts: {},
+    }),
+    /conflicting fragment migration for "mine\.html#old"/,
+  );
 });

@@ -19,7 +19,7 @@
 import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { graphWithoutBlurbs, linkedConceptIds, pageConcepts, pageMigrations, storyPageConcepts } from './lib/page-concepts.mjs';
+import { expandFragmentMigrations, graphWithoutBlurbs, linkedConceptIds, pageConcepts, pageMigrations, storyPageConcepts } from './lib/page-concepts.mjs';
 import { storiesDir, storySlugs } from './lib/site-files.mjs';
 import { storyConcepts } from './lib/story-shell.mjs';
 
@@ -92,22 +92,7 @@ const effectiveMigrations = {
 const bundleMigrations = {};
 if (Object.keys(effectiveMigrations.concepts).length) bundleMigrations.concepts = effectiveMigrations.concepts;
 if (Object.keys(effectiveMigrations.fragments).length) {
-  const expanded = { ...effectiveMigrations.fragments };
-  for (const [fromKey, toVal] of Object.entries(effectiveMigrations.fragments)) {
-    const hashIdx = fromKey.indexOf('#');
-    if (hashIdx === -1) continue;
-    let srcPage = fromKey.slice(0, hashIdx).replace(/^\.\//, '');
-    const seen = new Set([srcPage]);
-    while (Object.prototype.hasOwnProperty.call(effectiveMigrations.pages, srcPage)) {
-      const next = effectiveMigrations.pages[srcPage].replace(/^\.\//, '');
-      if (!next || seen.has(next)) break;
-      seen.add(next);
-      srcPage = next;
-    }
-    const canonicalKey = `${srcPage}#${fromKey.slice(hashIdx + 1)}`;
-    if (!(canonicalKey in expanded)) expanded[canonicalKey] = toVal;
-  }
-  bundleMigrations.fragments = expanded;
+  bundleMigrations.fragments = expandFragmentMigrations(effectiveMigrations.fragments, effectiveMigrations.pages);
 }
 
 // Promote `levels` (topic-difficulty map) to a top-level field on the bundle

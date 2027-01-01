@@ -88,6 +88,60 @@ export function storyPageConcepts(topics, order, relatedTopics = [], linked = ne
   );
 }
 
+function normalizeFragmentTarget(raw, basePage) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (s.startsWith('#')) return `${basePage}${s}`;
+  return s.replace(/^\.\//, '');
+}
+
+/**
+ * Expand legacy-page fragment aliases onto their canonical redirected pages so
+ * a redirect preserving `#old-hash` resolves under the canonical page filename.
+ * Throws if two entries collapse onto the same canonical `<page>#<hash>` with
+ * conflicting destinations (rather than silently discarding one).
+ */
+export function expandFragmentMigrations(rawFragments = {}, rawPages = {}) {
+  const pages = {};
+  for (const [k, v] of Object.entries(rawPages || {})) {
+    pages[String(k).replace(/^\.\//, '')] = String(v || '').replace(/^\.\//, '');
+  }
+  const resolvePage = (start) => {
+    let cur = String(start || '').replace(/^\.\//, '');
+    const seen = new Set([cur]);
+    while (Object.prototype.hasOwnProperty.call(pages, cur)) {
+      const next = pages[cur];
+      if (!next || seen.has(next)) break;
+      seen.add(next);
+      cur = next;
+    }
+    return cur;
+  };
+
+  const expanded = {};
+  const canonicalTarget = new Map();
+  for (const [fromKey, toVal] of Object.entries(rawFragments || {})) {
+    const hashIdx = fromKey.indexOf('#');
+    if (hashIdx === -1) continue;
+    const srcPage = fromKey.slice(0, hashIdx).replace(/^\.\//, '');
+    const hash = fromKey.slice(hashIdx + 1);
+    const canonicalPage = resolvePage(srcPage);
+    const canonicalKey = `${canonicalPage}#${hash}`;
+    const normDest = normalizeFragmentTarget(toVal, canonicalPage);
+
+    const prev = canonicalTarget.get(canonicalKey);
+    if (prev && prev.normDest !== normDest) {
+      throw new Error(
+        `conflicting fragment migration for "${canonicalKey}": "${fromKey}" -> "${toVal}" conflicts with "${prev.fromKey}" -> "${prev.rawTo}"`,
+      );
+    }
+    canonicalTarget.set(canonicalKey, { fromKey, rawTo: toVal, normDest });
+    expanded[fromKey] = toVal;
+    expanded[canonicalKey] = toVal;
+  }
+  return expanded;
+}
+
 /**
  * The subset of `concepts/migrations.json` (`{ pages, fragments, concepts }`)
  * that one page needs at runtime: concept aliases resolving to a concept in
@@ -134,20 +188,15 @@ export function pageMigrations(slice, pageName, migrations) {
     if (resolved && resolved.replace(/^\.\//, '') === cleanPage) legacyPagesForMe.add(cleanLegacy);
   }
 
-  const fragments = {};
+  const relevantFragments = {};
   const rawFragments = migrations.fragments || {};
   for (const [fromKey, toVal] of Object.entries(rawFragments)) {
     const hashIdx = fromKey.indexOf('#');
     if (hashIdx === -1) continue;
     const srcPage = fromKey.slice(0, hashIdx).replace(/^\.\//, '');
-    if (legacyPagesForMe.has(srcPage)) {
-      fragments[fromKey] = toVal;
-      // Also key under the canonical page so after a page redirect preserves #old-hash,
-      // the canonical page's runtime resolver finds it directly under its own filename.
-      const canonicalKey = `${cleanPage}#${fromKey.slice(hashIdx + 1)}`;
-      if (!(canonicalKey in fragments)) fragments[canonicalKey] = toVal;
-    }
+    if (legacyPagesForMe.has(srcPage)) relevantFragments[fromKey] = toVal;
   }
+  const fragments = expandFragmentMigrations(relevantFragments, rawPages);
 
   const hasConcepts = Object.keys(concepts).length > 0;
   const hasFragments = Object.keys(fragments).length > 0;

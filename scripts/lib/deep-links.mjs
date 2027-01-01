@@ -343,6 +343,7 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     fragmentAliases[from.key] = to.key;
   }
   const validFragmentAliases = {};
+  const canonicalFragmentOwner = new Map();
   for (const fromKey of Object.keys(fragmentAliases)) {
     const from = splitFragmentSpec(fromKey);
     const res = resolveAlias(fragmentAliases, fromKey);
@@ -366,6 +367,17 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     if (pageMap.has(canonicalFromPage) && idsByPage.get(canonicalFromPage).has(from.hash)) {
       errors.push(`migrations.fragments: "${fromKey}" shadows an active id="${from.hash}" on ${canonicalFromPage}`);
       bad = true;
+    }
+    const canonicalSourceKey = `${canonicalFromPage}#${from.hash}`;
+    const prev = canonicalFragmentOwner.get(canonicalSourceKey);
+    if (prev && prev.target !== res.target) {
+      errors.push(
+        `migrations.fragments: "${fromKey}" and "${prev.fromKey}" collide on "${canonicalSourceKey}" with conflicting destinations ("${res.target}" vs "${prev.target}")`,
+      );
+      delete validFragmentAliases[prev.fromKey];
+      bad = true;
+    } else if (!prev) {
+      canonicalFragmentOwner.set(canonicalSourceKey, { fromKey, target: res.target });
     }
     if (!bad) validFragmentAliases[fromKey] = res.target;
   }

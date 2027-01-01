@@ -112,15 +112,19 @@ test('validateDeepLinks refuses to certify migration links lacking a redirect fi
         'ghost-old.html': 'alpha.html',
         'prefix-old.html': 'alpha.html',
         'old-shadow.html': 'alpha.html',
+        'old-conflict.html': 'alpha.html',
       },
       fragments: {
         'alpha.html#old-intro': '#intro',
         'old-shadow.html#intro': 'alpha.html#details', // shadows live id="intro" on redirected canonical page alpha.html
+        'old-conflict.html#clash': 'alpha.html#details',
+        'alpha.html#clash': '#intro',
       },
       concepts: {},
     }));
     write('prefix-old.html', '<!doctype html><html><head><script>location.replace("./alpha.html-missing" + location.search + location.hash);</script></head><body><a href="./alpha.html-missing">Wrong</a></body></html>');
     write('old-shadow.html', '<!doctype html><html><head><script>location.replace("./alpha.html" + location.search + location.hash);</script></head><body><a href="./alpha.html">Alpha</a></body></html>');
+    write('old-conflict.html', '<!doctype html><html><head><script>location.replace("./alpha.html" + location.search + location.hash);</script></head><body><a href="./alpha.html">Alpha</a></body></html>');
     write('index.html', '<!doctype html><html><body>' +
       '<a href="./ghost-old.html">Missing redirect</a>' +
       '<a href="./prefix-old.html#intro">Prefix mismatch</a>' +
@@ -133,6 +137,7 @@ test('validateDeepLinks refuses to certify migration links lacking a redirect fi
     assert.match(joined, /migrations\.pages: legacy page "ghost-old\.html" has no redirect file on disk/);
     assert.match(joined, /migrations\.pages: "prefix-old\.html" exists on disk but does not redirect to "alpha\.html"/);
     assert.match(joined, /migrations\.fragments: "old-shadow\.html#intro" shadows an active id="intro" on alpha\.html/);
+    assert.match(joined, /collide on "alpha\.html#clash" with conflicting destinations/);
     assert.match(joined, /targets missing page "ghost-old\.html"/);
     assert.match(joined, /relies on migrations\.fragments\["alpha\.html#old-intro"\].*does not load that fragment migration at runtime/);
   } finally {
