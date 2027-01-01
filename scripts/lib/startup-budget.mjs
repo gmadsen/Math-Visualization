@@ -6,7 +6,7 @@ import { dirname, join, normalize, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { storyPagePath, topicPagePath, topicPagesDir } from './site-files.mjs';
 import { servedPages } from './static-server.mjs';
-import { extractReferences, moduleImports } from '../validate-built-site.mjs';
+import { extractReferences } from '../validate-built-site.mjs';
 
 export const BUCKETS = Object.freeze([
   'html',
@@ -220,6 +220,46 @@ export function extractCssDependencies(cssRel, cssText) {
 function stripJsComments(js) {
   // Remove block comments and line comments while leaving string literals intact.
   return String(js || '').replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (m, str) => (str ? str : ' '));
+}
+
+/**
+ * Split a module's dependencies (after stripping comments, including JSDoc `import()` types) into:
+ * - `startup`: static `import` / `export ... from` specifiers and unconditional top-level `import()`
+ * - `deferred`: dynamic `import()` calls gated inside functions, callbacks, or conditional branches
+ */
+export function splitModuleImports(jsText) {
+  const clean = stripJsComments(jsText);
+  const startup = [];
+  const deferred = [];
+  const seenStartup = new Set();
+  const seenDeferred = new Set();
+
+  const staticRe = /(?:^|(?<=[;{}\n]))\s*(?:import|export)\s*(?:[\w$*{}\s,]+?\s*from\s*)?(["'])([^"'\n]+)\1/g;
+  for (const m of clean.matchAll(staticRe)) {
+    if (!seenStartup.has(m[2])) {
+      seenStartup.add(m[2]);
+      startup.push(m[2]);
+    }
+  }
+
+  const dynRe = /\bimport\s*\(\s*(["'])([^"'\n]+)\1\s*\)/g;
+  if (/\bimport\s*\(/.test(clean)) {
+    const unconditionalTop = unconditionalStatements(extractTopLevelRegions(clean));
+    for (const m of unconditionalTop.matchAll(dynRe)) {
+      if (!seenStartup.has(m[2])) {
+        seenStartup.add(m[2]);
+        startup.push(m[2]);
+      }
+    }
+    for (const m of clean.matchAll(dynRe)) {
+      if (!seenStartup.has(m[2]) && !seenDeferred.has(m[2])) {
+        seenDeferred.add(m[2]);
+        deferred.push(m[2]);
+      }
+    }
+  }
+
+  return { startup, deferred };
 }
 
 function extractTopLevelRegions(src) {
@@ -533,10 +573,12 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
   }
 
   // Follow imports declared inside inline <script type="module"> blocks (e.g. Astro built pages).
+  const deferredModuleQueue = [];
   if (htmlEntry.text) {
     for (const m of htmlEntry.text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
       if (attrValue(m[1], 'type')?.toLowerCase() !== 'module' || !m[2].trim()) continue;
-      for (const spec of moduleImports(m[2])) {
+      const { startup, deferred } = splitModuleImports(m[2]);
+      for (const spec of startup) {
         const target = resolveSiteTarget(baseRel, spec);
         if (!target || seenAssets.has(target)) continue;
         seenAssets.add(target);
@@ -548,10 +590,15 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
         record(target, entry);
         if (/\.(?:mjs|js)$/i.test(target)) moduleQueue.push(target);
       }
+      for (const spec of deferred) {
+        const target = resolveSiteTarget(baseRel, spec);
+        if (target) deferredModuleQueue.push(target);
+      }
     }
   }
 
-  // Follow transitive ES module imports (e.g. js/figures/*.mjs -> vendor/jsxgraph/jsxgraphcore.mjs).
+  // Follow transitive static ES module imports (e.g. js/figures/*.mjs -> vendor/jsxgraph/jsxgraphcore.mjs);
+  // queue conditionally invoked dynamic import() targets (e.g. stage.mjs -> vendor/three/three.mjs) as deferred.
   const seenModules = new Set();
   while (moduleQueue.length) {
     const modRel = moduleQueue.shift();
@@ -559,7 +606,8 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
     seenModules.add(modRel);
     const modEntry = measureFile(modRel);
     if (!modEntry?.text) continue;
-    for (const spec of moduleImports(modEntry.text)) {
+    const { startup, deferred } = splitModuleImports(modEntry.text);
+    for (const spec of startup) {
       const target = resolveSiteTarget(modRel, spec);
       if (!target || seenAssets.has(target)) continue;
       seenAssets.add(target);
@@ -570,6 +618,30 @@ export function measurePageStartup(rootDir, pageRel, measureFile = createSizeCac
       }
       record(target, entry);
       if (/\.(?:mjs|js)$/i.test(target)) moduleQueue.push(target);
+    }
+    for (const spec of deferred) {
+      const target = resolveSiteTarget(modRel, spec);
+      if (target) deferredModuleQueue.push(target);
+    }
+  }
+
+  // Traverse deferred dynamic import subgraphs into deferredAssets without inflating cold-start totals.
+  const seenDeferredModules = new Set();
+  while (deferredModuleQueue.length) {
+    const modRel = deferredModuleQueue.shift();
+    if (included.has(modRel) || seenDeferredModules.has(modRel)) continue;
+    seenDeferredModules.add(modRel);
+    const entry = measureFile(modRel);
+    if (!entry) continue;
+    recordDeferred(modRel, entry);
+    if (entry.text && /\.(?:mjs|js)$/i.test(modRel)) {
+      const { startup, deferred } = splitModuleImports(entry.text);
+      for (const spec of [...startup, ...deferred]) {
+        const target = resolveSiteTarget(modRel, spec);
+        if (target && !included.has(target) && !seenDeferredModules.has(target)) {
+          deferredModuleQueue.push(target);
+        }
+      }
     }
   }
 

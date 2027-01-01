@@ -17,6 +17,7 @@ import {
   formatStartupMarkdown,
   measurePageStartup,
   measureSiteStartup,
+  splitModuleImports,
 } from './lib/startup-budget.mjs';
 import { storyPagePath, storyPagesDir, topicPagePath, topicPagesDir } from './lib/site-files.mjs';
 
@@ -33,6 +34,7 @@ function makeFixtureCheckout() {
   mkdirSync(join(base, 'quizzes'), { recursive: true });
   mkdirSync(join(base, 'vendor', 'katex'), { recursive: true });
   mkdirSync(join(base, 'vendor', 'jsxgraph'), { recursive: true });
+  mkdirSync(join(base, 'vendor', 'three'), { recursive: true });
   mkdirSync(join(base, 'changelogs'), { recursive: true });
   mkdirSync(topicPagesDir(base), { recursive: true });
   mkdirSync(storyPagesDir(base), { recursive: true });
@@ -59,7 +61,16 @@ html[data-theme="light"] { --bg: #fff; }
   writeFileSync(join(base, 'vendor', 'katex', 'katex.min.css'), '.katex { font-size: 1em; }\n');
   writeFileSync(join(base, 'vendor', 'katex', 'katex.min.js'), 'window.katex = {};\n'.repeat(40));
   writeFileSync(join(base, 'vendor', 'jsxgraph', 'jsxgraphcore.mjs'), 'export const JXG = {};\n'.repeat(100));
-  writeFileSync(join(base, 'js', 'figures', 'mvt.mjs'), 'import { JXG } from "../../vendor/jsxgraph/jsxgraphcore.mjs";\nexport const init = () => JXG;\n');
+  writeFileSync(join(base, 'vendor', 'three', 'three.mjs'), 'export const WebGLRenderer = class {};\n'.repeat(200));
+  writeFileSync(join(base, 'js', 'figures', 'stage.mjs'), `/** @typedef {import('./unused.mjs').Solid} Solid */
+export function startStage(host) {
+  const seen = new IntersectionObserver(() => {
+    import('../../vendor/three/three.mjs').then((T) => T);
+  });
+  seen.observe(host);
+}
+`);
+  writeFileSync(join(base, 'js', 'figures', 'mvt.mjs'), 'import { JXG } from "../../vendor/jsxgraph/jsxgraphcore.mjs";\nimport { startStage } from "./stage.mjs";\nexport const init = () => [JXG, startStage];\n');
   writeFileSync(join(base, 'js', 'search.js'), `(function(){
     async function load() {
       try { await loadJSON('./search-index.json'); } catch (e) { return; }
@@ -146,7 +157,7 @@ test('classifyAsset maps site paths into canonical startup buckets', () => {
   assert.equal(classifyAsset('js/progress.js'), 'scripts');
 });
 
-test('extractStartupAssets, extractCssDependencies, and extractScriptFetches separate startup from deferred assets', () => {
+test('extractStartupAssets, extractCssDependencies, splitModuleImports, and extractScriptFetches separate startup from deferred assets', () => {
   const html = `
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./css/notebook.css">
@@ -175,6 +186,15 @@ test('extractStartupAssets, extractCssDependencies, and extractScriptFetches sep
   assert.deepEqual(cssDeps.imports, ['css/notebook.css', 'css/colour-schemes.css']);
   assert.deepEqual(cssDeps.fonts, ['fonts/a.woff2']);
 
+  const modDeps = splitModuleImports(`
+    /** @typedef {import('./jsdoc-only.mjs').Pt} Pt */
+    import { a } from './static.mjs';
+    const eager = await import('./eager.mjs');
+    export function lazy() { return import('../../vendor/three/three.mjs'); }
+  `);
+  assert.deepEqual(modDeps.startup, ['./static.mjs', './eager.mjs']);
+  assert.deepEqual(modDeps.deferred, ['../../vendor/three/three.mjs']);
+
   const fetches = extractScriptFetches('search.html', `(function(){
     async function load() { try { await loadJSON('./search-index.json'); } catch (e) { return; } }
     async function loadQuestions() { await loadJSON('./search-questions.json'); }
@@ -186,7 +206,7 @@ test('extractStartupAssets, extractCssDependencies, and extractScriptFetches sep
   assert.deepEqual(fetches.deferred, ['search-questions.json', 'concepts/bundle.js']);
 });
 
-test('measureSiteStartup follows CSS imports, separates declared fonts and deferred fetches from cold start', () => {
+test('measureSiteStartup follows CSS imports, separates declared fonts, lazy dynamic imports, and deferred fetches from cold start', () => {
   const base = makeFixtureCheckout();
   try {
     const home = measurePageStartup(base, 'index.html');
@@ -208,6 +228,8 @@ test('measureSiteStartup follows CSS imports, separates declared fonts and defer
     assert.equal(galois.kind, 'topic');
     assert.equal(galois.loadsWholeGraph, false);
     assert.ok(galois.buckets.vendor.raw > 0, 'transitive JSXGraph ES module import must be counted in vendor bucket');
+    assert.ok(!galois.assets.some((a) => a.path === 'vendor/three/three.mjs'), 'IntersectionObserver-gated Three.js must not inflate cold start');
+    assert.deepEqual(galois.deferredAssets.map((a) => a.path), ['vendor/three/three.mjs'], 'lazy Three.js tracked in deferredAssets');
     assert.ok(galois.buckets.math.raw > 0, 'KaTeX CSS/JS counted in math bucket');
     assert.ok(galois.buckets.graph.raw > 0, 'per-topic concepts slice counted in graph bucket');
     assert.ok(galois.buckets.quizzes.raw > 0, 'quiz bundle counted in quizzes bucket');
