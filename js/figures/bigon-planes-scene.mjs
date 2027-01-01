@@ -82,7 +82,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [A.v, B.v],
         targets: [
-          { goal: 'Get a space whose $H_1$ has $5$ elements, with $q\\ge2$.', setup: start, check: () => (B.v < 2 ? 'take $q\\ge2$.' : !ok() ? 'this is not one closed curve.' : A.v === 5 || `here $p=${A.v}$.`), why: '$p=5$ and for example $q=2$. The yellow curve closes up only after $5$ turns, so $H_1=\\mathbb Z/5$.' },
+          { goal: 'Get a space whose $H_1$ has $5$ elements, with $q\\ge2$.', setup: start, check: () => (B.v < 2 ? 'take $q\\ge2$.' : !ok() ? 'this is not one closed curve.' : A.v === 5 || `here $p=${A.v}$.`), why: '$p=5$ and for example $q=2$. The blue curve closes up only after $5$ turns, so $H_1=\\mathbb Z/5$.' },
           { goal: 'Get the sphere $S^3$ with $q\\ge3$.', setup: start, check: () => (B.v < 3 ? 'take $q\\ge3$.' : A.v === 1 || 'this is not the sphere.'), why: '$p=1$. One crossing is enough, and $q$ plays no role.' },
           { goal: 'Get a space with $q=2$ whose $H_1$ has $4$ elements.', setup: start, impossible: true, check: () => (B.v !== 2 ? 'take $q=2$.' : A.v === 4 ? 'the curve falls into two pieces.' : `here $p=${A.v}$.`), why: 'For $p=4$ the curve must go around once and not split. So $p$ and $q$ cannot have a common factor.' },
         ],
