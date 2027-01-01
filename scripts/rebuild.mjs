@@ -157,7 +157,6 @@ const STEPS = [
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
-  { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
   { name: 'inline-links-detect-unit', script: 'test-inline-links-detect.mjs', fix: false },
   { name: 'katex-mathml-unit', script: 'test-katex-mathml.mjs', fix: false },
   { name: 'validate',   script: 'validate-concepts.mjs',        fix: false },

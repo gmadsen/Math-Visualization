@@ -244,9 +244,6 @@ const BOOT_ONLY = [
 // Exempt from the guard below; don't add new gesture engines here.
 const CLASSIC_FAMILIES = new Set([
   'button-stepper',
-  'slider-svg-2d',
-  'clickable-diagram',
-  'parametric-plot',
   'svg-illustration',
 ]);
 

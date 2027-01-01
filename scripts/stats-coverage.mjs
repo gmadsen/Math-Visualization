@@ -109,7 +109,7 @@ for (const slug of widgetMeta.keys()) {
   slugCounts.set(slug, { count: 0, topics: new Set() });
 }
 
-// A widget's effective gesture. `slider-svg-2d` carries the coarse slug gesture
+// A widget's effective gesture. A shared slug can carry the coarse gesture
 // "slider" in its registry meta, but hosts a heterogeneous `params.controls`
 // array (slider / select / numinput / button / span), so counting every
 // instance as "slider" over-reports sliders and hides ~100 select-driven and
@@ -117,10 +117,10 @@ for (const slug of widgetMeta.keys()) {
 // typed `controls` array, classify by what it actually contains — slider-first,
 // since a widget with a slider IS a slider widget; one with only a select/input
 // is not. `span` is a readout, never a gesture. Slugs with no `controls` array
-// (clickable-diagram's verbatim controlsLiteral, button-stepper, …) keep their
+// (button-stepper, …) keep their
 // registry meta gesture.
 //
-// We key strictly on `controls[].type` and only the slider-svg-2d vocabulary
+// We key strictly on `controls[].type` and only the vocabulary
 // (slider/select/numinput/button). Entries of another kind
 // yield `undefined` here and fall through to the slug's meta gesture.
 // Coarse interaction MODE above the fine gesture vocabulary. The fine gesture
@@ -159,8 +159,8 @@ function modeOf(g) {
 }
 
 // The registry `meta.gesture` is per-SLUG and coarse: a widget authored inline
-// under a generic `parametric-plot` (meta gesture "slider") or `button-stepper`
-// ("click") slug can still wire up a real drag handler in its body, and the slug
+// under a generic slug such as `button-stepper` ("click")
+// can still wire up a real drag handler in its body, and the slug
 // meta never reflects it. So the manipulate signal must NOT trust slug meta alone
 // — it reads the rendered <topic>.html for direct-manipulation EVIDENCE:
 //   - high-precision drag tokens (make3DDraggable, getScreenCTM/createSVGPoint
@@ -212,7 +212,7 @@ for (const f of readdirSync(contentDir)) {
       const meta = (b.meta || (b.slug && widgetMeta.get(b.slug))) || {};
       // A registry slug's meta.gesture is reliable when it IS a dedicated
       // manipulation slug (draggable-points-2d → drag, q-learning-grid-world → edit-grid).
-      // Generic slugs (parametric-plot/button-stepper) never report manipulate
+      // Generic slugs (button-stepper) never report manipulate
       // here; their inline drags are caught by the HTML-evidence scan instead.
       if (b.slug && meta.gesture && modeOf(meta.gesture) === 'manipulate') row.widgets.manipSlug = true;
       bump(row.widgets.byFamily, meta.family || 'unknown');
@@ -305,7 +305,7 @@ for (const c of conceptsMissingWidget) {
 // Per-topic direct-manipulation flag — body-evidence first (drag handlers in the
 // rendered <topic>.html), then the dedicated-manipulation-slug fallback for the
 // click-driven kind that leaves no drag token (edit-grid). This deliberately does
-// NOT trust the coarse per-slug gesture for generic slugs: a parametric-plot or
+// NOT trust the coarse per-slug gesture for generic slugs: a
 // button-stepper page with an inline drag handler is correctly credited via the
 // HTML scan, which the earlier slug-meta-only version missed (~7 false flags).
 const manipByTopic = new Map();

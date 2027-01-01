@@ -66,7 +66,7 @@ function firstParagraph(md) {
 
 function extractRequired(schema) {
   if (Array.isArray(schema.required)) return schema.required.slice();
-  // oneOf schemas (e.g. clickable-diagram) don't have a top-level `required`;
+  // oneOf schemas don't have a top-level `required`;
   // the required fields live under each branch. Collect the intersection — the
   // fields present across all branches are those every instance must carry.
   if (Array.isArray(schema.oneOf)) {

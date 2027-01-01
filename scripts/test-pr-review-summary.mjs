@@ -69,7 +69,7 @@ test('diffTopicDoc distinguishes regenerated-only churn from authored edits, ext
     id: 'sec-2',
     blocks: [
       { type: 'raw', html: '<h2>Second section</h2><p>New proof.</p>' },
-      { type: 'widget', slug: 'slider-svg-2d', params: { widgetId: 'w-two' } },
+      { type: 'widget', slug: 'button-stepper', params: { widgetId: 'w-two' } },
       { type: 'quiz', concept: 'c-two' },
     ],
   });

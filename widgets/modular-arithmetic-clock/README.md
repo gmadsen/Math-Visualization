@@ -29,7 +29,7 @@ Two interaction modes selected by `kind`:
 - Cyclic-group order / generator discussions — the cycle length appears
   directly in the readout.
 
-If you need a generic plot, prefer `parametric-plot`. If you need a
+If you need a generic plot, prefer a [figure module](../figures.md). If you need a
 multi-step proof walkthrough rather than a free-play knob, use
 `proof-scrubber`.
 

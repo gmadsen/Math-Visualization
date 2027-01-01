@@ -11,15 +11,15 @@ reach into upstream foundations or stay within their own cluster.
 
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
-| Logic & Foundations | 76 | 108 | 15 | 33 | 0.197 |
-| Algebra & homological | 204 | 309 | 31 | 157 | 0.152 |
+| Logic & Foundations | 76 | 108 | 15 | 30 | 0.197 |
+| Algebra & homological | 204 | 309 | 32 | 155 | 0.157 |
 | Higher categories & toposes | 57 | 83 | 30 | 5 | 0.526 |
-| Analysis | 335 | 566 | 81 | 129 | 0.242 |
+| Analysis | 335 | 566 | 81 | 127 | 0.242 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 219 | 341 | 54 | 120 | 0.247 |
-| Number theory | 175 | 233 | 76 | 44 | 0.434 |
-| Modular forms & L-functions | 121 | 180 | 66 | 40 | 0.545 |
-| Algebraic geometry | 241 | 365 | 85 | 42 | 0.353 |
+| Geometry & topology | 219 | 332 | 52 | 119 | 0.237 |
+| Number theory | 176 | 238 | 71 | 43 | 0.403 |
+| Modular forms & L-functions | 122 | 178 | 65 | 39 | 0.533 |
+| Algebraic geometry | 241 | 357 | 82 | 42 | 0.340 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 9 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
@@ -47,7 +47,7 @@ at brand-new progress alongside genuine entry points like
 | knot-polynomials | `kp-knots-and-links` | Knots, links and diagrams |
 | tropical-geometry | `trop-semiring` | Arithmetic with the minimum |
 
-## THIN-NEW — new-arc concepts with intra-topic-only prereqs (17)
+## THIN-NEW — new-arc concepts with intra-topic-only prereqs (20)
 
 New-arc topics (capstone arc + Stacks-Project arc + cocartesian-fibrations)
 whose concepts list `prereqs` but every entry stays inside the same topic.
@@ -58,15 +58,18 @@ uses these to populate "See also" asides).
 | topic | concept | title | current prereqs |
 |---|---|---|---|
 | algebraic-spaces | `examples-of-algebraic-spaces` | Hironaka’s example | `algebraic-space-definition` |
-| cocartesian-fibrations | `cocartesian-edge` | Cocartesian edges | `left-right-fibrations` |
+| cocartesian-fibrations | `cocartesian-edge` | Cocartesian arrows | `left-right-fibrations` |
 | cocartesian-fibrations | `cocartesian-fibration` | Cocartesian fibrations | `cocartesian-edge` |
 | deformation-theory | `def-singularities` | Deformations of a singular point | `first-order-deformation` |
 | derived-categories | `derived-category` | The derived category $D(\mathcal{A})$ | `quasi-isomorphisms` |
 | derived-categories | `quasi-isomorphisms` | Quasi-isomorphisms and localization | `homotopy-category-K` |
 | elementary-topos-theory | `characteristic-maps` | Characteristic maps as truth values | `subobject-classifier` |
 | elementary-topos-theory | `power-objects` | Power objects $P(A)$ | `subobject-classifier` |
-| etale-fundamental-group | `comparison-topological` | Comparison with topological $\pi_1$ | `etale-pi1` |
+| etale-fundamental-group | `comparison-topological` | Étale and topological fundamental group | `etale-pi1` |
+| etale-fundamental-group | `etale-pi1` | The étale fundamental group | `fiber-functor` |
 | grothendieck-topologies-sites | `grothendieck-topology` | Grothendieck topology axioms | `sieves` |
+| group-schemes | `examples-Ga-Gm-mu-n` | The groups $\mathbb{G}_a$, $\mathbb{G}_m$, $\mu_n$ and $\alpha_p$ | `group-scheme-definition` |
+| group-schemes | `hopf-algebra` | Hopf algebras and Cartier duality | `examples-Ga-Gm-mu-n` |
 | heyting-algebras-toposes | `choice-excluded-middle` | Choice and excluded middle | `kripke-joyal-semantics` |
 | heyting-algebras-toposes | `heyting-implication` | Implication in a Heyting algebra | `heyting-algebra` |
 | heyting-algebras-toposes | `kripke-worlds` | Worlds of Kripke | `heyting-implication` |
