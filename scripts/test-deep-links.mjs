@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// ABOUTME: Unit and fixture tests for scripts/lib/deep-links.mjs, scripts/validate-deep-links.mjs, and
+// ABOUTME: concepts/migrations.json (#637 item 13), plus a live validation check over the real repository.
+
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import { extractAnchorHrefs, extractElementIds, resolveAlias, validateDeepLinks } from './lib/deep-links.mjs';
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+function makeFixture(mutate = () => {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'mvnb-deeplinks-'));
+  const write = (rel, content) => {
+    const p = join(dir, rel);
+    mkdirSync(dirname(p), { recursive: true });
+    writeFileSync(p, content);
+  };
+  write('index.html', '<!doctype html><html><body><a href="./alpha.html#intro">Alpha</a><a href="./topics.html#algebra">Algebra</a><a href="./stories/arc.html#s1">Story</a></body></html>');
+  write('topics.html', '<!doctype html><html><body><main id="top"></main></body></html>');
+  write('content/alpha.json', JSON.stringify({ topic: 'alpha' }));
+  write('build/pages/alpha.html', '<!doctype html><html><body><section id="intro"><a href="#details">More</a></section><section id="details"><a href="./index.html">Home</a></section></body></html>');
+  write('stories/arc.json', JSON.stringify({
+    slug: 'arc',
+    title: 'Arc Story',
+    heading: 'Arc Story',
+    legacyFile: 'capstone-arc-story.html',
+  }));
+  write('build/stories/arc.html', '<!doctype html><html><body><section id="s1"><a href="../alpha.html#intro">Alpha</a></section></body></html>');
+  write('sections/algebra.html', '<!doctype html><html><head><script>location.replace("../topics.html#algebra");</script></head><body><a href="../topics.html#algebra">Algebra</a></body></html>');
+  write('concepts/index.json', JSON.stringify({ topics: ['alpha'] }));
+  write('concepts/sections.json', JSON.stringify({ sections: [{ id: 'algebra', title: 'Algebra', topics: ['alpha'] }] }));
+  write('concepts/alpha.json', JSON.stringify({ topic: 'alpha', concepts: [{ id: 'alpha-core', title: 'Core', anchor: 'intro', prereqs: [] }] }));
+  write('concepts/migrations.json', JSON.stringify({ version: 1, pages: {}, fragments: {}, concepts: {} }));
+  mutate(write, dir);
+  return dir;
+}
+
+test('extractElementIds and extractAnchorHrefs ignore comments and scripts', () => {
+  const html = `
+    <!-- <a href="./dead.html#x" id="commented"></a> -->
+    <script>const s = '<a href="./fake.html#y" id="in-script"></a>';</script>
+    <section id="real-sec"><a href="./alpha.html#real-sec">Go</a></section>
+  `;
+  assert.deepEqual([...extractElementIds(html)], ['real-sec']);
+  assert.deepEqual(extractAnchorHrefs(html), ['./alpha.html#real-sec']);
+});
+
+test('resolveAlias follows multi-hop chains and detects cycles and self-loops', () => {
+  assert.deepEqual(resolveAlias({ a: 'b', b: 'c' }, 'a'), { target: 'c', chain: ['a', 'b', 'c'], cycle: false, selfLoop: false });
+  const cyc = resolveAlias({ a: 'b', b: 'a' }, 'a');
+  assert.equal(cyc.cycle, true);
+  assert.equal(cyc.selfLoop, false);
+  const self = resolveAlias({ x: 'x' }, 'x');
+  assert.equal(self.cycle, true);
+  assert.equal(self.selfLoop, true);
+});
+
+test('validateDeepLinks passes on a clean fixture with valid migrations and legacy redirects', () => {
+  const dir = makeFixture((write) => {
+    write('concepts/migrations.json', JSON.stringify({
+      version: 1,
+      pages: { 'old-alpha.html': 'alpha.html' },
+      fragments: {
+        'alpha.html#old-intro': '#intro',
+        'old-alpha.html#legacy-sec': 'alpha.html#details',
+      },
+      concepts: { 'alpha-v0': 'alpha-core' },
+    }));
+    write('index.html', '<!doctype html><html><body>' +
+      '<a href="./old-alpha.html#legacy-sec">Legacy moved</a>' +
+      '<a href="./alpha.html#old-intro">Legacy frag</a>' +
+      '<a href="./capstone-arc-story.html#s1">Legacy story</a>' +
+      '<a href="./topics.html#algebra">Section</a>' +
+      '</body></html>');
+  });
+  try {
+    const ok = validateDeepLinks(dir);
+    assert.deepEqual(ok.errors, []);
+    assert.equal(ok.storyRedirects, 1);
+    assert.equal(ok.sectionRedirects, 1);
+    assert.equal(ok.legacyLinks.length, 4); // old-alpha page + legacy-sec frag + old-intro frag + capstone-arc-story page
+
+    const strict = validateDeepLinks(dir, { failOnLegacyLinks: true });
+    assert.equal(strict.errors.length, 4);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('validateDeepLinks catches broken pages, broken fragments, bad section redirects, and invalid migrations', () => {
+  const dir = makeFixture((write) => {
+    write('index.html', '<!doctype html><html><body>' +
+      '<a href="./missing.html">Dead page</a>' +
+      '<a href="./alpha.html#nope">Dead fragment</a>' +
+      '<a href="#missing-local">Dead local</a>' +
+      '<a href="/alpha.html">Root abs</a>' +
+      '</body></html>');
+    write('sections/bad.html', '<!doctype html><html><head><script>location.replace("../topics.html#no-such-field");</script></head><body></body></html>');
+    write('concepts/migrations.json', JSON.stringify({
+      version: 1,
+      pages: { 'a.html': 'b.html', 'b.html': 'a.html', 'alpha.html': 'index.html' },
+      fragments: {
+        'alpha.html#intro': '#details', // shadows live id="intro"
+        'alpha.html#bad-target': 'alpha.html#nonexistent',
+      },
+      concepts: {
+        'alpha-core': 'alpha-other', // shadows live canonical concept id
+        'old-missing': 'does-not-exist',
+      },
+    }));
+  });
+  try {
+    const res = validateDeepLinks(dir);
+    const joined = res.errors.join('\n');
+    assert.match(joined, /targets missing page "missing\.html"/);
+    assert.match(joined, /unresolved fragment #nope on alpha\.html/);
+    assert.match(joined, /unresolved fragment #missing-local on index\.html/);
+    assert.match(joined, /points outside the site or uses a root-absolute path/);
+    assert.match(joined, /unknown section topics\.html#no-such-field/);
+    assert.match(joined, /migrations\.pages: cycle detected/);
+    assert.match(joined, /migrations\.pages: legacy page "alpha\.html" collides with an existing live page/);
+    assert.match(joined, /migrations\.fragments: "alpha\.html#intro" shadows an active id="intro"/);
+    assert.match(joined, /migrations\.fragments: "alpha\.html#bad-target" resolves to missing fragment #nonexistent/);
+    assert.match(joined, /migrations\.concepts: legacy key "alpha-core" is still an active canonical concept id/);
+    assert.match(joined, /migrations\.concepts: "old-missing" resolves to unknown canonical concept id "does-not-exist"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('real repository has zero broken deep links, fragments, redirects, or invalid migrations', () => {
+  const res = validateDeepLinks(repoRoot, { failOnLegacyLinks: true });
+  assert.deepEqual(res.errors, [], res.errors.join('\n'));
+  assert.ok(res.pagesScanned >= 300, `expected >= 300 pages, saw ${res.pagesScanned}`);
+  assert.ok(res.totalLinks >= 10000, `expected >= 10000 internal links, saw ${res.totalLinks}`);
+  assert.ok(res.storyRedirects >= 10, `expected >= 10 story redirects, saw ${res.storyRedirects}`);
+  assert.ok(res.sectionRedirects >= 10, `expected >= 10 section redirects, saw ${res.sectionRedirects}`);
+});

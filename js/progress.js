@@ -197,5 +197,51 @@
     return { state, v1: r.v1, hard: r.hard, expert: r.expert };
   }
 
-  global.MVProgress = { load, save, isMastered, setMastered, clearAll, stateOf, recordOf, entries, masteredSet };
+  // migrateKeys(aliasMap) -> Array<[fromId, toId]>
+  // Migrates renamed concept progress keys in mvnb.progress.v1 according to a
+  // legacy-id -> canonical-id map (concepts/migrations.json). Follows multi-hop
+  // chains safely (skipping cycles), merges mastery tiers via logical OR while
+  // enforcing expert => hard => v1, preserves the newest timestamp, and writes
+  // back to localStorage only when at least one stored key changes. Idempotent.
+  function migrateKeys(aliasMap){
+    if(!aliasMap || typeof aliasMap !== 'object') return [];
+    const resolveTarget = (start) => {
+      let cur = start;
+      const seen = new Set([cur]);
+      while(Object.prototype.hasOwnProperty.call(aliasMap, cur)){
+        const next = aliasMap[cur];
+        if(typeof next !== 'string' || !next || next === cur) break;
+        if(seen.has(next)) return null; // cycle: refuse to lose data
+        seen.add(next);
+        cur = next;
+      }
+      return cur === start ? null : cur;
+    };
+    const s = load();
+    const moved = [];
+    for(const oldId of Object.keys(s)){
+      if(!Object.prototype.hasOwnProperty.call(aliasMap, oldId)) continue;
+      const targetId = resolveTarget(oldId);
+      if(!targetId) continue;
+      const oldRaw = s[oldId];
+      const curRaw = s[targetId];
+      const oldT = coerce(oldRaw);
+      const curT = coerce(curRaw);
+      const expert = oldT.expert || curT.expert;
+      const hard   = oldT.hard   || curT.hard   || expert;
+      const v1     = oldT.v1     || curT.v1     || hard;
+      const oldAt  = (oldRaw && typeof oldRaw === 'object' && typeof oldRaw.at === 'number') ? oldRaw.at : 0;
+      const curAt  = (curRaw && typeof curRaw === 'object' && typeof curRaw.at === 'number') ? curRaw.at : 0;
+      delete s[oldId];
+      if(v1 || hard || expert){
+        const at = Math.max(oldAt, curAt) || Date.now();
+        s[targetId] = { v1, hard, expert, at };
+      }
+      moved.push([oldId, targetId]);
+    }
+    if(moved.length) save(s);
+    return moved;
+  }
+
+  global.MVProgress = { load, save, isMastered, setMastered, clearAll, stateOf, recordOf, entries, masteredSet, migrateKeys };
 })(window);

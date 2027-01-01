@@ -115,4 +115,53 @@ test('undo leaves a record that has changed since', () => {
   assert.deepEqual(stored(mv, 'c'), newer);
 });
 
+test('migrateKeys renames legacy keys, follows chains, merges tiers, preserves timestamps, and is idempotent', () => {
+  const mv = load({
+    oldA: true,
+    oldB: { v1: true, hard: true, expert: false, at: 50 },
+    newB: { v1: true, hard: false, expert: false, at: 20 },
+    chain1: { at: 77 },
+    keep: { v1: true, hard: false, expert: false, at: 9 },
+  });
+  const map = {
+    oldA: 'newA',
+    oldB: 'newB',
+    chain1: 'chain2',
+    chain2: 'chain3',
+    selfLoop: 'selfLoop',
+  };
+  const moved = mv.migrateKeys(map);
+  assert.deepEqual(moved.sort(), [
+    ['chain1', 'chain3'],
+    ['oldA', 'newA'],
+    ['oldB', 'newB'],
+  ]);
+  const s = mv.load();
+  assert.equal('oldA' in s, false);
+  assert.equal('oldB' in s, false);
+  assert.equal('chain1' in s, false);
+  assert.equal(s.newA.v1, true);
+  assert.equal(s.newA.hard, false);
+  assert.deepEqual(s.newB, { v1: true, hard: true, expert: false, at: 50 });
+  assert.deepEqual(s.chain3, { v1: true, hard: false, expert: false, at: 77 });
+  assert.deepEqual(s.keep, { v1: true, hard: false, expert: false, at: 9 });
+  // Idempotent on second run
+  assert.deepEqual(mv.migrateKeys(map), []);
+});
+
+test('migrateKeys skips cycles safely without losing data and enforces tier implication', () => {
+  const mv = load({
+    cycA: { v1: true, at: 10 },
+    legacyExpert: { expert: true, at: 30 },
+  });
+  const moved = mv.migrateKeys({
+    cycA: 'cycB',
+    cycB: 'cycA',
+    legacyExpert: 'canonicalExpert',
+  });
+  assert.deepEqual(moved, [['legacyExpert', 'canonicalExpert']]);
+  assert.deepEqual(mv.load().cycA, { v1: true, at: 10 }, 'cyclic key stays intact');
+  assert.deepEqual(mv.load().canonicalExpert, { v1: true, hard: true, expert: true, at: 30 });
+});
+
 console.log('test-progress: all suites passed');
