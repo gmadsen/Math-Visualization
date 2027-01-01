@@ -159,18 +159,20 @@ test('validateDeepLinks inspects deployed story redirects on disk in --root buil
     put('alpha.html', '<!doctype html><html><body><section id="intro"></section></body></html>');
     put('stories/arc.html', '<!doctype html><html><body><section id="s1"></section></body></html>');
 
-    // Missing deployed capstone-arc-story.html must fail both redirect check AND link check
+    // Missing deployed capstone-arc-story.html and sections/algebra.html must fail
     const missing = validateDeepLinks(repo, { rootDir: site });
     const missingMsg = missing.errors.join('\n');
     assert.match(missingMsg, /story legacyFile capstone-arc-story\.html: deployed redirect file is missing/);
+    assert.match(missingMsg, /section redirect sections\/algebra\.html: deployed redirect file is missing/);
     assert.match(missingMsg, /targets missing page "capstone-arc-story\.html"/);
 
     // Malformed deployed redirect (drops hash) must fail
+    put('sections/algebra.html', '<!doctype html><html><head><meta http-equiv="refresh" content="0; url=../topics.html#algebra"></head><body><a href="../topics.html#algebra">Algebra</a></body></html>');
     put('capstone-arc-story.html', '<!doctype html><html><head><meta http-equiv="refresh" content="0; url=./stories/arc.html"></head><body><a href="./stories/arc.html">Arc</a></body></html>');
     const badHash = validateDeepLinks(repo, { rootDir: site });
     assert.match(badHash.errors.join('\n'), /deployed redirect does not preserve query\/fragment/);
 
-    // Valid deployed redirect preserving search + hash passes
+    // Valid deployed story & section redirects pass
     put('capstone-arc-story.html', '<!doctype html><html><head><script>location.replace("./stories/arc.html" + location.search + location.hash);</script></head><body><a href="./stories/arc.html">Arc</a></body></html>');
     const ok = validateDeepLinks(repo, { rootDir: site });
     assert.deepEqual(ok.errors, []);

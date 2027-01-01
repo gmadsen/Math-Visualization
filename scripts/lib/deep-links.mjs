@@ -257,9 +257,22 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     if (validRedirect) storyLegacyMap.set(s.legacyFile, s.name);
   }
 
-  // Validate sections/*.html redirects against concepts/sections.json
+  // Validate sections/*.html redirects against concepts/sections.json (and in --root
+  // built-site mode verify every source sections/*.html redirect was actually deployed).
   let sectionRedirectCount = 0;
   const sectionLegacyMap = new Map();
+  if (isBuiltSite) {
+    const srcSectionsDir = join(repoRoot, 'sections');
+    if (existsSync(srcSectionsDir)) {
+      for (const f of readdirSync(srcSectionsDir).sort()) {
+        if (!f.endsWith('.html')) continue;
+        const rel = `sections/${f}`;
+        if (!pageMap.has(rel)) {
+          errors.push(`section redirect ${rel}: deployed redirect file is missing from ${rootDir}`);
+        }
+      }
+    }
+  }
   for (const p of pages) {
     if (!p.name.startsWith('sections/')) continue;
     sectionRedirectCount++;
