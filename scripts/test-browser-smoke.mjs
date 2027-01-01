@@ -2197,6 +2197,16 @@ const PAGES = [
     quiz: 'ccr-conformal-class',
   },
   {
+    // Brill–Noether theory, on the teaching patterns.
+    page: 'brill-noether.html',
+    interact: [
+      { widget: 'w-cz-pairs', range: '#cz-a' },
+      { widget: 'w-cz-mirror', range: '#cz-d' },
+      { widget: 'w-cz-boxes', range: '#cz-h' },
+    ],
+    quiz: 'special-divisors-linear-series',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
