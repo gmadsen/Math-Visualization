@@ -173,7 +173,7 @@
 - [Transcendental numbers](https://gmadsen.github.io/Math-Visualization/transcendence.html) — algebraic and transcendental numbers, integers between 0 and 1, Liouville's inequality, Hermite's proof for e, Lindemann–Weierstrass and π, squaring the circle, Gelfond–Schneider, Baker's logarithms, Schanuel's conjecture and its status
 - [Dirichlet's unit theorem](https://gmadsen.github.io/Math-Visualization/dirichlet-unit-theorem.html) — logarithmic embedding of units, the regulator $R_K$, analytic class number formula, real quadratic units & Pell, $S$-units
 - [Complex multiplication of elliptic curves](https://gmadsen.github.io/Math-Visualization/complex-multiplication.html) — CM elliptic curves, Hilbert class polynomial, Heegner points on modular curves, the main theorem of CM (explicit CFT for imaginary quadratic), CM abelian varieties (Shimura–Taniyama), Heegner numbers and Gross–Zagier
-- [Arithmetic statistics](https://gmadsen.github.io/Math-Visualization/arithmetic-statistics.html) — Counting number fields, Cohen–Lenstra heuristics, Bhargava's Selmer averages
+- [Arithmetic statistics](https://gmadsen.github.io/Math-Visualization/arithmetic-statistics.html) — counting cubic fields, the prediction of Cohen and Lenstra for class groups, the mean size of Selmer groups, the average rank of elliptic curves, polynomials over finite fields, symmetry types of L-functions
 
 ### Modular forms & L-functions
 
