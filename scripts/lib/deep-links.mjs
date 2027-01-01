@@ -321,6 +321,9 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     if (hops.every((h) => validHop.has(h))) validPageAliases[from] = res.target;
   }
 
+  // Combined verified legacy page map (only entries backed by a working redirect)
+  const allLegacyPages = { ...Object.fromEntries(storyLegacyMap), ...validPageAliases };
+
   // Normalize migrations.fragments and validate
   const fragmentAliases = {};
   for (const [fromRaw, toRaw] of Object.entries(migrations.fragments)) {
@@ -354,8 +357,11 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       errors.push(`migrations.fragments: "${fromKey}" resolves to missing fragment #${target.hash} on ${target.page}`);
       bad = true;
     }
-    if (pageMap.has(from.page) && idsByPage.get(from.page).has(from.hash)) {
-      errors.push(`migrations.fragments: "${fromKey}" shadows an active id="${from.hash}" on ${from.page}`);
+    const canonicalFromPage = Object.prototype.hasOwnProperty.call(allLegacyPages, from.page)
+      ? resolveAlias(allLegacyPages, from.page).target
+      : from.page;
+    if (pageMap.has(canonicalFromPage) && idsByPage.get(canonicalFromPage).has(from.hash)) {
+      errors.push(`migrations.fragments: "${fromKey}" shadows an active id="${from.hash}" on ${canonicalFromPage}`);
       bad = true;
     }
     if (!bad) validFragmentAliases[fromKey] = res.target;
@@ -377,9 +383,6 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       }
     }
   }
-
-  // Combined verified legacy page map (only entries backed by a working redirect)
-  const allLegacyPages = { ...Object.fromEntries(storyLegacyMap), ...validPageAliases };
 
   // Validate every internal <a href> across all served pages
   let totalLinks = 0;
