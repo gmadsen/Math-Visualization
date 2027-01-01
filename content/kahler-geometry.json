@@ -1,73 +1,41 @@
 {
   "topic": "kahler-geometry",
   "title": "Kähler geometry",
-  "hero": "<section class=\"hero\">\n  <h1>Kähler geometry</h1>\n  <p class=\"sub\">Complex manifolds whose Hermitian metric carries a closed $(1,1)$-form. Three categories of geometry — Riemannian, complex, and symplectic — fuse into one, and that fusion forces Hodge theory, hard Lefschetz, and Yau's theorem.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Kähler geometry</h1>\n  <p class=\"sub\">A complex manifold can carry three structures: a multiplication by $i$, lengths and angles, and a way to measure areas. If they fit together in every small region, surprising things follow for the whole space: some numbers must be even, others must grow, and sometimes there is a best metric.</p>\n</section>",
   "sections": [
     {
       "id": "complex-structure",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"complex-structure\">\n<h2>1. Almost complex structure and integrability</h2>\n\n<p>Every smooth manifold has a tangent bundle. To put complex geometry on it we ask for a fibrewise multiplication-by-$i$: a smooth bundle endomorphism $J\\colon TM \\to TM$ with $J^2 = -\\mathrm{id}$. Such a $J$ is called an <strong>almost complex structure</strong>; the pair $(M, J)$ is an <em>almost complex manifold</em>. Real dimension must be even.</p>\n\n<p>An almost complex $J$ does not yet make $M$ a complex manifold — it only does so on each tangent space, point by point. To get honest holomorphic charts we need integrability. Complexify: $TM \\otimes \\mathbb{C} = T^{1,0} \\oplus T^{0,1}$ where $T^{1,0}$ is the $+i$-eigenspace of $J$ and $T^{0,1}$ is its conjugate. This induces a bigrading\n$$\\Omega^k(M;\\mathbb{C}) = \\bigoplus_{p+q=k} \\Omega^{p,q}(M)$$\non complex differential forms. The <a href=\"./differential-forms.html#d\" data-auto-inline-link=\"1\" data-concept-id=\"exterior-derivative\" data-blurb=\"The exterior derivative $d$ extends gradient/curl/divergence and satisfies $d^2=0$.\">exterior derivative</a> splits as $d = \\partial + \\bar\\partial$ if and only if $J$ is integrable.</p>\n\n<p><strong>Newlander–Nirenberg (1957).</strong> $J$ comes from a system of holomorphic charts iff the Nijenhuis tensor\n$$N_J(X,Y) = [X,Y] + J[JX,Y] + J[X,JY] - [JX,JY]$$\nvanishes identically. Equivalently $\\bar\\partial^2 = 0$, equivalently $T^{0,1}$ is closed under Lie bracket. The Nijenhuis tensor is the only obstruction.</p>\n\n<div class=\"note\"><strong>Why we will assume integrability.</strong> Throughout the rest of the page $M$ will be a complex manifold of complex dimension $n$, i.e. an integrable almost complex structure. So $\\partial$ and $\\bar\\partial$ are honest first-order operators with $\\partial^2 = \\bar\\partial^2 = 0$, and Dolbeault cohomology $H^{p,q}_{\\bar\\partial}(M)$ is well-defined.</div>\n\n"
+          "html": "<section id=\"complex-structure\">\n<h2>1. Multiplication by i</h2>\n<p>A plane becomes the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> if we know what multiplication by $i$ does. It is a linear map $J$ of the real plane with $J(Jv)=-v$ for each $v$. Must it be a turn by a right angle?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "hermitian-planes",
           "params": {
-            "widgetId": "w-bigrading",
-            "title": "$(p,q)$-bigrading explorer",
-            "hint": "pick complex dimension $n$ and total degree $k$ · count $\\Omega^{p,q}$ summands",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "bg-n",
-                "label": "$n$ (complex dim)",
-                "min": 1,
-                "max": 6,
-                "value": 3,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "bg-n-val",
-                "class": "",
-                "text": "3"
-              },
-              {
-                "type": "slider",
-                "id": "bg-k",
-                "label": "$k$ (form degree)",
-                "min": 0,
-                "max": 12,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "bg-k-val",
-                "class": "",
-                "text": "2"
-              }
-            ],
-            "svg": {
-              "id": "bg-svg",
-              "viewBox": "0 0 560 200",
-              "width": 560,
-              "height": 200,
-              "title": "bidegree summands"
-            },
-            "readout": {
-              "id": "bg-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kg-quarter",
+            "title": "What can a multiplication by i look like?",
+            "hint": "choose $J$ with the first row $a,-b$; blue: $v=(1,0)$; yellow: $Jv$; green: the curve $\\cos t\\,v+\\sin t\\,Jv$; dashed: the circle",
+            "figure": "quarter",
+            "controls": "<div class=\"row\"><label for=\"kg-a\">$a$</label><input id=\"kg-a\" type=\"range\" min=\"-15\" max=\"15\" step=\"1\" value=\"5\" aria-label=\"The number a in tenths\"><span id=\"kg-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kg-b\">$b$</label><input id=\"kg-b\" type=\"range\" min=\"5\" max=\"20\" step=\"1\" value=\"15\" aria-label=\"The number b in tenths\"><span id=\"kg-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> An <strong>almost complex structure</strong> on a <a href=\"./smooth-manifolds.html\">manifold</a> is a linear map $J$ with $J^2=-1$ on each tangent space, which depends smoothly on the point.</div>\n<p>Then the real dimension is even, $2n$. A complex manifold always has such a $J$: take $i$ in the complex coordinates. Is the converse true? Do we get complex coordinates from $J$?</p>\n<p>In real dimension $2$ yes, always. In higher dimensions there is a condition. A function $f$ is holomorphic if $df(Jv)=i\\,df(v)$ for all $v$. For $n$ coordinates we need enough solutions of these equations.</p>\n<div class=\"ok\"><strong>Theorem (August Newlander and Louis Nirenberg, 1957).</strong> $J$ comes from complex coordinates if and only if <p style=\"text-align:center\">$\\displaystyle [X,Y]+J[JX,Y]+J[X,JY]-[JX,JY]=0$</p> for all vector fields $X,Y$.</div>\n<p><strong>A famous example.</strong> The sphere $S^6$ has an almost complex structure. One gets it from the product of the <a href=\"./quaternions-octonions-and-division-algebras.html\">octonions</a>, but this one does not satisfy the condition. The only other sphere with such a $J$ is $S^2$. Is there a better $J$ on $S^6$? This question of Heinz Hopf was open for more than seventy years. In August 2026 Levent Alpöge <a href=\"https://www.quantamagazine.org/updates/transformation/elusive-complex-structure-found-for-s6-the-six-dimensional-sphere/\">announced that the answer is yes</a>, with a paper written with the help of an AI model. A version of the statement was checked by computer, and <a href=\"https://arxiv.org/abs/2610.10451\">further papers</a> build on it. We know of no version in a journal at the end of 2026.</p>\n<p>From now on $J$ comes from complex coordinates $z_1,\\dots,z_n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -76,24 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#kahler-form\">Kähler geometry</a> · Hermitian metric and the Kähler form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "forWidget": "w-bigrading",
-          "html": "<script>\n(function(){\n  const svg=$('#bg-svg'), out=$('#bg-out');\n  const nSl=$('#bg-n'), kSl=$('#bg-k');\n  const nVal=$('#bg-n-val'), kVal=$('#bg-k-val');\n  if(!svg || !out || !nSl || !kSl){\n    console.warn('[kahler-geometry] missing widget DOM:', {svg:!!svg,out:!!out,nSl:!!nSl,kSl:!!kSl});\n    return;\n  }\n  function render(){\n    const n = +nSl.value, k = +kSl.value;\n    nVal.textContent = n; kVal.textContent = k;\n    svg.innerHTML='';\n    // List (p,q) with p+q=k, 0<=p<=n, 0<=q<=n\n    const pairs = [];\n    for(let p=0; p<=n; p++){\n      const q = k - p;\n      if(q>=0 && q<=n) pairs.push([p,q]);\n    }\n    // draw a row of boxes\n    const boxW = 70, boxH = 60, gap = 12;\n    const totalW = pairs.length*boxW + Math.max(0,pairs.length-1)*gap;\n    const x0 = (560 - totalW)/2;\n    const y0 = 70;\n    pairs.forEach(([p,q],i)=>{\n      const x = x0 + i*(boxW+gap);\n      svg.appendChild(SVG('rect',{x,y:y0,width:boxW,height:boxH,\n        fill:'var(--panel2)',stroke:'var(--violet)','stroke-width':1.4,rx:6}));\n      const t = SVG('text',{x:x+boxW/2,y:y0+boxH/2+5,'text-anchor':'middle','font-size':16,fill:'var(--ink)','font-weight':600});\n      t.textContent = `Ω^${p},${q}`;\n      svg.appendChild(t);\n    });\n    const title = SVG('text',{x:280,y:35,'text-anchor':'middle','font-size':14,fill:'var(--mute)'});\n    title.textContent = `Ω^${k}(M;ℂ) = ⨁_{p+q=${k}} Ω^{p,q}(M),  n=${n}`;\n    svg.appendChild(title);\n    if(pairs.length===0){\n      out.textContent = `No (p,q) with p+q=${k} and 0≤p,q≤${n}: this degree is empty.`;\n    } else {\n      out.textContent = `${pairs.length} summand${pairs.length>1?'s':''}: ` +\n        pairs.map(([p,q])=>`(${p},${q})`).join(', ') +\n        `.  Conjugation swaps (p,q)↔(q,p).`;\n    }\n  }\n  nSl.addEventListener('input', render);\n  kSl.addEventListener('input', ()=>{\n    // clamp k to [0, 2n]\n    const n = +nSl.value;\n    if(+kSl.value > 2*n){ kSl.value = 2*n; }\n    render();\n  });\n  render();\n})();\n</script>"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n    <li><a href=\"./smooth-manifolds.html#tangent\">Tangent spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#kahler-form\">Kähler geometry</a> · Kähler metrics and the Kähler form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -102,50 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kahler-form\">\n<h2>2. Hermitian metric and the Kähler form</h2>\n\n<p>Now layer a metric on top. A <strong>Hermitian metric</strong> on $(M,J)$ is a Riemannian metric $h$ that is compatible with $J$:\n$$h(JX, JY) = h(X,Y) \\quad\\text{for all }X,Y \\in TM.$$\nEquivalently, $h$ extended $\\mathbb{C}$-bilinearly is a positive Hermitian form on $T^{1,0}M$.</p>\n\n<p>The combination of $h$ and $J$ packages into a single real $(1,1)$-form, the <strong>fundamental form</strong>:\n$$\\omega(X,Y) = h(JX, Y).$$\nAntisymmetry of $\\omega$ follows from compatibility, $\\omega \\in \\Omega^{1,1}(M;\\mathbb{R})$, and non-degeneracy is automatic. So far this is just the Hermitian data rewritten.</p>\n\n<div class=\"note\"><strong>Kähler condition.</strong> The triple $(M,J,h)$ is <strong>Kähler</strong> when $\\omega$ is closed:\n$$d\\omega = 0.$$\nThis single equation is equivalent, individually, to each of the following:\n<ul>\n<li>$\\nabla J = 0$ for the Levi-Civita connection (parallel transport commutes with $J$);</li>\n<li>locally $\\omega = i\\,\\partial\\bar\\partial K$ for some smooth real-valued <strong>Kähler potential</strong> $K$;</li>\n<li>the holonomy of $h$ lies in $U(n) \\subset O(2n)$.</li>\n</ul>\nThree conditions on three different geometric structures collapse into one closed real $(1,1)$-form.</div>\n\n<p><strong>Examples.</strong></p>\n<ul>\n<li>$\\mathbb{C}^n$ with $h$ the standard Euclidean metric: $\\omega = \\tfrac{i}{2}\\sum dz_j\\wedge d\\bar z_j$, with potential $K = \\tfrac{1}{2}|z|^2$.</li>\n<li>$\\mathbb{CP}^n$ with the <strong>Fubini–Study metric</strong>: $\\omega_{FS} = \\tfrac{i}{2\\pi}\\partial\\bar\\partial \\log(1 + |z|^2)$ in an affine chart. Closed because $\\partial\\bar\\partial$ kills $d$, and globally well-defined because $\\log|f|$ for transition functions is harmonic.</li>\n<li>Every Riemann surface ($n=1$): $\\omega$ is a $2$-form on a real surface, automatically closed.</li>\n<li>Any flat torus $\\mathbb{C}^n/\\Lambda$, descending the Euclidean form.</li>\n<li>Submanifolds and products of Kähler manifolds are Kähler.</li>\n</ul>\n\n<p>Compact non-Kähler complex manifolds exist but are special. The Hopf surface $S^1 \\times S^3$ is complex (a quotient of $\\mathbb{C}^2 \\setminus \\{0\\}$ by $z \\mapsto 2z$) but $b_2(S^1\\times S^3) = 0$, so no nondegenerate closed $(1,1)$-form is available.</p>\n\n"
+          "html": "<section id=\"kahler-form\">\n<h2>2. Lengths, angles, areas</h2>\n<p>Now we add a metric $g$ that fits $J$: $g(Jv,Jw)=g(v,w)$, so $J$ is a turn by a right angle. Together they give a third thing, <p style=\"text-align:center\">$\\displaystyle \\omega(v,w)=g(Jv,w) .$</p> It changes its sign if we exchange $v$ and $w$. So it is a <a href=\"./differential-forms.html\">differential form</a> of degree $2$, and we can integrate it over surfaces.</p>\n<p>Does the area depend on how we move a surface? If nothing flows out of any small box, that is $d\\omega=0$, we can move a surface with fixed boundary without changing the integral. We test it with $z_1=x_1+iy_1$, $z_2=x_2+iy_2$ and <p style=\"text-align:center\">$\\displaystyle \\omega=f\\,dx_1\\wedge dy_1+h\\,dx_2\\wedge dy_2 .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "hermitian-planes",
           "params": {
-            "widgetId": "w-fubini",
-            "title": "Fubini–Study potential on $\\mathbb{CP}^1$",
-            "hint": "slide $|z|$ · watch $K = \\log(1+|z|^2)$ and its second derivative",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "fs-z",
-                "label": "$|z|$",
-                "min": 0,
-                "max": 3,
-                "value": 1,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "fs-z-val",
-                "class": "",
-                "text": "1.00"
-              }
-            ],
-            "svg": {
-              "id": "fs-svg",
-              "viewBox": "0 0 560 220",
-              "width": 560,
-              "height": 220,
-              "title": "Fubini–Study potential"
-            },
-            "readout": {
-              "id": "fs-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kg-flow",
+            "title": "Does anything flow out of a box?",
+            "hint": "left: the box for $x_1,y_1,x_2$; right: the box for $x_2,y_2,x_1$; all from $0$ to $1$; the numbers: the integral of $\\omega$ over the bottom and the top; through the sides nothing flows; green: both are equal; pink: they differ",
+            "figure": "flow",
+            "controls": "<div class=\"row\" id=\"kg-f\" role=\"group\" aria-label=\"The function f\"><span class=\"small\">$f$</span><button type=\"button\" data-v=\"0\">$1$</button><button type=\"button\" data-v=\"1\">$1+x_1^2$</button><button type=\"button\" data-v=\"2\">$1+x_2^2$</button></div><div class=\"row\" id=\"kg-g\" role=\"group\" aria-label=\"The function h\"><span class=\"small\">$h$</span><button type=\"button\" data-v=\"0\">$1$</button><button type=\"button\" data-v=\"1\">$1+x_1^2$</button><button type=\"button\" data-v=\"2\">$1+x_2^2$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition (Erich Kähler, 1933).</strong> The metric is a <strong>Kähler metric</strong> if $d\\omega=0$.</div>\n<p>This one equation says many things at once. Each of these conditions is equivalent to it:</p>\n<ul>\n<li>$J$ does not change under parallel transport.</li>\n<li>Near each point $\\omega=i\\,\\partial\\bar\\partial K$ for a real function $K$. So the whole metric comes from one function.</li>\n<li>Near each point there are complex coordinates in which the metric is that of $\\mathbb C^n$ up to terms of second order.</li>\n</ul>\n<p><strong>Examples.</strong> Each surface with $n=1$ is Kähler, since there are no forms of degree $3$. The projective space $\\mathbb P^n$ has $K=\\ln(1+|z|^2)$, the metric of Guido Fubini and Eduard Study. Each complex submanifold of a Kähler manifold is Kähler, because $d\\omega=0$ remains true if we restrict $\\omega$. So all smooth projective varieties are Kähler.</p>\n<p><strong>A space without a Kähler metric.</strong> On a compact Kähler manifold $\\int\\omega^n$ is $n!$ times the volume, so it is not $0$. Hence $\\omega^k$ is never $d$ of something, for $k\\le n$, and the even Betti numbers $b_2,b_4,\\dots,b_{2n}$ are at least $1$. Now identify $z$ with $2z$ in $\\mathbb C^2$ without $0$. We get a compact complex surface that looks like $S^3\\times S^1$. Its $b_2$ is $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -154,24 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n    <li><a href=\"./riemannian-geometry.html#metric\">Riemannian metrics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#kahler-identities\">Kähler geometry</a> · Kähler identities and Hodge decomposition</div>\n    <div><a href=\"./kahler-geometry.html#calabi-yau\">Kähler geometry</a> · Ricci-flat Kähler and the Calabi conjecture</div>\n    <div><a href=\"./positivity-and-ample-line-bundles.html#kodaira\">Positivity and ample line bundles</a> · Kodaira's embedding theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "forWidget": "w-fubini",
-          "html": "<script>\n(function(){\n  const svg=$('#fs-svg'), out=$('#fs-out');\n  const zSl=$('#fs-z'), zVal=$('#fs-z-val');\n  if(!svg || !out || !zSl){\n    console.warn('[kahler-geometry] missing widget DOM:', {svg:!!svg,out:!!out,zSl:!!zSl});\n    return;\n  }\n  // Plot K(r) = log(1+r^2) and the metric component g(r) = 1/(1+r^2)^2 for r in [0,3]\n  function render(){\n    svg.innerHTML='';\n    const r0 = +zSl.value;\n    zVal.textContent = r0.toFixed(2);\n    const W=560, H=220, padL=50, padR=10, padT=20, padB=30;\n    const xLo=0, xHi=3;\n    const yLo=0, yHi=2.5;\n    const X = r => padL + (r-xLo)/(xHi-xLo)*(W-padL-padR);\n    const Y = y => H-padB - (y-yLo)/(yHi-yLo)*(H-padT-padB);\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:padL,y2:padT,stroke:'var(--mute)','stroke-width':1}));\n    // x label\n    const xl = SVG('text',{x:W-padR-30,y:H-padB+18,'font-size':12,fill:'var(--mute)'}); xl.textContent='|z|'; svg.appendChild(xl);\n    // K(r) curve\n    let dK='', dG='';\n    const N=120;\n    for(let i=0;i<=N;i++){\n      const r = xLo + (xHi-xLo)*i/N;\n      const K = Math.log(1+r*r);\n      const g = 1/((1+r*r)*(1+r*r));  // d^2 K / d(r^2)... essentially the FS density\n      const xK = X(r), yK = Y(K);\n      const xG = X(r), yG = Y(g*2.5); // scale g for legibility\n      dK += (i===0?'M':'L')+xK+' '+yK+' ';\n      dG += (i===0?'M':'L')+xG+' '+yG+' ';\n    }\n    svg.appendChild(SVG('path',{d:dK,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    svg.appendChild(SVG('path',{d:dG,fill:'none',stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    // marker at r0\n    const Kx = X(r0), Ky = Y(Math.log(1+r0*r0));\n    svg.appendChild(SVG('circle',{cx:Kx,cy:Ky,r:5,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n    const gx = X(r0), gy = Y((1/((1+r0*r0)*(1+r0*r0)))*2.5);\n    svg.appendChild(SVG('circle',{cx:gx,cy:gy,r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1}));\n    // legend\n    const lg1 = SVG('text',{x:W-180,y:padT+14,'font-size':12,fill:'var(--yellow)'});\n    lg1.textContent='K = log(1+|z|²)'; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:W-180,y:padT+30,'font-size':12,fill:'var(--cyan)'});\n    lg2.textContent='FS density (scaled)'; svg.appendChild(lg2);\n    const K = Math.log(1+r0*r0);\n    const dens = 1/((1+r0*r0)*(1+r0*r0));\n    out.textContent =\n      `At |z|=${r0.toFixed(2)}:\\n` +\n      `  potential K = log(1+|z|²) = ${K.toFixed(4)}\\n` +\n      `  Fubini–Study density g_{zz̅} = 1/(1+|z|²)² = ${dens.toFixed(4)}\\n` +\n      `ω_{FS} = (i/2π)·∂∂̄K is closed because ∂² = ∂̄² = 0. Density decays like 1/|z|⁴ — total volume of CP¹ is finite.`;\n  }\n  zSl.addEventListener('input', render);\n  render();\n})();\n</script>"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n    <li><a href=\"./riemannian-geometry.html#metric\">Riemannian metrics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#kahler-identities\">Kähler geometry</a> · Kähler identities and the Hodge decomposition</div>\n    <div><a href=\"./kahler-geometry.html#calabi-yau\">Kähler geometry</a> · Yau’s theorem on prescribed volumes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -180,50 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kahler-identities\">\n<h2>3. Kähler identities and the Hodge decomposition</h2>\n\n<p>The Kähler condition transforms into a torrent of identities relating the operators $d, \\partial, \\bar\\partial$ to their formal adjoints $d^*, \\partial^*, \\bar\\partial^*$ and to the Lefschetz operator $L = \\omega \\wedge -$ and its adjoint $\\Lambda$ (contraction with $\\omega$). The fundamental <strong>Kähler identities</strong> are:\n$$[\\Lambda, \\partial] = i\\,\\bar\\partial^*, \\qquad [\\Lambda, \\bar\\partial] = -i\\,\\partial^*.$$\nBoth need the Kähler condition $d\\omega = 0$. On a general Hermitian manifold there are extra terms with derivatives of $\\omega$. The idea of the proof: near each point of a Kähler manifold there are coordinates in which the metric agrees with the flat one up to terms of second order. The identities contain only first derivatives of the metric, so it is enough to check them in $\\mathbb{C}^n$.</p>\n\n<p>From these come the three Laplacians:\n$$\\Delta_d = dd^* + d^*d, \\qquad \\Delta_\\partial = \\partial\\partial^* + \\partial^*\\partial, \\qquad \\Delta_{\\bar\\partial} = \\bar\\partial\\bar\\partial^* + \\bar\\partial^*\\bar\\partial,$$\nand the Kähler identities collapse them all together:\n$$\\boxed{\\;\\Delta_d = 2\\Delta_\\partial = 2\\Delta_{\\bar\\partial}\\;}$$\non a Kähler manifold. (On a general Hermitian manifold these three are unrelated.)</p>\n\n<p><a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">Compactness</a> now does the rest. Hodge theory says that on a compact Riemannian manifold, every de Rham class has a unique harmonic representative $\\Delta_d \\alpha = 0$. Because $\\Delta_d$ commutes with the bigrading on a Kähler manifold (it is a multiple of $\\Delta_{\\bar\\partial}$, which manifestly preserves $(p,q)$), <a href=\"./hodge-theory.html#harmonic\" data-auto-inline-link=\"1\" data-concept-id=\"harmonic-representatives\" data-blurb=\"On a compact Riemannian manifold each class of closed forms contains exactly one harmonic form, the one with the least energy (Hodge).\">harmonic forms</a> decompose by type. The result is the <strong>Hodge decomposition</strong>:</p>\n\n$$H^k(M;\\mathbb{C}) \\;=\\; \\bigoplus_{p+q=k} H^{p,q}(M), \\qquad H^{p,q}(M) \\cong H^q(M, \\Omega^p_M).$$\n\n<p>Two symmetries are forced.</p>\n<ul>\n<li><strong>Hodge symmetry.</strong> Complex conjugation gives $\\overline{H^{p,q}} = H^{q,p}$, so $h^{p,q} = h^{q,p}$ where $h^{p,q} = \\dim_\\mathbb{C} H^{p,q}$.</li>\n<li><strong>Serre duality.</strong> The Hodge $*$ operator pairs $H^{p,q}$ with $H^{n-p,n-q}$, so $h^{p,q} = h^{n-p,n-q}$.</li>\n</ul>\n\n<p>Together these halve, then quarter, <a href=\"./calabi-yau-manifolds.html#hodge\" data-auto-inline-link=\"1\" data-concept-id=\"cy-hodge-numbers\" data-blurb=\"A strict Calabi–Yau threefold has only two free Hodge numbers. The number $h^{1,1}$ counts the parameters of size and $h^{2,1}$ those of shape, and $\\chi=2(h^{1,1}-h^{2,1})$.\">the Hodge diamond</a>.</p>\n\n"
+          "html": "<section id=\"kahler-identities\">\n<h2>3. A diamond of numbers</h2>\n<p>In complex coordinates each form is a sum of pieces with $p$ factors $dz_j$ and $q$ factors $d\\bar z_j$. We say that such a piece has the type $(p,q)$. Does this splitting make sense for the <a href=\"./differential-forms.html\">cohomology</a> too?</p>\n<div class=\"ok\"><strong>Theorem (William Hodge).</strong> Let $M$ be a compact Kähler manifold. Then <p style=\"text-align:center\">$\\displaystyle H^k(M;\\mathbb C)=\\bigoplus_{p+q=k}H^{p,q}(M),\\qquad \\overline{H^{p,q}}=H^{q,p},$</p> where $H^{p,q}$ consists of the classes that contain a closed form of type $(p,q)$.</div>\n<p>The dimensions $h^{p,q}$ form a diamond. For $n=2$ it contains only three free numbers: $a=h^{1,0}$, $c=h^{2,0}$ and $h=h^{1,1}$. The figure tests only the symmetry. Surfaces that exist satisfy more conditions.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "hermitian-planes",
           "params": {
-            "widgetId": "w-diamond",
-            "title": "Hodge diamond explorer",
-            "hint": "pick complex dimension $n$ · independent entries highlighted",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "hd-n",
-                "label": "$n$",
-                "min": 1,
-                "max": 4,
-                "value": 3,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "hd-n-val",
-                "class": "",
-                "text": "3"
-              }
-            ],
-            "svg": {
-              "id": "hd-svg",
-              "viewBox": "0 0 560 360",
-              "width": 560,
-              "height": 360,
-              "title": "Hodge diamond"
-            },
-            "readout": {
-              "id": "hd-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kg-diamond",
+            "title": "Which shapes are possible?",
+            "hint": "choose $a$, $c$ and $h$; the sum of each row is a Betti number: yellow $b_1$, blue $b_2$; the Euler number is $2-2b_1+b_2$",
+            "figure": "diamond",
+            "controls": "<div class=\"row\"><label for=\"kg-q\">$a$</label><input id=\"kg-q\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The number a\"><span id=\"kg-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kg-p\">$c$</label><input id=\"kg-p\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The number c\"><span id=\"kg-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kg-h\">$h$</label><input id=\"kg-h\" type=\"range\" min=\"1\" max=\"22\" step=\"1\" value=\"1\" aria-label=\"The number h\"><span id=\"kg-h-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Why does the splitting work?</strong></p>\n<ol>\n<li>On a compact manifold with a metric, each class contains exactly one <a href=\"./hodge-theory.html#harmonic\">harmonic form</a>, a solution of $\\Delta\\alpha=0$.</li>\n<li>Let $\\Lambda$ be the adjoint of the multiplication with $\\omega$. On a Kähler manifold <p style=\"text-align:center\">$\\displaystyle [\\Lambda,\\bar\\partial]=-i\\,\\partial^*,\\qquad[\\Lambda,\\partial]=i\\,\\bar\\partial^* .$</p> These equations contain only first derivatives of the metric. So we may check them in $\\mathbb C^n$, by the third condition in section 2.</li>\n<li>From them one calculates <p style=\"text-align:center\">$\\displaystyle \\Delta=2\\,(\\bar\\partial\\bar\\partial^*+\\bar\\partial^*\\bar\\partial) .$</p> The right side does not mix the types. So each piece of a harmonic form is harmonic.</li>\n</ol>\n<p>Conjugation exchanges $dz_j$ and $d\\bar z_j$, so $h^{p,q}=h^{q,p}$. Therefore all odd Betti numbers are even.</p>\n<p><strong>For surfaces this is the whole truth:</strong> a compact complex surface has a Kähler metric if and only if $b_1$ is even. Kunihiko Kodaira, Yum-Tong Siu (1983) and others proved this case by case. Nicholas Buchdahl and Ahcène Lamari found direct proofs in 1999.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -232,24 +174,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n    <li><a href=\"./hodge-theory.html#decomposition\">The Hodge decomposition theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#lefschetz\">Kähler geometry</a> · Lefschetz operator and hard Lefschetz</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "forWidget": "w-diamond",
-          "html": "<script>\n(function(){\n  const svg=$('#hd-svg'), out=$('#hd-out');\n  const nSl=$('#hd-n'), nVal=$('#hd-n-val');\n  if(!svg || !out || !nSl){\n    console.warn('[kahler-geometry] missing widget DOM:', {svg:!!svg,out:!!out,nSl:!!nSl});\n    return;\n  }\n  function render(){\n    svg.innerHTML='';\n    const n = +nSl.value;\n    nVal.textContent = n;\n    // Place (p,q) for 0<=p,q<=n on a rotated grid: x = (q-p)*ds, y = (p+q)*ds\n    const cx = 280, cy0 = 30;\n    const ds = 40;\n    // canonical orbit reps under (p,q)~(q,p) and (p,q)~(n-p,n-q): take p<=q and p+q<=n\n    const isRep = (p,q) => (p<=q) && (p+q<=n);\n    let count = 0;\n    let independent = 0;\n    for(let p=0;p<=n;p++){\n      for(let q=0;q<=n;q++){\n        const x = cx + (q-p)*ds;\n        const y = cy0 + (p+q)*ds;\n        const rep = isRep(p,q);\n        if(rep) independent++;\n        count++;\n        const fill = rep ? 'var(--yellow)' : 'var(--panel2)';\n        const stroke = rep ? 'var(--yellow)' : 'var(--mute)';\n        svg.appendChild(SVG('circle',{cx:x,cy:y,r:16,fill,stroke,'stroke-width':1.4,\n          'fill-opacity':rep?'0.25':'1'}));\n        const t = SVG('text',{x,y:y+5,'text-anchor':'middle','font-size':12,\n          fill:rep?'var(--yellow)':'var(--mute)','font-weight':rep?700:400});\n        t.textContent = `${p},${q}`;\n        svg.appendChild(t);\n      }\n    }\n    out.textContent =\n      `Complex dim n = ${n}: full diamond has ${count} entries, but Hodge symmetry h^{p,q}=h^{q,p} and Serre duality h^{p,q}=h^{n-p,n-q} reduce this to ${independent} independent values (highlighted). Top h^{n,0} = h^{0,n} (Serre duality) counts global holomorphic n-forms; on a Calabi–Yau (c_1 = 0) the canonical bundle is trivial and h^{n,0} = 1 = h^{0,0}, but in general the two corners are independent.`;\n  }\n  nSl.addEventListener('input', render);\n  render();\n})();\n</script>"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n    <li><a href=\"./hodge-theory.html#decomposition\">The Hodge decomposition theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#lefschetz\">Kähler geometry</a> · Hard Lefschetz theorem for Kähler manifolds</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -258,50 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lefschetz\">\n<h2>4. Lefschetz operator and hard Lefschetz</h2>\n\n<p>The Kähler form $\\omega$ acts on differential forms by wedging:\n$$L\\colon \\Omega^k(M) \\to \\Omega^{k+2}(M), \\qquad L(\\alpha) = \\alpha \\wedge \\omega.$$\nClosedness $d\\omega = 0$ means $L$ descends to cohomology. Its adjoint $\\Lambda = L^*$ contracts against $\\omega$ — the operators $L, \\Lambda$, and the degree-counting operator $H = [L,\\Lambda]$ satisfy the commutation relations of $\\mathfrak{sl}_2(\\mathbb{R})$. So there is an $\\mathfrak{sl}_2$-action on $H^*(M;\\mathbb{R})$, and ordinary $\\mathfrak{sl}_2$-representation theory takes over.</p>\n\n<p><strong>Hard Lefschetz theorem.</strong> For a compact Kähler manifold $M$ of complex dimension $n$, and for each $0 \\le k \\le n$, the iterated Lefschetz map\n$$L^k\\colon H^{n-k}(M;\\mathbb{R}) \\xrightarrow{\\ \\sim\\ } H^{n+k}(M;\\mathbb{R})$$\nis an isomorphism. Equivalently, the $\\mathfrak{sl}_2$-action on $H^*(M;\\mathbb{R})$ exhibits $H^{n-k}$ and $H^{n+k}$ as the two boundary weight spaces of a finite-dimensional representation.</p>\n\n<p>Define <strong>primitive cohomology</strong> in degree $n-k$ as\n$$P^{n-k} = \\ker\\bigl(L^{k+1}\\colon H^{n-k}(M;\\mathbb{R}) \\to H^{n+k+2}(M;\\mathbb{R})\\bigr).$$\nThe <strong>Lefschetz decomposition</strong> writes every cohomology class uniquely as a sum of primitive classes wedged with powers of $\\omega$:\n$$H^m(M;\\mathbb{R}) = \\bigoplus_{k \\ge \\max(0,m-n)} L^k\\,P^{m-2k}.$$\nCombined with Hodge theory this is the source of the <strong>Hodge–Riemann bilinear relations</strong>, which polarise every primitive Hodge structure.</p>\n\n"
+          "html": "<section id=\"lefschetz\">\n<h2>4. Numbers that grow</h2>\n<p>Multiplication with $\\omega$ sends a class of degree $k$ to a class of degree $k+2$. Call this map $L$. What does it do if we repeat it?</p>\n<div class=\"ok\"><strong>Theorem (hard Lefschetz theorem).</strong> For a compact Kähler manifold of complex dimension $n$ and $0\\le k\\le n$ the map $L^k:H^{n-k}\\to H^{n+k}$ is an isomorphism.</div>\n<p>So the cohomology splits into rows. Each row starts with a class of degree $n-k$ that is not hit by earlier ones, and it ends in the degree $n+k$. Let $n=4$. We look at the even degrees only.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "hermitian-planes",
           "params": {
-            "widgetId": "w-lefschetz",
-            "title": "Hard Lefschetz pairings",
-            "hint": "pick $n$ · trace which Betti numbers $L^k$ matches up",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lf-n",
-                "label": "$n$",
-                "min": 1,
-                "max": 5,
-                "value": 3,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "lf-n-val",
-                "class": "",
-                "text": "3"
-              }
-            ],
-            "svg": {
-              "id": "lf-svg",
-              "viewBox": "0 0 560 220",
-              "width": 560,
-              "height": 220,
-              "title": "hard Lefschetz pairings"
-            },
-            "readout": {
-              "id": "lf-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kg-strings",
+            "title": "How do the Betti numbers grow?",
+            "hint": "an arrow: multiplication with $\\omega$; yellow: a class that starts a new row; choose the number $c$ of new classes in degree $2$ and the number $d$ in degree $4$; below: the Betti numbers",
+            "figure": "strings",
+            "controls": "<div class=\"row\"><label for=\"kg-c\">$c$</label><input id=\"kg-c\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"New classes in degree 2\"><span id=\"kg-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kg-d\">$d$</label><input id=\"kg-d\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"New classes in degree 4\"><span id=\"kg-d-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In each row one can go forward with $L$ and back with $\\Lambda$. The commutator $[L,\\Lambda]$ multiplies a class of degree $k$ by $k-n$. These are the relations of <a href=\"./lie-algebras.html#sl2-roots\">the Lie algebra $\\mathfrak{sl}_2$</a>, and its representations are exactly such rows. This proves the theorem, since all three operators respect harmonic forms.</p>\n<p>The same rows can be found in algebra. For a smooth projective variety $\\omega$ may be the class of a hyperplane section. In this form the theorem also holds over finite fields, where there are no metrics. Pierre Deligne proved it there.</p>\n<p><strong>Not every space with a closed $\\omega$.</strong> In 1976 William Thurston described a compact manifold of real dimension $4$ with a closed form $\\omega$ that is nowhere degenerate, and with $b_1=3$. So it is <a href=\"./symplectic-manifolds.html\">symplectic</a>, but it has no Kähler metric at all.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -313,13 +242,8 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "forWidget": "w-lefschetz",
-          "html": "<script>\n(function(){\n  const svg=$('#lf-svg'), out=$('#lf-out');\n  const nSl=$('#lf-n'), nVal=$('#lf-n-val');\n  if(!svg || !out || !nSl){\n    console.warn('[kahler-geometry] missing widget DOM:', {svg:!!svg,out:!!out,nSl:!!nSl});\n    return;\n  }\n  function render(){\n    svg.innerHTML='';\n    const n = +nSl.value;\n    nVal.textContent = n;\n    const sup = k => String(k).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');\n    // Draw a row of nodes for degrees 0..2n, with the middle (=n) in green,\n    // and arrows from j to 2n-j for j<n (powers of L)\n    const W = 560;\n    const N = 2*n + 1;\n    const x0 = 30, x1 = W - 30;\n    const X = j => x0 + (x1-x0)*j/(2*n);\n    const Y = 110;\n    // arrows first (so nodes draw on top)\n    ensureArrow(svg,'lf-arr','var(--cyan)');\n    for(let j=0;j<n;j++){\n      // arc from j to 2n-j\n      const xa = X(j), xb = X(2*n - j);\n      const cx = (xa+xb)/2, cy = Y - 60 - 18*(n-j-1);\n      const path = SVG('path',{\n        d:`M${xa} ${Y-18} Q ${cx} ${cy} ${xb} ${Y-18}`,\n        fill:'none',stroke:'var(--cyan)','stroke-width':1.6,\n        'marker-end':'url(#lf-arr)'\n      });\n      svg.appendChild(path);\n      // Labelled at the arc's apex, halfway to the control point (the control point itself left the frame at n = 5).\n      const t = SVG('text',{x:cx,y:(Y-18+cy)/2-4,'text-anchor':'middle','font-size':11,\n        fill:'var(--cyan)','font-style':'italic'});\n      t.textContent = `L${sup(n-j)}`;\n      svg.appendChild(t);\n    }\n    // nodes\n    for(let j=0;j<=2*n;j++){\n      const x = X(j);\n      const isMid = (j===n);\n      svg.appendChild(SVG('circle',{cx:x,cy:Y,r:18,\n        fill:isMid?'var(--green)':'var(--panel2)',\n        stroke:isMid?'var(--green)':'var(--violet)','stroke-width':1.5,\n        'fill-opacity':isMid?'0.3':'1'}));\n      const t = SVG('text',{x,y:Y+4,'text-anchor':'middle','font-size':12,\n        fill:isMid?'color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))':'var(--ink)','font-weight':600});\n      t.textContent = `H${sup(j)}`;\n      svg.appendChild(t);\n    }\n    // label\n    const lbl = SVG('text',{x:W/2,y:200,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    lbl.textContent = `complex dim n=${n}, real dim 2n=${2*n}, middle degree H${sup(n)} (green)`;\n    svg.appendChild(lbl);\n    out.textContent =\n      `Hard Lefschetz: for each k ∈ [0,${n}], L^k : H^{${n}-k} → H^{${n}+k} is an isomorphism.\\n` +\n      `Pairings drawn: ` +\n      Array.from({length:n},(_,i)=>`H^${i}↔H^${2*n-i}`).join(', ') +\n      `.\\nForces b_{${n}-k} = b_{${n}+k} (Poincaré duality is the case k=${n}, giving b_0=b_{${2*n}}=1).`;\n  }\n  nSl.addEventListener('input', render);\n  render();\n})();\n</script>"
-        },
-        {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -328,50 +252,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"calabi-yau\">\n<h2>5. Ricci-flat Kähler and the Calabi conjecture</h2>\n\n<p>On a Kähler manifold the Ricci tensor of the Levi-Civita connection is symmetric and $J$-invariant, so it pairs with $J$ into a real $(1,1)$-form, the <strong>Ricci form</strong>:\n$$\\rho(\\omega)(X,Y) = \\mathrm{Ric}(JX, Y).$$\nA miracle: $\\rho(\\omega)$ is closed, and its de Rham class is independent of the chosen Kähler metric. Chern–Weil then identifies it with a topological invariant:\n$$[\\rho(\\omega)] = 2\\pi c_1(M) \\in H^{1,1}(M;\\mathbb{R}).$$</p>\n\n<p>So a <strong>Ricci-flat</strong> Kähler metric ($\\rho \\equiv 0$) is only possible if $c_1(M) = 0$. The first Chern class is a discrete topological invariant; vanishing of it is a necessary condition. Calabi conjectured in 1954 that it is also sufficient:</p>\n\n<div class=\"ok\"><strong>Calabi conjecture (Yau, 1977).</strong> Let $M$ be a compact Kähler manifold with $c_1(M) = 0$. Then every Kähler class on $M$ contains a unique Ricci-flat Kähler metric.</div>\n\n<p>Yau's proof solves a complex Monge–Ampère equation\n$$(\\omega + i\\,\\partial\\bar\\partial \\varphi)^n = e^f \\omega^n$$\nwith $\\omega + i\\,\\partial\\bar\\partial\\varphi$ positive — uniqueness is straightforward; existence requires the analytic heavy lifting. The <strong>Calabi–Yau manifolds</strong> produced this way are the geometric backbone of mirror symmetry, string compactifications, and special holonomy.</p>\n\n<p><strong>Examples and dimensions.</strong></p>\n<ul>\n<li>$n=1$: elliptic curves $\\mathbb{C}/\\Lambda$. Flat metric is already Ricci-flat.</li>\n<li>$n=2$: K3 surfaces (e.g. a smooth quartic in $\\mathbb{CP}^3$). Yau's theorem gives the existence of the metric, but no simple formula for it. For some K3 surfaces a <a href=\"https://arxiv.org/abs/2610.11077\">preprint of October 2026</a> writes the metric as an infinite series.</li>\n<li>$n=3$: the <strong>quintic threefold</strong> $\\{f_5(x_0,\\dots,x_4) = 0\\} \\subset \\mathbb{CP}^4$, with $h^{1,1}=1$, $h^{2,1}=101$, $\\chi = -200$.</li>\n</ul>\n\n<p>For more on the structure of Calabi–Yau manifolds, mirror symmetry, and string compactifications, see <a href=\"./calabi-yau-manifolds.html#definition\">calabi-yau-manifolds.html</a>.</p>\n\n"
+          "html": "<section id=\"calabi-yau\">\n<h2>5. Prescribing the volume</h2>\n<p>The <a href=\"./riemannian-geometry.html#ricci\">Ricci curvature</a> measures how volumes change. For a Kähler metric there is a short formula: <p style=\"text-align:center\">$\\displaystyle \\rho=-i\\,\\partial\\bar\\partial\\ln\\det(g_{j\\bar k}) .$</p> So the curvature depends only on the volume. This form is closed, and its class does not depend on the metric: it is $2\\pi c_1(M)$, with the first <a href=\"./characteristic-classes.html#chern\">Chern class</a>.</p>\n<p>In 1954 Eugenio Calabi asked: can we choose the volume freely? We keep the class of $\\omega$, so the new form is $\\omega+i\\,\\partial\\bar\\partial\\varphi$. We want it to have a given density $F$: <p style=\"text-align:center\">$\\displaystyle (\\omega+i\\,\\partial\\bar\\partial\\varphi)^n=F\\,\\omega^n .$</p></p>\n<p>In the simplest case $n=1$, where nothing depends on the second direction, this becomes $1+\\varphi''=F$ on a circle, up to a constant factor for $\\varphi$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "hermitian-planes",
           "params": {
-            "widgetId": "w-monge",
-            "title": "Complex Monge–Ampère cartoon",
-            "hint": "prescribed volume $e^{f}\\omega^n$ vs. attained volume $(\\omega + i\\partial\\bar\\partial\\varphi)^n$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "mc-f",
-                "label": "$f$",
-                "min": -1.5,
-                "max": 1.5,
-                "value": 0.6,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "mc-f-val",
-                "class": "",
-                "text": "0.60"
-              }
-            ],
-            "svg": {
-              "id": "mc-svg",
-              "viewBox": "0 0 560 200",
-              "width": 560,
-              "height": 200,
-              "title": "Monge–Ampère balance"
-            },
-            "readout": {
-              "id": "mc-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kg-volume",
+            "title": "Which volumes can we prescribe?",
+            "hint": "yellow: the density $F=m(1+A\\cos x)$; dotted: the density $1$; blue: the solution $\\varphi$ with the period $2\\pi$, drawn over two periods; the two dots: the places where the periods meet",
+            "figure": "volume",
+            "controls": "<div class=\"row\"><label for=\"kg-m\">$m$</label><input id=\"kg-m\" type=\"range\" min=\"5\" max=\"15\" step=\"1\" value=\"7\" aria-label=\"The mean in tenths\"><span id=\"kg-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kg-s\">$A$</label><input id=\"kg-s\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"3\" aria-label=\"The size of the wave in tenths\"><span id=\"kg-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Shing-Tung Yau, 1977).</strong> Let $M$ be compact and Kähler, and let $F\\gt0$ be smooth with $\\int F\\omega^n=\\int\\omega^n$. Then there is a smooth $\\varphi$ that solves the equation, and $\\omega+i\\,\\partial\\bar\\partial\\varphi$ is a Kähler form. Up to a constant, $\\varphi$ is unique.</div>\n<p>So the only condition is the obvious one from the figure. But for $n\\ge2$ the equation is not linear, and the proof is hard. One goes from $F=1$ to the given $F$ along a path, and shows that the solution cannot explode on the way.</p>\n<p><strong>Metrics without Ricci curvature.</strong> If $c_1(M)=0$ as a class of forms, one can choose $F$ so that $\\rho=0$. So each Kähler class contains exactly one such metric. These spaces are the <a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds</a>.</p>\n<p><strong>When is $c_1=0$?</strong> For a smooth hypersurface of degree $d$ in $\\mathbb P^N$ the class $c_1$ is $N+1-d$ times that of a hyperplane. So we need $d=N+1$: cubic curves in the plane, quartic surfaces in $\\mathbb P^3$, and quintics in $\\mathbb P^4$. For quartic surfaces the theorem gives a metric, but no simple formula is known. For some Kummer surfaces, which are of the same type (K3), a <a href=\"https://arxiv.org/abs/2610.11077\">preprint of October 2026</a> writes it as an infinite series.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -380,24 +288,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Definition: Ricci-flat Kähler manifolds</a></li>\n    <li><a href=\"./riemannian-geometry.html#ricci\">Ricci curvature and Einstein manifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#kahler-einstein\">Kähler geometry</a> · Kähler–Einstein and K-stability</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "forWidget": "w-monge",
-          "html": "<script>\n(function(){\n  const svg=$('#mc-svg'), out=$('#mc-out');\n  const fSl=$('#mc-f'), fVal=$('#mc-f-val');\n  if(!svg || !out || !fSl){\n    console.warn('[kahler-geometry] missing widget DOM:', {svg:!!svg,out:!!out,fSl:!!fSl});\n    return;\n  }\n  function render(){\n    svg.innerHTML='';\n    const f = +fSl.value;\n    fVal.textContent = f.toFixed(2);\n    // Draw two stacked bars: target volume e^f and attained volume after MA solution = same (by Yau)\n    const W = 560, padL = 80;\n    const target = Math.exp(f);\n    const baseW = 320;\n    const tgtW = baseW * target / Math.exp(1.5);\n    const attW = tgtW; // Yau: equation is solvable, attained = target\n    // bar 1: target\n    svg.appendChild(SVG('rect',{x:padL,y:40,width:tgtW,height:30,fill:'var(--yellow)','fill-opacity':0.3,stroke:'var(--yellow)','stroke-width':1.4,rx:4}));\n    const t1 = SVG('text',{x:padL-10,y:60,'text-anchor':'end','font-size':13,fill:'var(--yellow)'});\n    t1.textContent = 'e^f ω^n'; svg.appendChild(t1);\n    const v1 = SVG('text',{x:padL+tgtW+10,y:60,'font-size':13,fill:'var(--yellow)'});\n    v1.textContent = target.toFixed(3); svg.appendChild(v1);\n    // bar 2: attained\n    svg.appendChild(SVG('rect',{x:padL,y:100,width:attW,height:30,fill:'var(--cyan)','fill-opacity':0.3,stroke:'var(--cyan)','stroke-width':1.4,rx:4}));\n    const t2 = SVG('text',{x:padL-10,y:120,'text-anchor':'end','font-size':13,fill:'var(--cyan)'});\n    t2.textContent = '(ω+i∂∂̄φ)^n'; svg.appendChild(t2);\n    const v2 = SVG('text',{x:padL+attW+10,y:120,'font-size':13,fill:'var(--cyan)'});\n    v2.textContent = target.toFixed(3); svg.appendChild(v2);\n    // baseline\n    svg.appendChild(SVG('line',{x1:padL,y1:160,x2:padL+baseW,y2:160,stroke:'var(--mute)','stroke-width':1}));\n    const lb = SVG('text',{x:padL+baseW+10,y:164,'font-size':12,fill:'var(--mute)'});\n    lb.textContent = 'volume axis'; svg.appendChild(lb);\n    out.textContent =\n      `Calabi conjecture: given any smooth f with ∫e^f ω^n = ∫ω^n (volume-balance), there exists φ\\n` +\n      `such that (ω+i∂∂̄φ)^n = e^f ω^n.  Here f=${f.toFixed(2)}, e^f=${target.toFixed(4)}.\\n` +\n      `Yau (1977): φ exists and is unique up to additive constants. Specialise f≡0 to find a Ricci-flat metric in [ω].`;\n  }\n  fSl.addEventListener('input', render);\n  render();\n})();\n</script>"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Definition: Ricci-flat Kähler manifolds</a></li>\n    <li><a href=\"./riemannian-geometry.html#ricci\">Ricci curvature and Einstein manifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kahler-geometry.html#kahler-einstein\">Kähler geometry</a> · Kähler–Einstein metrics and K-stability</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -406,50 +317,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kahler-einstein\">\n<h2>6. Kähler–Einstein and K-stability</h2>\n\n<p>Generalising Ricci-flat: a <strong>Kähler–Einstein metric</strong> satisfies\n$$\\mathrm{Ric}(\\omega) = c\\,\\omega$$\nfor a constant $c \\in \\mathbb{R}$. Taking cohomology classes, $2\\pi c_1(M) = c\\,[\\omega]$, so the sign of $c$ matches the sign of $c_1(M)$.</p>\n\n<table class=\"plain\">\n<thead><tr><th>$\\mathrm{sign}\\,c_1(M)$</th><th>name</th><th>existence</th><th>theorem</th></tr></thead>\n<tbody>\n<tr><td>$c_1 < 0$</td><td>general type / canonically polarised</td><td>unconditional</td><td>Aubin (1976), Yau (1977/78)</td></tr>\n<tr><td>$c_1 = 0$</td><td>Calabi–Yau</td><td>unconditional</td><td>Yau (1977)</td></tr>\n<tr><td>$c_1 > 0$</td><td>Fano</td><td>iff K-polystable</td><td>Chen–Donaldson–Sun (2015)</td></tr>\n</tbody>\n</table>\n\n<p>The Fano case $c > 0$ is the hard one. Matsushima (1957) and Futaki (1983) found <em>obstructions</em> to existence — any Kähler–Einstein Fano must have reductive automorphism group and vanishing Futaki invariant. So for example the blow-up of $\\mathbb{CP}^2$ at one or two points is Fano but admits no Kähler–Einstein metric.</p>\n\n<p>The <strong>Yau–Tian–Donaldson conjecture</strong>, formulated in stages from the 1990s, proposes the precise replacement: a Fano manifold $X$ admits a Kähler–Einstein metric iff $X$ is <strong>K-polystable</strong>. K-polystability is an algebro-geometric condition: roughly, every test configuration $\\mathcal{X} \\to \\mathbb{A}^1$ with central fibre a normal $\\mathbb{Q}$-Fano variety has non-negative <em>Donaldson–Futaki invariant</em>, with equality only for trivial test configurations.</p>\n\n<p>The conjecture was proved by Chen–Donaldson–Sun in 2015 using a continuity-method approach with Cheeger–Colding–Tian limits. The proof opened the door to using algebraic geometry to construct canonical metrics — and conversely, to using metric geometry to construct moduli of Fano varieties (the K-moduli program of Li–Wang–Xu and others).</p>\n\n<div class=\"note\"><strong>One picture.</strong> The Fubini–Study metric on $\\mathbb{CP}^n$ is Kähler–Einstein with $\\mathrm{Ric}(\\omega_{FS}) = (n+1)\\,\\omega_{FS}$. Its existence is \"obvious\" (homogeneity); but the Yau–Tian–Donaldson theorem says that if you blow up enough points in $\\mathbb{CP}^n$ — past the K-stability threshold — the resulting Fano can stop admitting any KE metric, and the obstruction is detected purely by test configurations.</div>\n\n"
+          "html": "<section id=\"kahler-einstein\">\n<h2>6. The best metric</h2>\n<p>If $c_1$ is not $0$, we can ask for the next best thing: a metric with $\\rho=c\\,\\omega$ for a number $c$, a <strong>Kähler–Einstein metric</strong>. The sign of $c$ is given by $c_1$.</p>\n<table class=\"plain small\"><tr><th>$c_1$</th><th>for example: hypersurfaces of degree $d$ in $\\mathbb P^N$</th><th>Is there such a metric?</th></tr>\n<tr><td>negative</td><td>$d\\gt N+1$</td><td>always (Thierry Aubin, Yau)</td></tr>\n<tr><td>zero</td><td>$d=N+1$</td><td>always (Yau)</td></tr>\n<tr><td>positive</td><td>$d\\lt N+1$</td><td>not always in general, as the figure below shows; for smooth hypersurfaces no exception is known</td></tr></table>\n<p>Manifolds with positive $c_1$ are called Fano manifolds. What can go wrong? We look at the plane $\\mathbb P^2$ and blow up one, two or three points. These surfaces belong to <a href=\"./toric-varieties.html\">polygons</a>, and blowing up a point cuts off a corner. Here the answer can be read from the picture.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "hermitian-planes",
           "params": {
-            "widgetId": "w-ke",
-            "title": "Kähler–Einstein sign chart",
-            "hint": "slide $c_1(M)$ · read off the existence regime",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "ke-c",
-                "label": "$c_1(M)$ sign",
-                "min": -1,
-                "max": 1,
-                "value": 0,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "ke-c-val",
-                "class": "",
-                "text": "0"
-              }
-            ],
-            "svg": {
-              "id": "ke-svg",
-              "viewBox": "0 0 560 180",
-              "width": 560,
-              "height": 180,
-              "title": "KE existence by c_1 sign"
-            },
-            "readout": {
-              "id": "ke-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-kg-balance",
+            "title": "Is the polygon in balance?",
+            "hint": "the dot without color: the point $0$; green or pink: the center of the polygon, green if it is $0$; yellow: a direction; the number: the mean of the height in this direction over the polygon",
+            "figure": "balance",
+            "controls": "<div class=\"row\" id=\"kg-k\" role=\"group\" aria-label=\"The surface\"><button type=\"button\" data-v=\"p\">$\\mathbb P^2$</button><button type=\"button\" data-v=\"a\">one cut corner</button><button type=\"button\" data-v=\"b\">two</button><button type=\"button\" data-v=\"c\">three</button><button type=\"button\" data-v=\"q\">$\\mathbb P^1\\times\\mathbb P^1$</button></div><div class=\"row\"><label for=\"kg-t\">$t$</label><input id=\"kg-t\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"0\" aria-label=\"The direction in steps of 15 degrees\"><span id=\"kg-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Xu-Jia Wang and Xiaohua Zhu, 2004).</strong> A Fano manifold that belongs to a polytope has a Kähler–Einstein metric if and only if the center of the polytope is $0$.</div>\n<p>One direction was known earlier. Akito Futaki found in 1983 a number for each holomorphic vector field that does not depend on the metric in the class, and that must be $0$ if there is a Kähler–Einstein metric. In the figure it is the mean height, up to a factor.</p>\n<p><strong>The general case.</strong> If there are few vector fields, this test is too weak. One must also let the manifold degenerate in families, and calculate such a number for the limit. If it is never negative, and $0$ only for families that do not change the manifold, one calls the manifold <strong>K-polystable</strong>.</p>\n<div class=\"ok\"><strong>Theorem (Xiuxiong Chen, Simon Donaldson and Song Sun, 2015).</strong> A Fano manifold has a Kähler–Einstein metric if and only if it is K-polystable.</div>\n<p>Yau, Gang Tian and Donaldson had conjectured this. Here a question on a differential equation has an answer in algebra, as in <a href=\"./geometric-invariant-theory.html\">geometric invariant theory</a>. One also asks for metrics with constant scalar curvature in a given class. What the right condition is there, and how to check it, is a subject of current research.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -461,13 +356,8 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "forWidget": "w-ke",
-          "html": "<script>\n(function(){\n  const svg=$('#ke-svg'), out=$('#ke-out');\n  const cSl=$('#ke-c'), cVal=$('#ke-c-val');\n  if(!svg || !out || !cSl){\n    console.warn('[kahler-geometry] missing widget DOM:', {svg:!!svg,out:!!out,cSl:!!cSl});\n    return;\n  }\n  function render(){\n    svg.innerHTML='';\n    const c = +cSl.value;\n    cVal.textContent = c.toFixed(2);\n    const W=560, padL=40, padR=40;\n    const x0=padL, x1=W-padR, y=80;\n    // axis\n    svg.appendChild(SVG('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:'var(--mute)','stroke-width':1.4}));\n    // three regions: negative (Aubin-Yau), zero (Yau CY), positive (CDS)\n    // negative band\n    svg.appendChild(SVG('rect',{x:x0,y:y-22,width:(x1-x0)/2-2,height:44,\n      fill:'var(--blue)','fill-opacity':0.18,stroke:'var(--blue)','stroke-width':1,rx:4}));\n    // zero marker\n    svg.appendChild(SVG('rect',{x:(x0+x1)/2-2,y:y-22,width:4,height:44,\n      fill:'var(--green)'}));\n    // positive band\n    svg.appendChild(SVG('rect',{x:(x0+x1)/2+2,y:y-22,width:(x1-x0)/2-2,height:44,\n      fill:'var(--pink)','fill-opacity':0.18,stroke:'var(--pink)','stroke-width':1,rx:4}));\n    // marker for current c\n    const xc = x0 + (x1-x0)*((c+1)/2);\n    svg.appendChild(SVG('circle',{cx:xc,cy:y,r:8,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.5}));\n    // labels\n    const lN = SVG('text',{x:x0+(x1-x0)/4,y:y+44,'text-anchor':'middle','font-size':12,fill:'var(--blue)'});\n    lN.textContent='c < 0  (Aubin–Yau)'; svg.appendChild(lN);\n    const lZ = SVG('text',{x:(x0+x1)/2,y:y-32,'text-anchor':'middle','font-size':12,fill:'var(--green)','font-weight':600});\n    lZ.textContent='c = 0  (Calabi–Yau)'; svg.appendChild(lZ);\n    const lP = SVG('text',{x:x0+3*(x1-x0)/4,y:y+44,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});\n    lP.textContent='c > 0  (Fano · K-stab)'; svg.appendChild(lP);\n    let regime;\n    if(Math.abs(c)<0.02) regime = 'c = 0 (Calabi–Yau): every Kähler class contains a unique Ricci-flat metric (Yau, 1977).';\n    else if(c<0) regime = 'c < 0 (general type): Aubin (1976) and Yau (1977) — KE metric exists unconditionally.';\n    else regime = 'c > 0 (Fano): Chen–Donaldson–Sun (2015) — KE metric exists ⟺ K-polystable.';\n    out.textContent = regime + '\\nSign of c is determined by sign of c_1(M); the size of c is gauge-fixable by rescaling ω.';\n  }\n  cSl.addEventListener('input', render);\n  render();\n})();\n</script>"
-        },
-        {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -476,7 +366,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Kähler geometry is one of the most fertile crossroads in mathematics: it is where Riemannian geometry, complex analysis, symplectic topology, and algebraic geometry collapse to a common subject. Active frontiers include the K-moduli program for Fano varieties, the SYZ conjecture identifying mirror Calabi–Yau pairs as dual special-Lagrangian fibrations, and non-Kähler complex geometry — Hermitian metrics with prescribed torsion, Strominger systems, and pluriclosed flow — where the closedness of $\\omega$ is relaxed in controlled directions.</p>\n\n<ul>\n<li><a href=\"./hodge-theory.html#decomposition\">Hodge theory — Hodge decomposition</a> — Kähler is the geometric input that makes the Hodge decomposition theorem run; Hodge theory abstracts away the metric and keeps only the bigrading.</li>\n<li><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds — Ricci-flat Kähler</a> — the special Kähler class with $c_1 = 0$, where Yau's theorem promotes a topological condition to a unique Ricci-flat metric.</li>\n<li><a href=\"./riemannian-geometry.html#ricci\">Riemannian geometry — Ricci curvature</a> — Kähler–Einstein conditions specialise the Einstein equations to manifolds where the metric is built from a single potential.</li>\n<li><a href=\"./symplectic-manifolds.html\">Symplectic manifolds</a> — every Kähler manifold is symplectic with $\\omega$ the symplectic form; the converse fails (Thurston's Kodaira–Thurston manifold).</li>\n<li><a href=\"./mirror-symmetry.html\">Mirror symmetry</a> — mirror pairs of Calabi–Yau threefolds swap $h^{1,1}$ and $h^{2,1}$, exchanging Kähler (symplectic) data with complex-structure data.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./hodge-theory.html#decomposition\">Hodge theory</a>: the splitting into types, without the metric.</li>\n<li><a href=\"./mirror-symmetry.html\">Mirror symmetry</a>: pairs of Calabi–Yau manifolds whose diamonds are turned.</li>\n<li><a href=\"./ricci-flow.html\">Ricci flow</a>: on a Kähler manifold the flow keeps the metric Kähler.</li>\n<li><a href=\"./several-complex-variables.html\">Several complex variables</a>: the functions $K$ with $i\\,\\partial\\bar\\partial K\\gt0$ there are convex in the complex sense.</li>\n</ul>\n</section>"
         }
       ]
     }

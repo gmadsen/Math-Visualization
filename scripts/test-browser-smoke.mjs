@@ -2117,6 +2117,16 @@ const PAGES = [
     quiz: 'maa-definition',
   },
   {
+    // Kähler geometry, on the teaching patterns.
+    page: 'kahler-geometry.html',
+    interact: [
+      { widget: 'w-kg-quarter', range: '#kg-a' },
+      { widget: 'w-kg-diamond', range: '#kg-h' },
+      { widget: 'w-kg-volume', range: '#kg-s' },
+    ],
+    quiz: 'kg-complex-structure',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
