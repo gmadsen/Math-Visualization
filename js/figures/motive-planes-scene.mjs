@@ -73,9 +73,9 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [...Object.keys(THEORY).map((x) => on.indexOf(x) + 1)],
         targets: [
-          { goal: 'Find two theories that agree over $\\mathbb C$.', setup: start, check: () => (on.length < 2 ? 'choose two theories.' : key() === 'BD' || 'these two need other numbers.'), why: 'Betti and de Rham. The comparison takes the integral of a form over a cycle, and such integrals are complex numbers.' },
-          { goal: 'Find two theories that agree over $\\mathbb Q_p$.', setup: start, check: () => (on.length < 2 ? 'choose two theories.' : key() === 'CD' || 'these two need other numbers.'), why: 'De Rham and crystalline. Here $X$ must have a good reduction modulo $p$.' },
-          { goal: 'Find two theories that agree over $\\mathbb Q$.', setup: start, impossible: true, check: () => (on.length < 2 ? 'choose two theories.' : 'the comparison needs more numbers.'), why: 'Betti and de Rham cohomology both have coefficients in $\\mathbb Q$. But the comparison between them contains integrals such as $2\\pi i$, and they are not in $\\mathbb Q$.' },
+          { goal: 'Find two theories that agree over $\\mathbb C$.', setup: start, check: () => (on.length < 2 ? 'choose two theories.' : key() === 'BD' || (OVER[key()] ? 'these two need other numbers.' : 'these two have no direct comparison.')), why: 'Betti and de Rham. The comparison takes the integral of a form over a cycle, and such integrals are complex numbers.' },
+          { goal: 'Find two theories that agree over $\\mathbb Q_p$.', setup: start, check: () => (on.length < 2 ? 'choose two theories.' : key() === 'CD' || (OVER[key()] ? 'these two need other numbers.' : 'these two have no direct comparison.')), why: 'De Rham and crystalline. Here $X$ must have good reduction modulo $p$.' },
+          { goal: 'Find two theories that agree over $\\mathbb Q$.', setup: start, impossible: true, check: () => (on.length < 2 ? 'choose two theories.' : OVER[key()] ? 'the comparison needs more numbers.' : 'these two have no direct comparison.'), why: 'Betti and de Rham cohomology both have coefficients in $\\mathbb Q$. But the comparison between them contains integrals such as $2\\pi i$, and they are not in $\\mathbb Q$.' },
         ],
         onSelect: () => draw(),
       });
