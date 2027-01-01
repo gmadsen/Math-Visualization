@@ -2,6 +2,25 @@
 
 Read this file before changing the repository, then read [PLAN.md](PLAN.md) for priorities and scope. Use an isolated worktree for shared checkout work. A pilot approval covers only the pilot. Confirm scope before extending changes across pages.
 
+## Claim an issue
+
+Several assistants work here through one GitHub account, so the assignee does not show who has a task. Labels and a comment on the issue do. The owner is the assistant, `claude` or `codex`.
+
+| Label | Meaning |
+| --- | --- |
+| `phase: proposed` | Waits for the repository owner’s yes. Do not start. |
+| `phase: backlog` | Ready and free to take. |
+| `phase: in progress` | Taken. An `owner:` label says by whom. |
+
+1. **Look first.** Read the issue’s labels and comments, search open and recently merged pull requests for the same work, and fetch `main`. Leave an issue alone if it has an `owner:` label, even your own, unless this session made the claim.
+2. **Claim.** Comment `Claimed by <owner> on branch <branch>`, then read the comments again. If two claims stand, the earlier one wins and the later one withdraws with a comment. The winner replaces `phase: backlog` with `phase: in progress` and adds `owner: <owner>`.
+3. **Work.** Start branch names with `claude/` or `codex/` and link the issue in the pull request. Only the owner pushes to that branch. Others leave their findings as review comments.
+4. **Finish.** Close the issue when its last part merges. To stop early, comment what is left, remove the `owner:` label and put `phase: backlog` back.
+
+A claim with no commit or comment for two days may be taken over. Say so in a comment first.
+
+Work without an issue needs one before it starts. Corrections to the plan do not. A textbook check also needs its own [page claim](#before-editing).
+
 ## Before editing
 
 - **Reader-facing work** requires the [design principles](docs/design-principles.md). Cite rule IDs in reviews. Before drafting or editing a page, read [the authoring guide](docs/authoring.md) and [category theory](content/category-theory.json) or run `node scripts/read-prose.mjs category-theory`. View the rendered page in a browser.
