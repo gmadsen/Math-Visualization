@@ -1994,6 +1994,16 @@ const PAGES = [
     quiz: 'dm-weyl',
   },
   {
+    // Iwasawa theory, on the teaching patterns.
+    page: 'iwasawa-theory.html',
+    interact: [
+      { widget: 'w-iw-limit', range: '#iw-c' },
+      { widget: 'w-iw-polygon', range: '#iw-v1' },
+      { widget: 'w-iw-irregular', range: '#iw-p' },
+    ],
+    quiz: 'iw-cyclotomic',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

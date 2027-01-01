@@ -1,101 +1,41 @@
 {
   "topic": "iwasawa-theory",
   "title": "Iwasawa theory",
-  "katexMacros": {
-    "\\Sha": "\\text{Ш}"
-  },
-  "hero": "<section class=\"hero\">\n  <h1>Iwasawa theory</h1>\n  <p class=\"sub\">Climb the cyclotomic tower and watch class groups, Selmer groups, and special $L$-values fall into the structure of a single power-series ring. From Iwasawa's $\\mu,\\lambda,\\nu$ invariants to the Mazur–Wiles main conjecture and its elliptic descendant.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Iwasawa theory</h1>\n  <p class=\"sub\">A number field has a class group, a finite group that is hard to compute and seems to follow no rule. Kenkichi Iwasawa had a surprising idea: do not look at one field, look at a whole tower of fields. Then the sizes of the groups follow a simple formula. And the numbers in this formula can be read from values of the zeta function.</p>\n</section>",
   "sections": [
     {
       "id": "cyclotomic",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cyclotomic\">\n<h2>1. The cyclotomic $\\mathbb{Z}_p$-extension</h2>\n\n<p>Iwasawa's idea is to study a number field $K$ not in isolation but along a tower\n$$K = K_0 \\subset K_1 \\subset K_2 \\subset \\cdots \\subset K_\\infty = \\bigcup_n K_n,$$\nwhere each $K_n/K$ is Galois with $\\Gal(K_n/K)\\cong\\mathbb{Z}/p^n\\mathbb{Z}$ and so $\\Gamma=\\Gal(K_\\infty/K)\\cong\\mathbb{Z}_p$. The plan is to read off finite-level invariants from a single object attached to the whole tower.</p>\n\n<p>Over $K=\\mathbb{Q}$ there is a canonical such tower, the <strong>cyclotomic $\\mathbb{Z}_p$-extension</strong>. Adjoin all $p$-power roots of unity:\n$$\\Gal(\\mathbb{Q}(\\zeta_{p^\\infty})/\\mathbb{Q})\\;\\cong\\;\\mathbb{Z}_p^\\times.$$\nFor odd $p$ this group splits as $(\\mathbb{Z}/p\\mathbb{Z})^\\times\\times(1+p\\mathbb{Z}_p)\\cong\\mathbb{Z}/(p-1)\\times\\mathbb{Z}_p$. The unique $\\mathbb{Z}_p$-extension $\\mathbb{Q}_\\infty/\\mathbb{Q}$ is the fixed field of the torsion part $(\\mathbb{Z}/p\\mathbb{Z})^\\times$. Concretely: for $p=2$ it is the cyclotomic-real tower $\\mathbb{Q}(\\zeta_{2^\\infty})^+$; for odd $p$ it is the unique $\\mathbb{Z}_p$-quotient of the full cyclotomic tower.</p>\n\n<div class=\"note\"><strong>Iwasawa's growth formula.</strong> Let $A_n$ be the $p$-part of the ideal class group of $K_n$. Iwasawa proved there exist non-negative integers $\\mu, \\lambda$ and an integer $\\nu$ such that\n$$|A_n|\\;=\\;p^{\\,\\mu p^n + \\lambda n + \\nu}\\qquad\\text{for all }n\\gg 0.$$\nThe slogan: $p$-class numbers grow at a rate dictated by an exponential ($\\mu$), a linear ($\\lambda$), and a constant ($\\nu$) term — and the three numbers are invariants of the tower.</div>\n\n<p>The widget below evaluates the formula. Move the sliders for $\\mu, \\lambda, \\nu$ and watch $\\log_p|A_n|$ track the growth. Set $\\mu=0$ and you see the linear-only regime guaranteed for cyclotomic towers over abelian fields by Ferrero–Washington (proved in §3).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-grow",
-            "title": "Iwasawa growth formula",
-            "hint": "$\\log_p|A_n|=\\mu p^n+\\lambda n+\\nu$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "g-p",
-                "label": "prime $p$",
-                "optionsHtml": "<option value=\"2\">2</option><option value=\"3\" selected>3</option><option value=\"5\">5</option><option value=\"7\">7</option>"
-              },
-              {
-                "type": "slider",
-                "id": "g-mu",
-                "label": "$\\mu$",
-                "min": 0,
-                "max": 2,
-                "value": 0,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "g-mu-val",
-                "class": "readout",
-                "text": "0"
-              },
-              {
-                "type": "slider",
-                "id": "g-lam",
-                "label": "$\\lambda$",
-                "min": 0,
-                "max": 6,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "g-lam-val",
-                "class": "readout",
-                "text": "2"
-              },
-              {
-                "type": "slider",
-                "id": "g-nu",
-                "label": "$\\nu$",
-                "min": -3,
-                "max": 3,
-                "value": 1,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "g-nu-val",
-                "class": "readout",
-                "text": "1"
-              }
-            ],
-            "svg": {
-              "id": "g-svg",
-              "viewBox": "0 0 620 280",
-              "width": 620,
-              "height": 280
-            },
-            "readout": {
-              "id": "g-out"
-            },
-            "bodyScript": "\n<script>\n/* =========== SECTION 1: Iwasawa growth formula widget =========== */\n(function(){\n  const svg=$('#g-svg'), out=$('#g-out');\n  const muS=$('#g-mu'), lamS=$('#g-lam'), nuS=$('#g-nu'), pS=$('#g-p');\n  const muV=$('#g-mu-val'), lamV=$('#g-lam-val'), nuV=$('#g-nu-val');\n\n  function exp(n,mu,lam,nu,p){ return mu*Math.pow(p,n)+lam*n+nu; }\n\n  function render(){\n    const mu=+muS.value, lam=+lamS.value, nu=+nuS.value, p=+pS.value;\n    muV.textContent=mu; lamV.textContent=lam; nuV.textContent=nu;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=620,H=280, padL=60,padR=24,padT=24,padB=44;\n    const Nmax=8;\n    let yMin=0, yMax=1;\n    for(let n=0;n<=Nmax;n++){\n      const v=exp(n,mu,lam,nu,p);\n      if(v<yMin) yMin=v;\n      if(v>yMax) yMax=v;\n    }\n    if(yMax-yMin < 1) yMax = yMin + 1;\n    const x = n => padL + (W-padL-padR)*n/Nmax;\n    const y = v => padT + (H-padT-padB)*(yMax - v)/(yMax - yMin);\n    // axes\n    const yZero = y(0);\n    svg.appendChild(SVG('line',{x1:padL,y1:yZero,x2:W-padR,y2:yZero,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--mute)','stroke-width':1}));\n    for(let n=0;n<=Nmax;n++){\n      svg.appendChild(SVG('line',{x1:x(n),y1:yZero,x2:x(n),y2:yZero+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:x(n),y:yZero+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=n; svg.appendChild(t);\n    }\n    const xl=SVG('text',{x:(W+padL-padR)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xl.textContent='layer index n'; svg.appendChild(xl);\n    const yl=SVG('text',{x:padL-44,y:padT+12,'text-anchor':'start','font-size':12,fill:'var(--mute)'});\n    yl.textContent='log_p |A_n|'; svg.appendChild(yl);\n    let path='';\n    const pts=[];\n    for(let n=0;n<=Nmax;n++){\n      const v=exp(n,mu,lam,nu,p);\n      const cx=x(n), cy=y(v);\n      pts.push([n,v,cx,cy]);\n      path += (n===0?'M':' L') + cx + ' ' + cy;\n    }\n    svg.appendChild(SVG('path',{d:path,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    for(const [n,v,cx,cy] of pts){\n      svg.appendChild(SVG('circle',{cx,cy,r:4,fill:'var(--yellow)'}));\n    }\n    const lines=[];\n    for(let n=0;n<=4;n++){\n      const v=exp(n,mu,lam,nu,p);\n      const sz=v>=0 && v<=20 ? `|A_${n}|=${p}^${v}=${Math.pow(p,v)}` : `log_${p}|A_${n}|=${v}`;\n      lines.push(sz);\n    }\n    out.textContent = `formula: log_${p}|A_n| = ${mu}·${p}^n + ${lam}·n + ${nu}\\n` + lines.join('   ');\n  }\n  [muS,lamS,nuS,pS].forEach(s=>s.addEventListener('input',render));\n  render();\n})();\n</script>\n",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-grow"
+          "html": "<section id=\"cyclotomic\">\n<h2>1. A tower of fields</h2>\n<p>Let $p$ be an odd prime, and let $\\zeta_{p^n}$ be a root of unity of order $p^n$. The fields <p style=\"text-align:center\">$\\displaystyle \\mathbb Q(\\zeta_p)\\subset\\mathbb Q(\\zeta_{p^2})\\subset\\mathbb Q(\\zeta_{p^3})\\subset\\cdots$</p> form a tower. Each floor has the degree $p$ over the one below. We write $K_n=\\mathbb Q(\\zeta_{p^{n+1}})$.</p>\n<p>The symmetries of $K_n$ over $K_0$ form a cyclic group of order $p^n$. So a symmetry of the floor $n$ is a number modulo $p^n$. What is a symmetry of the whole tower? We have to choose one on each floor, and they have to fit together: a symmetry of a floor determines the symmetries of all floors below.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For a general number field $K$, the number of independent $\\mathbb{Z}_p$-extensions of $K$ is $r_2(K)+1+\\delta$ where $\\delta\\ge 0$ is the <em>Leopoldt defect</em>. Leopoldt's conjecture (still open in general) says $\\delta=0$, so $K$ has exactly $r_2(K)+1$ independent towers — and the cyclotomic one is one of them.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tower-planes",
+          "params": {
+            "widgetId": "w-iw-limit",
+            "title": "Which choices fit together?",
+            "hint": "$p=3$; choose $a$ modulo $3$, $b$ modulo $9$ and $c$ modulo $27$; each number in the tree stands below its remainder; green: this pair fits; pink: it does not",
+            "figure": "limit",
+            "controls": "<div class=\"row\"><label for=\"iw-a\">$a$</label><input id=\"iw-a\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"iw-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"iw-b\">$b$</label><input id=\"iw-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"3\" aria-label=\"The number b\"><span id=\"iw-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"iw-c\">$c$</label><input id=\"iw-c\" type=\"range\" min=\"0\" max=\"26\" step=\"1\" value=\"5\" aria-label=\"The number c\"><span id=\"iw-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A choice on all floors that fits together is an element of the <strong>inverse limit</strong>. Here we get the <a href=\"./p-adic-numbers.html#expand\">$p$-adic integers</a> $\\mathbb Z_p$. Three floors are never enough to know the element: above each number there are again $p$ numbers on the next floor.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>$\\mathbb Z_p$-extension</strong> of a number field $K$ is a tower $K=K_0\\subset K_1\\subset K_2\\subset\\cdots$ with union $K_\\infty$, in which $K_n$ is a Galois extension of $K$ whose group is cyclic of order $p^n$. The group of the whole tower is $\\Gamma\\cong\\mathbb Z_p$.</div>\n<p>Over $\\mathbb Q$ there is exactly one such tower. Its field number $n$ is the subfield of $\\mathbb Q(\\zeta_{p^{n+1}})$ with the degree $p^n$. For $p=3$ the first one is generated by $2\\cos\\frac{2\\pi}9$, a zero of $x^3-3x+1$. Over other fields there can be more towers. Those that we get from roots of unity are called <strong>cyclotomic</strong>.</p>\n<p>Inverse limits also appear for other objects. For example the <a href=\"./algebraic-number-theory.html#intro\">norm</a> sends numbers of a floor to the floor below. The numbers $1-\\zeta_{p^n}$ fit together: the norm of $1-\\zeta_{p^{n+1}}$ is $1-\\zeta_{p^n}$. Such families are the source of many proofs in this theory.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -104,15 +44,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./class-field-theory.html#artin\">Artin reciprocity map</a></li>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#iwasawa-algebra\">Iwasawa theory</a> · Iwasawa algebra $\\Lambda$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#iwasawa-algebra\">Iwasawa theory</a> · The Iwasawa algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -121,26 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"iwasawa-algebra\">\n<h2>2. The Iwasawa algebra $\\Lambda$</h2>\n\n<p>Fix $\\Gamma\\cong\\mathbb{Z}_p$ with topological generator $\\gamma$. The natural ring acting on objects attached to the tower is the <strong>completed group algebra</strong>\n$$\\Lambda \\;=\\; \\mathbb{Z}_p[[\\Gamma]] \\;=\\; \\varprojlim_n\\;\\mathbb{Z}_p[\\Gamma/\\Gamma^{p^n}].$$\nThe crucial computation, due to Serre, is that $\\Lambda$ is no mystery — it is a power-series ring in disguise.</p>\n\n<div class=\"ok\"><strong>Serre's identification.</strong> The map $\\gamma\\mapsto 1+T$ extends to a topological isomorphism\n$$\\mathbb{Z}_p[[\\Gamma]] \\;\\xrightarrow{\\,\\sim\\,}\\; \\mathbb{Z}_p[[T]],\\qquad T = \\gamma-1.$$\nSo $\\Lambda=\\mathbb{Z}_p[[T]]$: a complete, regular, local Noetherian ring of Krull dimension 2 with maximal ideal $(p,T)$.</div>\n\n<p>The non-zero elements split into a <em>distinguished</em> form via the Weierstrass preparation theorem: every $f\\in\\Lambda$ with $f\\ne 0$ can be written uniquely as $f = p^\\mu \\cdot u(T)\\cdot P(T)$ with $u\\in\\Lambda^\\times$ a unit and $P(T)=T^\\lambda + a_{\\lambda-1}T^{\\lambda-1}+\\cdots+a_0$ a <em>distinguished polynomial</em> ($p\\mid a_i$ for $i<\\lambda$). The numbers $\\mu,\\lambda$ here are the same letters that appear in Iwasawa's growth formula — by design.</p>\n\n<div class=\"note\"><strong>Structure theorem (Serre, after Iwasawa).</strong> Every finitely generated $\\Lambda$-module $M$ admits a $\\Lambda$-homomorphism to a \"standard\" module\n$$E(M) \\;=\\; \\Lambda^r \\;\\oplus\\; \\bigoplus_{i=1}^{s}\\Lambda/(p^{a_i}) \\;\\oplus\\; \\bigoplus_{j=1}^{t}\\Lambda/(f_j(T)^{m_j}),$$\nwith $f_j$ distinguished irreducible, whose kernel and cokernel are both finite (a <em>pseudo-isomorphism</em> $M\\sim E(M)$). The data $(r;a_i;f_j,m_j)$ is unique.</div>\n\n<p>Two invariants fall out of $E(M)$:</p>\n<ul>\n  <li>the <strong>$\\Lambda$-rank</strong> $\\operatorname{rank}_\\Lambda M = r$;</li>\n  <li>the <strong>characteristic ideal</strong> $\\operatorname{char}_\\Lambda M = \\Big(p^{\\sum a_i}\\,\\prod_j f_j(T)^{m_j}\\Big)\\subset\\Lambda$, defined when $r=0$ (i.e. $M$ is $\\Lambda$-torsion).</li>\n</ul>\n\n<p>The widget builds an example $\\Lambda$-module summand and reads off its characteristic ideal and the corresponding $(\\mu, \\lambda)$ contribution. The $\\mu$-piece contributes $a$ to $\\mu$; the polynomial piece contributes $\\deg f \\cdot m$ to $\\lambda$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "iwasawa-theory-w2",
-          "params": {
-            "widgetId": "w-lam",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-lam\">\n  <div class=\"hd\"><div class=\"ttl\">Build a $\\Lambda$-module summand</div><div class=\"hint\">pick a cyclic factor and read its invariants</div></div>\n  <div class=\"row\">\n    <label for=\"lm-kind\">factor</label>\n    <select id=\"lm-kind\">\n      <option value=\"p\">$\\Lambda/(p^a)$ — contributes to $\\mu$</option>\n      <option value=\"f\" selected>$\\Lambda/(f^m)$ — contributes to $\\lambda$</option>\n    </select>\n  </div>\n  <div class=\"row\" id=\"lm-pcontrol\" style=\"display:none\">\n    <label for=\"lm-a\">exponent $a$</label>\n    <input type=\"range\" id=\"lm-a\" min=\"1\" max=\"4\" step=\"1\" value=\"2\">\n    <span class=\"readout\" id=\"lm-a-val\" style=\"min-width:2em;display:inline-block\">2</span>\n  </div>\n  <div class=\"row\" id=\"lm-fcontrol\">\n    <label for=\"lm-f\">distinguished $f(T)$</label>\n    <select id=\"lm-f\">\n      <option value=\"T\">$T$</option>\n      <option value=\"T+p\" selected>$T+p$</option>\n      <option value=\"T2+pT+p\">$T^2+pT+p$</option>\n      <option value=\"T3\">$T^3$</option>\n    </select>\n    <label for=\"lm-m\">multiplicity $m$</label>\n    <input type=\"range\" id=\"lm-m\" min=\"1\" max=\"3\" step=\"1\" value=\"1\">\n    <span class=\"readout\" id=\"lm-m-val\" style=\"min-width:2em;display:inline-block\">1</span>\n  </div>\n  <div class=\"readout\" id=\"lm-out\">…</div>\n</div>",
-            "bodyScript": "\n\n<script>\n/* =========== SECTION 2: Lambda-module factor widget =========== */\n(function(){\n  const kind=$('#lm-kind'), pCtl=$('#lm-pcontrol'), fCtl=$('#lm-fcontrol');\n  const aS=$('#lm-a'), mS=$('#lm-m'), fS=$('#lm-f');\n  const aV=$('#lm-a-val'), mV=$('#lm-m-val'), out=$('#lm-out');\n\n  const FDEG = {'T':1,'T+p':1,'T2+pT+p':2,'T3':3};\n  const FLABEL = {'T':'T','T+p':'(T+p)','T2+pT+p':'(T^2+pT+p)','T3':'T^3'};\n\n  function render(){\n    const k=kind.value;\n    pCtl.style.display = (k==='p')? 'flex':'none';\n    fCtl.style.display = (k==='f')? 'flex':'none';\n    aV.textContent=aS.value; mV.textContent=mS.value;\n    let mu=0, lam=0, charId='', summary='';\n    if(k==='p'){\n      const a=+aS.value;\n      mu=a; lam=0;\n      charId = `(p^${a})`;\n      summary = `M = Λ/(p^${a})\\nchar(M) = ${charId}\\ncontributes μ ← μ + ${a},  λ unchanged.`;\n    } else {\n      const f=fS.value, m=+mS.value, deg=FDEG[f];\n      mu=0; lam=deg*m;\n      charId = `(${FLABEL[f]}^${m})`;\n      summary = `M = Λ/${FLABEL[f]}^${m}\\nchar(M) = ${charId}\\ndeg(f)=${deg},  multiplicity m=${m}\\ncontributes λ ← λ + ${deg*m},  μ unchanged.`;\n    }\n    out.textContent = summary + `\\n\\nrank_Λ M = 0  (M is torsion)`;\n  }\n  [kind,aS,mS,fS].forEach(el=>el.addEventListener('input',render));\n  render();\n})();\n</script>",
-            "title": "Build a $\\Lambda$-module summand",
-            "hint": "pick a cyclic factor and read its invariants"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lam"
+          "html": "<section id=\"iwasawa-algebra\">\n<h2>2. Power series whose zeros we can count</h2>\n<p>Suppose that on each floor we have a finite abelian group of order a power of $p$, and that these groups fit together. The symmetries of the tower act on the limit $X$. Let $\\gamma$ be a symmetry that generates $\\Gamma$. We write $\\gamma=1+T$. Then $T$ acts on $X$, and sums such as $a_0+a_1T+a_2T^2+\\dots$ with infinitely many terms make sense.</p>\n<div class=\"ok\"><strong>Theorem (Serre).</strong> The ring that acts on $X$ is the ring of power series $\\Lambda=\\mathbb Z_p[[T]]$, the <strong>Iwasawa algebra</strong>.</div>\n<p>So we must understand power series with $p$-adic coefficients. For each coefficient only one thing matters now: how often is it divisible by $p$? Let $v_i$ be this exponent for $a_i$. The figure shows the points $(i,v_i)$ for $f=a_0+a_1T+a_2T^2+a_3T^3$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tower-planes",
+          "params": {
+            "widgetId": "w-iw-polygon",
+            "title": "Where are the zeros?",
+            "hint": "choose the exponents $v_0,\\dots,v_3$; blue: the points $(i,v_i)$; green: the first point with the smallest exponent; yellow: the lower edge up to there; an edge that falls by $s$ over $m$ steps gives $m$ zeros whose size has the exponent $\\frac sm$",
+            "figure": "polygon",
+            "controls": "<div class=\"row\"><label for=\"iw-v0\">$v_0$</label><input id=\"iw-v0\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The exponent for the constant term\"><span id=\"iw-v0-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"iw-v1\">$v_1$</label><input id=\"iw-v1\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The exponent for T\"><span id=\"iw-v1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"iw-v2\">$v_2$</label><input id=\"iw-v2\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The exponent for the square of T\"><span id=\"iw-v2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"iw-v3\">$v_3$</label><input id=\"iw-v3\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The exponent for the cube of T\"><span id=\"iw-v3-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A zero with the exponent $\\frac13$ is a number $z$ in an extension of $\\mathbb Q_p$ for which $z^3$ is as large as $p$. All zeros that we count have a positive exponent: they are smaller than $1$. The edge is called the <strong>Newton polygon</strong>.</p>\n<div class=\"ok\"><strong>Theorem (Weierstrass, Newton).</strong> Let $f\\ne0$ be in $\\Lambda$. Let $\\mu$ be the smallest exponent of its coefficients and $\\lambda$ the first place where it occurs. Then $f=p^\\mu\\cdot g\\cdot u$. Here $g=T^\\lambda+\\dots$ is a polynomial whose other coefficients are divisible by $p$, and $u$ has an inverse in $\\Lambda$. So $f$ has exactly $\\lambda$ zeros of size smaller than $1$.</div>\n<p>This makes $\\Lambda$ almost as simple as the ring of polynomials over a field. The modules over it are almost sums of simple pieces:</p>\n<div class=\"ok\"><strong>Structure.</strong> Let $X$ be a finitely generated module over $\\Lambda$ in which every element is killed by some $f\\ne0$. Up to finite modules, $X$ is a sum of modules $\\Lambda/(f_i)$. The product $f=\\prod_if_i$ is determined up to a factor $u$ that has an inverse. It is called the <strong>characteristic power series</strong> of $X$.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -149,15 +109,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#expand\">p-adic expansions and topology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#class-groups\">Iwasawa theory</a> · Class groups along the tower</div>\n    <div><a href=\"./iwasawa-theory.html#p-adic-l\">Iwasawa theory</a> · Kubota–Leopoldt $p$-adic $L$-function</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#class-groups\">Iwasawa theory</a> · Iwasawa’s growth formula</div>\n    <div><a href=\"./iwasawa-theory.html#p-adic-l\">Iwasawa theory</a> · The p-adic zeta function</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -166,26 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"class-groups\">\n<h2>3. Class groups along the tower</h2>\n\n<p>Now turn $\\Lambda$ on a real arithmetic object. For each $n$ let $A_n=\\operatorname{Cl}(K_n)\\otimes\\mathbb{Z}_p$, the $p$-Sylow of <a href=\"./class-field-theory.html#cls\" data-auto-inline-link=\"1\" data-concept-id=\"idele-class-groups\" data-blurb=\"The ideal class group $\\operatorname{Cl}(K)$ is the group of fractional ideals modulo the principal ones. It is finite. For an imaginary quadratic field a class is the shape of a lattice in the plane.\">the ideal class group</a> of the $n$-th layer. The norm maps $A_{n+1}\\to A_n$ assemble into an inverse limit\n$$X_\\infty \\;=\\; \\varprojlim_n A_n,$$\nand the action of $\\Gamma$ on each $K_n$ extends by continuity to a $\\Lambda$-module action on $X_\\infty$.</p>\n\n<div class=\"ok\"><strong>Iwasawa (1959).</strong> For the cyclotomic $\\mathbb{Z}_p$-extension of any number field $K$, $X_\\infty$ is a finitely generated <em>torsion</em> $\\Lambda$-module — Iwasawa's original theorem, proved by counting primes of $K$ ramified in the tower. (Torsionness for non-cyclotomic $\\mathbb{Z}_p$-extensions is Greenberg's generalised conjecture and remains open.) Granted torsion, $X_\\infty$ has well-defined invariants\n$$\\mu(K_\\infty/K),\\;\\lambda(K_\\infty/K),\\;\\operatorname{char}_\\Lambda(X_\\infty)\\subset\\Lambda,$$\nand the growth formula\n$$|A_n|\\;=\\;p^{\\,\\mu p^n+\\lambda n+\\nu}\\qquad(n\\gg 0)$$\nfollows by counting $\\Gamma$-coinvariants level by level.</div>\n\n<p>The proof reads norm growth off the structure theorem. Each $\\Lambda/(p^a)$ summand contributes $a\\cdot p^n$ to $\\log_p|A_n|$ (because $|\\Lambda/(p^a, T^{p^n}-1)| = p^{a p^n}$); each $\\Lambda/(f^m)$ summand with $f$ distinguished of degree $d$ contributes $dm\\cdot n$ (eventually). The constant $\\nu$ collects bounded boundary terms.</p>\n\n<div class=\"ok\"><strong>Ferrero–Washington (1979).</strong> For the cyclotomic $\\mathbb{Z}_p$-extension of any abelian number field, $\\mu = 0$.</div>\n\n<p>So the exponential rate vanishes and class numbers grow only linearly in $n$. The same statement for non-abelian base fields, or for non-cyclotomic $\\mathbb{Z}_p$-extensions of non-CM fields, is open. The widget below tabulates the predicted sizes $|A_n|$ from invariants $(\\mu,\\lambda,\\nu)$ and lets you compare two candidate towers side by side — pre-Ferrero–Washington one might worry that $\\mu>0$, the curve on the right shows what that would mean.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "iwasawa-theory-w3",
-          "params": {
-            "widgetId": "w-fw",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-fw\">\n  <div class=\"hd\"><div class=\"ttl\">Ferrero–Washington vs. a hypothetical $\\mu&gt;0$ tower</div><div class=\"hint\">linear vs. exponential growth at $p=3$</div></div>\n  <div class=\"row\">\n    <label for=\"fw-lam\">$\\lambda$ (cyclotomic, $\\mu=0$)</label>\n    <input type=\"range\" id=\"fw-lam\" min=\"1\" max=\"8\" step=\"1\" value=\"3\">\n    <span class=\"readout\" id=\"fw-lam-val\" style=\"min-width:2.5em;display:inline-block\">3</span>\n    <label for=\"fw-mu\">$\\mu$ (hypothetical)</label>\n    <input type=\"range\" id=\"fw-mu\" min=\"0\" max=\"2\" step=\"1\" value=\"1\">\n    <span class=\"readout\" id=\"fw-mu-val\" style=\"min-width:2.5em;display:inline-block\">1</span>\n  </div>\n  <table class=\"plain\" id=\"fw-tbl\">\n    <thead><tr><th>$n$</th><th>cyclotomic $|A_n|$</th><th>hypothetical $|A_n|$</th><th>ratio</th></tr></thead>\n    <tbody></tbody>\n  </table>\n  <div class=\"readout\" id=\"fw-out\">linear growth (left) vs. doubly-exponential growth (right).</div>\n</div>",
-            "bodyScript": "\n\n<script>\n/* =========== SECTION 3: Ferrero-Washington widget =========== */\n(function(){\n  const lamS=$('#fw-lam'), muS=$('#fw-mu');\n  const lamV=$('#fw-lam-val'), muV=$('#fw-mu-val');\n  const tbody=$('#fw-tbl tbody'), out=$('#fw-out');\n  const p=3;\n\n  function render(){\n    const lam=+lamS.value, mu=+muS.value;\n    lamV.textContent=lam; muV.textContent=mu;\n    tbody.innerHTML='';\n    for(let n=0;n<=6;n++){\n      const eA = lam*n;\n      const eB = mu*Math.pow(p,n) + lam*n;\n      const tr=document.createElement('tr');\n      const fmt = e => e<=14 ? `${p}^${e} = ${Math.pow(p,e)}` : `${p}^${e}`;\n      const ratio = eB - eA;\n      tr.innerHTML =\n        `<td>${n}</td><td>${fmt(eA)}</td><td>${fmt(eB)}</td>`+\n        `<td>${ratio===0?'1':p+'^'+ratio}</td>`;\n      tbody.appendChild(tr);\n    }\n    if(mu===0){\n      out.textContent = `μ=0 forces both columns to coincide (linear in n). This is the Ferrero–Washington regime.`;\n    } else {\n      out.textContent = `μ=${mu}>0 makes |A_n| blow up like ${p}^{${mu}·${p}^n} — Ferrero–Washington (1979) rules this out for cyclotomic Z_p-extensions of abelian K.`;\n    }\n  }\n  [lamS,muS].forEach(s=>s.addEventListener('input',render));\n  render();\n})();\n</script>",
-            "title": "Ferrero–Washington vs. a hypothetical $\\mu&gt;0$ tower",
-            "hint": "linear vs. exponential growth at $p=3$"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fw"
+          "html": "<section id=\"class-groups\">\n<h2>3. How fast do class groups grow?</h2>\n<p>From the limit we can go back to the floor $n$. The symmetry $\\gamma^{p^n}=(1+T)^{p^n}$ does nothing on the floor $n$. So we divide $X$ by everything of the form $\\bigl((1+T)^{p^n}-1\\bigr)x$. For $X=\\Lambda/(f)$ we get the group <p style=\"text-align:center\">$\\displaystyle \\Lambda/\\bigl(f,\\ (1+T)^{p^n}-1\\bigr) .$</p> How many elements does it have? We take $p=3$ and $f=3^\\mu g$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>An elegant consequence: the $\\Gamma$-coinvariants $X_\\infty/(T-(\\gamma-1))X_\\infty$ recover $A_0=A=\\operatorname{Cl}(K)_p$. Specialising the characteristic ideal at $T=0$ therefore reads off (a multiple of) the class number. This is the first hint of the main conjecture: a single power-series-valued invariant of the tower secretly encodes every level's class number.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tower-planes",
+          "params": {
+            "widgetId": "w-iw-growth",
+            "title": "How fast does the group grow?",
+            "hint": "choose $\\mu$, the polynomial $g$ and the floor $n$; each bar shows the exponent of $3$ in the number of elements; yellow: the chosen floor",
+            "figure": "growth",
+            "controls": "<div class=\"row\" id=\"iw-m\" role=\"group\" aria-label=\"The number mu\"><span class=\"small\">$\\mu$</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\" id=\"iw-g\" role=\"group\" aria-label=\"The polynomial g\"><span class=\"small\">$g$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"a\">$T-3$</button><button type=\"button\" data-v=\"b\">$T-9$</button><button type=\"button\" data-v=\"c\">$T^2-3$</button></div><div class=\"row\"><label for=\"iw-n\">$n$</label><input id=\"iw-n\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The floor n\"><span id=\"iw-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why is it so regular? Take $g=T-3$. Then $T$ acts as the number $3$, so the group is $\\mathbb Z_3$ modulo $4^{3^n}-1$. And $4^{3^n}-1$ is divisible by $3$ exactly $n+1$ times.</p>\n<p>Now the class groups. Let $A_n$ be the part of the <a href=\"./class-field-theory.html#cls\">class group</a> of $K_n$ whose order is a power of $p$. Norms send $A_{n+1}$ to $A_n$. Let $X$ be the limit.</p>\n<div class=\"ok\"><strong>Theorem (Iwasawa 1959).</strong> For every $\\mathbb Z_p$-extension there are whole numbers $\\mu,\\lambda\\ge0$ and $\\nu$ with <p style=\"text-align:center\">$\\displaystyle |A_n|=p^{\\,\\mu p^n+\\lambda n+\\nu}\\qquad\\text{for all sufficiently large }n .$</p></div>\n<p><strong>Idea of the proof.</strong> By <a href=\"./class-field-theory.html#hcf\">class field theory</a> $A_n$ is the group of an extension of $K_n$: the largest abelian extension that is unramified and whose degree is a power of $p$. Together these extensions show that $X$ is finitely generated over $\\Lambda$, and that each element is killed by some $f\\ne0$. Going back to the floor $n$ works almost as above. There are corrections from the primes over $p$, but they change only $\\nu$. Then the structure theorem reduces everything to the modules $\\Lambda/(f)$.</p>\n<p>For $K_n=\\mathbb Q(\\zeta_{37^{n+1}})$ one finds $|A_n|=37^{n+1}$, so $\\mu=0$, $\\lambda=1$ and $\\nu=1$.</p>\n<ul>\n<li>Bruce Ferrero and Lawrence Washington proved in 1979: $\\mu=0$ for the cyclotomic tower over every field that is abelian over $\\mathbb Q$. Whether this holds over every number field is open.</li>\n<li>Iwasawa found other $\\mathbb Z_p$-extensions with $\\mu\\gt0$.</li>\n<li>Ralph Greenberg conjectured in the 1970s that $\\lambda=\\mu=0$ for the cyclotomic tower over each field that has only real embeddings. This is open too.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -194,15 +174,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./class-field-theory.html#hcf\">Hilbert class field</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#main-conjecture\">Iwasawa theory</a> · Iwasawa main conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#main-conjecture\">Iwasawa theory</a> · The main conjecture of Iwasawa theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -211,26 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"p-adic-l\">\n<h2>4. $p$-adic $L$-functions</h2>\n\n<p>The other half of the main conjecture is analytic: a function on $\\mathbb{Z}_p$ that interpolates classical Dirichlet $L$-values $p$-adically.</p>\n\n<div class=\"ok\"><strong>Kubota–Leopoldt (1964).</strong> For each non-trivial Dirichlet character $\\chi$ of conductor coprime to $p$ there is a unique continuous function $L_p(\\,\\cdot\\,,\\chi)\\colon\\mathbb{Z}_p\\to\\mathbb{C}_p$ such that for every integer $n\\ge 1$:\n$$L_p(1-n,\\chi) \\;=\\; \\big(1-\\chi\\omega^{-n}(p)\\,p^{n-1}\\big)\\,L(1-n,\\chi\\omega^{-n}).$$\nHere $\\omega\\colon(\\mathbb{Z}/p\\mathbb{Z})^\\times\\to\\mathbb{Z}_p^\\times$ is the Teichmüller character (the unique character lifting the identity on residues).</div>\n\n<p>The right-hand side is a classical Dirichlet $L$-value, with the Euler factor at $p$ stripped out. The non-trivial content is that these <em>infinitely many</em> values, evaluated at unrelated integers, fit together into a single $p$-adically continuous (in fact, analytic on each residue disk) function on $\\mathbb{Z}_p$. The mechanism is</p>\n\n<div class=\"note\"><strong>Kummer congruences.</strong> Classical fact: if $n\\equiv m\\pmod{(p-1)p^{k-1}}$ and $(p-1)\\nmid n$, then for the Riemann zeta function\n$$(1-p^{n-1})\\,\\zeta(1-n)\\;\\equiv\\;(1-p^{m-1})\\,\\zeta(1-m)\\pmod{p^k}.$$\nSince $\\zeta(1-n)=-B_n/n$, for $n,m>k$ (where both Euler factors are $\\equiv 1$) this reads $B_n/n\\equiv B_m/m\\pmod{p^k}$ — the values that $L_p$ interpolates are $p$-adically continuous in $n$. Kummer noticed this for the class numbers of cyclotomic fields; Kubota–Leopoldt promoted it to a genuine analytic function.</div>\n\n<p>Write each value $(1-p^{n-1})\\,\\zeta(1-n)$ in base $p$, lowest digit first, as a $p$-adic integer. Being congruent mod $p^k$ then means sharing the first $k$ digits. Below, $n=2$ is fixed and you choose $m$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "iwasawa-theory-w4",
-          "params": {
-            "widgetId": "w-kc",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-kc\">\n  <div class=\"hd\"><div class=\"ttl\">Which $m$ shares digits with $n=2$?</div><div class=\"hint\">move $m$: how far must you go for one more digit to agree?</div></div>\n  <div class=\"row\">\n    <label for=\"kc-p\">prime $p$</label><select id=\"kc-p\"><option>5</option><option>7</option></select>\n    <label for=\"kc-m\">$m=$ <output id=\"kc-mv\">4</output></label><input id=\"kc-m\" type=\"range\" min=\"4\" max=\"310\" step=\"2\" value=\"4\" style=\"flex:1 1 260px\">\n    <button id=\"kc-dn\" type=\"button\" aria-label=\"previous m\">−2</button><button id=\"kc-up\" type=\"button\" aria-label=\"next m\">+2</button>\n  </div>\n  <svg id=\"kc-svg\" viewBox=\"0 0 620 190\" width=\"620\" height=\"190\"><title>The first six base p digits of the two values, with the agreeing digits marked</title></svg>\n  <div id=\"kc-teach\"></div>\n</div>",
-            "bodyScript": "\n<script>\n/* =========== SECTION 4: Kummer congruences as shared p-adic digits =========== */\n(function(){\n  const pS = $('#kc-p'), mS = $('#kc-m'), mv = $('#kc-mv'), svg = $('#kc-svg'), DIG = 6, MAX = 310;\n  // ζ(1−2k) = −B_{2k}/2k = (−1)^k T_k / (4^k (4^k − 1)), with T_k the tangent numbers 1, 2, 16, 272, …\n  const T = [0n,1n];\n  for(let k = 2; k <= MAX/2; k++) T[k] = BigInt(k-1)*T[k-1];\n  for(let k = 2; k <= MAX/2; k++) for(let j = k; j <= MAX/2; j++) T[j] = BigInt(j-k)*T[j-1] + BigInt(j-k+2)*T[j];\n  const mod = (a,m) => ((a % m) + m) % m;\n  function inverse(a,m){ let [r,s,x,y] = [mod(a,m),m,1n,0n]; while(s){ const q = r/s; [r,s] = [s,r - q*s]; [x,y] = [y,x - q*y]; } return mod(x,m); }\n  // Digits of (1 − p^{n−1}) ζ(1−n), lowest first; null when p divides the denominator (that is, p−1 | n).\n  function digits(n,p){\n    const P = BigInt(p), k = n/2, four = 4n**BigInt(k);\n    let num = (k % 2 ? -1n : 1n)*T[k]*(1n - P**BigInt(n-1)), den = four*(four - 1n);\n    while(den % P === 0n && num % P === 0n){ num /= P; den /= P; }\n    if(den % P === 0n) return null;\n    const M = P**BigInt(DIG); let v = mod(num,M)*inverse(den,M) % M;\n    return Array.from({length:DIG}, ()=>{ const c = Number(v % P); v /= P; return c; });\n  }\n  const st = () => { const p = +pS.value, m = +mS.value, a = digits(2,p), b = digits(m,p);\n    let k = 0; if(b) while(k < DIG && a[k] === b[k]) k++; return {p,m,a,b,k}; };\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':15,'text-anchor':'middle',...o}); t.textContent = s; svg.appendChild(t); }\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const s = st(); mv.textContent = s.m;\n    for(let i = 0; i < DIG; i++) text(218 + i*62,24,i ? '× ' + s.p + ['','','²','³','⁴','⁵'][i] : '× 1',{fill:'var(--mute)','font-size':14});\n    [[2,s.a,38],[s.m,s.b,96]].forEach(([n,d,y])=>{\n      text(96,y + 29,(n === 2 ? 'n' : 'm') + ' = ' + n,{'font-weight':700});\n      if(!d){ text(373,y + 29,'not a p-adic integer: p − 1 divides m',{fill:'color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))'}); return; }\n      d.forEach((c,i)=>{ const same = i < s.k;\n        svg.appendChild(SVG('rect',{x:192 + i*62,y,width:52,height:44,rx:7,fill:same ? 'var(--green)' : 'var(--inset)',stroke:same ? 'var(--green)' : 'var(--line)','stroke-width':1.5}));\n        text(218 + i*62,y + 29,c,{'font-size':19,'font-weight':700,fill:same ? 'var(--on-accent)' : 'var(--ink)'}); });\n    });\n    const g = s.m - 2, q = s.p - 1; let e = 0, r = g/q;\n    if(g % q === 0) while(r % s.p === 0){ r /= s.p; e++; }\n    text(310,174,'m − n = ' + g + (g % q ? ', not a multiple of ' + q : (r > 1 || e ? ' = ' + q : '') + (e ? ' · ' + s.p + (e > 1 ? '²' : '') : '') + (r > 1 ? ' · ' + r : '')),{fill:'var(--mute)'});\n  }\n  const need = k => s => s.k >= k ? true : !s.b ? 'this value is not a $' + s.p + '$-adic integer.' : 'the first ' + (s.k === 1 ? 'digit agrees' : s.k + ' digits agree') + '.';\n  const goals = MVTeach.targets('#kc-teach', {\n    state: st,\n    targets: [\n      { goal:'Find $m$ whose value shares at least one digit with $n=2$.', check:need(1), hint:'Try steps of $p-1$.', why:'$m\\\\equiv n \\\\pmod{p-1}$ is enough for this.' },\n      { goal:'Find $m$ sharing at least two digits.', check:need(2), hint:'Steps of $p-1$ keep one digit. Look for which of them keep two.', why:'$m\\\\equiv n\\\\pmod{(p-1)p}$ is enough: one more digit in $n$ buys one more digit in the value.' },\n      { goal:'Find $m$ sharing at least three digits.', check:need(3), hint:'Use $(p-1)p^2$.', why:'As $m\\\\to n$ $p$-adically, inside one class mod $p-1$, the values converge. That continuity is what makes $L_p$ exist.' },\n      { goal:'Find $m\\\\equiv 2 \\\\pmod{p-1}$ sharing no digit at all.', impossible:true,\n        check:s=>(s.m - 2) % (s.p - 1) ? '$' + s.m + '\\\\not\\\\equiv 2 \\\\pmod{' + (s.p - 1) + '}$.' : s.k > 0 ? 'the first digit agrees.' : true,\n        why:'This is Kummer’s congruence for $k=1$. It covers every $m$ in the class.' }\n    ]\n  });\n  const change = () => { goals.update(); draw(); };\n  pS.addEventListener('change',change); mS.addEventListener('input',change);\n  $('#kc-dn').addEventListener('click',()=>{ mS.value = +mS.value - 2; change(); });\n  $('#kc-up').addEventListener('click',()=>{ mS.value = +mS.value + 2; change(); });\n  draw();\n})();\n</script>\n",
-            "title": "Which m shares digits with n = 2?",
-            "hint": "move m: how far must you go for one more digit to agree?"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-kc"
+          "html": "<section id=\"p-adic-l\">\n<h2>4. Zeta values that are close to each other</h2>\n<p>Now we leave class groups and look at the <a href=\"./zeta-values.html\">zeta function</a>. At negative whole numbers its values are rational: <p style=\"text-align:center\">$\\displaystyle \\zeta(1-k)=-\\frac{B_k}k\\qquad(k\\ge2) .$</p> Here $B_k$ are the Bernoulli numbers, with $B_2=\\frac16$, $B_4=-\\frac1{30}$, $B_6=\\frac1{42}$.</p>\n<p>These fractions look wild. But we can write them as $p$-adic numbers, if $p$ does not divide the denominator. Before that we remove the factor for the prime $p$ from Euler’s product, so we look at $(1-p^{k-1})\\,\\zeta(1-k)$. In the figure $p=7$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>A second packaging is closer to the main-conjecture statement. Via Mahler's theorem there is a power series $L_p(\\chi,T)\\in\\Lambda\\otimes\\mathbb{Q}_p$, the <strong>Iwasawa power series</strong> attached to $\\chi$, such that\n$$L_p(s,\\chi)\\;=\\;L_p(\\chi,\\,\\langle\\kappa\\rangle^{s}-1)$$\nfor $\\kappa$ a topological generator of $1+p\\mathbb{Z}_p$. So $L_p$ is, structurally, an element of the same Iwasawa algebra $\\Lambda$ that controls $X_\\infty$. That coincidence of habitat is the entire point.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tower-planes",
+          "params": {
+            "widgetId": "w-iw-digits",
+            "title": "Which zeta values are close to each other?",
+            "hint": "choose two even indices $k$ and $l$; the boxes show the digits $d_0,d_1,d_2$ of $(1-7^{k-1})\\,\\zeta(1-k)=d_0+7d_1+49d_2+\\dots$; green: the first digits that agree",
+            "figure": "digits",
+            "controls": "<div class=\"row\"><label for=\"iw-k\">$k$</label><input id=\"iw-k\" type=\"range\" min=\"1\" max=\"25\" step=\"1\" value=\"1\" aria-label=\"Half of the index k\"><span id=\"iw-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"iw-l\">$l$</label><input id=\"iw-l\" type=\"range\" min=\"1\" max=\"25\" step=\"1\" value=\"2\" aria-label=\"Half of the index l\"><span id=\"iw-l-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Kummer 1851).</strong> Let $k$ and $l$ be even and not divisible by $p-1$. If $k\\equiv l$ modulo $(p-1)p^m$, then <p style=\"text-align:center\">$\\displaystyle (1-p^{k-1})\\,\\zeta(1-k)\\equiv(1-p^{l-1})\\,\\zeta(1-l)\\pmod{p^{m+1}} .$</p></div>\n<p>So if $k$ and $l$ are $p$-adically near to each other, and in the same class modulo $p-1$, the values are near to each other. This means that the values belong to a continuous function.</p>\n<div class=\"ok\"><strong>Theorem (Kubota and Leopoldt 1964).</strong> For each even class $j$ modulo $p-1$ other than $0$ there is exactly one continuous function $L_p$ on $\\mathbb Z_p$ with <p style=\"text-align:center\">$\\displaystyle L_p(1-k)=(1-p^{k-1})\\,\\zeta(1-k)\\qquad\\text{for all }k\\ge2\\text{ with }k\\equiv j .$</p></div>\n<p>This is a <strong>$p$-adic $L$-function</strong>. For $j=0$ there is one too, but with a pole at $1$. In the same way one treats the other <a href=\"./L-functions.html\">$L$-functions</a> of Dirichlet.</p>\n<p>Iwasawa saw that this function is given by a power series $G_j\\in\\Lambda$: <p style=\"text-align:center\">$\\displaystyle L_p(s)=G_j\\bigl((1+p)^s-1\\bigr) .$</p> So the zeta values have a $\\mu$ and a $\\lambda$ as well.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -239,15 +239,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./L-functions.html#continuation\">Analytic continuation of $L$-functions</a></li>\n    <li><a href=\"./L-functions.html#unified\">Prototype L-functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#main-conjecture\">Iwasawa theory</a> · Iwasawa main conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#main-conjecture\">Iwasawa theory</a> · The main conjecture of Iwasawa theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -256,43 +268,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"main-conjecture\">\n<h2>5. The Iwasawa main conjecture</h2>\n\n<p>Two objects, both finitely-generated torsion $\\Lambda$-modules, both attached to the cyclotomic tower:</p>\n\n<table class=\"plain\">\n<thead><tr><th></th><th>algebraic side</th><th>analytic side</th></tr></thead>\n<tbody>\n<tr><td>object</td><td>$X_\\infty=\\varprojlim A_n$</td><td>$L_p(\\chi,T)\\in\\Lambda\\otimes\\mathbb{Q}_p$</td></tr>\n<tr><td>invariant</td><td>$\\operatorname{char}_\\Lambda(X_\\infty)$</td><td>ideal $(L_p(\\chi,T))$</td></tr>\n<tr><td>built from</td><td>class groups</td><td>Bernoulli numbers $/$ $L$-values</td></tr>\n</tbody>\n</table>\n\n<div class=\"ok\"><strong>Iwasawa main conjecture.</strong> Decompose $X_\\infty$ under the prime-to-$p$ Galois action of $\\Gal(\\mathbb{Q}(\\mu_p)/\\mathbb{Q})\\cong(\\mathbb{Z}/p)^\\times$ into character eigenspaces. Then for each odd character $\\chi$,\n$$\\operatorname{char}_\\Lambda\\!\\big(X_\\infty(\\chi)\\big) \\;=\\; \\big(L_p(\\chi^{-1}\\omega,T)\\big) \\quad\\text{in }\\Lambda\\otimes\\mathbb{Q}_p.$$\nEquivalently: the algebraically-defined characteristic ideal equals the analytically-defined $p$-adic $L$-ideal.</div>\n\n<div class=\"ok\"><strong>Mazur–Wiles (1984).</strong> The conjecture holds for abelian extensions of $\\mathbb{Q}$.</div>\n\n<div class=\"ok\"><strong>Wiles (1990).</strong> The analogous statement holds for any totally real number field $K$.</div>\n\n<p>The strategy in both proofs threads through modular forms: cusp forms whose Galois representations have <em>residual reducibility</em> let one congruence <a href=\"./modular-forms.html#eisen\" data-auto-inline-link=\"1\" data-concept-id=\"eisenstein-series-mf\" data-blurb=\"The series E4 and E6 are explicit modular forms, and every modular form of level 1 is a polynomial in them.\">Eisenstein series</a> (whose constant term is a Dirichlet $L$-value) with cusp forms (whose Galois reps cut out unramified extensions, hence class groups). Specialising the congruence at any $\\Gamma$-character extracts the equality of $L$-ideals. The same two-step (Eisenstein congruences $+$ Galois deformation) reappears in §6 for elliptic curves.</p>\n\n<div class=\"note\"><strong>Specialisations recover classics.</strong> Send $T\\to 0$ in $\\operatorname{char}_\\Lambda(X_\\infty(\\chi))=(L_p(\\chi^{-1}\\omega,T))$ to get the analytic class number formula in the form\n$$\\#A_0(\\chi) \\;\\doteq\\; L_p(0,\\chi^{-1}\\omega) \\;\\doteq\\; -\\tfrac{1}{n}\\,B_{n,\\chi^{-1}\\omega}\\;\\;\\text{at the appropriate twist},$$\nrecovering Herbrand's theorem (an irregular prime $p$ divides $B_k$ implies a non-trivial $\\omega^{1-k}$-eigenspace in the class group of $\\mathbb{Q}(\\mu_p)$) — and Ribet's converse, which is one of the building blocks of the proof.</div>\n\n<p>The widget below compares the two ideals on a single concrete factor. Pick a distinguished polynomial $f(T)$ — pretend it was found two ways: as the characteristic generator on the algebraic side, and as the Iwasawa power series on the analytic side. The conjecture says these agree up to a unit.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-mc",
-            "title": "Two ideals, one identity",
-            "hint": "algebraic vs. analytic side",
-            "controls": [
-              {
-                "type": "select",
-                "id": "mc-f",
-                "label": "char generator $f(T)$",
-                "optionsHtml": "\n      <option value=\"T\">$T$</option>\n      <option value=\"T+p\" selected>$T+p$</option>\n      <option value=\"T2-T\">$T^2-T$</option>\n      <option value=\"T2+pT+p\">$T^2+pT+p$</option>\n    "
-              },
-              {
-                "type": "select",
-                "id": "mc-u",
-                "label": "unit $u\\in\\Lambda^\\times$",
-                "optionsHtml": "\n      <option value=\"1\" selected>$1$</option>\n      <option value=\"1+T\">$1+T$</option>\n      <option value=\"2-pT\">$2-pT$</option>\n    "
-              }
-            ],
-            "readout": {
-              "id": "mc-out"
-            },
-            "bodyScript": "\n\n<script>\n/* =========== SECTION 5: main conjecture two-ideals widget =========== */\n(function(){\n  const fS=$('#mc-f'), uS=$('#mc-u'), out=$('#mc-out');\n  const FLAB={'T':'T','T+p':'(T+p)','T2-T':'(T^2-T)','T2+pT+p':'(T^2+pT+p)'};\n  function render(){\n    const f=fS.value, u=uS.value;\n    const lhs = `algebraic:  char_Λ(X_∞(χ)) = ${FLAB[f]}`;\n    const rhs = `analytic:   (L_p(χ^{-1}ω, T))    = (${u})·${FLAB[f]}  =  ${FLAB[f]}  (since unit ${u} ∈ Λ^×)`;\n    const eq  = `equal as ideals in Λ ⊗ ℚ_p  ✓  (Mazur–Wiles for abelian /ℚ; Wiles for totally real)`;\n    out.textContent = lhs + '\\n' + rhs + '\\n\\n' + eq;\n  }\n  [fS,uS].forEach(s=>s.addEventListener('change',render));\n  render();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mc"
+          "html": "<section id=\"main-conjecture\">\n<h2>5. Two worlds, one power series</h2>\n<p>Is there a connection between class groups and zeta values? Ernst Eduard Kummer found one in 1850. He called a prime $p$ <strong>regular</strong> if $p$ does not divide the class number of $\\mathbb Q(\\zeta_p)$. For regular primes he could prove Fermat’s Last Theorem. And he found a test: $p$ is regular exactly if $p$ divides none of the numerators of $B_2,B_4,\\dots,B_{p-3}$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tower-planes",
+          "params": {
+            "widgetId": "w-iw-irregular",
+            "title": "Which primes divide a Bernoulli number?",
+            "hint": "choose $p$ and an even $k$; blue: the cells for $k=2,4,\\dots,p-3$; yellow: $p$ divides the numerator of $B_k$; green frame: the chosen $k$",
+            "figure": "irregular",
+            "controls": "<div class=\"row\"><label for=\"iw-p\">$p$</label><input id=\"iw-p\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"0\" aria-label=\"The prime p\"><span id=\"iw-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"iw-i\">$k$</label><input id=\"iw-i\" type=\"range\" min=\"1\" max=\"77\" step=\"1\" value=\"1\" aria-label=\"Half of the index k\"><span id=\"iw-i-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The test says even more. The symmetries of $\\mathbb Q(\\zeta_p)$ act on the class group, and split its $p$-part into $p-1$ pieces, one for each way in which they can multiply by numbers modulo $p$. Every cell belongs to one piece: <p style=\"text-align:center\">$\\displaystyle \\sigma_a\\ \\text{ acts as }\\ \\omega(a)^{1-k},\\qquad \\sigma_a(\\zeta_p)=\\zeta_p^a .$</p> Here $\\omega(a)$ is the $p$-adic root of unity with $\\omega(a)\\equiv a$ modulo $p$. Jacques Herbrand showed in 1932: if the piece is not $0$, then $p$ divides $B_k$. Kenneth Ribet proved the converse in 1976, with <a href=\"./modular-forms.html#eisen\">modular forms</a>.</p>\n<p>And in the whole tower? For each even $k$ with $2\\le k\\le p-3$ we have a power series on both sides. One is the characteristic power series of the piece of $X$ for $1-k$. The other one is $G_k$, which gives the zeta values.</p>\n<div class=\"ok\"><strong>Main conjecture, proved by Mazur and Wiles in 1984.</strong> Both power series are the same, after a simple change of the variable $T$ and up to a factor that has an inverse in $\\Lambda$.</div>\n<p>So the zeros of the $p$-adic $L$-function are eigenvalues of a symmetry on a limit of class groups. This is similar to what we know for curves over finite fields: there the zeros of the zeta function are given by the eigenvalues of <a href=\"./etale-cohomology.html#weil\">Frobenius on the cohomology</a>. This comparison led Iwasawa to his theory.</p>\n<p><strong>Two ways to prove it.</strong> Barry Mazur and Andrew Wiles continued Ribet’s method: modular forms give extensions of fields, so the class groups are large enough. Later Victor Kolyvagin and Karl Rubin found a shorter way from the other side. They used families of units that fit together under norms, called <em>Euler systems</em>, to show that the class groups are not too large. A formula for the class number shows that one inequality is enough.</p>\n<p>Wiles proved the main conjecture for all totally real fields and odd $p$ in 1990.</p>\n<p>In the figure we see only even $k$, and they belong to the pieces with an odd exponent $1-k$. Harry Vandiver and, before him, Kummer suspected that the pieces with an even exponent are always $0$. This is open.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -301,11 +304,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#elliptic-iwasawa\">Iwasawa theory</a> · Elliptic Iwasawa theory and BSD</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#elliptic-iwasawa\">Iwasawa theory</a> · Elliptic curves in a cyclotomic tower</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -314,49 +325,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"elliptic-iwasawa\">\n<h2>6. Elliptic Iwasawa theory and BSD</h2>\n\n<p>Iwasawa's tower-of-class-groups picture was extended by Mazur (1972) to elliptic curves. Replace the $p$-class group $A_n$ with the $p^\\infty$-Selmer group along the cyclotomic tower:\n$$\\mathrm{Sel}_{p^\\infty}(E/K_n) \\;=\\; \\ker\\Big(H^1(K_n, E[p^\\infty])\\to\\prod_v H^1(K_{n,v},E)\\Big).$$\nThe Mordell–Weil group $E(K_n)\\otimes\\mathbb{Q}_p/\\mathbb{Z}_p$ injects into the Selmer group; the cokernel is the $p^\\infty$-Tate–Shafarevich group. Take limits:\n$$X_E \\;=\\; \\big(\\varinjlim_n\\,\\mathrm{Sel}_{p^\\infty}(E/K_n)\\big)^\\vee.$$\nThis Pontryagin dual carries a $\\Lambda$-action.</p>\n\n<div class=\"ok\"><strong>Mazur's control theorem (1972).</strong> If $E$ has good ordinary reduction at $p$, then $X_E$ is a finitely generated $\\Lambda$-module, and $\\Gamma$-coinvariants recover $\\mathrm{Sel}_{p^\\infty}(E/\\mathbb{Q})$ up to a finite controlled error.</div>\n\n<div class=\"ok\"><strong>Elliptic main conjecture (Mazur–Swinnerton-Dyer; Greenberg).</strong> Conjecturally $X_E$ is $\\Lambda$-torsion and\n$$\\operatorname{char}_\\Lambda(X_E)\\;=\\;\\big(L_p(E,T)\\big)\\quad\\text{in }\\Lambda\\otimes\\mathbb{Q}_p,$$\nwhere $L_p(E,T)$ is the Mazur–Swinnerton-Dyer $p$-adic $L$-function attached to $E$, interpolating the classical $L$-values $L(E,\\chi,1)/(\\Omega_E\\cdot\\text{periods})$ along characters $\\chi$ of $\\Gamma$.</div>\n\n<p>Three landmark results give it teeth:</p>\n<ul>\n  <li><strong>Coates–Wiles (1977) + later refinements</strong>: if $E$ has CM by $\\mathcal{O}_K$ with $K$ imaginary quadratic of class number $1$ and $L(E,1)\\ne 0$, then $E(\\mathbb{Q})$ is finite (Coates–Wiles, <em>Inventiones</em> 1977). The class-number-1 hypothesis was later removed by Arthaud, Coates–Goldstein, and Rubin. This was the first weak BSD result for any infinite family of curves, and the prototype for using a $\\mathbb{Z}_p$-extension to prove a global rank bound.</li>\n  <li><strong>Kato (2000s)</strong>: an Euler system in the $K$-theory of modular curves provides the divisibility $\\operatorname{char}_\\Lambda(X_E)\\,\\Big|\\,(L_p(E,T))$ for any modular elliptic curve over $\\mathbb{Q}$.</li>\n  <li><strong>Skinner–Urban (2014)</strong>: the converse divisibility via Eisenstein congruences on $\\mathrm{GU}(2,2)$, completing the equality of ideals (under technical hypotheses) for many ordinary curves.</li>\n</ul>\n\n<div class=\"ok\"><strong>Consequence: $p$-part of BSD.</strong> Combined, these give the $p$-part of the BSD formula\n$$L^{(r)}(E,1)/r! \\;\\doteq\\; \\frac{\\#\\Sha(E/\\mathbb{Q})\\cdot\\operatorname{Reg}\\cdot\\prod c_v}{(\\#E(\\mathbb{Q})_{\\text{tors}})^2}$$\nfor many $E/\\mathbb{Q}$ of analytic rank $r\\le 1$ — including the finiteness of $\\Sha$ at the prime $p$.</div>\n\n<p>The widget pairs a curve with its $p$-adic $L$-function and reads off whether each ingredient — Coates–Wiles (CM), Kato divisibility, Skinner–Urban divisibility, and main-conjecture equality — applies. Toggle the curve type and reduction to see how much of the dictionary is unconditionally proved today.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-ell",
-            "title": "What's proved for which curve?",
-            "hint": "CM / non-CM, ordinary / supersingular at $p$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "el-cm",
-                "label": "CM type",
-                "optionsHtml": "\n      <option value=\"cm\" selected>CM by imaginary quadratic $K$</option>\n      <option value=\"nocm\">non-CM (generic)</option>\n    "
-              },
-              {
-                "type": "select",
-                "id": "el-red",
-                "label": "reduction at $p$",
-                "optionsHtml": "\n      <option value=\"ord\" selected>good ordinary</option>\n      <option value=\"ss\">good supersingular</option>\n      <option value=\"mult\">multiplicative</option>\n    "
-              },
-              {
-                "type": "select",
-                "id": "el-ar",
-                "label": "analytic rank $\\operatorname{ord}_{s=1}L(E,s)$",
-                "optionsHtml": "\n      <option value=\"0\" selected>0</option>\n      <option value=\"1\">1</option>\n      <option value=\"2\">≥ 2</option>\n    "
-              }
-            ],
-            "readout": {
-              "id": "el-out"
-            },
-            "bodyScript": "\n\n<script>\n/* =========== SECTION 6: who's-proved-what widget =========== */\n(function(){\n  const cm=$('#el-cm'), red=$('#el-red'), ar=$('#el-ar'), out=$('#el-out');\n  function render(){\n    const isCM = cm.value==='cm';\n    const r = red.value;\n    const a = +ar.value;\n    const lines=[];\n    // Coates-Wiles\n    if(isCM && a===0){\n      lines.push('  ✓ Coates–Wiles (1977): L(E,1) ≠ 0 + CM ⇒ rank 0 (E(ℚ) finite).');\n    } else if(isCM){\n      lines.push('  – Coates–Wiles applies only when a-rank = 0; here a-rank > 0.');\n    } else {\n      lines.push('  – Coates–Wiles requires CM; this curve is non-CM.');\n    }\n    // Kato divisibility (modular elliptic curves over Q)\n    if(r==='ord'){\n      lines.push('  ✓ Kato (Euler system): char_Λ(X_E) | (L_p(E,T)) — modularity supplies the input.');\n    } else if(r==='mult'){\n      lines.push('  ✓ Kato also covers multiplicative reduction.');\n    } else {\n      lines.push('  ▲ Kato in the supersingular case requires Pollack/Sprung ± L_p; signed main conjectures.');\n    }\n    // Skinner-Urban\n    if(r==='ord' && !isCM){\n      lines.push('  ✓ Skinner–Urban (2014): (L_p(E,T)) | char_Λ(X_E) under standard hypotheses.');\n    } else if(r==='ord' && isCM){\n      lines.push('  ✓ Rubin (CM case, 1991) provides the converse divisibility.');\n    } else {\n      lines.push('  ▲ Converse divisibility in supersingular/multiplicative cases is still partial.');\n    }\n    // p-part of BSD\n    if(a<=1 && r==='ord'){\n      lines.push('  ⇒ p-part of BSD known (mod hypotheses) for analytic rank ≤ 1.');\n    } else if(a>=2){\n      lines.push('  ▲ Analytic rank ≥ 2 is beyond these methods.');\n    }\n    out.textContent = `curve: ${isCM?'CM':'non-CM'},  reduction: ${r},  analytic rank: ${a}\\n\\n` + lines.join('\\n');\n  }\n  [cm,red,ar].forEach(s=>s.addEventListener('change',render));\n  render();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ell"
+          "html": "<section id=\"elliptic-iwasawa\">\n<h2>6. Points on elliptic curves in the tower</h2>\n<p>Let $E$ be an elliptic curve over $\\mathbb Q$. On each floor $K_n$ of the cyclotomic tower over $\\mathbb Q$ there can be more points with coordinates in $K_n$. The group $E(K_n)$ is finitely generated, and it has a rank: the number of independent points of infinite order. Can the rank grow without end?</p>\n<p>Mazur replaced class groups by <strong>Selmer groups</strong> in 1972. The Selmer group contains the points and also the <a href=\"./bsd.html\">group of Tate and Shafarevich</a>, whose elements look like points at every prime but come from no point. From the Selmer groups of all floors we again get a module $X_E$ over $\\Lambda$.</p>\n<div class=\"ok\"><strong>Control theorem (Mazur).</strong> Suppose that $E$ has good reduction at $p$ and that the number of its points modulo $p$ is not $1$ modulo $p$. Then we can recover the Selmer group of the floor $n$ from $X_E$, up to finite groups whose size is bounded for all $n$. We divide by $(1+T)^{p^n}-1$, as in section 3.</div>\n<p>So the rank on the floor $n$ is at most the number of zeros $T=\\zeta-1$ of the characteristic power series $f$ with $\\zeta^{p^n}=1$, counted with multiplicity. In the figure $p=3$ and $f$ is a product of different factors. We assume that the groups of Tate and Shafarevich are finite. Then it is equal to this number.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "tower-planes",
+          "params": {
+            "widgetId": "w-iw-ranks",
+            "title": "How many points can appear in the tower?",
+            "hint": "choose the factors of $f$; yellow bars: the ranks on the floors $0$ to $3$; dashed: the number $\\lambda$ of zeros of $f$",
+            "figure": "ranks",
+            "controls": "<div class=\"row\" id=\"iw-f\" role=\"group\" aria-label=\"The factors of f\"><span class=\"small\">factors</span><button type=\"button\" data-v=\"0\">$T$</button><button type=\"button\" data-v=\"1\">$T^2+3T+3$</button><button type=\"button\" data-v=\"2\">$T-3$</button><button type=\"button\" data-v=\"3\">$T+3$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Kato 2004, Rohrlich 1984).</strong> Let $E$ be as above. Then $f\\ne0$. So the rank of $E(K_n)$ is at most $\\lambda$ for every $n$, and from some floor on no new points of infinite order appear.</div>\n<p>Here David Rohrlich showed that almost all values of the matching $L$-functions are not $0$, and Kazuya Kato connected these values with Selmer groups by an Euler system.</p>\n<p>There is a main conjecture too: $f$ and the $p$-adic $L$-function of $E$ should be the same, up to a factor that has an inverse. Kato proved one half, often up to a power of $p$. Christopher Skinner and Eric Urban proved the other half in 2014 for many curves. For curves with <a href=\"./complex-multiplication.html#cm-elliptic-c\">complex multiplication</a> Rubin had proved a similar statement in 1991.</p>\n<p><strong>Why do we want this?</strong> Put $T=0$. Then the main conjecture compares the value $L(E,1)$ with the Selmer group over $\\mathbb Q$. So it gives information about the formula of <a href=\"./bsd.html#bsd-rank-equality\">Birch and Swinnerton-Dyer</a>, one prime $p$ at a time. For example, if $L(E,1)\\ne0$, one gets in many cases the exact power of $p$ in the order of the group of Tate and Shafarevich.</p>\n<p>If the number of points modulo $p$ is $1$ modulo $p$, the curve is called <strong>supersingular</strong> at $p$. Then $f=0$ for the usual Selmer groups. Shinichi Kobayashi found in 2003 how to replace them by two smaller ones, and Robert Pollack did the same for the $p$-adic $L$-function.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -369,7 +365,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -378,7 +382,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Iwasawa's tower-and-power-series machine has migrated far beyond its 1959 origin. The two open frontiers a beginner is most likely to meet are <em>Greenberg's conjecture</em> ($\\lambda=0$ for the cyclotomic $\\mathbb{Z}_p$-extension of a totally real field — still open even for $\\mathbb{Q}(\\sqrt{2})$) and the <em>full elliptic main conjecture</em> at supersingular primes (the Selmer group is no longer $\\Lambda$-torsion; one needs Pollack–Sprung's signed $\\pm$-Selmer groups and matching $\\pm$-$L$-functions). On the modern side, Iwasawa-theoretic Euler systems and deformation-theoretic Eisenstein congruences feed directly into the Bloch–Kato conjecture and the proof of Sato–Tate for Hilbert modular forms.</p>\n\n<ul>\n<li><a href=\"./class-field-theory.html#hcf\">Class field theory — Hilbert class field</a> — the cyclotomic $\\mathbb{Z}_p$-extension is built inside the abelianized Galois group whose existence is class-field-theoretic.</li>\n<li><a href=\"./p-adic-numbers.html#abs\">$p$-adic numbers</a> — Iwasawa's whole world (the algebra $\\Lambda$, the $L$-functions, the topology of class group limits) lives over $\\mathbb{Z}_p$.</li>\n<li><a href=\"./L-functions.html#special-values\">$L$-functions — special values</a> — the values $L(1-n,\\chi)$ that $L_p$ interpolates are exactly the special values that BSD-style refined formulas predict.</li>\n<li><a href=\"./bsd.html#bsd-rank-equality\">Birch–Swinnerton-Dyer</a> — elliptic Iwasawa theory gives the classical results on the $p$-part of BSD.</li>\n<li><a href=\"./galois-representations.html#mod\">Galois representations — modularity and deformations</a> — Skinner–Urban and Wiles run on the same Eisenstein-congruence engine that powers $R=T$ theorems.</li>\n<li><a href=\"./modularity-and-flt.html\">Modularity and FLT</a> — Iwasawa-theoretic deformation rings supply the input to modularity, which in turn feeds Kato's Euler system.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./p-adic-numbers.html\">The $p$-adic numbers</a> are the coefficients and the group of the tower.</li>\n<li><a href=\"./class-field-theory.html#artin\">Class field theory</a> turns class groups into Galois groups.</li>\n<li><a href=\"./galois-representations.html#mod\">Galois representations</a> modulo $p$ are behind Ribet’s proof.</li>\n<li><a href=\"./knot-polynomials.html\">Knots</a>: the ring $\\Lambda$ acts on covers of the complement of a knot in a similar way, and the characteristic power series is an analogue of the Alexander polynomial. Barry Mazur noticed this in the 1960s.</li>\n<li><a href=\"./L-functions.html#special-values\">Values of $L$-functions</a> should always measure the size of arithmetic groups. Spencer Bloch and Kazuya Kato made this precise.</li>\n</ul>\n</section>"
         }
       ]
     }
