@@ -2,19 +2,20 @@
 // ABOUTME: arrows between points. Pure; used with the `fig` of js/figures/plane-scene.mjs record().
 // @ts-check
 
+import { ANNOTATIONS, accentText, paint, wash } from './tokens.mjs';
+
 /** @typedef {[number, number]} Pt */
 
+export { paint, wash };
 export const START = { 'text-anchor': 'start' };
 export const BOLD = { ...START, 'font-weight': 700 };
 export const THICK = { 'font-weight': 700 };
-export const TICK = { fill: 'var(--mute)', 'font-size': 13 };
-export const paint = (/** @type {string} */ c) => `var(--${c})`;
+export const TICK = { fill: ANNOTATIONS.mute, 'font-size': 13 };
 export const mid = (/** @type {string} */ c) => ({ fill: paint(c) });
 export const ink = (/** @type {string} */ c) => ({ ...START, fill: paint(c) });
 export const bold = (/** @type {string} */ c) => ({ ...BOLD, fill: paint(c) });
-export const wash = (/** @type {string} */ c, /** @type {number} */ k) => `color-mix(in srgb, var(--${c}) ${k}%, transparent)`;
 /** Text that stands on a wash of its own colour. @param {string} c */
-export const onWash = (c) => ({ fill: `color-mix(in srgb, var(--${c}) var(--accent-text-mix), var(--ink))` });
+export const onWash = (c) => ({ fill: accentText(c) });
 /** The four corners of a box. @param {number} x @param {number} y @param {number} w @param {number} h @returns {Pt[]} */
 export const corners = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 /** Lines of text beside a figure from pixel x onward. @param {any} fig @param {number} [x] */
