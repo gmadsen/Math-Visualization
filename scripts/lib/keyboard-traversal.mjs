@@ -210,6 +210,20 @@ export function catalogPageControls(opts = {}, winOverride = null) {
     return false;
   };
 
+  const isInactiveNativeRadio = (el) => {
+    if (el.tagName.toLowerCase() !== 'input' || (el.getAttribute('type') || '').toLowerCase() !== 'radio') {
+      return false;
+    }
+    const name = el.getAttribute('name');
+    if (!name) return false;
+    const scope = el.form || doc;
+    const peers = [...scope.querySelectorAll('input[type="radio"]:not([disabled])')]
+      .filter((r) => (r.form || doc) === scope && r.getAttribute('name') === name && isVisible(r) && isTabEligible(r));
+    if (peers.length <= 1) return false;
+    const active = peers.find((r) => r.checked) || peers[0];
+    return el !== active;
+  };
+
   const SVG_SEL = 'svg path, svg line, svg rect, svg circle, svg ellipse, svg polygon, svg polyline, svg text';
   const CONTROL_SEL = [
     'button:not([disabled])',
@@ -238,6 +252,7 @@ export function catalogPageControls(opts = {}, winOverride = null) {
       if (!isVisible(el)) continue;
       if (el.getAttribute('aria-disabled') === 'true' && !isTabEligible(el)) continue;
       if (isRovingInactiveSibling(el)) continue;
+      if (isInactiveNativeRadio(el)) continue;
       controls.push({
         nodeId: idOf(el),
         tag: el.tagName.toLowerCase(),
@@ -254,7 +269,7 @@ export function catalogPageControls(opts = {}, winOverride = null) {
   }
 
   const totalPageFocusable = [...doc.querySelectorAll(CONTROL_SEL)]
-    .filter((el) => isVisible(el) && isTabEligible(el))
+    .filter((el) => isVisible(el) && isTabEligible(el) && !isInactiveNativeRadio(el))
     .length;
 
   return {

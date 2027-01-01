@@ -263,3 +263,28 @@ test('catalogPageControls catches standalone SVG controls outside tab order whil
   assert.ok(unreachable.some((f) => f.widgetId === 'w-roving-broken' && /Broken cell 0/.test(f.detail)));
   assert.ok(analysis.findings.some((f) => f.kind === 'unnamed-focus-stop' && f.widgetId === 'w-standalone'));
 });
+
+test('catalogPageControls treats same-name native radio groups as a single composite Tab stop', () => {
+  const dom = new JSDOM(`<!doctype html><html><body>
+    <div class="widget" id="w-radio">
+      <label><input type="radio" name="mode" value="a"> Option A</label>
+      <label><input type="radio" name="mode" value="b" checked> Option B</label>
+      <button>Reset</button>
+    </div>
+  </body></html>`);
+  const meta = catalogPageControls({ checkLayout: false }, dom.window);
+  assert.equal(meta.totalPageFocusable, 2);
+  const wRadio = meta.widgets[0];
+  assert.deepEqual(wRadio.controls.map((c) => [c.tag, c.label]), [['input', 'Option B'], ['button', 'Reset']]);
+
+  const analysis = analyzeKeyboardTraversal({
+    slug: 'radio-demo',
+    svgElementCount: 0,
+    totalTabSteps: 2,
+    truncated: false,
+    trapped: false,
+    tabOrder: wRadio.controls.map((c, i) => ({ step: i + 1, ...c, widgetId: 'w-radio', hasFocusCue: true })),
+    widgets: meta.widgets,
+  });
+  assert.deepEqual(analysis.findings, []);
+});

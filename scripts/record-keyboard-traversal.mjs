@@ -144,11 +144,15 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
             return false;
           }
         });
-      // SVG controls show focus via their own stroke (.mv-handle), a child ring/pad
-      // (.mv-hit > .mv-ring, .mv-cell > .mv-cell-pad, .mv-link > rect), or an
-      // adjacent sibling .drag-ring (widgets/draggable-points-2d).
+      // SVG controls show focus via their own stroke (.mv-handle), a dedicated child
+      // indicator (.mv-hit > .mv-ring, .mv-cell > .mv-cell-pad, .mv-link > rect), or an
+      // adjacent sibling .drag-ring (widgets/draggable-points-2d). Do NOT match plain
+      // background <rect> elements inside other SVG controls (e.g. .mv-cell).
       const hasOwnSvgStroke = inSvg && isVisiblePaint(st.stroke) && parseFloat(st.strokeWidth || '0') >= 2.5;
-      const hasChildSvgCue = inSvg && [...el.querySelectorAll('.mv-ring, .mv-cell-pad, .drag-ring, rect')].some((child) => {
+      const childCueSel = el.classList?.contains('mv-link')
+        ? '.mv-ring, .mv-cell-pad, .drag-ring, :scope > rect'
+        : '.mv-ring, .mv-cell-pad, .drag-ring';
+      const hasChildSvgCue = inSvg && [...el.querySelectorAll(childCueSel)].some((child) => {
         const cst = getComputedStyle(child);
         return (isVisiblePaint(cst.stroke) && parseFloat(cst.strokeWidth || '0') > 0) || isVisiblePaint(cst.fill);
       });
