@@ -279,7 +279,6 @@ const DRIVERS = {
 // to DRIVERS when a slug grows homes or a regression motivates a driver.
 // ---------------------------------------------------------------------------
 const BOOT_ONLY = [
-  'algorithm-stepper',
   'bayes-mass-updater',
   'belief-grid-localization',
   'build-a-formula',

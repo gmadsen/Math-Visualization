@@ -1680,6 +1680,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Computational number theory, on the teaching patterns.
+    page: 'computational-number-theory.html',
+    interact: [
+      { widget: 'w-cq-chain', range: '#cq-n' },
+      { widget: 'w-cq-chain', range: '#cq-a' },
+    ],
+    quiz: 'cnt-modular-arithmetic-algorithms',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

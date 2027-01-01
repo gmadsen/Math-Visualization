@@ -9,7 +9,7 @@ Match the reader’s action to a renderer. Each `widgets/<slug>/README.md` docum
 | Reader action | Renderer or runtime |
 | --- | --- |
 | Inspect a static diagram | `svg-illustration` |
-| Step through a construction or proof | `button-stepper`, `algorithm-stepper`, `proof-scrubber` |
+| Step through a construction or proof | `button-stepper`, `proof-scrubber` |
 | Vary a parameter | `slider-svg-2d`, `parametric-plot`, `recurrence-plotter`, `modular-arithmetic-clock` |
 | Drag a point or sketch a curve | `draggable-points-2d`, `sketch-curve-2d` |
 | Select a region or node | `clickable-diagram` |

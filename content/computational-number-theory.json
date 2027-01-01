@@ -1,70 +1,106 @@
 {
   "topic": "computational-number-theory",
   "title": "Computational number theory",
-  "hero": "<section class=\"hero\">\n  <h1>Computational number theory</h1>\n  <p class=\"sub\">Algorithms that turn the structural results of number theory into running code — primality, factoring, lattice reduction, point counting, and class-group computation, with their complexity classes attached.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Computational number theory</h1>\n  <p class=\"sub\">Is a number with $300$ digits prime? A computer answers in less than a second. What are its prime factors? For this we may wait forever. Both questions have the same simple definition behind them. This page shows the ideas that make some calculations with huge numbers fast, and why others stay slow.</p>\n</section>",
   "sections": [
+    {
+      "id": "mod-arith",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"mod-arith\">\n<h2>1. Huge powers</h2>\n<p>Many tests need a power $a^e$ modulo $n$, where $e$ has hundreds of digits. We cannot multiply $e$ times. But we can use what we already have: from $a^e$ we get $a^{2e}$ by one multiplication, a square. And we get $a^{e+1}$ by one multiplication by $a$.</p>\n<p>After every step we keep only the remainder modulo $n$, so the numbers stay short.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "reckon-planes",
+          "params": {
+            "widgetId": "w-cq-power",
+            "title": "How many multiplications do we need?",
+            "hint": "start with $2^1$; “square” doubles the exponent, “times $2$” adds $1$; the boxes show the exponent in binary digits, yellow: $1$, blue: $0$; the result is $2^e$ for this exponent $e$",
+            "figure": "power",
+            "controls": "<div class=\"row\" id=\"cq-e\" role=\"group\" aria-label=\"The next multiplication\"><button type=\"button\" data-v=\"s\">square</button><button type=\"button\" data-v=\"m\">times $2$</button><button type=\"button\" data-v=\"0\">start again</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Rule.</strong> Write $e$ in binary digits. Start with the first digit. For each further digit square, and if the digit is $1$, multiply by $a$. This takes fewer than $2\\log_2e$ multiplications.</div>\n<p>For an exponent with $300$ decimal digits these are fewer than $2000$ multiplications. We call a method <strong>fast</strong> if the number of its steps is bounded by a power of the number of <em>digits</em> of the input. This is what <a href=\"./complexity-theory.html#time\">polynomial time</a> means here.</p>\n<p>Other fast calculations modulo $n$:</p>\n<ul>\n<li>The greatest common divisor, by the <a href=\"./continued-fractions.html#euclid\">algorithm of Euclid</a>. It also gives the inverse of $a$ modulo $n$.</li>\n<li>A number from its remainders. If we know $t$ modulo $m_1$ and modulo $m_2$, and these have no common factor, then we know $t$ modulo $m_1m_2$ (the <a href=\"./algebra.html#clock\">Chinese remainder theorem</a>).</li>\n<li>Square roots modulo an odd prime $p$. If $p\\equiv3$ modulo $4$ and $a$ is a square, then $a^{(p+1)/4}$ is a root, because its square is $a\\cdot a^{(p-1)/2}=a$. For other $p$ there is a method of Alberto Tonelli and Daniel Shanks.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cnt-modular-arithmetic-algorithms",
+          "html": "<div class=\"quiz\" data-concept=\"cnt-modular-arithmetic-algorithms\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematics-and-cryptography.html#mod-arith\">Modular arithmetic and Euler's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#ec-comp\">Computational number theory</a> · Counting points with Schoof’s method</div>\n    <div><a href=\"./computational-number-theory.html#primality\">Computational number theory</a> · Primality tests</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "primality",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"primality\">\n<h2>1. Primality testing</h2>\n\n<p>How do you decide whether a 1024-bit integer is prime? Trial division costs $O(\\sqrt n)$ — exponential in $\\log n$ and hopeless. The path forward is Fermat's little theorem: if $p$ is prime and $\\gcd(a,p)=1$, then $a^{p-1}\\equiv 1\\pmod p$. Compute $a^{n-1}\\bmod n$ by fast exponentiation in $O(\\log n)$ multiplies; if it isn't $1$, then $n$ is composite — and you've produced a <em>witness</em>.</p>\n\n<p>The trouble: <strong>Carmichael numbers</strong> like $561 = 3\\cdot 11\\cdot 17$ pass Fermat for every base coprime to $n$. <strong>Miller–Rabin</strong> patches the leak. Write $n-1 = 2^s \\cdot d$ with $d$ odd. If $n$ is prime, then for any $a$ coprime to $n$, either $a^d\\equiv 1$ or $a^{2^r d}\\equiv -1$ for some $0\\le r&lt;s$ — there are no nontrivial square roots of $1$ modulo a prime. Any $a$ that fails both is a witness for compositeness.</p>\n\n"
+          "html": "<section id=\"primality\">\n<h2>2. Is it prime?</h2>\n<p>If $n$ is prime and does not divide $a$, then $a^{n-1}\\equiv1$ modulo $n$. This is the theorem of Fermat. So if $a^{n-1}\\not\\equiv1$, then $n$ is composite, and we know this without any factor. But some composite numbers pass this test.</p>\n<p>A prime satisfies more. Modulo a prime only $1$ and $-1$ have the square $1$. Write $n-1=2^sd$ with an odd $d$, and calculate <p style=\"text-align:center\">$\\displaystyle a^d,\\quad a^{2d},\\quad a^{4d},\\quad\\dots,\\quad a^{2^sd}=a^{n-1} .$</p> Each number is the square of the one before. If $n$ is prime, the last one is $1$. So either all are $1$, or the last number that is not $1$ is $-1$. This is the test of Gary Miller and Michael Rabin.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "reckon-planes",
           "params": {
-            "widgetId": "mr",
-            "title": "Miller–Rabin witness search",
-            "hint": "Pick $n$, pick a base $a$, watch the squaring chain.",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "mr-n",
-                "label": "$n$",
-                "inputHtml": "<input type=\"number\" id=\"mr-n\" value=\"561\" min=\"3\" step=\"2\" style=\"width:7em\">",
-                "format": "nested"
-              },
-              {
-                "type": "numinput",
-                "id": "mr-a",
-                "label": "base $a$",
-                "inputHtml": "<input type=\"number\" id=\"mr-a\" value=\"2\" min=\"2\" style=\"width:5em\">",
-                "format": "nested"
-              },
-              {
-                "type": "button",
-                "id": "mr-go",
-                "text": "Run"
-              },
-              {
-                "type": "button",
-                "id": "mr-rand",
-                "text": "Random witness"
-              }
-            ],
-            "svg": {
-              "id": "mr-svg",
-              "viewBox": "0 0 760 220",
-              "width": "100%"
-            },
-            "readout": {
-              "id": "mr-out"
-            },
-            "bodyScript": ""
+            "widgetId": "w-cq-chain",
+            "title": "Which numbers does the test expose?",
+            "hint": "choose $n$ and the base $a$; each box is the square of the box above, modulo $n$; green: $-1$; blue: $1$",
+            "figure": "chain",
+            "controls": "<div class=\"row\"><label for=\"cq-n\">$n$</label><input id=\"cq-n\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The number n\"><span id=\"cq-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cq-a\">$a$</label><input id=\"cq-a\" type=\"range\" min=\"2\" max=\"12\" step=\"1\" value=\"5\" aria-label=\"The base a\"><span id=\"cq-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For deterministic guarantees, <strong>AKS</strong> (Agrawal–Kayal–Saxena, 2002) tests whether $(x+a)^n \\equiv x^n + a \\pmod{n,\\ x^r - 1}$ for sufficiently many $a$ and a carefully chosen small $r$. It runs in $O((\\log n)^{6+\\epsilon})$ — polynomial, deterministic, unconditional. In practice Miller–Rabin remains the workhorse; AKS is theoretical bedrock.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#time\">Time complexity and big-O</a></li>\n    <li><a href=\"./mathematics-and-cryptography.html#mod-arith\">Modular arithmetic and Euler's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Rabin 1980).</strong> If $n\\gt9$ is odd and composite, at most a quarter of the numbers $1,\\dots,n-1$ are bases for which $n$ passes the stronger test.</div>\n<p>So we choose bases at random. A composite number passes $50$ times in a row with a probability of at most $4^{-50}$. The simple test of Fermat has no such guarantee: for $561=3\\cdot11\\cdot17$ we have $a^{560}\\equiv1$ for every $a$ without a common factor with $561$. Such numbers are named after Robert Carmichael, and there are infinitely many.</p>\n<p><strong>A proof instead of a probability.</strong> Manindra Agrawal, Neeraj Kayal and Nitin Saxena found in 2002 a fast method without random numbers that is always right. It uses the fact that for $n\\gt1$ without a common factor with $a$ <p style=\"text-align:center\">$\\displaystyle (X+a)^n\\equiv X^n+a\\pmod n$</p> holds as an identity of polynomials in $X$ exactly if $n$ is prime. To keep the calculation short, one checks it modulo a suitable polynomial $X^r-1$ for several $a$. In practice, proofs for large primes use elliptic curves.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#factoring\">Computational number theory</a> · Integer factoring</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -73,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#time\">Time complexity and big-O</a></li>\n    <li><a href=\"./mathematics-and-cryptography.html#mod-arith\">Modular arithmetic and Euler's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#factoring\">Computational number theory</a> · Factoring with squares</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -82,53 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"factoring\">\n<h2>2. Integer factoring</h2>\n\n<p>Primality is in $P$. Factoring is conjecturally not. The fastest known classical algorithm — the <strong>general number-field sieve</strong> — runs in subexponential time $L_n[1/3, (64/9)^{1/3}]$. RSA's security rests on this gap.</p>\n\n<p><strong>Pollard's $\\rho$</strong> is the entry-level method: iterate $x_{i+1} = x_i^2 + c \\bmod n$ starting from $x_0=2$. Reduced modulo a prime divisor $p$ of $n$, the sequence enters a cycle in $O(\\sqrt p)$ steps by the birthday paradox. Floyd's tortoise–hare detects the cycle without storing the whole sequence, and $\\gcd(x_i - x_j, n)$ extracts a nontrivial factor.</p>\n\n"
+          "html": "<section id=\"factoring\">\n<h2>3. Squares that give factors</h2>\n<p>Now we want the factors. Suppose that we find $X$ and $Y$ with $X^2\\equiv Y^2$ modulo $n$. Then $n$ divides $(X-Y)(X+Y)$. If it divides none of the two, the greatest common divisor of $X-Y$ and $n$ is a real factor.</p>\n<p>How do we find such squares? Take $n=2641$. For $x$ slightly above $\\sqrt n$ the number $x^2-n$ is small, and sometimes it has only small prime factors. For example $52^2-n=63=3^2\\cdot7$. The table shows six such $x$ with the exponents of $2,3,5,7$. If we multiply some of these numbers, the exponents are added. The product is a square if all sums are even.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "reckon-planes",
           "params": {
-            "widgetId": "rho",
-            "title": "Pollard $\\rho$ — the cycle",
-            "hint": "Watch $x \\mapsto x^2+1 \\bmod n$ enter its $\\rho$-shaped orbit.",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "rho-n",
-                "label": "$n$",
-                "inputHtml": "<input type=\"number\" id=\"rho-n\" value=\"91\" min=\"4\" style=\"width:7em\">",
-                "format": "nested"
-              },
-              {
-                "type": "button",
-                "id": "rho-go",
-                "text": "Trace"
-              },
-              {
-                "type": "button",
-                "id": "rho-step",
-                "text": "Step"
-              },
-              {
-                "type": "button",
-                "id": "rho-reset",
-                "text": "Reset"
-              }
-            ],
-            "svg": {
-              "id": "rho-svg",
-              "viewBox": "0 0 760 280",
-              "width": "100%"
-            },
-            "readout": {
-              "id": "rho-out"
-            },
-            "bodyScript": ""
+            "widgetId": "w-cq-sieve",
+            "title": "How do squares give a factor?",
+            "hint": "choose rows; $X$ is the product of their $x$, and $Y^2$ is the product of their $x^2-n$, both modulo $n$; green: an even sum; pink: an odd sum",
+            "figure": "sieve",
+            "controls": "<div class=\"row\" id=\"cq-r\" role=\"group\" aria-label=\"Choose rows\"><span class=\"small\">rows</span><button type=\"button\" data-v=\"0\">$52$</button><button type=\"button\" data-v=\"1\">$53$</button><button type=\"button\" data-v=\"2\">$55$</button><button type=\"button\" data-v=\"3\">$59$</button><button type=\"button\" data-v=\"4\">$61$</button><button type=\"button\" data-v=\"5\">$66$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For RSA-sized targets one needs <strong>Pollard's $p-1$</strong> (works when $p-1$ is smooth), the <strong>quadratic sieve</strong> (subexp $L_n[1/2, 1]$, good up to ~120 digits), and finally the <strong>number-field sieve</strong>. All three use the same recipe: collect relations of the form \"smooth product equals smooth product modulo $n$\" in a factor base, find a $\\mathbb{F}_2$-linear dependence, extract a square root, take a $\\gcd$.</p>\n\n<div class=\"note\">$L_n[\\alpha, c] = \\exp\\!\\Big(c\\,(\\log n)^\\alpha (\\log\\log n)^{1-\\alpha}\\Big)$ interpolates between polynomial ($\\alpha=0$) and exponential ($\\alpha=1$). The factoring records sit at $\\alpha = 1/3$.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With more rows than primes there is always a choice with even sums. For the rows are vectors over the field with two elements, and more than four vectors in a space of dimension four are linearly dependent. So we never have to search: we solve a system of linear equations.</p>\n<p>This is the <strong>quadratic sieve</strong> of Carl Pomerance. One finds the good $x$ with a sieve, like that of Eratosthenes. For very large $n$ the <strong>number field sieve</strong> is better. It uses numbers from a <a href=\"./algebraic-number-theory.html#intro\">number field</a> for one side of the relations. Under plausible assumptions the number of its steps is about <p style=\"text-align:center\">$\\displaystyle \\exp\\left(c\\,(\\ln n)^{1/3}(\\ln\\ln n)^{2/3}\\right),\\qquad c=\\sqrt[3]{64/9}\\approx1.92 .$</p> This grows more slowly than each power of $n$, but faster than each power of the number of digits.</p>\n<p>A different idea finds a small factor $p$. John Pollard’s method calculates $x_{i+1}=x_i^2+1$ modulo $n$. Modulo $p$ this sequence repeats after about $\\sqrt p$ steps, as with birthdays in a group of people. If $x_i\\equiv x_j$ modulo $p$, the greatest common divisor of $x_i-x_j$ and $n$ contains $p$.</p>\n<p>Nobody knows a fast method for all $n$ on an ordinary computer, and nobody has proved that there is none. The security of <a href=\"./mathematics-and-cryptography.html#rsa\">RSA</a> rests on this. A large quantum computer could factor fast, by a method of Peter Shor from 1994.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -141,7 +178,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -150,63 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lll\">\n<h2>3. LLL — short bases in polynomial time</h2>\n\n<p>A <strong>lattice</strong> $L\\subset\\mathbb{R}^n$ is the $\\mathbb{Z}$-span of $n$ linearly independent vectors $b_1,\\dots,b_n$. The shortest-vector problem (SVP) is NP-hard under randomized reductions. <strong>Lenstra–Lenstra–Lovász</strong> (1982) finds, in polynomial time, a basis whose first vector is at most $2^{(n-1)/2}$ times the true shortest — exponentially loose, yet enough to break a remarkable amount of cryptography.</p>\n\n<p>The algorithm alternates two moves on the Gram–Schmidt orthogonalization $b_i^*$:</p>\n\n<ul>\n<li><strong>Size reduction:</strong> replace $b_i$ by $b_i - \\lfloor \\mu_{ij}\\rceil b_j$ for $j&lt;i$, where $\\mu_{ij} = \\langle b_i, b_j^*\\rangle / \\|b_j^*\\|^2$.</li>\n<li><strong>Lovász swap:</strong> if $\\|b_{i}^*\\|^2 < (\\delta - \\mu_{i,i-1}^2)\\|b_{i-1}^*\\|^2$ for some $\\delta\\in(1/4, 1)$, swap $b_{i-1}$ and $b_i$.</li>\n</ul>\n\n"
+          "html": "<section id=\"lll\">\n<h2>4. Short vectors</h2>\n<p>A <a href=\"./geometry-of-numbers.html#lattice\">lattice</a> consists of all whole combinations $m\\,b_1+n\\,b_2$ of two vectors. The same lattice has many bases. We may add or subtract one basis vector from the other, and exchange them. Some bases are long and thin. We want a short one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "reckon-planes",
           "params": {
-            "widgetId": "lll",
-            "title": "LLL on a 2D lattice",
-            "hint": "Drag the slider — apply size reduction and swap repeatedly until stable.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lll-skew",
-                "label": "basis skew",
-                "min": 0,
-                "max": 40,
-                "value": 20,
-                "step": 1
-              },
-              {
-                "type": "button",
-                "id": "lll-step",
-                "text": "Reduce one step"
-              },
-              {
-                "type": "button",
-                "id": "lll-full",
-                "text": "Run LLL"
-              },
-              {
-                "type": "button",
-                "id": "lll-reset",
-                "text": "Reset"
-              }
-            ],
-            "svg": {
-              "id": "lll-svg",
-              "viewBox": "0 0 760 320",
-              "width": "100%"
-            },
-            "readout": {
-              "id": "lll-out"
-            },
-            "bodyScript": ""
+            "widgetId": "w-cq-basis",
+            "title": "How short can a basis be?",
+            "hint": "blue: $b_1$; yellow: $b_2$; points: the lattice; green: the parallelogram of the basis, as far as it is in the picture",
+            "figure": "basis",
+            "controls": "<div class=\"row\" id=\"cq-l\" role=\"group\" aria-label=\"Change the basis\"><button type=\"button\" data-v=\"-\">$b_2-b_1$</button><button type=\"button\" data-v=\"+\">$b_2+b_1$</button><button type=\"button\" data-v=\"x\">exchange</button><button type=\"button\" data-v=\"0\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Coppersmith's theorem.</strong> Given a polynomial $f(x)\\in\\mathbb{Z}[x]$ of degree $d$ and a modulus $N$, all integer roots of $f \\bmod N$ with $|x|&lt;N^{1/d}$ can be recovered in polynomial time by building a lattice from shifted multiples of $f$ and applying LLL. This breaks low-exponent RSA whenever the message has stereotyped structure.</p>\n\n<p>LLL also accelerates: integer-relation detection (<code>PSLQ</code>), knapsack cryptanalysis, sub-routines inside Buchmann's class-group algorithm (§6), and post-quantum lattice cryptosystems whose hardness assumptions sit one notch above LLL's reach.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematics-and-cryptography.html#lattice\">Lattice-based cryptography</a> — the post-quantum schemes whose security rests on harder lattice problems beyond LLL.</li>\n    <li><a href=\"./complexity-theory.html#time\">Time complexity and big-O</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>In the plane this always leads to a shortest basis: subtract the right multiple of $b_1$ from $b_2$, exchange if $b_2$ is now shorter, and repeat. Joseph-Louis Lagrange and Carl Friedrich Gauss used this. It is the algorithm of Euclid for vectors.</p>\n<p>In dimension $n$ it is hard to find a shortest vector. But in 1982 Arjen Lenstra, Hendrik Lenstra and László Lovász found a fast method that comes close.</p>\n<div class=\"ok\"><strong>Theorem (LLL).</strong> There is a fast method that finds for every lattice in $\\mathbb Q^n$ a basis whose first vector is at most $2^{(n-1)/2}$ times as long as a shortest vector.</div>\n<p>It treats neighbouring vectors like a pair in the plane, and exchanges them only if this makes the first one clearly shorter. So there are few exchanges. In practice the result is much better than the bound.</p>\n<p><strong>What is it good for?</strong> Suppose we know a real number $\\alpha$ to many digits and guess that it satisfies an equation with small whole coefficients. Take the lattice of all vectors $\\left(a_0,a_1,a_2,\\;C\\,(a_0+a_1\\alpha+a_2\\alpha^2)\\right)$ with a large number $C$. A short vector has small $a_i$ and an extremely small last entry. So it gives the equation. In the same way one factors polynomials, and breaks careless versions of RSA. Some <a href=\"./mathematics-and-cryptography.html#lattice\">new systems of cryptography</a> rely on the hope that short vectors in high dimensions stay hard to find.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#class-group\">Computational number theory</a> · Class &amp; unit group computation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -215,107 +231,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "mod-arith",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"mod-arith\">\n<h2>4. Modular arithmetic algorithms</h2>\n\n<p>Every higher-level routine in this notebook calls a handful of primitives. They look elementary; making them fast is what enables 2048-bit RSA and 256-bit ECC.</p>\n\n<h3>Fast modular exponentiation</h3>\n<p>Compute $a^k \\bmod n$ in $O(\\log k)$ multiplies by repeated squaring. Read the binary expansion $k = \\sum k_i 2^i$ from the top down; at each step square, and multiply by $a$ when $k_i=1$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "exp",
-            "title": "Square-and-multiply",
-            "hint": "Trace $7^{13} \\bmod 11$ — every bit costs one squaring plus an optional multiply.",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "exp-a",
-                "label": "$a$",
-                "inputHtml": "<input type=\"number\" id=\"exp-a\" value=\"7\" style=\"width:5em\">",
-                "format": "nested"
-              },
-              {
-                "type": "numinput",
-                "id": "exp-k",
-                "label": "$k$",
-                "inputHtml": "<input type=\"number\" id=\"exp-k\" value=\"13\" style=\"width:5em\">",
-                "format": "nested"
-              },
-              {
-                "type": "numinput",
-                "id": "exp-n",
-                "label": "$n$",
-                "inputHtml": "<input type=\"number\" id=\"exp-n\" value=\"11\" style=\"width:5em\">",
-                "format": "nested"
-              },
-              {
-                "type": "button",
-                "id": "exp-go",
-                "text": "Trace"
-              }
-            ],
-            "readout": {
-              "id": "exp-out"
-            },
-            "bodyScript": ""
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n<h3>The extended Euclidean algorithm</h3>\n<p>The second primitive every modular routine leans on is the <strong>modular inverse</strong>: given $b$ coprime to a modulus $a$, find $b^{-1}$ with $b\\,b^{-1}\\equiv 1\\pmod a$. The extended Euclidean algorithm computes $\\gcd(a,b)$ <em>and</em>, alongside it, integers $s_k,t_k$ with the running invariant $s_k a + t_k b = r_k$ (Bézout). When the remainder $r_k$ reaches the gcd, that identity <em>is</em> Bézout’s lemma; and if $\\gcd=1$, reducing $t_k$ modulo $a$ hands you $b^{-1}$ directly — no search, $O(\\log a)$ steps.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "algorithm-stepper",
-          "params": {
-            "widgetId": "w-eea",
-            "tableId": "eea-table",
-            "outputId": "eea-out",
-            "title": "Extended Euclidean algorithm: gcd, Bézout coefficients, and a modular inverse",
-            "hint": "press <strong>Step</strong> to advance the algorithm on $a=101$ (prime) and $b=23$. The last column recomputes $s_k\\cdot101 + t_k\\cdot23$ — it tracks $r_k$ exactly, every row, which <em>is</em> the Bézout invariant. When $r_k$ hits $\\gcd=1$, the coefficient $t_k$ (reduced mod $101$) is $23^{-1}\\bmod 101$.",
-            "columns": [
-              "k",
-              "qₖ",
-              "rₖ",
-              "sₖ",
-              "tₖ",
-              "sₖ·101 + tₖ·23"
-            ],
-            "maxSteps": 24,
-            "bodyScript": "var A=101, B=23;\nfunction initial(){ return {k:0,q:null,r:A,s:1,t:0,pr:B,ps:0,pt:1,seeded:false}; }\nfunction step(st){\n  if(!st.seeded){ return {k:1,q:null,r:st.pr,s:st.ps,t:st.pt,pr:st.r,ps:st.s,pt:st.t,seeded:true}; }\n  var q=Math.floor(st.pr/st.r), nr=st.pr-q*st.r;\n  if(nr===0) return null;\n  return {k:st.k+1,q:q,r:nr,s:st.ps-q*st.s,t:st.pt-q*st.t,pr:st.r,ps:st.s,pt:st.t,seeded:true};\n}\nfunction row(st){ return [st.k,(st.q==null?'\\u2014':st.q),st.r,st.s,st.t,(st.s*A+st.t*B)]; }\nfunction note(st){\n  var inv=((st.t%A)+A)%A, sum=st.s*A+st.t*B;\n  if(st.q!=null && A%st.r===0 && B%st.r===0){\n    var sgn=(st.t<0?'\\u2212 '+(-st.t):'+ '+st.t);\n    var txt='gcd('+A+', '+B+') = <b style=\"color:var(--cyan)\">'+st.r+'</b> = '+st.s+'\\u00b7'+A+' '+sgn+'\\u00b7'+B;\n    if(st.r===1) txt+=' &nbsp;\\u21d2&nbsp; '+B+'\\u207b\\u00b9 \\u2261 <b style=\"color:var(--green)\">'+inv+'</b> (mod '+A+')';\n    return txt;\n  }\n  return 'invariant s\\u00b7'+A+' + t\\u00b7'+B+' = <b>'+sum+'</b> = r\\u2096';\n}"
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Tonelli–Shanks: square roots mod $p$</h3>\n<p>Given $a$ with $\\left(\\tfrac{a}{p}\\right) = 1$, find $r$ with $r^2 \\equiv a \\pmod p$. The easy case $p\\equiv 3\\pmod 4$: take $r = a^{(p+1)/4}$, since $r^2 = a \\cdot a^{(p-1)/2} \\equiv a$. For $p\\equiv 1\\pmod 4$, factor $p-1 = 2^s Q$ with $Q$ odd, pick a non-residue $z$, and chase $r$ down through powers of a $2^s$-th root of unity.</p>\n\n<h3>Chinese remainder theorem</h3>\n<p>To reconstruct $x$ from $x \\bmod m_1, \\dots, x \\bmod m_k$ for pairwise coprime $m_i$, Garner's algorithm runs in $O(k^2)$ multiplies in the small moduli — far faster than working modulo the full product. CRT splits modular exponentiation in RSA: compute $a^d \\bmod p$ and $a^d \\bmod q$, then glue. This is a 4× speedup in practice.</p>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#time\">Time complexity and big-O</a></li>\n    <li><a href=\"./mathematics-and-cryptography.html#lattice\">Lattice-based and post-quantum cryptography</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematics-and-cryptography.html#mod-arith\">Modular arithmetic and Euler's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#class-group\">Computational number theory</a> · Computing class groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-number-theory.html#ec-comp\">Computational number theory</a> · Schoof &amp; point counting</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "cnt-modular-arithmetic-algorithms",
-          "html": "<div class=\"quiz\" data-concept=\"cnt-modular-arithmetic-algorithms\"></div>"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-eea"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -324,22 +260,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ec-comp\">\n<h2>5. Schoof's algorithm — counting points on elliptic curves</h2>\n\n<p>Given $E/\\mathbb{F}_p$, Hasse's bound says $\\#E(\\mathbb{F}_p) = p+1-t$ with $|t|\\le 2\\sqrt p$. Brute-force counting is $O(p)$ — exponential in $\\log p$. <strong>Schoof's algorithm</strong> (1985) computes $t$ in time polynomial in $\\log p$, and was the first deep result of the kind. It is the algorithmic engine behind every standardized elliptic curve.</p>\n\n<p>The trick: determine $t \\bmod \\ell$ for many small primes $\\ell$, then reconstruct $t$ by CRT once $\\prod \\ell > 4\\sqrt p$. To find $t \\bmod \\ell$, work on the $\\ell$-torsion subgroup $E[\\ell] \\cong (\\mathbb{Z}/\\ell)^2$, represented by the $\\ell$-th division polynomial $\\psi_\\ell(x)$. Frobenius $\\phi_p(x,y) = (x^p, y^p)$ satisfies its characteristic equation</p>\n<p style=\"text-align:center\">$\\phi_p^2 - t\\,\\phi_p + p \\equiv 0 \\quad \\text{on } E[\\ell].$</p>\n<p>For each candidate $t' \\in \\{0,1,\\dots,\\ell-1\\}$, test whether the equation holds in $\\mathbb{F}_p[x,y] / (\\psi_\\ell, E)$; the unique $t'$ that works is $t \\bmod \\ell$.</p>\n\n"
+          "html": "<section id=\"ec-comp\">\n<h2>5. Counting points without counting</h2>\n<p>Let $y^2=x^3+ax+b$ be an <a href=\"./elliptic-curves.html#intro\">elliptic curve</a> over the field with $p$ elements. The number of its points, with the point at infinity, is $p+1-t$, and Helmut Hasse proved that $|t|\\le2\\sqrt p$. For cryptography $p$ has about $77$ digits. We cannot try all $x$.</p>\n<p>René Schoof had the idea in 1985: find $t$ modulo small primes $2,3,5,\\dots$ and put the remainders together. If the product of these primes is larger than the number of possible values, $t$ is determined.</p>\n<p>In the figure $p=97$. So $-19\\le t\\le19$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "cnt-sch",
+          "slug": "reckon-planes",
           "params": {
-            "widgetId": "sch",
-            "title": "Schoof — CRT recovery of $t$",
-            "hint": "Toggle which small primes $\\ell$ are used; watch the Hasse window collapse onto $t$.",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">Schoof — CRT recovery of $t$</div><div class=\"hint\">Toggle which small primes $\\ell$ are used; watch the Hasse window collapse onto $t$.</div></div>\n  <div class=\"row\">\n    <label>$p$ <input type=\"number\" id=\"sch-p\" value=\"101\" min=\"11\" style=\"width:6em\"></label>\n    <label>true $t$ <input type=\"number\" id=\"sch-t\" value=\"-7\" style=\"width:5em\"></label>\n    <label>primes used <span id=\"sch-primes-label\">2,3,5</span></label>\n    <button id=\"sch-3\">use $\\ell=3$</button>\n    <button id=\"sch-5\">use $\\ell=5$</button>\n    <button id=\"sch-7\">use $\\ell=7$</button>\n    <button id=\"sch-reset\">reset</button>\n  </div>\n  <svg id=\"sch-svg\" viewBox=\"0 0 760 200\" width=\"100%\"><title>Schoof — CRT recovery of $t$</title></svg>\n  <div class=\"readout\" id=\"sch-out\">Each $\\ell$ pins $t$ to a residue class.</div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-cq-remainders",
+            "title": "How many points does the curve have?",
+            "hint": "choose a curve, then ask for the remainder of $t$ modulo some primes; green: the values of $t$ that are still possible",
+            "figure": "remainders",
+            "controls": "<div class=\"row\" id=\"cq-c\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">curve</span><button type=\"button\" data-v=\"0\">$y^2=x^3-x$</button><button type=\"button\" data-v=\"1\">$y^2=x^3+x+1$</button></div><div class=\"row\" id=\"cq-p\" role=\"group\" aria-label=\"Ask for a remainder\"><span class=\"small\">ask modulo</span><button type=\"button\" data-v=\"0\">$2$</button><button type=\"button\" data-v=\"1\">$3$</button><button type=\"button\" data-v=\"2\">$5$</button><button type=\"button\" data-v=\"3\">$7$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>SEA</strong> (Schoof–Elkies–Atkin) speeds Schoof up by a factor of about $\\ell$ when $\\ell$ is an <em>Elkies prime</em> — when the modular polynomial $\\Phi_\\ell(j(E), Y)$ has a root in $\\mathbb{F}_p$, meaning Frobenius has rational eigenvalues on $E[\\ell]$. SEA is the algorithm that ECDSA-2.0 implementations actually run.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>How do we find $t$ modulo $\\ell$?</strong> Take the map $F(x,y)=(x^p,y^p)$ on the points with coordinates in larger fields. It satisfies <p style=\"text-align:center\">$\\displaystyle F(F(P))-t\\,F(P)+p\\,P=0$</p> for every point $P$ of the curve. If $\\ell P=0$, then only the remainder of $t$ modulo $\\ell$ matters here. The points with $\\ell P=0$ are the zeros of a known polynomial of degree about $\\frac{\\ell^2}2$. So one calculates with polynomials modulo this one, and tries all $\\ell$ remainders.</p>\n<p>The case $\\ell=2$ is easy. The number $p+1-t$ is even exactly if there is a point with $2P=0$ other than the point at infinity. This means that $x^3+ax+b$ has a zero in the field. For $x^3-x$ there are zeros, so $t$ is even.</p>\n<div class=\"ok\"><strong>Theorem (Schoof).</strong> The number of points is found in a number of steps that is bounded by a power of $\\log p$.</div>\n<p>Noam Elkies and Oliver Atkin made the method practical. For about half of the primes $\\ell$ one can work with a factor of much smaller degree.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -348,7 +296,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -357,26 +309,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"class-group\">\n<h2>6. Computing class groups & units</h2>\n\n<p>For a number field $K = \\mathbb{Q}(\\alpha)$ with ring of integers $\\mathcal{O}_K$, two finiteness theorems govern the arithmetic:</p>\n\n<ul>\n<li>The class group $\\mathrm{Cl}(K) = \\mathcal{I}(\\mathcal{O}_K) / P(\\mathcal{O}_K)$ is finite — its order $h_K$ is the class number.</li>\n<li>The unit group $\\mathcal{O}_K^\\times \\cong \\mu(K) \\oplus \\mathbb{Z}^{r_1+r_2-1}$ is finitely generated (Dirichlet); the regulator $R_K$ is the covolume of the log-embedding lattice.</li>\n</ul>\n\n<p><strong>Buchmann's algorithm</strong> (1990) computes $h_K$, $R_K$, and a system of fundamental units in subexponential time — provided the <strong>generalized Riemann hypothesis</strong> for Hecke $L$-functions of $K$ holds. The recipe:</p>\n\n<ol>\n<li><em>Fix a factor base.</em> Take all prime ideals $\\mathfrak{p}$ of $\\mathcal{O}_K$ with norm below a bound $B \\approx (\\log|\\Delta_K|)^2$. Under GRH, these generate $\\mathrm{Cl}(K)$.</li>\n<li><em>Collect relations.</em> Random elements $\\alpha\\in\\mathcal{O}_K$ whose principal ideal $(\\alpha)$ factors over the factor base give a relation vector in $\\mathbb{Z}^{|S|}$, plus a logarithm vector recording $\\log|\\sigma_i(\\alpha)|$ for each archimedean place.</li>\n<li><em>Reduce the lattice.</em> Apply LLL to the combined relation/log lattice; its Smith normal form yields the class-group invariants and a basis of fundamental units.</li>\n</ol>\n\n<p>The classical small example: $K = \\mathbb{Q}(\\sqrt{-5})$, $\\mathcal{O}_K = \\mathbb{Z}[\\sqrt{-5}]$. The famous non-unique factorization $6 = 2\\cdot 3 = (1+\\sqrt{-5})(1-\\sqrt{-5})$ is a relation in the factor base $S = \\{\\mathfrak{p}_2, \\mathfrak{p}_3, \\mathfrak{p}_3'\\}$; after reduction the class group is $\\mathbb{Z}/2\\mathbb{Z}$, $h=2$.</p>\n\n"
+          "html": "<section id=\"class-group\">\n<h2>6. Relations between ideals</h2>\n<p>In $\\mathbb Z[\\sqrt{-14}]$ the factorization of numbers into primes is not unique. The <a href=\"./algebraic-number-theory.html#class\">class group</a> measures how far we are from it: its elements are the ideals, and two ideals count as equal if they differ by a factor that is a number. How do we calculate it?</p>\n<p>By a theorem of Hermann Minkowski, every class contains an ideal of norm at most $\\frac{2\\sqrt{56}}\\pi\\approx4.8$. So the class group is generated by the prime ideals $\\mathfrak p_2$ and $\\mathfrak p_3$ over $2$ and $3$. We need the relations between them. They come from numbers, because the ideal of a number is trivial in the class group. For example $2+\\sqrt{-14}$ has the norm $4+14=18=2\\cdot3^2$, and its ideal is $\\mathfrak p_2\\,\\mathfrak p_3^2$. We write this relation as $(1,2)$.</p>\n<p>The class group is the set of all pairs $(x,y)$ of whole numbers, where two pairs count as equal if they differ by a combination of the relations.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "cnt-bu",
+          "slug": "reckon-planes",
           "params": {
-            "widgetId": "bu",
-            "title": "Buchmann — relation matrix to Smith normal form",
-            "hint": "Toggle relations on a small factor base for $\\mathbb{Q}(\\sqrt{-5})$; the SNF reveals the class group.",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">Buchmann — relation matrix to Smith normal form</div><div class=\"hint\">Toggle relations on a small factor base for $\\mathbb{Q}(\\sqrt{-5})$; the SNF reveals the class group.</div></div>\n  <div class=\"row\">\n    <button id=\"bu-add\" class=\"active\">add a relation</button>\n    <button id=\"bu-reduce\">compute SNF</button>\n    <button id=\"bu-reset\">reset</button>\n  </div>\n  <svg id=\"bu-svg\" viewBox=\"0 0 760 240\" width=\"100%\"><title>Buchmann — relation matrix to Smith normal form</title></svg>\n  <div class=\"readout\" id=\"bu-out\">Empty matrix — no relations yet.</div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-cq-classes",
+            "title": "How large is the class group?",
+            "hint": "choose numbers; blue: their relations $(x,y)$ between $\\mathfrak p_2$ and $\\mathfrak p_3$; yellow: all combinations of these; the number of classes is the area of a cell of the yellow lattice",
+            "figure": "classes",
+            "controls": "<div class=\"row\" id=\"cq-g\" role=\"group\" aria-label=\"Choose numbers\"><span class=\"small\">numbers</span><button type=\"button\" data-v=\"0\">$2$</button><button type=\"button\" data-v=\"1\">$2+\\sqrt{-14}$</button><button type=\"button\" data-v=\"2\">$5-2\\sqrt{-14}$</button><button type=\"button\" data-v=\"3\">$2-\\sqrt{-14}$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Prime-ideal factorization in $\\mathcal{O}_K$</a> — the structural prerequisite Buchmann's factor base relies on.</li>\n    <li><a href=\"./algebraic-number-theory.html#units\">Class group & units</a> — the finiteness theorems being computed.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Here the factor $\\mathfrak p_3$ is the ideal generated by $3$ and $\\sqrt{-14}-1$. The other prime ideal over $3$ is its inverse in the class group, because their product is the ideal of $3$. So $2-\\sqrt{-14}$ gives $(1,-2)$.</p>\n<p>The class group of $\\mathbb Q(\\sqrt{-14})$ has $4$ elements, and it is cyclic: $\\mathfrak p_3$ has the order $4$.</p>\n<p>For large fields one proceeds in the same way, as in section 3: choose a set of small prime ideals, collect many numbers whose ideals contain only these, and solve linear equations. Johannes Buchmann described this in 1990 for all number fields. Numbers that give the trivial relation $(0,0,\\dots)$ are <a href=\"./algebraic-number-theory.html#units\">units</a>, so one finds the units at the same time.</p>\n<p><strong>When do we have enough relations?</strong> Too few relations give a number of classes that is a multiple of the true one. A formula of Dirichlet and Dedekind gives the product of the class number and a number that belongs to the units, approximately, from an infinite product over primes. If our result is less than twice this value, it is exact. To know that the small prime ideals generate everything, one usually assumes the <a href=\"./analytic-number-theory.html#dirichlet\">generalized Riemann hypothesis</a>. Without it the known bounds are much larger.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n    <li><a href=\"./algebraic-number-theory.html#units\">Class group and units</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -385,7 +349,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -394,7 +366,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Computational number theory is where structural theorems become engineering. Open frontiers cluster around two questions: can the subexponential factoring barrier be broken classically (currently no candidate algorithm), and can post-quantum lattice schemes survive cryptanalytic improvements that chip away at LLL's gap to exact SVP?</p>\n\n<ul>\n<li><a href=\"./mathematics-and-cryptography.html#rsa\">RSA</a> — depends entirely on the conjectured hardness of <a href=\"#factoring\">factoring</a>.</li>\n<li><a href=\"./mathematics-and-cryptography.html#ecc\">ECC</a> — needs <a href=\"#ec-comp\">Schoof–SEA point counting</a> to certify curve order.</li>\n<li><a href=\"./algebraic-number-theory.html#units\">Algebraic number theory</a> — class numbers and regulators above small discriminant are computed, not proved by hand.</li>\n<li><a href=\"./complexity-theory.html#p-np\">Complexity theory</a> — primality is in $P$, factoring conjecturally is not; the gap is what cryptography monetizes.</li>\n<li><a href=\"./p-adic-numbers.html#hensel\">$p$-adic methods</a> — Hensel lifting underlies many efficient root-finding routines used inside these algorithms.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./mathematics-and-cryptography.html\">Cryptography</a> uses both sides: fast powers, and slow factoring.</li>\n<li><a href=\"./complexity-theory.html#p-np\">Complexity theory</a> asks which problems have fast methods at all.</li>\n<li><a href=\"./geometry-of-numbers.html#reduction\">The geometry of numbers</a> explains why short bases exist.</li>\n<li><a href=\"./complex-multiplication.html\">Complex multiplication</a> makes curves with a given number of points.</li>\n<li><a href=\"./p-adic-numbers.html#hensel\">p-adic numbers</a> turn a solution modulo $p$ into one modulo high powers of $p$.</li>\n</ul>\n</section>"
         }
       ]
     }
