@@ -2167,6 +2167,16 @@ const PAGES = [
     quiz: 'cc-motivation',
   },
   {
+    // Algebraic spaces, on the teaching patterns.
+    page: 'algebraic-spaces.html',
+    interact: [
+      { widget: 'w-as-periodic', range: '#as-a' },
+      { widget: 'w-as-relation', range: '#as-x' },
+      { widget: 'w-as-hironaka', range: '#as-l' },
+    ],
+    quiz: 'why-algebraic-spaces',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
