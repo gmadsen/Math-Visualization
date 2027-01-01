@@ -288,3 +288,20 @@ test('catalogPageControls treats same-name native radio groups as a single compo
   });
   assert.deepEqual(analysis.findings, []);
 });
+
+test('catalogPageControls derives accessible names from value, alt, and native defaults on input buttons', () => {
+  const dom = new JSDOM(`<!doctype html><html><body>
+    <div class="widget" id="w-inbtn">
+      <input type="button" value="Recalculate">
+      <input type="submit">
+      <input type="reset">
+      <input type="image" alt="Plot step">
+      <input type="text">
+    </div>
+  </body></html>`);
+  const meta = catalogPageControls({ checkLayout: false }, dom.window);
+  assert.deepEqual(
+    meta.widgets[0].controls.map((c) => c.label),
+    ['Recalculate', 'Submit', 'Reset', 'Plot step', ''],
+  );
+});

@@ -167,7 +167,18 @@ export function catalogPageControls(opts = {}, winOverride = null) {
     const wrappingLabel = el.closest('label');
     if (wrappingLabel && wrappingLabel.textContent?.trim()) return wrappingLabel.textContent.trim();
     const tag = el.tagName.toLowerCase();
-    if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') {
+    if (tag === 'input') {
+      const type = (el.getAttribute('type') || 'text').toLowerCase();
+      if (type === 'button' || type === 'submit' || type === 'reset') {
+        const val = (el.getAttribute('value') || '').trim();
+        if (val) return val.slice(0, 80);
+        if (type === 'submit') return 'Submit';
+        if (type === 'reset') return 'Reset';
+      } else if (type === 'image') {
+        const alt = (el.getAttribute('alt') || '').trim();
+        if (alt) return alt.slice(0, 80);
+      }
+    } else if (tag !== 'select' && tag !== 'textarea') {
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (txt) return txt.slice(0, 80);
     }
