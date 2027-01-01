@@ -19,9 +19,20 @@ export function stripGeneratedMarkup(text) {
     .trim();
 }
 
+function isGeneratedOnlyRawBlock(node) {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return false;
+  if (node.type !== 'raw' || typeof node.html !== 'string') return false;
+  GENERATED_FENCE_RE.lastIndex = 0;
+  return GENERATED_FENCE_RE.test(node.html) && stripGeneratedMarkup(node.html) === '';
+}
+
 function normalizeJsonStrings(value) {
   if (typeof value === 'string') return stripGeneratedMarkup(value);
-  if (Array.isArray(value)) return value.map(normalizeJsonStrings);
+  if (Array.isArray(value)) {
+    return value
+      .filter((item) => !isGeneratedOnlyRawBlock(item))
+      .map(normalizeJsonStrings);
+  }
   if (value && typeof value === 'object') {
     const out = {};
     for (const k of Object.keys(value).sort()) {
@@ -307,20 +318,33 @@ export function classifyChangedFiles(paths) {
 export function affectedChecks(summary, { figureTestsByModule = new Map() } = {}) {
   const fast = [];
   const notes = [];
-  const authoredTopics = summary.topicDiffs.filter((t) => t.authored).map((t) => t.slug);
-  const authoredStories = summary.storyDiffs.filter((s) => s.authored).map((s) => s.slug);
+  const authoredTopics = new Set(summary.topicDiffs.filter((t) => t.authored).map((t) => t.slug));
+  const authoredStories = new Set(summary.storyDiffs.filter((s) => s.authored).map((s) => s.slug));
 
-  if (authoredTopics.length) {
-    const list = authoredTopics.join(',');
+  // Include pages affected indirectly via changed figure modules or widget renderers.
+  const indirectTopics = new Set();
+  const indirectStories = new Set();
+  for (const inst of summary.affectedInstances || []) {
+    if (inst.kind === 'topic') indirectTopics.add(inst.slug);
+    else if (inst.kind === 'story') indirectStories.add(inst.slug);
+  }
+  const allTargetTopics = [...new Set([...authoredTopics, ...indirectTopics])].sort();
+  const allTargetStories = [...new Set([...authoredStories, ...indirectStories])].sort();
+
+  const MAX_SCOPED_PAGES = 15;
+  if (allTargetTopics.length > 0 && allTargetTopics.length <= MAX_SCOPED_PAGES) {
+    const list = allTargetTopics.join(',');
     fast.push(`node scripts/test-topic-jsdom.mjs --only ${list}`);
     fast.push(`node scripts/test-browser-smoke.mjs --only ${list}`);
     fast.push(`node scripts/test-browser-smoke.mjs --browser chromium --only ${list}`);
+  } else if (allTargetTopics.length > MAX_SCOPED_PAGES) {
+    notes.push(`Changed figure/widget modules affect ${allTargetTopics.length} topic pages: run a full browser smoke / visual snapshot check (\`scripts/visual-snapshot.mjs\`).`);
   }
 
-  if (authoredStories.length || summary.buckets.stories.length) {
+  if (allTargetStories.length || summary.buckets.stories.length) {
     fast.push('node scripts/validate-stories.mjs && node scripts/test-story-shell.mjs');
-    if (authoredStories.length) {
-      const pages = authoredStories.map((s) => `stories/${s}.html`).join(',');
+    if (allTargetStories.length > 0 && allTargetStories.length <= MAX_SCOPED_PAGES) {
+      const pages = allTargetStories.map((s) => `stories/${s}.html`).join(',');
       fast.push(`node scripts/test-browser-smoke.mjs --only ${pages}`);
     }
   }
@@ -358,14 +382,19 @@ export function affectedChecks(summary, { figureTestsByModule = new Map() } = {}
 }
 
 /**
- * Build per-figure manual review paths (#637 item #4).
+ * Build per-figure manual review paths (#637 item #4), covering both widgets
+ * modified in content/story JSON and widgets hosted by changed figure/renderer files.
  */
 export function manualReviewPaths(summary, { previewBase = '' } = {}) {
   const base = previewBase ? previewBase.replace(/\/+$/, '') : '';
   const items = [];
+  const seen = new Set();
 
   const emit = (pageRel, ownerTitle, widget) => {
     if (widget.status === 'removed') return;
+    const key = `${pageRel}#${widget.sectionId}::${widget.widgetId}`;
+    if (seen.has(key)) return;
+    seen.add(key);
     const pathWithAnchor = `${pageRel}#${widget.sectionId}`;
     const previewUrl = base ? `${base}/${pathWithAnchor}` : `./${pathWithAnchor}`;
     items.push({
@@ -376,6 +405,7 @@ export function manualReviewPaths(summary, { previewBase = '' } = {}) {
       slug: widget.slug,
       figure: widget.figure,
       status: widget.status,
+      ...(widget.via ? { via: widget.via } : {}),
       previewUrl,
       steps: [
         'Initial state: readable labels, no premature answer reveal, zero overflow.',
@@ -393,6 +423,21 @@ export function manualReviewPaths(summary, { previewBase = '' } = {}) {
   for (const s of summary.storyDiffs) {
     if (!s.authored) continue;
     for (const w of s.changedWidgets) emit(`stories/${s.slug}.html`, s.title, w);
+  }
+  const MAX_INDIRECT_REVIEWS = 15;
+  const indirect = summary.affectedInstances || [];
+  if (indirect.length <= MAX_INDIRECT_REVIEWS) {
+    for (const inst of indirect) {
+      const pageRel = inst.kind === 'story' ? `stories/${inst.slug}.html` : `${inst.slug}.html`;
+      emit(pageRel, inst.title || inst.slug, {
+        widgetId: inst.widgetId,
+        slug: inst.widgetSlug || null,
+        figure: inst.figure || null,
+        sectionId: inst.sectionId,
+        status: 'affected',
+        via: inst.via,
+      });
+    }
   }
 
   return items;
@@ -545,6 +590,11 @@ export function formatMarkdown(summary, { rangeLabel = '', previewBase = '', fig
       lines.push(`- Widget registry (${bySlug.size} slug(s), ${summary.buckets.widgets.length} file(s)): ${rendered}`);
     }
     if (summary.buckets.sharedShell.length) lines.push(`- Shared shell / CSS / JS / app: ${summary.buckets.sharedShell.map((f) => `\`${f}\``).join(', ')}`);
+    const indirect = summary.affectedInstances || [];
+    if (indirect.length) {
+      const pages = [...new Set(indirect.map((i) => (i.kind === 'story' ? `stories/${i.slug}.html` : `${i.slug}.html`)))].sort();
+      lines.push(`- Affected pages via changed figures/widgets (${pages.length}): ${pages.slice(0, 15).map((p) => `\`${p}\``).join(', ')}${pages.length > 15 ? ` (+${pages.length - 15} more)` : ''}`);
+    }
     lines.push('');
   }
 
@@ -552,7 +602,8 @@ export function formatMarkdown(summary, { rangeLabel = '', previewBase = '', fig
   if (reviewItems.length) {
     lines.push('### Manual review paths');
     for (const item of reviewItems) {
-      lines.push(`- **\`${item.widgetId}\`** (${item.status}) — preview \`${item.previewUrl}\``);
+      const via = item.via ? ` via \`${item.via}\`` : '';
+      lines.push(`- **\`${item.widgetId}\`** (${item.status}${via}) — preview \`${item.previewUrl}\``);
       for (const step of item.steps) lines.push(`  - [ ] ${step}`);
     }
     lines.push('');

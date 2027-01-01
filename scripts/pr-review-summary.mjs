@@ -22,6 +22,7 @@ import {
   formatMarkdown,
   manualReviewPaths,
 } from './lib/pr-review-summary.mjs';
+import { storySlugs, topicSlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const defaultRepoRoot = resolve(dirname(__filename), '..');
@@ -61,6 +62,122 @@ export function buildFigureTestMap(repoRoot) {
     }
   }
   return map;
+}
+
+/**
+ * Resolve changed `js/figures/*.mjs` modules and `widgets/<slug>/*` renderers
+ * back to the topic and story widget instances that host them.
+ */
+export function resolveAffectedInstances(repoRoot, buckets) {
+  if (!buckets.figures.length && !buckets.widgets.length) return [];
+
+  // 1. Transitive import closure over js/figures/*.mjs (file -> triggering changed file)
+  const affectedFigFiles = new Map();
+  for (const fig of buckets.figures) affectedFigFiles.set(fig, fig);
+
+  const figDir = join(repoRoot, 'js', 'figures');
+  if (affectedFigFiles.size && existsSync(figDir)) {
+    const figSources = new Map();
+    for (const f of readdirSync(figDir).filter((n) => n.endsWith('.mjs'))) {
+      figSources.set(`js/figures/${f}`, readFileSync(join(figDir, f), 'utf8'));
+    }
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const [rel, src] of figSources) {
+        if (affectedFigFiles.has(rel)) continue;
+        for (const m of src.matchAll(/from\s+['"]\.\/([a-z0-9-]+\.mjs)['"]/g)) {
+          const dep = `js/figures/${m[1]}`;
+          if (affectedFigFiles.has(dep)) {
+            affectedFigFiles.set(rel, affectedFigFiles.get(dep));
+            grew = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  const affectedFigNames = new Map();
+  for (const [rel, via] of affectedFigFiles) {
+    const name = rel.slice('js/figures/'.length, -'.mjs'.length);
+    affectedFigNames.set(name, via);
+  }
+
+  // 2. Map changed widgets/<slug>/* AND widget renderers referencing affected figures -> via
+  const affectedWidgetSlugs = new Map();
+  for (const wPath of buckets.widgets) {
+    const slug = wPath.split('/')[1];
+    if (slug && !affectedWidgetSlugs.has(slug)) affectedWidgetSlugs.set(slug, wPath);
+  }
+  const widgetsDir = join(repoRoot, 'widgets');
+  if (affectedFigFiles.size && existsSync(widgetsDir)) {
+    for (const d of readdirSync(widgetsDir, { withFileTypes: true })) {
+      if (!d.isDirectory() || affectedWidgetSlugs.has(d.name)) continue;
+      const idx = join(widgetsDir, d.name, 'index.mjs');
+      if (!existsSync(idx)) continue;
+      const src = readFileSync(idx, 'utf8');
+      for (const m of src.matchAll(/js\/figures\/([a-z0-9-]+\.mjs)/g)) {
+        const dep = `js/figures/${m[1]}`;
+        if (affectedFigFiles.has(dep)) {
+          affectedWidgetSlugs.set(d.name, affectedFigFiles.get(dep));
+          break;
+        }
+      }
+      if (affectedWidgetSlugs.has(d.name)) continue;
+      for (const m of src.matchAll(/data-figure=["']([a-z0-9-]+)["']/g)) {
+        if (affectedFigNames.has(m[1])) {
+          affectedWidgetSlugs.set(d.name, affectedFigNames.get(m[1]));
+          break;
+        }
+      }
+    }
+  }
+
+  if (!affectedWidgetSlugs.size && !affectedFigNames.size) return [];
+
+  // 3. Walk topic and story docs to locate matching widget instances
+  const instances = [];
+  const scanDoc = (kind, slug, doc) => {
+    if (!doc || !Array.isArray(doc.sections)) return;
+    for (const sec of doc.sections) {
+      for (const b of sec.blocks || []) {
+        if (!b || b.type !== 'widget') continue;
+        const p = b.params || {};
+        const figName = typeof p.figure === 'string' && p.figure
+          ? p.figure
+          : (JSON.stringify(p).match(/data-figure=\\?"([a-z0-9-]+)\\?"/) || [])[1] || null;
+        const via = (b.slug && affectedWidgetSlugs.get(b.slug))
+          || (figName && affectedFigNames.get(figName))
+          || null;
+        if (!via) continue;
+        const widgetId = String(p.widgetId || b.id || `${b.slug || 'widget'}@${sec.id}`);
+        instances.push({
+          kind,
+          slug,
+          title: doc.title || slug,
+          sectionId: sec.id,
+          widgetId,
+          widgetSlug: b.slug || null,
+          figure: figName,
+          via,
+        });
+      }
+    }
+  };
+
+  if (existsSync(join(repoRoot, 'content'))) {
+    for (const slug of topicSlugs(repoRoot)) {
+      const doc = readJsonAtRef(repoRoot, null, `content/${slug}.json`);
+      scanDoc('topic', slug, doc);
+    }
+  }
+  for (const slug of storySlugs(repoRoot)) {
+    const doc = readJsonAtRef(repoRoot, null, `stories/${slug}.json`);
+    scanDoc('story', slug, doc);
+  }
+
+  return instances;
 }
 
 /** Build a structured summary for a git diff range or working tree in `repoRoot`. */
@@ -117,6 +234,8 @@ export function summarizeRepoDiff(repoRoot, { base = null, head = null, workingT
     })
     .filter((c) => c.changes.length > 0);
 
+  const affectedInstances = resolveAffectedInstances(repoRoot, buckets);
+
   return {
     rangeLabel,
     totalFiles: changedFiles.length,
@@ -126,6 +245,7 @@ export function summarizeRepoDiff(repoRoot, { base = null, head = null, workingT
     storyDiffs,
     quizDiffs,
     conceptDiffs,
+    affectedInstances,
   };
 }
 

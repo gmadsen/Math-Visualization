@@ -244,6 +244,49 @@ test('CLI summarizes a git fixture repo accurately in both JSON and Markdown mod
     assert.match(mdOut, /## PR review summary/);
     assert.match(mdOut, /w-alpha/);
     assert.match(mdOut, /Regenerated-only topic files \(1\)/);
+
+    // Commit 3: standalone fenced raw block inserted by upsertFencedBlock (regenerated-only!)
+    topicB.sections[0].blocks.push({
+      type: 'raw',
+      html: '<!-- backlinks-auto-begin -->\n<aside class="related">Used in Alpha</aside>\n<!-- backlinks-auto-end -->',
+    });
+    writeFileSync(join(root, 'content', 'beta.json'), JSON.stringify(topicB, null, 2));
+    runGit(['add', '-A']);
+    runGit(['commit', '-m', 'add standalone backlinks raw block']);
+
+    const standaloneRes = JSON.parse(execFileSync(process.execPath, [cliPath, '--base', 'HEAD~1', '--head', 'HEAD', '--json'], {
+      env: { ...process.env, MV_REPO_ROOT: root },
+      encoding: 'utf8',
+    }));
+    assert.equal(standaloneRes.topicDiffs.find((t) => t.slug === 'beta').authored, false,
+      'standalone generated-only raw block must not be classified as authored');
+    assert.equal(standaloneRes.topicDiffs.find((t) => t.slug === 'beta').sections[0].authored, false);
+
+    // Commit 4: figure-only change (no content/*.json edited) resolves back to hosting topic & widget review path
+    mkdirSync(join(root, 'js', 'figures'), { recursive: true });
+    mkdirSync(join(root, 'widgets', 'alpha-fig'), { recursive: true });
+    writeFileSync(join(root, 'js', 'figures', 'alpha-fig-scene.mjs'), 'export const x = 1;\n');
+    writeFileSync(join(root, 'js', 'figures', 'alpha-fig.mjs'), "import { x } from './alpha-fig-scene.mjs';\nexport { x };\n");
+    writeFileSync(join(root, 'widgets', 'alpha-fig', 'index.mjs'), "import '../../js/figures/alpha-fig-scene.mjs';\nexport const renderMarkup = () => '<div data-figure=\"alpha-fig\"></div>';\n");
+    runGit(['add', '-A']);
+    runGit(['commit', '-m', 'add figure module']);
+
+    writeFileSync(join(root, 'js', 'figures', 'alpha-fig-scene.mjs'), 'export const x = 2;\n');
+    runGit(['add', '-A']);
+    runGit(['commit', '-m', 'tweak figure scene only']);
+
+    const figOnlyRes = JSON.parse(execFileSync(process.execPath, [cliPath, '--base', 'HEAD~1', '--head', 'HEAD', '--json'], {
+      env: { ...process.env, MV_REPO_ROOT: root },
+      encoding: 'utf8',
+    }));
+    assert.equal(figOnlyRes.topicDiffs.length, 0);
+    assert.equal(figOnlyRes.affectedInstances.length, 1);
+    assert.equal(figOnlyRes.affectedInstances[0].slug, 'alpha');
+    assert.equal(figOnlyRes.affectedInstances[0].widgetId, 'w-alpha');
+    assert.ok(figOnlyRes.checks.fast.includes('node scripts/test-browser-smoke.mjs --only alpha'),
+      'figure-only change must emit page-level smoke test for hosting topic');
+    assert.equal(figOnlyRes.reviewPaths.length, 1);
+    assert.equal(figOnlyRes.reviewPaths[0].previewUrl, './alpha.html#s1');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
