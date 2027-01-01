@@ -5,48 +5,58 @@
       "title": "Functions of bounded variation",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A step function has the values $0,3,1,4,0$ one after another. What is its variation?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "$3+2+3+4$."
+        },
+        {
           "type": "mcq",
-          "q": "Which condition characterizes $u\\in\\mathrm{BV}(\\Omega)$?",
+          "q": "$u(x)=\\sin x$ on the interval from $0$ to $2\\pi$. What is its variation?",
           "choices": [
-            "$u\\in L^1(\\Omega)$ and $u$ is differentiable almost everywhere with $\\nabla u\\in L^1$.",
-            "$u\\in L^1(\\Omega)$ and the distributional gradient $Du$ is a finite vector-valued Radon measure on $\\Omega$.",
-            "$u$ is continuous on $\\Omega$ with bounded oscillation on every compact subinterval.",
-            "$u\\in W^{1,1}(\\Omega)$ — every $\\mathrm{BV}$ function lies in the Sobolev space $W^{1,1}$."
-          ],
-          "answer": 1,
-          "hint": "Test each definition on two examples: one jump, as in the Heaviside function on $(-1,1)$, and infinitely many jumps whose sizes add up to $\\infty$. The first should be accepted and the second refused.",
-          "explain": "BV consists of the $L^1$ functions whose distributional derivative is a finite Radon measure. Being differentiable almost everywhere with $\\nabla u\\in L^1$ is not enough, because the pointwise derivative does not see jumps: a step function on $(0,1)$ with infinitely many jumps, of sizes $1,-\\frac12,\\frac13,-\\frac14,\\dots$, has $u'=0$ almost everywhere but infinite total variation. Continuity is neither needed nor enough: a step function is in BV, and $x\\sin(1/x)$ on $(0,1)$ is continuous and bounded but not in BV. BV is not contained in $W^{1,1}$ either. The inclusion $W^{1,1}\\subset\\mathrm{BV}$ is strict: on $(-1,1)$ the Heaviside function lies in BV but not in $W^{1,1}$."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select all true statements about the BV decomposition $Du = \\nabla u\\,\\mathcal{L}^n + (u^+ - u^-)\\nu_u\\,\\mathcal{H}^{n-1}\\restriction J_u + D^c u$.",
-          "choices": [
-            "The first term is absolutely continuous w.r.t. Lebesgue measure; $\\nabla u\\in L^1$ is the classical gradient.",
-            "The second term is concentrated on the rectifiable jump set $J_u$ and carries the measure-theoretic two-sided traces $u^\\pm$ and unit normal $\\nu_u$.",
-            "The Cantor part $D^c u$ is singular w.r.t. Lebesgue measure but vanishes on every $\\mathcal{H}^{n-1}$-finite set.",
-            "If $u\\in W^{1,1}$, only the absolutely continuous term is present: jump and Cantor pieces both vanish."
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "hint": "Each term is supported on a different geometric object: full-dimensional ($\\mathcal{L}^n$), codimension-1 ($\\mathcal{H}^{n-1}\\restriction J_u$), or invisible to both. Test each choice against that classification.",
-          "explain": "All four are correct. The descriptions of the three terms restate the canonical Lebesgue decomposition of $Du$ relative to $\\mathcal{L}^n$ and $\\mathcal{H}^{n-1}\\restriction J_u$. The last statement characterizes $W^{1,1}$ inside BV: the gradient measure is absolutely continuous, so $D^j u = D^c u = 0$. The Cantor function is the textbook BV-but-not-$W^{1,1}$ example: $\\nabla u\\equiv 0$ a.e., $J_u=\\emptyset$, all variation in $D^c u$."
-        },
-        {
-          "type": "spot-the-error",
-          "q": "Find the error in this attempted proof: 'Suppose $u\\in\\mathrm{BV}((0,1))$ has $u'(x)=0$ at almost every $x$. The density of $Du$ is $u'$, so $Du=0$. So $u$ has zero distributional derivative and agrees almost everywhere with a constant.'",
-          "steps": [
-            "Since $u\\in\\mathrm{BV}((0,1))$, $Du$ is a finite measure, and $Du=D^a u+D^s u$, where $D^a u$ is absolutely continuous and $D^s u$ is singular with respect to Lebesgue measure.",
-            "The density of $D^a u$ is the pointwise derivative $u'$, which exists almost everywhere, so $D^a u=0$.",
-            "Since $u'=0$ almost everywhere, $Du=0$ as a measure.",
-            "A function on an interval whose distributional derivative is $0$ agrees almost everywhere with a constant, so $u$ does."
+            "$0$",
+            "$2$",
+            "$4$",
+            "$2\\pi$"
           ],
           "answer": 2,
-          "hint": "Try the argument on the Cantor function, or on a single jump. Which step treats one part of $Du$ as if it were all of it?",
-          "explain": "Step 3 is the error. The pointwise derivative gives only the absolutely continuous part $D^a u$. The singular part $D^s u$, made of jumps and the Cantor part, can still be nonzero. The Cantor function has $u'=0$ almost everywhere, but $|Du|((0,1))=1$ and it is not constant. A step function is a simpler example. Step 4 is a true statement: if the whole of $Du$ is $0$, then $u$ is constant almost everywhere."
+          "explain": "Up by $1$, down by $2$, up by $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function has an infinite variation on $(0,1)$?",
+          "choices": [
+            "$\\sin\\frac1x$",
+            "$x^2$",
+            "A function with one jump",
+            "$\\sqrt x$"
+          ],
+          "answer": 0,
+          "explain": "It goes between $-1$ and $1$ infinitely often."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$u_k(x)=\\frac1k\\sin(k^2x)$ on $(0,2\\pi)$. What happens for $k\\to\\infty$?",
+          "choices": [
+            "$u_k$ has no limit",
+            "$u_k\\to0$, and the variation tends to $0$",
+            "$u_k\\to1$",
+            "$u_k\\to0$, but the variation tends to infinity"
+          ],
+          "answer": 3,
+          "explain": "There are $k^2$ waves, and each has the variation $\\frac4k$.",
+          "hint": "How many waves are there, and how high are they?"
+        },
+        {
+          "type": "numeric",
+          "q": "In the plane $u$ is $5$ inside a disk of radius $1$ and $0$ outside. What is its total variation divided by $\\pi$?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "The height of the jump times the length of the circle: $5\\cdot2\\pi$.",
+          "hint": "Multiply the jump by the length of the circle."
         }
       ]
     },
@@ -54,49 +64,58 @@
       "title": "Sets of finite perimeter and reduced boundary",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $E\\subset\\mathbb{R}^n$ be a bounded set with smooth boundary. Which of the following holds?",
-          "choices": [
-            "$P(E)=\\mathcal{H}^{n-1}(\\partial E)$, with $\\partial^*E=\\partial E$ exactly.",
-            "$P(E)=\\mathcal{H}^n(\\partial E)$ — the perimeter is an $n$-dimensional measure.",
-            "$P(E)=\\infty$, since smooth boundaries have non-rectifiable conormal data.",
-            "$P(E)=|E|$ — perimeter equals Lebesgue measure for smooth sets."
-          ],
-          "answer": 0,
-          "hint": "Smooth boundaries are nice in two ways at once: every point has a classical normal, and the boundary is a hypersurface. For each choice, ask which of those two facts it would have to violate, then check the dimensionality claim against the divergence theorem $|D\\chi_E|(\\mathbb{R}^n) = \\int_{\\partial E} 1\\,d\\mathcal{H}^?$.",
-          "explain": "For smooth $\\partial E$, the divergence theorem gives $|D\\chi_E|(\\mathbb{R}^n)=\\mathcal{H}^{n-1}(\\partial E)$, and the reduced boundary equals the topological boundary because the measure-theoretic normal exists everywhere. $\\mathcal{H}^n(\\partial E)$ has the wrong dimension — perimeter is $(n-1)$-dimensional, not $n$. Smooth boundaries are rectifiable, so the perimeter is not infinite for that reason. Perimeter and Lebesgue measure are different objects on different spaces."
+          "type": "numeric",
+          "q": "What is the perimeter of a square with side $3$?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "The usual length of the border."
         },
         {
-          "type": "matching",
-          "q": "Match each set on the left to the geometric description of its perimeter on the right.",
-          "left": [
-            "Open square $(0,1)^2 \\subset\\mathbb{R}^2$",
-            "Open disk $B_1(0)\\subset\\mathbb{R}^2$",
-            "Koch snowflake (limit of $k\\to\\infty$ refinements)",
-            "Half-space $\\{x_1>0\\}\\subset\\mathbb{R}^n$ intersected with a ball $B_R$"
+          "type": "mcq",
+          "q": "We add the points of a line to a disk. How does the perimeter change?",
+          "choices": [
+            "It becomes infinite",
+            "It does not change",
+            "It grows by the length of the line inside the picture",
+            "It becomes $0$"
           ],
-          "right": [
-            "$P=\\infty$: not of finite perimeter, $\\partial^*E$ is undefined as a $(n-1)$-rectifiable set.",
-            "$P = 2\\pi$, $\\partial^*E = \\partial B_1$ is the entire smooth circle.",
-            "$P$ equals the surface area of the slab cross-section: $\\mathcal{H}^{n-1}$ of the disk in $\\{x_1=0\\}\\cap B_R$ plus the spherical-cap pieces.",
-            "$P = 4$, $\\partial^*E$ is the four open edges; the four corners are $\\mathcal{H}^1$-null and drop out."
-          ],
-          "answer": [
-            2,
-            1,
-            3,
-            0
-          ],
-          "hint": "For each set on the left, ask two questions: (a) is its boundary fractal — that is, does the pre-fractal perimeter sequence diverge? (b) if not, which points along its boundary fail to admit a measure-theoretic normal? The answers determine whether $P$ is finite and whether $\\partial^*E$ equals the topological boundary, smooth or corner-y.",
-          "explain": "Square has $P=4$ and the four corners are codimension-2 (a finite point set in $\\mathbb{R}^2$ is $\\mathcal{H}^1$-null). Smooth disk, $P=2\\pi$, $\\partial^*E = \\partial B_1$. Koch limit has $P=\\infty$ — finite-perimeter sets explicitly exclude such fractals. Half-space ∩ ball has piecewise-smooth boundary, every smooth piece contributes its $\\mathcal{H}^{n-1}$-measure to $P$."
+          "answer": 1,
+          "explain": "The line has the area $0$, so $\\chi_E$ is the same function for all integrals."
         },
+        {
+          "type": "mcq",
+          "q": "Sets $E_k$ approach $E$, and the area in between tends to $0$. What can we say?",
+          "choices": [
+            "$P(E)=\\lim P(E_k)$ always",
+            "$P(E)\\le\\liminf P(E_k)$",
+            "Nothing at all",
+            "$P(E)\\ge\\liminf P(E_k)$ always"
+          ],
+          "answer": 1,
+          "explain": "The perimeter can only jump down, as with the stairs."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "What is $P(E)$ for the unit square $E=(0,1)^2\\subset\\mathbb{R}^2$? (Use the GMT convention $P(E)=|D\\chi_E|(\\mathbb{R}^2)=\\mathcal{H}^1(\\partial^*E)$.)",
-          "answer": 4,
-          "tol": 0.001,
-          "hint": "$\\partial^*E$ excludes the points where the measure-theoretic normal fails to exist. For the unit square, identify those points and ask whether they have positive $\\mathcal{H}^1$-measure. Then $P(E) = \\mathcal{H}^1(\\partial^*E)$.",
-          "explain": "$\\partial^*E$ is the four open edges (corners are excluded since the measure-theoretic normal fails to exist at a corner — the limit $\\lim_r D\\chi_E(B_r)/|D\\chi_E|(B_r)$ doesn't exist there). Each edge has $\\mathcal{H}^1$-length $1$, total $4$. The corners are $\\mathcal{H}^1$-null, so $P(E)=\\mathcal{H}^1(\\partial^*E)=4$ matches the elementary perimeter."
+          "q": "What is the limit of the perimeters of the regions below the stairs, minus the perimeter of the triangle (rounded to two places)?",
+          "answer": 0.59,
+          "tol": 0.006,
+          "explain": "$2-\\sqrt2\\approx0.586$. The two straight sides are the same.",
+          "hint": "Compare only the stairs with the diagonal."
+        },
+        {
+          "type": "mcq",
+          "q": "Which points of a square belong to its reduced boundary?",
+          "choices": [
+            "No point",
+            "Only the corners",
+            "All points of the square",
+            "All points of the sides without the four corners"
+          ],
+          "answer": 3,
+          "explain": "At a corner the square does not look like a half-plane, however far we zoom in.",
+          "hint": "Where does the square look like a half-plane?"
         }
       ]
     },
@@ -104,52 +123,58 @@
       "title": "Rectifiable sets and Hausdorff measure",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Five straight lines start at a point. What is the density of their union there?",
+          "answer": 2.5,
+          "tol": 0.001,
+          "explain": "The length in the disk is $5r$, and we divide by $2r$."
+        },
+        {
           "type": "mcq",
-          "q": "$S\\subset\\mathbb{R}^n$ is countably $k$-rectifiable iff:",
+          "q": "Which set is not rectifiable of dimension $1$?",
           "choices": [
-            "$S$ is a smooth $k$-submanifold of $\\mathbb{R}^n$ (away from a measure-zero singular set).",
-            "$\\mathcal{H}^k$-almost all of $S$ is contained in a countable union of Lipschitz images $f_j(A_j)$ with $A_j\\subset\\mathbb{R}^k$.",
-            "$S$ has Hausdorff dimension exactly $k$.",
-            "$S$ is the topological boundary of a set of finite perimeter."
+            "The dust with four corners",
+            "The graph of $|x|$",
+            "A circle",
+            "Countably many segments"
           ],
-          "answer": 1,
-          "hint": "For each choice, ask: does it admit corners? Does it admit countably many smooth pieces? The 4-corner Cantor set in §3's widget has $\\dim_H = 1$ exactly but is purely unrectifiable — which choice would mistakenly call it $1$-rectifiable?",
-          "explain": "Lipschitz is the right regularity: Rademacher's theorem gives differentiability a.e., enough for the area formula and approximate tangent planes. Asking for a smooth submanifold is too restrictive: rectifiable sets need not be smooth manifolds anywhere — corners are allowed. Hausdorff dimension $k$ is necessary but not sufficient: purely unrectifiable sets like the 4-corner Cantor set have dimension exactly $1$. The boundary of a set of finite perimeter is one example, not the definition."
+          "answer": 0,
+          "explain": "It meets every smooth curve only in a set of length $0$."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps in proving that the reduced boundary $\\partial^*E$ of a finite-perimeter set $E$ is countably $(n-1)$-rectifiable (De Giorgi's structure theorem).",
-          "items": [
-            "Conclude that $\\partial^*E$ is countably $(n-1)$-rectifiable, with $|D\\chi_E|=\\mathcal{H}^{n-1}\\restriction\\partial^*E$.",
-            "At each $x\\in\\partial^*E$, use the existence of $\\nu_E(x)$ to perform a blow-up: $E_r=(E-x)/r$ converges to a half-space with normal $\\nu_E(x)$.",
-            "Cover $\\partial^*E$ by countably many Lipschitz graphs over hyperplanes orthogonal to $\\nu_E$, using the half-space blow-up locally.",
-            "Recall $\\partial^*E$ is the set of $x$ where $\\nu_E(x)=\\lim_r D\\chi_E(B_r)/|D\\chi_E|(B_r)\\in S^{n-1}$ exists."
+          "type": "mcq",
+          "q": "What does a rectifiable set of finite length look like at almost every point, if we zoom in?",
+          "choices": [
+            "Like a dust",
+            "Like a corner",
+            "Like a line",
+            "Like a disk"
           ],
-          "answer": [
-            3,
-            1,
-            2,
-            0
-          ],
-          "hint": "Each step depends on the previous one's output. Start from definitions, do the local analysis (blow-up to flat models), then assemble globally.",
-          "explain": "The proof outline: (1) Define $\\partial^*E$. (2) Blow-up at each point produces a half-space — local flatness in a measure-theoretic sense. (3) Lipschitz-graph local cover follows from the half-space blow-up plus a quantitative density argument (Whitney-type). (4) Conclusion: rectifiability + $|D\\chi_E|=\\mathcal{H}^{n-1}\\restriction\\partial^*E$ falls out from the local cover. Skipping any step breaks the chain — e.g. without blow-up there's no candidate tangent hyperplane to graph over."
+          "answer": 2,
+          "explain": "It has an approximate tangent, and the density is $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How long is the shadow of the dust on a horizontal line after $5$ steps, if the square has side $1$? Give it in the form $\\frac1m$ and enter $m$.",
+          "answer": 32,
+          "tol": 0.001,
+          "explain": "In each step two of four columns remain, so the length is halved.",
+          "hint": "What happens to the length in one step?"
         },
         {
-          "type": "multi-select",
-          "q": "Select all sets that are countably $1$-rectifiable in $\\mathbb{R}^2$.",
+          "type": "mcq",
+          "q": "A set of finite positive length has a shadow of length $0$ in almost every direction. What follows?",
           "choices": [
-            "The unit circle $\\{x^2+y^2=1\\}$.",
-            "A Lipschitz curve (the image of a Lipschitz $f:[0,1]\\to\\mathbb{R}^2$).",
-            "The 4-corner Cantor set in $[0,1]^2$ at depth-$\\infty$ limit.",
-            "A smooth curve plus a Lipschitz curve."
+            "It is a segment",
+            "Its length is $0$",
+            "It contains no rectifiable part of positive length",
+            "It is a circle"
           ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "hint": "Apply the §3 page test: a set is countably $1$-rectifiable iff its $1$-density equals $1$ a.e. (equivalently, projects to positive measure on a non-null set of lines). For each choice, decide whether the set passes — without assuming any particular cardinality of yes/no answers.",
-          "explain": "The circle and the Lipschitz curve are both Lipschitz images of $[0,1]$. A smooth curve plus a Lipschitz curve is a finite union of rectifiable sets, so rectifiable. The 4-corner Cantor set has $\\mathcal{H}^1$-measure positive and finite (Hausdorff dimension exactly $1$), but is purely $1$-unrectifiable — the Besicovitch projection theorem says it projects to Lebesgue-null on almost every line, which is incompatible with being a countable Lipschitz image of $\\mathbb{R}^1$."
+          "answer": 2,
+          "explain": "A rectifiable part of positive length would have a positive shadow in almost every direction.",
+          "hint": "What shadow does a small piece of a curve have?"
         }
       ]
     },
@@ -157,42 +182,58 @@
       "title": "Area and coarea formulas",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The area formula for Lipschitz $f:\\mathbb{R}^k\\to\\mathbb{R}^n$ ($k\\le n$) and Borel $A\\subset\\mathbb{R}^k$ is:",
-          "choices": [
-            "$\\int_A J_f\\,d\\mathcal{L}^k = \\mathcal{H}^k(f(A))$ — always, with no multiplicity correction.",
-            "$\\int_A J_f\\,d\\mathcal{L}^k = \\int_{\\mathbb{R}^n}\\mathcal{H}^0(A\\cap f^{-1}(y))\\,d\\mathcal{H}^k(y)$.",
-            "$\\int_A f\\,d\\mathcal{L}^k = \\int_{\\mathbb{R}^n} J_f\\,d\\mathcal{H}^k$ — symmetric in $f$ and $J_f$.",
-            "$\\int_A J_f^2\\,d\\mathcal{L}^k = \\mathcal{H}^k(f(A))^2$ — squared Jacobian gives squared image measure."
-          ],
-          "answer": 1,
-          "hint": "The area formula has to handle non-injective $f$ — for example $f(x)=x^2$ on $[-1,1]$, where every $y\\in(0,1]$ has two preimages. For each choice, ask: would the equation hold for that example? Cross-check by setting $f$ injective and seeing which choice degenerates to the classical change-of-variables.",
-          "explain": "$\\mathcal{H}^0$ is counting measure: $\\mathcal{H}^0(A\\cap f^{-1}(y))$ is the cardinality of the preimage. When $f$ is injective this is $\\chi_{f(A)}(y)$ and the area formula reduces to $\\int_A J_f = \\mathcal{H}^k(f(A))$ , the formula without a multiplicity correction. For non-injective $f$, multiplicity matters and is exactly the counting correction. The formula symmetric in $f$ and $J_f$ and the one with squares are not the area formula — they are invented identities."
+          "type": "numeric",
+          "q": "$f(x,y)=3x$ on a square with side $1$. What is the integral of the lengths of its lines of equal height?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The steepness is $3$ and the area is $1$."
         },
         {
-          "type": "multi-select",
-          "q": "Select all true consequences of the coarea formula $\\int_\\Omega g\\,J_u\\,d\\mathcal{L}^n = \\int_{\\mathbb{R}^m}\\int_{u^{-1}(y)} g\\,d\\mathcal{H}^{n-m}\\,d\\mathcal{L}^m(y)$.",
+          "type": "mcq",
+          "q": "Two lines of the heights $t$ and $t+\\varepsilon$ are very close to each other at some place. What does it mean?",
           "choices": [
-            "For Lipschitz $u:\\mathbb{R}^n\\to\\mathbb{R}$, $\\int_\\Omega|\\nabla u|\\,dx = \\int_{-\\infty}^\\infty\\mathcal{H}^{n-1}(\\Omega\\cap u^{-1}(t))\\,dt$.",
-            "For $\\mathcal{L}^m$-almost every $y\\in\\mathbb{R}^m$, the level set $u^{-1}(y)$ is $(n-m)$-rectifiable.",
-            "If $u\\in\\mathrm{BV}(\\Omega)$, then $|Du|(\\Omega) = \\int_{-\\infty}^\\infty|D\\chi_{\\{u>t\\}}|(\\Omega)\\,dt$ — total variation as integrated superlevel-perimeter.",
-            "For every $y\\in\\mathbb{R}^m$, the level set $u^{-1}(y)$ is a smooth $(n-m)$-manifold."
+            "The function is steep there",
+            "The function is flat there",
+            "The function has a jump",
+            "The line is long"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "For each choice, ask: is the claim asserted for *almost every* level value, or for *every* level value? Critical values of $u$ form a Lebesgue-null set on which level-set regularity can fail — one choice forgets that exception.",
-          "explain": "The formula for a real-valued Lipschitz $u$ is the special case $m=1$, $g=1$. Rectifiability of almost every level set is the conclusion (a Sard-style statement) needed to integrate $\\mathcal{H}^{n-m}$ over the level set. The formula for $|Du|(\\Omega)$ is the BV upgrade extending the smooth coarea identity to BV-superlevel sets — the operational core of GMT. Smoothness for every $y$ is wrong: the level set is rectifiable a.e., not smooth at every value. Critical values of $u$ form a Lebesgue-null exceptional set."
+          "answer": 0,
+          "explain": "The distance is about $\\varepsilon/|\\nabla f|$."
         },
+        {
+          "type": "mcq",
+          "q": "A parametrization of a circle runs around twice. What does the area formula give?",
+          "choices": [
+            "The length of the circle",
+            "$0$",
+            "Half of the length",
+            "Twice the length of the circle"
+          ],
+          "answer": 3,
+          "explain": "Each point is counted as often as it is reached."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "For $u(x,y) = x^2 + y^2$ on $\\mathbb{R}^2$ and the disk $\\Omega=B_1(0)$, the coarea formula gives $\\int_\\Omega|\\nabla u|\\,dx\\,dy = \\int_0^1 \\mathcal{H}^1(\\{u=t\\}\\cap B_1)\\,dt$. Compute the left side; you may use polar coordinates.",
-          "answer": 4.18879,
-          "tol": 0.01,
-          "hint": "Compute $\\nabla u = (\\partial_x u,\\partial_y u)$ and then $|\\nabla u|$. Polar coordinates simplify radial functions; remember the Jacobian for the area element. Cross-check by computing the right-hand side of the coarea identity (level-set lengths integrated against $dt$).",
-          "explain": "$|\\nabla u| = 2\\sqrt{x^2+y^2} = 2r$. So $\\int_{B_1}|\\nabla u| = \\int_0^{2\\pi}\\int_0^1 2r\\cdot r\\,dr\\,d\\theta = 2\\pi\\cdot 2/3 = 4\\pi/3 \\approx 4.189$. Cross-check via right side: $\\{u=t\\}\\cap B_1$ is the circle of radius $\\sqrt{t}$, which lies in $B_1$ for $t\\in[0,1]$. Its $\\mathcal{H}^1$-measure is $2\\pi\\sqrt{t}$. So $\\int_0^1 2\\pi\\sqrt{t}\\,dt = 2\\pi\\cdot 2/3 = 4\\pi/3$ — identity verified."
+          "q": "$f=r$ is the distance from the origin in $\\mathbb R^3$. By the coarea formula the volume of the ball with radius $3$ is $\\int_0^34\\pi t^2dt$. What is it, divided by $\\pi$?",
+          "answer": 36,
+          "tol": 0.001,
+          "explain": "$\\frac43\\cdot27$.",
+          "hint": "The levels are spheres with the area $4\\pi t^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "$u$ is the step function with the values $2,0,2$. For how many points does the line of height $1$ meet its jumps?",
+          "choices": [
+            "$2$",
+            "$4$",
+            "$1$",
+            "$8$"
+          ],
+          "answer": 1,
+          "explain": "For each height between $0$ and $2$ there are $4$ points. So the variation is $2\\cdot4=8$.",
+          "hint": "Go along the function at height $1$ and count."
         }
       ]
     },
@@ -201,53 +242,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The boundary operator $\\partial$ on currents is defined by:",
+          "q": "What is the boundary of $[AB]+[BC]$?",
           "choices": [
-            "$\\langle\\partial T,\\eta\\rangle = \\langle T,d\\eta\\rangle$ — pullback of the exterior derivative onto the current via duality.",
-            "$\\partial T = T\\circ d$ — composition of the exterior derivative with $T$, no sign change.",
-            "$\\partial T(\\omega) = T(\\partial\\omega)$ — the current pre-composes with a 'topological boundary' on forms.",
-            "$\\partial T = -T$ — the boundary is just sign-reversal."
+            "$A+B+C$",
+            "$C-A$",
+            "$B$",
+            "$0$"
           ],
-          "answer": 0,
-          "hint": "$\\partial$ on currents must be the distributional adjoint of *some* operator on forms. Two natural candidates: $d$ (exterior derivative) and a topological-boundary operator on forms (which doesn't really exist). Which adjoint definition makes $\\partial[M]=[\\partial M]$ for an oriented submanifold $M$?",
-          "explain": "$\\langle\\partial T,\\eta\\rangle = \\langle T,d\\eta\\rangle$ is the distributional adjoint of the exterior derivative. For an integration current $[M]$, $\\langle [M],d\\eta\\rangle = \\int_M d\\eta = \\int_{\\partial M}\\eta = \\langle [\\partial M],\\eta\\rangle$, so $\\partial[M]=[\\partial M]$ — Stokes built into the definition. $\\partial T = T\\circ d$ misses the duality role (and the formula even drops the test object). $T(\\partial\\omega)$ is backwards: forms have no boundary to feed in. $\\partial T=-T$ trivially has the wrong dimension."
+          "answer": 1,
+          "explain": "$(B-A)+(C-B)$."
         },
         {
-          "type": "matching",
-          "q": "Match each item on the left to its precise role in the Federer-Fleming compactness theorem on the right.",
-          "left": [
-            "Mass $\\mathbf{M}(T)$",
-            "Boundary mass $\\mathbf{M}(\\partial T)$",
-            "Integral current",
-            "Weak convergence $T_j\\rightharpoonup T$"
-          ],
-          "right": [
-            "$\\langle T_j,\\omega\\rangle\\to\\langle T,\\omega\\rangle$ for every smooth compactly-supported form $\\omega$.",
-            "Locally $\\mathcal{H}^k$-rectifiable carrier with integer-valued multiplicity and $\\mathcal{H}^k$-measurable orientation; the boundary is itself locally rectifiable.",
-            "$\\sup\\{\\langle T,\\omega\\rangle : |\\omega|\\le 1\\}$ — generalizes $\\mathcal{H}^k$-measure for an integration current.",
-            "The mass of $\\partial T$; bounding it is essential for compactness because mass alone is too weak."
-          ],
-          "answer": [
-            3,
-            2,
-            0,
-            1
-          ],
-          "hint": "For each left item, ask what kind of object it is: a sup over forms (size of $T$), a sup over forms applied to $\\partial T$ (size of $\\partial T$), a class of currents (structural), or a topology on currents (structural). Match scalars to scalar descriptions and structures to structural descriptions.",
-          "explain": "Mass is the dual sup over unit-norm forms. Boundary mass is a separate scalar; the compactness theorem requires both bounded uniformly to extract a subsequence. Integral currents are the rectifiable + integer-multiplicity class — small enough to have a coherent boundary calculus, large enough to be closed under weak limits with bounded mass+boundary mass. Weak convergence is pairing-by-pairing convergence, the right topology to make Federer-Fleming work."
+          "type": "numeric",
+          "q": "A segment of length $4$ has the multiplicity $-3$. What is its mass?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "The mass counts $|-3|\\cdot4$."
         },
         {
-          "type": "spot-the-error",
-          "q": "Find the error in this attempted argument: 'Federer-Fleming says any sequence of integral currents with bounded mass admits a weakly convergent subsequence in the integral-current class. So minimizing sequences for Plateau's problem always have integral-current weak limits, and existence is automatic.'",
-          "steps": [
-            "State Federer-Fleming: any sequence of integral currents with bounded mass, supported in a fixed compact set, has a subsequence that converges weakly to an integral current.",
-            "For Plateau, minimizing sequences are bounded in mass (any competitor is an upper bound for the minimum).",
-            "For Plateau, minimizing sequences also have FIXED boundary $\\partial T_j = \\Gamma$, so $\\mathbf{M}(\\partial T_j) = \\mathbf{M}(\\Gamma) < \\infty$ is automatic.",
-            "By Federer-Fleming, extract a weakly convergent subsequence with limit an integral current; weak limit of $\\partial T_j$ is $\\Gamma$ by continuity of $\\partial$, so the limit also has boundary $\\Gamma$. Existence is now mechanical."
+          "type": "mcq",
+          "q": "Which rule defines the boundary of a current?",
+          "choices": [
+            "$\\partial T=0$",
+            "$\\partial T(\\eta)=dT(\\eta)$",
+            "$\\partial T(\\eta)=T(\\eta)$",
+            "$\\partial T(\\eta)=T(d\\eta)$"
+          ],
+          "answer": 3,
+          "explain": "For surfaces this is the theorem of Stokes."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\partial\\partial T=0$?",
+          "choices": [
+            "Because $d(d\\eta)=0$",
+            "Because every current is closed",
+            "Because $T$ has a finite mass",
+            "Because the boundary is empty"
           ],
           "answer": 0,
-          "hint": "Some arguments are *internally* consistent but built on a mis-stated theorem. Read the statement of Federer-Fleming on its own (no Plateau context) and write down its precise hypotheses; then compare against what each step quotes. The original formulation, not the application, is where misquotation hides.",
-          "explain": "Step 1 is wrong as stated: Federer-Fleming needs bounded mass AND bounded boundary mass. A mass bound alone still gives a weakly convergent subsequence, but the limit need not be an integral current. For example, spread $n$ upward segments of length $1/n$, with multiplicity one, evenly over a square. The mass is $1$ and the boundary mass is $2n$. The limit is a current spread over the whole square, not carried by a curve. In Plateau's problem the missing bound is supplied by step 3, since the boundary is fixed, so the conclusion is right."
+          "explain": "$\\partial\\partial T(\\eta)=T(d\\,d\\eta)$.",
+          "hint": "Use the definition twice."
+        },
+        {
+          "type": "mcq",
+          "q": "Two equal disks lie at the distance $\\frac1j$, with opposite orientations. What is the limit of the sum for $j\\to\\infty$?",
+          "choices": [
+            "A disk with the multiplicity $2$",
+            "A disk with the multiplicity $1$",
+            "The current $0$",
+            "There is no limit"
+          ],
+          "answer": 2,
+          "explain": "In the limit both cancel. The mass jumps from two disks to $0$.",
+          "hint": "What do the integrals of a form over both disks give together?"
         }
       ]
     },
@@ -255,54 +305,58 @@
       "title": "Applications: Plateau, minimal surfaces, and Mumford–Shah",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Three sheets of a soap film meet along a curve. What is the angle between two of them, in degrees?",
+          "answer": 120,
+          "tol": 0.001,
+          "explain": "Their three pulls must cancel."
+        },
+        {
           "type": "mcq",
-          "q": "What does Allard's regularity theorem say about minimizers of Plateau's problem?",
+          "q": "Which step gives the existence of a smallest current?",
           "choices": [
-            "Every mass-minimizing integral current is a smooth submanifold everywhere.",
-            "Every mass-minimizing integral current's support is a $C^{1,\\alpha}$-submanifold $\\mathcal{H}^k$-almost everywhere.",
-            "Mass-minimizers exist only when the prescribed boundary $\\Gamma$ is itself smooth.",
-            "Every mass-minimizing current has zero mean curvature classically."
+            "A calculation of all currents",
+            "A physical experiment",
+            "A limit of better and better currents",
+            "The theorem of Pythagoras"
           ],
-          "answer": 1,
-          "hint": "The Simons cone in $\\mathbb{R}^8$ is a mass-minimizer with a *singular* point at the origin. For each choice, ask whether the Simons cone is a counterexample: does the choice survive that one example, or does it over-claim?",
-          "explain": "Allard's theorem: the support of a stationary integral varifold is a $C^{1,\\alpha}$-submanifold off a $\\mathcal{H}^k$-null singular set. Higher regularity (smooth in dimensions $n\\le 7$, with the Simons cone giving the first singular minimizer in $\\mathbb{R}^8$) follows from later results. Smoothness everywhere over-claims: singular sets can occur. Federer-Fleming gives existence regardless of $\\Gamma$ smoothness; Allard handles the regularity conclusion separately. Classical mean curvature isn't even defined at singular points."
+          "answer": 2,
+          "explain": "Bounded families have limits, and the mass can only jump down."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps that take Mumford-Shah image segmentation from problem statement to existence theorem.",
-          "items": [
-            "Apply the SBV compactness theorem (Ambrosio): bounded sequences in SBV with bounded $\\mathcal{H}^{n-1}(J_u)$ have $L^1$-convergent subsequences.",
-            "State the energy $\\mathcal{E}(u,K) = \\int(u-g)^2 + \\alpha\\int_{\\Omega\\setminus K}|\\nabla u|^2 + \\beta\\,\\mathcal{H}^{n-1}(K)$ to minimize over piecewise-smooth $u$ on $\\Omega\\setminus K$ with $K$ a closed singular set.",
-            "Reformulate: take $u\\in\\mathrm{SBV}(\\Omega)$ (BV with no Cantor part), set $K=J_u$, and rewrite the energy purely in terms of the BV decomposition of $u$.",
-            "Verify lower semicontinuity: each of the three energy terms passes to the limit (squared $L^2$ closure for fidelity, $L^2$-weak convergence of $\\nabla u$ for smoothness, lower semicontinuity of $\\mathcal{H}^{n-1}(J_u)$).",
-            "Conclude: a minimizer exists in SBV; recovering a closed-set $K=J_u$ then requires the De Giorgi-Carriero-Leaci density estimates for the singular set."
+          "type": "mcq",
+          "q": "In which $\\mathbb R^n$ do singular places first appear inside smallest currents of dimension $n-1$?",
+          "choices": [
+            "$\\mathbb R^3$",
+            "$\\mathbb R^4$",
+            "$\\mathbb R^7$",
+            "$\\mathbb R^8$"
           ],
-          "answer": [
-            1,
-            2,
-            0,
-            3,
-            4
+          "answer": 3,
+          "explain": "The example is a cone over a product of two spheres."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why can three sheets not meet in an integral current with multiplicity $1$ and no boundary there?",
+          "choices": [
+            "The signs of three sheets at the edge cannot add up to $0$",
+            "Three sheets have no area",
+            "The angle would be $90^\\circ$",
+            "Three sheets are not rectifiable"
           ],
-          "hint": "This is a direct-method argument. The direct method has a fixed skeleton: state energy, reformulate in the right function class, apply compactness, apply lower-semicontinuity, conclude. Identify which of the five items plays each role; the linear order falls out of dependencies.",
-          "explain": "(1) State the energy. (2) Reformulate via SBV — the 'no Cantor part' condition is what makes minimizing sequences relatively compact. (3) Apply SBV compactness to extract a limit. (4) Lower-semicontinuity makes the energy $\\le$ liminf along the subsequence, so the limit minimizes. (5) Conclude existence; the closed-set form requires the density estimate that $\\overline{J_u}\\setminus J_u$ is $\\mathcal{H}^{n-1}$-null. The direct method runs in this exact order."
+          "answer": 0,
+          "explain": "Each sheet gives $+1$ or $-1$ at the edge, and a sum of three odd numbers is odd.",
+          "hint": "Which numbers does the boundary have at the edge?"
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are GMT applications that rely on the BV-perimeter / coarea machinery?",
-          "choices": [
-            "Existence of solutions to Plateau's problem in arbitrary codimension.",
-            "Mumford-Shah image segmentation (existence of piecewise-smooth approximations).",
-            "Cheeger-constant lower bounds on the Laplacian spectral gap via $h(\\Omega)=\\inf P(E)/|E|$.",
-            "Fast-Fourier-transform-based numerical inversion of the Radon transform."
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "For each choice, ask two questions: (i) does formulating the *existence* problem need a function class beyond $W^{1,p}$? (ii) is the operator involved related to perimeter / total variation, or to a different geometric quantity? Both criteria have to bend in the same direction for a problem to belong to GMT.",
-          "explain": "Plateau is the textbook GMT application. Mumford-Shah needs SBV (a BV subclass) for existence. The Cheeger constant is literally a perimeter-volume quotient, lower-bounding the spectral gap of $-\\Delta$ — a GMT-flavored isoperimetric inequality. FFT-based Radon inversion is microlocal/Fourier analysis on $L^2$ — no BV / perimeter content; this is the microlocal-analysis topic, not GMT."
+          "type": "numeric",
+          "q": "Four villages lie at the corners of a square with side $2$. What is the length of the shortest net of roads (rounded to two places)?",
+          "answer": 5.46,
+          "tol": 0.006,
+          "explain": "$2+2\\sqrt3\\approx5.464$.",
+          "hint": "This is the case $h=1$ of the figure."
         }
       ]
     }
