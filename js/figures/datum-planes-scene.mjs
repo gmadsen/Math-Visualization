@@ -171,7 +171,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Let $F$ commute with $T_3$ and have three arrows.', setup: start, check: () => (k !== '3' ? 'take $T_3$.' : !ok() ? '$F$ does not commute with $T_3$.' : many() === 3 || `there are $${many()}$ arrows.`), why: '$e_1\\to e_2$, $e_2\\to e_1$ and $e_3\\to e_4$. All of them stay inside one form.' },
           { goal: 'Let $F$ have an arrow between the two forms, and commute with $T$.', setup: start, check: () => (!cross() ? 'no arrow goes from one form to the other.' : ok() || '$F$ does not commute with $T$.'), why: 'This works with $T_{17}$, because it has the same eigenvalue $-3$ for both forms.' },
-          { goal: 'Do the same with $T_3$.', setup: start, impossible: true, check: () => (k !== '3' ? 'take $T_3$.' : !cross() ? 'no arrow goes from one form to the other.' : '$F$ does not commute with $T_3$.'), why: 'Let $Tv=\\lambda v$. Then $T(Fv)=F(Tv)=\\lambda Fv$. So $F$ sends every eigenvector to an eigenvector with the same eigenvalue, or to $0$.' },
+          { goal: 'Let $F$ have an arrow from one form to the other, and commute with $T_3$.', setup: start, impossible: true, check: () => (k !== '3' ? 'take $T_3$.' : !cross() ? 'no arrow goes from one form to the other.' : '$F$ does not commute with $T_3$.'), why: 'Let $Tv=\\lambda v$. Then $T(Fv)=F(Tv)=\\lambda Fv$. So $F$ sends every eigenvector to an eigenvector with the same eigenvalue, or to $0$.' },
         ],
         onSelect: () => draw(),
       });
