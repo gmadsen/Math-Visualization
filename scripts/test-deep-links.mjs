@@ -79,7 +79,7 @@ test('validateDeepLinks passes on a clean fixture with working redirect files (i
     write('old-alpha.html', '<!doctype html><html><head><script>location.replace("./alpha.html" + location.search + location.hash);</script></head><body><a href="./alpha.html">Alpha</a></body></html>');
     // Runtime fragment migration loaded by alpha.html alongside js/progress.js
     write('js/progress.js', '// progress stub');
-    write('concepts/pages/alpha.js', 'window.__MVConcepts = { migrations: { fragments: { "alpha.html#old-intro": "#intro", "old-alpha.html#legacy-sec": "alpha.html#details", "old-alpha.html#shorthand-intro": "#intro" } } };\n');
+    write('concepts/pages/alpha.js', 'window.__MVConcepts = { migrations: { fragments: { "alpha.html#old-intro": "#intro", "old-alpha.html#legacy-sec": "alpha.html#details", "alpha.html#legacy-sec": "alpha.html#details", "old-alpha.html#shorthand-intro": "#intro", "alpha.html#shorthand-intro": "#intro" } } };\n');
     write('build/pages/alpha.html', '<!doctype html><html><head><script src="./js/progress.js"></script><script src="./concepts/pages/alpha.js"></script></head><body><section id="intro"><a href="#details">More</a></section><section id="details"><a href="./index.html">Home</a></section></body></html>');
     write('index.html', '<!doctype html><html><body>' +
       '<a href="./older-alpha.html#intro">Two-hop moved</a>' +
@@ -118,6 +118,7 @@ test('validateDeepLinks refuses to certify migration links lacking a redirect fi
       },
       fragments: {
         'alpha.html#old-intro': '#intro',
+        'alpha.html#unreferenced-old': '#intro', // no internal link points here, yet external bookmarks still need runtime support
         'old-shadow.html#intro': 'alpha.html#details', // shadows live id="intro" on redirected canonical page alpha.html
         'old-conflict.html#clash': 'alpha.html#details',
         'alpha.html#clash': '#intro',
@@ -141,7 +142,8 @@ test('validateDeepLinks refuses to certify migration links lacking a redirect fi
     assert.match(joined, /migrations\.fragments: "old-shadow\.html#intro" shadows an active id="intro" on alpha\.html/);
     assert.match(joined, /collide on "alpha\.html#clash" with conflicting destinations/);
     assert.match(joined, /targets missing page "ghost-old\.html"/);
-    assert.match(joined, /relies on migrations\.fragments\["alpha\.html#old-intro"\].*does not load that fragment migration at runtime/);
+    assert.match(joined, /migrations\.fragments: "alpha\.html#old-intro" -> alpha\.html#intro is not loaded at runtime by alpha\.html/);
+    assert.match(joined, /migrations\.fragments: "alpha\.html#unreferenced-old" -> alpha\.html#intro is not loaded at runtime by alpha\.html/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

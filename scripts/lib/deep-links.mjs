@@ -380,11 +380,23 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     const canonicalFromPage = Object.prototype.hasOwnProperty.call(allLegacyPages, from.page)
       ? resolveAlias(allLegacyPages, from.page).target
       : from.page;
-    if (pageMap.has(canonicalFromPage) && idsByPage.get(canonicalFromPage).has(from.hash)) {
-      errors.push(`migrations.fragments: "${fromKey}" shadows an active id="${from.hash}" on ${canonicalFromPage}`);
-      bad = true;
-    }
     const canonicalSourceKey = `${canonicalFromPage}#${from.hash}`;
+    if (!pageMap.has(canonicalFromPage)) {
+      errors.push(`migrations.fragments: "${fromKey}" references missing source page "${canonicalFromPage}"`);
+      bad = true;
+    } else {
+      if (idsByPage.get(canonicalFromPage).has(from.hash)) {
+        errors.push(`migrations.fragments: "${fromKey}" shadows an active id="${from.hash}" on ${canonicalFromPage}`);
+        bad = true;
+      }
+      const servedPageDir = join(siteBase, dirname(canonicalFromPage));
+      if (!pageSupportsFragmentAlias(htmlByPage.get(canonicalFromPage), servedPageDir, canonicalSourceKey)) {
+        errors.push(
+          `migrations.fragments: "${fromKey}" -> ${res.target} is not loaded at runtime by ${canonicalFromPage} (expected ${canonicalSourceKey} with js/progress.js)`,
+        );
+        bad = true;
+      }
+    }
     const prev = canonicalFragmentOwner.get(canonicalSourceKey);
     if (prev && prev.target !== res.target) {
       errors.push(
