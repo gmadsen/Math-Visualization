@@ -5,35 +5,58 @@
       "title": "Logarithmic embedding of units",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Why does the image $\\ell(\\mathcal{O}_K^\\times)$ of the logarithmic embedding lie inside the trace-zero hyperplane $H=\\{x\\in\\mathbb{R}^{r_1+r_2}:\\sum_i x_i=0\\}$?",
-          "choices": [
-            "Because units always have integer trace.",
-            "Because the product formula $\\prod_v|u|_v=1$ for units, applied across archimedean places, gives $\\sum_i\\log|\\sigma_i(u)|+2\\sum_j\\log|\\tau_j(u)|=0$.",
-            "Because $\\mathcal{O}_K^\\times$ is finitely generated.",
-            "Because the embedding is by definition projection onto $H$."
-          ],
+          "type": "numeric",
+          "q": "What is the norm of $7+4\\sqrt3$?",
           "answer": 1,
-          "explain": "Units satisfy $|N_{K/\\mathbb{Q}}(u)|=1$. Taking logarithms, $\\sum_i\\log|\\sigma_i(u)|+\\sum_j\\log|\\tau_j(u)|^2=\\log|N(u)|=0$. The complex coordinates carry weight $2$ exactly because each complex place $\\tau_j$ contributes $|\\tau_j(u)|^2$ to the absolute norm — so the log-vector lands in the codimension-1 hyperplane $\\sum x_i=0$."
+          "tol": 0.001,
+          "explain": "$49-3\\cdot16$, so it is a unit."
         },
         {
           "type": "mcq",
-          "q": "What is the kernel of the logarithmic embedding $\\ell\\colon\\mathcal{O}_K^\\times\\to\\mathbb{R}^{r_1+r_2}$?",
+          "q": "Why do the points of units lie on a line for $\\mathbb Q(\\sqrt d)$, $d\\gt0$?",
           "choices": [
-            "The trivial group $\\{1\\}$.",
-            "$\\{\\pm 1\\}$.",
-            "The group $\\mu_K$ of roots of unity in $K$.",
-            "The full unit group $\\mathcal{O}_K^\\times$."
+            "Units are real numbers",
+            "The logarithm is a line",
+            "The product of the two sizes is $1$, so the sum of the logarithms is $0$",
+            "There is only one unit"
           ],
           "answer": 2,
-          "explain": "$\\ell(u)=0$ means $|\\sigma_i(u)|=1$ for every archimedean place. Such an algebraic integer with all conjugates on the unit circle is a root of unity by Kronecker's theorem. Conversely every root of unity has all conjugates of absolute value $1$, so $\\ker\\ell=\\mu_K$, which is finite (it's a finite subgroup of $K^\\times$, hence cyclic)."
+          "explain": "$|a+b\\sqrt d|\\cdot|a-b\\sqrt d|=|N|=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which units go to the point $0$?",
+          "choices": [
+            "The roots of unity",
+            "Only $1$",
+            "All units with norm $1$",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "All their sizes are $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$u$ is a unit of $\\mathbb Q(\\sqrt2)$ with the first size $u\\gt1$. What do we know?",
+          "choices": [
+            "$u=1+\\sqrt2$",
+            "$u$ is a whole number",
+            "$u\\lt2$",
+            "$u$ is a power of $1+\\sqrt2$"
+          ],
+          "answer": 3,
+          "explain": "The points of the units have equal distances on the line.",
+          "hint": "Which unit is closest to $0$ on the line?"
         },
         {
           "type": "numeric",
-          "q": "How many archimedean places does $\\mathbb{Q}(\\zeta_5)$ have? (One real place + one complex place each count as a single archimedean place; signature $(r_1,r_2)$ means $r_1+r_2$ archimedean places.)",
-          "answer": 2,
-          "tol": 0.5,
-          "explain": "$\\mathbb{Q}(\\zeta_5)$ has degree $\\varphi(5)=4$ over $\\mathbb{Q}$, with signature $(0,2)$: no real embeddings (since $\\zeta_5\\notin\\mathbb{R}$) and two pairs of complex-conjugate embeddings. So $r_1+r_2=0+2=2$ archimedean places, and the trace-zero hyperplane $H\\subset\\mathbb{R}^2$ is $1$-dimensional, giving unit rank $1$."
+          "q": "The field $\\mathbb Q(\\sqrt{-3})$ contains the zeros of $x^2+x+1$. How many roots of unity does it contain?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "The powers of $\\frac{1+\\sqrt{-3}}2$.",
+          "hint": "With $\\zeta$ also $-\\zeta$ is one."
         }
       ]
     },
@@ -41,43 +64,58 @@
       "title": "Statement and proof sketch",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A field has $r_1=3$ and $r_2=2$. How many fundamental units are there?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$3+2-1$."
+        },
+        {
           "type": "mcq",
-          "q": "What is the unit rank of $K=\\mathbb{Q}(\\sqrt[3]{2})$?",
+          "q": "Which fields have only finitely many units?",
           "choices": [
-            "$0$",
-            "$1$",
+            "All fields of degree $2$",
+            "None",
+            "All real fields",
+            "$\\mathbb Q$ and the fields $\\mathbb Q(\\sqrt d)$ with $d\\lt0$"
+          ],
+          "answer": 3,
+          "explain": "$r_1+r_2=1$ only for these."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that there are only finitely many ideals with a bounded norm?",
+          "choices": [
+            "To show that the sum of the logarithms is $0$",
+            "To find two elements that generate the same ideal",
+            "To find the roots of unity",
+            "To show that the polynomial does not split"
+          ],
+          "answer": 1,
+          "explain": "Their quotient is then a unit."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The field of the $7$th roots of unity has degree $6$ and no real place. What is $r$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$r_2=3$, so $r=0+3-1$.",
+          "hint": "How many pairs of places are there?"
+        },
+        {
+          "type": "mcq",
+          "q": "A field has $r=0$ and degree $n\\gt1$. What is $n$?",
+          "choices": [
+            "$3$",
             "$2$",
-            "$3$"
+            "$4$",
+            "Any number"
           ],
           "answer": 1,
-          "explain": "The minimal polynomial $x^3-2$ has one real root $\\sqrt[3]{2}$ and one complex-conjugate pair $\\zeta_3\\sqrt[3]{2},\\zeta_3^2\\sqrt[3]{2}$, so signature $(r_1,r_2)=(1,1)$. Dirichlet's rank is $r_1+r_2-1=1+1-1=1$, so $\\mathcal{O}_K^\\times\\cong\\mathbb{Z}/2\\times\\mathbb{Z}$ — generated by $-1$ and one fundamental unit (a famous one is $\\varepsilon=\\sqrt[3]{2}-1$ with $\\log|\\varepsilon|<0$, $\\varepsilon^{-1}=1+\\sqrt[3]{2}+\\sqrt[3]{4}$)."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which fields below have unit rank exactly $2$?",
-          "choices": [
-            "$\\mathbb{Q}(\\sqrt{2},\\sqrt{3})$ — totally real of degree $4$, signature $(4,0)$, rank $3$.",
-            "$\\mathbb{Q}(\\zeta_7)$ — degree $6$, signature $(0,3)$.",
-            "$\\mathbb{Q}(\\sqrt[3]{5})$ — degree $3$, signature $(1,1)$, rank $1$.",
-            "A totally complex sextic field with signature $(0,3)$, e.g. $\\mathbb{Q}(\\zeta_9)$."
-          ],
-          "answer": [
-            1,
-            3
-          ],
-          "explain": "Rank is $r_1+r_2-1$. $\\mathbb{Q}(\\sqrt{2},\\sqrt{3})$ has $4+0-1=3$. $\\mathbb{Q}(\\zeta_7)$ has $0+3-1=2$ ✓. $\\mathbb{Q}(\\sqrt[3]{5})$ has $1+1-1=1$. The sextic field of signature $(0,3)$ has $0+3-1=2$ ✓. The unit rank depends only on the number of archimedean places $r_1+r_2$, not on the degree alone — totally complex fields have half as many archimedean places as totally real fields of the same degree."
-        },
-        {
-          "type": "mcq",
-          "q": "Which classical theorem provides the geometric tool used to show $\\ell(\\mathcal{O}_K^\\times)$ has full rank $r_1+r_2-1$ in the trace-zero hyperplane?",
-          "choices": [
-            "Hensel's lemma.",
-            "Minkowski's convex-body theorem.",
-            "The Chinese remainder theorem.",
-            "Dirichlet's theorem on primes in arithmetic progressions."
-          ],
-          "answer": 1,
-          "explain": "Minkowski's geometry of numbers — a centrally symmetric convex body of volume exceeding $2^n\\,\\mathrm{covol}(\\Lambda)$ contains a nonzero lattice point — is applied to a stretched fundamental domain of $\\mathcal{O}_K\\subset K_\\mathbb{R}=\\mathbb{R}^{r_1}\\times\\mathbb{C}^{r_2}$ to manufacture units whose log-vectors span the hyperplane. The same Minkowski machine gives finiteness of the class group; Dirichlet's two big theorems (units and ideals) come from one geometric source."
+          "explain": "$r_1+r_2=1$ and $n\\gt1$ give $r_1=0$, $r_2=1$.",
+          "hint": "Solve $r_1+r_2=1$."
         }
       ]
     },
@@ -86,29 +124,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $R_K$ for $K=\\mathbb{Q}(\\sqrt{2})$. The fundamental unit is $\\varepsilon=1+\\sqrt{2}\\approx 2.4142$. Give $R_K$ to three decimals.",
-          "answer": 0.881,
-          "tol": 0.005,
-          "explain": "Signature $(2,0)$, so the log-embedding lands in $\\mathbb{R}^2$ and the trace-zero hyperplane is the line $x_1+x_2=0$. The image of $\\varepsilon=1+\\sqrt{2}$ is $(\\log(1+\\sqrt{2}),\\log|1-\\sqrt{2}|)=(\\log(1+\\sqrt{2}),-\\log(1+\\sqrt{2}))$ since $(1+\\sqrt{2})(1-\\sqrt{2})=-1$. Drop one coordinate: the regulator is the absolute value of the remaining entry, $R_K=\\log(1+\\sqrt{2})\\approx 0.8814$."
+          "q": "What is the regulator of $\\mathbb Q(i)$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "There are no directions, and we set it to $1$."
         },
         {
           "type": "mcq",
-          "q": "Why is the regulator independent of the choice of fundamental units $\\varepsilon_1,\\ldots,\\varepsilon_{r-1}$?",
+          "q": "Two units generate a part of the lattice, and the determinant is $3R_K$. What does this mean?",
           "choices": [
-            "Because all fundamental units are roots of unity.",
-            "Two choices of fundamental units differ by a $\\mathrm{GL}_{r-1}(\\mathbb{Z})$ matrix, whose determinant is $\\pm 1$, so $|\\det|$ of the log-coordinate matrix is invariant.",
-            "Because the regulator is always $1$.",
-            "By the Chebotarev density theorem."
+            "They are fundamental",
+            "They are dependent",
+            "The field has three places",
+            "The units that they generate are one third of all, up to roots of unity"
           ],
-          "answer": 1,
-          "explain": "Any two $\\mathbb{Z}$-bases of the free part of $\\mathcal{O}_K^\\times$ are related by a $\\mathrm{GL}_{r-1}(\\mathbb{Z})$ change of basis (integer matrix with integer inverse, hence determinant $\\pm 1$). The regulator is the determinant of an $(r-1)\\times(r-1)$ minor of the log-coordinate matrix; multiplying by such a base-change matrix multiplies the determinant by $\\pm 1$, leaving $|R_K|$ unchanged."
+          "answer": 3,
+          "explain": "The determinant counts how many copies of the smallest piece fit."
         },
         {
-          "type": "numeric",
-          "q": "What is $R_K$ for $K=\\mathbb{Q}(i)=\\mathbb{Q}(\\sqrt{-1})$?",
+          "type": "mcq",
+          "q": "Why may we leave out any column?",
+          "choices": [
+            "All columns are equal",
+            "The sum of all columns is $0$",
+            "The columns are whole numbers",
+            "The first column is always $0$"
+          ],
           "answer": 1,
-          "tol": 0.001,
-          "explain": "Signature $(0,1)$, so unit rank is $0+1-1=0$. The unit group is $\\mathcal{O}_K^\\times=\\mu_K=\\{\\pm 1,\\pm i\\}$, all torsion. With no fundamental units to span anything, the regulator is the determinant of the empty matrix, conventionally $R_K=1$. The class number formula then reads $\\mathrm{Res}_{s=1}\\zeta_K(s)=2\\pi h_K/(w_K\\sqrt{|\\Delta_K|})=2\\pi/(4\\cdot 2)=\\pi/4$, recovering Dirichlet's class number formula for $\\mathbb{Q}(i)$."
+          "explain": "So the left-out column is determined by the others."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$u=5+2\\sqrt6$ is the fundamental unit of $\\mathbb Q(\\sqrt6)$. What is the regulator, rounded to two places?",
+          "answer": 2.29,
+          "tol": 0.006,
+          "explain": "$\\ln(9.899)$.",
+          "hint": "Take the logarithm of the first size."
+        },
+        {
+          "type": "mcq",
+          "q": "$u_1,u_2$ are fundamental. Which pair is not?",
+          "choices": [
+            "$u_1u_2,\\ u_2$",
+            "$u_1^{-1},\\ u_2$",
+            "$u_1u_2^5,\\ u_2$",
+            "$u_1u_2,\\ u_1u_2^{-1}$"
+          ],
+          "answer": 3,
+          "explain": "The determinant is $1\\cdot(-1)-1\\cdot1=-2$.",
+          "hint": "Calculate $ad-bc$ for the exponents."
         }
       ]
     },
@@ -117,34 +183,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the analytic class number formula $\\mathrm{Res}_{s=1}\\zeta_K(s)=\\frac{2^{r_1}(2\\pi)^{r_2}\\,h_K\\,R_K}{w_K\\sqrt{|\\Delta_K|}}$, which two factors directly encode the failure of unique factorization at the level of elements?",
+          "q": "What does a large regulator do to the mean number of ideals?",
           "choices": [
-            "$h_K$ (the class number) and $R_K$ (the regulator).",
-            "$w_K$ and $\\Delta_K$.",
-            "$2^{r_1}$ and $(2\\pi)^{r_2}$.",
-            "$\\Delta_K$ and $w_K$."
+            "It makes the mean larger",
+            "It makes it smaller",
+            "Nothing",
+            "It makes it $0$"
           ],
           "answer": 0,
-          "explain": "$h_K$ measures how badly principal ideals miss being all ideals (failure of UFD), and $R_K$ measures the volume of the lattice of units (the multiplicative side, controlling how non-unique generators of principal ideals are). The $2^{r_1}(2\\pi)^{r_2}$ is the archimedean local factor, $w_K$ is the torsion in the unit group, and $\\sqrt{|\\Delta_K|}$ is the global discriminant — these are normalizations, not the obstructions themselves."
-        },
-        {
-          "type": "mcq",
-          "q": "Where does the factor $\\sqrt{|\\Delta_K|}$ in the class number formula come from?",
-          "choices": [
-            "It is the order of the Galois group.",
-            "It is the covolume of $\\mathcal{O}_K$ as a lattice in $K\\otimes_\\mathbb{Q}\\mathbb{R}\\cong\\mathbb{R}^{r_1}\\times\\mathbb{C}^{r_2}$.",
-            "It is the discriminant of the unit lattice.",
-            "It is the residue of $\\zeta(s)$ at $s=1$."
-          ],
-          "answer": 1,
-          "explain": "Up to a normalization $2^{-r_2}$, $\\sqrt{|\\Delta_K|}$ is the covolume of $\\mathcal{O}_K$ inside the Minkowski space $K_\\mathbb{R}\\cong\\mathbb{R}^{r_1+2r_2}$. The class number formula is essentially a counting statement: the number of ideals of norm $\\le X$ grows like $X\\cdot$(residue), and the residue assembles the additive lattice covolume $\\sqrt{|\\Delta_K|}$, the multiplicative lattice covolume $R_K$, the torsion $w_K$, and the class group size $h_K$ into one coherent local-to-global product."
+          "explain": "$R_K$ stands above the line."
         },
         {
           "type": "numeric",
-          "q": "For the rationals $K=\\mathbb{Q}$ (signature $(1,0)$, $h=1$, $R=1$, $w=2$, $\\Delta=1$), the class number formula reduces to $\\mathrm{Res}_{s=1}\\zeta(s)=2\\cdot 1\\cdot 1/(2\\cdot 1)$. What numerical residue does this predict?",
-          "answer": 1,
-          "tol": 0.001,
-          "explain": "Plugging in: $\\mathrm{Res}_{s=1}\\zeta(s)=\\frac{2^1(2\\pi)^0\\cdot 1\\cdot 1}{2\\cdot\\sqrt{1}}=\\frac{2}{2}=1$, matching the well-known fact that $\\zeta(s)\\sim 1/(s-1)$ near $s=1$. So the analytic class number formula contains the harmonic-series divergence as the simplest case — every step up in degree adds a regulator and a class number factor on top of this baseline."
+          "q": "$D=-4$: $h=R=1$ and $w=4$. What is the limit of the mean, rounded to two places?",
+          "answer": 0.79,
+          "tol": 0.006,
+          "explain": "$\\frac{2\\pi}{4\\cdot2}=\\frac\\pi4$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does $h=1$ mean?",
+          "choices": [
+            "Each ideal is generated by one element",
+            "There is only one unit",
+            "There is one place",
+            "There is only one ideal"
+          ],
+          "answer": 0,
+          "explain": "The class number measures how far we are from this."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$D=8$, $h=1$, $w=2$, $R=0.8814$. What is the limit, rounded to two places?",
+          "answer": 0.62,
+          "tol": 0.006,
+          "explain": "$\\frac{4\\cdot0.8814}{2\\sqrt8}$.",
+          "hint": "$r_1=2$ and $r_2=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "For $D=-163$ no prime below $41$ is the norm of an ideal. What follows from $h=1$ for a prime $p\\lt41$?",
+          "choices": [
+            "$p$ is a unit",
+            "$p$ is a product of two elements that are not units",
+            "$p$ generates a prime ideal with the norm $p^2$",
+            "$p$ is a square in the field"
+          ],
+          "answer": 2,
+          "explain": "There is no ideal between $(p)$ and the whole ring.",
+          "hint": "Which norms are possible for ideals that contain $p$?"
         }
       ]
     },
@@ -152,35 +241,58 @@
       "title": "Real quadratic units and Pell's equation",
       "questions": [
         {
-          "type": "numeric",
-          "q": "The fundamental unit of $\\mathbb{Q}(\\sqrt{3})$ is $\\varepsilon=2+\\sqrt{3}$. Verify Pell: compute $x^2-3y^2$ for $(x,y)=(2,1)$.",
-          "answer": 1,
-          "tol": 0.5,
-          "explain": "$2^2-3\\cdot 1^2=4-3=1$, so $(2,1)$ is a solution of $x^2-3y^2=1$. The continued fraction of $\\sqrt{3}=[1;\\overline{1,2}]$ has period $2$, and the convergent at the end of the first period is $p_1/q_1=2/1$, giving exactly the fundamental solution. Powers $(2+\\sqrt{3})^n$ then enumerate all positive Pell solutions: $(7,4),(26,15),(97,56),\\ldots$."
-        },
-        {
           "type": "mcq",
-          "q": "Why does the continued-fraction algorithm applied to $\\sqrt{d}$ produce the fundamental unit of $\\mathbb{Z}[\\sqrt{d}]$?",
+          "q": "Which equation describes units $p+q\\sqrt d$ with whole $p,q$?",
           "choices": [
-            "Because all units of $\\mathbb{Q}(\\sqrt{d})$ are rational.",
-            "By Lagrange's theorem the expansion is purely periodic past $a_0$, and the convergent at the end of one period is a solution of $x^2-dy^2=\\pm 1$ — and a minimality argument among convergents shows it is the fundamental one.",
-            "Because every quadratic irrational is a Liouville number.",
-            "By Hensel's lemma."
-          ],
-          "answer": 1,
-          "explain": "Lagrange (1770): real quadratic irrationals have eventually-periodic continued fractions, and $\\sqrt{d}$ for $d>0$ non-square is purely periodic after $a_0$. The Pell relation $p_{n-1}^2-d q_{n-1}^2=(-1)^n$ at the end of the period — easy to derive from the matrix product encoding of convergents — and a minimality argument show this convergent is the fundamental Pell solution, equivalently the smallest unit $>1$ in the order $\\mathbb{Z}[\\sqrt d]$. When $d\\equiv 1\\pmod 4$ the maximal order is $\\mathcal{O}_K=\\mathbb{Z}[(1+\\sqrt d)/2]\\supsetneq\\mathbb{Z}[\\sqrt d]$, and the CF output is then the cube of the $\\mathcal{O}_K$ fundamental unit (e.g. $2+\\sqrt 5=\\varphi^3$, $18+5\\sqrt{13}=((3+\\sqrt{13})/2)^3$)."
-        },
-        {
-          "type": "mcq",
-          "q": "For $d=2$, the fundamental unit is $1+\\sqrt{2}$ with $N(1+\\sqrt{2})=(1+\\sqrt{2})(1-\\sqrt{2})=-1$. So Pell's equation $x^2-2y^2=-1$ has solutions. For which $d$ is $x^2-dy^2=-1$ <em>solvable</em>?",
-          "choices": [
-            "Only when $d$ is prime.",
-            "Always — for every squarefree $d>0$.",
-            "Iff the period of $\\sqrt{d}$'s continued fraction is odd, equivalently iff $N(\\varepsilon_d)=-1$ for the fundamental unit. (E.g. solvable for $d=2,5,10,13,\\ldots$, unsolvable for $d=3,7,11,\\ldots$.)",
-            "Iff $d\\equiv 1\\bmod 4$."
+            "$p^2+dq^2=1$",
+            "$p-dq=1$",
+            "$p^2-dq^2=\\pm1$",
+            "$p^2=dq^2$"
           ],
           "answer": 2,
-          "explain": "The negative Pell equation $x^2-dy^2=-1$ is solvable iff the fundamental unit has norm $-1$, equivalently iff the continued-fraction period of $\\sqrt{d}$ is odd. For $d=3$ the period is $[1;\\overline{1,2}]$ of length $2$ (even), so $N(\\varepsilon_3)=N(2+\\sqrt{3})=1$ and $x^2-3y^2=-1$ has no integer solutions. The density of $d$ for which the negative Pell is solvable is governed by Stevenhagen's conjecture, recently proven by Koymans–Pagano."
+          "explain": "The norm must be $\\pm1$."
+        },
+        {
+          "type": "numeric",
+          "q": "$3^2-2\\cdot2^2=1$. The next power of $3+2\\sqrt2$ is $p+12\\sqrt2$. What is $p$?",
+          "answer": 17,
+          "tol": 0.001,
+          "explain": "$(3+2\\sqrt2)^2=9+8+12\\sqrt2$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $d$ is $p^2-dq^2=-1$ impossible?",
+          "choices": [
+            "$d=21$",
+            "$d=2$",
+            "$d=5$",
+            "$d=10$"
+          ],
+          "answer": 0,
+          "explain": "$3$ divides $21$, and $3\\equiv3$ modulo $4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The period of $\\sqrt{13}$ has length $5$. What do we know?",
+          "choices": [
+            "$13q^2-1$ is never a square",
+            "There is no unit",
+            "The unit is $5+\\sqrt{13}$",
+            "$p^2-13q^2=-1$ has a solution"
+          ],
+          "answer": 3,
+          "explain": "The length is odd. Indeed $18^2-13\\cdot5^2=-1$.",
+          "hint": "Is the length even or odd?"
+        },
+        {
+          "type": "numeric",
+          "q": "$8^2-7\\cdot3^2=1$. What is the regulator of $\\mathbb Q(\\sqrt7)$, rounded to two places? ($8+3\\sqrt7$ is fundamental.)",
+          "answer": 2.77,
+          "tol": 0.006,
+          "explain": "$\\ln(15.937)$.",
+          "hint": "Take the logarithm of $8+3\\sqrt7$."
         }
       ]
     },
@@ -188,44 +300,58 @@
       "title": "$S$-units and the higher analogue",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $K=\\mathbb{Q}$ and $S=\\{\\infty,2,3\\}$. What is the rank of $\\mathcal{O}_{K,S}^\\times=\\mathbb{Z}[1/6]^\\times$?",
-          "choices": [
-            "$0$",
-            "$1$",
-            "$2$",
-            "$3$"
-          ],
-          "answer": 2,
-          "explain": "The $S$-unit theorem gives rank $|S|-1=3-1=2$. Concretely $\\mathbb{Z}[1/6]^\\times=\\{\\pm 2^a 3^b:a,b\\in\\mathbb{Z}\\}\\cong\\{\\pm 1\\}\\times\\mathbb{Z}^2$, with the two free generators $2$ and $3$ contributed by the two finite places in $S$."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following are corollaries of the $S$-unit theorem and/or the $S$-unit equation theorem?",
-          "choices": [
-            "For any number field $K$ and finite $S$, $\\mathcal{O}_{K,S}^\\times$ is finitely generated.",
-            "The equation $u+v=1$ has only finitely many solutions $(u,v)$ with $u,v\\in\\mathcal{O}_{K,S}^\\times$ (Mahler / Evertse).",
-            "Every Diophantine equation has only finitely many integer solutions.",
-            "Siegel's theorem: an affine curve of geometric genus $\\ge 1$ over a number field has only finitely many $S$-integral points."
-          ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "explain": "The $S$-unit theorem itself gives finite generation. The $S$-unit equation theorem (Mahler 1933 in $\\mathbb{Q}$, Evertse in general) gives the finiteness of solutions of $u+v=1$. Siegel's finiteness theorem for integral points on curves of genus $\\ge 1$ reduces to the $S$-unit equation via the embedding into Jacobians. That every Diophantine equation has finitely many solutions is false: Pell and many others have infinitely many solutions."
+          "type": "numeric",
+          "q": "$K=\\mathbb Q$ and $S=\\{2,3,5,7\\}$. What is the dimension of the lattice of $S$-units?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$1+0-1+4$."
         },
         {
           "type": "mcq",
-          "q": "What replaces the archimedean log $\\log|\\sigma_v(\\cdot)|$ in the log-embedding when extending to a finite (non-archimedean) place $v$ in $S$?",
+          "q": "What does the theorem of Siegel and Mahler say?",
           "choices": [
-            "The trivial map (finite places contribute nothing).",
-            "$-v(\\cdot)\\log Nv$, where $v$ is the normalised valuation and $Nv$ is the size of the residue field.",
-            "The $p$-adic logarithm $\\log_p$.",
-            "The Frobenius automorphism."
+            "There are infinitely many $S$-units",
+            "$u+v=1$ has only finitely many solutions in $S$-units",
+            "Each $S$-unit is a sum of two others",
+            "$S$-units are never neighbours"
           ],
           "answer": 1,
-          "explain": "Each finite place $v\\in S$ contributes one extra coordinate $\\log|x|_v=-v(x)\\log Nv$ to the log-embedding. The product formula $\\prod_v|x|_v=1$ (now over <em>all</em> places) again confines the image to a hyperplane of codimension $1$, and the same Minkowski-style argument shows the image is a lattice of full rank $|S|-1$ in this hyperplane — the kernel is still $\\mu_K$."
+          "explain": "Multiplication gives infinitely many, but addition only finitely many pairs."
+        },
+        {
+          "type": "mcq",
+          "q": "Which number is an $S$-unit for $S=\\{2,3\\}$?",
+          "choices": [
+            "$\\frac{10}9$",
+            "$\\frac8{27}$",
+            "$\\frac76$",
+            "$0$"
+          ],
+          "answer": 1,
+          "explain": "$2^3\\cdot3^{-3}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$N$ and $N+1$ have only the primes $2$ and $3$. Why is one of them a power of $2$?",
+          "choices": [
+            "$N+1$ is odd",
+            "All such numbers are powers of $2$",
+            "$N$ is even",
+            "They have no common prime, and the other one is then a power of $3$"
+          ],
+          "answer": 3,
+          "explain": "Two neighbours never share a prime.",
+          "hint": "Can both be divisible by $3$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$80$ and $81$ have only the primes $2,3,5$. Which solution $u$ of $u+v=1$ with $v=\\frac1{81}$ do we get?",
+          "answer": 0.98765,
+          "tol": 0.0001,
+          "explain": "$\\frac{80}{81}$.",
+          "hint": "Divide $80+1=81$ by $81$."
         }
       ]
     }
