@@ -1,13 +1,15 @@
-// ABOUTME: The part of the concept graph one topic page needs: its own concepts, the ones they need, the ones that
-// ABOUTME: need them, and the ones its prose links to; build-concepts-bundle.mjs writes it as concepts/pages/<topic>.js.
+// ABOUTME: The part of the concept graph one topic or story page needs: build-concepts-bundle.mjs writes each as
+// ABOUTME: concepts/pages/<topic>.js or concepts/pages/story-<slug>.js.
 //
 // A topic page reads the graph in three places: the "Builds on" / "Leads to"
 // lines (js/topic-lineage.js), "Just unlocked" after a quiz (js/quiz.js) and
 // the popover on an inline concept link (js/glossary-popover.js). None looks
-// past a concept's direct links, so the page need not load the whole graph,
-// which grows with the notebook. What it loads has the shape of the whole
-// graph (window.__MVConcepts) with everything else left out, so those scripts
-// read either.
+// past a concept's direct links. A story page reads it in two places: the
+// progress row over its relatedTopics (js/story-readiness.js) and the popover
+// on its inline concept links (js/glossary-popover.js). Neither needs the whole
+// graph, which grows with the notebook. What each page loads has the shape of
+// the whole graph (window.__MVConcepts) with everything else left out, so those
+// scripts read either.
 
 const LINK_RE = /data-concept-id=\\?["']([^"'\\]+)/g;
 
@@ -27,9 +29,24 @@ export function graphWithoutBlurbs(topics) {
   return { graph, blurbs };
 }
 
-/** Ids of the concepts a topic's content (its JSON text) links to in its prose. */
+/** Ids of the concepts a topic's or story's content (its JSON text) links to in its prose. */
 export function linkedConceptIds(contentText) {
   return new Set([...contentText.matchAll(LINK_RE)].map((m) => m[1]));
+}
+
+function sliceTopics(topics, order, keepTopic, keepConcept) {
+  const out = { index: { topics: [] }, topics: {} };
+  for (const t of order) {
+    const topic = topics[t];
+    if (!topic) continue;
+    const concepts = topic.concepts
+      .filter((c) => keepConcept(t, c))
+      .map(({ id, title, anchor, prereqs }) => ({ id, title, anchor, prereqs }));
+    if (!concepts.length && !keepTopic(t)) continue;
+    out.index.topics.push(t);
+    out.topics[t] = { topic: topic.topic, title: topic.title, page: topic.page, concepts };
+  }
+  return out;
 }
 
 /**
@@ -42,14 +59,31 @@ export function linkedConceptIds(contentText) {
 export function pageConcepts(topics, order, slug, linked = new Set()) {
   const own = new Set(topics[slug].concepts.map((c) => c.id));
   const needed = new Set([...own, ...linked, ...topics[slug].concepts.flatMap((c) => c.prereqs || [])]);
-  const out = { index: { topics: [] }, topics: {} };
-  for (const t of order) {
-    const concepts = topics[t].concepts
-      .filter((c) => needed.has(c.id) || (c.prereqs || []).some((p) => own.has(p)))
-      .map(({ id, title, anchor, prereqs }) => ({ id, title, anchor, prereqs }));
-    if (!concepts.length && t !== slug) continue;
-    out.index.topics.push(t);
-    out.topics[t] = { topic: topics[t].topic, title: topics[t].title, page: topics[t].page, concepts };
-  }
-  return out;
+  return sliceTopics(
+    topics,
+    order,
+    (t) => t === slug,
+    (_t, c) => needed.has(c.id) || (c.prereqs || []).some((p) => own.has(p)),
+  );
+}
+
+/**
+ * The part of the concept graph one story page needs: every concept of its
+ * `relatedTopics` (for js/story-readiness.js) plus every concept its prose
+ * links to (for js/glossary-popover.js, with full prereqs intact so
+ * MVProgress.stateOf computes locked/ready identically).
+ *
+ * @param {Record<string, {topic: string, title: string, page?: string, concepts: object[]}>} topics
+ * @param {string[]} order  every topic's slug, in the graph's order
+ * @param {Iterable<string>} relatedTopics  the story's relatedTopics slugs
+ * @param {Set<string>} linked  linkedConceptIds() of the story's JSON
+ */
+export function storyPageConcepts(topics, order, relatedTopics = [], linked = new Set()) {
+  const related = new Set(relatedTopics);
+  return sliceTopics(
+    topics,
+    order,
+    (t) => related.has(t),
+    (t, c) => related.has(t) || linked.has(c.id),
+  );
 }

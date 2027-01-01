@@ -3,7 +3,7 @@
 //
 // Reads the notebook's own progress (js/progress.js, mvnb.progress.v1) and
 // writes nothing. A topic is mastered when each of its concepts is, as on
-// tours.html; the concepts come from concepts/bundle.js.
+// tours.html; the concepts come from the story's slice (concepts/pages/story-<slug>.js).
 (function () {
   function el(tag, cls, content) {
     var e = document.createElement(tag);

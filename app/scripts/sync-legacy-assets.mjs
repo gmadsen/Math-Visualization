@@ -1,5 +1,5 @@
 // ABOUTME: Copies what the legacy page runtime needs into public/ before a build: the repo's css/, js/ and fonts/ as they
-// ABOUTME: are, the concept graph and each topic's part of it, quiz banks, changelogs and JSXGraph (existing build outputs), and KaTeX from node_modules.
+// ABOUTME: are, each topic's and story's part of the concept graph, quiz banks, changelogs and figure libraries (existing build outputs), and KaTeX from node_modules.
 //
 // Copies rather than symlinks: Vite's public dir copy and Docker's build
 // context both treat symlinks inconsistently, and a copy makes the served
@@ -14,19 +14,18 @@ const repoRoot = resolve(process.env.MV_REPO_ROOT || join(appDir, '..'));
 const pub = join(appDir, 'public');
 
 // Build outputs of the repo's own pipeline that the pages load: each topic's
-// part of the concept graph (scripts/build-concepts-bundle.mjs), its quiz bank
-// (scripts/build-quizzes-bundle.mjs) and changelog rows, and the libraries
-// figure modules (js/figures/) import: JSXGraph, D3, Observable Plot and Three.js
-// (scripts/build-vendor.mjs puts them there from the pins in scripts/package.json,
-// the one place their versions live).
+// and story's part of the concept graph (scripts/build-concepts-bundle.mjs),
+// quiz banks (scripts/build-quizzes-bundle.mjs) and changelog rows, and the
+// libraries figure modules (js/figures/) import: JSXGraph, D3, Observable Plot
+// and Three.js (scripts/build-vendor.mjs puts them there from the pins in
+// scripts/package.json, the one place their versions live).
 const topics = readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 const stories = readdirSync(join(repoRoot, 'stories')).filter((f) => f.endsWith('.json') && f !== 'schema.json').map((f) => f.slice(0, -5));
-const { storyChangelog } = await import(pathToFileURL(join(repoRoot, 'scripts/lib/story-shell.mjs')).href);
+const { storyChangelog, storyConcepts } = await import(pathToFileURL(join(repoRoot, 'scripts/lib/story-shell.mjs')).href);
 const changelogs = [...topics, ...stories.map(storyChangelog)].map((t) => `changelogs/${t}.js`);
 const quizzes = topics.map((t) => `quizzes/${t}.js`);
-const concepts = topics.map((t) => `concepts/pages/${t}.js`);
-// A story links concepts of every field, so it loads the whole graph.
-const generated = [...concepts, 'concepts/bundle.js', ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT',
+const concepts = [...topics, ...stories.map(storyConcepts)].map((t) => `concepts/pages/${t}.js`);
+const generated = [...concepts, ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT',
   'vendor/d3/d3.min.js', 'vendor/d3/LICENSE', 'vendor/plot/plot.umd.min.js', 'vendor/plot/LICENSE',
   'vendor/three/three.mjs', 'vendor/three/LICENSE'];
 const missing = generated.filter((f) => !existsSync(join(repoRoot, f)));
