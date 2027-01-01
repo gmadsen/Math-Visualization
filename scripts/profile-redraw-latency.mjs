@@ -77,27 +77,61 @@ function parseArgs(argv) {
  * animation frames (paint boundary). Returns `null` if the event never fires.
  */
 async function measureInputPaint(page, eventType, action) {
-  await page.evaluate((type) => {
-    window.__mvLatPromise = new Promise((resolve) => {
-      const onEvent = () => {
+  const token = await page.evaluate((type) => {
+    const id = (window.__mvLatSeq = (window.__mvLatSeq || 0) + 1);
+    const map = (window.__mvLatPending = window.__mvLatPending || new Map());
+    let settled = false;
+    let timer = null;
+    let onEvent;
+    const entry = {
+      promise: null,
+      armTimeout: () => {
+        if (settled || timer !== null) return;
+        timer = setTimeout(() => entry.cancel(), 1500);
+      },
+      cancel: () => {},
+    };
+    entry.promise = new Promise((resolve) => {
+      const finish = (value) => {
+        if (settled) return;
+        settled = true;
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        window.removeEventListener(type, onEvent, true);
+        resolve(value);
+      };
+      entry.cancel = () => finish(null);
+      onEvent = () => {
         const t0 = performance.now();
         window.removeEventListener(type, onEvent, true);
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve(performance.now() - t0)));
+        requestAnimationFrame(() => requestAnimationFrame(() => finish(performance.now() - t0)));
       };
       window.addEventListener(type, onEvent, { capture: true, once: true });
-      window.__mvLatCancel = () => {
-        window.removeEventListener(type, onEvent, true);
-        resolve(null);
-      };
     });
+    map.set(id, entry);
+    return id;
   }, eventType);
 
-  await action();
+  try {
+    await action();
+  } catch (err) {
+    await page.evaluate((id) => {
+      const entry = window.__mvLatPending?.get(id);
+      window.__mvLatPending?.delete(id);
+      entry?.cancel();
+    }, token).catch(() => {});
+    throw err;
+  }
 
-  return page.evaluate(() => Promise.race([
-    window.__mvLatPromise,
-    new Promise((resolve) => setTimeout(() => { window.__mvLatCancel?.(); resolve(null); }, 1500)),
-  ]));
+  return page.evaluate((id) => {
+    const entry = window.__mvLatPending?.get(id);
+    window.__mvLatPending?.delete(id);
+    if (!entry) return null;
+    entry.armTimeout();
+    return entry.promise;
+  }, token);
 }
 
 const DRAG_HANDLE_SEL = '.mv-handle[tabindex="0"], [data-handle][tabindex="0"], [tabindex="0"]:not(.mv-hit)';
