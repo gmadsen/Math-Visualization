@@ -128,18 +128,55 @@ export function resolveAffectedInstances(repoRoot, buckets, ref = null) {
     affectedFigNames.set(name, via);
   }
 
-  // 2. Map changed widgets/<slug>/* AND widget renderers referencing affected figures at `ref` -> via
+  // 2. Map changed widgets/<slug>/* (excluding _shared), widgets/_shared/* consumers,
+  //    AND widget renderers referencing affected figures at `ref` -> via
   const affectedWidgetSlugs = new Map();
+  const affectedSharedHelpers = new Map();
   for (const wPath of buckets.widgets) {
     const slug = wPath.split('/')[1];
-    if (slug && !affectedWidgetSlugs.has(slug)) affectedWidgetSlugs.set(slug, wPath);
+    if (!slug) continue;
+    if (slug === '_shared') {
+      const file = wPath.slice('widgets/_shared/'.length);
+      if (file) affectedSharedHelpers.set(file, wPath);
+    } else if (!affectedWidgetSlugs.has(slug)) {
+      affectedWidgetSlugs.set(slug, wPath);
+    }
   }
-  if (affectedFigFiles.size) {
+  // Transitive closure inside widgets/_shared/*.mjs
+  if (affectedSharedHelpers.size) {
+    const sharedSources = new Map();
+    for (const rel of listTreeFilesAtRef(repoRoot, ref, 'widgets/_shared').filter((f) => f.endsWith('.mjs'))) {
+      const src = readTextAtRef(repoRoot, ref, rel);
+      if (src !== null) sharedSources.set(rel.slice('widgets/_shared/'.length), src);
+    }
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const [file, src] of sharedSources) {
+        if (affectedSharedHelpers.has(file)) continue;
+        for (const m of src.matchAll(/from\s+['"]\.\/([^'"]+)['"]/g)) {
+          if (affectedSharedHelpers.has(m[1])) {
+            affectedSharedHelpers.set(file, affectedSharedHelpers.get(m[1]));
+            grew = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+  if (affectedFigFiles.size || affectedSharedHelpers.size) {
     for (const idxRel of listTreeFilesAtRef(repoRoot, ref, 'widgets').filter((f) => /^widgets\/[^/]+\/index\.mjs$/.test(f))) {
       const slug = idxRel.split('/')[1];
-      if (!slug || affectedWidgetSlugs.has(slug)) continue;
+      if (!slug || slug === '_shared' || affectedWidgetSlugs.has(slug)) continue;
       const src = readTextAtRef(repoRoot, ref, idxRel);
       if (src === null) continue;
+      for (const m of src.matchAll(/from\s+['"]\.\.\/_shared\/([^'"]+)['"]/g)) {
+        if (affectedSharedHelpers.has(m[1])) {
+          affectedWidgetSlugs.set(slug, affectedSharedHelpers.get(m[1]));
+          break;
+        }
+      }
+      if (affectedWidgetSlugs.has(slug)) continue;
       for (const m of src.matchAll(/js\/figures\/([a-z0-9-]+\.mjs)/g)) {
         const dep = `js/figures/${m[1]}`;
         if (affectedFigFiles.has(dep)) {

@@ -315,6 +315,39 @@ test('CLI summarizes a git fixture repo accurately in both JSON and Markdown mod
       'quiz-only change must emit test-browser-smoke for hosting topic');
     assert.ok(quizOnlyRes.checks.fast.includes('node scripts/validate-quiz-references.mjs'),
       'quiz-only change must include validate-quiz-references.mjs');
+
+    // Commit 6: widgets/_shared helper change resolves to consuming renderer & flags visual snapshot.
+    mkdirSync(join(root, 'widgets', '_shared'), { recursive: true });
+    mkdirSync(join(root, 'widgets', 'static-figure'), { recursive: true });
+    writeFileSync(join(root, 'widgets', '_shared', 'static-figure.mjs'), 'export const v = 1;\n');
+    writeFileSync(join(root, 'widgets', 'static-figure', 'index.mjs'), "import { v } from '../_shared/static-figure.mjs';\nexport const renderMarkup = () => String(v);\n");
+    runGit(['add', '-A']);
+    runGit(['commit', '-m', 'add shared widget helper']);
+
+    writeFileSync(join(root, 'widgets', '_shared', 'static-figure.mjs'), 'export const v = 2;\n');
+    runGit(['add', '-A']);
+    runGit(['commit', '-m', 'tweak shared widget helper only']);
+    const sharedRes = JSON.parse(execFileSync(process.execPath, [cliPath, '--base', 'HEAD~1', '--head', 'HEAD', '--json'], {
+      env: { ...process.env, MV_REPO_ROOT: root },
+      encoding: 'utf8',
+    }));
+    assert.equal(sharedRes.affectedInstances.length, 1, 'widgets/_shared change must resolve to consuming widget instance');
+    assert.equal(sharedRes.affectedInstances[0].slug, 'alpha');
+    assert.ok(sharedRes.checks.fast.includes('node scripts/test-browser-smoke.mjs --only alpha'));
+    assert.ok(sharedRes.checks.notes.some((n) => n.includes('visual-snapshot.mjs')),
+      'widgets/_shared change must recommend corpus visual snapshots');
+
+    // Commit 7: deleted topic is reported in topicDiffs but excluded from runnable --only commands.
+    rmSync(join(root, 'content', 'beta.json'));
+    runGit(['add', '-A']);
+    runGit(['commit', '-m', 'remove beta topic']);
+    const removedRes = JSON.parse(execFileSync(process.execPath, [cliPath, '--base', 'HEAD~1', '--head', 'HEAD', '--json'], {
+      env: { ...process.env, MV_REPO_ROOT: root },
+      encoding: 'utf8',
+    }));
+    assert.equal(removedRes.topicDiffs.find((t) => t.slug === 'beta').status, 'removed');
+    assert.ok(!removedRes.checks.fast.some((cmd) => cmd.includes('beta')),
+      'deleted topic must not be passed to --only browser/jsdom commands');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

@@ -318,18 +318,24 @@ export function classifyChangedFiles(paths) {
 export function affectedChecks(summary, { figureTestsByModule = new Map() } = {}) {
   const fast = [];
   const notes = [];
-  const authoredTopics = new Set(summary.topicDiffs.filter((t) => t.authored).map((t) => t.slug));
-  const authoredStories = new Set(summary.storyDiffs.filter((s) => s.authored).map((s) => s.slug));
+  const removedTopics = new Set(summary.topicDiffs.filter((t) => t.status === 'removed').map((t) => t.slug));
+  const removedStories = new Set(summary.storyDiffs.filter((s) => s.status === 'removed').map((s) => s.slug));
+  const authoredTopics = new Set(
+    summary.topicDiffs.filter((t) => t.authored && t.status !== 'removed').map((t) => t.slug),
+  );
+  const authoredStories = new Set(
+    summary.storyDiffs.filter((s) => s.authored && s.status !== 'removed').map((s) => s.slug),
+  );
 
   // Include pages affected via quiz banks, concept files, changed figure modules, or widget renderers.
   const indirectTopics = new Set([
-    ...(summary.quizDiffs || []).map((q) => q.slug),
-    ...(summary.conceptDiffs || []).map((c) => c.slug),
+    ...(summary.quizDiffs || []).filter((q) => !removedTopics.has(q.slug)).map((q) => q.slug),
+    ...(summary.conceptDiffs || []).filter((c) => !removedTopics.has(c.slug)).map((c) => c.slug),
   ]);
   const indirectStories = new Set();
   for (const inst of summary.affectedInstances || []) {
-    if (inst.kind === 'topic') indirectTopics.add(inst.slug);
-    else if (inst.kind === 'story') indirectStories.add(inst.slug);
+    if (inst.kind === 'topic' && !removedTopics.has(inst.slug)) indirectTopics.add(inst.slug);
+    else if (inst.kind === 'story' && !removedStories.has(inst.slug)) indirectStories.add(inst.slug);
   }
   const allTargetTopics = [...new Set([...authoredTopics, ...indirectTopics])].sort();
   const allTargetStories = [...new Set([...authoredStories, ...indirectStories])].sort();
@@ -380,8 +386,11 @@ export function affectedChecks(summary, { figureTestsByModule = new Map() } = {}
     fast.push('(cd app && npx astro check && npm test)');
   }
 
-  if (summary.buckets.sharedShell.some((p) => p.startsWith('css/') || p.endsWith('-shell.mjs') || p.startsWith('js/'))) {
-    notes.push('Shared CSS, shell template, or runtime changed: capture before/after corpus visual snapshots (`scripts/visual-snapshot.mjs`).');
+  if (
+    summary.buckets.sharedShell.some((p) => p.startsWith('css/') || p.endsWith('-shell.mjs') || p.startsWith('js/'))
+    || summary.buckets.widgets.some((p) => p.startsWith('widgets/_shared/'))
+  ) {
+    notes.push('Shared CSS, shell template, widget helper, or runtime changed: capture before/after corpus visual snapshots (`scripts/visual-snapshot.mjs`).');
   }
 
   const safetyNet = 'node scripts/rebuild.mjs --no-fix';
