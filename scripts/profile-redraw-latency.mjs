@@ -69,13 +69,44 @@ function parseArgs(argv) {
   return opts;
 }
 
-/** Measure time from dispatching an action until the browser completes a paint cycle (2 rAFs). */
-async function measurePaint(page, action) {
-  const t0 = await page.evaluate(() => performance.now());
+/**
+ * Measure input-dispatch-to-paint latency strictly inside the browser.
+ * Installs a capture-phase listener on `window` for `eventType` before invoking
+ * `action()`. `t0` is stamped when the browser actually dispatches the event
+ * (excluding Playwright IPC and actionability waits) and stops after two
+ * animation frames (paint boundary). Returns `null` if the event never fires.
+ */
+async function measureInputPaint(page, eventType, action) {
+  await page.evaluate((type) => {
+    window.__mvLatPromise = new Promise((resolve) => {
+      const onEvent = () => {
+        const t0 = performance.now();
+        window.removeEventListener(type, onEvent, true);
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve(performance.now() - t0)));
+      };
+      window.addEventListener(type, onEvent, { capture: true, once: true });
+      window.__mvLatCancel = () => {
+        window.removeEventListener(type, onEvent, true);
+        resolve(null);
+      };
+    });
+  }, eventType);
+
   await action();
-  return page.evaluate((start) => new Promise((done) => {
-    requestAnimationFrame(() => requestAnimationFrame(() => done(performance.now() - start)));
-  }), t0);
+
+  return page.evaluate(() => Promise.race([
+    window.__mvLatPromise,
+    new Promise((resolve) => setTimeout(() => { window.__mvLatCancel?.(); resolve(null); }, 1500)),
+  ]));
+}
+
+const DRAG_HANDLE_SEL = '.mv-handle[tabindex="0"], [data-handle][tabindex="0"], [tabindex="0"]:not(.mv-hit)';
+
+async function handleCenter(locator) {
+  if (!(await locator.count()) || !(await locator.isVisible())) return null;
+  const box = await locator.boundingBox();
+  if (!box || box.width <= 0 || box.height <= 0) return null;
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
 
 async function profilePage(page, origin, slug) {
@@ -97,74 +128,94 @@ async function profilePage(page, origin, slug) {
       const bounds = await slider.evaluate((el) => ({
         min: Number(el.min || 0),
         max: Number(el.max || 100),
-        step: Number(el.step || 1),
       }));
       for (const frac of [0.25, 0.5, 0.75]) {
         const val = bounds.min + (bounds.max - bounds.min) * frac;
-        const ms = await measurePaint(page, () => slider.evaluate((el, v) => {
+        const ms = await measureInputPaint(page, 'input', () => slider.evaluate((el, v) => {
           el.value = String(v);
           el.dispatchEvent(new Event('input', { bubbles: true }));
         }, val));
-        samples.push({ inputType: 'slider', page: slug, widgetId, ms });
+        if (typeof ms === 'number') samples.push({ inputType: 'slider', page: slug, widgetId, ms });
       }
     }
 
     // 2. Buttons
     const btn = widget.locator('button:not([disabled])').filter({ visible: true }).first();
     if (await btn.count()) {
-      const ms = await measurePaint(page, () => btn.click());
-      samples.push({ inputType: 'button', page: slug, widgetId, ms });
+      const ms = await measureInputPaint(page, 'click', () => btn.click());
+      if (typeof ms === 'number') samples.push({ inputType: 'button', page: slug, widgetId, ms });
     }
 
-    // 3. Pointer drag + pointercancel safety on live figure boards
+    // 3. Pointer drag + pointercancel safety on live figure boards with actual draggable handles
     const board = widget.locator('.mv-board').first();
     if (await board.count() && await board.isVisible()) {
-      const box = await board.boundingBox();
-      if (box && box.width > 40 && box.height > 40) {
-        const mark = board.locator('[tabindex="0"][data-mark], [data-mark]').first();
-        const markBox = (await mark.count()) ? await mark.boundingBox() : null;
-        const startX = markBox ? markBox.x + markBox.width / 2 : box.x + box.width * 0.45;
-        const startY = markBox ? markBox.y + markBox.height / 2 : box.y + box.height * 0.5;
-        await page.mouse.move(startX, startY);
+      const handle = board.locator(DRAG_HANDLE_SEL).first();
+      const startPt = await handleCenter(handle);
+      if (startPt) {
+        const beforeDragHtml = await board.evaluate((el) => el.innerHTML);
+        const dragSamples = [];
+        await page.mouse.move(startPt.x, startPt.y);
         await page.mouse.down();
         for (const dx of [18, 36, 54]) {
-          const ms = await measurePaint(page, () => page.mouse.move(startX + dx, startY));
-          samples.push({ inputType: 'pointer-drag', page: slug, widgetId, ms });
+          const ms = await measureInputPaint(page, 'pointermove', () => page.mouse.move(startPt.x + dx, startPt.y));
+          if (typeof ms === 'number') dragSamples.push({ inputType: 'pointer-drag', page: slug, widgetId, ms });
         }
         await page.mouse.up();
+        const afterDragHtml = await board.evaluate((el) => el.innerHTML);
+        // Only accept drag latency samples if the drag actually moved the figure.
+        if (afterDragHtml !== beforeDragHtml) {
+          samples.push(...dragSamples);
+        }
 
-        // Dispatch a pointerdown -> pointermove -> pointercancel -> post-cancel pointermove
-        // sequence on the actual handle (or board center) and verify that post-cancel
-        // pointermove causes no DOM mutation on the board.
-        const cancelResult = await board.evaluate((host, pt) => new Promise((done) => {
-          const make = (type, x, y, buttons) => new PointerEvent(type, {
-            bubbles: true, cancelable: true, isPrimary: true, pointerId: 99, button: 0, buttons, clientX: x, clientY: y,
-          });
-          host.dispatchEvent(make('pointerdown', pt.x, pt.y, 1));
-          host.dispatchEvent(make('pointermove', pt.x + 20, pt.y, 1));
-          host.dispatchEvent(make('pointercancel', pt.x + 20, pt.y, 0));
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            const before = host.innerHTML;
-            host.dispatchEvent(make('pointermove', pt.x + 60, pt.y, 1));
+        // Recompute the handle's current center after the drag moved it, verify a fresh
+        // drag actually starts before canceling, then verify neither the canceled queued
+        // move nor a subsequent post-cancel pointermove mutates the board.
+        const cancelPt = await handleCenter(handle);
+        if (cancelPt) {
+          const cancelResult = await board.evaluate((host, pt) => new Promise((done) => {
+            const make = (type, x, y, buttons) => new PointerEvent(type, {
+              bubbles: true, cancelable: true, isPrimary: true, pointerId: 99, button: 0, buttons, clientX: x, clientY: y,
+            });
+            const initial = host.innerHTML;
+            host.dispatchEvent(make('pointerdown', pt.x, pt.y, 1));
+            host.dispatchEvent(make('pointermove', pt.x - 24, pt.y + 10, 1));
             requestAnimationFrame(() => requestAnimationFrame(() => {
-              const after = host.innerHTML;
-              done({
-                ok: before === after,
-                detail: before === after ? 'no mutation after pointercancel' : 'board mutated after pointercancel',
-              });
+              const duringDrag = host.innerHTML;
+              if (duringDrag === initial) {
+                host.dispatchEvent(make('pointercancel', pt.x - 24, pt.y + 10, 0));
+                done({ ok: false, detail: 'drag did not start on handle before pointercancel' });
+                return;
+              }
+              // Queue an unrendered move and cancel in the same frame.
+              host.dispatchEvent(make('pointermove', pt.x - 48, pt.y + 20, 1));
+              host.dispatchEvent(make('pointercancel', pt.x - 48, pt.y + 20, 0));
+              requestAnimationFrame(() => requestAnimationFrame(() => {
+                const afterCancel = host.innerHTML;
+                if (afterCancel !== duringDrag) {
+                  done({ ok: false, detail: 'pending frame was not discarded on pointercancel' });
+                  return;
+                }
+                host.dispatchEvent(make('pointermove', pt.x - 84, pt.y + 30, 1));
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                  const afterPostMove = host.innerHTML;
+                  done({
+                    ok: afterPostMove === afterCancel,
+                    detail: afterPostMove === afterCancel
+                      ? 'drag started, pending frame discarded, and no mutation after pointercancel'
+                      : 'board mutated after pointercancel',
+                  });
+                }));
+              }));
             }));
-          }));
-        }), { x: startX, y: startY });
-        pointerCancelChecks.push({ page: slug, widgetId, ...cancelResult });
-      }
+          }), cancelPt);
+          pointerCancelChecks.push({ page: slug, widgetId, ...cancelResult });
+        }
 
-      // 4. Keyboard arrow handling on focusable marks
-      const handle = board.locator('[tabindex="0"]').first();
-      if (await handle.count() && await handle.isVisible()) {
+        // 4. Keyboard arrow handling on focusable handle
         await handle.focus();
         for (const key of ['ArrowRight', 'ArrowLeft']) {
-          const ms = await measurePaint(page, () => page.keyboard.press(key));
-          samples.push({ inputType: 'keyboard', page: slug, widgetId, ms });
+          const ms = await measureInputPaint(page, 'keydown', () => page.keyboard.press(key));
+          if (typeof ms === 'number') samples.push({ inputType: 'keyboard', page: slug, widgetId, ms });
         }
       }
     }
