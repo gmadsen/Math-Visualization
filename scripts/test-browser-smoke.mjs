@@ -2067,6 +2067,16 @@ const PAGES = [
     quiz: 'presheaf-infty-topos',
   },
   {
+    // Quaternions and octonions, on the teaching patterns.
+    page: 'quaternions-octonions-and-division-algebras.html',
+    interact: [
+      { widget: 'w-hq-turn', range: '#hq-t' },
+      { widget: 'w-hq-fano', range: '#hq-o' },
+      { widget: 'w-hq-roots', range: '#hq-w' },
+    ],
+    quiz: 'qoda-quaternions',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
