@@ -321,8 +321,11 @@ export function affectedChecks(summary, { figureTestsByModule = new Map() } = {}
   const authoredTopics = new Set(summary.topicDiffs.filter((t) => t.authored).map((t) => t.slug));
   const authoredStories = new Set(summary.storyDiffs.filter((s) => s.authored).map((s) => s.slug));
 
-  // Include pages affected indirectly via changed figure modules or widget renderers.
-  const indirectTopics = new Set();
+  // Include pages affected via quiz banks, concept files, changed figure modules, or widget renderers.
+  const indirectTopics = new Set([
+    ...(summary.quizDiffs || []).map((q) => q.slug),
+    ...(summary.conceptDiffs || []).map((c) => c.slug),
+  ]);
   const indirectStories = new Set();
   for (const inst of summary.affectedInstances || []) {
     if (inst.kind === 'topic') indirectTopics.add(inst.slug);
@@ -339,6 +342,10 @@ export function affectedChecks(summary, { figureTestsByModule = new Map() } = {}
     fast.push(`node scripts/test-browser-smoke.mjs --browser chromium --only ${list}`);
   } else if (allTargetTopics.length > MAX_SCOPED_PAGES) {
     notes.push(`Changed figure/widget modules affect ${allTargetTopics.length} topic pages: run a full browser smoke / visual snapshot check (\`scripts/visual-snapshot.mjs\`).`);
+  }
+
+  if ((summary.quizDiffs || []).length) {
+    fast.push('node scripts/validate-quiz-references.mjs');
   }
 
   if (allTargetStories.length || summary.buckets.stories.length) {

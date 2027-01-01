@@ -287,6 +287,34 @@ test('CLI summarizes a git fixture repo accurately in both JSON and Markdown mod
       'figure-only change must emit page-level smoke test for hosting topic');
     assert.equal(figOnlyRes.reviewPaths.length, 1);
     assert.equal(figOnlyRes.reviewPaths[0].previewUrl, './alpha.html#s1');
+
+    // Uncommitted edit removing the widget must NOT affect the committed-range summary for HEAD~1..HEAD.
+    const strippedAlpha = structuredClone(topicA);
+    strippedAlpha.sections[0].blocks = [strippedAlpha.sections[0].blocks[0]];
+    writeFileSync(join(root, 'content', 'alpha.json'), JSON.stringify(strippedAlpha, null, 2));
+    const pinnedRes = JSON.parse(execFileSync(process.execPath, [cliPath, '--base', 'HEAD~1', '--head', 'HEAD', '--json'], {
+      env: { ...process.env, MV_REPO_ROOT: root },
+      encoding: 'utf8',
+    }));
+    assert.equal(pinnedRes.affectedInstances.length, 1, 'committed-range affectedInstances must read from --head revision, not dirty working tree');
+    // Restore alpha.json for Commit 5
+    writeFileSync(join(root, 'content', 'alpha.json'), JSON.stringify(topicA, null, 2));
+
+    // Commit 5: quiz-only edit emits page-level verification commands for the hosting topic.
+    writeFileSync(join(root, 'quizzes', 'alpha.json'), JSON.stringify({ topic: 'alpha', quizzes: { c1: { v1: [{ q: 'Updated?' }] } } }, null, 2));
+    runGit(['add', '-A']);
+    runGit(['commit', '-m', 'update alpha quiz only']);
+    const quizOnlyRes = JSON.parse(execFileSync(process.execPath, [cliPath, '--base', 'HEAD~1', '--head', 'HEAD', '--json'], {
+      env: { ...process.env, MV_REPO_ROOT: root },
+      encoding: 'utf8',
+    }));
+    assert.equal(quizOnlyRes.topicDiffs.length, 0);
+    assert.ok(quizOnlyRes.checks.fast.includes('node scripts/test-topic-jsdom.mjs --only alpha'),
+      'quiz-only change must emit test-topic-jsdom for hosting topic');
+    assert.ok(quizOnlyRes.checks.fast.includes('node scripts/test-browser-smoke.mjs --only alpha'),
+      'quiz-only change must emit test-browser-smoke for hosting topic');
+    assert.ok(quizOnlyRes.checks.fast.includes('node scripts/validate-quiz-references.mjs'),
+      'quiz-only change must include validate-quiz-references.mjs');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
