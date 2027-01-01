@@ -6,34 +6,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "An oriented link diagram has $n=4$ crossings. How many vertices does its cube of resolutions have?",
-          "answer": 16,
-          "tol": 0.0001,
-          "explain": "Each crossing chooses independently between a $0$-resolution and a $1$-resolution, so the resolution cube is $\\{0,1\\}^n$ with $2^n$ vertices. For $n=4$ that is $2^4 = 16$."
+          "q": "A diagram has $5$ crossings. How many corners does its cube have?",
+          "answer": 32,
+          "tol": 0.001,
+          "explain": "Two choices at each crossing: $2^5$."
         },
         {
-          "type": "multi-select",
-          "q": "Consider a $2$-crossing diagram of the Hopf link. Which statements about its cube of resolutions are correct?",
+          "type": "mcq",
+          "q": "What happens to the number of circles along an edge of the cube?",
           "choices": [
-            "There are exactly $2^2 = 4$ vertex resolutions",
-            "Each vertex is a disjoint union of planar circles",
-            "Edges of the cube flip the resolution at exactly one crossing",
-            "Vertices at the same homological height (same number of $1$-resolutions) automatically have the same number of circles"
+            "It stays the same",
+            "It doubles",
+            "It changes by $1$",
+            "It becomes $0$"
           ],
-          "answer": [0, 1, 2],
-          "explain": "The four vertices, the circles at each vertex and the edges are part of the definition of the cube. Equal height does not give equal circle counts: two resolutions at the same cube height can have different circle counts — a saddle merges two circles into one or splits one into two depending on local geometry, so circle count is not a function of cube height alone."
+          "answer": 2,
+          "explain": "Two circles merge, or one circle splits."
         },
         {
-          "type": "ordering",
-          "q": "Arrange these objects in order of increasing structural richness, from coarsest combinatorial datum to the full Khovanov complex.",
-          "items": [
-            "A planar link diagram $D$",
-            "The set of $2^n$ resolutions of $D$",
-            "The cube of resolutions, with edges labelled by saddle cobordisms",
-            "The Khovanov chain complex $C^{i,j}(D)$"
+          "type": "mcq",
+          "q": "What is left after a choice at each crossing?",
+          "choices": [
+            "A simpler knot",
+            "Circles without crossings",
+            "A single point",
+            "A tree"
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "Start with the diagram, list its resolutions, organise them on a cube whose edges are saddles, then apply the Frobenius algebra functor to each vertex/edge to land in chain complexes — the construction proceeds in this order."
+          "answer": 1,
+          "explain": "Nothing crosses any more, and there are no ends."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A diagram gives $3$ circles for the choice $0000$. How many circles are possible at most for $1111$?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "Each of the four steps can add one circle at most.",
+          "hint": "Go from $0000$ to $1111$ along four edges."
+        },
+        {
+          "type": "mcq",
+          "q": "We change which strand lies above at one crossing. What happens to the cube?",
+          "choices": [
+            "Nothing",
+            "It loses a dimension",
+            "All circles disappear",
+            "$0$ and $1$ change places at this crossing"
+          ],
+          "answer": 3,
+          "explain": "The same two smoothings are possible, but their names are exchanged.",
+          "hint": "The names depend on the strand that lies above."
         }
       ]
     },
@@ -42,41 +65,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Khovanov assigns the Frobenius algebra $A = \\mathbb{Z}[X]/(X^2)$ to each circle in a resolution. What is its comultiplication $\\Delta: A \\to A \\otimes A$ on the unit $1$?",
+          "q": "What is $m(X\\otimes X)$?",
           "choices": [
-            "$\\Delta(1) = 1 \\otimes 1$",
-            "$\\Delta(1) = 1 \\otimes X + X \\otimes 1$",
-            "$\\Delta(1) = X \\otimes X$",
-            "$\\Delta(1) = 1 \\otimes X - X \\otimes 1$"
+            "$0$",
+            "$X$",
+            "$1$",
+            "$X\\otimes X$"
           ],
-          "answer": 1,
-          "explain": "The Frobenius coproduct is determined by $\\Delta(1) = 1 \\otimes X + X \\otimes 1$ and $\\Delta(X) = X \\otimes X$. This is dual to the multiplication $m(1 \\otimes 1) = 1$, $m(1 \\otimes X) = m(X \\otimes 1) = X$, $m(X \\otimes X) = 0$ via the trace pairing $\\varepsilon(1) = 0$, $\\varepsilon(X) = 1$."
-        },
-        {
-          "type": "matching",
-          "q": "Match each saddle cobordism type to the algebraic operation it induces on $A^{\\otimes k}$.",
-          "left": [
-            "Multiplication $m: A \\otimes A \\to A$",
-            "Comultiplication $\\Delta: A \\to A \\otimes A$"
-          ],
-          "right": [
-            "Saddle merging two circles into one",
-            "Saddle splitting one circle into two"
-          ],
-          "answer": [0, 1],
-          "explain": "Each cube edge is a saddle cobordism between resolutions; locally it either merges two circles into one (covered by $m$) or splits one circle into two (covered by $\\Delta$). The induced map on $A^{\\otimes k}$ acts as $m$ or $\\Delta$ on the affected tensor factors and as the identity elsewhere."
+          "answer": 0,
+          "explain": "$X^2=0$ in the ring."
         },
         {
           "type": "mcq",
-          "q": "After the homological shift by $n_-$ and the quantum shift by $n_+ - 2n_-$, the bigraded complex $C^{i,j}(D)$ satisfies $d^2 = 0$ and is invariant under Reidemeister moves up to chain homotopy. The differential $d$ has bidegree:",
+          "q": "Why do the edge maps need signs?",
           "choices": [
-            "$(0, 0)$",
-            "$(1, 0)$",
-            "$(1, 1)$",
-            "$(0, 1)$"
+            "So that the spaces become larger",
+            "So that the dimensions become even",
+            "So that $j$ changes",
+            "So that the two ways around each square cancel, and $d^2=0$"
           ],
-          "answer": 1,
-          "explain": "The differential raises the homological grading $i$ by $1$ (it is a sum of cube edges) and preserves the quantum grading $j$ — the maps $m$ and $\\Delta$ each shift the internal $q$-grading by $-1$, but the global quantum shift is engineered so that $d$ has bidegree $(1, 0)$."
+          "answer": 3,
+          "explain": "Without signs both ways give the same."
+        },
+        {
+          "type": "numeric",
+          "q": "A corner has $4$ circles. What is the dimension of its space?",
+          "answer": 16,
+          "tol": 0.001,
+          "explain": "$2^4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is $m(\\Delta(1))$, as a multiple of $X$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$m(1\\otimes X+X\\otimes1)=2X$. This is where the $2$ in the homology of the trefoil comes from.",
+          "hint": "First split, then merge."
+        },
+        {
+          "type": "numeric",
+          "q": "The trefoil has three positive crossings. What is $j$ for $1\\otimes1\\otimes1$ at the corner $111$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "The degree $3$, plus $|\\alpha|=3$, plus $n_+=3$.",
+          "hint": "$j$ is the degree plus $|\\alpha|+n_+-2n_-$."
         }
       ]
     },
@@ -85,43 +119,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The graded Euler characteristic of Khovanov homology recovers which polynomial?",
+          "q": "What is the alternating sum of the dimensions of the Khovanov homology of a knot?",
           "choices": [
-            "The Alexander polynomial $\\Delta_L(t)$",
-            "The unnormalised Jones polynomial $\\hat{J}_L(q) = (q + q^{-1}) V_L(q^2)$",
-            "The HOMFLY polynomial $P_L(\\alpha, z)$",
-            "The Conway polynomial $\\nabla_L(z)$"
+            "The Alexander polynomial",
+            "The Jones polynomial $V(q^2)$ times $q+q^{-1}$",
+            "Always $0$",
+            "The number of crossings"
           ],
           "answer": 1,
-          "explain": "By construction $\\sum_{i,j} (-1)^i q^j \\dim Kh^{i,j}(L) = (q + q^{-1}) V_L(q^2)$. The factor $(q+q^{-1})$ comes from the rank-$2$ vector space $A$ assigned to each circle; replacing each integer in the Kauffman state sum by a graded module and each sign by $(-1)^i$ is exactly decategorification via Euler characteristic."
+          "explain": "The sum is the same for the chain groups, and there it is the formula of Kauffman."
         },
         {
-          "type": "matching",
-          "q": "Match each link to its (unreduced, rational) Khovanov homology, displayed as a list of nontrivial $(i, j)$ ranks.",
-          "left": [
-            "Unknot $U$",
-            "Right-handed trefoil $3_1$",
-            "Hopf link (positive)"
-          ],
-          "right": [
-            "Two generators in bidegrees $(0, -1)$ and $(0, 1)$",
-            "Generators concentrated in $i = 0, 2, 3$ with quantum gradings $1, 3, 5, 9$",
-            "Generators in $i = 0, 2$ with quantum gradings $0, 2, 4, 6$"
-          ],
-          "answer": [0, 1, 2],
-          "explain": "The unknot has $Kh \\cong A = \\mathbb{Z}\\{1\\} \\oplus \\mathbb{Z}\\{X\\}$ in homological degree $0$, with quantum gradings $\\pm 1$. The right-handed trefoil's Khovanov homology has support in $i \\in \\{0, 2, 3\\}$ — this is exactly the data Bar-Natan tabulated. The positive Hopf link is concentrated in $i = 0, 2$ with quantum gradings $0, 2, 4, 6$."
+          "type": "numeric",
+          "q": "In one row $j$ the homology has the dimensions $3$ at $i=2$ and $5$ at $i=3$. What is the coefficient of $q^j$?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "$3-5$."
         },
         {
           "type": "mcq",
-          "q": "Reidemeister invariance of $Kh^{*,*}(L)$ is established by showing that each Reidemeister move induces:",
+          "q": "What do the knots $5_1$ and $10_{132}$ show?",
           "choices": [
-            "An isomorphism of chain complexes",
-            "A chain homotopy equivalence between the two associated complexes",
-            "A quasi-isomorphism in the derived category of $\\mathbb{Z}[X]/(X^2)$-modules",
-            "An equality of Euler characteristics only"
+            "The homology depends on the diagram",
+            "The homology can tell apart knots with the same Jones polynomial",
+            "The Jones polynomial is stronger",
+            "Each knot has the same homology"
           ],
           "answer": 1,
-          "explain": "Each Reidemeister move alters the diagram (and hence the cube) but the resulting complexes differ only up to chain homotopy. Since cohomology is a homotopy invariant, the bigraded groups $Kh^{i,j}$ are honest link invariants — strictly stronger than equality of Euler characteristics, which is just the Jones polynomial."
+          "explain": "Their Jones polynomials are equal."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$d:C^0\\to C^1$ has the rank $4$, with $\\dim C^0=6$ and $\\dim C^1=7$, and there are no other groups. What is $\\dim H^0-\\dim H^1$?",
+          "answer": -1,
+          "tol": 0.001,
+          "explain": "$(6-4)-(7-4)=6-7$.",
+          "hint": "The rank cancels."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the homology of a circle look like, drawn in any way?",
+          "choices": [
+            "It grows with the number of crossings",
+            "It is $0$",
+            "Dimension $1$ at $j=0$",
+            "Dimension $1$ at $i=0$ for $j=1$ and for $j=-1$"
+          ],
+          "answer": 3,
+          "explain": "It does not depend on the diagram, so take the one without crossings. There the complex is $A$.",
+          "hint": "Choose the simplest diagram."
         }
       ]
     },
@@ -129,35 +177,53 @@
       "title": "Lee deformation and the Rasmussen invariant",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Lee's deformation replaces the Frobenius algebra $A = \\mathbb{Z}[X]/(X^2)$ by:",
-          "choices": [
-            "$A_{Lee} = \\mathbb{Q}[X]/(X^2 - 1)$",
-            "$A_{Lee} = \\mathbb{Q}[X]/(X^2 + 1)$",
-            "$A_{Lee} = \\mathbb{Q}[X]/(X^3)$",
-            "$A_{Lee} = \\mathbb{Q}[X, Y]/(XY)$"
-          ],
-          "answer": 0,
-          "explain": "Lee's deformation perturbs the relation $X^2 = 0$ to $X^2 = 1$, working over $\\mathbb{Q}$. The two roots $\\pm 1$ of $X^2 - 1$ are what produce the two canonical generators of $Kh_{Lee}(K)$, indexed by the two orientations of the knot."
+          "type": "numeric",
+          "q": "What is the dimension of Lee's homology for a knot with $20$ crossings?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "It is $2$ for each knot."
         },
         {
           "type": "numeric",
-          "q": "The Rasmussen invariant of the right-handed trefoil $3_1 = T_{2,3}$ equals $s(T_{2,3}) = (2-1)(3-1) = 2$. Enter $s(T_{2,3})$.",
-          "answer": 2,
-          "tol": 0.0001,
-          "explain": "Rasmussen proved $s(T_{p,q}) = (p-1)(q-1)$ for positive torus knots. For the trefoil $T_{2,3}$ this gives $1 \\cdot 2 = 2$. Combined with the slice-genus bound $|s(K)| \\le 2 g_4(K)$ this yields $g_4(T_{p,q}) \\ge (p-1)(q-1)/2$, recovering the Milnor conjecture combinatorially."
+          "q": "$s(K)=-6$. How many handles does a surface in $B^4$ with the boundary $K$ need at least?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\frac{|s|}2$."
         },
         {
           "type": "mcq",
-          "q": "The slice-genus bound from the Rasmussen invariant reads:",
+          "q": "What is special about $X^2=1$, in contrast to $X^2=0$?",
           "choices": [
-            "$|s(K)| \\le g_4(K)$",
-            "$|s(K)| \\le 2 g_4(K)$",
-            "$|s(K)| = 2 g_4(K)$ for all knots",
-            "$|s(K)| \\ge 2 g_4(K)$"
+            "The ring falls into two copies of $\\mathbb Q$",
+            "The ring becomes larger",
+            "$X$ becomes $0$",
+            "Merging is no longer possible"
           ],
-          "answer": 1,
-          "explain": "The bound is $|s(K)| \\le 2 g_4(K)$, where $g_4(K)$ is the smooth $4$-ball genus. For positive torus knots equality is achieved, but in general the bound is strict — knots are known where $s$ is non-tight."
+          "answer": 0,
+          "explain": "$\\frac{1+X}2$ and $\\frac{1-X}2$ are equal to their own squares."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A diagram has $9$ positive crossings, no negative ones, and gives $4$ circles for $00\\dots0$. What is $s$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$9-4+1$.",
+          "hint": "$s=n-c+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "$s(K)=0$. What follows?",
+          "choices": [
+            "$K$ bounds a disk in $B^4$",
+            "$K$ is the unknotted circle",
+            "The theorem gives no bound for the number of handles",
+            "$K$ has no crossings"
+          ],
+          "answer": 2,
+          "explain": "The theorem is only an inequality. The Conway knot has $s=0$, but it bounds no smooth disk.",
+          "hint": "Which direction does the theorem have?"
         }
       ]
     },
@@ -165,40 +231,58 @@
       "title": "Foams and $sl_n$ link homology",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Khovanov–Rozansky $sl_n$ link homology categorifies which Reshetikhin–Turaev invariant?",
-          "choices": [
-            "The $sl_2$ Jones polynomial only",
-            "The $sl_n$ quantum invariant on the standard $n$-dimensional representation",
-            "The Alexander polynomial",
-            "The signature of the Seifert form"
-          ],
-          "answer": 1,
-          "explain": "The Khovanov–Rozansky construction categorifies the Reshetikhin–Turaev $sl_n$ invariant evaluated on the standard $n$-dim rep. For $n=2$ this is exactly the (unnormalised) Jones polynomial, recovering ordinary Khovanov homology."
+          "type": "numeric",
+          "q": "What is the value of $[4]$ at $q=1$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "Four powers of $q$."
         },
         {
           "type": "mcq",
-          "q": "When $n = 2$ the foam-based Khovanov–Rozansky theory:",
+          "q": "Which ring belongs to a circle for $\\mathfrak{sl}_N$?",
           "choices": [
-            "Recovers ordinary Khovanov homology",
-            "Produces a strictly stronger invariant than ordinary Khovanov homology",
-            "Reduces to the Alexander polynomial",
-            "Becomes trivial"
+            "$\\mathbb Q[X]/(X-N)$",
+            "$\\mathbb Z/N$",
+            "$\\mathbb Q[X]/(X^N)$",
+            "$\\mathbb Q$"
+          ],
+          "answer": 2,
+          "explain": "Its dimension is $N$, and for $N=2$ it is the ring of section 2."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a foam?",
+          "choices": [
+            "A surface in which three sheets can meet along a line",
+            "A knot with many crossings",
+            "A graph without thick edges",
+            "A polynomial in two variables"
           ],
           "answer": 0,
-          "explain": "The $sl_2$ specialisation of Khovanov–Rozansky agrees with ordinary Khovanov homology over a suitable ring, recovering the original Frobenius-algebra picture. Higher $n$ gives genuinely new invariants categorifying the $sl_n$ quantum link polynomials."
+          "explain": "Foams are the surfaces that connect graphs."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many colorings with $N=5$ colors does the graph with one thick edge have, if the two thin edges must have different colors?",
+          "answer": 20,
+          "tol": 0.001,
+          "explain": "$5\\cdot4$.",
+          "hint": "Choose the first color, then the second one."
         },
         {
-          "type": "multi-select",
-          "q": "Which features distinguish the foam-based $sl_n$ link homology from the original Frobenius-algebra construction? Select all that apply.",
+          "type": "mcq",
+          "q": "What is the value of the graph with the thick edge for $N=1$?",
           "choices": [
-            "Resolutions are $n$-valent webs rather than disjoint unions of circles",
-            "Saddle cobordisms are replaced by branched surfaces (foams) modulo local relations",
-            "Triply-graded HOMFLY-PT homology unifies all $sl_n$ at once",
-            "It works only for alternating knots"
+            "$1$",
+            "$-1$",
+            "$q+q^{-1}$",
+            "$0$"
           ],
-          "answer": [0, 1, 2],
-          "explain": "The structural innovations are these: webs replace circles, foams (with seams of order $3$ in the $sl_3$ case, more generally branched in $sl_n$) replace cobordisms modulo a finite list of local relations, and the triply-graded HOMFLY-PT theory (Khovanov–Rozansky's second construction) categorifies the HOMFLY polynomial and specialises to each $sl_n$. It is not limited to alternating knots — the construction works for arbitrary diagrams."
+          "answer": 3,
+          "explain": "$[1][0]=0$: one color is not enough.",
+          "hint": "How many colors are needed?"
         }
       ]
     },
@@ -206,40 +290,53 @@
       "title": "Applications and open problems",
       "questions": [
         {
+          "type": "numeric",
+          "q": "How many handles does a surface in $B^4$ with the boundary $T_{3,5}$ need at least?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$\\frac{2\\cdot4}2$."
+        },
+        {
           "type": "mcq",
-          "q": "Rasmussen's combinatorial proof of the Milnor conjecture establishes which formula for the smooth $4$-ball genus?",
+          "q": "The homology of a knot over $\\mathbb Q$ has the dimension $2$. What do we know?",
           "choices": [
-            "$g_4(T_{p,q}) = (p-1)(q-1)$",
-            "$g_4(T_{p,q}) = (p-1)(q-1)/2$",
-            "$g_4(T_{p,q}) = pq - p - q$",
-            "$g_4(T_{p,q}) = \\min(p, q) - 1$"
+            "It is a trefoil",
+            "It is the unknotted circle",
+            "Nothing",
+            "It has two crossings"
           ],
           "answer": 1,
-          "explain": "Milnor conjectured (and Kronheimer–Mrowka first proved using gauge theory) that $g_4(T_{p,q}) = (p-1)(q-1)/2$. Rasmussen's combinatorial proof goes via $|s(T_{p,q})| = (p-1)(q-1)$ together with the bound $|s| \\le 2 g_4$, reproducing the result without analysis on $4$-manifolds."
+          "explain": "This is the theorem of Kronheimer and Mrowka."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are theorems about Khovanov homology? Select all that apply.",
+          "type": "numeric",
+          "q": "What is $s$ for the sum of three trefoils and one mirror image?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$3\\cdot2-2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "How did Piccirillo show that the Conway knot bounds no smooth disk?",
           "choices": [
-            "Khovanov homology detects the unknot (Kronheimer–Mrowka)",
-            "Khovanov homology detects the trefoils (Baldwin–Sivek, Dowlin)",
-            "Khovanov homology detects all knots",
-            "There is a spectral sequence from $Kh(L)$ to instanton (singular) Floer homology"
+            "She calculated its Jones polynomial",
+            "She used another knot with $s\\ne0$ that bounds a disk exactly if the Conway knot does",
+            "She showed that its $s$ is not $0$",
+            "She checked all disks by computer"
           ],
-          "answer": [0, 1, 3],
-          "explain": "Kronheimer–Mrowka 2010 used a spectral sequence to instanton homology to prove unknot detection. Detection of the trefoils was established later via Khovanov homology and refined by Baldwin–Sivek and others. The spectral sequence from $Kh$ to instanton (singular) Floer homology is the engine of the unknot result. Detecting all knots is open — whether $Kh$ is a complete knot invariant remains a major unsolved question."
+          "answer": 1,
+          "explain": "For the Conway knot itself $s=0$.",
+          "hint": "What is $s$ for the Conway knot?"
         },
         {
-          "type": "ordering",
-          "q": "Arrange these milestones in the historical development of Khovanov homology in chronological order.",
-          "items": [
-            "Khovanov defines $Kh^{i,j}(L)$ categorifying the Jones polynomial (1999)",
-            "Lee deformation and the Rasmussen invariant $s(K)$; combinatorial proof of the Milnor conjecture (2004)",
-            "Khovanov–Rozansky $sl_n$ link homology and triply-graded HOMFLY-PT homology (2004–05)",
-            "Kronheimer–Mrowka prove Khovanov detects the unknot via instanton spectral sequence (2010)"
-          ],
-          "answer": [0, 1, 2, 3],
-          "explain": "The original Khovanov paper appeared in 1999. Lee's deformation and Rasmussen's invariant followed in 2004, giving a combinatorial proof of Milnor. Khovanov–Rozansky $sl_n$ and HOMFLY homology appeared in 2004–05. Unknot detection by Kronheimer–Mrowka came in 2010 via the spectral sequence to instanton homology."
+          "type": "numeric",
+          "q": "$T_{4,7}$ is drawn with four strands. What is the number of crossings?",
+          "answer": 21,
+          "tol": 0.001,
+          "explain": "$(k-1)l=3\\cdot7$. Then $s=21-4+1=18=3\\cdot6$.",
+          "hint": "$(k-1)l$ with $k=4$."
         }
       ]
     }

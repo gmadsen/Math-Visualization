@@ -1,57 +1,41 @@
 {
   "topic": "khovanov-homology",
   "title": "Khovanov homology",
-  "hero": "<section class=\"hero\">\n  <h1>Khovanov homology</h1>\n  <p class=\"sub\">Lift the Jones polynomial from a Laurent polynomial to a bigraded chain complex. Each crossing becomes a hypercube edge, each resolution becomes a tensor power of the Frobenius algebra $\\mathbb{Z}[X]/(X^2)$, and the graded Euler characteristic puts Jones back where you found it. The homology, however, sees more: cobordism functoriality, the Rasmussen invariant $s(K)$, slice-genus bounds, and a categorical answer to \"what is the Jones polynomial counting?\"</p>\n</section>",
-  "intro": "<p class=\"small\"><em>Reader's note.</em> This page assumes the <a href=\"./knot-polynomials.html#jones\">Jones polynomial</a> from the bracket / state-sum side and a working command of <a href=\"./homological.html#complexes\">chain complexes</a> and bigradings. We will categorify each piece of the bracket — the smoothings, the multiplications, the writhe correction — into a piece of homological algebra, then read off the Jones polynomial as $\\sum (-1)^i q^j \\dim Kh^{i,j}$.</p>",
+  "hero": "<section class=\"hero\">\n  <h1>Khovanov homology</h1>\n  <p class=\"sub\">The Jones polynomial gives the same answer for some knots that are different. In 1999 Mikhail Khovanov replaced it by something richer. The coefficients of the polynomial become differences of dimensions of vector spaces. These spaces see more than the differences do. They recognize the unknotted circle, and they know something about surfaces in four dimensions.</p>\n</section>",
   "sections": [
     {
       "id": "cube",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cube\">\n<h2>1. The cube of resolutions</h2>\n<p>Fix an oriented diagram $D$ of a link $L$ with $n$ crossings. Each crossing has two local smoothings:</p>\n<ul>\n  <li>The <strong>$0$-resolution</strong>, in which the strand going from upper-left to lower-right is cut and reconnected horizontally.</li>\n  <li>The <strong>$1$-resolution</strong>, in which the strand going from upper-right to lower-left is cut and reconnected vertically.</li>\n</ul>\n<p>Choosing one resolution at each crossing gives a planar tangle with no crossings — a disjoint collection of embedded circles in the plane. The set of all such choices is indexed by the cube $\\{0,1\\}^n$: each vertex $\\alpha\\in\\{0,1\\}^n$ labels a complete resolution $D_\\alpha$, and each edge of the cube flips a single resolution $0\\to 1$ at one chosen crossing.</p>\n\n<p>Two adjacent vertices $\\alpha\\to\\alpha'$ differ by changing one circle into two (a <em>split</em>) or merging two circles into one (a <em>merge</em>). These are exactly the elementary saddle cobordisms — locally, you push the smoothing across a half-twist. The cube is therefore not just a combinatorial object but a diagram in the category $\\mathbf{Cob}^2$ of $1$-manifolds and $2$-cobordisms between them.</p>\n\n"
+          "html": "<section id=\"cube\">\n<h2>1. Resolving the crossings</h2>\n<p>We draw a knot as a <a href=\"./knot-polynomials.html#knots\">diagram</a> with crossings. A crossing can be removed in two ways: cut both strands, and connect the four ends differently. The two ways are called the <strong>$0$-smoothing</strong> and the <strong>$1$-smoothing</strong>. The rule: walk on the strand that lies above towards the crossing, and turn left onto the lower strand. This is the $0$-smoothing. If you turn right, you get the $1$-smoothing.</p>\n<p>After a choice at each crossing, no crossings are left. We get circles in the plane.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "resolve-planes",
           "params": {
-            "widgetId": "w-cube",
-            "title": "Cube of resolutions",
-            "hint": "pick a diagram · click cube vertices to see their smoothings",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cube-pick",
-                "label": "diagram:",
-                "optionsHtml": "\n      <option value=\"hopf\">Hopf link (2 crossings)</option>\n      <option value=\"trefoil\" selected>right trefoil $3_1$ (3 crossings)</option>\n      <option value=\"unknot\">twisted unknot R1 (1 crossing)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "cube-svg",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Hypercube of resolutions"
-            },
-            "readout": {
-              "id": "cube-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true,
-            "trailingProse": "Each vertex $\\alpha\\in\\{0,1\\}^n$ is a complete smoothing; the integer labelled below it is the number of circles. Edges flip exactly one bit and correspond to a saddle cobordism (merge if circles drop by 1, split if they go up by 1)."
+            "widgetId": "w-kh-smooth",
+            "title": "How many circles remain?",
+            "hint": "“knot”: the diagram, where the strand that lies below is interrupted; “smoothed”: the circles after the choice, each in its own color; the crossings are numbered from top to bottom",
+            "figure": "smooth",
+            "controls": "<div class=\"row\" id=\"kh-d\" role=\"group\" aria-label=\"The diagram\"><span class=\"small\">diagram</span><button type=\"button\" data-v=\"tre\">trefoil</button><button type=\"button\" data-v=\"un\">circle</button><button type=\"button\" data-v=\"mir\">mirror image</button></div><div class=\"row\" id=\"kh-w\" role=\"group\" aria-label=\"The picture\"><span class=\"small\">show</span><button type=\"button\" data-v=\"knot\">knot</button><button type=\"button\" data-v=\"circles\">smoothed</button></div><div class=\"row\" id=\"kh-a\" role=\"group\" aria-label=\"The choice at crossing 1\"><span class=\"small\">1</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\" id=\"kh-b\" role=\"group\" aria-label=\"The choice at crossing 2\"><span class=\"small\">2</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\" id=\"kh-c\" role=\"group\" aria-label=\"The choice at crossing 3\"><span class=\"small\">3</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#jones\">Jones polynomial</a></li>\n    <li><a href=\"./knot-polynomials.html#reidemeister\">Reidemeister moves</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The second diagram is a circle that is drawn in a complicated way: crossings $2$ and $3$ can be pulled apart. We will use it to check that nothing depends on the drawing.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let a diagram have $n$ crossings. The <strong>cube of resolutions</strong> has one corner for each choice $\\alpha\\in\\{0,1\\}^n$. An edge goes from $\\alpha$ to $\\beta$ if one $0$ in $\\alpha$ is replaced by a $1$.</div>\n<p>Along an edge, either two circles merge into one, or one circle splits into two. Think of time passing along the edge. Then the circles sweep out a surface, and at one moment it has the shape of a saddle.</p>\n<p><strong>From here to the polynomial.</strong> Louis Kauffman's <a href=\"./knot-polynomials.html#bracket\">bracket</a> adds up over all corners: a corner with $c$ circles and $|\\alpha|$ ones counts as <p style=\"text-align:center\">$\\displaystyle (-1)^{|\\alpha|}\\,q^{|\\alpha|}\\,(q+q^{-1})^c .$</p> Up to a factor this is the Jones polynomial. Khovanov's idea: do not add up numbers. Put a vector space on each corner, and a map on each edge.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#complex\">Khovanov homology</a> · Khovanov chain complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -60,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#jones\">The Jones polynomial</a></li>\n    <li><a href=\"./knot-polynomials.html#reidemeister\">Reidemeister moves and the writhe</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#complex\">Khovanov homology</a> · Khovanov complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -69,49 +73,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"complex\">\n<h2>2. The Khovanov chain complex</h2>\n<p>Now layer linear algebra over the cube. Let $A=\\mathbb{Z}[X]/(X^2)$, the rank-$2$ free abelian group on basis $\\{1,X\\}$, with grading $\\deg(1)=1$, $\\deg(X)=-1$ — this is the unique nontrivial graded commutative <strong>Frobenius algebra</strong> of rank two over $\\mathbb{Z}$. Its Frobenius structure consists of:</p>\n<ul>\n  <li>multiplication $m\\colon A\\otimes A\\to A$ with $m(1\\otimes a)=a$, $m(X\\otimes X)=0$,</li>\n  <li>comultiplication $\\Delta\\colon A\\to A\\otimes A$, $\\Delta(1)=1\\otimes X+X\\otimes 1$, $\\Delta(X)=X\\otimes X$,</li>\n  <li>unit $\\eta\\colon\\mathbb{Z}\\to A$, $1\\mapsto 1$, and counit $\\varepsilon\\colon A\\to\\mathbb{Z}$, $\\varepsilon(X)=1$, $\\varepsilon(1)=0$.</li>\n</ul>\n\n<p>To each cube vertex $D_\\alpha$ with $k_\\alpha$ circles, assign the graded module $V_\\alpha = A^{\\otimes k_\\alpha}\\{|\\alpha|\\}$, where $|\\alpha|=\\sum\\alpha_i$ is the height in the cube and $\\{m\\}$ is a quantum-grading shift by $m$. To each edge $\\alpha\\to\\alpha'$, assign the linear map $d_e\\colon V_\\alpha\\to V_{\\alpha'}$ given by $m$ on the merging edge or $\\Delta\\otimes\\mathrm{id}$ on the splitting edge, signed by $(-1)^{\\sigma(e)}$ for a coherent edge-orientation $\\sigma$ that makes squares anticommute.</p>\n\n<p>Sum the per-edge maps over each height level to obtain $d^i\\colon\\bigoplus_{|\\alpha|=i}V_\\alpha\\to\\bigoplus_{|\\alpha|=i+1}V_\\alpha$. Anticommuting squares force $d^{i+1}\\circ d^i = 0$. After applying the global shifts</p>\n<p style=\"text-align:center\">$$C^{i,j}(D) \\;=\\; \\bigoplus_{|\\alpha|=i+n_-} (V_\\alpha)_j\\,\\{n_+ - 2n_-\\},$$</p>\n<p>where $n_\\pm$ is the number of positive / negative crossings, the bigraded complex $(C^{i,j}(D),d)$ is the <strong>Khovanov chain complex</strong>. Its cohomology $Kh^{i,j}(L) := H^i(C^{*,j}(D))$ is what we shall verify is a link invariant.</p>\n\n"
+          "html": "<section id=\"complex\">\n<h2>2. Spaces on the corners, maps on the edges</h2>\n<p>Each circle gets a copy of the same small space $A$ with the basis $1$ and $X$. The element $1$ has the degree $1$, and $X$ has the degree $-1$. So the dimension of $A$, counted with the degree, is $q+q^{-1}$. A corner with $c$ circles gets $A\\otimes\\cdots\\otimes A$ with $c$ factors.</p>\n<p>The maps use two operations:</p>\n<div class=\"tablewrap\"><table class=\"plain small\"><thead><tr><th>Merge $m:A\\otimes A\\to A$</th><th>Split $\\Delta:A\\to A\\otimes A$</th></tr></thead><tbody>\n<tr><td>$1\\otimes1\\mapsto1$</td><td>$1\\mapsto1\\otimes X+X\\otimes1$</td></tr>\n<tr><td>$1\\otimes X,\\;X\\otimes1\\mapsto X$</td><td>$X\\mapsto X\\otimes X$</td></tr>\n<tr><td>$X\\otimes X\\mapsto0$</td><td></td></tr>\n</tbody></table></div>\n<p>The merge is the multiplication in the ring $\\mathbb Z[X]/(X^2)$. Now take two crossings. They give a square with two ways from $00$ to $11$. For a complex, the two ways must cancel.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "resolve-planes",
           "params": {
-            "widgetId": "w-complex",
-            "title": "Bigrading viewer",
-            "hint": "pick a vertex of the cube · see $(i,j)$ ranges and total dimensions",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cmx-pick",
-                "label": "link:",
-                "optionsHtml": "\n      <option value=\"unknot\">unknot (no crossings)</option>\n      <option value=\"hopf-pos\">positive Hopf link (2 crossings, $n_+=2$)</option>\n      <option value=\"trefoil-pos\" selected>right trefoil (3 crossings, $n_+=3$)</option>\n      <option value=\"trefoil-neg\">left trefoil (3 crossings, $n_-=3$)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "cmx-svg",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Bigraded Khovanov complex"
-            },
-            "readout": {
-              "id": "cmx-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true,
-            "trailingProse": "Columns are homological degree $i$, rows are $q$-grading $j$. Cells show $\\dim_\\mathbb{Q} Kh^{i,j}(L)$ — the rank of the (rational) Khovanov homology in each bidegree — for the standard small knots tabulated below; the header sums them as $\\sum_{i,j}\\dim Kh^{i,j}$."
+            "widgetId": "w-kh-square",
+            "title": "Do the two ways cancel?",
+            "hint": "blue: the circles at the four corners; the first step merges, the second one splits; green: an arrow with the sign $+$; pink: an arrow with the sign $-$",
+            "figure": "square",
+            "controls": "<div class=\"row\" id=\"kh-e\" role=\"group\" aria-label=\"The start at 00\"><span class=\"small\">start</span><button type=\"button\" data-v=\"11\">$1\\otimes1$</button><button type=\"button\" data-v=\"1X\">$1\\otimes X$</button><button type=\"button\" data-v=\"X1\">$X\\otimes1$</button><button type=\"button\" data-v=\"XX\">$X\\otimes X$</button></div><div class=\"row\" id=\"kh-p\" role=\"group\" aria-label=\"The sign of the arrow from 00 to 10\"><span class=\"small\">up, 1st</span><button type=\"button\" data-v=\"1\">$+$</button><button type=\"button\" data-v=\"-1\">$-$</button></div><div class=\"row\" id=\"kh-q\" role=\"group\" aria-label=\"The sign of the arrow from 10 to 11\"><span class=\"small\">up, 2nd</span><button type=\"button\" data-v=\"1\">$+$</button><button type=\"button\" data-v=\"-1\">$-$</button></div><div class=\"row\" id=\"kh-r\" role=\"group\" aria-label=\"The sign of the arrow from 00 to 01\"><span class=\"small\">low, 1st</span><button type=\"button\" data-v=\"1\">$+$</button><button type=\"button\" data-v=\"-1\">$-$</button></div><div class=\"row\" id=\"kh-s\" role=\"group\" aria-label=\"The sign of the arrow from 01 to 11\"><span class=\"small\">low, 2nd</span><button type=\"button\" data-v=\"1\">$+$</button><button type=\"button\" data-v=\"-1\">$-$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why the shifts?</strong> The shifts $\\{n_+ - 2n_-\\}$ in $j$ and by $-n_-$ in $i$ are exactly what makes $Kh$ invariant under R1 (the move that changes $n_\\pm$ but not the underlying link). They are the categorified avatar of the $(-A)^{-3w(D)}$ writhe-correction in the Kauffman bracket.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./category-theory.html#mon\">Monoidal categories</a></li>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Without signs, the two ways around each square give the same result. The reason: both describe the same surface, only with the saddles in a different order. And $A$ with its two operations defines a <a href=\"./cobordism.html#tqft\">field theory</a> that gives equal maps for equal surfaces.</p>\n<p>So we need an odd number of minus signs in each square of the cube. This rule does it: if the edge changes place $p$, take the sign $(-1)^r$, where $r$ is the number of ones before place $p$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A crossing is positive if the strand above must be turned to the left, by less than half a turn, to get the direction of the strand below. Otherwise it is negative. Let $n_+$ and $n_-$ be their numbers. The <strong>Khovanov complex</strong> has the group <p style=\"text-align:center\">$\\displaystyle C^i=\\bigoplus_{|\\alpha|=i+n_-}A^{\\otimes c(\\alpha)}$</p> and the signed sum of all edge maps as $d:C^i\\to C^{i+1}$. Its homology is the Khovanov homology $\\mathit{Kh}^i$.</div>\n<p>There is a second number $j$. An element at the corner $\\alpha$ has $j=(\\text{its degree in }A\\otimes\\cdots\\otimes A)+|\\alpha|+n_+-2n_-$. Merge and split lower the degree in the tensor product by $1$, and $|\\alpha|$ grows by $1$. So $d$ does not change $j$, and we can calculate for each $j$ separately.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#jones-categorification\">Khovanov homology</a> · Categorification of the Jones polynomial</div>\n    <div><a href=\"./khovanov-homology.html#foams\">Khovanov homology</a> · Foams and $sl_n$ link homology</div>\n    <div><a href=\"./khovanov-homology.html#rasmussen\">Khovanov homology</a> · Lee deformation and the Rasmussen invariant</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "resolve-planes",
+          "params": {
+            "widgetId": "w-kh-table",
+            "title": "What survives in the homology?",
+            "hint": "$i$ to the right, $j$ upwards; blue frames: places where the chain group is not $0$; the number in the frame: the dimension of the homology, with yellow if it is not $0$; pink: the chosen place",
+            "figure": "table",
+            "controls": "<div class=\"row\" id=\"kh-k\" role=\"group\" aria-label=\"The diagram\"><span class=\"small\">diagram</span><button type=\"button\" data-v=\"tre\">trefoil</button><button type=\"button\" data-v=\"un\">circle</button><button type=\"button\" data-v=\"mir\">mirror image</button></div><div class=\"row\" id=\"kh-f\" role=\"group\" aria-label=\"The field\"><span class=\"small\">field</span><button type=\"button\" data-v=\"q\">$\\mathbb Q$</button><button type=\"button\" data-v=\"2\">$\\mathbb F_2$</button></div><div class=\"row\"><label for=\"kh-i\">$i$</label><input id=\"kh-i\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The number i\"><span id=\"kh-i-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kh-j\">$j$</label><input id=\"kh-j\" type=\"range\" min=\"-5\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number j\"><span id=\"kh-j-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Khovanov, 2000).</strong> The groups $\\mathit{Kh}^{i,j}$ depend only on the knot, not on the diagram.</div>\n<p><strong>Proof idea.</strong> Two diagrams of the same knot are connected by the three <a href=\"./knot-polynomials.html#reidemeister\">moves of Reidemeister</a>. For each move one finds a large part of the complex that has no homology, and removes it. For a small loop at the strand, for example, a merge with a new circle is surjective: the element $1$ on the new circle does nothing. So this part cancels.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -120,7 +132,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./category-theory.html#mon\">Monoidal categories</a></li>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#jones-categorification\">Khovanov homology</a> · Khovanov homology and the Jones polynomial</div>\n    <div><a href=\"./khovanov-homology.html#foams\">Khovanov homology</a> · Link homology and foams</div>\n    <div><a href=\"./khovanov-homology.html#rasmussen\">Khovanov homology</a> · Rasmussen invariant</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -129,49 +161,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"jones-categorification\">\n<h2>3. Categorifying the Jones polynomial</h2>\n<p>The whole construction is engineered to make the graded Euler characteristic recover Jones. For each $i$, set the graded dimension</p>\n<p style=\"text-align:center\">$\\dim_q Kh^i(L) := \\sum_{j\\in\\mathbb{Z}} q^j \\dim_{\\mathbb{Q}} Kh^{i,j}(L)\\otimes\\mathbb{Q}.$</p>\n<p>Then the alternating sum recovers the unnormalised Jones polynomial:</p>\n<p style=\"text-align:center\">$$\\widehat V_L(q) \\;=\\; \\sum_{i,j}(-1)^i q^j \\dim Kh^{i,j}(L) \\;=\\; (q+q^{-1})\\,V_L(q^2),$$</p>\n<p>where $V_L$ is the usual Jones polynomial normalised so that $V_{\\text{unknot}}(q)=1$. The factor $q+q^{-1}$ is the graded dimension of $A$ itself — the homology of the unknot, $Kh(\\text{unknot})\\cong A$, with classes in bidegrees $(0,1)$ and $(0,-1)$.</p>\n\n<p><strong>Reidemeister invariance.</strong> One checks that the chain homotopy type of $C^{*,*}(D)$ is unchanged by R1, R2, R3. The proof is local: for each move, exhibit an explicit chain homotopy equivalence between the two chain complexes attached to the two sides of the move. R2 and R3 are easy bookkeeping; R1 uses the Frobenius structure crucially (the deletion / contraction of an unknotted circle absorbs into multiplication by $1\\otimes X$). Once R1, R2, R3 are checked, $Kh^{i,j}$ depends only on the link.</p>\n\n<p><strong>Functoriality under cobordisms.</strong> A cobordism $\\Sigma\\colon L_0\\to L_1$ in $\\mathbb{R}^3\\times[0,1]$ induces a chain map $\\phi_\\Sigma\\colon Kh(L_0)\\to Kh(L_1)$, well-defined up to overall sign by Bar-Natan's local moves. This is the categorified analogue of the Jones polynomial's invariance: in the polynomial world, a cobordism merely sends $V_{L_0}$ and $V_{L_1}$ to the same number when one collapses; in homology, the cobordism is itself an arrow between two objects.</p>\n\n"
+          "html": "<section id=\"jones-categorification\">\n<h2>3. More than a polynomial</h2>\n<p>Fix $j$. We can take the alternating sum of the dimensions of the chain groups, or of the homology groups. Which one is the coefficient of the Jones polynomial?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "resolve-planes",
           "params": {
-            "widgetId": "w-jones",
-            "title": "Graded Euler characteristic",
-            "hint": "flip between $Kh^{i,j}(L)$ and $V_L(q)$ side by side",
-            "controls": [
-              {
-                "type": "select",
-                "id": "je-pick",
-                "label": "knot/link:",
-                "optionsHtml": "\n      <option value=\"unknot\">unknot</option>\n      <option value=\"hopf-pos\">positive Hopf link</option>\n      <option value=\"trefoil-r\" selected>right trefoil</option>\n      <option value=\"trefoil-l\">left trefoil</option>\n      <option value=\"fig8\">figure-eight</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "je-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Khovanov table and Jones polynomial"
-            },
-            "readout": {
-              "id": "je-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true,
-            "trailingProse": "Right and left trefoil have isomorphic Jones polynomials only after $q\\mapsto q^{-1}$ — but distinct $Kh$ tables, distinguishing the two even before specialising. This is the cleanest categorified upgrade over the polynomial."
+            "widgetId": "w-kh-euler",
+            "title": "What does the polynomial forget?",
+            "hint": "above: the dimensions of the chain groups for the chosen $j$; below: those of the homology; the numbers below: $i$; green: $i$ is even, counted with $+$; pink: $i$ is odd, counted with $-$; the two sums on the right are the alternating sums",
+            "figure": "euler",
+            "controls": "<div class=\"row\" id=\"kh-g\" role=\"group\" aria-label=\"The diagram\"><span class=\"small\">diagram</span><button type=\"button\" data-v=\"tre\">trefoil</button><button type=\"button\" data-v=\"un\">circle</button><button type=\"button\" data-v=\"mir\">mirror image</button></div><div class=\"row\" id=\"kh-h\" role=\"group\" aria-label=\"The field\"><span class=\"small\">field</span><button type=\"button\" data-v=\"q\">$\\mathbb Q$</button><button type=\"button\" data-v=\"2\">$\\mathbb F_2$</button></div><div class=\"row\"><label for=\"kh-m\">$j$</label><input id=\"kh-m\" type=\"range\" min=\"-5\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The power j\"><span id=\"kh-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./cohomology-and-duality.html#cohomology-cup\">Singular cohomology and the cup product</a></li>\n    <li><a href=\"./knot-polynomials.html#jones\">Jones polynomial</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For each knot $K$ with the Jones polynomial $V_K(t)$ <p style=\"text-align:center\">$\\displaystyle \\sum_{i,j}(-1)^i\\,q^j\\,\\dim\\mathit{Kh}^{i,j}(K)=(q+q^{-1})\\cdot V_K(q^2) .$</p></div>\n<p><strong>Proof.</strong> The alternating sum is the same for the chain groups. There each corner contributes $(-1)^{|\\alpha|}q^{|\\alpha|}(q+q^{-1})^c$, up to the factor $(-1)^{n_-}q^{n_+-2n_-}$. This is the formula of section 1.</p>\n<p>For the trefoil in the figure the sum is $q+q^3+q^5-q^9$. Divided by $q+q^{-1}$ it gives $q^2+q^6-q^8$, so $V(t)=t+t^3-t^4$.</p>\n<p><strong>Is the homology really stronger?</strong> Yes. Dror Bar-Natan calculated it for all knots with up to ten crossings, and more, in 2002. The knots $5_1$ and $10_{132}$ have the same Jones polynomial, but different Khovanov homology.</p>\n<p><strong>Maps.</strong> A polynomial is only a polynomial. But homology groups can have maps between them. A surface in $\\mathbb R^3\\times[0,1]$ that connects the knot $K$ at the bottom with the knot $L$ at the top gives a map $\\mathit{Kh}(K)\\to\\mathit{Kh}(L)$. It depends only on the surface up to deformation, and up to the sign. This will connect knots with the fourth dimension.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#rasmussen\">Khovanov homology</a> · Lee deformation and the Rasmussen invariant</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -180,7 +197,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./cohomology-and-duality.html#cohomology-cup\">Singular cohomology and the cup product</a></li>\n    <li><a href=\"./knot-polynomials.html#jones\">The Jones polynomial</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#rasmussen\">Khovanov homology</a> · Rasmussen invariant</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -189,41 +226,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rasmussen\">\n<h2>4. The Lee deformation and the Rasmussen invariant</h2>\n<p>Khovanov homology has a one-parameter deformation due to Lee. Replace the Frobenius algebra $A=\\mathbb{Z}[X]/(X^2)$ by</p>\n<p style=\"text-align:center\">$A_{Lee} \\;=\\; \\mathbb{Q}[X]/(X^2-1).$</p>\n<p>The multiplications and comultiplications carry over, but $X^2=1$ now, and the algebra splits as $A_{Lee}\\cong\\mathbb{Q}\\oplus\\mathbb{Q}$ via $X\\mapsto\\pm 1$. Khovanov's <em>universal</em> Frobenius algebra is two-parameter: $A_{\\text{univ}}=\\mathbb{Z}[X,h,t]/(X^2-hX-t)$. Khovanov sits at $(h,t)=(0,0)$, the Bar-Natan deformation at $(h,t)=(1,0)$ (so $X^2=X$), and Lee at $(h,t)=(0,1)$ (so $X^2=1$). Bar-Natan and Lee are <em>distinct</em> specialisations — Lee is not in the one-parameter $X^2=hX$ family for any $h$.</p>\n\n<p>Lee's theorem: for a knot $K$, $Kh_{Lee}(K)\\cong\\mathbb{Q}^2$, regardless of $K$. The two generators have an explicit description: orient $K$ and $\\overline K$ (the orientation reversal) and apply the Seifert algorithm; the resulting all-orientation-respecting smoothing produces a canonical class $\\mathfrak{s}_o$ for each orientation $o\\in\\{K,\\overline K\\}$. These two classes span $Kh_{Lee}(K)$.</p>\n\n<p>The classes $\\mathfrak{s}_o$ are <em>not</em> homogeneous in the original $q$-grading — Lee's differential is filtered, not graded. But it makes sense to ask for the minimum and maximum $q$-grading of $\\mathfrak{s}_K+\\mathfrak{s}_{\\overline K}$ and $\\mathfrak{s}_K-\\mathfrak{s}_{\\overline K}$. They are equal up to $\\pm 2$, and the average</p>\n<p style=\"text-align:center\">$$s(K) \\;:=\\; \\tfrac{1}{2}\\big(q_{\\mathrm{min}}(\\mathfrak{s}_K+\\mathfrak{s}_{\\overline K}) + q_{\\mathrm{max}}(\\mathfrak{s}_K+\\mathfrak{s}_{\\overline K})\\big) \\;\\in\\; 2\\mathbb{Z}$$</p>\n<p>is the <strong>Rasmussen invariant</strong>. It is additive under connected sum, $s(K_1\\#K_2)=s(K_1)+s(K_2)$, and satisfies the slice-genus bound</p>\n<p style=\"text-align:center\">$|s(K)| \\;\\le\\; 2g_4(K),$</p>\n<p>where $g_4(K)$ is the smooth four-genus — the minimum genus of an embedded oriented surface in $B^4$ with boundary $K$.</p>\n\n"
+          "html": "<section id=\"rasmussen\">\n<h2>4. A number for surfaces</h2>\n<p>In the ring of section 2 we had $X^2=0$. Eun Soo Lee changed this to $X^2=1$ in 2002, with coefficients in $\\mathbb Q$. Why does such a small change matter? Look for elements that are equal to their own square.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "resolve-planes",
           "params": {
-            "widgetId": "w-rasmussen",
-            "title": "Rasmussen calculator",
-            "hint": "torus knots, trefoils, figure-eights · see $s$, slice genus, signature",
-            "controls": [
-              {
-                "type": "select",
-                "id": "ras-pick",
-                "label": "knot:",
-                "optionsHtml": "\n      <option value=\"unknot\">unknot</option>\n      <option value=\"trefoil-r\" selected>right trefoil $T(2,3)$</option>\n      <option value=\"trefoil-l\">left trefoil $T(2,-3)$</option>\n      <option value=\"fig8\">figure-eight $4_1$</option>\n      <option value=\"t25\">$T(2,5)$ (Solomon's seal)</option>\n      <option value=\"t27\">$T(2,7)$</option>\n      <option value=\"t34\">$T(3,4)$</option>\n      <option value=\"t35\">$T(3,5)$</option>\n      <option value=\"t45\">$T(4,5)$</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "ras-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Rasmussen invariant table"
-            },
-            "readout": {
-              "id": "ras-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true,
-            "trailingProse": "For positive torus knots $T(p,q)$ with $p,q&gt;0$, Rasmussen proves $s(T(p,q))=(p-1)(q-1)$ and $g_4(T(p,q))=(p-1)(q-1)/2$ — bound saturated, and the proof is purely combinatorial."
+            "widgetId": "w-kh-halves",
+            "title": "Which elements are their own square?",
+            "hint": "the point $(a,b)$ stands for $e=a+bX$, where $X^2=z$; yellow: $e$; pink: $e^2$; green rings: all elements in this picture with $e^2=e$",
+            "figure": "halves",
+            "controls": "<div class=\"row\"><label for=\"kh-t\">$z$</label><input id=\"kh-t\" type=\"range\" min=\"-1\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number z\"><span id=\"kh-t-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kh-u\">$a$</label><input id=\"kh-u\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"kh-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kh-v\">$b$</label><input id=\"kh-v\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number b\"><span id=\"kh-v-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $z=1$ the ring falls into two copies of $\\mathbb Q$. Each circle then has two possible colors, $\\frac{1+X}2$ and $\\frac{1-X}2$. A merge of two different colors gives $0$. Most of the complex cancels:</p>\n<div class=\"ok\"><strong>Theorem (Lee).</strong> With $X^2=1$, the homology of a knot has the dimension $2$, for each knot.</div>\n<p>At first this looks useless. But the new map $d$ does not keep $j$: it consists of a part that keeps $j$, and a part that raises it by $4$. The two classes that survive have a position in the $j$-direction. Jacob Rasmussen saw in 2004 that these two positions are always neighbors, $s-1$ and $s+1$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The even number $s(K)$ is the <strong>Rasmussen invariant</strong> of $K$.</div>\n<p>For the trefoil, the homology over $\\mathbb Q$ has the places $(0,1)$, $(0,3)$, $(2,5)$, $(3,9)$. The last two cancel each other with the new map, since $j$ differs by $4$. So $1$ and $3$ remain, and $s=2$.</p>\n<div class=\"ok\"><strong>Theorem (Rasmussen).</strong> Let a knot $K$ in the sphere $S^3$ be the boundary of a smooth oriented surface in the ball $B^4$ with $g$ handles. Then $|s(K)|\\le2g$.</div>\n<p><strong>Proof idea.</strong> Remove a small disk from the surface. It now leads from $K$ to an unknotted circle, and gives a map between the homologies with $X^2=1$. This map is an isomorphism, and it lowers $j$ by at most $2g$. For the circle $s=0$. So $s(K)\\le2g$. The mirror image has the invariant $-s(K)$, and this gives the other bound.</p>\n<p>If the diagram has only positive crossings, one can read off the number: <p style=\"text-align:center\">$\\displaystyle s=n-c+1 ,$</p> where $n$ is the number of crossings and $c$ the number of circles for the choice $00\\dots0$. For the trefoil $3-2+1=2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -232,11 +262,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#applications\">Khovanov homology</a> · Applications and open problems</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#applications\">Khovanov homology</a> · What Khovanov homology detects</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -245,49 +283,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"foams\">\n<h2>5. Foams and $sl_n$ link homology</h2>\n<p>Khovanov homology categorifies the Jones polynomial — equivalently, the Reshetikhin–Turaev invariant for $U_q(\\mathfrak{sl}_2)$ on the standard $2$-dimensional representation. The natural question is: what categorifies the $\\mathfrak{sl}_n$ Reshetikhin–Turaev invariant for arbitrary $n\\ge 2$?</p>\n\n<p>Khovanov and Rozansky's answer replaces the Jones state model by one where the local picture at each strand is an $n$-coloured trivalent web. The basic building blocks are <strong>foams</strong>: branched surfaces with marked seams, glued from sheets that locally satisfy Kuperberg-style spider relations. To each such foam one assigns a polynomial in dotted generators modulo a calculus of relations. Stacking foams over the height direction gives a chain complex whose homology is <strong>$sl_n$ Khovanov–Rozansky homology</strong> $KR_n(L)$.</p>\n\n<p>An equivalent — sometimes more tractable — model uses <em>matrix factorisations</em> of the potential $W(x)=x^{n+1}$. Each crossing becomes a Koszul-style $2$-periodic complex over $\\mathbb{Q}[x_1,\\dots,x_k]$, and the link invariant is the homology of the total tensor product. The $n=2$ case recovers Khovanov; $n\\ge 3$ produces genuinely new invariants whose graded Euler characteristic is the $\\mathfrak{sl}_n$ HOMFLY specialisation.</p>\n\n<p>The triply-graded refinement, <strong>HOMFLY-PT homology</strong>, packages all $sl_n$ towers into one homology theory $\\mathcal{H}(L)$ with three gradings $(i,j,k)$. Its graded Euler characteristic is the HOMFLY-PT polynomial; specialising the third grading recovers $KR_n$ for each $n$. The conjectural existence of <em>colored</em> HOMFLY-PT homology, indexed by Young diagrams, ties the picture to the Hilbert scheme of points on $\\mathbb{C}^2$ (Gorsky–Negut–Rasmussen).</p>\n\n"
+          "html": "<section id=\"foams\">\n<h2>5. Graphs with thick edges</h2>\n<p>The space $A$ had the dimension $2$. What if we take $\\mathbb Q[X]/(X^N)$, with the dimension $N$? Counted with degrees, a circle then has the value <p style=\"text-align:center\">$\\displaystyle [N]=q^{N-1}+q^{N-3}+\\cdots+q^{1-N} .$</p></p>\n<p>For $N\\gt2$ two smoothings of circles are not enough to describe a crossing. One needs planar graphs with two kinds of edges, thin and thick. At each vertex two thin edges join into a thick one. Hitoshi Murakami, Tomotada Ohtsuki and Shuji Yamada gave such graphs a polynomial in 1998.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "resolve-planes",
           "params": {
-            "widgetId": "w-foams",
-            "title": "Foam web library",
-            "hint": "pick an $sl_n$ web · see its dot relations",
-            "controls": [
-              {
-                "type": "select",
-                "id": "foam-pick",
-                "label": "web:",
-                "optionsHtml": "\n      <option value=\"circle\" selected>plain circle ($\\mathfrak{sl}_2$)</option>\n      <option value=\"theta\">theta foam ($\\mathfrak{sl}_3$)</option>\n      <option value=\"ydiagram\">$Y$-junction ($\\mathfrak{sl}_n$)</option>\n      <option value=\"bubble\">bubble move ($\\mathfrak{sl}_n$)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "foam-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Foam web examples"
-            },
-            "readout": {
-              "id": "foam-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true,
-            "trailingProse": "$\\mathfrak{sl}_n$ webs use coloured strands carrying labels in $\\{1,\\dots,n-1\\}$ (fundamental representations of $sl_n$). At $n=2$ all strands are colour $1$ and the web reduces to ordinary planar tangles; at $n=3$ trivalent vertices appear (theta foams)."
+            "widgetId": "w-kh-webs",
+            "title": "What is the value of a graph?",
+            "hint": "above: the graph, with thin edges in blue and a thick edge in yellow; green: the coefficients of its polynomial, with the powers of $q$ below",
+            "figure": "webs",
+            "controls": "<div class=\"row\" id=\"kh-o\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"circle\">circle</button><button type=\"button\" data-v=\"two\">two circles</button><button type=\"button\" data-v=\"theta\">with a thick edge</button></div><div class=\"row\"><label for=\"kh-n\">$N$</label><input id=\"kh-n\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The number N\"><span id=\"kh-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#quantum\">Quantum invariants</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>At $q=1$ we can count: give each thin edge one of $N$ colors, such that the two thin edges at a thick one have different colors. The graph in the figure has $N(N-1)$ such colorings, and its polynomial is $[N][N-1]$.</p>\n<p>Now a crossing is a combination of two pictures: two strands that pass each other, and the same with a thick edge between them. The result is the <a href=\"./knot-polynomials.html#quantum\">quantum invariant</a> of $\\mathfrak{sl}_N$. For $N=2$ this is the Jones polynomial.</p>\n<div class=\"ok\"><strong>Theorem (Khovanov and Lev Rozansky, 2008).</strong> For each $N\\ge2$ there is a homology theory for knots whose alternating sum is the polynomial of $\\mathfrak{sl}_N$. For $N=2$ it is the Khovanov homology with rational coefficients.</div>\n<p>The maps between graphs come again from surfaces. But now three sheets can meet along a line, as in soap. Such surfaces are called <strong>foams</strong>.</p>\n<p>There is also a theory with three numbers in place of two, which covers all $N$ at once. Its alternating sum is the <a href=\"./knot-polynomials.html#homfly\">HOMFLY polynomial</a>. For the knots that lie on a torus, Anton Mellit and Matthew Hogancamp calculated it completely.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#applications\">Khovanov homology</a> · Applications and open problems</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -296,7 +319,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#quantum\">Braids and the Yang–Baxter equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#applications\">Khovanov homology</a> · What Khovanov homology detects</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -305,26 +348,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications and open problems</h2>\n<p>The single most striking application is Rasmussen's combinatorial proof of the <strong>Milnor conjecture</strong>: for the $(p,q)$ torus knot $T_{p,q}$,</p>\n<p style=\"text-align:center\">$g_4(T_{p,q}) \\;=\\; \\dfrac{(p-1)(q-1)}{2}.$</p>\n<p>Kronheimer and Mrowka proved this in the 1990s using gauge-theoretic Donaldson invariants; Rasmussen's $2004$ proof uses only Khovanov homology and the elementary inequality $|s(K)|\\le 2g_4(K)$, plus the fact that $s(T_{p,q})=(p-1)(q-1)$. It was the first major topology theorem proved by combinatorial knot homology.</p>\n\n<p><strong>Detection results.</strong> Khovanov homology detects the unknot: $Kh(K)$ has rank $2$ (over $\\mathbb{Q}$) iff $K$ is the unknot (Kronheimer–Mrowka). The proof goes through a spectral sequence from Khovanov homology to instanton homology of the double branched cover; the unknot collapses the spectral sequence trivially. Subsequently, Hedden–Ni and Baldwin–Sivek have shown $Kh$ detects the trefoils, the figure-eight, and the Hopf link.</p>\n\n<p><strong>Slice-disk obstructions.</strong> Beyond Rasmussen's inequality, one uses $Kh$ at the level of cobordism maps to obstruct specific surfaces. Sundberg–Swann and others have developed concrete tests for whether a given knot bounds a specific genus-$g$ surface in $B^4$.</p>\n\n<p><strong>Open frontiers.</strong> Whether $Kh$ distinguishes <em>all</em> knots is open. The relationship to Heegaard Floer's link Floer homology is conjecturally a spectral sequence (Manolescu's pillar), and to Seidel–Smith's symplectic Khovanov homology is conjecturally an isomorphism (Abouzaid–Smith). An integer lift of $s$ refining the rational invariant remains elusive, and the categorification of the colored HOMFLY-PT polynomial is still being assembled.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>6. What the homology knows</h2>\n<p><strong>Surfaces in the ball.</strong> The theorem of Rasmussen says how many handles a surface needs. We try it on sums of knots: cut two knots open and connect the ends. The invariant $s$ is additive for such sums.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "khov-w6",
+          "slug": "resolve-planes",
           "params": {
-            "widgetId": "w-applications",
-            "title": "Detection scoreboard",
-            "hint": "click a knot · see what $Kh$ is known to detect",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-applications\">\n  <div class=\"hd\"><div class=\"ttl\">Detection scoreboard</div><div class=\"hint\">click a knot · see what $Kh$ is known to detect</div></div>\n  <div class=\"row\">\n    <button id=\"app-unknot\" class=\"active\">unknot</button>\n    <button id=\"app-trefoil\">trefoils</button>\n    <button id=\"app-fig8\">figure-eight</button>\n    <button id=\"app-hopf\">Hopf link</button>\n    <button id=\"app-torus\">torus knots</button>\n    <button id=\"app-conway\">Conway/KT pair</button>\n  </div>\n  <svg id=\"app-svg\" viewBox=\"0 0 720 280\" width=\"720\" height=\"280\"><title>Khovanov detection scoreboard</title></svg>\n  <div class=\"readout\" id=\"app-out\"></div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-kh-genus",
+            "title": "How many handles does a surface need?",
+            "hint": "the knot is the sum of $u$ trefoils, yellow, and $v$ mirror images, blue, drawn only as curves; green lines: pairs that cancel; rings: the $h$ chosen handles, green if such a surface in $B^4$ exists, pink if not",
+            "figure": "genus",
+            "controls": "<div class=\"row\"><label for=\"kh-x\">$u$</label><input id=\"kh-x\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The number u of trefoils\"><span id=\"kh-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kh-y\">$v$</label><input id=\"kh-y\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The number v of mirror images\"><span id=\"kh-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kh-z\">$h$</label><input id=\"kh-z\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The number h of handles\"><span id=\"kh-z-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#khovanov\">Khovanov homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p><strong>Torus knots.</strong> The knot $T_{k,l}$ runs $k$ times around a torus in one direction and $l$ times in the other one. It can be drawn with $k$ strands and $(k-1)l$ positive crossings. By the formula of section 4, $s=(k-1)l-k+1=(k-1)(l-1)$. So each surface in $B^4$ needs at least $\\frac{(k-1)(l-1)}2$ handles, and this number is enough. John Milnor had conjectured this in 1968. Peter Kronheimer and Tomasz Mrowka proved it in 1993 with equations from physics. Rasmussen's proof uses only the algebra of this page.</p>\n<p><strong>The Conway knot.</strong> This knot has eleven crossings. Is it the boundary of a smooth disk in the ball? For its own $s=0$ the theorem gives no answer. In 2020 Lisa Piccirillo built a second knot which bounds a disk exactly if the Conway knot does. It has $s=2$. So the answer is no.</p>\n<div class=\"ok\"><strong>Theorem (Kronheimer and Mrowka, 2011).</strong> If the Khovanov homology of a knot has the dimension $2$ over $\\mathbb Q$, then it is the unknotted circle.</div>\n<p>For the Jones polynomial, the same question is open: does a knot with $V=1$ have to be the circle? The homology also recognizes both trefoils (John Baldwin and Steven Sivek) and the knot with four crossings.</p>\n<p><strong>Four-dimensional spaces.</strong> Qiuyu Ren and Michael Willis used Khovanov homology in a <a href=\"https://arxiv.org/abs/2402.10452\">preprint of 2024</a> to find two compact spaces of dimension four with boundary that are homeomorphic but not diffeomorphic. In December 2026 OpenAI announced a smooth space that is homeomorphic to the sphere $S^4$, but not diffeomorphic to it. One of the papers uses Khovanov homology for this. Computers have checked a <a href=\"https://math.mit.edu/~drew/exotic4sphere/\">formal proof</a> that such a space exists. As of 31 December 2026 the experts are still studying the papers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#khovanov\">The table of Khovanov</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -333,7 +388,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -342,10 +405,9 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Khovanov homology sits at a four-way crossing: gauge theory (where the unknot detection theorem really lives), symplectic topology (Seidel–Smith and the wrapped Fukaya category of an $A_n$-resolution), categorified representation theory (Khovanov–Lauda–Rouquier algebras categorify quantum group reps), and combinatorial knot theory (Rasmussen's combinatorial proofs of slice-genus bounds). Open frontiers cluster around comparing distinct link-homology theories — Khovanov, instanton, Heegaard Floer, symplectic Khovanov — all of which categorify some flavour of the Jones polynomial but disagree pointwise.</p>\n\n<ul>\n  <li><a href=\"./knot-polynomials.html#jones\">Knot polynomials — Jones polynomial</a> — the polynomial recovered as the graded Euler characteristic; everything in §3 is the categorification of the bracket calculation.</li>\n  <li><a href=\"./knot-polynomials.html#quantum\">Knot polynomials — quantum invariants</a> — the modular tensor category of $U_q(\\mathfrak{sl}_2)$-modules; foams categorify the $sl_n$ Reshetikhin–Turaev invariants.</li>\n  <li><a href=\"./homological.html#complexes\">Homological algebra — chain complexes</a> — the cube of resolutions is the basic example of a multicomplex; the bigrading and edge-sign convention are textbook homological algebra dressed up.</li>\n  <li><a href=\"./cobordism.html#tqft\">Cobordism — TQFT</a> — Khovanov homology is functorial under link cobordisms (Bar-Natan's $(1+1)$-dim TQFT extended to $4$-dim cobordisms in $\\mathbb{R}^3\\times[0,1]$); the foam calculus is a $(2+1)$-dim TQFT skeleton.</li>\n  <li><a href=\"./gauge-theory.html\">Gauge theory</a> — Kronheimer–Mrowka's spectral sequence from $Kh$ to instanton homology proves the unknot-detection theorem and connects categorified topology to Donaldson–Floer theory.</li>\n  <li><a href=\"./quantum-groups.html\">Quantum groups</a> — Khovanov–Lauda–Rouquier algebras categorify $U_q^-(\\mathfrak{g})$, and link homologies arise via diagrammatic categorified reps; the quantum group is no longer just a Hopf algebra but a $2$-category.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Connections</h2>\n<ul>\n<li><a href=\"./knot-polynomials.html#jones\">Knot polynomials</a>: the Jones polynomial, and its other generalizations.</li>\n<li><a href=\"./homological.html\">Homological algebra</a>: complexes and their homology.</li>\n<li><a href=\"./cobordism.html#tqft\">Cobordism</a>: surfaces as maps between circles.</li>\n<li><a href=\"./heegaard-floer.html\">Heegaard Floer homology</a>: another homology for knots, with a similar invariant $\\tau$. Its alternating sum is the Alexander polynomial.</li>\n<li><a href=\"./gauge-theory.html\">Gauge theory</a>: the source of the proof that the homology recognizes the circle.</li>\n<li><a href=\"./quantum-groups.html\">Quantum groups</a>: the source of the polynomials for $\\mathfrak{sl}_N$.</li>\n</ul>\n<p><strong>A geometric version.</strong> Paul Seidel and Ivan Smith built a homology for knots from <a href=\"./symplectic-manifolds.html\">symplectic geometry</a> in 2006. Mohammed Abouzaid and Smith proved that over $\\mathbb Q$ it agrees with Khovanov homology, if $i$ and $j$ are combined into one number.</p>\n</section>"
         }
       ]
     }
-  ],
-  "afterMain": "<script>\n// ═════ §1 widget · cube of resolutions ═════\n(function(){\n  const sel = $(\"#cube-pick\"), svg = $(\"#cube-svg\"), out = $(\"#cube-out\");\n  if(!svg) return;\n  const W=720, H=360;\n  // for each diagram, give a list of resolutions per cube vertex with circle counts\n  // and edge type (m/Δ) for cube edges\n  const diagrams = {\n    unknot: { name:\"twisted unknot\", n:1,\n      vertices:{ \"0\":{circles:1, q:1}, \"1\":{circles:2, q:0} } },\n    hopf:   { name:\"positive Hopf link\", n:2,\n      vertices:{ \"00\":{circles:2, q:2}, \"10\":{circles:1, q:1}, \"01\":{circles:1, q:1}, \"11\":{circles:2, q:0} } },\n    trefoil:{ name:\"right trefoil $3_1$\", n:3,\n      vertices:{ \"000\":{circles:2, q:3}, \"100\":{circles:1, q:2}, \"010\":{circles:1, q:2}, \"001\":{circles:1, q:2},\n                 \"110\":{circles:2, q:1}, \"101\":{circles:2, q:1}, \"011\":{circles:2, q:1}, \"111\":{circles:3, q:0} } }\n  };\n  function vertexPos(alpha, n){\n    // place 2^n vertices in a grid by Hamming weight\n    const W0 = 50, W1 = W-50;\n    const k = alpha.split('').filter(c=>c==='1').length;\n    const colW = (W1-W0)/(n);\n    const cx = W0 + k*colW;\n    // among same-weight vertices, stack vertically\n    const all = Object.keys(diagrams).map(()=>0); // dummy, replaced below\n    return null; // computed inline\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = sel.value, d = diagrams[k];\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--panel2)\",stroke:\"var(--line)\",rx:8}));\n    const n = d.n;\n    // group vertices by weight\n    const byWeight = {};\n    for(const v of Object.keys(d.vertices)){\n      const w = v.split('').filter(c=>c==='1').length;\n      (byWeight[w] = byWeight[w] || []).push(v);\n    }\n    const colW = (W-100)/Math.max(n,1);\n    const pos = {};\n    for(let w=0; w<=n; w++){\n      const list = byWeight[w] || [];\n      const cx = 50 + w*colW;\n      const slotH = (H-80)/(list.length || 1);\n      list.forEach((v,i)=>{\n        const cy = 50 + slotH*(i+0.5);\n        pos[v] = [cx, cy];\n      });\n    }\n    // edges: vertex u -> v if v has one more 1 in same position\n    const edges = [];\n    for(const u of Object.keys(d.vertices)){\n      for(let i=0; i<n; i++){\n        if(u[i]==='0'){\n          const v = u.slice(0,i)+'1'+u.slice(i+1);\n          if(d.vertices[v]) edges.push([u,v,d.vertices[u].circles, d.vertices[v].circles]);\n        }\n      }\n    }\n    for(const [u,v,cu,cv] of edges){\n      const isMerge = cv === cu - 1;\n      const col = isMerge ? \"var(--cyan)\" : \"var(--pink)\";\n      drawArrow(svg, pos[u], pos[v], {color:col, label: isMerge?\"m\":\"Δ\", labelSide:1, markerId:`cube-${isMerge?\"m\":\"d\"}`});\n    }\n    // vertex circles\n    for(const v of Object.keys(d.vertices)){\n      const [x,y] = pos[v];\n      const c = d.vertices[v].circles;\n      svg.appendChild(SVG(\"circle\",{cx:x,cy:y,r:24,fill:\"var(--panel)\",stroke:\"var(--violet)\",\"stroke-width\":1.5}));\n      const t = SVG(\"text\",{x,y:y+5,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--ink)\",\"font-weight\":600});\n      t.textContent = v;\n      svg.appendChild(t);\n      const cnt = SVG(\"text\",{x,y:y+44,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      cnt.textContent = `${c} circle${c===1?\"\":\"s\"}`;\n      svg.appendChild(cnt);\n    }\n    // header\n    const hdr = SVG(\"text\",{x:W/2,y:25,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--ink)\",\"font-weight\":600});\n    hdr.textContent = `${d.name.replace(/[$\\\\]/g,'')} — cube has 2^${n} = ${1<<n} vertices, ${n*(1<<(n-1))} edges`;\n    svg.appendChild(hdr);\n    // legend\n    const lg = SVG(\"text\",{x:W/2,y:H-15,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n    lg.textContent = \"cyan edges = merge (m: A⊗A→A);  pink edges = split (Δ: A→A⊗A)\";\n    svg.appendChild(lg);\n    const total = Object.values(d.vertices).reduce((s,vd)=>s+(1<<vd.circles), 0);\n    out.innerHTML = `<strong>${d.name.replace(/[$\\\\]/g,'')}</strong>: ${1<<n} resolutions, total chain rank before grading shifts = ${total}.  Each circle contributes a tensor factor of A = ℤ[X]/(X²) (rank 2), so vertex with k circles contributes 2^k.`;\n  }\n  sel.addEventListener(\"change\", draw);\n  draw();\n})();\n\n// ═════ §2 widget · bigrading viewer ═════\n(function(){\n  const sel = $(\"#cmx-pick\"), svg = $(\"#cmx-svg\"), out = $(\"#cmx-out\");\n  if(!svg) return;\n  const W=720, H=360;\n  // Khovanov homology Poincaré polynomials (rational dimensions)\n  // Each entry: dim Kh^{i,j} as a sparse map \"i,j\" -> dim\n  const data = {\n    \"unknot\": { name:\"unknot\", np:0, nm:0,\n      kh:{\"0,1\":1, \"0,-1\":1} },\n    \"hopf-pos\": { name:\"positive Hopf link $T(2,2)$\", np:2, nm:0,\n      kh:{\"0,0\":1, \"0,2\":1, \"2,4\":1, \"2,6\":1} },\n    \"trefoil-pos\": { name:\"right trefoil $T(2,3)$\", np:3, nm:0,\n      kh:{\"0,1\":1, \"0,3\":1, \"2,5\":1, \"3,9\":1} },\n    \"trefoil-neg\": { name:\"left trefoil $T(2,-3)$\", np:0, nm:3,\n      kh:{\"0,-1\":1, \"0,-3\":1, \"-2,-5\":1, \"-3,-9\":1} }\n  };\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = sel.value, d = data[k];\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--panel2)\",stroke:\"var(--line)\",rx:8}));\n    // determine i,j ranges\n    const cells = Object.entries(d.kh).filter(([,v])=>v>0).map(([k,v])=>{ const [i,j]=k.split(',').map(Number); return [i,j,v]; });\n    const iv = cells.map(c=>c[0]), jv = cells.map(c=>c[1]);\n    const iMin = Math.min(0, ...iv), iMax = Math.max(0, ...iv);\n    const jMin = Math.min(-1, ...jv), jMax = Math.max(1, ...jv);\n    const cellW = Math.min(70, (W-160)/Math.max(1, iMax-iMin+1));\n    const cellH = Math.min(28, (H-120)/Math.max(1, jMax-jMin+1));\n    const gx0 = 100, gy0 = 60;\n    // axis lines\n    const xMid = gx0 + (-iMin)*cellW + cellW/2;\n    const yMid = gy0 + (jMax-0)*cellH + cellH/2;\n    svg.appendChild(SVG(\"line\",{x1:xMid, y1:gy0, x2:xMid, y2:gy0+(jMax-jMin+1)*cellH, stroke:\"var(--mute)\",\"stroke-dasharray\":\"2 4\"}));\n    svg.appendChild(SVG(\"line\",{x1:gx0, y1:yMid, x2:gx0+(iMax-iMin+1)*cellW, y2:yMid, stroke:\"var(--mute)\",\"stroke-dasharray\":\"2 4\"}));\n    // axis labels\n    for(let i=iMin; i<=iMax; i++){\n      const t = SVG(\"text\",{x:gx0+(i-iMin)*cellW+cellW/2, y:gy0-8,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = i; svg.appendChild(t);\n    }\n    for(let j=jMax; j>=jMin; j--){\n      const y = gy0+(jMax-j)*cellH+cellH/2+4;\n      const t = SVG(\"text\",{x:gx0-12, y,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = j; svg.appendChild(t);\n    }\n    const xa = SVG(\"text\",{x:gx0+(iMax-iMin+1)*cellW/2, y: gy0+(jMax-jMin+1)*cellH+30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\",\"font-weight\":600});\n    xa.textContent = \"homological i\"; svg.appendChild(xa);\n    const ya = SVG(\"text\",{x:30, y:gy0+(jMax-jMin+1)*cellH/2,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\",\"font-weight\":600,transform:`rotate(-90 30 ${gy0+(jMax-jMin+1)*cellH/2})`});\n    ya.textContent = \"quantum j\"; svg.appendChild(ya);\n    // cells\n    let total = 0;\n    for(const [i,j,v] of cells){\n      const x = gx0+(i-iMin)*cellW;\n      const y = gy0+(jMax-j)*cellH;\n      svg.appendChild(SVG(\"rect\",{x,y,width:cellW-2,height:cellH-2,fill:\"var(--cyan)\",opacity:Math.min(0.8, 0.3+v*0.25),stroke:\"var(--line)\"}));\n      const t = SVG(\"text\",{x:x+cellW/2, y:y+cellH/2+4,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--on-accent)\",\"font-weight\":700});\n      t.textContent = v;\n      svg.appendChild(t);\n      total += v;\n    }\n    // header\n    const hdr = SVG(\"text\",{x:W/2, y:25,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--ink)\",\"font-weight\":600});\n    hdr.textContent = `${d.name.replace(/[$\\\\]/g,'')} (n_+ = ${d.np}, n_- = ${d.nm}) — total dim Kh = ${total}`;\n    svg.appendChild(hdr);\n    // Euler characteristic on the side\n    let chi = {};\n    for(const [i,j,v] of cells){ chi[j] = (chi[j]||0) + ((i%2===0)?v:-v); }\n    const polyTerms = Object.entries(chi).filter(([,c])=>c!==0).sort((a,b)=>+a[0]-+b[0]).map(([j,c])=>`${c>0?\"+\":\"\"}${c}q^${j}`).join(\"\");\n    out.textContent = `Σ (-1)^i q^j dim Kh^{i,j}(${d.name.replace(/[$\\\\]/g,'')}) = ${polyTerms || \"0\"}.  This equals (q+q^{-1})·V_L(q²).`;\n  }\n  sel.addEventListener(\"change\", draw);\n  draw();\n})();\n\n// ═════ §3 widget · graded Euler characteristic ═════\n(function(){\n  const sel = $(\"#je-pick\"), svg = $(\"#je-svg\"), out = $(\"#je-out\");\n  if(!svg) return;\n  const W=720, H=320;\n  // Jones polynomial side-by-side with Khovanov rank vector\n  const data = {\n    \"unknot\":   { name:\"unknot\",         jones:\"1\",                       khrank:\"q + q^{-1}\" ,  ranks:[[0,1,1],[0,-1,1]]},\n    \"hopf-pos\": { name:\"positive Hopf\",  jones:\"-q^{5/2} - q^{1/2}\",      khrank:\"q^2 + 1 + q^4 + q^6\", ranks:[[0,0,1],[0,2,1],[2,4,1],[2,6,1]] },\n    \"trefoil-r\":{ name:\"right trefoil\",  jones:\"-q^4 + q^3 + q\",          khrank:\"q + q^3 + q^5 - q^9\",  ranks:[[0,1,1],[0,3,1],[2,5,1],[3,9,1]] },\n    \"trefoil-l\":{ name:\"left trefoil\",   jones:\"-q^{-4} + q^{-3} + q^{-1}\", khrank:\"q^{-1}+q^{-3}+q^{-5}-q^{-9}\", ranks:[[0,-1,1],[0,-3,1],[-2,-5,1],[-3,-9,1]] },\n    \"fig8\":     { name:\"figure-eight\",   jones:\"q^{-2} - q^{-1} + 1 - q + q^2\", khrank:\"q^{-5}+q^{-3}+...+q^5 (symmetric)\", ranks:[[-2,-5,1],[-1,-1,1],[0,1,1],[0,-1,1],[1,1,1],[2,5,1]] }\n  };\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = sel.value, d = data[k];\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--panel2)\",stroke:\"var(--line)\",rx:8}));\n    // two columns\n    const colW = W/2 - 30;\n    // left: Khovanov table\n    svg.appendChild(SVG(\"rect\",{x:20,y:30,width:colW,height:H-70,fill:\"var(--panel)\",stroke:\"var(--line)\",rx:6}));\n    const t1 = SVG(\"text\",{x:20+colW/2,y:55,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--cyan)\",\"font-weight\":600});\n    t1.textContent = \"Khovanov table (i,j)\"; svg.appendChild(t1);\n    // mini-grid\n    const ranks = d.ranks;\n    const iv = ranks.map(r=>r[0]), jv = ranks.map(r=>r[1]);\n    const iMin = Math.min(0,...iv), iMax = Math.max(0,...iv);\n    const jMin = Math.min(-1,...jv), jMax = Math.max(1,...jv);\n    const cw = Math.min(28, (colW-60)/Math.max(1,iMax-iMin+1));\n    const ch = Math.min(22, (H-140)/Math.max(1,jMax-jMin+1));\n    const gx = 60, gy = 75;\n    for(const [i,j,v] of ranks){\n      const x = gx+(i-iMin)*cw, y = gy+(jMax-j)*ch;\n      svg.appendChild(SVG(\"rect\",{x,y,width:cw-1,height:ch-1,fill:\"var(--cyan)\",opacity:0.55}));\n      const t = SVG(\"text\",{x:x+cw/2, y:y+ch/2+3,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--on-accent)\",\"font-weight\":700});\n      t.textContent = v; svg.appendChild(t);\n    }\n    // axes mini\n    for(let i=iMin; i<=iMax; i++){\n      const t = SVG(\"text\",{x:gx+(i-iMin)*cw+cw/2, y:gy-4,\"text-anchor\":\"middle\",\"font-size\":9,fill:\"var(--mute)\"});\n      t.textContent = i; svg.appendChild(t);\n    }\n    for(let j=jMin; j<=jMax; j++){\n      const t = SVG(\"text\",{x:gx-8, y:gy+(jMax-j)*ch+ch/2+3,\"text-anchor\":\"end\",\"font-size\":9,fill:\"var(--mute)\"});\n      t.textContent = j; svg.appendChild(t);\n    }\n    // right: Jones\n    svg.appendChild(SVG(\"rect\",{x:W/2+10,y:30,width:colW,height:H-70,fill:\"var(--panel)\",stroke:\"var(--line)\",rx:6}));\n    const r1 = SVG(\"text\",{x:W/2+10+colW/2,y:55,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--violet)\",\"font-weight\":600});\n    r1.textContent = \"Jones polynomial V_L(q)\"; svg.appendChild(r1);\n    const r2 = SVG(\"text\",{x:W/2+10+colW/2,y:H/2-10,\"text-anchor\":\"middle\",\"font-size\":15,fill:\"var(--yellow)\",\"font-weight\":600});\n    r2.textContent = `V = ${d.jones.replace(/[$\\\\]/g,\"\")}`; svg.appendChild(r2);\n    const r3 = SVG(\"text\",{x:W/2+10+colW/2,y:H/2+25,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\"});\n    r3.textContent = `(q+q^{-1}) V(q²) = ${d.khrank.replace(/[$\\\\]/g,\"\")}`; svg.appendChild(r3);\n    // arrow\n    drawArrow(svg, [20+colW, H/2], [W/2+10, H/2], {color:\"var(--mute)\", label:\"χ_q\", labelSide:1, markerId:\"je-arr\"});\n    // header\n    const hdr = SVG(\"text\",{x:W/2,y:18,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--ink)\",\"font-weight\":600});\n    hdr.textContent = `${d.name.replace(/[$\\\\]/g,'')}: graded Euler characteristic recovers Jones`; svg.appendChild(hdr);\n    out.innerHTML = `<strong>${d.name.replace(/[$\\\\]/g,'')}</strong>:  Khovanov bigraded ranks → graded Euler characteristic χ_q = (q+q^{-1})·V_L(q²) = ${d.khrank}.  Jones polynomial V_L(q) = ${d.jones}.`;\n  }\n  sel.addEventListener(\"change\", draw);\n  draw();\n})();\n\n// ═════ §4 widget · Rasmussen calculator ═════\n(function(){\n  const sel = $(\"#ras-pick\"), svg = $(\"#ras-svg\"), out = $(\"#ras-out\");\n  if(!svg) return;\n  const W=720, H=280;\n  const data = {\n    \"unknot\":     { name:\"unknot\",                s:0,  g4:0, sig:0,    note:\"trivial — all invariants vanish\" },\n    \"trefoil-r\":  { name:\"right trefoil $T(2,3)$\", s:2,  g4:1, sig:-2,   note:\"Milnor: g4 = (2-1)(3-1)/2 = 1; s/2 = 1 saturates\" },\n    \"trefoil-l\":  { name:\"left trefoil $T(2,-3)$\",s:-2, g4:1, sig:2,    note:\"mirror: s flips sign\" },\n    \"fig8\":       { name:\"figure-eight $4_1$\",    s:0,  g4:1, sig:0,    note:\"amphichiral — s = 0 but g4 = 1, so bound is not sharp\" },\n    \"t25\":        { name:\"$T(2,5)$\",              s:4,  g4:2, sig:-4,   note:\"Milnor: g4 = 4/2 = 2; s/2 = 2 saturates\" },\n    \"t27\":        { name:\"$T(2,7)$\",              s:6,  g4:3, sig:-6,   note:\"Milnor: g4 = 6/2 = 3; saturates\" },\n    \"t34\":        { name:\"$T(3,4)$\",              s:6,  g4:3, sig:-6,   note:\"Milnor: g4 = (3-1)(4-1)/2 = 3\" },\n    \"t35\":        { name:\"$T(3,5)$\",              s:8,  g4:4, sig:-8,   note:\"Milnor: g4 = (3-1)(4)/2 = 4\" },\n    \"t45\":        { name:\"$T(4,5)$\",              s:12, g4:6, sig:-12,  note:\"Milnor: g4 = (4-1)(5-1)/2 = 6\" }\n  };\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = sel.value, d = data[k];\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--panel2)\",stroke:\"var(--line)\",rx:8}));\n    // header\n    const hdr = SVG(\"text\",{x:W/2,y:30,\"text-anchor\":\"middle\",\"font-size\":15,fill:\"var(--ink)\",\"font-weight\":600});\n    hdr.textContent = d.name.replace(/[$\\\\]/g,\"\"); svg.appendChild(hdr);\n    // 3 metric boxes\n    const boxW = 200, boxH = 100, y0 = 70, gap = 20;\n    const totalW = boxW*3+gap*2;\n    const x0 = (W-totalW)/2;\n    const metrics = [\n      {label:\"Rasmussen s(K)\", val:d.s, col:\"var(--cyan)\", sub:\"average q of canonical generators\"},\n      {label:\"slice genus g_4(K)\", val:d.g4, col:\"var(--green)\", sub:\"min genus of surface in B^4\"},\n      {label:\"signature σ(K)\", val:d.sig, col:\"var(--violet)\", sub:\"of symmetrized Seifert form\"}\n    ];\n    metrics.forEach((m,i)=>{\n      const x = x0 + i*(boxW+gap);\n      svg.appendChild(SVG(\"rect\",{x,y:y0,width:boxW,height:boxH,fill:\"var(--panel)\",stroke:m.col,\"stroke-width\":2,rx:6}));\n      const lab = SVG(\"text\",{x:x+boxW/2, y:y0+22,\"text-anchor\":\"middle\",\"font-size\":12,fill:m.col,\"font-weight\":600});\n      lab.textContent = m.label; svg.appendChild(lab);\n      const v = SVG(\"text\",{x:x+boxW/2, y:y0+58,\"text-anchor\":\"middle\",\"font-size\":24,fill:\"var(--ink)\",\"font-weight\":700});\n      v.textContent = m.val; svg.appendChild(v);\n      const sub = SVG(\"text\",{x:x+boxW/2, y:y0+86,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"});\n      sub.textContent = m.sub; svg.appendChild(sub);\n    });\n    // verdict\n    const ok = Math.abs(d.s) <= 2*d.g4;\n    const vt = SVG(\"text\",{x:W/2, y:H-30,\"text-anchor\":\"middle\",\"font-size\":13,fill:ok?\"var(--green)\":\"var(--pink)\",\"font-weight\":600});\n    const tight = (d.g4>0) && (Math.abs(d.s) === 2*d.g4);\n    vt.textContent = ok ? (tight ? `|s| = 2·g_4 — Rasmussen bound is sharp` : `|s| ≤ 2·g_4 (${Math.abs(d.s)} ≤ ${2*d.g4})`) : `bound violated (impossible)`;\n    svg.appendChild(vt);\n    out.textContent = `${d.name.replace(/[$\\\\]/g,\"\")}: s = ${d.s}, g_4 = ${d.g4}, σ = ${d.sig}.   ${d.note}`;\n  }\n  sel.addEventListener(\"change\", draw);\n  draw();\n})();\n\n// ═════ §5 widget · foam web library ═════\n(function(){\n  const sel = $(\"#foam-pick\"), svg = $(\"#foam-svg\"), out = $(\"#foam-out\");\n  if(!svg) return;\n  const W=720, H=320;\n  const data = {\n    \"circle\":    { name:\"plain circle (n=2)\", desc:\"In sl_2 / Khovanov, a single planar circle assigns the algebra A=ℤ[X]/(X²) of rank 2.  Top dot X has q-degree -1, bottom dot 1 has q-degree +1.\", relation:\"X² = 0\", drawer:\"circle\"},\n    \"theta\":     { name:\"theta foam (n=3)\", desc:\"At n=3, the theta foam is a closed surface with three sheets meeting along a common circle.  Its evaluation depends on the dot decoration on each sheet.\", relation:\"<θ(a,b,c)> = (a-b)(a-c)(b-c) (skew-symmetric in dots)\", drawer:\"theta\"},\n    \"ydiagram\":  { name:\"trivalent Y-vertex (n≥3)\", desc:\"A trivalent vertex where two strands of colour 1 merge into a strand of colour 2.  Implements the Lie-bracket structure on fundamental representations.\", relation:\"isotopy of Y-junctions = Reidemeister IV (= sliding crossings past trivalent vertices)\", drawer:\"y\"},\n    \"bubble\":    { name:\"bubble move\", desc:\"A closed bubble enclosing a region with no external strands evaluates to a polynomial in dots, controlled by the potential W(x)=x^{n+1}.\", relation:\"closed sphere of colour k = q-binomial [n choose k]\", drawer:\"bubble\"}\n  };\n  function drawCircle(svg){\n    svg.appendChild(SVG(\"circle\",{cx:W/2, cy:H/2-20, r:60, fill:\"none\", stroke:\"var(--cyan)\",\"stroke-width\":2.5}));\n    svg.appendChild(SVG(\"circle\",{cx:W/2-20, cy:H/2-50, r:5, fill:\"var(--yellow)\"}));\n    svg.appendChild(SVG(\"circle\",{cx:W/2+25, cy:H/2-25, r:5, fill:\"var(--pink)\"}));\n    const t = SVG(\"text\",{x:W/2, y:H/2+70,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"}); t.textContent=\"circle ↦ A = ℤ[X]/(X²)\"; svg.appendChild(t);\n  }\n  function drawTheta(svg){\n    const cx = W/2, cy = H/2-20;\n    svg.appendChild(SVG(\"ellipse\",{cx, cy, rx:80, ry:30, fill:\"none\", stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"path\",{d:`M${cx-80} ${cy} Q ${cx} ${cy-50} ${cx+80} ${cy}`, fill:\"none\", stroke:\"var(--violet)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"path\",{d:`M${cx-80} ${cy} Q ${cx} ${cy+50} ${cx+80} ${cy}`, fill:\"none\", stroke:\"var(--pink)\",\"stroke-width\":2}));\n    [[cx-30,cy-30,\"a\"],[cx+30,cy-15,\"b\"],[cx-30,cy+30,\"c\"]].forEach(([x,y,lab])=>{\n      svg.appendChild(SVG(\"circle\",{cx:x,cy:y,r:5,fill:\"var(--yellow)\"}));\n      const t = SVG(\"text\",{x:x+10,y:y+4,\"font-size\":12,fill:\"var(--ink)\"}); t.textContent=lab; svg.appendChild(t);\n    });\n    const t = SVG(\"text\",{x:cx, y:H/2+80,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    t.textContent=\"three sheets meet along a circle (theta foam)\"; svg.appendChild(t);\n  }\n  function drawY(svg){\n    const cx = W/2, cy = H/2-20;\n    drawNode(svg, cx, cy, \"Y\", {r:14, fill:\"var(--panel2)\", stroke:\"var(--violet)\", textColor:\"var(--violet)\"});\n    svg.appendChild(SVG(\"line\",{x1:cx-100, y1:cy-60, x2:cx-14, y2:cy-6, stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"line\",{x1:cx+100, y1:cy-60, x2:cx+14, y2:cy-6, stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"line\",{x1:cx, y1:cy+14, x2:cx, y2:cy+80, stroke:\"var(--violet)\",\"stroke-width\":2.5}));\n    const l1 = SVG(\"text\",{x:cx-110,y:cy-60,\"font-size\":11,fill:\"var(--cyan)\",\"text-anchor\":\"end\"}); l1.textContent=\"colour 1\"; svg.appendChild(l1);\n    const l2 = SVG(\"text\",{x:cx+110,y:cy-60,\"font-size\":11,fill:\"var(--cyan)\"}); l2.textContent=\"colour 1\"; svg.appendChild(l2);\n    const l3 = SVG(\"text\",{x:cx+10,y:cy+90,\"font-size\":11,fill:\"var(--violet)\"}); l3.textContent=\"colour 2\"; svg.appendChild(l3);\n  }\n  function drawBubble(svg){\n    const cx = W/2, cy = H/2-20;\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:50, fill:\"none\", stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:35, fill:\"none\", stroke:\"var(--pink)\",\"stroke-width\":2,\"stroke-dasharray\":\"4 3\"}));\n    const t = SVG(\"text\",{x:cx,y:cy-65,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"}); t.textContent=\"closed bubble\"; svg.appendChild(t);\n    const e = SVG(\"text\",{x:cx,y:cy+5,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--yellow)\",\"font-weight\":600}); e.textContent=\"= [n choose k]_q\"; svg.appendChild(e);\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = sel.value, d = data[k];\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--panel2)\",stroke:\"var(--line)\",rx:8}));\n    if(d.drawer===\"circle\") drawCircle(svg);\n    else if(d.drawer===\"theta\") drawTheta(svg);\n    else if(d.drawer===\"y\") drawY(svg);\n    else drawBubble(svg);\n    const t = SVG(\"text\",{x:W/2, y:25,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--ink)\",\"font-weight\":600});\n    t.textContent = d.name.replace(/[$\\\\]/g,''); svg.appendChild(t);\n    const r = SVG(\"text\",{x:W/2, y:H-40,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--cyan)\"});\n    r.textContent = `relation: ${d.relation.replace(/[$\\\\]/g,\"\")}`; svg.appendChild(r);\n    out.textContent = d.desc;\n  }\n  sel.addEventListener(\"change\", draw);\n  draw();\n})();\n\n// ═════ §6 widget · detection scoreboard ═════\n(function(){\n  const buttons = [\"unknot\",\"trefoil\",\"fig8\",\"hopf\",\"torus\",\"conway\"];\n  const svg = $(\"#app-svg\"), out = $(\"#app-out\");\n  if(!svg) return;\n  const W=720, H=280;\n  const data = {\n    unknot:  { name:\"unknot\",                                                     detected:true,  by:\"Kronheimer–Mrowka 2010 (spectral sequence to instanton)\",  rank:2, note:\"Kh has rank 2 over ℚ iff K is unknot.\" },\n    trefoil: { name:\"trefoils $3_1$ (both)\",                                      detected:true,  by:\"Baldwin–Sivek 2018\",                                       rank:6, note:\"Kh detects each trefoil up to mirror.\" },\n    fig8:    { name:\"figure-eight $4_1$\",                                          detected:true,  by:\"Baldwin–Dowlin–Lobb–Sivek 2021\",                           rank:5, note:\"Kh detects the figure-eight knot.\" },\n    hopf:    { name:\"Hopf link (positive and negative)\",                          detected:true,  by:\"Baldwin–Sivek 2018\",                                       rank:4, note:\"Kh detects both Hopf links up to mirror.\" },\n    torus:   { name:\"$T(p,q)$ torus knots\",                                        detected:false, by:\"open in general\",                                          rank:null, note:\"Kh distinguishes positive from negative torus knots and gives g_4 via Rasmussen, but does not yet detect the family.\" },\n    conway:  { name:\"Conway / Kinoshita–Terasaka pair\",                           detected:false, by:\"defeat the Alexander, but Kh distinguishes them\",          rank:null, note:\"Kh successfully separates this classical pair (something Alexander cannot). General concordance distinction is open.\" }\n  };\n  let active = \"unknot\";\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const d = data[active];\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--panel2)\",stroke:\"var(--line)\",rx:8}));\n    const hdr = SVG(\"text\",{x:W/2,y:30,\"text-anchor\":\"middle\",\"font-size\":15,fill:\"var(--ink)\",\"font-weight\":600});\n    hdr.textContent = d.name.replace(/[$\\\\]/g,\"\"); svg.appendChild(hdr);\n    // verdict box\n    const col = d.detected ? \"var(--green)\" : \"var(--pink)\";\n    svg.appendChild(SVG(\"rect\",{x:60,y:60,width:W-120,height:80,fill:\"var(--panel)\",stroke:col,\"stroke-width\":2,rx:6}));\n    const v = SVG(\"text\",{x:W/2, y:90,\"text-anchor\":\"middle\",\"font-size\":15,fill:col,\"font-weight\":700});\n    v.textContent = d.detected ? \"DETECTED by Khovanov homology\" : \"not yet detected (open in general)\";\n    svg.appendChild(v);\n    const c = SVG(\"text\",{x:W/2, y:120,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    c.textContent = d.by; svg.appendChild(c);\n    if(d.rank){\n      const r = SVG(\"text\",{x:W/2, y:170,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--cyan)\"});\n      r.textContent = `dim_ℚ Kh = ${d.rank}`; svg.appendChild(r);\n    }\n    const n = SVG(\"text\",{x:W/2, y:210,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\"});\n    n.textContent = d.note.replace(/[$\\\\]/g,\"\"); svg.appendChild(n);\n    out.textContent = `${d.name.replace(/[$\\\\]/g,\"\")}: ${d.detected ? \"Khovanov detects\" : \"open / partial result\"} — ${d.note.replace(/[$\\\\]/g,\"\")}`;\n  }\n  buttons.forEach(k=>{\n    const btn = $(\"#app-\"+k);\n    if(!btn) return;\n    btn.addEventListener(\"click\", ()=>{\n      active = k;\n      buttons.forEach(b=>{ const e=$(\"#app-\"+b); if(e) e.classList.toggle(\"active\", b===k); });\n      draw();\n    });\n  });\n  draw();\n})();\n</script>"
+  ]
 }
