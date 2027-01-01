@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
 import { allPages, storiesDir, storyPagePath, storyPages, storySlugs } from './lib/site-files.mjs';
 import { servedPages, startStaticServer } from './lib/static-server.mjs';
-import { renderStory, renderStoryPage, renderStoryRedirect, renderStoryWithRanges, STORY_ACCENTS } from './lib/story-shell.mjs';
+import { renderStory, renderStoryPage, renderStoryRedirect, renderStoryWithRanges, STORY_ACCENTS, storyConcepts } from './lib/story-shell.mjs';
 import { storyIndex, storyNeighbours } from './lib/story-index.mjs';
 import { parseTours } from './build-tours-data.mjs';
 import { siteContext, storyProblems } from './validate-stories.mjs';
@@ -96,12 +96,14 @@ test('the ranges cover the page and lead back to the data', () => {
 });
 
 test('a story, one directory below the site root, finds every file of the site from there', () => {
-  for (const { doc } of stories) {
+  for (const { slug, doc } of stories) {
     const html = renderStory(doc);
     assert.doesNotMatch(html, /(?:href|src|action)="\.\//);
     assert.match(html, /<html [^>]*data-root="\.\.\/"/);
     assert.match(html, /href="\.\.\/css\/story\.css"/);
     assert.match(html, /action="\.\.\/search\.html"/);
+    assert.ok(html.includes(`src="../concepts/pages/${storyConcepts(slug)}.js"`), `${slug}: missing per-story concept slice`);
+    assert.doesNotMatch(html, /concepts\/bundle\.js/);
   }
 });
 

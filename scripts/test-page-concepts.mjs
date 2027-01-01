@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// ABOUTME: Unit tests for scripts/lib/page-concepts.mjs, and a check that every topic page's own "Builds on" /
-// ABOUTME: "Leads to" lines come out the same from its concepts/pages/<topic>.js as from the whole concept graph.
+// ABOUTME: Unit tests for scripts/lib/page-concepts.mjs, plus full-corpus checks that every topic's lineage
+// ABOUTME: and every story's readiness row and inline concept links match between its slice and concepts/bundle.js.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,7 +8,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
-import { graphWithoutBlurbs, linkedConceptIds, pageConcepts } from './lib/page-concepts.mjs';
+import { graphWithoutBlurbs, linkedConceptIds, pageConcepts, storyPageConcepts } from './lib/page-concepts.mjs';
+import { storiesDir, storySlugs } from './lib/site-files.mjs';
+import { storyConcepts } from './lib/story-shell.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...p) => readFileSync(join(repoRoot, ...p), 'utf8');
@@ -88,5 +90,86 @@ test('the pages that show a concept\'s blurb load the blurbs after the graph', (
     const html = read(page);
     const at = ['bundle', 'blurbs'].map((f) => html.search(new RegExp(`<script[^>]*concepts/${f}\\.js`)));
     assert.ok(at[0] > 0 && at[1] > at[0], page);
+  }
+});
+
+test('a story slice keeps all concepts of relatedTopics and inline-linked concepts, and nothing further', () => {
+  const got = storyPageConcepts(topics, order, ['mine'], new Set(['f2', 'n1']));
+  assert.deepEqual(got.index.topics, ['far', 'mine', 'next']);
+  assert.deepEqual(got.topics.far.concepts, [{ id: 'f2', title: 'F2', anchor: 's-f2', prereqs: ['f1'] }]);
+  assert.deepEqual(got.topics.mine.concepts.map((x) => x.id), ['m1', 'm2']);
+  assert.deepEqual(got.topics.next.concepts, [{ id: 'n1', title: 'N1', anchor: 's-n1', prereqs: ['m2', 'b2'] }]);
+  assert.equal(got.topics.base, undefined);
+});
+
+test('every story renders identical readiness and inline concept metadata from its slice as from the whole graph', async () => {
+  const progressJs = read('js', 'progress.js');
+  const readinessJs = read('js', 'story-readiness.js');
+  const whole = read('concepts', 'bundle.js');
+  const graph = {};
+  new Function('window', whole)(graph);
+  const wholeById = new Map();
+  for (const t of Object.values(graph.__MVConcepts.topics)) {
+    for (const c of t.concepts) wholeById.set(c.id, c);
+  }
+
+  const dom = new JSDOM('<!doctype html><html data-root="../"><body><p class="ctx-row story-readiness" hidden></p></body></html>', {
+    runScripts: 'outside-only',
+    url: 'https://mv.test/stories/test.html',
+  });
+  const { window } = dom;
+  if (window.document.readyState !== 'complete') await new Promise((done) => window.addEventListener('load', done));
+  window.eval(progressJs);
+
+  const renderReadiness = (relatedTopics, concepts, masteredIds) => {
+    window.localStorage.clear();
+    if (masteredIds.length) {
+      const stored = {};
+      for (const id of masteredIds) stored[id] = { v1: true, at: 1 };
+      window.localStorage.setItem('mvnb.progress.v1', JSON.stringify(stored));
+    }
+    const row = window.document.querySelector('.story-readiness');
+    row.dataset.topics = relatedTopics.join(' ');
+    row.hidden = true;
+    row.textContent = '';
+    window.__MVConcepts = concepts;
+    window.eval(readinessJs);
+    return { hidden: row.hidden, html: row.innerHTML };
+  };
+
+  const slugs = storySlugs(repoRoot);
+  assert.ok(slugs.length > 0, 'expected at least one story');
+  for (const slug of slugs) {
+    const raw = readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8');
+    const doc = JSON.parse(raw);
+    const slice = {};
+    new Function('window', read('concepts', 'pages', `${storyConcepts(slug)}.js`))(slice);
+
+    const firstTopic = graph.__MVConcepts.topics[doc.relatedTopics[0]];
+    const secondTopic = graph.__MVConcepts.topics[doc.relatedTopics[1]];
+    const partial = [
+      ...(firstTopic?.concepts || []).map((c) => c.id),
+      ...(secondTopic?.concepts || []).slice(1).map((c) => c.id),
+    ];
+    const allIds = doc.relatedTopics.flatMap((t) => (graph.__MVConcepts.topics[t]?.concepts || []).map((c) => c.id));
+
+    for (const [label, mastered] of [['empty', []], ['partial', partial], ['full', allIds]]) {
+      const want = renderReadiness(doc.relatedTopics, graph.__MVConcepts, mastered);
+      const got = renderReadiness(doc.relatedTopics, slice.__MVConcepts, mastered);
+      assert.deepEqual(got, want, `${slug} (${label}): readiness differs from whole graph`);
+    }
+
+    const sliceById = new Map();
+    for (const t of Object.values(slice.__MVConcepts.topics)) {
+      for (const c of t.concepts) sliceById.set(c.id, c);
+    }
+    for (const id of linkedConceptIds(raw)) {
+      assert.ok(sliceById.has(id), `${slug}: linked concept ${id} missing from slice`);
+      const full = wholeById.get(id);
+      if (full) {
+        assert.equal(sliceById.get(id).title, full.title, `${slug}: title mismatch for ${id}`);
+        assert.deepEqual(sliceById.get(id).prereqs, full.prereqs, `${slug}: prereqs mismatch for ${id}`);
+      }
+    }
   }
 });

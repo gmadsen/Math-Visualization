@@ -41,6 +41,9 @@ export const STORY_BASE_PATH = '../';
 /** The name of a story's changelog, changelogs/<name>.js: apart from the topics', since a topic may have the same slug. */
 export const storyChangelog = (slug) => `story-${slug}`;
 
+/** The name of a story's concept slice, concepts/pages/<name>.js: apart from the topics', since a topic may have the same slug. */
+export const storyConcepts = (slug) => `story-${slug}`;
+
 // The story fields that hold reader-visible markup, in page order.
 export const STORY_MARKUP_FIELDS = ['subtitle', 'contextHtml', 'intro', 'closing'];
 
@@ -72,9 +75,10 @@ function renderHead(doc, runtimeMath, widgets) {
     '<script src="./js/progress.js"></script>',
     '<script src="./js/sidetoc.js"></script>',
     ...(widgets ? [...widgetHead(widgets, (runtimes ??= readWidgetRuntimes(repoRoot))), '<script src="./js/figure-fit.js" defer></script>'] : []),
-    // What an inline concept link shows on hover, its title and mastery, and
-    // the concepts of the story's topics for the line on the reader's progress.
-    '<script src="./concepts/bundle.js" defer></script>',
+    // What an inline concept link shows on hover (its title and mastery) and
+    // the concepts of the story's relatedTopics for the progress line — sliced
+    // per story so a story does not load the whole concept graph.
+    `<script src="./concepts/pages/${storyConcepts(doc.slug)}.js" defer></script>`,
     '<script src="./js/story-readiness.js" defer></script>',
     '<script src="./js/glossary-popover.js" defer></script>',
     // No-op on direct visits; the way back when arriving from a collection.
