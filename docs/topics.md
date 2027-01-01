@@ -186,7 +186,7 @@
 - [Zeta values](https://gmadsen.github.io/Math-Visualization/zeta-values.html) — $\zeta(2)=\pi^2/6$, Apéry's $\zeta(3)$, $\zeta(-2n)=0$ trivial zeros
 - [L-functions](https://gmadsen.github.io/Math-Visualization/L-functions.html) — functional equations and arithmetic avatars
 - [Automorphic forms (adelic)](https://gmadsen.github.io/Math-Visualization/automorphic-forms-adelic.html) — matrices at all places, strong approximation, modular forms on the adelic group, Satake parameters, newforms, $L$-functions, Eisenstein series, functoriality
-- [Moonshine](https://gmadsen.github.io/Math-Visualization/moonshine.html) — $j$-function coefficients and the monster, McKay–Thompson series
+- [Moonshine](https://gmadsen.github.io/Math-Visualization/moonshine.html) — the coefficients of $j$, the Monster group, McKay's equation, McKay–Thompson series, Borcherds' product, replicable functions, Ogg's primes, generalized moonshine
 - [Sato–Tate](https://gmadsen.github.io/Math-Visualization/sato-tate.html) — counting points modulo primes, Weyl's test, random matrices, the law of Sato and Tate, complex multiplication, symmetric powers
 - [Birch & Swinnerton-Dyer](https://gmadsen.github.io/Math-Visualization/bsd.html) — Mordell–Weil, $L$-function order of vanishing, rank equality
 - [Modularity & FLT](https://gmadsen.github.io/Math-Visualization/modularity-and-flt.html) — From a solution of Fermat's equation to an elliptic curve, the modularity theorem, what the p-torsion sees, Ribet's theorem, the map of the proof, deformation rings and R = T
