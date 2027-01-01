@@ -3,17 +3,14 @@
 // ABOUTME: executed widget code, and figure-scene math against independent closed-form checks.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import vm from 'node:vm';
 import * as Bell from '../js/figures/bell-samples-scene.mjs';
 import * as Dirichlet from '../js/figures/dirichlet-half-planes-scene.mjs';
 import * as Extreme from '../js/figures/extreme-curves-scene.mjs';
 import * as Functional from '../js/figures/functional-planes-scene.mjs';
 import * as Linear from '../js/figures/linear-plane-scene.mjs';
 import * as Logic from '../js/figures/logic-planes-scene.mjs';
+import * as CharP from '../js/figures/charp-planes-scene.mjs';
 import * as Payoff from '../js/figures/payoff-planes-scene.mjs';
 import * as Projective from '../js/figures/projective-line.mjs';
 import * as Quantum from '../js/figures/quantum-planes-scene.mjs';
@@ -21,7 +18,6 @@ import * as Spectral from '../js/figures/spectral-planes-scene.mjs';
 import { record } from '../js/figures/plane-scene.mjs';
 import { motion } from '../js/figures/plane-view.mjs';
 
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const near = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `expected ${a} ≈ ${b} (tol ${tol})`);
 
 // Shared lightweight control/goal harness for plane-scene record(figure, page).
@@ -117,33 +113,19 @@ test('game-theory payoff-planes: plotted payoff endpoints, indifference crossing
 });
 
 // 2. Positive-characteristic algebraic geometry (#554 / #632): Witt vector addition in W_2(F_5).
-test('positive-characteristic-ag w-witt-add: [1] + [1] in W_2(F_5) has carry -6 ≡ 4 mod 5 and matches Z/25', () => {
-  const doc = JSON.parse(readFileSync(join(repoRoot, 'content', 'positive-characteristic-ag.json'), 'utf8'));
-  const block = doc.sections.flatMap((s) => s.blocks).find((b) => b.type === 'widget' && b.params?.widgetId === 'w-witt-add');
-  assert.ok(block, 'w-witt-add widget exists');
-  const scriptSrc = block.params.bodyScript || block.params.bodyMarkup || '';
-  let capturedConfig = null;
-  vm.runInNewContext(scriptSrc.replace(/^[\s\S]*?<script>|<\/script>[\s\S]*$/g, ''), {
-    window: { MVInlineCodeCell: { init: (_sel, cfg) => { capturedConfig = cfg; } } },
-    MVInlineCodeCell: { init: (_sel, cfg) => { capturedConfig = cfg; } },
-  });
-  assert.ok(capturedConfig?.initialCode, 'extracted initialCode from w-witt-add');
-
-  const logs = [];
+test('positive-characteristic-ag: [1] + [1] modulo 25 has the second number -6 ≡ 4 mod 5, and all sums and products agree with Z/p²', () => {
   const mod = (a, m) => ((a % m) + m) % m;
-  const result = vm.runInNewContext(capturedConfig.initialCode, {
-    mod,
-    Math,
-    console: { log: (...a) => logs.push(a.join(' ')) },
-  });
-
-  // Independent check via ghost polynomial w_1(a0, a1) = a0^p + p*a1 in Z/p^2Z:
-  // For p = 5: w_1(1, 0) = 1, so [1] + [1] must have w_1 = 2 (mod 25).
-  // With s0 = 2, 2^5 + 5*s1 = 32 + 5*s1 ≡ 2 (mod 25) => 5*s1 ≡ -30 ≡ 20 (mod 25) => s1 = 4 (mod 5).
-  assert.deepEqual(Array.from(result), [2, 4], 'Witt sum [1] + [1] in W_2(F_5) must be (2, 4)');
-  assert.equal(mod(result[0] ** 5 + 5 * result[1], 25), 2, 'Ghost map agrees with Z/25');
-  assert.notEqual(mod(2 ** 5 + 5 * 1, 25), 2, 'Sign-flipped carry (2, 1) must fail ghost congruence');
-  assert.ok(logs.some((l) => l.includes('agrees')), 'initialCode confirms agreement with Z/25');
+  // For p = 5: 1 + 1 = 2 = 2^5 + 5·s modulo 25, so 5·s ≡ -30 ≡ 20 and s = 4.
+  assert.equal(CharP.lift(1, 5), 1);
+  assert.deepEqual(CharP.digits(2, 5), [2, 4], 'the Witt sum [1] + [1] in W_2(F_5) must be (2, 4)');
+  assert.notEqual(mod(2 ** 5 + 5 * 1, 25), 2, 'the carry with the wrong sign must fail');
+  for (const p of [3, 5, 7]) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) {
+    const [s, c] = CharP.digits(CharP.lift(a, p) + CharP.lift(b, p), p);
+    assert.equal(s, (a + b) % p);
+    assert.equal(mod(s ** p + p * c, p * p), mod(a ** p + b ** p, p * p), 'the ghost map agrees with Z/p²');
+    assert.equal(mod((a ** p + b ** p - (a + b) ** p) / p, p), mod(c + ((s ** p - (a + b) ** p) / p), p));
+    assert.deepEqual(CharP.digits(CharP.lift(a, p) * CharP.lift(b, p), p), [(a * b) % p, 0]);
+  }
 });
 
 // 3. Functional analysis (#554 / #632): drive production functional-planes-scene figures
