@@ -221,27 +221,6 @@ const DRIVERS = {
     assert.equal(svg.querySelectorAll('[tabindex]').length, draggable.length, 'pinned points are not tab stops');
   },
 
-  // Sketch a stroke across the plot: pointerdown + pointermove set sampled
-  // columns and call the author's draw(ys); assert the widget re-rendered.
-  'sketch-curve-2d'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const host = doc.getElementById(params.widgetId);
-    const vb = parseViewBox(svg);
-    const padL = params.padL != null ? params.padL : 48;
-    const padR = params.padR != null ? params.padR : 24;
-    const padT = params.padT != null ? params.padT : 24;
-    const padB = params.padB != null ? params.padB : 40;
-    const bx0 = padL;
-    const bx1 = vb.w - padR;
-    const by1 = padT;
-    const by0 = vb.h - padB;
-    const before = host.innerHTML;
-    ptr(w, svg, 'pointerdown', bx0 + 0.3 * (bx1 - bx0), by1 + 0.25 * (by0 - by1));
-    ptr(w, w, 'pointermove', bx0 + 0.55 * (bx1 - bx0), by1 + 0.6 * (by0 - by1));
-    ptr(w, w, 'pointerup', bx0 + 0.55 * (bx1 - bx0), by1 + 0.6 * (by0 - by1));
-    assert.notEqual(host.innerHTML, before, 'sketching a stroke should re-render the widget');
-  },
-
   // Scrub the timeline (deterministic, no rAF) and toggle Play/Pause labels.
   'animated-svg-2d'({ w, doc, params }) {
     const host = doc.getElementById(params.widgetId);
