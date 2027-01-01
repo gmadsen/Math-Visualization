@@ -69,7 +69,7 @@ export const FIGURES = {
     draw(fig) {
       const P = fig.plane(152, 140, 1, 142, 126, true); const A = slider(fig, 'iw-a', 1, () => change()), B = slider(fig, 'iw-b', 3, () => change()), C = slider(fig, 'iw-c', 5, () => change()); const change = () => { goals.update(); draw(); }; const ok1 = () => B.v % 3 === A.v, ok2 = () => C.v % 9 === B.v, ok = () => ok1() && ok2();
       function draw() {
-        A.show(String(A.v)); B.show(String(B.v)); C.show(String(C.v)); fig.clear(); frame(P, 142, 126); const Z = (/** @type {number} */ x, /** @type {number} */ n) => /** @type {Pt} */ ([-130 + (260 * (place(x, n) + 0.5)) / 3 ** n, 130 - 65 * n]); for (const n of [1, 2]) for (const x of range(0, 3 ** (n + 1) - 1)) P.path([Z(x, n + 1), Z(x % 3 ** n, n)], { stroke: paint('line') }); for (const n of [1, 2, 3]) for (const x of range(0, 3 ** n - 1)) { P.dot(Z(x, n), 2.6, paint('mute')); if (n < 3) P.text([Z(x, n)[0], Z(x, n)[1] + 17], String(x), SMALL, 0, 4); }
+        A.show(String(A.v)); B.show(String(B.v)); C.show(String(C.v)); fig.clear(); frame(P, 142, 126); const Z = (/** @type {number} */ x, /** @type {number} */ n) => /** @type {Pt} */ ([-130 + (260 * (place(x, n) + 0.5)) / 3 ** n, 130 - 65 * n]); for (const n of [1, 2]) for (const x of range(0, 3 ** (n + 1) - 1)) P.path([Z(x, n + 1), Z(x % 3 ** n, n)], { stroke: paint('line') }); for (const n of [1, 2, 3]) for (const x of range(0, 3 ** n - 1)) { P.dot(Z(x, n), 2.6, paint('mute')); if (n < 3) P.text([Z(x, n)[0] + (n === 1 ? 0 : x < 6 ? -12 : 12), Z(x, n)[1] + (n === 1 ? 17 : 13)], String(x), SMALL, 0, 4); }
         P.path([Z(C.v, 3), Z(C.v % 9, 2)], { stroke: paint(ok2() ? 'green' : 'pink'), 'stroke-width': 3 }); P.path([Z(B.v, 2), Z(B.v % 3, 1)], { stroke: paint(ok1() ? 'green' : 'pink'), 'stroke-width': 3 }); P.dot(Z(A.v, 1), 7, paint('yellow')); P.dot(Z(B.v, 2), 7, paint('yellow')); P.dot(Z(C.v, 3), 7, paint('yellow')); P.text([Z(C.v, 3)[0], Z(C.v, 3)[1] - 20], String(C.v), { ...NUM, 'font-size': 14, fill: paint('yellow') }, 0, 5);
         const l = lines(fig, 312); l(48, `${C.v} → ${C.v % 9} modulo 9`, bold(ok2() ? 'green' : 'pink')); l(72, `${B.v} → ${B.v % 3} modulo 3`, bold(ok1() ? 'green' : 'pink')); l(108, ok() ? 'the three fit together' : 'they do not fit together', bold(ok() ? 'green' : 'mute'));
       }
@@ -117,7 +117,7 @@ export const FIGURES = {
       const P = fig.plane(152, 140, 1, 142, 126, true); let m = '0', k = 'a'; const S = slider(fig, 'iw-n', 1, () => change()); const change = () => { goals.update(); draw(); }; const e = (/** @type {number} */ n) => exponent(+m, k, n), showM = fig.choice('iw-m', () => m, (/** @type {string} */ v) => { m = v; change(); }), showK = fig.choice('iw-g', () => k, (/** @type {string} */ v) => { k = v; change(); });
       function draw() {
         S.show(String(S.v)); showM(); showK(); fig.clear(); frame(P, 142, 126); P.path([[-130, -90], [130, -90]], { stroke: paint('mute') }); for (const n of range(0, 3)) { const x = -96 + 64 * n, h = 5.4 * e(n); if (h) P.path(corners(x - 20, -90, 40, h), { close: 1, fill: n === S.v ? paint('yellow') : wash('blue', 40), stroke: paint(n === S.v ? 'yellow' : 'blue') }); P.text([x, -74 + h], String(e(n)), { ...NUM, 'font-size': 15 }, 0, 5); P.text([x, -108], `n = ${n}`, { ...SMALL, 'font-size': 13 }, 0, 4); }
-        const l = lines(fig, 312); l(48, `3 has the exponent ${e(S.v)}`, bold('yellow')); l(84, `μ = ${m}, λ = ${{ 1: 0, a: 1, b: 1, c: 2 }[/** @type {'a'} */ (k)]}`, BOLD);
+        const l = lines(fig, 312); l(48, `the group has 3${sup(e(S.v))} elements`, bold('yellow')); l(84, `μ = ${m}, λ = ${{ 1: 0, a: 1, b: 1, c: 2 }[/** @type {'a'} */ (k)]}`, BOLD);
       }
       const start = () => { m = '0'; k = 'a'; S.v = 1; };
       const goals = fig.goals({
@@ -137,12 +137,12 @@ export const FIGURES = {
     height: 300, last: 250,
     desc: 'Two rows of three boxes with digits.',
     draw(fig) {
-      const P = fig.plane(152, 140, 1, 142, 126, true); const S = slider(fig, 'iw-k', 3, () => change()), T = slider(fig, 'iw-l', 6, () => change()); const change = () => { goals.update(); draw(); }; const k = () => 2 * S.v, j = () => 2 * T.v, both = () => digits(k()) && digits(j()), same = () => { const x = digits(k()), y = digits(j()); return x && y ? common(x, y) : 0; };
+      const P = fig.plane(152, 140, 1, 142, 126, true); const S = slider(fig, 'iw-k', 1, () => change()), T = slider(fig, 'iw-l', 2, () => change()); const change = () => { goals.update(); draw(); }; const k = () => 2 * S.v, j = () => 2 * T.v, both = () => digits(k()) && digits(j()), same = () => { const x = digits(k()), y = digits(j()); return x && y ? common(x, y) : 0; };
       function draw() {
         S.show(String(k())); T.show(String(j())); fig.clear(); frame(P, 142, 126); [k(), j()].forEach((n, i) => { const d = digits(n), y = 34 - 84 * i; P.text([-104, y + 22], `${i ? 'l' : 'k'} = ${n}`, { ...SMALL, 'font-size': 15 }, 0, 5); for (const c of range(0, 2)) { const on = d && c < same(); P.path(corners(-58 + 62 * c, y, 54, 44), { close: 1, fill: on ? wash('green', 34) : 'none', stroke: paint(d ? (on ? 'green' : 'blue') : 'line') }); if (d) P.text([-31 + 62 * c, y + 22], String(d[c]), { ...NUM, 'font-size': 20 }, 0, 7); } }); ['1', '7', '49'].forEach((t, c) => P.text([-31 + 62 * c, 98], t, { ...SMALL, 'font-size': 13 }, 0, 4));
         const l = lines(fig, 312); if (both()) { l(48, `equal first digits: ${same()}`, bold('green')); l(84, `difference: ${Math.abs(k() - j())}`, BOLD); } else { l(48, 'an index divisible by 6:', bold('pink')); l(72, '7 is in the denominator', bold('pink')); }
       }
-      const start = () => { S.v = 3; T.v = 6; };
+      const start = () => { S.v = 1; T.v = 2; };
       const goals = fig.goals({
         state: () => [S.v, T.v],
         targets: [
@@ -186,7 +186,7 @@ export const FIGURES = {
       const P = fig.plane(152, 140, 1, 142, 126, true); let on = [false, false, false, false]; const change = () => { goals.update(); draw(); }; const r = (/** @type {number} */ n) => rank(on, n), lam = () => [1, 2, 1, 1].reduce((s, d, i) => s + (on[i] ? d : 0), 0); fig.press('iw-f', (/** @type {string} */ v) => { on = on.map((x, i) => (i === +v ? !x : x)); change(); });
       function draw() {
         fig.clear(); frame(P, 142, 126); P.path([[-130, -80], [130, -80]], { stroke: paint('mute') }); P.path([[-130, -80 + 34 * lam()], [130, -80 + 34 * lam()]], { stroke: paint('blue'), 'stroke-dasharray': '5 4' }); for (const n of range(0, 3)) { const x = -96 + 64 * n; if (r(n)) P.path(corners(x - 20, -80, 40, 34 * r(n)), { close: 1, fill: wash('yellow', 45), stroke: paint('yellow') }); P.text([x, -64], String(r(n)), { ...NUM, 'font-size': 15 }, 0, 5); P.text([x, -100], `n = ${n}`, { ...SMALL, 'font-size': 13 }, 0, 4); }
-        const l = lines(fig, 312); l(48, `λ = ${lam()}`, bold('blue')); l(72, `ranks: ${range(0, 3).map(r).join(', ')}, …`, bold('yellow'));
+        const l = lines(fig, 312), f = ['T', '(T²+3T+3)', '(T−3)', '(T+3)'].filter((_, i) => on[i]); l(48, `f = ${f.length ? f.join(' · ') : '1'}`, BOLD); l(78, `λ = ${lam()}`, bold('blue')); l(102, `ranks: ${range(0, 3).map(r).join(', ')}, …`, bold('yellow'));
       }
       const start = () => { on = on.map(() => false); };
       const goals = fig.goals({
