@@ -2207,6 +2207,16 @@ const PAGES = [
     quiz: 'special-divisors-linear-series',
   },
   {
+    // Wavelets, on the teaching patterns.
+    page: 'wavelets.html',
+    interact: [
+      { widget: 'w-wt-coarse', range: '#wt-j' },
+      { widget: 'w-wt-jump', range: '#wt-a' },
+      { widget: 'w-wt-filter', range: '#wt-t' },
+    ],
+    quiz: 'w-multiresolution',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -5010,6 +5020,7 @@ const PHONE_PAGES = [
   { page: 'category-theory.html', phone: true, check: phoneOpeningCheck },
   { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
   { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
   { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
   { page: 'microlocal-analysis.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-wv-symbol') },
   { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },

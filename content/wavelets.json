@@ -1,55 +1,41 @@
 {
   "topic": "wavelets",
   "title": "Wavelets",
-  "hero": "<section class=\"hero\">\n  <h1>Wavelets</h1>\n  <p class=\"sub\">Bases of $L^2(\\mathbb{R})$ that see *where* a signal changes — not just *which frequencies* it contains. Mallat's nested-subspace recipe, the Haar prototype, Daubechies' compactly supported family, the linear-time pyramid algorithm, and what happens when you replace JPEG's blocked DCT with a global wavelet basis.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Wavelets</h1>\n  <p class=\"sub\">A wave goes on forever. A wavelet is a small wave that lives at one place. We build signals from such small waves, in all sizes and at all places. Then a jump needs only a few of them, a smooth part needs almost none, and the calculation is faster than that of a Fourier series. Pictures and fingerprints are stored this way.</p>\n</section>",
   "sections": [
     {
       "id": "multiresolution",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"multiresolution\">\n<h2>1. Multiresolution analysis</h2>\n\n<p>A Fourier basis spreads a localised event — a cliff, a transient — across infinitely many coefficients. Mallat's <em>multiresolution analysis</em> (MRA) builds a different basis, one organised by <em>scale</em>: at each dyadic resolution we keep a closed subspace $V_j\\subset L^2(\\mathbb{R})$ of \"functions visible at scale $2^{-j}$\", and we look at what extra detail $W_j=V_{j+1}\\ominus V_j$ adds when we double the resolution.</p>\n\n<p>The MRA axioms — nesting, density, separation, dyadic dilation, and a scaling function $\\phi$ whose integer translates orthonormally span $V_0$ — together force $L^2(\\mathbb{R})=\\bigoplus_{j\\in\\mathbb{Z}} W_j$ and produce a single function $\\psi$ (the wavelet) whose dilations and translations $\\psi_{j,k}(x)=2^{j/2}\\psi(2^j x-k)$ form an orthonormal basis of all of $L^2(\\mathbb{R})$.</p>\n\n"
+          "html": "<section id=\"multiresolution\">\n<h2>1. Looking at a signal with a fixed resolution</h2>\n<p>Take a function $f$ on the interval from $0$ to $1$. Cut the interval into $2^j$ equal pieces, and replace $f$ on each piece by its mean. We get a function with steps. How far is it from $f$? We measure the distance by <p style=\"text-align:center\">$\\displaystyle \\|f-g\\|=\\Bigl(\\int_0^1|f(x)-g(x)|^2\\,dx\\Bigr)^{1/2} .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "wavelet-planes",
           "params": {
-            "widgetId": "mra",
-            "title": "MRA tower",
-            "hint": "Slide $j$ to refine.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "mra-slider",
-                "label": "resolution $j$ <span id=\"mra-j\">3</span>",
-                "min": 0,
-                "max": 6,
-                "value": 3,
-                "format": "separate",
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "mra-svg",
-              "viewBox": "0 0 760 240",
-              "width": "100%",
-              "height": 240
-            },
-            "readout": true,
-            "bodyScript": ""
+            "widgetId": "w-wt-coarse",
+            "title": "How many pieces do we need?",
+            "hint": "blue: the function $f$; yellow: its means on $2^j$ pieces; “distance”: the distance between both",
+            "figure": "coarse",
+            "controls": "<div class=\"row\" id=\"wt-f\" role=\"group\" aria-label=\"The function f\"><span class=\"small\">$f$</span><button type=\"button\" data-v=\"bump\">bump</button><button type=\"button\" data-v=\"a\">jump at $\\frac38$</button><button type=\"button\" data-v=\"b\">jump at $\\frac13$</button></div><div class=\"row\"><label for=\"wt-j\">$j$</label><input id=\"wt-j\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number j\"><span id=\"wt-j-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The picture above projects a smooth bump $f(x)=e^{-(x-0.5)^2/0.05}$ onto the Haar $V_j$: at $j=0$ the projection is one constant on $[0,1]$; each step $j\\to j+1$ halves the cell width and the projection looks more like $f$. The detail subspace $W_j=V_{j+1}\\ominus V_j$ is what got added. As $j\\to\\infty$ the projections converge in $L^2$ (and pointwise a.e. by Lebesgue differentiation) to $f$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>All functions that are constant on these pieces form a space $V_j$. The means give the function in $V_j$ with the smallest distance from $f$. Two halves of a piece are again pieces, so $V_0\\subset V_1\\subset V_2\\subset\\cdots$.</p>\n<p>The same works on the whole line, for functions in <a href=\"./measure-theory.html#lp\">$L^2(\\mathbb R)$</a>, where $\\int|f|^2$ is finite. Then $j$ can also be negative. We collect what we have used:</p>\n<div class=\"ok\"><strong>Definition (Stéphane Mallat and Yves Meyer, about 1986).</strong> A <strong>multiresolution analysis</strong> is a sequence of closed subspaces $\\cdots\\subset V_{-1}\\subset V_0\\subset V_1\\subset\\cdots$ of $L^2(\\mathbb R)$ such that\n<ol><li>each function in $L^2(\\mathbb R)$ is a limit of functions from the spaces $V_j$, and only $0$ lies in all of them;</li>\n<li>$f(x)$ lies in $V_j$ exactly if $f(2x)$ lies in $V_{j+1}$;</li>\n<li>there is a function $\\varphi$ in $V_0$ whose shifts $\\varphi(x-k)$, for all whole numbers $k$, are an <a href=\"./functional-analysis.html#hilbert\">orthonormal basis</a> of $V_0$.</li></ol>\nThe function $\\varphi$ is called the <strong>scaling function</strong>.</div>\n<p>In our example $\\varphi$ is the box: $1$ on the interval $[0,1)$, and $0$ outside.</p>\n<p><strong>What is new at each step?</strong> Let $W_j$ consist of all functions in $V_{j+1}$ that are orthogonal to $V_j$. It contains the details that we see only with the finer resolution. By the first condition, each function is the sum of its details of all sizes: <p style=\"text-align:center\">$\\displaystyle L^2(\\mathbb R)=\\bigoplus_{j\\in\\mathbb Z}W_j .$</p></p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#biorthogonal\">Wavelets</a> · Biorthogonal wavelets</div>\n    <div><a href=\"./wavelets.html#haar\">Wavelets</a> · The Haar wavelet</div>\n    <div><a href=\"./wavelets.html#lifting-scheme\">Wavelets</a> · The lifting scheme</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -58,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#biorthogonal\">Wavelets</a> · Biorthogonal wavelets</div>\n    <div><a href=\"./wavelets.html#haar\">Wavelets</a> · Haar wavelet</div>\n    <div><a href=\"./wavelets.html#lifting-scheme\">Wavelets</a> · Lifting scheme</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -67,58 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"haar\">\n<h2>2. The Haar wavelet</h2>\n\n<p>The simplest MRA: take $V_j$ to be all $L^2$ functions that are constant on each dyadic interval $[2^{-j}k,\\,2^{-j}(k+1))$. The scaling function is $\\phi=\\chi_{[0,1)}$ — its integer translates tile the line, orthonormally in $L^2$. The associated wavelet is the difference of two halves,</p>\n\n<p>$$\\psi(x) = \\chi_{[0,1/2)}(x) - \\chi_{[1/2,1)}(x).$$</p>\n\n<p>Then $\\{\\psi_{j,k}\\}_{j,k\\in\\mathbb{Z}}$ with $\\psi_{j,k}(x)=2^{j/2}\\psi(2^j x-k)$ is an orthonormal basis of $L^2(\\mathbb{R})$ — the <em>Haar basis</em>, discovered in 1909 a quarter-century before Fourier–Plancherel even had a name.</p>\n\n"
+          "html": "<section id=\"haar\">\n<h2>2. The details</h2>\n<p>Let us describe the details for the means of section 1. On a piece the function in $V_j$ has one value, and the one in $V_{j+1}$ has two, whose mean is the first one. So the detail is a multiple of a function that is $+1$ on the left half and $-1$ on the right half.</p>\n<div class=\"ok\"><strong>Definition (Alfréd Haar, 1909).</strong> The <strong>Haar wavelet</strong> is <p style=\"text-align:center\">$\\displaystyle \\psi(x)=\\begin{cases}1&0\\le x\\lt\\frac12\\\\-1&\\frac12\\le x\\lt1\\\\0&\\text{otherwise.}\\end{cases}$</p> Its copies of all sizes at all places are $\\psi_{j,k}(x)=2^{j/2}\\,\\psi(2^jx-k)$ with whole numbers $j,k$.</div>\n<p>The copy $\\psi_{j,k}$ lives on the piece from $\\frac k{2^j}$ to $\\frac{k+1}{2^j}$. The detail of $f$ there is the number $d_{j,k}=\\int f\\,\\psi_{j,k}\\,dx$. It compares the mean on the left half with the mean on the right half.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "wavelet-planes",
           "params": {
-            "widgetId": "haar",
-            "title": "Haar coefficient",
-            "hint": "Pick scale $j$ and translation $k$.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "haar-jslider",
-                "label": "$j$ <span id=\"haar-j\">2</span>",
-                "min": 0,
-                "max": 4,
-                "value": 2,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "haar-kslider",
-                "label": "$k$ <span id=\"haar-k\">3</span>",
-                "min": 0,
-                "max": 15,
-                "value": 3,
-                "format": "separate",
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "haar-svg",
-              "viewBox": "0 0 760 240",
-              "width": "100%",
-              "height": 240
-            },
-            "readout": true,
-            "bodyScript": ""
+            "widgetId": "w-wt-jump",
+            "title": "Which details see a jump?",
+            "hint": "blue: a function that jumps from $0$ to $1$ at the place $z$; below: one cell for each $\\psi_{j,k}$, with $j=0$ at the top and $j=4$ at the bottom; yellow: the detail is not $0$",
+            "figure": "jump",
+            "controls": "<div class=\"row\"><label for=\"wt-a\">$z$</label><input id=\"wt-a\" type=\"range\" min=\"1\" max=\"31\" step=\"1\" value=\"11\" aria-label=\"The place z of the jump\"><span id=\"wt-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Each Haar coefficient $\\langle f,\\psi_{j,k}\\rangle$ is a (rescaled) <em>difference of two block averages</em>: average of $f$ on the left half of the dyadic cell minus the average on the right half. So the Haar coefficient sees local <em>change</em>, while a Fourier coefficient $\\hat f(n)$ sees global <em>oscillation</em>. The price the Haar basis pays: only one vanishing moment ($\\int\\psi=0$, but $\\int x\\psi\\ne 0$), so it barely sees linear trends.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#convergence\">Monotone and dominated convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Haar).</strong> All $\\psi_{j,k}$ together are an orthonormal basis of $L^2(\\mathbb R)$.</div>\n<p><strong>Why are they orthogonal?</strong> Two pieces of the same size do not overlap. Of two pieces of different size, the smaller one lies outside the larger one or inside one of its halves. In the second case the larger wavelet is constant there, and the integral of the smaller one is $0$. The factor $2^{j/2}$ gives the length $1$. And all together span everything because of the first condition in section 1.</p>\n<p>For a function on $[0,1]$ we use the constant function $1$ and the wavelets that live inside this interval.</p>\n<p><strong>The sizes.</strong> Where $f$ is constant, the details are $0$. Where $f$ has a slope $m$, the detail is $-\\frac m4\\cdot2^{-3j/2}$. And at a jump it is at most of the size $2^{-j/2}$ times half of the height. So large details at small sizes point to a jump.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#daubechies\">Wavelets</a> · Daubechies wavelets</div>\n    <div><a href=\"./wavelets.html#lifting-scheme\">Wavelets</a> · The lifting scheme</div>\n    <div><a href=\"./wavelets.html#vs-fourier\">Wavelets</a> · Time-frequency localisation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -127,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#convergence\">Monotone and dominated convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#daubechies\">Wavelets</a> · Daubechies wavelets</div>\n    <div><a href=\"./wavelets.html#lifting-scheme\">Wavelets</a> · Lifting scheme</div>\n    <div><a href=\"./wavelets.html#vs-fourier\">Wavelets</a> · Wavelets and Fourier series</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -136,30 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"daubechies\">\n<h2>3. Daubechies wavelets</h2>\n\n<p>The Haar wavelet is short but rough — a step function. To get a wavelet that is both compactly supported <em>and</em> smooth, Ingrid Daubechies (1988) ran the MRA construction backwards: start from a finite filter $h_n$, ask for the refinement equation $\\phi(x)=\\sqrt 2\\sum_n h_n\\,\\phi(2x-n)$ to produce a valid scaling function, and impose enough algebraic conditions on $h_n$ to force orthonormality plus $N$ vanishing moments.</p>\n\n<p>The result is a family $\\mathrm{db}N$ ($N=1,2,3,\\ldots$) of compactly supported orthonormal wavelets with $\\operatorname{supp}\\psi=[0,2N-1]$ and $N$ vanishing moments. $\\mathrm{db}1$ is Haar; $\\mathrm{db}2$ is the first non-trivial member with the iconic asymmetric, fractal-looking graph below.</p>\n\n"
+          "html": "<section id=\"daubechies\">\n<h2>3. Smoother wavelets</h2>\n<p>The Haar wavelet itself has jumps. If we sum up a few of them, we see steps, also where $f$ is smooth. Is there a smoother wavelet that is $0$ outside of a bounded interval?</p>\n<p>In each multiresolution analysis, $\\varphi$ lies in $V_0\\subset V_1$. So it is a combination of its own copies of half the size: <p style=\"text-align:center\">$\\displaystyle \\varphi(x)=\\sqrt2\\sum_nh_n\\,\\varphi(2x-n) .$</p> The numbers $h_n$ are called the <strong>filter</strong>. For the box, $h_0=h_1=\\frac1{\\sqrt2}$. Ingrid Daubechies went in the opposite direction: choose finitely many numbers $h_n$ first, and look for $\\varphi$.</p>\n<p>The shifts of $\\varphi$ can only be orthonormal if the filter is orthogonal to its shifts by two places. For four numbers this means <p style=\"text-align:center\">$\\displaystyle h_0^2+h_1^2+h_2^2+h_3^2=1,\\qquad h_0h_2+h_1h_3=0,\\qquad h_0+h_1+h_2+h_3=\\sqrt2 .$</p> All solutions form a circle, with an angle $t$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "wav-db",
+          "slug": "wavelet-planes",
           "params": {
-            "widgetId": "db",
-            "title": "Daubechies family",
-            "hint": "Trade-off: smoothness vs. support.",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">Daubechies family</div><div class=\"hint\">Trade-off: smoothness vs. support.</div></div>\n  <div class=\"row\" id=\"db-buttons\">\n    <button data-db=\"1\" class=\"active\">db1 (Haar)</button>\n    <button data-db=\"2\">db2</button>\n    <button data-db=\"3\">db3</button>\n    <button data-db=\"4\">db4</button>\n  </div>\n  <svg id=\"db-svg\" viewBox=\"0 0 760 240\" width=\"100%\" height=\"240\"><title>Daubechies family</title></svg>\n  <div class=\"readout\" id=\"db-readout\"></div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-wt-filter",
+            "title": "Which four numbers give a smooth curve?",
+            "hint": "the curve: $\\varphi$, calculated in six steps from a box; parts that leave the frame are not drawn; green: lines give no details; blue: they give some",
+            "figure": "filter",
+            "controls": "<div class=\"row\"><label for=\"wt-t\">$t$</label><input id=\"wt-t\" type=\"range\" min=\"0\" max=\"35\" step=\"1\" value=\"12\" aria-label=\"The angle t\"><span id=\"wt-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The QMF condition $|m_0(\\xi)|^2+|m_0(\\xi+\\tfrac12)|^2=1$ on the filter symbol $m_0(\\xi)=\\tfrac{1}{\\sqrt 2}\\sum_n h_n e^{-2\\pi i n\\xi}$ is what guarantees the integer translates of $\\phi$ stay orthonormal under refinement. Daubechies's brilliant move: spectral-factor the polynomial $P(y)=\\sum_{k=0}^{N-1}\\binom{N-1+k}{k}y^k$ to extract a minimum-phase filter $h_n$ realising $N$ vanishing moments with the shortest possible support.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The wavelet is <p style=\"text-align:center\">$\\displaystyle \\psi(x)=\\sqrt2\\sum_n(-1)^n\\,h_{3-n}\\,\\varphi(2x-n) .$</p> The details of a constant function are always $0$. What about a line? Its details are $0$ for two angles only. This is the condition $0\\cdot h_0-1\\cdot h_1+2\\cdot h_2-3\\cdot h_3=0$.</p>\n<div class=\"ok\"><strong>Theorem (Daubechies, 1988).</strong> For each $N\\ge1$ there is an orthonormal basis of wavelets $\\psi_{j,k}$ with a filter of $2N$ numbers, such that $\\psi$ is $0$ outside an interval of the length $2N-1$, and <p style=\"text-align:center\">$\\displaystyle \\int x^i\\,\\psi(x)\\,dx=0\\qquad\\text{for }i=0,\\dots,N-1 .$</p> For large $N$ it has as many derivatives as we like.</div>\n<p>One says that $\\psi$ has $N$ <strong>vanishing moments</strong>: polynomials of a degree below $N$ give no details. For $N=1$ this is the Haar wavelet. For $N=2$ the function $\\varphi$ is continuous, but it has no derivative at many places.</p>\n<p>At one angle the circle fails: for $t=180^\\circ$ the filter is $\\frac1{\\sqrt2}(1,0,0,1)$, and $\\varphi$ is a box of the length $3$ with the height $\\frac13$. Its shifts overlap and are not orthogonal. So the three equations are necessary, but not quite sufficient.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#biorthogonal\">Wavelets</a> · Biorthogonal wavelets</div>\n    <div><a href=\"./wavelets.html#dwt\">Wavelets</a> · Discrete wavelet transform</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -168,7 +174,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#biorthogonal\">Wavelets</a> · Biorthogonal wavelets</div>\n    <div><a href=\"./wavelets.html#dwt\">Wavelets</a> · Fast wavelet transform</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -177,122 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dwt\">\n<h2>4. Discrete wavelet transform</h2>\n\n<p>Mallat's pyramid algorithm computes wavelet coefficients faster than the FFT computes Fourier coefficients. The trick: nesting $V_j\\subset V_{j+1}$ means the level-$j$ scaling coefficients $a_j$ are obtained from the level-$(j{+}1)$ scaling coefficients $a_{j+1}$ by convolution with a fixed low-pass filter $h$ then downsampling by $2$. Symmetrically, the level-$j$ wavelet (detail) coefficients $d_j$ come from convolving with the high-pass mirror filter $g$ and downsampling.</p>\n\n<p>$$a_j[k] = \\sum_n h[n-2k]\\,a_{j+1}[n], \\qquad d_j[k] = \\sum_n g[n-2k]\\,a_{j+1}[n].$$</p>\n\n<p>Iterate on the low-pass branch only. After $\\log_2 n$ levels you've replaced the original length-$n$ signal with one scalar (the global average) plus $n-1$ detail coefficients organised by scale. Total cost: $L\\cdot n + L\\cdot n/2 + L\\cdot n/4 + \\cdots = 2Ln = O(n)$ for an $L$-tap filter — strictly faster than the FFT's $O(n\\log n)$.</p>\n\n"
+          "html": "<section id=\"dwt\">\n<h2>4. A fast calculation</h2>\n<p>A computer knows a signal as a list of numbers. We do not need integrals to get the details. For the Haar wavelet, take the means and the differences of neighbors. Then do the same with the means, and so on. To keep the numbers simple, we leave out the factors $\\sqrt2$ here: the mean is $\\frac{x+y}2$, and the difference $\\frac{x-y}2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "wav-dwt",
+          "slug": "wavelet-planes",
           "params": {
-            "widgetId": "dwt",
-            "title": "DWT pyramid (Haar)",
-            "hint": "Click \"step\" to recurse one level.",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">DWT pyramid (Haar)</div><div class=\"hint\">Click \"step\" to recurse one level.</div></div>\n  <div class=\"row\">\n    <button id=\"dwt-step\">step ▶</button>\n    <button id=\"dwt-reset\">reset</button>\n    <span class=\"pill\" id=\"dwt-level\">level 0 of 4</span>\n  </div>\n  <svg id=\"dwt-svg\" viewBox=\"0 0 760 280\" width=\"100%\" height=\"280\"><title>DWT pyramid (Haar)</title></svg>\n  <div class=\"readout\" id=\"dwt-readout\"></div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-wt-pyramid",
+            "title": "Can we go back from the differences?",
+            "hint": "top row: the signal $A,B,C,D$; blue: means; yellow: differences; each box below is calculated from the two boxes that it is connected to",
+            "figure": "pyramid",
+            "controls": "<div class=\"row\"><label for=\"wt-p\">$A$</label><input id=\"wt-p\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The number A\"><span id=\"wt-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wt-q\">$B$</label><input id=\"wt-q\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number B\"><span id=\"wt-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wt-r\">$C$</label><input id=\"wt-r\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number C\"><span id=\"wt-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wt-s\">$D$</label><input id=\"wt-s\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"5\" aria-label=\"The number D\"><span id=\"wt-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Inverse DWT mirrors analysis: upsample $a_j,d_j$ by inserting zeros, convolve with the dual reconstruction filters, and sum. For an orthonormal wavelet the reconstruction filters are the time-reversals of the analysis filters, so the inverse pyramid is also $O(n)$. Software libraries (PyWavelets, MATLAB Wavelet Toolbox) implement this in a hundred lines of straight loops.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The transform above analyses a fixed signal. Now draw the signal. Sixty-four samples, the orthonormal Haar DWT recomputed on every stroke, and the full coefficient pyramid displayed as a scalogram: rows $d_1$ (finest, 32 cells) down to $d_6$ and the approximation $a$, cell opacity $\\propto |\\text{coefficient}|$. A smooth bump parks its energy in a handful of coarse cells — that sparsity is what compression lives on. A sharp spike does something a <em>global</em> Fourier basis cannot: its energy concentrates in the <em>fine</em> rows, in the cells <em>directly under the spike</em> — each coarser ancestor cell inherits a $\\sqrt{2}$-smaller coefficient — localization in time and scale at once (§5 makes this trade-off precise).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "sketch-curve-2d",
-          "params": {
-            "widgetId": "w-dwt-sketch",
-            "svgId": "dwt-sketch-svg",
-            "outputId": "dwt-sketch-out",
-            "title": "Draw the signal — the Haar scalogram responds",
-            "hint": "sketch in the upper strip; the pyramid below is the Haar DWT, opacity &prop; |coefficient|. Draw a sharp spike: the fine rows light up brightest, directly under it (its dyadic ancestors carry a fading trail) — then smooth it out and watch the energy sink to the coarse rows",
-            "svgTitle": "A sketchable 64-sample signal whose orthonormal Haar wavelet transform is displayed live as a scalogram, demonstrating sparsity and time-scale localization",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "samples": 64,
-            "x0": 0,
-            "x1": 1,
-            "ymin": -1,
-            "ymax": 1,
-            "padB": 160,
-            "initialY": [
-              0,
-              0,
-              0.001,
-              0.001,
-              0.002,
-              0.004,
-              0.008,
-              0.013,
-              0.022,
-              0.036,
-              0.055,
-              0.083,
-              0.12,
-              0.167,
-              0.225,
-              0.293,
-              0.369,
-              0.448,
-              0.525,
-              0.595,
-              0.65,
-              0.687,
-              0.7,
-              0.689,
-              0.655,
-              0.601,
-              0.533,
-              0.456,
-              0.377,
-              0.301,
-              0.232,
-              0.172,
-              0.124,
-              0.086,
-              0.058,
-              0.037,
-              0.023,
-              0.014,
-              0.008,
-              0.005,
-              0.002,
-              0.001,
-              0.001,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "bodyScript": "\n  // Orthonormal Haar DWT of the 64 sketched samples (averages/differences\n  // with 1/sqrt(2) normalization, 6 levels). The scalogram below the strip\n  // shows |coefficient| per cell: row d1 = finest (32 cells) ... d6 =\n  // coarsest detail, plus the single approximation cell a.\n  const LEVELS=6;\n  function haar(xs){\n    var a=xs.slice(); const det=[]; // det[0]=d1 (finest) ... det[5]=d6\n    for(var l=0;l<LEVELS;l++){\n      const n=a.length, half=n>>1, avg=new Array(half), dif=new Array(half);\n      for(var i=0;i<half;i++){\n        avg[i]=(a[2*i]+a[2*i+1])/Math.SQRT2;\n        dif[i]=(a[2*i]-a[2*i+1])/Math.SQRT2;\n      }\n      det.push(dif); a=avg;\n    }\n    return {approx:a, det:det};\n  }\n  function draw(ys){\n    G.innerHTML='';\n    // sketched signal\n    var d2='';\n    for(var i=0;i<M;i++){ d2+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(ys[i]).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--cyan)','stroke-width':2,'pointer-events':'none'}));\n    const w=haar(ys);\n    // coefficient stats\n    var all=[]; w.det.forEach(function(row){ row.forEach(function(c){ all.push(Math.abs(c)); }); });\n    all.push(Math.abs(w.approx[0]));\n    var maxC=Math.max.apply(null,all)||1e-9;\n    var tot=0; all.forEach(function(c){ tot+=c*c; });\n    // scalogram: rows under the sketch strip (engine box bottom = Y(YMIN))\n    const bx0=48, bx1=616, top=Y(-1)+22;\n    for(var l2=0;l2<LEVELS;l2++){\n      const row=w.det[l2], n2=row.length, cw=(bx1-bx0)/n2, ry=top+l2*15;\n      for(var j=0;j<n2;j++){\n        const mag=Math.abs(row[j])/maxC;\n        G.appendChild(SVG('rect',{x:(bx0+j*cw).toFixed(1),y:ry,width:Math.max(cw-1,1).toFixed(1),height:13,\n          fill:'var(--violet)','fill-opacity':(0.06+0.9*mag).toFixed(3),'pointer-events':'none'}));\n      }\n      var rl=SVG('text',{x:bx0-6,y:ry+11,'font-size':10,fill:'var(--mute)','text-anchor':'end','pointer-events':'none'});\n      rl.textContent='d'+(l2+1); G.appendChild(rl);\n    }\n    const ay=top+LEVELS*15;\n    G.appendChild(SVG('rect',{x:bx0,y:ay,width:bx1-bx0,height:13,fill:'var(--green)','fill-opacity':(0.06+0.9*Math.abs(w.approx[0])/maxC).toFixed(3),'pointer-events':'none'}));\n    var al=SVG('text',{x:bx0-6,y:ay+11,'font-size':10,fill:'var(--mute)','text-anchor':'end','pointer-events':'none'});\n    al.textContent='a'; G.appendChild(al);\n    var x0l=SVG('text',{x:bx0,y:ay+27,'font-size':10,fill:'var(--mute)','pointer-events':'none'}); x0l.textContent='x = 0'; G.appendChild(x0l);\n    var x1l=SVG('text',{x:bx1,y:ay+27,'font-size':10,fill:'var(--mute)','text-anchor':'end','pointer-events':'none'}); x1l.textContent='x = 1'; G.appendChild(x1l);\n    if(tot<1e-9){ out.innerHTML='draw a signal \\u2014 the scalogram is empty'; return; }\n    // sparsity: smallest k coefficients carrying 95% of energy\n    var sorted=all.slice().sort(function(x,y){ return y-x; });\n    var acc=0, k95=0;\n    for(var s2=0;s2<sorted.length;s2++){ acc+=sorted[s2]*sorted[s2]; k95++; if(acc>=0.95*tot) break; }\n    // coarse share: a + d6 + d5 (4 coefficients)\n    var coarse=Math.pow(w.approx[0],2)+Math.pow(w.det[5][0],2)+w.det[4].reduce(function(t,c){return t+c*c;},0);\n    var msg='95% of the energy sits in <b>'+k95+'</b> of 64 coefficients \\u00b7 coarsest 4 cells hold '+Math.round(100*coarse/tot)+'%';\n    // fine-scale localization: biggest d1/d2 coefficient, judged against the\n    // fine rows' own RMS (a coarse-heavy bump must not drown a real spike)\n    var best=0, bestPos=0, fineSum=0, fineN=0;\n    for(var l3=0;l3<2;l3++){ w.det[l3].forEach(function(c,j2){\n      fineSum+=c*c; fineN++;\n      if(Math.abs(c)>best){ best=Math.abs(c); bestPos=(j2+0.5)/w.det[l3].length; } }); }\n    var fineRMS=Math.sqrt(fineSum/Math.max(fineN,1));\n    if(best>4*fineRMS&&best>0.02){\n      msg+=' \\u00b7 <span class=\"ok\">sharp feature at x \\u2248 '+bestPos.toFixed(2)+' \\u2014 strongest in the fine rows directly underneath, with a fading trail up its dyadic ancestors: localized in time AND scale</span>';\n    } else {\n      msg+=' \\u00b7 smooth signal \\u2014 the energy lives in the coarse rows; draw a sharp spike and watch d\\u2081 light up under it';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dwt-sketch"
+          "html": "<p>Going back is easy: $x$ is the mean plus the difference, and $y$ is the mean minus the difference.</p>\n<p><strong>The general rule.</strong> For a wavelet with the filter $h_n$, let $m_{j,k}=\\int f(x)\\,2^{j/2}\\varphi(2^jx-k)\\,dx$. The equation for $\\varphi$ in section 3 gives <p style=\"text-align:center\">$\\displaystyle m_{j,k}=\\sum_nh_{n-2k}\\,m_{j+1,n},\\qquad d_{j,k}=\\sum_ng_{n-2k}\\,m_{j+1,n}\\qquad\\text{with }g_n=(-1)^nh_{3-n}$</p> for a filter of four numbers. So both lists come from the finer means, and each has half their length. Only the list $m$ is treated further. This is the <strong>fast wavelet transform</strong> of Mallat.</p>\n<p><strong>How much work?</strong> Let the signal have $n$ numbers, and the filter $L$ of them. The first step costs about $Ln$ multiplications, the next one half of it, and so on: <p style=\"text-align:center\">$\\displaystyle Ln\\Bigl(1+\\frac12+\\frac14+\\cdots\\Bigr)\\lt2Ln .$</p> The fast Fourier transform needs about $n\\log_2n$ steps. For long signals and a short filter the wavelet transform is faster.</p>\n<p>The whole step is an orthogonal matrix. So its inverse is the transposed matrix, and going back costs the same. Moreover, the sum of the squares of all numbers does not change.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -301,11 +239,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#applications\">Wavelets</a> · Applications</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#applications\">Wavelets</a> · Removing noise with wavelets</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -314,30 +260,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"vs-fourier\">\n<h2>5. Time–frequency localisation</h2>\n\n<p>The Fourier transform $\\hat f(\\xi)$ tells you what frequencies are present in $f$ — but every frequency coefficient depends on the entire signal, so a transient at $x_0$ is invisible to $|\\hat f(\\xi)|$ alone. The windowed Fourier (Gabor) transform fixes this by using a window of fixed width $\\sigma$, but then high-frequency events get over-resolved in space and low-frequency events under-resolved.</p>\n\n<p>Wavelets adapt: the atom $\\psi_{j,k}$ has spatial width $\\sim 2^{-j}$ and frequency width $\\sim 2^j$, saturating the Heisenberg inequality $\\Delta x\\,\\Delta\\xi\\gtrsim 1$. Cells are tall-and-thin at high frequency, short-and-wide at low frequency — exactly the trade-off needed to track jumps and oscillations in the same basis.</p>\n\n"
+          "html": "<section id=\"vs-fourier\">\n<h2>5. Waves and wavelets</h2>\n<p>A <a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series</a> uses waves that fill the whole interval. Each coefficient depends on the whole signal. Let us compare. We take a list of $16$ numbers, calculate the $16$ coefficients of both kinds, and count those that are not $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "wav-tile",
+          "slug": "wavelet-planes",
           "params": {
-            "widgetId": "tile",
-            "title": "Heisenberg tiling",
-            "hint": "Toggle Gabor vs. wavelet.",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">Heisenberg tiling</div><div class=\"hint\">Toggle Gabor vs. wavelet.</div></div>\n  <div class=\"row\" id=\"tile-mode\">\n    <button data-mode=\"wavelet\" class=\"active\">Wavelet (dyadic)</button>\n    <button data-mode=\"gabor\">Gabor (uniform)</button>\n  </div>\n  <svg id=\"tile-svg\" viewBox=\"0 0 760 320\" width=\"100%\" height=\"320\"><title>Heisenberg tiling</title></svg>\n  <div class=\"readout\" id=\"tile-readout\"></div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-wt-compare",
+            "title": "Who needs fewer coefficients?",
+            "hint": "blue: the signal; for the jump, the first $q$ numbers are $0$ and the others are $1$; the wave is $\\cos\\frac{2\\pi qn}{16}$ for $n=0,\\dots,15$; yellow bars: the sizes of the Haar coefficients; green bars: the sizes of the Fourier coefficients",
+            "figure": "compare",
+            "controls": "<div class=\"row\" id=\"wt-g\" role=\"group\" aria-label=\"The signal\"><span class=\"small\">signal</span><button type=\"button\" data-v=\"jump\">jump</button><button type=\"button\" data-v=\"wave\">wave</button></div><div class=\"row\"><label for=\"wt-k\">$q$</label><input id=\"wt-k\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The number q\"><span id=\"wt-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The vanishing-moment payoff is quantitative. If $f\\in C^N$ in a neighbourhood of $2^{-j}k$ and $\\psi$ has $N$ vanishing moments, Taylor expansion plus integration kills the first $N$ terms and leaves $|\\langle f,\\psi_{j,k}\\rangle|=O(2^{-j(N+1/2)})$. So smooth signals concentrate their wavelet energy in a small number of large coefficients near singularities — this is the engine behind every wavelet-based compression and denoising scheme.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p><strong>Jumps.</strong> For a function with one jump and no other changes, the Fourier coefficients with the number $n$ have a size of about $\\frac1n$. If we keep the $K$ largest terms, the square of the distance from $f$ is about $\\frac1K$. With the Haar wavelet we keep one detail of each size, and the square of the distance is at most about $2^{-K}$.</p>\n<p><strong>Smooth parts.</strong> Here the vanishing moments help.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\psi$ have $N$ vanishing moments and be $0$ outside a bounded interval. If $f$ has $N$ continuous derivatives near the place where $\\psi_{j,k}$ lives, then <p style=\"text-align:center\">$\\displaystyle |d_{j,k}|\\le C\\cdot2^{-j(N+\\frac12)} ,$</p> where $C$ depends on $\\psi$ and on the $N$-th derivative of $f$ there.</div>\n<p><strong>Proof.</strong> Let $p$ be the Taylor polynomial of $f$ of degree $N-1$ at this place. It gives no detail, so $d_{j,k}=\\int(f-p)\\,\\psi_{j,k}\\,dx$. On an interval of a length of about $2^{-j}$ the difference $f-p$ has at most the size $2^{-jN}$, up to a constant. And $\\int|\\psi_{j,k}|\\,dx=2^{-j/2}\\int|\\psi|\\,dx$.</p>\n<p><strong>Place and frequency.</strong> The wavelet $\\psi_{j,k}$ has a width of about $2^{-j}$, and its frequencies fill a region with a width of about $2^j$. So the small ones know the place well and the frequency badly, and the large ones the other way round. The product of both widths is the same for all. By the <a href=\"./harmonic-analysis-fourier.html#uncertainty\">uncertainty principle</a> it cannot be smaller than a fixed number. Only the bell curves $e^{-cx^2}$, their shifts, and their products with waves reach this number, and none of them is a wavelet: their integral is not $0$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#applications\">Wavelets</a> · Applications</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -346,7 +296,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./wavelets.html#applications\">Wavelets</a> · Removing noise with wavelets</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -355,50 +325,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications</h2>\n\n<p>Wavelets are not just a theoretical curiosity. Three vignettes:</p>\n\n<h3>Image compression (JPEG2000)</h3>\n\n<p>Legacy JPEG quantises the DCT of each $8\\times 8$ tile independently — at low bitrates, you see block boundaries because each tile rounds independently. JPEG2000 replaces the blocked DCT with a global Cohen–Daubechies–Feauveau (CDF) 9/7 biorthogonal DWT applied to the whole image, then quantises and entropy-codes the wavelet coefficients. Aggressive compression looks like overall smoothing, not mosaic artefacts.</p>\n\n<h3>Signal denoising (Donoho–Johnstone soft-thresholding)</h3>\n\n<p>Take a noisy signal $y=f+\\varepsilon$, $\\varepsilon\\sim\\mathcal{N}(0,\\sigma^2 I)$. Apply DWT, soft-threshold each coefficient via $\\hat c=\\operatorname{sgn}(c)(|c|-\\lambda)_+$ with $\\lambda=\\sigma\\sqrt{2\\log n}$, invert. Why it works: the wavelet transform of white Gaussian noise is again white Gaussian (orthonormal change of basis), spread thinly over all coefficients; smooth $f$ concentrates its energy in a few large coefficients. Thresholding kills the noise floor and keeps the spikes — Donoho–Johnstone proved this estimator is asymptotically minimax over Besov balls.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>6. Leaving out small details</h2>\n<p>A signal is measured with errors, for example $y_n=f_n+\\text{noise}$. The true signal $f$ has a few large details. The noise spreads over all details, and each one gets only a little of it. So we calculate the details, replace all details below a limit $\\lambda$ by $0$, and go back.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "wavelet-planes",
           "params": {
-            "widgetId": "den",
-            "title": "Soft-threshold denoiser",
-            "hint": "Slide threshold; watch the reconstruction sharpen, then over-smooth.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "den-sigma",
-                "label": "noise $\\sigma$ <span id=\"den-s\">0.30</span>",
-                "min": 0,
-                "max": 60,
-                "value": 30,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "den-lambda",
-                "label": "threshold $\\lambda$ <span id=\"den-l\">0.30</span>",
-                "min": 0,
-                "max": 100,
-                "value": 30,
-                "format": "separate",
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "den-svg",
-              "viewBox": "0 0 760 280",
-              "width": "100%",
-              "height": 280
-            },
-            "readout": true,
-            "bodyScript": ""
+            "widgetId": "w-wt-clean",
+            "title": "Can we remove the noise?",
+            "hint": "blue: the true signal with $32$ numbers; gray dots: the measured numbers with noise of the strength $s$; yellow: the result after all Haar details of a size below $\\lambda$ are removed; “error”: the distance from the true signal, before and after",
+            "figure": "clean",
+            "controls": "<div class=\"row\"><label for=\"wt-n\">$s$</label><input id=\"wt-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The strength s of the noise\"><span id=\"wt-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wt-l\">$\\lambda$</label><input id=\"wt-l\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"0\" aria-label=\"The limit\"><span id=\"wt-l-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Calderón–Zygmund operators</h3>\n\n<p>If $T$ is a Calderón–Zygmund operator (the Hilbert transform, the Riesz transforms, $-\\Delta^{-1}$, and other singular-integral cousins) and $\\psi$ has $N$ vanishing moments, Beylkin–Coifman–Rokhlin showed the matrix entries $\\langle T\\psi_{j,k},\\psi_{j',k'}\\rangle$ decay as $2^{-(N+1)|j-j'|}(1+|2^j k-2^{j'}k'|)^{-N-1}$. The matrix of $T$ in a wavelet basis is therefore <em>sparse</em>: only $O(n)$ entries are non-negligible. Applying $T$ to a signal in the wavelet basis costs $O(n)$ instead of $O(n^2)$ — the engine behind fast multipole and adaptive PDE solvers.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Which limit?</strong> Suppose that the errors are independent and normal with the standard deviation $\\sigma$. An orthogonal matrix turns them into errors of the same kind. Among $n$ such numbers, the largest one is about $\\sigma\\sqrt{2\\ln n}$. David Donoho and Iain Johnstone proposed this number as the limit in 1994. They also proved that the method is almost as good as if somebody had told us which details are important.</p>\n<p><strong>Pictures.</strong> For a picture, one transforms first each row and then each column. Most details are small. One rounds them, and stores mainly the large ones.</p>\n<ul>\n<li>In 1993 the FBI chose a method with wavelets for its collection of fingerprints. It makes the files about fifteen times smaller.</li>\n<li>The image format JPEG 2000 uses wavelets for the whole picture. The older JPEG cuts the picture into squares with $8\\times8$ points and uses waves in each of them. If one saves too much, the borders of the squares become visible.</li>\n</ul>\n<p><strong>Equations.</strong> Many integral operators are given by large matrices without zeros. In 1991 Gregory Beylkin, Ronald Coifman and Vladimir Rokhlin wrote such matrices in a basis of wavelets. Far from the diagonal the kernel is smooth, so almost all entries are tiny there. Up to a fixed precision, only about $n$ or $n\\log n$ of the $n^2$ entries are left.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -407,7 +361,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -416,38 +374,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lifting-scheme\">\n<h2>7. The lifting scheme</h2>\n\n<p>Until 1995 every wavelet construction was a Fourier-side affair: pick a quadrature mirror filter $h_n$, check that $|m_0(\\xi)|^2+|m_0(\\xi+1/2)|^2=1$, factor a Daubechies polynomial. The lifting scheme of <em>Wim Sweldens</em> reorganises the same arithmetic so that the Fourier domain never appears. You build a wavelet by starting from the trivial split into even and odd samples, then alternately <strong>predicting</strong> the odd samples from the evens (subtracting the prediction to get a residual) and <strong>updating</strong> the evens using those residuals (so the coarse signal still has the right average). Every step is a triangular linear map with $1$'s on the diagonal — invertible by construction — so perfect reconstruction is automatic, no algebraic constraints required.</p>\n\n<div class=\"note\">\n<strong>One lifting step (forward):</strong> given samples $s_n$, split into $s_n^{(e)}=s_{2n}$ (evens) and $s_n^{(o)}=s_{2n+1}$ (odds). Then\n$$d_n \\;=\\; s_n^{(o)} - P(s^{(e)})_n,\\qquad a_n \\;=\\; s_n^{(e)} + U(d)_n,$$\nwhere $P$ is a <em>predictor</em> (any linear operator on the evens) and $U$ is an <em>updater</em> (any linear operator on the residuals). The <em>inverse</em> is mechanical: $s_n^{(e)}=a_n-U(d)_n$, then $s_n^{(o)}=d_n+P(s^{(e)})_n$. Same operators, opposite signs, applied in reverse order.</div>\n\n<h3>Worked example: Haar from lazy + 1 predict + 1 update</h3>\n\n<p>Start with the <em>lazy wavelet</em> — the trivial split that does nothing but separate evens and odds, $a_n^{(0)}=s_{2n}$, $d_n^{(0)}=s_{2n+1}$. The simplest possible predictor guesses each odd from the adjacent even: $P(s^{(e)})_n=s_n^{(e)}$. The simplest updater nudges the evens by half the residual: $U(d)_n=\\tfrac{1}{2}d_n$. Plugging in:</p>\n\n<p>$$d_n=s_{2n+1}-s_{2n},\\qquad a_n=s_{2n}+\\tfrac{1}{2}(s_{2n+1}-s_{2n})=\\tfrac{s_{2n}+s_{2n+1}}{2}.$$</p>\n\n<p>That is the unnormalised Haar transform: $a_n$ is the local average, $d_n$ is the local difference. Multiplying by the diagonal scaling $\\operatorname{diag}(\\sqrt 2,\\,1/\\sqrt 2)$ recovers the orthonormal Haar pair $(s_{2n}+s_{2n+1})/\\sqrt 2,\\;(s_{2n+1}-s_{2n})/\\sqrt 2$. The whole derivation took two integer-arithmetic steps and never invoked $L^2$.</p>\n\n<h3>Why lifting is the right framing</h3>\n\n<ul>\n  <li><strong>In-place computation.</strong> Each step writes back into the same array; lifting never doubles memory the way a polyphase convolution does.</li>\n  <li><strong>Integer-to-integer transforms.</strong> Round the prediction and the update to the nearest integer at each step — the inverse rounds the same way, so reconstruction is exact. JPEG2000's lossless mode (the <em>5/3</em> filter) is exactly $d_n=s_{2n+1}-\\lfloor(s_{2n}+s_{2n+2})/2\\rfloor$, $a_n=s_{2n}+\\lfloor(d_{n-1}+d_n+2)/4\\rfloor$.</li>\n  <li><strong>No QMF algebra.</strong> Designing biorthogonal wavelets the classical way means solving Bezout-like equations for $h,\\tilde h$. Any sequence of predict/update steps automatically gives a biorthogonal pair — Daubechies–Sweldens proved every FIR wavelet filter pair factors into lifting steps, so this is no loss of generality.</li>\n  <li><strong>Generalises off the line.</strong> Lifting works on irregular samples, on graphs, on triangulated meshes, and over finite fields. The structure of the algorithm only needs a binary split + a predictor + an updater; smoothness and orthogonality come from how clever those operators are.</li>\n</ul>\n\n<p>Longer predictors and updaters give smoother wavelets. A predictor that interpolates each odd sample from four adjacent evens with the cubic interpolation weights $(-1,9,9,-1)/16$, paired with the corresponding updater, yields the <strong>Cohen–Daubechies–Feauveau 9/7 biorthogonal wavelet</strong> — JPEG2000's lossy filter. The same template covers the family from Haar (length 2/2) up.</p>\n\n"
+          "html": "<section id=\"lifting-scheme\">\n<h2>7. Predict and correct</h2>\n<p>There is a way to build wavelets without any equation for a filter. Wim Sweldens called it the <strong>lifting scheme</strong> (1996). Take a list $x_0,x_1,x_2,\\dots$</p>\n<ol>\n<li><strong>Split</strong> it into the numbers with even and with odd places.</li>\n<li><strong>Predict</strong> each odd one from its even neighbors, and keep only the error $d=\\text{odd one}-\\text{prediction}$.</li>\n<li><strong>Update</strong> the even ones with the help of the errors: $m=\\text{even one}+\\text{correction}$. This keeps the mean of the list right.</li>\n</ol>"
         },
         {
           "type": "raw",
-          "html": "<p>Walk through the lazy → predict → update derivation step by step:</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "wavelet-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-lift",
-            "title": "Lifting: Haar from lazy + 1 predict + 1 update",
-            "hint": "click step to walk through split → predict → update",
-            "svgId": "lift-svg",
-            "svgViewBox": "0 0 760 260",
-            "svgWidthAttr": "100%",
-            "svgHeightAttr": "260",
-            "svgTitle": "Lifting: Haar from lazy + 1 predict + 1 update",
-            "outputId": "lift-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <button id=\"lift-step\">step ▶</button>\n    <button id=\"lift-reset\">reset</button>\n    <span class=\"pill\" id=\"lift-phase\">phase 0 of 4 — initial signal</span>",
-            "scriptBodyLiteral": "(function(){\n  const svg = document.getElementById(\"lift-svg\");\n  const stepBtn = document.getElementById(\"lift-step\");\n  const resetBtn = document.getElementById(\"lift-reset\");\n  const phaseLabel = document.getElementById(\"lift-phase\");\n  const out = document.getElementById(\"lift-out\");\n  if(!svg) return;\n  const W = 760, H = 260;\n  const initial = [4, 8, 3, 5, 9, 1, 6, 2];\n  const phaseNames = [\n    \"0 of 4 — initial signal s_n\",\n    \"1 of 4 — split into evens / odds\",\n    \"2 of 4 — predict: d_n = s^(o)_n − s^(e)_n\",\n    \"3 of 4 — update: a_n = s^(e)_n + d_n / 2\",\n    \"4 of 4 — done (Haar pair (a, d))\"\n  ];\n  let phase = 0;\n  function evens(){ return initial.filter((_,i)=> i%2===0); }\n  function odds(){ return initial.filter((_,i)=> i%2===1); }\n  function details(){\n    const e = evens(), o = odds();\n    return o.map((v,i)=> v - e[i]);\n  }\n  function approxes(){\n    const e = evens(), d = details();\n    return e.map((v,i)=> v + d[i]/2);\n  }\n  function chip(x, y, val, color, label){\n    svg.appendChild(SVG(\"rect\",{\n      x: x-22, y: y-16, width:44, height:32, rx:6,\n      fill: color, \"fill-opacity\":\"0.18\", stroke: color, \"stroke-width\":1.4\n    }));\n    const t = SVG(\"text\",{x, y: y+5, \"text-anchor\":\"middle\",\"font-size\":13, fill:\"var(--ink)\",\"font-weight\":600});\n    t.textContent = (typeof val === \"number\") ? (Number.isInteger(val)? val.toFixed(0) : val.toFixed(2)) : String(val);\n    svg.appendChild(t);\n    if(label){\n      const lab = SVG(\"text\",{x, y: y-22, \"text-anchor\":\"middle\",\"font-size\":10, fill:\"var(--mute)\"});\n      lab.textContent = label;\n      svg.appendChild(lab);\n    }\n  }\n  function arrow(x1,y1,x2,y2,color){\n    drawArrow(svg,[x1,y1],[x2,y2],{color, width:1.2, pad1:6, pad2:8, markerId:\"lift-arr-\"+color.replace(/[^a-z]/gi,\"\")});\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    phaseLabel.textContent = \"phase \" + phaseNames[phase];\n    const padL = 60, padR = 30;\n    const N = initial.length;\n    const span = (W-padL-padR);\n    const dx = span / N;\n    // Row labels\n    function rowLabel(y, txt, col){\n      const t = SVG(\"text\",{x: padL-12, y: y+5, \"text-anchor\":\"end\",\"font-size\":12, fill: col || \"var(--mute)\"});\n      t.textContent = txt;\n      svg.appendChild(t);\n    }\n    if(phase === 0){\n      rowLabel(60, \"input s\", \"var(--ink)\");\n      for(let i=0;i<N;i++){\n        chip(padL + (i+0.5)*dx, 60, initial[i], \"var(--blue)\", \"s_\"+i);\n      }\n      out.textContent = \"Input signal of length \" + N + \".  Click \\\"step\\\" to apply lazy split → predict → update.\";\n    }\n    else if(phase >= 1){\n      // Top row: input\n      rowLabel(45, \"input s\", \"var(--mute)\");\n      for(let i=0;i<N;i++){\n        chip(padL + (i+0.5)*dx, 45, initial[i], \"var(--mute)\", null);\n      }\n      // Mid row: evens (left half), odds (right half)\n      const half = N/2;\n      const e = evens(), o = odds();\n      rowLabel(120, \"evens s^(e)\", \"var(--cyan)\");\n      for(let i=0;i<half;i++){\n        chip(padL + (i+0.5)*(span/2)/half * 1, 120, e[i], \"var(--cyan)\", \"i=\"+i);\n      }\n      rowLabel(120, \"  \", \"var(--mute)\");\n      const oddsX0 = padL + span/2 + 10;\n      const oddsW = span/2 - 10;\n      // separate \"odds\" label\n      const lab2 = SVG(\"text\",{x: oddsX0 - 20, y: 125, \"text-anchor\":\"end\",\"font-size\":12, fill:\"var(--yellow)\"});\n      lab2.textContent = \"odds s^(o)\";\n      svg.appendChild(lab2);\n      for(let i=0;i<half;i++){\n        chip(oddsX0 + (i+0.5)*oddsW/half, 120, o[i], \"var(--yellow)\", \"i=\"+i);\n      }\n      // Arrows from input to split\n      if(phase === 1){\n        for(let i=0;i<N;i++){\n          const sx = padL + (i+0.5)*dx, sy = 45+18;\n          if(i%2===0){\n            const tx = padL + (i/2+0.5)*(span/2)/half, ty = 120-18;\n            arrow(sx, sy, tx, ty, \"var(--cyan)\");\n          } else {\n            const tx = oddsX0 + (((i-1)/2)+0.5)*oddsW/half, ty = 120-18;\n            arrow(sx, sy, tx, ty, \"var(--yellow)\");\n          }\n        }\n        out.textContent = \"Lazy split — interleave done.  Even-indexed s_{2n} go to s^(e); odd-indexed s_{2n+1} go to s^(o). Same numbers, just rearranged.\";\n      }\n      // Bottom row: details (after predict) and/or approxes (after update)\n      if(phase >= 2){\n        const d = details();\n        const a = (phase >= 3) ? approxes() : null;\n        rowLabel(200, \"details d\", \"var(--pink)\");\n        for(let i=0;i<half;i++){\n          chip(padL + (i+0.5)*(span/2)/half, 200, d[i], \"var(--pink)\", \"n=\"+i);\n        }\n        if(phase >= 3){\n          const lab3 = SVG(\"text\",{x: oddsX0 - 20, y: 205, \"text-anchor\":\"end\",\"font-size\":12, fill:\"var(--green)\"});\n          lab3.textContent = \"approx a\";\n          svg.appendChild(lab3);\n          for(let i=0;i<half;i++){\n            chip(oddsX0 + (i+0.5)*oddsW/half, 200, a[i], \"var(--green)\", \"n=\"+i);\n          }\n        }\n        if(phase === 2){\n          // arrows: o_n minus e_n -> d_n\n          for(let i=0;i<half;i++){\n            const ex = padL + (i+0.5)*(span/2)/half, ey = 120+18;\n            const ox = oddsX0 + (i+0.5)*oddsW/half, oy = 120+18;\n            const tx = padL + (i+0.5)*(span/2)/half, ty = 200-18;\n            arrow(ex, ey, tx, ty, \"var(--mute)\");\n            arrow(ox, oy, tx, ty, \"var(--pink)\");\n          }\n          out.textContent = \"Predict step — d_n = s^(o)_n − s^(e)_n  (each odd minus its left neighbour).  d = [\" + d.join(\", \") + \"].  d is now the residual the predictor missed.\";\n        } else if(phase === 3){\n          // arrows: e_n + d_n/2 -> a_n\n          for(let i=0;i<half;i++){\n            const ex = padL + (i+0.5)*(span/2)/half, ey = 120+18;\n            const dx2 = padL + (i+0.5)*(span/2)/half, dy2 = 200-18;\n            const tx = oddsX0 + (i+0.5)*oddsW/half, ty = 200-18;\n            arrow(ex, ey, tx, ty, \"var(--mute)\");\n            arrow(dx2, dy2 - 6, tx, ty, \"var(--green)\");\n          }\n          out.textContent = \"Update step — a_n = s^(e)_n + ½ d_n = (s_{2n} + s_{2n+1})/2.  a = [\" + a.map(x=>x.toFixed(2)).join(\", \") + \"].  Local averages (low-pass).\";\n        } else if(phase === 4){\n          out.textContent = \"Forward Haar via lifting complete.  a = [\" + a.map(x=>x.toFixed(2)).join(\", \") + \"]  (averages).  d = [\" + d.join(\", \") + \"]  (differences).  Inverse: undo update first (s^(e) = a − d/2), then undo predict (s^(o) = s^(e) + d).\";\n        }\n      }\n    }\n  }\n  stepBtn.addEventListener(\"click\", ()=>{\n    phase = Math.min(4, phase+1);\n    draw();\n  });\n  resetBtn.addEventListener(\"click\", ()=>{\n    phase = 0;\n    draw();\n  });\n  draw();\n})();"
+            "widgetId": "w-wt-lift",
+            "title": "How good is the prediction?",
+            "hint": "blue: the numbers at even places; pink: those at odd places; yellow rings: the predictions; yellow lines: the errors $d$; the correction is a quarter of the sum of the two neighboring $d$; at the ends the only neighbor counts twice; “rounded”: predictions and corrections are rounded down",
+            "figure": "lift",
+            "controls": "<div class=\"row\" id=\"wt-d\" role=\"group\" aria-label=\"The numbers\"><span class=\"small\">numbers</span><button type=\"button\" data-v=\"line\">line</button><button type=\"button\" data-v=\"bow\">parabola</button><button type=\"button\" data-v=\"rough\">rough</button></div><div class=\"row\" id=\"wt-h\" role=\"group\" aria-label=\"The prediction\"><span class=\"small\">prediction</span><button type=\"button\" data-v=\"left\">left neighbor</button><button type=\"button\" data-v=\"mean\">mean of both</button></div><div class=\"row\" id=\"wt-w\" role=\"group\" aria-label=\"Rounding\"><span class=\"small\">rounded</span><button type=\"button\" data-v=\"no\">no</button><button type=\"button\" data-v=\"yes\">yes</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-lift"
+          "type": "raw",
+          "html": "<p><strong>Going back.</strong> We know $d$ and $m$. The same correction, calculated from $d$, is subtracted from $m$. Now we have the even numbers. From them we calculate the same prediction, and add $d$. It does not matter how clever the prediction is, or whether it is linear.</p>\n<p><strong>The Haar wavelet.</strong> Predict by the left neighbor, and correct by $\\frac d2$: <p style=\"text-align:center\">$\\displaystyle d=y-x,\\qquad m=x+\\frac{y-x}2=\\frac{x+y}2 .$</p> These are the mean and, up to a factor, the difference of section 4.</p>\n<p><strong>Better predictions.</strong> The mean of both neighbors is exact for lines. Four neighbors with the weights $\\frac1{16}(-1,9,9,-1)$ are exact for polynomials up to degree $3$.</p>\n<div class=\"ok\"><strong>Theorem (Daubechies and Sweldens, 1998).</strong> Each wavelet transform with finite filters that can be undone by finite filters consists of finitely many steps of these two kinds, and a multiplication of both lists by constants at the end.</div>\n<p>Three advantages are used in practice. The steps need no additional memory. They can be done with whole numbers, without any loss. And they also work for points that are not at equal distances, or on a curved surface, where no Fourier transform is available.</p>"
         },
         {
           "type": "raw",
@@ -460,7 +410,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -469,38 +423,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"biorthogonal\">\n<h2>8. Biorthogonal wavelets</h2>\n\n<p>Orthonormal wavelets are aesthetically clean — analysis and synthesis use the same basis — but they pay a price. Daubechies' theorem (1988) says the only orthogonal, compactly supported, real wavelet that is symmetric (linear-phase) is the Haar wavelet. For image coding, <em>linear phase</em> is exactly what you want: it means the filter shifts every frequency by the same amount, so reconstruction errors don't smear differently on different sides of an edge. Biorthogonal wavelets buy symmetry by giving up self-duality.</p>\n\n<p>The setup: two MRAs simultaneously. An <em>analysis</em> scaling function $\\tilde\\phi$ with wavelet $\\tilde\\psi$, and a <em>synthesis</em> scaling function $\\phi$ with wavelet $\\psi$. Neither pair needs to be orthonormal in itself. Instead the two families are <strong>biorthogonal</strong>:</p>\n\n<div class=\"note\">\n<strong>Biorthogonality relations.</strong>\n$$\\langle\\tilde\\phi(\\cdot-k),\\,\\phi(\\cdot-\\ell)\\rangle=\\delta_{k\\ell},\\qquad \\langle\\tilde\\psi_{j,k},\\,\\psi_{j',k'}\\rangle=\\delta_{jj'}\\delta_{kk'},\\qquad \\langle\\tilde\\phi(\\cdot-k),\\,\\psi_{j,\\ell}\\rangle=0\\ \\text{for } j\\geq 0.$$\nAnalysis: $c_{j,k}=\\langle f,\\tilde\\psi_{j,k}\\rangle$. Synthesis: $f=\\sum_{j,k}c_{j,k}\\,\\psi_{j,k}$. The two filter banks $(h,g)$ and $(\\tilde h,\\tilde g)$ satisfy a perfect-reconstruction relation $m_0(\\xi)\\overline{\\tilde m_0(\\xi)}+m_0(\\xi+\\tfrac12)\\overline{\\tilde m_0(\\xi+\\tfrac12)}=1$ that generalises the QMF identity.</div>\n\n<h3>Why drop orthogonality?</h3>\n\n<p>Three concrete payoffs:</p>\n\n<ul>\n  <li><strong>Symmetry.</strong> Both $\\phi$ and $\\tilde\\phi$ can be symmetric about a centre, which an orthogonal Daubechies wavelet (other than Haar) cannot. Symmetric filters mean the analysis and synthesis filters are linear-phase — essential for image processing, where humans are exquisitely sensitive to phase distortion at edges.</li>\n  <li><strong>Decoupled vanishing moments.</strong> Analysis vanishing moments ($\\int x^k\\tilde\\psi=0$) control how well the transform compresses smooth signals; synthesis vanishing moments ($\\int x^k\\psi=0$) control the smoothness of the reconstruction. Tune them independently — the orthogonal case forces a single knob.</li>\n  <li><strong>Spline wavelets.</strong> Choose $\\phi$ to be a B-spline of order $N$. The corresponding $\\psi$ is then piecewise-polynomial, exactly representable in finite precision — handy for analytical work. Orthogonal compactly-supported spline wavelets do not exist except in the Haar case.</li>\n</ul>\n\n<h3>The CDF 9/7 wavelet</h3>\n\n<p>The Cohen–Daubechies–Feauveau (1992) construction picks the trigonometric polynomial $P(y)=1+2y+\\tfrac72 y^2+\\cdots$ that solves Bezout's identity at the right order, then factors it into $m_0\\overline{\\tilde m_0}$ — analysis filter $\\tilde h$ has length $9$, synthesis $h$ has length $7$, hence the name. Both filters are symmetric. $\\tilde\\psi$ has 4 vanishing moments, $\\psi$ has 4 vanishing moments. CDF 9/7 is the wavelet inside JPEG2000's lossy mode and inside the FBI's fingerprint-database compression. The lifting decomposition of CDF 9/7 is four short steps (two predicts, two updates, plus a scaling) — the form actually shipped in production codecs.</p>\n\n<p>The mental picture: orthogonal wavelets force one basis to do double duty. Biorthogonal wavelets split that work between two bases that are <em>dual</em> in the bilinear-form sense $\\langle\\tilde\\psi_{j,k},\\psi_{j',k'}\\rangle=\\delta$, exactly the way contravariant and covariant tensors split the work of an inner product into two compatible bases instead of one self-paired one.</p>\n\n"
+          "html": "<section id=\"biorthogonal\">\n<h2>8. Two bases that help each other</h2>\n<p>For pictures one wants symmetric filters: left and right should be treated in the same way. But in section 3 we saw that four numbers cannot do this. It is a general fact.</p>\n<div class=\"ok\"><strong>Theorem (Daubechies).</strong> A real orthonormal wavelet that is $0$ outside a bounded interval and is symmetric or antisymmetric is the Haar wavelet, up to a shift and the sign.</div>\n<p>The way out: use one filter $\\tilde h$ for the calculation of the means, and a different filter $h$ for going back. They do not have to be orthogonal to themselves. Only each one must be orthogonal to the other one, after shifts: <p style=\"text-align:center\">$\\displaystyle \\sum_n\\tilde h_n\\,h_{n-2k}=\\begin{cases}1&k=0\\\\0&k\\ne0 .\\end{cases}$</p></p>\n<p>We choose the symmetric filter $h=\\frac12(1,2,1)$, and look for $\\tilde h=\\frac18(a,b,c,b,a)$. We have left out factors $\\sqrt2$ again.</p>"
         },
         {
           "type": "raw",
-          "html": "<p>Compare an orthogonal Daubechies pair (where analysis = synthesis exactly) to two biorthogonal CDF pairs (where the two filters differ but each is symmetric):</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "wavelet-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-biortho",
-            "title": "Analysis vs synthesis filter",
-            "hint": "compare orthogonal (db4) vs biorthogonal (CDF) filter pairs",
-            "svgId": "bio-svg",
-            "svgViewBox": "0 0 760 260",
-            "svgWidthAttr": "100%",
-            "svgHeightAttr": "260",
-            "svgTitle": "Analysis vs synthesis filter",
-            "outputId": "bio-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <button data-bio=\"db4\" class=\"active\">db4 (orthogonal)</button>\n    <button data-bio=\"cdf53\">CDF 5/3 (biorthogonal)</button>\n    <button data-bio=\"cdf97\">CDF 9/7 (biorthogonal)</button>",
-            "scriptBodyLiteral": "(function(){\n  const svg = document.getElementById(\"bio-svg\");\n  const buttons = svg.parentElement.querySelectorAll(\"button[data-bio]\");\n  const out = document.getElementById(\"bio-out\");\n  if(!svg) return;\n  const W = 760, H = 260;\n  // Filters as { analysis: [...], synthesis: [...], symmetric, vmA, vmS, name }\n  const families = {\n    db4: {\n      analysis: [0.2303778133088964, 0.7148465705529154, 0.6308807679298587,\n        -0.0279837694168599, -0.1870348117190931, 0.0308413818355607,\n         0.0328830116668852, -0.0105974017850690],\n      synthesis: [0.2303778133088964, 0.7148465705529154, 0.6308807679298587,\n        -0.0279837694168599, -0.1870348117190931, 0.0308413818355607,\n         0.0328830116668852, -0.0105974017850690],\n      symmetric: false,\n      vmA: 4, vmS: 4,\n      lengthA: 8, lengthS: 8,\n      name: \"db4 (Daubechies 4)\",\n      note: \"orthogonal: analysis = synthesis exactly (h̃ = h). Asymmetric — Daubechies' theorem forbids symmetric orthogonal compactly-supported wavelets except Haar.\"\n    },\n    cdf53: {\n      // CDF 5/3 (LeGall). Analysis low-pass length 5, synthesis length 3.\n      analysis: [-0.125, 0.25, 0.75, 0.25, -0.125],\n      synthesis: [0.25, 0.5, 0.25],\n      // Multiplied by sqrt(2) for L2 norm; here we just plot the filter taps as listed.\n      symmetric: true,\n      vmA: 2, vmS: 2,\n      lengthA: 5, lengthS: 3,\n      name: \"CDF 5/3 (JPEG2000 lossless)\",\n      note: \"biorthogonal: analysis ≠ synthesis. Both filters symmetric about centre — linear-phase. Integer-friendly: lifting form gives lossless reconstruction with floor-divisions only.\"\n    },\n    cdf97: {\n      analysis: [0.0378284555, -0.0238494650, -0.1106244044, 0.3774028557,\n                 0.8526986790, 0.3774028557, -0.1106244044, -0.0238494650, 0.0378284555],\n      synthesis: [-0.0645388826, -0.0406894176, 0.4180922732, 0.7884856164,\n                   0.4180922732, -0.0406894176, -0.0645388826],\n      symmetric: true,\n      vmA: 4, vmS: 4,\n      lengthA: 9, lengthS: 7,\n      name: \"CDF 9/7 (JPEG2000 lossy)\",\n      note: \"biorthogonal: analysis length 9, synthesis length 7. Both symmetric (linear-phase). Inside the FBI fingerprint codec and JPEG2000's lossy mode.\"\n    }\n  };\n  function plot(filter, x0, x1, y0, y1, color, label){\n    const n = filter.length;\n    let yMax = 0;\n    for(const v of filter) if(Math.abs(v) > yMax) yMax = Math.abs(v);\n    yMax = Math.max(yMax, 0.5) * 1.1;\n    const yMid = (y0+y1)/2;\n    const xs = (i)=> x0 + (i+0.5)*(x1-x0)/n;\n    const ys = (v)=> yMid - v/yMax * (y1-y0)/2 * 0.85;\n    // box\n    svg.appendChild(SVG(\"rect\",{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:\"transparent\",stroke:\"var(--line)\",\"stroke-width\":1}));\n    // zero axis\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:yMid,x2:x1,y2:yMid,stroke:\"var(--line)\",\"stroke-width\":1,\"stroke-dasharray\":\"3 3\"}));\n    // stems\n    for(let i=0;i<n;i++){\n      const xi = xs(i), yi = ys(filter[i]);\n      svg.appendChild(SVG(\"line\",{x1:xi,y1:yMid,x2:xi,y2:yi,stroke:color,\"stroke-width\":1.5}));\n      svg.appendChild(SVG(\"circle\",{cx:xi,cy:yi,r:3.5,fill:color,stroke:\"var(--bg)\",\"stroke-width\":1}));\n    }\n    // label\n    const t = SVG(\"text\",{x: x0+8, y: y0+14, \"font-size\":12, fill: color});\n    t.textContent = label;\n    svg.appendChild(t);\n    // n label\n    const t2 = SVG(\"text\",{x: x1-8, y: y0+14, \"font-size\":11, fill: \"var(--mute)\", \"text-anchor\":\"end\"});\n    t2.textContent = \"length \" + n;\n    svg.appendChild(t2);\n  }\n  function draw(key){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const f = families[key];\n    const padL = 30, padR = 30, padT = 30, padB = 30, gap = 30;\n    const colW = (W - padL - padR - gap)/2;\n    const rowH = (H - padT - padB);\n    plot(f.analysis, padL, padL+colW, padT, padT+rowH, \"var(--cyan)\", \"analysis  h̃[n]\");\n    plot(f.synthesis, padL+colW+gap, padL+colW+gap+colW, padT, padT+rowH, \"var(--yellow)\", \"synthesis  h[n]\");\n    // Title\n    const title = SVG(\"text\",{x: W/2, y: 18, \"text-anchor\":\"middle\",\"font-size\":12, fill:\"var(--ink)\"});\n    title.textContent = f.name + \"  ·  \" + (f.symmetric ? \"symmetric (linear-phase)\" : \"asymmetric\");\n    svg.appendChild(title);\n    out.textContent = \"analysis length \" + f.lengthA + \", synthesis length \" + f.lengthS +\n      \"  ·  vanishing moments: ψ̃ has \" + f.vmA + \", ψ has \" + f.vmS +\n      \"\\n\" + f.note;\n  }\n  buttons.forEach(b=>{\n    b.addEventListener(\"click\", ()=>{\n      buttons.forEach(x=>x.classList.remove(\"active\"));\n      b.classList.add(\"active\");\n      draw(b.dataset.bio);\n    });\n  });\n  draw(\"db4\");\n})();"
+            "widgetId": "w-wt-pair",
+            "title": "Which filters fit together?",
+            "hint": "blue: the numbers $4,8,4$, which are $8h$; yellow: the numbers $a,b,c,b,a$; “same place”: the sum for $k=0$, which should be $1$; “shifted by two”: the sum for $k=1$, which should be $0$",
+            "figure": "pair",
+            "controls": "<div class=\"row\"><label for=\"wt-x\">$a$</label><input id=\"wt-x\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"wt-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wt-y\">$b$</label><input id=\"wt-y\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"wt-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wt-z\">$c$</label><input id=\"wt-z\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The number c\"><span id=\"wt-z-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-biortho"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Two families of wavelets are <strong>biorthogonal</strong> if $\\int\\tilde\\psi_{j,k}\\,\\psi_{i,l}\\,dx$ is $1$ for $(j,k)=(i,l)$, and $0$ otherwise.</div>\n<p>Then each function is <p style=\"text-align:center\">$\\displaystyle f=\\sum_{j,k}\\Bigl(\\int f\\,\\tilde\\psi_{j,k}\\,dx\\Bigr)\\,\\psi_{j,k} ,$</p> if both families are also stable, that is, if small coefficients belong to small functions and the other way round. The first family measures, the second one builds. Vanishing moments are needed for $\\tilde\\psi$, and smoothness is most important for $\\psi$.</p>\n<p>Albert Cohen, Daubechies and Jean-Christophe Feauveau built whole series of such pairs in 1992. Two of them are used in JPEG 2000, and are named after the numbers of entries:</p>\n<div class=\"tablewrap\"><table class=\"plain small\"><thead><tr><th>Pair</th><th>Used for</th><th>Lifting steps</th></tr></thead><tbody>\n<tr><td>$5/3$</td><td>storing without loss</td><td>one prediction, one update</td></tr>\n<tr><td>$9/7$</td><td>storing with small losses</td><td>two predictions, two updates, one multiplication</td></tr>\n</tbody></table></div>\n<p>The pair $5/3$ is the one in the figure with $a=-1$. It is also the lifting step of section 7 with the mean of both neighbors: put $d$ into $m$, and you find the numbers $-\\frac18,\\frac28,\\frac68,\\frac28,-\\frac18$. The pair $9/7$ has four vanishing moments on both sides. A similar pair is used for the fingerprints.</p>"
         },
         {
           "type": "raw",
@@ -513,7 +459,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -522,45 +472,9 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Wavelets sit at the junction of harmonic analysis, signal processing, and PDE numerics. The frontier is partly geometric — wavelets on graphs, manifolds, and groups (continuous wavelet transforms attached to Lie <a href=\"./representation-theory.html#def\" data-auto-inline-link=\"1\" data-concept-id=\"group-representations\" data-blurb=\"A representation realizes group elements as linear operators, translating group questions into linear algebra.\">group representations</a>) — and partly statistical: optimal-rate adaptive estimation in Besov spaces, sparse recovery via $\\ell^1$ relaxations, and the deeper connection between vanishing moments and approximation theory.</p>\n\n<ul>\n  <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Harmonic analysis &amp; Fourier — Fourier transform</a> — wavelets refine the Fourier picture by adding spatial localisation; the QMF condition lives on the Fourier side.</li>\n  <li><a href=\"./harmonic-analysis-fourier.html#uncertainty\">Harmonic analysis &amp; Fourier — Heisenberg uncertainty</a> — every wavelet atom saturates the lower bound; Gabor and wavelet are two ways to tile $(\\Delta x)\\times(\\Delta\\xi)$ space.</li>\n  <li><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces — $W^{k,p}$ and $H^s$</a> — wavelet coefficient decay characterises Besov and Sobolev regularity by sequence-space norms.</li>\n  <li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — orthonormal bases</a> — the wavelet expansion theorem is a Hilbert basis statement.</li>\n  <li><a href=\"./partial-differential-equations.html\">PDE</a> — adaptive wavelet methods solve elliptic problems with optimal $N\\log N$ complexity by exploiting CZ-operator sparsity.</li>\n</ul>\n\n<p>Because of the vanishing-moment payoff $|\\langle f,\\psi_{j,k}\\rangle|\\lesssim 2^{-j(\\alpha+1/2)}$, smooth signals concentrate energy at coarse scales. Pick a regularity class and watch the empirical decay match the predicted slope:</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "clickable-diagram",
-          "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-decay",
-            "title": "Smoothness ↔ wavelet coefficient decay",
-            "hint": "regularity α controls the slope (α + ½)",
-            "svgId": "dec-svg",
-            "svgViewBox": "0 0 760 260",
-            "svgWidthAttr": "100%",
-            "svgHeightAttr": "260",
-            "svgTitle": "Smoothness vs wavelet coefficient decay",
-            "outputId": "dec-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <button data-sig=\"jump\" class=\"active\">step (jump)</button>\n    <button data-sig=\"lin\">piecewise linear</button>\n    <button data-sig=\"smooth\">smooth bump</button>",
-            "scriptBodyLiteral": "(function(){\n  const svg = document.getElementById(\"dec-svg\");\n  const buttons = svg.parentElement.querySelectorAll(\"button[data-sig]\");\n  const out = document.getElementById(\"dec-out\");\n  if(!svg) return;\n  const W = 760, H = 260;\n  const N = 256;\n  // Haar has M = 1 vanishing moment, so decay rate of its coefficients on a C^α signal saturates at min(α, M) + 1/2 = min(α + 1/2, 1.5).\n  // We cap displayed slopes at the Haar bound and explain the saturation in the readout for the high-α (smooth) case.\n  const HAAR_MOMENTS = 1;\n  const sigs = {\n    jump:   { fn: x => (x < (1/Math.PI) ? 0.0 : 1.0),  // jump at 1/π ≈ 0.318, deliberately off all dyadic grids\n              label: \"step (jump at x = 1/π)\",\n              alpha: 0,\n              note: \"Discontinuity ⇒ a small set of finest-level Haar atoms straddles the jump and picks up O(1) energy. Coefficient decay is slow: log₂|d_{j,k}| ~ −j(α+½) = −j/2. Compression is poor — every level still has significant coefficients near the jump.\"\n            },\n    lin:    { fn: x => Math.abs(x - 0.5),\n              label: \"|x − 1/2| (Lipschitz, kink)\",\n              alpha: 1,\n              note: \"Lipschitz with one kink ⇒ |⟨f, ψ_{j,k}⟩| ~ 2^{−3j/2} near the kink. Effective decay rate α = 1, so log₂|d| has slope α + ½ = 1.5 — exactly the Haar limit. Compression is good: only the few atoms adjacent to the kink matter.\"\n            },\n    smooth: { fn: x => Math.exp(-30*(x-0.5)*(x-0.5)),\n              label: \"Gaussian bump (C^∞)\",\n              alpha: 5,\n              note: \"C^∞ regularity would predict slope α + ½ = 5.5, but Haar has only 1 vanishing moment, so its coefficient decay saturates at slope min(α + ½, M + ½) = 1.5. The dashed yellow line is drawn at the *Haar* limit; with db4 (4 moments) we would see slope up to 4.5 here. This is why orthogonal wavelet families with more vanishing moments are preferred for smooth signals.\"\n            }\n  };\n  // Haar full DWT on length-N samples\n  function haarDWT(a){\n    const levels = [];\n    let cur = a.slice();\n    while(cur.length > 1){\n      const n = cur.length;\n      const A = new Array(n/2), D = new Array(n/2);\n      for(let k=0;k<n/2;k++){\n        A[k] = (cur[2*k]+cur[2*k+1])/Math.SQRT2;\n        D[k] = (cur[2*k]-cur[2*k+1])/Math.SQRT2;\n      }\n      levels.push(D);  // index 0 is finest\n      cur = A;\n    }\n    return {levels, finalA: cur[0]};\n  }\n  function draw(key){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const sig = sigs[key];\n    const samples = [];\n    for(let i=0;i<N;i++){\n      samples.push(sig.fn((i+0.5)/N));\n    }\n    const {levels} = haarDWT(samples);\n    // Compute max |D_j| at each level j (j=0 finest)\n    const maxAbs = levels.map(D => D.reduce((m,v)=> Math.max(m, Math.abs(v)), 0));\n    const J = maxAbs.length;\n    const padL = 60, padR = 30, padT = 30, padB = 50;\n    const yLog = maxAbs.map(v => v <= 1e-12 ? -40 : Math.log2(v));\n    let yMin = -16, yMax = 2;\n    for(const v of yLog){ if(v < yMin && v > -40) yMin = Math.floor(v)-1; if(v > yMax) yMax = Math.ceil(v)+1; }\n    const xs = (j)=> padL + (j/(J-1))*(W-padL-padR);\n    const ys = (v)=> padT + (yMax-v)/(yMax-yMin)*(H-padT-padB);\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    const xt = SVG(\"text\",{x: (W+padL-padR)/2, y: H-12, \"font-size\":11, \"text-anchor\":\"middle\", fill:\"var(--mute)\"});\n    xt.textContent = \"scale level (0 = finest, \" + (J-1) + \" = coarsest)\";\n    svg.appendChild(xt);\n    const yt = SVG(\"text\",{x: 14, y: (H+padT-padB)/2, \"font-size\":11, \"text-anchor\":\"middle\", fill:\"var(--mute)\",\n      transform:\"rotate(-90 14 \"+((H+padT-padB)/2)+\")\"});\n    yt.textContent = \"log₂ max |d_{j,k}|\";\n    svg.appendChild(yt);\n    // Empirical points\n    for(let j=0;j<J;j++){\n      if(yLog[j] <= -40) continue;\n      const cx = xs(j), cy = ys(yLog[j]);\n      svg.appendChild(SVG(\"circle\",{cx, cy, r:4, fill:\"var(--cyan)\", stroke:\"var(--bg)\",\"stroke-width\":1}));\n    }\n    let dPath = \"\";\n    for(let j=0;j<J;j++){\n      if(yLog[j] <= -40) continue;\n      const cx = xs(j), cy = ys(yLog[j]);\n      dPath += (dPath===\"\"?\"M\":\"L\")+cx+\" \"+cy+\" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dPath, fill:\"none\", stroke:\"var(--cyan)\",\"stroke-width\":1.5,\"stroke-opacity\":\"0.6\"}));\n    // Theoretical slope, capped at the Haar bound:\n    const idealSlope = sig.alpha + 0.5;\n    const haarLimit  = HAAR_MOMENTS + 0.5;     // = 1.5\n    const slope = Math.min(idealSlope, haarLimit);\n    const isCapped = idealSlope > haarLimit + 1e-9;\n    // Anchor the slope line at the median of the data (more robust than the finest point)\n    if(J >= 3){\n      const valid = yLog.map((v,j)=> ({j, v})).filter(o=>o.v > -40);\n      if(valid.length >= 2){\n        // Find a good anchor: use the second-finest level (often more representative for high-α signals)\n        const anchorIdx = Math.min(2, valid.length-1);\n        const anchor = valid[anchorIdx];\n        const c0 = anchor.v - slope*anchor.j;  // log2|d_0| extrapolation\n        const x0p = xs(0), y0p = ys(c0);\n        const x1p = xs(J-1), y1p = ys(c0 + slope*(J-1));\n        // Clip to the SVG viewport (predicted line might exit)\n        const yClipMin = padT, yClipMax = H - padB;\n        function clip(x0, y0, x1, y1){\n          // Clip line segment to [yClipMin, yClipMax]\n          if(y0 >= yClipMin && y0 <= yClipMax && y1 >= yClipMin && y1 <= yClipMax) return [x0,y0,x1,y1];\n          // Simple clip: skip drawing if both endpoints out\n          if((y0 < yClipMin && y1 < yClipMin) || (y0 > yClipMax && y1 > yClipMax)) return null;\n          // Clip from y > yClipMax (off-bottom)\n          let nx0=x0, ny0=y0, nx1=x1, ny1=y1;\n          if(ny0 > yClipMax){ nx0 = x0 + (yClipMax-y0)*(x1-x0)/(y1-y0); ny0 = yClipMax; }\n          if(ny1 > yClipMax){ nx1 = x0 + (yClipMax-y0)*(x1-x0)/(y1-y0); ny1 = yClipMax; }\n          if(ny0 < yClipMin){ nx0 = x0 + (yClipMin-y0)*(x1-x0)/(y1-y0); ny0 = yClipMin; }\n          if(ny1 < yClipMin){ nx1 = x0 + (yClipMin-y0)*(x1-x0)/(y1-y0); ny1 = yClipMin; }\n          return [nx0,ny0,nx1,ny1];\n        }\n        const clipped = clip(x0p,y0p,x1p,y1p);\n        if(clipped){\n          const [cx0,cy0,cx1,cy1] = clipped;\n          svg.appendChild(SVG(\"line\",{x1:cx0,y1:cy0,x2:cx1,y2:cy1,stroke:\"var(--yellow)\",\"stroke-width\":1.4,\"stroke-dasharray\":\"6 4\"}));\n          const lab = SVG(\"text\",{x:cx1-8, y:cy1-6, \"font-size\":11, \"text-anchor\":\"end\", fill:\"var(--yellow)\"});\n          lab.textContent = isCapped\n            ? \"Haar-limited slope = \" + slope.toFixed(1) + \" (saturated; ideal α+½ = \" + idealSlope.toFixed(1) + \")\"\n            : \"predicted slope (α+½) = \" + slope.toFixed(1);\n          svg.appendChild(lab);\n        }\n      }\n    }\n    const hdr = SVG(\"text\",{x: W/2, y: 18, \"text-anchor\":\"middle\",\"font-size\":12, fill:\"var(--ink)\"});\n    hdr.textContent = sig.label + \"   →   Haar wavelet coefficient decay\";\n    svg.appendChild(hdr);\n    out.textContent = sig.note;\n  }\n  buttons.forEach(b=>{\n    b.addEventListener(\"click\", ()=>{\n      buttons.forEach(x=>x.classList.remove(\"active\"));\n      b.classList.add(\"active\");\n      draw(b.dataset.sig);\n    });\n  });\n  // Default to \"lin\" — the cleanest pedagogical pairing (slope exactly matches the Haar limit at 1.5).\n  buttons.forEach(b=>{ if(b.dataset.sig===\"lin\") b.classList.add(\"active\"); });\n  draw(\"lin\");\n})();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-decay"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>9. Connections</h2>\n<ul>\n<li><a href=\"./harmonic-analysis-fourier.html\">Fourier analysis</a>: the other way to take a signal apart. The conditions on a filter are often written with its Fourier series.</li>\n<li><a href=\"./functional-analysis.html#hilbert\">Functional analysis</a>: orthonormal bases of $L^2$.</li>\n<li><a href=\"./approximation-theory.html\">Approximation theory</a>: how well a function can be replaced by a sum of $K$ simple ones.</li>\n<li><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces</a>: the sizes of the details tell how smooth a function is.</li>\n<li><a href=\"./mathematical-statistics.html\">Statistics</a>: the removal of noise is an estimator.</li>\n</ul>\n<p><strong>History.</strong> Haar found his basis in 1909. In the years after 1980 the geophysicist Jean Morlet and the physicist Alex Grossmann used small waves to study echoes from the ground. Meyer found in 1985 that there are smooth orthonormal wavelets, and with Mallat the general theory followed. Meyer received the <a href=\"https://abelprize.no/abel-prize-laureates/2017\">Abel Prize in 2017</a> for it.</p>\n</section>"
         }
       ]
     }
-  ],
-  "afterMain": "<script>\n/* ---- Widget 1: MRA tower ---- */\n(function(){\n  const svg = document.getElementById(\"mra-svg\");\n  const slider = document.getElementById(\"mra-slider\");\n  const jLabel = document.getElementById(\"mra-j\");\n  const readout = document.getElementById(\"mra-readout\");\n  if(!svg || !slider) return;\n  const W = 760, H = 240;\n  const padL = 50, padR = 20, padT = 20, padB = 30;\n  const xmin = 0, xmax = 1;\n  function f(x){ return Math.exp(-Math.pow((x-0.5),2)/0.05); }\n  function projectHaar(j){\n    const N = 1 << j;\n    const out = [];\n    for(let k=0; k<N; k++){\n      const a = k/N, b = (k+1)/N;\n      const M = 64;\n      let sum = 0;\n      for(let i=0; i<M; i++){\n        const x = a + (i+0.5)*(b-a)/M;\n        sum += f(x);\n      }\n      out.push(sum/M);\n    }\n    return out;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const j = +slider.value;\n    jLabel.textContent = j;\n    const xs = (x)=> padL + (x-xmin)/(xmax-xmin) * (W-padL-padR);\n    const ys = (y)=> padT + (1 - y) * (H-padT-padB);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    // smooth f(x)\n    let d = \"\";\n    for(let i=0;i<=200;i++){\n      const x = xmin + i/200*(xmax-xmin);\n      const y = f(x);\n      d += (i===0?\"M\":\"L\")+xs(x)+\" \"+ys(y)+\" \";\n    }\n    svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:\"var(--mute)\",\"stroke-width\":1.4,\"stroke-dasharray\":\"4 4\"}));\n    // projection: piecewise constant\n    const proj = projectHaar(j);\n    const N = proj.length;\n    for(let k=0;k<N;k++){\n      const x0 = k/N, x1 = (k+1)/N, val = proj[k];\n      svg.appendChild(SVG(\"rect\",{\n        x: xs(x0), y: Math.min(ys(val), ys(0)),\n        width: xs(x1)-xs(x0), height: Math.abs(ys(0)-ys(val)),\n        fill:\"var(--blue)\", \"fill-opacity\":\"0.18\",\n        stroke:\"var(--blue)\",\"stroke-width\":1.5\n      }));\n    }\n    // labels\n    const t = SVG(\"text\",{x:padL+8,y:padT+14,\"font-size\":12,fill:\"var(--mute)\"});\n    t.textContent = \"f (dashed) and its projection onto V_\"+j+\" (blue)\";\n    svg.appendChild(t);\n    const t2 = SVG(\"text\",{x:W-padR-8,y:H-padB+18,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"});\n    t2.textContent = \"x\";\n    svg.appendChild(t2);\n    // readout: l2 error\n    let err = 0;\n    const M = 400;\n    for(let i=0;i<M;i++){\n      const x = (i+0.5)/M;\n      const k = Math.min(N-1, Math.floor(x*N));\n      const dy = f(x)-proj[k];\n      err += dy*dy;\n    }\n    err = Math.sqrt(err/M);\n    readout.textContent = \"V_\"+j+\" has 2^\"+j+\" = \"+N+\" cells of width 2^-\"+j+\" = \"+(1/N).toFixed(4)+\n      \"  •  ‖f − P_j f‖₂ ≈ \"+err.toFixed(4);\n  }\n  slider.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>\n\n<script>\n/* ---- Widget 2: Haar coefficient ---- */\n(function(){\n  const svg = document.getElementById(\"haar-svg\");\n  const jSlide = document.getElementById(\"haar-jslider\");\n  const kSlide = document.getElementById(\"haar-kslider\");\n  const jLabel = document.getElementById(\"haar-j\");\n  const kLabel = document.getElementById(\"haar-k\");\n  const readout = document.getElementById(\"haar-readout\");\n  if(!svg) return;\n  const W = 760, H = 240;\n  const padL = 50, padR = 20, padT = 20, padB = 30;\n  function f(x){\n    if(x<0 || x>1) return 0;\n    return 0.6 + 0.35*Math.sin(4*Math.PI*x) + (x>0.7 ? 0.4 : 0);\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const j = +jSlide.value, kMax = (1<<j) - 1;\n    kSlide.max = kMax;\n    if(+kSlide.value > kMax) kSlide.value = kMax;\n    const k = +kSlide.value;\n    jLabel.textContent = j;\n    kLabel.textContent = k;\n    const xs = (x)=> padL + x * (W-padL-padR);\n    // The vertical range grows with ψ's amplitude 2^{j/2}, so the bars stay inside the plot at fine scales.\n    const ampMax = Math.pow(2, j/2), yTop = Math.max(1.4, ampMax + 0.1), yBot = Math.min(-1.2, -ampMax - 0.1);\n    const ys = (y)=> padT + (yTop - y)/(yTop - yBot) * (H-padT-padB);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:ys(0),x2:W-padR,y2:ys(0),stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    // f(x)\n    let d = \"\";\n    for(let i=0;i<=300;i++){\n      const x = i/300;\n      const y = f(x);\n      d += (i===0?\"M\":\"L\")+xs(x)+\" \"+ys(y)+\" \";\n    }\n    svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:\"var(--mute)\",\"stroke-width\":1.4}));\n    // ψ_{j,k}: support [k/2^j, (k+1)/2^j], amplitude ±2^{j/2}\n    const a = k/(1<<j), b = (k+1)/(1<<j);\n    const mid = (a+b)/2;\n    const amp = Math.pow(2, j/2);\n    // left half +amp\n    svg.appendChild(SVG(\"rect\",{\n      x:xs(a), y:ys(amp), width:xs(mid)-xs(a), height:ys(0)-ys(amp),\n      fill:\"var(--yellow)\",\"fill-opacity\":\"0.25\",stroke:\"var(--yellow)\",\"stroke-width\":1.5\n    }));\n    // right half -amp\n    svg.appendChild(SVG(\"rect\",{\n      x:xs(mid), y:ys(0), width:xs(b)-xs(mid), height:ys(-amp)-ys(0),\n      fill:\"var(--pink)\",\"fill-opacity\":\"0.25\",stroke:\"var(--pink)\",\"stroke-width\":1.5\n    }));\n    // compute coefficient\n    const M = 400;\n    let coef = 0;\n    for(let i=0;i<M;i++){\n      const x = a + (i+0.5)*(b-a)/M;\n      const y = f(x);\n      const psi = (x<mid? amp : -amp);\n      coef += y*psi;\n    }\n    coef *= (b-a)/M;\n    // labels\n    const t = SVG(\"text\",{x:padL+8,y:padT+14,\"font-size\":12,fill:\"var(--mute)\"});\n    t.textContent = \"f(x) (gray) and ψ_{\"+j+\",\"+k+\"} (yellow / pink)\";\n    svg.appendChild(t);\n    readout.textContent = \"support [\" + a.toFixed(4) + \", \" + b.toFixed(4) + \"]   amplitude ±2^(j/2) = ±\" +\n      amp.toFixed(3) + \"    ⟨f, ψ_{\"+j+\",\"+k+\"}⟩ ≈ \" + coef.toFixed(4);\n  }\n  jSlide.addEventListener(\"input\", draw);\n  kSlide.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>\n\n<script>\n/* ---- Widget 3: Daubechies family (cascade approximation) ---- */\n(function(){\n  const svg = document.getElementById(\"db-svg\");\n  const buttons = document.querySelectorAll(\"#db-buttons button\");\n  const readout = document.getElementById(\"db-readout\");\n  if(!svg) return;\n  const W = 760, H = 240;\n  const padL = 50, padR = 20, padT = 20, padB = 30;\n  // Daubechies low-pass filters (sqrt(2)-normalized so sum = sqrt(2))\n  const filters = {\n    1: [0.7071067811865475, 0.7071067811865475],\n    2: [0.4829629131445341, 0.8365163037378079, 0.2241438680420134, -0.1294095225512604],\n    3: [0.3326705529500825, 0.8068915093110924, 0.4598775021184914,\n       -0.1350110200102546, -0.0854412738820267, 0.0352262918857095],\n    4: [0.2303778133088964, 0.7148465705529154, 0.6308807679298587,\n       -0.0279837694168599, -0.1870348117190931, 0.0308413818355607,\n        0.0328830116668852, -0.0105974017850690]\n  };\n  function cascade(h, levels){\n    // Generate phi by iterated cascade: phi_0 = box; phi_{k+1}(x) = sqrt(2) sum_n h[n] phi_k(2x - n)\n    // Implemented on a fine grid using upsample-and-convolve.\n    const L = h.length;\n    let phi = [1];\n    let dt = 1; // current sample spacing\n    for(let it=0; it<levels; it++){\n      // upsample phi by 2 (insert zeros between samples)\n      const up = [];\n      for(let i=0;i<phi.length;i++){ up.push(phi[i]); up.push(0); }\n      // convolve with h and scale by sqrt(2)\n      const out = new Array(up.length + L - 1).fill(0);\n      for(let i=0;i<up.length;i++){\n        for(let j=0;j<L;j++){\n          out[i+j] += up[i]*h[j]*Math.SQRT2;\n        }\n      }\n      phi = out;\n      dt = dt/2;\n    }\n    return {phi, dt, support: (L-1)};\n  }\n  function psiFromPhi(h, phi){\n    // psi(x) = sqrt(2) sum_n g[n] phi(2x - n), g[n] = (-1)^n h[L-1-n]\n    const L = h.length;\n    const g = h.map((_,n)=> ((n%2===0)?1:-1)*h[L-1-n]);\n    // upsample phi by 2\n    const up = [];\n    for(let i=0;i<phi.length;i++){ up.push(phi[i]); up.push(0); }\n    const out = new Array(up.length + L - 1).fill(0);\n    for(let i=0;i<up.length;i++){\n      for(let j=0;j<L;j++){\n        out[i+j] += up[i]*g[j]*Math.SQRT2;\n      }\n    }\n    return out;\n  }\n  function draw(N){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const h = filters[N];\n    const levels = (N<=2)? 8 : (N===3? 7 : 6);\n    const {phi, dt, support} = cascade(h, levels);\n    const psi = psiFromPhi(h, phi);\n    // Determine plot extent: x from 0 to support\n    const xmax = support;\n    let yMin = Infinity, yMax = -Infinity;\n    for(const v of phi){ if(v<yMin)yMin=v; if(v>yMax)yMax=v; }\n    for(const v of psi){ if(v<yMin)yMin=v; if(v>yMax)yMax=v; }\n    yMin -= 0.1; yMax += 0.1;\n    const xs = (x)=> padL + x/xmax*(W-padL-padR);\n    const ys = (y)=> padT + (yMax - y)/(yMax-yMin)*(H-padT-padB);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:ys(0),x2:W-padR,y2:ys(0),stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    // phi\n    let dPhi = \"\";\n    for(let i=0;i<phi.length;i++){\n      const x = i*dt;\n      if(x>xmax) break;\n      dPhi += (i===0?\"M\":\"L\")+xs(x)+\" \"+ys(phi[i])+\" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dPhi,fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":1.6}));\n    // psi\n    let dPsi = \"\";\n    for(let i=0;i<psi.length;i++){\n      const x = i*dt;\n      if(x>xmax) break;\n      dPsi += (i===0?\"M\":\"L\")+xs(x)+\" \"+ys(psi[i])+\" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dPsi,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":1.6}));\n    // legend\n    const lg = SVG(\"text\",{x:padL+8,y:padT+14,\"font-size\":12,fill:\"var(--cyan)\"});\n    lg.textContent = \"scaling φ\"; svg.appendChild(lg);\n    const lg2 = SVG(\"text\",{x:padL+90,y:padT+14,\"font-size\":12,fill:\"var(--yellow)\"});\n    lg2.textContent = \"wavelet ψ\"; svg.appendChild(lg2);\n    // x label\n    const xl = SVG(\"text\",{x:W-padR,y:H-padB+18,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"});\n    xl.textContent = \"x ∈ [0, \"+support+\"]\"; svg.appendChild(xl);\n    // readout\n    readout.textContent = \"db\"+N+\":  filter taps = \"+(2*N)+\"   support [0, \"+(2*N-1)+\"]   vanishing moments = \"+N+\n      \"   smoothness ≈ \"+(N===1? \"0 (step)\": (N===2? \"0.55\": (N===3? \"1.09\": \"1.62\")));\n  }\n  buttons.forEach(b=>{\n    b.addEventListener(\"click\", ()=>{\n      buttons.forEach(x=>x.classList.remove(\"active\"));\n      b.classList.add(\"active\");\n      draw(+b.dataset.db);\n    });\n  });\n  draw(1);\n})();\n</script>\n\n<script>\n/* ---- Widget 4: DWT pyramid ---- */\n(function(){\n  const svg = document.getElementById(\"dwt-svg\");\n  const stepBtn = document.getElementById(\"dwt-step\");\n  const resetBtn = document.getElementById(\"dwt-reset\");\n  const levelLabel = document.getElementById(\"dwt-level\");\n  const readout = document.getElementById(\"dwt-readout\");\n  if(!svg) return;\n  const W = 760, H = 280;\n  const initial = [4, 6, 10, 12, 8, 6, 5, 5, 3, 2, 6, 8, 10, 9, 4, 1];\n  const maxLevels = Math.log2(initial.length);\n  let approx = initial.slice();\n  let history = [{level:0, a: initial.slice(), d: []}];\n  function haarStep(a){\n    const n = a.length;\n    const out_a = new Array(n/2);\n    const out_d = new Array(n/2);\n    for(let k=0;k<n/2;k++){\n      out_a[k] = (a[2*k] + a[2*k+1])/Math.SQRT2;\n      out_d[k] = (a[2*k] - a[2*k+1])/Math.SQRT2;\n    }\n    return {a: out_a, d: out_d};\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const padL = 30, padR = 30, padT = 30, padB = 20;\n    const rowH = 40;\n    let allMax = 0;\n    history.forEach(row=>{\n      row.a.forEach(v=>{ if(Math.abs(v)>allMax) allMax = Math.abs(v); });\n      row.d.forEach(v=>{ if(Math.abs(v)>allMax) allMax = Math.abs(v); });\n    });\n    if(allMax === 0) allMax = 1;\n    history.forEach((row, idx)=>{\n      const y = padT + idx*rowH;\n      // approx coefficients\n      const aN = row.a.length;\n      const cellW = (W - padL - padR) / initial.length;\n      // Row idx holds a and d of the idx-th split side by side, each half the signal's width.\n      const aWidth = cellW * (1<<idx) / (row.d.length ? 2 : 1);\n      for(let i=0;i<aN;i++){\n        const x = padL + i*aWidth;\n        const v = row.a[i];\n        const intensity = Math.min(1, Math.abs(v)/allMax);\n        svg.appendChild(SVG(\"rect\",{\n          x, y, width: aWidth, height: rowH-6,\n          fill: \"var(--cyan)\", \"fill-opacity\": (0.15 + 0.5*intensity).toFixed(3),\n          stroke: \"var(--cyan)\", \"stroke-width\": 1\n        }));\n        const t = SVG(\"text\",{x: x + aWidth/2, y: y + rowH/2 + 1,\n          \"text-anchor\":\"middle\",\"font-size\":11, fill:(0.15 + 0.5*intensity > 0.5 ? \"var(--on-accent)\" : \"var(--ink)\")});\n        t.textContent = v.toFixed(2);\n        svg.appendChild(t);\n      }\n      // detail coefficients (right side, same width as approx)\n      if(row.d.length){\n        const dN = row.d.length;\n        const dWidth = aWidth;\n        for(let i=0;i<dN;i++){\n          const x = padL + (aN)*aWidth + i*dWidth;\n          const v = row.d[i];\n          const intensity = Math.min(1, Math.abs(v)/allMax);\n          svg.appendChild(SVG(\"rect\",{\n            x, y, width: dWidth, height: rowH-6,\n            fill: \"var(--yellow)\", \"fill-opacity\": (0.15 + 0.5*intensity).toFixed(3),\n            stroke: \"var(--yellow)\", \"stroke-width\": 1\n          }));\n          const t = SVG(\"text\",{x: x + dWidth/2, y: y + rowH/2 + 1,\n            \"text-anchor\":\"middle\",\"font-size\":11, fill:(0.15 + 0.5*intensity > 0.5 ? \"var(--on-accent)\" : \"var(--ink)\")});\n          t.textContent = v.toFixed(2);\n          svg.appendChild(t);\n        }\n      }\n      // row label\n      const lbl = SVG(\"text\",{x: 4, y: y + rowH/2 + 1, \"font-size\": 11, fill: \"var(--mute)\"});\n      lbl.textContent = \"L\"+idx;\n      svg.appendChild(lbl);\n    });\n    // header\n    const h1 = SVG(\"text\",{x: padL+5, y: padT-8, \"font-size\":11, fill:\"var(--cyan)\"});\n    h1.textContent = \"approx (low-pass)\"; svg.appendChild(h1);\n    const h2 = SVG(\"text\",{x: W-padR-100, y: padT-8, \"font-size\":11, fill:\"var(--yellow)\"});\n    h2.textContent = \"detail (high-pass)\"; svg.appendChild(h2);\n  }\n  function step(){\n    const last = history[history.length-1];\n    if(last.a.length <= 1) return;\n    const {a, d} = haarStep(last.a);\n    history.push({level: last.level+1, a, d});\n    levelLabel.textContent = \"level \"+(history.length-1)+\" of \"+maxLevels;\n    draw();\n    const energy = (last.a.reduce((s,v)=>s+v*v,0)).toFixed(2);\n    const newEnergy = (a.reduce((s,v)=>s+v*v,0) + d.reduce((s,v)=>s+v*v,0)).toFixed(2);\n    readout.textContent = \"After step \"+history.length+\":  ‖a‖² + ‖d‖² = \"+newEnergy+\"  (was ‖prev‖² = \"+energy+\", energy preserved)\";\n  }\n  function reset(){\n    history = [{level:0, a: initial.slice(), d: []}];\n    levelLabel.textContent = \"level 0 of \"+maxLevels;\n    readout.textContent = \"Initial signal length \"+initial.length+\".  Click step to apply Haar low/high-pass + downsample by 2.\";\n    draw();\n  }\n  stepBtn.addEventListener(\"click\", step);\n  resetBtn.addEventListener(\"click\", reset);\n  reset();\n})();\n</script>\n\n<script>\n/* ---- Widget 5: Heisenberg tiling ---- */\n(function(){\n  const svg = document.getElementById(\"tile-svg\");\n  const buttons = document.querySelectorAll(\"#tile-mode button\");\n  const readout = document.getElementById(\"tile-readout\");\n  if(!svg) return;\n  const W = 760, H = 320;\n  const padL = 60, padR = 20, padT = 20, padB = 40;\n  function draw(mode){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const xMin = 0, xMax = 1;\n    const fMin = 0, fMax = 64;\n    const xs = (x)=> padL + (x-xMin)/(xMax-xMin)*(W-padL-padR);\n    const ys = (f)=> padT + (1 - (f-fMin)/(fMax-fMin))*(H-padT-padB);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    const xlbl = SVG(\"text\",{x: (W-padR+padL)/2, y: H-padB+30, \"font-size\":12, \"text-anchor\":\"middle\", fill:\"var(--mute)\"});\n    xlbl.textContent = \"time x\"; svg.appendChild(xlbl);\n    const ylbl = SVG(\"text\",{x: 12, y: (H-padB+padT)/2, \"font-size\":12, \"text-anchor\":\"middle\", fill:\"var(--mute)\",\n      transform:\"rotate(-90 12 \"+((H-padB+padT)/2)+\")\"});\n    ylbl.textContent = \"frequency ξ\"; svg.appendChild(ylbl);\n    if(mode === \"wavelet\"){\n      // Dyadic tiles: at scale j there are 2^j tiles each of x-width 2^-j and frequency band [2^j, 2^{j+1}]\n      const colors = [\"var(--blue)\",\"var(--cyan)\",\"var(--green)\",\"var(--yellow)\",\"var(--pink)\",\"var(--violet)\"];\n      for(let j=0; j<6; j++){\n        const fLo = (1<<j) - 1;\n        const fHi = (1<<(j+1)) - 1;\n        const N = 1 << j;\n        for(let k=0;k<N;k++){\n          const x0 = k/N, x1 = (k+1)/N;\n          svg.appendChild(SVG(\"rect\",{\n            x: xs(x0), y: ys(fHi),\n            width: xs(x1)-xs(x0), height: ys(fLo)-ys(fHi),\n            fill: colors[j], \"fill-opacity\":\"0.18\",\n            stroke: colors[j], \"stroke-width\":1\n          }));\n        }\n      }\n      readout.textContent = \"Wavelet tiling: at scale j, 2^j atoms of width 2^-j and bandwidth ~2^j. Tall-thin at high frequency, wide-short at low frequency.\";\n    } else {\n      // Gabor: uniform grid, e.g. 8 time x 8 freq cells\n      const NX = 8, NF = 8;\n      const dxC = (xMax-xMin)/NX, dfC = (fMax-fMin)/NF;\n      for(let i=0;i<NX;i++){\n        for(let k=0;k<NF;k++){\n          const x0 = xMin + i*dxC, x1 = x0+dxC;\n          const f0 = fMin + k*dfC, f1 = f0+dfC;\n          svg.appendChild(SVG(\"rect\",{\n            x: xs(x0), y: ys(f1),\n            width: xs(x1)-xs(x0), height: ys(f0)-ys(f1),\n            fill: \"var(--blue)\", \"fill-opacity\":\"0.15\",\n            stroke: \"var(--blue)\", \"stroke-width\":1\n          }));\n        }\n      }\n      readout.textContent = \"Gabor (windowed Fourier) tiling: uniform cells of fixed window width σ. Same shape at every frequency — over-resolves slow events, under-resolves fast ones.\";\n    }\n  }\n  buttons.forEach(b=>{\n    b.addEventListener(\"click\", ()=>{\n      buttons.forEach(x=>x.classList.remove(\"active\"));\n      b.classList.add(\"active\");\n      draw(b.dataset.mode);\n    });\n  });\n  draw(\"wavelet\");\n})();\n</script>\n\n<script>\n/* ---- Widget 6: Soft-threshold denoiser ---- */\n(function(){\n  const svg = document.getElementById(\"den-svg\");\n  const sigSlide = document.getElementById(\"den-sigma\");\n  const lamSlide = document.getElementById(\"den-lambda\");\n  const sLabel = document.getElementById(\"den-s\");\n  const lLabel = document.getElementById(\"den-l\");\n  const readout = document.getElementById(\"den-readout\");\n  if(!svg) return;\n  const W = 760, H = 280;\n  const padL = 50, padR = 20, padT = 20, padB = 30;\n  const N = 256;\n  // Truth signal: piecewise smooth + jump\n  const truth = [];\n  for(let i=0;i<N;i++){\n    const x = i/N;\n    let v = Math.sin(3*Math.PI*x) * 0.6;\n    if(x>0.55) v += 0.7;\n    truth.push(v);\n  }\n  // Pseudo-random Gaussian via Box-Muller, deterministic seed\n  const noise = [];\n  let s = 12345;\n  function rand(){ s = (s*1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }\n  for(let i=0;i<N;i+=2){\n    const u1 = Math.max(rand(), 1e-9), u2 = rand();\n    const r = Math.sqrt(-2*Math.log(u1)), th = 2*Math.PI*u2;\n    noise.push(r*Math.cos(th));\n    noise.push(r*Math.sin(th));\n  }\n  function fullHaarDWT(a){\n    const coefs = []; // levels of detail\n    let cur = a.slice();\n    while(cur.length > 1){\n      const n = cur.length;\n      const A = new Array(n/2), D = new Array(n/2);\n      for(let k=0;k<n/2;k++){\n        A[k] = (cur[2*k]+cur[2*k+1])/Math.SQRT2;\n        D[k] = (cur[2*k]-cur[2*k+1])/Math.SQRT2;\n      }\n      coefs.unshift(D); // store details from coarse to fine\n      cur = A;\n    }\n    return {a: cur, details: coefs};\n  }\n  function inverseHaarDWT(a, details){\n    let cur = a.slice();\n    for(const D of details){\n      const n = cur.length;\n      const out = new Array(2*n);\n      for(let k=0;k<n;k++){\n        out[2*k] = (cur[k]+D[k])/Math.SQRT2;\n        out[2*k+1] = (cur[k]-D[k])/Math.SQRT2;\n      }\n      cur = out;\n    }\n    return cur;\n  }\n  function softThreshold(c, lam){\n    if(c > lam) return c - lam;\n    if(c < -lam) return c + lam;\n    return 0;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const sigma = (+sigSlide.value)/100;\n    const lam = (+lamSlide.value)/100;\n    sLabel.textContent = sigma.toFixed(2);\n    lLabel.textContent = lam.toFixed(2);\n    // Build noisy signal\n    const noisy = truth.map((v,i)=> v + sigma*noise[i]);\n    // DWT\n    const {a, details} = fullHaarDWT(noisy);\n    // Threshold all detail levels\n    const dThresh = details.map(D => D.map(c => softThreshold(c, lam)));\n    const recon = inverseHaarDWT(a, dThresh);\n    // RMS error\n    let mseN = 0, mseR = 0;\n    for(let i=0;i<N;i++){\n      mseN += (noisy[i]-truth[i])**2;\n      mseR += (recon[i]-truth[i])**2;\n    }\n    mseN = Math.sqrt(mseN/N); mseR = Math.sqrt(mseR/N);\n    // Plot\n    const xs = (i)=> padL + i/(N-1)*(W-padL-padR);\n    const ys = (y)=> padT + (1.5 - y)/3 * (H-padT-padB);\n    // axis at zero\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:ys(0),x2:W-padR,y2:ys(0),stroke:\"var(--line)\"}));\n    function plot(arr, color, width, opacity){\n      let d = \"\";\n      for(let i=0;i<N;i++){\n        d += (i===0?\"M\":\"L\")+xs(i)+\" \"+ys(arr[i])+\" \";\n      }\n      svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:color, \"stroke-width\":width, \"stroke-opacity\":opacity}));\n    }\n    plot(noisy, \"var(--mute)\", 1, \"0.6\");\n    plot(truth, \"var(--blue)\", 1.6, \"1\");\n    plot(recon, \"var(--yellow)\", 1.6, \"1\");\n    // Legend\n    const lg = SVG(\"text\",{x:padL+8,y:padT+14,\"font-size\":12,fill:\"var(--mute)\"});\n    lg.textContent = \"noisy\"; svg.appendChild(lg);\n    const lg2 = SVG(\"text\",{x:padL+70,y:padT+14,\"font-size\":12,fill:\"var(--blue)\"});\n    lg2.textContent = \"truth\"; svg.appendChild(lg2);\n    const lg3 = SVG(\"text\",{x:padL+130,y:padT+14,\"font-size\":12,fill:\"var(--yellow)\"});\n    lg3.textContent = \"denoised\"; svg.appendChild(lg3);\n    const universal = sigma * Math.sqrt(2*Math.log(N));\n    readout.textContent = \"RMS noisy = \"+mseN.toFixed(3)+\"   RMS denoised = \"+mseR.toFixed(3)+\n      \"   universal threshold σ√(2 log N) = \"+universal.toFixed(3)+\n      ((Math.abs(lam-universal)<0.04)? \"  ← near optimum\" : \"\");\n  }\n  sigSlide.addEventListener(\"input\", draw);\n  lamSlide.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>"
+  ]
 }

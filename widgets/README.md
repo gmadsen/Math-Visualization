@@ -11,7 +11,7 @@ Match the reader’s action to a renderer. Each `widgets/<slug>/README.md` docum
 | Inspect a static diagram | `svg-illustration` |
 | Step through a construction or proof | `button-stepper`, `proof-scrubber` |
 | Vary a parameter | `slider-svg-2d`, `parametric-plot`, `recurrence-plotter`, `modular-arithmetic-clock` |
-| Drag a point or sketch a curve | `draggable-points-2d`, `sketch-curve-2d` |
+| Drag a point | `draggable-points-2d` |
 | Select a region or node | `clickable-diagram` |
 | Rotate a surface | [Three.js stage](figures.md#choose-the-drawing-api) |
 | Compare cases or run JavaScript | `counterexample-explorer`, `inline-code-cell` |
