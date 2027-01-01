@@ -305,3 +305,18 @@ test('catalogPageControls derives accessible names from value, alt, and native d
     ['Recalculate', 'Submit', 'Reset', 'Plot step', ''],
   );
 });
+
+test('catalogPageControls excludes controls disabled by an ancestor <fieldset disabled>', () => {
+  const dom = new JSDOM(`<!doctype html><html><body>
+    <div class="widget" id="w-fs">
+      <fieldset disabled>
+        <label>Step <input type="range" min="0" max="10" value="5"></label>
+        <button>Update</button>
+      </fieldset>
+      <button>Reset</button>
+    </div>
+  </body></html>`);
+  const meta = catalogPageControls({ checkLayout: false }, dom.window);
+  assert.equal(meta.totalPageFocusable, 1);
+  assert.deepEqual(meta.widgets[0].controls.map((c) => c.label), ['Reset']);
+});

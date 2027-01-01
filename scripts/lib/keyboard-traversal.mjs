@@ -228,7 +228,7 @@ export function catalogPageControls(opts = {}, winOverride = null) {
     const name = el.getAttribute('name');
     if (!name) return false;
     const scope = el.form || doc;
-    const peers = [...scope.querySelectorAll('input[type="radio"]:not([disabled])')]
+    const peers = [...scope.querySelectorAll('input[type="radio"]:not(:disabled)')]
       .filter((r) => (r.form || doc) === scope && r.getAttribute('name') === name && isVisible(r) && isTabEligible(r));
     if (peers.length <= 1) return false;
     const active = peers.find((r) => r.checked) || peers[0];
@@ -237,10 +237,10 @@ export function catalogPageControls(opts = {}, winOverride = null) {
 
   const SVG_SEL = 'svg path, svg line, svg rect, svg circle, svg ellipse, svg polygon, svg polyline, svg text';
   const CONTROL_SEL = [
-    'button:not([disabled])',
-    'input:not([disabled]):not([type="hidden"])',
-    'select:not([disabled])',
-    'textarea:not([disabled])',
+    'button:not(:disabled)',
+    'input:not(:disabled):not([type="hidden"])',
+    'select:not(:disabled)',
+    'textarea:not(:disabled)',
     'a[href]',
     '.mv-handle',
     '.drag-handle',
@@ -256,11 +256,13 @@ export function catalogPageControls(opts = {}, winOverride = null) {
     '[role="spinbutton"]',
   ].join(', ');
 
+  const isDisabledControl = (el) => Boolean(el.matches?.(':disabled'));
+
   const widgets = [];
   for (const w of doc.querySelectorAll('.widget[id]')) {
     const controls = [];
     for (const el of w.querySelectorAll(CONTROL_SEL)) {
-      if (!isVisible(el)) continue;
+      if (!isVisible(el) || isDisabledControl(el)) continue;
       if (el.getAttribute('aria-disabled') === 'true' && !isTabEligible(el)) continue;
       if (isRovingInactiveSibling(el)) continue;
       if (isInactiveNativeRadio(el)) continue;
@@ -280,7 +282,7 @@ export function catalogPageControls(opts = {}, winOverride = null) {
   }
 
   const totalPageFocusable = [...doc.querySelectorAll(CONTROL_SEL)]
-    .filter((el) => isVisible(el) && isTabEligible(el) && !isInactiveNativeRadio(el))
+    .filter((el) => isVisible(el) && !isDisabledControl(el) && isTabEligible(el) && !isInactiveNativeRadio(el))
     .length;
 
   return {
