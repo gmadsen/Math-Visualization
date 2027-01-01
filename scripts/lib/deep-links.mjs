@@ -348,7 +348,10 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       errors.push(`migrations.fragments: invalid source key "${fromRaw}" (expected "<page>.html#<fragment>")`);
       continue;
     }
-    const to = splitFragmentSpec(toRaw, from.page);
+    const canonicalFromPage = Object.prototype.hasOwnProperty.call(allLegacyPages, from.page)
+      ? resolveAlias(allLegacyPages, from.page).target
+      : from.page;
+    const to = splitFragmentSpec(toRaw, canonicalFromPage);
     if (!to) {
       errors.push(`migrations.fragments: invalid target "${toRaw}" for "${fromRaw}" (expected "#<fragment>" or "<page>.html#<fragment>")`);
       continue;
