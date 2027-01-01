@@ -2047,6 +2047,16 @@ const PAGES = [
     quiz: 'gmt-bv-functions',
   },
   {
+    // Ricci flow, on the teaching patterns.
+    page: 'ricci-flow.html',
+    interact: [
+      { widget: 'w-rk-neck', range: '#rk-u' },
+      { widget: 'w-rk-cigar', range: '#rk-x' },
+      { widget: 'w-rk-squash', range: '#rk-h' },
+    ],
+    quiz: 'rf-equation',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -4785,7 +4795,6 @@ const PHONE_PAGES = [
   { page: 'linear-algebra.html', phone: true, check: async (page) => { await phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det'); await phoneVerdictCheck(page); } },
   // Figures run by controls outside them, whose two ends have to be seen together.
   { page: 'probability-theory.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-dml', slider: 'w-dml-scrub', press: 'w-dml-play' }) },
-  { page: 'ricci-flow.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-surgery', slider: 'sg-t', press: 'sg-cut', reset: 'sg-reset' }) },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
@@ -4850,7 +4859,6 @@ const PHONE_PAGES = [
   { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
   { page: 'category-theory.html', phone: true, check: phoneOpeningCheck },
   { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
-  { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
   { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
   { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
   { page: 'microlocal-analysis.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-wv-symbol') },

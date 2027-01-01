@@ -1,30 +1,41 @@
 {
   "topic": "ricci-flow",
   "title": "Ricci flow",
-  "hero": "<section class=\"hero\">\n  <h1>Ricci flow</h1>\n  <p class=\"sub\">Take a Riemannian metric and let it evolve as if it were a temperature distribution: positively curved regions cool toward roundness, negatively curved regions stretch out. Hamilton's equation $\\partial_t g_{ij} = -2 R_{ij}$ is a heat equation for the metric. Singularities form, surgery removes them, and what survives is the geometric decomposition of the manifold — the path Perelman walked to prove the Poincaré conjecture.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Ricci flow</h1>\n  <p class=\"sub\">Heat flows from warm places to cold ones until the temperature is the same everywhere. Can we do the same with the shape of a space? The Ricci flow shrinks a space where it is curved like a sphere, and expands it where it is curved like a saddle. In dimension three this idea led to a proof of the Poincaré conjecture.</p>\n</section>",
   "sections": [
     {
       "id": "equation",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"equation\">\n<h2>1. The Ricci flow equation</h2>\n<p>Fix a smooth manifold $M$ and a Riemannian metric $g_0$. Hamilton (1982) introduced the evolution equation\n$$\\partial_t g_{ij} \\;=\\; -2\\,R_{ij}(g),$$\nwhere $R_{ij}$ is the Ricci tensor of the time-dependent metric $g(t)$. The minus sign is decisive: where Ricci is positive, $g$ shrinks; where Ricci is negative, $g$ grows. Heuristically, Ricci flow tries to homogenise curvature.</p>\n\n<p>The clearest test case is an <em>Einstein metric</em> $\\mathrm{Ric}=\\lambda g$. Try the ansatz $g(t)=\\rho(t)\\,g_0$. Ricci is invariant under constant rescaling, so $R_{ij}(g(t))=\\lambda\\,(g_0)_{ij}$ and the equation reduces to $\\rho' = -2\\lambda$:\n$$g(t) \\;=\\; (1-2\\lambda t)\\,g_0.$$\nRound spheres ($\\lambda>0$) shrink homothetically and disappear at $t=1/(2\\lambda)$. Hyperbolic metrics ($\\lambda<0$) expand. Flat tori sit still. Already we see the three behaviours that organise the long-time theory.</p>\n\n<div class=\"note\"><strong>Heat-equation analogy.</strong> In <em>harmonic coordinates</em> $\\Delta x^k = 0$, Ricci has the form\n$$-2 R_{ij} \\;=\\; \\Delta g_{ij} \\;+\\; Q(g,\\partial g),$$\nwith $Q$ a quadratic in $g$ and $\\partial g$. So the principal symbol of $\\partial_t g - \\Delta g$ vanishes — the equation is a quasilinear parabolic system whose linearisation is the rough Laplacian on symmetric 2-tensors.</div>\n\n"
+          "html": "<section id=\"equation\">\n<h2>1. A space that shrinks</h2>\n<p>We measure lengths in a space with a <a href=\"./riemannian-geometry.html#metric\">Riemannian metric</a> $g$. Its <a href=\"./riemannian-geometry.html#ricci\">Ricci curvature</a> $\\operatorname{Ric}$ is an average of the curvatures of planes through a direction. It is an object of the same kind as $g$, so we can write an equation that Richard Hamilton introduced in 1982.</p>\n<div class=\"ok\"><strong>Ricci flow.</strong> <p style=\"text-align:center\">$\\displaystyle \\frac{\\partial g}{\\partial t}=-2\\operatorname{Ric}(g) .$</p></div>\n<p>For a round sphere we can solve it. We draw the spheres of dimension $3$ as circles. The second choice, the <strong>fixed volume</strong>, enlarges the space at each moment so that its volume remains the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ricci-einstein-flows",
+          "slug": "shrink-planes",
           "params": {
-            "widgetId": "w-flow-types",
-            "title": "Widget · Einstein flows by sign of $\\lambda$",
-            "hint": "drag time; pick the curvature regime",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ft-pos\" class=\"active\">$\\lambda>0$ (sphere)</button>\n    <button id=\"ft-zero\">$\\lambda=0$ (flat)</button>\n    <button id=\"ft-neg\">$\\lambda<0$ (hyperbolic)</button>\n  </div>\n  <div class=\"row\">\n    <label for=\"ft-t\">time $t$</label>\n    <input type=\"range\" id=\"ft-t\" min=\"0\" max=\"100\" value=\"20\" step=\"1\">\n    <span class=\"pill\" id=\"ft-t-out\">$t=0.20$</span>\n  </div>\n  <svg id=\"ft-svg\" viewBox=\"0 0 760 280\" width=\"100%\"><title>Widget · Einstein flows under Ricci flow</title></svg>\n  <div class=\"readout\" id=\"ft-out\"></div>\n  <p class=\"small\">Three Einstein metrics under $g(t)=(1-2\\lambda t)g_0$: shrinking sphere ($\\lambda=1$, extinct at $t=0.5$), flat plane (static), expanding hyperbolic ($\\lambda=-1$). The bar tracks the conformal factor $\\rho(t)=1-2\\lambda t$; the disk on the right shows the schematic radius scaling.</p>",
-            "sectionComment": "§ 1 Einstein flows by sign of lambda",
-            "bodyScript": "  const svg = document.getElementById(\"ft-svg\");\n  const tIn = document.getElementById(\"ft-t\");\n  const tOut = document.getElementById(\"ft-t-out\");\n  const out = document.getElementById(\"ft-out\");\n  const bPos = document.getElementById(\"ft-pos\");\n  const bZero = document.getElementById(\"ft-zero\");\n  const bNeg = document.getElementById(\"ft-neg\");\n  if(!svg) return;\n  let lambda = 1;\n  function setLambda(L, btn){\n    lambda = L;\n    [bPos,bZero,bNeg].forEach(b => b.classList.remove(\"active\"));\n    btn.classList.add(\"active\");\n    draw();\n  }\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Einstein flows under Ricci flow</title>\";\n    const t = parseFloat(tIn.value)/100; // [0,1]\n    tOut.textContent = \"t = \" + t.toFixed(2);\n    // conformal factor rho(t) = 1 - 2 lambda t\n    const rho = Math.max(0, 1 - 2*lambda*t);\n    // bar chart of rho on left\n    const x0=70, y0=240, height=180;\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:y0,x2:x0,y2:y0-height,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"text\",{x:x0-30,y:y0-height-8,\"text-anchor\":\"start\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"ρ(t)\";\n    // y axis ticks at 0,0.5,1,1.5,2\n    [0,0.5,1,1.5,2].forEach(v => {\n      const yy = y0 - (v/2)*height;\n      svg.appendChild(SVG(\"line\",{x1:x0-4,y1:yy,x2:x0+4,y2:yy,stroke:\"var(--mute)\",\"stroke-width\":1}));\n      svg.appendChild(SVG(\"text\",{x:x0-8,y:yy+4,\"text-anchor\":\"end\",\"font-size\":10,fill:\"var(--mute)\"})).textContent = v.toFixed(1);\n    });\n    // baseline at rho=1\n    const yBase = y0 - (1/2)*height;\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:yBase,x2:x0+220,y2:yBase,stroke:\"var(--mute)\",\"stroke-width\":1,\"stroke-dasharray\":\"3 3\"}));\n    // bar of current rho (capped at 2 visually)\n    const rhoC = Math.min(2, rho);\n    const yTop = y0 - (rhoC/2)*height;\n    const color = lambda>0 ? \"var(--pink)\" : (lambda<0 ? \"var(--cyan)\" : \"var(--green)\");\n    svg.appendChild(SVG(\"rect\",{x:x0+12, y:yTop, width:48, height:y0-yTop, fill:color, opacity:0.4, stroke:color, \"stroke-width\":1.5}));\n    svg.appendChild(SVG(\"text\",{x:x0+36,y:yTop-6,\"text-anchor\":\"middle\",\"font-size\":12,fill:color})).textContent = \"ρ = \" + rho.toFixed(2);\n    // schematic geometry on right\n    const cx=520, cy=140;\n    if(lambda>0){\n      // shrinking sphere: circle whose radius scales with sqrt(rho)\n      const r = 100*Math.sqrt(Math.max(0,rho));\n      if(r>1){\n        svg.appendChild(SVG(\"circle\",{cx,cy,r,fill:\"var(--panel2)\",stroke:\"var(--pink)\",\"stroke-width\":2}));\n        svg.appendChild(SVG(\"ellipse\",{cx,cy,rx:r,ry:r*0.32,fill:\"none\",stroke:\"var(--pink)\",\"stroke-width\":1,\"stroke-dasharray\":\"3 3\"}));\n      } else {\n        svg.appendChild(SVG(\"text\",{x:cx,y:cy,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--pink)\"})).textContent = \"extinct\";\n      }\n      svg.appendChild(SVG(\"text\",{x:cx,y:cy+r+24,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"shrinking sphere (extinct at t = 1/(2λ) = 0.5)\";\n    } else if(lambda===0){\n      svg.appendChild(SVG(\"rect\",{x:cx-100,y:cy-60,width:200,height:120,fill:\"var(--panel2)\",stroke:\"var(--green)\",\"stroke-width\":2}));\n      // grid\n      for(let i=1;i<5;i++){\n        svg.appendChild(SVG(\"line\",{x1:cx-100+i*40,y1:cy-60,x2:cx-100+i*40,y2:cy+60,stroke:\"var(--green)\",\"stroke-width\":0.7,opacity:0.4}));\n        if(i<3) svg.appendChild(SVG(\"line\",{x1:cx-100,y1:cy-60+i*40,x2:cx+100,y2:cy-60+i*40,stroke:\"var(--green)\",\"stroke-width\":0.7,opacity:0.4}));\n      }\n      svg.appendChild(SVG(\"text\",{x:cx,y:cy+90,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"flat torus — static\";\n    } else {\n      // expanding hyperbolic: circle radius grows\n      const r = 60*Math.sqrt(rho);\n      svg.appendChild(SVG(\"circle\",{cx,cy,r,fill:\"var(--panel2)\",stroke:\"var(--cyan)\",\"stroke-width\":2}));\n      // Poincaré disk pseudo-arcs\n      for(let k=0;k<6;k++){\n        const a = k*Math.PI/3;\n        svg.appendChild(SVG(\"path\",{\n          d: \"M \" + (cx+r*Math.cos(a)) + \" \" + (cy+r*Math.sin(a)) +\n             \" Q \" + cx + \" \" + cy + \" \" + (cx+r*Math.cos(a+Math.PI)) + \" \" + (cy+r*Math.sin(a+Math.PI)),\n          fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":0.7, opacity:0.45\n        }));\n      }\n      svg.appendChild(SVG(\"text\",{x:cx,y:cy+r+24,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"expanding hyperbolic (immortal)\";\n    }\n    // readout\n    let msg;\n    if(lambda>0) msg = \"λ = +1 → ρ(t) = 1 − 2t.  Extinction time t* = 0.5\";\n    else if(lambda===0) msg = \"λ = 0 → ρ(t) ≡ 1.  Flat metrics are static fixed points\";\n    else msg = \"λ = −1 → ρ(t) = 1 + 2t.  Hyperbolic metrics expand for all t ≥ 0\";\n    out.textContent = msg;\n  }\n  bPos.addEventListener(\"click\", () => setLambda(1, bPos));\n  bZero.addEventListener(\"click\", () => setLambda(0, bZero));\n  bNeg.addEventListener(\"click\", () => setLambda(-1, bNeg));\n  tIn.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-rk-spheres",
+            "title": "When does a sphere vanish?",
+            "hint": "choose the radii $a$ (blue) and $b$ (yellow) and the time $t$; dashed: the start; curvature: $\\frac1{r^2}$",
+            "figure": "spheres",
+            "controls": "<div class=\"row\" id=\"rk-k\" role=\"group\" aria-label=\"The kind of flow\"><button type=\"button\" data-v=\"f\">Ricci flow</button><button type=\"button\" data-v=\"v\">fixed volume</button></div><div class=\"row\"><label for=\"rk-a\">$a$</label><input id=\"rk-a\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"5\" aria-label=\"The radius of the first sphere\"><span id=\"rk-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-b\">$b$</label><input id=\"rk-b\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"6\" aria-label=\"The radius of the second sphere\"><span id=\"rk-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-t\">$t$</label><input id=\"rk-t\" type=\"range\" min=\"0\" max=\"36\" step=\"1\" value=\"0\" aria-label=\"The time\"><span id=\"rk-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Why?</strong> Let $g_1$ be the metric of the sphere of dimension $n$ with radius $1$. Then $\\operatorname{Ric}(g_1)=(n-1)g_1$, and Ricci curvature does not change if we multiply the metric by a number. With $g=r(t)^2g_1$ the equation says <p style=\"text-align:center\">$\\displaystyle \\frac{d}{dt}r^2=-2(n-1),\\qquad r(t)^2=r(0)^2-2(n-1)t .$</p> For $n=3$ the sphere vanishes at the time $\\frac{r(0)^2}4$.</p>\n<p>In the same way, a flat space does not change. A hyperbolic space, where $\\operatorname{Ric}=-(n-1)g$, grows forever: $r^2=r(0)^2+2(n-1)t$. These three are examples of <strong>Einstein metrics</strong>: $\\operatorname{Ric}=\\lambda g$ with a number $\\lambda$, and then $g(t)=(1-2\\lambda t)\\,g(0)$.</p>\n<p>If we want to compare shapes and not sizes, we use the flow with fixed volume: <p style=\"text-align:center\">$\\displaystyle \\frac{\\partial g}{\\partial t}=-2\\operatorname{Ric}+\\frac2n\\,\\bar R\\,g ,$</p> where $\\bar R$ is the mean of the scalar curvature $R$. Its solutions are those of the Ricci flow, with another scale and another clock. Einstein metrics stay at rest.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -33,15 +44,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n    <li><a href=\"./riemannian-geometry.html#ricci\">Ricci curvature and Einstein manifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#soliton\">Ricci flow</a> · Ricci solitons</div>\n    <div><a href=\"./ricci-flow.html#short-time\">Ricci flow</a> · Short-time existence and the DeTurck trick</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#soliton\">Ricci flow</a> · Ricci solitons</div>\n    <div><a href=\"./ricci-flow.html#short-time\">Ricci flow</a> · Short-time existence and DeTurck’s trick</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -50,35 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"short-time\">\n<h2>2. Short-time existence and DeTurck</h2>\n<p>Does a smooth solution to $\\partial_t g = -2\\,\\mathrm{Ric}(g)$ even exist for $t>0$? The answer is yes on every closed manifold, but the proof has a subtle wrinkle.</p>\n\n<div class=\"note\"><strong>Theorem (Hamilton 1982).</strong> For every smooth metric $g_0$ on a closed manifold $M^n$ there exists $T>0$ and a unique smooth one-parameter family $\\{g(t)\\}_{t\\in[0,T)}$ solving $\\partial_t g=-2\\,\\mathrm{Ric}(g)$ with $g(0)=g_0$. The maximal $T$ is characterised by curvature blow-up: either $T=\\infty$, or $\\sup_M|\\mathrm{Rm}|(\\cdot,t)\\to\\infty$ as $t\\to T$.</div>\n\n<p>The wrinkle: Ricci flow is <em>diffeomorphism invariant</em>. If $\\phi_t$ is a smooth family of diffeomorphisms and $g(t)$ is a Ricci flow, then $\\phi_t^* g(t)$ is also a Ricci flow with possibly different initial data. Concretely, the Lie derivative direction $\\mathcal{L}_X g$ for any vector field $X$ lies in the kernel of the linearised principal symbol. So the system is only <em>weakly parabolic</em>, and standard parabolic short-time existence does not apply directly.</p>\n\n"
+          "html": "<section id=\"short-time\">\n<h2>2. A flow of shapes, not of coordinates</h2>\n<p>Is this really like the heat equation? In good coordinates, called harmonic, we have <p style=\"text-align:center\">$\\displaystyle -2R_{ij}=\\Delta g_{ij}+(\\text{terms with }g\\text{ and its first derivatives}) .$</p> So each entry of $g$ spreads like heat. But in other coordinates this is false. The flow knows only the shape. If we give new names to the points, we get another solution, and nothing makes the names smooth.</p>\n<p>We see this on a circle. It has no curvature of its own. But a metric $g=h(x)^2dx^2$ can look very uneven. The marks are the points $x=0,\\frac{2\\pi}{12},\\frac{4\\pi}{12},\\dots$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ricci-deturck-trick",
+          "slug": "shrink-planes",
           "params": {
-            "widgetId": "w-deturck",
-            "title": "Widget · The DeTurck trick — gauge fixing",
-            "hint": "click a step to advance",
-            "bodyMarkup": "  <svg id=\"dt-svg\" viewBox=\"0 0 760 280\" width=\"100%\"><title>Widget · DeTurck trick diagram</title></svg>\n  <div class=\"row\">\n    <button id=\"dt-step\" class=\"active\">step 1</button>\n    <button id=\"dt-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"dt-out\"></div>\n  <p class=\"small\">Three boxes, three arrows: (1) modify the equation by adding $\\mathcal{L}_W g$ for the DeTurck vector field $W^k = g^{ij}(\\Gamma^k_{ij}-\\tilde\\Gamma^k_{ij})$; (2) the modified flow is strictly parabolic on a closed manifold, so standard PDE theory gives a unique solution; (3) pull back along $\\phi_t^{-1}$ (the diffeomorphisms generated by $-W$) to recover an honest Ricci flow $g(t)$.</p>",
-            "sectionComment": "§ 2 DeTurck trick diagram",
-            "bodyScript": "  const svg = document.getElementById(\"dt-svg\");\n  const stepBtn = document.getElementById(\"dt-step\");\n  const resetBtn = document.getElementById(\"dt-reset\");\n  const out = document.getElementById(\"dt-out\");\n  if(!svg) return;\n  let step = 1;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · DeTurck trick diagram</title>\";\n    // three boxes\n    const boxes = [\n      {x:10, y:80, w:170, h:100, ttl:\"Ricci flow\", body:\"∂ₜg = −2 Ric(g)\", note:\"weakly parabolic\", color:\"var(--pink)\"},\n      {x:290, y:80, w:190, h:100, ttl:\"Ricci–DeTurck\", body:\"∂ₜg = −2 Ric + ℒ_W g\", note:\"strictly parabolic\", color:\"var(--yellow)\"},\n      {x:590, y:80, w:160, h:100, ttl:\"Pull-back\", body:\"g(t) = φₜ* g̃(t)\", note:\"genuine flow\", color:\"var(--green)\"}\n    ];\n    boxes.forEach((b,i) => {\n      const active = (step >= i+1);\n      svg.appendChild(SVG(\"rect\",{x:b.x,y:b.y,width:b.w,height:b.h,rx:8,fill:active?\"var(--panel2)\":\"var(--panel)\",stroke:active?b.color:\"var(--mute)\",\"stroke-width\":active?2:1,opacity:active?1:0.45}));\n      svg.appendChild(SVG(\"text\",{x:b.x+b.w/2,y:b.y+24,\"text-anchor\":\"middle\",\"font-size\":12,fill:b.color,\"font-weight\":600})).textContent = b.ttl;\n      svg.appendChild(SVG(\"text\",{x:b.x+b.w/2,y:b.y+54,\"text-anchor\":\"middle\",\"font-size\":13,fill:active?\"var(--ink)\":\"var(--mute)\"})).textContent = b.body;\n      svg.appendChild(SVG(\"text\",{x:b.x+b.w/2,y:b.y+82,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\",\"font-style\":\"italic\"})).textContent = b.note;\n    });\n    // arrows, each label centred in its gap and clear of the line\n    const arrow = (x1,x2,color,label,markerId) => {\n      drawArrow(svg,[x1,130],[x2,130],{color,markerId,pad1:6,pad2:8});\n      svg.appendChild(SVG(\"text\",{x:(x1+x2)/2,y:118,\"text-anchor\":\"middle\",\"font-size\":12,fill:color,\"font-style\":\"italic\"})).textContent = label;\n    };\n    if(step >= 2) arrow(180,290,\"var(--yellow)\",\"add ℒ_W g\",\"dt-a1\");\n    if(step >= 3) arrow(480,590,\"var(--green)\",\"pull back\",\"dt-a2\");\n    // bottom annotation\n    const labels = [\n      \"Step 1: write the bare Ricci flow. Diffeomorphism invariance ⇒ kernel along Lie-derivative directions.\",\n      \"Step 2: add ℒ_W g for W^k = g^{ij}(Γ^k_{ij} − Γ̃^k_{ij}). Modified flow is strictly parabolic; standard PDE theory ⇒ unique smooth g̃(t).\",\n      \"Step 3: integrate −W to a 1-parameter family φₜ of diffeomorphisms; pull-back recovers a genuine Ricci flow.\"\n    ];\n    out.textContent = labels[step-1];\n    stepBtn.textContent = step < 3 ? (\"step \" + (step+1)) : \"step 3 (done)\";\n  }\n  stepBtn.addEventListener(\"click\", () => { step = Math.min(3, step+1); draw(); });\n  resetBtn.addEventListener(\"click\", () => { step = 1; draw(); });\n  draw();"
+            "widgetId": "w-rk-gauge",
+            "title": "Does the shape change, or only the names of its points?",
+            "hint": "blue: the circle; yellow: twelve values of the coordinate $x$; choose how uneven the start is ($a$) and the time $t$",
+            "figure": "gauge",
+            "controls": "<div class=\"row\" id=\"rk-j\" role=\"group\" aria-label=\"The kind of flow\"><button type=\"button\" data-v=\"r\">Ricci flow</button><button type=\"button\" data-v=\"c\">with correction</button></div><div class=\"row\"><label for=\"rk-c\">$a$</label><input id=\"rk-c\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"9\" aria-label=\"How uneven the marks are, in tenths\"><span id=\"rk-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-d\">$t$</label><input id=\"rk-d\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The time in quarters\"><span id=\"rk-d-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>DeTurck (1983) found the fix: add a Lie-derivative gauge term. Pick a fixed background metric $\\tilde g$; let $\\tilde\\Gamma$ be its Christoffel symbols. Define the DeTurck vector field\n$$W^k(g) \\;=\\; g^{ij}\\bigl(\\Gamma^k_{ij}(g) - \\tilde\\Gamma^k_{ij}\\bigr)$$\nand consider the <strong>Ricci–DeTurck flow</strong>\n$$\\partial_t g \\;=\\; -2\\,\\mathrm{Ric}(g) + \\mathcal{L}_{W(g)} g.$$\nThe added term cancels precisely the gauge-degeneracy of the principal symbol: Ricci–DeTurck flow is strictly parabolic. Standard theory gives a unique smooth solution on $[0,T)$. Then, integrating $-W$ to a smooth family of diffeomorphisms $\\phi_t$, the pull-back $\\phi_t^*\\tilde g(t)$ solves the genuine Ricci flow.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Partial differential equations</a> · the parabolic / elliptic / hyperbolic trichotomy that classifies the gauge-fixed flow.</li>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds</a> · the differentiable category in which the flow lives.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p><strong>What is the correction?</strong> Let $s$ be the length along the circle. At the start $x=s+a\\sin s$. Now we let the function $x(s,t)$ spread by the <a href=\"./partial-differential-equations.html#heat\">heat equation</a> $\\frac{\\partial x}{\\partial t}=\\frac{\\partial^2x}{\\partial s^2}$. The solution is $x=s+ae^{-t}\\sin s$, so the marks become even.</p>\n<div class=\"ok\"><strong>Dennis DeTurck’s trick (1983).</strong> Fix any metric as a comparison. It gives a vector field $W$ that depends on $g$ and its first derivatives, so that <p style=\"text-align:center\">$\\displaystyle \\frac{\\partial g}{\\partial t}=-2\\operatorname{Ric}(g)+\\mathcal L_Wg$</p> is an equation like the heat equation (strictly parabolic). Here $\\mathcal L_Wg$ is the change of $g$ if the points move along $W$. So a solution differs from a Ricci flow only by a movement of the points.</div>\n<div class=\"ok\"><strong>Theorem (Hamilton 1982).</strong> Let $g_0$ be a smooth metric on a closed manifold. Then there is exactly one Ricci flow with $g(0)=g_0$ on some interval $[0,T)$ that cannot be extended. If $T$ is finite, the curvature is unbounded for $t\\to T$.</div>\n<p>The trick gives a proof of the first part: solve the corrected equation with the usual theory of parabolic equations, and then move the points back.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#singularities\">Ricci flow</a> · Singularity formation and ancient solutions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -87,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#intro\">Smooth manifolds and atlases</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#singularities\">Ricci flow</a> · Singularities of the Ricci flow</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -96,23 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"singularities\">\n<h2>3. Singularity formation</h2>\n<p>The continuation theorem says smooth solutions extend until curvature explodes. So the interesting question is <em>how</em> curvature blows up. Hamilton classified singularities by the rate.</p>\n\n<p>Suppose $T<\\infty$ is the maximal existence time. Set $K(t)=\\sup_M|\\mathrm{Rm}|(\\cdot,t)$. Three regimes:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>Type</th><th>Rate as $t\\to T$</th><th>Example</th></tr></thead>\n  <tbody>\n    <tr><td><strong>Type I</strong></td><td>$K(t)\\,(T-t)$ bounded</td><td>round shrinking sphere; non-degenerate neckpinch</td></tr>\n    <tr><td><strong>Type IIa</strong></td><td>$K(t)\\,(T-t)\\to\\infty$ (faster-than-parabolic blowup)</td><td>degenerate neckpinch on $S^3$</td></tr>\n    <tr><td><strong>Type III</strong></td><td>$T=\\infty$, $K(t)\\,t$ bounded</td><td>immortal expanding flow</td></tr>\n  </tbody>\n</table>\n\n"
+          "html": "<section id=\"singularities\">\n<h2>3. What happens at the end?</h2>\n<p>If the flow stops at a finite time, the curvature explodes somewhere. Often it does not happen everywhere at once. Take two thick balls with a thin neck between them. We use a simple model: each ball shrinks like a round sphere of dimension $3$, and the neck like a round cylinder $S^2\\times\\mathbb R$. The true flow is more complicated near the places where they meet.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ricci-blowup-rates",
+          "slug": "shrink-planes",
           "params": {
-            "widgetId": "w-blowup",
-            "title": "Widget · curvature blow-up rates",
-            "hint": "drag time toward $T$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"bu-t\">time $t/T$</label>\n    <input type=\"range\" id=\"bu-t\" min=\"0\" max=\"98\" value=\"50\" step=\"1\">\n    <span class=\"pill\" id=\"bu-t-out\">$t/T=0.50$</span>\n  </div>\n  <svg id=\"bu-svg\" viewBox=\"0 0 760 300\" width=\"100%\"><title>Widget · Type I and Type II blowup curves</title></svg>\n  <div class=\"readout\" id=\"bu-out\"></div>\n  <p class=\"small\">Plotting $K(t)$ for $t\\in[0,T)$. Type I: $K(t)=C/(T-t)$ — the natural parabolic rate. Type II only requires $K(t)(T-t)\\to\\infty$ (faster-than-parabolic); the curve $K(t)=C/(T-t)^2$ shown here is one illustrative model rate, not the definition. The vertical line marks $T$. Both diverge, but the Type II profile is <em>so much</em> faster that parabolic rescaling near a Type II singularity produces an eternal (not just ancient) limit.</p>",
-            "sectionComment": "§ 3 curvature blowup",
-            "bodyScript": "  const svg = document.getElementById(\"bu-svg\");\n  const tIn = document.getElementById(\"bu-t\");\n  const tOut = document.getElementById(\"bu-t-out\");\n  const out = document.getElementById(\"bu-out\");\n  if(!svg) return;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Type I and Type II blowup curves</title>\";\n    const tau = parseFloat(tIn.value)/100; // in [0, 0.98]\n    tOut.textContent = \"t/T = \" + tau.toFixed(2);\n    // axes\n    const x0=70, y0=260, w=620, h=200, top=h-10;\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:y0,x2:x0+w,y2:y0,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:y0,x2:x0,y2:y0-h,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"text\",{x:x0+w/2,y:y0+18,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"t / T\";\n    svg.appendChild(SVG(\"text\",{x:x0-30,y:y0-h-10,\"text-anchor\":\"start\",\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"K(t) = sup |Rm|\";\n    // tick at T\n    svg.appendChild(SVG(\"line\",{x1:x0+w,y1:y0,x2:x0+w,y2:y0-h,stroke:\"var(--pink)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"4 3\"}));\n    svg.appendChild(SVG(\"text\",{x:x0+w,y:y0+18,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--pink)\"})).textContent = \"T\";\n    // Type I: K = 1/(1 - tau)\n    const ptsI = [];\n    for(let i=0;i<=80;i++){\n      const tt = i/80*(1-30/top); // up to the top of the plot\n      const K = 1/(1-tt);\n      const xx = x0 + tt*w;\n      const yy = y0 - K*30;\n      ptsI.push(xx + \",\" + yy);\n    }\n    svg.appendChild(SVG(\"polyline\",{points:ptsI.join(\" \"),fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    // Type II: K = 1/(1 - tau)^2\n    const ptsII = [];\n    for(let i=0;i<=80;i++){\n      const tt = i/80*(1-Math.sqrt(5/top)); // up to the top of the plot\n      const K = 1/Math.pow(1-tt,2);\n      const xx = x0 + tt*w;\n      const yy = y0 - K*5;\n      ptsII.push(xx + \",\" + yy);\n    }\n    svg.appendChild(SVG(\"polyline\",{points:ptsII.join(\" \"),fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n    // current marker on Type I\n    const KI = 1/(1-tau), KII = 1/Math.pow(1-tau,2);\n    const xx = x0 + tau*w;\n    const onI = KI*30 <= top, onII = KII*5 <= top;\n    if(onI) svg.appendChild(SVG(\"circle\",{cx:xx,cy:y0-KI*30,r:5,fill:\"var(--cyan)\",stroke:\"#111\",\"stroke-width\":1.5}));\n    // current on Type II\n    if(onII) svg.appendChild(SVG(\"circle\",{cx:xx,cy:y0-KII*5,r:5,fill:\"var(--yellow)\",stroke:\"#111\",\"stroke-width\":1.5}));\n    // legend\n    svg.appendChild(SVG(\"rect\",{x:x0+24,y:y0-h+10,width:230,height:54,fill:\"var(--panel2)\",stroke:\"var(--line)\",\"stroke-width\":1,rx:6}));\n    svg.appendChild(SVG(\"line\",{x1:x0+36,y1:y0-h+25,x2:x0+64,y2:y0-h+25,stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"text\",{x:x0+72,y:y0-h+29,\"font-size\":12,fill:\"var(--cyan)\"})).textContent = \"Type I: K = C/(T−t)\";\n    svg.appendChild(SVG(\"line\",{x1:x0+36,y1:y0-h+47,x2:x0+64,y2:y0-h+47,stroke:\"var(--yellow)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"text\",{x:x0+72,y:y0-h+51,\"font-size\":12,fill:\"var(--yellow)\"})).textContent = \"Type II (model): K = C/(T−t)²\";\n    out.textContent = \"K_I(\" + tau.toFixed(2) + \") ≈ \" + KI.toFixed(2) + \"    K_II(\" + tau.toFixed(2) + \") ≈ \" + KII.toFixed(2)\n      + (onI && onII ? \"\" : onI ? \"    (Type II is above the plot)\" : \"    (both are above the plot)\");\n  }\n  tIn.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-rk-neck",
+            "title": "Which part vanishes first?",
+            "hint": "a simple model; yellow: the radius $n$ of the neck; blue: the radius $r$ of the balls; $t$: the time; time left: until the neck vanishes",
+            "figure": "neck",
+            "controls": "<div class=\"row\"><label for=\"rk-n\">$n$</label><input id=\"rk-n\" type=\"range\" min=\"2\" max=\"7\" step=\"1\" value=\"5\" aria-label=\"The radius of the neck in quarters\"><span id=\"rk-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-r\">$r$</label><input id=\"rk-r\" type=\"range\" min=\"8\" max=\"12\" step=\"1\" value=\"12\" aria-label=\"The radius of the balls in quarters\"><span id=\"rk-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-u\">$t$</label><input id=\"rk-u\" type=\"range\" min=\"0\" max=\"36\" step=\"1\" value=\"0\" aria-label=\"The time\"><span id=\"rk-u-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Why does this matter? Take a singular point $(x_0,T)$ and perform <strong>parabolic rescaling</strong>: choose a sequence $\\lambda_k\\to\\infty$ and set\n$$g_k(s) \\;=\\; \\lambda_k\\,g\\!\\left(t_k+\\tfrac{s}{\\lambda_k}\\right),\\qquad t_k\\to T.$$\nHamilton's <a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">compactness</a> theorem (modelled on Cheeger–Gromov) says that under bounded curvature plus a noncollapsing hypothesis the family $g_k$ subconverges, in the pointed Cheeger–Gromov sense, to a Ricci flow $g_\\infty$ defined on $(-\\infty,0]$ — an <strong>ancient solution</strong>. The geometry of the singularity is encoded in the geometry of these ancient limits.</p>\n\n<p>Perelman's <strong>$\\kappa$-noncollapsing theorem</strong> supplies the missing ingredient: along any Ricci flow with bounded curvature on a closed manifold, the volume of every metric ball $B(x,r)$ with $|\\mathrm{Rm}|\\le r^{-2}$ on it satisfies $\\mathrm{vol}\\,B(x,r)\\ge\\kappa\\,r^n$. Without this, the rescaled limits could collapse to a lower-dimensional object; with it, the limit is genuinely $n$-dimensional and noncollapsed.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The sphere $S^2$ has $n=2$ in the formula of section 1, so $r^2$ falls by $2$ in each unit of time. In the direction of $\\mathbb R$ there is no curvature, and nothing changes. Therefore a thin neck vanishes first if the balls are thick enough. Such a <strong>neckpinch</strong> really happens: Sigurd Angenent and Dan Knopf proved it in 2004 for suitable metrics on the sphere.</p>\n<p>The product of curvature and remaining time stays constant for the neck. If this product remains bounded at a singularity, we speak of <strong>type I</strong>, and otherwise of <strong>type II</strong>. Type II is rarer. It occurs for example if the neck has just the right size, so that a ball and the neck vanish together.</p>\n<p><strong>Looking through a microscope.</strong> Near a singularity we enlarge the space by a factor $\\lambda$, and the time by $\\lambda^2$. The Ricci flow is still a Ricci flow after this. We choose $\\lambda$ so that the curvature becomes $1$, and let $\\lambda\\to\\infty$. Is there a limit? It could happen that the space becomes thinner and thinner in some direction, without large curvature.</p>\n<div class=\"ok\"><strong>Theorem (Grigori Perelman 2002, no local collapsing).</strong> For a Ricci flow on a closed manifold and a finite $T$ there is a number $\\kappa\\gt0$ with the following property for all times $t\\lt T$. If $r\\le\\sqrt T$ and the curvature is at most $\\frac1{r^2}$ in the ball $B(x,r)$, then its volume is at least $\\kappa r^n$.</div>\n<p>So there are limits. They are Ricci flows that have existed since $t=-\\infty$, and they are called <strong>ancient solutions</strong>. In dimension three they have curvature $\\ge0$. Simon Brendle showed in 2020: if such a limit is not compact, it is a round cylinder, a quotient of a cylinder, or the Bryant soliton of the next section.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -121,11 +174,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#surgery\">Ricci flow</a> · Surgery on $\\epsilon$-necks</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#surgery\">Ricci flow</a> · Ricci flow with surgery</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -134,27 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"soliton\">\n<h2>4. Ricci solitons</h2>\n<p>The fixed points of Ricci flow modulo scaling and pull-back are <em>solitons</em>. They are the natural model geometries — \"asymptotic shapes\" that singular regions resemble after parabolic rescaling.</p>\n\n<div class=\"note\"><strong>Definition.</strong> A <strong>Ricci soliton</strong> is a triple $(M,g_0,X)$ where $X$ is a smooth vector field and $\\lambda\\in\\mathbb{R}$ is a constant satisfying\n$$\\mathrm{Ric}(g_0) + \\tfrac12\\,\\mathcal{L}_X g_0 \\;=\\; \\lambda\\,g_0.$$\nIt is <strong>shrinking</strong>, <strong>steady</strong>, or <strong>expanding</strong> for $\\lambda>0$, $\\lambda=0$, $\\lambda<0$. If $X=\\nabla f$ is a gradient, the soliton is <strong>gradient</strong> with potential $f$.</div>\n\n<p>The point of the definition: solving the soliton equation is exactly equivalent to producing a <em>self-similar</em> Ricci flow. Set $\\sigma(t)=1-2\\lambda t$ and let $\\phi_t$ be the flow of $X/\\sigma(t)$. Then\n$$g(t) \\;=\\; \\sigma(t)\\,\\phi_t^*\\,g_0$$\nis a Ricci flow. Einstein metrics are the special case $X=0$. So solitons strictly extend the Einstein zoo.</p>\n\n"
+          "html": "<section id=\"soliton\">\n<h2>4. Shapes that stay the same</h2>\n<p>A round sphere only gets smaller. Its shape is always the same. Are there other spaces like this? On the plane with the coordinates $x=(x_1,x_2)$ take <p style=\"text-align:center\">$\\displaystyle g(t)=\\frac{dx_1^2+dx_2^2}{e^{4t}+|x|^2} .$</p> We draw it as a surface in space. We follow the circles $|x|=1,2,4,8$ and one more circle that you choose.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ricci-soliton-zoo",
+          "slug": "shrink-planes",
           "params": {
-            "widgetId": "w-soliton",
-            "title": "Run the flow on three solitons",
-            "hint": "which surface will look exactly the same after the flow has run?",
-            "bodyMarkup": "  <svg id=\"sl-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>A round sphere, Hamilton's cigar and a disc of the hyperbolic plane, with rings of marked points, at time t</title></svg>\n  <div class=\"row\"><label for=\"sl-t\">time $t=$ <output id=\"sl-tv\">0.00</output></label><input id=\"sl-t\" type=\"range\" min=\"0\" max=\"0.48\" step=\"0.01\" value=\"0\" disabled style=\"flex:1 1 260px\"></div>\n  <div id=\"sl-teach\"></div>",
-            "sectionComment": "§ 4 three solitons under the flow",
-            "bodyScript": "  const svg = $('#sl-svg'), tIn = $('#sl-t'), tv = $('#sl-tv');\n  if(!svg) return;\n  // Exact solutions in dimension 2, where the flow is ∂g/∂t = −2K g. Yellow rings are fixed sets of points.\n  //   unit S²: radius √(1−2t).   H² of curvature −1: lengths × √(1+2t).\n  //   cigar: g(t) = g_E/(e^{4t}+|x|²), so the ring |x| = r is at distance asinh(r e^{−2t}) from the tip.\n  const K = 52;\n  // The cigar as a surface of revolution: ds² + tanh²s dθ², so radius tanh s and height z' = √(1 − sech⁴ s).\n  const prof = [[0,0]]; { const h = 0.01; for(let s = h; s < 4.9; s += h){ const c = 1/Math.cosh(s - h/2); prof.push([Math.tanh(s), prof[prof.length-1][1] + h*Math.sqrt(1 - c**4)]); } }\n  const at = s => prof[Math.min(prof.length - 1, Math.round(s/0.01))];\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'text-anchor':'middle','font-size':14,fill:'var(--ink)',...o}); t.textContent = s; svg.appendChild(t); }\n  const el = (n,a) => svg.appendChild(SVG(n,a));\n  const ring = (cx,cy,rx,ry) => el('ellipse',{cx,cy,rx:Math.max(rx,0.5),ry:Math.max(ry,0.3),fill:'none',stroke:'var(--yellow)','stroke-width':2});\n  let shown = false;\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const t = +tIn.value; tv.textContent = t.toFixed(2);\n    // sphere\n    const R = Math.sqrt(1 - 2*t)*K*1.5, sy = 160;\n    if(t > 0) el('circle',{cx:120,cy:sy,r:K*1.5,fill:'none',stroke:'var(--mute)','stroke-dasharray':'4 4'});\n    el('circle',{cx:120,cy:sy,r:R,fill:'color-mix(in srgb, var(--blue) 22%, var(--panel))',stroke:'var(--blue)','stroke-width':2});\n    for(const a of [-0.9,-0.3,0.3,0.9]) ring(120,sy - R*Math.sin(a),R*Math.cos(a),R*Math.cos(a)*0.22);\n    // cigar, tip up, open below\n    const L = prof.filter(q=>q[1] < 4.55), y0 = 48, side = s => L.map(q=>(360 + s*q[0]*K*1.1).toFixed(1) + ' ' + (y0 + q[1]*K).toFixed(1));\n    el('path',{d:'M' + side(-1).reverse().join('L') + 'L' + side(1).join('L'),fill:'color-mix(in srgb, var(--blue) 22%, var(--panel))',stroke:'var(--blue)','stroke-width':2});\n    for(const r of [0.6,1.5,4,10,25,60]){ const q = at(Math.asinh(r*Math.exp(-2*t))); if(q[1] < 4.5) ring(360,y0 + q[1]*K,q[0]*K*1.1,q[0]*K*0.24); }\n    // hyperbolic disc of radius 1, drawn by distance from its centre\n    const h = Math.sqrt(1 + 2*t)*K*1.5;\n    el('circle',{cx:600,cy:sy,r:h,fill:'color-mix(in srgb, var(--blue) 22%, var(--panel))',stroke:'var(--blue)','stroke-width':2});\n    if(t > 0) el('circle',{cx:600,cy:sy,r:K*1.5,fill:'none',stroke:'var(--mute)','stroke-dasharray':'4 4'});\n    for(const a of [0.3,0.6,0.9]) ring(600,sy,a*h,a*h);\n    text(120,24,'round sphere S²',{'font-weight':700}); text(360,24,'cigar on ℝ²',{'font-weight':700}); text(600,24,'disc in ℍ²',{'font-weight':700});\n    if(shown){ text(120,304,'shrinking, λ = 1'); text(360,310,'steady, λ = 0'); text(600,304,'expanding, λ = −1'); }\n  }\n  MVTeach.commit('#sl-teach', {\n    prompt:'Let the Ricci flow run. One of these surfaces has the same shape and size at every later time, although its points move. Which?',\n    options:[{value:1,label:'the sphere'},{value:0,label:'the cigar'},{value:-1,label:'the hyperbolic plane'}],\n    // λ from σ(t) = 1 − 2λt, read off how lengths scale; the steady one has σ = 1\n    answer:()=>0,\n    explain:()=>'Now drag $t$. The cigar’s rings slide towards the tip while the surface stays put: $\\\\sigma(t)=1$ and all the change is in $\\\\phi_t$. The sphere and $\\\\mathbb H^2$ only rescale, by $\\\\sigma(t)=1-2t$ and $1+2t$.',\n    onReveal:()=>{ shown = true; tIn.disabled = false; tIn.value = 0.2; draw(); },\n    onHide:()=>{ shown = false; tIn.disabled = true; tIn.value = 0; draw(); }\n  });\n  tIn.addEventListener('input', draw);\n  draw();"
+            "widgetId": "w-rk-cigar",
+            "title": "What moves on a shape that never changes?",
+            "hint": "blue: the surface from the side, open at the right; choose the label $m$ of the yellow circle $|x|=m$ and the time $t$; gray: the labels $1,2,4,8$",
+            "figure": "cigar",
+            "controls": "<div class=\"row\"><label for=\"rk-x\">$m$</label><input id=\"rk-x\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The label of the circle\"><span id=\"rk-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-y\">$t$</label><input id=\"rk-y\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"0\" aria-label=\"The time in tenths\"><span id=\"rk-y-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Examples to keep in hand.</strong></p>\n<ul>\n  <li><em>Hamilton's cigar</em> (1988): on $\\mathbb{R}^2$ with $g=(1+x^2+y^2)^{-1}(dx^2+dy^2)$, a steady gradient soliton with potential $f=-\\log(1+|x|^2)$. Curvature decays at infinity; the manifold has the topology of $\\mathbb{R}^2$ but the asymptotic geometry of a cylinder.</li>\n  <li><em>Bryant soliton</em> (1990s): the unique rotationally symmetric steady gradient soliton on $\\mathbb{R}^n$ for $n\\ge 3$, modelling Type II singularities of 3-D Ricci flow.</li>\n  <li><em>Gaussian shrinker</em>: $\\mathbb{R}^n$ with $g=$ Euclidean and $f=|x|^2/4$ is a shrinking gradient soliton; it is the blow-up limit at every regular point, while blow-ups at Type I singular points are non-flat shrinkers (Enders–Müller–Topping 2011).</li>\n  <li><em>Kähler–Ricci soliton on $\\mathbb{CP}^2\\#\\overline{\\mathbb{CP}^2}$</em> (Koiso, Cao 1996): a non-Einstein shrinking soliton on a non-Kähler-Einstein toric surface — proof that solitons strictly generalise Einstein.</li>\n</ul>\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemannian-geometry.html#ricci\">Riemannian geometry · Ricci curvature</a> — the geometric meaning of $\\mathrm{Ric}$, before time enters.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#surgery\">Ricci flow</a> · Surgery on $\\epsilon$-necks</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>This is Hamilton’s <strong>cigar</strong>. If we put $x=e^{2t}y$, then $g(t)=\\frac{dy_1^2+dy_2^2}{1+|y|^2}$, and the time has disappeared. So all metrics $g(t)$ have the same shape, and the points move inwards.</p>\n<p><strong>Why is it a Ricci flow?</strong> In dimension two $\\operatorname{Ric}=Kg$ with the curvature $K$. For $g=u\\,(dx_1^2+dx_2^2)$ we have $K=-\\frac{\\Delta\\ln u}{2u}$. So the equation is $\\frac{\\partial u}{\\partial t}=\\Delta\\ln u$. With $u=\\frac1{e^{4t}+|x|^2}$ both sides are $-\\frac{4e^{4t}}{(e^{4t}+|x|^2)^2}$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A metric $g$ with a vector field $X$ and a number $\\lambda$ is a <strong>Ricci soliton</strong> if <p style=\"text-align:center\">$\\displaystyle \\operatorname{Ric}(g)+\\tfrac12\\mathcal L_Xg=\\lambda g .$</p> It is shrinking for $\\lambda\\gt0$, steady for $\\lambda=0$ and expanding for $\\lambda\\lt0$. If $X$ is the gradient of a function $f$, then $\\frac12\\mathcal L_Xg$ is the matrix of second derivatives of $f$.</div>\n<p>A complete soliton gives a Ricci flow $g(t)=(1-2\\lambda t)\\,\\varphi_t^*g$, where $\\varphi_t$ moves the points. Examples:</p>\n<ul>\n<li>Einstein metrics, with $X=0$;</li>\n<li>the flat space $\\mathbb R^n$ with $f=\\frac{|x|^2}4$ and $\\lambda=\\frac12$: nothing is curved, but it counts as shrinking;</li>\n<li>the round cylinder $S^2\\times\\mathbb R$, which is shrinking;</li>\n<li>the <strong>Bryant soliton</strong>: steady, on $\\mathbb R^3$, and symmetric under all rotations around a point. It looks like a paraboloid. It models the tip of a ball that vanishes together with its neck.</li>\n</ul>\n<p>The cigar does not occur as a limit at a singularity of a closed manifold at a finite time. A large ball far out on $\\text{cigar}\\times\\mathbb R$ has almost no curvature, but its volume is only like $r^2$, not $r^3$. This is what Perelman’s theorem forbids.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -163,7 +231,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#surgery\">Ricci flow</a> · Ricci flow with surgery</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -172,27 +256,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"surgery\">\n<h2>5. Surgery on $\\epsilon$-necks</h2>\n<p>If a Ricci flow on a closed 3-manifold develops a singularity at $T<\\infty$, the flow simply stops as a smooth object. To continue, Hamilton introduced and Perelman perfected a procedure: cut the manifold along high-curvature regions and glue in standard caps.</p>\n\n<div class=\"note\"><strong>$\\epsilon$-neck.</strong> A region $U\\subset M$ at time $t$ is an <strong>$\\epsilon$-neck</strong> centered at $x$ of scale $r$ if, after rescaling by $r^{-2}$, the ball $B(x,\\epsilon^{-1}r)$ in $(U,r^{-2}g(t))$ is $\\epsilon$-close in $C^{[\\epsilon^{-1}]}$ to the standard round cylinder $S^2\\times[-\\epsilon^{-1},\\epsilon^{-1}]$ of unit scalar curvature.</div>\n\n<p>The <strong>Canonical Neighbourhood Theorem</strong> (Perelman, 2002–03) says: in a 3-D Ricci flow with surgery, every spacetime point of sufficiently large curvature has a small neighbourhood that is, up to rescaling, $\\epsilon$-close either to an $\\epsilon$-neck, an $\\epsilon$-cap (a half-cylinder capped off with a 3-ball), or a (closed) component of nonnegative curvature. So singularities are <em>locally classified</em>.</p>\n\n"
+          "html": "<section id=\"surgery\">\n<h2>5. Cutting the necks</h2>\n<p>How can we go on after a neck has vanished? Perelman stops the flow just before, as Hamilton had proposed. He cuts the thin necks, closes each end with a round cap, and lets the flow run again. This is called <strong>surgery</strong>. Here are four balls with necks, a space of dimension three. We take only spaces that are orientable: no way around turns a right hand into a left one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ricci-neckpinch-surgery",
+          "slug": "shrink-planes",
           "params": {
-            "widgetId": "w-surgery",
-            "title": "Widget · neckpinch and surgery",
-            "hint": "drag time; press surgery to cut",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"sg-t\">time $t$</label>\n    <input type=\"range\" id=\"sg-t\" min=\"0\" max=\"100\" value=\"0\" step=\"1\" style=\"flex:1 0 10rem\">\n    <span class=\"pill\" id=\"sg-t-out\">$t=0.00$</span>\n    <button id=\"sg-cut\">apply surgery</button>\n    <button id=\"sg-reset\">reset</button>\n  </div>\n  <svg id=\"sg-svg\" viewBox=\"130 70 500 200\" width=\"100%\" data-fit=\"whole\"><title>Widget · neckpinch and surgery on a dumbbell</title></svg>\n  <div class=\"readout\" id=\"sg-out\"></div>\n  <p class=\"small\">A dumbbell metric on $S^3$: two round balls joined by a thin neck. As $t$ advances, the neck pinches off (the round-cylinder model has curvature $1/(T-t)$). Pressing \"apply surgery\" cuts along the neck cross-section and glues in two standard caps, replacing one connected $S^3$ by two disjoint $S^3$'s. Continue the flow on each piece independently.</p>",
-            "sectionComment": "§ 5 neckpinch and surgery",
-            "bodyScript": "  const svg = document.getElementById(\"sg-svg\");\n  const tIn = document.getElementById(\"sg-t\");\n  const tOut = document.getElementById(\"sg-t-out\");\n  const cutBtn = document.getElementById(\"sg-cut\");\n  const resetBtn = document.getElementById(\"sg-reset\");\n  const out = document.getElementById(\"sg-out\");\n  if(!svg) return;\n  let cut = false;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · neckpinch and surgery on a dumbbell</title>\";\n    const t = parseFloat(tIn.value)/100;\n    tOut.textContent = \"t = \" + t.toFixed(2);\n    const cyMid = 160;\n    // dumbbell: two big circles, neck radius shrinks with t (until cut)\n    const R = 60;\n    const xL = 220, xR = 540;\n    const neckR = cut ? 0 : Math.max(2, R*(1 - t*0.95));\n    // left ball\n    svg.appendChild(SVG(\"circle\",{cx:xL,cy:cyMid,r:R,fill:\"var(--panel2)\",stroke:\"var(--blue)\",\"stroke-width\":2}));\n    // right ball\n    svg.appendChild(SVG(\"circle\",{cx:xR,cy:cyMid,r:R,fill:\"var(--panel2)\",stroke:\"var(--blue)\",\"stroke-width\":2}));\n    if(!cut){\n      // smooth neck connecting them\n      const path = \"M \" + (xL+R) + \" \" + (cyMid-neckR) +\n        \" C \" + (xL+R+40) + \" \" + (cyMid-neckR) +\n        \", \" + (xR-R-40) + \" \" + (cyMid-neckR) +\n        \", \" + (xR-R) + \" \" + (cyMid-neckR) +\n        \" L \" + (xR-R) + \" \" + (cyMid+neckR) +\n        \" C \" + (xR-R-40) + \" \" + (cyMid+neckR) +\n        \", \" + (xL+R+40) + \" \" + (cyMid+neckR) +\n        \", \" + (xL+R) + \" \" + (cyMid+neckR) + \" Z\";\n      svg.appendChild(SVG(\"path\",{d:path,fill:\"var(--panel2)\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n      // mark neck cross-section\n      svg.appendChild(SVG(\"ellipse\",{cx:380,cy:cyMid,rx:8,ry:neckR,fill:\"none\",stroke:\"var(--pink)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"3 3\"}));\n      svg.appendChild(SVG(\"text\",{x:380,y:cyMid-neckR-12,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--pink)\"})).textContent = \"neck cross-section S²\";\n    } else {\n      // caps glued onto each ball\n      svg.appendChild(SVG(\"path\",{d:\"M \" + (xL+R-2) + \" \" + (cyMid-30) + \" Q \" + (xL+R+40) + \" \" + cyMid + \" \" + (xL+R-2) + \" \" + (cyMid+30) + \" Z\",\n        fill:\"var(--panel2)\",stroke:\"var(--green)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"path\",{d:\"M \" + (xR-R+2) + \" \" + (cyMid-30) + \" Q \" + (xR-R-40) + \" \" + cyMid + \" \" + (xR-R+2) + \" \" + (cyMid+30) + \" Z\",\n        fill:\"var(--panel2)\",stroke:\"var(--green)\",\"stroke-width\":2}));\n      svg.appendChild(SVG(\"text\",{x:xL+R+30,y:cyMid+50,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--green)\"})).textContent = \"cap D³\";\n      svg.appendChild(SVG(\"text\",{x:xR-R-30,y:cyMid+50,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--green)\"})).textContent = \"cap D³\";\n    }\n    // labels\n    svg.appendChild(SVG(\"text\",{x:xL,y:cyMid+R+28,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--blue)\"})).textContent = \"S³ component\";\n    svg.appendChild(SVG(\"text\",{x:xR,y:cyMid+R+28,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--blue)\"})).textContent = \"S³ component\";\n    // info\n    let msg;\n    if(cut) msg = \"post-surgery: two disjoint S³'s, each with a smooth metric. Restart Ricci flow on each piece independently.\";\n    else if(neckR < 6) msg = \"neck radius \" + neckR.toFixed(1) + \" — curvature on the neck ≈ 1/neckR² blowing up. Apply surgery.\";\n    else msg = \"neck radius \" + neckR.toFixed(1) + \" — flow still smooth.\";\n    out.textContent = msg;\n  }\n  tIn.addEventListener(\"input\", draw);\n  cutBtn.addEventListener(\"click\", () => { cut = true; draw(); });\n  resetBtn.addEventListener(\"click\", () => { cut = false; tIn.value = 0; draw(); });\n  draw();"
+            "widgetId": "w-rk-surgery",
+            "title": "What remains after cutting the necks?",
+            "hint": "press a letter to cut a neck or to connect it again; each piece has its own color; a closed way: a way through necks that comes back without going back",
+            "figure": "surgery",
+            "controls": "<div class=\"row\" id=\"rk-e\" role=\"group\" aria-label=\"Cut or connect a neck\"><span class=\"small\">neck</span><button type=\"button\" data-v=\"a\">a</button><button type=\"button\" data-v=\"b\">b</button><button type=\"button\" data-v=\"c\">c</button><button type=\"button\" data-v=\"d\">d</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The surgery operation. Pick a small enough surgery scale $h\\ll r$. Each $\\epsilon$-neck of scale $r$ has a central 2-sphere cross-section. Excise a $h$-neighbourhood of the cross-section and glue in two copies of the <em>standard cap</em> — a fixed metric on $D^3$ that interpolates between the round cylinder boundary and a smooth interior. The new manifold $M^+$ is smooth, possibly with more components than $M$. Restart Ricci flow on $M^+$ with the postsurgery metric.</p>\n\n<div class=\"ok\"><strong>Finiteness.</strong> Perelman shows that with carefully chosen surgery scales there are only finitely many surgery times on any bounded interval $[0,T_*]$, and they have no accumulation point. Each surgery removes a definite fraction of volume, so the total volume drops monotonically across surgeries.</div>\n\n<p>Topologically, surgery on an $\\epsilon$-neck removes an $S^2\\times I$ and glues two $D^3$ caps — so the manifold either splits into two components or its genus drops. After finitely many surgeries the flow either terminates (the manifold becomes empty) or runs forever on a manifold whose pieces have well-controlled long-time geometry. Both outcomes feed directly into the next section.</p>\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#heat\">Partial differential equations · the heat equation</a> — the parabolic prototype that Ricci flow generalises.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#poincare\">Ricci flow</a> · Poincaré conjecture and geometrisation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>Each cut goes along a sphere $S^2$. There are two cases. If the sphere separates the space, we get two pieces, and the old space was their <strong>connected sum</strong> $M_1\\# M_2$. If not, a closed way is opened, and the old space was $M_1\\#(S^2\\times S^1)$. In the figure a piece without a closed way is a sphere $S^3$.</p>\n<div class=\"ok\"><strong>Theorem (Perelman 2002/03, canonical neighbourhoods).</strong> In dimension three, each point with a large enough curvature lies in a region that is, up to scale, close to a round cylinder (a neck), to a cap at the end of a neck, or to a closed piece with positive curvature.</div>\n<p>So we always know what to do where the curvature is large. Either a whole piece vanishes and its shape is known, or there is a neck that we can cut. One can choose the sizes of the cuts so that in each bounded time there are only finitely many. The reason is volume: each cut costs at least a fixed amount, and between the cuts the volume cannot grow faster than exponentially.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -201,7 +292,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ricci-flow.html#poincare\">Ricci flow</a> · Poincaré’s conjecture and geometrization</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -210,23 +317,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"poincare\">\n<h2>6. Poincaré conjecture and geometrisation</h2>\n<p>Two threads come together. (1) Ricci flow with surgery exists for all time on any closed 3-manifold; (2) the limiting geometry of the long-time flow is rigid enough to recover the manifold's topology.</p>\n\n<div class=\"note\"><strong>Theorem (Perelman, 2002–03).</strong> Let $M^3$ be a closed simply connected 3-manifold and run Ricci flow with surgery starting from any smooth Riemannian metric. Then the flow becomes <em>extinct</em> in finite time: there is a $T<\\infty$ after which the manifold is empty.</div>\n\n<p>The proof of extinction uses Perelman's <strong>$\\mathcal{W}$-entropy</strong>\n$$\\mathcal{W}(g,f,\\tau) \\;=\\; \\int_M \\bigl[\\tau(R+|\\nabla f|^2) + f - n\\bigr]\\,(4\\pi\\tau)^{-n/2}e^{-f}\\,dV,$$\nwhich is monotone-increasing along the coupled system $(\\partial_t g=-2\\mathrm{Ric},\\;\\partial_t f= -\\Delta f + |\\nabla f|^2 - R + n/(2\\tau))$. Combined with finite extinction time for 2-sphere homotopy classes (Colding–Minicozzi / Perelman), this rules out infinite-time existence on simply connected $M^3$. Tracing through the surgeries, one finds $M$ is a connected sum of finitely many copies of $S^3$ and $S^2\\times S^1$. Simple connectivity forces all but a single $S^3$ to be trivial, so $M\\cong S^3$. This is the <strong>Poincaré conjecture</strong>.</p>\n\n"
+          "html": "<section id=\"poincare\">\n<h2>6. What we learn about three-dimensional spaces</h2>\n<p>We squash the sphere $S^3$. Think of it as the unit quaternions. At each point there are three perpendicular directions $i,j,k$, and a closed circle runs along each of them. We multiply the lengths of these circles by $a$, $b$ and $c$. The flow keeps this symmetry. So the equation of the flow becomes a system for three numbers, the squares $A,B,C$ of the radii: <p style=\"text-align:center\">$\\displaystyle A^\\prime=4\\,\\frac{(B-C)^2-A^2}{BC},$</p> and the same with the letters exchanged.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ricci-extinction-timeline",
+          "slug": "shrink-planes",
           "params": {
-            "widgetId": "w-extinct",
-            "title": "Widget · extinction timeline",
-            "hint": "drag the play head",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"ex-t\">time $t$</label>\n    <input type=\"range\" id=\"ex-t\" min=\"0\" max=\"100\" value=\"20\" step=\"1\">\n    <span class=\"pill\" id=\"ex-t-out\">$t=0.20$</span>\n  </div>\n  <svg id=\"ex-svg\" viewBox=\"0 0 760 300\" width=\"100%\"><title>Widget · Ricci flow with surgery on a fake 3-sphere</title></svg>\n  <div class=\"readout\" id=\"ex-out\"></div>\n  <p class=\"small\">Schematic timeline: an initial homotopy 3-sphere develops a neck, surgery splits it into two pieces, each piece becomes round and shrinks to a point. Extinction time = the latest surviving piece's collapse time. The path of pieces through the surgery is a tree of $S^3$'s.</p>",
-            "sectionComment": "§ 6 extinction timeline",
-            "bodyScript": "  const svg = document.getElementById(\"ex-svg\");\n  const tIn = document.getElementById(\"ex-t\");\n  const tOut = document.getElementById(\"ex-t-out\");\n  const out = document.getElementById(\"ex-out\");\n  if(!svg) return;\n  function draw(){\n    svg.innerHTML = \"<title>Widget · Ricci flow with surgery on a fake 3-sphere</title>\";\n    const t = parseFloat(tIn.value)/100;\n    tOut.textContent = \"t = \" + t.toFixed(2);\n    // timeline axis\n    const y0 = 240, x0 = 60, x1 = 720;\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:y0,x2:x1,y2:y0,stroke:\"var(--mute)\",\"stroke-width\":1.5}));\n    // event ticks\n    const events = [\n      {t:0.00, lbl:\"start\", color:\"var(--blue)\"},\n      {t:0.30, lbl:\"surgery 1\", color:\"var(--pink)\"},\n      {t:0.55, lbl:\"surgery 2\", color:\"var(--pink)\"},\n      {t:0.78, lbl:\"piece 1 extinct\", color:\"var(--green)\"},\n      {t:0.92, lbl:\"all extinct\", color:\"var(--green)\"}\n    ];\n    events.forEach(ev => {\n      const xx = x0 + ev.t*(x1-x0);\n      svg.appendChild(SVG(\"line\",{x1:xx,y1:y0-6,x2:xx,y2:y0+6,stroke:ev.color,\"stroke-width\":2}));\n      svg.appendChild(SVG(\"text\",{x:xx,y:y0+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:ev.color})).textContent = ev.lbl;\n    });\n    // play head\n    const xh = x0 + t*(x1-x0);\n    svg.appendChild(SVG(\"circle\",{cx:xh,cy:y0,r:6,fill:\"var(--cyan)\",stroke:\"#111\",\"stroke-width\":1.5}));\n    // tree of pieces (top)\n    // Before t=0.30: one component\n    // 0.30 < t < 0.55: two components\n    // 0.55 < t < 0.78: three components (one of the two split again)\n    // 0.78 < t < 0.92: two components remain\n    // t > 0.92: empty\n    function drawSphere(cx,cy,r,col,opacity=1){\n      svg.appendChild(SVG(\"circle\",{cx,cy,r,fill:\"var(--panel2)\",stroke:col,\"stroke-width\":2,opacity}));\n      svg.appendChild(SVG(\"ellipse\",{cx,cy,rx:r,ry:r*0.32,fill:\"none\",stroke:col,\"stroke-width\":1,\"stroke-dasharray\":\"3 3\",opacity}));\n    }\n    if(t < 0.30){\n      // one big dumbbell-ish lump\n      const r = 60 - t*50;\n      drawSphere(390, 110, r, \"var(--blue)\");\n      svg.appendChild(SVG(\"text\",{x:390,y:110-r-8,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"M³ (homotopy 3-sphere)\";\n    } else if(t < 0.55){\n      drawSphere(280, 110, 40, \"var(--blue)\");\n      drawSphere(500, 110, 38, \"var(--blue)\");\n      svg.appendChild(SVG(\"text\",{x:280,y:60,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"piece A\";\n      svg.appendChild(SVG(\"text\",{x:500,y:60,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"piece B\";\n    } else if(t < 0.78){\n      drawSphere(220, 110, 30, \"var(--blue)\");\n      drawSphere(390, 110, 30, \"var(--blue)\");\n      drawSphere(560, 110, 28, \"var(--blue)\");\n      svg.appendChild(SVG(\"text\",{x:220,y:70,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"A\";\n      svg.appendChild(SVG(\"text\",{x:390,y:70,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"B₁\";\n      svg.appendChild(SVG(\"text\",{x:560,y:70,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"B₂\";\n    } else if(t < 0.92){\n      drawSphere(310, 110, 22, \"var(--blue)\");\n      drawSphere(490, 110, 18, \"var(--blue)\");\n      svg.appendChild(SVG(\"text\",{x:310,y:80,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"B₁\";\n      svg.appendChild(SVG(\"text\",{x:490,y:80,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--blue)\"})).textContent = \"B₂\";\n    } else {\n      svg.appendChild(SVG(\"text\",{x:390,y:110,\"text-anchor\":\"middle\",\"font-size\":18,fill:\"var(--green)\",\"font-weight\":600})).textContent = \"∅  (extinction)\";\n    }\n    // commentary\n    let msg;\n    if(t < 0.30) msg = \"smooth flow on M³. Curvature concentrating in a thin neck.\";\n    else if(t < 0.55) msg = \"after surgery 1: M splits into two components A and B. Each becomes a homotopy 3-sphere.\";\n    else if(t < 0.78) msg = \"after surgery 2: B splits into B₁, B₂. Three round-and-shrinking pieces.\";\n    else if(t < 0.92) msg = \"piece A has gone extinct (round S³ collapses to a point).  B₁, B₂ continue.\";\n    else msg = \"all pieces extinct. M³ ≅ A # B₁ # B₂ ≅ S³ # S³ # S³ ≅ S³  ⇒  Poincaré.\";\n    out.textContent = msg;\n  }\n  tIn.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-rk-squash",
+            "title": "Does a squashed sphere become round?",
+            "hint": "blue, green and pink: the radii of the three circles, with $a$, $b$, $c$ at the start; $u$: how much of its life is over",
+            "figure": "squash",
+            "controls": "<div class=\"row\"><label for=\"rk-f\">$a$</label><input id=\"rk-f\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The first radius\"><span id=\"rk-f-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-g\">$b$</label><input id=\"rk-g\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The second radius\"><span id=\"rk-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-h\">$c$</label><input id=\"rk-h\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The third radius\"><span id=\"rk-h-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rk-i\">$u$</label><input id=\"rk-i\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"0\" aria-label=\"The share of its life in twentieths\"><span id=\"rk-i-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For non-simply-connected closed 3-manifolds the flow may run forever. Perelman shows the long-time limit decomposes the manifold along incompressible tori into pieces, each of which is either:</p>\n<ul>\n  <li>a <em>thick</em> piece, on which $g(t)/t$ converges to a finite-volume hyperbolic metric; or</li>\n  <li>a <em>thin</em> piece, which is a graph manifold (a Seifert-fibred piece glued to others along incompressible tori).</li>\n</ul>\n\n<div class=\"ok\"><strong>Geometrisation.</strong> Combining the thick/thin decomposition with the prime decomposition (across surgery) and the JSJ decomposition (along the incompressible tori), every closed orientable 3-manifold decomposes canonically into pieces, each carrying one of the eight Thurston model geometries:\n$$S^3,\\quad \\mathbb{E}^3,\\quad \\mathbb{H}^3,\\quad S^2\\times\\mathbb{R},\\quad \\mathbb{H}^2\\times\\mathbb{R},\\quad \\widetilde{SL_2\\mathbb{R}},\\quad \\mathrm{Nil},\\quad \\mathrm{Sol}.$$</div>\n\n<p>This is <strong>Thurston's geometrisation conjecture</strong>: a structural theorem about all closed 3-manifolds that subsumes Poincaré as a corollary. Ricci flow with surgery realises the decomposition geometrically — flow regularises the metric, surgery cuts along the JSJ tori, and the long-time limit lands on the model geometries.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Hamilton 1982).</strong> Let $M$ be a closed three-dimensional manifold with a metric of positive Ricci curvature. Under the flow with fixed volume the metric converges to one of constant positive curvature. If $M$ is simply connected, it is therefore a sphere $S^3$.</div>\n<div class=\"ok\"><strong>Theorem (Poincaré’s conjecture of 1904; Perelman 2002/03).</strong> Every closed simply connected three-dimensional manifold is a sphere $S^3$, up to homeomorphism.</div>\n<p><strong>The idea of the proof.</strong></p>\n<ol>\n<li>Take any metric and start the flow. Use surgery when necks become thin.</li>\n<li>If $M$ is simply connected, everything vanishes after a finite time. Perelman showed this, and Tobias Colding and William Minicozzi gave another argument. The reason is a family of surfaces whose area falls at least at a fixed rate.</li>\n<li>Each piece that vanishes is known: it is $S^3$, a quotient of it, $S^2\\times S^1$, or a connected sum of such spaces.</li>\n<li>So go back in time. $M$ is a connected sum of such pieces. Since $M$ is simply connected, only spheres can occur, and $S^3\\# S^3=S^3$.</li>\n</ol>\n<p><strong>Geometrization.</strong> If the flow does not end, then after a long time the space consists of two kinds of parts. Some look like hyperbolic spaces of finite volume, and the others are thin and made of circles and tori. This proves William Thurston’s conjecture: every closed orientable three-dimensional manifold can be cut along spheres and tori into pieces, and each of them carries one of eight geometries. See also <a href=\"./mostow-rigidity.html\">Mostow’s theorem</a> on the hyperbolic ones.</p>\n<p>Perelman published three preprints in 2002 and 2003. Bruce Kleiner and John Lott, John Morgan and Gang Tian, and Huai-Dong Cao and Xi-Ping Zhu wrote out the details. Perelman declined the Fields Medal in 2006 and the prize of the Clay Institute in 2010.</p>\n<p><strong>Other results.</strong> Simon Brendle and Richard Schoen proved in 2007 with the Ricci flow: if at each point all curvatures of a closed simply connected space are positive, and the smallest is more than a quarter of the largest, then it is a sphere, also in the sense of smooth manifolds. Richard Bamler and Bruce Kleiner used a flow through the singularities to understand the symmetries of three-dimensional spaces.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -235,7 +353,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -244,59 +366,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Ricci flow is the prototype <em>geometric flow</em>: a parabolic equation that smooths a geometric object using its own intrinsic invariants. Its success in dimension 3 raised hopes for a parallel program in dimension 4 — but here Ricci flow develops worse singularities, surgery is harder to control, and the full geometrisation picture is open. The active research frontiers below are the most direct continuations of the ideas on this page.</p>\n\n<ul>\n  <li><a href=\"./riemannian-geometry.html#ricci\">Riemannian geometry — Ricci curvature</a> — the static object that Ricci flow evolves; sectional and Ricci comparison theorems are the prerequisite calculus.</li>\n  <li><a href=\"./partial-differential-equations.html#heat\">Partial differential equations — heat equation</a> — the linear parabolic prototype; Ricci flow inherits maximum principles, regularity, and entropy methods from heat-equation theory.</li>\n  <li><a href=\"./morse-theory.html#morse-functions\">Morse theory</a> — the negative gradient flow $\\dot\\gamma=-\\nabla f$ is the small-dimensional analogue: a flow that simplifies a geometric object using its own invariants.</li>\n  <li><a href=\"./smooth-manifolds.html#flows\">Smooth manifolds — flows of vector fields</a> — the DeTurck trick is exactly the diffeomorphism-flow construction applied to a gauge field on the space of metrics.</li>\n  <li><a href=\"./differential-geometry.html\">Differential geometry</a> — mean curvature flow, Yamabe flow, Kähler–Ricci flow are the close cousins; each runs the same playbook (parabolic rescaling, soliton classification, surgery) on a different geometric quantity.</li>\n</ul>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: 4-D Ricci flow with surgery (singularity classification still open), Kähler–Ricci flow on Fano varieties (analytic minimal model program, Tian–Donaldson–Sun), Ricci flow on metric-measure spaces and synthetic curvature bounds (Sturm–Lott–Villani), and the conjectural relation to renormalisation group flows in physics.</p>\n</section>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-flow-types"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-deturck"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-blowup"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-soliton"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-surgery"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-extinct"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./riemannian-geometry.html#ricci\">Ricci curvature</a> tells how fast the volume of small balls differs from the flat case.</li>\n<li><a href=\"./partial-differential-equations.html#heat\">The heat equation</a> is the model for the smoothing.</li>\n<li><a href=\"./kahler-geometry.html\">Kähler geometry</a>: there the flow is used to look for Einstein metrics.</li>\n<li><a href=\"./stories/millennium-prizes.html\">The millennium problems</a>: Poincaré’s conjecture was the first one that was solved.</li>\n</ul>\n</section>"
         }
       ]
     }
