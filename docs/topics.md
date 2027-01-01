@@ -42,7 +42,7 @@
 - [Quaternions, octonions, and division algebras](https://gmadsen.github.io/Math-Visualization/quaternions-octonions-and-division-algebras.html) — $\mathbb{H}$, $\mathbb{O}$, Hurwitz's theorem, composition algebras
 - [Quantum groups](https://gmadsen.github.io/Math-Visualization/quantum-groups.html) — Drinfeld–Jimbo $U_q(\mathfrak{g})$, $R$-matrices, $q$-Yang–Baxter, ribbon categories
 - [Geometric and combinatorial group theory](https://gmadsen.github.io/Math-Visualization/geometric-and-combinatorial-group-theory.html) — letters and relations, Cayley graphs, quasi-isometry, growth, ends, hyperbolic groups, the word problem
-- [Cluster algebras](https://gmadsen.github.io/Math-Visualization/cluster-algebras.html) — quivers and seeds, mutation and the exchange relation, the Laurent phenomenon, ADE classification of finite type, cluster categories and τ-tilting, applications to Grassmannians and Teichmüller theory
+- [Cluster algebras](https://gmadsen.github.io/Math-Visualization/cluster-algebras.html) — mutations of quivers, sequences in which every division works, Laurent polynomials, triangulations of a polygon and finite type, the cluster category of a hexagon, tests for positive matrices
 
 ### Higher categories & toposes
 
