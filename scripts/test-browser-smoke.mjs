@@ -1841,6 +1841,15 @@ const PAGES = [
     quiz: 'mmp-kodaira-dimension',
   },
   {
+    // Geometric invariant theory, on the teaching patterns.
+    page: 'geometric-invariant-theory.html',
+    interact: [
+      { widget: 'w-gv-orbits', range: '#gv-x' },
+      { widget: 'w-gv-hull', range: '#gv-t' },
+    ],
+    quiz: 'git-invariants',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

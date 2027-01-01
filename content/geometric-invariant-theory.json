@@ -1,70 +1,28 @@
 {
   "topic": "geometric-invariant-theory",
   "title": "Geometric invariant theory — stability, Hilbert–Mumford, Kempf–Ness, and moduli",
-  "hero": "<section class=\"hero\">\n  <h1>Geometric invariant theory</h1>\n  <p class=\"sub\">Hilbert's finiteness theorem turned invariant rings into geometry: the GIT quotient $X/\\!/G$ takes a reductive group action on a projective variety and produces a moduli space. The Hilbert–Mumford criterion reduces stability to a one-parameter test, Kempf–Ness identifies the algebraic quotient with a symplectic reduction $\\mu^{-1}(0)/K$, and the framework underwrites the construction of $M_g$, quiver moduli, and $\\mathrm{Bun}_G$.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Geometric invariant theory</h1>\n  <p class=\"sub\">A group acts on a variety, and we want a new variety whose points are the orbits. This does not work for all orbits, because some of them come arbitrarily close to others. David Mumford found out which orbits we must leave out. The answer is a rule about signs that we can check by hand.</p>\n</section>",
   "sections": [
     {
       "id": "invariants",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"invariants\">\n<h2>1. Invariants of group actions</h2>\n\n<p>Classical invariant theory begins with a linear action: a group $G$ acts on a finite-dimensional vector space $V$, hence on the polynomial ring $R=\\operatorname{Sym}(V^*)=k[x_1,\\ldots,x_n]$ by $(g\\cdot f)(v)=f(g^{-1}v)$. An <strong>invariant</strong> is a polynomial fixed by every group element:</p>\n\n<p style=\"text-align:center\">$R^G\\;=\\;\\{f\\in R\\;:\\;g\\cdot f=f\\text{ for every }g\\in G\\}.$</p>\n\n<p>The invariant subring $R^G$ is the natural candidate for the coordinate ring of the orbit space $V/G$ — its functions descend to orbits by construction. Three classical examples set the tone:</p>\n\n<table class=\"plain\">\n<thead><tr><th>group $G$</th><th>action</th><th>invariant ring</th><th>generators</th></tr></thead>\n<tbody>\n<tr><td>$\\mathfrak{S}_n$</td><td>permute $x_1,\\ldots,x_n$</td><td>symmetric polynomials</td><td>$e_1,\\ldots,e_n$ (elementary)</td></tr>\n<tr><td>$\\mathbb{Z}/n=\\langle\\zeta\\rangle$</td><td>$x\\mapsto\\zeta x$</td><td>$k[x^n]$</td><td>$x^n$</td></tr>\n<tr><td>$\\mathrm{SL}_2$</td><td>binary $d$-forms</td><td>$k[\\text{discriminant},\\ldots]$</td><td>finitely many (Hilbert)</td></tr>\n</tbody>\n</table>\n\n<p>The third row is the deep one. A binary $d$-form is a degree-$d$ homogeneous polynomial $f(x,y)=\\sum_{i=0}^d a_i\\binom{d}{i}x^iy^{d-i}$, on which $\\mathrm{SL}_2$ acts via change of variables. For $d=2$ the only invariant up to scalar is the discriminant $a_0a_2-a_1^2$; for $d=3$ the cubic discriminant $a_0^2a_3^2-\\cdots$; for $d=4$ Cayley found two algebraically independent invariants $I_2$ and $I_3$, and Sylvester's catalogue ran for hundreds of pages enumerating them in higher degrees. <strong>Hilbert's 1890 theorem</strong> — proved with the Hilbert basis theorem he invented for the purpose — said that no matter how many invariants there were, they were always finitely many.</p>\n\n<h3>Hilbert's finiteness theorem</h3>\n\n<p>If $G$ is a <em>reductive</em> algebraic group acting linearly on a finitely generated $k$-algebra $R$, then $R^G$ is itself a finitely generated $k$-algebra. The proof in modern language: the inclusion $R^G\\hookrightarrow R$ splits as $G$-modules (Reynolds operator, next section), so the ideal $R\\cdot R^G_+\\subset R$ contracts to the maximal ideal $R^G_+\\subset R^G$; pick finitely many generators of the former by Hilbert basis, project them with the Reynolds operator, and you have finitely many generators of $R^G_+$ as an ideal — which by graded Nakayama is finitely many algebra generators of $R^G$.</p>\n\n<p>The hypothesis \"reductive\" is sharp. <strong>Nagata (1959)</strong> built a 14-dimensional unipotent subgroup $G\\subset\\mathrm{GL}_{32}$ whose action on $k[x_1,\\ldots,x_{32}]$ has $R^G$ <em>not</em> finitely generated — disproving Hilbert's 14th problem in full generality. Unipotent groups have no Reynolds operator, and the proof breaks at the splitting step. So GIT lives where the splitting exists: in the reductive world.</p>\n\n"
+          "html": "<section id=\"invariants\">\n<h2>1. Which orbits can be separated?</h2>\n<p>Let a group $G$ act on an affine variety $X$. We look for functions on the set of orbits. Such a function is a function $f$ on $X$ with $f(g\\,x)=f(x)$ for all $g\\in G$. We call it an <strong>invariant</strong>. The invariants form a ring.</p>\n<p>The first example: $\\mathbb C^*$ acts on $\\mathbb C^2$ by $t\\cdot(x,y)=(t\\,x,\\;t^{-1}y)$. A monomial $x^iy^j$ is multiplied by $t^{i-j}$. So the invariants are exactly the polynomials in $xy$. Does the value of $xy$ determine the orbit?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "stable-planes",
           "params": {
-            "widgetId": "w-invariants",
-            "title": "Symmetric polynomial explorer",
-            "layout": [
-              {
-                "kind": "row",
-                "label": "permutation σ:",
-                "buttons": [
-                  {
-                    "id": "inv-id",
-                    "className": "active",
-                    "label": "identity"
-                  },
-                  {
-                    "id": "inv-12",
-                    "label": "(1 2)"
-                  },
-                  {
-                    "id": "inv-23",
-                    "label": "(2 3)"
-                  },
-                  {
-                    "id": "inv-13",
-                    "label": "(1 3)"
-                  },
-                  {
-                    "id": "inv-123",
-                    "label": "(1 2 3)"
-                  },
-                  {
-                    "id": "inv-132",
-                    "label": "(1 3 2)"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "inv-svg",
-                "viewBox": "0 0 720 240",
-                "width": 720,
-                "height": 240,
-                "titleText": "Symmetric polynomial explorer"
-              },
-              {
-                "kind": "readout",
-                "id": "inv-out",
-                "content": "click a permutation to see how it acts on the polynomials below…"
-              }
-            ],
-            "hint": "permute the indeterminates; the symmetric functions stay put",
-            "trailingExplainer": "We display six polynomials in $\\mathfrak{S}_3$'s action on $k[x_1,x_2,x_3]$: three <em>elementary symmetric</em> generators $e_1=x_1+x_2+x_3$, $e_2=x_1x_2+x_1x_3+x_2x_3$, $e_3=x_1x_2x_3$, and three <em>non-invariant</em> witnesses $x_1$, $x_1+x_2$, $x_1^2x_2$. Green rows are unchanged by the chosen $\\sigma$; pink rows are not. The orbit of a non-invariant has size $|\\mathfrak{S}_3|/|\\mathrm{Stab}|$.",
-            "bodyScript": "  const svg=$('#inv-svg'), out=$('#inv-out');\n  const W=720, H=240;\n  const bs={\n    id:$('#inv-id'), '12':$('#inv-12'), '23':$('#inv-23'), '13':$('#inv-13'),\n    '123':$('#inv-123'), '132':$('#inv-132')\n  };\n  // permutations on {1,2,3} as zero-indexed arrays mapping i->σ(i)\n  const perms={\n    id:[0,1,2], '12':[1,0,2], '23':[0,2,1], '13':[2,1,0],\n    '123':[1,2,0], '132':[2,0,1]\n  };\n  const polys=[\n    {name:'e₁ = x₁ + x₂ + x₃', terms:[[1,0,0],[0,1,0],[0,0,1]], coeffs:[1,1,1], invariant:true, kind:'symmetric'},\n    {name:'e₂ = x₁x₂ + x₁x₃ + x₂x₃', terms:[[1,1,0],[1,0,1],[0,1,1]], coeffs:[1,1,1], invariant:true, kind:'symmetric'},\n    {name:'e₃ = x₁x₂x₃', terms:[[1,1,1]], coeffs:[1], invariant:true, kind:'symmetric'},\n    {name:'x₁', terms:[[1,0,0]], coeffs:[1], invariant:false, kind:'witness'},\n    {name:'x₁ + x₂', terms:[[1,0,0],[0,1,0]], coeffs:[1,1], invariant:false, kind:'witness'},\n    {name:'x₁² x₂', terms:[[2,1,0]], coeffs:[1], invariant:false, kind:'witness'}\n  ];\n  function permuteTerm(t, sigma){\n    // t is exponent vector on x_1,x_2,x_3 — σ acts by x_i -> x_{σ(i)}, so exponent of x_j in result = exponent of x_{σ^{-1}(j)} in original.\n    // Equivalently, if sigma maps i -> sigma[i], then we set new[sigma[i]] = t[i].\n    const n=[0,0,0];\n    for(let i=0;i<3;i++) n[sigma[i]] += t[i];\n    return n;\n  }\n  function termsEqual(a,b){\n    return a.every((v,i)=>v===b[i]);\n  }\n  function polysEqual(p, sigma){\n    const newTerms = p.terms.map(t=>permuteTerm(t,sigma));\n    // Match each new term to an original term with the same coefficient.\n    const used=new Array(p.terms.length).fill(false);\n    for(let i=0;i<newTerms.length;i++){\n      let found=false;\n      for(let j=0;j<p.terms.length;j++){\n        if(!used[j] && termsEqual(newTerms[i], p.terms[j]) && p.coeffs[i]===p.coeffs[j]){\n          used[j]=true; found=true; break;\n        }\n      }\n      if(!found) return false;\n    }\n    return true;\n  }\n  function termToStr(t){\n    const parts=[];\n    for(let i=0;i<3;i++){\n      if(t[i]===0) continue;\n      const xi='x'+(i+1).toString();\n      const sub = i===0?'₁':i===1?'₂':'₃';\n      parts.push('x'+sub + (t[i]===1?'':'^'+t[i]));\n    }\n    return parts.length?parts.join(''):'1';\n  }\n  function permToStr(p){\n    return '(' + p.map(i=>i+1).join(' → ') + ')';\n  }\n  let current='id';\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const sigma=perms[current];\n    const rowH=32, y0=18;\n    for(let r=0;r<polys.length;r++){\n      const p=polys[r];\n      const fixed=polysEqual(p, sigma);\n      const yMid=y0+r*rowH+rowH/2;\n      // background bar\n      svg.appendChild(SVG('rect',{\n        x:18, y:y0+r*rowH+3, width:W-36, height:rowH-6, rx:4,\n        fill: fixed ? 'color-mix(in srgb, var(--green) 10%, transparent)' : 'color-mix(in srgb, var(--pink) 10%, transparent)',\n        stroke: fixed ? 'var(--green)' : 'var(--pink)', 'stroke-width':1\n      }));\n      // name\n      const nm=SVG('text',{x:32, y:yMid+5,'font-size':14, fill:'var(--ink)'});\n      nm.textContent=p.name;\n      svg.appendChild(nm);\n      // image under σ\n      const newTerms = p.terms.map(t=>permuteTerm(t,sigma));\n      const strs = newTerms.map((t,i)=> (p.coeffs[i]===1?'':p.coeffs[i]) + termToStr(t));\n      const img = strs.join(' + ');\n      const arr=SVG('text',{x:380, y:yMid+5,'font-size':14, fill:'var(--mute)'});\n      arr.textContent='σ·';\n      svg.appendChild(arr);\n      const im=SVG('text',{x:404, y:yMid+5,'font-size':14, fill: fixed ? 'var(--green)' : 'var(--pink)'});\n      im.textContent='= ' + img;\n      svg.appendChild(im);\n      // tag\n      const tag=SVG('text',{x:W-32, y:yMid+5,'font-size':12, 'text-anchor':'end', fill:'var(--mute)'});\n      tag.textContent = fixed ? '✓ fixed' : '✗ moved';\n      svg.appendChild(tag);\n    }\n    out.textContent =\n      'σ = ' + permToStr(sigma) + '\\n' +\n      'symmetric (e₁,e₂,e₃) row test: ' + (polys.slice(0,3).every(p=>polysEqual(p, sigma))?'all fixed':'some moved') + '\\n' +\n      'witness (x₁, x₁+x₂, x₁²x₂) row test: ' + (polys.slice(3).every(p=>polysEqual(p, sigma))?'all fixed':'some moved') + '\\n' +\n      'invariance is preserved by symmetric polynomials, broken by their components.';\n  }\n  function set(p){\n    current=p;\n    for(const k of Object.keys(bs)) bs[k].classList.toggle('active', k===p);\n    render();\n  }\n  bs.id.addEventListener('click',()=>set('id'));\n  bs['12'].addEventListener('click',()=>set('12'));\n  bs['23'].addEventListener('click',()=>set('23'));\n  bs['13'].addEventListener('click',()=>set('13'));\n  bs['123'].addEventListener('click',()=>set('123'));\n  bs['132'].addEventListener('click',()=>set('132'));\n  set('id');"
+            "widgetId": "w-gv-orbits",
+            "title": "Which orbits are closed?",
+            "hint": "choose a point $(x,y)$; blue: the real points of its orbit; pink ring: a point that the orbit approaches but does not contain",
+            "figure": "orbits",
+            "controls": "<div class=\"row\"><label for=\"gv-x\">$x$</label><input id=\"gv-x\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"5\" aria-label=\"The coordinate x\"><span id=\"gv-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gv-y\">$y$</label><input id=\"gv-y\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The coordinate y\"><span id=\"gv-y-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -72,20 +30,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-invariants"
+          "type": "raw",
+          "html": "<p>For $xy\\ne0$ it does. But three orbits have $xy=0$, and no continuous function can separate them: the two axes without $0$ come arbitrarily close to $0$. So a good quotient cannot have one point for each orbit. We take the variety whose ring of functions is the ring of invariants, and call it $X/\\!/G$. Here it is a line with the coordinate $xy$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $G$ be a reductive group, as explained in section 2. Then each point of $X/\\!/G$ belongs to exactly one closed orbit. Two orbits give the same point exactly if their closures meet.</div>\n<p>So the points of the quotient are the closed orbits.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why finiteness is hard.</strong> The Reynolds operator $R\\colon R\\to R^G$ averages a polynomial against $G$ to produce its invariant projection. For a finite group, $R(f)=\\frac{1}{|G|}\\sum_{g} g\\cdot f$ — visibly bounded. For a positive-dimensional reductive group, the average is over Haar measure on the maximal compact, and finiteness of the output is exactly Hilbert's theorem.</div>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#ideals\">Ideals and quotient rings</a></li>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#reductive\">Geometric invariant theory</a> · Reductive groups and the Reynolds operator</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -93,7 +43,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#ideals\">Ideals and quotient rings</a></li>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#reductive\">Geometric invariant theory</a> · Reductive groups and finitely many invariants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -102,74 +72,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reductive\">\n<h2>2. Reductive groups and the Reynolds operator</h2>\n\n<p>The dividing line between \"GIT works\" and \"GIT fails\" is reductivity. A linear algebraic group $G$ over $\\mathbb{C}$ is <strong>reductive</strong> if its unipotent radical (the maximal connected normal unipotent subgroup) is trivial. Equivalently — and this is the working definition — every finite-dimensional rational representation of $G$ is semisimple: a direct sum of irreducibles.</p>\n\n<table class=\"plain\">\n<thead><tr><th>group</th><th>reductive?</th><th>why</th></tr></thead>\n<tbody>\n<tr><td>$\\mathrm{GL}_n$, $\\mathrm{SL}_n$</td><td>yes</td><td>complete reducibility of finite-dim reps (Weyl)</td></tr>\n<tr><td>Tori $(\\mathbb{G}_m)^n$</td><td>yes</td><td>all reps split as characters</td></tr>\n<tr><td>$\\mathrm{O}_n$, $\\mathrm{Sp}_{2n}$</td><td>yes</td><td>classical, semisimple</td></tr>\n<tr><td>Finite groups</td><td>yes (in char 0)</td><td>Maschke's theorem when $\\operatorname{char}k\\nmid|G|$</td></tr>\n<tr><td>$\\mathbb{G}_a=(k,+)$</td><td>no</td><td>$t\\mapsto\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}$ has no invariant complement</td></tr>\n<tr><td>Upper triangular unipotents $U_n$</td><td>no</td><td>unipotent ≠ trivial radical</td></tr>\n<tr><td>Borel subgroups</td><td>no</td><td>contain unipotent radicals</td></tr>\n</tbody>\n</table>\n\n<h3>The Reynolds operator</h3>\n\n<p>Reductivity gives a canonical $G$-equivariant projection $R\\colon V\\twoheadrightarrow V^G$ for every rational $G$-module $V$: split $V=V^G\\oplus W$ as $G$-modules (possible because every rep is semisimple) and project onto $V^G$. The map $R$ is linear, $G$-equivariant ($R(g\\cdot v)=R(v)$), idempotent ($R^2=R$), and the identity on invariants.</p>\n\n<p>Two incarnations of the same map:</p>\n\n<ul>\n<li><strong>Finite group, average:</strong> $R(v)=\\dfrac{1}{|G|}\\sum_{g\\in G} g\\cdot v.$</li>\n<li><strong>Compact (or general reductive complexified), Haar integral:</strong> $R(v)=\\int_{K} k\\cdot v\\,dk$ where $K\\subset G_\\mathbb{C}$ is a maximal compact and $dk$ is normalised Haar measure.</li>\n</ul>\n\n<p>For an algebraic-geometric version that works over any field of characteristic zero, one uses the Weyl unitary trick: the algebraic averaging is the unique $G$-equivariant projection, characterised entirely by these properties — no integral required.</p>\n\n"
+          "html": "<section id=\"reductive\">\n<h2>2. Are finitely many invariants enough?</h2>\n<p>We can only draw $X/\\!/G$ as a variety if finitely many invariants generate all others. For a finite group we get invariants by taking averages: <p style=\"text-align:center\">$\\displaystyle R(f)=\\frac1{|G|}\\sum_{g\\in G}g\\cdot f .$</p> The map $R$ is called the <strong>Reynolds operator</strong>. It does not change an invariant, and $R(h\\,f)=h\\,R(f)$ for each invariant $h$.</p>\n<p>Take a number $\\zeta$ with $\\zeta^n=1$ whose lower powers are not $1$, and the action $(x,y)\\mapsto(\\zeta x,\\zeta^by)$. The average of $x^iy^j$ is $x^iy^j$ if $i+bj$ is divisible by $n$, and $0$ otherwise.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "stable-planes",
           "params": {
-            "widgetId": "w-reductive",
-            "title": "Splittings: reductive vs unipotent",
-            "hint": "choose a 1-PS; reductive splits into eigenlines, unipotent jordans into a chain",
-            "controls": [
-              {
-                "type": "button",
-                "id": "red-gm",
-                "text": "$\\mathbb{G}_m$ acting on $\\mathbb{C}^3$ by weights $(1,0,-1)$",
-                "class": "active"
-              },
-              {
-                "type": "button",
-                "id": "red-ga",
-                "text": "$\\mathbb{G}_a$ acting on $\\mathbb{C}^3$ as a Jordan block"
-              },
-              {
-                "type": "slider",
-                "id": "red-t",
-                "label": "parameter $t$:",
-                "min": -3,
-                "max": 3,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "red-tval",
-                "class": "pill",
-                "text": "t = 0.50"
-              }
-            ],
-            "svg": {
-              "id": "red-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Reductive vs unipotent splittings"
-            },
-            "readout": {
-              "id": "red-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg=$('#red-svg'), out=$('#red-out'), tval=$('#red-tval');\n  const W=720, H=280;\n  const bs={gm:$('#red-gm'), ga:$('#red-ga')};\n  const tinput=$('#red-t');\n  let mode='gm';\n  let t=0.5;\n  // project (x,y,z) -> 2D — simple iso projection\n  function proj(x,y,z){\n    const cx=180, cy=140;\n    const sx = x*55 + z*22, sy = -y*55 + z*16;\n    return [cx+sx, cy+sy];\n  }\n  function projR(x,y,z){ // right panel mirror\n    const cx=540, cy=140;\n    const sx = x*55 + z*22, sy = -y*55 + z*16;\n    return [cx+sx, cy+sy];\n  }\n  function drawAxes(svg, projFn){\n    const o = projFn(0,0,0);\n    const xe = projFn(1.6,0,0), ye = projFn(0,1.6,0), ze = projFn(0,0,1.6);\n    for(const [p,col,lbl] of [[xe,'var(--mute)','x'],[ye,'var(--mute)','y'],[ze,'var(--mute)','z']]){\n      svg.appendChild(SVG('line',{x1:o[0],y1:o[1],x2:p[0],y2:p[1],stroke:col,'stroke-width':0.7,opacity:0.4}));\n      const lab=SVG('text',{x:p[0]+4,y:p[1]+4,'font-size':10, fill:'var(--mute)'});\n      lab.textContent=lbl; svg.appendChild(lab);\n    }\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // panel labels\n    const ll=SVG('text',{x:180,y:24,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    ll.textContent=(mode==='gm'?'orbit of (1,1,1) under exp(t·diag(1,0,-1))':'orbit of (1,1,1) under exp(t·N), N Jordan');\n    svg.appendChild(ll);\n    const lr=SVG('text',{x:540,y:24,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    lr.textContent=(mode==='gm'?'splitting: three eigenlines ✓':'no splitting: single eigenline only ✗');\n    svg.appendChild(lr);\n    // divider\n    svg.appendChild(SVG('line',{x1:360,y1:50,x2:360,y2:240,stroke:'var(--line)','stroke-width':0.5,'stroke-dasharray':'3 3'}));\n\n    // === left panel: orbit ===\n    drawAxes(svg, proj);\n    const v0=[1,1,1];\n    let img;\n    if(mode==='gm'){\n      // (e^t, 1, e^{-t})\n      img = [v0[0]*Math.exp(t), v0[1], v0[2]*Math.exp(-t)];\n    } else {\n      // exp(tN) with N upper-shift: (1 t t²/2; 0 1 t; 0 0 1)\n      const M=[[1,t,t*t/2],[0,1,t],[0,0,1]];\n      img=[M[0][0]*v0[0]+M[0][1]*v0[1]+M[0][2]*v0[2],\n           M[1][0]*v0[0]+M[1][1]*v0[1]+M[1][2]*v0[2],\n           M[2][0]*v0[0]+M[2][1]*v0[1]+M[2][2]*v0[2]];\n    }\n    // draw orbit by sampling small interval\n    let path=[], pen=false;\n    const inLeft=(x,y)=>x>=12 && x<=348 && y>=40 && y<=270;\n    for(let k=-30;k<=30;k++){\n      const tt = t * k/30;\n      let p;\n      if(mode==='gm'){\n        p=[v0[0]*Math.exp(tt), v0[1], v0[2]*Math.exp(-tt)];\n      } else {\n        const M=[[1,tt,tt*tt/2],[0,1,tt],[0,0,1]];\n        p=[M[0][0]*v0[0]+M[0][1]*v0[1]+M[0][2]*v0[2],\n           M[1][0]*v0[0]+M[1][1]*v0[1]+M[1][2]*v0[2],\n           M[2][0]*v0[0]+M[2][1]*v0[1]+M[2][2]*v0[2]];\n      }\n      const [px,py] = proj(p[0]*0.5, p[1]*0.5, p[2]*0.5);\n      // The orbit grows like e^|t| (or t²): draw only the part inside the left panel.\n      if(inLeft(px,py)){ path.push((pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1)); pen=true; } else pen=false;\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '), fill:'none', stroke:'var(--cyan)','stroke-width':1.5,opacity:0.7}));\n    // current image point\n    const [qx,qy]=proj(img[0]*0.5, img[1]*0.5, img[2]*0.5);\n    if(inLeft(qx,qy)){\n      svg.appendChild(SVG('circle',{cx:qx,cy:qy,r:5, fill:'var(--yellow)', stroke:'var(--ink)','stroke-width':1.5}));\n    } else {\n      // Off the panel: a hollow marker on its edge, in the point's direction.\n      const cx=Math.max(12,Math.min(348,qx)), cy=Math.max(40,Math.min(270,qy));\n      svg.appendChild(SVG('circle',{cx,cy,r:5, fill:'none', stroke:'var(--yellow)','stroke-width':1.6}));\n      const nt=SVG('text',{x:cx+(cx>250?-8:8),y:cy+(cy>250?-8:14),'font-size':11,fill:'var(--yellow)','text-anchor':cx>250?'end':'start'});\n      nt.textContent='g·v₀ is off the plot'; svg.appendChild(nt);\n    }\n    // starting point\n    const [sx,sy]=proj(v0[0]*0.5,v0[1]*0.5,v0[2]*0.5);\n    svg.appendChild(SVG('circle',{cx:sx,cy:sy,r:3.5, fill:'none', stroke:'var(--mute)','stroke-width':1.2}));\n    const lbl=SVG('text',{x:sx+8,y:sy-6,'font-size':10,fill:'var(--mute)'}); lbl.textContent='v₀'; svg.appendChild(lbl);\n\n    // === right panel: invariant subspace structure ===\n    drawAxes(svg, projR);\n    if(mode==='gm'){\n      // Three eigenlines: x-axis weight +1, y-axis weight 0, z-axis weight −1\n      const lines=[\n        {axis:[1,0,0], col:'var(--pink)', lbl:'weight +1'},\n        {axis:[0,1,0], col:'var(--green)', lbl:'weight 0'},\n        {axis:[0,0,1], col:'var(--blue)', lbl:'weight −1'}\n      ];\n      for(const ln of lines){\n        const a=projR(-1.4*ln.axis[0], -1.4*ln.axis[1], -1.4*ln.axis[2]);\n        const b=projR(1.4*ln.axis[0], 1.4*ln.axis[1], 1.4*ln.axis[2]);\n        svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:ln.col,'stroke-width':2}));\n        const mid=projR(ln.axis[0]*1.55, ln.axis[1]*1.55, ln.axis[2]*1.55);\n        const tt=SVG('text',{x:mid[0]+4,y:mid[1]+4,'font-size':10, fill:ln.col});\n        tt.textContent=ln.lbl; svg.appendChild(tt);\n      }\n      const note=SVG('text',{x:540,y:255,'text-anchor':'middle','font-size':10, fill:'var(--green)'});\n      note.textContent='ℂ³ = L₊₁ ⊕ L₀ ⊕ L₋₁  (semisimple)';\n      svg.appendChild(note);\n    } else {\n      // Jordan: only invariant line is x-axis = ker N; rest of ℂ³ has no G-complement\n      const x1=projR(-1.4,0,0), x2=projR(1.4,0,0);\n      svg.appendChild(SVG('line',{x1:x1[0],y1:x1[1],x2:x2[0],y2:x2[1],stroke:'var(--pink)','stroke-width':2}));\n      const lab=SVG('text',{x:x2[0]+6,y:x2[1]+4,'font-size':10,fill:'var(--pink)'});\n      lab.textContent='ker N (unique eigenline)'; svg.appendChild(lab);\n      // Jordan filtration ker N ⊂ ker N² ⊂ ker N³ = ℂ³ shown as nested boxes\n      svg.appendChild(SVG('rect',{x:480,y:85,width:120,height:120,fill:'none',stroke:'var(--mute)','stroke-width':0.6,'stroke-dasharray':'3 3'}));\n      svg.appendChild(SVG('rect',{x:500,y:105,width:80,height:80,fill:'none',stroke:'var(--mute)','stroke-width':0.6,'stroke-dasharray':'3 3'}));\n      const f1=SVG('text',{x:540,y:80,'text-anchor':'middle','font-size':9, fill:'var(--mute)'});\n      f1.textContent='ker N² (no G-complement to ker N)'; svg.appendChild(f1);\n      const f2=SVG('text',{x:540,y:255,'text-anchor':'middle','font-size':10, fill:'var(--pink)'});\n      f2.textContent='ℂ³ is a single 3-dim indecomposable'; svg.appendChild(f2);\n    }\n\n    // readout\n    out.textContent =\n      'mode: ' + (mode==='gm' ? '𝔾_m (reductive — torus)' : '𝔾_a (unipotent — Jordan)') + '\\n' +\n      't = ' + t.toFixed(2) + '\\n' +\n      (mode==='gm'\n        ? 'orbit ↦ (e^t, 1, e^{−t}) — closes onto an algebraic curve; coordinate axes are eigenlines.\\nReynolds projection onto invariants: average over the maximal compact 𝑆¹ — splitting exists.'\n        : 'orbit ↦ exp(tN)·v — closes onto a Zariski-closed cuspidal curve; one eigenline only.\\nNo Reynolds operator: 𝔾_a-orbits never average to invariants, and 𝑅^G need not be f.g.');\n    tval.textContent = 't = ' + t.toFixed(2);\n  }\n  function set(m){\n    mode=m;\n    for(const k of Object.keys(bs)) bs[k].classList.toggle('active', k===m);\n    render();\n  }\n  bs.gm.addEventListener('click',()=>set('gm'));\n  bs.ga.addEventListener('click',()=>set('ga'));\n  tinput.addEventListener('input', e=>{ t=parseFloat(e.target.value); render(); });\n  set('gm');\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Left half: orbit of $v=(1,1,1)$ under the chosen group acting on $\\mathbb{C}^3$. Right half: eigenline / Jordan-chain decomposition. For $\\mathbb{G}_m$ the three coordinate axes are <em>invariant eigenlines</em> — every $\\mathbb{G}_m$-rep splits. For $\\mathbb{G}_a$ the action $t\\mapsto\\exp(tN)$ where $N=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ has only one eigenline (the kernel of $N$, $\\mathbb{C}\\cdot e_1$), and no $\\mathbb{G}_a$-complement to it — that's the obstruction to a Reynolds operator."
+            "widgetId": "w-gv-generators",
+            "title": "How many generators do we need?",
+            "hint": "choose $n$ and $b$; across: the exponent of $x$; up: the exponent of $y$; blue: an invariant monomial; yellow: one that is not a product of two others",
+            "figure": "generators",
+            "controls": "<div class=\"row\"><label for=\"gv-n\">$n$</label><input id=\"gv-n\" type=\"range\" min=\"2\" max=\"7\" step=\"1\" value=\"3\" aria-label=\"The number n\"><span id=\"gv-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gv-b\">$b$</label><input id=\"gv-b\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"gv-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-reductive"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why the splitting matters.</strong> Hilbert's finiteness proof projects a finite set of generators of an ideal in $R$ onto invariants via the Reynolds operator $R$, then shows the projected set generates $R^G_+$ as an ideal of $R^G$. Without $R$, the projection step is impossible — unipotent groups fail exactly because their orbits can't be averaged.</div>\n\n"
+          "html": "<p>There is also a bound. Emmy Noether proved in 1916: the invariants of a finite group with $n$ elements are generated by invariants of degree at most $n$.</p>\n<p>For infinite groups we need another way to take averages. A group of matrices is called <strong>reductive</strong> if, in characteristic $0$, each of its representations is a direct sum of irreducible ones. Then each representation is the sum of its invariant vectors and one other subrepresentation, and the projection to the first part replaces the average. Examples are $\\mathbb C^*$, $\\mathrm{GL}_n$, $\\mathrm{SL}_n$ and all finite groups. The group $\\mathbb C$ with addition is not reductive.</p>\n<div class=\"ok\"><strong>Theorem (Hilbert 1890).</strong> If a reductive group acts on an affine variety, the ring of invariants has finitely many generators.</div>\n<p><strong>The idea of the proof</strong> for a representation. Let $I$ be the ideal of all polynomials generated by the invariants of positive degree. By Hilbert's <a href=\"./algebra.html#ideals\">basis theorem</a> finitely many homogeneous invariants $f_1,\\dots,f_k$ generate it. An invariant $f$ of positive degree is $f=\\sum h_if_i$. The Reynolds operator gives $f=\\sum R(h_i)\\,f_i$. The invariants $R(h_i)$ have a smaller degree than $f$, and we go on with them.</p>\n<p>Hilbert proved this for $\\mathrm{SL}_n$. Masayoshi Nagata showed at the end of the 1950s that it is wrong for some groups that are not reductive.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#adjoint\">Adjoint representation and Killing form</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#git-quotient\">Geometric invariant theory</a> · GIT quotients and stability</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -177,7 +107,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#adjoint\">Adjoint representation and Killing form</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#git-quotient\">Geometric invariant theory</a> · Stable points and the GIT quotient</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -186,53 +136,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"git-quotient\">\n<h2>3. GIT quotients and stability</h2>\n\n<p>For an affine variety $X=\\Spec R$ with reductive $G$-action, Hilbert's theorem gives the <em>affine quotient</em></p>\n\n<p style=\"text-align:center\">$X/\\!/G\\;=\\;\\Spec R^G.$</p>\n\n<p>This works categorically — $\\Spec R^G$ is the categorical quotient in the category of affine schemes — but it identifies any two orbits whose closures meet. Two points $x,y\\in X$ map to the same point of $X/\\!/G$ iff $\\overline{G\\cdot x}\\cap\\overline{G\\cdot y}\\ne\\emptyset$, which is strictly weaker than \"lie in the same orbit\". A typical pathology: $\\mathbb{G}_m$ on $\\mathbb{A}^2$ with weights $(1,-1)$ has the hyperbola $xy=c$ as one orbit for each $c\\ne 0$, but the union of the two coordinate axes degenerates: the origin sits in the closure of every nonzero orbit, so all axis points collapse to one quotient point. The affine GIT quotient is $\\Spec k[xy]=\\mathbb{A}^1$.</p>\n\n<p>For projective $X$, GIT does something more interesting: it uses a <em>linearization</em> to filter which orbits enter the quotient.</p>\n\n<h3>Mumford's projective construction</h3>\n\n<p>Fix a $G$-equivariant ample line bundle $L$ on $X$ (a <em>linearization</em>). The graded ring of invariant sections is</p>\n\n<p style=\"text-align:center\">$R(X,L)^G\\;=\\;\\bigoplus_{n\\ge 0} H^0(X,L^{\\otimes n})^G,$</p>\n\n<p>a finitely generated graded $k$-algebra by Hilbert's theorem applied to each piece (and a graded analogue of the Reynolds projection). The <strong>GIT quotient</strong> is</p>\n\n<p style=\"text-align:center\">$X/\\!/_L G\\;=\\;\\operatorname{Proj}\\bigl(R(X,L)^G\\bigr).$</p>\n\n<p>Concretely: invariant sections separate the orbits they don't vanish on. A point $x$ is <strong>semistable</strong> ($x\\in X^{ss}(L)$) if some invariant section $s\\in H^0(X,L^{\\otimes n})^G$ has $s(x)\\ne 0$. The semistable locus $X^{ss}$ is an open subvariety, and the GIT quotient is the image of $X^{ss}$ in $\\operatorname{Proj}$.</p>\n\n<h3>Three flavours of stability</h3>\n\n<table class=\"plain\">\n<thead><tr><th>class</th><th>condition</th><th>contribution to quotient</th></tr></thead>\n<tbody>\n<tr><td>unstable</td><td>every invariant section vanishes at $x$</td><td>excluded</td></tr>\n<tr><td>strictly semistable</td><td>some invariant nonzero at $x$, but $\\overline{G\\cdot x}\\cap X^{ss}$ contains a smaller-dimensional orbit</td><td>identified with a polystable representative</td></tr>\n<tr><td>polystable</td><td>$\\overline{G\\cdot x}\\cap X^{ss}=G\\cdot x$ (orbit closed in $X^{ss}$)</td><td>one orbit = one quotient point</td></tr>\n<tr><td>stable</td><td>polystable with finite stabilizer</td><td>quotient is locally a manifold</td></tr>\n</tbody>\n</table>\n\n<p>The set $X^s\\subset X^{ss}$ of stable points is open. On $X^s$ the GIT quotient is a geometric quotient — $X^s\\to X^s/G$ is a principal $G$-bundle (étale-locally) and the fibres are exactly $G$-orbits. Off the stable locus, several orbits can collapse to a single quotient point.</p>\n\n"
+          "html": "<section id=\"git-quotient\">\n<h2>3. Which points must we leave out?</h2>\n<p>Now let $G$ act on $\\mathbb C^N$ by linear maps, and so on $\\mathbb P^{N-1}$. On a projective variety $X\\subset\\mathbb P^{N-1}$ we cannot use functions. We use homogeneous invariants in place of them. They have a common problem: at some points all of them are $0$. These points get no image.</p>\n<ul><li>A point is <strong>semistable</strong> if some invariant of positive degree is not $0$ there. Otherwise it is <strong>unstable</strong>.</li>\n<li>A semistable point is <strong>stable</strong> if its orbit is closed in the set of semistable points and only finitely many $g\\in G$ fix the point.</li></ul>\n<p>Let $\\mathbb C^*$ act on $\\mathbb P^3$ with the coordinates $a,b,c,d$ by <p style=\"text-align:center\">$\\displaystyle t\\cdot(a:b:c:d)=(t^{-2}a:\\;t^{-1}b:\\;c:\\;t\\,d) .$</p> The numbers $-2,-1,0,1$ are called <strong>weights</strong>. The products $c$, $bd$ and $ad^2$ generate all invariants.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "stable-planes",
           "params": {
-            "widgetId": "w-stability",
-            "title": "$\\mathrm{SL}_2$ on $(\\mathbb{P}^1)^4$: drag four points",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "stab-svg",
-                "viewBox": "0 0 720 340",
-                "width": 720,
-                "height": 340,
-                "titleText": "SL₂ stability for four points on ℙ¹"
-              },
-              {
-                "kind": "readout",
-                "id": "stab-out",
-                "content": "drag any of the four coloured points along the circle…"
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "stab-distinct",
-                    "label": "reset: 4 distinct"
-                  },
-                  {
-                    "id": "stab-double",
-                    "label": "2 coincide"
-                  },
-                  {
-                    "id": "stab-triple",
-                    "label": "3 coincide"
-                  },
-                  {
-                    "id": "stab-all",
-                    "label": "4 coincide"
-                  }
-                ]
-              }
-            ],
-            "hint": "drag the four marker points around $\\mathbb{P}^1$; the indicator turns yellow at the stability boundary",
-            "trailingExplainer": "Four ordered points $p_1,p_2,p_3,p_4\\in\\mathbb{P}^1$ under the diagonal $\\mathrm{SL}_2$ action: the GIT quotient is $\\mathbb{P}^1$ parametrised by the cross-ratio. <strong>Stable</strong> = no point coincides with $\\ge 2$ others (= no point of multiplicity $\\ge 2$). <strong>Strictly semistable</strong> = exactly two coincide (cross-ratio $0$, $1$, or $\\infty$). <strong>Unstable</strong> = three or four coincide. The threshold \"multiplicity $>n/2$\" generalises: for $n$ points on $\\mathbb{P}^1$, semistable iff no point repeats more than $n/2$ times, stable iff no point repeats $\\ge n/2$ times.",
-            "bodyScript": "  const svg=$('#stab-svg'), out=$('#stab-out');\n  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls\n  const W=720, H=340;\n  const cx=200, cy=160, r=120;\n  // four points parametrised by angle (radians)\n  let pts=[ 0.3, 1.4, 2.7, 4.5 ];\n  const colors=['var(--pink)','var(--cyan)','var(--yellow)','var(--green)'];\n  let dragIdx=-1;\n  function angleFromXY(x,y){\n    return Math.atan2(y-cy, x-cx);\n  }\n  function multiplicities(){\n    // group nearby angles; tolerance 0.06 rad ≈ 3.4°\n    const used=new Array(4).fill(false);\n    const groups=[];\n    for(let i=0;i<4;i++){\n      if(used[i]) continue;\n      const grp=[i]; used[i]=true;\n      for(let j=i+1;j<4;j++){\n        if(used[j]) continue;\n        const d=Math.abs(((pts[i]-pts[j])%(2*Math.PI)+3*Math.PI)%(2*Math.PI) - Math.PI) - Math.PI;\n        const dd = Math.min(Math.abs(pts[i]-pts[j]), 2*Math.PI-Math.abs(pts[i]-pts[j]));\n        if(dd<0.06){ grp.push(j); used[j]=true; }\n      }\n      groups.push(grp);\n    }\n    return groups; // list of indices grouped\n  }\n  function classify(){\n    const groups=multiplicities();\n    const sizes=groups.map(g=>g.length).sort((a,b)=>b-a);\n    const maxMult=sizes[0];\n    if(maxMult>=3) return 'unstable';\n    if(maxMult===2) return 'strictly semistable';\n    return 'stable';\n  }\n  function crossRatio(){\n    // Use stereographic projection from north pole to ℝ̂, then cross-ratio.\n    function stereo(theta){\n      // map circle parameter to real number on ℝ via t = tan(θ/2 - π/4) or similar\n      // simpler: use t = tan(θ/2), avoiding singular at π\n      const a = theta - 0.000001; // small offset\n      return Math.tan(a/2);\n    }\n    const t=[stereo(pts[0]),stereo(pts[1]),stereo(pts[2]),stereo(pts[3])];\n    // λ = ((t1-t3)(t2-t4))/((t1-t4)(t2-t3))\n    const num = (t[0]-t[2])*(t[1]-t[3]);\n    const den = (t[0]-t[3])*(t[1]-t[2]);\n    if(Math.abs(den)<1e-6) return Infinity;\n    return num/den;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // circle\n    svg.appendChild(SVG('circle',{cx,cy,r, fill:'none', stroke:'var(--mute)','stroke-width':1}));\n    // label ℙ¹\n    const tl=SVG('text',{x:cx,y:cy-r-12,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    tl.textContent='ℙ¹ (drag points along the circle)'; svg.appendChild(tl);\n    // group indicator rings (shows which points coincide)\n    const groups=multiplicities();\n    for(const grp of groups){\n      if(grp.length>=2){\n        const thetaMid = pts[grp[0]];\n        const gx=cx + (r+10)*Math.cos(thetaMid), gy=cy + (r+10)*Math.sin(thetaMid);\n        svg.appendChild(SVG('circle',{cx:gx,cy:gy,r:18, fill:'none', stroke:'var(--orange)','stroke-width':2,opacity:0.6}));\n        const lab=SVG('text',{x:gx, y:gy-22,'text-anchor':'middle','font-size':10,fill:'var(--orange)','font-style':'italic'});\n        lab.textContent='×'+grp.length; svg.appendChild(lab);\n      }\n    }\n    // points\n    for(let i=0;i<4;i++){\n      const px=cx + r*Math.cos(pts[i]), py=cy + r*Math.sin(pts[i]);\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:8, fill:colors[i], stroke:'var(--ink)','stroke-width':1.5,'data-idx':i, style:'cursor:grab'}));\n      const lab=SVG('text',{x:px, y:py-12,'text-anchor':'middle','font-size':11,fill:colors[i],'font-weight':600});\n      lab.textContent='p'+(i+1); svg.appendChild(lab);\n    }\n    // status box\n    const stat=classify();\n    const statusColor = stat==='stable'?'var(--green)':stat==='strictly semistable'?'var(--yellow)':'var(--pink)';\n    const statBg = 'color-mix(in srgb, ' + statusColor + ' 12%, transparent)';\n    svg.appendChild(SVG('rect',{x:380,y:80,width:320,height:170,rx:8,fill:statBg,stroke:statusColor,'stroke-width':1.5}));\n    const stt=SVG('text',{x:540,y:115,'text-anchor':'middle','font-size':16,fill:statusColor,'font-weight':700});\n    stt.textContent=stat.toUpperCase(); svg.appendChild(stt);\n    const lr=crossRatio();\n    const lrs = (isFinite(lr) && Math.abs(lr)<1000) ? lr.toFixed(3) : (lr===Infinity?'∞':lr.toFixed(0));\n    const t1=SVG('text',{x:540,y:145,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n    t1.textContent='cross-ratio λ = ' + lrs; svg.appendChild(t1);\n    const sizes=multiplicities().map(g=>g.length).sort((a,b)=>b-a);\n    const sigStr = sizes.join('+');\n    const t2=SVG('text',{x:540,y:165,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t2.textContent='multiplicity signature: ' + sigStr + ' (max ' + sizes[0] + ')'; svg.appendChild(t2);\n    // legend\n    let legendY=190;\n    const explain = stat==='stable'\n      ? '✓ no point of multiplicity ≥ 2\\n✓ stabiliser is finite (in fact trivial generically)\\n✓ contributes one orbit = one quotient point'\n      : stat==='strictly semistable'\n        ? '⚠ exactly two coincide\\n⚠ orbit closure absorbs the unstable boundary\\n⚠ identified with polystable representative'\n        : '✗ a point has multiplicity ≥ 3\\n✗ a 1-PS fixing that point drives the configuration to it\\n✗ excluded from the quotient (no invariant section nonzero)';\n    for(const line of explain.split('\\n')){\n      const t=SVG('text',{x:400,y:legendY,'font-size':11,fill:'var(--mute)'});\n      t.textContent=line; svg.appendChild(t);\n      legendY += 16;\n    }\n\n    // text legend below circle\n    const ll=SVG('text',{x:cx, y:H-12,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    ll.textContent='SL₂ orbits parametrised by the cross-ratio λ ∈ ℙ¹ \\\\ {0,1,∞}';\n    svg.appendChild(ll);\n    // status text\n    out.textContent =\n      'configuration: ' + sizes.join(' + ') + ' (sum = 4)\\n' +\n      'stability class: ' + stat + '\\n' +\n      'cross-ratio λ = ' + lrs + '   (the GIT quotient is the λ-line)\\n' +\n      'Hilbert–Mumford test: a 1-PS λ(t) = diag(t,t⁻¹) drives the configuration to the point of highest multiplicity; weight = (multiplicity − 4/2) ⟹ unstable iff max mult > 2.';\n  }\n  // events\n  svg.addEventListener('pointerdown', e=>{\n    const rect=svg.getBoundingClientRect();\n    const sx=(e.clientX-rect.left)/rect.width*W, sy=(e.clientY-rect.top)/rect.height*H;\n    // find nearest point within tolerance\n    let best=-1, bd=20;\n    for(let i=0;i<4;i++){\n      const px=cx+r*Math.cos(pts[i]), py=cy+r*Math.sin(pts[i]);\n      const d=Math.hypot(sx-px, sy-py);\n      if(d<bd){ bd=d; best=i; }\n    }\n    if(best>=0){ dragIdx=best; svg.setPointerCapture(e.pointerId); }\n  });\n  svg.addEventListener('pointermove', e=>{\n    if(dragIdx<0) return;\n    const rect=svg.getBoundingClientRect();\n    const sx=(e.clientX-rect.left)/rect.width*W, sy=(e.clientY-rect.top)/rect.height*H;\n    pts[dragIdx] = angleFromXY(sx,sy);\n    render();\n  });\n  svg.addEventListener('pointerup', e=>{ if(dragIdx>=0){ svg.releasePointerCapture(e.pointerId); dragIdx=-1; } });\n  svg.addEventListener('pointercancel', ()=>{ dragIdx=-1; });\n  $('#stab-distinct').addEventListener('click',()=>{ pts=[0.3,1.4,2.7,4.5]; render(); });\n  $('#stab-double').addEventListener('click',()=>{ pts=[0.3,0.3,2.7,4.5]; render(); });\n  $('#stab-triple').addEventListener('click',()=>{ pts=[0.3,0.3,0.3,4.5]; render(); });\n  $('#stab-all').addEventListener('click',()=>{ pts=[0.3,0.3,0.3,0.3]; render(); });\n  render();"
+            "widgetId": "w-gv-stable",
+            "title": "Which points are stable?",
+            "hint": "press a letter to make this coordinate $0$ or not $0$; filled: not $0$; the blue bar spans the weights that occur",
+            "figure": "stable",
+            "controls": "<div class=\"row\" id=\"gv-c\" role=\"group\" aria-label=\"Switch a coordinate\"><span class=\"small\">switch</span><button type=\"button\" data-v=\"a\">$a$</button><button type=\"button\" data-v=\"b\">$b$</button><button type=\"button\" data-v=\"c\">$c$</button><button type=\"button\" data-v=\"d\">$d$</button></div>"
           }
         },
         {
@@ -240,20 +158,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-stability"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Mumford 1965).</strong> Let $G$ be reductive. The semistable points have a projective quotient $X/\\!/G$, whose coordinate ring is the ring of invariants. On the open subset of stable points each point of the quotient is exactly one orbit.</div>\n<p>Two semistable points have the same image exactly if the closures of their orbits meet in the set of semistable points. So here all points with $c\\ne0$ and $bd=ad^2=0$ have the same image.</p>\n<p>The definition depends on more than the action on $X$. We may multiply the action on $\\mathbb C^N$ by a power of $t$. The points of $\\mathbb P^{N-1}$ do not notice this, but all weights are shifted. Such a choice is called a <strong>linearization</strong>. In section 6 we change it.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Configuration ≠ moduli unless stable.</strong> The classical moduli of ordered 4-tuples on $\\mathbb{P}^1$ modulo $\\mathrm{SL}_2$ is the cross-ratio $\\lambda\\in\\mathbb{P}^1\\setminus\\{0,1,\\infty\\}$. GIT compactifies by adding back the three special values — points where exactly two of the four coincide — and discards \"three or more coincide\" as unstable. The GIT quotient is exactly $\\mathbb{P}^1$, with $\\{0,1,\\infty\\}$ representing the strictly semistable boundary.</div>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./schemes.html#projective-scheme\">Projective schemes and Proj</a></li>\n    <li><a href=\"./stacks.html#quotient\">Quotient stack [X/G]</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#kempf-ness\">Geometric invariant theory</a> · Kempf–Ness and symplectic reduction</div>\n    <div><a href=\"./geometric-invariant-theory.html#moduli-applications\">Geometric invariant theory</a> · Moduli applications: $M_g$, quivers, $\\mathrm{Bun}_G$</div>\n    <div><a href=\"./geometric-invariant-theory.html#hilbert-mumford\">Geometric invariant theory</a> · The Hilbert–Mumford numerical criterion</div>\n    <div><a href=\"./geometric-invariant-theory.html#vgit\">Geometric invariant theory</a> · Variation of GIT and wall-crossing</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -261,7 +171,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./schemes.html#projective-scheme\">Projective schemes and Proj</a></li>\n    <li><a href=\"./stacks.html#quotient\">Quotient stacks $[X/G]$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#moduli-applications\">Geometric invariant theory</a> · Moduli spaces as quotients</div>\n    <div><a href=\"./geometric-invariant-theory.html#hilbert-mumford\">Geometric invariant theory</a> · The criterion of Hilbert and Mumford</div>\n    <div><a href=\"./geometric-invariant-theory.html#kempf-ness\">Geometric invariant theory</a> · The theorem of Kempf and Ness</div>\n    <div><a href=\"./geometric-invariant-theory.html#vgit\">Geometric invariant theory</a> · Walls between GIT quotients</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -270,55 +200,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hilbert-mumford\">\n<h2>4. The Hilbert–Mumford numerical criterion</h2>\n\n<p>Testing stability from the definition — \"does <em>some</em> invariant section avoid $x$?\" — is impractical: invariant rings are huge and rarely have an explicit generating set. Mumford's 1965 numerical criterion reduces the test to a one-parameter check.</p>\n\n<p>A <strong>1-parameter subgroup</strong> (1-PS) is a homomorphism $\\lambda\\colon\\mathbb{G}_m\\to G$. For a reductive group, every 1-PS is conjugate to one landing in a maximal torus, so the test parameter is essentially a tuple of integers (the weights of the 1-PS on a maximal torus). For each 1-PS, the action of $\\lambda(t)$ on the ambient representation $V=H^0(X,L)^\\vee$ decomposes into weight spaces:</p>\n\n<p style=\"text-align:center\">$V\\;=\\;\\bigoplus_w V_w,\\qquad \\lambda(t)\\cdot v_w\\;=\\;t^w v_w.$</p>\n\n<p>Write $x=\\sum_w x_w$ with $x_w\\in V_w$, and define the <strong>Hilbert–Mumford weight</strong></p>\n\n<p style=\"text-align:center\">$\\mu(x,\\lambda)\\;=\\;\\min\\{w\\,:\\,x_w\\ne 0\\}.$</p>\n\n<p>This is the smallest weight at which $x$ has a nonzero component, equivalently the order of vanishing of $\\lambda(t)\\cdot x$ at $t=0$ measured by $L$.</p>\n\n<h3>The criterion</h3>\n\n<p>A point $x\\in X$ is <strong>GIT-semistable</strong> for $L$ iff $\\mu(x,\\lambda)\\le 0$ for every nontrivial 1-PS $\\lambda$, and <strong>stable</strong> iff $\\mu(x,\\lambda)<0$ for every nontrivial $\\lambda$.</p>\n\n<p>The intuition is clean. If $\\mu(x,\\lambda)>0$ for some $\\lambda$, then $\\lim_{t\\to 0}\\lambda(t)\\cdot x$ exists in $V$ and lies in the lower weight subspace — that limit is $G$-fixed (or fixed by a smaller torus) and any invariant section vanishes there, hence also at $x$ by continuity along the orbit. Conversely, if every 1-PS gives $\\mu\\le 0$, the orbit closure stays away from the \"vanishing direction\" of every invariant section, so some section survives.</p>\n\n<h3>Worked example: binary $n$-forms</h3>\n\n<p>Take $V=k[x,y]_n$, the binary forms of degree $n$, with $\\mathrm{SL}_2$ acting by change of variables. The natural 1-PS $\\lambda(t)=\\operatorname{diag}(t,t^{-1})$ acts on the monomial $x^iy^{n-i}$ by $\\lambda(t)\\cdot x^iy^{n-i}=t^i\\cdot t^{-(n-i)}\\cdot x^iy^{n-i}=t^{2i-n}\\cdot x^iy^{n-i}$. So:</p>\n\n<p style=\"text-align:center\">$\\text{weight of }a_i x^iy^{n-i}\\;=\\;2i-n.$</p>\n\n<p>Write $f(x,y)=\\sum a_i x^iy^{n-i}$ with $a_i\\ne 0$ for some set $S\\subset\\{0,1,\\ldots,n\\}$; then $\\mu(f,\\lambda)=\\min_{i\\in S}(2i-n)$. Iterating over all 1-PSs conjugate to this one (i.e.\\ all choices of basis pinning the root) gives: $f$ is <strong>semistable</strong> iff <em>no root of $f$ has multiplicity $> n/2$</em>; <strong>stable</strong> iff no root has multiplicity $\\ge n/2$. The walls are exactly the configurations with a root of multiplicity exactly $n/2$.</p>\n\n"
+          "html": "<section id=\"hilbert-mumford\">\n<h2>4. A test with arrows</h2>\n<p>It is hard to find all invariants. Can we see without them if a point is stable? In the last figure only the signs of the weights were important. David Hilbert and Mumford found that this is always enough.</p>\n<p>Let first $G=(\\mathbb C^*)^2$ act on $\\mathbb C^N$. Each coordinate has a weight in the plane: the weight $(m,n)$ means that $(s,t)$ multiplies this coordinate by $s^mt^n$. We choose an arrow $\\lambda=(p,q)$ with whole numbers and set $s=\\tau^p$, $t=\\tau^q$. Then the coordinate with the weight $w$ is multiplied by $\\tau^{w\\cdot\\lambda}$. If $w\\cdot\\lambda\\gt0$ for all coordinates that are not $0$, the vector goes to $0$ for $\\tau\\to0$. So all homogeneous invariants are $0$ there, and the point is unstable.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "stable-planes",
           "params": {
-            "widgetId": "w-hm",
-            "title": "Hilbert–Mumford weight on binary forms",
-            "layout": [
-              {
-                "kind": "row",
-                "label": "degree $n$:",
-                "buttons": [
-                  {
-                    "id": "hm-n2",
-                    "className": "active",
-                    "label": "$n=2$"
-                  },
-                  {
-                    "id": "hm-n3",
-                    "label": "$n=3$"
-                  },
-                  {
-                    "id": "hm-n4",
-                    "label": "$n=4$"
-                  },
-                  {
-                    "id": "hm-n6",
-                    "label": "$n=6$"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "hm-svg",
-                "viewBox": "0 0 720 280",
-                "width": 720,
-                "height": 280,
-                "titleText": "Hilbert–Mumford weight on a binary n-form"
-              },
-              {
-                "kind": "readout",
-                "id": "hm-out",
-                "content": "click monomials to toggle them on/off…"
-              }
-            ],
-            "hint": "choose a binary $n$-form by selecting which monomials appear; watch $\\mu(f,\\lambda)$",
-            "trailingExplainer": "Each box shows monomial $x^iy^{n-i}$ with weight $2i-n$ under $\\lambda(t)=\\operatorname{diag}(t,t^{-1})$. <strong>Click to toggle</strong> a monomial in your form $f$; the leftmost selected weight is $\\mu(f,\\lambda)$. Below: the indicator turns green ($\\mu<0$ — stable), yellow ($\\mu=0$ — semistable boundary), or pink ($\\mu>0$ — unstable for this 1-PS).",
-            "bodyScript": "  const svg=$('#hm-svg'), out=$('#hm-out');\n  const W=720, H=280;\n  const bs={2:$('#hm-n2'), 3:$('#hm-n3'), 4:$('#hm-n4'), 6:$('#hm-n6')};\n  let n=2;\n  let active=new Set();\n  function init(){\n    active=new Set();\n    // start with a generic form: alternate monomials on\n    for(let i=0;i<=n;i++) active.add(i);\n  }\n  function muVal(){\n    let mu=Infinity;\n    for(const i of active){\n      const w = 2*i - n;\n      if(w<mu) mu=w;\n    }\n    return mu;\n  }\n  function maxMu(){\n    // The HM weight after conjugation is the symmetric counterpart:\n    // worst over all conjugates is max(min set, n - min(n - set elements)) ... but for diagonal alone, the swap λ⁻¹ gives weight -(2i-n) = n-2i,\n    // so worst weight is max over both diagonals.\n    let mu1=Infinity, mu2=Infinity;\n    for(const i of active){\n      mu1 = Math.min(mu1, 2*i - n);\n      mu2 = Math.min(mu2, n - 2*i);\n    }\n    return Math.max(mu1, mu2);\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cellW = Math.min(80, (W-80)/(n+1));\n    const x0 = (W - cellW*(n+1))/2;\n    const yRow = 80;\n    for(let i=0;i<=n;i++){\n      const w = 2*i - n;\n      const cx = x0 + i*cellW + cellW/2;\n      const on = active.has(i);\n      const fillCol = on ? (w<0?'color-mix(in srgb, var(--green) 35%, transparent)':w>0?'color-mix(in srgb, var(--pink) 35%, transparent)':'color-mix(in srgb, var(--yellow) 35%, transparent)')\n                         : 'transparent';\n      const strokeCol = on ? (w<0?'var(--green)':w>0?'var(--pink)':'var(--yellow)') : 'var(--line)';\n      svg.appendChild(SVG('rect',{\n        x: cx-cellW/2+4, y: yRow-30, width: cellW-8, height: 60, rx:6,\n        fill: fillCol, stroke: strokeCol, 'stroke-width': on?1.6:1, 'data-i':i, style:'cursor:pointer'\n      }));\n      // monomial label\n      const mn=SVG('text',{x:cx, y:yRow-6,'text-anchor':'middle','font-size':13,fill: on?'var(--ink)':'var(--mute)'});\n      mn.textContent = i===0?'y^'+n : (n-i===0?'x^'+n : (i===n?'x^'+n:'x^'+i+' y^'+(n-i)));\n      svg.appendChild(mn);\n      // weight label\n      const wt=SVG('text',{x:cx, y:yRow+18,'text-anchor':'middle','font-size':12,fill: on?'var(--ink)':'var(--mute)'});\n      wt.textContent = 'w = ' + (w>=0?'+'+w:w);\n      svg.appendChild(wt);\n    }\n    // axis text below\n    const axisY = yRow + 50;\n    svg.appendChild(SVG('line',{x1:x0, y1:axisY, x2:x0+cellW*(n+1), y2:axisY, stroke:'var(--mute)','stroke-width':0.5}));\n    const ax=SVG('text',{x:W/2, y:axisY+18,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    ax.textContent='weights under λ(t) = diag(t, t⁻¹) on binary form of degree n=' + n;\n    svg.appendChild(ax);\n    // status panel\n    const mu = active.size===0 ? Infinity : muVal();\n    const muW = active.size===0 ? Infinity : maxMu();\n    const stat = active.size===0 ? 'empty (f=0 — exclude)'\n                : muW<0 ? 'STABLE for this 1-PS (and its swap)'\n                : muW===0 ? 'semistable boundary (μ = 0 for some 1-PS)'\n                : 'UNSTABLE: a 1-PS drives f → 0';\n    const statColor = active.size===0?'var(--mute)':muW<0?'var(--green)':muW===0?'var(--yellow)':'var(--pink)';\n    const sbg = 'color-mix(in srgb, ' + statColor + ' 12%, transparent)';\n    svg.appendChild(SVG('rect',{x:30, y:axisY+40, width:W-60, height:50, rx:8, fill:sbg, stroke:statColor,'stroke-width':1.2}));\n    const lbl=SVG('text',{x:W/2, y:axisY+62,'text-anchor':'middle','font-size':13,fill:statColor,'font-weight':700});\n    lbl.textContent=stat;\n    svg.appendChild(lbl);\n    const lblm=SVG('text',{x:W/2, y:axisY+82,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n    lblm.textContent = active.size>0 ?\n      ('μ(f, λ) = ' + mu + '   μ(f, λ⁻¹) = ' + (active.size===0?'-':(active.size>0 ? -Math.max(...[...active].map(i=>2*i-n)) : 0)) + '   worst weight = ' + muW)\n      : 'turn on some monomials';\n    svg.appendChild(lblm);\n\n    out.textContent =\n      'n = ' + n + ',  selected monomials: { ' + [...active].map(i=>'x^'+i+'y^'+(n-i)).join(', ') + ' }\\n' +\n      'weights present: { ' + [...active].map(i=>2*i-n).sort((a,b)=>a-b).join(', ') + ' }\\n' +\n      'min weight (μ for λ): ' + (active.size?mu:'—') + '\\n' +\n      'worst weight (over the swap λ⁻¹ too): ' + (active.size?muW:'—') + '\\n' +\n      'verdict: ' + stat;\n  }\n  // wiring\n  svg.addEventListener('click', e=>{\n    const idx = e.target.getAttribute('data-i');\n    if(idx===null) return;\n    const i=+idx;\n    if(active.has(i)) active.delete(i); else active.add(i);\n    render();\n  });\n  function setN(v){\n    n=v; init();\n    for(const k of Object.keys(bs)) bs[k].classList.toggle('active', +k===n);\n    render();\n  }\n  bs[2].addEventListener('click',()=>setN(2));\n  bs[3].addEventListener('click',()=>setN(3));\n  bs[4].addEventListener('click',()=>setN(4));\n  bs[6].addEventListener('click',()=>setN(6));\n  setN(2);"
+            "widgetId": "w-gv-hull",
+            "title": "Can an arrow prove that a point is unstable?",
+            "hint": "press a letter to make the coordinate with this weight $0$ or not $0$, and turn the arrow $\\lambda$; yellow: the arrow; green: weights with $w\\cdot\\lambda\\gt0$; pink: the other weights that occur; blue: the hull of the weights that occur",
+            "figure": "hull",
+            "controls": "<div class=\"row\" id=\"gv-w\" role=\"group\" aria-label=\"Switch a coordinate\"><span class=\"small\">switch</span><button type=\"button\" data-v=\"A\">$A$</button><button type=\"button\" data-v=\"B\">$B$</button><button type=\"button\" data-v=\"C\">$C$</button><button type=\"button\" data-v=\"D\">$D$</button><button type=\"button\" data-v=\"E\">$E$</button></div><div class=\"row\"><label for=\"gv-t\">$\\lambda$</label><input id=\"gv-t\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"0\" aria-label=\"The direction of the arrow\"><span id=\"gv-t-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -326,12 +222,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-hm"
+          "type": "raw",
+          "html": "<p>If $0$ lies outside the hull, a line separates it from the hull, and this gives an arrow. If $0$ lies in the hull, then $0=\\sum k_iw_i$ with whole numbers $k_i\\ge0$ that are not all $0$. So the product of the $x_i^{k_i}$ is an invariant that is not $0$. For a torus this proves the criterion.</p>\n<div class=\"ok\"><strong>Criterion of Hilbert and Mumford.</strong> Let $G$ be reductive. A point is unstable exactly if some homomorphism $\\lambda:\\mathbb C^*\\to G$ has only positive weights on the coordinates of the point that are not $0$. It is stable exactly if each $\\lambda\\ne1$ has a positive and a negative one.</div>\n<p>For a group like $\\mathrm{SL}_2$ we must test all $\\lambda$, also those that are diagonal only in another basis.</p>\n<p><strong>Example.</strong> $\\mathrm{SL}_2$ acts on homogeneous polynomials $f(x,y)$ of degree $n$. Such an $f$ has $n$ zeros on $\\mathbb P^1$. Let $\\lambda(\\tau)$ multiply $x$ by $\\tau$ and $y$ by $\\tau^{-1}$. Then $x^iy^{n-i}$ has the weight $2i-n$. All these weights are positive exactly if $x^i$ divides $f$ for some $i\\gt\\frac n2$. So $f$ is unstable exactly if more than half of its zeros lie together. It is stable exactly if fewer than half of them do.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>The criterion as a slope.</strong> $\\mu(x,\\lambda)$ is the negative of the leading-order vanishing of $\\lambda(t)\\cdot x$ at $t=0$. The 1-PS $\\lambda$ \"destabilises\" $x$ iff its action drives $x$ to a $G$-fixed limit while invariant sections vanish there. The criterion is a tropical / valuation-theoretic statement: stability is dictated by Newton polytopes (the set of weights at which $x$ has support).</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -339,7 +235,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -348,49 +248,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kempf-ness\">\n<h2>5. Kempf–Ness and symplectic reduction</h2>\n\n<p>Atiyah, Bott, Guillemin and Sternberg observed in the late 1970s that GIT has a symplectic twin. The starting data: a compact connected Lie group $K$ acts on a Kähler manifold $X$ preserving the <a href=\"./symplectic-manifolds.html#form\" data-auto-inline-link=\"1\" data-concept-id=\"sm-symplectic-form\" data-blurb=\"A symplectic form $\\omega$ is a closed two-form for which no vector except $0$ is invisible. It adds signed areas in the planes $(q_i,p_i)$. The dimension must be even, and $\\omega^n$ is a volume form.\">symplectic form</a> $\\omega$; let $G_\\mathbb{C}=K_\\mathbb{C}$ be the complexification.</p>\n\n<p>A <strong>moment map</strong> $\\mu\\colon X\\to\\mathfrak{k}^*$ is a $K$-equivariant map such that for every $\\xi\\in\\mathfrak{k}$, the function $\\langle\\mu,\\xi\\rangle\\colon X\\to\\mathbb{R}$ is a Hamiltonian for the vector field $\\xi_X$ induced by $\\xi$. When it exists, the moment map encodes the $K$-action as a Hamiltonian flow on $X$. The <strong>Marsden–Weinstein reduction</strong> at level $0$ is</p>\n\n<p style=\"text-align:center\">$X/\\!/K\\;:=\\;\\mu^{-1}(0)/K.$</p>\n\n<p>Generically this is a smooth Kähler manifold of dimension $\\dim X - 2\\dim K$ (twice the loss because each Hamiltonian eats one symplectic direction and the quotient eats another).</p>\n\n<h3>The Kempf–Ness theorem (1979)</h3>\n\n<p>Let $X\\subset\\mathbb{P}^N$ be a smooth projective variety with a linear action of a reductive group $G_\\mathbb{C}$ (so $K\\subset G_\\mathbb{C}$ acts on $X$ preserving the Fubini–Study Kähler form). Then:</p>\n\n<ol>\n<li>A point $x\\in X$ is <strong>polystable</strong> iff $\\overline{G_\\mathbb{C}\\cdot x}$ contains a zero of $\\mu$.</li>\n<li>If $x$ is polystable, the set $\\mu^{-1}(0)\\cap(G_\\mathbb{C}\\cdot x)$ is a single $K$-orbit (so the moment-map zero is unique up to compact symmetry).</li>\n<li>The GIT quotient coincides with the symplectic reduction:</li>\n</ol>\n\n<p style=\"text-align:center\">$X/\\!/_{L}G_\\mathbb{C}\\;\\cong\\;\\mu^{-1}(0)/K.$</p>\n\n<p>The proof flows through the <em>Kempf–Ness function</em> $\\Phi_x(g)=\\log\\|g\\cdot \\tilde x\\|^2$ on $G_\\mathbb{C}/K$, where $\\tilde x\\in V\\setminus 0$ is any lift. $\\Phi_x$ is strictly convex along geodesics, and its critical points project to the zeros of $\\mu$ on the $G_\\mathbb{C}$-orbit. Polystability is exactly \"$\\Phi_x$ achieves its minimum\"; instability is \"$\\Phi_x$ has no minimum on the orbit\", which happens precisely when the orbit closure contains $0$.</p>\n\n"
+          "html": "<section id=\"kempf-ness\">\n<h2>5. The shortest vector</h2>\n<p>Here is a completely different description. We use lengths in $\\mathbb C^N$. Take a vector and go through its orbit. Is there a shortest vector?</p>\n<p>We use the first example again: $t\\cdot(x,y)=(t\\,x,t^{-1}y)$. Only $|t|$ changes the length, so let $t\\gt0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "stable-planes",
           "params": {
-            "widgetId": "w-kn",
-            "title": "Kempf–Ness: $\\mathbb{C}^\\times$ on $\\mathbb{C}^2$ — moment map and the level-1 quotient $\\mathbb{P}^1$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "kn-svg",
-                "viewBox": "0 0 720 320",
-                "width": 720,
-                "height": 320,
-                "titleText": "Kempf–Ness for the C× action on C² (level 1)"
-              },
-              {
-                "kind": "readout",
-                "id": "kn-out",
-                "content": "drag the point in the disk on the left…"
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "kn-stable",
-                    "label": "stable: |v|=1 (polystable)"
-                  },
-                  {
-                    "id": "kn-zero",
-                    "label": "unstable: v→0"
-                  },
-                  {
-                    "id": "kn-large",
-                    "label": "drive away: |v|>>1"
-                  }
-                ]
-              }
-            ],
-            "hint": "drag the point in $\\mathbb{C}^2$ (left); watch the moment-map value (right) hit zero on the unit sphere",
-            "trailingExplainer": "$\\mathbb{C}^\\times$ acts on $\\mathbb{C}^2$ by scalar multiplication (the complexification of the diagonal $\\mathrm{U}(1)$). The moment map is $\\mu(v)=\\tfrac{1}{2}(|v|^2-1)$ for the level-shifted choice; the zero locus is the unit sphere $|v|=1$. Polystable orbits ($v\\ne 0$) all meet $\\mu^{-1}(0)$ in a unique $\\mathrm{U}(1)$-orbit (a circle), and the GIT quotient $\\mathbb{C}^2/\\!/_1\\mathbb{C}^\\times = \\mu^{-1}(0)/\\mathrm{U}(1) = \\mathbb{P}^1$. The unstable orbit ($v=0$) is the origin alone; the moment-map condition throws it away.",
-            "bodyScript": "  const svg=$('#kn-svg'), out=$('#kn-out');\n  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls\n  const W=720, H=320;\n  // left panel: ℂ² visualized as a real plane (cross-section); right panel: moment-map value along the radial orbit\n  const cxL=180, cyL=160, scaleL=80;\n  const cxR=520, cyR=160;\n  let v=[1.2, 0.6]; // current point in real cross-section\n  let dragging=false;\n  // |v| ≤ 1.75 keeps the orbit circle (radius 80|v|) inside the 320-high frame.\n  function clampV(p){ const r=Math.hypot(p[0],p[1]), m=1.75; return r>m ? [p[0]*m/r, p[1]*m/r] : p; }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // left panel: unit circle (zero of moment map) + radial lines\n    svg.appendChild(SVG('circle',{cx:cxL,cy:cyL,r:scaleL,fill:'color-mix(in srgb, var(--cyan) 10%, transparent)',stroke:'var(--cyan)','stroke-width':1.5}));\n    const tl=SVG('text',{x:cxL,y:cyL-scaleL-12,'text-anchor':'middle','font-size':12,fill:'var(--cyan)'});\n    tl.textContent='|v| = 1   (moment-map zero, μ⁻¹(0))'; svg.appendChild(tl);\n    // axes\n    svg.appendChild(SVG('line',{x1:cxL-scaleL-30,y1:cyL,x2:cxL+scaleL+30,y2:cyL,stroke:'var(--mute)','stroke-width':0.5}));\n    svg.appendChild(SVG('line',{x1:cxL,y1:cyL-scaleL-30,x2:cxL,y2:cyL+scaleL+30,stroke:'var(--mute)','stroke-width':0.5}));\n    // origin\n    svg.appendChild(SVG('circle',{cx:cxL,cy:cyL,r:3,fill:'var(--pink)'}));\n    const olab=SVG('text',{x:cxL+5,y:cyL-5,'font-size':10,fill:'var(--pink)'}); olab.textContent='0 (unstable)'; svg.appendChild(olab);\n    // orbit through v: the SU(2)-orbit through v in real cross-section is the circle of radius |v|\n    const rv=Math.hypot(v[0],v[1]);\n    svg.appendChild(SVG('circle',{cx:cxL,cy:cyL,r:rv*scaleL,fill:'none',stroke:'var(--yellow)','stroke-width':1.2,'stroke-dasharray':'4 3',opacity:0.7}));\n    const obl=SVG('text',{x:cxL+rv*scaleL+4,y:cyL,'font-size':10,fill:'var(--yellow)'}); obl.textContent='C×-orbit (|v|='+rv.toFixed(2)+')'; svg.appendChild(obl);\n    // current v\n    const vx=cxL+v[0]*scaleL, vy=cyL-v[1]*scaleL;\n    svg.appendChild(SVG('circle',{cx:vx,cy:vy,r:7,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.5,style:'cursor:grab'}));\n    const vl=SVG('text',{x:vx+9,y:vy-9,'font-size':11,fill:'var(--ink)'}); vl.textContent='v'; svg.appendChild(vl);\n\n    // right panel: moment-map level on the radial flow\n    const x0=cxR-130, x1=cxR+130;\n    svg.appendChild(SVG('line',{x1:x0,y1:cyR,x2:x1,y2:cyR,stroke:'var(--mute)','stroke-width':0.5}));\n    const tr=SVG('text',{x:cxR,y:60,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    tr.textContent='moment-map norm-square along orbit'; svg.appendChild(tr);\n    // plot Φ(s) = |s·v|² with s ∈ ℝ — but the actual function is along the COMPLEXIFIED flow, so along log s.\n    // simpler: plot |v|² function as fnA(r) = (r²−1)² which is the |μ|² with μ=½(|v|²−1)\n    function phi(r){ return (r*r-1)*(r*r-1)/4; } // |μ|² as a function of |v|=r\n    let pmin=Infinity, pmax=0;\n    for(let k=0;k<=200;k++){\n      const r=2.5*k/200;\n      pmin=Math.min(pmin,phi(r)); pmax=Math.max(pmax,phi(r));\n    }\n    const yScale = 130/Math.max(pmax,0.1);\n    const xMap = r => x0+(x1-x0)*r/2.5;\n    const yMap = p => cyR + 30 - p*yScale;\n    let path=[];\n    for(let k=0;k<=200;k++){\n      const r=2.5*k/200;\n      const p=phi(r);\n      path.push((path.length?'L':'M')+xMap(r).toFixed(1)+' '+yMap(p).toFixed(1));\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:'var(--violet)','stroke-width':2}));\n    // mark the zero of μ at r=1\n    svg.appendChild(SVG('circle',{cx:xMap(1),cy:yMap(0),r:4,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.2}));\n    const z0=SVG('text',{x:xMap(1),y:yMap(0)+22,'text-anchor':'middle','font-size':10,fill:'var(--cyan)'}); z0.textContent='μ=0  (r=1)'; svg.appendChild(z0);\n    // current location\n    svg.appendChild(SVG('circle',{cx:xMap(rv),cy:yMap(phi(rv)),r:5,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.5}));\n    // x ticks\n    for(const r of [0,1,2]){\n      svg.appendChild(SVG('line',{x1:xMap(r),y1:cyR,x2:xMap(r),y2:cyR+4,stroke:'var(--mute)'}));\n      const tk=SVG('text',{x:xMap(r),y:cyR+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      tk.textContent='|v|='+r; svg.appendChild(tk);\n    }\n    // diagnostic\n    const phi_cur = phi(rv);\n    const classification = rv < 0.01 ? 'unstable (v = 0)' :\n                           Math.abs(rv-1)<0.06 ? 'on μ⁻¹(0): polystable representative' :\n                           'polystable orbit (some scaling lies on |v|=1)';\n    out.textContent =\n      'v = (' + v[0].toFixed(2) + ', ' + v[1].toFixed(2) + ')\\n' +\n      '|v| = ' + rv.toFixed(3) + '   |μ(v)| = ' + (phi_cur*4).toFixed(3).slice(0,5) + '  (= ¼(|v|²−1)²)\\n' +\n      'GIT-stability: ' + classification + '\\n' +\n      'Kempf–Ness: the unique zero of μ along the C×-orbit through v is at |v|=1 — exists iff v ≠ 0. Quotient = P¹.';\n  }\n  // dragging\n  svg.addEventListener('pointerdown', e=>{\n    const rect=svg.getBoundingClientRect();\n    const sx=(e.clientX-rect.left)/rect.width*W, sy=(e.clientY-rect.top)/rect.height*H;\n    const dx=sx-cxL, dy=sy-cyL;\n    if(Math.hypot(dx,dy) < scaleL*2.0){\n      dragging=true;\n      svg.setPointerCapture(e.pointerId);\n      v=clampV([dx/scaleL, -dy/scaleL]);\n      render();\n    }\n  });\n  svg.addEventListener('pointermove', e=>{\n    if(!dragging) return;\n    const rect=svg.getBoundingClientRect();\n    const sx=(e.clientX-rect.left)/rect.width*W, sy=(e.clientY-rect.top)/rect.height*H;\n    v=clampV([(sx-cxL)/scaleL, -(sy-cyL)/scaleL]);\n    render();\n  });\n  svg.addEventListener('pointerup', e=>{ if(dragging){ svg.releasePointerCapture(e.pointerId); dragging=false; } });\n  svg.addEventListener('pointercancel', ()=>{ dragging=false; });\n  $('#kn-stable').addEventListener('click',()=>{ v=[1.0,0.0]; render(); });\n  $('#kn-zero').addEventListener('click',()=>{ v=[0.0,0.0]; render(); });\n  $('#kn-large').addEventListener('click',()=>{ v=[1.7,0.3]; render(); });\n  render();"
+            "widgetId": "w-gv-shortest",
+            "title": "Where is the shortest vector?",
+            "hint": "choose the vector and $t$; the curve shows the square of the length of $(tx,\\frac yt)$ on a logarithmic scale; across: $t$",
+            "figure": "shortest",
+            "controls": "<div class=\"row\"><label for=\"gv-p\">$x$</label><input id=\"gv-p\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"3\" aria-label=\"The coordinate x\"><span id=\"gv-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gv-q\">$y$</label><input id=\"gv-q\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The coordinate y\"><span id=\"gv-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gv-k\">$t$</label><input id=\"gv-k\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The number t\"><span id=\"gv-k-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -398,20 +270,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-kn"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Kempf, Ness 1979).</strong> Let $G$ be a reductive group and $K$ a largest compact subgroup of $G$ that preserves lengths. An orbit in $\\mathbb C^N$ is closed exactly if it contains a shortest vector. The shortest vectors of a closed orbit form one orbit of $K$.</div>\n<p><strong>Why?</strong> Along each path $e^{s}$ in $\\mathbb C^*$ the square of the length is a sum $\\sum|x_i|^2e^{2w_is}$. This is a convex function of $s$. So it has at most one lowest value, and each point with derivative $0$ is a lowest point.</p>\n<p>In our example the derivative is $0$ for $|x|^2=|y|^2$. In general one gets one equation for each direction of $K$. Together they say $\\mu(v)=0$ for a map $\\mu$, the <strong>moment map</strong> of <a href=\"./symplectic-manifolds.html#hamiltonian\">symplectic geometry</a>. So we have two descriptions of the same space: <p style=\"text-align:center\">$\\displaystyle X/\\!/G=\\mu^{-1}(0)/K .$</p> On the left there is algebra. On the right we take the solutions of some equations and divide by a compact group. The analog for projective varieties is also true.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Convexity in disguise.</strong> The Kempf–Ness function $\\Phi_x(g)=\\log\\|g\\cdot\\tilde x\\|^2$ on $G_\\mathbb{C}/K$ is geodesically convex (in the natural symmetric-space metric on $G_\\mathbb{C}/K$). Its gradient is $-2\\mu(g\\cdot x)$. So minimising $\\Phi_x$ along the orbit = solving $\\mu=0$ = finding the polystable representative. Convexity is what makes Kempf–Ness so usable algorithmically (gradient descent really does converge).</div>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#hamiltonian\">Hamiltonian vector fields and flows</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#moduli-applications\">Geometric invariant theory</a> · Moduli applications: $M_g$, quivers, $\\mathrm{Bun}_G$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -419,7 +283,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#hamiltonian\">Hamiltonian vector fields and flows</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-invariant-theory.html#moduli-applications\">Geometric invariant theory</a> · Moduli spaces as quotients</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -428,55 +312,46 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"vgit\">\n<h2>6. Variation of GIT and wall-crossing</h2>\n\n<p>The GIT quotient depends on a choice of linearization $L$. Two different linearizations $L_+,L_-$ on the same action can give two different quotients $X/\\!/_{L_\\pm}G$, and the relationship between them is one of the cleanest natural sources of birational geometry.</p>\n\n<h3>The $G$-ample cone</h3>\n\n<p>For a $G$-action on a projective $X$ with $G$ reductive, the $G$-equivariant Néron–Severi group $\\mathrm{NS}^G(X)_\\mathbb{Q}$ has a cone of $G$-ample classes — fractional linearizations under which $X^{ss}$ is non-empty. Inside this cone, the set $\\{L\\,:\\,X^{ss}(L)=X^{ss}(L_0)\\}$ is open: as you wiggle $L$, the semistable locus is constant. Outside this open set, you've <strong>crossed a wall</strong>: some orbit that was stable becomes strictly semistable, or vice versa.</p>\n\n<p>Thaddeus (1996) and Dolgachev–Hu (1998) gave the structure theorem: the $G$-ample cone is partitioned into finitely many open <em>chambers</em>, separated by codimension-one <em>walls</em>. Inside each chamber the quotient $X/\\!/_L G$ is constant. Across a wall, $X/\\!/_{L_+} G$ and $X/\\!/_{L_-} G$ are connected by a small birational modification — usually a flip in the sense of the minimal model program.</p>\n\n<h3>Wall-crossing as MMP</h3>\n\n<p>The picture across a wall: there is a \"master\" quotient $X/\\!/_{L_0} G$ at the wall itself (using the boundary linearization $L_0$). Both $X/\\!/_{L_\\pm}G$ admit birational morphisms to $X/\\!/_{L_0}G$ contracting different loci. When both maps are small (i.e.\\ contract loci of codimension $\\ge 2$), the diagram is</p>\n\n<p style=\"text-align:center\">$X/\\!/_{L_-}G\\;\\dashrightarrow\\;X/\\!/_{L_+}G$</p>\n\n<p>a flip across $X/\\!/_{L_0}G$. The two sides are birational, share a common open subset, but differ in the codimension-2 strata being contracted.</p>\n\n<p>This isn't just a curiosity: it's a tool. VGIT is the cleanest source of explicit flips, has been used by Hu–Keel to attack the Mori dream space program, and powers Bridgeland stability where the \"$L$\" becomes a continuous parameter and the wall-and-chamber structure organises moduli problems on derived categories.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-vgit",
-            "title": "Wall-crossing: $\\mathrm{SL}_2$ on $(\\mathbb{P}^1)^4$ with weights $(\\alpha,\\alpha,1-\\alpha,1-\\alpha)$",
-            "hint": "slide the weight $\\alpha$ across the wall at $\\alpha=1/2$; watch which configurations become unstable",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "vgit-a",
-                "label": "weight $\\alpha$:",
-                "min": 0.1,
-                "max": 0.9,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "vgit-aval",
-                "class": "pill",
-                "text": "α = 0.50"
-              }
-            ],
-            "svg": {
-              "id": "vgit-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Wall-crossing in VGIT"
-            },
-            "readout": {
-              "id": "vgit-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg=$('#vgit-svg'), out=$('#vgit-out'), aval=$('#vgit-aval');\n  const W=720, H=280;\n  let alpha=0.5;\n  // We display four configurations and assess stability under L_α.\n  // Config layouts on ℙ¹ ≅ circle, parametrised by angles:\n  const configs=[\n    {name:'generic (all distinct)', pts:[\n      {angle:0.4, color:'var(--pink)', label:'p₁', weight:'α'},\n      {angle:1.2, color:'var(--pink)', label:'p₂', weight:'α'},\n      {angle:3.0, color:'var(--cyan)', label:'q₁', weight:'1−α'},\n      {angle:4.6, color:'var(--cyan)', label:'q₂', weight:'1−α'}\n    ]},\n    {name:'p₁ = p₂  (both pink coincide)', pts:[\n      {angle:0.4, color:'var(--pink)', label:'p₁', weight:'α'},\n      {angle:0.4, color:'var(--pink)', label:'p₂', weight:'α'},\n      {angle:3.0, color:'var(--cyan)', label:'q₁', weight:'1−α'},\n      {angle:4.6, color:'var(--cyan)', label:'q₂', weight:'1−α'}\n    ]},\n    {name:'q₁ = q₂  (both cyan coincide)', pts:[\n      {angle:0.4, color:'var(--pink)', label:'p₁', weight:'α'},\n      {angle:1.2, color:'var(--pink)', label:'p₂', weight:'α'},\n      {angle:3.0, color:'var(--cyan)', label:'q₁', weight:'1−α'},\n      {angle:3.0, color:'var(--cyan)', label:'q₂', weight:'1−α'}\n    ]}\n  ];\n  function classify(cfg){\n    // group nearby; for each cluster, sum the weights\n    const used=new Array(cfg.pts.length).fill(false);\n    let maxW=0;\n    for(let i=0;i<cfg.pts.length;i++){\n      if(used[i]) continue;\n      let w = cfg.pts[i].weight==='α' ? alpha : (1-alpha);\n      used[i]=true;\n      for(let j=i+1;j<cfg.pts.length;j++){\n        if(used[j]) continue;\n        if(Math.abs(cfg.pts[i].angle - cfg.pts[j].angle) < 0.06){\n          w += cfg.pts[j].weight==='α' ? alpha : (1-alpha);\n          used[j]=true;\n        }\n      }\n      if(w > maxW) maxW = w;\n    }\n    // total weight is 2α + 2(1-α) = 2; semistable iff max ≤ 1, stable iff max < 1\n    if(maxW > 1+0.005) return 'unstable';\n    if(Math.abs(maxW - 1) < 0.005) return 'strictly semistable';\n    return 'stable';\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // draw 3 little ℙ¹ panels\n    const r=70;\n    for(let c=0;c<configs.length;c++){\n      const cx = 120 + c*240;\n      const cy = 110;\n      const cfg=configs[c];\n      svg.appendChild(SVG('circle',{cx,cy,r,fill:'none',stroke:'var(--mute)','stroke-width':1}));\n      // label\n      const nm=SVG('text',{x:cx, y:cy-r-12,'text-anchor':'middle','font-size':12, fill:'var(--ink)'});\n      nm.textContent=cfg.name; svg.appendChild(nm);\n      // points\n      const dupCount=new Map();\n      for(const p of cfg.pts){\n        const key = p.angle.toFixed(2);\n        dupCount.set(key, (dupCount.get(key)||0)+1);\n      }\n      let drawn=new Map();\n      for(let i=0;i<cfg.pts.length;i++){\n        const p=cfg.pts[i];\n        const idx = (drawn.get(p.angle.toFixed(2))||0);\n        drawn.set(p.angle.toFixed(2), idx+1);\n        const off = idx * 6;\n        const px = cx + (r+off)*Math.cos(p.angle), py = cy + (r+off)*Math.sin(p.angle);\n        svg.appendChild(SVG('circle',{cx:px,cy:py,r:6,fill:p.color,stroke:'var(--ink)','stroke-width':1.3}));\n        const lb=SVG('text',{x:px+8,y:py-3,'font-size':10,fill:p.color});\n        lb.textContent=p.label; svg.appendChild(lb);\n      }\n      // verdict pill below\n      const stat=classify(cfg);\n      const col = stat==='stable'?'var(--green)':stat==='strictly semistable'?'var(--yellow)':'var(--pink)';\n      svg.appendChild(SVG('rect',{x:cx-65, y:cy+r+18, width:130, height:30, rx:6, fill:'color-mix(in srgb,'+col+' 14%, transparent)', stroke:col,'stroke-width':1}));\n      const sl=SVG('text',{x:cx,y:cy+r+38,'text-anchor':'middle','font-size':12,fill:col,'font-weight':600});\n      sl.textContent=stat; svg.appendChild(sl);\n    }\n    // wall indicator\n    const wallX = 60 + (W-120)*(alpha-0.1)/0.8;\n    svg.appendChild(SVG('line',{x1:60,y1:H-50,x2:W-60,y2:H-50,stroke:'var(--mute)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:60+(W-120)*0.5,y1:H-58,x2:60+(W-120)*0.5,y2:H-42,stroke:'var(--yellow)','stroke-width':2}));\n    const wlbl=SVG('text',{x:60+(W-120)*0.5,y:H-32,'text-anchor':'middle','font-size':11,fill:'var(--yellow)','font-weight':600});\n    wlbl.textContent='wall  α=½'; svg.appendChild(wlbl);\n    // current α marker\n    svg.appendChild(SVG('circle',{cx:wallX,cy:H-50,r:6,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.5}));\n    const t0=SVG('text',{x:60,y:H-32,'font-size':10,fill:'var(--mute)'}); t0.textContent='α=0.1'; svg.appendChild(t0);\n    const t1=SVG('text',{x:W-60,y:H-32,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); t1.textContent='α=0.9'; svg.appendChild(t1);\n    const tnow=SVG('text',{x:wallX,y:H-58,'text-anchor':'middle','font-size':10,fill:'var(--cyan)'}); tnow.textContent='α='+alpha.toFixed(2); svg.appendChild(tnow);\n    aval.textContent = 'α = ' + alpha.toFixed(2);\n    const region = alpha<0.499 ? 'chamber I (α<½) — \"p-coincide\" stable (weight 2α<1), \"q-coincide\" unstable (weight 2(1−α)>1)'\n                  : alpha>0.501 ? 'chamber II (α>½) — \"q-coincide\" stable (weight 2(1−α)<1), \"p-coincide\" unstable (weight 2α>1)'\n                                : 'WALL α=½ — strictly semistable boundary, GIT quotient changes';\n    out.textContent =\n      'α = ' + alpha.toFixed(3) + ',  1−α = ' + (1-alpha).toFixed(3) + '\\n' +\n      'region: ' + region + '\\n' +\n      'verdicts (generic | p₁=p₂ | q₁=q₂): ' +\n        classify(configs[0]) + ' | ' + classify(configs[1]) + ' | ' + classify(configs[2]) + '\\n' +\n      'crossing the wall α=½ flips which pairing is \"allowed to coincide\" — the GIT quotient on each side is a different birational model.';\n  }\n  $('#vgit-a').addEventListener('input', e=>{ alpha=parseFloat(e.target.value); render(); });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Four points $p_1,p_2$ (weight $\\alpha$) and $q_1,q_2$ (weight $1-\\alpha$) on $\\mathbb{P}^1$. Linearizing by $L_\\alpha=\\mathcal{O}(\\alpha,\\alpha,1-\\alpha,1-\\alpha)$, the GIT criterion says a configuration is unstable iff some point absorbs more than half the total weight $2$. The wall is $\\alpha=\\tfrac12$ (symmetric linearization). For $\\alpha>\\tfrac12$, the cluster $p_1=p_2$ carries weight $2\\alpha>1$ and so becomes unstable; for $\\alpha<\\tfrac12$, the cluster $q_1=q_2$ carries weight $2(1-\\alpha)>1$ and so becomes unstable. The two GIT quotients are connected by a flip across the wall."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vgit"
+          "html": "<section id=\"vgit\">\n<h2>6. Another choice, another quotient</h2>\n<p>A shift of the weights changes which points are stable. How does the quotient change? For actions of a torus we can see it in a polygon.</p>\n<p>Let $(\\mathbb C^*)^3$ act on $\\mathbb C^5$. By section 5 we may replace the quotient by the solutions of three equations, divided by a compact group: <p style=\"text-align:center\">$\\displaystyle |z_1|^2+|z_2|^2+|z_3|^2=6,\\qquad|z_1|^2+|z_4|^2=u,\\qquad|z_2|^2+|z_5|^2=v .$</p> The numbers $6,u,v$ describe the linearization. We draw only $\\alpha=|z_1|^2$ and $\\beta=|z_2|^2$. Since all squares are at least $0$, we get the conditions <p style=\"text-align:center\">$\\displaystyle \\alpha\\ge0,\\quad\\beta\\ge0,\\quad\\alpha+\\beta\\le6,\\quad\\alpha\\le u,\\quad\\beta\\le v .$</p> They describe a polygon. It determines the quotient, as in the theory of <a href=\"./toric-varieties.html\">toric varieties</a>. A side of the polygon is a curve in the quotient.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why this is MMP.</strong> The flip $X/\\!/_{L_-}G\\;\\dashrightarrow\\;X/\\!/_{L_+}G$ across a VGIT wall is a flip in Mori's sense: a small modification along a $K_X$-trivial centre, replacing a codimension-$\\ge 2$ \"negative\" locus by a \"positive\" one. Thaddeus' moduli of stable pairs and the cone of Mori dream spaces both use VGIT to manufacture flips on demand.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "stable-planes",
+          "params": {
+            "widgetId": "w-gv-walls",
+            "title": "When does the quotient change?",
+            "hint": "choose the cuts $u$ and $v$; across: $\\alpha$; up: $\\beta$; dashed: the triangle without cuts; yellow: the cut at $u$; green: the cut at $v$",
+            "figure": "walls",
+            "controls": "<div class=\"row\"><label for=\"gv-u\">$u$</label><input id=\"gv-u\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"4\" aria-label=\"The cut u\"><span id=\"gv-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gv-v\">$v$</label><input id=\"gv-v\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"4\" aria-label=\"The cut v\"><span id=\"gv-v-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Small changes of $u$ and $v$ change only the lengths of the sides. The quotient stays the same variety. If we cross one of the lines $u=6$, $v=6$ or $u+v=6$, a side disappears or a new one appears. These lines are the <strong>walls</strong>, and the regions between them are called <strong>chambers</strong>. On a wall there are semistable points that are not stable.</p>\n<div class=\"ok\"><strong>Theorem (Thaddeus 1996; Dolgachev, Hu 1998).</strong> There are only finitely many chambers. In each chamber the quotient does not change. If we cross a wall and both quotients have stable points, the two quotients are birational. They differ by replacing one closed subset with another one.</div>\n<p>In our surface example this is the contraction of a curve. In dimension $3$ and more it can be a <a href=\"./mmp-and-birational-geometry.html#flips\">flip</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "html": "<div class=\"quiz\" data-concept=\"git-vgit\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -487,12 +362,12 @@
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./donaldson-thomas-and-gw-invariants.html#wall-crossing\">Donaldson–Thomas &amp; Gromov–Witten invariants</a> · Stability conditions and wall-crossing</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "html": "<div class=\"quiz\" data-concept=\"git-vgit\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -501,27 +376,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"moduli-applications\">\n<h2>7. Moduli applications: $M_g$, quivers, $\\mathrm{Bun}_G$</h2>\n\n<p>GIT's reason to exist is moduli construction. Three load-bearing examples:</p>\n\n<h3>Mumford's $M_g$ (1965)</h3>\n\n<p>For a smooth projective curve $C$ of genus $g\\ge 2$, the tricanonical embedding $|3K_C|\\colon C\\hookrightarrow\\mathbb{P}^{5g-6}$ realises $C$ as a curve of degree $6g-6$ in projective space. The <strong>Hilbert scheme</strong> $H$ of subschemes of $\\mathbb{P}^{5g-6}$ with the right Hilbert polynomial parametrises all such embeddings, and $\\mathrm{PGL}_{5g-5}$ acts on $H$ by change of coordinates. Mumford's result: the points of smooth curves are GIT-stable, and this gives $M_g$ as a quasi-projective scheme. To get the compactification one uses the $n$-canonical embedding $|nK_C|$ with $n\\ge5$ in place of $n=3$. Then (Mumford, Gieseker) the semistable points that belong to $n$-canonical curves are the same as the stable ones, and they are exactly those of the Deligne–Mumford stable curves (connected, at worst nodes, finite automorphism group). So</p>\n\n<p style=\"text-align:center\">$\\overline{M}_g\\;=\\;\\overline{H}_n^{\\,ss}/\\!/\\mathrm{PGL},$</p>\n\n<p>where $\\overline{H}_n$ is the closure of the set of $n$-canonical curves in its Hilbert scheme. For $n=3$ and $g\\ge3$ the answer is a different one: the stable points are those of the <em>pseudostable</em> curves, which may have cusps, but no parts of genus $1$ that meet the rest in only one point. This construction shows that $\\overline{M}_g$ is a projective scheme. The same machine gives $\\overline{M}_{g,n}$ (pointed curves) and $A_g$ (principally polarized abelian varieties).</p>\n\n<h3>King's quiver moduli (1994)</h3>\n\n<p>Fix a finite quiver $Q$ (a directed graph) and a dimension vector $\\mathbf{d}=(d_i)_{i\\in Q_0}\\in\\mathbb{Z}_{\\ge 0}^{Q_0}$. A representation of $Q$ assigns a $d_i$-dimensional vector space to each vertex and a linear map to each arrow:</p>\n\n<p style=\"text-align:center\">$\\mathrm{Rep}(Q,\\mathbf{d})\\;=\\;\\bigoplus_{a\\colon i\\to j}\\Hom(\\mathbb{C}^{d_i},\\mathbb{C}^{d_j}),$</p>\n\n<p>with $\\mathrm{GL}(\\mathbf{d})=\\prod_i\\mathrm{GL}(d_i)$ acting by simultaneous basis change. A <strong>stability character</strong> $\\theta\\in\\mathbb{Z}^{Q_0}$ with $\\sum\\theta_i d_i=0$ defines a character of $\\mathrm{GL}(\\mathbf{d})$ via $g\\mapsto\\prod_i\\det(g_i)^{\\theta_i}$, linearising the trivial line bundle. King's theorem: a representation is GIT-(semi)stable under this linearization iff it is $\\theta$-(semi)stable in the abstract sense (every nonzero subrepresentation $W$ has $\\theta\\cdot\\dim W \\le 0$). The GIT quotient is the moduli space of $\\theta$-stable representations.</p>\n\n<h3>Bundles on a curve: $\\mathrm{Bun}_G$</h3>\n\n<p>For a smooth projective curve $C$ and a reductive group $G$, the moduli of principal $G$-bundles on $C$ is the stack $\\mathrm{Bun}_G$. Its semistable locus (Mumford / Narasimhan–Seshadri) is a finite-type scheme, constructed via GIT on a Quot scheme: parametrise pairs (bundle, generating sections), take the locus where the bundle is semistable, mod out by $\\mathrm{GL}$. The result is a projective coarse moduli space $\\mathcal{N}_G(C)$, and for $G=\\mathrm{GL}_n$ it equals the Narasimhan–Seshadri space of polystable degree-$0$ bundles, which under Kempf–Ness identifies with the space of semisimple unitary representations $\\pi_1(C)\\to U(n)$ (direct sums of irreducibles; stable bundles correspond to irreducible representations).</p>\n\n<h3>The pattern</h3>\n\n<p>Across all three examples, GIT does exactly one thing: it cuts a \"raw\" parameter space (Hilbert points, representations, Quot points) by a reductive group action, and selects the semistable orbits whose closure-equivalences are the morphisms a moduli space should record. The fine moduli problem might be obstructed by automorphisms, but the GIT coarse quotient always exists and is projective — that's the payoff.</p>\n\n"
+          "html": "<section id=\"moduli-applications\">\n<h2>7. Spaces of objects as quotients</h2>\n<p>Why did Mumford need all this? A <strong>moduli space</strong> is a variety whose points are the objects of a certain kind, up to isomorphism. Often we can describe an object by coordinates, but the description depends on a choice of a basis. Then the moduli space is a quotient by a group of matrices.</p>\n<p>The simplest case: $n$ points on $\\mathbb P^1$, up to the maps in $\\mathrm{SL}_2$. By section 4 the points are stable exactly if fewer than half of them lie together. The shortest vectors of section 5 also have a simple meaning. We regard $\\mathbb P^1$ as a sphere. Then the condition says that the center of mass of the points is the middle of the sphere. In the figure all points lie on one circle, and we use the maps that preserve this circle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "stable-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-quiver",
-            "title": "Quiver moduli: the Kronecker quiver $\\bullet\\rightrightarrows\\bullet$ with $(\\dim,\\theta)$",
-            "svgId": "q-svg",
-            "svgViewBox": "0 0 720 280",
-            "svgTitle": "Kronecker quiver moduli",
-            "svgWidthAttr": "720",
-            "svgHeightAttr": "280",
-            "hint": "toggle the two arrow values and slide $\\theta_1$; watch when the representation is $\\theta$-stable",
-            "outputId": "q-out",
-            "readoutContent": "choose arrows and slide θ…",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label>arrow $a_1$:</label>\n    <button id=\"q-a1on\" class=\"active\">on (a₁=1)</button>\n    <button id=\"q-a1off\">off (a₁=0)</button>\n  </div>\n  <div class=\"row\">\n    <label>arrow $a_2$:</label>\n    <button id=\"q-a2on\" class=\"active\">on (a₂=1)</button>\n    <button id=\"q-a2off\">off (a₂=0)</button>\n  </div>\n  <div class=\"row\">\n    <label for=\"q-theta\">stability $\\theta_1$ (with $\\theta_2 = -\\theta_1$):</label>\n    <input id=\"q-theta\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\">\n    <span id=\"q-thetaval\" class=\"pill\">θ = (1, −1)</span>",
-            "trailingExplainer": "Kronecker quiver $K_2$: two arrows $a_1,a_2\\colon 1\\to 2$, dimension vector $\\mathbf{d}=(1,1)$. A representation is $(c_1,c_2)\\in\\mathbb{C}^2$ (the two arrow values). The 1-dimensional subrepresentations are: $W=(0,\\mathbb{C})$ at vertex 2 ($\\dim W=(0,1)$, $\\theta\\cdot\\dim W=\\theta_2=-\\theta_1$); when $c_1=c_2=0$, also $W=(\\mathbb{C},0)$ at vertex 1 ($\\dim W=(1,0)$, $\\theta\\cdot\\dim W=\\theta_1$). $\\theta$-semistable iff every subrep $W$ has $\\theta\\cdot\\dim W\\le 0$. So for $\\theta_1>0$: stable iff $(c_1,c_2)\\ne(0,0)$. For $\\theta_1<0$: unstable for every $(c_1,c_2)$ because $W=(0,\\mathbb{C})$ has $\\theta\\cdot\\dim W=\\theta_2=-\\theta_1>0$. The wall is $\\theta_1=0$ (trivial stability).",
-            "scriptBodyLiteral": "(function(){\n  const svg=$('#q-svg'), out=$('#q-out'), thetaval=$('#q-thetaval');\n  const W=720, H=280;\n  let a1=1, a2=1, theta=1;\n  const ba1={on:$('#q-a1on'), off:$('#q-a1off')};\n  const ba2={on:$('#q-a2on'), off:$('#q-a2off')};\n\n  function classify(){\n    // Kronecker K₂ with d=(1,1), rep = (a1, a2).\n    // Subreps W: must have W ⊆ rep as graded vector subspace closed under arrows.\n    // (0,ℂ) (sit at vertex 2 only): always a subrep, dim (0,1), θ·dim = θ₂ = -θ.\n    // (ℂ,0) (sit at vertex 1 only): subrep iff a₁·v = 0 and a₂·v = 0 for v at vertex 1 — i.e. iff a₁=a₂=0.\n    //   dim (1,0), θ·dim = θ₁ = θ.\n    // (ℂ,ℂ) is the whole rep; (0,0) is trivial.\n    const subs=[ {name:'W=(0,ℂ)', dim:[0,1], thetaDot: -theta} ];\n    if(a1===0 && a2===0){\n      subs.push({name:'W=(ℂ,0)', dim:[1,0], thetaDot: theta});\n    }\n    // semistable iff all proper nonzero subreps have θ·dim ≤ 0\n    let unstableBy=null;\n    let onWall=false;\n    for(const s of subs){\n      if(s.thetaDot > 0){ unstableBy=s; break; }\n      if(s.thetaDot === 0) onWall = true;\n    }\n    return {subs, unstableBy, onWall};\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // Quiver diagram (left)\n    const v1x=180, v1y=120, v2x=380, v2y=120;\n    svg.appendChild(SVG('circle',{cx:v1x,cy:v1y,r:24,fill:'var(--panel2)',stroke:'var(--cyan)','stroke-width':1.5}));\n    const t1=SVG('text',{x:v1x,y:v1y+5,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n    t1.textContent='1'; svg.appendChild(t1);\n    svg.appendChild(SVG('circle',{cx:v2x,cy:v2y,r:24,fill:'var(--panel2)',stroke:'var(--cyan)','stroke-width':1.5}));\n    const t2=SVG('text',{x:v2x,y:v2y+5,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n    t2.textContent='2'; svg.appendChild(t2);\n    // arrows\n    drawArrow(svg,[v1x+24,v1y-12],[v2x-24,v2y-12],{color:a1?'var(--pink)':'var(--mute)',curve:-18,label:'a₁='+a1,markerId:'q-a1',width:a1?2:1});\n    drawArrow(svg,[v1x+24,v1y+12],[v2x-24,v2y+12],{color:a2?'var(--green)':'var(--mute)',curve:18,label:'a₂='+a2,markerId:'q-a2',width:a2?2:1});\n    // dim vector text\n    const dv=SVG('text',{x:(v1x+v2x)/2, y:80,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    dv.textContent='dim = (1, 1),   rep = (a₁, a₂) = ('+a1+', '+a2+')'; svg.appendChild(dv);\n    const stbl=SVG('text',{x:(v1x+v2x)/2, y:200,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    stbl.textContent='θ = (' + theta + ', ' + (-theta) + ')'; svg.appendChild(stbl);\n\n    // Right: stability verdict\n    const cR=540;\n    const {subs, unstableBy, onWall} = classify();\n    const stat = unstableBy ? 'unstable' : (onWall ? 'strictly semistable (θ on a wall)' : 'stable');\n    const col = unstableBy ? 'var(--pink)' : (onWall?'var(--yellow)':'var(--green)');\n    svg.appendChild(SVG('rect',{x:cR-130, y:50, width:260, height:200, rx:8, fill:'color-mix(in srgb,'+col+' 12%, transparent)', stroke:col,'stroke-width':1.5}));\n    const sttx=SVG('text',{x:cR,y:80,'text-anchor':'middle','font-size':14,fill:col,'font-weight':700});\n    sttx.textContent=stat.toUpperCase(); svg.appendChild(sttx);\n    let y=104;\n    const lbl1=SVG('text',{x:cR-115,y,'font-size':11,fill:'var(--mute)'}); lbl1.textContent='subrepresentations:'; svg.appendChild(lbl1);\n    y+=18;\n    for(const s of subs){\n      const ln = s.name + '   dim=(' + s.dim[0]+','+s.dim[1]+'),  θ·dim = ' + s.thetaDot;\n      const tx=SVG('text',{x:cR-115,y,'font-size':11,fill: s.thetaDot>0?'var(--pink)':(s.thetaDot<0?'var(--green)':'var(--yellow)')});\n      tx.textContent=ln; svg.appendChild(tx);\n      y+=16;\n    }\n    y+=8;\n    const v3=SVG('text',{x:cR-115,y,'font-size':11,fill:'var(--mute)'});\n    v3.textContent=unstableBy ?\n      ('violated by ' + unstableBy.name + ': θ·dim = ' + unstableBy.thetaDot + ' > 0')\n      : 'all subreps have θ·dim ≤ 0 ✓';\n    svg.appendChild(v3);\n    y+=18;\n    const v4=SVG('text',{x:cR-115,y,'font-size':10,fill:'var(--mute)','font-style':'italic'});\n    v4.textContent = unstableBy ? 'a 1-PS through the subrep destabilises' : 'GIT-stable for the character θ';\n    svg.appendChild(v4);\n\n    out.textContent =\n      'arrows: a₁='+a1+', a₂='+a2+',  θ = (' + theta + ', ' + (-theta) + ')\\n' +\n      'subreps: ' + subs.map(s=>s.name + ' (θ·dim='+s.thetaDot+')').join('  |  ') + '\\n' +\n      'verdict: ' + stat + '\\n' +\n      'wall: θ=0 (trivial stability). Sliding θ across 0 swaps which subrep is destabilising — exactly VGIT wall-crossing.';\n    thetaval.textContent='θ = (' + theta + ', ' + (-theta) + ')';\n  }\n  function setA1(v){\n    a1=v; ba1.on.classList.toggle('active', v===1); ba1.off.classList.toggle('active', v===0); render();\n  }\n  function setA2(v){\n    a2=v; ba2.on.classList.toggle('active', v===1); ba2.off.classList.toggle('active', v===0); render();\n  }\n  ba1.on.addEventListener('click',()=>setA1(1));\n  ba1.off.addEventListener('click',()=>setA1(0));\n  ba2.on.addEventListener('click',()=>setA2(1));\n  ba2.off.addEventListener('click',()=>setA2(0));\n  $('#q-theta').addEventListener('input', e=>{ theta=+e.target.value; render(); });\n  render();\n})();"
+            "widgetId": "w-gv-balance",
+            "title": "Can we balance the points?",
+            "hint": "choose points on the circle; move them with a map: it brings the point of the disk with the direction $\\varphi$ and the distance $r$ to the middle; yellow: the center of mass; an orange disk with a number: several points at the same place",
+            "figure": "balance",
+            "controls": "<div class=\"row\" id=\"gv-s\" role=\"group\" aria-label=\"The points\"><button type=\"button\" data-v=\"f\">five different</button><button type=\"button\" data-v=\"p\">two pairs</button><button type=\"button\" data-v=\"t\">a triple and two</button></div><div class=\"row\"><label for=\"gv-d\">$\\varphi$</label><input id=\"gv-d\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"0\" aria-label=\"The direction\"><span id=\"gv-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gv-r\">$r$</label><input id=\"gv-r\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"0\" aria-label=\"The distance\"><span id=\"gv-r-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -529,12 +398,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-quiver"
+          "type": "raw",
+          "html": "<p>Here are some moduli spaces that are built in this way.</p>\n<ul><li><strong>Curves.</strong> Mumford constructed the <a href=\"./moduli-spaces.html#higher\">moduli space</a> $M_g$ of smooth curves of genus $g\\ge2$. One embeds the curves in a projective space with sections of a multiple of the <a href=\"./riemann-surfaces.html#divisors\">canonical divisor</a> $K$. The choice of the basis of these sections is the group. David Gieseker showed that curves with simple crossings become stable points too, if each piece $\\mathbb P^1$ has at least three special points.</li>\n<li><strong>Vector bundles on a curve.</strong> A bundle $E$ is stable if each smaller bundle $F\\subset E$, $F\\ne0$, has $\\frac{\\deg F}{\\operatorname{rank}F}\\lt\\frac{\\deg E}{\\operatorname{rank}E}$. Mudumbai Narasimhan and Conjeevaram Seshadri proved in 1965 that stable bundles of degree $0$ correspond to irreducible unitary representations of the <a href=\"./algebraic-topology.html\">fundamental group</a>. This fits section 5: the bundle has a best metric.</li>\n<li><strong>Representations of quivers.</strong> A <a href=\"./quiver-representations.html\">quiver</a> is a set of arrows between points. A representation gives each point a vector space and each arrow a matrix. Alastair King found in 1994 the stability condition for them.</li></ul>\n<p>Some moduli problems are not a quotient of this kind, or we do not know the group. Jarod Alper, Daniel Halpern-Leistner and Jochen Heinloth gave conditions on a <a href=\"./stacks.html\">stack</a> that guarantee a moduli space without a group. This was used for Fano varieties, whose stability condition, K-stability, comes from the search for a best metric.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Stacks vs GIT.</strong> The moduli <em>stack</em> $\\mathcal{M}_g=[\\,\\text{curves}\\,]$ remembers automorphisms of each curve; the GIT quotient $\\overline{M}_g$ is the coarse moduli space — it forgets them. Both objects are useful: stacks for functorial questions (deformations, virtual classes, derived category), coarse moduli for \"Is this a projective scheme I can do intersection theory on?\" GIT is the bridge that turns the stack into a scheme.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -546,16 +415,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Connections</h2>\n\n<p>GIT is the algebraic-geometric incarnation of stability theory. Its tendrils:</p>\n\n<ul>\n<li><a href=\"./moduli-spaces.html#what\">Moduli spaces</a> — the entire moduli-construction story is half about functors of points and half about GIT cutting raw parameter spaces. $\\overline{M}_g$, quiver moduli, and $\\mathrm{Bun}_G$ are GIT outputs.</li>\n<li><a href=\"./symplectic-manifolds.html#hamiltonian\">Symplectic manifolds</a> — Kempf–Ness identifies GIT with Marsden–Weinstein reduction. The two languages describe the same moduli space; one is algebraic (rings of invariants), one is symplectic (zero locus of the moment map).</li>\n<li><a href=\"./mmp-and-birational-geometry.html#flips\">MMP &amp; birational geometry</a> — VGIT manufactures explicit flips. Thaddeus / Dolgachev–Hu's wall-crossing structure is one of the cleanest naturally occurring sources of small modifications.</li>\n<li><a href=\"./algebraic-curves-higher-genus.html#moduli-of-curves-genus-g\">Higher-genus curves</a> — the GIT construction of $\\overline{M}_g$ uses $n$-canonical curves with $n\\ge5$, for which GIT stability is the same as Deligne–Mumford stability.</li>\n<li><a href=\"./stacks.html#quotient\">Stacks</a> — $[X/G]$ is the stack quotient; $X/\\!/G$ is the coarse moduli space. GIT remembers less (loses automorphism information) but produces an actual scheme. Both are needed.</li>\n<li><a href=\"./representation-theory.html#sec-orbit\">Group actions and orbits</a> — quiver moduli (King) extends GIT to representation moduli of any finite quiver, recovering many classical moduli spaces (vector bundles, Higgs bundles) as quiver moduli with relations.</li>\n</ul>\n\n<p>Frontier: Bridgeland stability conditions on derived categories $D^b(X)$ generalise GIT stability to a continuous parameter space $\\mathrm{Stab}(X)$, with a wall-and-chamber structure refining VGIT and a conjectural action of <a href=\"./mapping-class-groups.html#modular\" data-auto-inline-link=\"1\" data-concept-id=\"mcg-modular\" data-blurb=\"The maps of a surface to itself that keep the orientation, up to isotopy, form a group. For the torus it is $SL_2(\\mathbb Z)$, which acts on the closed curves $(m,n)$.\">the mapping class group</a> / braid group. The Bayer–Macrì programme uses Bridgeland walls to run the MMP on moduli of sheaves on K3 surfaces, producing all known minimal models from a single derived-category computation. The interplay between GIT, Bridgeland, and quantum cohomology is one of the active modern research areas in algebraic geometry.</p>\n\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
