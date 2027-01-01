@@ -149,7 +149,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [pos, k.charCodeAt(0), R.length, last.length, ...D()],
         targets: [
-          { goal: 'Start with $\\mathbb P^2$ and get the numbers $0,-1,0,-1,-1$, in any cyclic order.', setup: start, check: () => (k !== 'p' ? 'start with $\\mathbb P^2$.' : R.length !== 5 ? `there are $${R.length}$ rays.` : D().filter((x) => x === 0).length === 2 || 'these are other numbers.'), why: 'Blow up two different fixed points of $\\mathbb P^2$. The line through both has the number $1-2=-1$.' },
+          { goal: 'Start with $\\mathbb P^2$ and get the numbers $0,0,-1,-1,-1$, in cyclic order.', setup: start, check: () => (k !== 'p' ? 'start with $\\mathbb P^2$.' : R.length !== 5 ? `there are $${R.length}$ rays.` : D().filter((x) => x === 0).length === 2 || 'these are other numbers.'), why: 'Blow up two different fixed points of $\\mathbb P^2$. The line through both has the number $1-2=-1$.' },
           { goal: 'Reach the number $-2$, starting with $\\mathbb P^2$.', setup: start, check: () => (k !== 'p' ? 'start with $\\mathbb P^2$.' : D().includes(-2) || 'there is no $-2$ yet.'), why: 'Blow up a point, and then a fixed point on the new curve. The new curve has first $-1$ and then $-2$.' },
           { goal: 'Reach six rays with numbers whose sum is $0$.', setup: start, impossible: true, check: () => (R.length !== 6 ? `there are $${R.length}$ rays.` : `the sum is $${sum()}$.`), why: 'Each blow-up adds one ray and changes the sum by $-1-1-1=-3$. So the sum is always $12-3r$ for $r$ rays, and $-6$ for six rays.' },
         ],
@@ -173,7 +173,7 @@ export const FIGURES = {
         state: () => [S.v, T.v],
         targets: [
           { goal: 'Find a polygon with $D^2=5$.', setup: start, check: () => (q() === 5 || `$D^2$ is $${q()}$.`), why: '$d=3$, $e=2$. Two generic curves of degree $3$ with a double point at the same place meet in $5$ other points.' },
-          { goal: 'Find a polygon with exactly $9$ points.', setup: start, check: () => (n() === 9 || `there are $${n()}$ points.`), why: '$d=3$, $e=1$. The curves of degree $3$ through one point have $10-1$ free coefficients.' },
+          { goal: 'Find a polygon with exactly $9$ points.', setup: start, check: () => (n() === 9 || `there are $${n()}$ points.`), why: '$d=3$ and $e=1$, or $d=4$ and $e=3$. For example the curves of degree $3$ through one point have $10-1$ free coefficients.' },
           { goal: 'Find a polygon with $D^2=2$.', setup: start, impossible: true, check: () => `$D^2$ is $${q()}$.`, why: '$D^2=d^2-e^2=(d-e)(d+e)$. Both factors are even or both are odd, so the product is odd or a multiple of $4$.' },
         ],
         onSelect: () => draw(),
