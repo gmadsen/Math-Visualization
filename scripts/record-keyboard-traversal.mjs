@@ -132,8 +132,11 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
       }
       const wrappingLabel = el.closest('label');
       if (wrappingLabel && wrappingLabel.textContent?.trim()) return wrappingLabel.textContent.trim();
-      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (txt) return txt.slice(0, 80);
+      const tag = el.tagName.toLowerCase();
+      if (tag !== 'input' && tag !== 'select' && tag !== 'textarea') {
+        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (txt) return txt.slice(0, 80);
+      }
       return (el.getAttribute('title') || el.getAttribute('placeholder') || '').trim();
     };
     window.__mvKbNameOf = nameOf;
@@ -196,6 +199,19 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
       const hasOutline = st.outlineStyle !== 'none' && parseFloat(st.outlineWidth || '0') > 0;
       const hasShadow = Boolean(st.boxShadow && st.boxShadow !== 'none');
       const hasFilter = Boolean(st.filter && st.filter !== 'none');
+      // Range inputs (css/notebook.css) render their focus ring on the thumb pseudo-element.
+      const hasRangeThumbCue = el.tagName === 'INPUT' && el.type === 'range' &&
+        ['::-webkit-slider-thumb', '::-moz-range-thumb'].some((pseudo) => {
+          try {
+            const pst = getComputedStyle(el, pseudo);
+            return Boolean(
+              (pst.boxShadow && pst.boxShadow !== 'none') ||
+              (pst.outlineStyle !== 'none' && parseFloat(pst.outlineWidth || '0') > 0),
+            );
+          } catch {
+            return false;
+          }
+        });
       // SVG controls show focus via their own stroke (.mv-handle), a child ring/pad
       // (.mv-hit > .mv-ring, .mv-cell > .mv-cell-pad, .mv-link > rect), or an
       // adjacent sibling .drag-ring (widgets/draggable-points-2d).
@@ -215,7 +231,7 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
         role: el.getAttribute('role') || '',
         label: window.__mvKbNameOf(el),
         inSvg,
-        hasFocusCue: hasOutline || hasShadow || hasFilter || hasOwnSvgStroke || hasChildSvgCue || hasSiblingRing,
+        hasFocusCue: hasOutline || hasShadow || hasFilter || hasRangeThumbCue || hasOwnSvgStroke || hasChildSvgCue || hasSiblingRing,
       };
     });
 
