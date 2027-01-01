@@ -195,7 +195,7 @@
 - [Langlands program](https://gmadsen.github.io/Math-Visualization/langlands-program.html) — capstone of modular forms / L-functions: arithmetic side (Galois reps from cohomology) and analytic side (cuspidal automorphic reps of $\mathrm{GL}_n$) bridged by L-function matching. CFT as the proven $\mathrm{GL}_1$ case, modularity + Sato-Tate as proven $\mathrm{GL}_2$ corners, functoriality and the Langlands group $L_F$, universal reciprocity
 - [Maass forms](https://gmadsen.github.io/Math-Visualization/maass-forms.html) — Maass forms and the hyperbolic Laplacian, spectral decomposition of $L^2(\Gamma\backslash\mathbb{H})$, Selberg eigenvalue conjecture, Eisenstein series, Selberg trace formula, Weyl law
 - [Half-integral weight forms](https://gmadsen.github.io/Math-Visualization/half-integral-weight-forms.html) — metaplectic group and theta cocycle, Shimura's lift, Kohnen's plus space, Waldspurger's formula, Tunnell and the congruent number problem
-- [Shimura varieties](https://gmadsen.github.io/Math-Visualization/shimura-varieties.html) — higher-dimensional generalizations of modular curves: each parametrizes abelian varieties with polarization, endomorphism, and level structure — and sits at the geometric core of Langlands, where Galois representations, automorphic forms, and $L$-functions meet.
+- [Shimura varieties](https://gmadsen.github.io/Math-Visualization/shimura-varieties.html) — multiplication by i as a matrix, what a level remembers, tori of higher dimension, two half-planes at once, Hecke operators and Galois groups, counting curves over a finite field
 
 ### Algebraic geometry
 

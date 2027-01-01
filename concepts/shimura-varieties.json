@@ -5,13 +5,13 @@
   "concepts": [
     {
       "id": "shim-datum",
-      "title": "The Shimura datum $(G, X)$",
+      "title": "Shimura data",
       "anchor": "datum",
       "prereqs": [
         "lie-group-definition",
         "upper-half-plane-model"
       ],
-      "blurb": "A Shimura datum is a connected reductive $\\mathbb{Q}$-group $G$ together with a $G(\\mathbb{R})$-conjugacy class $X$ of homomorphisms $\\mathbb{S}\\to G_\\mathbb{R}$ from the Deligne torus, satisfying Deligne's axioms (SV1)–(SV3): (SV1) the induced Hodge structure on $\\mathfrak{g}$ has type $\\{(-1,1),(0,0),(1,-1)\\}$; (SV2) $\\mathrm{ad}(h(i))$ is a Cartan involution on $G^{\\mathrm{ad}}_\\mathbb{R}$, forcing $X$ to be Hermitian symmetric; (SV3) no $\\mathbb{Q}$-factor of $G^{\\mathrm{ad}}$ is trivial under $h$. Examples: $(\\mathrm{GL}_2,\\mathbb{H}^\\pm)$ gives modular curves; $(\\mathrm{GSp}_{2g}, \\mathfrak{H}_g)$ gives Siegel varieties; $(\\mathrm{GU}(p,q), B^{p,q})$ gives unitary Shimura varieties.",
+      "blurb": "A Shimura datum is a reductive group $G$ over $\\mathbb Q$ with a conjugacy class of homomorphisms $\\mathbb C^\\times\\to G(\\mathbb R)$ that makes it a complex manifold. For $\\mathrm{GL}_2$ these are the maps $a+bi\\mapsto a+bJ$ with $J^2=-1$.",
       "tags": [
         "foundation",
         "classification"
@@ -19,14 +19,14 @@
     },
     {
       "id": "shim-canonical-model",
-      "title": "Adelic double quotient and canonical models",
+      "title": "Shimura varieties and canonical models",
       "anchor": "canonical-model",
       "prereqs": [
         "shim-datum",
         "automorphic-form-definition",
         "spherical-hecke-satake"
       ],
-      "blurb": "For compact open $K\\subset G(\\mathbb{A}_f)$, the Shimura variety at level $K$ is the adelic double quotient $\\mathrm{Sh}_K(G,X) = G(\\mathbb{Q})\\backslash X\\times G(\\mathbb{A}_f)/K$, a finite disjoint union of arithmetic quotients $\\Gamma_i\\backslash X^+$ via strong approximation. Baily–Borel makes it a quasi-projective variety over $\\mathbb{C}$; Shimura's reciprocity law / Deligne's canonical model theorem descends it to the reflex field $E(G,X) = $ field of definition of $\\{\\mu_h\\}$. Hecke correspondences come from right multiplication by $G(\\mathbb{A}_f)$ on the second factor, making $H^*(\\mathrm{Sh})$ a module for both Galois and the adelic Hecke algebra simultaneously.",
+      "blurb": "The Shimura variety $G(\\mathbb Q)\\backslash(X\\times G(\\mathbb A_f)/K)$ depends on what we remember, which is described by $K$. It has equations over a number field, and the special points determine them.",
       "tags": [
         "foundation",
         "duality"
@@ -34,14 +34,14 @@
     },
     {
       "id": "shim-siegel",
-      "title": "Siegel modular varieties $\\mathcal{A}_g$",
+      "title": "Siegel modular varieties",
       "anchor": "siegel",
       "prereqs": [
         "shim-canonical-model",
         "av-polarization",
         "mc-moduli-of-elliptic-curves"
       ],
-      "blurb": "$\\mathcal{A}_g(N) = \\Gamma(N)\\backslash\\mathfrak{H}_g$ where $\\mathfrak{H}_g = \\{\\tau\\in M_g(\\mathbb{C}) : \\tau=\\tau^\\top, \\mathrm{Im}\\,\\tau>0\\}$ is the Siegel upper half-space. Complex points parametrize principally polarized abelian $g$-folds with level-$N$ structure; the moduli interpretation extends Mumford's theory and gives an integral model over $\\mathbb{Z}[1/N]$. Faltings–Chai's toroidal compactifications $\\overline{\\mathcal{A}_g}$ glue in lower-dimensional Siegel varieties along the boundary; Hodge bundle $\\omega = \\det\\mathrm{Lie}(\\mathcal{A})^\\vee$ has sections = Siegel modular forms of weight $k$.",
+      "blurb": "The points of $\\mathcal A_g$ are abelian varieties of dimension $g$ with a polarization. Its dimension is $\\frac{g(g+1)}2$. For $g=2$ each point is a product of two elliptic curves or a Jacobian.",
       "tags": [
         "moduli",
         "compactness"
@@ -49,14 +49,14 @@
     },
     {
       "id": "shim-hilbert",
-      "title": "Hilbert and quaternionic Shimura varieties",
+      "title": "Hilbert modular surfaces and Shimura curves",
       "anchor": "hilbert",
       "prereqs": [
         "shim-canonical-model",
         "mc-y0-x0",
         "av-definition"
       ],
-      "blurb": "For totally real $F$ of degree $d$, $G = \\mathrm{Res}_{F/\\mathbb{Q}}\\mathrm{GL}_2$ has $X = \\mathbb{H}^d$; the resulting $d$-dimensional <em>Hilbert modular variety</em> parametrizes abelian $d$-folds with real multiplication by $\\mathcal{O}_F$. Replacing $\\mathrm{GL}_2$ by $B^\\times$ for a quaternion algebra $B/F$ split at exactly one infinite place produces a <em>Shimura curve</em> $X^B$ — compact (no cusps) when $B$ is non-split, with moduli interpretation in fake elliptic curves (abelian surfaces with QM). Jacquet–Langlands transfers Galois representations between modular curves and Shimura curves; this is essential to Ribet's level-lowering and the proof of FLT.",
+      "blurb": "The group $\\mathrm{SL}_2(\\mathbb Z[\\sqrt2])$ is discrete only if it acts on two half-planes at once. Quaternion algebras give Shimura curves, which have no cusps if the algebra has division.",
       "tags": [
         "moduli",
         "duality"
@@ -64,7 +64,7 @@
     },
     {
       "id": "shim-cohomology",
-      "title": "Étale cohomology and Galois representations",
+      "title": "Galois representations from Shimura varieties",
       "anchor": "cohomology",
       "prereqs": [
         "shim-siegel",
@@ -72,7 +72,7 @@
         "l-adic-cohomology",
         "galois-rep-definition"
       ],
-      "blurb": "The $\\ell$-adic étale cohomology $H^i_{\\mathrm{ét}}(\\mathrm{Sh}_K\\times\\overline{E},\\overline{\\mathbb{Q}}_\\ell)$ carries commuting actions of $\\mathrm{Gal}(\\overline{E}/E)$ (functoriality) and the adelic Hecke algebra $\\mathcal{H}(G(\\mathbb{A}_f)/\\!/K)$ (Hecke correspondences). Isotypic decomposition gives Galois representations $\\rho_{\\pi,\\ell}$ attached to automorphic representations $\\pi$ of $G$. Eichler–Shimura realises weight-$2$ newforms on $\\mathrm{GL}_2/\\mathbb{Q}$ in $H^1(X_0(N))$; Carayol does Hilbert modular forms via Shimura curves; Brylinski–Labesse and Kottwitz handle Siegel and unitary cases via the stable trace formula. The Hodge cocharacter $\\mu_h$ controls Hodge–Tate weights of $\\rho_{\\pi,\\ell}$.",
+      "blurb": "Hecke operators and the Galois group both act on the cohomology of a Shimura variety, and they commute. So the Galois group acts on each common eigenspace of the Hecke operators.",
       "tags": [
         "duality",
         "foundation"
@@ -80,14 +80,14 @@
     },
     {
       "id": "shim-langlands-kottwitz",
-      "title": "The Langlands–Kottwitz program",
+      "title": "Counting points on Shimura varieties",
       "anchor": "langlands-kottwitz",
       "prereqs": [
         "shim-cohomology",
         "frobenius-traces",
         "av-tate-module"
       ],
-      "blurb": "Counting $\\mathbb{F}_q$-points on integral models of Shimura varieties via Honda–Tate theory (isogeny classes of abelian varieties over $\\mathbb{F}_q$ ↔ Weil $q$-numbers) and grouping by Kottwitz triples $(\\gamma_0;\\gamma,\\delta)$ produces the Langlands–Kottwitz formula $|\\mathrm{Sh}_K(\\mathbb{F}_q)| = \\sum c(\\gamma_0;\\gamma,\\delta)\\cdot\\mathrm{O}_\\gamma(\\mathbf{1}_K^p)\\cdot\\mathrm{TO}_\\delta(\\phi_p)$. After Kottwitz stabilisation, comparison with the Arthur–Selberg trace formula proves local-global compatibility for the automorphic Galois representations of §5 and provides the technical engine for modern proofs of automorphy lifting (Wiles–Taylor, Caraiani, Shin, Scholze).",
+      "blurb": "The points over a finite field are abelian varieties. We count them class by class and compare with the trace formula. For elliptic curves this gives the formula of Eichler and Selberg for the trace of $T_p$.",
       "tags": [
         "duality",
         "density"

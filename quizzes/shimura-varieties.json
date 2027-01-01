@@ -6,37 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Deligne torus $\\mathbb{S} = \\mathrm{Res}_{\\mathbb{C}/\\mathbb{R}}\\mathbb{G}_m$ has which group of real points?",
+          "q": "The torus $\\mathbb R^2/\\mathbb Z^2$ is fixed. What makes it an elliptic curve?",
           "choices": [
-            "$\\mathbb{R}^\\times$",
-            "$\\mathbb{C}^\\times$",
-            "$S^1$ (unit circle)",
-            "$\\mathbb{R}^\\times \\times S^1$"
+            "A choice of a point",
+            "A linear map $J$ with $J^2=-1$",
+            "A choice of a basis",
+            "A matrix with determinant $1$"
           ],
           "answer": 1,
-          "hint": "Weil restriction along $\\mathbb{C}/\\mathbb{R}$ remembers the multiplicative group of $\\mathbb{C}$, viewed as a real algebraic group.",
-          "explain": "By definition $\\mathbb{S}(\\mathbb{R}) = \\mathbb{G}_m(\\mathbb{C}) = \\mathbb{C}^\\times$, while $\\mathbb{S}(\\mathbb{C}) = \\mathbb{C}^\\times \\times \\mathbb{C}^\\times$ via the embedding $\\mathbb{S}_\\mathbb{C} \\cong \\mathbb{G}_m \\times \\mathbb{G}_m$. A homomorphism $h\\colon\\mathbb{S}\\to G_\\mathbb{R}$ thus packages a real Hodge structure on $\\mathfrak{g}$ via $\\mathrm{Ad}\\circ h$."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following are Deligne's axioms (SV1)–(SV3) for a Shimura datum $(G, X)$?",
-          "choices": [
-            "The Hodge structure $\\mathrm{Ad}\\circ h$ on $\\mathfrak{g}$ has type contained in $\\{(-1,1),(0,0),(1,-1)\\}$",
-            "$\\mathrm{ad}(h(i))$ is a Cartan involution on $G^{\\mathrm{ad}}_\\mathbb{R}$",
-            "$G^{\\mathrm{ad}}$ has no $\\mathbb{Q}$-factor on which $h$ projects trivially",
-            "$G$ is simply connected over $\\mathbb{Q}$"
-          ],
-          "answer": [0, 1, 2],
-          "hint": "Deligne lists exactly three axioms; one of the choices is a stronger non-required hypothesis.",
-          "explain": "Deligne's axioms (SV1)–(SV3) are exactly the Hodge-type, Cartan-involution and no-trivial-factor conditions. Simple connectivity of $G$ is NOT required: $\\mathrm{GL}_2$ itself is not simply connected (its derived group $\\mathrm{SL}_2$ is), yet it's a perfectly good Shimura datum. The Cartan-involution condition (SV2) is what forces $X$ to be a Hermitian symmetric domain."
+          "explain": "$J$ tells us what multiplication by $i$ means."
         },
         {
           "type": "numeric",
-          "q": "For the Siegel datum $(\\mathrm{GSp}_{2g}, \\mathfrak{H}_g)$, the complex dimension of the Hermitian symmetric space $\\mathfrak{H}_g$ is $\\binom{g+1}{2}$. What is this dimension for $g = 4$?",
-          "answer": 10,
+          "q": "$J e_1=(0,2)$ and $J^2=-1$. What is the second coordinate of $Je_2$?",
+          "answer": 0,
           "tol": 0.001,
-          "hint": "Symmetric $g\\times g$ complex matrices have $\\binom{g+1}{2}$ independent entries.",
-          "explain": "$\\binom{5}{2} = 10$. So $\\mathfrak{H}_4$ has complex dimension $10$; $\\mathcal{A}_4$ is a $10$-dimensional Shimura variety, parametrising principally polarised abelian fourfolds."
+          "explain": "From $J(2e_2)=J^2e_1=-e_1$ we get $Je_2=\\left(-\\frac12,0\\right)$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $X$ in a Shimura datum $(G,X)$?",
+          "choices": [
+            "A lattice in $G$",
+            "A subgroup of $G$",
+            "A conjugacy class of homomorphisms $\\mathbb C^\\times\\to G(\\mathbb R)$",
+            "A number field"
+          ],
+          "answer": 2,
+          "explain": "For $\\mathrm{GL}_2$ these are the maps $a+bi\\mapsto a+bJ$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is there no Shimura variety for $\\mathrm{GL}_3$?",
+          "choices": [
+            "The matching space has an odd real dimension",
+            "$\\mathrm{GL}_3$ is not reductive",
+            "$\\mathrm{GL}_3(\\mathbb Z)$ is finite",
+            "There are no lattices in $\\mathbb R^3$"
+          ],
+          "answer": 0,
+          "explain": "The dimension is $5$, so the space cannot be a complex manifold.",
+          "hint": "Which dimensions does a complex manifold have as a real manifold?"
+        },
+        {
+          "type": "numeric",
+          "q": "$h(a+bi)=a+bJ$ on $\\mathbb R^2$. What is the determinant of $h(3+4i)$?",
+          "answer": 25,
+          "tol": 0.001,
+          "explain": "The eigenvalues of $J$ are $i$ and $-i$. So the determinant is $(3+4i)(3-4i)$.",
+          "hint": "Find the eigenvalues of $J$."
         }
       ]
     },
@@ -45,42 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Shimura variety at level $K$ is built as the double quotient $\\mathrm{Sh}_K(G,X) = G(\\mathbb{Q})\\backslash X\\times G(\\mathbb{A}_f)/K$. What replaces this for the classical $G = \\mathrm{GL}_2/\\mathbb{Q}$ at level $K = K_0(N)$?",
+          "q": "We replace $K$ by a smaller group. What happens?",
           "choices": [
-            "The upper half-plane $\\mathcal{H}$ alone",
-            "The modular curve $Y_0(N)$",
-            "The full modular tower $\\varprojlim Y(N)$",
-            "The set of cusps of $X(N)$"
+            "We remember less",
+            "$X$ changes",
+            "$G$ changes",
+            "We remember more"
+          ],
+          "answer": 3,
+          "explain": "$K$ contains the changes that we do not notice."
+        },
+        {
+          "type": "mcq",
+          "q": "$E=\\mathbb C/(\\mathbb Z+\\mathbb Zi)$. Which point $Q$ makes $(E,Q)$ the same as $\\left(E,\\frac15\\right)$?",
+          "choices": [
+            "$\\frac25$",
+            "$\\frac i5$",
+            "$\\frac{1+i}5$",
+            "$\\frac{2i}5$"
           ],
           "answer": 1,
-          "hint": "Strong approximation collapses the adelic double quotient at level $K_0(N)$ to a single connected arithmetic quotient.",
-          "explain": "Strong approximation for $\\mathrm{SL}_2/\\mathbb{Q}$ gives $\\mathrm{GL}_2(\\mathbb{A}_f) = \\mathrm{GL}_2(\\mathbb{Q})^+ K_0(N)$ (since $\\det K_0(N) = \\widehat{\\mathbb{Z}}^\\times$), so the double quotient reduces to $\\Gamma_0(N)\\backslash\\mathcal{H} = Y_0(N)$. This is the foundational worked example."
+          "explain": "Multiplication by $i$ is a symmetry of $E$."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are TRUE about the reflex field $E(G,X)$ of a Shimura datum?",
+          "type": "mcq",
+          "q": "Which points determine the canonical model?",
           "choices": [
-            "It is the field of definition of the conjugacy class $\\{\\mu_h\\}$ over $\\mathbb{C}$",
-            "It is always equal to $\\mathbb{Q}$",
-            "$E(\\mathrm{GL}_2, \\mathbb{H}^\\pm) = \\mathbb{Q}$",
-            "$E(\\mathrm{GU}(p,q), \\cdot) = K$ for the CM field $K$ defining $G$"
+            "The cusps",
+            "The special points",
+            "The points with real coordinates",
+            "All points over finite fields"
           ],
-          "answer": [0, 2, 3],
-          "hint": "'Always equal to $\\mathbb{Q}$' over-claims; some unitary Shimura data have a non-trivial reflex.",
-          "explain": "The reflex field is not always $\\mathbb{Q}$. The reflex $E$ is the smallest number field over which the cocharacter conjugacy class $\\{\\mu_h\\}$ is defined; for $\\mathrm{GL}_2$ and $\\mathrm{GSp}_{2g}$ it is $\\mathbb{Q}$, but for unitary groups defined by a CM field $K$ the reflex is generally $K$ (or its reflex CM field). The canonical model lives over $E$."
+          "answer": 1,
+          "explain": "For them the theory of complex multiplication says how the Galois group acts."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$E=\\mathbb C/(\\mathbb Z+\\mathbb Zi)$. How many different objects $(E,Q)$ are there with a point $Q$ of order $5$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "There are $24$ points of order $5$. The four symmetries move each of them to four different places.",
+          "hint": "Count the points, then divide by the number of symmetries."
         },
         {
-          "type": "ordering",
-          "q": "Order these steps in constructing the canonical model $\\mathrm{Sh}_K(G,X)_E$ over the reflex field, from earliest to latest in Deligne's setup.",
-          "items": [
-            "Fix the Shimura datum $(G,X)$",
-            "Compute the Hodge cocharacter $\\mu_h$ and its reflex field $E = E(G,X)$",
-            "Form the complex variety $\\mathrm{Sh}_K(G,X)(\\mathbb{C}) = G(\\mathbb{Q})\\backslash X\\times G(\\mathbb{A}_f)/K$",
-            "Use Shimura's reciprocity law on special points to pin down the $E$-rational structure"
+          "type": "mcq",
+          "q": "Why do we want equations over a number field, and not only over $\\mathbb C$?",
+          "choices": [
+            "To draw pictures",
+            "To make the variety compact",
+            "So that the dimension gets smaller",
+            "So that a Galois group acts, and we can reduce modulo primes"
           ],
-          "answer": [0, 1, 2, 3],
-          "hint": "The reflex is computed before complex points are constructed; descent to $E$ comes last.",
-          "explain": "Datum first → reflex field next → complex Shimura variety → descent via reciprocity on special (CM) points. Special points are the rigidifiers: the canonical model is uniquely characterised by how Galois acts on them, expressed by the reflex norm."
+          "answer": 3,
+          "explain": "Without this there would be no arithmetic.",
+          "hint": "What acts on the solutions of equations with coefficients in a number field?"
         }
       ]
     },
@@ -88,37 +128,58 @@
       "title": "Siegel modular varieties",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A point $\\tau \\in \\mathfrak{H}_g$ — symmetric $g\\times g$ complex matrix with $\\mathrm{Im}\\,\\tau > 0$ — encodes which moduli object?",
-          "choices": [
-            "An elliptic curve with a level-$g$ structure",
-            "A principally polarised abelian variety of dimension $g$ (with level structure)",
-            "A $g$-dimensional complex torus, no polarisation needed",
-            "A hyperelliptic curve of genus $g$"
-          ],
-          "answer": 1,
-          "hint": "The positivity of $\\mathrm{Im}\\,\\tau$ is exactly Riemann's bilinear relation for a principal polarisation.",
-          "explain": "$\\tau \\in \\mathfrak{H}_g$ defines the lattice $\\Lambda_\\tau = \\mathbb{Z}^g + \\tau\\mathbb{Z}^g \\subset \\mathbb{C}^g$, the abelian variety $A_\\tau = \\mathbb{C}^g/\\Lambda_\\tau$, and a principal polarisation given by the standard symplectic form $E(v_1+\\tau v_2, w_1+\\tau w_2) = v_1\\cdot w_2 - v_2\\cdot w_1$. The Torelli theorem says $\\tau \\bmod \\mathrm{Sp}_{2g}(\\mathbb{Z})$ is the moduli."
+          "type": "numeric",
+          "q": "What is the complex dimension of $\\mathfrak H_3$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$\\frac{3\\cdot4}2$."
         },
+        {
+          "type": "mcq",
+          "q": "Why do we need a polarization?",
+          "choices": [
+            "Because most complex tori of dimension at least $2$ cannot be described by equations",
+            "To make the lattice smaller",
+            "To make the torus connected",
+            "Because $J^2=-1$"
+          ],
+          "answer": 0,
+          "explain": "With a polarization the torus is a projective variety."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\tau=i\\begin{pmatrix}1&b\\\\b&c\\end{pmatrix}$. When is $\\tau$ in $\\mathfrak H_2$?",
+          "choices": [
+            "If $b=0$",
+            "If $c\\gt0$",
+            "If $c\\gt b^2$",
+            "If $b\\gt c$"
+          ],
+          "answer": 2,
+          "explain": "The imaginary part must be positive definite."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "What is the complex dimension of $\\mathcal{A}_2 = \\mathrm{Sp}_4(\\mathbb{Z})\\backslash\\mathfrak{H}_2$, the Siegel modular variety of genus $2$?",
-          "answer": 3,
+          "q": "The products of two elliptic curves form a part of $\\mathcal A_2$. What is its complex dimension?",
+          "answer": 2,
           "tol": 0.001,
-          "hint": "$\\dim_\\mathbb{C}\\mathfrak{H}_g = \\binom{g+1}{2}$.",
-          "explain": "$\\dim_\\mathbb{C}\\mathfrak{H}_2 = \\binom{3}{2} = 3$. So $\\mathcal{A}_2$ is a $3$-dimensional algebraic variety over $\\mathbb{Q}$ — the moduli space of principally polarised abelian surfaces. Its $\\mathbb{Q}$-points come from genus-$2$ curves (via the Jacobian) or from products of elliptic curves."
+          "explain": "One parameter for each curve. $\\mathcal A_2$ itself has the dimension $3$.",
+          "hint": "How many parameters does an elliptic curve have?"
         },
         {
-          "type": "spot-the-error",
-          "q": "A student presents the following argument: \"Every complex torus $\\mathbb{C}^g/\\Lambda$ defines a point of $\\mathcal{A}_g$.\" Identify the flawed step.",
-          "steps": [
-            "$\\mathbb{C}^g/\\Lambda$ is a compact complex Lie group of dimension $g$.",
-            "Therefore it is automatically projective algebraic.",
-            "Hence it carries a principal polarisation, defining a point of $\\mathcal{A}_g$."
+          "type": "mcq",
+          "q": "$\\tau=i\\begin{pmatrix}1&1\\\\1&4\\end{pmatrix}$. What is the torus with its polarization?",
+          "choices": [
+            "A Jacobian that does not split",
+            "A product of two equal curves",
+            "A product of two different curves",
+            "Not defined"
           ],
-          "answer": 1,
-          "hint": "For $g \\ge 2$, a generic lattice produces a complex torus with NO nonconstant meromorphic functions.",
-          "explain": "Step 1 is fine — it's just the definition of a complex torus. Step 2 is the false step: a generic $g\\ge 2$ complex torus has no nonconstant meromorphic functions and is not algebraic at all. The condition picking out abelian varieties (and Siegel points) is the existence of a positive Riemann form — a polarisation. Step 3 then evaporates because the torus may not have any polarisation, let alone a principal one."
+          "answer": 2,
+          "explain": "$b_1$ and $b_2-b_1$ are perpendicular, with the squares of the lengths $1$ and $3$. The curves belong to $\\tau=i$ and $\\tau=3i$.",
+          "hint": "Look at $b_2-b_1$."
         }
       ]
     },
@@ -126,38 +187,58 @@
       "title": "Hilbert and quaternionic Shimura varieties",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $F$ be a totally real number field of degree $d = [F:\\mathbb{Q}]$ and consider $G = \\mathrm{Res}_{F/\\mathbb{Q}}\\mathrm{GL}_2$. The Hermitian symmetric space attached to this Shimura datum is:",
-          "choices": [
-            "$\\mathbb{H}$ (a single upper half-plane)",
-            "$\\mathbb{H}^d$ (a product of $d$ upper half-planes)",
-            "$\\mathfrak{H}_d$ (Siegel space of genus $d$)",
-            "The complex hyperbolic ball $B^d$"
-          ],
-          "answer": 1,
-          "hint": "$G(\\mathbb{R}) = \\prod_{\\sigma\\colon F\\hookrightarrow\\mathbb{R}} \\mathrm{GL}_2(\\mathbb{R})$.",
-          "explain": "Each real embedding $\\sigma$ of $F$ contributes a copy of $\\mathrm{GL}_2(\\mathbb{R})$, and hence a copy of $\\mathbb{H}^\\pm$. So $X = \\prod\\mathbb{H}^\\pm$ and the connected component is $\\mathbb{H}^d$. The resulting Hilbert modular variety has complex dimension $d$."
+          "type": "numeric",
+          "q": "What is the product of the two real numbers that belong to $5+3\\sqrt2$?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "$25-2\\cdot9$."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements about Shimura curves $X^B$ for a quaternion algebra $B/F$ split at exactly one infinite place are TRUE?",
+          "type": "mcq",
+          "q": "Why does $\\mathrm{SL}_2(\\mathbb Z[\\sqrt2])$ act on two half-planes?",
           "choices": [
-            "$X^B$ is a complex curve (1-dimensional)",
-            "$X^B$ is compact when $B$ is non-split (i.e. $B \\ne M_2(F)$)",
-            "When $B = M_2(\\mathbb{Q})$, $X^B$ specialises to a Hilbert modular surface",
-            "Jacquet–Langlands relates $H^1(X^B)$ to a subspace of newforms on the modular curve $X_0(N_B)$"
+            "Because it is not discrete on one of them",
+            "Because there are two cusps",
+            "Because $2$ is even",
+            "Because $\\sqrt2$ is positive"
           ],
-          "answer": [0, 1, 3],
-          "hint": "Watch the dimensions: these Shimura curves are always $1$-dimensional.",
-          "explain": "The statement about a Hilbert modular surface is wrong: when $B = M_2(\\mathbb{Q})$ ($F = \\mathbb{Q}$), the construction gives back $Y_0(N)$, a modular curve — still $1$-dimensional. Hilbert modular surfaces require $F$ of degree $\\ge 2$ AND $B = M_2(F)$ split everywhere. The compactness of non-split $X^B$ (no cusps) makes their cohomology especially clean."
+          "answer": 0,
+          "explain": "The numbers $a+b\\sqrt2$ are dense in $\\mathbb R$. But the pairs of both values form a lattice."
         },
+        {
+          "type": "mcq",
+          "q": "The algebra $B$ has an inverse for every element other than $0$. What is true for its Shimura curve?",
+          "choices": [
+            "It has no points",
+            "It has exactly one cusp",
+            "It is a sphere",
+            "It is compact"
+          ],
+          "answer": 3,
+          "explain": "A cusp would need an element $x\\ne0$ of $B$ with $x^2=0$."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "For $F = \\mathbb{Q}(\\sqrt{5})$ and $G = \\mathrm{Res}_{F/\\mathbb{Q}}\\mathrm{GL}_2$, what is the complex dimension of the resulting Hilbert modular variety?",
-          "answer": 2,
+          "q": "$F$ has the degree $3$ and three real embeddings. What is the complex dimension of its Hilbert modular variety?",
+          "answer": 3,
           "tol": 0.001,
-          "hint": "Dimension equals $[F:\\mathbb{Q}]$.",
-          "explain": "$[\\mathbb{Q}(\\sqrt{5}):\\mathbb{Q}] = 2$, so $X = \\mathbb{H}^2$ and the Hilbert modular variety is a $2$-dimensional surface — a Hilbert modular surface, parametrising abelian surfaces with real multiplication by $\\mathcal{O}_F = \\mathbb{Z}[\\frac{1+\\sqrt{5}}{2}]$. These are the simplest non-classical Shimura varieties beyond modular curves."
+          "explain": "One half-plane for each embedding.",
+          "hint": "What is $X$ here?"
+        },
+        {
+          "type": "mcq",
+          "q": "$F$ has the degree $3$ and three real embeddings. $B$ becomes matrices at two of them and quaternions at the third. What do we get?",
+          "choices": [
+            "A curve",
+            "A threefold",
+            "A finite set of points",
+            "A surface"
+          ],
+          "answer": 3,
+          "explain": "Only the embeddings with matrices contribute a half-plane.",
+          "hint": "Count the half-planes."
         }
       ]
     },
@@ -166,48 +247,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On the étale cohomology $H^i_{\\mathrm{ét}}(\\mathrm{Sh}_K\\times\\overline{E}, \\overline{\\mathbb{Q}}_\\ell)$, what two algebras act commutingly?",
+          "q": "$TF=FT$ and $Tv=5v$. What do we know about $Fv$?",
           "choices": [
-            "Two copies of the Galois group $\\mathrm{Gal}(\\overline{E}/E)$",
-            "$\\mathrm{Gal}(\\overline{E}/E)$ and the adelic Hecke algebra of $G$",
-            "The adelic Hecke algebra of $G$ and the universal cover deck group",
-            "$\\mathrm{Gal}(\\overline{E}/E)$ and $\\pi_1^{\\text{ét}}(\\mathrm{Sh}_K)$"
+            "$Fv=5v$",
+            "$T(Fv)=5\\,Fv$",
+            "$Fv=0$",
+            "$F(Fv)=5v$"
           ],
           "answer": 1,
-          "hint": "One side is automatic from étale cohomology; the other comes from Hecke correspondences as algebraic cycles on $\\mathrm{Sh}_K\\times\\mathrm{Sh}_K$.",
-          "explain": "The Galois action is functorial; the Hecke action comes from the moduli interpretation (correspondences $\\mathrm{Sh}_K \\leftarrow \\mathrm{Sh}_{K\\cap gKg^{-1}} \\to \\mathrm{Sh}_K$). They commute because Hecke correspondences are defined over $E$. Eigensystem decomposition under the commutative spherical Hecke algebra produces the Galois representations."
+          "explain": "$T(Fv)=F(Tv)=5\\,Fv$."
         },
         {
-          "type": "multi-select",
-          "q": "For a weight-$2$ newform $f \\in S_2(\\Gamma_0(N))$ with $T_p$-eigenvalue $a_p$, and $\\rho_{f,\\ell}\\colon \\mathrm{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})\\to\\mathrm{GL}_2(\\overline{\\mathbb{Q}}_\\ell)$ the Eichler–Shimura representation, which TRUE for $p \\nmid N\\ell$?",
+          "type": "numeric",
+          "q": "An elliptic curve belongs to an eigenform with $a_7=-1$, and $7$ does not divide the level. How many points has the curve modulo $7$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$7+1-(-1)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the Galois group act on the cohomology?",
           "choices": [
-            "$\\mathrm{tr}\\,\\rho_{f,\\ell}(\\mathrm{Frob}_p) = a_p$",
-            "$\\det\\,\\rho_{f,\\ell}(\\mathrm{Frob}_p) = p$",
-            "$\\rho_{f,\\ell}$ is unramified at $p$",
-            "$\\rho_{f,\\ell}$ is realised inside $H^2_{\\mathrm{ét}}(X_0(N))$"
+            "Because the variety is smooth",
+            "Because the variety has equations over a number field",
+            "Because the Hecke operators commute",
+            "Because the variety is compact"
           ],
-          "answer": [0, 1, 2],
-          "hint": "Modular curves are $1$-dimensional, so the interesting cohomology is in degree $1$, not $2$.",
-          "explain": "The trace, the determinant and unramifiedness are textbook Eichler–Shimura. The claim about $H^2$ is wrong: $X_0(N)$ is a curve (dimension $1$), so the Galois rep lives in $H^1_{\\mathrm{ét}}$, not $H^2$. Higher-weight cusp forms appear in higher étale cohomology of the universal elliptic curve over $X_0(N)$ (Deligne's construction)."
+          "answer": 1,
+          "explain": "This is the reason for the canonical model."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The Hecke operators have a common eigenspace of dimension $4$ in the cohomology. What does it give?",
+          "choices": [
+            "Nothing",
+            "Four modular forms",
+            "A curve of genus $4$",
+            "A Galois representation of dimension $4$"
+          ],
+          "answer": 3,
+          "explain": "The Galois group maps this space to itself.",
+          "hint": "Which spaces does the Galois group map to themselves?"
         },
         {
-          "type": "matching",
-          "q": "Match each constructor of automorphic Galois representations to the Shimura-variety setting they used.",
-          "left": [
-            "Eichler–Shimura",
-            "Deligne",
-            "Carayol",
-            "Kottwitz / Brylinski–Labesse"
-          ],
-          "right": [
-            "Modular curves $X_0(N)$, weight-$2$ newforms, $\\mathrm{GL}_2/\\mathbb{Q}$",
-            "Higher-weight cusp forms via étale sheaves on the universal elliptic curve",
-            "Shimura curves over totally real $F$, Hilbert modular forms",
-            "Siegel and unitary Shimura varieties via the stable trace formula"
-          ],
-          "answer": [0, 1, 2, 3],
-          "hint": "Match historical generality: from $\\mathrm{GL}_2/\\mathbb{Q}$ weight $2$ outward.",
-          "explain": "Eichler–Shimura: $X_0(N)$ + $\\mathrm{GL}_2/\\mathbb{Q}$ weight 2. Deligne: extends to higher weights via universal elliptic curve. Carayol: Hilbert/quaternionic via Shimura curves over totally real $F$. Kottwitz / Brylinski–Labesse (and many others): Siegel + unitary Shimura varieties, requiring the stable trace formula and the Langlands–Kottwitz method of §6."
+          "type": "numeric",
+          "q": "$f$ has weight $2$ and $a_5=-3$. The eigenvalues of Frobenius at $5$ on the plane of $f$ are $\\alpha$ and $\\beta$. What is $\\alpha^2+\\beta^2$?",
+          "answer": -1,
+          "tol": 0.001,
+          "explain": "$(\\alpha+\\beta)^2-2\\alpha\\beta=9-10$.",
+          "hint": "Use the trace $-3$ and the determinant $5$."
         }
       ]
     },
@@ -216,37 +306,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Honda–Tate theory classifies isogeny classes of abelian varieties over $\\mathbb{F}_q$ by what kind of algebraic numbers?",
+          "q": "Two elliptic curves over a finite field have the same number of points. What follows?",
           "choices": [
-            "Roots of unity in $\\mathbb{C}^\\times$",
-            "Algebraic integers of absolute value $1$",
-            "Weil $q$-numbers — algebraic integers all of whose archimedean conjugates have absolute value $\\sqrt{q}$",
-            "Elements of $\\mathbb{Z}_\\ell^\\times$ for some prime $\\ell$"
+            "There is a homomorphism other than $0$ between them",
+            "They are isomorphic",
+            "They have the same equation",
+            "Nothing"
           ],
-          "answer": 2,
-          "hint": "The condition that picks them out is the Weil bound: Frobenius eigenvalues on $H^1$ have absolute value $\\sqrt{q}$.",
-          "explain": "Weil $q$-numbers are algebraic integers $\\pi$ with $|\\sigma(\\pi)| = \\sqrt{q}$ for every embedding $\\sigma$ into $\\mathbb{C}$. Honda–Tate (1969) bijects these (modulo conjugation) with $\\mathbb{F}_q$-isogeny classes of abelian varieties. The classification feeds directly into the Langlands–Kottwitz formula."
-        },
-        {
-          "type": "multi-select",
-          "q": "What does the Langlands–Kottwitz formula relate?",
-          "choices": [
-            "$|\\mathrm{Sh}_K(\\mathbb{F}_q)|$ on the geometric side",
-            "Twisted orbital integrals on the Hecke side, after stabilization",
-            "The Hodge–Tate weights of the Galois representation",
-            "Volumes of fundamental domains in $\\mathfrak{H}_g$"
-          ],
-          "answer": [0, 1],
-          "hint": "It's a point-counting/trace formula identity, not a Hodge-theoretic or volume statement.",
-          "explain": "$|\\mathrm{Sh}_K(\\mathbb{F}_q)| = \\sum c(\\gamma_0;\\gamma,\\delta)\\,\\mathrm{O}_\\gamma(\\mathbf{1}_K^p)\\,\\mathrm{TO}_\\delta(\\phi_p)$. After Kottwitz stabilization, comparing with the Arthur–Selberg trace formula on the automorphic side gives local-global compatibility. Hodge–Tate weights are fixed by the cocharacter $\\mu_h$ (§1) and aren't an output of Langlands–Kottwitz."
+          "answer": 0,
+          "explain": "This is the theorem of Tate."
         },
         {
           "type": "numeric",
-          "q": "If $|X_0(11)(\\mathbb{F}_p)| = p + 1 - a_p$ and $a_2 = -2$ for the modular elliptic curve $E_{11}$, what is $|X_0(11)(\\mathbb{F}_2)|$?",
-          "answer": 5,
+          "q": "What is the sum of the weights $\\frac1{|\\mathrm{Aut}(E)|}$ for all elliptic curves over the field with $13$ elements?",
+          "answer": 13,
           "tol": 0.001,
-          "hint": "Plug $p = 2$, $a_p = -2$ into $p + 1 - a_p$.",
-          "explain": "$|X_0(11)(\\mathbb{F}_2)| = 2 + 1 - (-2) = 5$. The Eichler–Shimura side identifies $a_p$ with the trace of $\\mathrm{Frob}_p$ on $\\rho_{11}$ and with the $T_p$-eigenvalue of the unique normalised newform of level $11$; Langlands–Kottwitz at $p = 2$ recovers exactly this count from the geometric side."
+          "explain": "The sum is always $p$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is counted on the geometric side of the method?",
+          "choices": [
+            "Modular forms",
+            "Prime numbers",
+            "Abelian varieties over a finite field, class by class",
+            "Cusps"
+          ],
+          "answer": 2,
+          "explain": "They are the points of the Shimura variety over this field."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$p=5$. How many values of $t$ are possible?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$t^2\\lt20$ gives $t=-4,\\dots,4$, and each of them occurs.",
+          "hint": "Use $|t|\\lt2\\sqrt p$."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\alpha+\\beta=3$ and $\\alpha\\beta=7$. What is $\\alpha^2+\\alpha\\beta+\\beta^2$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$(\\alpha+\\beta)^2-\\alpha\\beta=9-7$. This is the factor for the weight $4$.",
+          "hint": "Start with $(\\alpha+\\beta)^2$."
         }
       ]
     }
