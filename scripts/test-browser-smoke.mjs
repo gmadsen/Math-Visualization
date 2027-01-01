@@ -1922,6 +1922,15 @@ const PAGES = [
     quiz: 'langlands-philosophy',
   },
   {
+    // Toric varieties, on the teaching patterns.
+    page: 'toric-varieties.html',
+    interact: [
+      { widget: 'w-tv-limit', range: '#tv-a' },
+      { widget: 'w-tv-dual', range: '#tv-q' },
+    ],
+    quiz: 'tv-fans',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
