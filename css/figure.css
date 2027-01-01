@@ -33,12 +33,19 @@
 
 /* A press anywhere on the plot moves its point sideways (board.mjs
    dragAcross()), and a touch in it never scrolls the page. JSXGraph writes its
-   own touch-action and cursor inline, hence !important. The Möbius and
-   linear algebra and feedback charts, stacked, nearly fill a phone's screen, so there only
-   a touch inside a chart holds the page (board.mjs dragPoints()). The zoom
-   buttons sit at the right end of the controls. */
-.widget[data-figure-state="live"] .mv-board { cursor: ew-resize !important; touch-action: none !important; }
-.widget:is([data-figure^="mobius-"], [data-figure="linear-plane"], [data-figure="feedback-loop"], [data-figure="percolation-curves"], [data-figure="bandit-curves"], [data-figure="sparse-charts"], [data-figure="fluid-charts"], [data-figure="transcendence-charts"], [data-figure="queue-curves"], [data-figure="extreme-curves"], [data-figure="approx-curves"], [data-figure="teich-charts"], [data-figure="noise-charts"], [data-figure="conformal-charts"], [data-figure="root-charts"], [data-figure="ode-charts"], [data-figure="function-charts"], [data-figure="transform-charts"], [data-figure="field-charts"], [data-figure="regression-charts"], [data-figure="julia-charts"], [data-figure="real-charts"], [data-figure="solid-charts"], [data-figure="germ-charts"], [data-figure="operad-charts"], [data-figure="quiver-charts"], [data-figure="torus-charts"], [data-figure="lattice-charts"], [data-figure="point-charts"], [data-figure="borel-charts"], [data-figure="shift-charts"], [data-figure="table-charts"], [data-figure="haar-charts"], [data-figure="risk-charts"], [data-figure="life-charts"], [data-figure="orbit-charts"], [data-figure="limit-charts"], [data-figure="ring-charts"], [data-figure="sequence-charts"], [data-figure="recursion-charts"], [data-figure="integer-charts"], [data-figure="distance-charts"], [data-figure="seminorm-charts"], [data-figure="hardy-charts"], [data-figure="inequality-charts"], [data-figure="hyperreal-charts"], [data-figure="monodromy-charts"], [data-figure="heat-charts"])[data-figure-state="live"] .mv-board { touch-action: pan-y !important; }
+   own touch-action and cursor inline, hence !important. Only on narrow phones
+   (<= 560 px), where stacked multi-chart boards nearly fill the screen, does
+   the background yield vertical scroll (pan-y) while active handle drags lock
+   touch-action: none via [data-dragging]; on tablets/iPad and desktop, side-by-side
+   boards keep touch-action: none so Safari never hijacks a drag after a nudge. */
+.widget[data-figure-state="live"] .mv-board {
+  cursor: ew-resize !important; touch-action: none !important;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+@media (max-width: 560px) {
+  .widget:is([data-figure^="mobius-"], [data-figure="linear-plane"], [data-figure="feedback-loop"], [data-figure="percolation-curves"], [data-figure="bandit-curves"], [data-figure="sparse-charts"], [data-figure="fluid-charts"], [data-figure="transcendence-charts"], [data-figure="queue-curves"], [data-figure="extreme-curves"], [data-figure="approx-curves"], [data-figure="teich-charts"], [data-figure="noise-charts"], [data-figure="conformal-charts"], [data-figure="root-charts"], [data-figure="ode-charts"], [data-figure="function-charts"], [data-figure="transform-charts"], [data-figure="field-charts"], [data-figure="regression-charts"], [data-figure="julia-charts"], [data-figure="real-charts"], [data-figure="solid-charts"], [data-figure="germ-charts"], [data-figure="operad-charts"], [data-figure="quiver-charts"], [data-figure="torus-charts"], [data-figure="lattice-charts"], [data-figure="point-charts"], [data-figure="borel-charts"], [data-figure="shift-charts"], [data-figure="table-charts"], [data-figure="haar-charts"], [data-figure="risk-charts"], [data-figure="life-charts"], [data-figure="orbit-charts"], [data-figure="limit-charts"], [data-figure="ring-charts"], [data-figure="sequence-charts"], [data-figure="recursion-charts"], [data-figure="integer-charts"], [data-figure="distance-charts"], [data-figure="seminorm-charts"], [data-figure="hardy-charts"], [data-figure="inequality-charts"], [data-figure="hyperreal-charts"], [data-figure="monodromy-charts"], [data-figure="heat-charts"], [data-figure="holonomy-sphere"], [data-figure="dropped-charts"])[data-figure-state="live"] .mv-board:not([data-dragging]) { touch-action: pan-y !important; }
+}
+.widget[data-figure-state="live"] .mv-board[data-dragging] { touch-action: none !important; }
 .mv-zoom { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; }
 .mv-zoom button { min-width: 2.2rem; padding: .3rem .6rem; }
 
@@ -73,7 +80,7 @@
 .mv-pair { display: flex; gap: .75rem; justify-content: center; align-items: center; margin: 0 auto .4rem; }
 .mv-pair .mv-board { flex: 1 1 0; margin: 0; }
 .widget:is([data-figure="mobius-sphere"], [data-figure="mobius-sky"], [data-figure="holonomy-sphere"]) .mv-board { max-width: 400px; aspect-ratio: 400 / 320; min-height: 0; }
-.widget[data-figure="holonomy-sphere"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: pan-y !important; }
+.widget[data-figure="holonomy-sphere"][data-figure-state="live"] .mv-board { cursor: default !important; }
 .widget[data-figure="holonomy-sphere"] .mv-teach { flex: 1 1 100%; min-width: 0; }
 .mv-stage { position: relative; flex: 1 1 0; max-width: 400px; aspect-ratio: 400 / 320; overflow: hidden; }
 .mv-board + .mv-stage { max-width: 340px; aspect-ratio: 1; margin: 0 auto .4rem; }
@@ -206,7 +213,7 @@
 /* "Drop one condition" on counterexamples.html (js/figures/dropped-charts.mjs, dropped-region.mjs). */
 .widget[data-figure^="dropped-"] .mv-teach { flex: 1 1 100%; min-width: 0; }
 .widget[data-figure="dropped-charts"] .mv-board { max-width: 640px; aspect-ratio: 640 / 400; }
-.widget[data-figure="dropped-charts"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: pan-y !important; }
+.widget[data-figure="dropped-charts"][data-figure-state="live"] .mv-board { cursor: default !important; }
 @media (max-width: 560px) {
   .widget[data-figure="dropped-charts"] .mv-board { aspect-ratio: 100 / 85; }
 }

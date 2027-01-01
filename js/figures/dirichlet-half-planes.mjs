@@ -61,14 +61,34 @@ function mount(widget) {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     return planeAt(p.x, p.y);
   };
-  let dragging = false;
+  /** @type {number | null} */
+  let dragId = null;
   page.dragSurface(svg);
+  const onMove = (/** @type {PointerEvent} */ e) => {
+    if (dragId === null || e.pointerId !== dragId) return;
+    moveTo(under(e));
+  };
+  const onEnd = (/** @type {PointerEvent} */ e) => {
+    if (dragId === null || e.pointerId !== dragId) return;
+    const pid = dragId;
+    dragId = null;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onEnd);
+    window.removeEventListener('pointercancel', onEnd);
+    try { svg.releasePointerCapture(pid); } catch { /* ignore */ }
+    settle();
+  };
   svg.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button) return;
-    dragging = true; svg.setPointerCapture(e.pointerId); handle.focus({ preventScroll: true }); e.preventDefault(); moveTo(under(e));
+    dragId = e.pointerId;
+    try { svg.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+    handle.focus({ preventScroll: true });
+    e.preventDefault();
+    moveTo(under(e));
   });
-  svg.addEventListener('pointermove', (e) => { if (dragging) moveTo(under(e)); });
-  for (const end of ['pointerup', 'pointercancel']) svg.addEventListener(end, () => { if (dragging) { dragging = false; settle(); } });
   handle.addEventListener('keydown', (e) => {
     const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
     if (!step) return;

@@ -33,10 +33,18 @@
   nav.toc .bar-search{visibility:hidden}
   @media (max-width:1180px){ nav.toc .bar-search{display:none} } /* the compact bar, css/topic.css */
 
+  /* Quiet project link at the top-right of the front page (#1079). */
+  .home-meta{display:flex;justify-content:flex-end;padding-top:0.75rem}
+  .repo-link{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;
+    border-radius:8px;color:var(--mute);text-decoration:none;border:1px solid transparent}
+  .repo-link:hover{color:var(--ink);background:var(--panel2);border-color:var(--line)}
+  .repo-link:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;color:var(--ink)}
+  .repo-link svg{display:block;width:1.25rem;height:1.25rem}
+
   /* The centre: name, one sentence, the search field and its two buttons —
      the one bold thing on the page, set in the middle of the first screen. */
   .hero{min-height:min(76vh,680px);display:flex;flex-direction:column;justify-content:center;
-    align-items:center;text-align:center;padding:1.5rem 0 3rem}
+    align-items:center;text-align:center;padding:0.25rem 0 3rem}
   main.home .hero h1{font-size:clamp(2rem,8.4vw,3.3rem);line-height:1.1;margin:0 0 1rem}
   .lede{max-width:34rem;margin:0 0 2.2rem;color:var(--mute);font-size:1.15rem;line-height:1.55}
   .lede .tg-num{color:var(--ink)}
@@ -128,7 +136,7 @@
     color:var(--mute);font-size:0.88rem}
   @media (max-width:520px){
     main.home{padding:0 1.1rem 1.5rem}
-    .hero{min-height:min(72vh,600px);padding:1rem 0 2.2rem}
+    .hero{min-height:min(72vh,600px);padding:0.25rem 0 2.2rem}
     .lede{font-size:1.02rem}
     #q{font-size:1.15rem}
     .actions button{flex:1 1 auto}
@@ -146,6 +154,13 @@
 <button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
 </nav>
 <main class="home" id="main">
+  <div class="home-meta">
+    <a class="repo-link" href="https://github.com/gmadsen/Math-Visualization"
+       aria-label="Interactive Mathematics Notebook on GitHub" title="View project on GitHub"
+       rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
 
   <section class="hero" aria-labelledby="title">
     <h1 id="title">Interactive Mathematics Notebook</h1>

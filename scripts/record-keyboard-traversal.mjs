@@ -99,18 +99,18 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
   }
   await page.waitForTimeout(250);
 
-  // Assign stable in-memory WeakMap IDs and catalog every visible widget control
-  // (including standalone SVG controls outside the tab order, while excusing
-  // intentional roving-tabindex siblings with an active tabindex="0" peer).
-  const meta = await page.evaluate(catalogPageControls, { checkLayout: true });
-
-  // Start at top of document and press Tab repeatedly until wrap or maxSteps.
+  // Ensure nothing is focused before cataloging unfocused baseline styles.
   await page.evaluate(() => {
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
     }
     document.body.focus?.();
   });
+
+  // Assign stable in-memory WeakMap IDs, snapshot unfocused baseline styles,
+  // and catalog every visible widget control (including standalone SVG controls
+  // outside the tab order, while excusing intentional roving-tabindex siblings).
+  const meta = await page.evaluate(catalogPageControls, { checkLayout: true });
 
   const tabOrder = [];
   let trapped = false;
@@ -131,6 +131,9 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
       const hasOutline = st.outlineStyle !== 'none' && parseFloat(st.outlineWidth || '0') > 0;
       const hasShadow = Boolean(st.boxShadow && st.boxShadow !== 'none');
       const hasFilter = Boolean(st.filter && st.filter !== 'none');
+      // Compare focused vs. unfocused styles to recognize border-color or background
+      // focus indicators (e.g. .ks-button enhanced selects in js/katex-select.js).
+      const hasStyleDelta = typeof window.__mvKbHasFocusStyleDelta === 'function' && window.__mvKbHasFocusStyleDelta(el, st);
       // Range inputs (css/notebook.css) render their focus ring on the thumb pseudo-element.
       const hasRangeThumbCue = el.tagName === 'INPUT' && el.type === 'range' &&
         ['::-webkit-slider-thumb', '::-moz-range-thumb'].some((pseudo) => {
@@ -167,7 +170,7 @@ async function recordPage(page, origin, slug, relPath, maxSteps) {
         role: el.getAttribute('role') || '',
         label: window.__mvKbNameOf(el),
         inSvg,
-        hasFocusCue: hasOutline || hasShadow || hasFilter || hasRangeThumbCue || hasOwnSvgStroke || hasChildSvgCue || hasSiblingRing,
+        hasFocusCue: hasOutline || hasShadow || hasFilter || hasStyleDelta || hasRangeThumbCue || hasOwnSvgStroke || hasChildSvgCue || hasSiblingRing,
       };
     });
 

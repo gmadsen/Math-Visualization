@@ -320,3 +320,24 @@ test('catalogPageControls excludes controls disabled by an ancestor <fieldset di
   assert.equal(meta.totalPageFocusable, 1);
   assert.deepEqual(meta.widgets[0].controls.map((c) => c.label), ['Reset']);
 });
+
+test('__mvKbHasFocusStyleDelta recognizes border-based focus indicators like .ks-button while rejecting unchanged controls', () => {
+  const dom = new JSDOM(`<!doctype html><html><body>
+    <div class="widget" id="w-ks">
+      <button class="ks-button" style="border: 1px solid rgb(50, 60, 70); outline: none">Preset</button>
+      <button class="plain" style="border: 1px solid rgb(50, 60, 70); outline: none">Plain</button>
+    </div>
+  </body></html>`);
+  const { window } = dom;
+  catalogPageControls({ checkLayout: false }, window);
+  const ks = window.document.querySelector('.ks-button');
+  const plain = window.document.querySelector('.plain');
+
+  // Unchanged styles -> false
+  assert.equal(window.__mvKbHasFocusStyleDelta(plain, window.getComputedStyle(plain)), false);
+
+  // Border color changes on focus (as in js/katex-select.js .ks-button:focus-visible) -> true
+  ks.style.borderColor = 'rgb(240, 200, 80)';
+  assert.equal(window.__mvKbHasFocusStyleDelta(ks, window.getComputedStyle(ks)), true);
+  window.close();
+});

@@ -257,6 +257,35 @@ export function catalogPageControls(opts = {}, winOverride = null) {
   ].join(', ');
 
   const isDisabledControl = (el) => Boolean(el.matches?.(':disabled'));
+  const restStyles = new WeakMap();
+  const snapStyle = (el) => {
+    if (typeof win.getComputedStyle !== 'function') return null;
+    const st = win.getComputedStyle(el);
+    return {
+      borderTopColor: st.borderTopColor,
+      borderRightColor: st.borderRightColor,
+      borderBottomColor: st.borderBottomColor,
+      borderLeftColor: st.borderLeftColor,
+      borderTopWidth: st.borderTopWidth,
+      backgroundColor: st.backgroundColor,
+      boxShadow: st.boxShadow,
+      filter: st.filter,
+    };
+  };
+  win.__mvKbHasFocusStyleDelta = (el, focusedStyle) => {
+    const base = restStyles.get(el);
+    if (!base || !focusedStyle) return false;
+    return (
+      focusedStyle.borderTopColor !== base.borderTopColor ||
+      focusedStyle.borderRightColor !== base.borderRightColor ||
+      focusedStyle.borderBottomColor !== base.borderBottomColor ||
+      focusedStyle.borderLeftColor !== base.borderLeftColor ||
+      focusedStyle.borderTopWidth !== base.borderTopWidth ||
+      focusedStyle.backgroundColor !== base.backgroundColor ||
+      focusedStyle.boxShadow !== base.boxShadow ||
+      focusedStyle.filter !== base.filter
+    );
+  };
 
   const widgets = [];
   for (const w of doc.querySelectorAll('.widget[id]')) {
@@ -281,9 +310,13 @@ export function catalogPageControls(opts = {}, winOverride = null) {
     });
   }
 
-  const totalPageFocusable = [...doc.querySelectorAll(CONTROL_SEL)]
-    .filter((el) => isVisible(el) && !isDisabledControl(el) && isTabEligible(el) && !isInactiveNativeRadio(el))
-    .length;
+  let totalPageFocusable = 0;
+  for (const el of doc.querySelectorAll(CONTROL_SEL)) {
+    if (!isVisible(el) || isDisabledControl(el)) continue;
+    const snap = snapStyle(el);
+    if (snap) restStyles.set(el, snap);
+    if (isTabEligible(el) && !isInactiveNativeRadio(el)) totalPageFocusable++;
+  }
 
   return {
     svgElementCount: doc.querySelectorAll(SVG_SEL).length,

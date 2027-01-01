@@ -292,3 +292,120 @@ test('redraw-latency summarizes percentiles by input type, checks budgets, and f
   assert.match(md, /FAIL `linear-algebra` `#w-lin`/);
   assert.match(md, /## Failures/);
 });
+
+test('iPadOS Safari touch quirks: dragAcross and dragPoints survive buttons=0, lostpointercapture, and prevent touchmove scroll', () => {
+  // 1. dragAcross: touch pointermove with buttons=0 + mid-drag lostpointercapture must NOT stop after one nudge
+  const host = makeHost(0, 0);
+  let pos = 50;
+  const moves = [];
+  dragAcross(host, {
+    handleAt: () => pos,
+    moveTo: (px) => { pos = px; moves.push(px); },
+    grab: () => {},
+  });
+
+  host.dispatchEvent(makePointer('pointerdown', { pointerId: 11, pointerType: 'touch', clientX: 50 }));
+  assert.equal(host.dataset.dragging, '1', 'active touch drag sets data-dragging');
+
+  // Touchmove while dragging must call preventDefault() so iPadOS Safari cannot scroll-hijack
+  const tm = new dom.window.Event('touchmove', { bubbles: true, cancelable: true });
+  tm.touches = [{ clientX: 70, clientY: 120 }];
+  host.dispatchEvent(tm);
+  assert.equal(tm.defaultPrevented, true, 'single-finger touchmove during dragAcross is default-prevented');
+
+  // First nudge with WebKit touch quirk buttons === 0
+  dom.window.dispatchEvent(makePointer('pointermove', { pointerId: 11, pointerType: 'touch', buttons: 0, clientX: 75 }));
+  flushFrames();
+  assert.deepEqual(moves, [50, 75], 'touch buttons=0 must not terminate dragAcross');
+
+  // Safari drops element pointer capture mid-drag (e.g. after focus shift or redraw)
+  host.dispatchEvent(makePointer('lostpointercapture', { pointerId: 11, pointerType: 'touch' }));
+  assert.equal(host.dataset.dragging, '1', 'touch drag survives lostpointercapture via window listeners');
+
+  // Continued dragging via window keeps moving smoothly across multiple nudges
+  dom.window.dispatchEvent(makePointer('pointermove', { pointerId: 11, pointerType: 'touch', buttons: 0, clientX: 140 }));
+  flushFrames();
+  dom.window.dispatchEvent(makePointer('pointermove', { pointerId: 11, pointerType: 'touch', buttons: 0, clientX: 210 }));
+  dom.window.dispatchEvent(makePointer('pointerup', { pointerId: 11, pointerType: 'touch', clientX: 210 }));
+  assert.deepEqual(moves, [50, 75, 140, 210], 'dragAcross tracks full touch gesture after lostpointercapture');
+  assert.equal(host.dataset.dragging, undefined, 'data-dragging cleared on pointerup');
+
+  // 2. dragPoints: same iPadOS Safari quirks + wide touch reach (30px off-center) + pointercancel cleanup
+  const host2 = makeHost(0, 0);
+  const pts = { A: [100, 100] };
+  const pCalls = [];
+  dragPoints(host2, {
+    pick: ([x, y], reach) => (Math.hypot(x - pts.A[0], y - pts.A[1]) <= reach ? 'A' : null),
+    at: (id) => pts[id],
+    inPlot: () => true,
+    moveTo: (id, p) => { pts[id] = p; pCalls.push([id, p]); },
+    grab: () => {},
+  });
+
+  // Touch 30px away from small 6px handle (within TOUCH_REACH=34)
+  host2.dispatchEvent(makePointer('pointerdown', { pointerId: 21, pointerType: 'touch', clientX: 130, clientY: 100 }));
+  assert.equal(host2.dataset.dragging, '1', 'touch within 30px grabs handle and sets data-dragging');
+
+  const tm2 = new dom.window.Event('touchmove', { bubbles: true, cancelable: true });
+  tm2.touches = [{ clientX: 140, clientY: 140 }];
+  dom.window.dispatchEvent(tm2);
+  assert.equal(tm2.defaultPrevented, true, 'single-finger touchmove during dragPoints is default-prevented');
+
+  // WebKit touch buttons=0 + mid-drag lostpointercapture
+  dom.window.dispatchEvent(makePointer('pointermove', { pointerId: 21, pointerType: 'touch', buttons: 0, clientX: 150, clientY: 130 }));
+  flushFrames();
+  host2.dispatchEvent(makePointer('lostpointercapture', { pointerId: 21, pointerType: 'touch' }));
+  dom.window.dispatchEvent(makePointer('pointermove', { pointerId: 21, pointerType: 'touch', buttons: 0, clientX: 180, clientY: 170 }));
+  dom.window.dispatchEvent(makePointer('pointerup', { pointerId: 21, pointerType: 'touch', clientX: 180, clientY: 170 }));
+  assert.deepEqual(pCalls, [['A', [120, 130]], ['A', [150, 170]]], 'dragPoints survives touch buttons=0 and lostpointercapture');
+  assert.equal(host2.dataset.dragging, undefined);
+
+  // pointercancel still cleanly aborts an active touch drag
+  host2.dispatchEvent(makePointer('pointerdown', { pointerId: 22, pointerType: 'touch', clientX: 150, clientY: 170 }));
+  dom.window.dispatchEvent(makePointer('pointermove', { pointerId: 22, pointerType: 'touch', buttons: 0, clientX: 200, clientY: 200 }));
+  dom.window.dispatchEvent(makePointer('pointercancel', { pointerId: 22, pointerType: 'touch' }));
+  flushFrames();
+  assert.equal(host2.dataset.dragging, undefined);
+  assert.equal(pCalls.length, 2, 'pointercancel aborts pending touch move cleanly');
+});
+
+test('MVDiagramEditor sustains continuous multi-move drags across SVG redraws', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { dirname, join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const code = readFileSync(join(repoRoot, 'js', 'widget-diagram-editor.js'), 'utf8');
+
+  const d = new JSDOM('<!doctype html><html><body><div id="w-diag"></div></body></html>', { runScripts: 'outside-only' });
+  d.window.eval(code);
+  const inst = d.window.MVDiagramEditor.init('#w-diag', {
+    width: 560,
+    height: 340,
+    objects: [{ id: 'A', x: 100, y: 100, label: 'A' }, { id: 'B', x: 300, y: 100, label: 'B' }],
+    morphisms: [{ from: 'A', to: 'B', label: 'f' }],
+  });
+  const circle = inst.svg.querySelector('[data-obj-id="A"] circle');
+  assert.ok(circle, 'diagram renders draggable circle for A');
+
+  const ptrEv = (type, init) => {
+    const ev = new d.window.Event(type, { bubbles: true, cancelable: true });
+    Object.assign(ev, { pointerId: 5, pointerType: 'touch', isPrimary: true, buttons: 0, ...init });
+    return ev;
+  };
+  circle.dispatchEvent(ptrEv('pointerdown', { clientX: 100, clientY: 100 }));
+  // Move 1 rebuilds the SVG DOM (destroying the original circle); moves 2 and 3 must still track!
+  d.window.dispatchEvent(ptrEv('pointermove', { clientX: 120, clientY: 115 }));
+  assert.notEqual(inst.svg.querySelector('[data-obj-id="A"] circle'), circle, 'draw() recreated circle node');
+  d.window.dispatchEvent(ptrEv('pointermove', { clientX: 180, clientY: 160 }));
+  d.window.dispatchEvent(ptrEv('pointermove', { clientX: 240, clientY: 205 }));
+  d.window.dispatchEvent(ptrEv('pointerup', { clientX: 240, clientY: 205 }));
+
+  const objA = inst._state.objects.find((o) => o.id === 'A');
+  assert.equal(objA.x, 240, 'object A continues dragging past first redraw');
+  assert.equal(objA.y, 205);
+
+  // After pointerup, further moves do not move A
+  d.window.dispatchEvent(ptrEv('pointermove', { clientX: 350, clientY: 250 }));
+  assert.equal(objA.x, 240);
+  d.window.close();
+});

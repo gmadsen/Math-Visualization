@@ -527,7 +527,10 @@ export function renderScript(params) {
     `  }\n` +
     `\n` +
     `  if (CFG.mode !== 'fixed') {\n` +
+    `    var dragPointerId = null;\n` +
+    `    svg.addEventListener('touchmove', function(e){ if (dragNodeId && e.touches && e.touches.length === 1 && e.cancelable !== false) e.preventDefault(); }, { passive: false });\n` +
     `    svg.addEventListener('pointerdown', function(e){\n` +
+    `      if (e.isPrimary === false) return;\n` +
     `      var target = e.target;\n` +
     `      // Walk up to nearest <g class=\"node\"> so clicks on rect / text inside still register.\n` +
     `      var nodeG = null, cur = target;\n` +
@@ -537,12 +540,13 @@ export function renderScript(params) {
     `      }\n` +
     `      if (!nodeG) return;\n` +
     `      dragNodeId = nodeG.getAttribute('data-node-id');\n` +
+    `      dragPointerId = e.pointerId != null ? e.pointerId : null;\n` +
     `      var pt = svgPointFromEvent(e);\n` +
     `      var pos = positions[dragNodeId];\n` +
     `      dragOffset.x = pt.x - pos.x;\n` +
     `      dragOffset.y = pt.y - pos.y;\n` +
     `      nodeG.style.cursor = 'grabbing';\n` +
-    `      if (svg.setPointerCapture) try { svg.setPointerCapture(e.pointerId); } catch (_) {}\n` +
+    `      if (svg.setPointerCapture && e.pointerId != null) try { svg.setPointerCapture(e.pointerId); } catch (_) {}\n` +
     `      e.preventDefault();\n` +
     `    });\n` +
     `    // rAF-coalesce live-drag re-renders. At display refresh rate (60-120 Hz)\n` +
@@ -556,16 +560,19 @@ export function renderScript(params) {
     `      dragRafQueued = true;\n` +
     `      requestAnimationFrame(function(){ dragRafQueued = false; renderAll(); });\n` +
     `    }\n` +
-    `    svg.addEventListener('pointermove', function(e){\n` +
+    `    window.addEventListener('pointermove', function(e){\n` +
     `      if (!dragNodeId) return;\n` +
+    `      if (dragPointerId != null && e.pointerId != null && e.pointerId !== dragPointerId) return;\n` +
     `      var pt = svgPointFromEvent(e);\n` +
     `      var nx = clamp(pt.x - dragOffset.x, 28, CFG.width - 28);\n` +
     `      var ny = clamp(pt.y - dragOffset.y, 22, CFG.height - 22);\n` +
     `      positions[dragNodeId] = { x: nx, y: ny };\n` +
     `      scheduleDragRender();\n` +
     `    });\n` +
-    `    function endDrag() {\n` +
+    `    function endDrag(e) {\n` +
     `      if (!dragNodeId) return;\n` +
+    `      if (e && dragPointerId != null && e.pointerId != null && e.pointerId !== dragPointerId) return;\n` +
+    `      var pid = dragPointerId;\n` +
     `      if (CFG.mode === 'snap-grid') {\n` +
     `        var p = positions[dragNodeId];\n` +
     `        var snapped = snapToGrid(p.x, p.y);\n` +
@@ -573,10 +580,11 @@ export function renderScript(params) {
     `        renderAll();\n` +
     `      }\n` +
     `      dragNodeId = null;\n` +
+    `      dragPointerId = null;\n` +
+    `      if (svg.releasePointerCapture && pid != null) try { svg.releasePointerCapture(pid); } catch (_) {}\n` +
     `    }\n` +
-    `    svg.addEventListener('pointerup', endDrag);\n` +
-    `    svg.addEventListener('pointercancel', endDrag);\n` +
-    `    svg.addEventListener('pointerleave', endDrag);\n` +
+    `    window.addEventListener('pointerup', endDrag);\n` +
+    `    window.addEventListener('pointercancel', endDrag);\n` +
     `  }\n` +
     `\n` +
     `  // ---- toggle wiring -------------------------------------------------\n` +
