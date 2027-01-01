@@ -2217,6 +2217,16 @@ const PAGES = [
     quiz: 'w-multiresolution',
   },
   {
+    // Cocartesian fibrations, on the teaching patterns.
+    page: 'cocartesian-fibrations.html',
+    interact: [
+      { widget: 'w-gf-back', range: '#gf-f' },
+      { widget: 'w-gf-least', range: '#gf-x' },
+      { widget: 'w-gf-images', range: '#gf-i' },
+    ],
+    quiz: 'left-right-fibrations',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
