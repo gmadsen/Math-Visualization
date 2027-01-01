@@ -116,10 +116,22 @@ async function snapshotWidgets(page, slug) {
       }
 
       const hasMetTarget = Boolean(
-        w.querySelector('[data-state="met"], [data-met="true"]'),
+        w.querySelector('[data-state="met"], [data-met="true"], .mv-targets[data-state="conceded"]'),
       );
       const visibleReveals = [];
       const hiddenRevealTexts = [];
+      for (const commitBox of w.querySelectorAll('.mv-commit[data-state="revealed"]')) {
+        const out = commitBox.querySelector('.mv-commit-out');
+        const txt = ((out && out.textContent) || commitBox.textContent || '').trim() || 'revealed';
+        if (isVisible(out || commitBox)) visibleReveals.push(txt);
+        else hiddenRevealTexts.push(txt);
+      }
+      for (const marked of w.querySelectorAll('.mv-choices.is-marked')) {
+        if (marked.closest('.mv-commit[data-state="revealed"]')) continue;
+        const txt = (marked.textContent || '').trim() || 'marked';
+        if (isVisible(marked)) visibleReveals.push(txt);
+        else hiddenRevealTexts.push(txt);
+      }
       for (const rev of w.querySelectorAll('[data-role="reveal"], .mv-predict-reveal, .mv-answer')) {
         const txt = (rev.textContent || '').trim();
         if (!txt) continue;

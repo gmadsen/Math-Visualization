@@ -109,19 +109,45 @@ test('compareWidgetFrames detects missing labels, premature reveals, reveal leak
   assert.match(md, /`premature-reveal`/);
 });
 
-test('inspectStaticMarkup catches invalid viewBox and premature static reveals', () => {
+test('inspectStaticMarkup catches invalid viewBox and premature static reveals including MVTeach panels', () => {
   const badHtml = `
     <div class="widget" id="w-bad" data-figure="demo" data-figure-state="static">
       <svg class="mv-static" viewBox="0 0 0 100"></svg>
       <div class="mv-targets" data-state="met"></div>
+      <div class="mv-commit" data-state="revealed">
+        <div class="mv-commit-out"><strong>Your prediction holds.</strong> The limit is 1.</div>
+      </div>
       <div class="mv-predict-reveal">The answer is 42.</div>
+    </div>
+    <div class="widget" id="w-marked" data-figure="demo" data-figure-state="static">
+      <svg class="mv-static" viewBox="0 0 200 100"></svg>
+      <div class="mv-choices is-marked"></div>
+    </div>
+    <div class="widget" id="w-committed" data-figure="demo" data-figure-state="static">
+      <svg class="mv-static" viewBox="0 0 200 100"></svg>
+      <div class="mv-commit" data-state="committed">
+        <div class="mv-commit-out">Your chosen point: (1, 2)</div>
+      </div>
+    </div>
+    <div class="widget" id="w-asking" data-figure="demo" data-figure-state="static">
+      <svg class="mv-static" viewBox="0 0 200 100"></svg>
+      <div class="mv-commit" data-state="asking">
+        <div class="mv-commit-out"></div>
+      </div>
     </div>
   `;
   const res = inspectStaticMarkup(badHtml, 'demo');
-  assert.equal(res.staticWidgets.length, 1);
-  const kinds = res.findings.map((f) => f.kind);
-  assert.ok(kinds.includes('invalid-static-viewbox'));
-  assert.equal(kinds.filter((k) => k === 'premature-reveal').length, 2);
+  assert.equal(res.staticWidgets.length, 4);
+  const badFindings = res.findings.filter((f) => f.widgetId === 'w-bad').map((f) => f.kind);
+  assert.ok(badFindings.includes('invalid-static-viewbox'));
+  assert.equal(badFindings.filter((k) => k === 'premature-reveal').length, 3);
+  assert.deepEqual(
+    res.findings.filter((f) => f.widgetId === 'w-marked').map((f) => f.kind),
+    ['premature-reveal'],
+  );
+  // Non-revealed commitment readouts (asking/committed) must not be flagged as premature reveals.
+  assert.deepEqual(res.findings.filter((f) => f.widgetId === 'w-committed'), []);
+  assert.deepEqual(res.findings.filter((f) => f.widgetId === 'w-asking'), []);
 });
 
 test('corpus static fallbacks on foundational figure pages have valid svg.mv-static and no premature reveals', () => {

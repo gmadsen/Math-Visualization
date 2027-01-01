@@ -71,15 +71,25 @@ export function inspectStaticMarkup(html, slug = '') {
       });
     }
 
-    if (w.querySelector('[data-state="met"], [data-met="true"]')) {
+    if (w.querySelector('[data-state="met"], [data-met="true"], .mv-targets[data-state="conceded"]')) {
       findings.push({
         slug,
         widgetId,
         kind: 'premature-reveal',
-        detail: 'static fallback markup already marks a goal/target as met before interaction',
+        detail: 'static fallback markup already marks a goal/target as met or conceded before interaction',
       });
     }
-    const openReveal = w.querySelectorAll('[data-role="reveal"], .mv-predict-reveal').find((el) => !el.hasAttribute('hidden'));
+    const revealedCommit = w.querySelectorAll('.mv-commit[data-state="revealed"], .mv-choices.is-marked')
+      .find((el) => !el.hasAttribute('hidden'));
+    if (revealedCommit) {
+      findings.push({
+        slug,
+        widgetId,
+        kind: 'premature-reveal',
+        detail: 'static fallback markup renders a teaching panel in its revealed/marked state before interaction',
+      });
+    }
+    const openReveal = w.querySelectorAll('[data-role="reveal"], .mv-predict-reveal, .mv-answer').find((el) => !el.hasAttribute('hidden'));
     if (openReveal && normalizeLabel(openReveal.textContent).length > 0) {
       findings.push({
         slug,
