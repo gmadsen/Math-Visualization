@@ -1,64 +1,41 @@
 {
   "topic": "maass-forms",
   "title": "Maass forms",
-  "hero": "<section class=\"hero\">\n  <h1>Maass forms</h1>\n  <p class=\"sub\">The non-holomorphic cousin of a modular form: a $\\Gamma$-invariant Laplacian eigenfunction on the upper half-plane. They fill in the spectrum that holomorphic forms miss, supply the continuous part of $L^2(\\Gamma\\backslash\\mathbb{H})$ via Eisenstein series, and carry $L$-functions whose Ramanujan bound is still wide open.</p>\n  <div class=\"note\"><strong>Prerequisites.</strong> The geometric stage is <a href=\"./upper-half-plane-hyperbolic.html\">the upper half-plane</a> with its hyperbolic metric. The holomorphic counterpart lives in <a href=\"./modular-forms.html\">modular forms</a>; the spectral viewpoint is dressed up adelically in <a href=\"./automorphic-forms-adelic.html\">automorphic forms</a>; the analytic-number-theory payoff plugs into <a href=\"./L-functions.html\">$L$-functions</a>.</div>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Maass forms</h1>\n  <p class=\"sub\">A drum has certain tones. The surface that belongs to whole matrices also has tones, and they are strange: no formula for a single one of them is known, but they carry information about the prime numbers. We look for them, count them, and see which questions about them are open.</p>\n</section>",
   "sections": [
     {
       "id": "definition",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"definition\">\n<h2>1. Definition and the hyperbolic Laplacian</h2>\n\n<p>A <strong>Maass form</strong> for a discrete group $\\Gamma\\subset\\mathrm{SL}_2(\\mathbb{R})$ is a smooth function $f:\\mathbb{H}\\to\\mathbb{C}$ that is</p>\n<ol>\n  <li><em>automorphic</em>: $f(\\gamma z)=f(z)$ for every $\\gamma\\in\\Gamma$;</li>\n  <li>an <em>eigenfunction of the hyperbolic Laplacian</em>:\n  $$\\Delta f \\;=\\; \\lambda f,\\qquad \\Delta \\;=\\; -y^2\\!\\left(\\partial_x^2+\\partial_y^2\\right);$$</li>\n  <li>of <em>moderate growth at every cusp</em>: $f(z) = O(y^N)$ as $y\\to\\infty$ for some $N$.</li>\n</ol>\n\n<p>Two definitional choices deserve attention.</p>\n\n<h3>The \"$\\tfrac14+r^2$\" parameterisation</h3>\n<p>Eigenvalues are written\n$$\\lambda \\;=\\; \\tfrac14+r^2$$\nwhere $r$ is the <strong>spectral parameter</strong>. This shift is not cosmetic: it is the value of $s(1-s)$ at the symmetry centre $s=\\tfrac12+ir$. The Selberg eigenvalue conjecture (§3) becomes the simple statement \"$r$ is real\". Eigenvalues with $r\\in i\\mathbb{R}$ — equivalently, $\\lambda<\\tfrac14$ — are called <em>exceptional</em>.</p>\n\n<h3>Compare with holomorphic modular forms</h3>\n<p>A weight-$k$ holomorphic modular form satisfies the Cauchy–Riemann equation $\\partial_{\\bar z}f=0$ and the modular transformation law $f(\\gamma z)=(c z+d)^k f(z)$. A Maass form (weight zero, the standard setting) drops $\\partial_{\\bar z}f=0$ and replaces it with the second-order PDE $\\Delta f=\\lambda f$. Holomorphic forms are <em>holomorphic but not Laplacian eigenfunctions</em> in the Maass sense (they are in a weighted sense for a different operator $\\Delta_k$); Maass forms are <em>real-analytic but not holomorphic</em>. They live in disjoint corners of $C^\\infty(\\Gamma\\backslash\\mathbb{H})$.</p>\n\n"
+          "html": "<section id=\"definition\">\n<h2>1. A drum with a symmetry</h2>\n<p>In the upper half-plane $\\mathbb H$, with the points $z=x+iy$ and $y>0$, distances are measured in the <a href=\"./upper-half-plane-hyperbolic.html#metric\">hyperbolic way</a>. Here the operator for waves is <p style=\"text-align:center\">$\\displaystyle \\Delta=-y^2\\left(\\frac{\\partial^2}{\\partial x^2}+\\frac{\\partial^2}{\\partial y^2}\\right).$</p> Each matrix in $\\mathrm{SL}_2(\\mathbb Z)$ moves $\\mathbb H$ without changing distances. We call two points <strong>equivalent</strong> if such a matrix sends one to the other.</p>\n<div class=\"ok\"><strong>Definition (Hans Maass, 1949).</strong> A <strong>Maass form</strong> is a smooth function $f$ on $\\mathbb H$ with three properties:\n<ol>\n<li>$f$ has the same value at equivalent points.</li>\n<li>$\\Delta f=\\lambda f$ for a number $\\lambda$, the <strong>eigenvalue</strong>.</li>\n<li>For $y\\to\\infty$ it grows at most like a power of $y$.</li>\n</ol></div>\n<p>We write $\\lambda=\\frac14+r^2$. The reason will appear in section 2.</p>\n<p><strong>How can we find one?</strong> All equivalences come from two moves: $z\\mapsto z+1$ and $z\\mapsto-\\frac1z$. The first one is easy. A function with the period $1$ is a sum of waves in $x$. If it is even in $x$ and does not grow, the equation $\\Delta f=\\lambda f$ allows only <p style=\"text-align:center\">$\\displaystyle f(z)=\\sum_{n\\ge1}a_n\\sqrt y\\,K_{ir}(2\\pi ny)\\cos(2\\pi nx)$</p> plus a part without $x$, which we leave out. Here $K_{ir}$ is a function that solves the equation for the height and goes to $0$ very fast for large $y$, the <strong>Bessel function</strong>.</p>\n<p>The second move is the hard condition. We choose $r$, take six terms, put $a_1=1$, and calculate $a_2,\\dots,a_6$ so that the function fits at many points at the height $\\frac12$. Does it then also fit at other points?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "maass-planes",
           "params": {
-            "widgetId": "w-laplacian",
-            "title": "$\\Delta$ on $\\Im(z)^s$ and Maass eigenvalues",
-            "hint": "$\\Delta y^s = s(1-s)\\,y^s$ — drag $s$ on the critical line",
-            "controls": [
-              {
-                "type": "select",
-                "id": "lp-mode",
-                "label": "parameterise as",
-                "optionsHtml": "\n      <option value=\"r\" selected>$s = \\tfrac12+ir$ (real $r$)</option>\n      <option value=\"t\">$s = \\tfrac12+t$ (real $t$, exceptional regime)</option>\n    "
-              },
-              {
-                "type": "slider",
-                "id": "lp-val",
-                "label": "value",
-                "min": 0,
-                "max": 6,
-                "value": 2.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "lp-val-out",
-                "class": "readout",
-                "text": "2.5"
-              }
-            ],
-            "svg": {
-              "id": "lp-svg",
-              "viewBox": "0 0 640 240",
-              "width": 640,
-              "height": 240,
-              "ariaLabel": "eigenvalue lambda vs spectral parameter",
-              "title": "Laplacian eigenvalue $\\lambda = s(1-s) = 1/4 + r^2$"
-            },
-            "readout": {
-              "id": "lp-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-mz-match",
+            "title": "Does the function respect the symmetry?",
+            "hint": "choose $r$; left: eight points $z$ at the height $0.62$ (blue) and the equivalent points with $|x|\\le\\frac12$, $|z|\\ge1$ (yellow); right: the values of the function at these points",
+            "figure": "match",
+            "controls": "<div class=\"row\"><label for=\"mz-r\">$r$</label><input id=\"mz-r\" type=\"range\" min=\"0\" max=\"100\" step=\"1\" value=\"30\" aria-label=\"The number r in steps of 0.05\"><span id=\"mz-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The yellow plotted curve shows $\\lambda(r)=\\tfrac14+r^2$. The horizontal line at $\\lambda=\\tfrac14$ is the Selberg threshold: above it, $r$ is real and we are in the \"tempered\" regime; below it, $r$ becomes imaginary and we cross into exceptional territory. Switching the parameterisation to $s=\\tfrac12+t$ exhibits the exceptional eigenvalues directly.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Only for special $r$ do the values match. The coefficients also say that we are on the right way. For $r=13.7797513\\dots$ the same calculation gives</p>\n<table class=\"plain small\"><tr><th>$a_2$</th><th>$a_3$</th><th>$a_4$</th><th>$a_5$</th><th>$a_6$</th></tr><tr><td>$1.5493$</td><td>$0.2469$</td><td>$1.4003$</td><td>$0.7371$</td><td>$0.3825$</td></tr></table>\n<p>Look: $a_6=a_2a_3$ and $a_4=a_2^2-1$, up to rounding. We did not ask for this. Section 5 explains it.</p>\n<div class=\"note\"><strong>Is this a proof?</strong> No. We checked eight points with rounded numbers and six terms. A small error shows that there is probably a form near this $r$. Dennis Hejhal made this method work well in the 1990s. Andrew Booker, Andreas Strömbergsson and Akshay Venkatesh showed in 2006 how to turn it into a proof, with $r$ to $100$ digits: one estimates the error at all points, and then there must be a true eigenvalue nearby.</div>\n<p>There are also odd forms, with $\\sin$ in place of $\\cos$. The smallest $r$ of all belongs to an odd one: $r\\approx9.5337$, so $\\lambda\\approx91.14$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -67,15 +44,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#sl2z\">SL2(Z) action on the upper half-plane</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#metric\">The hyperbolic metric</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./maass-forms.html#eisenstein\">Maass forms</a> · Eisenstein series and meromorphic continuation</div>\n    <div><a href=\"./maass-forms.html#l-function\">Maass forms</a> · Maass $L$-functions and Ramanujan</div>\n    <div><a href=\"./maass-forms.html#spectral\">Maass forms</a> · Spectral decomposition of $L^2(\\Gamma\\backslash\\mathbb{H})$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./maass-forms.html#spectral\">Maass forms</a> · Cusp forms and the continuous spectrum</div>\n    <div><a href=\"./maass-forms.html#eisenstein\">Maass forms</a> · Eisenstein series with a complex exponent</div>\n    <div><a href=\"./maass-forms.html#l-function\">Maass forms</a> · Hecke eigenvalues and L-functions of Maass forms</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -84,22 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral\">\n<h2>2. Spectral decomposition of $L^2(\\Gamma\\backslash\\mathbb{H})$</h2>\n\n<p>The space $L^2(\\Gamma\\backslash\\mathbb{H})$ — square-integrable functions on the modular surface, with respect to the hyperbolic measure $\\mathrm{d}\\mu = y^{-2}\\,\\mathrm{d}x\\,\\mathrm{d}y$ — decomposes orthogonally with respect to $\\Delta$ into three pieces:</p>\n\n$$L^2(\\Gamma\\backslash\\mathbb{H}) \\;=\\; L^2_{\\mathrm{cusp}} \\;\\oplus\\; L^2_{\\mathrm{res}} \\;\\oplus\\; L^2_{\\mathrm{Eis}}.$$\n\n<p>Each piece has a different flavour.</p>\n\n<h3>Cusp forms — the discrete spectrum</h3>\n<p>$L^2_{\\mathrm{cusp}}$ is the closure of the span of <strong>Maass cusp forms</strong>: $L^2$ Maass forms whose constant Fourier coefficient at every cusp is zero. They form a countable orthonormal basis of eigenfunctions $\\{u_j\\}$ with $\\Delta u_j = \\lambda_j u_j$. Their eigenvalues are isolated, and their density (§6) follows the Weyl law.</p>\n\n<h3>Eisenstein series — the continuous spectrum</h3>\n<p>For each cusp $\\mathfrak{a}$ of $\\Gamma$ there is a family of <strong>Eisenstein series</strong> $E_\\mathfrak{a}(z,s)$, defined for $\\Re s>1$ and continued meromorphically to all of $\\mathbb{C}$ (§4). The values on the critical line $\\Re s = \\tfrac12$ provide a direct integral\n$$L^2_{\\mathrm{Eis}} \\;=\\; \\bigoplus_{\\mathfrak{a}} \\int_{\\Re s = 1/2}^\\oplus \\mathbb{C}\\cdot E_\\mathfrak{a}(\\,\\cdot\\,, s)\\,\\mathrm{d}s.$$\nThis is the analog of the Plancherel decomposition $L^2(\\mathbb{R}) = \\int^\\oplus e^{i\\xi x}\\,\\mathrm{d}\\xi$ on the line.</p>\n\n<h3>Residual spectrum</h3>\n<p>$L^2_{\\mathrm{res}}$ is finite-dimensional, spanned by residues of $E_\\mathfrak{a}(\\cdot,s)$ at simple poles in $(\\tfrac12,1]$. For $\\mathrm{SL}_2(\\mathbb{Z})$, $E(z,s)$ has a single such pole at $s=1$ with constant residue $3/\\pi$, so $L^2_{\\mathrm{res}}$ is just the line of constants. Higher-rank groups (e.g. $\\mathrm{GL}_n$ for $n\\ge 3$) develop richer residual spectra — the <em>Speh representations</em> are the famous $\\mathrm{GL}_4$ example.</p>\n\n"
+          "html": "<section id=\"spectral\">\n<h2>2. Waves that stay and waves that leave</h2>\n<p>The points with $|x|\\le\\frac12$ and $|z|\\ge1$ represent all points. This region has a finite area, $\\frac\\pi3$, but it goes up forever. Its upper end is the <strong>cusp</strong>. What can a wave do there?</p>\n<p>We split the function into waves in $x$ with the numbers $n=0,1,2,\\dots$, and look at the height only. For $n=0$ the equation is $-y^2u''=\\lambda u$, with the solutions $y^{1/2+ir}$ and $y^{1/2-ir}$. So $\\frac u{\\sqrt y}$ swings like $\\cos(r\\ln y)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "maass-forms-w2",
+          "slug": "maass-planes",
           "params": {
-            "widgetId": "w-spec",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-spec\">\n  <div class=\"hd\"><div class=\"ttl\">Schematic spectrum of $\\Delta$ on $\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}$</div><div class=\"hint\">discrete dots vs. the continuous line at $\\lambda\\ge\\tfrac14$</div></div>\n  <svg id=\"sp-svg\" viewBox=\"0 0 640 220\" width=\"640\" height=\"220\" aria-label=\"schematic spectrum\"><title>Spectrum of $\\Delta$ on $\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}$</title></svg>\n  <div class=\"row\">\n    <button id=\"sp-cusp\" class=\"active\">show cuspidal</button>\n    <button id=\"sp-eis\" class=\"active\">show Eisenstein</button>\n    <button id=\"sp-res\" class=\"active\">show residual</button>\n  </div>\n  <div class=\"readout small\" id=\"sp-out\">three pieces: discrete eigenvalues, continuous half-line, one residual point</div>\n</div>",
-            "bodyScript": "",
-            "title": "Schematic spectrum of $\\Delta$ on $\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}$",
-            "hint": "discrete dots vs. the continuous line at $\\lambda\\ge\\tfrac14$"
+            "widgetId": "w-mz-wave",
+            "title": "How far does a wave go into the cusp?",
+            "hint": "blue: the wave with the number $n$, divided by $\\sqrt y$; to the right: the height $y$, on a logarithmic scale; pink: the wall, where the wave stops swinging",
+            "figure": "wave",
+            "controls": "<div class=\"row\"><label for=\"mz-n\">$n$</label><input id=\"mz-n\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The number of the wave\"><span id=\"mz-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mz-q\">$r$</label><input id=\"mz-q\" type=\"range\" min=\"1\" max=\"20\" step=\"1\" value=\"10\" aria-label=\"The number r\"><span id=\"mz-q-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The discrete dots above $\\tfrac14$ are the cuspidal eigenvalues (the first few, $\\lambda_1\\approx 91.14$, $\\lambda_2\\approx 148.4$, $\\lambda_3\\approx 190.1$, are the famous Maass numerical data); the cyan ray starting at $\\tfrac14$ is the continuous Eisenstein spectrum; the violet diamond at $\\lambda=0$ is the residual spectrum (the constant function).</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $n\\ge1$ the wave meets a wall at $y=\\frac r{2\\pi n}$, and behind it the wave dies out. So it is caught in a bounded part, like a wave on a drum. Only the wave with $n=0$ can leave.</p>\n<div class=\"ok\"><strong>Definition.</strong> A Maass form without a part for $n=0$ is a <strong>cusp form</strong>.</div>\n<div class=\"ok\"><strong>Theorem (Walter Roelcke, Atle Selberg).</strong> Consider the functions on the surface with $\\int|f|^2\\frac{dx\\,dy}{y^2}$ finite. Each of them is a sum of three parts:\n<ul>\n<li>a constant, with $\\lambda=0$;</li>\n<li>a sum of cusp forms, whose eigenvalues $0\\lt\\lambda_1\\le\\lambda_2\\le\\dots$ have finite multiplicities and go to infinity;</li>\n<li>an integral over the functions $E(z,\\frac12+ir)$ of section 4, which come from the cusp and go back to it. Their eigenvalues fill the half-line $\\lambda\\ge\\frac14$.</li>\n</ul></div>\n<p>This explains $\\frac14+r^2$: below $\\frac14$ the solutions $y^s$ do not swing, and nothing can travel in the cusp.</p>\n<p>It is not clear at all that there are cusp forms. Selberg proved it, and section 6 shows how. For a surface that has nothing to do with whole numbers, there may be very few of them. Ralph Phillips and Peter Sarnak gave strong reasons for this in 1985: a small change of the surface usually lets the waves escape.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -108,11 +109,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./maass-forms.html#trace-formula\">Maass forms</a> · Selberg trace formula and the Weyl law</div>\n    <div><a href=\"./maass-forms.html#selberg-eigenvalue\">Maass forms</a> · Selberg's eigenvalue conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -121,41 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"selberg-eigenvalue\">\n<h2>3. Selberg's eigenvalue conjecture</h2>\n\n<p>For a congruence subgroup $\\Gamma\\subset\\mathrm{SL}_2(\\mathbb{Z})$ — that is, $\\Gamma\\supseteq\\Gamma(N)=\\ker(\\mathrm{SL}_2(\\mathbb{Z})\\to\\mathrm{SL}_2(\\mathbb{Z}/N))$ for some $N$ — Selberg conjectured in 1965 that the smallest non-zero Laplacian eigenvalue $\\lambda_1$ on cusp forms satisfies\n$$\\lambda_1 \\;\\ge\\; \\tfrac14.$$\nEquivalently, no exceptional eigenvalues exist: every Maass spectral parameter $r$ is real.</p>\n\n<h3>Why is this hard?</h3>\n<p>The trivial lower bound is $\\lambda_1>0$ (cuspidal eigenvalues are bounded away from zero, and the constant function is the only zero-eigenvalue $L^2$ function — that's the residual spectrum). Tightening it to $\\tfrac14$ amounts to ruling out Maass forms that grow at the cusp slower than the constant function. Selberg himself proved $\\lambda_1\\ge 3/16$ via a Kloosterman-sum estimate (the \"$1/4$ minus epsilon\" argument); the bound has been improved a handful of times since.</p>\n\n<table class=\"plain\">\n<thead><tr><th>year</th><th>author</th><th>$\\lambda_1\\ge$</th><th>method</th></tr></thead>\n<tbody>\n<tr><td>1965</td><td>Selberg</td><td>$3/16 = 0.1875$</td><td>Kloosterman-sum bound</td></tr>\n<tr><td>1995</td><td>Luo–Rudnick–Sarnak</td><td>$171/784 \\approx 0.218$</td><td>$\\mathrm{Sym}^2$ on $\\mathrm{GL}_2$</td></tr>\n<tr><td>2002</td><td>Kim–Shahidi</td><td>$66/289 \\approx 0.228$</td><td>$\\mathrm{Sym}^3$ on $\\mathrm{GL}_2$</td></tr>\n<tr><td>2003</td><td>Kim–Sarnak</td><td>$\\mathbf{975/4096 \\approx 0.2380}$</td><td>$\\mathrm{Sym}^4$ functoriality</td></tr>\n<tr><td>conj.</td><td>Selberg</td><td>$1/4 = 0.25$</td><td>—</td></tr>\n</tbody>\n</table>\n\n"
+          "html": "<section id=\"selberg-eigenvalue\">\n<h2>3. No narrow places</h2>\n<p>How small can the first eigenvalue $\\lambda_1>0$ be? For any function $f$ with the mean $0$ we have <p style=\"text-align:center\">$\\displaystyle \\lambda_1\\le\\frac{\\int|\\nabla f|^2}{\\int|f|^2}\\quad\\text{if the right side is below }\\tfrac14 .$</p> So we look for a function that changes little.</p>\n<p>Take two equal surfaces with cusps and join them along a closed shortest curve of length $l$. Each half has the area $2\\pi m$. Let $f$ be $-1$ on the left, $1$ on the right, and let it change only in the neck.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "maass-planes",
           "params": {
-            "widgetId": "w-selberg",
-            "title": "Selberg progress bar",
-            "hint": "how close are we to $\\tfrac14$?",
-            "controls": [
-              {
-                "type": "select",
-                "id": "sb-pick",
-                "label": "show bound",
-                "optionsHtml": "\n      <option value=\"0\">trivial (positivity)</option>\n      <option value=\"1\">Selberg 1965 ($3/16$)</option>\n      <option value=\"2\">Luo–Rudnick–Sarnak ($171/784$)</option>\n      <option value=\"3\">Kim–Shahidi ($66/289$)</option>\n      <option value=\"4\" selected>Kim–Sarnak ($975/4096$)</option>\n      <option value=\"5\">conjectural ($1/4$)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "sb-svg",
-              "viewBox": "0 0 640 180",
-              "width": 640,
-              "height": 180,
-              "ariaLabel": "Selberg eigenvalue progress",
-              "title": "Selberg eigenvalue progress"
-            },
-            "readout": {
-              "id": "sb-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-mz-neck",
+            "title": "When is the first eigenvalue small?",
+            "hint": "choose the length $l$ of the yellow curve in the middle and the size $m$ of the halves; the number is the best bound that we get from a function which changes only in the neck",
+            "figure": "neck",
+            "controls": "<div class=\"row\"><label for=\"mz-l\">$l$</label><input id=\"mz-l\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"30\" aria-label=\"The length in tenths\"><span id=\"mz-l-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mz-m\">$m$</label><input id=\"mz-m\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The size of the halves\"><span id=\"mz-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Non-congruence groups: counterexamples exist</h3>\n<p>The \"congruence\" hypothesis is essential. Sarnak's PhD thesis and subsequent numerical work showed that for non-congruence subgroups (e.g. those obtained by deforming a Fuchsian group through Teichmüller space) exceptional Maass forms with $\\lambda<\\tfrac14$ do occur. The conjecture is therefore a deep arithmetic property of the congruence world — closely tied to functoriality on $\\mathrm{GL}_2$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a narrow place gives a small eigenvalue. The surfaces of number theory are different.</p>\n<div class=\"ok\"><strong>Conjecture (Selberg, 1965).</strong> Let $\\Gamma$ be a group of matrices in $\\mathrm{SL}_2(\\mathbb Z)$ that is given by conditions modulo a number $N$, a <strong>congruence group</strong>. Then $\\lambda_1\\ge\\frac14$ for the cusp forms of $\\Gamma$.</div>\n<p>The area grows with $N$, but there is never a narrow place. Selberg proved $\\lambda_1\\ge\\frac3{16}$ with an estimate for sums of roots of unity. The best known bound is <p style=\"text-align:center\">$\\displaystyle \\lambda_1\\ge\\frac14-\\left(\\frac7{64}\\right)^2=\\frac{975}{4096}\\approx0.238$</p> by Henry Kim and Peter Sarnak (2003). Such bounds are used to build <a href=\"./expanders.html\">networks without narrow places</a>.</p>\n<p><strong>For $\\mathrm{SL}_2(\\mathbb Z)$ itself it is easy.</strong> Let $u$ be a cusp form and $D$ the region of section 2. Let $S$ be the strip $|x|\\le\\frac12$, $y\\ge\\frac{\\sqrt3}2$. It contains $D$.</p>\n<ol>\n<li>At each height the mean of $u$ over $x$ is $0$. So $\\int|u_x|^2dx\\ge4\\pi^2\\int|u|^2dx$, as one sees from the waves in $x$.</li>\n<li>In $S$ we have $y^2\\ge\\frac34$. Hence <p style=\"text-align:center\">$\\displaystyle \\int_S|u_x|^2dx\\,dy\\ge4\\pi^2\\int_Sy^2|u|^2\\frac{dx\\,dy}{y^2}\\ge3\\pi^2\\int_D|u|^2\\frac{dx\\,dy}{y^2} .$</p></li>\n<li>The part of $S$ below $D$ goes into $D$ under $z\\mapsto-\\frac1z$. So the integral of $|\\nabla u|^2$ over $S$ is at most twice that over $D$, which is $\\lambda\\int_D|u|^2\\frac{dx\\,dy}{y^2}$.</li>\n</ol>\n<p>Together: $\\lambda\\ge\\frac{3\\pi^2}2\\approx14.8$. The true value is $91.14\\dots$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -164,7 +166,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -173,73 +179,47 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"eisenstein\">\n<h2>4. Eisenstein series and meromorphic continuation</h2>\n\n<p>For $\\mathrm{SL}_2(\\mathbb{Z})$ — the simplest case, one cusp at $\\infty$ with stabiliser $\\Gamma_\\infty=\\langle T\\rangle$ where $T:z\\mapsto z+1$ — the <strong>real-analytic Eisenstein series</strong> is\n$$E(z,s) \\;=\\; \\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\mathrm{SL}_2(\\mathbb{Z})} (\\Im\\gamma z)^s \\;=\\; \\tfrac12\\!\\!\\sum_{\\substack{(c,d)\\in\\mathbb{Z}^2\\\\ \\gcd(c,d)=1}} \\frac{y^s}{|cz+d|^{2s}},\\qquad \\Re s>1.$$\n\nThe series is <em>not</em> holomorphic — the variable $s$ is a complex parameter, but $E(z,s)$ as a function of $z$ depends on both $z$ and $\\bar z$ through $|cz+d|^{2s}$.</p>\n\n<h3>It is a Laplacian eigenfunction</h3>\n<p>A direct computation gives $\\Delta y^s = -y^2\\partial_y^2(y^s) = s(1-s)\\,y^s$, and Möbius invariance of $\\Delta$ propagates this through the sum:\n$$\\Delta E(\\cdot,s) \\;=\\; s(1-s)\\,E(\\cdot,s).$$\nSubstituting $s=\\tfrac12+ir$ recovers the Maass eigenvalue $\\tfrac14+r^2$ — the Eisenstein series at $\\Re s=\\tfrac12$ are <em>generalised eigenfunctions</em> of $\\Delta$ in the same sense that $e^{i\\xi x}$ is for $-\\partial_x^2$ on the line.</p>\n\n<h3>Selberg's meromorphic continuation</h3>\n<p>The series only converges for $\\Re s>1$, but Selberg proved that $E(\\cdot,s)$ extends meromorphically to all $s\\in\\mathbb{C}$ with a functional equation\n$$E(z,s) \\;=\\; \\phi(s)\\,E(z,1-s),\\qquad \\phi(s) \\;=\\; \\frac{\\sqrt{\\pi}\\,\\Gamma(s-\\tfrac12)\\,\\zeta(2s-1)}{\\Gamma(s)\\,\\zeta(2s)}.$$\nCrucially, $\\phi(s)$ is an explicit rational expression in completed $\\zeta$ values; the functional equation $E(z,s)=\\phi(s)E(z,1-s)$ <em>contains</em> the functional equation of $\\zeta(s)$. This was Selberg's spectral re-derivation of Riemann's continuation.</p>\n\n"
+          "html": "<section id=\"eisenstein\">\n<h2>4. A sum over all images</h2>\n<p>Is there a Maass form that we can write down? The function $y^s$ satisfies $\\Delta y^s=s(1-s)y^s$, but it does not respect the symmetry. So we add its values at all equivalent points. The height of an image of $z$ is $\\frac y{|cz+d|^2}$, where $c,d$ have no common divisor. This gives the <strong>Eisenstein series</strong> <p style=\"text-align:center\">$\\displaystyle E(z,s)=\\frac12\\sum_{\\gcd(c,d)=1}\\frac{y^s}{|cz+d|^{2s}} .$</p></p>\n<p>It has the same value at equivalent points, because these have the same images. But does the sum make sense?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "maass-planes",
           "params": {
-            "widgetId": "w-eisen",
-            "title": "Eisenstein series along the critical line",
-            "hint": "$E(z, \\tfrac12+ir)$ — a Laplacian eigenfunction with eigenvalue $\\tfrac14+r^2$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "es-r",
-                "label": "spectral parameter $r$",
-                "min": 0,
-                "max": 20,
-                "value": 6,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "es-r-out",
-                "class": "readout",
-                "text": "6"
-              },
-              {
-                "type": "slider",
-                "id": "es-x",
-                "label": "$x = \\Re z$",
-                "min": -0.5,
-                "max": 0.5,
-                "value": 0,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "es-x-out",
-                "class": "readout",
-                "text": "0"
-              }
-            ],
-            "svg": {
-              "id": "es-svg",
-              "viewBox": "0 0 640 240",
-              "width": 640,
-              "height": 240,
-              "ariaLabel": "Eisenstein series real part vs height",
-              "title": "Real part of $E(z, 1/2 + ir)$ vs. height $y$"
-            },
-            "readout": {
-              "id": "es-out",
-              "class": "readout small"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-mz-sum",
+            "title": "Does the sum come to an end?",
+            "hint": "$z=i$; blue: the sum over all pairs with $|ci+d|\\le R$; yellow: the chosen $R$; the second half: the pairs with $|ci+d|>\\frac R2$",
+            "figure": "sum",
+            "controls": "<div class=\"row\"><label for=\"mz-s\">$s$</label><input id=\"mz-s\" type=\"range\" min=\"6\" max=\"30\" step=\"1\" value=\"12\" aria-label=\"The exponent in tenths\"><span id=\"mz-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mz-t\">$R$</label><input id=\"mz-t\" type=\"range\" min=\"2\" max=\"60\" step=\"1\" value=\"10\" aria-label=\"The radius R\"><span id=\"mz-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The plot shows $\\Re E(x+iy, \\tfrac12+ir)$ as a function of $y\\in[0.5, 6]$ for the chosen $r$ and $x$. The constant-term piece $y^{1/2+ir} + \\phi(\\tfrac12+ir)y^{1/2-ir}$ dominates as $y\\to\\infty$; it is a sum of two complex-conjugate plane waves on a logarithmic scale and produces the visible oscillations. The non-constant Fourier modes decay exponentially in $y$.</p>\n\n<h3>Constant term continues $\\zeta$</h3>\n<p>Unfolding the sum at $\\infty$ gives the Fourier expansion\n$$E(z,s) \\;=\\; y^s + \\phi(s)\\,y^{1-s} + \\frac{4\\sqrt{y}}{\\xi(2s)}\\sum_{n\\ge 1}n^{s-1/2}\\sigma_{1-2s}(n)K_{s-1/2}(2\\pi n y)\\cos(2\\pi n x),$$\nwhere $\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ is the completed zeta. The Mellin transform of the constant term against $y^{-s}$ extracts $\\zeta(2s)$ — <a href=\"./complex-analysis.html#analytic-continuation\" data-auto-inline-link=\"1\" data-concept-id=\"analytic-continuation\" data-blurb=\"The identity theorem lets a holomorphic germ extend uniquely along paths; loops around branch points produce monodromy, and $\\log z$ or $\\sqrt z$ live naturally on a Riemann surface rather than $\\mathbb{C}\\setminus\\{0\\}$.\">analytic continuation</a> of the Eisenstein series therefore gives, as a free byproduct, the analytic continuation and functional equation of $\\zeta$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The sum converges for $s>1$, also for complex $s$ with real part above $1$. But the interesting values lie at $s=\\frac12+ir$, where $s(1-s)=\\frac14+r^2$. There we need another way.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $E(z,s)$ can be continued to all complex $s$, except for poles. With $\\xi(s)=\\pi^{-s/2}\\,\\Gamma\\!\\left(\\tfrac s2\\right)\\zeta(s)$ we have <p style=\"text-align:center\">$\\displaystyle E(z,s)=y^s+\\varphi(s)\\,y^{1-s}+(\\text{waves with }n\\ne0),\\qquad\\varphi(s)=\\frac{\\xi(2s-1)}{\\xi(2s)},\\qquad E(z,s)=\\varphi(s)\\,E(z,1-s).$</p></div>\n<p>For $\\mathrm{SL}_2(\\mathbb Z)$ one can read this from the formula with the <a href=\"./zeta-values.html\">zeta function</a>. Selberg proved the continuation for all discrete groups of finite area.</p>\n<p><strong>What we see.</strong></p>\n<ul>\n<li>At $s=1$ there is a pole. Its residue is the constant $\\frac3\\pi$, one divided by the area. This is where the constants of section 2 come from.</li>\n<li>For $s=\\frac12+ir$ we have $|\\varphi(s)|=1$. So a wave $y^{1/2-ir}$ of full size returns for each wave $y^{1/2+ir}$. Nothing is lost.</li>\n<li>At $z=i$ the sum is $\\frac{2\\,\\zeta(s)L(s)}{\\zeta(2s)}$ with $L(s)=1-\\frac1{3^s}+\\frac1{5^s}-\\dots$, because the numbers $c^2+d^2$ know how primes split in $\\mathbb Z[i]$. So the values of $E$ at special points are zeta functions.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
           "concept": "maa-eisenstein",
           "html": "<div class=\"quiz\" data-concept=\"maa-eisenstein\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -251,7 +231,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -260,68 +244,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"l-function\">\n<h2>5. $L$-functions and the Ramanujan conjecture</h2>\n\n<p>Let $f$ be a Maass cusp form on $\\mathrm{SL}_2(\\mathbb{Z})$ with spectral parameter $r$. Solving $\\Delta f=(\\tfrac14+r^2)f$ by separation of variables in $(x,y)$ gives the <strong>Fourier–Whittaker expansion</strong>\n$$f(x+iy) \\;=\\; \\sum_{n\\ne 0} a_f(n)\\,\\sqrt{y}\\,K_{ir}(2\\pi|n|y)\\,e^{2\\pi i n x},$$\nwhere $K_{ir}$ is the modified Bessel function — the unique solution of the radial $\\Delta$-equation that decays at $y\\to\\infty$. The Fourier coefficients $a_f(n)$ are <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> (after a normalisation); they encode the arithmetic content of $f$.</p>\n\n<h3>The $L$-function</h3>\n<p>If $f$ is additionally a <strong>Hecke eigenform</strong> — joint eigenfunction of all the Hecke operators $T_p$ on the modular surface — then the Dirichlet series\n$$L(s,f) \\;=\\; \\sum_{n\\ge 1} \\frac{a_f(n)}{n^s}$$\nhas an Euler product, an analytic continuation, and a functional equation. Concretely:</p>\n\n<ul>\n  <li><strong>Euler product</strong>: $L(s,f) = \\prod_p (1 - a_f(p) p^{-s} + p^{-2s})^{-1}$.</li>\n  <li><strong>Functional equation</strong>: $\\Lambda(s,f) = \\pi^{-s}\\Gamma\\!\\left(\\tfrac{s+\\epsilon+ir}{2}\\right)\\Gamma\\!\\left(\\tfrac{s+\\epsilon-ir}{2}\\right)L(s,f)$ satisfies $\\Lambda(s,f) = (-1)^\\epsilon \\Lambda(1-s,f)$, where $\\epsilon\\in\\{0,1\\}$ is the parity of $f$ ($f(-\\bar z)=(-1)^\\epsilon f(z)$).</li>\n  <li><strong>Analytic continuation</strong>: $\\Lambda(s,f)$ is entire — there is no pole at $s=1$ (cusp form, not Eisenstein) and no pole at $s=0$.</li>\n</ul>\n\n<h3>Ramanujan–Petersson</h3>\n<p>The conjecture says\n$$|a_f(p)| \\;\\le\\; 2 \\qquad \\text{for every unramified prime }p.$$\nFor the holomorphic-form version this was proved by Deligne via étale cohomology of Kuga–Sato varieties (a corollary of the Weil conjectures). For Maass forms there is no such geometric handle and the conjecture is <em>open</em>.</p>\n\n<table class=\"plain\">\n<thead><tr><th>year</th><th>author</th><th>$|a_f(p)|\\le$</th></tr></thead>\n<tbody>\n<tr><td>—</td><td>trivial</td><td>$2 p^{1/2}$ (square-root cancellation lower bound)</td></tr>\n<tr><td>1992</td><td>Bump–Duke–Hoffstein–Iwaniec</td><td>$2 p^{1/5}$</td></tr>\n<tr><td>1995</td><td>Luo–Rudnick–Sarnak</td><td>$2 p^{5/28}$</td></tr>\n<tr><td>2002</td><td>Kim–Shahidi</td><td>$2 p^{5/34}$</td></tr>\n<tr><td>2003</td><td>Kim–Sarnak</td><td>$\\mathbf{2\\,p^{7/64}}$</td></tr>\n<tr><td>conj.</td><td>Ramanujan–Petersson</td><td>$2$</td></tr>\n</tbody>\n</table>\n\n"
+          "html": "<section id=\"l-function\">\n<h2>5. What the coefficients know</h2>\n<p>Why was $a_6=a_2a_3$ in section 1? For each prime $p$ there is a <a href=\"./hecke-operators.html\">Hecke operator</a>: it replaces the value of $f$ at a lattice by the sum over the sublattices of index $p$. These operators commute with each other and with $\\Delta$. So we can choose the cusp forms so that they are eigenfunctions of all of them, with $a_1=1$. Then <p style=\"text-align:center\">$\\displaystyle a_{mn}=a_ma_n\\ \\ (\\gcd(m,n)=1),\\qquad a_{p^{k+1}}=a_p\\,a_{p^k}-a_{p^{k-1}} .$</p></p>\n<p>So all coefficients follow from those at the primes. This gives an <strong>$L$-function</strong> with a product over the primes: <p style=\"text-align:center\">$\\displaystyle L(s,f)=\\sum_{n\\ge1}\\frac{a_n}{n^s}=\\prod_p\\frac1{1-a_pp^{-s}+p^{-2s}} .$</p> It continues to all complex $s$, without poles, and it has a symmetry between $s$ and $1-s$.</p>\n<p>How large can $a_p$ be? We choose a value $a$ for it and look at the coefficients with the numbers $1,p,p^2,\\dots$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "maass-planes",
           "params": {
-            "widgetId": "w-bessel",
-            "title": "$K$-Bessel decay and the Whittaker model",
-            "hint": "$\\sqrt{y}\\,K_{ir}(2\\pi n y)$ — Maass-form Fourier modes",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "bk-r",
-                "label": "spectral parameter $r$",
-                "min": 1,
-                "max": 20,
-                "value": 9.5,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "bk-r-out",
-                "class": "readout",
-                "text": "9.5"
-              },
-              {
-                "type": "slider",
-                "id": "bk-n",
-                "label": "frequency $n$",
-                "min": 1,
-                "max": 6,
-                "value": 1,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "bk-n-out",
-                "class": "readout",
-                "text": "1"
-              }
-            ],
-            "svg": {
-              "id": "bk-svg",
-              "viewBox": "0 0 640 240",
-              "width": 640,
-              "height": 240,
-              "ariaLabel": "Bessel function K_ir profile",
-              "title": "$\\sqrt{y}\\,K_{ir}(2\\pi n y)$ vs $y$"
-            },
-            "readout": {
-              "id": "bk-out",
-              "class": "readout small"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-mz-hecke",
+            "title": "How large do the coefficients become?",
+            "hint": "bars: the coefficients at $p^0,\\dots,p^{10}$, if the one at $p$ is $a$; dashed: the lines $\\pm(k+1)$; pink: a bar that crosses such a line; “proved”: the best known bound for $|a|$, which depends on $p$",
+            "figure": "hecke",
+            "controls": "<div class=\"row\" id=\"mz-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"101\">$101$</button><button type=\"button\" data-v=\"10007\">$10007$</button></div><div class=\"row\"><label for=\"mz-a\">$a$</label><input id=\"mz-a\" type=\"range\" min=\"-30\" max=\"30\" step=\"1\" value=\"15\" aria-label=\"The value in tenths\"><span id=\"mz-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For $y\\gg r/(2\\pi n)$ the Bessel function decays exponentially: $K_{ir}(t)\\sim\\sqrt{\\pi/(2t)}\\,e^{-t}$. For $y\\ll r/(2\\pi n)$ it oscillates — the so-called <em>transition region</em> at $t\\sim r$ is where most of the analytic-number-theory weight of $L(s,f)$ concentrates.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Conjecture (Ramanujan and Petersson, for Maass forms).</strong> $|a_p|\\le2$ for all $p$.</div>\n<p>For <a href=\"./modular-forms.html#forms\">holomorphic modular forms</a> the corresponding statement is a theorem of Pierre Deligne (1974). There the coefficients count points on varieties over finite fields. For Maass forms no such varieties are known. Kim and Sarnak proved <p style=\"text-align:center\">$\\displaystyle |a_p|\\le p^{7/64}+p^{-7/64} .$</p></p>\n<p><strong>The same question twice.</strong> This looks like the bound of section 3, and the number $\\frac7{64}$ is the same. This is no accident. From the point of view of <a href=\"./automorphic-forms-adelic.html\">automorphic forms</a> the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> are one more place beside the primes. The conjecture of Selberg is the conjecture of Ramanujan at this place. If all symmetric powers of $f$ belong to <a href=\"./automorphic-forms-adelic.html#auto-form\" data-auto-inline-link=\"1\" data-concept-id=\"automorphic-form-definition\" data-blurb=\"Automorphic forms are functions on $\\operatorname{GL}_2(\\mathbb Q)\\backslash\\operatorname{GL}_2(\\mathbb A)$ with three finiteness and growth conditions. Cusp forms have the mean $0$, and they form representations.\">automorphic forms</a>, as <a href=\"./langlands-program.html#functoriality\">Langlands predicts</a>, both follow.</p>\n<p><strong>State on 31 December 2026.</strong> On 29 December 2026 somebody who gave no name published <a href=\"https://github.com/constantterm/gln\" target=\"_blank\" rel=\"noopener\">a very large library of proofs</a> for the computer language Lean. It claims both conjectures, and much more. Experts are still studying what exactly its statements say. So we count both conjectures as open here.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -334,7 +284,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -343,51 +301,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trace-formula\">\n<h2>6. The Selberg trace formula and the Weyl law</h2>\n\n<p>The deepest tool in the Maass-form toolkit is the <strong>Selberg trace formula</strong>: an identity between a sum over Laplacian eigenvalues (the spectral side) and a sum over conjugacy classes of $\\Gamma$ — equivalently, closed geodesics on $\\Gamma\\backslash\\mathbb{H}$ (the geometric side). Schematically, for a suitable test function $h$ with Fourier transform $\\hat h$:\n$$\\sum_{j\\ge 0} h(r_j) + \\frac{1}{4\\pi}\\!\\int_{-\\infty}^\\infty h(r)\\,\\frac{\\phi'}{\\phi}(\\tfrac12+ir)\\,\\mathrm{d}r \\;=\\; \\frac{\\mathrm{vol}(\\Gamma\\backslash\\mathbb{H})}{4\\pi}\\!\\int r\\tanh(\\pi r)\\,h(r)\\,\\mathrm{d}r + \\!\\!\\!\\sum_{\\{\\gamma\\}\\,\\mathrm{hyp}}\\!\\!\\frac{\\log N(\\gamma_0)}{|N(\\gamma)^{1/2}-N(\\gamma)^{-1/2}|}\\hat h(\\log N(\\gamma)) + \\cdots$$\nThe left side runs over the spectrum (cuspidal eigenvalues $r_j$ + an Eisenstein integral); the right side has an identity term, an elliptic correction, and a hyperbolic sum where $N(\\gamma)$ is the norm of the hyperbolic element $\\gamma$ — equivalently, $e^{\\ell(\\gamma)}$ for the length of the corresponding closed geodesic.</p>\n\n<h3>The Weyl law</h3>\n<p>Choosing $h$ to be a bump function localised near eigenvalue $T$ extracts the leading-order eigenvalue density. The result is the <strong>Weyl law</strong>:\n$$N(T) \\;:=\\; \\#\\{j : \\lambda_j \\le T\\} \\;\\sim\\; \\frac{\\mathrm{vol}(\\Gamma\\backslash\\mathbb{H})}{4\\pi}\\,T \\qquad (T\\to\\infty).$$\nFor $\\mathrm{SL}_2(\\mathbb{Z})$ this gives $N(T)\\sim T/12$ — the cusp form spectrum has the same first-order density as the eigenvalues of $\\Delta$ on a compact hyperbolic surface of equal volume.</p>\n\n"
+          "html": "<section id=\"trace-formula\">\n<h2>6. Counting the tones</h2>\n<p>For a drum of area $A$, Hermann Weyl found in 1911 that the number of tones with $\\lambda\\le T$ is about $\\frac A{4\\pi}T$. Our surface has the area $\\frac\\pi3$. So we expect about $\\frac{r^2}{12}$ cusp forms up to $r$. Here are the first $17$ of them.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "maass-planes",
           "params": {
-            "widgetId": "w-weyl",
-            "title": "Weyl law for the modular surface",
-            "hint": "$N(T)\\sim\\mathrm{vol}/(4\\pi)\\cdot T = T/12$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "wl-T",
-                "label": "cutoff $T$",
-                "min": 100,
-                "max": 6000,
-                "value": 1500,
-                "format": "separate",
-                "step": 50
-              },
-              {
-                "type": "span",
-                "id": "wl-T-out",
-                "class": "readout",
-                "text": "1500"
-              }
-            ],
-            "svg": {
-              "id": "wl-svg",
-              "viewBox": "0 0 640 240",
-              "width": 640,
-              "height": 240,
-              "ariaLabel": "Weyl law step function vs linear asymptotic",
-              "title": "$N(T)$ approximated by Weyl's $T/12$"
-            },
-            "readout": {
-              "id": "wl-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
+            "widgetId": "w-mz-count",
+            "title": "How many forms are there?",
+            "hint": "blue: the number of cusp forms up to $r$, even and odd; yellow: the chosen formula",
+            "figure": "count",
+            "controls": "<div class=\"row\" id=\"mz-w\" role=\"group\" aria-label=\"The formula\"><span class=\"small\">curve</span><button type=\"button\" data-v=\"a\">first term $\\frac{r^2}{12}$</button><button type=\"button\" data-v=\"b\">full formula</button></div><div class=\"row\"><label for=\"mz-c\">$r$</label><input id=\"mz-c\" type=\"range\" min=\"50\" max=\"235\" step=\"1\" value=\"120\" aria-label=\"The number r in tenths\"><span id=\"mz-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The orange step plot is a synthetic \"Maass eigenvalue counting function\" using the first dozen real eigenvalues plus a Weyl-density tail; the dashed cyan line is the Weyl asymptote $T/12$. The ratio approaches $1$ as $T$ grows.</p>\n\n<h3>Prime geodesic theorem</h3>\n<p>A different choice of test function extracts the geometric side: the asymptotic density of <em>primitive closed geodesics</em>. The result is the <strong>prime geodesic theorem</strong>\n$$\\pi_{\\mathrm{geod}}(X) \\;:=\\; \\#\\{\\gamma : \\ell(\\gamma)\\le X\\} \\;\\sim\\; \\frac{e^X}{X}\\qquad (X\\to\\infty),$$\nthe exact analog of the prime number theorem under the substitution $N=e^X$. Closed geodesics on $\\Gamma\\backslash\\mathbb{H}$ play the role of primes; the trace formula is the spectral lever, and exceptional eigenvalues control the size of the error term — in close parallel to how the Riemann hypothesis controls the error in $\\pi(N)$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The full formula in the figure is <p style=\"text-align:center\">$\\displaystyle \\frac{r^2}{12}-\\frac{2r}\\pi\\ln\\frac r{e\\sqrt{\\pi/2}}-\\frac{131}{144} .$</p> The second term is large. It belongs to the waves that come from the cusp and go back: they take a share of the count, and it can be calculated from $\\varphi$.</p>\n<div class=\"ok\"><strong>Theorem (Selberg).</strong> For $\\mathrm{SL}_2(\\mathbb Z)$ the number of cusp forms up to $r$ is $\\frac{r^2}{12}$ plus an error that is at most a constant times $r\\ln r$. In particular there are infinitely many.</div>\n<p>Selberg’s tool is the <strong>trace formula</strong>. Let an operator average each function over circles around each point, with a weight. Calculate its trace in two ways.</p>\n<ul>\n<li>With eigenfunctions: the trace is a sum over the numbers $r_j$ of the forms, $\\sum_jh(r_j)$, and an integral for the waves of section 4.</li>\n<li>With the group: one adds over all matrices how far they move the points. The identity gives the area, and with it $\\frac{r^2}{12}$. The other matrices give a sum over the lengths of closed shortest curves on the surface.</li>\n</ul>\n<p>So the tones and the lengths determine each other, like the zeros of the zeta function and the prime numbers. From this one gets a law for the curves too.</p>\n<div class=\"ok\"><strong>Theorem (prime geodesic theorem).</strong> The number of closed shortest curves of length at most $L$, each counted once and not with its repetitions, is asymptotic to $\\frac{e^L}L$.</div>\n<p>With $x=e^L$ this is $\\frac x{\\ln x}$, exactly as in the <a href=\"./analytic-number-theory.html\">prime number theorem</a>. An eigenvalue below $\\frac14$ would produce a large error term here, like a zero of the zeta function off the line.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -396,7 +337,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -405,7 +350,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Maass forms sit at the intersection of analysis (spectral theory of $\\Delta$ on a non-compact surface), number theory (Hecke operators, $L$-functions, Ramanujan), and representation theory (the principal series of $\\mathrm{PSL}_2(\\mathbb{R})$). The two open frontiers a beginner is most likely to meet are <em>Selberg's eigenvalue conjecture itself</em> — open since 1965, currently $975/4096$ vs. the conjectural $1/4$ — and the <em>Maass form Ramanujan–Petersson conjecture</em>, where the absence of a geometric model (compare Deligne's holomorphic case via Weil) leaves only the slow-grinding $\\mathrm{Sym}^k$-functoriality program. On the deeper side, exceptional eigenvalues control the error term in the prime geodesic theorem, link to expander graphs (Ramanujan graphs), and feed into quantum-chaos questions about eigenfunction equidistribution (the \"quantum unique ergodicity\" theorem of Lindenstrauss).</p>\n\n<ul>\n<li><a href=\"./modular-forms.html#forms\">Modular forms — definition</a> — Maass forms are the non-holomorphic counterpart, sharing $\\Gamma$-invariance but solving an elliptic PDE instead of $\\partial_{\\bar z}f=0$.</li>\n<li><a href=\"./upper-half-plane-hyperbolic.html#metric\">Upper half-plane — hyperbolic metric</a> — supplies the hyperbolic Laplacian $\\Delta=-y^2(\\partial_x^2+\\partial_y^2)$ that defines the eigenvalue problem.</li>\n<li><a href=\"./automorphic-forms-adelic.html#spectral\">Automorphic forms — spectral decomposition</a> — the global adelic version: cuspidal $\\oplus$ residual $\\oplus$ continuous on $\\mathrm{GL}_2(\\mathbb{Q})\\backslash\\mathrm{GL}_2(\\mathbb{A})$.</li>\n<li><a href=\"./L-functions.html#unified\">$L$-functions — unified picture</a> — Maass $L$-functions slot into the same template (Euler product, completion, functional equation, Ramanujan-style coefficient bound).</li>\n<li><a href=\"./spectral-theory.html\">Spectral theory</a> — the analyst's view: $\\Delta$ on a non-compact finite-volume surface has discrete + continuous spectrum, and Maass forms are exactly the discrete-cuspidal eigenfunctions.</li>\n<li><a href=\"./expanders.html\">Expanders</a> — Selberg's $\\lambda_1\\ge 3/16$ on $\\Gamma_0(N)\\backslash\\mathbb{H}$ is the analytic prototype of an explicit spectral gap, foreshadowing the Ramanujan-graph constructions of Lubotzky–Phillips–Sarnak.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./modular-forms.html#sl2z\">Modular forms</a>: the holomorphic relatives, with the same symmetry and a factor $(cz+d)^k$.</li>\n<li><a href=\"./automorphic-forms-adelic.html\">Automorphic forms</a>: both kinds together, as functions on one group.</li>\n<li><a href=\"./spectral-theory.html\">Spectral theory</a>: sums of eigenfunctions and integrals of waves in general.</li>\n<li><a href=\"./L-functions.html#unified\">L-functions</a>: products over primes with a symmetry.</li>\n</ul>\n</section>"
         }
       ]
     }
