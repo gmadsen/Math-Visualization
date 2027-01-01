@@ -1,37 +1,41 @@
 {
   "topic": "vertex-operator-algebras",
   "title": "Vertex operator algebras",
-  "hero": "<section class=\"hero\">\n  <h1>Vertex operator algebras</h1>\n  <p class=\"sub\">A vertex operator algebra is the algebraic shadow of two-dimensional conformal field theory: states are vectors, fields are formal <a href=\"./complex-analysis.html#laurent-series\" data-auto-inline-link=\"1\" data-concept-id=\"laurent-series\" data-blurb=\"Expansions on annuli; principal part captures singular behavior.\">Laurent series</a> of operators indexed by states, and the only thing that replaces commutativity is locality — the requirement that any two fields commute up to a finite-order pole at the diagonal. This single relaxation is enough to encode the Virasoro algebra, force modular invariance on graded characters, and produce $V^\\natural$, the algebra whose automorphism group is the Monster.</p>\n  <div class=\"note\"><strong>Prerequisites.</strong> Formal power series and $q$-expansions live in <a href=\"./modular-forms.html#qexp\">modular forms</a>. The Lie-algebra background — root systems, the Cartan–Killing classification, and central extensions — comes from <a href=\"./lie-algebras.html\">Lie algebras</a>. Characters, irreducibles, and trace formulas are developed in <a href=\"./representation-theory.html\">representation theory</a>. The downstream payoff is <a href=\"./moonshine.html\">monstrous moonshine</a>.</div>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Vertex operator algebras</h1>\n  <p class=\"sub\">In a vertex algebra each vector is also an operator, and the operator depends on a point $z$. The product of two such operators is an infinite series. Physicists use it to describe strings. In mathematics it explains why the Monster group and modular functions belong together.</p>\n</section>",
   "sections": [
     {
       "id": "vertex-ops",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"vertex-ops\">\n<h2>1. Vertex operators and locality</h2>\n\n<p>Fix a $\\mathbb{Z}$-graded complex vector space $V = \\bigoplus_{n} V_n$. A <strong>vertex operator</strong> is a linear map\n$$Y(\\,\\cdot\\,, z) \\;:\\; V \\;\\to\\; \\mathrm{End}(V)[[z, z^{-1}]], \\qquad Y(a, z) \\;=\\; \\sum_{n \\in \\mathbb{Z}} a_n\\, z^{-n - 1},$$\nthat takes a state $a \\in V$ to a formal Laurent series whose coefficients $a_n \\in \\mathrm{End}(V)$ are called the <em>modes</em> of $a$. The convention $z^{-n-1}$ (rather than $z^n$) is so that $a_n$ lowers degree by $n$, consistent with the conformal-weight grading we will introduce.</p>\n\n<p>Two states $a, b$ produce two operator-valued series $Y(a, z)$ and $Y(b, w)$. They cannot in general commute as endomorphisms of $V$, because acting on a single fixed vector both have infinitely many non-zero modes — a single composition is itself a doubly infinite formal series. What replaces commutativity is</p>\n\n<div class=\"ok\">\n<p><strong>Locality.</strong> For every $a, b \\in V$ there exists $N \\ge 0$ (depending on $a, b$) such that</p>\n<p>$$(z - w)^N \\; \\big[\\, Y(a, z),\\, Y(b, w) \\,\\big] \\;=\\; 0 \\quad \\text{in } \\mathrm{End}(V)[[z^{\\pm 1}, w^{\\pm 1}]].$$</p>\n</div>\n\n<p>Multiplying by $(z - w)^N$ kills any pole of order at most $N$ on the diagonal $z = w$; the equation says that after this clearing-of-denominators the two compositions agree. Locality is strictly weaker than commutativity (it allows finite-order singularities at $z = w$) and strictly stronger than nothing (it forbids essential singularities).</p>\n\n"
+          "html": "<section id=\"vertex-ops\">\n<h2>1. One function, two series</h2>\n<p>For $|z|\\gt|w|$ and for $|z|\\lt|w|$ the function $\\frac1{z-w}$ has two different series: <p style=\"text-align:center\">$\\displaystyle \\frac1z+\\frac w{z^2}+\\frac{w^2}{z^3}+\\dots\\qquad\\text{and}\\qquad-\\frac1w-\\frac z{w^2}-\\frac{z^2}{w^3}-\\dots$</p> Now we forget that they converge. We only look at them as lists of coefficients of $z^iw^j$. Then they are different, and we can subtract them. The difference is <p style=\"text-align:center\">$\\displaystyle \\delta(z,w)=\\sum_{n\\in\\mathbb Z}z^{-n-1}w^n .$</p> What happens if we multiply it by $z-w$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "voa-mode-bookkeeping",
+          "slug": "vertex-planes",
           "params": {
-            "widgetId": "w-vop",
-            "title": "Widget 1 · Mode bookkeeping",
-            "hint": "drag the slider to read off which mode $a_n$ comes from which power of $z$ in $Y(a,z) = \\sum a_n z^{-n-1}$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-vop-n\">mode index $n$ =</label>\n    <input id=\"w-vop-n\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"-1\">\n    <span id=\"w-vop-nv\" class=\"pill\">n = −1</span>\n  </div>\n  <svg viewBox=\"0 0 720 200\" id=\"w-vop-svg\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Widget 1 · Mode bookkeeping</title></svg>\n  <div class=\"readout\" id=\"w-vop-out\"></div>",
-            "bodyScript": "  const sl = $('#w-vop-n'), lb = $('#w-vop-nv'), svg = $('#w-vop-svg'), out = $('#w-vop-out');\n  function render(){\n    const n = +sl.value;\n    lb.textContent = `n = ${n}`;\n    svg.innerHTML = \"\";\n    // axis\n    svg.appendChild(SVG('line',{x1:30,y1:120,x2:690,y2:120,stroke:'var(--line)','stroke-width':1}));\n    // mode bins -4..4 mapped to z^{-(n+1)}\n    const xs = [];\n    for(let k=-4;k<=4;k++){\n      const x = 60 + (k + 4) * 70;\n      xs.push({k,x});\n      const fill = (k===n) ? 'var(--yellow)' : 'var(--panel2)';\n      const stroke = (k===n) ? 'var(--yellow)' : 'var(--line)';\n      svg.appendChild(SVG('rect',{x:x-22,y:90,width:44,height:30,rx:4,\n        fill, stroke,'stroke-width':1.5}));\n      const tlab = SVG('text',{x,y:111,'text-anchor':'middle','font-size':13,\n        fill:(k===n?'var(--on-accent)':'var(--ink)'),'font-weight':600});\n      tlab.textContent = `a_${k}`;\n      svg.appendChild(tlab);\n      const tpow = SVG('text',{x,y:148,'text-anchor':'middle','font-size':12,\n        fill:'var(--mute)','font-style':'italic'});\n      tpow.textContent = `z^{${-k-1}}`;\n      svg.appendChild(tpow);\n    }\n    const ttl = SVG('text',{x:360,y:35,'text-anchor':'middle','font-size':14,fill:'var(--ink)'});\n    ttl.textContent = \"Y(a, z) = … + a_{-2} z + a_{-1} + a_0 z^{-1} + a_1 z^{-2} + …\";\n    svg.appendChild(ttl);\n    const ttl2 = SVG('text',{x:360,y:182,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    ttl2.textContent = \"highlighted: coefficient of z^{-(n+1)}\";\n    svg.appendChild(ttl2);\n    let s = `mode  a_${n}  is the coefficient of  z^{${-n-1}}\\n`;\n    if(n===-1) s += \"this is the constant-in-z term; a_{-1} 1 = a (creation axiom)\";\n    else if(n>=0) s += \"n ≥ 0 : these modes annihilate the vacuum (positive-energy half)\";\n    else s += \"n ≤ -1 : these modes create from the vacuum (negative-energy half)\";\n    out.textContent = s;\n  }\n  sl.addEventListener('input', render);\n  render();"
+            "widgetId": "w-vx-expand",
+            "title": "When do both series agree?",
+            "hint": "choose the function $\\frac1{(z-w)^k}$ and a power $(z-w)^N$; the table shows $(z-w)^N$ times the difference of the two series; across: the exponent of $z$; up: the exponent of $w$; empty: the coefficient $0$",
+            "figure": "expand",
+            "controls": "<div class=\"row\" id=\"vx-k\" role=\"group\" aria-label=\"The exponent k\"><span class=\"small\">$k$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"vx-n\">$N$</label><input id=\"vx-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The power N\"><span id=\"vx-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vop"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two further axioms tie the formal-series picture to a state space: the <strong>vacuum</strong> $\\mathbf{1} \\in V$ is a distinguished element with $Y(\\mathbf{1}, z) = \\mathrm{id}_V$, and <strong>creation</strong> demands $Y(a, z)\\mathbf{1} \\in V[[z]]$ with $Y(a, z)\\mathbf{1}\\big|_{z = 0} = a$. Reading the constant-in-$z$ coefficient gives $a_{-1}\\mathbf{1} = a$: every state is recovered by acting with the $(-1)$-mode on the vacuum.</p>\n\n"
+          "html": "<p>So $(z-w)\\,\\delta(z,w)=0$, although neither factor is $0$. This is possible, because the series is infinite in both directions.</p>\n<p>Let $V$ be a vector space. A <strong>field</strong> is a series $A(z)=\\sum_{n\\in\\mathbb Z}a_nz^{-n-1}$ whose coefficients $a_n$ are operators on $V$. For each $v\\in V$ only finitely many of $a_0v,a_1v,a_2v,\\dots$ may be different from $0$. Two fields are called <strong>local</strong> to each other if <p style=\"text-align:center\">$\\displaystyle (z-w)^N\\bigl(A(z)B(w)-B(w)A(z)\\bigr)=0\\qquad\\text{for some }N .$</p> So the operators need not commute. But the difference of the two orders is as small as the one in the figure: it lives only at $z=w$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -40,15 +44,80 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#axioms\">Axioms and matrix examples</a></li>\n    <li><a href=\"./modular-forms.html#qexp\">q-expansions and arithmetic data</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#axioms\">Vertex operator algebras</a> · VOA axioms — vacuum, translation, locality, Jacobi</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#fock\">Vertex operator algebras</a> · The free boson</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "fock",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fock\">\n<h2>2. States from nothing</h2>\n<p>Here is the most important example. Let $V$ be the space of polynomials in infinitely many variables $x_1,x_2,x_3,\\dots$ For $n\\ge1$ we define two operators: <p style=\"text-align:center\">$\\displaystyle a_{-n}=\\text{multiplication by }x_n,\\qquad a_n=n\\,\\frac{\\partial}{\\partial x_n},$</p> and $a_0=0$. The product rule gives $a_na_{-n}-a_{-n}a_n=n$. All other pairs commute. In short: <p style=\"text-align:center\">$\\displaystyle a_ma_n-a_na_m=m\\,\\delta_{m+n,0} ,$</p> where $\\delta_{k,0}$ is $1$ for $k=0$ and $0$ otherwise.</p>\n<p>In physics the polynomial $1$ is the <strong>vacuum</strong>, the state without particles. The operator $a_{-n}$ creates a particle of degree $n$, and $a_n$ removes one. We build states from the vacuum.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "vertex-planes",
+          "params": {
+            "widgetId": "w-vx-modes",
+            "title": "Which states can we build?",
+            "hint": "apply operators to the state, which begins as $1$; each block is one factor of the monomial",
+            "figure": "modes",
+            "controls": "<div class=\"row\" id=\"vx-m\" role=\"group\" aria-label=\"Create a particle\"><span class=\"small\">create</span><button type=\"button\" data-v=\"-1\">$a_{-1}$</button><button type=\"button\" data-v=\"-2\">$a_{-2}$</button><button type=\"button\" data-v=\"-3\">$a_{-3}$</button></div><div class=\"row\" id=\"vx-u\" role=\"group\" aria-label=\"Remove a particle\"><span class=\"small\">remove</span><button type=\"button\" data-v=\"1\">$a_1$</button><button type=\"button\" data-v=\"2\">$a_2$</button><button type=\"button\" data-v=\"3\">$a_3$</button></div><div class=\"row\" id=\"vx-r1\" role=\"group\" aria-label=\"Start again\"><button type=\"button\" data-v=\"c\">start again</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The degree of $x_n$ is $n$. So the number of monomials of degree $n$ is the number $p(n)$ of ways to write $n$ as a sum: $1,1,2,3,5,7,\\dots$ These numbers are called partition numbers.</p>\n<p>Now we put all operators into one field: <p style=\"text-align:center\">$\\displaystyle a(z)=\\sum_{n\\in\\mathbb Z}a_n\\,z^{-n-1} .$</p> This is the <strong>free boson</strong>. The space $V$ is called its Fock space.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "voa-free-boson",
+          "html": "<div class=\"quiz\" data-concept=\"voa-free-boson\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#axioms\">Vertex operator algebras</a> · Vertex algebras</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,34 +126,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"axioms\">\n<h2>2. The full axiom system — vacuum, translation, locality, Jacobi</h2>\n\n<p>A <strong>vertex operator algebra</strong> is a quadruple $(V, Y, \\mathbf{1}, \\omega)$ where $V$ is a $\\mathbb{Z}$-graded vector space (eventually $\\mathbb{Z}_{\\ge 0}$ once a Virasoro is fixed), $Y : V \\to \\mathrm{End}(V)[[z^{\\pm 1}]]$ is a state–field correspondence, $\\mathbf{1} \\in V$ is a vacuum vector, and $\\omega \\in V$ is a conformal vector (treated separately in §3). The axioms — there are five — split into two camps:</p>\n\n<table class=\"plain\">\n<thead><tr><th>axiom</th><th>statement</th><th>role</th></tr></thead>\n<tbody>\n<tr><td>Vacuum</td><td>$Y(\\mathbf{1}, z) = \\mathrm{id}_V$</td><td>$\\mathbf{1}$ is the unit of the operator algebra</td></tr>\n<tr><td>Creation</td><td>$Y(a, z)\\mathbf{1} \\in V[[z]]$, equal to $a$ at $z = 0$</td><td>state–field correspondence is injective on states</td></tr>\n<tr><td>Translation</td><td>$[T, Y(a, z)] = \\partial_z Y(a, z)$</td><td>infinitesimal translation by an inner derivation</td></tr>\n<tr><td>Locality</td><td>$(z - w)^N [Y(a, z), Y(b, w)] = 0$ for $N \\gg 0$</td><td>fields commute up to a diagonal pole</td></tr>\n<tr><td>Grading</td><td>$V = \\bigoplus_n V_n$ with $\\dim V_n &lt; \\infty$, $V_n = 0$ for $n \\ll 0$</td><td>finiteness of the spectrum</td></tr>\n</tbody>\n</table>\n\n<p>An equivalent and often more useful repackaging is the <strong>Borcherds–Jacobi identity</strong>: for all $a, b, c \\in V$ and all integers $\\ell, m, n$,\n$$\\sum_{i \\ge 0} \\binom{\\ell}{i} (a_{m + i} b)_{n + \\ell - i} c \\;=\\; \\sum_{i \\ge 0} (-1)^i \\binom{\\ell}{i} \\big( a_{m + \\ell - i} b_{n + i} c \\;-\\; (-1)^\\ell b_{n + \\ell - i} a_{m + i} c \\big).$$\nThe Jacobi identity bundles locality, weak associativity (the Goddard uniqueness theorem), and skew-symmetry into a single relation among modes. Once you accept it, all manipulations become combinatorics with binomial coefficients.</p>\n\n"
+          "html": "<section id=\"axioms\">\n<h2>3. A product for each point</h2>\n<p>Is $a(z)$ local to itself? We apply $a(z)a(w)$ to the vacuum and look at the constant term of the result. Only the products $a_ma_{-m}1=m$ with $m\\ge1$ count. So we get <p style=\"text-align:center\">$\\displaystyle \\sum_{m\\ge1}m\\,z^{-m-1}w^{m-1}=\\frac1{(z-w)^2}\\qquad\\text{for }|z|\\gt|w| .$</p> In the other order we get the same function, but as a series for $|w|\\gt|z|$. We put in real numbers and add up the terms.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "voa-axiom-map",
+          "slug": "vertex-planes",
           "params": {
-            "widgetId": "w-ax",
-            "title": "Widget 2 · Axiom dependency map",
-            "hint": "click a node to see which axioms force which structure",
-            "bodyMarkup": "  <svg viewBox=\"0 0 720 320\" id=\"w-ax-svg\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Widget 2 · Axiom dependency map</title></svg>\n  <div class=\"readout\" id=\"w-ax-out\">click an axiom node…</div>",
-            "bodyScript": "  const svg = $('#w-ax-svg'), out = $('#w-ax-out');\n  const NODES = [\n    {id:\"vac\",   x:120, y:60,  label:\"Vacuum\",     color:'var(--blue)',\n     desc:\"Y(1, z) = id_V. Forces 1 to be the unit; a_{-1} 1 = a recovers states from modes.\"},\n    {id:\"crea\",  x:340, y:60,  label:\"Creation\",   color:'var(--blue)',\n     desc:\"Y(a, z) 1 ∈ V[[z]] with value a at z=0. Couples vacuum to grading: positive modes a_{n≥0} kill 1.\"},\n    {id:\"loc\",   x:580, y:60,  label:\"Locality\",   color:'var(--cyan)',\n     desc:\"(z−w)^N [Y(a,z), Y(b,w)] = 0. Fields commute up to a finite-order pole on the diagonal — the OPE.\"},\n    {id:\"trans\", x:230, y:200, label:\"Translation\",color:'var(--violet)',\n     desc:\"[T, Y(a,z)] = ∂_z Y(a,z). Infinitesimal translations are inner derivations of the operator algebra.\"},\n    {id:\"jac\",   x:470, y:200, label:\"Jacobi\",     color:'var(--yellow)',\n     desc:\"Borcherds–Jacobi identity. Equivalent to locality + weak associativity; bundles everything into one relation.\"},\n    {id:\"gr\",    x:350, y:280, label:\"Grading\",    color:'var(--green)',\n     desc:\"V = ⊕ V_n, finite-dim pieces, bounded below. Required so that traces and characters converge.\"},\n  ];\n  const EDGES = [\n    [\"vac\",\"trans\",\"↦\"],[\"crea\",\"trans\",\"↦\"],\n    [\"loc\",\"jac\",\"≡\"], [\"trans\",\"jac\",\"↦\"],\n    [\"jac\",\"gr\",\"↦\"], [\"loc\",\"gr\",\"↦\"]\n  ];\n  const NMAP = Object.fromEntries(NODES.map(n=>[n.id,n]));\n  ensureArrow(svg,'arrow-ax','var(--mute)');\n  EDGES.forEach(([a,b])=>{\n    const A = NMAP[a], B = NMAP[b];\n    drawArrow(svg, [A.x, A.y+18], [B.x, B.y-18], {color:'var(--mute)',markerId:'arrow-ax',width:1.2,curve:0});\n  });\n  NODES.forEach(n=>{\n    const g = SVG('g',{style:'cursor:pointer'});\n    g.appendChild(SVG('rect',{x:n.x-58,y:n.y-18,width:116,height:36,rx:8,\n      fill:'var(--panel2)',stroke:n.color,'stroke-width':1.5}));\n    const t = SVG('text',{x:n.x,y:n.y+5,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n    t.textContent = n.label;\n    g.appendChild(t);\n    g.addEventListener('click', ()=>{\n      out.textContent = `${n.label}\\n${n.desc}`;\n    });\n    svg.appendChild(g);\n  });\n  // legend at viewport offset\n  const L = SVG('g',{transform:'translate(540, 280)'});\n  L.appendChild(SVG('rect',{x:0,y:0,width:170,height:30,rx:4,\n    fill:'var(--inset)',stroke:'var(--line)','stroke-width':1}));\n  const lt = SVG('text',{x:8,y:19,'font-size':11,fill:'var(--mute)'});\n  lt.textContent = \"arrows: implication / equivalence\";\n  L.appendChild(lt);\n  svg.appendChild(L);"
+            "widgetId": "w-vx-sum",
+            "title": "Which order of the operators converges?",
+            "hint": "choose $z$ and $w$; yellow: the exact value of $\\frac1{(z-w)^2}$; blue: the sums of $1$ to $12$ terms for $a(z)a(w)$; pink: the same for $a(w)a(z)$; values that are too large are not drawn",
+            "figure": "sum",
+            "controls": "<div class=\"row\"><label for=\"vx-z\">$z$</label><input id=\"vx-z\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The point z\"><span id=\"vx-z-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"vx-w\">$w$</label><input id=\"vx-w\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The point w\"><span id=\"vx-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ax"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The five axioms are not independent: in many treatments translation is derived from $L_{-1}$ (a Virasoro mode) and grading is derived from $L_0$, so the irreducible core is \"Y plus vacuum plus locality plus a conformal vector\". That is why the Borcherds–Jacobi identity has become the working definition.</p>\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#axioms\">Lie algebra axioms</a> — the locality axiom is to VOAs as the Jacobi identity is to Lie algebras.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->\n\n"
+          "html": "<p>So we must keep two things apart. As formal series both orders are different, but $(z-w)^2$ removes the difference, as in section 1. As functions both orders are the same, but they converge in different regions.</p>\n<p>In general we want a field $Y(v,z)$ for each $v\\in V$, not only for $v=x_1$, which belongs to $a(z)$. A <strong>vertex algebra</strong> is a vector space $V$ with a vacuum $\\mathbf 1$, an operator $T$ with $T\\mathbf 1=0$ and a field $Y(v,z)$ for each $v$ that depends linearly on $v$, so that</p>\n<ul><li>$Y(\\mathbf 1,z)$ is the identity, and $Y(v,z)\\mathbf 1=v+\\dots$ has only terms with $z^0,z^1,z^2,\\dots$;</li>\n<li>$TY(v,z)-Y(v,z)T=\\frac{d}{dz}Y(v,z)$, so $T$ moves the point $z$;</li>\n<li>all fields are local to each other.</li></ul>\n<p>Richard Borcherds gave the first definition in 1986, with other but equivalent axioms. We can read $Y(u,z)v$ as a product of $u$ and $v$ that depends on a point. If $Y(u,z)v$ contains no negative powers of $z$ for all $u,v$, then $V$ is just a commutative ring with a derivation $T$.</p>\n<p>The free boson is a vertex algebra. The field of $x_1^2$ is the square of $a(z)$, with one correction: in each product $a_ma_n$ we let the operators that remove particles act first. Otherwise the sum is infinite. This order is called <strong>normal order</strong> and written $:\\!a(z)a(z)\\!:$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#virasoro\">Vertex operator algebras</a> · Virasoro algebra and central charge</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -93,7 +162,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#virasoro\">Vertex operator algebras</a> · The Virasoro algebra and the central charge</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -102,42 +187,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"virasoro\">\n<h2>3. The Virasoro algebra and central charge</h2>\n\n<p>The conformal vector $\\omega \\in V$ is a state of conformal weight $2$ whose vertex operator\n$$Y(\\omega, z) \\;=\\; \\sum_{n \\in \\mathbb{Z}} L_n\\, z^{-n - 2}$$\ngenerates a copy of the <strong>Virasoro algebra</strong> inside $\\mathrm{End}(V)$:\n$$\\boxed{\\;[L_m, L_n] \\;=\\; (m - n)\\, L_{m + n} \\;+\\; \\frac{c}{12} (m^3 - m)\\, \\delta_{m + n,\\, 0}\\;}.$$\nThe constant $c \\in \\mathbb{C}$ is the <strong>central charge</strong> of the VOA; it is a numerical invariant rigidly determined by the VOA structure. The shift $-2$ in $z^{-n-2}$ encodes that $\\omega$ has weight $2$: more generally a state of weight $h$ has $Y(a, z) = \\sum_n a_n z^{-n - h}$.</p>\n\n<p>Two further demands fix $\\omega$'s role: $L_{-1} = T$ is the translation operator (so the translation axiom is now a consequence), and $L_0$ acts on $V_n$ by the integer $n$. The grading is therefore the spectrum of $L_0$.</p>\n\n"
+          "html": "<section id=\"virasoro\">\n<h2>4. The energy of a field</h2>\n<p>We take the vector $\\omega=\\frac12x_1^2$ and write its field as $\\sum L_nz^{-n-2}$. Then $L_0$ multiplies a state by its degree, and $L_{-1}=T$. For all $m,n$ one computes <p style=\"text-align:center\">$\\displaystyle L_mL_n-L_nL_m=(m-n)\\,L_{m+n}+\\frac c{12}(m^3-m)\\,\\delta_{m+n,0}$</p> with $c=1$. These are the relations of the <strong>Virasoro algebra</strong>. The number $c$ is called the <strong>central charge</strong>. A <strong>vertex operator algebra</strong> is a vertex algebra with a vector $\\omega$ of this kind, whose degrees are whole numbers and whose parts $V_n$ have finite dimension and are $0$ if $n$ is negative enough.</p>\n<p>Which values of $c$ are possible? Take a vector $v$ with $L_0v=hv$ and $L_nv=0$ for all $n\\ge1$. We ask for a scalar product with $L_n^*=L_{-n}$ and $|v|^2=1$. Then $|L_{-1}v|^2=2h$. So $h\\ge0$. In the next degree there are two vectors, $L_{-1}L_{-1}v$ and $L_{-2}v$. <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">The determinant</a> of their scalar products is <p style=\"text-align:center\">$\\displaystyle 2h\\,\\bigl(16h^2+(2c-10)h+c\\bigr) .$</p> It must not be negative.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "voa-virasoro-bracket",
+          "slug": "vertex-planes",
           "params": {
-            "widgetId": "w-vir",
-            "title": "Widget 3 · Virasoro bracket calculator",
-            "hint": "pick $m, n$ and central charge $c$; widget evaluates $[L_m, L_n]$ and shows the central term",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-vir-m\">m =</label>\n    <select id=\"w-vir-m\">\n      <option>-3</option><option>-2</option><option>-1</option>\n      <option selected>0</option><option>1</option><option>2</option><option>3</option>\n    </select>\n    <label for=\"w-vir-n\">n =</label>\n    <select id=\"w-vir-n\">\n      <option>-3</option><option>-2</option><option selected>-1</option>\n      <option>0</option><option>1</option><option>2</option><option>3</option>\n    </select>\n    <label for=\"w-vir-c\">c =</label>\n    <input id=\"w-vir-c\" type=\"range\" min=\"0\" max=\"48\" step=\"1\" value=\"24\">\n    <span id=\"w-vir-cv\" class=\"pill\">c = 24</span>\n  </div>\n  <div class=\"readout\" id=\"w-vir-out\"></div>",
-            "bodyScript": "  const M = $('#w-vir-m'), N = $('#w-vir-n'), C = $('#w-vir-c'), CV = $('#w-vir-cv'), OUT = $('#w-vir-out');\n  function render(){\n    const m = parseInt(M.value, 10), n = parseInt(N.value, 10), c = parseInt(C.value, 10);\n    CV.textContent = `c = ${c}`;\n    const sum = m + n;\n    const struct = m - n;\n    const cocycle = (sum === 0) ? (m*m*m - m) : 0;\n    const cterm = (sum === 0) ? (c * (m*m*m - m)) / 12 : 0;\n    let lines = [];\n    lines.push(`[L_${m}, L_${n}]  =  ${struct} · L_${sum}` + (sum===0 ? `  +  (c/12)(m^3 − m) · δ_{m+n,0}` : ``));\n    lines.push(\"\");\n    lines.push(`structure constant  (m − n)            = ${struct}`);\n    lines.push(`m^3 − m                               = ${m*m*m - m}`);\n    lines.push(`(m^3 − m) · δ_{m+n,0}                = ${cocycle}`);\n    lines.push(`central term  (c/12)(m^3 − m) δ_{m+n,0} = ${cterm}`);\n    if(sum !== 0){\n      lines.push(\"\");\n      lines.push(\"(central term vanishes when m + n ≠ 0)\");\n    } else if(m === -1 || m === 0 || m === 1){\n      lines.push(\"\");\n      lines.push(\"(central term vanishes on the sl_2 subalgebra ⟨L_{−1}, L_0, L_1⟩ since m^3 − m = 0)\");\n    }\n    OUT.textContent = lines.join(\"\\n\");\n  }\n  [M, N, C].forEach(el => el.addEventListener('input', render));\n  render();"
+            "widgetId": "w-vx-kac",
+            "title": "Which representations can be positive?",
+            "hint": "choose $c$ and $h$; on the pink curve the determinant is $0$, inside the pink region it is negative",
+            "figure": "kac",
+            "controls": "<div class=\"row\"><label for=\"vx-c\">$c$</label><input id=\"vx-c\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"10\" aria-label=\"The central charge c\"><span id=\"vx-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"vx-h\">$h$</label><input id=\"vx-h\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"12\" aria-label=\"The number h\"><span id=\"vx-h-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vir"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Among VOAs the central charge takes integer or rational values for the most-studied examples: $c = 1$ for the Heisenberg (free-boson) VOA, $c = \\dim L$ for a lattice VOA on a rank-$\\dim L$ lattice, $c = \\frac{k\\dim\\mathfrak{g}}{k + h^\\vee}$ at level $k$ for the affine Kac–Moody VOA $\\widehat{\\mathfrak{g}}_k$, and $c = 24$ for the moonshine module $V^\\natural$. Unitary VOAs satisfy $c \\ge 0$.</p>\n\n"
+          "html": "<p>In higher degrees there are more such curves. Victor Kac found all of them. For $0\\le c\\lt1$ they leave only a few points.</p>\n<div class=\"ok\"><strong>Theorem (Friedan, Qiu, Shenker 1984).</strong> If the scalar product is positive and $c\\lt1$, then <p style=\"text-align:center\">$\\displaystyle c=1-\\frac6{m(m+1)}\\qquad\\text{with }m=2,3,4,\\dots$</p> For each $m$ only finitely many $h$ are possible.</div>\n<p>So $c$ is $0,\\frac12,\\frac7{10},\\frac45,\\dots$ Peter Goddard, Adrian Kent and David Olive showed that all these cases occur. For $c=\\frac12$ the possible $h$ are $0,\\frac1{16}$ and $\\frac12$. This is the <a href=\"./statistical-mechanics.html\">Ising model</a> of a magnet at its critical temperature.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#classification\">Cartan–Killing classification</a> — the Virasoro algebra is the unique non-trivial central extension of the Witt algebra; central extensions belong to the deformation-theoretic side of Lie theory.</li>\n    <li><a href=\"./lie-algebras.html#cartan-killing\">Cartan, Killing, and semisimplicity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#modular\">Vertex operator algebras</a> · Modular invariance — Zhu's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -146,7 +223,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#cartan-killing\">Cartan, Killing, and semisimplicity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#modular\">Vertex operator algebras</a> · Characters and Zhu's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -155,42 +252,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"modular\">\n<h2>4. Modular invariance — Zhu's theorem</h2>\n\n<p>If $V$ is a \"nice enough\" VOA — rational and $C_2$-cofinite, in the technical jargon — it has only finitely many irreducible modules $M_1, \\ldots, M_r$. To each module $M$ attach the <strong>graded character</strong>\n$$\\mathrm{ch}_M(\\tau) \\;=\\; \\tr_M\\, q^{L_0 - c/24}, \\qquad q = e^{2\\pi i \\tau},$$\ntreated as a formal $q$-series. The $-c/24$ shift is the Casimir of the Virasoro vacuum representation; equivalently it is the shift that appears in $\\eta(\\tau) = q^{1/24}\\prod (1 - q^n)$.</p>\n\n<div class=\"ok\">\n<p><strong>Zhu's theorem (1996).</strong> The vector space spanned by $\\mathrm{ch}_{M_1}, \\ldots, \\mathrm{ch}_{M_r}$ is invariant under the action of $\\mathrm{SL}_2(\\mathbb{Z})$ via $\\tau \\mapsto \\frac{a\\tau + b}{c\\tau + d}$. Each character $\\mathrm{ch}_{M_i}$ is one component of a vector-valued modular form for $\\mathrm{SL}_2(\\mathbb{Z})$.</p>\n</div>\n\n<p>Two consequences are immediate. First, characters need not individually be $\\mathrm{SL}_2(\\mathbb{Z})$-modular — they merely span an $\\mathrm{SL}_2(\\mathbb{Z})$-stable space. Second, the matrix $S$ representing the action of $\\tau \\mapsto -1/\\tau$ on the basis of characters carries the <em>fusion-rule</em> data of the VOA via the Verlinde formula. Modular invariance is the bridge from the algebraic VOA side to the analytic modular-forms side.</p>\n\n"
+          "html": "<section id=\"modular\">\n<h2>5. Counting states</h2>\n<p>For a vertex operator algebra we count the states of each degree. The <strong>character</strong> is <p style=\"text-align:center\">$\\displaystyle \\chi(\\tau)=q^{-c/24}\\sum_n\\dim V_n\\,q^n ,\\qquad q=e^{2\\pi i\\tau} .$</p> Why do we want the strange factor $q^{-c/24}$? Let us find out with examples. We take $\\tau=it$ with $t\\gt0$.</p>\n<p>Let $\\Lambda$ be a <a href=\"./theta-functions.html\">lattice</a> in $\\mathbb R^r$ in which all $|\\lambda|^2$ are even. It gives a vertex operator algebra $V_\\Lambda$ with $c=r$. Its states are polynomials in $r$ colors of variables, times one symbol $e^\\lambda$ for each $\\lambda\\in\\Lambda$, and $e^\\lambda$ has the degree $\\frac{|\\lambda|^2}2$. In dimension $8$ we use the lattice $E_8$ with its $240$ shortest vectors. So $V_1$ has the dimension $8+240=248$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "voa-character-coeffs",
+          "slug": "vertex-planes",
           "params": {
-            "widgetId": "w-zhu",
-            "title": "Widget 4 · Character of $V^\\natural$ — leading $q$-coefficients",
-            "hint": "slide $N$ to read off $\\mathrm{ch}_{V^\\natural}(\\tau) = \\sum (\\dim V^\\natural_n) q^{n - 1}$ and recover $J(\\tau)$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-zhu-N\">show through $q^N$ with $N$ =</label>\n    <input id=\"w-zhu-N\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\">\n    <span id=\"w-zhu-Nv\" class=\"pill\">N = 3</span>\n  </div>\n  <div class=\"readout\" id=\"w-zhu-out\"></div>",
-            "bodyScript": "  // C[n] = coefficient of q^{n-1} in ch_{V^natural} = J(tau).\n  // Grading note: with c = 24 and the convention L_0(V^natural_k) = k, FLM gives\n  //   V^natural_0 = C·1,  V^natural_1 = 0,  V^natural_2 = Griess (dim 196884),\n  //   V^natural_3 has dim 21493760, ...\n  // Equivalently the q^k coefficient (k >= 0) of ch is dim V^natural_{k+1}.\n  // The table below indexes rows by the Fourier exponent e = n - 1 to keep alignment\n  // with the q-series printed below; \"dim V^natural_{e+1}\" is the L_0-graded piece.\n  const C = [\"1\",\"196884\",\"21493760\",\"864299970\",\"20245856256\",\"333202640600\",\"4252023300096\"];\n  const sl = $('#w-zhu-N'), lb = $('#w-zhu-Nv'), out = $('#w-zhu-out');\n  function render(){\n    const N = +sl.value;\n    lb.textContent = `N = ${N}`;\n    let lines = [];\n    lines.push(\"ch_{V^natural}(tau)  =  tr q^{L_0 − c/24}    (c = 24, so c/24 = 1)\");\n    lines.push(\"FLM grading: V^natural_0 = C·1, V^natural_1 = 0, V^natural_2 = Griess (dim 196884), ...\");\n    lines.push(\"\");\n    lines.push(\"n   q-exponent e = n−1    coeff of q^e  ( = dim V^natural_{e+1} )\");\n    lines.push(\"--  -----------------     -----------------------------------\");\n    for(let n=0;n<=N;n++){\n      const exp = (n - 1).toString().padStart(3,\" \");\n      const dim = C[n].padStart(15,\" \");\n      lines.push(`${n.toString().padStart(2,\" \")}        ${exp}              ${dim}`);\n    }\n    lines.push(\"\");\n    let series = \"ch = q^{-1}\";\n    for(let n=1;n<=N;n++){\n      const e = n - 1;\n      const term = (e === 0) ? `${C[n]}` : `${C[n]}·q^{${e}}`;\n      series += `  +  ${term}`;\n    }\n    series += \"  +  …\";\n    lines.push(series);\n    lines.push(\"\");\n    lines.push(\"compare j(tau) − 744 = J(tau) = q^{-1} + 196884·q + 21493760·q^2 + …\");\n    lines.push(\"key fact: V^natural_1 = 0 (no weight-1 states) — load-bearing for the Borcherds construction.\");\n    out.textContent = lines.join(\"\\n\");\n  }\n  sl.addEventListener('input', render);\n  render();"
+            "widgetId": "w-vx-modular",
+            "title": "Which shift makes the count symmetric?",
+            "hint": "choose an example and the shift $s$; blue: the logarithm of $\\sum\\dim V_n\\,q^{n-s}$ at $q=e^{-2\\pi t}$, over the logarithm of $t$; green: the mirror image, so $\\frac1t$ in place of $t$",
+            "figure": "modular",
+            "controls": "<div class=\"row\" id=\"vx-r\" role=\"group\" aria-label=\"The example\"><button type=\"button\" data-v=\"1\">one color</button><button type=\"button\" data-v=\"8\">$E_8$</button><button type=\"button\" data-v=\"16\">$E_8\\oplus E_8$</button></div><div class=\"row\"><label for=\"vx-s\">$s$</label><input id=\"vx-s\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"0\" aria-label=\"The shift s\"><span id=\"vx-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-zhu"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The smallest unitary rational VOAs at $c &lt; 1$ are the <em>minimal-model</em> VOAs $\\mathrm{Vir}(p, q)$ at central charge $c = 1 - 6(p - q)^2 / pq$; their characters are the famous Rogers–Ramanujan-type identities. At $c = 1$ the Heisenberg VOA gives $\\mathrm{ch} = 1/\\eta(\\tau)$, with the modular weight $-1/2$ visible in the $\\eta$-shift. At $c = 24$ the moonshine module gives $\\mathrm{ch} = J(\\tau)$ — a weight-$0$ modular function.</p>\n\n"
+          "html": "<p>In both lattice examples the character does not change under $\\tau\\mapsto-\\frac1\\tau$, if the shift is $\\frac c{24}$. In general there are several irreducible modules, and each has a character.</p>\n<div class=\"ok\"><strong>Theorem (Yongchang Zhu 1996).</strong> Let $V$ be a vertex operator algebra whose modules are sums of irreducible ones, and which satisfies a certain finiteness condition. Then there are finitely many irreducible modules $M_1,\\dots,M_k$, and <p style=\"text-align:center\">$\\displaystyle \\chi_i\\!\\left(-\\frac1\\tau\\right)=\\sum_jS_{ij}\\,\\chi_j(\\tau)$</p> with fixed numbers $S_{ij}$.</div>\n<p>So the characters together form a <a href=\"./modular-forms.html\">modular form</a> with several components. The idea: $\\chi$ belongs to a torus, and $\\tau$ and $-\\frac1\\tau$ describe the same torus. The free boson alone does not satisfy the assumptions. It has infinitely many irreducible modules, one for each value of $a_0$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#forms\">Modular form definition</a> — Zhu's theorem promotes characters to vector-valued modular forms.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#applications\">Vertex operator algebras</a> · Applications — chiral CFT and chiral algebras</div>\n    <div><a href=\"./vertex-operator-algebras.html#moonshine-mod\">Vertex operator algebras</a> · The moonshine module $V^\\natural$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -199,7 +288,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./vertex-operator-algebras.html#applications\">Vertex operator algebras</a> · Fusion of modules</div>\n    <div><a href=\"./vertex-operator-algebras.html#moonshine-mod\">Vertex operator algebras</a> · The moonshine space $V^\\natural$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -208,38 +317,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"moonshine-mod\">\n<h2>5. The moonshine module $V^\\natural$</h2>\n\n<p>Frenkel, Lepowsky, and Meurman built $V^\\natural$ in the mid-1980s by orbifolding the lattice VOA on the Leech lattice $\\Lambda$. The construction has three layers:</p>\n\n<table class=\"plain\">\n<thead><tr><th>step</th><th>object</th><th>graded dim</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>$V_\\Lambda$ — the lattice VOA on the Leech lattice $\\Lambda$ (rank $24$)</td><td>$\\Theta_\\Lambda(\\tau) / \\eta(\\tau)^{24}$</td></tr>\n<tr><td>2</td><td>$V_\\Lambda^+$ — fixed points of the $-1$ involution $\\theta$ (a VOA itself)</td><td>$\\frac{1}{2}\\big(\\mathrm{ch}\\, V_\\Lambda + \\tr(\\theta\\mid V_\\Lambda)\\big)$</td></tr>\n<tr><td>3</td><td>$V^\\natural = V_\\Lambda^+ \\oplus V_\\Lambda^{tw,+}$ — the $\\mathbb{Z}/2$ orbifold</td><td>$J(\\tau) = j(\\tau) - 744$</td></tr>\n</tbody>\n</table>\n\n<p>The miracle is that the orbifolding kills the constant term ($744$) and leaves a graded VOA whose graded dimension is exactly $J(\\tau)$. By construction the Monster $\\mathbb{M}$ acts as <em>automorphisms of $V^\\natural$</em> — and FLM showed it is the <em>full</em> automorphism group.</p>\n\n"
+          "html": "<section id=\"moonshine-mod\">\n<h2>6. The moonshine space</h2>\n<p>The Leech lattice in dimension $24$ has no vectors with $|\\lambda|^2=2$, and $196560$ vectors with $|\\lambda|^2=4$. So its vertex operator algebra has in degree $1$ the dimension $24$. In degree $2$ it has $24+300+196560=196884$: the variables of degree $2$, the products of two variables of degree $1$, and the shortest vectors. The character is $j-720$, where $j$ is the function of the page on <a href=\"./moonshine.html\">moonshine</a>.</p>\n<p>We want to get rid of the $24$ states of degree $1$. The map $\\lambda\\mapsto-\\lambda$ gives a symmetry of the algebra. It divides the algebra into an even and an odd piece. There is also a third piece. On it the fields of the odd piece change their sign when $z$ goes once around $0$, and those of the even piece do not. It is called twisted. We only use its part with whole degrees.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "voa-mckay-thompson",
+          "slug": "vertex-planes",
           "params": {
-            "widgetId": "w-moon",
-            "title": "Widget 5 · McKay–Thompson series viewer",
-            "hint": "pick a Monster conjugacy class; widget shows $T_g(\\tau) = \\sum \\tr(g\\,|\\,V^\\natural_n)\\, q^{n-1}$ leading coefficients and its Hauptmodul label",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-moon-g\">conjugacy class:</label>\n    <select id=\"w-moon-g\">\n      <option value=\"1A\" selected>1A — identity</option>\n      <option value=\"2A\">2A — Bimonster involution</option>\n      <option value=\"2B\">2B — other involution</option>\n      <option value=\"3A\">3A — order 3 (Fi24-related)</option>\n      <option value=\"3B\">3B — other order 3</option>\n      <option value=\"5A\">5A — order 5</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"w-moon-out\"></div>",
-            "bodyScript": "  // McKay-Thompson series leading traces, from Conway-Norton tables.\n  // Format: name, Gamma label (Hauptmodul of), q^-1 coef, q coef, q^2 coef, q^3 coef.\n  const T = {\n    \"1A\": {g:\"Γ_0(1)+\",       q:[1,196884, 21493760,    864299970]},\n    \"2A\": {g:\"Γ_0(2)+\",       q:[1,4372,   96256,       1240002]},\n    \"2B\": {g:\"Γ_0(2)\",        q:[1,276,    -2048,       11202]},\n    \"3A\": {g:\"Γ_0(3)+\",       q:[1,783,    8672,        65367]},\n    \"3B\": {g:\"Γ_0(3)\",        q:[1,54,     -76,         -243]},\n    \"5A\": {g:\"Γ_0(5)+\",       q:[1,134,    760,         3345]},\n  };\n  const S = $('#w-moon-g'), OUT = $('#w-moon-out');\n  function render(){\n    const g = S.value;\n    const data = T[g];\n    let lines = [];\n    lines.push(`McKay–Thompson series  T_${g}(tau)  =  Σ tr(g | V^natural_n) q^{n-1}`);\n    lines.push(\"\");\n    lines.push(`leading coefficients (n = 0, 1, 2, 3):`);\n    lines.push(`q^{-1}  :  ${data.q[0]}        (always 1 — vacuum is g-fixed)`);\n    lines.push(`q^{0}   :  ${data.q[1]}`);\n    lines.push(`q^{1}   :  ${data.q[2]}`);\n    lines.push(`q^{2}   :  ${data.q[3]}`);\n    lines.push(\"\");\n    lines.push(`Conway–Norton: T_${g}(tau) is the Hauptmodul of  ${data.g}`);\n    lines.push(`(i.e., generates the function field of a genus-zero modular curve)`);\n    OUT.textContent = lines.join(\"\\n\");\n  }\n  S.addEventListener('change', render);\n  render();"
+            "widgetId": "w-vx-orbifold",
+            "title": "Which pieces give the right numbers?",
+            "hint": "switch the pieces on and off; each row shows the dimensions of one piece in the degrees $1$ and $2$",
+            "figure": "orbifold",
+            "controls": "<div class=\"row\" id=\"vx-o\" role=\"group\" aria-label=\"Switch a piece\"><span class=\"small\">switch</span><button type=\"button\" data-v=\"p\">even</button><button type=\"button\" data-v=\"m\">odd</button><button type=\"button\" data-v=\"t\">twisted</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-moon"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The graded dimension is the case $g = 1$, and recovers $J(\\tau)$. For $g \\ne 1$ the trace $\\tr(g \\mid V^\\natural_n)$ assembles into a different $q$-series — Conway and Norton conjectured (and Borcherds proved) that each such series is the Hauptmodul of a genus-zero subgroup of $\\mathrm{SL}_2(\\mathbb{R})$ commensurable with $\\mathrm{SL}_2(\\mathbb{Z})$. Borcherds' proof routes through the <em>Monster Lie algebra</em>, a generalised Kac–Moody algebra obtained by tensoring $V^\\natural$ with the rank-2 Lorentzian-lattice VOA and applying the Goddard–Thorn no-ghost theorem; its denominator identity gives recursion relations among the trace coefficients that uniquely pin them to the Hauptmodul side.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Frenkel, Lepowsky, Meurman 1988).</strong> The even and the twisted piece together form a vertex operator algebra $V^\\natural$ with $c=24$. Its character is $j-744$, and its symmetry group is the Monster.</div>\n<p>The space $V_1$ of a vertex operator algebra like this is a Lie algebra, with the product $u_0v$, where $u_0$ is the coefficient of $z^{-1}$ in $Y(u,z)$. For $V^\\natural$ it is $0$. So the symmetries do not form continuous families, and a finite group is possible. The space $V_2$ has the dimension $196884$ and a commutative product $u_1v$. This is, up to small changes, the algebra from which Robert Griess constructed the Monster.</p>\n<p>Frenkel, Lepowsky and Meurman conjectured that $V^\\natural$ is the only one of its kind: with $c=24$, with $V_1=0$, and with itself as its only irreducible module. In December 2026 Chongying Dong, Ziyang Jiang, Naihuan Jing and Li Ren published a <a href=\"https://arxiv.org/abs/2612.27814\" target=\"_blank\" rel=\"noopener\">preprint</a> with a proof that uses computer calculations. As of 31 December 2026 it has not appeared in a journal.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./moonshine.html#borcherds\">Borcherds' proof — generalized Kac–Moody and replication</a> — the Monster Lie algebra is built from $V^\\natural$.</li>\n    <li><a href=\"./representation-theory.html#characters\">Characters and orthogonality</a> — McKay–Thompson series are graded characters of the Monster acting on $V^\\natural$.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -248,7 +353,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./moonshine.html#borcherds\">Borcherds' proof — generalized Kac–Moody and replication</a></li>\n    <li><a href=\"./representation-theory.html#characters\">Characters and orthogonality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./moonshine.html#generalized\">Monstrous moonshine</a> · Generalized moonshine (Norton, Carnahan)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -257,38 +382,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications — chiral CFT and Beilinson–Drinfeld chiral algebras</h2>\n\n<p>Vertex operator algebras axiomatise the <strong>chiral half</strong> of two-dimensional conformal field theory. A 2D CFT factors (subject to modular invariance) into a holomorphic and an antiholomorphic sector; each sector is a VOA. The full theory is reconstructed from the two halves plus gluing data, and modular invariance of the partition function is exactly Zhu's theorem applied to both halves.</p>\n\n<p>The geometric upgrade is due to Beilinson and Drinfeld: a <strong>chiral algebra</strong> on an algebraic curve $X$ is a $\\mathcal{D}_X$-module $\\mathcal{A}$ together with a chiral product\n$$\\mu : j_*j^* (\\mathcal{A} \\boxtimes \\mathcal{A}) \\;\\to\\; \\Delta_*\\mathcal{A}$$\n(where $j$ is the open immersion of $X^2 \\setminus \\Delta$ into $X^2$ and $\\Delta$ is the diagonal) satisfying associativity and skew-symmetry constraints. Restricting to the formal disc near a closed point recovers a VOA; varying the point globalises it to the entire curve.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>7. Multiplying modules</h2>\n<p>Two modules $M$ and $N$ of a vertex operator algebra have a product $M\\times N$, the <strong>fusion</strong>. It is not the usual tensor product: both factors have the same $c$, and so has the product. The example with $c=\\frac12$ has three irreducible modules: $1$ with $h=0$, $\\varepsilon$ with $h=\\frac12$ and $\\sigma$ with $h=\\frac1{16}$. The rules are <p style=\"text-align:center\">$\\displaystyle \\varepsilon\\times\\varepsilon=1,\\qquad\\varepsilon\\times\\sigma=\\sigma,\\qquad\\sigma\\times\\sigma=1+\\varepsilon ,$</p> and $1$ is the unit.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "voa-construction-zoo",
+          "slug": "vertex-planes",
           "params": {
-            "widgetId": "w-app",
-            "title": "Widget 6 · VOA construction zoo",
-            "hint": "pick a construction; widget shows the input data and central charge $c$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"w-app-k\">construction:</label>\n    <select id=\"w-app-k\">\n      <option value=\"heis\" selected>Heisenberg (free boson)</option>\n      <option value=\"lat\">Lattice VOA $V_L$</option>\n      <option value=\"aff\">Affine Kac–Moody $\\widehat{\\mathfrak{g}}_k$</option>\n      <option value=\"vir\">Virasoro $\\mathrm{Vir}(p,q)$</option>\n      <option value=\"vnat\">Moonshine module $V^\\natural$</option>\n      <option value=\"bd\">BD chiral algebra $\\mathcal{A}$ on $X$</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"w-app-out\"></div>",
-            "bodyScript": "  const ZOO = {\n    heis: {\n      name: \"Heisenberg (free boson)\",\n      input: \"rank-1 abelian Lie algebra h with non-degenerate form\",\n      c: \"c = 1 (rank 1)\",\n      detail: \"Generators b_n with [b_m, b_n] = m δ_{m+n,0}; Y(b, z) = sum b_n z^{-n-1}.\\nCharacter: ch = 1/eta(tau).\\nThe simplest interesting VOA — the building block for lattice and affine constructions.\"\n    },\n    lat: {\n      name: \"Lattice VOA V_L\",\n      input: \"even positive-definite lattice L of rank r\",\n      c: \"c = r = rank L\",\n      detail: \"Underlying space C[L] tensor S(h_-) where h = L tensor C, h_- the negative Heisenberg modes.\\nVertex operators e^{alpha} for alpha in L are the lattice exponentials.\\nL = Leech (rank 24): central charge 24, building block of the moonshine module.\"\n    },\n    aff: {\n      name: \"Affine Kac–Moody VOA  V_k(g)\",\n      input: \"simple Lie algebra g, level k (positive integer)\",\n      c: \"c = k·dim(g) / (k + h^∨)\",\n      detail: \"Vacuum module of the affine Lie algebra hat{g} at level k, modulo the singular vectors at integral level.\\nIrreducible modules ↔ integrable highest-weight reps of hat{g}_k.\\nUnderlies the Wess–Zumino–Witten model in CFT.\"\n    },\n    vir: {\n      name: \"Virasoro minimal model  Vir(p, q)\",\n      input: \"coprime integers p, q ≥ 2\",\n      c: \"c = 1 − 6(p−q)^2 / (p·q)\",\n      detail: \"(p, q) = (3, 4): Ising model, c = 1/2.\\n(p, q) = (4, 5): tricritical Ising, c = 7/10.\\nFinitely many irreducible modules — characters give the famous Rogers–Ramanujan-type identities.\"\n    },\n    vnat: {\n      name: \"Moonshine module  V^natural\",\n      input: \"Z/2-orbifold of V_Λ for Λ = Leech lattice\",\n      c: \"c = 24\",\n      detail: \"Graded dimension = J(tau) = j(tau) − 744.\\nAutomorphism group = the Monster M (full Aut group, FLM 1988).\\nMcKay–Thompson series tr(g|V^natural_n) → Hauptmoduln (Borcherds 1992).\"\n    },\n    bd: {\n      name: \"Beilinson–Drinfeld chiral algebra\",\n      input: \"a smooth algebraic curve X, plus a D_X-module with chiral product\",\n      c: \"c is intrinsic to the local VOA; global object lives over X\",\n      detail: \"A chiral algebra is the global / curve-valued upgrade of a VOA.\\nRestriction to formal disc at x ∈ X recovers a VOA.\\nFundamental object in geometric Langlands: the BD-affine grassmannian and BD chiral chiral algebras give the Hecke side.\"\n    }\n  };\n  const S = $('#w-app-k'), OUT = $('#w-app-out');\n  function render(){\n    const d = ZOO[S.value];\n    let lines = [];\n    lines.push(`construction: ${d.name}`);\n    lines.push(`input data:   ${d.input}`);\n    lines.push(`central charge: ${d.c}`);\n    lines.push(\"\");\n    lines.push(d.detail);\n    OUT.textContent = lines.join(\"\\n\");\n  }\n  S.addEventListener('change', render);\n  render();"
+            "widgetId": "w-vx-fusion",
+            "title": "Which sums can we reach?",
+            "hint": "begin with $1$ and multiply by $\\varepsilon$ or $\\sigma$; each block is one summand",
+            "figure": "fusion",
+            "controls": "<div class=\"row\" id=\"vx-f\" role=\"group\" aria-label=\"Multiply\"><span class=\"small\">multiply by</span><button type=\"button\" data-v=\"e\">$\\varepsilon$</button><button type=\"button\" data-v=\"s\">$\\sigma$</button></div><div class=\"row\" id=\"vx-r2\" role=\"group\" aria-label=\"Start again\"><button type=\"button\" data-v=\"c\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-app"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The chiral-algebra framework is the technical heart of the geometric Langlands program: the Hecke side is built from BD chiral algebras on the affine Grassmannian, and the Galois side from $\\mathcal{D}$-modules on the moduli stack of bundles. The \"geometric Satake\" equivalence is, in this language, a statement that two chiral algebras are equivalent. None of this would have been formulable without the VOA prehistory — locality, modular invariance, and rationality are the formal-power-series shadows of an entire chapter of representation theory.</p>\n\n"
+          "html": "<p>If we give $\\sigma$ the size $\\sqrt2$ and the others the size $1$, the sizes multiply. So $\\sigma$ behaves like a space of dimension $\\sqrt2$.</p>\n<p>Erik Verlinde found in 1988 how the numbers $S_{ij}$ of section 5 determine the fusion. In our example, with the order $1,\\varepsilon,\\sigma$, <p style=\"text-align:center\">$\\displaystyle S=\\frac12\\begin{pmatrix}1&1&\\sqrt2\\\\1&1&-\\sqrt2\\\\\\sqrt2&-\\sqrt2&0\\end{pmatrix} .$</p> The columns of $S$, divided by their first entries, give the possible \"sizes\": in the first column $1,1,\\sqrt2$, in the second one $1,1,-\\sqrt2$, in the third one $1,-1,0$. Each choice respects the three rules. Yi-Zhi Huang proved Verlinde's formula for vertex operator algebras in 2005, under assumptions like those of Zhu.</p>\n<p>Where are these algebras used?</p>\n<ul><li>In <a href=\"./string-theory.html\">string theory</a> and in the theory of phase transitions they describe the part of a two-dimensional field theory that depends only on $z$ and not on $\\bar z$.</li>\n<li>The modules with fusion form a structure that gives <a href=\"./knot-polynomials.html\">invariants of knots</a> and of three-dimensional manifolds.</li>\n<li>Alexander Beilinson and Vladimir Drinfeld replaced the point $z$ by a point of any algebraic curve. Their \"chiral algebras\" are a tool of the geometric Langlands program.</li></ul>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a> — VOA modules form a modular tensor category, the natural home for fusion rules.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -297,7 +422,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
