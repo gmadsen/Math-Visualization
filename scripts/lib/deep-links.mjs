@@ -259,6 +259,7 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
 
   // Validate sections/*.html redirects against concepts/sections.json
   let sectionRedirectCount = 0;
+  const sectionLegacyMap = new Map();
   for (const p of pages) {
     if (!p.name.startsWith('sections/')) continue;
     sectionRedirectCount++;
@@ -268,6 +269,8 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       errors.push(`${p.name}: section redirect does not target topics.html#<section-id>`);
     } else if (sectionIds.size > 0 && !sectionIds.has(m[1])) {
       errors.push(`${p.name}: redirects to unknown section topics.html#${m[1]}`);
+    } else {
+      sectionLegacyMap.set(p.name, `topics.html#${m[1]}`);
     }
   }
 
@@ -407,6 +410,9 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
         const resolved = resolveAlias(allLegacyPages, targetPage);
         legacyLinks.push({ from: p.name, href, kind: 'page', resolvedTo: resolved.target });
         targetPage = resolved.target;
+      } else if (sectionLegacyMap.has(targetPage)) {
+        legacyLinks.push({ from: p.name, href, kind: 'section', resolvedTo: sectionLegacyMap.get(targetPage) });
+        targetPage = 'topics.html';
       }
 
       // Non-HTML internal links (e.g. README.md, assets) are checked by validate-built-site.mjs

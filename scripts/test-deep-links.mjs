@@ -85,6 +85,7 @@ test('validateDeepLinks passes on a clean fixture with working redirect files (i
       '<a href="./old-alpha.html#legacy-sec">Legacy moved</a>' +
       '<a href="./alpha.html#old-intro">Legacy frag</a>' +
       '<a href="./capstone-arc-story.html#s1">Legacy story</a>' +
+      '<a href="./sections/algebra.html">Legacy section</a>' +
       '<a href="./topics.html#algebra">Section</a>' +
       '</body></html>');
   });
@@ -93,10 +94,11 @@ test('validateDeepLinks passes on a clean fixture with working redirect files (i
     assert.deepEqual(ok.errors, []);
     assert.equal(ok.storyRedirects, 1);
     assert.equal(ok.sectionRedirects, 1);
-    assert.equal(ok.legacyLinks.length, 6);
+    assert.equal(ok.legacyLinks.length, 7);
 
     const strict = validateDeepLinks(dir, { failOnLegacyLinks: true });
-    assert.equal(strict.errors.length, 6);
+    assert.equal(strict.errors.length, 7);
+    assert.ok(strict.errors.some((e) => e.includes('sections/algebra.html') && e.includes('topics.html#algebra')));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
