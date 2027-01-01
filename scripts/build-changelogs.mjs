@@ -28,8 +28,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { changelogCommits, readPageHistories, requireGitCheckout, topicFiles } from './lib/page-history.mjs';
-import { handWrittenPages, topicSlugs } from './lib/site-files.mjs';
+import { changelogCommits, readPageHistories, requireGitCheckout, storyFiles, topicFiles } from './lib/page-history.mjs';
+import { handWrittenPages, storyLegacyMap, topicSlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -69,8 +69,14 @@ function metaPagesWithChangelog() {
 async function main() {
   requireGitCheckout(repoRoot, WHO);
   const topics = new Set(topicSlugs(repoRoot));
+  const stories = [...storyLegacyMap(repoRoot).entries()].map(([legacyFile, slug]) => ({
+    key: `story-${slug}`,
+    slug,
+    legacyFile,
+  })).sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   const metaPages = metaPagesWithChangelog();
   const pages = new Map([...topics].map((t) => [t, topicFiles(t)]));
+  for (const s of stories) pages.set(s.key, storyFiles(s.slug, s.legacyFile));
   for (const m of metaPages) pages.set(m, [`${m}.html`]);
   const histories = await readPageHistories(repoRoot, pages, WHO);
 
@@ -84,13 +90,14 @@ async function main() {
     written.add(`${page}.js`);
   };
   for (const t of [...topics].sort()) write(t, histories.get(t));
+  for (const s of stories) write(s.key, histories.get(s.key));
   for (const m of metaPages) write(m, histories.get(m));
 
   let removed = 0;
   for (const f of existsSync(outDir) ? readdirSync(outDir) : []) {
     if (!written.has(f)) { unlinkSync(join(outDir, f)); removed++; }
   }
-  console.log(`${WHO}: wrote changelogs/<page>.js for ${topics.size} topic(s) + ${metaPages.length} meta page(s), ${rows} row(s)` +
+  console.log(`${WHO}: wrote changelogs/<page>.js for ${topics.size} topic(s) + ${stories.length} story page(s) + ${metaPages.length} meta page(s), ${rows} row(s)` +
     (removed ? `; removed ${removed} stale file(s)` : ''));
 }
 

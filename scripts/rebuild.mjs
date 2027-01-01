@@ -73,6 +73,8 @@ const STEPS = [
   // <slug>.html for every content/<slug>.json. First: the search index,
   // content-model and most validators and audits read the rendered pages.
   { name: 'pages',      script: 'build-pages.mjs',              fix: false, output: true },
+  // build/stories/<slug>.html for every stories/<slug>.json.
+  { name: 'stories',    script: 'build-stories.mjs',            fix: false, output: true },
   // vendor/: KaTeX, which every page loads, and JSXGraph, which pages with a
   // figure module load, copied from the pinned packages (the site makes no
   // third-party request).
@@ -115,6 +117,7 @@ const STEPS = [
   // writes; --no-fix audits drift (the banner data must track tours.html).
   { name: 'tours-data', script: 'build-tours-data.mjs',          fix: true  },
   { name: 'schema',     script: 'validate-schema.mjs',          fix: false },
+  { name: 'stories-schema', script: 'validate-stories.mjs',     fix: false },
   { name: 'widget-params', script: 'validate-widget-params.mjs', fix: false },
   { name: 'widget-renderers', script: 'test-widget-renderers.mjs', fix: false },
   { name: 'widget-hydration', script: 'test-widget-hydration.mjs', fix: false },
@@ -146,6 +149,7 @@ const STEPS = [
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
   { name: 'figure-a11y-unit', script: 'test-figure-a11y.mjs', fix: false },
   { name: 'topic-shell-unit', script: 'test-topic-shell.mjs', fix: false },
+  { name: 'story-shell-unit', script: 'test-story-shell.mjs', fix: false },
   { name: 'figure-layout-unit', script: 'test-figure-layout.mjs', fix: false },
   { name: 'plane-figures-unit', script: 'test-plane-figures.mjs', fix: false },
   { name: 'figure-units', script: 'test-figure-units.mjs', fix: false },
@@ -203,6 +207,8 @@ const STEPS = [
   // render that must match the first byte for byte: CI's proof that
   // rendering is deterministic.
   { name: 'rerender',   script: 'build-pages.mjs',              fix: false,
+    extraArgs: NO_FIX ? ['--check'] : [] },
+  { name: 'rerender-stories', script: 'build-stories.mjs',      fix: false,
     extraArgs: NO_FIX ? ['--check'] : [] },
   { name: 'smoke',      script: 'smoke-test.mjs',               fix: false },
   // Tour-stop deep links resolve against topic-page section ids, which are

@@ -139,7 +139,7 @@ if (htmlFiles.length === 0) {
 
 const pagesWithIssues = [];
 
-for (const { name: file, path: abs } of checkedPages) {
+for (const { name: file, path: abs, story } of checkedPages) {
   const topic = file.replace(/\.html$/, '');
   // Must read raw HTML: model's DOM-parsed `html.toString()` loses self-
   // closing slashes and would mask our regex-level structural checks.
@@ -217,11 +217,12 @@ for (const { name: file, path: abs } of checkedPages) {
     if (initTopic) fail(`MVQuiz.init('${initTopic}') present but page has no .quiz placeholders`);
   }
 
-  // Changelog footer guard — every topic page loads its own changelog rows
-  // (the build output changelogs/<topic>.js) and the script that renders
-  // them; the template emits both, so a miss means the shell regressed.
-  if (!html.includes(`<script src="./changelogs/${topic}.js"></script>\n<script src="./js/changelog.js"></script>`)) {
-    fail(`missing changelog loader (changelogs/${topic}.js + js/changelog.js)`);
+  // Changelog footer guard — every topic/story page loads its own changelog rows
+  // (changelogs/<topic>.js or changelogs/story-<slug>.js) and js/changelog.js.
+  const changelogKey = story ? `story-${story}` : topic;
+  const changelogBase = story && file.startsWith('stories/') ? '../' : './';
+  if (!html.includes(`<script src="${changelogBase}changelogs/${changelogKey}.js"></script>\n<script src="${changelogBase}js/changelog.js"></script>`)) {
+    fail(`missing changelog loader (changelogs/${changelogKey}.js + js/changelog.js)`);
   }
   if (/<details\s+class=["']changelog["']/i.test(html)) fail('static <details class="changelog"> in the page — the footer is rendered by js/changelog.js');
 

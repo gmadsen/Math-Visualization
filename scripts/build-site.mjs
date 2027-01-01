@@ -28,7 +28,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { delimiter, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { siteFiles, topicPages } from './lib/site-files.mjs';
+import { siteFiles, storyLegacyMap, storyPagePath, topicPages } from './lib/site-files.mjs';
 import { validateSite } from './validate-built-site.mjs';
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
@@ -73,8 +73,17 @@ for (const [from, rel] of copies) {
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(join(from, rel), dest);
 }
-console.log(`\nbuild-site: copied ${copies.length} files to ${outDir}` +
-  ` (${copies.filter(([from]) => from === appDist).length} of them from the Astro build)`);
+let storyCount = 0;
+for (const [legacyFile, slug] of storyLegacyMap(repoRoot)) {
+  const src = storyPagePath(repoRoot, slug);
+  if (!existsSync(src)) fail([`rendered story page missing: ${relative(repoRoot, src)}`]);
+  const dest = join(outDir, legacyFile);
+  mkdirSync(dirname(dest), { recursive: true });
+  copyFileSync(src, dest);
+  storyCount++;
+}
+console.log(`\nbuild-site: copied ${copies.length + storyCount} files to ${outDir}` +
+  ` (${copies.filter(([from]) => from === appDist).length} from Astro, ${storyCount} rendered stories)`);
 
 const { problems, pages } = validateSite(outDir);
 if (problems.length) {

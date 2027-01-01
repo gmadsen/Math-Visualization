@@ -66,17 +66,6 @@ const SKIP = new Set([
   'review.html',
   'search.html',
   'updates.html',
-  'capstone-bsd-story.html',
-  'capstone-flt-story.html',
-  'capstone-satotate-story.html',
-  'capstone-solvability-story.html',
-  'capstone-sound-to-wavelets-story.html',
-  'capstone-millennium-prizes-story.html',
-  'capstone-cohomology-story.html',
-  'capstone-sets-to-topoi-story.html',
-  'capstone-local-global-story.html',
-  'capstone-hodge-arc-story.html',
-  'capstone-langlands-arc-story.html',
 ]);
 
 const onlyEnv = process.env.TOPIC_JSDOM_ONLY;
@@ -108,7 +97,7 @@ const isDriver = !isWorker && !userInvokedOnly;
 const RUN_EXTRAS = !isWorker || process.env.TOPIC_JSDOM_RUN_EXTRAS === '1';
 
 if (isDriver) {
-  const allFiles = allPages(repoRoot).map((p) => p.name).filter((f) => !SKIP.has(f));
+  const allFiles = allPages(repoRoot).filter((p) => !p.story && !SKIP.has(p.name)).map((p) => p.name);
   // Each jsdom worker peaks around 1.2 GiB resident during the heaviest
   // topic boots (mindmap suite + KaTeX-stubbed re-renders). On an 8-CPU /
   // 8-GiB-RAM machine the historic default of 8 parallel workers OOMs the
@@ -192,7 +181,7 @@ if (isDriver) {
 }
 
 const htmlFiles = allPages(repoRoot)
-  .filter((p) => !SKIP.has(p.name))
+  .filter((p) => !p.story && !SKIP.has(p.name))
   .filter((p) => !onlySet || onlySet.has(p.name.replace(/\.html$/, '')));
 
 if (htmlFiles.length === 0 && !RUN_EXTRAS) {

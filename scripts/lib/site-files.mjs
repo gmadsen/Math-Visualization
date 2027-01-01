@@ -93,29 +93,102 @@ export function readTopicPage(repoRoot, slug) {
   }
 }
 
-/**
- * The hand-written pages: every *.html at the repo root that is not named
- * for a topic, sorted. Rendered topic pages live in topicPagesDir; the name
- * check keeps a topic page left at the root by an older checkout (which
- * build-pages removes) from being taken for a hand-written one.
- */
-export function handWrittenPages(repoRoot) {
-  const topics = new Set(topicSlugs(repoRoot).map((s) => `${s}.html`));
-  return readdirSync(repoRoot).filter((f) => f.endsWith('.html') && !topics.has(f)).sort();
+/** Source directory for structured capstone stories (`stories/<slug>.json`). */
+export function storiesDir(repoRoot) {
+  return join(repoRoot, 'stories');
+}
+
+/** Build directory where rendered story pages (`build/stories/<slug>.html`) are written. */
+export function storyPagesDir(repoRoot) {
+  return join(repoRoot, 'build', 'stories');
+}
+
+/** Every story's slug, one per stories/<slug>.json (excluding schema.json), sorted. */
+export function storySlugs(repoRoot) {
+  const dir = storiesDir(repoRoot);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json') && f !== 'schema.json')
+    .sort()
+    .map((f) => f.slice(0, -5));
+}
+
+/** Parse one story's JSON source (`stories/<slug>.json`). */
+export function readStoryDoc(repoRoot, slug) {
+  return JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8'));
+}
+
+/** Map of served legacy filename (`capstone-<slug>-story.html`) -> story slug. */
+export function storyLegacyMap(repoRoot) {
+  const map = new Map();
+  for (const slug of storySlugs(repoRoot)) {
+    const doc = readStoryDoc(repoRoot, slug);
+    const legacy = doc.legacyFile || `capstone-${slug}-story.html`;
+    map.set(legacy, slug);
+  }
+  return map;
+}
+
+/** Absolute path of one story's rendered page (`build/stories/<slug>.html`). */
+export function storyPagePath(repoRoot, slug) {
+  return join(storyPagesDir(repoRoot), `${slug}.html`);
+}
+
+function missingStoryPage(repoRoot, slug) {
+  return new Error(`${relative(repoRoot, storyPagePath(repoRoot, slug))} is missing: ` +
+    'run node scripts/rebuild.mjs --build-outputs to render the story pages');
+}
+
+/** One story's rendered page; throws, naming the page, if it has not been rendered. */
+export function readStoryPage(repoRoot, slug) {
+  try {
+    return readFileSync(storyPagePath(repoRoot, slug), 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') throw missingStoryPage(repoRoot, slug);
+    throw err;
+  }
 }
 
 /**
- * Every page at the site root, hand-written and rendered topic pages, sorted
- * by the name the site serves it under: `{ name, path, topic }`, with `topic`
- * the slug of a topic page and null for a hand-written one. Throws, naming
- * the page, if a topic page has not been rendered.
+ * The story pages as currently served: each story's served filename, sorted.
+ * (Moves to `stories/<slug>.html` in #1006.)
+ */
+export function storyPages(repoRoot) {
+  return [...storyLegacyMap(repoRoot).keys()].sort();
+}
+
+/**
+ * The hand-written pages: every *.html at the repo root that is not named
+ * for a topic or a story, sorted. Rendered topic pages live in topicPagesDir
+ * and rendered stories live in storyPagesDir; the name checks keep leftover
+ * root files from an older checkout from being taken for hand-written pages.
+ */
+export function handWrittenPages(repoRoot) {
+  const generated = new Set([
+    ...topicSlugs(repoRoot).map((s) => `${s}.html`),
+    ...storyLegacyMap(repoRoot).keys(),
+  ]);
+  return readdirSync(repoRoot).filter((f) => f.endsWith('.html') && !generated.has(f)).sort();
+}
+
+/**
+ * Every page at the site root, hand-written, rendered topic pages, and
+ * rendered story pages, sorted by the name the site serves it under:
+ * `{ name, path, topic, story }`, with `topic` the slug of a topic page,
+ * `story` the slug of a story page, and null otherwise. Throws, naming the
+ * page, if a rendered topic or story page is missing.
  */
 export function allPages(repoRoot) {
-  const pages = handWrittenPages(repoRoot).map((name) => ({ name, path: join(repoRoot, name), topic: null }));
+  const pages = handWrittenPages(repoRoot).map((name) => ({ name, path: join(repoRoot, name), topic: null, story: null }));
   for (const slug of topicSlugs(repoRoot)) {
     const path = topicPagePath(repoRoot, slug);
     if (!existsSync(path)) throw missingPage(repoRoot, slug);
-    pages.push({ name: `${slug}.html`, path, topic: slug });
+    pages.push({ name: `${slug}.html`, path, topic: slug, story: null });
+  }
+  for (const [legacyFile, slug] of storyLegacyMap(repoRoot)) {
+    const path = storyPagePath(repoRoot, slug);
+    if (!existsSync(path)) throw missingStoryPage(repoRoot, slug);
+    pages.push({ name: legacyFile, path, topic: null, story: slug });
   }
   return pages.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 }

@@ -1,5 +1,5 @@
-/* ABOUTME: Shared stylesheet for the long-form story pages (capstone-*-story.html), loaded after css/page.css:
-   ABOUTME: the essay's byline, opening paragraph, numbered headings, quotations, figures and closing references. */
+/* ABOUTME: Shared stylesheet for the long-form story pages (stories/*.json), loaded after css/page.css:
+   ABOUTME: the essay's byline, opening paragraph, numbered headings, quotations, figures, timelines and closing references. */
 
 /* A story reads as a topic page does (css/topic.css: column, rail, headings,
    notes, "See also" in the margin); this adds only what an essay has and a
@@ -26,12 +26,21 @@ main p.lede::first-letter{float:left;font-family:var(--font-math-display);font-s
 blockquote{margin:1.4rem 0;padding:.35rem 1.1rem;border-left:3px solid var(--story-accent);border-radius:0 6px 6px 0;
   background:color-mix(in srgb,var(--story-accent) 7%,var(--bg));color:var(--ink);font-style:italic}
 blockquote cite{display:block;margin-top:.3rem;font-style:normal;color:var(--mute);font-size:.9rem}
+.pullquote{font-size:1.05rem;color:var(--heading);margin:1.4rem 0;padding:.8rem 1.2rem;
+  border-left:3px solid var(--cyan);background:color-mix(in srgb,var(--cyan) 7%,var(--bg));border-radius:0 6px 6px 0}
 
 /* Figures: a sunk plate, an italic caption under it. */
 .figure,figure{margin:1.8rem 0 2rem;padding:0;text-align:center}
+.fig-plate{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem 1rem .8rem}
 :is(.figure,figure) svg{display:block;margin:0 auto;max-width:100%;background:var(--inset);border:1px solid var(--line);border-radius:8px}
 .caption,.figure .cap,figure figcaption{color:var(--mute);font-size:.92rem;font-style:italic;line-height:1.5;
   margin:.55rem auto 0;max-width:38rem}
+
+/* Chronological milestones used inside narrative sections. */
+.timeline{list-style:none;padding:0;margin:1.2rem 0;border-left:2px solid var(--line);padding-left:1.1rem}
+.timeline li{margin:.6rem 0;position:relative}
+.timeline li::before{content:"";position:absolute;left:-1.38rem;top:.55rem;width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.timeline .yr{color:var(--yellow);font-variant-numeric:tabular-nums;font-weight:600;margin-right:.5rem}
 
 /* The close: a rule, a colophon, the references. */
 .endrule{border:0;border-top:1px solid var(--line);margin:3rem 0 1.2rem}

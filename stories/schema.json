@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-visualization.local/stories/schema.json",
+  "title": "Capstone Story Document",
+  "description": "Structured source for a long-form capstone essay under stories/<slug>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "legacyFile",
+    "title",
+    "heading",
+    "byline",
+    "subtitle",
+    "accent",
+    "sidetocTitle",
+    "relatedTopics",
+    "sections"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "URL slug; must match the filename stories/<slug>.json."
+    },
+    "legacyFile": {
+      "type": "string",
+      "pattern": "^capstone-[a-z0-9-]+-story\\.html$",
+      "description": "Historical root filename (used for legacy redirect stubs)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plain-text HTML <title>."
+    },
+    "heading": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hero <h1> heading text."
+    },
+    "byline": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short kicker above the hero heading."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hero subtitle HTML/text inside <p class=\"sub\">."
+    },
+    "accent": {
+      "type": "string",
+      "enum": ["yellow", "blue", "cyan", "green", "orange", "pink", "violet"],
+      "description": "Theme accent token mapped by css/story.css via body[data-c]."
+    },
+    "sidetocTitle": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Compact title shown in the contents rail (data-title on aside.sidetoc)."
+    },
+    "tourId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Optional matching guided tour ID in tours.html."
+    },
+    "tourLabel": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional explicit label for the guided tour link in .page-context."
+    },
+    "companionTopics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "label"],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Primary companion topic page(s) shown in .page-context."
+    },
+    "relatedTopics": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]+$"
+      },
+      "description": "Topic slugs referenced or synthesized by this story (validated against content/*.json)."
+    },
+    "heroExtraHtml": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional extra markup rendered inside <section class=\"hero\"> after <p class=\"sub\">."
+    },
+    "introHtml": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional opening prose/notes rendered between .page-context and the first <section>."
+    },
+    "katexMacros": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Optional extra KaTeX macros merged with KATEX_MACROS."
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "navLabel", "heading", "blocks"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "navLabel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short label for the contents rail."
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Inner HTML of the section's <h2>."
+          },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "html"],
+                  "properties": {
+                    "type": { "const": "raw" },
+                    "html": { "type": "string", "minLength": 1 }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "slug", "params"],
+                  "properties": {
+                    "type": { "const": "widget" },
+                    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+                    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+                    "params": { "type": "object" }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "closingHtml": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional closing markup after the last <section> (endrule, colophon, references)."
+    }
+  }
+}

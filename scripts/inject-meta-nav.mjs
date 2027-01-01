@@ -54,17 +54,6 @@ const BAR_PAGES = new Map([
   ['gallery.html', 'Figures'],
   ['widgets.html', 'Widget catalogue'],
   ['latex-cheatsheet.html', 'LaTeX cheatsheet'],
-  ['capstone-bsd-story.html', 'Story'],
-  ['capstone-cohomology-story.html', 'Story'],
-  ['capstone-flt-story.html', 'Story'],
-  ['capstone-hodge-arc-story.html', 'Story'],
-  ['capstone-langlands-arc-story.html', 'Story'],
-  ['capstone-local-global-story.html', 'Story'],
-  ['capstone-millennium-prizes-story.html', 'Story'],
-  ['capstone-satotate-story.html', 'Story'],
-  ['capstone-sets-to-topoi-story.html', 'Story'],
-  ['capstone-solvability-story.html', 'Story'],
-  ['capstone-sound-to-wavelets-story.html', 'Story'],
 ]);
 
 // What a page with the bar must load, in its <head>: [pattern, what to add].

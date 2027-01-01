@@ -23,7 +23,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildOutputPatterns, matchOutputPattern, topicPages as repoTopicPages } from './lib/site-files.mjs';
+import { buildOutputPatterns, matchOutputPattern, storyPages as repoStoryPages, topicPages as repoTopicPages } from './lib/site-files.mjs';
 import { servedPages } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -153,7 +153,7 @@ function checkModuleGraph(siteDir, entries, exists) {
 }
 
 /** Every problem with the site at `siteDir`, as human-readable strings. */
-export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot) } = {}) {
+export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot), storyPages = repoStoryPages(repoRoot) } = {}) {
   const problems = [];
   for (const pattern of outputPatterns) {
     const hits = matchOutputPattern(siteDir, pattern);
@@ -163,6 +163,10 @@ export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(rep
   for (const rel of topicPages) {
     if (!existsSync(join(siteDir, rel))) problems.push(`topic page missing: ${rel} (content/${rel.slice(0, -5)}.json was not rendered)`);
     else if (statSync(join(siteDir, rel)).size === 0) problems.push(`topic page is empty: ${rel}`);
+  }
+  for (const rel of storyPages) {
+    if (!existsSync(join(siteDir, rel))) problems.push(`story page missing: ${rel}`);
+    else if (statSync(join(siteDir, rel)).size === 0) problems.push(`story page is empty: ${rel}`);
   }
   const exists = (rel) => {
     try { return statSync(join(siteDir, rel)).isFile(); } catch { return false; }

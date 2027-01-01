@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { JSDOM } from 'jsdom';
+import { allPages } from './lib/site-files.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const scriptSrc = readFileSync(join(repoRoot, 'js', 'collections-nav.js'), 'utf8');
@@ -209,9 +210,11 @@ test('the way back from a theme names it', () => {
 });
 
 test('every story a collection links to can show the way back', () => {
+  const pageByName = new Map(allPages(repoRoot).map((p) => [p.name, p.path]));
   for (const page of COLLECTION_PAGES.filter((p) => p !== 'tours.html')) {
-    for (const [, story] of readFileSync(join(repoRoot, page), 'utf8').matchAll(/href="\.\/(capstone-[a-z-]+\.html)/g)) {
-      assert.match(readFileSync(join(repoRoot, story), 'utf8'), /js\/collections-nav\.js/, `${page} links to ${story}`);
+    for (const [, story] of readFileSync(join(repoRoot, page), 'utf8').matchAll(/href="\.\/(capstone-[a-z-]+\.html|stories\/[a-z0-9-]+\.html)/g)) {
+      const target = pageByName.get(story) || join(repoRoot, story);
+      assert.match(readFileSync(target, 'utf8'), /js\/collections-nav\.js/, `${page} links to ${story}`);
     }
   }
 });

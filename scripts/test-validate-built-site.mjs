@@ -86,11 +86,13 @@ const exists = (rel) => FILES.has(rel);
     writeFileSync(join(dir, 'quizzes', 'a.js'), 'x');
     writeFileSync(join(dir, 'page.html'), '<script src="./bundle.js"></script>');
     const { problems, pages } = validateSite(dir, {
-      outputPatterns: ['bundle.js', 'quizzes/*.js', 'search-index.json', 'none/*.js'], topicPages: ['page.html', 'topic.html'],
+      outputPatterns: ['bundle.js', 'quizzes/*.js', 'search-index.json', 'none/*.js'],
+      topicPages: ['page.html', 'topic.html'],
+      storyPages: ['capstone-missing-story.html'],
     });
     check('site pages', pages === 1, String(pages));
     const want = [/output is empty: bundle\.js/, /output missing: search-index\.json/, /output missing: none\/\*\.js/,
-      /topic page missing: topic\.html/, /no index\.html/, /status\.json missing/];
+      /topic page missing: topic\.html/, /story page missing: capstone-missing-story\.html/, /no index\.html/, /status\.json missing/];
     for (const re of want) check(`site ${re}`, problems.some((p) => re.test(p)), JSON.stringify(problems));
     check('site problem count', problems.length === want.length, JSON.stringify(problems));
   } finally {
@@ -132,7 +134,7 @@ const exists = (rel) => FILES.has(rel);
     writeFileSync(join(dir, '_astro', 'react.js'), 'export const r=1;');
     writeFileSync(join(dir, 'js', 'classic.js'), 'x = "import{a}from\\"./not-a-module.js\\""');
     writeFileSync(join(dir, 'status.json'), '{"service":"absent"}');
-    const { problems } = validateSite(dir, { outputPatterns: [], topicPages: [] });
+    const { problems } = validateSite(dir, { outputPatterns: [], topicPages: [], storyPages: [] });
     check('module graph', problems.length === 1 && /_astro\/entry\.js: import \.\/lazy\.js — target _astro\/lazy\.js does not exist/.test(problems[0]),
       JSON.stringify(problems));
   } finally {
@@ -143,7 +145,7 @@ const exists = (rel) => FILES.has(rel);
 // 9. The site must carry a status.json that says the service is absent.
 {
   const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
-  const opts = { outputPatterns: [], topicPages: [] };
+  const opts = { outputPatterns: [], topicPages: [], storyPages: [] };
   try {
     writeFileSync(join(dir, 'index.html'), '');
     let p = validateSite(dir, opts).problems;

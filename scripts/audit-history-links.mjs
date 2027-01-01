@@ -50,11 +50,14 @@ function loadHistory() {
   return { data, narrativeLinks };
 }
 
+const storyNames = new Set();
+
 function loadTopicAnchors() {
   // Map: slug → Set<id>
   const anchorsBySlug = new Map();
-  for (const { name, path } of allPages(REPO)) {
+  for (const { name, path, story } of allPages(REPO)) {
     const slug = name.slice(0, -5);
+    if (story) storyNames.add(slug);
     try {
       const html = readFileSync(path, 'utf8');
       const ids = new Set();
@@ -108,14 +111,11 @@ async function main() {
   }
 
   // 3. Zero-inbound topics. "Topic-like" = exists on disk, not history.html
-  // itself, not non-topic pages we know about.
+  // itself, not non-topic or story pages.
   const NON_TOPIC = new Set([
     'history', 'pathway', 'mindmap', 'tours', 'index', 'tags', 'search',
     'progress', 'review', 'widgets', 'foundations',
-    'capstone-bsd-story', 'capstone-flt-story', 'capstone-satotate-story',
-    'capstone-flt-modularity-story', 'capstone-langlands-story', 'capstone-hodge-story',
-    'capstone-yoneda-story', 'capstone-modularity-story',
-    'latex-cheatsheet'
+    'latex-cheatsheet',
   ]);
   const inboundCount = new Map();
   for (const link of allLinks) {
@@ -126,7 +126,7 @@ async function main() {
   const zeroInbound = [];
   for (const slug of anchors.keys()) {
     if (NON_TOPIC.has(slug)) continue;
-    if (slug.startsWith('capstone-')) continue;
+    if (storyNames.has(slug)) continue;
     if (slug.startsWith('aca-')) continue;
     if (!inboundCount.has(slug)) zeroInbound.push(slug);
   }

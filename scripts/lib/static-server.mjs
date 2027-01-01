@@ -4,7 +4,7 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
-import { topicPagesDir } from './site-files.mjs';
+import { storyLegacyMap, storyPagePath, storyPagesDir, topicPagesDir } from './site-files.mjs';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -37,14 +37,34 @@ function pagesDirOf(root) {
   return existsSync(dir) ? dir : null;
 }
 
+function storyMapOf(root) {
+  const dir = storyPagesDir(root);
+  if (!existsSync(dir)) return null;
+  const map = new Map();
+  for (const [legacyFile, slug] of storyLegacyMap(root)) {
+    const p = storyPagePath(root, slug);
+    if (existsSync(p)) map.set(legacyFile, p);
+  }
+  return map.size ? map : null;
+}
+
 const htmlIn = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : []);
 
-/** The HTML pages served from `rootDir`, site-relative and sorted: root-level (topic pages included) and sections/. */
+/** The HTML pages served from `rootDir`, site-relative and sorted: root-level (topic and story pages included) and sections/. */
 export function servedPages(rootDir) {
   const root = resolve(rootDir);
   const pagesDir = pagesDirOf(root);
-  const rootPages = new Set([...htmlIn(root), ...(pagesDir ? htmlIn(pagesDir) : [])]);
-  return [...[...rootPages].sort(), ...htmlIn(join(root, 'sections')).sort().map((f) => `sections/${f}`)];
+  const storyMap = storyMapOf(root);
+  const rootPages = new Set([
+    ...htmlIn(root),
+    ...(pagesDir ? htmlIn(pagesDir) : []),
+    ...(storyMap ? storyMap.keys() : []),
+  ]);
+  return [
+    ...[...rootPages].sort(),
+    ...htmlIn(join(root, 'sections')).sort().map((f) => `sections/${f}`),
+    ...htmlIn(join(root, 'stories')).sort().map((f) => `stories/${f}`),
+  ];
 }
 
 /**
@@ -56,6 +76,7 @@ export function servedPages(rootDir) {
 export function startStaticServer(rootDir) {
   const root = resolve(rootDir);
   const pagesDir = pagesDirOf(root);
+  const storyMap = storyMapOf(root);
   const server = createServer((req, res) => {
     let pathname;
     try {
@@ -70,8 +91,12 @@ export function startStaticServer(rootDir) {
       res.writeHead(403).end();
       return;
     }
-    const topicPage = pagesDir && /^\/[^/]+\.html$/.test(pathname) ? join(pagesDir, pathname.slice(1)) : null;
-    if (topicPage && existsSync(topicPage)) filePath = topicPage;
+    if (/^\/[^/]+\.html$/.test(pathname)) {
+      const name = pathname.slice(1);
+      const topicPage = pagesDir ? join(pagesDir, name) : null;
+      if (topicPage && existsSync(topicPage)) filePath = topicPage;
+      else if (storyMap && storyMap.has(name)) filePath = storyMap.get(name);
+    }
     let st;
     try {
       st = statSync(filePath);

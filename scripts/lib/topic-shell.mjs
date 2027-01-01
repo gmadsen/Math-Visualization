@@ -422,16 +422,16 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
 // anchors (`toc`) are never shown: js/sidetoc.js builds the rail from them.
 // `extra` is markup a renderer of its own adds at the end of the panel (the
 // Astro build's service mark).
-export function renderSiteBar({ contents = false, here = null, current = null, toc = null, extra = '' } = {}) {
+export function renderSiteBar({ contents = false, here = null, current = null, toc = null, extra = '', base = './' } = {}) {
   const barLinks = SITE_BAR.map(([page, label]) =>
-    `<a class="nav-link" href="./${page}"${page === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+    `<a class="nav-link" href="${base}${page}"${page === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return [
     '<nav class="toc" aria-label="Notebook">' +
       (contents ? '<button type="button" class="sidetoc-drawer-toggle" data-rail-toggle aria-controls="sidetoc-aside" aria-expanded="true">Contents</button>' : '') +
-      '<a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a>' +
+      `<a class="toc-home" href="${base}index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a>` +
       `<div class="breadcrumb">${here ? `<span class="bc-here">${escapeText(here)}</span>` : ''}</div>` +
       '<div class="toc-more" id="toc-more">' +
-      '<form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form>' +
+      `<form class="bar-search" role="search" action="${base}search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form>` +
       `<span class="nav-links">${barLinks}</span><span class="mv-reader-menu"></span>${extra}</div>`,
     ...(toc ? [toc] : []),
     '<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>',
