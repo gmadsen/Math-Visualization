@@ -529,6 +529,7 @@ export function renderPreviewHtml({
   }
   .pv-open-link:hover { text-decoration: underline; }
   .pv-frame-wrap {
+    box-sizing: content-box;
     border: 1px solid var(--pv-border);
     border-radius: 10px;
     overflow: hidden;
@@ -583,6 +584,24 @@ export function renderPreviewHtml({
   var resetBtn = document.getElementById('pv-reset');
   var statusEl = document.getElementById('pv-status');
 
+  var initialStorageSnapshot = null;
+
+  function snapshotMvStorage() {
+    var snap = { local: [], session: [] };
+    try {
+      var pairs = [[window.localStorage, snap.local], [window.sessionStorage, snap.session]];
+      for (var s = 0; s < pairs.length; s++) {
+        var store = pairs[s][0];
+        var list = pairs[s][1];
+        for (var i = 0; i < store.length; i++) {
+          var k = store.key(i);
+          if (k && k.indexOf('mvnb.') === 0) list.push([k, store.getItem(k)]);
+        }
+      }
+    } catch (_) {}
+    return snap;
+  }
+
   function clearMvStorage() {
     try {
       var stores = [window.localStorage, window.sessionStorage];
@@ -594,6 +613,21 @@ export function renderPreviewHtml({
           if (k && k.indexOf('mvnb.') === 0) keys.push(k);
         }
         for (var j = 0; j < keys.length; j++) store.removeItem(keys[j]);
+      }
+    } catch (_) {}
+  }
+
+  function restoreMvStorage(snap) {
+    clearMvStorage();
+    if (!snap) return;
+    try {
+      var pairs = [[window.localStorage, snap.local], [window.sessionStorage, snap.session]];
+      for (var s = 0; s < pairs.length; s++) {
+        var store = pairs[s][0];
+        var list = pairs[s][1];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i][1] != null) store.setItem(list[i][0], list[i][1]);
+        }
       }
     } catch (_) {}
   }
@@ -703,7 +737,6 @@ export function renderPreviewHtml({
   }
 
   function resetStartingState() {
-    clearMvStorage();
     currentTheme = CONFIG.theme;
     currentAnchor = CONFIG.anchor;
     currentGrayscale = CONFIG.grayscale;
@@ -711,10 +744,19 @@ export function renderPreviewHtml({
     document.body.classList.toggle('pv-grayscale', currentGrayscale);
     if (grayscaleBtn) grayscaleBtn.setAttribute('aria-pressed', currentGrayscale ? 'true' : 'false');
     applyShellTheme(currentTheme);
-    applyStoragePreset(currentTheme, CONFIG.mastered);
+    if (CONFIG.state === 'keep') {
+      restoreMvStorage(initialStorageSnapshot);
+      applyStoragePreset(currentTheme, CONFIG.mastered.length ? CONFIG.mastered : null);
+    } else {
+      clearMvStorage();
+      applyStoragePreset(currentTheme, CONFIG.mastered);
+    }
     updateUrl();
     loadFrames(String(Date.now()));
-    setStatus('Starting state restored (' + currentTheme + (CONFIG.mastered.length ? ', ' + CONFIG.mastered.length + ' mastered' : ', fresh storage') + ')');
+    var stateSummary = CONFIG.state === 'keep'
+      ? 'preserved storage'
+      : (CONFIG.mastered.length ? CONFIG.mastered.length + ' mastered' : 'fresh storage');
+    setStatus('Starting state restored (' + currentTheme + ', ' + stateSummary + ')');
   }
 
   for (var i = 0; i < frames.length; i++) {
@@ -754,6 +796,7 @@ export function renderPreviewHtml({
     clearMvStorage();
     applyStoragePreset(currentTheme, CONFIG.mastered);
   } else {
+    initialStorageSnapshot = snapshotMvStorage();
     applyStoragePreset(currentTheme, CONFIG.mastered.length ? CONFIG.mastered : null);
   }
   applyShellTheme(currentTheme);

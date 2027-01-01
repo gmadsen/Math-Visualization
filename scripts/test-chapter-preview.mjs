@@ -263,3 +263,83 @@ test('CLI arg parser and --help handle options and errors cleanly', () => {
   assert.match(helpOut, /--theme/);
   assert.match(helpOut, /--state/);
 });
+
+test('workbench CSS preserves exact viewport widths and Reset restores keep-mode vs fresh-mode storage', async () => {
+  const { JSDOM } = await import('jsdom');
+  const { renderPreviewHtml } = await import('./lib/chapter-preview.mjs');
+
+  const keepHtml = renderPreviewHtml({
+    target: { pagePath: 'galois.html', urlPath: '/galois.html' },
+    widths: [375, 768, 1600],
+    theme: 'light',
+    state: 'keep',
+    anchor: 'c-fields',
+    mastered: [],
+    grayscale: false,
+    anchors: [{ id: 'c-fields', label: 'Fields', kind: 'concept' }],
+  });
+  assert.match(keepHtml, /\.pv-frame-wrap\s*\{[^}]*box-sizing:\s*content-box;/, 'frame wrapper must use content-box so borders do not shrink viewport width');
+
+  // Keep mode: preserve pre-existing mvnb.* storage across Reset starting state.
+  const keepDom = new JSDOM(keepHtml, {
+    url: 'http://127.0.0.1:4173/__preview__?target=galois.html&state=keep&theme=light',
+    runScripts: 'dangerously',
+    beforeParse(window) {
+      window.localStorage.setItem('mvnb.progress.v1', JSON.stringify({ c0: { v1: true, hard: false, expert: false } }));
+      window.localStorage.setItem('mvnb.display', '{"scale":1.1}');
+      window.sessionStorage.setItem('mvnb.tourHandoff', 'tour-1');
+    },
+  });
+  try {
+    const { window } = keepDom;
+    assert.equal(window.localStorage.getItem('mvnb.display'), '{"scale":1.1}');
+    assert.equal(window.sessionStorage.getItem('mvnb.tourHandoff'), 'tour-1');
+    // Simulate mid-session mutations (theme change, grayscale toggle, progress overwrite, extra session key).
+    window.document.querySelector('[data-theme-choice="contrast"]').click();
+    window.document.getElementById('pv-grayscale').click();
+    window.localStorage.setItem('mvnb.progress.v1', '{}');
+    window.localStorage.removeItem('mvnb.display');
+    window.sessionStorage.setItem('mvnb.lucky.last', 'foo');
+    // Reset restores the startup keep-mode snapshot instead of wiping preserved storage.
+    window.document.getElementById('pv-reset').click();
+    assert.equal(window.localStorage.getItem('mvnb.progress.v1'), JSON.stringify({ c0: { v1: true, hard: false, expert: false } }));
+    assert.equal(window.localStorage.getItem('mvnb.display'), '{"scale":1.1}');
+    assert.equal(window.sessionStorage.getItem('mvnb.tourHandoff'), 'tour-1');
+    assert.equal(window.sessionStorage.getItem('mvnb.lucky.last'), null);
+    assert.equal(window.localStorage.getItem('mvnb.theme'), 'light');
+    assert.equal(window.document.body.classList.contains('pv-grayscale'), false);
+  } finally {
+    keepDom.window.close();
+  }
+
+  // Fresh mode: clear pre-existing mvnb.* storage on load and on Reset, re-seeding mastered preset.
+  const freshHtml = renderPreviewHtml({
+    target: { pagePath: 'galois.html', urlPath: '/galois.html' },
+    widths: [375, 768, 1280],
+    theme: 'dark',
+    state: 'fresh',
+    anchor: '',
+    mastered: ['c1'],
+    grayscale: false,
+    anchors: [],
+  });
+  const freshDom = new JSDOM(freshHtml, {
+    url: 'http://127.0.0.1:4173/__preview__?target=galois.html&state=fresh&theme=dark&mastered=c1',
+    runScripts: 'dangerously',
+    beforeParse(window) {
+      window.localStorage.setItem('mvnb.display', '{"scale":1.2}');
+    },
+  });
+  try {
+    const { window } = freshDom;
+    assert.equal(window.localStorage.getItem('mvnb.display'), null);
+    assert.equal(window.localStorage.getItem('mvnb.progress.v1'), JSON.stringify({ c1: { v1: true, hard: false, expert: false } }));
+    window.localStorage.setItem('mvnb.display', '{"scale":1.5}');
+    window.localStorage.setItem('mvnb.progress.v1', '{}');
+    window.document.getElementById('pv-reset').click();
+    assert.equal(window.localStorage.getItem('mvnb.display'), null);
+    assert.equal(window.localStorage.getItem('mvnb.progress.v1'), JSON.stringify({ c1: { v1: true, hard: false, expert: false } }));
+  } finally {
+    freshDom.window.close();
+  }
+});
