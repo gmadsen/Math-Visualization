@@ -6,39 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following best describes a seed in a cluster algebra of rank $n$?",
+          "q": "The quiver is $1\\to2\\to3$. What is it after the mutation at $2$?",
           "choices": [
-            "An $n$-tuple of complex numbers together with a polynomial.",
-            "An $n$-tuple $\\mathbf{x}=(x_1,\\dots,x_n)$ of algebraically independent elements together with a skew-symmetrizable integer matrix $B$.",
-            "A finitely generated $\\mathbb{Z}$-algebra with a chosen presentation.",
-            "An ordered set of polynomials together with a Gröbner basis."
+            "$1\\to2\\to3$",
+            "$1\\leftarrow2\\leftarrow3$",
+            "$1\\leftarrow2\\leftarrow3$ and $1\\to3$",
+            "$1\\leftarrow2\\leftarrow3$ and $3\\to1$"
           ],
-          "answer": 1,
-          "explain": "A seed is the data $(\\mathbf{x},B)$: the cluster $\\mathbf{x}$ is a transcendence basis of the ambient field of fractions, and $B$ encodes the exchange relations as a skew-symmetrizable integer matrix. Equivalently, when $B$ is skew-symmetric, draw the quiver $Q$ with $b_{ij}$ arrows $i\\to j$ when $b_{ij}>0$."
+          "answer": 2,
+          "explain": "The path $1\\to2\\to3$ adds $1\\to3$. Then the arrows at $2$ turn around."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens if we mutate twice at the same point?",
+          "choices": [
+            "We get the old quiver back",
+            "All arrows disappear",
+            "All arrows turn around",
+            "We get double arrows"
+          ],
+          "answer": 0,
+          "explain": "The added arrows cancel, and the others turn around twice."
         },
         {
           "type": "numeric",
-          "q": "Consider the quiver $1 \\to 2 \\to 3$ on three vertices (the type $A_3$ linear quiver). What is $b_{13}$ in its exchange matrix $B$?",
-          "answer": 0,
-          "tol": 1e-9,
-          "explain": "There is no arrow between vertices $1$ and $3$ in the linear quiver, so $b_{13}=0$. The non-zero entries are $b_{12}=1, b_{21}=-1, b_{23}=1, b_{32}=-1$."
+          "q": "There are two arrows $1\\to2$ and no others. What is $b_{21}$?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "$b_{12}=2$ and $b_{21}=-b_{12}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "There are two arrows $1\\to2$ and three arrows $2\\to3$. How many arrows $1\\to3$ are there after the mutation at $2$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "Each path $1\\to2\\to3$ gives one arrow, and there are $2\\cdot3$ paths.",
+          "hint": "Count the paths through $2$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every property the exchange matrix $B$ of a seed $(\\mathbf{x},B)$ in a (skew-symmetric) cluster algebra of geometric type must satisfy.",
+          "type": "mcq",
+          "q": "At which points does a mutation only turn arrows around?",
           "choices": [
-            "$B$ is square of size $n\\times n$ where $n$ is the rank of the cluster.",
-            "$B$ has entries in $\\mathbb{Z}$.",
-            "$B$ is symmetric: $B = B^T$.",
-            "$B$ is skew-symmetric: $B = -B^T$.",
-            "$B$ is invertible over $\\mathbb{Z}$."
+            "At points with exactly two arrows",
+            "At all points",
+            "Never",
+            "At points where all arrows end, or all arrows start"
           ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "explain": "The exchange matrix is skew-symmetric (equivalently, encodes a quiver) with integer entries. It need not be invertible — type $A_2$ already has $\\det B = 1$ but type $A_3$ has $\\det B = 0$ in some orientations."
+          "answer": 3,
+          "explain": "There is no path through such a point, so no arrow is added.",
+          "hint": "When is there no path $i\\to k\\to j$?"
         }
       ]
     },
@@ -46,38 +64,58 @@
       "title": "Mutation and the exchange relation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In type $A_2$ with quiver $1\\to 2$ and initial cluster $(x_1,x_2)$, mutation $\\mu_1$ at vertex $1$ produces $x_1'$ satisfying which exchange relation?",
-          "choices": [
-            "$x_1\\,x_1' = x_2 + 1$",
-            "$x_1\\,x_1' = x_2$",
-            "$x_1\\,x_1' = x_2^2 + 1$",
-            "$x_1' = x_1\\,x_2$"
-          ],
-          "answer": 0,
-          "explain": "Vertex $1$ has no incoming arrows and one outgoing arrow $1\\to 2$, so $b_{21}=-1<0$. The exchange relation is $x_1x_1' = \\prod_{b_{i1}>0}x_i^{b_{i1}}+\\prod_{b_{i1}<0}x_i^{-b_{i1}} = (\\text{empty product}=1) + x_2^1 = 1 + x_2$."
+          "type": "numeric",
+          "q": "$x_1=2$, $x_2=3$, and there is one arrow $1\\to2$. What is the new number after the mutation at $1$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$\\frac{1+3}{2}$."
         },
+        {
+          "type": "mcq",
+          "q": "The quiver is $1\\to2\\leftarrow3$. What is $x_2x_2'$?",
+          "choices": [
+            "$x_1+x_3$",
+            "$x_1x_3+1$",
+            "$x_1x_3$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "Both arrows end at $2$. No arrow starts there, and the empty product is $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "How many cluster variables does the quiver $1\\to2$ have?",
+          "choices": [
+            "$2$",
+            "$5$",
+            "Infinitely many",
+            "$3$"
+          ],
+          "answer": 1,
+          "explain": "The sequence has the period $5$."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "Mutation is an involution: applying $\\mu_k$ twice at the same vertex returns the original seed. What is the smallest positive integer $m$ with $\\mu_k^m = \\mathrm{id}$?",
-          "answer": 2,
-          "tol": 1e-9,
-          "explain": "Direct check: $\\mu_k$ swaps $x_k$ with $x_k'$ (defined by the same binomial), and the matrix mutation rule is its own inverse on $B$. So $\\mu_k^2=\\mathrm{id}$."
+          "q": "Start with the triple $1,1,1$ and the rule $xx'=y^2+z^2$. Mutate the first number, then the second. What is the second number now?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "First $x=2$. Then $y=\\frac{2^2+1^2}{1}=5$.",
+          "hint": "Do the two steps one after the other."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps of mutation $\\mu_k$ at vertex $k$ as Fomin and Zelevinsky define it.",
-          "items": [
-            "Replace cluster variable $x_k$ by $x_k'$, where $x_kx_k' = \\prod_{b_{ik}>0}x_i^{b_{ik}}+\\prod_{b_{ik}<0}x_i^{-b_{ik}}$.",
-            "Identify vertex $k$ and read off the signs of the entries in column $k$ of the exchange matrix $B$.",
-            "Update the exchange matrix $B\\mapsto B'$ by negating row $k$ and column $k$, and adjusting all other entries by $b'_{ij}=b_{ij}+\\mathrm{sgn}(b_{ik})\\max(b_{ik}b_{kj},0)$."
+          "type": "mcq",
+          "q": "For $b=1$ take $x_1=2$ and $x_2=5$. What is $x_6$?",
+          "choices": [
+            "$5$",
+            "$3$",
+            "$\\frac45$",
+            "$2$"
           ],
-          "answer": [
-            1,
-            0,
-            2
-          ],
-          "explain": "Mutation is a recipe in three movements: locate the vertex, exchange the cluster variable via the binomial relation, then update the exchange matrix. Doing the matrix step before the variable step is an equally valid presentation, but the canonical order is read $B$ → exchange variable → update $B$."
+          "answer": 3,
+          "explain": "The sequence has the period $5$, so $x_6=x_1$.",
+          "hint": "What is the period?"
         }
       ]
     },
@@ -86,34 +124,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Laurent phenomenon (Fomin–Zelevinsky 2002) asserts that every cluster variable, after any number of mutations, lies in which ring?",
+          "q": "Which expression is a Laurent polynomial in $x$ and $y$?",
           "choices": [
-            "$\\mathbb{Z}[x_1,\\ldots,x_n]$ — the polynomial ring in the initial cluster.",
-            "$\\mathbb{Z}[x_1^{\\pm 1},\\ldots,x_n^{\\pm 1}]$ — the Laurent polynomial ring in the initial cluster.",
-            "$\\mathbb{Q}(x_1,\\ldots,x_n)$ — the rational function field, with no further constraint.",
-            "$\\mathbb{Z}[x_1^{1/2},\\ldots,x_n^{1/2}]$ — the half-integer power ring."
+            "$\\frac{1+x}{x^2y}$",
+            "$\\frac{1}{1+x}$",
+            "$\\sqrt{xy}$",
+            "$\\frac{x}{x+y}$"
           ],
-          "answer": 1,
-          "explain": "Although a generic mutation sequence appears to produce a rational function with arbitrarily complicated denominator, the denominator is always a monomial in the initial cluster. So every cluster variable is a Laurent polynomial in $\\mathbf{x}=(x_1,\\dots,x_n)$ — and conjecturally with non-negative integer coefficients (proved by Lee–Schiffler in the skew-symmetric case)."
+          "answer": 0,
+          "explain": "The denominator must be a product of powers of $x$ and $y$."
+        },
+        {
+          "type": "mcq",
+          "q": "All variables of the first cluster are $1$. What can we say about the other numbers?",
+          "choices": [
+            "All are $1$",
+            "All are fractions",
+            "All are positive and whole",
+            "Nothing"
+          ],
+          "answer": 2,
+          "explain": "A Laurent polynomial with whole coefficients is whole at $1,\\dots,1$."
         },
         {
           "type": "numeric",
-          "q": "Type $A_2$ Markov-like recurrence. Start with $(x_1,x_2)$ on the quiver $1\\to 2$ and mutate alternately at $1,2,1,2,\\dots$. The cluster variables that appear, in order, are $x_1,x_2,x_3=\\frac{1+x_2}{x_1},x_4=\\frac{1+x_1+x_2}{x_1x_2},x_5=\\frac{1+x_1}{x_2},x_6=x_1,\\dots$. What is the period of this sequence?",
-          "answer": 5,
-          "tol": 1e-9,
-          "explain": "The cluster variables in $A_2$ form a 5-cycle: $x_1,x_2,x_3,x_4,x_5,x_1,x_2,\\dots$. This is the smallest non-trivial example of finite-type periodicity, and the corresponding cluster algebra has exactly $5$ clusters and $5$ cluster variables — recovering the pentagonal symmetry of the associahedron $K_4$."
+          "q": "$b=2$. What is $x_6$ for $x_1=x_2=1$?",
+          "answer": 34,
+          "tol": 0.001,
+          "explain": "$1,1,2,5,13,34$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The first cluster is $x_1=2$, $x_2=1$ and $b=2$. Which denominators can the numbers have?",
+          "choices": [
+            "Only $1$",
+            "Powers of $2$",
+            "Powers of $3$",
+            "Any number"
+          ],
+          "answer": 1,
+          "explain": "The Laurent polynomials are divided only by powers of $x_1=2$ and $x_2=1$.",
+          "hint": "What do we divide by in a Laurent polynomial?"
         },
         {
-          "type": "spot-the-error",
-          "q": "Below is an attempted argument that every cluster variable is a polynomial (not merely Laurent) in the initial cluster. Spot the flawed step.",
-          "steps": [
-            "Step 1: By induction on the depth of the mutation sequence, suppose every cluster variable obtained in $\\le k$ mutations lies in $\\mathbb{Z}[x_1,\\ldots,x_n]$.",
-            "Step 2: A new cluster variable $x_j'$ obtained by one further mutation satisfies $x_j x_j' = M_+ + M_-$ for monomials $M_\\pm$ in the previous cluster.",
-            "Step 3: Solving for $x_j'$ gives $x_j' = (M_+ + M_-)/x_j$, which has $x_j$ in the denominator and so is generally not a polynomial in the initial cluster.",
-            "Step 4: Therefore $x_j'$ is a polynomial in the initial cluster, contradicting the existence of $A_2$-type recursion."
-          ],
-          "answer": 3,
-          "explain": "Step 4 is the flawed step — it draws the opposite of what step 3 just established. Steps 1–3 are correct: the division by $x_j$ generally produces a Laurent polynomial, not a polynomial. The Laurent phenomenon is the surprising fact that no $x_i$ ever appears with negative exponent worse than what one mutation produces — the arbitrary cancellations needed to keep everything Laurent at every depth are non-trivial."
+          "type": "numeric",
+          "q": "In the figure, what is the sum of all coefficients of $x_5$ for $b=2$?",
+          "answer": 13,
+          "tol": 0.001,
+          "explain": "Put $x_1=x_2=1$. We get the fifth number of the sequence $1,1,2,5,13$.",
+          "hint": "What happens if we put $1$ for both variables?"
         }
       ]
     },
@@ -121,43 +182,58 @@
       "title": "Finite type and the ADE classification",
       "questions": [
         {
+          "type": "numeric",
+          "q": "How many diagonals does a triangulation of a polygon with $8$ corners have?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$8-3$."
+        },
+        {
           "type": "mcq",
-          "q": "A cluster algebra $\\mathcal{A}$ has finite type — only finitely many cluster variables — if and only if its exchange matrix $B$ is mutation-equivalent to a matrix of which form?",
+          "q": "What is a flip?",
           "choices": [
-            "An identity matrix.",
-            "A skew-symmetric matrix with all entries in $\\{-1,0,1\\}$.",
-            "A Cartan matrix of a finite-type root system (i.e. an ADE / BCFG diagram).",
-            "An invertible integer matrix."
+            "A reflection of the polygon",
+            "A corner is removed",
+            "A diagonal is replaced by the other diagonal of its quadrilateral",
+            "All diagonals are replaced"
           ],
           "answer": 2,
-          "explain": "Fomin–Zelevinsky (2003) classify finite-type cluster algebras by Cartan–Killing finite root systems: types $A_n$, $B_n$, $C_n$, $D_n$, plus $E_6,E_7,E_8,F_4,G_2$. So 'finitely many cluster variables' translates exactly into the same classification that classifies finite-dimensional simple complex Lie algebras."
+          "explain": "It corresponds to a mutation at one point."
         },
+        {
+          "type": "mcq",
+          "q": "Which quiver has infinitely many cluster variables?",
+          "choices": [
+            "$1\\to2$",
+            "$1\\to2\\to3$",
+            "Two points with a double arrow",
+            "A path with $100$ points"
+          ],
+          "answer": 2,
+          "explain": "The sequence $1,1,2,5,13,\\dots$ never repeats."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "In type $A_n$, clusters correspond bijectively to triangulations of a convex $(n+3)$-gon by non-crossing diagonals. How many triangulations does the convex hexagon ($n=3$) have?",
+          "q": "How many cluster variables does $A_4$ have?",
           "answer": 14,
-          "tol": 1e-9,
-          "explain": "Catalan number $C_4 = 14$. In general the convex $(n+3)$-gon has $C_{n+1}=\\frac{1}{n+2}\\binom{2(n+1)}{n+1}$ triangulations: $C_2=2$ for $n=1$ (square), $C_3=5$ for $n=2$ (pentagon), $C_4=14$ for $n=3$ (hexagon), $C_5=42$ for $n=4$, etc."
+          "tol": 0.001,
+          "explain": "$\\frac{4\\cdot5}2+4$, the number of diagonals of a polygon with $7$ corners.",
+          "hint": "Count the diagonals of a polygon with $n+3$ corners."
         },
         {
-          "type": "matching",
-          "q": "Match each finite-type cluster algebra with its geometric realization or natural model.",
-          "left": [
-            "Type $A_n$",
-            "Type $D_n$",
-            "Type $E_6, E_7, E_8$"
+          "type": "mcq",
+          "q": "A triangle with the arrows $1\\to2\\to3\\to1$ contains a circle. Is the number of its cluster variables finite?",
+          "choices": [
+            "Yes, a mutation turns it into a path",
+            "No, because of the circle",
+            "No, because it has three arrows",
+            "It depends on the numbers we put in"
           ],
-          "right": [
-            "Triangulations of a convex $(n+3)$-gon by non-crossing diagonals; the exchange graph is the Stasheff associahedron.",
-            "Triangulations of a once-punctured $n$-gon with tagged arcs (Fomin–Shapiro–Thurston); exchange graph is the type-$D$ generalized associahedron of Fomin–Reading.",
-            "Exceptional cluster algebras with no surface model; first defined by Fomin–Zelevinsky from the corresponding Dynkin diagrams; $42, 70, 128$ cluster variables (= almost positive roots) respectively, with $833, 4160, 25080$ clusters."
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "Type $A_n$ ↔ unpunctured polygon, exchange polytope = Stasheff associahedron. Type $D_n$ ↔ once-punctured polygon with tagged arcs (FST 2008), exchange polytope = type-$D$ generalized associahedron of Fomin–Reading. (The cyclohedron is the type $B_n/C_n$ generalized associahedron, not type $D_n$.) The exceptional types $E_{6,7,8}$ admit no surface model: they have $42, 70, 128$ cluster variables (= almost positive roots) and $833, 4160, 25080$ clusters respectively, with cluster counts given by the Catalan-like product $\\prod_i (h+e_i+1)/(e_i+1)$ over the exponents of the root system."
+          "answer": 0,
+          "explain": "Mutating at $2$ adds $1\\to3$, which cancels $3\\to1$. The result is $1\\leftarrow2\\leftarrow3$.",
+          "hint": "Mutate once."
         }
       ]
     },
@@ -166,40 +242,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the cluster category $\\mathcal{C}_Q$, the cluster-tilting objects correspond bijectively to:",
+          "q": "When do two objects of the category in the figure fit together?",
           "choices": [
-            "the clusters (seeds) of the associated cluster algebra",
-            "the simple modules",
-            "the projective modules only",
-            "the vertices of the quiver $Q$"
+            "If their diagonals cross",
+            "If they are in the same row",
+            "Always",
+            "If their diagonals do not cross"
           ],
-          "answer": 0,
-          "explain": "The cluster category (Buan–Marsh–Reineke–Reiten–Todorov) categorifies the cluster algebra: indecomposable rigid objects $\\leftrightarrow$ cluster variables, and cluster-tilting objects $\\leftrightarrow$ clusters.",
-          "hint": "Cluster-tilting objects categorify the combinatorial 'clusters'."
+          "answer": 3,
+          "explain": "Then $\\mathrm{Ext}^1$ is $0$."
         },
         {
           "type": "numeric",
-          "q": "For the type $A_3$ cluster category, how many indecomposable objects are there (counting up to isomorphism)?",
-          "answer": 9,
-          "tol": 1e-9,
-          "explain": "All $n(n+3)/2$ indecomposable objects of the type-$A_n$ cluster category are rigid; for $n=3$ that gives $9$. They split as $\\binom{n+1}{2}$ indecomposable $kQ$-modules together with $n$ shifted projectives $P_1[1], \\dots, P_n[1]$ — the shifts are *among* the indecomposables, not in addition to them. For $A_3$: $6$ module indecomposables $+ 3$ shifted projectives $= 9$, matching the $n(n+3)/2 = 9$ diagonals of the hexagon."
+          "q": "How many indecomposable objects does the cluster category of $A_2$ have?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$3$ representations and $2$ more objects. These are the diagonals of a pentagon."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements about mutation and $\\tau$-tilting are true? (select all)",
+          "type": "mcq",
+          "q": "What corresponds to a cluster?",
           "choices": [
-            "a basic cluster-tilting object can be mutated at each of its indecomposable summands",
-            "support $\\tau$-tilting modules are in bijection with functorially finite torsion classes (Adachi–Iyama–Reiten)",
-            "every object of the cluster category is rigid",
-            "mutation at a fixed summand is an involution"
+            "One object",
+            "$n$ objects that fit together in pairs",
+            "All objects",
+            "A map between two objects"
           ],
-          "answer": [
-            0,
-            1,
-            3
+          "answer": 1,
+          "explain": "In the hexagon these are three diagonals that do not cross."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "With how many other objects does $03$ not fit together?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The diagonals $14,15,24,25$ cross $03$.",
+          "hint": "Which diagonals cross the line from $0$ to $3$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can we mutate a cluster at every point?",
+          "choices": [
+            "Because all objects fit together",
+            "Because after removing an object there is exactly one other that completes the set",
+            "Because the quiver has no arrows",
+            "Because there are infinitely many objects"
           ],
-          "explain": "Cluster-tilting / support $\\tau$-tilting objects mutate in each summand direction, and mutation there is an involution; AIR give the bijection with functorially finite torsion classes. Not every object is rigid (rigid = no self-extensions).",
-          "hint": "Three of these are foundational mutation facts; one over-claims rigidity."
+          "answer": 1,
+          "explain": "So there are always exactly two ways to complete $n-1$ objects.",
+          "hint": "What happens when we remove one of the $n$ objects?"
         }
       ]
     },
@@ -207,41 +300,58 @@
       "title": "Grassmannians, surfaces, and total positivity",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$a=2$, $b=1$, $c=3$ and $ad-bc=5$. What is $d$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$2d=5+3$."
+        },
+        {
           "type": "mcq",
-          "q": "On the Grassmannian $\\mathrm{Gr}(2,n)$ of $2$-planes in $n$-space, the cluster algebra structure has which Plücker-coordinate description?",
+          "q": "Which minors are enough to test whether a $2\\times2$ matrix is totally positive?",
           "choices": [
-            "Cluster variables are the Plücker coordinates $p_{ij}$ for all $1\\le i\\lt j\\le n$; clusters are the maximal sets of pairwise non-crossing $p_{ij}$, equivalently triangulations of the $n$-gon.",
-            "Cluster variables are the determinants of all $2\\times 2$ minors of an $n\\times n$ matrix; clusters are bases of those minors.",
-            "Cluster variables correspond to the Schubert varieties of $\\mathrm{Gr}(2,n)$.",
-            "Cluster variables are the symmetric functions in $n$ variables."
+            "$a$ and $d$",
+            "Only $ad-bc$",
+            "$b,c$ and $ad-bc$",
+            "$a,b,c$ and $ad-bc$"
+          ],
+          "answer": 3,
+          "explain": "Then $d=\\frac{(ad-bc)+bc}{a}$ is positive too."
+        },
+        {
+          "type": "mcq",
+          "q": "The corners of a quadrilateral lie on a circle. The sides in order are $a,b,c,d$. What is the product of the diagonals?",
+          "choices": [
+            "$ac+bd$",
+            "$ab+cd$",
+            "$a+b+c+d$",
+            "$abcd$"
           ],
           "answer": 0,
-          "explain": "On $\\mathrm{Gr}(2,n)$, two Plücker coordinates $p_{ij}$ and $p_{k\\ell}$ commute in the cluster sense exactly when the chords $\\{i,j\\}$ and $\\{k,\\ell\\}$ of the $n$-gon don't cross. Triangulations are maximal non-crossing sets of chords (with all $n$ sides $p_{i,i+1}$ as frozen variables), giving $C_{n-2}$ clusters."
-        },
+          "explain": "This is the theorem of Ptolemy."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "How many cluster variables does the cluster algebra structure on $\\mathrm{Gr}(2,5)$ have, including the frozen variables?",
-          "answer": 10,
-          "tol": 1e-9,
-          "explain": "$\\mathrm{Gr}(2,n)$ has $\\binom{n}{2}$ Plücker coordinates; $n$ of them are frozen (the sides of the $n$-gon), the other $n(n-3)/2$ are mutable. For $n=5$ that's $\\binom{5}{2}=10$ Plückers total: $5$ frozen sides plus $5$ mutable diagonals. The mutable cluster algebra has type $A_2$, with its $5$ clusters of $2$ variables each."
+          "q": "How many numbers $p_{ij}$ must we check for a $2\\times6$ matrix to know that all $15$ are positive?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$2\\cdot6-3$: the $6$ sides and $3$ diagonals of a hexagon.",
+          "hint": "Take one triangulation of a hexagon."
         },
         {
-          "type": "multi-select",
-          "q": "Select every area where cluster algebras have provided a unifying combinatorial framework.",
+          "type": "mcq",
+          "q": "$p_{12}=p_{23}=p_{34}=p_{14}=1$ and $p_{13}=2$. What is $p_{24}$?",
           "choices": [
-            "The total positivity of $\\mathrm{GL}_n$ and its flag varieties (Lusztig, Fomin–Zelevinsky).",
-            "Decorated Teichmüller theory of bordered surfaces (Fock–Goncharov).",
-            "Scattering diagrams and theta functions (Gross–Hacking–Keel–Kontsevich).",
-            "Donaldson–Thomas invariants of quivers and the wall-crossing formulas of Kontsevich–Soibelman.",
-            "The classification of finite simple groups."
+            "$2$",
+            "$\\frac12$",
+            "$1$",
+            "$4$"
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "Cluster combinatorics surface across total positivity, higher Teichmüller theory, scattering diagrams / mirror symmetry, and DT-theory wall-crossing. They have NOT (so far!) entered the classification of finite simple groups in any essential way."
+          "answer": 2,
+          "explain": "$p_{13}p_{24}=p_{12}p_{34}+p_{14}p_{23}=2$.",
+          "hint": "Use the equation for $1,2,3,4$."
         }
       ]
     }

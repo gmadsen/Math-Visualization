@@ -1949,6 +1949,15 @@ const PAGES = [
     quiz: 'ml-wavefront',
   },
   {
+    // Cluster algebras, on the teaching patterns.
+    page: 'cluster-algebras.html',
+    interact: [
+      { widget: 'w-zc-newton', range: '#zc-n' },
+      { widget: 'w-zc-minors', range: '#zc-a' },
+    ],
+    quiz: 'ca-quivers-and-seeds',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
