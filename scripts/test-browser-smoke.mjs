@@ -1751,6 +1751,15 @@ const PAGES = [
     quiz: 'crypto-rsa',
   },
   {
+    // Cobordism, on the teaching patterns.
+    page: 'cobordism.html',
+    interact: [
+      { widget: 'w-cb-levels', range: '#cb-a' },
+      { widget: 'w-cb-saddle', range: '#cb-l' },
+    ],
+    quiz: 'cob-equivalence',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
