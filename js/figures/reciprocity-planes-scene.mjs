@@ -149,7 +149,7 @@ export const FIGURES = {
         state: () => [S.v, u.charCodeAt(0), v.charCodeAt(0)],
         targets: [
           { goal: 'Find a prime at which all four characters agree.', setup: start, check: () => (K.every((k) => chi(k, p()) === 1) || 'they do not all agree.'), why: '$p=17$ or $p=41$. These primes leave the remainder $1$ modulo $8$.' },
-          { goal: 'Find a prime at which $\\chi_1$ and $\\chi_4$ agree, but $\\chi_2$ is different.', setup: start, check: () => (chi('s', p()) !== 1 ? '$\\chi_1$ and $\\chi_4$ do not agree.' : chi('i', p()) === -1 || '$\\chi_2$ is the same.'), why: '$p=3,11,19,43$. These primes leave the remainder $3$ modulo $8$.' },
+          { goal: 'Find a prime at which $\\chi_1$ and $\\chi_4$ agree, but $\\chi_2$ is different.', setup: start, check: () => (chi('s', p()) !== 1 ? '$\\chi_1$ and $\\chi_4$ do not agree.' : chi('i', p()) === -1 || '$\\chi_2$ is the same.'), why: '$p=3$, $11$ or $19$. These primes leave the remainder $3$ modulo $8$.' },
           { goal: 'Choose two different characters that agree at all $12$ primes.', setup: start, impossible: true, check: () => (u === v ? 'choose two different characters.' : 'they differ at some prime.'), why: 'Two different ones differ for half of all remainders modulo $8$. In general, two different irreducible representations always differ at infinitely many primes.' },
         ],
         onSelect: () => draw(),
