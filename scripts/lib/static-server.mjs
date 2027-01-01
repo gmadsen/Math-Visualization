@@ -52,59 +52,79 @@ export function servedPages(rootDir) {
 }
 
 /**
- * Start serving `rootDir`. Resolves to `{ origin, close() }` once listening.
+ * Start serving `rootDir`. Resolves to `{ origin, port, close() }` once listening.
  * A path that escapes rootDir or doesn't name a file is a 404 — the tests
  * treat any same-origin 404 as a failure, so the server must never paper
  * over a missing file (e.g. by falling back to index.html).
+ *
+ * Optional `opts`:
+ *   - `port` (default 0): TCP port to bind
+ *   - `host` (default '127.0.0.1'): interface to bind
+ *   - `beforeStatic(req, res, url)`: async hook run before static lookup; return true if handled
  */
-export function startStaticServer(rootDir) {
+export function startStaticServer(rootDir, opts = {}) {
   const root = resolve(rootDir);
   const pagesDir = pagesDirOf(root);
   const stories = renderedStories(root);
-  const server = createServer((req, res) => {
-    let pathname;
+  const port = opts.port ?? 0;
+  const host = opts.host ?? '127.0.0.1';
+  const beforeStatic = typeof opts.beforeStatic === 'function' ? opts.beforeStatic : null;
+  const server = createServer(async (req, res) => {
     try {
-      pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    } catch {
-      res.writeHead(400).end();
-      return;
+      let url;
+      let pathname;
+      try {
+        url = new URL(req.url, 'http://x');
+        pathname = decodeURIComponent(url.pathname);
+      } catch {
+        res.writeHead(400).end();
+        return;
+      }
+      if (beforeStatic) {
+        const handled = await beforeStatic(req, res, url);
+        if (handled || res.writableEnded) return;
+      }
+      if (pathname.endsWith('/')) pathname += 'index.html';
+      let filePath = normalize(join(root, pathname));
+      if (filePath !== root && !filePath.startsWith(root + sep)) {
+        res.writeHead(403).end();
+        return;
+      }
+      const topicPage = pagesDir && /^\/[^/]+\.html$/.test(pathname) ? join(pagesDir, pathname.slice(1)) : null;
+      if (topicPage && existsSync(topicPage)) filePath = topicPage;
+      else if (stories.has(pathname.slice(1))) filePath = stories.get(pathname.slice(1));
+      let st;
+      try {
+        st = statSync(filePath);
+      } catch {
+        st = null;
+      }
+      if (!st || !st.isFile()) {
+        res.writeHead(404, { 'content-type': 'text/plain' }).end('not found');
+        return;
+      }
+      res.writeHead(200, {
+        'content-type': MIME[extname(filePath).toLowerCase()] || 'application/octet-stream',
+        'content-length': st.size,
+        'cache-control': 'no-store',
+      });
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+      createReadStream(filePath).pipe(res);
+    } catch (err) {
+      if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain' }).end(String(err?.message || err));
+      else if (!res.writableEnded) res.end();
     }
-    if (pathname.endsWith('/')) pathname += 'index.html';
-    let filePath = normalize(join(root, pathname));
-    if (filePath !== root && !filePath.startsWith(root + sep)) {
-      res.writeHead(403).end();
-      return;
-    }
-    const topicPage = pagesDir && /^\/[^/]+\.html$/.test(pathname) ? join(pagesDir, pathname.slice(1)) : null;
-    if (topicPage && existsSync(topicPage)) filePath = topicPage;
-    else if (stories.has(pathname.slice(1))) filePath = stories.get(pathname.slice(1));
-    let st;
-    try {
-      st = statSync(filePath);
-    } catch {
-      st = null;
-    }
-    if (!st || !st.isFile()) {
-      res.writeHead(404, { 'content-type': 'text/plain' }).end('not found');
-      return;
-    }
-    res.writeHead(200, {
-      'content-type': MIME[extname(filePath).toLowerCase()] || 'application/octet-stream',
-      'content-length': st.size,
-      'cache-control': 'no-store',
-    });
-    if (req.method === 'HEAD') {
-      res.end();
-      return;
-    }
-    createReadStream(filePath).pipe(res);
   });
   return new Promise((resolvePromise, reject) => {
     server.once('error', reject);
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
+    server.listen(port, host, () => {
+      const addr = server.address();
       resolvePromise({
-        origin: `http://127.0.0.1:${port}`,
+        origin: `http://${host}:${addr.port}`,
+        port: addr.port,
         close: () => new Promise((r) => {
           server.closeAllConnections?.();
           server.close(() => r());

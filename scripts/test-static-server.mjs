@@ -87,6 +87,24 @@ try {
     const css = await get(server.origin, '/css/topic.css');
     check('site story', (await get(server.origin, '/stories/waves.html')).body === 'built waves');
     check('site shared file', css.status === 200 && css.body === 'site css', JSON.stringify(css));
+    check('server exposes numeric port', Number.isInteger(server.port) && server.port > 0, String(server.port));
+  } finally {
+    await server.close();
+  }
+
+  // 4. Optional beforeStatic hook intercepts matching routes and falls through otherwise.
+  server = await startStaticServer(site, {
+    beforeStatic(req, res, url) {
+      if (url.pathname !== '/__hook__') return false;
+      res.writeHead(200, { 'content-type': 'text/plain' }).end('from-hook');
+      return true;
+    },
+  });
+  try {
+    const hook = await get(server.origin, '/__hook__');
+    check('beforeStatic handles route', hook.status === 200 && hook.body === 'from-hook', JSON.stringify(hook));
+    const fallthrough = await get(server.origin, '/galois.html');
+    check('beforeStatic falls through to static', fallthrough.status === 200 && fallthrough.body === 'built galois', JSON.stringify(fallthrough));
   } finally {
     await server.close();
   }
