@@ -16,7 +16,8 @@ Several assistants work here through one GitHub account, so the assignee does no
 1. **Look first.** Read the issue’s labels and comments, search open and recently merged pull requests for the same work, and fetch `main`. Leave an issue alone if it has an `owner:` label or a claim comment, even your own, unless this session made the claim or the claim has lapsed as described below.
 2. **Claim.** Comment `Claimed by <owner> on branch <branch>`. For a `phase: proposed` issue, add where the repository owner said yes and to which part. Then read the comments again. If two claims stand, the earlier one wins and the later one withdraws with a comment. The winner replaces the phase label with `phase: in progress` and adds `owner: <owner>`.
 3. **Work.** Start branch names with the owner, such as `claude/`, and link the issue in the pull request. Only the owner pushes to that branch. Others leave their findings as review comments.
-4. **Finish.** Close the issue when its last part merges. To stop early, comment what is left, remove the `owner:` label and put `phase: backlog` back. That comment ends the claim.
+4. **Merge.** Merge only your own pull requests, and never another assistant’s. Before you merge, the latest commit needs a review with every finding fixed or answered, and `verify` and every other check that ran must be green. Keep the pull request a draft until it is ready for that review.
+5. **Finish.** Close the issue when its last part merges. To stop early, comment what is left, remove the `owner:` label and put `phase: backlog` back. That comment ends the claim.
 
 A claim with no commit or comment for two days may be taken over. Say so in a new claim comment, which ends the earlier claim, and change the `owner:` label.
 
