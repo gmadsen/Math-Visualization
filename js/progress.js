@@ -304,12 +304,42 @@
   }
 
   if(typeof document !== 'undefined'){
-    const autoMigrate = () => {
-      const m = global.__MVConcepts && global.__MVConcepts.migrations;
-      if(m) applyMigrations(m);
+    const applyForCurrentConcepts = (concepts, runFragmentNow) => {
+      const m = concepts && concepts.migrations;
+      if(!m || typeof m !== 'object') return;
+      if(m.concepts) migrateKeys(m.concepts);
+      if(runFragmentNow && m.fragments) applyMigrations({ fragments: m.fragments });
     };
-    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoMigrate);
-    else autoMigrate();
+    const autoMigrate = () => applyForCurrentConcepts(global.__MVConcepts, true);
+
+    // Hook window.__MVConcepts assignment so migrations run immediately when
+    // concepts/bundle.js or concepts/pages/*.js executes — whether loaded
+    // synchronously, via <script defer> during readyState === 'interactive'
+    // (e.g. topics.html), or injected dynamically after load (e.g. index.html).
+    let conceptsValue = global.__MVConcepts;
+    try {
+      const desc = Object.getOwnPropertyDescriptor(global, '__MVConcepts');
+      if(!desc || desc.configurable){
+        Object.defineProperty(global, '__MVConcepts', {
+          configurable: true,
+          enumerable: true,
+          get(){ return conceptsValue; },
+          set(v){
+            conceptsValue = v;
+            applyForCurrentConcepts(v, document.readyState !== 'loading');
+          },
+        });
+      }
+    } catch(_) {
+      // Non-configurable global in a restricted host; DOMContentLoaded/hashchange still run.
+    }
+
+    if(conceptsValue && conceptsValue.migrations){
+      applyForCurrentConcepts(conceptsValue, document.readyState !== 'loading');
+    }
+    if(document.readyState !== 'complete'){
+      document.addEventListener('DOMContentLoaded', autoMigrate, { once: true });
+    }
     if(typeof global.addEventListener === 'function'){
       global.addEventListener('hashchange', autoMigrate);
     }

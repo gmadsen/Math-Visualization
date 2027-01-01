@@ -381,6 +381,7 @@
     loadScript('./concepts/bundle.js', function(){
       var data = window.__MVConcepts;
       if(!data || !data.topics) return;
+      if(data.migrations && data.migrations.concepts) mastered = P.masteredSet('v1');
       var steps = MVHomeCore.nextSteps(data.topics, function(id){ return mastered.has(id); }, 3);
       if(!steps.length) return;
       var ul = document.querySelector('#continue .steps');

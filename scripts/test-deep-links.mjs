@@ -197,7 +197,7 @@ test('validateDeepLinks catches broken pages, broken fragments, bad section redi
   }
 });
 
-test('build-concepts-bundle emits migrations into bundle.js and pages/*.js and js/progress.js applies them on load and hashchange', async () => {
+test('build-concepts-bundle emits migrations (including story legacyFile redirects) and js/progress.js auto-migrates on late bundle load and hashchange', async () => {
   const { execFileSync } = await import('node:child_process');
   const { readFileSync } = await import('node:fs');
   const { JSDOM } = await import('jsdom');
@@ -209,6 +209,7 @@ test('build-concepts-bundle emits migrations into bundle.js and pages/*.js and j
       fragments: {
         'alpha.html#old-intro': '#intro',
         'old-alpha.html#legacy-sec': 'alpha.html#details',
+        'capstone-arc-story.html#old-s1': 'stories/arc.html#s1',
       },
       concepts: { 'alpha-v0': 'alpha-core' },
     }));
@@ -220,6 +221,7 @@ test('build-concepts-bundle emits migrations into bundle.js and pages/*.js and j
     });
     const bundleCode = readFileSync(join(dir, 'concepts', 'bundle.js'), 'utf8');
     const pageCode = readFileSync(join(dir, 'concepts', 'pages', 'alpha.js'), 'utf8');
+    const storyPageCode = readFileSync(join(dir, 'concepts', 'pages', 'story-arc.js'), 'utf8');
     const progressCode = readFileSync(join(repoRoot, 'js', 'progress.js'), 'utf8');
 
     const bundleWin = {};
@@ -227,26 +229,38 @@ test('build-concepts-bundle emits migrations into bundle.js and pages/*.js and j
     assert.deepEqual(bundleWin.__MVConcepts.migrations.concepts, { 'alpha-v0': 'alpha-core' });
     assert.equal(bundleWin.__MVConcepts.migrations.fragments['alpha.html#old-intro'], '#intro');
     assert.equal(bundleWin.__MVConcepts.migrations.fragments['alpha.html#legacy-sec'], 'alpha.html#details');
+    // Story legacyFile redirects must expand onto the canonical story page key
+    assert.equal(bundleWin.__MVConcepts.migrations.fragments['stories/arc.html#old-s1'], 'stories/arc.html#s1');
 
+    const storyWin = {};
+    new Function('window', storyPageCode)(storyWin);
+    assert.equal(storyWin.__MVConcepts.migrations.fragments['stories/arc.html#old-s1'], 'stories/arc.html#s1');
+
+    // Simulate deferred/late bundle load (e.g. topics.html where readyState is
+    // 'interactive' or index.html where bundle.js is injected after load):
+    // wait until DOM is ready, load progress.js FIRST without __MVConcepts,
+    // then evaluate pageCode later — auto-migration must run immediately on
+    // assignment without any manual applyMigrations() call.
     const dom = new JSDOM(
       '<!doctype html><html data-root="./"><body><section id="intro"></section><section id="details"></section></body></html>',
       { runScripts: 'outside-only', url: 'https://mv.test/alpha.html#old-intro' },
     );
     const { window } = dom;
+    if (window.document.readyState === 'loading') {
+      await new Promise((done) => window.document.addEventListener('DOMContentLoaded', done, { once: true }));
+    }
     window.localStorage.setItem('mvnb.progress.v1', JSON.stringify({ 'alpha-v0': { v1: true, hard: true, at: 42 } }));
     const scrolled = [];
     for (const id of ['intro', 'details']) {
       window.document.getElementById(id).scrollIntoView = () => scrolled.push(id);
     }
     window.eval(progressCode);
+    // Before bundle loads, legacy key is still present
+    assert.equal('alpha-v0' in window.MVProgress.load(), true);
+    // Bundle loads later (as deferred or dynamically injected script)
     window.eval(pageCode);
-    if (window.document.readyState === 'loading') {
-      await new Promise((done) => window.document.addEventListener('DOMContentLoaded', done, { once: true }));
-    } else {
-      window.MVProgress.applyMigrations(window.__MVConcepts.migrations);
-    }
 
-    // Initial load migrates both stored concept key and initial legacy hash
+    // Assigning window.__MVConcepts immediately migrates both concept key and initial legacy hash
     assert.equal(window.MVProgress.isMastered('alpha-core', 'hard'), true);
     assert.equal('alpha-v0' in window.MVProgress.load(), false);
     assert.equal(window.location.hash, '#intro');
@@ -258,6 +272,22 @@ test('build-concepts-bundle emits migrations into bundle.js and pages/*.js and j
     assert.equal(window.location.hash, '#details');
     assert.deepEqual(scrolled, ['intro', 'details']);
     window.close();
+
+    // Story page after legacyFile redirect preserving #old-s1 resolves live via story-arc.js
+    const storyDom = new JSDOM(
+      '<!doctype html><html data-root="../"><body><section id="s1"></section></body></html>',
+      { runScripts: 'outside-only', url: 'https://mv.test/stories/arc.html#old-s1' },
+    );
+    if (storyDom.window.document.readyState === 'loading') {
+      await new Promise((done) => storyDom.window.document.addEventListener('DOMContentLoaded', done, { once: true }));
+    }
+    const storyScrolled = [];
+    storyDom.window.document.getElementById('s1').scrollIntoView = () => storyScrolled.push('s1');
+    storyDom.window.eval(progressCode);
+    storyDom.window.eval(storyPageCode);
+    assert.equal(storyDom.window.location.hash, '#s1');
+    assert.deepEqual(storyScrolled, ['s1']);
+    storyDom.window.close();
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
