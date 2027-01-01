@@ -192,8 +192,8 @@ async function main() {
 
       const ids = [...new Set([...Object.keys(staticSnaps), ...Object.keys(liveSnaps)])];
       for (const id of ids) {
-        if (!staticSnaps[id] || !liveSnaps[id]) continue;
-        results.push(compareWidgetFrames(staticSnaps[id], liveSnaps[id], {
+        if (!staticSnaps[id]) continue;
+        results.push(compareWidgetFrames(staticSnaps[id], liveSnaps[id] || null, {
           maxHeightShiftPx: opts.maxHeightShiftPx,
         }));
       }

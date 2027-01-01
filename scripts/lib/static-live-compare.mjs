@@ -120,9 +120,31 @@ export function inspectStaticMarkup(html, slug = '') {
  */
 export function compareWidgetFrames(staticSnap, liveSnap, customThresholds = {}) {
   const t = { ...DEFAULT_THRESHOLDS, ...customThresholds };
-  const slug = liveSnap.slug || staticSnap.slug || '';
-  const widgetId = liveSnap.widgetId || staticSnap.widgetId || '';
+  const slug = (liveSnap && liveSnap.slug) || (staticSnap && staticSnap.slug) || '';
+  const widgetId = (liveSnap && liveSnap.widgetId) || (staticSnap && staticSnap.widgetId) || '';
   const findings = [];
+
+  if (staticSnap && !liveSnap) {
+    const staticLabels = [...new Set((staticSnap.labels || []).map(normalizeLabel).filter(isSubstantiveLabel))];
+    findings.push({
+      slug,
+      widgetId,
+      kind: 'widget-missing-live',
+      detail: 'widget present in static fallback disappeared or lost its id during live initialization',
+    });
+    return {
+      slug,
+      widgetId,
+      findings,
+      metrics: {
+        staticHeight: Math.round(staticSnap.widgetHeight || 0),
+        liveHeight: 0,
+        heightDeltaPx: -Math.round(staticSnap.widgetHeight || 0),
+        staticLabelCount: staticLabels.length,
+        liveLabelCount: 0,
+      },
+    };
+  }
 
   const isFigureModule = Boolean(staticSnap.figure || liveSnap.figure);
 

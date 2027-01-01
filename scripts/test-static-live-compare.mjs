@@ -99,14 +99,19 @@ test('compareWidgetFrames detects missing labels, premature reveals, reveal leak
   assert.ok(kinds3.includes('empty-static-fallback'));
   assert.ok(kinds3.includes('mount-failed'));
 
-  const summary = summarizeStaticLiveReport([r1, r2, r3]);
-  assert.equal(summary.widgetsChecked, 3);
+  // 4. Widget present in static fallback but removed/id-dropped during live init
+  const r4 = compareWidgetFrames(snap({ figureState: 'static' }), null);
+  assert.deepEqual(r4.findings.map((f) => f.kind), ['widget-missing-live']);
+
+  const summary = summarizeStaticLiveReport([r1, r2, r3, r4]);
+  assert.equal(summary.widgetsChecked, 4);
   assert.equal(summary.cleanWidgets, 0);
-  assert.ok(summary.totalFindings >= 7);
+  assert.ok(summary.totalFindings >= 8);
   const md = formatStaticLiveMarkdown(summary);
   assert.match(md, /# Static Fallback vs\. First Live Frame Audit/);
   assert.match(md, /`missing-live-label`/);
   assert.match(md, /`premature-reveal`/);
+  assert.match(md, /`widget-missing-live`/);
 });
 
 test('inspectStaticMarkup catches invalid viewBox and premature static reveals including MVTeach panels', () => {
