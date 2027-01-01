@@ -7,14 +7,12 @@
 // widgets/percolation-grid/index.mjs. What is joined to what, and the picture,
 // are in percolation-grid-scene.mjs.
 
-import { mountAll } from './mount.mjs';
-import { setReadout } from './panels.mjs';
+import { mountAll, setReadout } from './mount.mjs';
+import { wireRovingBoard } from './roving-board.mjs';
 import { GOALS, SLIDER, STARTS, begin, draw as picture, drawn, neighbour, opening, readoutTeX, resampled, slid, toggled } from './percolation-grid-scene.mjs';
 
 /** @typedef {import('./percolation-grid-scene.mjs').Mode} Mode */
 /** @typedef {import('./percolation-grid-scene.mjs').State} State */
-
-const KEYS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 /** The question of a mode the reader answers before the text does. @param {Mode} mode */
 function question(mode) {
@@ -42,42 +40,26 @@ function mount(widget) {
   if (!MVTeach) throw new Error('js/widget-teach.js is not loaded');
   const svg = /** @type {SVGSVGElement} */ (el('board').querySelector('svg')), slider = SLIDER[mode], links = mode === 'build' || mode === 'circuit' || mode === 'dual';
   const shapes = /** @type {SVGGElement} */ (svg.querySelector('.mv-net'));
-  let state = opening(mode), focus = 0;
+  let state = opening(mode);
   /** @type {any} */ let goals = null;
 
+  const board = links
+    ? wireRovingBoard(svg, shapes, {
+      attr: 'link',
+      neighbour: (e, dx, dy) => neighbour(mode, e, dx, dy),
+      onActivate: (e) => change(toggled(state, e)),
+    })
+    : null;
+
   function show() {
-    const had = shapes.contains(document.activeElement);
-    shapes.innerHTML = picture(mode, state, links ? focus : null);
-    if (had) node(focus)?.focus({ preventScroll: true });
+    if (board) board.render((focus) => picture(mode, state, focus), el('reset'));
+    else shapes.innerHTML = picture(mode, state, null);
     if (slider) { el('p').value = String(state.p); el('p-v').textContent = state.p.toFixed(2); }
     setReadout(el('out'), readoutTeX(mode, state));
   }
-  const node = (/** @type {number} */ e) => /** @type {SVGGElement | null} */ (shapes.querySelector(`[data-link="${e}"]`));
   /** @param {State} next */
   function change(next) { state = next; show(); goals?.update(); }
 
-  if (links) {
-    svg.setAttribute('role', 'group');
-    svg.addEventListener('click', (e) => {
-      const hit = /** @type {SVGElement} */ (e.target).closest('[data-link]');
-      if (!hit) return;
-      focus = +(/** @type {SVGGElement} */ (hit).dataset.link ?? 0);
-      change(toggled(state, focus));
-    });
-    svg.addEventListener('keydown', (e) => {
-      const hit = /** @type {SVGElement} */ (e.target).closest('[data-link]'), dir = KEYS[/** @type {keyof typeof KEYS} */ (e.key)];
-      if (!hit) return;
-      if (dir) {
-        node(focus)?.setAttribute('tabindex', '-1');
-        focus = neighbour(mode, focus, dir[0], dir[1]);
-        node(focus)?.setAttribute('tabindex', '0');
-        node(focus)?.focus({ preventScroll: true });
-      } else if (e.key === 'Enter' || e.key === ' ') change(toggled(state, focus));
-      else return;
-      e.preventDefault();
-    });
-    svg.addEventListener('focusin', (e) => { const hit = /** @type {SVGElement} */ (e.target).closest('[data-link]'); if (hit) focus = +(/** @type {SVGGElement} */ (hit).dataset.link ?? 0); });
-  }
   if (slider) el('p').addEventListener('input', () => change(slid(mode, state, +el('p').value)));
   el('sample')?.addEventListener('click', () => change(resampled(mode, state)));
   for (const [part, times] of /** @type {const} */ ([['one', 1], ['many', 50]])) {
