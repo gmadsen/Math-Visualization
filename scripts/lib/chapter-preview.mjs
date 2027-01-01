@@ -685,11 +685,10 @@ export function renderPreviewHtml({
       u.searchParams.set('widths', CONFIG.widths.join(','));
       u.searchParams.set('state', CONFIG.state);
       if (currentAnchor) u.searchParams.set('anchor', currentAnchor);
-      else u.searchParams.delete('anchor');
+      else u.searchParams.set('anchor', '');
       if (CONFIG.mastered.length) u.searchParams.set('mastered', CONFIG.mastered.join(','));
       else u.searchParams.delete('mastered');
-      if (currentGrayscale) u.searchParams.set('grayscale', '1');
-      else u.searchParams.delete('grayscale');
+      u.searchParams.set('grayscale', currentGrayscale ? '1' : '0');
       window.history.replaceState(null, '', u.pathname + u.search);
     } catch (_) {}
   }

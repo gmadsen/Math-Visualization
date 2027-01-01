@@ -294,9 +294,17 @@ test('workbench CSS preserves exact viewport widths and Reset restores keep-mode
     const { window } = keepDom;
     assert.equal(window.localStorage.getItem('mvnb.display'), '{"scale":1.1}');
     assert.equal(window.sessionStorage.getItem('mvnb.tourHandoff'), 'tour-1');
-    // Simulate mid-session mutations (theme change, grayscale toggle, progress overwrite, extra session key).
+    // Simulate mid-session mutations (theme change, grayscale toggle on/off, progress overwrite, extra session key).
     window.document.querySelector('[data-theme-choice="contrast"]').click();
     window.document.getElementById('pv-grayscale').click();
+    assert.equal(new URL(window.location.href).searchParams.get('grayscale'), '1');
+    window.document.getElementById('pv-grayscale').click();
+    assert.equal(new URL(window.location.href).searchParams.get('grayscale'), '0');
+    window.document.getElementById('pv-grayscale').click();
+    window.document.getElementById('pv-anchor').value = '';
+    window.document.getElementById('pv-anchor').dispatchEvent(new window.Event('change'));
+    assert.equal(new URL(window.location.href).searchParams.has('anchor'), true);
+    assert.equal(new URL(window.location.href).searchParams.get('anchor'), '');
     window.localStorage.setItem('mvnb.progress.v1', '{}');
     window.localStorage.removeItem('mvnb.display');
     window.sessionStorage.setItem('mvnb.lucky.last', 'foo');
@@ -308,6 +316,8 @@ test('workbench CSS preserves exact viewport widths and Reset restores keep-mode
     assert.equal(window.sessionStorage.getItem('mvnb.lucky.last'), null);
     assert.equal(window.localStorage.getItem('mvnb.theme'), 'light');
     assert.equal(window.document.body.classList.contains('pv-grayscale'), false);
+    assert.equal(new URL(window.location.href).searchParams.get('grayscale'), '0');
+    assert.equal(new URL(window.location.href).searchParams.get('anchor'), 'c-fields');
   } finally {
     keepDom.window.close();
   }
