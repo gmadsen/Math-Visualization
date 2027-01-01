@@ -328,6 +328,57 @@ test('build-concepts-bundle emits migrations (including story legacyFile redirec
   }
 });
 
+test('search.html loads concepts/migrations.json and migrates legacy mastery keys before taking its mastery snapshot', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { JSDOM } = await import('jsdom');
+  const searchHtml = readFileSync(join(repoRoot, 'search.html'), 'utf8');
+  const progressCode = readFileSync(join(repoRoot, 'js', 'progress.js'), 'utf8');
+  const mindmapCoreCode = readFileSync(join(repoRoot, 'js', 'mindmap-core.js'), 'utf8');
+  // Strip external <script src=...> tags so we control exact script execution order in JSDOM
+  const stripped = searchHtml.replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/gi, '');
+  const dom = new JSDOM(stripped, {
+    runScripts: 'dangerously',
+    url: 'https://mv.test/search.html?q=alpha',
+    beforeParse(win) {
+      win.localStorage.setItem('mvnb.progress.v1', JSON.stringify({ 'alpha-v0': { v1: true, at: 50 } }));
+      win.fetch = async (url) => {
+        if (String(url).includes('search-index.json')) {
+          return {
+            ok: true,
+            json: async () => [
+              { type: 'topic', topic: 'alpha', title: 'Alpha Topic', url: 'alpha.html', text: 'alpha' },
+              { type: 'concept', id: 'alpha-core', topic: 'alpha', title: 'Alpha Core', url: 'alpha.html#c1', prereqs: [], text: 'alpha core' },
+              { type: 'concept', id: 'alpha-next', topic: 'alpha', title: 'Alpha Next', url: 'alpha.html#c2', prereqs: ['alpha-core'], text: 'alpha next' },
+            ],
+          };
+        }
+        if (String(url).includes('concepts/migrations.json')) {
+          return {
+            ok: true,
+            json: async () => ({ version: 1, pages: {}, fragments: {}, concepts: { 'alpha-v0': 'alpha-core' } }),
+          };
+        }
+        if (String(url).includes('search-questions.json')) {
+          return { ok: true, json: async () => ({}) };
+        }
+        return { ok: false, status: 404 };
+      };
+      win.eval(mindmapCoreCode);
+      win.eval(progressCode);
+    },
+  });
+  // Allow async load() microtasks to resolve and render ?q=alpha
+  await new Promise((r) => setTimeout(r, 40));
+  const { window } = dom;
+  assert.equal(window.MVProgress.isMastered('alpha-core', 'v1'), true);
+  assert.equal('alpha-v0' in window.MVProgress.load(), false);
+  const text = window.document.getElementById('results').textContent;
+  assert.match(text, /✓ mastered/);
+  assert.match(text, /● ready to learn/);
+  assert.doesNotMatch(text, /\blocked\b/);
+  window.close();
+});
+
 test('real repository has zero broken deep links, fragments, redirects, or invalid migrations', () => {
   const res = validateDeepLinks(repoRoot, { failOnLegacyLinks: true });
   assert.deepEqual(res.errors, [], res.errors.join('\n'));
