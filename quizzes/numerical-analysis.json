@@ -6,34 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In IEEE 754 double precision, machine epsilon $\\varepsilon_M$ is closest to which value?",
+          "q": "Where does cancellation happen?",
           "choices": [
-            "$1.19\\times 10^{-7}$",
-            "$2.22\\times 10^{-16}$",
-            "$1.0\\times 10^{-300}$",
-            "$5.96\\times 10^{-8}$"
+            "When we multiply two large numbers",
+            "When we add two positive numbers",
+            "When we subtract two numbers that are almost equal",
+            "When we take a root"
           ],
-          "answer": 1,
-          "explain": "Doubles use a 52-bit mantissa, so $\\varepsilon_M = 2^{-52}\\approx 2.22\\times 10^{-16}$. Single precision (24-bit) gives $2^{-23}\\approx 1.19\\times 10^{-7}$; the other values are unrelated to the format."
-        },
-        {
-          "type": "mcq",
-          "q": "A problem is ill-conditioned but the algorithm is backward-stable. What can you conclude about the computed result?",
-          "choices": [
-            "It will be accurate to machine precision",
-            "It is the exact solution to a slightly perturbed problem; accuracy depends on the condition number",
-            "It is unusable — backward stability is meaningless without forward stability",
-            "It is exactly the true solution, since the algorithm is stable"
-          ],
-          "answer": 1,
-          "explain": "Backward stability means $\\hat{y}=f(x+\\delta x)$ with $\\delta x$ small. The forward error is then bounded by $\\kappa(\\text{problem})\\cdot \\|\\delta x\\|$: a stable algorithm on an ill-conditioned problem still loses digits, and that's not the algorithm's fault."
+          "answer": 2,
+          "explain": "The equal first digits disappear, and the rounding errors remain."
         },
         {
           "type": "numeric",
-          "q": "If the relative roundoff per operation is $\\varepsilon_M$ and you sum $n=10^6$ floats naively, the worst-case relative error is bounded by approximately $n\\varepsilon_M$. With $\\varepsilon_M=2^{-52}\\approx 2.22\\times 10^{-16}$, what is $n\\varepsilon_M$?",
-          "answer": 2.22e-10,
-          "tol": 1e-11,
-          "explain": "$10^6 \\times 2.22\\times 10^{-16} = 2.22\\times 10^{-10}$. Kahan summation tightens this to $O(\\varepsilon_M)$ regardless of $n$ by carrying a running compensation term."
+          "q": "A machine has $4$ digits. What is its result for $1.234-1.233$?",
+          "answer": 0.001,
+          "tol": 1e-7,
+          "explain": "The subtraction is exact. But only one digit is left."
+        },
+        {
+          "type": "numeric",
+          "q": "The condition number is $10^6$, and we calculate with $16$ digits. About how many correct digits can we expect?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "We lose about $\\log_{10}10^6=6$ digits."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For very small $x$ we want $1-\\cos x$. Which formula is good?",
+          "choices": [
+            "$1-\\cos x$",
+            "$\\cos0-\\cos x$",
+            "$2\\sin^2\\frac x2$",
+            "$(1-\\cos x)\\cdot1$"
+          ],
+          "answer": 2,
+          "explain": "Both are equal, but here no almost equal numbers are subtracted.",
+          "hint": "Avoid the difference of two numbers near $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "A backward stable method gives a bad result. What is the reason?",
+          "choices": [
+            "The problem has a large condition number",
+            "A mistake in the program",
+            "The method is not stable",
+            "The machine has too few digits for any problem"
+          ],
+          "answer": 0,
+          "explain": "The error is about $\\kappa u$.",
+          "hint": "The result is exact for slightly different data."
         }
       ]
     },
@@ -41,40 +64,58 @@
       "title": "Rootfinding",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Newton's method applied to $f(x)=x^2-2$ starting from $x_0=1$. What is $x_2$?",
-          "choices": [
-            "$1.5$",
-            "$1.41666\\ldots$",
-            "$1.41421356\\ldots$",
-            "$2.0$"
-          ],
+          "type": "numeric",
+          "q": "$f(x)=x^2-2$ and $x_0=1$. What is $x_1$ in Newton’s method?",
+          "answer": 1.5,
+          "tol": 0.001,
+          "explain": "$1-\\frac{-1}2$."
+        },
+        {
+          "type": "numeric",
+          "q": "Bisection starts with an interval of length $1$. How long is it after $10$ steps, in thousandths (rounded)?",
           "answer": 1,
-          "explain": "Newton: $x_{n+1}=x_n - (x_n^2-2)/(2x_n) = (x_n+2/x_n)/2$. From $x_0=1$: $x_1=(1+2)/2=1.5$, then $x_2=(1.5+4/3)/2=17/12\\approx 1.41667$. Quadratic convergence — three iterations get you to machine precision."
+          "tol": 0.05,
+          "explain": "$2^{-10}\\approx0.00098$."
         },
         {
           "type": "mcq",
-          "q": "Bisection on $[0,1]$ with tolerance $10^{-6}$ requires roughly how many iterations?",
+          "q": "Newton’s method has an error of about $10^{-4}$ near a simple zero. What do we expect after one more step?",
           "choices": [
-            "$6$",
-            "$10$",
-            "$20$",
-            "$60$"
+            "About $10^{-16}$",
+            "About $10^{-5}$",
+            "About $5\\cdot10^{-5}$",
+            "About $10^{-8}$"
           ],
-          "answer": 2,
-          "explain": "After $n$ steps the interval length is $2^{-n}$. We need $2^{-n}<10^{-6}$, i.e. $n > \\log_2(10^6)\\approx 19.93$, so $n=20$. Bisection's linear convergence with rate $1/2$ means each step buys exactly one bit."
+          "answer": 3,
+          "explain": "The error is squared, up to a constant factor."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f(x)=x^2$ has a double zero at $0$. How does Newton’s method behave?",
+          "choices": [
+            "The error is squared in each step",
+            "The error is halved in each step",
+            "It runs in a circle",
+            "It finds the zero in one step"
+          ],
+          "answer": 1,
+          "explain": "$x-\\frac{x^2}{2x}=\\frac x2$. The theorem needs $f^\\prime(r)\\ne0$.",
+          "hint": "Calculate $x-\\frac{f(x)}{f^\\prime(x)}$."
         },
         {
           "type": "mcq",
-          "q": "What is the order of convergence of the secant method near a simple root?",
+          "q": "Why does a good program keep an interval where the sign changes?",
           "choices": [
-            "Linear ($p=1$)",
-            "Golden ratio ($p=(1+\\sqrt5)/2\\approx 1.618$)",
-            "Quadratic ($p=2$)",
-            "Cubic ($p=3$)"
+            "To save memory",
+            "So that a bad jump cannot leave the zero behind",
+            "To avoid rounding",
+            "Because $f$ has no derivative"
           ],
           "answer": 1,
-          "explain": "The secant error recursion $e_{n+1}\\sim C e_n e_{n-1}$ leads to $p^2 = p+1$, whose positive root is the golden ratio $\\phi=(1+\\sqrt 5)/2\\approx 1.618$. It's slower than Newton's $p=2$ but trades the derivative evaluation for cheaper iterations."
+          "explain": "If the fast step leaves the interval, the program takes a step of bisection.",
+          "hint": "What can go wrong with Newton’s method?"
         }
       ]
     },
@@ -83,34 +124,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Composite trapezoid rule on $n$ panels has error scaling as $h^2$ where $h=(b-a)/n$. If doubling $n$ shrinks the error by what factor?",
-          "answer": 4,
+          "q": "What does Simpson’s rule give for $\\int_0^1x^2\\,dx$ with one piece?",
+          "answer": 0.33333333,
           "tol": 0.001,
-          "explain": "Halving $h$ shrinks $h^2$ by $4$. So each doubling of $n$ buys two bits of accuracy. Simpson's $O(h^4)$ buys four bits per doubling."
+          "explain": "$\\frac16(0+4\\cdot\\frac14+1)=\\frac13$, the exact value."
+        },
+        {
+          "type": "numeric",
+          "q": "The error of the trapezoids is $0.08$ with $10$ pieces, and $f$ is smooth. What do we expect with $20$ pieces?",
+          "answer": 0.02,
+          "tol": 0.0005,
+          "explain": "It becomes about $4$ times smaller."
         },
         {
           "type": "mcq",
-          "q": "Gauss–Legendre quadrature with $n$ nodes integrates polynomials of degree $\\le ?$ exactly.",
+          "q": "What helps against the swings at the ends?",
           "choices": [
-            "$n-1$",
-            "$n$",
-            "$2n-1$",
-            "$2n$"
+            "More points with equal distances",
+            "Fewer digits",
+            "A polynomial of higher degree",
+            "More points near the ends"
           ],
-          "answer": 2,
-          "explain": "Choosing the $n$ nodes as zeros of the $n$-th Legendre polynomial buys an extra $n$ degrees of exactness over a generic $n$-point quadrature, giving exactness up to degree $2n-1$. This is optimal: no $n$-point rule integrates all polynomials of degree $2n$ exactly."
+          "answer": 3,
+          "explain": "The zeros of Chebyshev polynomials are such points."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Up to which degree is Gauss’s rule with $3$ points exact for every polynomial?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$2\\cdot3-1$.",
+          "hint": "There are $3$ points and $3$ weights to choose."
         },
         {
           "type": "mcq",
-          "q": "Simpson's rule is exact for polynomials of degree up to:",
+          "q": "We use $100$ times as many random points. What happens to the error?",
           "choices": [
-            "$1$",
-            "$2$",
-            "$3$",
-            "$4$"
+            "It is about $10$ times smaller",
+            "It is about $100$ times smaller",
+            "It does not change",
+            "It is about $10000$ times smaller"
           ],
-          "answer": 2,
-          "explain": "By construction Simpson's rule integrates parabolas exactly, but a symmetry argument bumps the exactness to cubics: the cubic remainder is odd about the midpoint and integrates to zero. The error term is $-(b-a)h^4 f^{(4)}(\\xi)/180$."
+          "answer": 0,
+          "explain": "It behaves like $\\frac1{\\sqrt N}$.",
+          "hint": "How does $\\frac1{\\sqrt N}$ change?"
         }
       ]
     },
@@ -118,35 +177,58 @@
       "title": "Linear systems",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the condition number of the diagonal matrix with the entries $100$ and $2$?",
+          "answer": 50,
+          "tol": 0.001,
+          "explain": "The largest singular value divided by the smallest."
+        },
+        {
           "type": "mcq",
-          "q": "If $A$ is symmetric positive definite, which factorization is the natural choice and what is its leading cost?",
+          "q": "The residual $b-Ax$ is very small. What do we know?",
           "choices": [
-            "LU at $O(n^3)$",
-            "QR at $O(n^3)$",
-            "Cholesky $A=LL^\\top$ at $\\tfrac12 n^3$ flops",
-            "SVD at $O(n^3)$"
+            "$x$ is very close to the solution",
+            "$\\kappa(A)=1$",
+            "$x$ is exact for a slightly different $b$",
+            "$A$ has no inverse"
           ],
           "answer": 2,
-          "explain": "Cholesky exploits SPD structure to halve LU's cost and avoid pivoting. It also fails fast: a non-positive pivot signals that $A$ is not SPD, useful as a numerical SPD test."
-        },
-        {
-          "type": "numeric",
-          "q": "If $\\kappa(A)=10^8$ and you solve $Ax=b$ in IEEE double precision ($\\varepsilon_M\\approx 10^{-16}$), the relative error in $x$ is bounded by roughly $\\kappa(A)\\varepsilon_M$. Enter this bound (a number).",
-          "answer": 1e-8,
-          "tol": 1e-9,
-          "explain": "$\\kappa(A)\\,\\varepsilon_M = 10^8\\cdot 10^{-16}=10^{-8}$. Rule of thumb: you lose $\\log_{10}\\kappa(A)$ digits of accuracy. Conjugate gradient sees a related but weaker dependence: convergence rate $\\sim (\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)$."
+          "explain": "How close $x$ is to the solution depends on $\\kappa(A)$."
         },
         {
           "type": "mcq",
-          "q": "Conjugate gradient on an SPD system with condition number $\\kappa$ converges in roughly how many iterations to a fixed tolerance?",
+          "q": "When is the crossing point of two lines sensitive?",
           "choices": [
-            "$O(\\kappa)$",
-            "$O(\\sqrt{\\kappa})$",
-            "$O(\\log\\kappa)$",
-            "$O(n)$ regardless of $\\kappa$"
+            "If they are perpendicular",
+            "If they go through the origin",
+            "If they are almost parallel",
+            "Never"
           ],
-          "answer": 1,
-          "explain": "The CG error decays as $((\\sqrt\\kappa-1)/(\\sqrt\\kappa+1))^k$, so reducing the error by a fixed factor needs $O(\\sqrt\\kappa)$ steps. This is exponentially better than Jacobi/Gauss–Seidel's $O(\\kappa)$ — preconditioning is the standard way to shrink $\\kappa$."
+          "answer": 2,
+          "explain": "A small shift then moves the point far."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Elimination takes $1$ second for $1000$ unknowns. About how many seconds for $2000$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "The number of operations grows like $n^3$.",
+          "hint": "How does $n^3$ change if we double $n$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\kappa$ becomes $100$ times smaller by preconditioning. How many steps of conjugate gradients do we need for the same accuracy, if $\\kappa$ is still large?",
+          "choices": [
+            "About $10$ times fewer",
+            "About $100$ times fewer",
+            "About twice as many",
+            "About the same number"
+          ],
+          "answer": 0,
+          "explain": "The number of steps grows like $\\sqrt\\kappa$.",
+          "hint": "For large $\\kappa$ the factor is about $1-\\frac2{\\sqrt\\kappa}$."
         }
       ]
     },
@@ -154,35 +236,53 @@
       "title": "Finite differences and stability",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Which finite difference approximates $f'(x)$ with error $O(h^2)$ rather than $O(h)$?",
-          "choices": [
-            "Forward: $(f(x+h)-f(x))/h$",
-            "Backward: $(f(x)-f(x-h))/h$",
-            "Central: $(f(x+h)-f(x-h))/(2h)$",
-            "Scaled forward: $(f(x+2h)-f(x))/(2h)$"
-          ],
-          "answer": 2,
-          "explain": "Taylor expansion: $f(x\\pm h)=f(x)\\pm h f'(x) + \\tfrac{h^2}{2}f''(x)\\pm\\tfrac{h^3}{6}f'''(x)+\\cdots$. The central difference cancels the $f''$ term, leaving $f'(x)+\\tfrac{h^2}{6}f'''(x)+\\cdots$. The other one-sided differences keep the $f''(x)h/2$ leading error."
+          "type": "numeric",
+          "q": "The grid has the distance $h=0.1$. What is the largest safe time step for the simple method for $u_t=u_{xx}$?",
+          "answer": 0.005,
+          "tol": 0.00001,
+          "explain": "$k\\le\\frac12h^2$."
         },
         {
           "type": "mcq",
-          "q": "An explicit FD scheme for the heat equation $u_t=u_{xx}$ is stable when:",
+          "q": "Which pattern grows first if $\\lambda$ is too large?",
           "choices": [
-            "$\\Delta t\\le \\Delta x$",
-            "$\\Delta t\\le \\tfrac12(\\Delta x)^2$",
-            "$\\Delta t\\le (\\Delta x)^4$",
-            "Always — explicit schemes are unconditionally stable"
+            "A zigzag from place to place",
+            "A constant temperature",
+            "A long wave",
+            "A straight line"
           ],
-          "answer": 1,
-          "explain": "Von Neumann analysis on $u^{n+1}_j=u^n_j + (\\Delta t/\\Delta x^2)(u^n_{j+1}-2u^n_j+u^n_{j-1})$ gives an amplification factor whose modulus stays $\\le 1$ iff $\\Delta t/\\Delta x^2\\le 1/2$. Cross that and tiny errors blow up exponentially. Implicit (Crank–Nicolson) schemes lift the restriction at the cost of a linear solve per step."
+          "answer": 0,
+          "explain": "One step multiplies it by $1-4\\lambda$."
         },
         {
           "type": "numeric",
-          "q": "For the wave equation $u_{tt}=c^2 u_{xx}$ with $c=2$ and $\\Delta x=0.1$, the CFL condition $c\\Delta t/\\Delta x\\le 1$ caps $\\Delta t$. What is the largest stable $\\Delta t$?",
-          "answer": 0.05,
-          "tol": 1e-6,
-          "explain": "$\\Delta t\\le \\Delta x/c = 0.1/2 = 0.05$. The condition encodes that the numerical domain of dependence must contain the analytic one (the cone with slope $1/c$); otherwise information that should reach a node is missed by the stencil."
+          "q": "$\\lambda=\\frac14$, and three neighbours have the temperatures $0$, $1$, $2$. What is the new value in the middle?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$1+\\frac14(0-2+2)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$\\lambda=0.75$. By which factor does one step multiply the zigzag $(-1)^j$?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "$1-4\\cdot0.75$.",
+          "hint": "$u_{j-1}-2u_j+u_{j+1}=-4u_j$."
+        },
+        {
+          "type": "mcq",
+          "q": "Waves have the speed $c=2$ and $h=0.1$. Which time step is allowed?",
+          "choices": [
+            "$k=0.2$",
+            "$k=0.1$",
+            "Each one",
+            "$k=0.04$"
+          ],
+          "answer": 3,
+          "explain": "$ck\\le h$ gives $k\\le0.05$.",
+          "hint": "The wave must not travel further than one place in a step."
         }
       ]
     },
@@ -191,39 +291,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the FEM Galerkin formulation for $-\\Delta u=f$ on $\\Omega$ with $u=0$ on $\\partial\\Omega$, the stiffness matrix entry $K_{ij}$ equals:",
+          "q": "Which functions does the simplest finite element method use in one dimension?",
           "choices": [
-            "$\\int_\\Omega \\varphi_i\\varphi_j$",
-            "$\\int_\\Omega \\nabla\\varphi_i\\cdot\\nabla\\varphi_j$",
-            "$\\int_\\Omega f\\varphi_i\\varphi_j$",
-            "$\\varphi_i(x_j)$"
+            "Polynomials of high degree",
+            "Broken lines",
+            "Functions with jumps",
+            "Waves"
           ],
           "answer": 1,
-          "explain": "Multiply $-\\Delta u=f$ by $\\varphi_j$ and integrate by parts: $\\int\\nabla u\\cdot\\nabla\\varphi_j = \\int f\\varphi_j$. Substituting $u=\\sum c_i\\varphi_i$ produces $K_{ij}=\\int\\nabla\\varphi_i\\cdot\\nabla\\varphi_j$ and the load vector $b_j=\\int f\\varphi_j$. The first option $\\int\\varphi_i\\varphi_j$ is the mass matrix, used for time-dependent problems."
+          "explain": "In two dimensions they become tents over triangles."
         },
         {
           "type": "mcq",
-          "q": "With piecewise-linear hat basis on a mesh of size $h$, Céa's lemma gives the a priori estimate $\\|u-u_h\\|_{H^1}\\le ?$",
+          "q": "Why are most of the integrals $\\int\\varphi_i^\\prime\\varphi_j^\\prime$ zero?",
           "choices": [
-            "$C h^2 \\|u\\|_{H^2}$",
-            "$C h \\|u\\|_{H^2}$",
-            "$C \\|u\\|_{L^2}$",
-            "$C h^{-1} \\|f\\|_{L^2}$"
+            "The functions are constant",
+            "Most of the functions $\\varphi_i$ and $\\varphi_j$ do not overlap",
+            "The energy is small",
+            "$f$ is zero"
           ],
           "answer": 1,
-          "explain": "Céa's lemma + linear interpolation error in $H^1$ gives $\\|u-u_h\\|_{H^1}\\le Ch\\|u\\|_{H^2}$. The $L^2$ estimate is one order better: $\\|u-u_h\\|_{L^2}\\le Ch^2\\|u\\|_{H^2}$ via Aubin–Nitsche duality. Higher-order ($P^k$) elements scale as $h^k$ in $H^1$."
+          "explain": "Only neighbours overlap."
         },
         {
+          "type": "numeric",
+          "q": "$\\varphi_i$ goes from $0$ to $1$ and back to $0$ over two pieces of length $\\frac14$. What is $\\int\\varphi_i^{\\prime2}dx$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "The slopes are $\\pm4$, so $16\\cdot\\frac12$."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "Which property of the FEM stiffness matrix $K$ for $-\\Delta$ with Dirichlet BCs makes conjugate gradient an excellent solver?",
+          "q": "What does the theorem of Céa say?",
           "choices": [
-            "$K$ is dense and unitary",
-            "$K$ is sparse, symmetric, and positive definite",
-            "$K$ is upper triangular",
-            "$K$ has constant entries on diagonals"
+            "$u_h$ is a polynomial",
+            "$u_h=u$",
+            "The energy of $u_h$ is $0$",
+            "$u_h$ is at least as close to $u$ as every other broken line with these corners"
           ],
-          "answer": 1,
-          "explain": "Each $\\varphi_i$ has compact support, so $K_{ij}\\ne 0$ only when supports overlap — sparse. Symmetry is immediate from the symmetric bilinear form. Positivity: $v^\\top K v=\\int|\\nabla(\\sum v_i\\varphi_i)|^2\\ge 0$ with equality only at $v=0$ (Poincaré on $H^1_0$). SPD + sparse is exactly the regime where CG with multigrid preconditioning shines."
+          "answer": 3,
+          "explain": "Here “close” refers to the length $\\|\\cdot\\|_E$.",
+          "hint": "Which triangle has a right angle?"
+        },
+        {
+          "type": "numeric",
+          "q": "We halve the distance of the corners. By which factor does the error of the values of $u_h$ become smaller, if $u$ is smooth?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "It behaves like $h^2$.",
+          "hint": "How does $h^2$ change?"
         }
       ]
     }

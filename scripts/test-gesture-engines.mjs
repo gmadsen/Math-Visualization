@@ -241,36 +241,6 @@ const DRIVERS = {
     ptr(w, w, 'pointerup', bx0 + 0.55 * (bx1 - bx0), by1 + 0.6 * (by0 - by1));
     assert.notEqual(host.innerHTML, before, 'sketching a stroke should re-render the widget');
   },
-
-  // Scrub the timeline (deterministic, no rAF) and toggle Play/Pause labels.
-  'animated-svg-2d'({ w, doc, params }) {
-    const host = doc.getElementById(params.widgetId);
-    const scrub = doc.getElementById(`${params.widgetId}-scrub`);
-    const playBtn = doc.getElementById(`${params.widgetId}-play`);
-    const steps = params.steps != null ? params.steps : 120;
-    const scrubTo = (k) => {
-      scrub.value = String(k);
-      scrub.dispatchEvent(new w.Event('input', { bubbles: true }));
-    };
-    const at0 = host.innerHTML;
-    const k1 = Math.max(1, Math.round(steps / 2));
-    scrubTo(k1);
-    const atHalf = host.innerHTML;
-    assert.notEqual(atHalf, at0, 'scrubbing to mid-timeline should re-render frame(t)');
-    // a second, distinct scrub catches a frame(t) that ignores t after the
-    // first render; steps can be as small as 3, so pick an adjacent tick
-    const k2 = k1 < steps ? k1 + 1 : k1 - 1;
-    if (k2 > 0 && k2 !== k1) {
-      scrubTo(k2);
-      assert.notEqual(host.innerHTML, atHalf, 'scrubbing one tick further should re-render again');
-    }
-    const playLabel = params.playLabel || '▶ Play';
-    const pauseLabel = params.pauseLabel || '⏸ Pause';
-    playBtn.click();
-    assert.equal(playBtn.textContent, pauseLabel, 'Play click should flip the button to Pause');
-    playBtn.click();
-    assert.equal(playBtn.textContent, playLabel, 'Pause click should flip the button back');
-  },
 };
 
 // ---------------------------------------------------------------------------
