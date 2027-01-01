@@ -39,11 +39,11 @@ function makeFixture(mutate = () => {}) {
   return dir;
 }
 
-test('extractElementIds and extractAnchorHrefs ignore comments and scripts', () => {
+test('extractElementIds and extractAnchorHrefs ignore comments, scripts, and data-*-id attributes', () => {
   const html = `
     <!-- <a href="./dead.html#x" id="commented"></a> -->
     <script>const s = '<a href="./fake.html#y" id="in-script"></a>';</script>
-    <section id="real-sec"><a href="./alpha.html#real-sec">Go</a></section>
+    <section id="real-sec"><a data-concept-id="not-an-anchor" data-href="./ignored.html" href="./alpha.html#real-sec">Go</a></section>
   `;
   assert.deepEqual([...extractElementIds(html)], ['real-sec']);
   assert.deepEqual(extractAnchorHrefs(html), ['./alpha.html#real-sec']);
@@ -288,6 +288,24 @@ test('build-concepts-bundle emits migrations (including story legacyFile redirec
     assert.equal(storyDom.window.location.hash, '#s1');
     assert.deepEqual(storyScrolled, ['s1']);
     storyDom.window.close();
+
+    // Cross-page fragment migration must preserve location.search (e.g. ?tour=...&stop=...)
+    const crossDom = new JSDOM(
+      '<!doctype html><html data-root="./"><body></body></html>',
+      { runScripts: 'outside-only', url: 'https://mv.test/alpha.html?tour=foundations&stop=2#moved-elsewhere' },
+    );
+    if (crossDom.window.document.readyState === 'loading') {
+      await new Promise((done) => crossDom.window.document.addEventListener('DOMContentLoaded', done, { once: true }));
+    }
+    const replaced = [];
+    // Stub location.replace on a custom harness call via applyMigrations
+    const loc = { pathname: '/alpha.html', search: '?tour=foundations&stop=2', hash: '#moved-elsewhere', replace: (u) => replaced.push(u) };
+    crossDom.window.eval(progressCode.replace(/location\.replace/g, 'window.__mvReplace').replace(/location\.search/g, 'window.__mvSearch'));
+    crossDom.window.__mvReplace = loc.replace;
+    crossDom.window.__mvSearch = loc.search;
+    crossDom.window.MVProgress.applyMigrations({ fragments: { 'alpha.html#moved-elsewhere': 'beta.html#dest' } });
+    assert.deepEqual(replaced, ['./beta.html?tour=foundations&stop=2#dest']);
+    crossDom.window.close();
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

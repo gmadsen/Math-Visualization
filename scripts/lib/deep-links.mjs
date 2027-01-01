@@ -18,12 +18,15 @@ function stripNonReferenceMarkup(html) {
     .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
 }
 
-/** Extract all id="..." attribute values from an HTML document. */
+/** Extract all standalone id="..." attribute values from HTML opening tags. */
 export function extractElementIds(html) {
   const ids = new Set();
-  for (const m of stripNonReferenceMarkup(html).matchAll(/\bid\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
-    const raw = decodeEntities((m[1] ?? m[2] ?? '').trim());
-    if (raw) ids.add(raw);
+  for (const tag of stripNonReferenceMarkup(html).matchAll(/<[a-z][a-z0-9:-]*\b([^>]*)>/gi)) {
+    const attrs = tag[1];
+    for (const m of attrs.matchAll(/(?:^|\s)id\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+      const raw = decodeEntities((m[1] ?? m[2] ?? '').trim());
+      if (raw) ids.add(raw);
+    }
   }
   return ids;
 }
@@ -31,8 +34,9 @@ export function extractElementIds(html) {
 /** Extract all <a href="..."> values from referenceable HTML markup. */
 export function extractAnchorHrefs(html) {
   const hrefs = [];
-  for (const m of stripNonReferenceMarkup(html).matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
-    hrefs.push(decodeEntities((m[1] ?? m[2] ?? '').trim()));
+  for (const tag of stripNonReferenceMarkup(html).matchAll(/<a\b([^>]*)>/gi)) {
+    const m = tag[1].match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (m) hrefs.push(decodeEntities((m[1] ?? m[2] ?? '').trim()));
   }
   return hrefs;
 }

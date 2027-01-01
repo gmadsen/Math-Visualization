@@ -295,7 +295,7 @@
             }
             if(el && typeof el.scrollIntoView === 'function') el.scrollIntoView();
           } else if(typeof location.replace === 'function'){
-            location.replace(rootAttr + target.page + '#' + encodeURIComponent(target.hash));
+            location.replace(rootAttr + target.page + (location.search || '') + '#' + encodeURIComponent(target.hash));
           }
         }
       }
