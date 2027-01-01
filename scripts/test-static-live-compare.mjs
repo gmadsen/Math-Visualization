@@ -6,13 +6,14 @@ import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { readTopicPage } from './lib/site-files.mjs';
+import { readTopicPage, storySlugs } from './lib/site-files.mjs';
 import {
   compareWidgetFrames,
   formatStaticLiveMarkdown,
   inspectStaticMarkup,
   isSubstantiveLabel,
   normalizeLabel,
+  resolveTargetPath,
   summarizeStaticLiveReport,
 } from './lib/static-live-compare.mjs';
 
@@ -38,13 +39,20 @@ function snap(overrides = {}) {
   };
 }
 
-test('normalizeLabel and isSubstantiveLabel filter bare tick numbers from named labels', () => {
+test('normalizeLabel, isSubstantiveLabel, and resolveTargetPath handle topics and stories', () => {
   assert.equal(normalizeLabel('  f(x) \u2212 1  '), 'f(x) - 1');
   assert.equal(isSubstantiveLabel('f(x)'), true);
   assert.equal(isSubstantiveLabel('π/2'), true);
   assert.equal(isSubstantiveLabel('-2.5'), false);
   assert.equal(isSubstantiveLabel('0'), false);
   assert.equal(isSubstantiveLabel('   '), false);
+
+  const stories = new Set(storySlugs(repoRoot));
+  assert.ok(stories.has('sound-to-wavelets'), 'expected sound-to-wavelets story in repo');
+  assert.equal(resolveTargetPath('sound-to-wavelets', stories), 'stories/sound-to-wavelets.html');
+  assert.equal(resolveTargetPath('stories/sound-to-wavelets', stories), 'stories/sound-to-wavelets.html');
+  assert.equal(resolveTargetPath('real-analysis', stories), 'real-analysis.html');
+  assert.equal(resolveTargetPath('index.html', stories), 'index.html');
 });
 
 test('compareWidgetFrames reports zero findings when static fallback and first live frame agree', () => {

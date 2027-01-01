@@ -18,6 +18,15 @@ export function normalizeLabel(s) {
     .trim();
 }
 
+/** Resolve a CLI topic/story slug (or served path) to its relative served HTML path. */
+export function resolveTargetPath(rawSlug, storySlugSet = new Set()) {
+  const clean = String(rawSlug || '').trim().replace(/^\.\//, '').replace(/\.html$/, '');
+  if (!clean) return '';
+  if (clean.startsWith('stories/')) return `${clean}.html`;
+  if (storySlugSet.has(clean)) return `stories/${clean}.html`;
+  return `${clean}.html`;
+}
+
 /** True for named labels (not bare axis tick numbers or punctuation). */
 export function isSubstantiveLabel(s) {
   const n = normalizeLabel(s);

@@ -11,11 +11,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox } from 'playwright';
 import { blockExternalRequests } from './lib/block-external.mjs';
+import { storySlugs } from './lib/site-files.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 import {
   compareWidgetFrames,
   DEFAULT_THRESHOLDS,
   formatStaticLiveMarkdown,
+  resolveTargetPath,
   summarizeStaticLiveReport,
 } from './lib/static-live-compare.mjs';
 
@@ -174,18 +176,20 @@ async function main() {
     const staticPage = await staticCtx.newPage();
     const livePage = await liveCtx.newPage();
 
+    const storySet = new Set(storySlugs(repoRoot));
     const results = [];
     for (const slug of opts.slugs) {
-      const url = `${server.origin}/${slug}.html`;
+      const relPath = resolveTargetPath(slug, storySet);
+      const url = `${server.origin}/${relPath}`;
       const staticRes = await staticPage.goto(url, { waitUntil: 'load' });
       if (!staticRes || staticRes.status() >= 400) {
-        throw new Error(`failed to load ${slug}.html in static mode (HTTP ${staticRes ? staticRes.status() : 'none'})`);
+        throw new Error(`failed to load ${relPath} in static mode (HTTP ${staticRes ? staticRes.status() : 'none'})`);
       }
       const staticSnaps = await snapshotWidgets(staticPage, slug);
 
       const liveRes = await livePage.goto(url, { waitUntil: 'networkidle' });
       if (!liveRes || liveRes.status() >= 400) {
-        throw new Error(`failed to load ${slug}.html in live mode (HTTP ${liveRes ? liveRes.status() : 'none'})`);
+        throw new Error(`failed to load ${relPath} in live mode (HTTP ${liveRes ? liveRes.status() : 'none'})`);
       }
       await livePage.waitForTimeout(300);
       const liveSnaps = await snapshotWidgets(livePage, slug);
