@@ -206,7 +206,7 @@
 - [Morphisms & fiber products](https://gmadsen.github.io/Math-Visualization/morphisms-fiber-products.html) — base change and families with ramified fibers
 - [Functor of points](https://gmadsen.github.io/Math-Visualization/functor-of-points.html) — solutions in every ring, dual numbers and tangent vectors, representable functors, Yoneda, the projective line over a ring, base change, twists, stacks
 - [Elliptic curves](https://gmadsen.github.io/Math-Visualization/elliptic-curves.html) — Weierstrass cubics, chord–tangent law, $j$-invariant, uniformization
-- [Singular cubics & reduction](https://gmadsen.github.io/Math-Visualization/singular-cubics-reduction.html) — nodal/cuspidal degenerations, Hasse counting
+- [Singular cubics & reduction](https://gmadsen.github.io/Math-Visualization/singular-cubics-reduction.html) — node and cusp, the group on a singular cubic, good and bad primes, split and non-split nodes, the bound of Hasse, minimal equations and the conductor
 - [Algebraic curves: higher genus](https://gmadsen.github.io/Math-Visualization/algebraic-curves-higher-genus.html) — $g \ge 2$, Riemann–Roch, canonical embedding, hyperelliptic, $\mathcal{M}_g$
 - [Sheaf cohomology](https://gmadsen.github.io/Math-Visualization/sheaf-cohomology.html) — Čech cohomology, $H^i(\mathbb{P}^n,\mathcal{O}(d))$, $\mathrm{Pic}(\mathbb{P}^n)=\mathbb{Z}$
 - [Algebraic de Rham cohomology](https://gmadsen.github.io/Math-Visualization/algebraic-de-rham-cohomology.html) — Kähler differentials, $H^*_{dR}$, Hodge filtration, Hodge diamond
