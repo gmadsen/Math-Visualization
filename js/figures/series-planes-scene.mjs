@@ -25,7 +25,7 @@ export const mirror = (g, d, r) => [2 * g - 2 - d, r - d + g - 1];
 /** What the theorems of Riemann–Roch and Clifford say about the pair (d, r), for 0 ≤ d ≤ 2g − 2. @param {number} g @param {number} d @param {number} r */
 export const place = (g, d, r) => (r < d - g ? 'low' : 2 * r > d ? 'high' : 'ok');
 /** The Brill–Noether number, and the sides of its rectangle. @param {number} g @param {number} r @param {number} d */
-export const rho = (g, r, d) => ({ rows: r + 1, columns: Math.max(0, g - d + r), rho: g - (r + 1) * Math.max(0, g - d + r) });
+export const rho = (g, r, d) => ({ rows: r + 1, columns: Math.max(0, g - d + r), rho: g - (r + 1) * (g - d + r) });
 /** The rank of the matrix (s, t; t + c, s + e). @param {number} s @param {number} t @param {number} c @param {number} e */
 export const rank = (s, t, c, e) => (s * (s + e) !== t * (t + c) ? 2 : s || t || t + c || s + e ? 1 : 0);
 /** Hook lengths of a rectangle, and the number of ways to fill it with 1, 2, 3, … so that rows and columns increase. @param {number} a @param {number} b */
@@ -113,7 +113,7 @@ export const FIGURES = {
       const P = fig.plane(152, 140, 1, 142, 126, true); const G = slider(fig, 'cz-h', 5, () => change()), R = slider(fig, 'cz-s', 2, () => change()), D = slider(fig, 'cz-e', 5, () => change()); const change = () => { goals.update(); draw(); }; const X = () => rho(G.v, R.v, D.v);
       function draw() {
         G.show(String(G.v)); R.show(String(R.v)); D.show(String(D.v)); fig.clear(); frame(P, 142, 126); const x = X(), g = G.v, c = x.columns, n = c * x.rows, u = Math.min(34, 250 / Math.max(1, c), 168 / x.rows); let k = 0; for (const j of range(0, c - 1)) for (const i of range(0, x.rows - 1)) { k += 1; const on = k <= g; P.path(corners((j - c / 2) * u, 112 - x.rows * u + i * u, u - 2, u - 2), { close: 1, fill: on ? wash('blue', 45) : 'none', stroke: paint(on ? 'blue' : 'pink'), 'stroke-width': 1.8 }); } const more = Math.max(0, g - n); for (const i of range(0, more - 1)) P.dot([(i - (more - 1) / 2) * 20, -92], 7, paint('yellow'));
-        const l = lines(fig, 312), p = x.rho; l(48, `rows r + 1: ${x.rows}`, START); l(70, `columns g − d + r: ${c}`, START); l(104, `ρ = ${g} − ${n} = ${neg(p)}`, bold(p < 0 ? 'pink' : p ? 'yellow' : 'green')); l(138, c === 0 ? 'every L of this degree works' : p < 0 ? 'not on a general curve' : 'on every curve', BOLD);
+        const l = lines(fig, 312), p = x.rho; l(48, `rows r + 1: ${x.rows}`, START); const b = g - D.v + R.v; l(70, `columns g − d + r: ${neg(b)}`, START); l(104, b < 0 ? 'negative: no rectangle' : `ρ = ${g} − ${n} = ${neg(p)}`, b < 0 ? START : bold(p < 0 ? 'pink' : p ? 'yellow' : 'green')); l(138, c === 0 ? 'every L of this degree works' : p < 0 ? 'not on a general curve' : 'on every curve', BOLD);
       }
       const start = () => { G.v = 5; R.v = 2; D.v = 5; };
       const goals = fig.goals({
@@ -142,7 +142,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [S.v, T.v, C.v, E.v],
         targets: [
-          { goal: 'Find a matrix of rank $1$ with $c\\ne e$.', setup: start, check: () => (C.v === E.v ? 'take $c\\ne e$.' : k() === 1 || `the rank is $${k()}$.`), why: 'For example $s=t=0$: the first row is $0$. The matrices of rank $1$ form a curve, so one condition less than the dimension of the plane.' },
+          { goal: 'Find a matrix of rank $1$ with $c\\ne e$.', setup: start, check: () => (C.v === E.v ? 'take $c\\ne e$.' : k() === 1 || `the rank is $${k()}$.`), why: 'For example $s=t=0$: the first row is $0$. The matrices of rank $1$ form a curve, so one condition makes the dimension smaller by one.' },
           { goal: 'Get the rank $0$.', setup: start, check: () => (k() === 0 || `the rank is $${k()}$.`), why: 'All four numbers must be $0$: $s=t=0$ and $c=e=0$. Four conditions are too many for the two numbers $s$ and $t$. So this happens only for a special choice of $c$ and $e$.' },
           { goal: 'Take $c=1$, and get the rank $0$.', setup: start, impossible: true, check: () => (C.v !== 1 ? 'take $c=1$.' : `the rank is $${k()}$.`), why: 'Then $t$ and $t+1$ are not both $0$.' },
         ],
