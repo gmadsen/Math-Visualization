@@ -5,49 +5,58 @@
       "title": "Strongly continuous (C₀) semigroups",
       "questions": [
         {
+          "type": "numeric",
+          "q": "For a semigroup on numbers, $T(1)x=3x$. What is $T(2)1$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$T(2)=T(1)T(1)$."
+        },
+        {
           "type": "mcq",
-          "q": "Which of the following is NOT one of the three defining axioms of a C₀ semigroup $\\{T(t)\\}_{t\\ge 0}$ on a Banach space $X$?",
+          "q": "Which rule multiplies a state by a factor and is a semigroup?",
           "choices": [
-            "$T(0) = I$ — identity at zero time.",
-            "$T(s+t) = T(s)\\,T(t)$ for all $s,t\\ge 0$ — semigroup law.",
-            "$t\\mapsto T(t)x$ is continuous in $t$ for every $x\\in X$ — strong continuity.",
-            "$\\|T(t)-T(s)\\|_{B(X)}\\to 0$ as $t\\to s$ — uniform (norm) continuity."
+            "$T(t)=1-t$",
+            "$T(t)=e^{-t^2}$",
+            "$T(t)=2^{-t}$",
+            "$T(t)=\\frac1{1+t}$"
           ],
-          "answer": 3,
-          "hint": "Three of these are the explicit C₀ axioms; one is a continuity statement set in a different topology on $B(X)$ from the one the strong-continuity axiom uses. Sort the four by which topology each statement lives in.",
-          "explain": "The C₀ axiom is STRONG continuity (pointwise in $x$), not norm continuity. Norm continuity is far stronger and forces the generator $A$ to be bounded — it would exclude $A=\\Delta$, $A=d/dx$, and essentially every PDE-relevant generator. The three correct axioms are the identity at $t=0$, the semigroup law and strong continuity; norm continuity gives a different (much smaller) class called uniformly continuous semigroups."
+          "answer": 2,
+          "explain": "$2^{-s}\\cdot2^{-t}=2^{-(s+t)}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the second condition of the definition say?",
+          "choices": [
+            "$T(t)x$ is close to $x$ for small $t$, for each state $x$",
+            "$\\|T(t)-1\\|$ is small for small $t$",
+            "$T(t)x$ goes to $0$",
+            "$T(t)$ has an inverse"
+          ],
+          "answer": 0,
+          "explain": "It looks at one state at a time."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The shift to the right by $t$ on functions on the line: what is $\\|T(t)-1\\|$ for small $t\\gt0$?",
+          "choices": [
+            "$2$",
+            "$0$",
+            "About $t$",
+            "Infinite"
+          ],
+          "answer": 0,
+          "explain": "Fast oscillations can be turned almost into their negative.",
+          "hint": "Which functions change most under a small shift?"
         },
         {
           "type": "numeric",
-          "q": "The heat semigroup $T(t) = e^{t\\Delta}$ on $L^2(\\mathbb{R}^n)$ has growth bound $M e^{\\omega t}$ with the smallest admissible constants $M$ and $\\omega$. What is $\\omega$?",
-          "answer": 0,
-          "tol": 1e-9,
-          "hint": "In Fourier, $T(t)$ acts as multiplication on $\\hat f$ by a real-exponential factor depending on $|\\xi|$. Plancherel turns the $L^2$ ratio into a sup over that multiplier's modulus.",
-          "explain": "By Plancherel, $\\|T(t)f\\|_{L^2}^2 = \\int |e^{-t|\\xi|^2}\\hat f(\\xi)|^2 d\\xi \\le \\int|\\hat f|^2 = \\|f\\|^2$, so $\\|T(t)\\|\\le 1$ with equality at $t=0$. The growth bound $\\|T(t)\\|\\le 1\\cdot e^{0\\cdot t}$ is sharp: $M=1$, $\\omega=0$. The semigroup is a contraction; the answer is $\\omega = 0$."
-        },
-        {
-          "type": "matching",
-          "q": "Match each PDE solution operator on the left to the structural property it has on the right.",
-          "left": [
-            "Heat semigroup $T(t)=e^{t\\Delta}$ on $L^2(\\mathbb{R}^n)$",
-            "Schrödinger group $T(t)=e^{-it\\Delta}$ on $L^2(\\mathbb{R}^n)$",
-            "Wave-equation propagator on the energy space $H^1\\times L^2$",
-            "Operator $T(t)=e^{tA}$ where $A\\in B(X)$ is bounded"
-          ],
-          "right": [
-            "C₀-group of isometries on the energy norm; energy is conserved.",
-            "Uniformly continuous semigroup: $\\|T(t)-T(s)\\|\\to 0$ as $t\\to s$.",
-            "Contraction $C_0$-semigroup: $\\|T(t)\\|\\le 1$, defined only for $t\\ge 0$.",
-            "Unitary $C_0$-group: $\\|T(t)f\\|_{L^2}=\\|f\\|_{L^2}$ exactly, for all $t\\in\\mathbb{R}$."
-          ],
-          "answer": [
-            2,
-            3,
-            0,
-            1
-          ],
-          "hint": "Pick one concrete test function (say a Schwartz Gaussian) and ask, for each operator on the left, what each right-hand structural property would predict about its image — preservation of one norm, smoothing, reversibility, or norm-continuity in $t$.",
-          "explain": "Heat is a parabolic contraction, irreversible. Schrödinger preserves $L^2$ exactly (Plancherel + unitary multiplier), defined for all $t$. Wave conserves energy ($\\frac{1}{2}\\|\\nabla u\\|^2+\\frac{1}{2}\\|u_t\\|^2$), reversible. Bounded $A$ ⇒ $e^{tA}$ converges in operator norm, giving uniform continuity. Differentiating these four families is exactly the classification project of semigroup theory."
+          "q": "For heat on the ring, the wave with the frequency $2$ has half of its height left after some time. Which part of its height does the wave with the frequency $4$ have then?",
+          "answer": 0.0625,
+          "tol": 0.0006,
+          "explain": "The factor is $e^{-16t}=(e^{-4t})^4=\\frac1{16}$.",
+          "hint": "Compare $4^2$ with $2^2$."
         }
       ]
     },
@@ -56,57 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a C₀ semigroup $T(t)$ with generator $A$ on $X$, which statement about $D(A)$ is correct?",
+          "q": "What is the generator of the shift to the left, $T(t)f(x)=f(x+t)$?",
           "choices": [
-            "$D(A) = X$ always — every $x\\in X$ has a strong limit of the difference quotient.",
-            "$D(A)$ is a dense linear subspace of $X$, and $A$ is closed but in general unbounded.",
-            "$D(A)$ is a finite-dimensional subspace.",
-            "$D(A)$ is closed in $X$, and $A$ is bounded on it."
+            "$f\\mapsto f^{\\prime\\prime}$",
+            "$f\\mapsto xf$",
+            "$f\\mapsto-f$",
+            "$f\\mapsto f^\\prime$"
+          ],
+          "answer": 3,
+          "explain": "$\\frac{f(x+h)-f(x)}h\\to f^\\prime(x)$."
+        },
+        {
+          "type": "numeric",
+          "q": "A semigroup on numbers is $T(t)=e^{-5t}$. What is its generator, as a number?",
+          "answer": -5,
+          "tol": 0.001,
+          "explain": "The derivative at $t=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Is the domain of the generator always the whole space?",
+          "choices": [
+            "Yes",
+            "No, but it is dense",
+            "Only for groups",
+            "No, it may be $0$ only"
           ],
           "answer": 1,
-          "hint": "Try $A=d/dx$ on $L^2$ and a non-Sobolev test datum: does the difference quotient converge in $X$? Then use the closed-graph theorem to rule out one of the four options that would force $A$ bounded.",
-          "explain": "$D(A)$ is dense in $X$ (the time-averaged orbit $\\frac{1}{t}\\int_0^t T(s)x\\,ds$ approximates $x$ and lies in $D(A)$), but it is generally a proper subspace because $A$ is unbounded. $A$ is closed but not bounded on $D(A)$. $D(A)=X$ fails when $A$ is unbounded, e.g. $A=d/dx$ has $D(A)=W^{1,2}\\subsetneq L^2$. A finite-dimensional $D(A)$ fails, because $D(A)$ is dense. Closure of $D(A)$ would force $A$ bounded by closed-graph."
-        },
+          "explain": "A jump does not belong to the domain of $\\frac d{dx}$, but it is a limit of functions that do."
+        }
+      ],
+      "hard": [
         {
-          "type": "multi-select",
-          "q": "Select all true statements about the differentiation identity $\\frac{d}{dt}T(t)x = AT(t)x = T(t)Ax$.",
+          "type": "mcq",
+          "q": "Which function on a ring lies in the domain of $\\frac{d^2}{dx^2}$ in $L^2$?",
           "choices": [
-            "It holds for $x\\in D(A)$ and $t\\ge 0$, with both products well-defined.",
-            "$T(t)$ maps $D(A)$ into $D(A)$ — orbits starting in the domain stay in the domain.",
-            "It holds for every $x\\in X$ — the orbit of any initial datum is differentiable in $t$.",
-            "If $x\\in D(A)$, then $u(t) = T(t)x$ is a classical $C^1$ solution of the abstract Cauchy problem $u' = Au$, $u(0) = x$."
+            "One whose first derivative is a tent",
+            "A tent",
+            "A jump",
+            "All three"
           ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "hint": "Mild solutions exist for any initial datum but classical (differentiable) solutions need more regularity. Which option conflates the two regimes?",
-          "explain": "The statements about $x\\in D(A)$ are the textbook content. The equation does not hold for every $x\\in X$: orbits starting outside $D(A)$ are continuous but generally not differentiable. The whole point of $D(A)$ is to record exactly the initial data for which the equation $u'=Au$ holds in the strong sense. Mild solutions $u(t)=T(t)u_0$ exist for any $u_0\\in X$, but classical solutions need $u_0\\in D(A)$."
+          "answer": 0,
+          "explain": "Its second derivative has jumps, but lies in $L^2$.",
+          "hint": "The second derivative must be a function in $L^2$."
         },
         {
-          "type": "matching",
-          "q": "Match each $C_0$-semigroup on the left to its generator (and domain) on the right.",
-          "left": [
-            "Heat semigroup $T(t)=e^{t\\Delta}$ on $L^2(\\mathbb{R}^n)$",
-            "Translation semigroup $T(t)f(x)=f(x+t)$ on $L^p(\\mathbb{R})$, $1\\le p<\\infty$",
-            "Multiplication semigroup $T(t)f(x)=e^{t\\,m(x)}f(x)$ on $L^2$ for a bounded measurable $m$",
-            "Uniformly continuous semigroup $T(t)=e^{tA}$ for $A\\in B(X)$"
+          "type": "mcq",
+          "q": "Two semigroups have the same generator with the same domain. What follows?",
+          "choices": [
+            "They agree only for small $t$",
+            "They agree only on the domain",
+            "Nothing",
+            "They are equal"
           ],
-          "right": [
-            "$Af = m\\cdot f$ with $D(A) = L^2$ (the operator is bounded)",
-            "$Af = A f$ with $D(A) = X$ (same bounded operator, full domain)",
-            "$Af = \\Delta f$ with $D(A) = H^2(\\mathbb{R}^n)$",
-            "$Af = f'$ with $D(A) = W^{1,p}(\\mathbb{R})$"
-          ],
-          "answer": [
-            2,
-            3,
-            0,
-            1
-          ],
-          "hint": "For each operator on the left, ask: what regularity must $f$ have so that the natural symbolic action of $A$ on $f$ produces something back in the same space?",
-          "explain": "Δ has its natural Sobolev domain $H^2$. Derivative on $L^p$ has domain $W^{1,p}$. Multiplication by a bounded function is itself a bounded operator with $D(A)=L^2$. Bounded $A$ means $D(A)=X$ trivially. The pattern: $D(A)$ is the natural Sobolev/regularity space the differential operator $A$ requires to land back in $X$."
+          "answer": 3,
+          "explain": "They agree on the domain, and this is dense.",
+          "hint": "Look at the second proof in the section."
         }
       ]
     },
@@ -114,50 +128,58 @@
       "title": "The Hille–Yosida theorem",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Heat, one step backward with $h=1$: by which factor is the wave with the frequency $3$ multiplied?",
+          "answer": 0.1,
+          "tol": 0.001,
+          "explain": "$\\frac1{1+9}$."
+        },
+        {
           "type": "mcq",
-          "q": "Hille–Yosida (contraction case): $A$ generates a $C_0$-semigroup $T(t)$ with $\\|T(t)\\|\\le 1$ iff $A$ is closed, densely defined, and:",
+          "q": "What does the condition $\\|(\\lambda-A)^{-1}\\|\\le\\frac1\\lambda$ mean for $h=\\frac1\\lambda$?",
           "choices": [
-            "$A$ is bounded with $\\|A\\|\\le 1$.",
-            "Every $\\lambda > 0$ lies in $\\rho(A)$ with $\\|(\\lambda-A)^{-1}\\| \\le 1/\\lambda$.",
-            "$A = A^*$ (self-adjoint) with negative spectrum.",
-            "$A$ has compact resolvent."
+            "$A$ is bounded",
+            "A step backward of the length $h$ makes no state larger",
+            "A step forward of the length $h$ makes no state larger",
+            "The semigroup is a group"
           ],
           "answer": 1,
-          "hint": "Hille–Yosida sits between two extremes: bounded $A$ (far too restrictive) and self-adjointness with negative spectrum (sufficient but not necessary). The actual hypothesis is a single estimate that the closed-graph theorem can verify directly from $A$.",
-          "explain": "The resolvent estimate $\\|(\\lambda-A)^{-1}\\|\\le 1/\\lambda$ for every $\\lambda>0$ is the analytic content of Hille–Yosida in the contraction case. In the scalar case $A=a\\in\\mathbb{R}$, the bound says $1/(\\lambda-a)\\le 1/\\lambda$ for $\\lambda>0$, i.e. $a\\le 0$ — exactly when $e^{ta}\\le 1$. Asking for a bounded $A$ excludes Δ. Self-adjointness is sufficient when spectrum is in $(-\\infty,0]$ but not necessary (translation isn't self-adjoint yet generates a contraction group). Compact resolvent is unrelated to contraction."
+          "explain": "$(1-hA)^{-1}=\\lambda(\\lambda-A)^{-1}$."
         },
         {
-          "type": "ordering",
-          "q": "Order the conceptual steps of constructing the semigroup from the generator via the Yosida approximation.",
-          "items": [
-            "Take the strong limit $T(t)x = \\lim_n T_n(t) x$ for $x\\in D(A)$, then extend by density to $X$.",
-            "Verify the resolvent estimate $\\|n(n-A)^{-1}\\|\\le 1$, ensuring $A_n$ is bounded uniformly.",
-            "Form the bounded approximant $A_n = nA(n-A)^{-1} = n^2(n-A)^{-1} - nI$.",
-            "Show $A_n x \\to A x$ for $x\\in D(A)$ as $n\\to\\infty$.",
-            "Define $T_n(t) = e^{tA_n} = \\sum_{k\\ge 0}(tA_n)^k/k!$ as a uniformly continuous semigroup."
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            4,
-            0
-          ],
-          "hint": "Each step has a precondition that must already be true. Pick any two steps and ask: which one assumes the other has already happened? E.g. defining $T_n=e^{tA_n}$ presumes $A_n$ is already constructed and bounded.",
-          "explain": "(1) Resolvent bound: this is the input from Hille–Yosida hypothesis. (2) Form $A_n$: bounded by construction once the resolvent is bounded. (3) Strong convergence $A_n\\to A$ on $D(A)$: justifies treating $A_n$ as an approximation. (4) Define $T_n=e^{tA_n}$: only legal because $A_n$ is bounded (series converges in operator norm). (5) Take the strong limit: gives $T(t)$. Skipping (1) leaves $A_n$ undefined; skipping (3) leaves the approximation unjustified; etc."
-        },
+          "type": "numeric",
+          "q": "Heat, steps forward with $h=\\frac1{10}$: by which factor is the wave with the frequency $5$ multiplied in one step?",
+          "answer": -1.5,
+          "tol": 0.001,
+          "explain": "$1-\\frac{25}{10}$. After many steps it is enormous."
+        }
+      ],
+      "hard": [
         {
-          "type": "spot-the-error",
-          "q": "Find the error in this attempted use of Hille–Yosida: \"To check that $A = +I$ (the identity operator) generates a $C_0$-semigroup of contractions on $X$, I observe: $A$ is bounded (so closed and densely defined), and for $\\lambda > 0$ the resolvent is $(\\lambda - I)^{-1} = (\\lambda-1)^{-1}I$, with norm $1/|\\lambda-1|$. Since $1/|\\lambda-1| \\to 0$ as $\\lambda\\to\\infty$, the resolvent is bounded for large $\\lambda$. By Hille–Yosida, $A$ generates a contraction semigroup.\"",
-          "steps": [
-            "$A = I$ is bounded, hence closed and densely defined.",
-            "For $\\lambda > 0$, $(\\lambda - I)^{-1} = (\\lambda-1)^{-1}I$ with norm $1/|\\lambda-1|$.",
-            "$1/|\\lambda-1|\\to 0$ as $\\lambda\\to\\infty$, so the resolvent is bounded for large $\\lambda$.",
-            "By Hille–Yosida, $A$ generates a contraction semigroup."
+          "type": "mcq",
+          "q": "$A$ multiplies each state by $+1$. Is it the generator of a contraction semigroup?",
+          "choices": [
+            "Yes, since it is bounded",
+            "Yes, since it is closed",
+            "No, it generates no semigroup",
+            "No, $T(t)=e^t$ makes states larger"
           ],
           "answer": 3,
-          "hint": "Restate Hille–Yosida from memory before re-reading the proof. The estimate carries a quantifier on $\\lambda$; check that the proof uses that exact quantifier and not a relaxed one.",
-          "explain": "Step 4 is wrong (and the test the proof claims to perform is the wrong test). Hille–Yosida demands $\\|(\\lambda-A)^{-1}\\|\\le 1/\\lambda$ for EVERY $\\lambda>0$, not just for $\\lambda$ large. At $\\lambda=2$, $1/|\\lambda-1|=1$ but the required bound is $1/\\lambda=0.5$ — the estimate fails. And indeed $A=I$ generates $e^{tI}=e^t I$, with $\\|e^{tI}\\|=e^t>1$, so it is NOT a contraction semigroup. The error is taking 'eventually small' as a substitute for 'pointwise bounded by $1/\\lambda$'."
+          "explain": "$\\lambda-1$ has no inverse for $\\lambda=1$.",
+          "hint": "What is $T(t)$?"
+        },
+        {
+          "type": "mcq",
+          "q": "In a Hilbert space, $\\operatorname{Re}\\langle Ax,x\\rangle\\le0$ for all $x\\in D(A)$. What does this say about $u^\\prime=Au$?",
+          "choices": [
+            "The norm of $u$ does not grow",
+            "The solution is smooth",
+            "The solution is constant",
+            "The solution exists for each start"
+          ],
+          "answer": 0,
+          "explain": "The derivative of $\\|u\\|^2$ is $2\\operatorname{Re}\\langle Au,u\\rangle$.",
+          "hint": "Differentiate $\\|u\\|^2$."
         }
       ]
     },
@@ -166,57 +188,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "$T(t)$ is an analytic $C_0$-semigroup iff there is some $\\delta\\in(0,\\pi/2]$ such that:",
+          "q": "Which equation makes a jump smooth at once?",
           "choices": [
-            "$T(t)$ is bounded for $t\\ge 0$ — basic Hille–Yosida only.",
-            "The resolvent set of $A$ contains the sector $\\{|\\arg\\lambda|<\\pi/2+\\delta\\}\\setminus\\{0\\}$ and $\\|(\\lambda-A)^{-1}\\|\\le M/|\\lambda|$ on this sector.",
-            "$T(t)$ extends to a holomorphic function on the real line.",
-            "The generator $A$ is bounded."
+            "The wave equation",
+            "The transport equation",
+            "The heat equation",
+            "All of them"
           ],
-          "answer": 1,
-          "hint": "Holomorphic extension of $T(t)$ off the real axis requires the resolvent estimate to hold somewhere off the real axis too. Three of these options give estimates only on a 1D set or use the wrong topology entirely.",
-          "explain": "Analyticity demands the resolvent estimate on a SECTOR fattened past the imaginary axis (the half-plane $\\mathrm{Re}\\,\\lambda>0$ extended to angle $\\pi/2+\\delta$). This is strictly stronger than Hille–Yosida (which only requires $\\lambda>0$). The fattened sector is what gives the holomorphic extension of $T$ via the Cauchy contour-integral formula $T(z) = \\frac{1}{2\\pi i}\\int_\\Gamma e^{z\\lambda}(\\lambda-A)^{-1}d\\lambda$. Boundedness of $T(t)$ is weaker, a bounded generator is a different condition, and 'holomorphic on the real line' misuses 'holomorphic'."
+          "answer": 2,
+          "explain": "High frequencies disappear very fast."
         },
         {
-          "type": "multi-select",
-          "q": "Select the consequences of $T(t)$ being an analytic $C_0$-semigroup with generator $A$.",
+          "type": "mcq",
+          "q": "Why is there no semigroup for heat with the time running backward?",
           "choices": [
-            "For every $x\\in X$ and every $t>0$ and every $k\\ge 0$: $T(t)x\\in D(A^k)$, with $\\|A^k T(t)\\|\\le C_k/t^k$.",
-            "If $u_0\\in L^2(\\mathbb{R}^n)$ and $A=\\Delta$, then $u(t)=T(t)u_0\\in C^\\infty(\\mathbb{R}^n)$ for every $t>0$.",
-            "The inhomogeneous problem $u'-Au=f$ enjoys maximal $L^p$ regularity on UMD spaces: $u', Au\\in L^p(0,T;X)$ when $f\\in L^p(0,T;X)$.",
-            "$T(t)$ is unitary, so $\\|T(t)x\\|=\\|x\\|$ for all $t\\ge 0$."
+            "The heat would be negative",
+            "The start is not smooth",
+            "The factors $e^{k^2t}$ have no bound",
+            "The time must be a whole number"
           ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "Analyticity is incompatible with purely-imaginary spectrum. Compute the spectrum of one well-known group ($e^{itH}$ for self-adjoint $H$) and ask which of the four claims would force its spectrum to leave the imaginary axis.",
-          "explain": "The first three are the operator-theoretic versions of parabolic regularity, instant smoothing, and maximal regularity. The semigroup is not unitary: unitary semigroups have purely imaginary spectrum (think $e^{itH}$ for a self-adjoint $H$), so the resolvent has no fattened sector and the semigroup is NOT analytic. The Schrödinger group is unitary but not analytic — singularities don't smooth, just disperse."
+          "answer": 2,
+          "explain": "So $T(t)$ would not be a bounded operator."
         },
         {
-          "type": "matching",
-          "q": "Match each evolution operator on the left to the regularity/smoothing class on the right.",
-          "left": [
-            "Heat semigroup $T(t)=e^{t\\Delta}$ on $L^2(\\mathbb{R}^n)$",
-            "Schrödinger group $T(t)=e^{-it\\Delta}$ on $L^2(\\mathbb{R}^n)$",
-            "Wave-equation propagator on the energy space",
-            "Bounded-perturbation semigroup $T(t)=e^{tA}$, $A\\in B(X)$"
+          "type": "numeric",
+          "q": "What is the largest value of $ye^{-y}$ for $y\\ge0$, to three decimal places?",
+          "answer": 0.368,
+          "tol": 0.0006,
+          "explain": "$\\frac1e$, at $y=1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A bounded semigroup is analytic. How large is $\\|AT(t)\\|$ at most?",
+          "choices": [
+            "$C$",
+            "$Ct$",
+            "$Ce^{t}$",
+            "$\\frac Ct$"
           ],
-          "right": [
-            "Defined for all $t\\in\\mathbb{R}$; continuous in $t$ in the operator norm.",
-            "Defined for all $t\\in\\mathbb{R}$; isometric on the energy norm; finite speed of propagation, no smoothing.",
-            "Defined for all $t\\in\\mathbb{R}$; unitary on $L^2$; no smoothing — singularities disperse but persist.",
-            "Defined only for $t\\ge 0$; analytic on a sector; instantly smoothing — $T(t)L^2\\subset C^\\infty$ for $t>0$."
+          "answer": 3,
+          "explain": "The bound becomes infinite for $t\\to0$, since $A$ itself may be unbounded.",
+          "hint": "Look at the second statement of the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "A group $T(t)$ has a generator that is not bounded. Can it bring each state into the domain of $A$ for some $t\\gt0$?",
+          "choices": [
+            "No, then $x=T(-t)T(t)x$ would lie in the domain for each $x$",
+            "Yes, always",
+            "Yes, if it is a contraction",
+            "No, because the domain is empty"
           ],
-          "answer": [
-            3,
-            2,
-            1,
-            0
-          ],
-          "hint": "Pick a single rough initial datum (a step or sawtooth) and trace it through each operator at $t>0$: which classes preserve the singularity, which smooth it, which reverse time?",
-          "explain": "Heat is the prototype analytic semigroup, $t\\ge 0$ only, instant smoothing. Schrödinger group, all $t$, unitary, no smoothing. Wave is a $C_0$-group preserving energy, finite speed of propagation, no smoothing. Bounded $A$ ⇒ uniformly continuous, all $t\\in\\mathbb{R}$, smoothing depends on $A$ (typically none, since $A$ is bounded). The four landscapes — analytic, unitary-dispersive, energy-preserving hyperbolic, uniformly continuous — are the major taxa."
+          "answer": 0,
+          "explain": "$T(-t)$ maps the domain into itself. And a closed operator that is defined everywhere is bounded.",
+          "hint": "Go back with $T(-t)$."
         }
       ]
     },
@@ -224,58 +251,58 @@
       "title": "Evolution equations as abstract Cauchy problems",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Half of a medicine is lost each hour. One takes $8$ mg now and $8$ mg after one hour. How many mg are left after two hours?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$\\frac84+\\frac82$."
+        },
+        {
           "type": "mcq",
-          "q": "Duhamel's formula for the inhomogeneous Cauchy problem $u'=Au+f$, $u(0)=u_0$, with $A$ generating a $C_0$-semigroup $T$ and $f\\in C([0,T];X)$, gives the unique mild solution as:",
+          "q": "In Duhamel's formula, how long does the part that is added at the time $s$ develop until the time $t$?",
           "choices": [
-            "$u(t) = T(t)u_0 + T(t)\\int_0^t f(s)\\,ds$",
-            "$u(t) = T(t)u_0 + \\int_0^t T(t-s)f(s)\\,ds$",
-            "$u(t) = T(t)u_0 + \\int_0^t T(s)f(s)\\,ds$",
-            "$u(t) = T(t)u_0 + \\int_0^t f(t-s)\\,ds$"
+            "$t$",
+            "$s$",
+            "$t+s$",
+            "$t-s$"
+          ],
+          "answer": 3,
+          "explain": "This is why $T(t-s)$ stands in the integral."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the state of the wave equation a pair?",
+          "choices": [
+            "There are two waves",
+            "One needs the position and the speed at the start",
+            "The energy is a pair",
+            "The space has two dimensions"
           ],
           "answer": 1,
-          "hint": "Differentiate each candidate formally and check whether $u'-Au=f$ falls out. Two of the four options keep the source $f(s)$ outside the action of $T$; one shifts the wrong direction; only one threads $f(s)$ through $T$ correctly.",
-          "explain": "The variation-of-parameters / Duhamel formula propagates the source $f(s)$ forward by the elapsed time $t-s$. Differentiating: $u'(t) = AT(t)u_0 + f(t) + \\int_0^t AT(t-s)f(s)ds = Au(t)+f(t)$. Putting $T(t)$ outside the integral misses the time-shift on $T$. Using $T(s)$ propagates by $s$ instead of $t-s$ — wrong direction. Integrating $f(t-s)$ alone drops the semigroup entirely."
+          "explain": "The equation has two derivatives in time."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$u^\\prime=-u+1$ and $u(0)=0$. What is the limit of $u(t)$ for $t\\to\\infty$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$u(t)=\\int_0^te^{-(t-s)}ds=1-e^{-t}$.",
+          "hint": "Use the formula with $T(t)=e^{-t}$."
         },
         {
-          "type": "matching",
-          "q": "Match each PDE on the left to the abstract Cauchy form (state space and generator) used in semigroup theory.",
-          "left": [
-            "Heat equation $u_t = \\Delta u$ on $\\mathbb{R}^n$",
-            "Wave equation $u_{tt} = \\Delta u$ on $\\mathbb{R}^n$",
-            "Free Schrödinger $i u_t = \\Delta u$ on $\\mathbb{R}^n$",
-            "Advection-diffusion $u_t = \\Delta u - b\\cdot\\nabla u$"
-          ],
-          "right": [
-            "$X = H^1\\times L^2$ (energy space), $A = \\begin{pmatrix}0&I\\\\\\Delta&0\\end{pmatrix}$ on the doubled state $(u,u_t)$",
-            "$X = L^2$, $A = -i\\Delta$ with $D(A)=H^2$",
-            "$X = L^2$, $A = \\Delta - b\\cdot\\nabla$ with $D(A)=H^2$ (when $b$ is bounded)",
-            "$X = L^2$, $A = \\Delta$ with $D(A)=H^2$"
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "First sort by structural transformation: which PDE is second-order in $t$ and therefore needs a doubled state space? The remaining three keep $X=L^2$ but differ in how $A$ relates to $\\Delta$ — by a constant, a drift, or an imaginary unit.",
-          "explain": "Heat — straightforward $A=\\Delta$. Wave is second-order in $t$; standard trick is the doubled state $(u,u_t)$ on $H^1\\times L^2$ with the matrix generator. Schrödinger has $A=-i\\Delta$ (skew-symmetric, generates a unitary group). Advection-diffusion adds a first-order drift, generator is still 2nd-order elliptic when $b$ is bounded. The choice of $X$ encodes the natural energy/conservation law."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select the true statements about mild and classical solutions to $u'=Au+f$, $u(0)=u_0$.",
+          "type": "mcq",
+          "q": "The start $x$ does not lie in $D(A)$, and $f=0$. What is $u(t)=T(t)x$?",
           "choices": [
-            "The mild solution from Duhamel exists for any $u_0\\in X$ and any $f\\in C([0,T];X)$, and is continuous in $t$.",
-            "If $u_0\\in D(A)$ and $f\\in C^1([0,T];X)$, then the mild solution is a classical $C^1$ solution: $u\\in C^1([0,T];X)$, $u(t)\\in D(A)$ for all $t$.",
-            "Two distinct mild solutions can correspond to the same initial datum $u_0$, so uniqueness must be assumed separately.",
-            "Linearity of $A$ implies the mild solution depends linearly and continuously on $(u_0, f)$ — the classical well-posedness diagram."
+            "Not defined",
+            "A mild solution",
+            "Always $0$",
+            "A solution with a continuous derivative at $t=0$"
           ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "hint": "What does closedness of $A$ — automatic for $C_0$-generators — buy you for the difference $w$ of two solutions with the same initial datum? If $w$ is a mild solution of $w'=Aw$ with $w(0)=0$, what is $w$?",
-          "explain": "Existence, classical regularity and continuous dependence are the well-posedness package. Uniqueness need not be assumed: when $A$ generates a $C_0$-semigroup it is automatically closed, and closedness implies uniqueness of mild solutions — two solutions with the same $u_0$ would have a difference $w(t)$ that is a mild solution of $w'=Aw$ with $w(0)=0$, forcing $w\\equiv 0$ by the semigroup law. Linearity, continuity, and existence are all built into the framework once the generator hypothesis is verified."
+          "answer": 1,
+          "explain": "The formula has a meaning for each $x\\in X$.",
+          "hint": "Which $x$ does the formula allow?"
         }
       ]
     },
@@ -283,43 +310,58 @@
       "title": "Applications: nonlinear PDEs, control, and stochastic flows",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$u^\\prime=u^2$ and $u(0)=4$. At which time does the solution become infinite?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "$u=\\frac4{1-4t}$."
+        },
+        {
           "type": "mcq",
-          "q": "For the semilinear heat equation $u'=\\Delta u + F(u)$, $u(0)=u_0$, with $F\\colon L^p\\to L^p$ locally Lipschitz, the standard local-existence proof is:",
+          "q": "A mild solution exists only until a finite time $t_{\\mathrm{max}}$, under the conditions of the theorem. What happens there?",
           "choices": [
-            "Solve in Fourier coefficients, mode by mode.",
-            "Convert to the integral equation $u(t)=T(t)u_0+\\int_0^t T(t-s)F(u(s))ds$ and apply Banach's fixed-point theorem on a small time interval.",
-            "Apply the maximum principle directly to the differential equation.",
-            "Diagonalize $\\Delta$ via spectral theorem and integrate ODEs."
+            "It becomes $0$",
+            "It has a jump",
+            "It becomes constant",
+            "Its norm grows without bound"
           ],
-          "answer": 1,
-          "hint": "Two of these methods need $A$ to commute with a basis (Fourier, spectral diagonalization). The other two work for any $C_0$-generator on any Banach space; among those, only one method's hypothesis matches the regularity assumption stated for $F$.",
-          "explain": "The Duhamel form turns the PDE into an integral equation $u=\\Phi(u)$ on $C([0,T_*];X)$. For $T_*$ small the map $\\Phi$ is a contraction (because $F$ is locally Lipschitz and $\\sup_t\\|T(t)\\|$ is bounded on compacts), so Banach's theorem gives a unique mild solution. Fourier modes and diagonalizing $\\Delta$ require structural assumptions like compact resolvent / spectral diagonal. Maximum principles give bounds, not existence. The semigroup + fixed-point recipe is universal across $A=\\Delta, -\\Delta+i, etc.$"
+          "answer": 3,
+          "explain": "Otherwise one could continue with one more step."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the generator of Brownian motion?",
+          "choices": [
+            "$\\frac12\\Delta$",
+            "$\\frac d{dx}$",
+            "$\\Delta$",
+            "$-\\Delta$"
+          ],
+          "answer": 0,
+          "explain": "The mean of $f$ over the random motion solves $u_t=\\frac12\\Delta u$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Consider $u_t=\\Delta u+u^2$ in $\\mathbb R^3$ with a small positive start. What did Fujita show?",
+          "choices": [
+            "There is no solution at all",
+            "Each positive solution ends, since $2\\lt1+\\frac23$",
+            "Solutions with a small start can live forever, since $2\\gt1+\\frac23$",
+            "Each solution is constant"
+          ],
+          "answer": 2,
+          "explain": "In three dimensions heat flows away fast enough.",
+          "hint": "Compare $p=2$ with $1+\\frac2n$."
         },
         {
           "type": "numeric",
-          "q": "For an SDE $dX_t = \\sigma\\,dW_t$ on $\\mathbb{R}$ with constant $\\sigma > 0$ and Brownian motion $W$, the Markov semigroup $T(t)f(x)=\\mathbb{E}[f(X_t)\\mid X_0=x]$ has generator $Af(x) = c\\cdot f''(x)$ for smooth $f$. What is the constant $c$, in terms of $\\sigma$? (Enter the coefficient as a closed-form expression of $\\sigma$ — answer the numerical value when $\\sigma=2$.)",
-          "answer": 2,
-          "tol": 1e-6,
-          "hint": "Itô's formula has two terms when applied to $f(X_t)$: a stochastic-integral term (martingale, vanishes in expectation) and a deterministic drift in $t$. Read the drift, isolate the coefficient of $f''$, and substitute $\\sigma=2$.",
-          "explain": "Itô's formula: $df(X_t) = f'(X_t)\\,dX_t + \\frac{1}{2}f''(X_t)\\,d\\langle X\\rangle_t = \\sigma f'(X_t)dW_t + \\frac{1}{2}\\sigma^2 f''(X_t)dt$. Taking expectation kills the martingale, so $\\frac{d}{dt}\\mathbb{E}[f(X_t)] = \\frac{1}{2}\\sigma^2\\mathbb{E}[f''(X_t)]$, hence $A = \\frac{1}{2}\\sigma^2 \\partial^2$. With $\\sigma=2$: $c = \\frac{1}{2}\\cdot 4 = 2$. The general formula $A = \\frac{1}{2}\\sigma\\sigma^\\top:D^2 + b\\cdot D$ specializes to $\\frac{1}{2}\\Delta$ for $\\sigma=I$, $b=0$ — the heat semigroup is the Markov semigroup of standard Brownian motion."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select all true statements about controllability of $u'=Au+Bv$, $u(0)=u_0$, $v$ a control input.",
-          "choices": [
-            "For the heat equation on a bounded domain $\\Omega\\subset\\mathbb{R}^n$ with control on a nonempty open subdomain $\\omega\\subset\\Omega$, the system is approximately controllable in any time $T>0$.",
-            "Approximate controllability of the heat equation can fail to be EXACT: the reachable set is dense in $L^2$ but not all of $L^2$, because $u(T)$ is automatically $C^\\infty$.",
-            "For the wave equation, exact controllability requires the geometric control condition: every billiard trajectory in $\\Omega$ must enter $\\omega$ in finite time (Bardos–Lebeau–Rauch).",
-            "Approximate controllability is equivalent to the unique-continuation property of the adjoint semigroup $T(t)^*$ for solutions vanishing on $\\omega$."
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "hint": "For each statement, ask: does this fail for parabolic equations, hyperbolic equations, or both? The geometric vs. analytic mechanisms behind controllability differ qualitatively across the two regimes — check each statement on its own merits.",
-          "explain": "The first two are the heat-equation story: analyticity gives approximate controllability for any nonempty $\\omega$ (Lebeau–Robbiano), but exact controllability fails because $u(T)\\in\\bigcap_k H^k$ is much smoother than a generic $L^2$ target. The geometric control condition is the BLR theorem for the wave equation, where finite speed of propagation forces a geometric obstruction. The unique-continuation statement is the Hahn–Banach dual characterization: approximate controllability ⇔ uniqueness for the adjoint observability problem. All four are correct — semigroup theory unifies the controllability question across the parabolic, hyperbolic, and abstract settings."
+          "q": "$u^\\prime=u^2-u$. For which start above $0$ does the solution stay constant?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "There $u^2-u=0$.",
+          "hint": "Where is the right side $0$?"
         }
       ]
     }
