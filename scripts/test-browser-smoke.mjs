@@ -1940,6 +1940,15 @@ const PAGES = [
     quiz: 'qg-hopf-algebras',
   },
   {
+    // Microlocal analysis, on the teaching patterns.
+    page: 'microlocal-analysis.html',
+    interact: [
+      { widget: 'w-wv-probe', range: '#wv-t' },
+      { widget: 'w-wv-front', range: '#wv-f' },
+    ],
+    quiz: 'ml-wavefront',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -4755,7 +4764,7 @@ const PHONE_PAGES = [
   { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
   { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
   { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
-  { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },
+  { page: 'microlocal-analysis.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-wv-symbol') },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
@@ -4955,30 +4964,6 @@ async function sliderWidthCheck(page) {
     .map((e) => `#${e.id} of #${e.closest('.widget').id} (${Math.round(e.getBoundingClientRect().width)} px)`), MIN_TRACK_PX);
   await page.setViewportSize(VIEWPORT);
   assert(!short.length, `at 375px wide these sliders have collapsed below ${MIN_TRACK_PX}px: ${short.join(', ')}`);
-}
-
-// Microlocal analysis: every label and curve stays inside the frame, and no
-// exponent is left as markup, in both modes at the ends of both orders.
-async function symbolFigureCheck(page) {
-  for (const width of [320, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    for (const mode of ['classical', 'noncl']) for (const m1 of [-2, 3]) for (const m2 of [-2, 3]) {
-      const bad = await page.evaluate(([mode, m1, m2]) => {
-        document.getElementById(`ml-sym-${mode}`).click();
-        for (const [id, v] of [['ml-sym-m1', m1], ['ml-sym-m2', m2]]) {
-          const e = document.getElementById(id);
-          e.value = v;
-          e.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        const svg = document.getElementById('ml-sym-svg'), f = svg.viewBox.baseVal;
-        return [...svg.querySelectorAll('text, path')].filter((n) => {
-          const b = n.getBBox();
-          return b.x < f.x || b.y < f.y || b.x + b.width > f.x + f.width || b.y + b.height > f.y + f.height || /[\^{}$]/.test(n.textContent);
-        }).map((n) => n.textContent || 'a curve');
-      }, [mode, m1, m2]);
-      assert(!bad.length, `ml-symbol at ${width}px, ${mode}, orders ${m1} and ${m2}: cut off or raw markup: ${bad.join(', ')}`);
-    }
-  }
 }
 
 // A topic's opening on a phone: the title at the phone size, each line of
