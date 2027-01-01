@@ -157,6 +157,27 @@ function splitFragmentSpec(spec, fallbackPage = null) {
   return { page, hash, key: `${page}#${hash}` };
 }
 
+function checkRedirectHtml(html, expectedTarget) {
+  const cleanTarget = expectedTarget.replace(/^\.\//, '');
+  const escaped = cleanTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const hasTarget = new RegExp(`(?:href|url=|location\\.replace\\(\\s*['"])(?:\\.\\/)?${escaped}`, 'i').test(html);
+  const preservesHash = /location\.search\s*\+\s*location\.hash|location\.hash/.test(html);
+  return { hasTarget, preservesHash };
+}
+
+function pageSupportsFragmentAlias(pageHtml, servedPageDir, fragKey) {
+  if (!/<script\b[^>]*\bsrc\s*=\s*["'][^"']*js\/progress\.js["']/i.test(pageHtml)) return false;
+  for (const m of pageHtml.matchAll(/<script\b[^>]*\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    const src = (m[1] ?? m[2] ?? '').trim();
+    if (!src || /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/)/i.test(src)) continue;
+    const abs = resolve(servedPageDir, src.replace(/[?#].*$/, ''));
+    if (!existsSync(abs)) continue;
+    const body = readFileSync(abs, 'utf8');
+    if (body.includes(JSON.stringify(fragKey))) return true;
+  }
+  return false;
+}
+
 /**
  * Validate all deep links, fragments, legacy story/section redirects, and
  * `concepts/migrations.json` entries across a checkout or built site.
@@ -169,32 +190,13 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
   errors.push(...mig.errors);
   const migrations = mig.data;
 
+  const isBuiltSite = Boolean(rootDir && resolve(rootDir) !== resolve(repoRoot));
   const pages = collectPages(repoRoot, rootDir);
   const pageMap = new Map(pages.map((p) => [p.name, p]));
   const sectionIds = loadSectionIds(repoRoot);
   const canonicalConceptIds = loadCanonicalConceptIds(repoRoot);
 
-  // Story legacyFile redirects (authoritative source: stories/*.json)
-  const storyLegacyMap = new Map();
-  let storyRedirectCount = 0;
-  for (const s of storyPages(repoRoot)) {
-    if (!s.legacyFile) continue;
-    storyRedirectCount++;
-    storyLegacyMap.set(s.legacyFile, s.name);
-    if (!pageMap.has(s.name)) {
-      errors.push(`story legacyFile ${s.legacyFile} -> ${s.name}: target story page does not exist`);
-    }
-    if (!rootDir && pageMap.has(s.legacyFile)) {
-      errors.push(`story legacyFile ${s.legacyFile}: collides with an active page`);
-    }
-    const doc = JSON.parse(readFileSync(join(storiesDir(repoRoot), `${s.slug}.json`), 'utf8'));
-    const redirectHtml = renderStoryRedirect(doc);
-    if (!redirectHtml.includes('location.search + location.hash')) {
-      errors.push(`story legacyFile ${s.legacyFile}: redirect template does not preserve query/fragment`);
-    }
-  }
-
-  // Build id inventory for every served HTML page
+  // Build id inventory and cache HTML for every served page
   const idsByPage = new Map();
   const htmlByPage = new Map();
   for (const p of pages) {
@@ -205,6 +207,50 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       for (const sid of sectionIds) ids.add(sid);
     }
     idsByPage.set(p.name, ids);
+  }
+
+  // Story legacyFile redirects (authoritative source: stories/*.json)
+  // In built-site mode (--root), inspect the actual deployed redirect file on disk.
+  const storyLegacyMap = new Map();
+  let storyRedirectCount = 0;
+  for (const s of storyPages(repoRoot)) {
+    if (!s.legacyFile) continue;
+    storyRedirectCount++;
+    let validRedirect = true;
+    if (!pageMap.has(s.name)) {
+      errors.push(`story legacyFile ${s.legacyFile} -> ${s.name}: target story page does not exist`);
+      validRedirect = false;
+    }
+    if (isBuiltSite) {
+      const deployedPath = join(rootDir, s.legacyFile);
+      if (!existsSync(deployedPath)) {
+        errors.push(`story legacyFile ${s.legacyFile}: deployed redirect file is missing from ${rootDir}`);
+        validRedirect = false;
+      } else {
+        const deployedHtml = readFileSync(deployedPath, 'utf8');
+        const { hasTarget, preservesHash } = checkRedirectHtml(deployedHtml, s.name);
+        if (!hasTarget) {
+          errors.push(`story legacyFile ${s.legacyFile}: deployed redirect does not target ${s.name}`);
+          validRedirect = false;
+        }
+        if (!preservesHash) {
+          errors.push(`story legacyFile ${s.legacyFile}: deployed redirect does not preserve query/fragment`);
+          validRedirect = false;
+        }
+      }
+    } else {
+      if (pageMap.has(s.legacyFile)) {
+        errors.push(`story legacyFile ${s.legacyFile}: collides with an active page`);
+        validRedirect = false;
+      }
+      const doc = JSON.parse(readFileSync(join(storiesDir(repoRoot), `${s.slug}.json`), 'utf8'));
+      const redirectHtml = renderStoryRedirect(doc);
+      if (!redirectHtml.includes('location.search + location.hash')) {
+        errors.push(`story legacyFile ${s.legacyFile}: redirect template does not preserve query/fragment`);
+        validRedirect = false;
+      }
+    }
+    if (validRedirect) storyLegacyMap.set(s.legacyFile, s.name);
   }
 
   // Validate sections/*.html redirects against concepts/sections.json
@@ -221,7 +267,8 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     }
   }
 
-  // Normalize migrations.pages and validate
+  // Normalize migrations.pages and validate: every legacy page entry must have a
+  // real redirect HTML file on disk targeting the destination and preserving hashes.
   const pageAliases = {};
   for (const [fromRaw, toRaw] of Object.entries(migrations.pages)) {
     const from = fromRaw.replace(/^\.\//, '');
@@ -229,6 +276,7 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     pageAliases[from] = to;
   }
   const validPageAliases = {};
+  const siteBase = isBuiltSite ? rootDir : repoRoot;
   for (const from of Object.keys(pageAliases)) {
     const res = resolveAlias(pageAliases, from);
     if (res.cycle) {
@@ -236,13 +284,24 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       continue;
     }
     let bad = false;
-    if (pageMap.has(from) && !storyLegacyMap.has(from)) {
-      errors.push(`migrations.pages: legacy page "${from}" collides with an existing live page`);
-      bad = true;
-    }
     if (!pageMap.has(res.target)) {
       errors.push(`migrations.pages: "${from}" resolves to missing target page "${res.target}"`);
       bad = true;
+    }
+    const redirectPath = join(siteBase, from);
+    if (!existsSync(redirectPath)) {
+      errors.push(`migrations.pages: legacy page "${from}" has no redirect file on disk`);
+      bad = true;
+    } else {
+      const redirectHtml = readFileSync(redirectPath, 'utf8');
+      const { hasTarget, preservesHash } = checkRedirectHtml(redirectHtml, res.target);
+      if (!hasTarget) {
+        errors.push(`migrations.pages: "${from}" exists on disk but does not redirect to "${res.target}"`);
+        bad = true;
+      } else if (!preservesHash) {
+        errors.push(`migrations.pages: redirect file "${from}" does not preserve query/fragment`);
+        bad = true;
+      }
     }
     if (!bad) validPageAliases[from] = res.target;
   }
@@ -304,7 +363,7 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
     }
   }
 
-  // Combined valid legacy page map for link resolution
+  // Combined verified legacy page map (only entries backed by a working redirect)
   const allLegacyPages = { ...Object.fromEntries(storyLegacyMap), ...validPageAliases };
 
   // Validate every internal <a href> across all served pages
@@ -345,21 +404,27 @@ export function validateDeepLinks(repoRoot, { rootDir = null, failOnLegacyLinks 
       let hash = rawHash;
       try { hash = decodeURIComponent(rawHash); } catch { /* keep raw */ }
 
+      if (idsByPage.get(targetPage).has(hash)) continue;
+
+      // Only accept a fragment alias if the served target page actually loads
+      // the fragment migration mapping at runtime (so browsers can follow it).
       const fragKey = Object.prototype.hasOwnProperty.call(validFragmentAliases, `${originalPage}#${hash}`)
         ? `${originalPage}#${hash}`
         : `${targetPage}#${hash}`;
       if (Object.prototype.hasOwnProperty.call(validFragmentAliases, fragKey)) {
         const resolvedTarget = validFragmentAliases[fragKey];
         const mapped = splitFragmentSpec(resolvedTarget);
-        legacyLinks.push({ from: p.name, href, kind: 'fragment', resolvedTo: resolvedTarget });
-        if (mapped && pageMap.has(mapped.page) && idsByPage.get(mapped.page).has(mapped.hash)) {
+        const servedPageDir = join(siteBase, dirname(targetPage));
+        const hasRuntimeMapping = pageSupportsFragmentAlias(htmlByPage.get(targetPage), servedPageDir, fragKey);
+        if (hasRuntimeMapping && mapped && pageMap.has(mapped.page) && idsByPage.get(mapped.page).has(mapped.hash)) {
+          legacyLinks.push({ from: p.name, href, kind: 'fragment', resolvedTo: resolvedTarget });
           continue;
         }
+        errors.push(`${p.name}: link "${href}" relies on migrations.fragments["${fragKey}"] -> ${resolvedTarget}, but ${targetPage} does not load that fragment migration at runtime`);
+        continue;
       }
 
-      if (!idsByPage.get(targetPage).has(hash)) {
-        errors.push(`${p.name}: link "${href}" has unresolved fragment #${hash} on ${targetPage}`);
-      }
+      errors.push(`${p.name}: link "${href}" has unresolved fragment #${hash} on ${targetPage}`);
     }
   }
 

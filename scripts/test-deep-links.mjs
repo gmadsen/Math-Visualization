@@ -59,7 +59,7 @@ test('resolveAlias follows multi-hop chains and detects cycles and self-loops', 
   assert.equal(self.selfLoop, true);
 });
 
-test('validateDeepLinks passes on a clean fixture with valid migrations and legacy redirects', () => {
+test('validateDeepLinks passes on a clean fixture with working redirect files and runtime fragment migrations', () => {
   const dir = makeFixture((write) => {
     write('concepts/migrations.json', JSON.stringify({
       version: 1,
@@ -70,6 +70,12 @@ test('validateDeepLinks passes on a clean fixture with valid migrations and lega
       },
       concepts: { 'alpha-v0': 'alpha-core' },
     }));
+    // Real redirect file on disk preserving query + hash
+    write('old-alpha.html', '<!doctype html><html><head><script>location.replace("./alpha.html" + location.search + location.hash);</script></head><body><a href="./alpha.html">Alpha</a></body></html>');
+    // Runtime fragment migration loaded by alpha.html alongside js/progress.js
+    write('js/progress.js', '// progress stub');
+    write('concepts/pages/alpha.js', 'window.__MVConcepts = { migrations: { fragments: { "alpha.html#old-intro": "#intro", "old-alpha.html#legacy-sec": "alpha.html#details" } } };\n');
+    write('build/pages/alpha.html', '<!doctype html><html><head><script src="./js/progress.js"></script><script src="./concepts/pages/alpha.js"></script></head><body><section id="intro"><a href="#details">More</a></section><section id="details"><a href="./index.html">Home</a></section></body></html>');
     write('index.html', '<!doctype html><html><body>' +
       '<a href="./old-alpha.html#legacy-sec">Legacy moved</a>' +
       '<a href="./alpha.html#old-intro">Legacy frag</a>' +
@@ -82,12 +88,71 @@ test('validateDeepLinks passes on a clean fixture with valid migrations and lega
     assert.deepEqual(ok.errors, []);
     assert.equal(ok.storyRedirects, 1);
     assert.equal(ok.sectionRedirects, 1);
-    assert.equal(ok.legacyLinks.length, 4); // old-alpha page + legacy-sec frag + old-intro frag + capstone-arc-story page
+    assert.equal(ok.legacyLinks.length, 4);
 
     const strict = validateDeepLinks(dir, { failOnLegacyLinks: true });
     assert.equal(strict.errors.length, 4);
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('validateDeepLinks refuses to certify migration links lacking a redirect file or runtime fragment mapping', () => {
+  const dir = makeFixture((write) => {
+    write('concepts/migrations.json', JSON.stringify({
+      version: 1,
+      pages: { 'ghost-old.html': 'alpha.html' },
+      fragments: { 'alpha.html#old-intro': '#intro' },
+      concepts: {},
+    }));
+    write('index.html', '<!doctype html><html><body>' +
+      '<a href="./ghost-old.html">Missing redirect</a>' +
+      '<a href="./alpha.html#old-intro">No runtime map</a>' +
+      '</body></html>');
+  });
+  try {
+    const res = validateDeepLinks(dir);
+    const joined = res.errors.join('\n');
+    assert.match(joined, /migrations\.pages: legacy page "ghost-old\.html" has no redirect file on disk/);
+    assert.match(joined, /targets missing page "ghost-old\.html"/);
+    assert.match(joined, /relies on migrations\.fragments\["alpha\.html#old-intro"\].*does not load that fragment migration at runtime/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('validateDeepLinks inspects deployed story redirects on disk in --root built-site mode', () => {
+  const repo = makeFixture();
+  const site = mkdtempSync(join(tmpdir(), 'mvnb-built-site-'));
+  const put = (rel, content) => {
+    const p = join(site, rel);
+    mkdirSync(dirname(p), { recursive: true });
+    writeFileSync(p, content);
+  };
+  try {
+    put('index.html', '<!doctype html><html><body><a href="./capstone-arc-story.html#s1">Legacy story</a></body></html>');
+    put('topics.html', '<!doctype html><html><body></body></html>');
+    put('alpha.html', '<!doctype html><html><body><section id="intro"></section></body></html>');
+    put('stories/arc.html', '<!doctype html><html><body><section id="s1"></section></body></html>');
+
+    // Missing deployed capstone-arc-story.html must fail both redirect check AND link check
+    const missing = validateDeepLinks(repo, { rootDir: site });
+    const missingMsg = missing.errors.join('\n');
+    assert.match(missingMsg, /story legacyFile capstone-arc-story\.html: deployed redirect file is missing/);
+    assert.match(missingMsg, /targets missing page "capstone-arc-story\.html"/);
+
+    // Malformed deployed redirect (drops hash) must fail
+    put('capstone-arc-story.html', '<!doctype html><html><head><meta http-equiv="refresh" content="0; url=./stories/arc.html"></head><body><a href="./stories/arc.html">Arc</a></body></html>');
+    const badHash = validateDeepLinks(repo, { rootDir: site });
+    assert.match(badHash.errors.join('\n'), /deployed redirect does not preserve query\/fragment/);
+
+    // Valid deployed redirect preserving search + hash passes
+    put('capstone-arc-story.html', '<!doctype html><html><head><script>location.replace("./stories/arc.html" + location.search + location.hash);</script></head><body><a href="./stories/arc.html">Arc</a></body></html>');
+    const ok = validateDeepLinks(repo, { rootDir: site });
+    assert.deepEqual(ok.errors, []);
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+    rmSync(site, { recursive: true, force: true });
   }
 });
 
@@ -122,7 +187,7 @@ test('validateDeepLinks catches broken pages, broken fragments, bad section redi
     assert.match(joined, /points outside the site or uses a root-absolute path/);
     assert.match(joined, /unknown section topics\.html#no-such-field/);
     assert.match(joined, /migrations\.pages: cycle detected/);
-    assert.match(joined, /migrations\.pages: legacy page "alpha\.html" collides with an existing live page/);
+    assert.match(joined, /migrations\.pages: legacy page "alpha\.html" has no redirect file on disk/);
     assert.match(joined, /migrations\.fragments: "alpha\.html#intro" shadows an active id="intro"/);
     assert.match(joined, /migrations\.fragments: "alpha\.html#bad-target" resolves to missing fragment #nonexistent/);
     assert.match(joined, /migrations\.concepts: legacy key "alpha-core" is still an active canonical concept id/);

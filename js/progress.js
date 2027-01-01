@@ -243,5 +243,74 @@
     return moved;
   }
 
-  global.MVProgress = { load, save, isMastered, setMastered, clearAll, stateOf, recordOf, entries, masteredSet, migrateKeys };
+  // resolveFragmentMigration(fragmentMap, page, hash) -> { page, hash } | null
+  // Follows legacy fragment aliases ("page.html#old" -> "#new" or "other.html#new")
+  // with cycle protection.
+  function resolveFragmentMigration(fragmentMap, page, hash){
+    if(!fragmentMap || typeof fragmentMap !== 'object' || !page || !hash) return null;
+    const cleanPage = String(page).replace(/^\.\//, '');
+    const split = (spec, fallbackPage) => {
+      const i = String(spec).indexOf('#');
+      if(i === -1) return null;
+      const p = String(spec).slice(0, i).replace(/^\.\//, '') || fallbackPage;
+      const h = String(spec).slice(i + 1);
+      return (p && h) ? { page: p, hash: h, key: p + '#' + h } : null;
+    };
+    const startKey = cleanPage + '#' + hash;
+    if(!Object.prototype.hasOwnProperty.call(fragmentMap, startKey)) return null;
+    let cur = { page: cleanPage, hash, key: startKey };
+    const seen = new Set([startKey]);
+    while(Object.prototype.hasOwnProperty.call(fragmentMap, cur.key)){
+      const next = split(fragmentMap[cur.key], cur.page);
+      if(!next || next.key === cur.key || seen.has(next.key)) return null;
+      seen.add(next.key);
+      cur = next;
+    }
+    return cur.key === startKey ? null : { page: cur.page, hash: cur.hash };
+  }
+
+  // applyMigrations(migrations) -> { concepts: Array<[string,string]>, fragment: {page,hash} | null }
+  // Applies concept progress key migrations and resolves a legacy location.hash
+  // if the current document has no matching element id.
+  function applyMigrations(migrations){
+    const out = { concepts: [], fragment: null };
+    if(!migrations || typeof migrations !== 'object') return out;
+    if(migrations.concepts) out.concepts = migrateKeys(migrations.concepts);
+    if(migrations.fragments && typeof document !== 'undefined' && typeof location !== 'undefined' && location.hash){
+      let rawHash = location.hash.slice(1);
+      try { rawHash = decodeURIComponent(rawHash); } catch(_) {}
+      if(rawHash && !document.getElementById(rawHash)){
+        const rootAttr = (document.documentElement && document.documentElement.getAttribute('data-root')) || './';
+        const parts = (location.pathname || '').split('/').filter(Boolean);
+        const page = rootAttr === '../' && parts.length >= 2
+          ? parts.slice(-2).join('/')
+          : (parts[parts.length - 1] || 'index.html');
+        const target = resolveFragmentMigration(migrations.fragments, page, rawHash);
+        if(target){
+          out.fragment = target;
+          if(target.page === page){
+            const el = document.getElementById(target.hash);
+            if(typeof history !== 'undefined' && history.replaceState){
+              history.replaceState(null, '', '#' + encodeURIComponent(target.hash));
+            }
+            if(el && typeof el.scrollIntoView === 'function') el.scrollIntoView();
+          } else if(typeof location.replace === 'function'){
+            location.replace(rootAttr + target.page + '#' + encodeURIComponent(target.hash));
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  if(typeof document !== 'undefined'){
+    const autoMigrate = () => {
+      const m = global.__MVConcepts && global.__MVConcepts.migrations;
+      if(m) applyMigrations(m);
+    };
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoMigrate);
+    else autoMigrate();
+  }
+
+  global.MVProgress = { load, save, isMastered, setMastered, clearAll, stateOf, recordOf, entries, masteredSet, migrateKeys, resolveFragmentMigration, applyMigrations };
 })(window);

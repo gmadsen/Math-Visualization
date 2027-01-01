@@ -164,4 +164,19 @@ test('migrateKeys skips cycles safely without losing data and enforces tier impl
   assert.deepEqual(mv.load().canonicalExpert, { v1: true, hard: true, expert: true, at: 30 });
 });
 
+test('resolveFragmentMigration follows same-page and cross-page chains and rejects cycles', () => {
+  const mv = load({});
+  const map = {
+    'alpha.html#old': '#mid',
+    'alpha.html#mid': '#intro',
+    'alpha.html#moved': 'beta.html#sec',
+    'alpha.html#cyc1': '#cyc2',
+    'alpha.html#cyc2': '#cyc1',
+  };
+  assert.deepEqual(mv.resolveFragmentMigration(map, 'alpha.html', 'old'), { page: 'alpha.html', hash: 'intro' });
+  assert.deepEqual(mv.resolveFragmentMigration(map, 'alpha.html', 'moved'), { page: 'beta.html', hash: 'sec' });
+  assert.equal(mv.resolveFragmentMigration(map, 'alpha.html', 'cyc1'), null);
+  assert.equal(mv.resolveFragmentMigration(map, 'alpha.html', 'missing'), null);
+});
+
 console.log('test-progress: all suites passed');
