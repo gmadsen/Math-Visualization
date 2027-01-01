@@ -111,7 +111,11 @@ export function pageMigrations(slice, pageName, migrations) {
 
   const knownIds = new Set();
   for (const t of Object.values((slice && slice.topics) || {})) {
-    for (const c of (t && t.concepts) || []) if (c && c.id) knownIds.add(c.id);
+    for (const c of (t && t.concepts) || []) {
+      if (!c) continue;
+      if (c.id) knownIds.add(c.id);
+      for (const p of c.prereqs || []) if (p) knownIds.add(p);
+    }
   }
 
   const concepts = {};
