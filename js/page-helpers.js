@@ -78,12 +78,16 @@ function drawNode(svg, x, y, label, opts={}){
 // is only a few px across; and the drag stays with the svg when a redraw replaces
 // the pressed shape. Listen for pointer events, and end a drag on pointercancel too.
 function dragSurface(svg){
-  const TOUCH_REACH = 24;
+  const TOUCH_REACH = 30;
   svg.style.touchAction = 'none';
   svg.style.userSelect = svg.style.webkitUserSelect = 'none';   // a drag over labels, or a long press, selects nothing
+  svg.style.webkitTouchCallout = 'none';
+  svg.addEventListener('touchmove', e => {
+    if(e.touches.length === 1 && e.cancelable !== false) e.preventDefault();
+  }, { passive: false });
   svg.addEventListener('pointerdown', e => {
     if(e.pointerType === 'mouse' || !e.isPrimary || !e.isTrusted) return;
-    svg.setPointerCapture(e.pointerId);
+    try { svg.setPointerCapture(e.pointerId); } catch(_) {}
     let best = null, least = TOUCH_REACH;
     for(const h of $$('[style*="grab"], [style*="resize"]', svg)){
       if(h.contains(e.target)) return;   // on a handle: its own press will do
