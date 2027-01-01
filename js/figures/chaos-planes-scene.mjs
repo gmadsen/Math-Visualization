@@ -182,7 +182,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [X.v, N.v],
         targets: [
-          { goal: 'Bring every bar closer than $1$ % to its yellow line.', setup: start, check: () => (worst() < 0.01 || `the largest difference is $${dec(100 * worst(), 1)}$ %.`), why: 'With $10\\,000$ points almost every start works. Only $0.25$, $0.5$ and $0.75$ fail.' },
+          { goal: 'Bring every bar closer than $1$ % to its yellow line.', setup: start, check: () => (worst() < 0.01 || `the largest difference is $${dec(100 * worst(), 1)}$ %.`), why: 'With $10\\,000$ points almost every start works. The starts $0.25$, $0.5$ and $0.75$ always fail.' },
           { goal: 'Take $1000$ points or more, and get the mean $0.75$.', setup: start, check: () => (N.v < 4 ? 'take more points.' : Math.abs(V().mean - 0.75) < 0.0011 || `the mean is $${dec(V().mean, 3)}$.`), why: 'The start $0.25$ or $0.75$. The point $\\frac34$ stays at its place. This is one of the exceptional starts.' },
           { goal: 'Take $3000$ points or more and a start other than $\\frac14,\\frac12,\\frac34$, so that the first bar is below $15$ %.', setup: start, impossible: true, check: () => ([10, 20, 30].includes(X.v) ? 'take another start.' : N.v < 5 ? 'take more points.' : V().share[0] < 0.15 || 'the first bar is higher.'), why: 'For almost every start the share goes to $\\frac2\\pi\\arcsin\\sqrt{0.1}\\approx20.5$ %. The start does not matter, although two neighbouring orbits separate quickly.' },
         ],
@@ -205,9 +205,9 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [K.v, Q.v],
         targets: [
-          { goal: 'Start with a speed of at most $0.2$, and get a difference of more than $3$.', setup: start, check: () => (Q.v > 4 ? 'start more slowly.' : band(O()) > 3 || `the difference is $${dec(band(O()), 2)}$.`), why: 'For example $K=2.2$ with the speed $0.2$. Here the rotor climbs and falls like a walk that is led by chance.' },
+          { goal: 'Start with a speed of at most $0.2$, and get a difference of more than $3$.', setup: start, check: () => (Q.v > 4 ? 'start more slowly.' : band(O()) > 3 || `the difference is $${dec(band(O()), 2)}$.`), why: 'For example $K=2.6$ with the speed $0.2$. Here the rotor climbs and falls like a random walk.' },
           { goal: 'Take $K\\ge2$, and keep the difference below $1$.', setup: start, check: () => (K.v < 20 ? 'take stronger kicks.' : band(O()) < 1 || `the difference is $${dec(band(O()), 2)}$.`), why: 'For example $K=2$ with the speed $0.75$. This orbit stays on a small island around a regular motion.' },
-          { goal: 'Take $K\\le0.9$, and get a difference of more than $1$.', setup: start, impossible: true, check: () => (K.v > 9 ? 'take weaker kicks.' : band(O()) > 1 || `the difference is $${dec(band(O()), 2)}$.`), why: 'Closed curves around the whole cylinder survive for these $K$, one between any two whole speeds and the next ones. An orbit cannot cross them.' },
+          { goal: 'Take $K\\le0.9$, and get a difference of more than $1$.', setup: start, impossible: true, check: () => (K.v > 9 ? 'take weaker kicks.' : band(O()) > 1 || `the difference is $${dec(band(O()), 2)}$.`), why: 'Closed curves around the whole cylinder survive for these $K$, at least one between each whole speed and the next. An orbit cannot cross them.' },
         ],
         onSelect: () => draw(),
       });
