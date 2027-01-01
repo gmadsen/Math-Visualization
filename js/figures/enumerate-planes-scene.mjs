@@ -99,7 +99,7 @@ export const FIGURES = {
         state: () => [A.v, C.v],
         targets: [
           { goal: 'Make three zeros.', setup: start, check: () => (Z().length === 3 || (Z().length === 1 ? 'there is only $1$ zero.' : 'there are $2$ zeros.')), why: 'For example $a=3$ and $c=0$. The zeros count $+1$, $-1$ and $+1$.' },
-          { goal: 'Make exactly two zeros.', setup: start, check: () => (Z().length === 2 || `the number of zeros is $${Z().length}$.`), why: '$a=3$ and $c=\\pm2$. The curve touches the line in one point. A small change gives there two zeros with opposite signs or none.' },
+          { goal: 'Make exactly two zeros.', setup: start, check: () => (Z().length === 2 || `the number of zeros is $${Z().length}$.`), why: '$a=3$ and $c=\\pm2$. The curve touches the line in one point. A small change gives two zeros with opposite signs there, or none.' },
           { goal: 'Make the sum of the signs different from $1$.', setup: start, impossible: true, check: () => ('the sum is $1$.'), why: 'For large negative $x$ the curve is below the line, for large positive $x$ above. So it crosses upwards once more than downwards.' },
         ],
         onSelect: () => draw(),
