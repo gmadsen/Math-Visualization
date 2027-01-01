@@ -193,7 +193,7 @@
 - [Modular curves](https://gmadsen.github.io/Math-Visualization/modular-curves.html) — $X(N)$, $X_0(N)$, $Y_1(N)$, moduli of elliptic curves with level structure
 - [Vertex operator algebras](https://gmadsen.github.io/Math-Visualization/vertex-operator-algebras.html) — formal series and locality, the free boson, vertex algebras, the Virasoro algebra, characters and Zhu's theorem, the moonshine space, fusion
 - [Langlands program](https://gmadsen.github.io/Math-Visualization/langlands-program.html) — zeros of a polynomial and a modular form, L-functions of both sides, the local and the global correspondence, class field theory as the case of size one, elliptic curves, symmetric powers, Ramanujan's conjecture
-- [Maass forms](https://gmadsen.github.io/Math-Visualization/maass-forms.html) — Maass forms and the hyperbolic Laplacian, spectral decomposition of $L^2(\Gamma\backslash\mathbb{H})$, Selberg eigenvalue conjecture, Eisenstein series, Selberg trace formula, Weyl law
+- [Maass forms](https://gmadsen.github.io/Math-Visualization/maass-forms.html) — a drum with a symmetry, waves that stay and waves that leave, surfaces without narrow places, a sum over all images, what the coefficients know about primes, counting the tones
 - [Half-integral weight forms](https://gmadsen.github.io/Math-Visualization/half-integral-weight-forms.html) — metaplectic group and theta cocycle, Shimura's lift, Kohnen's plus space, Waldspurger's formula, Tunnell and the congruent number problem
 - [Shimura varieties](https://gmadsen.github.io/Math-Visualization/shimura-varieties.html) — multiplication by i as a matrix, what a level remembers, tori of higher dimension, two half-planes at once, Hecke operators and Galois groups, counting curves over a finite field
 

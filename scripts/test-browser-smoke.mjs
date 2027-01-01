@@ -2107,6 +2107,16 @@ const PAGES = [
     quiz: 'mchaos-lyapunov',
   },
   {
+    // Maass forms, on the teaching patterns.
+    page: 'maass-forms.html',
+    interact: [
+      { widget: 'w-mz-match', range: '#mz-r' },
+      { widget: 'w-mz-wave', range: '#mz-q' },
+      { widget: 'w-mz-sum', range: '#mz-t' },
+    ],
+    quiz: 'maa-definition',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
