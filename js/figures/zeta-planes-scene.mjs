@@ -134,7 +134,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Take Apéry’s fractions and find the smallest $n$ for which the distance is less than $\\frac1{1000}$.', setup: start, check: () => (k !== 'a' ? 'take the fractions of Apéry.' : D()[1] >= 0.001 ? 'the distance is larger.' : n() === 4 || 'a smaller $n$ is enough.'), why: '$n=4$. So if $\\zeta(3)$ were a fraction, its denominator would be larger than $1000$. For larger $n$ this excludes all denominators, one after another.' },
           { goal: 'Take the plain sums and find the largest $n$ for which the distance is less than $1$.', setup: start, check: () => (k !== 'p' ? 'take the plain sums.' : D()[1] >= 1 ? 'the distance is not smaller than $1$.' : n() === 2 || 'a larger $n$ is possible.'), why: '$n=2$. The sums come closer to $\\zeta(3)$, but their denominators grow much faster.' },
-          { goal: 'Take the plain sums and find a distance less than $\\frac1{10}$.', setup: start, impossible: true, check: () => (k !== 'p' ? 'take the plain sums.' : D()[1] < 1000 ? `the distance is $${D()[1].toFixed(2)}$.` : 'the distance is larger than $1000$.'), why: 'The distance is $0.2$ for $n=1$, and later it only grows large. The plain sums prove nothing about $\\zeta(3)$.' },
+          { goal: 'Take the plain sums and find a distance less than $\\frac1{10}$.', setup: start, impossible: true, check: () => (k !== 'p' ? 'take the plain sums.' : D()[1] < 1000 ? `the distance is $${D()[1].toFixed(2)}$.` : 'the distance is larger than $1000$.'), why: 'The distance is $0.2$ for $n=1$, and later it is always larger than $1000$. The plain sums prove nothing about $\\zeta(3)$.' },
         ],
         onSelect: () => draw(),
       });
