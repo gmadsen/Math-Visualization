@@ -1,45 +1,41 @@
 {
   "topic": "numerical-analysis",
   "title": "Numerical analysis",
-  "hero": "<section class=\"hero\">\n  <h1>Numerical analysis</h1>\n  <p class=\"sub\">From a real-number problem to a finite computation: floating-point arithmetic, rootfinding orders, quadrature error scaling, conditioning of linear systems, finite-difference stability for the heat and wave equations, and the Galerkin finite-element method on a mesh. The bridge from <a href=\"./real-analysis.html\">real analysis</a> and <a href=\"./partial-differential-equations.html\">PDEs</a> to a working algorithm.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Numerical analysis</h1>\n  <p class=\"sub\">A computer has only finitely many numbers, and it makes a small error in almost every step. Still it can calculate bridges, the weather and the orbits of planets. How do we know that the result is right? We ask three questions: how do small errors grow, how fast does a method come closer to the answer, and when does it explode?</p>\n</section>",
   "sections": [
     {
       "id": "floating-point",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"floating-point\">\n<h2>1. Floating-point arithmetic</h2>\n\n<p>A computer cannot store $\\pi$. It stores an approximation of finite length. The IEEE 754 double-precision format encodes a real $x$ as\n$$ x \\;\\approx\\; (-1)^s \\cdot (1.m_1 m_2 \\cdots m_{52})_2 \\cdot 2^{e-1023}, $$\nwith $1$ sign bit, $11$ exponent bits, and $52$ mantissa bits — $64$ bits in total. The relative gap between consecutive representable numbers near $1$ is the <strong>machine epsilon</strong> $\\varepsilon_M = 2^{-52} \\approx 2.22\\times 10^{-16}$.</p>\n\n<p>Every basic operation $\\circ\\in\\{+,-,\\times,/\\}$ produces a rounded result satisfying\n$$ \\mathrm{fl}(a\\circ b) \\;=\\; (a\\circ b)(1+\\delta), \\qquad |\\delta|\\le \\varepsilon_M. $$\nA long computation chains these tiny errors. The key observation: the <em>same</em> numerical answer can come from a stable algorithm on a sensitive problem, or an unstable algorithm on a benign one.</p>\n\n<h3>Conditioning vs. stability</h3>\n<ul>\n  <li><strong>Conditioning</strong> is a property of the <em>problem</em>. A condition number $\\kappa$ measures how much $f(x)$ moves when $x$ is perturbed: $\\kappa = \\sup_{\\delta x} \\frac{\\|f(x+\\delta x)-f(x)\\|/\\|f(x)\\|}{\\|\\delta x\\|/\\|x\\|}$.</li>\n  <li><strong>Stability</strong> is a property of the <em>algorithm</em>. Backward stable means the computed $\\hat y$ is the exact answer for some perturbed input $x+\\delta x$ with $\\|\\delta x\\|\\lesssim \\varepsilon_M\\|x\\|$.</li>\n</ul>\n\n<p>Forward error $\\le \\kappa \\cdot \\text{(backward error)}$. A backward-stable algorithm on an ill-conditioned problem still loses $\\log_{10}\\kappa$ digits, and that's not the algorithm's fault.</p>\n\n"
+          "html": "<section id=\"floating-point\">\n<h2>1. Where do the digits go?</h2>\n<p>A computer stores a number with a fixed number of digits and an exponent, as in $6.022\\cdot10^{23}$. Usually there are $53$ binary digits, which is about $16$ decimal digits. After each operation the result is rounded. For the exact result $z$ we get <p style=\"text-align:center\">$\\displaystyle z(1+\\delta)\\qquad\\text{with }|\\delta|\\le u .$</p> Here $u$ is a tiny fixed number, about $10^{-16}$.</p>\n<p>So each step is almost perfect. Can something go wrong? We calculate $\\sqrt{n+1}-\\sqrt n$ on a small machine with $d$ digits, in two ways. The second one uses <p style=\"text-align:center\">$\\displaystyle \\sqrt{n+1}-\\sqrt n=\\frac1{\\sqrt{n+1}+\\sqrt n} .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "numerical-fp-cancellation",
+          "slug": "accuracy-planes",
           "params": {
-            "widgetId": "w-fp",
-            "title": "Catastrophic cancellation",
-            "hint": "subtract two nearby reals to see digits evaporate",
-            "bodyMarkup": "  <svg id=\"fp-svg\" viewBox=\"0 0 760 220\" width=\"760\" height=\"220\"><title>Catastrophic cancellation in floating-point subtraction</title></svg>\n  <div class=\"row\">\n    <label for=\"fp-x\">$x$</label>\n    <input type=\"range\" id=\"fp-x\" min=\"0\" max=\"15\" value=\"6\" step=\"1\">\n    <span class=\"pill\" id=\"fp-xval\">10⁻⁶</span>\n  </div>\n  <div class=\"readout\" id=\"fp-out\"></div>",
-            "bodyScript": "  const svg=$(\"#fp-svg\"), out=$(\"#fp-out\"), slider=$(\"#fp-x\"), pill=$(\"#fp-xval\");\n  const W=760, H=220;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = +slider.value;\n    const x = Math.pow(10, -k);\n    pill.textContent = `x = 10⁻${k}`;\n    // Compute (1+x) - 1 in float -- the \"naive\" way\n    const a = 1 + x;\n    const naive = a - 1;\n    // Better: just return x (exact)\n    const exact = x;\n    // Relative error\n    const relErr = exact === 0 ? 0 : Math.abs(naive - exact) / Math.abs(exact);\n    const lostDigits = relErr === 0 ? 0 : Math.min(16, Math.max(0, -Math.log10(relErr)));\n    const goodDigits = Math.max(0, 16 - (16 - lostDigits));\n    // Visual: digit bar\n    const bx=40, by=70, bw=W-80, bh=40;\n    svg.appendChild(SVG(\"rect\",{x:bx,y:by,width:bw,height:bh,fill:\"var(--panel2)\",stroke:\"var(--line)\"}));\n    // good digits = digits actually correct\n    const correct = Math.max(0, Math.min(16, -Math.log10(Math.max(relErr, 1e-17))));\n    const goodW = bw * correct/16;\n    svg.appendChild(SVG(\"rect\",{x:bx,y:by,width:goodW,height:bh,fill:\"var(--green)\",opacity:0.7}));\n    svg.appendChild(SVG(\"rect\",{x:bx+goodW,y:by,width:bw-goodW,height:bh,fill:\"var(--pink)\",opacity:0.6}));\n    // tick marks every 2 digits\n    for(let i=0;i<=16;i+=2){\n      const tx = bx + i*bw/16;\n      svg.appendChild(SVG(\"line\",{x1:tx,y1:by-4,x2:tx,y2:by+bh+4,stroke:\"var(--mute)\",\"stroke-width\":0.7}));\n      const t = SVG(\"text\",{x:tx,y:by-8,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = i; svg.appendChild(t);\n    }\n    const lab1 = SVG(\"text\",{x:bx,y:by+bh+30,\"font-size\":12,fill:\"var(--green)\"});\n    lab1.textContent = `correct digits ≈ ${correct.toFixed(1)}`; svg.appendChild(lab1);\n    const lab2 = SVG(\"text\",{x:bx,y:by+bh+48,\"font-size\":12,fill:\"var(--pink)\"});\n    lab2.textContent = `lost to cancellation ≈ ${(16-correct).toFixed(1)}`; svg.appendChild(lab2);\n    const ttl = SVG(\"text\",{x:W/2,y:30,\"text-anchor\":\"middle\",\"font-size\":14,\"font-weight\":600,fill:\"var(--ink)\"});\n    ttl.textContent = \"(1 + x) − 1   computed in IEEE double\"; svg.appendChild(ttl);\n    out.textContent =\n      `x        = ${exact.toExponential(8)}\\n` +\n      `1 + x    = ${a.toString().padEnd(20).slice(0,20)}\\n` +\n      `(1+x)−1  = ${naive.toExponential(8)}    (should equal x)\\n` +\n      `relative error = ${relErr.toExponential(3)}`;\n  }\n  slider.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-nq-digits",
+            "title": "Where do the digits go?",
+            "hint": "choose $n$ and the number $d$ of digits; green: correct digits; pink: wrong ones",
+            "figure": "digits",
+            "controls": "<div class=\"row\"><label for=\"nq-n\">$n$</label><input id=\"nq-n\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The exponent of n = 10 to the k\"><span id=\"nq-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nq-d\">$d$</label><input id=\"nq-d\" type=\"range\" min=\"4\" max=\"10\" step=\"1\" value=\"8\" aria-label=\"The number of digits\"><span id=\"nq-d-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fp"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Pushing $x$ smaller than $\\varepsilon_M$ collapses $1+x$ back to $1$ in finite precision; the subtraction returns $0$ instead of $x$. This is <em>catastrophic cancellation</em>: the relevant information was destroyed in the addition before the subtraction had a chance to recover it. The cure is algorithmic: rewrite $\\sqrt{x+1}-\\sqrt{x}$ as $1/(\\sqrt{x+1}+\\sqrt{x})$, or use Kahan summation when adding many terms.</p>\n\n"
+          "html": "<p>Both roots are correct in all digits. But their first digits are equal, and the subtraction removes them. What remains are the last digits, and there the rounding errors sit. This is called <strong>cancellation</strong>.</p>\n<p>We must distinguish two things.</p>\n<ul>\n<li><strong>The problem can be sensitive.</strong> A small change of the data changes the exact answer a lot. The factor between the relative changes is the <strong>condition number</strong> $\\kappa$.</li>\n<li><strong>The method can be bad.</strong> The problem $n\\mapsto\\sqrt{n+1}-\\sqrt n$ is harmless: $\\kappa$ is about $\\frac12$. Only the first way spoils it.</li>\n</ul>\n<div class=\"ok\"><strong>Definition.</strong> A method is <strong>backward stable</strong> if its result is the exact answer for slightly different data, with a relative change not much larger than $u$.</div>\n<p>James Wilkinson made this idea popular around 1960. Then the error of the result is about $\\kappa u$ at most. We lose about $\\log_{10}\\kappa$ digits, and a better method cannot avoid it.</p>\n<p>Small errors can also add up. In 1991 a Patriot battery counted time in tenths of a second. In binary $\\frac1{10}$ has infinitely many digits, and they were cut off. After $100$ hours the clock was wrong by $0.34$ seconds. The battery missed a missile, and $28$ people died.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-numbers\">Real analysis — Real numbers</a> · the limit of refinement that floats only approximate</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./numerical-analysis.html#linear-systems\">Numerical analysis</a> · Linear systems: direct &amp; iterative solvers</div>\n    <div><a href=\"./numerical-analysis.html#quadrature\">Numerical analysis</a> · Quadrature: trapezoid, Simpson, Gauss</div>\n    <div><a href=\"./numerical-analysis.html#rootfinding\">Numerical analysis</a> · Rootfinding: bisection &amp; Newton</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -48,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n<!-- =============================== §2 ROOTFINDING =============================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-numbers\">Real numbers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./numerical-analysis.html#linear-systems\">Numerical analysis</a> · Condition numbers of linear systems</div>\n    <div><a href=\"./numerical-analysis.html#rootfinding\">Numerical analysis</a> · Newton’s method and its order</div>\n    <div><a href=\"./numerical-analysis.html#quadrature\">Numerical analysis</a> · Numerical integration</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,38 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rootfinding\">\n<h2>2. Rootfinding: bisection and Newton</h2>\n\n<p>Given $f\\colon [a,b]\\to\\mathbb{R}$ continuous with $f(a)f(b)<0$, the intermediate value theorem promises a root. <strong>Bisection</strong> exploits this: at each step, evaluate $f$ at the midpoint $m=(a+b)/2$ and replace whichever endpoint shares its sign. The interval halves on each step, so after $n$ iterations the root is bracketed in a window of width $(b-a)/2^n$.</p>\n\n<p>If $f$ is differentiable, <strong>Newton's method</strong> linearizes near the current guess: at $x_n$, replace $f$ by its tangent, find where it crosses zero,\n$$ x_{n+1} \\;=\\; x_n - \\frac{f(x_n)}{f'(x_n)}. $$\nNear a simple root $r$ (where $f(r)=0$, $f'(r)\\ne 0$), Taylor's theorem gives $|x_{n+1}-r| \\le C|x_n-r|^2$ — quadratic convergence. The number of correct digits roughly doubles each step.</p>\n\n<h3>Order of convergence</h3>\n<p>A sequence $x_n\\to r$ has <em>order</em> $p$ with rate $C$ if $|x_{n+1}-r|\\le C|x_n-r|^p$ for $n$ large. Examples:</p>\n<table class=\"plain\">\n<thead><tr><th>Method</th><th>Order $p$</th><th>Cost / iter</th><th>Needs</th></tr></thead>\n<tbody>\n<tr><td>Bisection</td><td>$1$ (linear, rate $1/2$)</td><td>1 eval of $f$</td><td>sign change</td></tr>\n<tr><td>Secant</td><td>$(1+\\sqrt 5)/2\\approx 1.618$</td><td>1 eval of $f$</td><td>two prior iterates</td></tr>\n<tr><td>Newton</td><td>$2$ (quadratic)</td><td>1 eval of $f$, $f'$</td><td>$f'(r)\\ne 0$</td></tr>\n<tr><td>Halley</td><td>$3$ (cubic)</td><td>$f$, $f'$, $f''$</td><td>$f'(r)\\ne 0$</td></tr>\n</tbody>\n</table>\n\n"
+          "html": "<section id=\"rootfinding\">\n<h2>2. Finding a zero</h2>\n<p>We want to solve $f(x)=0$. If $f$ is continuous and $f(a)\\lt0\\lt f(b)$, there is a zero between $a$ and $b$. We look at the sign in the middle and keep the half where the sign changes. This is <strong>bisection</strong>. It is safe, but slow: about three steps for one decimal digit.</p>\n<p>If we know the derivative, we can follow the tangent to the line: <p style=\"text-align:center\">$\\displaystyle x_{n+1}=x_n-\\frac{f(x_n)}{f^\\prime(x_n)} .$</p> This is <strong>Newton’s method</strong>. We try it with $f(x)=x^3-2x+2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "numerical-newton-iteration",
+          "slug": "accuracy-planes",
           "params": {
-            "widgetId": "w-newton",
-            "title": "Newton's iteration on $f(x)=x^2 - 2$",
-            "hint": "click \"step\" to advance — watch the tangents converge to $\\sqrt 2$",
-            "bodyMarkup": "  <svg id=\"newton-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Newton iteration toward sqrt(2)</title></svg>\n  <div class=\"row\">\n    <button id=\"newton-step\">step</button>\n    <button id=\"newton-reset\">reset</button>\n    <label for=\"newton-x0\">$x_0$</label>\n    <input type=\"range\" id=\"newton-x0\" min=\"0.4\" max=\"3\" value=\"2.5\" step=\"0.05\">\n    <span class=\"pill\" id=\"newton-x0val\">x₀ = 2.5</span>\n  </div>\n  <div class=\"readout\" id=\"newton-out\"></div>",
-            "bodyScript": "  const svg=$(\"#newton-svg\"), out=$(\"#newton-out\");\n  const stepBtn=$(\"#newton-step\"), resetBtn=$(\"#newton-reset\");\n  const slider=$(\"#newton-x0\"), pill=$(\"#newton-x0val\");\n  const W=760, H=320, padL=50, padR=20, padT=20, padB=40;\n  const xmin=-0.5, xmax=3.2, ymin=-2.5, ymax=8;\n  function X(x){ return padL + (x-xmin)/(xmax-xmin)*(W-padL-padR); }\n  function Y(y){ return padT + (ymax-y)/(ymax-ymin)*(H-padT-padB); }\n  const f = x => x*x - 2;\n  const fp = x => 2*x;\n  let iterates = [];\n  function reset(){\n    iterates = [+slider.value];\n    pill.textContent = `x₀ = ${(+slider.value).toFixed(2)}`;\n    render();\n  }\n  function step(){\n    const xn = iterates[iterates.length-1];\n    if(Math.abs(fp(xn)) < 1e-14) return;\n    const xn1 = xn - f(xn)/fp(xn);\n    iterates.push(xn1);\n    render();\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:Y(0),x2:W-padR,y2:Y(0),stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:X(0),y1:padT,x2:X(0),y2:H-padB,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    // f(x) curve\n    const pts = [];\n    for(let i=0;i<=200;i++){\n      const x = xmin + i*(xmax-xmin)/200;\n      pts.push([X(x), Y(f(x))]);\n    }\n    svg.appendChild(SVG(\"path\",{d:\"M\"+pts.map(p=>p.join(\",\")).join(\" L\"),fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    // y=0 horizontal already drawn; mark sqrt(2)\n    const sx = X(Math.SQRT2);\n    svg.appendChild(SVG(\"line\",{x1:sx,y1:padT,x2:sx,y2:H-padB,stroke:\"var(--yellow)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"4 4\"}));\n    const slab = SVG(\"text\",{x:sx+5,y:padT+14,\"font-size\":12,fill:\"var(--yellow)\"});\n    slab.textContent = \"√2\"; svg.appendChild(slab);\n    // tangents and iterates\n    iterates.forEach((xn, i) => {\n      const yn = f(xn);\n      const slope = fp(xn);\n      // tangent line crosses y=0 at xn - yn/slope = next iterate\n      const xnext = Math.abs(slope) < 1e-14 ? xn : xn - yn/slope;\n      // draw tangent as line from (xn, yn) to (xnext, 0)\n      svg.appendChild(SVG(\"line\",{\n        x1:X(xn), y1:Y(yn), x2:X(xnext), y2:Y(0),\n        stroke:\"var(--pink)\",\"stroke-width\":1.5,opacity:0.85\n      }));\n      // vertical drop from xnext on axis to f(xnext)\n      if(i < iterates.length - 1){\n        svg.appendChild(SVG(\"line\",{\n          x1:X(xnext),y1:Y(0),x2:X(xnext),y2:Y(f(xnext)),\n          stroke:\"var(--mute)\",\"stroke-width\":1,\"stroke-dasharray\":\"3 3\"\n        }));\n      }\n      // dot at (xn, f(xn))\n      svg.appendChild(SVG(\"circle\",{cx:X(xn),cy:Y(yn),r:4,fill:\"var(--pink)\"}));\n      // dot on axis at xn\n      svg.appendChild(SVG(\"circle\",{cx:X(xn),cy:Y(0),r:3.5,fill:\"var(--yellow)\"}));\n      const lab = SVG(\"text\",{x:X(xn),y:Y(0)+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--yellow)\"});\n      lab.textContent = `x${i}`; svg.appendChild(lab);\n    });\n    // axis labels\n    for(let xt=0; xt<=3; xt++){\n      const tx = X(xt);\n      svg.appendChild(SVG(\"line\",{x1:tx,y1:Y(0)-3,x2:tx,y2:Y(0)+3,stroke:\"var(--mute)\"}));\n      const t = SVG(\"text\",{x:tx,y:Y(0)+H-padB-Y(0)+0,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n    }\n    // readout\n    const lines = iterates.map((xn, i) => {\n      const err = Math.abs(xn - Math.SQRT2);\n      return `x${i.toString().padEnd(2)} = ${xn.toFixed(12).padEnd(16)}   |x${i}−√2| = ${err.toExponential(3)}`;\n    });\n    out.textContent = lines.join(\"\\n\");\n  }\n  stepBtn.addEventListener(\"click\", step);\n  resetBtn.addEventListener(\"click\", reset);\n  slider.addEventListener(\"input\", reset);\n  reset();"
+            "widgetId": "w-nq-newton",
+            "title": "Does the jump along the tangent lead to the zero?",
+            "hint": "choose the start $x_0$ and the number $k$ of steps; blue: the curve; green: its zero; yellow: the tangents and the points $x_0,x_1,\\dots$",
+            "figure": "newton",
+            "controls": "<div class=\"row\"><label for=\"nq-x\">$x_0$</label><input id=\"nq-x\" type=\"range\" min=\"-30\" max=\"20\" step=\"1\" value=\"15\" aria-label=\"The start in tenths\"><span id=\"nq-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nq-k\">$k$</label><input id=\"nq-k\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number of steps\"><span id=\"nq-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-newton"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The error after each Newton step squares the previous error. Starting from $x_0=2.5$ with $|e_0|\\approx 1.09$, the iterates contract as $|e_n|\\approx 1.09,\\ 0.24,\\ 1.7\\!\\times\\!10^{-2},\\ 9.9\\!\\times\\!10^{-5},\\ 3.5\\!\\times\\!10^{-9},\\ 2.2\\!\\times\\!10^{-16}$ — five Newton steps reach machine precision; bisection on the same interval would need $\\sim 50$ steps. The price is $f'$: when the derivative is unavailable or expensive, the secant method substitutes a finite difference and pays a slightly worse golden-ratio order $p\\approx 1.618$.</p>\n\n<div class=\"bad\"><strong>Failure modes.</strong> Newton diverges if $x_0$ is too far from the root (the tangent overshoots), if $f'(r)=0$ (multiple root — order drops to linear), or if iterates fall into a cycle. Robust solvers combine bisection's safety with Newton's speed: <strong>Brent's method</strong>.</div>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $f(r)=0$ and $f^\\prime(r)\\ne0$, and let $f$ have a continuous second derivative. If $x_0$ is close enough to $r$, then $x_n\\to r$ and <p style=\"text-align:center\">$\\displaystyle |x_{n+1}-r|\\le C\\,|x_n-r|^2 .$</p></div>\n<p><strong>Proof.</strong> The tangent at $x_n$ differs from $f$ at the place $r$ by $\\frac12f^{\\prime\\prime}(\\xi)(r-x_n)^2$, by <a href=\"./real-analysis.html#real-differentiation\">Taylor’s formula</a>. Here $\\xi$ lies between $x_n$ and $r$. So <p style=\"text-align:center\">$\\displaystyle 0=f(r)=f(x_n)+f^\\prime(x_n)(r-x_n)+\\tfrac12f^{\\prime\\prime}(\\xi)(r-x_n)^2 .$</p> We divide by $f^\\prime(x_n)$ and get $x_{n+1}-r=\\frac{f^{\\prime\\prime}(\\xi)}{2f^\\prime(x_n)}(x_n-r)^2$.</p>\n<p>So the number of correct digits roughly doubles in each step. We say that the method has <strong>order</strong> $2$. Bisection has order $1$. But from a bad start Newton’s method can jump around or run in a circle. For complex starts the picture is beautiful: see <a href=\"./complex-dynamics.html#newton\">complex dynamics</a>.</p>\n<p>Good programs combine both. They keep an interval with a change of the sign, and use the fast step only if it stays inside. Without the derivative one can take the line through the last two points. This <em>secant method</em> has the order $\\frac{1+\\sqrt5}2\\approx1.618$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Real analysis — Differentiation</a> · the linearization that powers Newton</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./numerical-analysis.html#fd\">Numerical analysis</a> · Finite differences and CFL stability</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -97,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n<!-- =============================== §3 QUADRATURE =============================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./numerical-analysis.html#fd\">Numerical analysis</a> · Stability of time steps</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -106,46 +138,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"quadrature\">\n<h2>3. Quadrature: trapezoid, Simpson, Gauss</h2>\n\n<p><em>Quadrature</em> means numerical integration: approximate $\\int_a^b f(x)\\,dx$ by a finite weighted sum $\\sum_i w_i f(x_i)$. Three families dominate, distinguished by how cleverly they place the nodes $x_i$ and choose the weights $w_i$:</p>\n\n<ul>\n  <li><strong>Newton–Cotes</strong>: equally spaced nodes, weights chosen to integrate polynomials. Trapezoid rule (degree $1$), Simpson's rule (degree $3$), and onward.</li>\n  <li><strong>Gauss–Legendre</strong>: nodes are zeros of orthogonal polynomials, weights from the Christoffel function. With $n$ nodes, exact for polynomials of degree $\\le 2n-1$.</li>\n  <li><strong>Adaptive</strong>: refine where $f$ changes rapidly, leave smooth regions alone.</li>\n</ul>\n\n<h3>Composite trapezoid and Simpson</h3>\n<p>Subdivide $[a,b]$ into $n$ panels of width $h=(b-a)/n$. The <strong>composite trapezoid rule</strong> sums trapezoids:\n$$ T_n(f) \\;=\\; h\\!\\left[\\tfrac12 f(x_0) + f(x_1)+\\cdots+f(x_{n-1}) + \\tfrac12 f(x_n)\\right], \\qquad \\int_a^b f - T_n(f) = -\\frac{(b-a)h^2}{12}f''(\\xi). $$\nThe error is $O(h^2)$: doubling $n$ shrinks it by $4$. <strong>Simpson's rule</strong> fits a parabola through three consecutive nodes and integrates it; the resulting error is $O(h^4)$ — doubling $n$ shrinks it by $16$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "numerical-quadrature-error",
-          "params": {
-            "widgetId": "w-quad",
-            "title": "Quadrature error vs. number of panels",
-            "hint": "log–log plot — slope = order of accuracy",
-            "bodyMarkup": "  <svg id=\"quad-svg\" viewBox=\"0 0 760 360\" width=\"760\" height=\"360\"><title>Convergence rates for trapezoid, Simpson, and Gauss-Legendre</title></svg>\n  <div class=\"row\">\n    <label for=\"quad-fn\">$f(x)$</label>\n    <select id=\"quad-fn\">\n      <option value=\"poly\">$x^4$ on $[0,1]$ — exact = $1/5$</option>\n      <option value=\"exp\">$e^x$ on $[0,1]$ — exact = $e-1$</option>\n      <option value=\"sin\">$\\sin(\\pi x)$ on $[0,1]$ — exact = $2/\\pi$</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"quad-out\"></div>",
-            "bodyScript": "  const svg=$(\"#quad-svg\"), out=$(\"#quad-out\"), sel=$(\"#quad-fn\");\n  const W=760, H=360, padL=70, padR=30, padT=30, padB=60;\n  // log-log axes: x = log10(N), y = log10(|err|)\n  const xmin=0, xmax=Math.log10(2048), ymin=-16, ymax=0;\n  function X(v){ return padL + (v-xmin)/(xmax-xmin)*(W-padL-padR); }\n  function Y(v){ return padT + (ymax-v)/(ymax-ymin)*(H-padT-padB); }\n  const fns = {\n    poly: { f: x => x*x*x*x, exact: 1/5, label: \"x^4\" },\n    exp:  { f: x => Math.exp(x), exact: Math.E - 1, label: \"e^x\" },\n    sin:  { f: x => Math.sin(Math.PI*x), exact: 2/Math.PI, label: \"sin(pi x)\" }\n  };\n  function trapezoid(f, n){\n    const h = 1/n;\n    let s = 0.5*(f(0) + f(1));\n    for(let i=1;i<n;i++) s += f(i*h);\n    return s*h;\n  }\n  function simpson(f, n){\n    if(n%2) n++;\n    const h = 1/n;\n    let s = f(0) + f(1);\n    for(let i=1;i<n;i++) s += (i%2 ? 4 : 2) * f(i*h);\n    return s*h/3;\n  }\n  // Gauss-Legendre nodes/weights for n=2..8 on [-1,1], rescaled to [0,1]\n  const GL = {\n    2: [[-0.5773502691896257, 1], [0.5773502691896257, 1]],\n    4: [[-0.8611363115940526, 0.3478548451374538],[-0.3399810435848563, 0.6521451548625461],\n        [0.3399810435848563, 0.6521451548625461],[0.8611363115940526, 0.3478548451374538]],\n    8: [[-0.9602898564975363,0.1012285362903763],[-0.7966664774136267,0.2223810344533745],\n        [-0.5255324099163290,0.3137066458778873],[-0.1834346424956498,0.3626837833783620],\n        [0.1834346424956498,0.3626837833783620],[0.5255324099163290,0.3137066458778873],\n        [0.7966664774136267,0.2223810344533745],[0.9602898564975363,0.1012285362903763]]\n  };\n  function gauss(f, n){\n    const nw = GL[n] || GL[8];\n    let s = 0;\n    for(const [t, w] of nw){\n      const x = 0.5*(t+1); // [-1,1] -> [0,1]\n      s += w * f(x);\n    }\n    return 0.5 * s;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const F = fns[sel.value];\n    const Ns = [2,4,8,16,32,64,128,256,512,1024];\n    // axis box\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\",\"stroke-width\":1}));\n    // grid\n    // Ticks at N = 1, 4, …, 1024, labelled by N: the axis ends at N = 2048 (10^3.31),\n    // so the old 10^3.5 gridline lay past the plot.\n    const sup = s => String(s).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');\n    for(const N of [1, 4, 16, 64, 256, 1024]){\n      const xx = X(Math.log10(N));\n      svg.appendChild(SVG(\"line\",{x1:xx,y1:padT,x2:xx,y2:H-padB,stroke:\"var(--line)\",\"stroke-width\":0.5}));\n      const t=SVG(\"text\",{x:xx,y:H-padB+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = String(N); svg.appendChild(t);\n    }\n    for(let ly=ymin; ly<=ymax; ly+=2){\n      const yy = Y(ly);\n      svg.appendChild(SVG(\"line\",{x1:padL,y1:yy,x2:W-padR,y2:yy,stroke:\"var(--line)\",\"stroke-width\":0.5}));\n      const t=SVG(\"text\",{x:padL-8,y:yy+4,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = `10${sup(ly)}`; svg.appendChild(t);\n    }\n    // axis labels\n    const xl = SVG(\"text\",{x:(padL+W-padR)/2,y:H-padB+45,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    xl.textContent = \"number of panels N (log scale)\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:18,y:(padT+H-padB)/2,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\",\n      transform:`rotate(-90 18 ${(padT+H-padB)/2})`});\n    yl.textContent = \"|error| (log scale)\"; svg.appendChild(yl);\n    // compute and plot trapezoid & simpson\n    function plot(name, fn, color){\n      const pts = [];\n      Ns.forEach(n => {\n        const v = fn(F.f, n);\n        const err = Math.max(1e-17, Math.abs(v - F.exact));\n        pts.push([X(Math.log10(n)), Y(Math.log10(err))]);\n      });\n      svg.appendChild(SVG(\"path\",{d:\"M\"+pts.map(p=>p.join(\",\")).join(\" L\"),\n        fill:\"none\",stroke:color,\"stroke-width\":2}));\n      pts.forEach(([px,py]) => svg.appendChild(SVG(\"circle\",{cx:px,cy:py,r:3,fill:color})));\n      return pts;\n    }\n    plot(\"trap\", trapezoid, \"var(--blue)\");\n    plot(\"simp\", simpson, \"var(--pink)\");\n    // Gauss-Legendre as 3 points (n=2,4,8 nodes)\n    const glPts = [];\n    [2,4,8].forEach(n => {\n      const v = gauss(F.f, n);\n      const err = Math.max(1e-17, Math.abs(v - F.exact));\n      glPts.push([X(Math.log10(n)), Y(Math.log10(err))]);\n    });\n    svg.appendChild(SVG(\"path\",{d:\"M\"+glPts.map(p=>p.join(\",\")).join(\" L\"),\n      fill:\"none\",stroke:\"var(--green)\",\"stroke-width\":2,\"stroke-dasharray\":\"5 4\"}));\n    glPts.forEach(([px,py]) => svg.appendChild(SVG(\"circle\",{cx:px,cy:py,r:4,fill:\"var(--green)\"})));\n    // legend\n    const lg = [\n      [\"trapezoid (slope −2)\",\"var(--blue)\"],\n      [\"Simpson (slope −4)\",\"var(--pink)\"],\n      [\"Gauss–Legendre\",\"var(--green)\"]\n    ];\n    lg.forEach((row, i) => {\n      const ly = padT + 12 + i*18;\n      svg.appendChild(SVG(\"line\",{x1:W-180,y1:ly,x2:W-150,y2:ly,stroke:row[1],\"stroke-width\":2.5}));\n      const t = SVG(\"text\",{x:W-145,y:ly+4,\"font-size\":12,fill:\"var(--ink)\"});\n      t.textContent = row[0]; svg.appendChild(t);\n    });\n    // numerical readout\n    const rows = Ns.slice(0,7).map(n => {\n      const t = trapezoid(F.f, n), s = simpson(F.f, n);\n      const eT = Math.abs(t - F.exact), eS = Math.abs(s - F.exact);\n      return `N=${n.toString().padStart(4)}   trap err = ${eT.toExponential(2)}   simp err = ${eS.toExponential(2)}`;\n    });\n    out.textContent = rows.join(\"\\n\");\n  }\n  sel.addEventListener(\"change\", render);\n  render();"
-          }
+          "html": "<section id=\"quadrature\">\n<h2>3. Areas from finitely many values</h2>\n<p>How can we find $\\int_0^1f(x)\\,dx$ if we only know how to calculate single values of $f$? We cut the interval into $n$ equal pieces. Over each piece we replace $f$ by something simple.</p>\n<ul>\n<li><strong>Trapezoids:</strong> a straight line through both ends.</li>\n<li><strong>Parabolas:</strong> a parabola through both ends and the middle. This is <strong>Simpson’s rule</strong>, and it gives the weights $\\frac16,\\frac46,\\frac16$.</li>\n</ul>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-quad"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "animated-svg-2d",
+          "slug": "accuracy-planes",
           "params": {
-            "widgetId": "w-quad-anim",
-            "svgId": "quad-anim-svg",
-            "outputId": "quad-anim-out",
-            "title": "Watch quadrature converge: trapezoids filling the area",
-            "hint": "press play to add panels. The yellow trapezoids approximate $\\int_0^1 \\sin(\\pi x)\\,dx = 2/\\pi$; as the number of panels $n$ grows they hug the curve and the sum converges. The error falls like $1/n^2$ for the trapezoid rule — the second-order accuracy the log–log plot above measures.",
-            "svgTitle": "Animated trapezoid-rule quadrature of sin(pi x) on [0,1]; panels refine and the sum converges to 2/pi as n grows.",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "steps": 23,
-            "durationMs": 5000,
-            "loop": true,
-            "autoplay": false,
-            "outputInitial": "press play to add panels and watch the trapezoid sum converge to 2/π",
-            "bodyScript": "function frame(t){\n  while(G.firstChild)G.removeChild(G.firstChild);\n  var W=640,H=380,bx0=46,bx1=W-20,by0=H-36,by1=24;\n  var A=0,B=1,YMAX=1.12;\n  function f(x){ return Math.sin(Math.PI*x); }\n  function PX(x){ return bx0+(bx1-bx0)*(x-A)/(B-A); }\n  function PY(y){ return by0+(by1-by0)*y/YMAX; }\n  G.appendChild(SVG('line',{x1:bx0,y1:by0,x2:bx1,y2:by0,stroke:'var(--mute)','stroke-width':1,opacity:0.5}));\n  var n=1+Math.round(t*23), h=(B-A)/n;\n  var Tsum=0;\n  for(var i=0;i<n;i++){ var xa=A+i*h, xb=xa+h, ya=f(xa), yb=f(xb);\n    Tsum+=0.5*(ya+yb)*h;\n    var d='M'+PX(xa).toFixed(1)+' '+PY(0).toFixed(1)+' L'+PX(xa).toFixed(1)+' '+PY(ya).toFixed(1)+' L'+PX(xb).toFixed(1)+' '+PY(yb).toFixed(1)+' L'+PX(xb).toFixed(1)+' '+PY(0).toFixed(1)+' Z';\n    G.appendChild(SVG('path',{d:d,fill:'var(--yellow)','fill-opacity':0.22,stroke:'var(--yellow)','stroke-width':1})); }\n  var cp='';for(var k=0;k<=160;k++){ var x=A+(B-A)*k/160; cp+=(k?'L':'M')+PX(x).toFixed(1)+' '+PY(f(x)).toFixed(1)+' '; }\n  G.appendChild(SVG('path',{d:cp,fill:'none',stroke:'var(--cyan)','stroke-width':2.5}));\n  var TRUE=2/Math.PI, err=Math.abs(Tsum-TRUE);\n  out.innerHTML='n = '+n+' panel'+(n===1?'':'s')+' \\u00b7 trapezoid \\u2248 <b>'+Tsum.toFixed(5)+'</b> \\u00b7 true \\u222b\\u2080\\u00b9 sin(\\u03c0x) dx = 2/\\u03c0 \\u2248 0.63662 \\u00b7 error \\u2248 '+err.toExponential(1)+' (falls like 1/n\\u00b2)';\n}"
+            "widgetId": "w-nq-area",
+            "title": "How fast does the error fall?",
+            "hint": "choose $f$, the rule and the number $n$ of pieces; blue: the curve; yellow: the area that we calculate",
+            "figure": "area",
+            "controls": "<div class=\"row\" id=\"nq-f\" role=\"group\" aria-label=\"The function\"><span class=\"small\">$f$</span><button type=\"button\" data-v=\"3\">$x^3$</button><button type=\"button\" data-v=\"4\">$x^4$</button><button type=\"button\" data-v=\"r\">$\\sqrt x$</button></div><div class=\"row\" id=\"nq-r\" role=\"group\" aria-label=\"The rule\"><span class=\"small\">rule</span><button type=\"button\" data-v=\"t\">trapezoids</button><button type=\"button\" data-v=\"s\">parabolas</button></div><div class=\"row\"><label for=\"nq-p\">$n$</label><input id=\"nq-p\" type=\"range\" min=\"1\" max=\"16\" step=\"1\" value=\"1\" aria-label=\"The number of pieces\"><span id=\"nq-p-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -153,20 +160,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-quad-anim"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $h=\\frac1n$. If $f^{\\prime\\prime}$ is continuous, the error of the trapezoids is at most $\\frac{h^2}{12}\\max|f^{\\prime\\prime}|$. If the fourth derivative is continuous, the error of the parabolas is at most $\\frac{h^4}{2880}\\max|f^{(4)}|$.</div>\n<p>So twice as many pieces make the error about $4$ times smaller with trapezoids, and $16$ times with parabolas. But the theorem needs the derivatives. For $\\sqrt x$ they become infinite at $0$, and both rules are equally slow.</p>\n<p>Should we go on, and put one polynomial of high degree through many points? Carl Runge found in 1901 that this can go very wrong.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Trapezoid lines have slope $-2$ on the log–log plot — confirming the $O(h^2) = O(N^{-2})$ rate. Simpson's slope is $-4$. Gauss–Legendre with $n$ nodes integrates polynomials of degree $\\le 2n-1$ exactly, so on $x^4$ (degree $4$), $n=4$ Gauss nodes nail it to machine precision while trapezoid still has $\\sim 10^{-5}$ error at $N=1024$. The Gaussian advantage is worth a thousand panels.</p>\n\n<div class=\"note\"><strong>When trapezoid wins.</strong> For periodic integrands integrated over a full period, the composite trapezoid rule converges <em>spectrally</em> — faster than any polynomial rate. The Euler–Maclaurin formula explains why: the boundary terms vanish.</div>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n  <h3>Why not just crank Newton–Cotes higher? The Runge phenomenon</h3>\n  <p>Newton–Cotes of order $n$ integrates the degree-$n$ polynomial through equally spaced nodes — so its fate is tied to how well that interpolant tracks $f$. For Runge’s function $f(x)=\\tfrac{1}{1+25x^2}$ it does not converge: as $n$ grows, the equispaced interpolant develops wild oscillations near $\\pm 1$, and the high-order Newton–Cotes weights turn negative. The cure is the one Gauss–Legendre already uses — cluster the nodes near the endpoints (Chebyshev and Gauss–Legendre nodes are close cousins: both pile up like $1/\\sqrt{1-x^2}$ toward $\\pm 1$). Drag the nodes below and watch the error move.</p>\n\n"
         },
         {
           "type": "widget",
@@ -175,9 +174,9 @@
             "widgetId": "w-runge-nodes",
             "svgId": "runge-nodes-svg",
             "outputId": "runge-nodes-out",
-            "title": "Drag the nodes — the Runge phenomenon",
-            "hint": "equally spaced nodes make the degree-8 interpolant of $f(x)=\\frac{1}{1+25x^2}$ oscillate wildly at the ends; drag the cyan nodes toward the violet Chebyshev ticks $\\cos\\frac{(2k+1)\\pi}{18}$ and watch max&nbsp;|f−p| collapse (endpoints are pinned)",
-            "svgTitle": "Draggable interpolation nodes on [−1,1]: equispaced placement shows the Runge oscillation; dragging nodes toward the Chebyshev positions collapses the interpolation error",
+            "title": "Can you tame the curve at the ends?",
+            "hint": "drag the points along the line; the curve of degree $8$ goes through all of them and should be close to $f(x)=\\frac1{1+25x^2}$; violet: the places $\\cos\\frac{(2k+1)\\pi}{18}$; the largest distance is shown below",
+            "svgTitle": "A curve of degree 8 through nine points on the graph of f. With equal distances it swings far away near the ends; with more points near the ends it stays close.",
             "viewBox": "0 0 640 400",
             "svgWidth": 640,
             "svgHeight": 400,
@@ -198,7 +197,7 @@
                 "lockY": true,
                 "minX": 54,
                 "maxX": 606,
-                "name": "Node 2"
+                "name": "Point 2"
               },
               {
                 "id": "nd2",
@@ -208,7 +207,7 @@
                 "lockY": true,
                 "minX": 54,
                 "maxX": 606,
-                "name": "Node 3"
+                "name": "Point 3"
               },
               {
                 "id": "nd3",
@@ -218,7 +217,7 @@
                 "lockY": true,
                 "minX": 54,
                 "maxX": 606,
-                "name": "Node 4"
+                "name": "Point 4"
               },
               {
                 "id": "nd4",
@@ -228,7 +227,7 @@
                 "lockY": true,
                 "minX": 54,
                 "maxX": 606,
-                "name": "Node 5"
+                "name": "Point 5"
               },
               {
                 "id": "nd5",
@@ -238,7 +237,7 @@
                 "lockY": true,
                 "minX": 54,
                 "maxX": 606,
-                "name": "Node 6"
+                "name": "Point 6"
               },
               {
                 "id": "nd6",
@@ -248,7 +247,7 @@
                 "lockY": true,
                 "minX": 54,
                 "maxX": 606,
-                "name": "Node 7"
+                "name": "Point 7"
               },
               {
                 "id": "nd7",
@@ -258,7 +257,7 @@
                 "lockY": true,
                 "minX": 54,
                 "maxX": 606,
-                "name": "Node 8"
+                "name": "Point 8"
               },
               {
                 "id": "nd8",
@@ -269,8 +268,12 @@
                 "lockX": true
               }
             ],
-            "bodyScript": "\n  const X0=52, X1=608, YB=352, YT=36, VMIN=-1.15, VMAX=1.25, RAIL=200.6;\n  const tv = px => -1 + 2*(px-X0)/(X1-X0);\n  const xp = t => X0 + (t+1)/2*(X1-X0);\n  const yp = v => YB - (v-VMIN)/(VMAX-VMIN)*(YB-YT);\n  const f = t => 1/(1+25*t*t);\n  const CH = []; for(var k=0;k<9;k++) CH.push(Math.cos((2*k+1)*Math.PI/18));\n  function pointValue(p){ return 'x = '+tv(p.x).toFixed(2); }\n  function draw(){\n    G.innerHTML='';\n    G.appendChild(SVG('rect',{x:X0,y:YT,width:X1-X0,height:YB-YT,fill:'none',stroke:'var(--line)','stroke-width':1,opacity:0.5,'pointer-events':'none'}));\n    G.appendChild(SVG('line',{x1:X0,y1:yp(0),x2:X1,y2:yp(0),stroke:'var(--line)','stroke-width':1.2,'pointer-events':'none'}));\n    for(var k2=0;k2<9;k2++){ var cx=xp(CH[k2]);\n      G.appendChild(SVG('line',{x1:cx,y1:RAIL-7,x2:cx,y2:RAIL+7,stroke:'var(--violet)','stroke-width':2,opacity:0.8,'pointer-events':'none'})); }\n    var lg=SVG('text',{x:X0+6,y:YB-10,'font-size':11,fill:'var(--violet)','pointer-events':'none'}); lg.textContent='violet ticks: Chebyshev node positions'; G.appendChild(lg);\n    var df=''; for(var t=-1;t<=1.0001;t+=0.01){ df+=(t<-0.999?'M':'L')+xp(t).toFixed(1)+' '+yp(f(t)).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--green)','stroke-width':2,'pointer-events':'none'}));\n    var xs=pts.map(function(p){return tv(p.x);}).sort(function(a,b){return a-b;});\n    var n=xs.length, gap=2;\n    for(var i=1;i<n;i++) gap=Math.min(gap, xs[i]-xs[i-1]);\n    for(var i2=0;i2<n;i2++){ var sx=xp(xs[i2]), sy=yp(f(xs[i2]));\n      G.appendChild(SVG('line',{x1:sx,y1:RAIL,x2:sx,y2:sy,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'2 3',opacity:0.6,'pointer-events':'none'}));\n      G.appendChild(SVG('circle',{cx:sx,cy:sy,r:3.5,fill:'var(--yellow)','pointer-events':'none'})); }\n    if(gap<0.01){ out.innerHTML='<span class=\"bad\">two nodes are (nearly) on top of each other \\u2014 separate them to define the interpolant</span>'; return; }\n    var fs=xs.map(f), w=[];\n    for(var a=0;a<n;a++){ var prod=1; for(var b=0;b<n;b++){ if(b!==a) prod*=(xs[a]-xs[b]); } w.push(1/prod); }\n    function P(x){ var nu=0,de=0; for(var c=0;c<n;c++){ var d=x-xs[c]; if(Math.abs(d)<1e-12) return fs[c]; var q=w[c]/d; nu+=q*fs[c]; de+=q; } return nu/de; }\n    var dp='', E=0, Eat=0;\n    for(var t2=-1;t2<=1.0001;t2+=0.004){ var v=P(t2); var e=Math.abs(f(t2)-v); if(e>E){E=e;Eat=t2;}\n      var vc=Math.max(VMIN,Math.min(VMAX,v));\n      dp+=(t2<-0.999?'M':'L')+xp(t2).toFixed(1)+' '+yp(vc).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:dp,fill:'none',stroke:'var(--cyan)','stroke-width':2.2,'pointer-events':'none'}));\n    var atEnds = Math.abs(Eat) > 0.6;\n    var verdict = E<0.25 ? '<span class=\"ok\">clustered like Chebyshev \\u2014 the wiggle has collapsed</span>'\n                : atEnds ? (E>0.5 ? '<span class=\"bad\">Runge: the error explodes near the ends \\u2014 the endpoints are starved of nodes</span>'\n                                  : 'the error lives at the ends \\u2014 push nodes a little further out')\n                : (E>0.5 ? '<span class=\"bad\">over-clustered: now the middle is starved \\u2014 pull a node back toward 0</span>'\n                         : 'the error has moved to the middle \\u2014 ease a node back toward 0');\n    out.innerHTML='degree-8 interpolant through 9 nodes \\u00b7 max |f \\u2212 p| = <b>'+E.toFixed(3)+'</b> (at x = '+Eat.toFixed(2)+') \\u00b7 '+verdict;\n  }\n"
+            "bodyScript": "\n  const X0=52, X1=608, YB=352, YT=36, VMIN=-1.15, VMAX=1.25, RAIL=200.6;\n  const tv = px => -1 + 2*(px-X0)/(X1-X0);\n  const xp = t => X0 + (t+1)/2*(X1-X0);\n  const yp = v => YB - (v-VMIN)/(VMAX-VMIN)*(YB-YT);\n  const f = t => 1/(1+25*t*t);\n  const CH = []; for(var k=0;k<9;k++) CH.push(Math.cos((2*k+1)*Math.PI/18));\n  function pointValue(p){ return 'x = '+tv(p.x).toFixed(2); }\n  function draw(){\n    G.innerHTML='';\n    G.appendChild(SVG('rect',{x:X0,y:YT,width:X1-X0,height:YB-YT,fill:'none',stroke:'var(--line)','stroke-width':1,opacity:0.5,'pointer-events':'none'}));\n    G.appendChild(SVG('line',{x1:X0,y1:yp(0),x2:X1,y2:yp(0),stroke:'var(--line)','stroke-width':1.2,'pointer-events':'none'}));\n    for(var k2=0;k2<9;k2++){ var cx=xp(CH[k2]);\n      G.appendChild(SVG('line',{x1:cx,y1:RAIL-7,x2:cx,y2:RAIL+7,stroke:'var(--violet)','stroke-width':2,opacity:0.8,'pointer-events':'none'})); }\n    var df=''; for(var t=-1;t<=1.0001;t+=0.01){ df+=(t<-0.999?'M':'L')+xp(t).toFixed(1)+' '+yp(f(t)).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--green)','stroke-width':2,'pointer-events':'none'}));\n    var xs=pts.map(function(p){return tv(p.x);}).sort(function(a,b){return a-b;});\n    var n=xs.length, gap=2;\n    for(var i=1;i<n;i++) gap=Math.min(gap, xs[i]-xs[i-1]);\n    for(var i2=0;i2<n;i2++){ var sx=xp(xs[i2]), sy=yp(f(xs[i2]));\n      G.appendChild(SVG('line',{x1:sx,y1:RAIL,x2:sx,y2:sy,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'2 3',opacity:0.6,'pointer-events':'none'}));\n      G.appendChild(SVG('circle',{cx:sx,cy:sy,r:3.5,fill:'var(--yellow)','pointer-events':'none'})); }\n    if(gap<0.01){ out.innerHTML='<span class=\"bad\">two points lie at the same place, so no curve of degree 8 is fixed: move one of them</span>'; return; }\n    var fs=xs.map(f), w=[];\n    for(var a=0;a<n;a++){ var prod=1; for(var b=0;b<n;b++){ if(b!==a) prod*=(xs[a]-xs[b]); } w.push(1/prod); }\n    function P(x){ var nu=0,de=0; for(var c=0;c<n;c++){ var d=x-xs[c]; if(Math.abs(d)<1e-12) return fs[c]; var q=w[c]/d; nu+=q*fs[c]; de+=q; } return nu/de; }\n    var dp='', E=0, Eat=0;\n    for(var t2=-1;t2<=1.0001;t2+=0.004){ var v=P(t2); var e=Math.abs(f(t2)-v); if(e>E){E=e;Eat=t2;}\n      var vc=Math.max(VMIN,Math.min(VMAX,v));\n      dp+=(t2<-0.999?'M':'L')+xp(t2).toFixed(1)+' '+yp(vc).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:dp,fill:'none',stroke:'var(--cyan)','stroke-width':2.2,'pointer-events':'none'}));\n    var atEnds = Math.abs(Eat) > 0.6;\n    var verdict = E<0.25 ? '<span class=\"ok\">the points lie close together near the ends, and the swinging is gone</span>'\n                : atEnds ? (E>0.5 ? '<span class=\"bad\">the curve swings far away near the ends: there are too few points there</span>'\n                                  : 'the distance is largest near the ends: move some points a little outwards')\n                : (E>0.5 ? '<span class=\"bad\">now there are too few points in the middle: move one back towards 0</span>'\n                         : 'now the distance is largest in the middle: move a point a little towards 0');\n    out.innerHTML='largest distance: <b>'+E.toFixed(3)+'</b> (at x = '+Eat.toFixed(2)+') \\u00b7 '+verdict;\n  }\n"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget-script",
@@ -278,11 +281,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#riemann-integral\">Real analysis — Riemann integral</a> · the limit these rules approximate</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>With equal distances the curve swings wildly near the ends, and more points make it worse. It helps to put more points near the ends. The violet places are the zeros of a Chebyshev polynomial. With them the polynomials come closer and closer to every function that has a continuous derivative.</p>\n<p>Carl Friedrich Gauss asked for the best places for the integral. With $n$ well chosen points and weights we get the exact integral of every polynomial up to the degree $2n-1$. For $n=2$ and the interval from $-1$ to $1$ the points are $\\pm\\frac1{\\sqrt3}$, both with the weight $1$.</p>\n<p>In many dimensions such grids need far too many points. There one takes random points: with $N$ of them the error is about $\\frac1{\\sqrt N}$ in every dimension, by the <a href=\"./probability-theory.html#clt\">central limit theorem</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#riemann-integral\">Riemann integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -291,7 +302,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n<!-- =============================== §4 LINEAR SYSTEMS =============================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -300,38 +319,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"linear-systems\">\n<h2>4. Linear systems: direct and iterative</h2>\n\n<p>Solving $Ax=b$ for $A\\in\\mathbb{R}^{n\\times n}$ splits into two regimes: <strong>direct</strong> methods (factor $A$, then back-substitute) and <strong>iterative</strong> methods (build a sequence $x^{(k)}\\to x$). Density and structure decide which is faster.</p>\n\n<h3>Direct factorizations</h3>\n<table class=\"plain\">\n<thead><tr><th>Factorization</th><th>Form</th><th>Cost</th><th>When to use</th></tr></thead>\n<tbody>\n<tr><td>LU</td><td>$PA = LU$</td><td>$\\tfrac23 n^3$</td><td>generic dense $A$</td></tr>\n<tr><td>Cholesky</td><td>$A = LL^\\top$</td><td>$\\tfrac13 n^3$</td><td>SPD $A$</td></tr>\n<tr><td>QR</td><td>$A = QR$</td><td>$\\tfrac43 n^3$</td><td>least squares; rectangular $A$</td></tr>\n<tr><td>SVD</td><td>$A = U\\Sigma V^\\top$</td><td>$O(n^3)$</td><td>rank, regularization, conditioning</td></tr>\n</tbody>\n</table>\n\n<h3>The condition number</h3>\n<p>The <strong>condition number</strong> of an invertible $A$ is $\\kappa(A) = \\|A\\|\\,\\|A^{-1}\\|$. For $\\|\\cdot\\|_2$ this equals $\\sigma_{\\mathrm{max}}(A)/\\sigma_{\\mathrm{min}}(A)$, the ratio of largest to smallest singular values. Perturbation theory:\n$$ \\frac{\\|\\delta x\\|}{\\|x\\|} \\;\\le\\; \\kappa(A)\\!\\left(\\frac{\\|\\delta A\\|}{\\|A\\|} + \\frac{\\|\\delta b\\|}{\\|b\\|}\\right). $$\nRule of thumb: solving $Ax=b$ in IEEE double loses $\\log_{10}\\kappa(A)$ digits.</p>\n\n"
+          "html": "<section id=\"linear-systems\">\n<h2>4. When two equations almost agree</h2>\n<p>Most large calculations end with linear equations $Ax=b$. We solve them by elimination: subtract multiples of one row from the others. For $n$ unknowns this takes about $\\frac23n^3$ operations. If we always divide by the largest number that is possible in the column, the method is backward stable in almost all cases that appear in practice.</p>\n<p>So is the result always good? Look at two equations with two unknowns. Each one is a line, and the solution is the point where they cross. Now one of the data is a little wrong, and the yellow line is shifted.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "numerical-hilbert-conditioning",
+          "slug": "accuracy-planes",
           "params": {
-            "widgetId": "w-cond",
-            "title": "Hilbert matrix conditioning",
-            "hint": "$H_{ij}=1/(i+j-1)$ — pathologically ill-conditioned",
-            "bodyMarkup": "  <svg id=\"cond-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Condition number of the n×n Hilbert matrix</title></svg>\n  <div class=\"row\">\n    <label for=\"cond-n\">$n$</label>\n    <input type=\"range\" id=\"cond-n\" min=\"2\" max=\"14\" value=\"6\" step=\"1\">\n    <span class=\"pill\" id=\"cond-nval\">n = 6</span>\n  </div>\n  <div class=\"readout\" id=\"cond-out\"></div>",
-            "bodyScript": "  const svg=$(\"#cond-svg\"), out=$(\"#cond-out\"), slider=$(\"#cond-n\"), pill=$(\"#cond-nval\");\n  const W=760, H=320, padL=80, padR=30, padT=30, padB=50;\n  const xmin=2, xmax=14, ymin=0, ymax=20;\n  function X(v){ return padL + (v-xmin)/(xmax-xmin)*(W-padL-padR); }\n  function Y(v){ return padT + (ymax-v)/(ymax-ymin)*(H-padT-padB); }\n  // Hilbert condition number grows like (sqrt(2)+1)^(4n)/sqrt(n) — log10 ≈ 1.5n\n  // We use a closed-form approximation\n  function hilbertLogKappa(n){\n    // log10(cond_2(H_n)) is approximately given by Todd's formula. Use small-n known values.\n    const known = [1, 19.28, 524, 15514, 476607, 1.495e7, 4.754e8, 1.526e10, 4.932e11, 1.602e13, 5.221e14, 1.704e16, 5.5e17, 1.78e19];\n    // n from 1 to 14 (index n-1)\n    return Math.log10(known[Math.min(n-1, known.length-1)]);\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = +slider.value;\n    pill.textContent = `n = ${n}`;\n    // box\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\",\"stroke-width\":1}));\n    // grid: y axis 0..20, x axis 2..14\n    for(let yt=0; yt<=20; yt+=4){\n      const yy = Y(yt);\n      svg.appendChild(SVG(\"line\",{x1:padL,y1:yy,x2:W-padR,y2:yy,stroke:\"var(--line)\",\"stroke-width\":0.4}));\n      const t=SVG(\"text\",{x:padL-8,y:yy+4,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = `10^${yt}`; svg.appendChild(t);\n    }\n    for(let xt=2; xt<=14; xt+=2){\n      const xx = X(xt);\n      svg.appendChild(SVG(\"line\",{x1:xx,y1:padT,x2:xx,y2:H-padB,stroke:\"var(--line)\",\"stroke-width\":0.4}));\n      const t=SVG(\"text\",{x:xx,y:H-padB+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = xt; svg.appendChild(t);\n    }\n    // machine epsilon line at y=16 (cond ~ 10^16 means total digit loss in double)\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:Y(16),x2:W-padR,y2:Y(16),\n      stroke:\"var(--pink)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"6 4\"}));\n    const eml = SVG(\"text\",{x:W-padR-4,y:Y(16)-4,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--pink)\"});\n    eml.textContent = \"1/ε_M ≈ 10¹⁶\"; svg.appendChild(eml);\n    // curve\n    const pts = [];\n    for(let k=2; k<=14; k++){\n      pts.push([X(k), Y(hilbertLogKappa(k))]);\n    }\n    svg.appendChild(SVG(\"path\",{d:\"M\"+pts.map(p=>p.join(\",\")).join(\" L\"),\n      fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":2}));\n    pts.forEach(([px,py],i) => {\n      const k = i+2;\n      svg.appendChild(SVG(\"circle\",{cx:px,cy:py,r: k===n ? 6 : 3,\n        fill: k===n ? \"var(--yellow)\" : \"var(--cyan)\"}));\n    });\n    // labels\n    const xl = SVG(\"text\",{x:(padL+W-padR)/2,y:H-padB+38,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    xl.textContent = \"matrix size n\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:24,y:(padT+H-padB)/2,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\",\n      transform:`rotate(-90 24 ${(padT+H-padB)/2})`});\n    yl.textContent = \"condition number κ(H_n)\"; svg.appendChild(yl);\n    // readout\n    const k = hilbertLogKappa(n);\n    const lostDigits = Math.min(16, k);\n    out.textContent =\n      `n = ${n}\\n` +\n      `κ(H_n) ≈ 10^${k.toFixed(2)}\\n` +\n      `digits lost in double precision ≈ ${lostDigits.toFixed(1)}  (out of 16)\\n` +\n      `${n >= 11 ? \"→ at this size, the solution to H_n x = b is essentially noise in IEEE double.\" : \"→ direct LU on this matrix is still useful.\"}`;\n  }\n  slider.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-nq-lines",
+            "title": "How far does the solution move?",
+            "hint": "choose the angle $a$ between the lines and the shift $s$; blue: a fixed line; dashed: the second line before the shift; yellow: after it; pink: the shift; gray: the old solution; green: the new one",
+            "figure": "lines",
+            "controls": "<div class=\"row\"><label for=\"nq-a\">$a$</label><input id=\"nq-a\" type=\"range\" min=\"1\" max=\"9\" step=\"1\" value=\"5\" aria-label=\"The angle\"><span id=\"nq-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nq-s\">$s$</label><input id=\"nq-s\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The shift in tenths\"><span id=\"nq-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cond"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Iterative methods</h3>\n<p>For large sparse $A$, factorizations destroy sparsity (fill-in) and become impractical. Iterative methods sidestep the issue. <strong>Jacobi</strong>: split $A=D+L+U$ (diagonal, strict-lower, strict-upper) and iterate $x^{(k+1)} = D^{-1}(b - (L+U)x^{(k)})$. <strong>Gauss–Seidel</strong> uses the freshly-computed entries: $x^{(k+1)} = (D+L)^{-1}(b - U x^{(k)})$. Both converge iff the spectral radius of the iteration matrix is $<1$.</p>\n\n<p><strong>Conjugate gradient</strong> on SPD systems is essentially optimal. After $k$ iterations, the error in the $A$-norm satisfies\n$$ \\|x - x^{(k)}\\|_A \\;\\le\\; 2\\!\\left(\\frac{\\sqrt{\\kappa}-1}{\\sqrt{\\kappa}+1}\\right)^{\\!k}\\!\\|x - x^{(0)}\\|_A. $$\nSo $O(\\sqrt\\kappa)$ iterations buy a fixed-factor reduction — exponentially better than Jacobi's $O(\\kappa)$. Preconditioning (multiply both sides by $M^{-1}\\approx A^{-1}$) shrinks the effective $\\kappa$ further.</p>\n\n"
+          "html": "<p>Here is a trap. Suppose that the gray point is the result of a program. We insert it in the equations, and they hold up to $0.1$. So the <strong>residual</strong> $b-Ax$ is small. But the distance from the solution can be six times as large, or a million times with a smaller angle.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\kappa(A)=\\|A\\|\\cdot\\|A^{-1}\\|$. If $Ax=b$ and $A(x+\\Delta x)=b+\\Delta b$ with $b\\ne0$, then <p style=\"text-align:center\">$\\displaystyle \\frac{\\|\\Delta x\\|}{\\|x\\|}\\le\\kappa(A)\\,\\frac{\\|\\Delta b\\|}{\\|b\\|} .$</p></div>\n<p><strong>Proof.</strong> $\\Delta x=A^{-1}\\Delta b$, so $\\|\\Delta x\\|\\le\\|A^{-1}\\|\\,\\|\\Delta b\\|$. And $\\|b\\|\\le\\|A\\|\\,\\|x\\|$. Multiply both inequalities.</p>\n<p>For the usual length $\\kappa(A)$ is the largest <a href=\"./linear-algebra.html#singular\">singular value</a> divided by the smallest. In the figure both equations are scaled to length $1$, and $\\kappa=\\cot\\frac a2$.</p>\n<p><strong>Very large systems.</strong> In practice there can be millions of unknowns, but each equation contains only a few of them. Then elimination is too expensive. One starts with a guess and improves it. If $A$ is symmetric and positive definite, the most famous method is that of <strong>conjugate gradients</strong>, found by Magnus Hestenes and Eduard Stiefel in 1952. In each step the error, measured in the energy $\\sqrt{x^TAx}$, is the smallest one that is possible with the vectors seen so far. After $k$ steps it has fallen at least by the factor <p style=\"text-align:center\">$\\displaystyle 2\\left(\\frac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}\\right)^k .$</p></p>\n<p>So $\\kappa$ decides about the time too. Therefore one first changes the system to an equivalent one with a smaller $\\kappa$. This is called <em>preconditioning</em>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — Banach &amp; Hilbert spaces</a> · the inner-product geometry behind CG</li>\n    <li><a href=\"./linear-algebra.html#kernel\">Kernel, image and rank</a></li>\n    <li><a href=\"./linear-algebra.html#singular\">Singular values and directions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./numerical-analysis.html#fem\">Numerical analysis</a> · Finite elements &amp; Galerkin formulation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -340,7 +355,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n<!-- =============================== §5 FINITE DIFFERENCES =============================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./linear-algebra.html#singular\">Singular values and directions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./numerical-analysis.html#fem\">Numerical analysis</a> · The finite element method</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -349,34 +384,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fd\">\n<h2>5. Finite differences and CFL stability</h2>\n\n<p>Replace derivatives by finite differences on a grid. Three workhorses for $f'(x)$:</p>\n$$ \\underbrace{\\frac{f(x+h)-f(x)}{h}}_{\\text{forward, }O(h)} \\quad\n   \\underbrace{\\frac{f(x)-f(x-h)}{h}}_{\\text{backward, }O(h)} \\quad\n   \\underbrace{\\frac{f(x+h)-f(x-h)}{2h}}_{\\text{central, }O(h^2)}. $$\n\n<p>For $f''$, the standard 3-point stencil is $\\bigl(f(x-h)-2f(x)+f(x+h)\\bigr)/h^2 = f''(x) + O(h^2)$.</p>\n\n<h3>Discretizing the heat equation</h3>\n<p>Discretize $u_t = u_{xx}$ on a grid $x_j = j\\Delta x$, $t^n = n\\Delta t$. The simplest <strong>explicit</strong> scheme is forward time, central space (FTCS):\n$$ u_j^{n+1} \\;=\\; u_j^n + \\lambda\\bigl(u_{j+1}^n - 2u_j^n + u_{j-1}^n\\bigr), \\qquad \\lambda = \\frac{\\Delta t}{(\\Delta x)^2}. $$\nInsert a Fourier mode $u_j^n = g^n e^{i\\xi j\\Delta x}$. The amplification factor is $g(\\xi) = 1 - 2\\lambda(1-\\cos(\\xi\\Delta x)) = 1 - 4\\lambda\\sin^2(\\xi\\Delta x/2)$. Stability — $|g|\\le 1$ for all $\\xi$ — demands $\\lambda\\le \\tfrac12$, i.e.\n$$ \\boxed{\\;\\Delta t \\;\\le\\; \\tfrac12 (\\Delta x)^2.\\;} $$\nCross this bound and the highest-frequency Fourier mode amplifies geometrically; round-off blows up.</p>\n\n<h3>The CFL condition</h3>\n<p>For the wave equation $u_{tt} = c^2 u_{xx}$, the explicit centered scheme has stability requirement\n$$ \\frac{c\\,\\Delta t}{\\Delta x} \\;\\le\\; 1 \\qquad\\text{(Courant–Friedrichs–Lewy).} $$\nGeometrically: the numerical domain of dependence (the stencil's reach) must contain the analytic one (the cone with slope $1/c$). If a node depends on data the stencil can't see, the scheme is doomed.</p>\n\n"
+          "html": "<section id=\"fd\">\n<h2>5. When a calculation explodes</h2>\n<p>How does heat spread along a rod? The <a href=\"./partial-differential-equations.html#heat\">heat equation</a> $u_t=u_{xx}$ gives the answer. We put a grid on the rod, with the distance $h$, and use time steps of length $k$. The derivatives become differences: <p style=\"text-align:center\">$\\displaystyle u_{xx}\\approx\\frac{u_{j-1}-2u_j+u_{j+1}}{h^2},\\qquad u_t\\approx\\frac{u_j^{\\text{new}}-u_j}k .$</p></p>\n<p>So with $\\lambda=\\frac k{h^2}$ we calculate <p style=\"text-align:center\">$\\displaystyle u_j^{\\text{new}}=u_j+\\lambda\\,(u_{j-1}-2u_j+u_{j+1}) .$</p> At the beginning only the place in the middle is warm, with the temperature $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "numerical-ftcs-stability",
+          "slug": "accuracy-planes",
           "params": {
-            "widgetId": "w-cfl",
-            "title": "FTCS heat scheme — stable vs. unstable",
-            "hint": "drag $\\lambda=\\Delta t/\\Delta x^2$ across the threshold $1/2$",
-            "bodyMarkup": "  <svg id=\"cfl-svg\" viewBox=\"0 0 760 280\" width=\"760\" height=\"280\"><title>FTCS heat equation: solution profile after several steps</title></svg>\n  <div class=\"row\">\n    <label for=\"cfl-lam\">$\\lambda$</label>\n    <input type=\"range\" id=\"cfl-lam\" min=\"0.05\" max=\"0.7\" value=\"0.4\" step=\"0.01\">\n    <span class=\"pill\" id=\"cfl-lamval\">λ = 0.40</span>\n    <button id=\"cfl-step\">step ×10</button>\n    <button id=\"cfl-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"cfl-out\"></div>",
-            "bodyScript": "  const svg=$(\"#cfl-svg\"), out=$(\"#cfl-out\"), slider=$(\"#cfl-lam\"), pill=$(\"#cfl-lamval\");\n  const stepBtn=$(\"#cfl-step\"), resetBtn=$(\"#cfl-reset\");\n  const W=760, H=280, padL=60, padR=20, padT=30, padB=50;\n  const N = 51; // grid points 0..N-1, x = i/(N-1) ∈ [0,1]\n  let u = new Array(N).fill(0);\n  let n = 0;\n  function reset(){\n    u = new Array(N).fill(0);\n    // initial: bump in middle\n    for(let i=0; i<N; i++){\n      const x = i/(N-1);\n      u[i] = Math.exp(-100*(x-0.5)*(x-0.5));\n    }\n    u[0] = 0; u[N-1] = 0;\n    n = 0;\n    render();\n  }\n  function step(times=10){\n    const lam = +slider.value;\n    for(let t=0; t<times; t++){\n      const u2 = u.slice();\n      for(let i=1; i<N-1; i++){\n        u2[i] = u[i] + lam*(u[i+1] - 2*u[i] + u[i-1]);\n      }\n      u = u2;\n      n++;\n    }\n    render();\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const lam = +slider.value;\n    pill.textContent = `λ = ${lam.toFixed(2)}`;\n    // box\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\",\"stroke-width\":1}));\n    // detect blow-up\n    let umax = 0; for(const v of u) umax = Math.max(umax, Math.abs(v));\n    const yScale = umax > 1.5 ? 1.5 : 1.05;\n    const ymin = -yScale, ymax = yScale;\n    function X(i){ return padL + i/(N-1) * (W-padL-padR); }\n    function Y(v){ return padT + (ymax - v)/(ymax-ymin) * (H-padT-padB); }\n    // zero line\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:Y(0),x2:W-padR,y2:Y(0),stroke:\"var(--mute)\",\"stroke-width\":0.6}));\n    // curve\n    const pts = u.map((v, i) => [X(i), Y(v)]);\n    const safe = umax < 100;\n    const color = lam > 0.5 ? \"var(--pink)\" : \"var(--cyan)\";\n    if(safe){\n      svg.appendChild(SVG(\"path\",{d:\"M\"+pts.map(p=>p.join(\",\")).join(\" L\"),\n        fill:\"none\",stroke:color,\"stroke-width\":2}));\n      pts.forEach(([px,py]) => svg.appendChild(SVG(\"circle\",{cx:px,cy:py,r:1.8,fill:color})));\n    }else{\n      const t = SVG(\"text\",{x:W/2,y:H/2,\"text-anchor\":\"middle\",\"font-size\":18,fill:\"var(--pink)\",\"font-weight\":700});\n      t.textContent = \"BLOWUP — |u| exceeded 100 (unstable)\"; svg.appendChild(t);\n    }\n    // x label\n    const xl = SVG(\"text\",{x:(padL+W-padR)/2,y:H-padB+30,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    xl.textContent = \"x ∈ [0,1]   —   step n = \" + n; svg.appendChild(xl);\n    // threshold note\n    const thr = SVG(\"text\",{x:W-padR-10,y:padT+18,\"text-anchor\":\"end\",\"font-size\":12,\n      fill: lam > 0.5 ? \"var(--pink)\" : \"var(--green)\",\"font-weight\":600});\n    thr.textContent = lam > 0.5 ? `λ > 1/2 — UNSTABLE` : `λ ≤ 1/2 — stable`;\n    svg.appendChild(thr);\n    out.textContent =\n      `λ = Δt / Δx² = ${lam.toFixed(3)}   threshold = 0.500\\n` +\n      `step count: ${n}\\n` +\n      `max |u_j|: ${umax.toExponential(3)}\\n` +\n      (lam > 0.5\n        ? \"Above the CFL threshold the highest-frequency Fourier mode amplifies as |1 − 4λ|^n; nudge Δt below 0.5 Δx² and the scheme settles.\"\n        : \"Below threshold: the bump diffuses smoothly toward zero, as the heat equation prescribes.\");\n  }\n  stepBtn.addEventListener(\"click\", () => step(10));\n  resetBtn.addEventListener(\"click\", reset);\n  slider.addEventListener(\"input\", () => render());\n  reset();"
+            "widgetId": "w-nq-steps",
+            "title": "When does the calculation explode?",
+            "hint": "choose $\\lambda$ and the number $t$ of time steps; yellow: temperatures above $0$; pink: below $0$",
+            "figure": "steps",
+            "controls": "<div class=\"row\"><label for=\"nq-l\">$\\lambda$</label><input id=\"nq-l\" type=\"range\" min=\"1\" max=\"14\" step=\"1\" value=\"12\" aria-label=\"The number lambda in steps of a twentieth\"><span id=\"nq-l-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nq-t\">$t$</label><input id=\"nq-t\" type=\"range\" min=\"0\" max=\"30\" step=\"1\" value=\"0\" aria-label=\"The number of time steps\"><span id=\"nq-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cfl"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Implicit schemes (backward Euler, Crank–Nicolson) are unconditionally stable: any $\\Delta t$ is safe. The price is a tridiagonal solve at every step. For stiff problems where the explicit step is forced absurdly small, the trade is decisive.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The method is stable for every $h$ exactly if $\\lambda\\le\\frac12$.</div>\n<p><strong>Why?</strong> For $\\lambda\\le\\frac12$ each new value is a mean of old ones, so nothing can grow. For the converse look at the zigzag $u_j=(-1)^j$. One step multiplies it by $1-4\\lambda$. If $\\lambda\\gt\\frac12$, this is smaller than $-1$. So each tiny zigzag grows, and rounding errors always contain one. On a finite rod the longest zigzag is slightly slower, so here the explosion begins a little above $\\frac12$.</p>\n<p>This has a price. Since $k\\le\\frac12h^2$, a grid that is ten times finer needs a hundred times as many steps. The way out: use the new values on the right side as well. Then we must solve a linear system in each step, but the method is stable for every $\\lambda$.</p>\n<div class=\"ok\"><strong>Theorem (Peter Lax and Robert Richtmyer, 1956).</strong> Take a linear problem with a unique solution that depends continuously on the data, and a method whose differences approach the derivatives. Then the results approach the solution exactly if the method is stable.</div>\n<p>For the <a href=\"./partial-differential-equations.html#wave\">wave equation</a> with the speed $c$ the usual method needs $ck\\le h$. Richard Courant, Kurt Friedrichs and Hans Lewy found the reason in 1928. In one time step the method passes information only to the next place. If the wave is faster, the method cannot know what it needs.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">PDEs — Classification</a> · the elliptic / parabolic / hyperbolic split that drives stencil choice</li>\n    <li><a href=\"./partial-differential-equations.html#heat\">PDEs — Heat equation</a> · the analytic solution the scheme tracks</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -385,7 +424,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n<!-- =============================== §6 FINITE ELEMENTS =============================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -394,34 +441,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fem\">\n<h2>6. Finite elements and the Galerkin method</h2>\n\n<p>Finite differences live on a regular grid; <strong>finite elements</strong> live on an unstructured mesh and integrate the <em>weak</em> form of the PDE. For the model problem $-\\Delta u = f$ on $\\Omega\\subset\\mathbb{R}^2$ with $u=0$ on $\\partial\\Omega$, multiply by a test function $v\\in H^1_0$ and integrate by parts:\n$$ \\int_\\Omega \\nabla u \\cdot \\nabla v \\;=\\; \\int_\\Omega f v \\qquad \\text{for every } v\\in H^1_0(\\Omega). $$\nThis is the weak formulation. A weak solution $u\\in H^1_0$ exists and is unique by Lax–Milgram.</p>\n\n<h3>Discretization</h3>\n<p>Triangulate $\\Omega$ into a mesh $\\mathcal{T}_h$ of size $h$. For each interior node $i$, let $\\varphi_i$ be the piecewise-linear \"hat\" function with $\\varphi_i(x_j)=\\delta_{ij}$. The space $V_h = \\mathrm{span}\\{\\varphi_i\\}\\subset H^1_0$ is finite-dimensional, and we look for $u_h = \\sum_i c_i\\varphi_i\\in V_h$ satisfying the weak form against every $\\varphi_j\\in V_h$:\n$$ \\sum_i c_i \\int_\\Omega \\nabla\\varphi_i\\cdot\\nabla\\varphi_j \\;=\\; \\int_\\Omega f\\varphi_j \\quad\\Longleftrightarrow\\quad K\\mathbf{c}=\\mathbf{b}. $$\nThe <strong>stiffness matrix</strong> $K_{ij} = \\int\\nabla\\varphi_i\\cdot\\nabla\\varphi_j$ is sparse (each hat sees only its neighbours) and SPD.</p>\n\n"
+          "html": "<section id=\"fem\">\n<h2>6. The best broken line</h2>\n<p>A grid is not good for a car or a bone. There is another idea. Take the equation $-u^{\\prime\\prime}=f$ on $[0,1]$ with $u(0)=u(1)=0$, for example the shape of a loaded string. Its solution has the smallest <strong>energy</strong> <p style=\"text-align:center\">$\\displaystyle E(v)=\\frac12\\int_0^1v^\\prime(x)^2dx-\\int_0^1f(x)\\,v(x)\\,dx$</p> of all functions $v$ that are $0$ at both ends. We cannot search all functions. So we search only the broken lines with corners at fixed places. In the figure $f=8$, and the solution is $4x(1-x)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "numerical-fem-hat-basis",
+          "slug": "accuracy-planes",
           "params": {
-            "widgetId": "w-fem",
-            "title": "Mesh refinement and the hat basis, for $-u''=f$ on $[0,1]$",
-            "hint": "add elements: watch the error fall while $\\|u-u_h\\|/h^2$ settles to a constant",
-            "bodyMarkup": "  <svg id=\"fem-svg\" viewBox=\"0 0 760 380\" width=\"760\" height=\"380\"><title>1D finite element mesh and computed solution</title></svg>\n  <div class=\"row\">\n    <label for=\"fem-n\">$N$ (elements)</label>\n    <input type=\"range\" id=\"fem-n\" min=\"2\" max=\"32\" value=\"6\" step=\"1\">\n    <span class=\"pill\" id=\"fem-nval\">N = 6, h = 1/6</span>\n  </div>\n  <div class=\"readout\" id=\"fem-out\"></div>",
-            "bodyScript": "  // 1D model problem: -u'' = f on [0,1], u(0)=u(1)=0, with f(x) = pi^2 sin(pi x)\n  // Exact solution: u(x) = sin(pi x)\n  const svg=$(\"#fem-svg\"), out=$(\"#fem-out\"), slider=$(\"#fem-n\"), pill=$(\"#fem-nval\");\n  const W=760, H=380, padL=60, padR=30, padT=30, padB=50;\n  const xmin=0, xmax=1, ymin=-0.15, ymax=1.35;\n  function X(v){ return padL + (v-xmin)/(xmax-xmin)*(W-padL-padR); }\n  function Y(v){ return padT + (ymax-v)/(ymax-ymin)*(H-padT-padB); }\n  function solve(N){\n    // mesh: x_0=0, x_N=1, h = 1/N\n    const h = 1/N;\n    // unknowns at interior nodes 1..N-1 (size N-1)\n    // stiffness: tridiagonal with 2/h on diag, -1/h on off-diag\n    const m = N - 1;\n    const a = new Array(m).fill(2/h);\n    const b = new Array(m-1).fill(-1/h);\n    // load: f_j ≈ ∫ f φ_j ≈ h * f(x_j) using midpoint approx (good enough for plot)\n    const rhs = [];\n    for(let j=1; j<=m; j++){\n      const xj = j*h;\n      // exact load integral with f = pi^2 sin(pi x): ∫ pi^2 sin(pi x) φ_j dx\n      // approximate with simple trapezoid on each adjacent element\n      // Use exact: 2*(1 - cos(pi h))/h * sin(pi xj) ... but easier to use midpoint\n      rhs.push(Math.PI*Math.PI*Math.sin(Math.PI*xj) * h);\n    }\n    // Thomas algorithm\n    const c = b.slice();\n    const d = rhs.slice();\n    const aa = a.slice();\n    for(let i=1; i<m; i++){\n      const w = c[i-1]/aa[i-1];\n      aa[i] -= w*c[i-1];\n      d[i] -= w*d[i-1];\n    }\n    const x = new Array(m);\n    x[m-1] = d[m-1]/aa[m-1];\n    for(let i=m-2; i>=0; i--){\n      x[i] = (d[i] - c[i]*x[i+1])/aa[i];\n    }\n    // pad with boundaries\n    return [0, ...x, 0];\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const N = +slider.value;\n    const h = 1/N;\n    pill.textContent = `N = ${N}, h = 1/${N}`;\n    // axes box\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\",\"stroke-width\":1}));\n    // x-axis\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:Y(0),x2:W-padR,y2:Y(0),stroke:\"var(--mute)\",\"stroke-width\":0.6}));\n    // exact solution\n    const exactPts = [];\n    for(let i=0;i<=200;i++){\n      const x = i/200;\n      exactPts.push([X(x), Y(Math.sin(Math.PI*x))]);\n    }\n    svg.appendChild(SVG(\"path\",{d:\"M\"+exactPts.map(p=>p.join(\",\")).join(\" L\"),\n      fill:\"none\",stroke:\"var(--mute)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"4 4\"}));\n    // FEM solution\n    const u = solve(N);\n    const femPts = u.map((v, i) => [X(i*h), Y(v)]);\n    svg.appendChild(SVG(\"path\",{d:\"M\"+femPts.map(p=>p.join(\",\")).join(\" L\"),\n      fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":2.2}));\n    femPts.forEach(([px,py]) => svg.appendChild(SVG(\"circle\",{cx:px,cy:py,r:3.5,fill:\"var(--yellow)\",stroke:\"var(--inset)\",\"stroke-width\":1})));\n    // hat function illustration: highlight one\n    {\n      const j = Math.floor(N/2);\n      const xj = j*h;\n      const hatX = [xj-h, xj, xj+h];\n      const hatY = [0, 1, 0]; // φ_j(x_j) = 1\n      const hatPts = hatX.map((xx, k) => [X(xx), Y(hatY[k])]);\n      svg.appendChild(SVG(\"path\",{d:\"M\"+hatPts.map(p=>p.join(\",\")).join(\" L\"),\n        fill:\"var(--pink)\",opacity:0.18,stroke:\"var(--pink)\",\"stroke-width\":1.5}));\n      const hl = SVG(\"text\",{x:X(xj),y:Y(0.42),\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--pink)\"});\n      hl.textContent = 'φ' + String(j).replace(/\\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]); svg.appendChild(hl);\n    }\n    // mesh ticks\n    for(let i=0;i<=N;i++){\n      const xi = i*h;\n      svg.appendChild(SVG(\"line\",{x1:X(xi),y1:Y(0)-4,x2:X(xi),y2:Y(0)+4,\n        stroke:\"var(--ink)\",\"stroke-width\":1.2}));\n    }\n    // x labels\n    [0, 0.5, 1].forEach(xt => {\n      const t = SVG(\"text\",{x:X(xt),y:Y(0)+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = xt; svg.appendChild(t);\n    });\n    // y labels\n    [0, 0.5, 1].forEach(yt => {\n      const t = SVG(\"text\",{x:padL-8,y:Y(yt)+4,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = yt; svg.appendChild(t);\n    });\n    // legend\n    const lg = [\n      [\"exact: sin(πx)\",\"var(--mute)\"],\n      [\"finite elements: uₕ(x)\",\"var(--cyan)\"],\n      [\"one hat function\",\"var(--pink)\"]\n    ];\n    lg.forEach((row, i) => {\n      const ly = padT + 18 + i*18;\n      svg.appendChild(SVG(\"line\",{x1:W-200,y1:ly,x2:W-170,y2:ly,stroke:row[1],\"stroke-width\":2.5}));\n      const t = SVG(\"text\",{x:W-165,y:ly+4,\"font-size\":12,fill:\"var(--ink)\"});\n      t.textContent = row[0]; svg.appendChild(t);\n    });\n    // L2 error estimate\n    let err2 = 0;\n    for(let k=0;k<3200;k++){\n      const x = (k+0.5)/3200;\n      // u_h via linear interp\n      const j = Math.min(N-1, Math.floor(x*N));\n      const xj = j*h;\n      const t = (x - xj)/h;\n      const uh = (1-t)*u[j] + t*u[j+1];\n      const ue = Math.sin(Math.PI*x);\n      err2 += (uh - ue)*(uh - ue) / 3200;\n    }\n    const errL2 = Math.sqrt(err2);\n    setMathHTML(out,\n      `$h = 1/${N}$, $\\\\;\\\\|u-u_h\\\\|_{L^2} = ${errL2.toFixed(5)}$\\n` +\n      `$\\\\|u-u_h\\\\|_{L^2}/h^2 = ${(errL2/(h*h)).toFixed(3)}$`);\n  }\n  slider.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-nq-energy",
+            "title": "Which broken line is the best one?",
+            "hint": "choose the heights $a$, $b$, $c$ of the corners; blue: the solution; yellow: the broken line",
+            "figure": "energy",
+            "controls": "<div class=\"row\"><label for=\"nq-u\">$a$</label><input id=\"nq-u\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The first height in quarters\"><span id=\"nq-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nq-v\">$b$</label><input id=\"nq-v\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The second height in quarters\"><span id=\"nq-v-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nq-w\">$c$</label><input id=\"nq-w\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The third height in quarters\"><span id=\"nq-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p>The figure is the one-dimensional case, $-u''=\\pi^2\\sin \\pi x$ on $[0,1]$ with $u(0)=u(1)=0$, whose exact solution is $\\sin\\pi x$. The error divided by $h^2$ levels off near $0.26$: halving $h$ divides the $L^2$ error by about four, the rate proved next.</p>\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fem"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>A priori error estimates</h3>\n<p>Let $u\\in H^2$ be the true weak solution and $u_h\\in V_h$ the Galerkin approximation. <strong>Céa's lemma</strong> says\n$$ \\|u - u_h\\|_{H^1} \\;\\le\\; \\frac{M}{\\alpha}\\inf_{v_h\\in V_h}\\|u - v_h\\|_{H^1}, $$\nwhere $M,\\alpha$ are the continuity and coercivity constants of the bilinear form. Combining with linear interpolation error gives\n$$ \\|u - u_h\\|_{H^1} \\le C h\\, \\|u\\|_{H^2}, \\qquad \\|u - u_h\\|_{L^2} \\le C h^2\\,\\|u\\|_{H^2}. $$\nThe $L^2$ rate is one order better, by an <strong>Aubin–Nitsche duality argument</strong>. Higher-order ($P^k$) elements lift these to $h^k$ and $h^{k+1}$ — at the cost of a denser stiffness matrix.</p>\n\n"
+          "html": "<p>The energy is a quadratic function of the three heights. At its minimum the derivatives are $0$, so we get three linear equations. In general let $\\varphi_i$ be the broken line with the height $1$ at the corner $i$ and $0$ at all others. Then we look for $u_h=\\sum_ic_i\\varphi_i$ with <p style=\"text-align:center\">$\\displaystyle \\sum_ic_i\\int\\varphi_i^\\prime\\varphi_j^\\prime\\,dx=\\int f\\varphi_j\\,dx\\qquad\\text{for every }j .$</p></p>\n<p>In two dimensions one cuts the region into triangles, and $\\varphi_i$ becomes a tent. Most of the integrals are $0$, because two tents overlap only if they are neighbours. This is the <strong>finite element method</strong>.</p>\n<div class=\"ok\"><strong>Theorem (Jean Céa, 1964).</strong> Write $\\|v\\|_E=\\sqrt{\\int v^{\\prime2}dx}$. Then $u_h$ is the best approximation of the solution: <p style=\"text-align:center\">$\\displaystyle \\|u-u_h\\|_E\\le\\|u-v\\|_E\\qquad\\text{for all broken lines }v\\text{ with these corners} .$</p></div>\n<p><strong>Proof.</strong> Both $u$ and $u_h$ satisfy the equations for each broken line $w$: $\\int u^\\prime w^\\prime=\\int fw=\\int u_h^\\prime w^\\prime$. So $u-u_h$ is perpendicular to all broken lines $w$, in the <a href=\"./functional-analysis.html#hilbert\">scalar product</a> $\\int v^\\prime w^\\prime$. Now use the theorem of Pythagoras for $u-v=(u-u_h)+(u_h-v)$.</p>\n<p>So the question is only how well broken lines can approximate $u$. If $u^{\\prime\\prime}$ is bounded and the distance of the corners is $h$, the error is at most a constant times $h$ in this length, and a constant times $h^2$ for the values themselves.</p>\n<p>Courant described the idea in a lecture that appeared in 1943. In the 1950s engineers who built airplanes found it again. The theorem works for <a href=\"./partial-differential-equations.html#weak-solutions\">weak solutions</a> too, so the data may have jumps.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#weak-solutions\">PDEs — Weak solutions and Galerkin approximation</a> · the abstract framework FEM realizes computationally</li>\n    <li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — Banach &amp; Hilbert spaces</a> · the $H^1_0$ home</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#weak-solutions\">Weak solutions and Galerkin approximation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -430,7 +481,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -439,7 +498,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Numerical analysis is where infinite-precision mathematics meets finite hardware. Open frontiers cluster around three questions: which problems admit <em>provably</em> stable algorithms (the field of randomized numerical linear algebra and probabilistic backward error analysis); how to design schemes for <em>structure-preserving</em> integration of geometric PDEs (symplectic integrators, mimetic discretization); and how to exploit modern hardware (sparse on accelerators, mixed-precision iterative refinement, ML-accelerated solvers).</p>\n\n<ul>\n  <li><a href=\"./partial-differential-equations.html#weak-solutions\">Partial differential equations — Weak solutions</a> — FEM is the computational realization of the Galerkin idea introduced there.</li>\n  <li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — Hilbert spaces</a> — the inner-product geometry that makes CG converge in $O(\\sqrt\\kappa)$ steps and that justifies Galerkin orthogonality.</li>\n  <li><a href=\"./harmonic-analysis-fourier.html\">Harmonic analysis</a> — von Neumann stability analysis is Fourier analysis on the discrete grid; spectral methods extend trapezoid's spectral accuracy to non-periodic settings.</li>\n  <li><a href=\"./real-analysis.html#real-differentiation\">Real analysis — Differentiation</a> — every Newton-style method, every $O(h^p)$ truncation estimate, is a Taylor remainder argument.</li>\n  <li><a href=\"./probability-theory.html\">Probability theory</a> — Monte Carlo and quasi-Monte Carlo methods turn high-dimensional integrals from $O(h^{-d})$ deterministic cost into $O(N^{-1/2})$ stochastic error, escaping the curse of dimensionality.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./elasticity.html#balance\">Elasticity</a> is where finite elements are used every day.</li>\n<li><a href=\"./convex-optimization.html#gradient-proximal\">Convex optimization</a>: the steps of a gradient method depend on the same condition number.</li>\n<li><a href=\"./sobolev-spaces-distributions.html#variational\">Sobolev spaces</a> are the home of the energy from section 6.</li>\n<li><strong>Open:</strong> how many operations do we need to multiply two matrices of size $n$? For a long time the best known method needed about $n^{2.37}$ for very large $n$. In October 2026 OpenAI published a method with about $n^{2.25}$, and <a href=\"https://arxiv.org/abs/2611.09716\">other authors</a> have explained and extended it. We know of no version in a journal at the end of 2026. Nobody knows whether $n^{2.01}$ is possible.</li>\n</ul>\n</section>"
         }
       ]
     }

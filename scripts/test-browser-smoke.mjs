@@ -1680,6 +1680,19 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Numerical analysis, on the teaching patterns.
+    page: 'numerical-analysis.html',
+    interact: [
+      { widget: 'w-nq-newton', range: '#nq-x' },
+      { widget: 'w-nq-lines', range: '#nq-a' },
+      { widget: 'w-nq-energy', range: '#nq-v' },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight', 'ArrowUp', 'Shift+ArrowLeft'], verify: handleAt({ x: 130.5, y: 200.6, says: 'x = -0.72' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['Home', 'ArrowLeft'], verify: handleAt({ x: 54, y: 200.6, says: 'x = -0.99' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight'], verify: tabsThrough(7) },
+    ],
+    quiz: 'na-floating-point',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -3455,15 +3468,6 @@ const PAGES = [
       { widget: 'w-kf-honest', range: '#ho-b' },
     ],
     quiz: 'kf-problem',
-  },
-  {
-    // Its points on a line: the two end nodes are pinned, so they are not tab stops, and Home stops at the bound.
-    page: 'numerical-analysis.html',
-    interact: [
-      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight', 'ArrowUp', 'Shift+ArrowLeft'], verify: handleAt({ x: 130.5, y: 200.6, says: 'x = -0.72' }) },
-      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['Home', 'ArrowLeft'], verify: handleAt({ x: 54, y: 200.6, says: 'x = -0.99' }) },
-      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight'], verify: tabsThrough(7) },
-    ],
   },
 ];
 
