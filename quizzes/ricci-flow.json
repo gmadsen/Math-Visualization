@@ -5,43 +5,58 @@
       "title": "The Ricci flow equation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Hamilton's Ricci flow equation reads:",
-          "choices": [
-            "$\\partial_t g_{ij} = +2 R_{ij}$",
-            "$\\partial_t g_{ij} = -2 R_{ij}$",
-            "$\\partial_t g_{ij} = -\\Delta g_{ij}$",
-            "$\\partial_t g_{ij} = R\\,g_{ij}$"
-          ],
-          "answer": 1,
-          "hint": "The metric evolves opposite to the Ricci curvature.",
-          "explain": "The flow is $\\partial_t g_{ij}=-2R_{ij}$. The minus sign tries to round out positive curvature and stretch out negative curvature; the factor of 2 matches the Bianchi identity normalisation that makes the equation parabolic."
+          "type": "numeric",
+          "q": "A round $3$-sphere has the radius $6$. When does it vanish under the Ricci flow?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$\\frac{r^2}4=\\frac{36}4$."
         },
         {
           "type": "mcq",
-          "q": "On an Einstein metric $\\mathrm{Ric}=\\lambda g$, the Ricci flow starting from $g_0$ is given by:",
+          "q": "What does the Ricci flow do with a hyperbolic space?",
           "choices": [
-            "$g(t) = g_0$ (stationary)",
-            "$g(t) = (1 - 2\\lambda t)\\,g_0$",
-            "$g(t) = e^{-2\\lambda t}\\,g_0$",
-            "$g(t) = g_0 + t\\cdot\\mathrm{Ric}(g_0)$"
+            "It shrinks to a point",
+            "It does not change",
+            "It grows",
+            "It becomes a sphere"
           ],
-          "answer": 1,
-          "hint": "Try the ansatz $g(t)=\\rho(t)g_0$ and substitute.",
-          "explain": "If $g(t)=\\rho(t)g_0$ then $R_{ij}(g(t))=R_{ij}(g_0)=\\lambda g_0{}_{ij}$ (Ricci is invariant under constant rescaling). So $\\rho'(t)=-2\\lambda$, giving $\\rho(t)=1-2\\lambda t$. Spheres ($\\lambda>0$) shrink to a point at $t=1/(2\\lambda)$; hyperbolic metrics ($\\lambda<0$) expand."
+          "answer": 2,
+          "explain": "The Ricci curvature is negative, so $-2\\operatorname{Ric}$ is positive."
         },
         {
           "type": "mcq",
-          "q": "Why is Ricci flow described as a 'heat equation for the metric'?",
+          "q": "What stays at rest under the flow with fixed volume?",
           "choices": [
-            "It dissipates energy by the heat-kernel formula.",
-            "In harmonic coordinates the principal part is $\\partial_t g_{ij}=\\Delta g_{ij}+\\text{lower order}$.",
-            "It is identical to the heat equation $u_t=\\Delta u$.",
-            "It satisfies the maximum principle for $g$ itself."
+            "An Einstein metric",
+            "Every metric",
+            "Only the flat metric",
+            "No metric"
           ],
-          "answer": 1,
-          "hint": "Look at the linearisation in a good coordinate gauge.",
-          "explain": "In harmonic coordinates $-2R_{ij}=\\Delta g_{ij}+Q(g,\\partial g)$ where $Q$ collects nonlinear lower-order terms. So Ricci flow is a quasilinear parabolic system whose principal symbol is the rough Laplacian — that is the precise sense in which it is a heat equation for $g$."
+          "answer": 0,
+          "explain": "There $\\operatorname{Ric}=\\lambda g$, and the two terms cancel."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A round sphere of dimension $5$ has the radius $4$. When does it vanish?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$r^2=16-8t$.",
+          "hint": "Use $r^2=r(0)^2-2(n-1)t$."
+        },
+        {
+          "type": "mcq",
+          "q": "We multiply the metric at the start by $9$, so all lengths become three times as long. How does the life change?",
+          "choices": [
+            "It stays the same",
+            "It is $3$ times as long",
+            "It is $\\frac19$ as long",
+            "It is $9$ times as long"
+          ],
+          "answer": 3,
+          "explain": "If $g(t)$ is a Ricci flow, then $9\\,g(t/9)$ is one too.",
+          "hint": "Ricci curvature does not change if we scale the metric."
         }
       ]
     },
@@ -50,42 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hamilton's short-time existence theorem says that for any smooth initial metric $g_0$ on a closed manifold:",
+          "q": "Why is the Ricci flow not strictly parabolic?",
           "choices": [
-            "the Ricci flow exists for all time $t\\ge 0$",
-            "a smooth solution exists on a maximal interval $[0,T)$ with $T>0$, and is unique",
-            "a solution exists only if $g_0$ has positive Ricci curvature",
-            "no smooth solution exists in general"
+            "It has no second derivatives",
+            "It is not changed by new names for the points, so nothing makes the names smooth",
+            "The time runs backwards",
+            "It is linear"
           ],
           "answer": 1,
-          "hint": "Compactness and parabolic-system theory give existence + uniqueness up to a maximal time.",
-          "explain": "On a closed manifold there is a unique smooth solution on some $[0,T)$ with $T>0$, and $T$ is maximal: either $T=\\infty$ or curvature blows up as $t\\to T$. The proof requires repairing parabolicity via DeTurck."
+          "explain": "Some changes of $g$ come only from a movement of the points, and the equation does not see them."
         },
         {
           "type": "mcq",
-          "q": "Why is the bare Ricci flow equation NOT strictly parabolic?",
+          "q": "What does DeTurck’s additional term do?",
           "choices": [
-            "Its symbol has a positive eigenvalue.",
-            "Diffeomorphism invariance produces a kernel in the principal symbol along gauge directions.",
-            "$R_{ij}$ is a rank-2 tensor, so the equation has too many components.",
-            "It is third order, not second order."
+            "It changes the curvature of the space",
+            "It moves the points along a vector field",
+            "It makes the time shorter",
+            "It keeps the volume fixed"
           ],
           "answer": 1,
-          "hint": "If $\\phi_t$ is a 1-parameter family of diffeomorphisms, $\\phi_t^* g(t)$ also solves Ricci flow.",
-          "explain": "Because Ricci flow is invariant under pull-back by diffeomorphisms, infinitesimal gauge changes $\\mathcal{L}_X g$ lie in the kernel of the linearised principal symbol. So the system is only weakly parabolic; strict parabolicity (and standard PDE theory) fails until the gauge is fixed."
+          "explain": "So the shape is the same as in the plain Ricci flow."
         },
         {
           "type": "mcq",
-          "q": "DeTurck's trick repairs parabolicity by:",
+          "q": "The flow on a closed manifold stops at a finite time $T$. What happens?",
           "choices": [
-            "discretising time with implicit Euler",
-            "adding $\\mathcal{L}_W g$ for a vector field $W$ chosen so the modified flow is strictly parabolic, then pulling back by $\\phi_t^{-1}$ to recover Ricci flow",
-            "switching to harmonic coordinates everywhere on $M$",
-            "subtracting the trace $-\\tfrac{1}{n}R\\,g$"
+            "The volume is infinite",
+            "The curvature is unbounded",
+            "The metric becomes flat",
+            "Nothing special"
           ],
           "answer": 1,
-          "hint": "The added term is a Lie derivative chosen to cancel the gauge degeneracy.",
-          "explain": "DeTurck adds $\\mathcal{L}_W g$ where $W^k = g^{ij}(\\Gamma^k_{ij}-\\tilde\\Gamma^k_{ij})$ relative to a fixed background metric. The modified flow is strictly parabolic and has a unique solution by standard theory; pulling back along the diffeomorphisms generated by $-W$ recovers an honest Ricci flow."
+          "explain": "As long as the curvature is bounded, the flow can be continued."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "On the circle $x=s+0.8\\,e^{-t}\\sin s$. What is the largest value of $\\frac{\\partial x}{\\partial s}$ at $t=\\ln4$?",
+          "answer": 1.2,
+          "tol": 0.001,
+          "explain": "$1+0.8\\cdot\\frac14$.",
+          "hint": "Differentiate, and use that $\\cos s$ is at most $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the plain Ricci flow do with the metric $g=h(x)^2dx^2$ on a circle?",
+          "choices": [
+            "It makes $h$ constant",
+            "It shrinks the circle",
+            "It makes the circle longer",
+            "Nothing"
+          ],
+          "answer": 3,
+          "explain": "A space of dimension one has no curvature.",
+          "hint": "What is the curvature of a curve, measured inside the curve?"
         }
       ]
     },
@@ -93,43 +128,58 @@
       "title": "Singularities and ancient solutions",
       "questions": [
         {
-          "type": "mcq",
-          "q": "If a Ricci flow on a closed manifold reaches its maximal time $T<\\infty$, what must happen?",
-          "choices": [
-            "the volume goes to zero",
-            "$\\sup_M |\\mathrm{Rm}|(\\cdot,t)\\to\\infty$ as $t\\to T$",
-            "the diameter stays bounded",
-            "nothing — solutions can simply stop"
-          ],
-          "answer": 1,
-          "hint": "Smooth solutions extend past $T$ unless a quantity blows up.",
-          "explain": "Hamilton's continuation criterion: a smooth Ricci flow on a closed manifold extends past $T$ unless $\\sup |\\mathrm{Rm}|\\to\\infty$ as $t\\to T$. Curvature blow-up is the only obstruction to long-time existence."
+          "type": "numeric",
+          "q": "A neck $S^2\\times\\mathbb R$ has the radius $3$. When does it vanish?",
+          "answer": 4.5,
+          "tol": 0.001,
+          "explain": "$\\frac{r^2}2=\\frac92$."
         },
         {
           "type": "mcq",
-          "q": "A Type I singularity is one where, near the singular time $T$:",
+          "q": "What does the theorem of no local collapsing exclude?",
           "choices": [
-            "$|\\mathrm{Rm}|(T-t)\\to 0$",
-            "$\\sup |\\mathrm{Rm}|(T-t)$ stays bounded",
-            "$\\sup |\\mathrm{Rm}| \\le C/(T-t)$ for some constant $C$",
-            "$\\sup |\\mathrm{Rm}| \\ge C/(T-t)^2$"
+            "That a ball with bounded curvature has too little volume",
+            "That necks vanish",
+            "That the curvature explodes",
+            "That the flow stops"
           ],
-          "answer": 2,
-          "hint": "Type I = the natural parabolic blow-up rate.",
-          "explain": "$|\\mathrm{Rm}|$ scales like $1/\\text{(distance to singular time)}$ under parabolic rescaling. Type I means this rate is achieved as an upper bound; Type II is supercritical (e.g. degenerate neckpinches); Type III is for immortal flows."
+          "answer": 0,
+          "explain": "So there is a good limit if we enlarge the space near a singularity."
         },
         {
           "type": "mcq",
-          "q": "Parabolic rescaling about a singular point produces, in the limit, a solution defined for all $t\\in(-\\infty,0]$. Such a solution is called:",
+          "q": "What is an ancient solution?",
           "choices": [
-            "an Einstein flow",
-            "an ancient solution",
-            "an immortal solution",
-            "a heat kernel"
+            "A flow that has existed since $t=-\\infty$",
+            "A flow that never stops",
+            "The first solution that was found",
+            "A flow that does not change"
+          ],
+          "answer": 0,
+          "explain": "Such flows appear if we enlarge a singularity more and more."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Two balls of radius $2$ are connected by a neck of radius $1$. What vanishes first in the model?",
+          "choices": [
+            "The balls, at $t=1$",
+            "The neck, at $t=\\frac12$",
+            "Both at $t=1$",
+            "The neck, at $t=2$"
           ],
           "answer": 1,
-          "hint": "It exists arbitrarily far back in time.",
-          "explain": "An ancient solution is a Ricci flow defined on $(-\\infty,T_0]$. Hamilton and Perelman showed that blow-up limits at Type I/II singularities are $\\kappa$-noncollapsed ancient solutions, and tangent flows of these encode the local geometry of the singularity."
+          "explain": "The neck lives until $\\frac12$, and the balls would live until $\\frac44=1$.",
+          "hint": "Compare $\\frac{n^2}2$ and $\\frac{r^2}4$."
+        },
+        {
+          "type": "numeric",
+          "q": "A round $3$-sphere vanishes at $T$. What is the constant value of $(T-t)\\cdot\\frac1{r(t)^2}$?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "$T-t=\\frac{r(t)^2}4$ at each time.",
+          "hint": "How long does a sphere live that now has the radius $r(t)$?"
         }
       ]
     },
@@ -138,42 +188,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Ricci soliton is a metric $g_0$ together with a vector field $X$ and constant $\\lambda$ such that:",
+          "q": "What is a Ricci soliton?",
           "choices": [
-            "$\\mathrm{Ric}(g_0) = 0$",
-            "$\\mathrm{Ric}(g_0) + \\tfrac12 \\mathcal{L}_X g_0 = \\lambda\\, g_0$",
-            "$\\mathrm{Ric}(g_0) = \\lambda\\, g_0$ only",
-            "$\\Delta g_0 = -2\\,\\mathrm{Ric}(g_0)$"
+            "A flat space",
+            "A wave in water",
+            "A metric that keeps its shape under the flow, up to size",
+            "A metric that vanishes at once"
           ],
-          "answer": 1,
-          "hint": "The metric should evolve only by scaling and pull-back along $X$'s flow.",
-          "explain": "The soliton equation $\\mathrm{Ric}+\\tfrac12\\mathcal{L}_X g=\\lambda g$ encodes self-similarity: $g(t)=\\sigma(t)\\phi_t^* g_0$ with $\\sigma(t)=1-2\\lambda t$ and $\\phi_t$ the flow of $X/\\sigma(t)$ solves Ricci flow. Einstein metrics are the special case $X=0$."
+          "answer": 2,
+          "explain": "The points may move, and the size may change."
         },
         {
           "type": "mcq",
-          "q": "A soliton is called shrinking, steady, or expanding according to the sign of $\\lambda$. Which is which?",
+          "q": "What kind of soliton is the cigar?",
           "choices": [
-            "shrinking $\\lambda<0$, steady $\\lambda=0$, expanding $\\lambda>0$",
-            "shrinking $\\lambda>0$, steady $\\lambda=0$, expanding $\\lambda<0$",
-            "shrinking $\\lambda=0$, steady $\\lambda>0$, expanding $\\lambda<0$",
-            "the sign of $\\lambda$ does not determine the type"
+            "Shrinking",
+            "Expanding",
+            "Steady",
+            "None"
           ],
-          "answer": 1,
-          "hint": "Recall $\\sigma(t)=1-2\\lambda t$.",
-          "explain": "$\\lambda>0$ gives $\\sigma(t)$ decreasing — the metric shrinks (and goes singular at $t=1/(2\\lambda)$); $\\lambda=0$ gives $\\sigma\\equiv 1$ — translating soliton; $\\lambda<0$ gives $\\sigma$ increasing — the metric expands."
+          "answer": 2,
+          "explain": "Its shape and its size stay the same."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the curvature of the cigar at its tip at $t=0$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$K=\\frac2{1+|x|^2}$ at $x=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "At which time is the circle $|x|=8$ of the cigar at the place where the circle $|x|=2$ was at $t=0$?",
+          "answer": 0.693,
+          "tol": 0.002,
+          "explain": "$\\frac8{e^{2t}}=2$, so $t=\\frac{\\ln4}2=\\ln2$.",
+          "hint": "The place depends only on $\\frac{|x|}{e^{2t}}$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is a steady Ricci soliton?",
+          "q": "The flat space $\\mathbb R^n$ with $f=\\frac{|x|^2}4$ is a soliton. Which $\\lambda$ belongs to it?",
           "choices": [
-            "the round sphere $S^n$",
-            "Hamilton's cigar soliton on $\\mathbb{R}^2$",
-            "hyperbolic space $\\mathbb{H}^n$",
-            "the standard Euclidean metric on $\\mathbb{R}^n$"
+            "$\\lambda=0$",
+            "$\\lambda=-\\frac12$",
+            "$\\lambda=\\frac12$",
+            "$\\lambda=2$"
           ],
-          "answer": 1,
-          "hint": "Steady = $\\lambda=0$, gradient soliton on a non-compact surface.",
-          "explain": "Hamilton's cigar $g=\\frac{dx^2+dy^2}{1+x^2+y^2}$ on $\\mathbb{R}^2$ is the canonical 2-D steady gradient soliton. The round sphere is shrinking ($\\lambda>0$, Einstein); hyperbolic space is expanding ($\\lambda<0$); flat $\\mathbb{R}^n$ is static (also a degenerate soliton)."
+          "answer": 2,
+          "explain": "The Ricci curvature is $0$, and the second derivatives of $f$ give $\\frac12$ times the metric.",
+          "hint": "Compute the second derivatives of $f$."
         }
       ]
     },
@@ -182,42 +247,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An $\\epsilon$-neck in a 3-D Ricci flow is a region of the manifold which, after rescaling so that the curvature is order 1, is $\\epsilon$-close in $C^k$ to:",
+          "q": "What do we glue on after a neck has been cut?",
           "choices": [
-            "a piece of round 3-sphere $S^3$",
-            "a piece of round cylinder $S^2\\times\\mathbb{R}$",
-            "the Bryant soliton",
-            "flat $\\mathbb{R}^3$"
+            "A round cap at each end",
+            "A new neck",
+            "A torus",
+            "Nothing"
           ],
-          "answer": 1,
-          "hint": "Necks look long and thin — one dimension is stretched.",
-          "explain": "An $\\epsilon$-neck is a region modelled on $S^{n-1}\\times[-\\epsilon^{-1},\\epsilon^{-1}]$ (in 3-D: $S^2\\times\\mathbb{R}$) after parabolic rescaling. Singular regions in 3-D Ricci flow develop $\\epsilon$-necks generically."
+          "answer": 0,
+          "explain": "So we get a closed smooth space again."
         },
         {
           "type": "mcq",
-          "q": "Surgery on an $\\epsilon$-neck consists of:",
+          "q": "A sphere $S^2$ separates the space $M$ into two parts. What is $M$?",
           "choices": [
-            "smoothing the metric by averaging",
-            "cutting the neck along a 2-sphere cross-section and gluing in two standard caps",
-            "removing the entire connected component containing the neck",
-            "letting the flow evolve through the singularity unmodified"
+            "A torus",
+            "A product with a circle",
+            "Always a sphere",
+            "A connected sum"
+          ],
+          "answer": 3,
+          "explain": "Close both parts with a ball. Then $M$ is their connected sum."
+        },
+        {
+          "type": "numeric",
+          "q": "Six balls are connected by nine necks in one piece. How many necks can we cut at most, so that it is still one piece?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "To hold six balls together we need five necks."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which space do we get if a thin sphere is cut and the space $M$ stays in one piece $M_1$?",
+          "choices": [
+            "$M=M_1$",
+            "$M=M_1\\#(S^2\\times S^1)$",
+            "$M=M_1\\# M_1$",
+            "$M_1=S^2\\times S^1$ always"
           ],
           "answer": 1,
-          "hint": "Topologically: cut $S^2\\times\\mathbb{R}$ at a slice, cap off both pieces with $D^3$.",
-          "explain": "Cut along a cross-sectional $S^2$ inside the neck and glue a standard cap (a $D^3$ with a controlled metric) onto each side. The resulting manifold may have more components, but each surgery is a simple topological operation: removal of a $S^2\\times I$ and attachment of two 3-balls."
+          "explain": "Connecting two places of $M_1$ by a neck adds a closed way.",
+          "hint": "What does a neck between two places of the same piece add?"
         },
         {
           "type": "mcq",
-          "q": "On any finite time interval, Hamilton–Perelman surgery requires:",
+          "q": "Why are there only finitely many surgeries in a bounded time?",
           "choices": [
-            "uncountably many surgeries",
-            "only finitely many surgeries, and they have no accumulation point",
-            "exactly one surgery per singular time",
-            "infinitely many surgeries that accumulate at every singular time"
+            "Because there are finitely many points",
+            "Because each one costs a fixed amount of volume",
+            "Because the curvature is bounded",
+            "Because the space is simply connected"
           ],
           "answer": 1,
-          "hint": "Volume bounds and noncollapsing limit how often surgery can fire.",
-          "explain": "Perelman's noncollapsing and curvature estimates ensure that surgery scales stay bounded below on each finite interval and that volume drops by a fixed amount per surgery, so surgery times are isolated and finite-in-number on any $[0,T]$."
+          "explain": "And between the surgeries the volume can grow only in a controlled way.",
+          "hint": "What becomes smaller at each cut?"
         }
       ]
     },
@@ -226,42 +311,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Perelman's proof of the Poincaré conjecture shows that on any closed simply connected 3-manifold $M$, Ricci flow with surgery:",
+          "q": "What does Poincaré’s conjecture say?",
           "choices": [
-            "exists for all time without surgery",
-            "becomes extinct (the manifold disappears) in finite time",
-            "converges to a hyperbolic metric",
-            "produces a flat metric in the limit"
+            "Every three-dimensional space is a sphere",
+            "Every manifold has a metric",
+            "Every sphere is simply connected",
+            "Every closed simply connected three-dimensional manifold is a sphere"
           ],
-          "answer": 1,
-          "hint": "Extinction means $M$ becomes empty after finitely many surgeries.",
-          "explain": "Perelman proved that Ricci flow with surgery on a closed simply connected 3-manifold becomes extinct in finite time. The path of surgeries shows $M$ is a connected sum of finitely many $S^3$'s and $S^2\\times S^1$'s; simple connectivity forces $M\\cong S^3$, proving Poincaré."
+          "answer": 3,
+          "explain": "Both conditions, closed and simply connected, are needed."
         },
         {
           "type": "mcq",
-          "q": "Two of Perelman's monotone quantities along Ricci flow are:",
+          "q": "What does the Ricci flow with surgery do with a simply connected closed space of dimension three?",
           "choices": [
-            "the Euler characteristic and the genus",
-            "the $\\mathcal{F}$-entropy and the $\\mathcal{W}$-entropy (reduced volume)",
-            "the volume and the diameter",
-            "the first Betti number and the signature"
+            "Everything vanishes after a finite time",
+            "It makes it hyperbolic",
+            "It makes it flat",
+            "It runs forever"
           ],
-          "answer": 1,
-          "hint": "Both are functionals on metrics introduced specifically for Ricci flow.",
-          "explain": "The $\\mathcal{F}$-functional is monotone along Ricci flow (steady-soliton energy); the $\\mathcal{W}$-entropy is monotone along the flow combined with rescaling and gives the noncollapsing theorem. The reduced volume is the geometric counterpart."
+          "answer": 0,
+          "explain": "So the space was built from the pieces that vanish, and they are known."
+        },
+        {
+          "type": "numeric",
+          "q": "A sphere is squashed with $A=B=C=4$. What is $A^\\prime$?",
+          "answer": -4,
+          "tol": 0.001,
+          "explain": "$4\\cdot\\frac{0-16}{16}$. So $A$ falls by $4$ in each unit of time, as for the round sphere."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $A=1$, $B=4$ and $C=16$. What is $A^\\prime$ (rounded to one place)?",
+          "answer": 8.9,
+          "tol": 0.06,
+          "explain": "$4\\cdot\\frac{144-1}{64}\\approx8.94$. This radius grows at first.",
+          "hint": "Put the numbers into the formula."
         },
         {
           "type": "mcq",
-          "q": "Thurston's geometrisation conjecture, proved by Perelman, says every closed orientable 3-manifold decomposes (along spheres and tori) into pieces each carrying one of:",
+          "q": "Why can $S^2\\times S^1$ not be a piece of a simply connected $M$?",
           "choices": [
-            "exactly two model geometries",
-            "the eight Thurston geometries",
-            "infinitely many distinct geometries",
-            "either spherical or hyperbolic geometry only"
+            "It has the wrong dimension",
+            "It is not closed",
+            "The circle would give a closed way that cannot be shrunk",
+            "It has no metric"
           ],
-          "answer": 1,
-          "hint": "The list includes $S^3$, $\\mathbb{E}^3$, $\\mathbb{H}^3$, $S^2\\times\\mathbb{R}$, $\\mathbb{H}^2\\times\\mathbb{R}$, $\\widetilde{SL_2\\mathbb{R}}$, Nil, Sol.",
-          "explain": "Thurston's eight model geometries are the maximal simply connected homogeneous 3-spaces with cocompact isometry group. Geometrisation says every prime 3-manifold is built from pieces locally isometric to one of these; Ricci flow with surgery realises the decomposition geometrically."
+          "answer": 2,
+          "explain": "In a connected sum the closed ways of the pieces survive.",
+          "hint": "Is $S^2\\times S^1$ simply connected?"
         }
       ]
     }
