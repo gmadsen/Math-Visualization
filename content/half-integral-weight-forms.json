@@ -1,34 +1,41 @@
 {
   "topic": "half-integral-weight-forms",
   "title": "Half-integral weight forms — metaplectic, Shimura, Waldspurger",
-  "hero": "<section class=\"hero\">\n  <h1>Half-integral weight forms</h1>\n  <p class=\"sub\">A controlled mirror of classical modular forms, accessed through theta. Half-integral weight needs a metaplectic double cover; the Shimura lift packages it back as integral weight; Kohnen's plus space picks out a canonical preimage; and Waldspurger turns Fourier coefficients into central $L$-values — culminating in Tunnell's polynomial-time test for the congruent number problem.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Modular forms of half-integral weight</h1>\n  <p class=\"sub\">The series $1+2q+2q^4+2q^9+\\dots$ behaves like a modular form of weight $\\frac12$. To make sense of this we need square roots that fit together. Such forms count sums of squares, each of them hides an ordinary modular form, and their coefficients know which whole numbers are areas of right-angled triangles with fractions as sides.</p>\n</section>",
   "sections": [
     {
       "id": "metaplectic",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"metaplectic\">\n<h2>1. The metaplectic group and the modular cocycle</h2>\n\n<p>Modular forms of integer weight $k$ transform by</p>\n<p style=\"text-align:center\">$f(\\gamma\\tau) = (c\\tau+d)^k\\,f(\\tau), \\qquad \\gamma=\\begin{pmatrix}a&amp;b\\\\c&amp;d\\end{pmatrix}\\in\\mathrm{SL}_2(\\mathbb{Z}).$</p>\n<p>What if you want $k$ to be a half-integer like $\\tfrac12$? You need a square root of $c\\tau+d$. But the square root has two branches, and as $\\gamma$ varies the branch choice does not glue together consistently — the cocycle relation</p>\n<p style=\"text-align:center\">$\\sqrt{c_{12}\\tau+d_{12}} \\;\\stackrel{?}{=}\\; \\sqrt{c_1(\\gamma_2\\tau)+d_1}\\;\\sqrt{c_2\\tau+d_2}$</p>\n<p>fails by a sign. The fix: pass to a <em>double cover</em> $\\widetilde{\\mathrm{SL}_2(\\mathbb{Z})}$ — the <strong>metaplectic group</strong> — whose elements are pairs $(\\gamma,\\,\\varepsilon)$ with $\\varepsilon\\in\\{+1,-1\\}$ a chosen sign of the square root. The composition law builds in the missing sign; the cocycle becomes genuine on the cover.</p>\n\n<div class=\"note\"><strong>The theta multiplier.</strong> Rather than wrestle with abstract square roots, Shimura defined a concrete cocycle by ratio:\n$$j(\\gamma,\\tau) \\;=\\; \\frac{\\theta(\\gamma\\tau)}{\\theta(\\tau)}, \\qquad \\theta(\\tau)=\\sum_{n\\in\\mathbb{Z}} q^{n^2},\\;\\; q=e^{2\\pi i\\tau}.$$\nThis $j(\\gamma,\\tau)$ is well-defined as a function of $\\tau$ for $\\gamma\\in\\Gamma_0(4)$, and behaves like a square root of $c\\tau+d$ up to an explicit eighth root of unity. A half-integer-weight form of weight $k+\\tfrac12$ on $\\Gamma_0(4N)$ is then a holomorphic function $f\\colon \\mathcal{H}\\to\\mathbb{C}$ satisfying\n$$f(\\gamma\\tau) \\;=\\; \\chi(\\gamma)\\, j(\\gamma,\\tau)^{2k+1}\\, f(\\tau)$$\nfor all $\\gamma$ in the level subgroup, plus growth conditions at cusps.</div>\n\n<h3>Why level $\\Gamma_0(4)$?</h3>\n\n<p>The theta function $\\theta(\\tau)$ does not transform nicely under all of $\\mathrm{SL}_2(\\mathbb{Z})$ — it transforms cleanly only under matrices whose lower-left entry $c$ is divisible by $4$. (Equivalently: under $\\Gamma_0(4)$.) Below level $4$, branch ambiguities in $\\sqrt{c\\tau+d}$ propagate sign or fourth-root inconsistencies that no honest function can absorb. So $\\Gamma_0(4)$ is the canonical home of weight-$\\tfrac12$ modular forms.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "half-integral-weight-forms-w1",
-          "params": {
-            "widgetId": "w-cocycle",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-cocycle\">\n  <div class=\"hd\"><div class=\"ttl\">Cocycle: integer vs. half-integer weight</div><div class=\"hint\">flip a sign and watch the failure</div></div>\n  <div class=\"row\">\n    <label>weight</label>\n    <button data-w=\"int\" class=\"active\">integer $k$</button>\n    <button data-w=\"half\">half-integer $k+\\tfrac12$</button>\n  </div>\n  <svg id=\"cocycle-svg\" viewBox=\"0 0 620 220\" width=\"620\" height=\"220\"><title>Cocycle composition law</title></svg>\n  <div class=\"readout\" id=\"cocycle-out\">click a weight mode…</div>\n  <div class=\"small\">A 1-cocycle says $j(\\gamma_1\\gamma_2,\\tau)=j(\\gamma_1,\\gamma_2\\tau)\\cdot j(\\gamma_2,\\tau)$. Under $(c\\tau+d)^k$ this holds on the nose. Under $\\sqrt{c\\tau+d}$ it holds only on the metaplectic cover; on $\\mathrm{SL}_2(\\mathbb{Z})$ it fails by a sign $\\pm 1$.</div>\n</div>",
-            "bodyScript": "",
-            "title": "Cocycle: integer vs. half-integer weight",
-            "hint": "flip a sign and watch the failure"
-          }
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-cocycle",
-          "html": "\n\n<script>\n/* =============================== SECTION 1 widget =============================== */\n(function(){\n  const svg = document.getElementById('cocycle-svg');\n  const out = document.getElementById('cocycle-out');\n  const btns = document.querySelectorAll('#w-cocycle button[data-w]');\n  if (!svg || !out || btns.length === 0) {\n    console.warn('[half-integral-weight-forms] missing widget DOM:', {svg:!!svg, out:!!out, btns:btns.length});\n    return;\n  }\n  let mode = 'int';\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    drawNode(svg, 110, 110, 'τ', {r:24, stroke:'var(--blue)'});\n    drawNode(svg, 310, 110, 'γ_2τ', {r:30, stroke:'var(--blue)'});\n    drawNode(svg, 510, 110, 'γ_1γ_2τ', {r:36, stroke:'var(--blue)'});\n    drawArrow(svg, [110,110], [310,110], {color:'var(--yellow)', label:'γ_2', markerId:'arr-c-1', curve:-30});\n    drawArrow(svg, [310,110], [510,110], {color:'var(--yellow)', label:'γ_1', markerId:'arr-c-2', curve:-30});\n    drawArrow(svg, [110,110], [510,110], {color:'var(--pink)', label:'γ_1γ_2', markerId:'arr-c-3', curve:55});\n    if(mode === 'int'){\n      out.innerHTML = '<strong>integer weight:</strong> $j(\\\\gamma,\\\\tau) = (c\\\\tau+d)$. <br>' +\n        '$\\\\;j(\\\\gamma_1\\\\gamma_2,\\\\tau) = j(\\\\gamma_1,\\\\gamma_2\\\\tau)\\\\cdot j(\\\\gamma_2,\\\\tau)$  — exact equality.<br>' +\n        'Cocycle holds on $\\\\mathrm{SL}_2(\\\\mathbb{Z})$. Modular forms of weight $k$ form a clean theory.';\n    } else {\n      out.innerHTML = '<strong>half-integer weight:</strong> $j(\\\\gamma,\\\\tau) = \\\\sqrt{c\\\\tau+d}$. <br>' +\n        '$\\\\;j(\\\\gamma_1\\\\gamma_2,\\\\tau) = \\\\pm\\\\, j(\\\\gamma_1,\\\\gamma_2\\\\tau)\\\\cdot j(\\\\gamma_2,\\\\tau)$  — sign ambiguity!<br>' +\n        'The sign-tracking enlarges $\\\\mathrm{SL}_2(\\\\mathbb{Z})$ to its double cover $\\\\widetilde{\\\\mathrm{SL}_2(\\\\mathbb{Z})}$. On $\\\\Gamma_0(4)$, the theta multiplier $j(\\\\gamma,\\\\tau)=\\\\theta(\\\\gamma\\\\tau)/\\\\theta(\\\\tau)$ is a genuine cocycle.';\n    }\n    if(typeof renderMathInElement === 'function'){\n      renderMathInElement(out, {delimiters:[{left:'$',right:'$',display:false}], throwOnError:false});\n    }\n  }\n  btns.forEach(b => b.addEventListener('click', () => {\n    btns.forEach(x => x.classList.remove('active'));\n    b.classList.add('active');\n    mode = b.dataset.w;\n    render();\n  }));\n  render();\n})();\n</script>"
+          "html": "<section id=\"metaplectic\">\n<h2>1. A square root with a sign</h2>\n<p>An ordinary <a href=\"./modular-forms.html#forms\">modular form</a> of weight $k$ satisfies <p style=\"text-align:center\">$\\displaystyle f(g\\tau)=(c\\tau+d)^k f(\\tau),\\qquad g=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix},\\quad g\\tau=\\frac{a\\tau+b}{c\\tau+d} .$</p> This is consistent, because the factors multiply: the factor of a product $gh$ at $\\tau$ is the factor of $g$ at $h\\tau$ times the factor of $h$ at $\\tau$. For $k=\\frac12$ we need $\\sqrt{c\\tau+d}$. We always choose the root with an angle above $-90^\\circ$ and at most $90^\\circ$. Do the roots multiply too?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cover-planes",
+          "params": {
+            "widgetId": "w-hw-branch",
+            "title": "Do the square roots fit together?",
+            "hint": "choose two matrices and $\\tau=x+0.9i$; here $S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ and $U=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}$; blue and yellow: the roots for $g$ at $h\\tau$ and for $h$ at $\\tau$; green: their product; pink: the root for $gh$ at $\\tau$; the sign: green divided by pink",
+            "figure": "branch",
+            "controls": "<div class=\"row\" id=\"hw-g\" role=\"group\" aria-label=\"The matrix g\"><span class=\"small\">$g$</span><button type=\"button\" data-v=\"s\">$S$</button><button type=\"button\" data-v=\"i\"><i>S</i>⁻¹</button><button type=\"button\" data-v=\"n\">$-1$</button><button type=\"button\" data-v=\"u\">$U$</button></div><div class=\"row\" id=\"hw-h\" role=\"group\" aria-label=\"The matrix h\"><span class=\"small\">$h$</span><button type=\"button\" data-v=\"s\">$S$</button><button type=\"button\" data-v=\"i\"><i>S</i>⁻¹</button><button type=\"button\" data-v=\"n\">$-1$</button><button type=\"button\" data-v=\"u\">$U$</button></div><div class=\"row\"><label for=\"hw-x\">$x$</label><input id=\"hw-x\" type=\"range\" min=\"-15\" max=\"15\" step=\"1\" value=\"3\" aria-label=\"The real part of tau in tenths\"><span id=\"hw-x-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So we can only say: the roots multiply up to a sign $\\pm1$, and the sign depends on $g$ and $h$ alone. No other choice of the roots removes all signs.</p>\n<p><strong>The way out.</strong> We take pairs: a matrix $g$ together with one of the two roots of $c\\tau+d$. Pairs can be multiplied, and now everything is consistent. They form the <strong>metaplectic group</strong>. It covers the group of matrices twice: after one full turn the root has changed its sign, and only after two turns are we back at the same pair.</p>\n<p>For a smaller group of matrices we can choose one root for each $g$ without any contradiction. Let $\\Gamma_0(4)$ be the group of all $g$ with whole numbers, determinant $1$ and $c$ divisible by $4$. Take <p style=\"text-align:center\">$\\displaystyle \\theta(\\tau)=\\sum_{n\\in\\mathbb Z}q^{n^2}=1+2q+2q^4+2q^9+\\dots,\\qquad q=e^{2\\pi i\\tau},$</p> and define $j(g,\\tau)=\\theta(g\\tau)/\\theta(\\tau)$. By its definition it multiplies correctly. And by the <a href=\"./theta-functions.html#trans\">transformation law</a> it is a root of $c\\tau+d$, up to a factor $\\pm1$ or $\\pm i$.</p>\n<div class=\"ok\"><strong>Definition (Goro Shimura, 1973).</strong> A modular form of weight $k+\\frac12$ for $\\Gamma_0(4)$ is a holomorphic function on the upper half-plane with <p style=\"text-align:center\">$\\displaystyle f(g\\tau)=j(g,\\tau)^{2k+1}f(\\tau)\\qquad\\text{for all }g\\in\\Gamma_0(4),$</p> which stays bounded at the cusps. It is a cusp form if it vanishes there.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -37,15 +44,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n    <li><a href=\"./modular-forms.html#sl2z\">SL2(Z) action on the upper half-plane</a></li>\n    <li><a href=\"./theta-functions.html#trans\">Theta transformation law</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#theta\">Half integral weight forms</a> · Theta as the prototypical weight-1/2 form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#theta\">Half integral weight forms</a> · Powers of theta and sums of squares</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -54,51 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"theta\">\n<h2>2. Theta functions as the prototype</h2>\n\n<p>The Jacobi theta series</p>\n<p style=\"text-align:center\">$\\theta(\\tau) \\;=\\; \\sum_{n\\in\\mathbb{Z}} q^{n^2}, \\qquad q = e^{2\\pi i \\tau},$</p>\n<p>is the <em>canonical</em> weight-$\\tfrac12$ modular form on $\\Gamma_0(4)$. It transforms by the theta multiplier $j(\\gamma,\\tau)$ defined above; in fact $j(\\gamma,\\tau)$ <em>is</em> $\\theta(\\gamma\\tau)/\\theta(\\tau)$.</p>\n\n<p>The pedagogical magic of $\\theta$ is that taking powers $\\theta^k$ gives weight-$k/2$ modular forms whose Fourier coefficients are the <strong>sums-of-squares counts</strong>:</p>\n<p style=\"text-align:center\">$\\theta(\\tau)^k \\;=\\; \\sum_{n\\ge 0} r_k(n)\\, q^n, \\qquad r_k(n) = \\#\\{(a_1,\\ldots,a_k)\\in\\mathbb{Z}^k : a_1^2+\\cdots+a_k^2 = n\\}.$</p>\n\n<h3>Classical formulas, from modular-form spaces of low dimension</h3>\n\n<p>Because the spaces $M_{k/2}(\\Gamma_0(4))$ are finite-dimensional and explicit, $\\theta^k$ can be matched against an Eisenstein basis to extract closed-form $r_k(n)$ formulas:</p>\n\n<ul>\n  <li><strong>$k=2$ (Jacobi-Gauss):</strong> $r_2(n) = 4(d_1(n) - d_3(n))$, where $d_j(n)$ counts divisors of $n$ congruent to $j\\pmod 4$.</li>\n  <li><strong>$k=4$ (Jacobi):</strong> $r_4(n) = 8\\sigma(n) - 32\\sigma(n/4)$, where $\\sigma(n) = \\sum_{d\\mid n} d$ and $\\sigma(n/4) = 0$ if $4\\nmid n$.</li>\n  <li><strong>$k=8$:</strong> $\\theta^8$ is a weight-$4$ form on $\\Gamma_0(4)$; matched against $E_4$ and twists, one finds $r_8(n) = 16\\sum_{d\\mid n}(-1)^{n-d}\\,d^3$.</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-rk-checker",
-            "title": "$r_k(n)$ vs. closed-form",
-            "hint": "verify Jacobi's formulas for $k=2,4$",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "rk-n",
-                "label": "$n$",
-                "inputHtml": "<input type=\"number\" id=\"rk-n\" min=\"1\" max=\"60\" step=\"1\" value=\"12\">",
-                "format": "separate"
-              },
-              {
-                "type": "span",
-                "id": "rk-h",
-                "text": "try $n = 25$, $32$, $48$ — note the divisibility-by-4 effect."
-              }
-            ],
-            "svg": {
-              "id": "rk-svg",
-              "viewBox": "0 0 620 160",
-              "width": 620,
-              "height": 160,
-              "title": "r_k(n) bar chart"
-            },
-            "readout": {
-              "id": "rk-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-rk-checker",
-          "html": "\n\n<script>\n/* =============================== SECTION 2 widget =============================== */\n(function(){\n  const inp = document.getElementById('rk-n');\n  const out = document.getElementById('rk-out');\n  const svg = document.getElementById('rk-svg');\n  if (!inp || !out || !svg) {\n    console.warn('[half-integral-weight-forms] missing widget DOM:', {inp:!!inp, out:!!out, svg:!!svg});\n    return;\n  }\n  function sigma(n){\n    if(n<=0) return 0;\n    let s = 0;\n    for(let d=1; d*d<=n; d++){\n      if(n%d===0){ s += d; if(d*d !== n) s += n/d; }\n    }\n    return s;\n  }\n  function dmod4(n){\n    let a=0, b=0;\n    for(let d=1; d<=n; d++){\n      if(n%d===0){\n        if(d%4===1) a++;\n        if(d%4===3) b++;\n      }\n    }\n    return [a,b];\n  }\n  function r2(n){\n    if(n===0) return 1;\n    let c = 0;\n    const B = Math.floor(Math.sqrt(n));\n    for(let a=-B; a<=B; a++){\n      const rem = n - a*a;\n      if(rem<0) continue;\n      const b = Math.round(Math.sqrt(rem));\n      if(b*b===rem) c += (b===0 ? 1 : 2);\n    }\n    return c;\n  }\n  function r3(n){\n    if(n===0) return 1;\n    let c = 0;\n    const B = Math.floor(Math.sqrt(n));\n    for(let a=-B; a<=B; a++){\n      const r = n - a*a; if(r<0) continue;\n      c += r2(r);\n    }\n    return c;\n  }\n  function r4(n){\n    if(n===0) return 1;\n    let c = 0;\n    const B = Math.floor(Math.sqrt(n));\n    for(let a=-B; a<=B; a++){\n      const r = n - a*a; if(r<0) continue;\n      c += r3(r);\n    }\n    return c;\n  }\n  function render(){\n    let n = parseInt(inp.value, 10);\n    if(!Number.isFinite(n)) n = 1;\n    n = Math.max(1, Math.min(60, n));\n    inp.value = n;\n    const R2 = r2(n), R3 = r3(n), R4 = r4(n);\n    const sig = sigma(n), sigQ = (n%4===0) ? sigma(n/4) : 0;\n    const rhs2pair = dmod4(n);\n    const rhs2 = 4*(rhs2pair[0] - rhs2pair[1]);\n    const rhs4 = 8*sig - 32*sigQ;\n    const lines = [];\n    lines.push(`n = ${n}`);\n    lines.push(`r_2(n) = ${R2}    4(d_1 - d_3) = 4(${rhs2pair[0]} - ${rhs2pair[1]}) = ${rhs2}    ${R2===rhs2?'OK':'???'}`);\n    lines.push(`r_3(n) = ${R3}    (no simple closed form; Gauss class number link)`);\n    lines.push(`r_4(n) = ${R4}    8sigma(n) - 32sigma(n/4) = 8*${sig} - 32*${sigQ} = ${rhs4}    ${R4===rhs4?'OK':'???'}`);\n    out.textContent = lines.join('\\n');\n\n    // bar chart\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=620, H=160, pad={l:50,r:16,t:18,b:30};\n    const ks = [1,2,3,4];\n    const r1n = (function(){ const rt = Math.round(Math.sqrt(n)); return rt*rt===n ? 2 : 0; })();\n    const vals = [r1n, R2, R3, R4];\n    const maxV = Math.max(1, ...vals);\n    const scale = v => (v>0) ? Math.log(1+v)/Math.log(1+maxV) : 0;\n    const bw = (W-pad.l-pad.r)/ks.length;\n    svg.appendChild(SVG('line',{x1:pad.l,y1:H-pad.b,x2:W-pad.r,y2:H-pad.b,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:H-pad.b,stroke:'var(--line)'}));\n    const COLORS = ['var(--blue)','var(--yellow)','var(--green)','var(--cyan)'];\n    for(let i=0;i<ks.length;i++){\n      const v = vals[i];\n      const x = pad.l + i*bw;\n      const h = scale(v) * (H-pad.t-pad.b);\n      if(h>0){\n        svg.appendChild(SVG('rect',{x:x+bw*0.22, y:H-pad.b-h, width:bw*0.56, height:h, fill:COLORS[i], opacity:0.9}));\n      }\n      const lab = SVG('text',{x:x+bw/2, y:H-pad.b+18, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n      lab.textContent = 'k='+ks[i];\n      svg.appendChild(lab);\n      const vlab = SVG('text',{x:x+bw/2, y:H-pad.b-h-6, 'text-anchor':'middle', 'font-size':12, fill:'var(--ink)'});\n      vlab.textContent = v;\n      svg.appendChild(vlab);\n    }\n    const ttl = SVG('text',{x:pad.l, y:pad.t-2, 'font-size':12, fill:'var(--blue)', 'font-style':'italic'});\n    ttl.textContent = 'r_k('+n+') for k = 1, 2, 3, 4';\n    svg.appendChild(ttl);\n  }\n  inp.addEventListener('input', render);\n  render();\n})();\n</script>"
+          "html": "<section id=\"theta\">\n<h2>2. Counting sums of squares</h2>\n<p>By definition $\\theta$ has the weight $\\frac12$. Multiply $k$ copies of $\\theta$. The coefficient of $q^n$ is then the number of ways to write $n=a_1^2+\\dots+a_k^2$ with whole numbers. The order and the signs count. For example $1=(\\pm1)^2+0^2=0^2+(\\pm1)^2$ gives four ways for $k=2$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Notice that the modular-form-of-half-integer-weight package <em>generates</em> the divisor-sum formulas — they are not coincidences. The theta-functions topic walks through the elementary side; this page treats $\\theta$ as the inaugural specimen of a much larger zoo.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cover-planes",
+          "params": {
+            "widgetId": "w-hw-squares",
+            "title": "How often is n a sum of squares?",
+            "hint": "choose the number $k$ of squares and $n$; the height: the number of ways to write $0,1,\\dots,16$; yellow: the chosen $n$; a pink dot: no way",
+            "figure": "squares",
+            "controls": "<div class=\"row\"><label for=\"hw-k\">$k$</label><input id=\"hw-k\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number of squares\"><span id=\"hw-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hw-n\">$n$</label><input id=\"hw-n\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"1\" aria-label=\"The number n\"><span id=\"hw-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For even $k$ the power $\\theta^k$ is a modular form of whole weight $\\frac k2$. The spaces of such forms have a finite dimension, and one knows a basis. So a few coefficients determine the form. For odd $n$ this gives <p style=\"text-align:center\">$\\displaystyle \\begin{aligned}k=4&:\\quad8\\sum_{d\\mid n}d,\\\\k=8&:\\quad16\\sum_{d\\mid n}d^3.\\end{aligned}$</p> More on these formulas: <a href=\"./theta-functions.html#sos\">sums of squares</a>.</p>\n<p><strong>Odd $k$ is harder.</strong> Then there is no formula with divisors. For three squares Carl Friedrich Gauss found something else: let $n\\gt3$ have no square factor. Then the number of ways is $12$ times a class number if $n\\equiv1$ or $2$ modulo $4$, and $24$ times one if $n\\equiv3$ modulo $8$. The <a href=\"./quadratic-forms-genus-theory.html\">class number</a> counts quadratic forms with a fixed discriminant.</p>\n<p><strong>Weight $\\frac12$ itself.</strong> Jean-Pierre Serre and Harold Stark proved in 1977 that all forms of this weight, for all groups of this kind, are built from series like $\\theta$. For larger weights there is much more.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -107,15 +109,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#eisen\">Eisenstein series</a></li>\n    <li><a href=\"./theta-functions.html#conv\">q-expansion and convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#shimura-lift\">Half integral weight forms</a> · Shimura's lift to integral weight</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#shimura-lift\">Half integral weight forms</a> · Shimura’s lift to integral weight</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -124,66 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"shimura-lift\">\n<h2>3. The Shimura lift</h2>\n\n<p>So far the half-integral world looks like an unwieldy curiosity: irregular factor of $\\sqrt{c\\tau+d}$, level $\\Gamma_0(4N)$ forced on you, character squared everywhere. Shimura (1973) made it tractable by constructing a <em>lift</em> from this strange world back to the familiar integer-weight world.</p>\n\n<div class=\"note\"><strong>Shimura's theorem (1973).</strong> Let $f$ be a Hecke eigenform of weight $k+\\tfrac12$ on $\\Gamma_0(4N)$ with character $\\chi$. There exists an integer-weight Hecke eigenform $F$ of weight $2k$ on $\\Gamma_0(2N)$ with character $\\chi^2$ such that the eigenvalues match: at every prime $p\\nmid 4N$, the Hecke eigenvalue $a_F(p)$ of $F$ at $p$ is determined by the Hecke eigenvalue $a_f(p^2)$ of $f$ at $p^2$ via\n$$\\boxed{\\;\\;a_F(p) \\;=\\; a_f(p^2) \\;+\\; \\chi(p)\\,p^{k-1}.\\;\\;}$$</div>\n\n<p>Two surprises packaged into one formula:</p>\n\n<ul>\n  <li><strong>The weight doubles.</strong> Half-integer $k+\\tfrac12$ goes to integer $2k$ — exactly twice the \"fractional part-free\" weight. The level halves: $\\Gamma_0(4N) \\to \\Gamma_0(2N)$.</li>\n  <li><strong>The Hecke side squares.</strong> On half-integral forms, Hecke operators are most naturally indexed by $T_{p^2}$ (acting at $p^2$, not $p$). Squaring on Hecke indices matches doubling on weights.</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-shimura",
-            "title": "Shimura recipe calculator",
-            "hint": "turn $a_f(p^2)$ into $a_F(p)$",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "shi-k",
-                "label": "$k$",
-                "inputHtml": "<input type=\"number\" id=\"shi-k\" min=\"1\" max=\"10\" step=\"1\" value=\"6\">",
-                "format": "separate"
-              },
-              {
-                "type": "select",
-                "id": "shi-p",
-                "label": "$p$",
-                "optionsHtml": "\n      <option>3</option><option>5</option><option>7</option><option selected>11</option><option>13</option>\n    "
-              },
-              {
-                "type": "numinput",
-                "id": "shi-afp2",
-                "label": "$a_f(p^2)$",
-                "inputHtml": "<input type=\"number\" id=\"shi-afp2\" step=\"any\" value=\"-72\">",
-                "format": "separate"
-              },
-              {
-                "type": "select",
-                "id": "shi-chi",
-                "label": "$\\chi(p)$",
-                "optionsHtml": "<option value=\"1\" selected>+1</option><option value=\"-1\">−1</option><option value=\"0\">0</option>"
-              }
-            ],
-            "svg": {
-              "id": "shi-svg",
-              "viewBox": "0 0 620 220",
-              "width": 620,
-              "height": 220,
-              "title": "Shimura correspondence diagram"
-            },
-            "readout": {
-              "id": "shi-out"
-            },
-            "bodyScript": "",
-            "wrapperHasId": true,
-            "trailingProse": "Default: $k=6$, $p=11$, $a_f(p^2)=-72$ corresponds to $\\Delta$'s $a_\\Delta(11)=534612$ via the inverse — playing forward gives $a_F(11)=-72+11^5=160979$, not $\\Delta$'s value. (Shimura is not the literal-coefficient inverse for $\\Delta$; it's the right correspondence at the eigenvalue level for the right normalization.)"
-          }
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-shimura",
-          "html": "\n\n<script>\n/* =============================== SECTION 3 widget =============================== */\n(function(){\n  const k = document.getElementById('shi-k');\n  const p = document.getElementById('shi-p');\n  const afp2 = document.getElementById('shi-afp2');\n  const chi = document.getElementById('shi-chi');\n  const out = document.getElementById('shi-out');\n  const svg = document.getElementById('shi-svg');\n  if (!k || !p || !afp2 || !chi || !out || !svg) {\n    console.warn('[half-integral-weight-forms] missing widget DOM:', {k:!!k, p:!!p, afp2:!!afp2, chi:!!chi, out:!!out, svg:!!svg});\n    return;\n  }\n  function ipow(b, e){ let r = 1; for(let i=0;i<e;i++) r *= b; return r; }\n  function render(){\n    const kv = parseInt(k.value, 10) | 0;\n    const pv = parseInt(p.value, 10) | 0;\n    const a = parseFloat(afp2.value);\n    const c = parseInt(chi.value, 10) | 0;\n    const pk = ipow(pv, kv-1);\n    const aF = a + c * pk;\n    const wHalf = kv + 0.5;\n    const wInt = 2 * kv;\n    out.textContent =\n      `weight on half-integral side: ${wHalf}\\n` +\n      `weight on integer side:        ${wInt}\\n` +\n      `\\n` +\n      `a_F(p) = a_f(p^2) + chi(p) * p^(k-1)\\n` +\n      `       = ${a}    +  ${c}      *   ${pv}^${kv-1}\\n` +\n      `       = ${a} + ${c*pk}\\n` +\n      `       = ${aF}`;\n    // diagram: f -> F via Shimura\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    drawNode(svg, 130, 70, 'f', {r:30, stroke:'var(--cyan)'});\n    drawNode(svg, 490, 70, 'F', {r:30, stroke:'var(--yellow)'});\n    drawArrow(svg, [130,70], [490,70], {color:'var(--violet)', label:'Shimura', markerId:'arr-shi-1', curve:0});\n    const t1 = SVG('text',{x:130, y:128, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    t1.textContent = `weight ${wHalf}, level Γ₀(4N)`;\n    svg.appendChild(t1);\n    const t2 = SVG('text',{x:490, y:128, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    t2.textContent = `weight ${wInt}, level Γ₀(2N)`;\n    svg.appendChild(t2);\n    const t3 = SVG('text',{x:310, y:170, 'text-anchor':'middle', 'font-size':13, fill:'var(--ink)'});\n    t3.textContent = `at prime p = ${pv}:`;\n    svg.appendChild(t3);\n    const t4 = SVG('text',{x:310, y:194, 'text-anchor':'middle', 'font-size':13, fill:'var(--yellow)', 'font-style':'italic'});\n    t4.textContent = `a_F(${pv}) = a_f(${pv}²) + χ(${pv})·${pv}^${kv-1} = ${aF}`;\n    svg.appendChild(t4);\n  }\n  [k,p,afp2,chi].forEach(el => el.addEventListener('input', render));\n  [k,p,afp2,chi].forEach(el => el.addEventListener('change', render));\n  render();\n})();\n</script>"
+          "html": "<section id=\"shimura-lift\">\n<h2>3. An ordinary form inside</h2>\n<p><a href=\"./hecke-operators.html#algebra\">Hecke operators</a> for ordinary forms compare the coefficients of $n$ and $pn$. For weight $k+\\frac12$ this does not work: one has to go from $n$ to $p^2n$. So the coefficients fall into groups, one for each $D$ without square factors: $c(D),c(4D),c(9D),\\dots$ What can we find in one group?</p>\n<p>We need an example. Let $F=\\sum_{n\\text{ odd}}\\sigma(n)q^n$, where $\\sigma(n)$ is the sum of the divisors. This form has weight $2$. Then <p style=\"text-align:center\">$\\displaystyle f=\\theta F(\\theta^4-16F)(\\theta^4-2F)=q-56q^4+120q^5-240q^8+9q^9+\\dots$</p> is a cusp form of weight $\\frac{13}2$, so $k=6$. We write $c(n)$ for its coefficients, and $\\left(\\frac Dd\\right)$ for the <a href=\"./quadratic-reciprocity.html\">quadratic symbol</a>, which is $1$, $-1$ or $0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The Shimura lift is a <em>functor</em>, not a coincidence: it commutes with all Hecke operators, takes eigenforms to eigenforms, and the integer-weight image $F$ has all the modular-form structure (Petersson product, Atkin-Lehner involutions, $L$-function) that you already know. The half-integral side becomes a controlled mirror.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cover-planes",
+          "params": {
+            "widgetId": "w-hw-lift",
+            "title": "Which form is hidden in the squares?",
+            "hint": "choose $D$ and $n$; one row for each divisor $d$ of $n$; blue: $\\left(\\frac Dd\\right)d^5$; yellow: $c(Dn^2/d^2)$; green: the product, and below the line the sum; $D=8=4\\cdot2$ and $D=12=4\\cdot3$ stand for the groups of $2$ and $3$, because $c(2)=c(3)=0$",
+            "figure": "lift",
+            "controls": "<div class=\"row\" id=\"hw-d\" role=\"group\" aria-label=\"The number D\"><span class=\"small\">$D$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"8\">$8$</button><button type=\"button\" data-v=\"12\">$12$</button><button type=\"button\" data-v=\"13\">$13$</button></div><div class=\"row\"><label for=\"hw-m\">$n$</label><input id=\"hw-m\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The number n\"><span id=\"hw-m-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Shimura, 1973; the exact group by Shinji Niwa, 1975).</strong> Let $k\\ge2$, and let $f$ be a cusp form of weight $k+\\frac12$ for $\\Gamma_0(4)$. Let $f$ be an eigenform of all Hecke operators $T(p^2)$. Then there is an ordinary modular form of weight $2k$ for $\\Gamma_0(2)$ with the same eigenvalues.</div>\n<p>In the figure it is $\\Delta=q\\prod(1-q^n)^{24}=q-24q^2+252q^3-1472q^4+\\dots$, of weight $12$. It is even a form for all of $\\mathrm{SL}_2(\\mathbb Z)$.</p>\n<p><strong>Idea of the proof.</strong> One forms the sums of the figure for all $n$ and has to show that they are the coefficients of a modular form. Shimura checked that the <a href=\"./L-functions.html\">L-series</a> with these coefficients, and all its twists by characters, have a functional equation. By a theorem of André Weil this is enough. Niwa and Takuro Shintani found a direct way: integrate $f$ against a theta function in two variables.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -192,15 +174,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hecke-operators.html#algebra\">Commuting Hecke algebra</a></li>\n    <li><a href=\"./hecke-operators.html#eigen\">Eigenforms and Euler factors</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#plus-space\">Half integral weight forms</a> · Kohnen's plus space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#plus-space\">Half integral weight forms</a> · Kohnen’s plus space</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -209,27 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"plus-space\">\n<h2>4. Kohnen's plus space</h2>\n\n<p>Shimura's lift packages half-integral data as integer data. But the lift is not bijective on the nose — many half-integral eigenforms share a Shimura image. Kohnen (1980-82) found a <em>canonical section</em>: a distinguished subspace on which Shimura becomes an honest isomorphism.</p>\n\n<div class=\"note\"><strong>Kohnen's plus space.</strong> Define\n$$S^+_{k+1/2}(\\Gamma_0(4)) \\;=\\; \\bigl\\{ f \\in S_{k+1/2}(\\Gamma_0(4)) \\,:\\, a_f(n) = 0 \\text{ unless } (-1)^k n \\equiv 0\\text{ or }1 \\pmod 4 \\bigr\\}.$$\nThis is the subspace whose nonzero Fourier coefficients are concentrated on $n$ for which $(-1)^k n$ is a discriminant of a quadratic field (or a perfect square / zero).</div>\n\n<p>The condition looks ad hoc, but it is exactly the condition needed to align with discriminants of <a href=\"./quadratic-forms-genus-theory.html#binary-forms-basics\" data-auto-inline-link=\"1\" data-concept-id=\"binary-forms-basics\" data-blurb=\"A binary quadratic form ax²+bxy+cy² is characterized by its discriminant D=b²−4ac; GL₂(ℤ) acts by change of variables and equivalence classes are the core objects of study.\">binary quadratic forms</a> — the inputs to Waldspurger's formula in the next section.</p>\n\n<div class=\"note\"><strong>Kohnen-Zagier (1981).</strong> The Shimura correspondence restricts to a <em>Hecke-equivariant isomorphism</em>\n$$S^+_{k+1/2}(\\Gamma_0(4)) \\;\\xrightarrow{\\;\\;\\sim\\;\\;}\\; S_{2k}(\\mathrm{SL}_2(\\mathbb{Z})).$$\nEvery level-1 newform of weight $2k$ has a unique (up to scalar) preimage in the plus space.</div>\n\n<p>So the dictionary is:</p>\n\n<table class=\"plain\">\n<thead><tr><th>weight $2k$ on $\\mathrm{SL}_2(\\mathbb{Z})$</th><th>↔</th><th>weight $k+\\tfrac12$ on $\\Gamma_0(4)$, plus condition</th></tr></thead>\n<tbody>\n<tr><td>$\\Delta$, weight 12</td><td>↔</td><td>a unique cusp form in $S^+_{13/2}(\\Gamma_0(4))$</td></tr>\n<tr><td>$E_4$ in $M_4$, weight 4 (Eisenstein, not cuspidal)</td><td>↔</td><td>the <em>Cohen-Eisenstein series</em> $\\mathcal{H}_{5/2} \\in M^+_{5/2}(\\Gamma_0(4))$ (Kohnen-Zagier itself is cuspidal $S^+ \\cong S_{2k}$; the Eisenstein partners extend the correspondence to the full $M^+$ via Cohen's series)</td></tr>\n<tr><td>weight 16, 18, 20: 1-dim each</td><td>↔</td><td>weight 17/2, 19/2, 21/2 plus space: 1-dim each</td></tr>\n</tbody>\n</table>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "half-integral-weight-forms-w4",
-          "params": {
-            "widgetId": "w-plusfilter",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-plusfilter\">\n  <div class=\"hd\"><div class=\"ttl\">Plus-space coefficient filter</div><div class=\"hint\">which $n$'s pass the cutoff?</div></div>\n  <div class=\"row\">\n    <label for=\"ks-k\">$k$</label>\n    <select id=\"ks-k\">\n      <option value=\"1\">k=1 (wt 3/2: $-n \\equiv 0,1$ mod 4)</option>\n      <option value=\"2\" selected>k=2 (wt 5/2: $n \\equiv 0,1$ mod 4)</option>\n      <option value=\"3\">k=3 (wt 7/2: $-n \\equiv 0,1$ mod 4)</option>\n      <option value=\"4\">k=4 (wt 9/2: $n \\equiv 0,1$ mod 4)</option>\n      <option value=\"6\">k=6 (wt 13/2: $n \\equiv 0,1$ mod 4)</option>\n    </select>\n    <span class=\"small\">Even $k$ keeps $n\\equiv 0,1\\pmod 4$. Odd $k$ keeps $n\\equiv 0,3\\pmod 4$ (after sign flip).</span>\n  </div>\n  <svg id=\"ks-svg\" viewBox=\"0 0 620 110\" width=\"620\" height=\"110\"><title>Plus space coefficient filter</title></svg>\n  <div class=\"readout\" id=\"ks-out\"></div>\n</div>",
-            "bodyScript": "",
-            "title": "Plus-space coefficient filter",
-            "hint": "which $n$'s pass the cutoff?"
-          }
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-plusfilter",
-          "html": "\n\n<script>\n/* =============================== SECTION 4 widget =============================== */\n(function(){\n  const sel = document.getElementById('ks-k');\n  const svg = document.getElementById('ks-svg');\n  const out = document.getElementById('ks-out');\n  if (!sel || !svg || !out) {\n    console.warn('[half-integral-weight-forms] missing widget DOM:', {sel:!!sel, svg:!!svg, out:!!out});\n    return;\n  }\n  const N = 24;\n  function passes(k, n){\n    // (-1)^k n mod 4 in {0, 1}\n    const v = (k % 2 === 0) ? (n % 4) : ((-n % 4 + 4) % 4);\n    return (v === 0) || (v === 1);\n  }\n  function render(){\n    const k = parseInt(sel.value, 10);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W = 620, H = 110, pad = {l:30, r:10, t:30, b:30};\n    const cw = (W - pad.l - pad.r) / N;\n    const allowed = [];\n    for(let n=1; n<=N; n++){\n      const x = pad.l + (n-1) * cw;\n      const ok = passes(k, n);\n      const col = ok ? 'var(--green)' : 'var(--bad,#5a2a2a)';\n      svg.appendChild(SVG('rect', {\n        x: x+cw*0.12, y: pad.t,\n        width: cw*0.76, height: H - pad.t - pad.b,\n        fill: ok ? col : 'transparent',\n        stroke: 'var(--line)', 'stroke-width': 1\n      }));\n      const t = SVG('text',{x:x+cw/2, y:H-pad.b+16, 'text-anchor':'middle', 'font-size':10,\n        fill: ok ? 'var(--ink)' : 'var(--mute)'});\n      t.textContent = n;\n      svg.appendChild(t);\n      if(ok) allowed.push(n);\n    }\n    const ttl = SVG('text',{x:pad.l, y:18, 'font-size':12, fill:'var(--blue)', 'font-style':'italic'});\n    ttl.textContent = `Allowed Fourier indices for k=${k} (green = a(n) can be nonzero)`;\n    svg.appendChild(ttl);\n    out.textContent = `k = ${k}    weight = ${k}+1/2 = ${k+0.5}\\n` +\n      `plus-space condition:  (-1)^k · n  ≡  0 or 1  (mod 4)\\n` +\n      `allowed n in [1, ${N}]:  ${allowed.join(', ')}\\n` +\n      `(${allowed.length} of ${N} pass the filter — roughly half)`;\n  }\n  sel.addEventListener('change', render);\n  render();\n})();\n</script>"
+          "html": "<section id=\"plus-space\">\n<h2>4. Half of the coefficients vanish</h2>\n<p>In our example $c(2)=c(3)=c(6)=c(7)=0$. Is this luck? The cusp forms of weight $\\frac{13}2$ for $\\Gamma_0(4)$ form a space of dimension $2$. Up to a factor, all those with $c(1)\\ne0$ are <p style=\"text-align:center\">$\\displaystyle \\theta F(\\theta^4-16F)(\\theta^4+aF) .$</p></p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The coefficient filter is the geometric content. Discriminants of imaginary (or real) quadratic fields $\\mathbb{Q}(\\sqrt{D})$ satisfy exactly the congruence $D \\equiv 0$ or $1\\pmod 4$. The plus-space condition says: only Fourier coefficients indexed by genuine quadratic discriminants matter. This sets up Waldspurger.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cover-planes",
+          "params": {
+            "widgetId": "w-hw-filter",
+            "title": "Can half of the coefficients vanish?",
+            "hint": "choose $a$; a bar: the coefficient $c(n)$ for $n=1,\\dots,16$, on a logarithmic scale; blue: $n\\equiv0$ or $1$ modulo $4$; pink: $n\\equiv2$ or $3$ modulo $4$",
+            "figure": "filter",
+            "controls": "<div class=\"row\"><label for=\"hw-a\">$a$</label><input id=\"hw-a\" type=\"range\" min=\"-6\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number a\"><span id=\"hw-a-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>plus space</strong> of weight $k+\\frac12$ consists of the cusp forms for $\\Gamma_0(4)$ with $c(n)=0$ whenever $(-1)^kn\\equiv2$ or $3$ modulo $4$.</div>\n<p>What remains are the numbers $D=(-1)^kn$ with $D\\equiv0$ or $1$ modulo $4$. These are exactly the discriminants $b^2-4ac$ of <a href=\"./quadratic-forms-genus-theory.html\">quadratic forms</a>.</p>\n<div class=\"ok\"><strong>Theorem (Winfried Kohnen, 1980).</strong> The plus space of weight $k+\\frac12$ and the space of cusp forms of weight $2k$ for $\\mathrm{SL}_2(\\mathbb Z)$ are isomorphic, and the isomorphism respects the Hecke operators.</div>\n<p>So each ordinary eigenform has exactly one partner, up to a factor. For $\\Delta$ it is our $f$. What is the second dimension of our space? It belongs to $\\Delta(2\\tau)$, which is a form for $\\Gamma_0(2)$ but not for $\\mathrm{SL}_2(\\mathbb Z)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -238,15 +239,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hecke-operators.html#petersson\">Self-adjointness of $T_p$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#waldspurger\">Half integral weight forms</a> · Waldspurger's formula</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#waldspurger\">Half integral weight forms</a> · Waldspurger’s formula</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -255,27 +268,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"waldspurger\">\n<h2>5. Waldspurger's formula</h2>\n\n<p>The Shimura lift gives an integer-weight twin $F$ for every half-integral eigenform $f$. Waldspurger (1981) added the breakthrough: <em>the Fourier coefficients of $f$ are not just abstract data — they encode central $L$-values of $F$.</em></p>\n\n<div class=\"note\"><strong>Waldspurger's formula (in Kohnen-Zagier form).</strong> Let $f \\in S^+_{k+1/2}(\\Gamma_0(4))$ be a Hecke eigenform corresponding under Shimura to $F \\in S_{2k}(\\mathrm{SL}_2(\\mathbb{Z}))$. For $D$ a fundamental discriminant with $(-1)^k D > 0$,\n$$\\bigl| a_f(|D|) \\bigr|^2 \\;=\\; C_{f,F} \\cdot |D|^{k-1/2} \\cdot L\\bigl(F \\otimes \\chi_D,\\, k\\bigr),$$\nwhere $\\chi_D$ is the quadratic character of conductor $|D|$, $L(F\\otimes\\chi_D, s)$ is the twisted $L$-function, and $C_{f,F}$ is an explicit constant involving Petersson norms. The central value is at $s = k$ — the centre of the functional equation for the weight-$2k$ form $F$.</div>\n\n<p>Read this both directions:</p>\n\n<ul>\n  <li><strong>Forward (analytic to combinatorial).</strong> $L$-values are hard to compute analytically — the Dirichlet series $\\sum a_F(n)\\chi_D(n)/n^s$ does not converge at $s=k$, the centre. Waldspurger says: take a Fourier coefficient (a finite combinatorial count) and square it. That gives the central $L$-value modulo an explicit normalization.</li>\n  <li><strong>Backward (combinatorial to analytic).</strong> The integers $a_f(|D|)$ for varying $D$ are constrained by a non-trivial equality with $L$-values — the coefficients themselves can be negative (the sign depends on a choice of normalization), but their squares $|a_f(|D|)|^2$ are non-negative, matching the conjectural non-negativity of the central $L$-values; they obey distribution laws inherited from the analytic theory, and their non-vanishing is governed by the central $L$-values.</li>\n</ul>\n\n<h3>Why squared?</h3>\n\n<p>The Fourier coefficient $a_f(|D|)$ depends on a choice of normalization (a sign), but the central value $L(F\\otimes\\chi_D, k)$ is intrinsic — and conjecturally non-negative. The square $|a_f(|D|)|^2$ is the unsigned, normalization-free invariant.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "half-integral-weight-forms-w5",
-          "params": {
-            "widgetId": "w-wald",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-wald\">\n  <div class=\"hd\"><div class=\"ttl\">Waldspurger correspondence diagram</div><div class=\"hint\">trace the data flow</div></div>\n  <svg id=\"wald-svg\" viewBox=\"0 0 640 280\" width=\"640\" height=\"280\"><title>Waldspurger data flow</title></svg>\n  <div class=\"readout\" id=\"wald-out\">A canonical computation: <span style=\"color:var(--cyan)\">half-integral Fourier coefficient</span> ⟶ <span style=\"color:var(--yellow)\">central twisted L-value</span>, no analytic continuation needed at the user level.</div>\n</div>",
-            "bodyScript": "",
-            "title": "Waldspurger correspondence diagram",
-            "hint": "trace the data flow"
-          }
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-wald",
-          "html": "\n\n<script>\n/* =============================== SECTION 5 widget =============================== */\n(function(){\n  const svg = document.getElementById('wald-svg');\n  const out = document.getElementById('wald-out');\n  if (!svg || !out) {\n    console.warn('[half-integral-weight-forms] missing widget DOM:', {svg:!!svg, out:!!out});\n    return;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // top row: f and F\n    drawNode(svg, 130, 60, 'f', {r:30, stroke:'var(--cyan)'});\n    drawNode(svg, 510, 60, 'F', {r:30, stroke:'var(--yellow)'});\n    drawArrow(svg, [130,60], [510,60], {color:'var(--violet)', label:'Shimura', markerId:'arr-w-1', curve:0});\n    const t1 = SVG('text',{x:130, y:108, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    t1.textContent = 'wt k+1/2, plus space';\n    svg.appendChild(t1);\n    const t2 = SVG('text',{x:510, y:108, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    t2.textContent = 'wt 2k, level 1';\n    svg.appendChild(t2);\n    // bottom row: |a_f(|D|)|^2 and L(F ⊗ χ_D, k)\n    const fbox = SVG('rect',{x:30, y:170, width:200, height:60, fill:'var(--panel2)', stroke:'var(--cyan)', 'stroke-width':1.5, rx:8});\n    svg.appendChild(fbox);\n    const ft = SVG('text',{x:130, y:200, 'text-anchor':'middle', 'font-size':14, fill:'var(--cyan)', 'font-weight':600});\n    ft.textContent = '|a_f(|D|)|²';\n    svg.appendChild(ft);\n    const fts = SVG('text',{x:130, y:218, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});\n    fts.textContent = 'a Fourier coefficient — finite combinatorial count';\n    svg.appendChild(fts);\n\n    const Lbox = SVG('rect',{x:410, y:170, width:200, height:60, fill:'var(--panel2)', stroke:'var(--yellow)', 'stroke-width':1.5, rx:8});\n    svg.appendChild(Lbox);\n    const Lt = SVG('text',{x:510, y:200, 'text-anchor':'middle', 'font-size':14, fill:'var(--yellow)', 'font-weight':600});\n    Lt.textContent = 'L(F ⊗ χ_D, k)';\n    svg.appendChild(Lt);\n    const Lts = SVG('text',{x:510, y:218, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});\n    Lts.textContent = 'central value — analytically hard';\n    svg.appendChild(Lts);\n    // vertical arrows down\n    drawArrow(svg, [130,90], [130,170], {color:'var(--cyan)', markerId:'arr-w-2', curve:0});\n    drawArrow(svg, [510,90], [510,170], {color:'var(--yellow)', markerId:'arr-w-3', curve:0});\n    // bottom equality\n    drawArrow(svg, [230,200], [410,200], {color:'var(--green)', label:'Waldspurger ≃', markerId:'arr-w-4', curve:0, width:2.2});\n    const teq = SVG('text',{x:320, y:262, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)', 'font-style':'italic'});\n    teq.textContent = '(equality up to explicit |D|^(k-1/2) and Petersson norm)';\n    svg.appendChild(teq);\n  }\n  render();\n})();\n</script>"
+          "html": "<section id=\"waldspurger\">\n<h2>5. A square that measures an L-value</h2>\n<p>Shimura’s theorem compares $c(Dn^2)$ with $c(D)$. It says nothing about the numbers $c(D)$ themselves. What are they? Our list begins $1,120,-240,1440,-1320,\\dots$ for $D=1,5,8,12,13$.</p>\n<p>Let $g=\\sum a(n)q^n$ be the ordinary form of weight $2k$. Twist its L-series by the quadratic symbol: <p style=\"text-align:center\">$\\displaystyle L(g,D,s)=\\sum_{n\\ge1}\\left(\\frac Dn\\right)\\frac{a(n)}{n^s} .$</p> It can be continued to all $s$, and the functional equation exchanges $s$ and $2k-s$. So $s=k$ is its center. We calculate $L(\\Delta,D,6)$ with a fast series, and compare it with $c(D)^2$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cover-planes",
+          "params": {
+            "widgetId": "w-hw-value",
+            "title": "What does the square of a coefficient measure?",
+            "hint": "choose $D$; yellow: $c(D)^2/D^{11/2}$; blue: $L(\\Delta,D,6)$, divided by its value for $D=1$; green: the chosen $D$",
+            "figure": "value",
+            "controls": "<div class=\"row\"><label for=\"hw-i\">$D$</label><input id=\"hw-i\" type=\"range\" min=\"0\" max=\"13\" step=\"1\" value=\"0\" aria-label=\"The place of D in the list\"><span id=\"hw-i-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Jean-Loup Waldspurger, 1981; this form by Kohnen and Don Zagier, 1981).</strong> Let $f$ in the plus space be the partner of $g$, and let $D$ be $1$ or the discriminant of a quadratic field, with $(-1)^kD\\gt0$. Then <p style=\"text-align:center\">$\\displaystyle c(|D|)^2=C\\cdot|D|^{k-\\frac12}\\,L(g,D,k),$</p> where the constant $C\\gt0$ does not depend on $D$.</div>\n<p>This has surprising consequences.</p>\n<ul>\n<li>$L(g,D,k)$ is never negative.</li>\n<li>To decide whether $L(g,D,k)=0$ we do not need an approximation. We calculate a whole number and look whether it is $0$.</li>\n<li>Bounds for the coefficients give bounds for L-values, and the other way round.</li>\n</ul>\n<p><strong>Points on a sphere.</strong> Take all whole solutions of $x^2+y^2+z^2=n$ and divide them by $\\sqrt n$. Do they spread evenly over the sphere if $n$ grows? One tests this with functions on the sphere, and the sums over the points are coefficients of forms of half-integral weight. Henryk Iwaniec found in 1987 a bound for them that is just good enough. With it William Duke proved in 1988 that the answer is yes, for $n$ without square factors and with $n\\not\\equiv7$ modulo $8$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -284,15 +304,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./L-functions.html#modularity\">Arithmetic data and modularity links</a></li>\n    <li><a href=\"./L-functions.html#special-values\">Special values and arithmetic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#tunnell\">Half integral weight forms</a> · Tunnell's theorem and the congruent number problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./half-integral-weight-forms.html#tunnell\">Half integral weight forms</a> · Tunnell’s theorem on congruent numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -301,27 +333,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tunnell\">\n<h2>6. Application: Tunnell's theorem and the congruent number problem</h2>\n\n<p>The <strong>congruent number problem</strong> asks: for which positive integers $n$ does there exist a right triangle with rational sides whose area equals $n$? The first few congruent numbers are $5, 6, 7, 13, 14, 15, 20, 21, 22, 23, 24, \\ldots$. The non-congruent ones are $1, 2, 3, 4, 8, 9, 10, 11, 12, 16, 17, 18, 19, \\ldots$. There is no obvious pattern. The problem dates to the 10th century (Arab manuscripts, then Fibonacci); the elliptic-curve formulation $E_n: y^2 = x^3 - n^2 x$ is essentially classical, and Mordell's 1922 finite-generation theorem makes the rank a meaningful invariant.</p>\n\n<p>The translation: $n$ is congruent iff the elliptic curve</p>\n<p style=\"text-align:center\">$E_n \\;:\\; y^2 \\;=\\; x^3 - n^2 x$</p>\n<p>has positive Mordell-Weil rank over $\\mathbb{Q}$. (Each rational point with $x\\ne 0, \\pm n$ produces a rational right triangle of area $n$.)</p>\n\n<p>BSD predicts: $E_n$ has positive rank iff $L(E_n, 1) = 0$. So congruent number theory becomes a question about central $L$-values. Waldspurger's formula then turns it into a question about Fourier coefficients of an explicit half-integral weight form.</p>\n\n<div class=\"note\"><strong>Tunnell's theorem (1983).</strong> Let $n$ be an odd squarefree positive integer. Define\n$$A(n) = \\#\\{(x,y,z)\\in\\mathbb{Z}^3 : 2x^2+y^2+32z^2 = n\\}, \\qquad B(n) = \\#\\{(x,y,z)\\in\\mathbb{Z}^3 : 2x^2+y^2+8z^2 = n\\}.$$\nThen $L(E_n, 1) \\ne 0$ iff $B(n) \\ne 2A(n)$.<br><br>\nBy BSD, this would imply: <strong>$n$ is non-congruent iff $B(n) \\ne 2A(n)$</strong>. There is an analogous statement for even squarefree $n$ (with different ternary forms). One direction (vanishing $\\Rightarrow$ nonzero $A(n)/B(n)$ identity, i.e. positive rank $\\Rightarrow$ Tunnell sums match) is unconditional via Waldspurger; the converse rests on BSD for $E_n$.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "half-integral-weight-forms-w6",
-          "params": {
-            "widgetId": "w-tunnell",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-tunnell\">\n  <div class=\"hd\"><div class=\"ttl\">Tunnell test (small $n$)</div><div class=\"hint\">enter odd squarefree $n$ and compare $A(n)$ vs $2B(n)$</div></div>\n  <div class=\"row\">\n    <label for=\"tn-n\">$n$</label>\n    <input type=\"number\" id=\"tn-n\" min=\"1\" max=\"61\" step=\"1\" value=\"5\">\n    <span class=\"small\">Try $n = 1, 5, 6, 7, 13, 21, 23, 41$ — note that $n = 6, 14, 15$ are even, this widget handles odd $n$.</span>\n  </div>\n  <div class=\"readout\" id=\"tn-out\"></div>\n  <svg id=\"tn-svg\" viewBox=\"0 0 620 130\" width=\"620\" height=\"130\"><title>Tunnell A vs 2B</title></svg>\n</div>",
-            "bodyScript": "",
-            "title": "Tunnell test (small $n$)",
-            "hint": "enter odd squarefree $n$ and compare $A(n)$ vs $2B(n)$"
-          }
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-tunnell",
-          "html": "\n\n<script>\n/* =============================== SECTION 6 widget =============================== */\n(function(){\n  const inp = document.getElementById('tn-n');\n  const out = document.getElementById('tn-out');\n  const svg = document.getElementById('tn-svg');\n  if (!inp || !out || !svg) {\n    console.warn('[half-integral-weight-forms] missing widget DOM:', {inp:!!inp, out:!!out, svg:!!svg});\n    return;\n  }\n  function countTernary(n, a, b, c){\n    // count integer triples (x,y,z) with a*x^2 + b*y^2 + c*z^2 = n\n    let total = 0;\n    const Bx = Math.floor(Math.sqrt(n/a));\n    for(let x=-Bx; x<=Bx; x++){\n      const r1 = n - a*x*x;\n      if(r1 < 0) continue;\n      const By = Math.floor(Math.sqrt(r1/b));\n      for(let y=-By; y<=By; y++){\n        const r2 = r1 - b*y*y;\n        if(r2 < 0) continue;\n        if(r2 % c !== 0) continue;\n        const zsq = r2 / c;\n        const z = Math.round(Math.sqrt(zsq));\n        if(z*z === zsq) total += (z===0 ? 1 : 2);\n      }\n    }\n    return total;\n  }\n  function squarefreeOdd(n){\n    if(n%2 === 0) return false;\n    for(let p=3; p*p<=n; p++){\n      if(n % (p*p) === 0) return false;\n    }\n    return true;\n  }\n  // hard-coded answer (as far as known/BSD-conditional) for small odd squarefree n in [1, 61]\n  // sources: standard tables (Koblitz, Tunnell, OEIS A003273)\n  const KNOWN_CONGRUENT = new Set([5,7,13,15,21,23,29,30,31,34,37,38,39,41,45,46,47,52,53,55,56,60,61]);\n  function render(){\n    let n = parseInt(inp.value, 10);\n    if(!Number.isFinite(n)) n = 1;\n    n = Math.max(1, Math.min(61, n));\n    inp.value = n;\n    if(!squarefreeOdd(n)){\n      out.textContent =\n        `n = ${n} is not odd-squarefree. Tunnell's odd case requires n odd, squarefree.\\n` +\n        `Try n = 1, 3, 5, 7, 11, 13, 15, 17, 19, 21, 23, ...`;\n      while(svg.firstChild) svg.removeChild(svg.firstChild);\n      return;\n    }\n    // odd: A = #{2x^2 + y^2 + 32z^2 = n},  B = #{2x^2 + y^2 + 8z^2 = n}\n    const A = countTernary(n, 2, 1, 32);\n    const B = countTernary(n, 2, 1, 8);\n    const cong = KNOWN_CONGRUENT.has(n);\n    const tunnellSays = (B === 2*A) ? 'L(E_n,1) = 0  →  n IS likely congruent (by BSD)'\n                                    : 'L(E_n,1) ≠ 0  →  n is NOT congruent (unconditional via Waldspurger)';\n    const verdict = cong ? 'congruent (known)' : 'non-congruent (known/conjectured)';\n    out.textContent =\n      `n = ${n}\\n` +\n      `A(n) = #{2x²+y²+32z² = n}  =  ${A}\\n` +\n      `B(n) = #{2x²+y²+8z²  = n}  =  ${B}\\n` +\n      `2·A(n) = ${2*A}\\n` +\n      `B(n) - 2·A(n) = ${B - 2*A}    →    ${B === 2*A ? 'EQUAL  →  L = 0' : 'NOT EQUAL  →  L ≠ 0'}\\n` +\n      `\\n` +\n      `Tunnell's verdict:  ${tunnellSays}\\n` +\n      `Independent table:   n = ${n} is ${verdict}`;\n    // bar plot\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=620, H=130, pad={l:60, r:16, t:24, b:30};\n    const items = [\n      {k:'A(n)',  v:A,    color:'var(--cyan)'},\n      {k:'2·A(n)',v:2*A,  color:'var(--blue)'},\n      {k:'B(n)',  v:B,    color:'var(--yellow)'}\n    ];\n    const maxV = Math.max(1, ...items.map(o=>o.v));\n    const bw = (W-pad.l-pad.r) / items.length;\n    svg.appendChild(SVG('line',{x1:pad.l,y1:H-pad.b,x2:W-pad.r,y2:H-pad.b,stroke:'var(--line)'}));\n    for(let i=0;i<items.length;i++){\n      const x = pad.l + i*bw;\n      const o = items[i];\n      const h = (o.v / maxV) * (H - pad.t - pad.b);\n      if(h>0){\n        svg.appendChild(SVG('rect',{x:x+bw*0.22, y:H-pad.b-h, width:bw*0.56, height:h, fill:o.color, opacity:0.9}));\n      }\n      const lab = SVG('text',{x:x+bw/2, y:H-pad.b+18, 'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      lab.textContent = o.k;\n      svg.appendChild(lab);\n      const vlab = SVG('text',{x:x+bw/2, y:H-pad.b-h-6, 'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n      vlab.textContent = o.v;\n      svg.appendChild(vlab);\n    }\n    const ttl = SVG('text',{x:pad.l, y:18, 'font-size':12, fill:'var(--blue)', 'font-style':'italic'});\n    ttl.textContent = `Tunnell at n = ${n}:  L(E_n, 1) ${B === 2*A ? '= 0' : '≠ 0'}`;\n    svg.appendChild(ttl);\n  }\n  inp.addEventListener('input', render);\n  render();\n})();\n</script>"
+          "html": "<section id=\"tunnell\">\n<h2>6. Areas of triangles</h2>\n<p>Which whole numbers $n$ are the area of a right-angled triangle whose sides are fractions? Such an $n$ is called a <strong>congruent number</strong>. The triangle $3,4,5$ shows that $6$ is one. Leonardo of Pisa found the triangle $\\frac32,\\frac{20}3,\\frac{41}6$ for $5$. Pierre de Fermat proved that $1$ is none. We may assume that $n$ has no square factor, since we can rescale the triangle.</p>\n<p><strong>From triangles to curves.</strong> The number $n$ is congruent exactly if the <a href=\"./elliptic-curves.html\">elliptic curve</a> $y^2=x^3-n^2x$ has infinitely many points with rational coordinates. By the equality of ranks in the <a href=\"./bsd.html#bsd-rank-equality\">conjecture of Birch and Swinnerton-Dyer</a> this should happen exactly if the L-function of the curve is $0$ at $s=1$. And by Waldspurger this value is the square of a coefficient, up to a known factor.</p>\n<p>Jerrold Tunnell found the right form of weight $\\frac32$. It is a combination of products of three theta series, so its coefficients count solutions. Let <p style=\"text-align:center\">$\\displaystyle \\begin{aligned}A&:\\ \\text{the number of solutions of }2x^2+y^2+8z^2=n,\\\\B&:\\ \\text{the number of solutions of }2x^2+y^2+32z^2=n\\end{aligned}$</p> in whole numbers, for odd $n$. For even $n$ replace $2x^2$ by $4x^2$ and $n$ by $\\frac n2$.</p>\n<div class=\"ok\"><strong>Theorem (Tunnell, 1983).</strong> If $n$ is a congruent number without square factors, then $A=2B$. The converse is true if the equality of ranks holds for the curves $y^2=x^3-n^2x$.</div>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Tunnell's test runs in polynomial time in $\\log n$: the ternary forms $A(n)$ and $B(n)$ are finite sums whose terms can be enumerated quickly. Modulo BSD, this is the cleanest known algorithm for the millennium-old congruent number problem — and the cleanest example of Waldspurger's formula at work. The half-integral world is not a curiosity; it is the engine.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cover-planes",
+          "params": {
+            "widgetId": "w-hw-area",
+            "title": "Which whole numbers are areas?",
+            "hint": "choose $n$; green: a triangle with the area $n$ and the lengths of its sides, not always drawn to scale; blue and yellow: Tunnell’s numbers $A$ and $B$",
+            "figure": "area",
+            "controls": "<div class=\"row\"><label for=\"hw-t\">$n$</label><input id=\"hw-t\" type=\"range\" min=\"1\" max=\"50\" step=\"1\" value=\"1\" aria-label=\"The number n\"><span id=\"hw-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a question of more than a thousand years becomes a count that takes seconds. For $n=157$ the smallest triangle has fractions with more than $20$ digits above and below the line, as Zagier found. Tunnell’s test says yes at once, because $A=B=0$.</p>\n<p><strong>How certain is “yes”?</strong> If $L\\ne0$, the curve has only finitely many rational points. John Coates and Andrew Wiles proved this for these curves in 1977. That is why “no” is certain. If $L=0$ to the first order, Benedict Gross and Zagier give a point of infinite order. For higher orders nothing was known. On 19 December 2026 OpenAI announced a proof of the equality of ranks for all elliptic curves over $\\mathbb Q$. Its formal version passed outside checks, but it is not yet accepted by the experts: <a href=\"./stories/millennium-prizes.html#status\">where it stands</a>.</p>\n<p>Without this one still knows that all primes $n\\equiv5$ or $7$ modulo $8$ are congruent numbers, and that no prime $n\\equiv3$ modulo $8$ is one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -334,7 +373,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -343,7 +390,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Half-integral weight forms are still actively researched: Goldfeld's effective lower bounds for class numbers go through them; non-vanishing of central twisted $L$-values (Bump-Friedberg-Hoffstein, Murty-Murty) is partially controlled by Waldspurger; and the higher-rank generalization (Shimura's lift to $\\mathrm{Sp}_{2k}$) and the geometric Langlands counterpart are open questions. The plus space's role inside the larger automorphic-forms-on-the-metaplectic-cover story remains a frontier.</p>\n\n<ul>\n  <li><a href=\"./theta-functions.html#sos\">Theta functions — sums of squares from $\\theta^k$</a> — the elementary entry point that this page recasts as the inaugural specimen of half-integral weight.</li>\n  <li><a href=\"./modular-forms.html#forms\">Modular forms — definition</a> — the integer-weight sibling that Shimura's lift maps into.</li>\n  <li><a href=\"./hecke-operators.html#eigen\">Hecke operators — eigenforms and Euler factors</a> — the Hecke compatibility is what makes the Shimura correspondence meaningful.</li>\n  <li><a href=\"./L-functions.html#special-values\">L-functions — special values and arithmetic</a> — Waldspurger's formula realizes central $L$-values as squared Fourier coefficients.</li>\n  <li><a href=\"./bsd.html#bsd-rank-equality\">Birch &amp; Swinnerton-Dyer — rank equality</a> — Tunnell's theorem is conditional on BSD for $E_n: y^2 = x^3 - n^2 x$.</li>\n  <li><a href=\"./automorphic-forms-adelic.html#whittaker\">Automorphic forms (adelic) — Whittaker newforms</a> — the modern adelic framework that subsumes the classical metaplectic picture.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<ul>\n<li><a href=\"./theta-functions.html\">Theta functions</a>: where $\\theta$ comes from, and why it has a transformation law.</li>\n<li><a href=\"./hecke-operators.html#eigen\">Hecke operators</a>: eigenforms and the products over primes.</li>\n<li><a href=\"./maass-forms.html\">Maass forms</a>: waves on the same surfaces. They have versions of half-integral weight too.</li>\n<li><a href=\"./automorphic-forms-adelic.html\">Automorphic forms</a>: the metaplectic group over all completions of $\\mathbb Q$ at once, the language of Waldspurger.</li>\n</ul>\n</section>"
         }
       ]
     }

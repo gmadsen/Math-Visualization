@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Half-integral weight, on the teaching patterns.
+    page: 'half-integral-weight-forms.html',
+    interact: [
+      { widget: 'w-hw-branch', range: '#hw-x' },
+      { widget: 'w-hw-lift', range: '#hw-m' },
+      { widget: 'w-hw-area', range: '#hw-t' },
+    ],
+    quiz: 'hiw-metaplectic-cocycle',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
