@@ -91,7 +91,7 @@
 - [Fixed-point theorems](https://gmadsen.github.io/Math-Visualization/fixed-point-theorems.html) — Banach, Brouwer, Schauder, Kakutani, Caristi, KKM
 - [Mathematical chaos](https://gmadsen.github.io/Math-Visualization/mathematical-chaos.html) — Lyapunov exponents (Oseledec), Feigenbaum universality of period-doubling, strange attractors + Smale's horseshoe, symbolic dynamics + topological entropy, ergodic theory + SRB measures, KAM + Chirikov standard map, Sharkovsky's order
 - [Optimal transport](https://gmadsen.github.io/Math-Visualization/optimal-transport.html) — moving mass at least cost: the Monge and Kantorovich problems, Kantorovich duality, Wasserstein distances, Brenier maps, displacement geodesics, and diffusion as a gradient flow.
-- [Ergodic theory](https://gmadsen.github.io/Math-Visualization/ergodic-theory.html) — the long-run statistics of measure-preserving dynamics: Poincaré recurrence, ergodicity and Birkhoff's theorem, the mixing hierarchy, Kolmogorov–Sinai entropy, and Weyl equidistribution.
+- [Ergodic theory](https://gmadsen.github.io/Math-Visualization/ergodic-theory.html) — maps that preserve a measure, Poincaré's recurrence theorem, Birkhoff's ergodic theorem, mixing, entropy, equidistributed sequences
 - [Möbius transformations](https://gmadsen.github.io/Math-Visualization/mobius-transformations.html) — Möbius maps as matrices acting on lines, composition as multiplication, the tangent as a projective coordinate, when a circle becomes a line, why three points decide the map, where its orbits go, and how one period and two roll the plane into a cylinder and a torus, what modular functions and forms do under inversion as well, and how the sky looks to someone moving fast.
 
 ### Probability & statistics
