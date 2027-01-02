@@ -53,7 +53,7 @@
 - [∞-categories (quasi-categories)](https://gmadsen.github.io/Math-Visualization/infinity-categories.html) — Joyal's model, $h(\mathcal{C})$, ∞-functors / limits / adjunctions / Kan extensions
 - [Cocartesian fibrations & the Grothendieck construction](https://gmadsen.github.io/Math-Visualization/cocartesian-fibrations.html) — left/right/cocartesian fibrations, straightening ↔ functors $\mathcal{B} \to \mathrm{Cat}_\infty$
 - [Operads](https://gmadsen.github.io/Math-Visualization/operads.html) — partial compositions, algebras over an operad, free operads and trees, associahedra and A-infinity structures, the Eckmann–Hilton argument, little discs and loop spaces, Koszul duality, homotopy transfer, the Grothendieck–Teichmüller group
-- [∞-topoi (Lurie)](https://gmadsen.github.io/Math-Visualization/infinity-topoi.html) — accessible left-exact localization, ∞-Giraud, hypercompletion, internal HoTT — capstone
+- [∞-topoi (Lurie)](https://gmadsen.github.io/Math-Visualization/infinity-topoi.html) — gluing points along arrows, sheaves of spaces, quotients that forget nothing, maps between topoi, covering overlaps again, families and univalence, the shape of a prime
 
 ### Analysis
 
