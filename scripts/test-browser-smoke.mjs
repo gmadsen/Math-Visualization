@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // The unit theorem, on the teaching patterns.
+    page: 'dirichlet-unit-theorem.html',
+    interact: [
+      { widget: 'w-ud-line', range: '#ud-a' },
+      { widget: 'w-ud-mesh', range: '#ud-f' },
+      { widget: 'w-ud-steps', range: '#ud-s' },
+    ],
+    quiz: 'du-log-embedding',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
