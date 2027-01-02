@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Mathematical chaos, on the teaching patterns.
+    page: 'mathematical-chaos.html',
+    interact: [
+      { widget: 'w-mh-forecast', range: '#mh-k' },
+      { widget: 'w-mh-strips', range: '#mh-n' },
+      { widget: 'w-mh-visits', range: '#mh-m' },
+    ],
+    quiz: 'mchaos-lyapunov',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -4494,7 +4504,6 @@ const PHONE_PAGES = [
   { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
   { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
   { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
-  { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
   { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
