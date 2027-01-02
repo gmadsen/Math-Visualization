@@ -1680,6 +1680,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // MMP and birational geometry, on the teaching patterns.
+    page: 'mmp-and-birational-geometry.html',
+    interact: [
+      { widget: 'w-nm-genera', range: '#nm-d' },
+      { widget: 'w-nm-flip', range: '#nm-u' },
+    ],
+    quiz: 'mmp-kodaira-dimension',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
