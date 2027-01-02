@@ -5,35 +5,53 @@
       "title": "Cyclotomic $\\mathbb{Z}_p$-extension",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A $\\mathbb{Z}_p$-extension of a number field $K$ is a Galois extension $K_\\infty/K$ with Galois group:",
-          "choices": [
-            "the finite cyclic group $\\mathbb{Z}/p\\mathbb{Z}$",
-            "the additive group of $p$-adic integers $\\mathbb{Z}_p$",
-            "the unit group $\\mathbb{Z}_p^\\times$",
-            "the procyclic group $\\widehat{\\mathbb{Z}}$"
-          ],
-          "answer": 1,
-          "explain": "By definition $\\operatorname{Gal}(K_\\infty/K)\\cong\\mathbb{Z}_p$ as topological groups; equivalently, $K_\\infty=\\bigcup_n K_n$ is a tower with $\\operatorname{Gal}(K_n/K)\\cong\\mathbb{Z}/p^n\\mathbb{Z}$."
+          "type": "numeric",
+          "q": "$p=3$. An element of the limit is $20$ modulo $27$. What is it modulo $9$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$20=2\\cdot9+2$."
         },
         {
           "type": "mcq",
-          "q": "How is the cyclotomic $\\mathbb{Z}_p$-extension $\\mathbb{Q}_\\infty$ of $\\mathbb{Q}$ obtained?",
+          "q": "What is an element of an inverse limit?",
           "choices": [
-            "as the full cyclotomic tower $\\mathbb{Q}(\\zeta_{p^\\infty})$",
-            "as the maximal real subfield of $\\mathbb{Q}(\\zeta_{p^\\infty})$ for $p$ odd",
-            "as the fixed field of the torsion subgroup of $\\operatorname{Gal}(\\mathbb{Q}(\\zeta_{p^\\infty})/\\mathbb{Q})$",
-            "as the Hilbert class field of $\\mathbb{Q}$"
+            "An element of the highest floor",
+            "A choice on each floor, all of which fit together",
+            "Any choice on each floor",
+            "The sum of all floors"
           ],
-          "answer": 2,
-          "explain": "$\\operatorname{Gal}(\\mathbb{Q}(\\zeta_{p^\\infty})/\\mathbb{Q})\\cong\\mathbb{Z}_p^\\times\\cong(\\mathbb{Z}/p\\mathbb{Z})^\\times\\times(1+p\\mathbb{Z}_p)$ for odd $p$. The torsion part $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ has order $p-1$; the fixed field is the unique $\\mathbb{Z}_p$-extension."
+          "answer": 1,
+          "explain": "Each choice determines the choices on all floors below."
         },
         {
           "type": "numeric",
-          "q": "Iwasawa's growth formula gives $|A_n|=p^{e(n)}$ with $e(n)=\\mu p^n+\\lambda n+\\nu$ for large $n$. If $\\mu=0$, $\\lambda=2$, $\\nu=1$, what is $e(n)$ at $n=5$?",
-          "answer": 11,
-          "tol": 0.000001,
-          "explain": "$e(5)=0\\cdot p^5+2\\cdot 5+1=11$. This is the linear growth regime of $\\log_p|A_n|$ once $\\mu=0$."
+          "q": "What is the degree of $\\mathbb Q(\\zeta_{27})$ over $\\mathbb Q(\\zeta_3)$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "The degrees over $\\mathbb Q$ are $18$ and $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We know an element of $\\mathbb Z_3$ modulo $3$, $9$ and $27$. How many elements fit?",
+          "choices": [
+            "Exactly one",
+            "Three",
+            "Infinitely many",
+            "None"
+          ],
+          "answer": 2,
+          "explain": "On each further floor there are three possibilities.",
+          "hint": "How many numbers modulo $81$ fit?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many subfields of $\\mathbb Q(\\zeta_{25})$ have the degree $5$ over $\\mathbb Q$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "The Galois group is cyclic of order $20$. It has exactly one subgroup of order $4$.",
+          "hint": "The Galois group is cyclic."
         }
       ]
     },
@@ -41,40 +59,58 @@
       "title": "Iwasawa algebra $\\Lambda$",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Iwasawa algebra is, by definition,",
-          "choices": [
-            "the group ring $\\mathbb{Z}_p[\\Gamma]$ where $\\Gamma\\cong\\mathbb{Z}_p$",
-            "the inverse limit $\\Lambda=\\varprojlim_n\\mathbb{Z}_p[\\Gamma/\\Gamma^{p^n}]$ — the completed group algebra",
-            "the polynomial ring $\\mathbb{Z}_p[T]$",
-            "the $p$-adic completion of $\\mathbb{Z}[T]$"
-          ],
+          "type": "numeric",
+          "q": "$p=5$ and $f=25+10T+5T^2+T^3$. What is $\\lambda$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The first coefficient that $5$ does not divide belongs to $T^3$."
+        },
+        {
+          "type": "numeric",
+          "q": "$p=3$ and $f=9+3T+18T^2$. What is $\\mu$?",
           "answer": 1,
-          "explain": "$\\Lambda=\\mathbb{Z}_p[[\\Gamma]]$ is the completed group algebra. Picking a topological generator $\\gamma$ of $\\Gamma$ and sending $\\gamma\\mapsto 1+T$ identifies it with the formal power series ring $\\mathbb{Z}_p[[T]]$."
+          "tol": 0.001,
+          "explain": "The exponents are $2$, $1$ and $2$."
         },
         {
           "type": "mcq",
-          "q": "The structure theorem says every finitely generated $\\Lambda$-module $M$ is pseudo-isomorphic to a direct sum of cyclics. The right hand side has the form:",
+          "q": "Which power series has an inverse in $\\mathbb Z_p[[T]]$?",
           "choices": [
-            "$\\Lambda^r\\oplus\\bigoplus_i\\Lambda/(p^{a_i})\\oplus\\bigoplus_j\\Lambda/(f_j(T)^{m_j})$ with $f_j$ distinguished irreducible",
-            "$\\Lambda^r$ alone (every finitely generated module is free up to pseudo-isomorphism)",
-            "$\\Lambda/(g(T))$ for a single $g$",
-            "a finite direct sum of $\\mathbb{Z}_p$'s"
+            "$1+T$",
+            "$p+T$",
+            "$T$",
+            "$p$"
           ],
           "answer": 0,
-          "explain": "A finitely generated $\\Lambda$-module is pseudo-isomorphic (kernel and cokernel finite) to $\\Lambda^r\\oplus(\\bigoplus\\Lambda/(p^{a_i}))\\oplus(\\bigoplus\\Lambda/(f_j^{m_j}))$. The torsion part lives in the latter two summands; the characteristic ideal is $(\\prod p^{a_i}\\cdot\\prod f_j^{m_j})$."
+          "explain": "The constant term must not be divisible by $p$. Here the inverse is $1-T+T^2-\\dots$"
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f=T^2-p$. What are the sizes of its zeros?",
+          "choices": [
+            "One zero has size $1$, the other the size of $p$",
+            "Both zeros have the size of $p$",
+            "There are no zeros",
+            "Both zeros have the exponent $\\frac12$"
+          ],
+          "answer": 3,
+          "explain": "The edge from $(0,1)$ to $(2,0)$ falls by $1$ over two steps.",
+          "hint": "Draw the points $(0,1)$ and $(2,0)$."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are TRUE about $\\Lambda=\\mathbb{Z}_p[[T]]$?",
+          "type": "mcq",
+          "q": "What does multiplication by $1+T$ do on the module $X$?",
           "choices": [
-            "$\\Lambda$ is a complete local ring with maximal ideal $(p,T)$",
-            "$\\Lambda$ is a unique factorization domain",
-            "$\\Lambda$ is a principal ideal domain",
-            "$\\Lambda$ is a regular local ring of Krull dimension 2"
+            "It is always $0$",
+            "It applies the symmetry $\\gamma$",
+            "It goes down one floor",
+            "It multiplies by $p$"
           ],
-          "answer": [0, 1, 3],
-          "explain": "$\\mathbb{Z}_p[[T]]$ is a 2-dimensional regular local ring (so a UFD by Auslander–Buchsbaum), local with maximal ideal $(p,T)$. It is NOT a PID — the ideal $(p,T)$ is not principal."
+          "answer": 1,
+          "explain": "This is how $T$ was defined: $T=\\gamma-1$.",
+          "hint": "How did we define $T$?"
         }
       ]
     },
@@ -82,35 +118,58 @@
       "title": "Class groups along the tower",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$\\mu=0$, $\\lambda=2$, $\\nu=1$. What is the exponent of $p$ in $|A_5|$, if the formula already holds there?",
+          "answer": 11,
+          "tol": 0.001,
+          "explain": "$2\\cdot5+1$."
+        },
+        {
           "type": "mcq",
-          "q": "For a $\\mathbb{Z}_p$-tower $K_\\infty/K$, the inverse limit $X_\\infty=\\varprojlim A_n$ of $p$-class groups is:",
+          "q": "Which part of the formula grows fastest?",
           "choices": [
-            "a finite group",
-            "a finitely generated torsion $\\Lambda$-module",
-            "a free $\\Lambda$-module of finite rank",
-            "always isomorphic to $\\Lambda$ itself"
+            "$\\lambda n$",
+            "$\\mu p^n$, if $\\mu\\gt0$",
+            "$\\nu$",
+            "All grow equally fast"
           ],
           "answer": 1,
-          "explain": "The transition maps $A_{n+1}\\to A_n$ make $X_\\infty$ a $\\Lambda$-module via $\\Gamma$-action; Iwasawa proved it is finitely generated and torsion. Its characteristic ideal $\\operatorname{char}_\\Lambda X_\\infty$ is the central object of the main conjecture."
+          "explain": "This is why it is important to know that $\\mu=0$."
         },
+        {
+          "type": "mcq",
+          "q": "What did Ferrero and Washington prove?",
+          "choices": [
+            "$\\lambda=0$ for all fields",
+            "All class groups are trivial",
+            "$\\nu=0$",
+            "$\\mu=0$ for cyclotomic towers over abelian fields"
+          ],
+          "answer": 3,
+          "explain": "For all number fields this is still open."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "By Iwasawa's growth formula, $|A_n|=p^{\\mu p^n+\\lambda n+\\nu}$ for $n$ large. With $\\mu=1$, $\\lambda=0$, $\\nu=0$ and $p=3$, what is $|A_2|$?",
-          "answer": 19683,
-          "tol": 0.5,
-          "explain": "$\\log_3|A_2|=1\\cdot 3^2+0\\cdot 2+0=9$, so $|A_2|=3^9=19683$. Nonzero $\\mu$ would mean class numbers blow up at $p$-adic exponential rate — Ferrero–Washington rules this out for cyclotomic extensions of $\\mathbb{Q}$."
+          "q": "$X=\\mathbb Z_3$, and $\\gamma$ acts as multiplication by $4$. How many elements does $X/(\\gamma^3-1)X$ have?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$4^3-1=63=9\\cdot7$, and $7$ has an inverse in $\\mathbb Z_3$.",
+          "hint": "Calculate $4^3-1$."
         },
         {
           "type": "mcq",
-          "q": "The Ferrero–Washington theorem (1979) asserts that for the cyclotomic $\\mathbb{Z}_p$-extension of an abelian number field:",
+          "q": "The exponents of $p$ for the floors $6,7,8,9$ are $15,18,21,24$. What do we expect, if the formula already holds there?",
           "choices": [
-            "$\\lambda = 0$",
-            "$\\mu = 0$",
-            "$\\nu = 0$",
-            "$X_\\infty$ is finite"
+            "$\\mu=0$, $\\lambda=3$",
+            "$\\mu=1$, $\\lambda=3$",
+            "$\\mu=0$, $\\lambda=1$",
+            "$\\mu=3$, $\\lambda=0$"
           ],
-          "answer": 1,
-          "explain": "Ferrero and Washington showed the $\\mu$-invariant of the minus part of $X_\\infty$ vanishes for cyclotomic extensions of abelian fields. Whether $\\lambda=0$ (Greenberg's conjecture, totally real case) is still open."
+          "answer": 0,
+          "explain": "Each floor adds $3$. And $\\nu=-3$.",
+          "hint": "How large is each step?"
         }
       ]
     },
@@ -118,35 +177,58 @@
       "title": "Kubota–Leopoldt $p$-adic $L$-function",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Kubota–Leopoldt $p$-adic $L$-function $L_p(s,\\chi)$ interpolates which classical values?",
-          "choices": [
-            "$L(s,\\chi)$ at $s=1$ only",
-            "$L(1-n,\\chi\\omega^{-n})$ at non-positive integers, multiplied by an Euler factor at $p$",
-            "$L(s,\\chi)$ at the central critical point $s=1/2$",
-            "the Dedekind zeta values $\\zeta_K(s)$ at integers"
-          ],
-          "answer": 1,
-          "explain": "$L_p(1-n,\\chi)=(1-\\chi\\omega^{-n}(p)p^{n-1})\\,L(1-n,\\chi\\omega^{-n})$ for $n\\ge 1$. The Euler factor at $p$ is removed; the Teichmüller character $\\omega$ corrects between archimedean and $p$-adic worlds."
+          "type": "numeric",
+          "q": "$\\zeta(-1)=-\\frac{B_2}2$ and $B_2=\\frac16$. What is $\\zeta(-1)$?",
+          "answer": -0.08333333,
+          "tol": 0.0005,
+          "explain": "$-\\frac1{12}$."
         },
         {
           "type": "mcq",
-          "q": "Why is the existence of $L_p(s,\\chi)$ essentially the Kummer congruences for Bernoulli numbers?",
+          "q": "$p=5$. Which index $l$ gives a value that agrees with that for $k=2$ in the first two digits?",
           "choices": [
-            "Because $L_p(s,\\chi)$ is defined as the Mellin transform of a Bernoulli generating function",
-            "Because the special values $L(1-n,\\chi)$ are essentially generalized Bernoulli numbers $-B_{n,\\chi}/n$, and $p$-adic continuity is the Kummer congruences saying $B_{n,\\chi}/n\\equiv B_{m,\\chi}/m\\pmod{p^k}$ when $n\\equiv m\\pmod{(p-1)p^{k-1}}$",
-            "Because $L_p$ has no relation to Bernoulli numbers — only to class numbers",
-            "Because the Riemann hypothesis for $L_p$ is equivalent to the irrationality of $\\zeta(3)$"
+            "$6$",
+            "$22$",
+            "$10$",
+            "$4$"
           ],
           "answer": 1,
-          "explain": "Kummer's classical congruences exactly say the values $L(1-n,\\chi)$ vary $p$-adically continuously in $n$ (after fixing the residue class mod $p-1$). Patching this continuity is what defines the $p$-adic $L$-function."
+          "explain": "The difference must be divisible by $(5-1)\\cdot5=20$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we remove the factor for $p$ from Euler’s product?",
+          "choices": [
+            "To make the values positive",
+            "Because $p$ is not a prime",
+            "Because without this the values do not fit together $p$-adically",
+            "To make the values whole"
+          ],
+          "answer": 2,
+          "explain": "The factor $1-p^{k-1}$ changes the value, above all for small $k$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What does Kummer’s theorem say about the function $k\\mapsto(1-p^{k-1})\\zeta(1-k)$ on one class modulo $p-1$?",
+          "choices": [
+            "It is constant",
+            "It is continuous for the usual distance",
+            "It is continuous for the $p$-adic distance",
+            "It has infinitely many zeros"
+          ],
+          "answer": 2,
+          "explain": "If $k$ and $l$ are $p$-adically near, the values are near.",
+          "hint": "When are two numbers $p$-adically near?"
         },
         {
           "type": "numeric",
-          "q": "Take the trivial character $\\chi$ and the special value $\\zeta(-1)=-1/12$. The interpolation factor at $p=5$, $n=2$ is $(1-p^{n-1})=(1-5)= -4$. What is $L_p(-1)\\cdot(\\text{normalisation})=(1-p)\\zeta(-1)$ for $p=5$? Enter as a decimal.",
-          "answer": 0.3333333333,
+          "q": "$p=7$. By which number must $k-l$ be divisible, so that the theorem gives three equal digits?",
+          "answer": 294,
           "tol": 0.001,
-          "explain": "$(1-5)(-1/12)=(-4)(-1/12)=4/12=1/3\\approx 0.3333$. The factor of $(1-p^{n-1})$ removes the Euler factor at $p$; the result is the $p$-adic interpolation of $\\zeta(1-n)$ at $n=2$ for the trivial character (Riemann case)."
+          "explain": "$(7-1)\\cdot7^2$.",
+          "hint": "Three digits mean modulo $7^3$, so $m=2$."
         }
       ]
     },
@@ -155,39 +237,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Mazur–Wiles (1984) is the statement that — for an even Dirichlet character $\\chi$ — in $\\Lambda\\otimes\\mathbb{Q}_p$,",
+          "q": "$37$ divides the numerator of $B_{32}$. What follows?",
           "choices": [
-            "$\\operatorname{char}_\\Lambda X_\\infty(\\chi^{-1}\\omega) = (L_p(\\chi,T))$",
-            "$L_p(s,\\chi)=L(s,\\chi)$ identically",
-            "$X_\\infty$ is always trivial",
-            "every $\\Lambda$-module is free"
+            "$32$ divides $37$",
+            "$37$ is regular",
+            "$37$ divides the class number of $\\mathbb Q(\\zeta_{37})$",
+            "Nothing"
           ],
-          "answer": 0,
-          "explain": "The main conjecture is the equality of two ideals in $\\Lambda$: the characteristic ideal of the appropriate eigenspace of the Iwasawa module, and the ideal generated by the Kubota–Leopoldt $L_p$. Mazur–Wiles proved it for abelian $\\mathbb{Q}$; Wiles for totally real fields."
+          "answer": 2,
+          "explain": "This is Kummer’s test. In fact the class number is $37$."
         },
         {
           "type": "mcq",
-          "q": "Why is the main conjecture called a 'main' conjecture?",
+          "q": "What does the main conjecture compare?",
           "choices": [
-            "It uniformly upgrades every refined class-number formula (Stickelberger, Herbrand–Ribet, Kummer–Vandiver evidence) to a single identity of $\\Lambda$-ideals.",
-            "Iwasawa happened to write it on the main blackboard at Princeton.",
-            "It is the only conjecture in Iwasawa theory.",
-            "It implies the Riemann hypothesis."
+            "The characteristic power series of a limit of class groups, and the power series of a $p$-adic $L$-function",
+            "Two Bernoulli numbers",
+            "The fields $K_n$ and $K_{n+1}$",
+            "Two class numbers"
           ],
           "answer": 0,
-          "explain": "Class-number formulas, Herbrand–Ribet on irregular primes, and many refined formulas are corollaries: specialising the equality of ideals at $T=0$ (or appropriate twists) recovers them. The conjecture is 'main' because everything else is a slice of it."
+          "explain": "They are equal up to a factor that has an inverse."
         },
         {
-          "type": "multi-select",
-          "q": "Which corollaries follow from the main conjecture?",
+          "type": "numeric",
+          "q": "$B_{12}=-\\frac{691}{2730}$. Which prime larger than $12$ divides the numerator?",
+          "answer": 691,
+          "tol": 0.001,
+          "explain": "So $691$ is an irregular prime."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What does an Euler system show directly?",
           "choices": [
-            "Herbrand–Ribet: for $p$ irregular, $p\\mid B_k$ implies the $\\omega^{1-k}$-eigenspace of $X_\\infty$ is non-trivial",
-            "the leading-term formula $\\zeta_p(K,1-n)\\doteq h_n^-/(\\text{regulator})$ relating $p$-adic $L$-values to class numbers",
-            "the analytic continuation of the classical Riemann zeta to $\\mathbb{C}$",
-            "Fermat's last theorem"
+            "The class groups are large enough",
+            "All primes are regular",
+            "$\\mu\\gt0$",
+            "The class groups are not too large"
           ],
-          "answer": [0, 1],
-          "explain": "Herbrand–Ribet and refined class-number formulas drop out; analytic continuation of $\\zeta(s)$ predates Iwasawa theory and FLT requires the modularity theorem (a different machine, although Iwasawa-flavoured deformation theory plays a role)."
+          "answer": 3,
+          "explain": "The modular forms give the other direction.",
+          "hint": "Which inequality did Kolyvagin and Rubin prove?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which fact about curves over finite fields is similar to the main conjecture?",
+          "choices": [
+            "They have finitely many points",
+            "The zeros of their zeta function are given by eigenvalues of Frobenius",
+            "They have a genus",
+            "They can be given by equations"
+          ],
+          "answer": 1,
+          "explain": "Here the symmetry $\\gamma$ plays the role of Frobenius.",
+          "hint": "Where do the zeros come from?"
         }
       ]
     },
@@ -195,40 +300,58 @@
       "title": "Elliptic Iwasawa theory and BSD",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For an elliptic curve $E/\\mathbb{Q}$ with good ordinary reduction at $p$, the elliptic Iwasawa main conjecture predicts:",
-          "choices": [
-            "$\\operatorname{char}_\\Lambda(\\mathrm{Sel}_{p^\\infty}(E/\\mathbb{Q}_\\infty)^\\vee)=(L_p(E,T))$",
-            "$E(\\mathbb{Q})$ is always finite",
-            "$L(E,1)=0$ for every $E$",
-            "$\\Lambda$ acts trivially on the Selmer group"
-          ],
-          "answer": 0,
-          "explain": "The dual Selmer group is a finitely generated torsion $\\Lambda$-module; the main conjecture equates its characteristic ideal with the ideal generated by the $p$-adic $L$-function $L_p(E,T)$ of Mazur–Swinnerton-Dyer."
+          "type": "numeric",
+          "q": "$p=3$ and $f=T\\,(T^2+3T+3)(T-3)$. What is the rank on the floor $2$, if the groups of Tate and Shafarevich are finite?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The zeros $0$ and $\\zeta-1$ with $\\zeta^3=1$ count. The zero $3$ does not."
         },
         {
           "type": "mcq",
-          "q": "The Coates–Wiles theorem (1977) was the first major application of Iwasawa methods to BSD; it states:",
+          "q": "What does a Selmer group contain besides the points?",
           "choices": [
-            "If $E$ has CM by an imaginary quadratic field and $L(E,1)\\ne 0$, then $E(\\mathbb{Q})$ is finite.",
-            "$L(E,s)$ has a pole at $s=1$.",
-            "Every elliptic curve over $\\mathbb{Q}$ is modular.",
-            "The rank of $E(\\mathbb{Q})$ is unbounded."
+            "The class group",
+            "The group of Tate and Shafarevich",
+            "The Bernoulli numbers",
+            "The group $\\Gamma$"
           ],
-          "answer": 0,
-          "explain": "Coates–Wiles: if $E/\\mathbb{Q}$ has complex multiplication and $L(E,1)\\ne 0$, then $E(\\mathbb{Q})$ has rank zero. This is one direction of weak BSD in the CM case, proved by descent along the cyclotomic $\\mathbb{Z}_p$-extension."
+          "answer": 1,
+          "explain": "Its elements look like points at every prime."
         },
         {
-          "type": "multi-select",
-          "q": "Which contributions form the modern proof of (one direction of) the elliptic main conjecture for many ordinary $E/\\mathbb{Q}$?",
+          "type": "mcq",
+          "q": "Why can the rank not grow without end?",
           "choices": [
-            "Kato's Euler system, giving one divisibility $\\operatorname{char}\\mid L_p$",
-            "Skinner–Urban's converse via Eisenstein congruences on $\\mathrm{GU}(2,2)$, giving $L_p\\mid\\operatorname{char}$",
-            "the modularity theorem (Wiles, Breuil–Conrad–Diamond–Taylor) supplying the modular forms input",
-            "the Riemann hypothesis"
+            "Because $E(\\mathbb Q)$ is finite",
+            "Because the tower stops",
+            "Because $p$ is odd",
+            "Because $f\\ne0$ has only finitely many zeros smaller than $1$"
           ],
-          "answer": [0, 1, 2],
-          "explain": "Kato (Euler systems on Beilinson elements), Skinner–Urban (Eisenstein-congruence side), and modularity (so that $E$ corresponds to a newform feeding into the construction) together give $p$-part BSD for many curves of analytic rank $\\le 1$. RH plays no role."
+          "answer": 3,
+          "explain": "Their number is $\\lambda$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f(0)\\ne0$. What do we know about $E(\\mathbb Q)$?",
+          "choices": [
+            "It is finite",
+            "It is $0$",
+            "It is infinite",
+            "It has the rank $1$"
+          ],
+          "answer": 0,
+          "explain": "$T=0$ is not a zero, so the rank on the floor $0$ is $0$.",
+          "hint": "Which zero counts on the floor $0$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$p=5$. How many numbers $\\zeta-1$ with $\\zeta^5=1$ and $\\zeta\\ne1$ are there?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "They are the zeros of $\\frac{(1+T)^5-1}T$, a polynomial of degree $4$.",
+          "hint": "How many fifth roots of unity are there?"
         }
       ]
     }
