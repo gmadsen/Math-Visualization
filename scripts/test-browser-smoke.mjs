@@ -1680,6 +1680,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Algebraic K-theory, on the teaching patterns.
+    page: 'algebraic-k-theory-foundations.html',
+    interact: [
+      { widget: 'w-qk-sum', range: '#qk-n1' },
+      { widget: 'w-qk-divisor', range: '#qk-p' },
+    ],
+    quiz: 'ak-k0-projective',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
