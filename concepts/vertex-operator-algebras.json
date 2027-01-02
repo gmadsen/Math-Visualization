@@ -5,65 +5,74 @@
   "concepts": [
     {
       "id": "voa-vertex-operators",
-      "title": "Vertex operators and locality",
+      "title": "Fields and locality",
       "anchor": "vertex-ops",
       "prereqs": [
         "la-axioms",
         "q-expansions-mf"
       ],
-      "blurb": "A vertex operator $Y(a, z) = \\sum_{n} a_n z^{-n-1}$ is a formal Laurent series of operators on a state space $V$ assigned to each $a \\in V$; the axiom of locality $(z-w)^N [Y(a,z), Y(b,w)] = 0$ for $N \\gg 0$ replaces commutativity with mutual asymptotic vanishing.",
+      "blurb": "A field is a series $\\sum a_nz^{-n-1}$ of operators. Two fields are local to each other if a power of $z-w$ removes the difference of their two products.",
       "tags": [
         "foundation"
       ]
     },
     {
-      "id": "voa-axioms",
-      "title": "VOA axioms — vacuum, translation, locality, Jacobi",
-      "anchor": "axioms",
+      "id": "voa-free-boson",
+      "title": "The free boson",
+      "anchor": "fock",
       "prereqs": [
         "voa-vertex-operators"
       ],
-      "blurb": "A vertex operator algebra is $(V, Y, \\mathbf{1}, \\omega)$ satisfying vacuum ($Y(\\mathbf{1}, z) = \\mathrm{id}$), translation ($[T, Y(a,z)] = \\partial_z Y(a,z)$), locality, and the Borcherds–Jacobi identity that ties operator-product expansion to a single equation; all four are equivalent characterisations under mild hypotheses.",
+      "blurb": "On polynomials in $x_1,x_2,\\dots$ the operators $a_{-n}$ multiply by $x_n$ and $a_n$ differentiate. They satisfy $a_ma_n-a_na_m=m\\,\\delta_{m+n,0}$ and form the simplest interesting field."
+    },
+    {
+      "id": "voa-axioms",
+      "title": "Vertex algebras",
+      "anchor": "axioms",
+      "prereqs": [
+        "voa-free-boson"
+      ],
+      "blurb": "In a vertex algebra each vector $v$ has a field $Y(v,z)$, all fields are local to each other, and the vacuum has the field $1$. The two orders of a product are series of one function in different regions.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "voa-virasoro",
-      "title": "Virasoro algebra and central charge",
+      "title": "The Virasoro algebra and the central charge",
       "anchor": "virasoro",
       "prereqs": [
         "voa-axioms",
         "la-cartan-killing-classification"
       ],
-      "blurb": "The conformal vector $\\omega \\in V$ produces operators $L_n$ with $[L_m, L_n] = (m-n) L_{m+n} + \\tfrac{c}{12}(m^3 - m)\\,\\delta_{m+n,0}$; the central charge $c$ is a numerical invariant of the VOA and $L_0$ supplies the integer grading that turns $V$ into a graded module.",
+      "blurb": "The operators $L_n$ satisfy the relations of the Virasoro algebra with a central charge $c$. A positive scalar product with $c\\lt1$ is possible only for $c=1-\\frac6{m(m+1)}$.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "voa-modular-invariance",
-      "title": "Modular invariance — Zhu's theorem",
+      "title": "Characters and Zhu's theorem",
       "anchor": "modular",
       "prereqs": [
         "voa-virasoro",
         "modular-form-definition"
       ],
-      "blurb": "For a $C_2$-cofinite rational VOA, the graded character $\\mathrm{ch}_M(\\tau) = \\tr_M q^{L_0 - c/24}$ of an irreducible module is a component of a vector-valued modular form for $\\mathrm{SL}_2(\\mathbb{Z})$; Zhu's theorem (1996) is the bridge between two-dimensional CFT and modular forms.",
+      "blurb": "The character $q^{-c/24}\\sum\\dim V_n\\,q^n$ counts the states. By Zhu's theorem the characters of the irreducible modules are mixed linearly by $\\tau\\mapsto-\\frac1\\tau$.",
       "tags": [
         "group-action"
       ]
     },
     {
       "id": "voa-moonshine-module",
-      "title": "The moonshine module $V^\\natural$",
+      "title": "The moonshine space $V^\\natural$",
       "anchor": "moonshine-mod",
       "prereqs": [
         "voa-modular-invariance",
         "characters-orthogonality",
         "borcherds-proof-sketch"
       ],
-      "blurb": "Frenkel–Lepowsky–Meurman constructed $V^\\natural$ — a $\\mathbb{Z}$-graded VOA of central charge $24$ whose graded dimension is $J(\\tau) = j(\\tau) - 744$ and whose automorphism group is the Monster; Borcherds' proof of Conway–Norton uses the Monster Lie algebra built from $V^\\natural$ via the Goddard–Thorn no-ghost theorem.",
+      "blurb": "From the Leech lattice one builds a vertex operator algebra with $c=24$, the character $j-744$ and the Monster as its symmetry group.",
       "tags": [
         "group-action",
         "classification"
@@ -71,13 +80,13 @@
     },
     {
       "id": "voa-applications",
-      "title": "Applications — chiral CFT and chiral algebras",
+      "title": "Fusion of modules",
       "anchor": "applications",
       "prereqs": [
         "voa-modular-invariance",
         "group-representations"
       ],
-      "blurb": "VOAs axiomatise the chiral half of two-dimensional conformal field theory; Beilinson–Drinfeld's chiral algebras globalise the construction over algebraic curves, replacing formal power series with $\\mathcal{D}$-modules and giving the framework underlying the geometric Langlands program.",
+      "blurb": "Modules of a vertex operator algebra have a product, the fusion. Verlinde's formula computes it from the behavior of the characters under $\\tau\\mapsto-\\frac1\\tau$.",
       "tags": [
         "foundation"
       ]
