@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Tropical geometry, on the teaching patterns.
+    page: 'tropical-geometry.html',
+    interact: [
+      { widget: 'w-tq-bends', range: '#tq-a' },
+      { widget: 'w-tq-conic', range: '#tq-r' },
+      { widget: 'w-tq-meet', range: '#tq-s' },
+    ],
+    quiz: 'trop-semiring',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
