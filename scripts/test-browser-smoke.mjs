@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Semigroups of operators, on the teaching patterns.
+    page: 'semigroup-theory-evolution-equations.html',
+    interact: [
+      { widget: 'w-ev-twice', range: '#ev-s' },
+      { widget: 'w-ev-steps', range: '#ev-n' },
+      { widget: 'w-ev-burst', range: '#ev-y' },
+    ],
+    quiz: 'sg-c0-semigroups',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
