@@ -1680,6 +1680,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Shimura varieties, on the teaching patterns.
+    page: 'shimura-varieties.html',
+    interact: [
+      { widget: 'w-sj-quarter', range: '#sj-p' },
+      { widget: 'w-sj-gram', range: '#sj-o' },
+    ],
+    quiz: 'shim-datum',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
