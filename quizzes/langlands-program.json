@@ -6,39 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The two columns Langlands matches are:",
+          "q": "Which two kinds of objects does the program connect?",
           "choices": [
-            "smooth varieties and singular varieties",
-            "$n$-dimensional Galois representations and cuspidal automorphic representations of $\\operatorname{GL}_n(\\mathbb{A})$",
-            "real and complex analysis",
-            "characteristic 0 and characteristic $p$"
+            "Polynomials and matrices",
+            "Primes and real numbers",
+            "Galois representations and automorphic representations",
+            "Curves and surfaces"
           ],
-          "answer": 1,
-          "explain": "The arithmetic side carries Galois reps from cohomology; the analytic side carries automorphic reps from harmonic analysis on adelic groups. The two are conjecturally bijective via L-function matching — that is the Langlands correspondence."
+          "answer": 2,
+          "explain": "The first come from arithmetic, the second from analysis."
+        },
+        {
+          "type": "numeric",
+          "q": "$x^3-x-1$ has three zeros modulo $59$. What is the coefficient of $q^{59}$ in $f$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The number of zeros minus $1$."
         },
         {
           "type": "mcq",
-          "q": "The L-function matching $L(\\rho,s) = L(\\pi,s)$ is testable because:",
+          "q": "What does the number of zeros modulo $p$ tell us about $\\rho$?",
           "choices": [
-            "L-functions are easy to compute on both sides",
-            "Jacquet-Shalika strong multiplicity one says an automorphic representation of $\\operatorname{GL}_n$ is determined by its L-function",
-            "the Riemann hypothesis is known on both sides",
-            "L-functions are integers"
+            "The kernel of $\\rho$",
+            "The dimension of $\\rho$",
+            "The trace of $\\rho(\\operatorname{Frob}_p)$",
+            "Nothing"
           ],
-          "answer": 1,
-          "explain": "Strong multiplicity one is what makes the L-function a complete invariant of an automorphic rep. So equality of L-functions on both sides really pins down a unique automorphic counterpart on the right and a unique Galois rep on the left."
+          "answer": 2,
+          "explain": "The trace is the number of zeros minus $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Modulo $p$ the polynomial has no zero. What does $\\operatorname{Frob}_p$ do with the three complex zeros?",
+          "choices": [
+            "It moves them in a cycle of length $3$",
+            "It exchanges two",
+            "It fixes exactly one",
+            "It fixes all"
+          ],
+          "answer": 0,
+          "explain": "The turn of the triangle by $120^\\circ$ has the trace $-1$, and this is $0-1$.",
+          "hint": "Which permutations have no fixed point?"
         },
         {
           "type": "mcq",
-          "q": "Why are L-functions the right shared invariant for the program?",
+          "q": "Why are the coefficients of $f$ at the primes at most $2$?",
           "choices": [
-            "they are integers",
-            "both sides naturally produce them via Euler products with parallel formal properties — meromorphic continuation, functional equation, all matching factor-by-factor",
-            "the automorphic side cannot produce anything else",
-            "the Galois side is finite-dimensional"
+            "Because the product converges",
+            "They are not bounded",
+            "Because $23$ is prime",
+            "Because a polynomial of degree $3$ has at most three zeros"
           ],
-          "answer": 1,
-          "explain": "Both sides yield $L(s) = \\prod_p L_p(s)$ with parallel completed-L-function functional equations $\\Lambda(s) = \\varepsilon \\Lambda(1-s)$. The arithmetic side gets these properties conjecturally (until matched to an automorphic rep); the automorphic side gets them automatically from $\\pi$'s transformation law (Tate's thesis pattern, Godement-Jacquet)."
+          "answer": 3,
+          "explain": "$3-1=2$. This is hard to see in the product.",
+          "hint": "Use the other recipe."
         }
       ]
     },
@@ -47,39 +70,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The local L-factor of an unramified Galois representation $\\rho$ at a prime $p$ is:",
+          "q": "What stands in the factor $L_p(s)$ on the side of automorphic representations?",
           "choices": [
-            "$\\rho(\\mathrm{Frob}_p)$",
-            "$\\det\\bigl(I_n - \\rho(\\mathrm{Frob}_p) p^{-s}\\bigr)^{-1}$",
-            "$\\det \\rho(\\mathrm{Frob}_p)$",
-            "$\\mathrm{tr}\\, \\rho(\\mathrm{Frob}_p)$"
+            "Zeros of a polynomial",
+            "The Satake parameters of $\\pi_p$",
+            "The prime numbers below $p$",
+            "The conductor"
           ],
           "answer": 1,
-          "explain": "$L_p(\\rho,s) = \\det(I_n - \\rho(\\mathrm{Frob}_p) p^{-s})^{-1}$ — the inverse of the characteristic polynomial of $\\rho(\\mathrm{Frob}_p)$ evaluated at $p^{-s}$. The Euler product $L(\\rho,s) = \\prod_p L_p$ converges for $\\Re s$ large and is conjecturally meromorphic on all of $\\mathbb{C}$."
+          "explain": "On the other side the eigenvalues of Frobenius stand at the same place."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\alpha\\beta=1$ and $a(p)=3$. What is $a(p^2)$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$a(p^2)=a(p)^2-1$."
         },
         {
           "type": "mcq",
-          "q": "Strong multiplicity one (Jacquet-Shalika) says:",
+          "q": "Which side gives the analytic continuation of L-functions?",
           "choices": [
-            "every Galois rep is automorphic",
-            "an irreducible cuspidal automorphic representation of $\\operatorname{GL}_n(\\mathbb{A}_\\mathbb{Q})$ is determined by its L-factors at almost all primes",
-            "L-functions have unique Euler products",
-            "the functional equation is unique"
+            "The Galois side",
+            "The automorphic side",
+            "Both, by definition",
+            "None"
           ],
           "answer": 1,
-          "explain": "Two cuspidal automorphic representations $\\pi$ and $\\pi'$ of $\\operatorname{GL}_n(\\mathbb{A})$ that have $L_p(\\pi,s) = L_p(\\pi',s)$ for all $p$ outside a finite set are isomorphic. This is the rigidity that makes 'matching L-functions' a meaningful test for the Langlands correspondence."
+          "explain": "This is the theorem of Godement and Jacquet for $\\operatorname{GL}_n$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\rho$ is irreducible, has finite image and dimension $3$, and it corresponds to a cuspidal $\\pi$. What follows?",
+          "choices": [
+            "$L(s,\\rho)$ has a pole at $1$",
+            "$\\rho$ is trivial",
+            "$L(s,\\rho)$ has no zero",
+            "$L(s,\\rho)$ has no pole"
+          ],
+          "answer": 3,
+          "explain": "This is Artin's conjecture for $\\rho$.",
+          "hint": "Use the theorem for $\\pi$."
         },
         {
-          "type": "multi-select",
-          "q": "Which properties of $L(\\pi,s)$ for an automorphic representation $\\pi$ are *unconditionally true* (not conjectural)?",
-          "choices": [
-            "Euler product over the primes",
-            "meromorphic continuation to all of $\\mathbb{C}$",
-            "functional equation $\\Lambda(s) = \\varepsilon \\Lambda(1-s)$",
-            "the Riemann hypothesis"
-          ],
-          "answer": [0, 1, 2],
-          "explain": "Euler product, meromorphic continuation, and functional equation all follow from the analytic structure of automorphic forms (Tate's thesis pattern, Godement-Jacquet). The Riemann hypothesis for $L(\\pi,s)$ — generalized RH — is open even on the automorphic side."
+          "type": "numeric",
+          "q": "$\\alpha\\beta=1$ and $a(p)=1$. What is $a(p^3)$?",
+          "answer": -1,
+          "tol": 0.001,
+          "explain": "$a(p^3)=a(p)a(p^2)-a(p)=1\\cdot0-1$.",
+          "hint": "$a(p^{k+1})=a(p)a(p^k)-a(p^{k-1})$."
         }
       ]
     },
@@ -88,39 +129,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Local Langlands for $\\operatorname{GL}_n$ at a $p$-adic place is a bijection between:",
+          "q": "$Fe=\\lambda e$ and $Ne\\ne0$. What is the eigenvalue of $F$ on $Ne$?",
           "choices": [
-            "smooth $\\operatorname{GL}_n$-reps and ordinary $n$-dim representations",
-            "$n$-dim Frobenius-semisimple Weil-Deligne representations of $W_{\\mathbb{Q}_v}$ and irreducible smooth admissible representations of $\\operatorname{GL}_n(\\mathbb{Q}_v)$",
-            "Galois characters and Dirichlet characters",
-            "modular forms and L-functions"
+            "$p\\lambda$",
+            "$\\lambda$",
+            "$\\lambda^p$",
+            "$0$"
           ],
-          "answer": 1,
-          "explain": "Weil-Deligne reps capture local Galois data with monodromy; smooth admissible reps of $\\operatorname{GL}_n(\\mathbb{Q}_v)$ are the local automorphic side. Harris-Taylor (2001) and Henniart (2000) proved the bijection independently for $p$-adic places."
+          "answer": 0,
+          "explain": "$FNe=pNFe=p\\lambda Ne$."
         },
         {
           "type": "mcq",
-          "q": "What does the monodromy operator $N$ in a Weil-Deligne representation $(\\rho, N)$ encode?",
+          "q": "What is on the other side of the local correspondence for $\\operatorname{GL}_n(\\mathbb Q_p)$?",
           "choices": [
-            "the determinant of $\\rho$",
-            "the unipotent action of inertia — the piece of $\\operatorname{Gal}$-action that is missing from the Weil-rep factor $\\rho$ when inertia acts non-trivially through unipotent matrices",
-            "the residue field characteristic",
-            "the trace of $\\rho(\\mathrm{Frob})$"
+            "Modular forms of weight $n$",
+            "Prime ideals",
+            "$n$-dimensional Weil–Deligne representations",
+            "Curves of genus $n$"
           ],
+          "answer": 2,
+          "explain": "They are pairs $(r,N)$."
+        },
+        {
+          "type": "numeric",
+          "q": "$p=5$, and $F$ has the eigenvalues $2$ and $10$. How many dimensions does the space of possible matrices $N$ have?",
           "answer": 1,
-          "explain": "Concrete example: the Steinberg representation of an elliptic curve with multiplicative reduction at $p$ has $\\rho$ unramified (action on the inertia-invariants is just multiplication by Frobenius eigenvalues) but the full local Galois rep also acts non-trivially through inertia via a unipotent matrix; $N = \\log$ of that unipotent piece. Together, $(\\rho, N)$ recover the full local Galois rep up to isomorphism. The 'Frobenius-semisimple' adjective is a separate condition imposed on $\\rho$ (it's not automatic from the construction)."
+          "tol": 0.001,
+          "explain": "$N$ takes the first eigenvector to a multiple of the second, and the second to $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$F$ has the eigenvalues $1,p^2$. What is $N$?",
+          "choices": [
+            "$0$",
+            "A block of size $2$",
+            "Any matrix",
+            "The identity"
+          ],
+          "answer": 0,
+          "explain": "$N$ would take the first eigenvector to one with the eigenvalue $p$, and there is none.",
+          "hint": "Look for a pair $\\lambda,p\\lambda$."
         },
         {
           "type": "mcq",
-          "q": "Local Langlands at $\\mathbb{R}$ or $\\mathbb{C}$ for $\\operatorname{GL}_n$ is:",
+          "q": "What does the local correspondence say for $n=1$?",
           "choices": [
-            "open",
-            "Langlands' classification of admissible reps of real reductive groups (1973) — proven",
-            "false",
-            "trivial because $\\operatorname{GL}_n(\\mathbb{R})$ is connected"
+            "Every character is trivial",
+            "The Weil group is finite",
+            "Characters of the Weil group are characters of $\\mathbb Q_p^\\times$",
+            "$\\mathbb Q_p^\\times$ has no characters"
           ],
-          "answer": 1,
-          "explain": "Langlands' 1973 classification expresses every admissible representation of a real reductive group as a tempered representation parabolically induced and twisted by characters; the resulting bijection with archimedean Weil-Deligne reps is the archimedean local correspondence."
+          "answer": 2,
+          "explain": "This is local class field theory.",
+          "hint": "$\\operatorname{GL}_1(\\mathbb Q_p)=\\mathbb Q_p^\\times$."
         }
       ]
     },
@@ -129,47 +193,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The global Langlands correspondence for $\\operatorname{GL}_n$ over $\\mathbb{Q}$ is unconditionally proven for:",
+          "q": "$\\pi$ and $\\pi'$ are cuspidal and agree at all primes above $100$. What follows?",
           "choices": [
-            "all $n$",
-            "$n = 1$ (class field theory) — fully; $n = 2$ — substantially via modularity + Serre's conjecture; $n \\ge 3$ — only fragmentary cases",
-            "no $n$ — the entire program is open",
-            "$n = 1$ only"
+            "$\\pi=\\pi'$",
+            "Nothing",
+            "They agree only at these primes",
+            "Both are trivial"
           ],
-          "answer": 1,
-          "explain": "$n=1$ is class field theory (Artin reciprocity, 1920s — fully proven). $n=2$: modularity of elliptic curves (Wiles + BCDT) + Khare-Wintenberger's proof of Serre's conjecture cover most cases of interest. $n \\ge 3$: only specific Galois reps (those obtained by symmetric power lift, etc.) are known to be automorphic."
-        },
-        {
-          "type": "matching",
-          "q": "Match each proven case to the team(s) that proved it:",
-          "left": [
-            "Class field theory (Langlands for $\\operatorname{GL}_1$)",
-            "Modularity for <em>semistable</em> elliptic curves over $\\mathbb{Q}$",
-            "Modularity for <em>all</em> elliptic curves over $\\mathbb{Q}$",
-            "Local Langlands for $\\operatorname{GL}_n$ over $p$-adic fields",
-            "Serre's conjecture (mod-$\\ell$ Langlands for $\\operatorname{GL}_2$)"
-          ],
-          "right": [
-            "Wiles + Taylor-Wiles (1995)",
-            "Breuil-Conrad-Diamond-Taylor (2001)",
-            "Khare-Wintenberger (2008-09)",
-            "Artin and others (1920s, building on Hilbert + Takagi)",
-            "Harris-Taylor + Henniart (2001)"
-          ],
-          "answer": [1, 2, 4, 0, 3],
-          "explain": "The semistable / general split for modularity is historically important: Wiles + Taylor-Wiles (1995) proved modularity in the semistable case (sufficient for FLT). The full statement — every elliptic curve over $\\mathbb{Q}$ is modular — required additional ramification cases handled by Breuil-Conrad-Diamond-Taylor (2001), now usually shortened to BCDT. Together they map out which corners of the Langlands picture are unconditional and which remain conjectural."
+          "answer": 0,
+          "explain": "Almost all primes are enough."
         },
         {
           "type": "mcq",
-          "q": "What does 'compatibility with local Langlands' mean for the global correspondence?",
+          "q": "Two representations agree at the first $1000$ primes. Are they equal?",
           "choices": [
-            "the local statement implies the global one",
-            "for each finite place $v$, the local component $\\pi_v$ of the global automorphic representation matches the local Galois rep $\\rho|_{W_{\\mathbb{Q}_v}}$ via local Langlands at $v$",
-            "the L-function is a product",
-            "the Galois rep is unramified everywhere"
+            "Yes, always",
+            "No, never",
+            "We cannot conclude it without a bound for the ramification",
+            "Yes, if $n=1$"
           ],
-          "answer": 1,
-          "explain": "Compatibility = the global bijection respects the local-by-local structure. At each $v$, local Langlands sends the local restriction of $\\rho$ to $\\pi_v$. This is what makes the global statement actually testable, and what fails / is hard to verify outside known cases."
+          "answer": 2,
+          "explain": "For any finite list there are different characters that agree on it."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $\\pi$ has a Galois representation been constructed for every $n$?",
+          "choices": [
+            "For regular algebraic $\\pi$",
+            "For none",
+            "For all $\\pi$",
+            "Only for $n=1$"
+          ],
+          "answer": 0,
+          "explain": "This is due to Harris, Lan, Taylor and Thorne, and to Scholze."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Choose two different characters of $\\chi_1,\\dots,\\chi_4$. For which part of all primes do they agree?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "They differ for two of the four remainders $1,3,5,7$ modulo $8$.",
+          "hint": "Which remainders are possible modulo $8$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which condition on $\\rho$ belongs to the conjecture?",
+          "choices": [
+            "$\\rho$ is unramified everywhere",
+            "$\\rho$ has finite image",
+            "$\\rho$ has the determinant $1$",
+            "$\\rho$ is ramified at only finitely many primes"
+          ],
+          "answer": 3,
+          "explain": "The other condition is that $\\rho$ is de Rham at $\\ell$.",
+          "hint": "Representations that come from a variety satisfy it."
         }
       ]
     },
@@ -178,39 +257,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why is class field theory exactly Langlands for $\\operatorname{GL}_1$?",
+          "q": "What is an automorphic representation of $\\operatorname{GL}_1$?",
           "choices": [
-            "$\\operatorname{GL}_1$ has no representations",
-            "$\\operatorname{GL}_1(\\mathbb{A}_\\mathbb{Q}) = \\mathbb{A}_\\mathbb{Q}^\\times$, so automorphic reps of $\\operatorname{GL}_1$ are continuous characters of $\\mathbb{A}_\\mathbb{Q}^\\times / \\mathbb{Q}^\\times$ — Hecke characters — and Galois characters of $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})^{\\mathrm{ab}}$ correspond to them via Artin reciprocity",
-            "Langlands trivially generalises CFT to all $n$",
-            "$\\operatorname{GL}_1$ has no L-functions"
+            "A modular form",
+            "A character of the ideles that is trivial on $\\mathbb Q^\\times$",
+            "A prime number",
+            "A $2\\times2$ matrix"
           ],
           "answer": 1,
-          "explain": "Galois reps of dimension 1 are characters of $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})^{\\mathrm{ab}}$. Automorphic reps of $\\operatorname{GL}_1$ are Hecke characters. Artin reciprocity is the bijection between them, with L-function equality. The same data, two viewpoints — exactly the Langlands correspondence at $n=1$."
+          "explain": "$\\operatorname{GL}_1(\\mathbb A)=\\mathbb A^\\times$."
+        },
+        {
+          "type": "numeric",
+          "q": "$a=7$. How many of the local signs for the field $\\mathbb Q(i)$ are $-1$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "Those for $7$ and for $2$, because $7$ leaves the remainder $3$ modulo $4$."
         },
         {
           "type": "mcq",
-          "q": "The Artin reciprocity map (the heart of CFT) is:",
+          "q": "What does the theorem of Takagi and Artin describe?",
           "choices": [
-            "an isomorphism $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q}) \\cong \\mathbb{Q}^\\times$",
-            "a continuous surjection $\\theta\\colon \\mathbb{A}_\\mathbb{Q}^\\times / \\mathbb{Q}^\\times \\twoheadrightarrow \\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})^{\\mathrm{ab}}$, with kernel = connected component of the identity in the idèle class group; passing to profinite completion gives an isomorphism",
-            "a finite-index inclusion of the absolute Galois group into the idèles",
-            "the statement that every Galois rep is 1-dimensional"
+            "All Galois representations",
+            "The characters of the Galois group of a number field",
+            "All prime numbers",
+            "All elliptic curves"
           ],
           "answer": 1,
-          "explain": "Artin's reciprocity is the surjection $\\theta\\colon C_\\mathbb{Q} := \\mathbb{A}_\\mathbb{Q}^\\times / \\mathbb{Q}^\\times \\twoheadrightarrow \\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})^{\\mathrm{ab}}$. It is the heart of CFT in its surjective-with-kernel-known form — the kernel is the connected component of the identity in $C_\\mathbb{Q}$ (the archimedean part). After profinite completion of $C_\\mathbb{Q} / (\\mathrm{conn. comp.})$, $\\theta$ becomes an isomorphism. Pontryagin duality then gives: characters of $\\operatorname{Gal}^{\\mathrm{ab}}$ ↔ characters of $C_\\mathbb{Q}$ trivial on connected component, equivalently Hecke characters."
+          "explain": "These are the representations of dimension $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$a\\gt0$ is odd and leaves the remainder $3$ modulo $4$. What can we say about the primes that leave the remainder $3$?",
+          "choices": [
+            "An even number of them divides $a$, counted with powers",
+            "None divides $a$",
+            "All divide $a$",
+            "An odd number of them divides $a$, counted with powers"
+          ],
+          "answer": 3,
+          "explain": "The sign at $2$ is $-1$ and the real sign is $1$. So the product over the odd primes is $-1$.",
+          "hint": "The product of all signs is $1$."
         },
         {
           "type": "mcq",
-          "q": "Class field theory's matching of L-functions says:",
+          "q": "Why did Artin's theorem prove his conjecture for $n=1$?",
           "choices": [
-            "Hecke L-functions don't exist",
-            "Artin L-functions of abelian Galois characters $L(\\chi, s)$ equal Hecke L-functions $L(\\chi^{\\mathrm{Hecke}}, s)$ of the corresponding Hecke characters",
-            "all L-functions are zeta functions",
-            "Hecke characters have no L-functions"
+            "Because Hecke had proved the continuation for the L-functions of ideles",
+            "Because all characters are trivial",
+            "Because characters have no L-functions",
+            "Because there are finitely many characters"
           ],
-          "answer": 1,
-          "explain": "When $\\chi$ is an abelian Galois character with corresponding Hecke character $\\chi^{\\mathrm{Hecke}}$, both produce Euler products over primes that match factor-by-factor. The completed L-functions agree as analytic objects."
+          "answer": 0,
+          "explain": "The two L-functions are equal.",
+          "hint": "Which side is easier for analysis?"
         }
       ]
     },
@@ -218,40 +320,63 @@
       "title": "Modularity — the proven GL_2 case",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Modularity Theorem says: for every elliptic curve $E/\\mathbb{Q}$, there exists a unique normalised newform $f \\in S_2^{\\mathrm{new}}(\\Gamma_0(N))$ where $N = \\mathrm{cond}(E)$, with which property?",
-          "choices": [
-            "$f$ has the same conductor",
-            "$L(E, s) = L(f, s)$ — the L-functions agree",
-            "$f$ has the same $j$-invariant",
-            "$f$ vanishes at $\\infty$"
-          ],
-          "answer": 1,
-          "explain": "Equality of L-functions is the content. The 'newform' qualification matters: $f$ must be a normalised Hecke eigenform <em>not</em> coming from a strictly lower level — otherwise the matching $a_p(E) = a_p(f)$ would only hold up to twist by an oldform. Eichler-Shimura's earlier theorem constructs $\\rho_{f,\\ell}$ for any weight-2 newform; modularity is the stronger reverse direction (every $\\rho_{E,\\ell}$ comes from such an $f$)."
+          "type": "numeric",
+          "q": "$a_p=-2$ for $p=7$. How many points does the curve have modulo $7$, with the point at infinity?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$7+1+2$."
         },
         {
           "type": "mcq",
-          "q": "Khare-Wintenberger's proof of Serre's conjecture (2009) says:",
+          "q": "What does the theorem of Wiles and the others say?",
           "choices": [
-            "every elliptic curve is modular",
-            "every odd, irreducible mod-$\\ell$ Galois representation $\\bar\\rho\\colon \\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q}) \\to \\operatorname{GL}_2(\\mathbb{F}_\\ell)$ is modular — comes from a modular form",
-            "every Galois representation is modular",
-            "modular forms are dense"
+            "Every modular form has weight $2$",
+            "Every elliptic curve has $11$ points",
+            "The numbers $a_p$ of an elliptic curve over $\\mathbb Q$ are the coefficients of a modular form",
+            "Every curve over $\\mathbb Q$ is elliptic"
           ],
-          "answer": 1,
-          "explain": "Serre's conjecture is the mod-$\\ell$ analogue of modularity, applying to every odd irreducible 2-dim mod-$\\ell$ Galois rep — not just those coming from elliptic curves. This is a strict generalisation of the elliptic-curve case and is widely used as a building block for further automorphy lifting."
+          "answer": 2,
+          "explain": "The form has weight $2$."
         },
         {
           "type": "mcq",
-          "q": "The technical engine behind Wiles' proof is:",
+          "q": "Which two-dimensional representations with finite image are still open?",
           "choices": [
-            "the Riemann hypothesis",
-            "the deformation-theoretic identity $R = T$ between universal deformation rings of Galois representations and Hecke algebras of modular forms",
-            "the prime number theorem",
-            "Faltings' theorem"
+            "Odd ones",
+            "Even ones with solvable image",
+            "Even ones that belong to the icosahedron",
+            "All"
           ],
-          "answer": 1,
-          "explain": "Mazur's deformation theory + the Taylor-Wiles patching argument establish that the universal deformation ring $R$ governing lifts of a residual rep $\\bar\\rho$ is isomorphic to the Hecke algebra $T$ generated by Hecke operators on the corresponding space of modular forms. $R = T$ is the bridge from a Galois rep on the left side to a modular form on the right side."
+          "answer": 2,
+          "explain": "The odd ones follow from the theorem of Khare and Wintenberger, the solvable ones from Langlands and Tunnell."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the number of points of $y^2+y=x^3-x^2$ modulo $p\\ne11$ a multiple of $5$?",
+          "choices": [
+            "Because $11-1=10$",
+            "Because the curve has $5$ points modulo every prime",
+            "Because five rational points form a subgroup of the points modulo $p$",
+            "Because $p$ is odd"
+          ],
+          "answer": 2,
+          "explain": "The order of a subgroup divides the order of the group.",
+          "hint": "Look at the explanation of the third goal."
+        },
+        {
+          "type": "mcq",
+          "q": "What does Serre's conjecture, now a theorem, speak about?",
+          "choices": [
+            "Representations modulo $\\ell$",
+            "Representations over $\\mathbb C$ only",
+            "Curves of genus $2$",
+            "Characters of the ideles"
+          ],
+          "answer": 0,
+          "explain": "Every irreducible odd two-dimensional one comes from a modular form.",
+          "hint": "Look at the field of the matrices."
         }
       ]
     },
@@ -259,40 +384,58 @@
       "title": "Functoriality and the Langlands group",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For a *general* cuspidal automorphic $\\pi$ on $\\operatorname{GL}_2(\\mathbb{A}_\\mathbb{Q})$ (not necessarily from a modular form), symmetric-power lifts $\\mathrm{Sym}^k \\pi$ to $\\operatorname{GL}_{k+1}(\\mathbb{A}_\\mathbb{Q})$ are *unconditionally* known up to which $k$?",
-          "choices": [
-            "$k = 1$ (trivial lift only)",
-            "$k = 4$ (Kim-Shahidi 2002 for $k = 3$; Kim 2003 for $k = 4$)",
-            "$k = \\infty$ (all $k$ unconditionally for any $\\pi$)",
-            "$k = 100$"
-          ],
-          "answer": 1,
-          "explain": "For *general* cuspidal $\\pi$, the proven cases are Sym$^3$ (Kim-Shahidi 2002) and Sym$^4$ (Kim 2003). The stronger Newton-Thorne (2020) theorem extends to *all* $k$ but only when $\\pi$ comes from a cuspidal modular form (the more restricted cases that suffice for Sato-Tate's symmetric-power consequences). General-case $\\mathrm{Sym}^5$ and beyond remain open."
+          "type": "numeric",
+          "q": "How large is the matrix $\\operatorname{Sym}^3$ of a $2\\times2$ matrix?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The eigenvalues are $\\alpha^3,\\alpha^2\\beta,\\alpha\\beta^2,\\beta^3$."
         },
         {
           "type": "mcq",
-          "q": "The conjectural Langlands group $L_F$ is:",
+          "q": "What does functoriality predict for $\\operatorname{Sym}^n$?",
           "choices": [
-            "a specific finite group",
-            "a topological group whose continuous $n$-dim representations parametrise cuspidal automorphic reps of $\\operatorname{GL}_n(\\mathbb{A}_F)$",
-            "the Galois group of $F$",
-            "the idèle class group"
+            "A Galois group of order $n$",
+            "A form of weight $n$",
+            "A new prime",
+            "An automorphic representation of $\\operatorname{GL}_{n+1}$ for each one of $\\operatorname{GL}_2$"
           ],
-          "answer": 1,
-          "explain": "$L_F$ is the predicted universal Tannakian symmetry of the automorphic side: its $n$-dim representations are exactly the cuspidal automorphic reps of $\\operatorname{GL}_n(\\mathbb{A}_F)$. $L_F^{\\mathrm{ab}}$ is the idèle class group; the étale-realisation quotient of the motivic Galois group sits inside $L_F$. The existence of $L_F$ as a literal topological group is open."
+          "answer": 3,
+          "explain": "Its parameters are $\\alpha^n,\\dots,\\beta^n$."
         },
         {
           "type": "mcq",
-          "q": "The Langlands group $L_F$ is to automorphic representations what:",
+          "q": "What is the dual group of $\\operatorname{GL}_n$?",
           "choices": [
-            "the symmetric group is to permutations",
-            "the motivic Galois group $G_{\\mathrm{mot}}(F)$ is to motives — both are conjectural Tannakian fundamental groups whose representations enumerate the corresponding objects",
-            "the Galois group is to field extensions",
-            "$\\mathbb{Z}/2\\mathbb{Z}$ is to spin"
+            "$\\operatorname{SO}_n(\\mathbb C)$",
+            "$\\operatorname{GL}_n(\\mathbb C)$",
+            "The Galois group",
+            "The trivial group"
           ],
           "answer": 1,
-          "explain": "Both $L_F$ and $G_{\\mathrm{mot}}(F)$ are conjectural Tannakian fundamental groups in their respective worlds. The Langlands group encodes the symmetries of the automorphic side; the motivic Galois group encodes the symmetries of the cohomology side. The two are conjecturally compatible via realisation functors — the deepest layer of the Langlands philosophy."
+          "explain": "So the parameters are conjugacy classes of invertible complex matrices."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For which $\\pi$ on $\\operatorname{GL}_2$ over $\\mathbb Q$ did Newton and Thorne prove that all $\\operatorname{Sym}^n\\pi$ exist?",
+          "choices": [
+            "For all",
+            "For holomorphic forms of weight at least $2$",
+            "For none",
+            "For Maass forms"
+          ],
+          "answer": 1,
+          "explain": "For Maass forms the powers up to $4$ are known by Gelbart, Jacquet, Kim and Shahidi.",
+          "hint": "Which forms have Galois representations of a suitable kind?"
+        },
+        {
+          "type": "numeric",
+          "q": "$\\alpha=i$ and $\\beta=-i$. What is the trace of $\\operatorname{Sym}^4$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "The eigenvalues are $1,-1,1,-1,1$.",
+          "hint": "Write down $\\alpha^4,\\alpha^3\\beta,\\dots$"
         }
       ]
     },
@@ -300,40 +443,58 @@
       "title": "Universal reciprocity",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Which of the following does the Langlands program (in some form) <em>unify or directly predict</em> — as opposed to merely sit alongside?",
+          "type": "mcq",
+          "q": "$\\operatorname{Sym}^n\\pi$ is automorphic for all $n$. What follows for $|\\alpha|$?",
           "choices": [
-            "Class field theory (proved as Langlands for $\\operatorname{GL}_1$)",
-            "Modularity of elliptic curves over $\\mathbb{Q}$ and the Sato-Tate conjecture (consequences of $\\operatorname{GL}_2$ Langlands + symmetric-power lifting)",
-            "The generalized Riemann hypothesis for automorphic L-functions (predicted by — but not implied by — automorphy)",
-            "The Tate conjecture (sits on the conjectural $G_\\mathrm{mot} \\to L_F$ compatibility)"
+            "$|\\alpha|\\lt1$",
+            "Nothing",
+            "$|\\alpha|=p$",
+            "$|\\alpha|=1$"
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "All four, with the relationships disentangled: CFT is the case $n = 1$ — proved (Artin reciprocity + Tate's thesis). Modularity for $E/\\mathbb{Q}$ and Sato-Tate are consequences of $\\operatorname{GL}_2$-automorphy plus Sym$^k$-functoriality (Newton-Thorne 2020 finished the symmetric powers). GRH for automorphic L-functions is <em>predicted</em> by Langlands' framework but is independent: the dictionary doesn't imply zeros lie on $\\Re s = 1/2$. The Tate conjecture sits on the conjectural compatibility of the motivic Galois group with $L_F$; the Hodge conjecture itself is more directly a statement about complex geometry, so the link to automorphy is via motives rather than direct."
+          "answer": 3,
+          "explain": "$|\\alpha|\\le p^{1/(2n)}$ for all $n$, and the same for $\\alpha^{-1}$."
+        },
+        {
+          "type": "numeric",
+          "q": "$p=3$. Which upper bound for $|\\alpha|$ does $\\operatorname{Sym}^1$ give? (two decimals)",
+          "answer": 1.73,
+          "tol": 0.01,
+          "explain": "$\\sqrt3=1.732\\dots$"
         },
         {
           "type": "mcq",
-          "q": "Geometric Langlands (Drinfeld for $\\operatorname{GL}_2$ in the 1980s; Laumon, Beilinson-Drinfeld, Lafforgue, Frenkel-Gaitsgory, Gaitsgory et al. since) replaces $\\mathbb{Q}$ with what?",
+          "q": "For which fields did Laurent Lafforgue prove the correspondence for all $\\operatorname{GL}_n$?",
           "choices": [
-            "the field $\\mathbb{C}$",
-            "the function field $\\mathbb{F}_q(C)$ of a smooth projective curve $C/\\mathbb{F}_q$ — equivalently, the curve itself",
-            "the rationals over $\\mathbb{R}$",
-            "the surreal numbers"
+            "For fields of functions on a curve over a finite field",
+            "For all number fields",
+            "For the $p$-adic fields",
+            "For $\\mathbb Q$"
           ],
-          "answer": 1,
-          "explain": "Geometric Langlands works over function fields, with the curve $C$ replacing $\\mathrm{Spec}\\,\\mathbb{Z}$. The correspondence becomes: $\\ell$-adic local systems on $C$ ↔ Hecke eigensheaves on the moduli of $G$-bundles $\\mathrm{Bun}_G(C)$. Drinfeld proved $\\operatorname{GL}_2$ in the 1980s; Lafforgue extended to $\\operatorname{GL}_n$ (Fields Medal 2002, function-field analogue); the parallel sheaf-theoretic geometric formulation has been developed by Beilinson-Drinfeld, Frenkel-Gaitsgory, and Gaitsgory and collaborators."
-        },
+          "answer": 0,
+          "explain": "They are close relatives of number fields."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "What does the (still-conjectural) compatibility with the motivic Galois group predict?",
+          "q": "Why does the proof of the geometric correspondence not settle the case of number fields?",
           "choices": [
-            "every motive is automorphic, period",
-            "there is a homomorphism $G_{\\mathrm{mot}}(F) \\to L_F^{\\mathrm{geom}}$ identifying motivic data with the geometric piece of automorphic data; equivalently, every $n$-dim Galois rep coming from an algebraic variety should be automorphic",
-            "motives and automorphic forms are the same category",
-            "the Hodge realization is the Langlands realization"
+            "Because it is wrong",
+            "Because it is only for $n=1$",
+            "Because it speaks about sheaves on spaces attached to a curve, not about number fields",
+            "Because number fields have no Galois group"
           ],
-          "answer": 1,
-          "explain": "The compatibility says the motivic Galois group's representations (= motives) should match the geometric Galois reps that appear inside $L_F$'s representations. Concretely, every Galois rep arising from étale cohomology should be modular (i.e. automorphic). This subsumes modularity, Tate, and Hodge as special cases — and is the deepest open conjecture in the Langlands network."
+          "answer": 2,
+          "explain": "It supports the picture, but the statements are different.",
+          "hint": "What replaces the number field there?"
+        },
+        {
+          "type": "numeric",
+          "q": "Which exponent of $p$ does the simple argument with $\\operatorname{Sym}^4$ give?",
+          "answer": 0.125,
+          "tol": 0.001,
+          "explain": "$\\frac1{2\\cdot4}=\\frac18$. Kim and Sarnak got the smaller number $\\frac7{64}=0.109\\dots$",
+          "hint": "$\\frac1{2n}$."
         }
       ]
     }
