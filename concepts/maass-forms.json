@@ -11,7 +11,7 @@
         "sl2z-on-H",
         "hyperbolic-metric"
       ],
-      "blurb": "A Maass form is a $\\Gamma$-invariant smooth function $f:\\mathbb{H}\\to\\mathbb{C}$ that is an eigenfunction of the hyperbolic Laplacian $\\Delta=-y^2(\\partial_x^2+\\partial_y^2)$ with eigenvalue $\\lambda=\\tfrac14+r^2$, and is of moderate growth at the cusp. Unlike a holomorphic modular form (which solves $\\partial_{\\bar z}f=0$), a Maass form solves a second-order elliptic PDE — it is real-analytic but not holomorphic.",
+      "blurb": "A Maass form is a function on the upper half-plane with the same value at equivalent points and with $\\Delta f=\\lambda f$, $\\lambda=\\frac14+r^2$. Such functions exist only for special $r$. The smallest one for $\\mathrm{SL}_2(\\mathbb Z)$ is $r\\approx9.53$.",
       "tags": [
         "foundation",
         "group-action"
@@ -19,12 +19,12 @@
     },
     {
       "id": "maa-spectral",
-      "title": "Spectral decomposition of $L^2(\\Gamma\\backslash\\mathbb{H})$",
+      "title": "Cusp forms and the continuous spectrum",
       "anchor": "spectral",
       "prereqs": [
         "maa-definition"
       ],
-      "blurb": "The Hilbert space $L^2(\\Gamma\\backslash\\mathbb{H})$ splits orthogonally as $L^2_{\\mathrm{cusp}}\\oplus L^2_{\\mathrm{Eis}}\\oplus L^2_{\\mathrm{res}}$. Cusp forms form a discrete countable family of Laplacian eigenfunctions; Eisenstein series $E(z,s)$ at $\\Re s=\\tfrac12$ supply the continuous spectrum; residues at simple poles in $(\\tfrac12,1]$ give the residual spectrum (constants and a few special exceptions).",
+      "blurb": "Waves without the part $n=0$ are caught in a bounded part of the surface. These are the cusp forms, with isolated eigenvalues. The part $n=0$ travels in the cusp and gives the continuous spectrum $\\lambda\\ge\\frac14$.",
       "tags": [
         "completion",
         "duality"
@@ -37,20 +37,20 @@
       "prereqs": [
         "maa-spectral"
       ],
-      "blurb": "Selberg conjectured that for any congruence subgroup the lowest non-zero Laplacian eigenvalue on cusp forms satisfies $\\lambda_1\\ge\\tfrac14$ — the Maass spectral parameter $r$ stays real. The current record is Kim–Sarnak's $\\lambda_1\\ge\\tfrac{975}{4096}$. For non-congruence groups exceptional eigenvalues below $\\tfrac14$ can and do occur.",
+      "blurb": "Selberg conjectured $\\lambda_1\\ge\\frac14$ for the cusp forms of congruence groups. This means that the surfaces of number theory have no narrow places. The best bound in the literature is $\\frac{975}{4096}$.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "maa-eisenstein",
-      "title": "Eisenstein series and meromorphic continuation",
+      "title": "Eisenstein series with a complex exponent",
       "anchor": "eisenstein",
       "prereqs": [
         "maa-definition",
         "eisenstein-series-mf"
       ],
-      "blurb": "For $\\Re s>1$ define $E(z,s)=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}(\\Im\\gamma z)^s$. It is a Laplacian eigenfunction with eigenvalue $s(1-s)$. Selberg's continuation extends $E(\\cdot,s)$ meromorphically to $\\mathbb{C}$ with functional equation $E(z,s)=\\phi(s)E(z,1-s)$, and the constant term reproduces the analytic continuation of $\\zeta(s)$.",
+      "blurb": "The sum of $y^s$ over all images of a point converges for real part of $s$ above $1$ and continues to all $s$. On the line $\\frac12+ir$ it describes waves that come from the cusp and go back.",
       "tags": [
         "completion",
         "duality"
@@ -58,13 +58,13 @@
     },
     {
       "id": "maa-l-function",
-      "title": "Maass $L$-functions and Ramanujan",
+      "title": "Hecke eigenvalues and L-functions of Maass forms",
       "anchor": "l-function",
       "prereqs": [
         "maa-definition",
         "lfunction-prototype"
       ],
-      "blurb": "A Maass cusp form has a Fourier–Whittaker expansion $f(z)=\\sum_{n\\ne 0}a_f(n)\\sqrt{y}\\,K_{ir}(2\\pi|n|y)e^{2\\pi i n x}$. The Dirichlet series $L(s,f)=\\sum_{n\\ge 1}a_f(n)n^{-s}$ has analytic continuation, an Euler product when $f$ is a Hecke eigenform, and a functional equation. Ramanujan–Petersson predicts $|a_f(p)|\\le 2$; Kim–Shahidi gives $|a_f(p)|\\le 2p^{7/64}$.",
+      "blurb": "The coefficients of a Hecke eigenform multiply, so its $L$-function is a product over primes. It is conjectured that $|a_p|\\le2$. The bound of Kim and Sarnak is $p^{7/64}+p^{-7/64}$.",
       "tags": [
         "duality",
         "functoriality"
@@ -78,7 +78,7 @@
         "maa-spectral",
         "maa-eisenstein"
       ],
-      "blurb": "The Selberg trace formula equates a spectral side $\\sum_j h(r_j)$ over Laplacian eigenvalues with a geometric side built from closed geodesics on $\\Gamma\\backslash\\mathbb{H}$. Choosing a suitable test function $h$ proves the Weyl law $\\#\\{\\lambda_j\\le T\\}\\sim\\mathrm{vol}(\\Gamma\\backslash\\mathbb{H})\\,T/(4\\pi)$ — the cusp form spectrum has the same density as eigenvalues on a compact surface of the same volume.",
+      "blurb": "The trace formula connects the eigenvalues of a surface with the lengths of its closed shortest curves. It shows that about $\\frac{r^2}{12}$ cusp forms of $\\mathrm{SL}_2(\\mathbb Z)$ lie below $r$, and that the lengths behave like the logarithms of primes.",
       "tags": [
         "duality",
         "equidistribution"
