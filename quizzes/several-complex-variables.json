@@ -6,43 +6,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is the sharpest statement of the Hartogs extension theorem in $\\mathbb{C}^n$ for $n\\ge 2$?",
+          "q": "$f$ is holomorphic on $\\mathbb C^2$ without the point $0$. What follows?",
           "choices": [
-            "Every bounded holomorphic function on $\\Omega\\subset\\mathbb{C}^n$ extends to a polynomial.",
-            "Every holomorphic function on $\\Omega\\setminus K$ — where $K\\subset\\Omega$ is compact and $\\Omega\\setminus K$ is connected — extends uniquely to a holomorphic function on $\\Omega$.",
-            "Every domain $\\Omega\\subset\\mathbb{C}^n$ is pseudoconvex.",
-            "Every holomorphic function on $\\Omega\\subset\\mathbb{C}^n$ extends to all of $\\mathbb{C}^n$."
+            "$f$ is constant",
+            "$f$ may have a pole at $0$",
+            "$f$ continues to a holomorphic function on $\\mathbb C^2$",
+            "$f$ is a polynomial"
           ],
-          "answer": 1,
-          "explain": "Hartogs's theorem says compact holes are removable obstructions for holomorphic functions when $n\\ge 2$ and the complement remains connected. Boundedness is not required, the theorem does not promise extension to all of $\\mathbb{C}^n$, and most domains are not pseudoconvex (the Hartogs figure itself is not).",
-          "hint": "Look for the statement that includes both a compactness hypothesis on the obstruction and a connectivity hypothesis on the complement."
+          "answer": 2,
+          "explain": "This is Hartogs’ theorem with $K=\\{0\\}$."
         },
         {
           "type": "mcq",
-          "q": "Why does Hartogs's theorem fail in one variable ($n=1$)?",
+          "q": "What does the proof use about the slices with $|z_1|\\gt r$?",
           "choices": [
-            "Holomorphic functions of one variable do not have Laurent expansions.",
-            "The connectivity hypothesis $\\Omega\\setminus K$ connected fails: removing a compact set from a planar domain typically disconnects an inner component.",
-            "The Cauchy integral formula does not apply.",
-            "$\\mathbb{C}$ is not a complex manifold of dimension $\\ge 2$."
+            "They are full disks, so there are no negative powers of $z_2$",
+            "They are empty",
+            "They are rings",
+            "They contain no zeros"
           ],
-          "answer": 1,
-          "explain": "In $n=1$, removing a compact $K\\subset\\Omega$ generally disconnects $\\Omega\\setminus K$ into the inside and outside of $K$. The connectivity hypothesis is what lets the negative-power Laurent coefficients of $f$ in slices be controlled across the hole. In $n\\ge 2$ a compact hole leaves the complement connected because the boundary has codimension $\\ge 2$."
+          "answer": 0,
+          "explain": "So the coefficients of the negative powers are $0$ on an open set, and then everywhere."
         },
         {
-          "type": "multi-select",
-          "q": "Select all statements that are TRUE for the Hartogs figure in $\\mathbb{C}^2$.",
+          "type": "mcq",
+          "q": "Which function shows that the theorem is wrong for $n=1$?",
           "choices": [
-            "Every holomorphic function on the Hartogs figure extends to the full bidisk.",
-            "The Hartogs figure is a domain of holomorphy.",
-            "The Hartogs figure is pseudoconvex.",
-            "The bidisk $\\mathbb{D}^2$ is the smallest open superset to which every holomorphic function on the Hartogs figure extends."
+            "$z$",
+            "$|z|$",
+            "$e^z$",
+            "$\\frac1z$"
           ],
-          "answer": [
-            0,
-            3
+          "answer": 3,
+          "explain": "It is holomorphic outside of $0$ and cannot be continued."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the zero set of a holomorphic function on $\\mathbb C^2$ have no isolated point?",
+          "choices": [
+            "Because holomorphic functions have no zeros",
+            "Because otherwise $\\frac1f$ would have an isolated singularity",
+            "Because of the maximum principle for $|f|$",
+            "Because zero sets are always finite"
           ],
-          "explain": "The first statement is exactly the test case of Hartogs. The fourth says the bidisk is the holomorphic envelope. The Hartogs figure is NOT a domain of holomorphy (every function extends!), and it is NOT pseudoconvex (no PSH exhaustion exists because the boundary has the wrong sign of the Levi form on the inner edge of the hole)."
+          "answer": 1,
+          "explain": "$\\frac1f$ would continue to the point, but there it is not bounded.",
+          "hint": "Look at $\\frac1f$."
+        },
+        {
+          "type": "mcq",
+          "q": "$K$ is the set of points in the bidisk with $|z_2|\\le r$. Why does Hartogs’ theorem not apply?",
+          "choices": [
+            "Because the rest is not connected",
+            "Because $K$ is not compact in the bidisk",
+            "Because $r$ is too small",
+            "Because $n=2$"
+          ],
+          "answer": 1,
+          "explain": "$K$ reaches the edge $|z_1|=1$. The rest is the disk times a ring, and there $\\frac1{z_2}$ is holomorphic.",
+          "hint": "Does $K$ reach the edge of the bidisk?"
         }
       ]
     },
@@ -51,47 +75,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A $C^2$ function $u\\colon\\Omega\\to\\mathbb{R}$ on $\\Omega\\subset\\mathbb{C}^n$ is plurisubharmonic if and only if:",
+          "q": "When is $u$ plurisubharmonic?",
           "choices": [
-            "$\\Delta u \\ge 0$ pointwise.",
-            "the complex Hessian $\\bigl[\\partial^2 u/\\partial z_j\\,\\partial\\bar z_k\\bigr]$ is Hermitian positive semidefinite at every point.",
-            "$u$ is convex as a function of the real coordinates.",
-            "$\\partial u = \\bar\\partial u$."
+            "If it is convex on each real line",
+            "If it is positive",
+            "If it is holomorphic",
+            "If its restriction to each complex line is subharmonic"
           ],
-          "answer": 1,
-          "explain": "Plurisubharmonicity for $C^2$ functions IS exactly the positivity of the complex Hessian (the matrix of mixed second partials in $z_j$ and $\\bar z_k$). $\\Delta u\\ge 0$ is just subharmonicity (the trace) — strictly weaker. Convexity in real coordinates is yet another, much stronger condition."
+          "answer": 3,
+          "explain": "This is the definition, together with upper semicontinuity."
+        },
+        {
+          "type": "numeric",
+          "q": "$u=|z_1|^2+3|z_2|^2$. What is the Levi form of $u$ at $a=(1,1)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$1+3$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is plurisubharmonic on $\\mathbb{C}^n\\setminus\\{0\\}$?",
+          "q": "Which function is plurisubharmonic for every holomorphic $f$?",
           "choices": [
-            "$u(z) = \\log|z_1|$ alone (depending only on the first coordinate)",
-            "$u(z) = |z_1|^2 - |z_2|^2$",
-            "$u(z) = -|z|^2$",
-            "$u(z) = \\mathrm{Re}(z_1 \\bar z_2)$"
+            "$\\log|f|$",
+            "$\\frac1{|f|}$",
+            "$-\\log|f|$",
+            "$-|f|^2$"
           ],
           "answer": 0,
-          "explain": "$\\log|z_1|$ is the pullback of $\\log|w|$ (subharmonic in one variable) by the projection $z\\mapsto z_1$, so its restriction to every complex line is subharmonic — that's PSH. The other options have complex Hessians with mixed signs and so are not PSH: $|z_1|^2 - |z_2|^2$ has eigenvalues $\\pm 1$; $-|z|^2$ is plurisubharmonic-negated (i.e. plurisuperharmonic); $\\mathrm{Re}(z_1\\bar z_2)$ has complex Hessian $\\partial^2/\\partial z_1\\partial\\bar z_2 = 1/2$ (indefinite mixed entry) — it is harmonic but not pluriharmonic, and its Levi form has signature $(1,1)$ so it fails PSH."
+          "explain": "On each complex line it is the logarithm of the absolute value of a holomorphic function of one variable."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$u=4|z_1|^2+9|z_2|^2+2C\\operatorname{Re}(z_1\\bar z_2)$. What is the largest $C$ for which $u$ is plurisubharmonic?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$C^2\\le4\\cdot9$.",
+          "hint": "The matrix must have no negative eigenvalue."
         },
         {
-          "type": "matching",
-          "q": "Match each smooth bounded domain in $\\mathbb{C}^n$ to its Levi-form description on the boundary.",
-          "left": [
-            "Strictly Levi pseudoconvex",
-            "Weakly (semi-)pseudoconvex",
-            "Not pseudoconvex"
+          "type": "mcq",
+          "q": "What is true for $u=\\operatorname{Re}(z_1^2)$?",
+          "choices": [
+            "It is plurisubharmonic and convex",
+            "It is not plurisubharmonic",
+            "It is plurisubharmonic, but not convex",
+            "It is convex, but not plurisubharmonic"
           ],
-          "right": [
-            "polydisk $\\mathbb{D}^n$ — Levi form is identically zero on each smooth face (corners are non-smooth)",
-            "ball $\\mathbb{B}^n$ — Levi form is everywhere strictly positive on the boundary",
-            "Hartogs figure — Levi form has a negative direction on the inner edge"
-          ],
-          "answer": [
-            1,
-            0,
-            2
-          ],
-          "explain": "Strict pseudoconvexity is the ball — the Levi form is $\\partial\\bar\\partial(|z|^2 - 1) = $ identity, restricted to the tangent. The polydisk is weakly pseudoconvex: on each smooth face $\\{|z_j|=1, |z_k|<1\\text{ for }k\\ne j\\}$ the Levi form is identically zero (the only non-zero entry of $\\partial\\bar\\partial\\rho_j$ sits in the $(j,j)$ slot, which is exactly the normal direction excluded from $T^{1,0}\\partial\\Omega$); the corners (edges) are non-smooth so Levi form is not defined there. The Hartogs figure is not pseudoconvex precisely because the inner-edge boundary curves the wrong way."
+          "answer": 2,
+          "explain": "Its Levi form is $0$. But $u=x_1^2-y_1^2$ bends downward in the direction of $y_1$.",
+          "hint": "It is the real part of a holomorphic function."
         }
       ]
     },
@@ -100,41 +134,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hörmander's $L^2$ estimate solves $\\bar\\partial u = \\alpha$ on a pseudoconvex $\\Omega\\subset\\mathbb{C}^n$ with a control of the form $\\int |u|^2 e^{-\\varphi}\\,dV \\le \\int |\\alpha|^2_{i\\partial\\bar\\partial\\varphi} e^{-\\varphi}\\,dV$. The crucial hypothesis on the weight $\\varphi$ is:",
+          "q": "What does $\\bar\\partial u=0$ mean?",
           "choices": [
-            "$\\varphi$ is real-analytic.",
-            "$\\varphi$ is plurisubharmonic and the metric $i\\partial\\bar\\partial\\varphi$ is non-degenerate (i.e. $\\varphi$ is strictly PSH).",
-            "$\\varphi\\in L^2(\\Omega)$.",
-            "$\\varphi$ vanishes on $\\partial\\Omega$."
+            "$u$ is real",
+            "$u$ is constant",
+            "$u$ is holomorphic",
+            "$u$ is bounded"
           ],
-          "answer": 1,
-          "explain": "Strict plurisubharmonicity of $\\varphi$ is what makes the metric $i\\partial\\bar\\partial\\varphi$ non-degenerate, which in turn is what makes the right-hand-side norm finite for non-zero $\\alpha$. The estimate fails or becomes vacuous if $\\varphi$ is merely PSH; analyticity / $L^2$-ness / boundary vanishing are not relevant."
+          "answer": 2,
+          "explain": "These are the Cauchy–Riemann equations."
         },
         {
           "type": "numeric",
-          "q": "Take the weight $\\varphi(z) = c\\,|z|^2$ with $c=4$ on a bounded pseudoconvex $\\Omega\\subset\\mathbb{C}^n$. Hörmander's estimate gives $\\int_\\Omega |u|^2 e^{-\\varphi}\\,dV \\le C \\int_\\Omega |\\alpha|^2 e^{-\\varphi}\\,dV$ where the form-norm on $\\alpha$ uses the standard Hermitian metric (not the $i\\partial\\bar\\partial\\varphi$ metric). Compute the optimal $C$.",
-          "answer": 0.25,
-          "tol": 0.0001,
-          "explain": "With $\\varphi = c|z|^2$, the Hessian metric $i\\partial\\bar\\partial\\varphi$ is $c$ times the standard Hermitian metric, so $|\\alpha|^2_{i\\partial\\bar\\partial\\varphi} = |\\alpha|^2_{\\mathrm{std}} / c$. The Hörmander estimate $\\int |u|^2 e^{-\\varphi} \\le \\int |\\alpha|^2_{i\\partial\\bar\\partial\\varphi} e^{-\\varphi}$ then becomes $\\int |u|^2 e^{-\\varphi} \\le (1/c) \\int |\\alpha|^2_{\\mathrm{std}} e^{-\\varphi}$. With $c = 4$ this gives $C = 1/4 = 0.25$."
+          "q": "$g=1$ on the plane. What is $\\frac1{\\pi z}\\int_{|w|\\lt|z|}g\\,dA$ at $z=3$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\frac{9\\pi}{3\\pi}=3$. In general the solution is $\\bar z$."
         },
         {
-          "type": "ordering",
-          "q": "Arrange the steps of the standard Hörmander-style proof of $\\bar\\partial$-solvability on a pseudoconvex domain in their canonical order.",
-          "items": [
-            "Solve $\\bar\\partial u = \\alpha$ as the orthogonal projection of $0$ onto $\\bar\\partial^* \\circ$ closed range",
-            "Choose a strictly PSH weight $\\varphi$ adapted to $\\alpha$",
-            "Set up the weighted Hilbert space $L^2(\\Omega, e^{-\\varphi}\\,dV)$",
-            "Apply the Bochner-Kodaira-Nakano identity for the lower bound on $\\|\\bar\\partial^* v\\|^2$",
-            "Conclude the existence of $u$ with the required $L^2$ bound"
+          "type": "mcq",
+          "q": "Which condition must $\\alpha$ satisfy if $\\bar\\partial u=\\alpha$ has a solution?",
+          "choices": [
+            "$\\bar\\partial\\alpha=0$",
+            "$\\alpha$ is holomorphic",
+            "$\\alpha=0$",
+            "$\\alpha$ is real"
           ],
-          "answer": [
-            1,
-            2,
-            3,
-            0,
-            4
+          "answer": 0,
+          "explain": "The order of two derivatives can be changed."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$g(z)=e^{-|z|^2}$. Why is $r^2e^{-r^2}\\pi$ smaller than the integral of $g$ over the disk?",
+          "choices": [
+            "Because the area is larger than $\\pi r^2$",
+            "Because the integral is negative",
+            "Because $g$ is constant",
+            "Because $g$ is larger inside of the disk than on its edge"
           ],
-          "explain": "The canonical proof: pick the weight (1), set up the weighted $L^2$-Hilbert space (2), prove the lower bound on $\\bar\\partial^*$ via the Bochner-Kodaira-Nakano integration-by-parts identity (3), use that to invert $\\bar\\partial$ on the orthogonal complement of the kernel (4), then conclude (5)."
+          "answer": 3,
+          "explain": "The product uses the smallest value of $g$ on the disk.",
+          "hint": "Where is $g$ smallest?"
+        },
+        {
+          "type": "mcq",
+          "q": "$v$ is smooth and $\\bar\\partial u=\\bar\\partial v$. What do we know about $v-u$?",
+          "choices": [
+            "It is $0$",
+            "It is holomorphic",
+            "It is constant",
+            "It is real"
+          ],
+          "answer": 1,
+          "explain": "$\\bar\\partial(v-u)=0$. This is how one builds holomorphic functions from smooth ones.",
+          "hint": "Apply $\\bar\\partial$."
         }
       ]
     },
@@ -143,39 +198,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On a domain $\\Omega\\subset\\mathbb{C}^n$ with smooth $C^2$ boundary, which of the following is equivalent to $\\Omega$ being a domain of holomorphy?",
+          "q": "Which domains in $\\mathbb C$ are domains of holomorphy?",
           "choices": [
-            "$\\Omega$ is bounded.",
-            "$\\Omega$ has connected boundary.",
-            "$\\Omega$ is Levi pseudoconvex (the Levi form is $\\ge 0$ on $T^{1,0}\\partial\\Omega$ at every boundary point).",
-            "$\\Omega$ admits a holomorphic embedding into $\\mathbb{C}^N$ for some $N$."
+            "Only the disk",
+            "All",
+            "Only the convex ones",
+            "Only the simply connected ones"
           ],
-          "answer": 2,
-          "explain": "Levi's problem (Oka-Bremermann-Norguet): for smooth domains, domain of holomorphy $\\Leftrightarrow$ pseudoconvex $\\Leftrightarrow$ Levi pseudoconvex (with smooth boundary). Boundedness and boundary connectedness are unrelated, and Stein manifolds embed into $\\mathbb{C}^N$ but the embedding alone doesn't characterize domains of holomorphy."
+          "answer": 1,
+          "explain": "For each domain in $\\mathbb C$ there is a function that stops at each point of the boundary."
         },
         {
           "type": "mcq",
-          "q": "A domain $\\Omega\\subset\\mathbb{C}^2$ has Diederich-Fornæss exponent $\\eta(\\Omega) = 1$. Which is the most accurate consequence?",
+          "q": "Is the shell of section 1 a domain of holomorphy?",
           "choices": [
-            "$\\Omega$ is biholomorphic to the unit ball $\\mathbb{B}^2$.",
-            "$\\Omega$ admits a defining function $r$ with $-(-r)$ itself plurisubharmonic — for smooth domains, this includes strictly pseudoconvex domains.",
-            "$\\Omega$ is unbounded.",
-            "$\\Omega = \\mathbb{C}^2$."
+            "Yes, because it is connected",
+            "Yes, because it is bounded",
+            "No, because it has a boundary",
+            "No, because all its functions continue to the bidisk"
           ],
-          "answer": 1,
-          "explain": "$\\eta(\\Omega) = 1$ means $-(-r)^1 = r$ is PSH up to the boundary, which is true for strictly pseudoconvex domains. It does NOT force $\\Omega$ to be a ball (many strictly pseudoconvex domains exist) or to be unbounded. Worm domains have $\\eta < 1$, and they are bounded smooth pseudoconvex domains."
+          "answer": 3,
+          "explain": "This is Hartogs’ theorem."
         },
         {
-          "type": "spot-the-error",
-          "q": "Find the planted error in this argument that 'every domain $\\Omega\\subset\\mathbb{C}^2$ is a domain of holomorphy'.",
-          "steps": [
-            "Let $\\Omega\\subset\\mathbb{C}^2$ be any domain.",
-            "By Hartogs's theorem, every holomorphic function on $\\Omega$ extends across compact sets.",
-            "Therefore the holomorphic envelope of $\\Omega$ is $\\Omega$ itself.",
-            "Hence $\\Omega$ is a domain of holomorphy."
+          "type": "numeric",
+          "q": "The L-shaped domain with $s=0.5$ and the point $|z_1|=0.8$. Up to which value of $|z_2|$ does every function continue?",
+          "answer": 0.625,
+          "tol": 0.001,
+          "explain": "$\\frac{0.5}{0.8}=0.625$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is every convex domain in $\\mathbb C^n$ a domain of holomorphy?",
+          "choices": [
+            "Because at a boundary point $p$ there is a complex linear function $\\ell$ for which $\\frac1{\\ell(z)-\\ell(p)}$ is holomorphic on the domain",
+            "Because it is bounded",
+            "Because all its functions are constant",
+            "Because it is equivalent to the ball"
           ],
-          "answer": 1,
-          "explain": "Step 2 has the planted error. Hartogs's theorem says holomorphic functions on $\\Omega\\setminus K$ extend across $K$ — that is, removing a compact hole and putting it back. It does NOT say functions on $\\Omega$ extend across the boundary of $\\Omega$ to a larger domain. The Hartogs figure is exactly the witness: it is a domain $\\Omega$ where every function on $\\Omega$ extends to a strictly larger domain (the bidisk), so $\\Omega$ is NOT a domain of holomorphy."
+          "answer": 0,
+          "explain": "A real hyperplane that supports the domain at $p$ contains a complex one. On it the denominator is $0$.",
+          "hint": "Use a hyperplane at $p$ that does not meet the domain."
+        },
+        {
+          "type": "mcq",
+          "q": "What was the difficult part of the Levi problem?",
+          "choices": [
+            "To show that a domain of holomorphy is pseudoconvex",
+            "To define the Levi form",
+            "To build holomorphic functions on a pseudoconvex domain that stop at the boundary",
+            "To show that the ball is pseudoconvex"
+          ],
+          "answer": 2,
+          "explain": "A condition on the boundary must produce functions on the whole domain.",
+          "hint": "Which direction needs the construction of functions?"
         }
       ]
     },
@@ -184,49 +262,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Cartan's Theorem B states that on a Stein manifold $X$, for every coherent analytic sheaf $\\mathcal{F}$:",
+          "q": "Which manifold is not Stein?",
           "choices": [
-            "$H^q(X,\\mathcal{F}) = 0$ for $q \\ge 1$.",
-            "$H^q(X,\\mathcal{F}) = \\mathbb{C}$ for $q \\ge 1$.",
-            "$\\mathcal{F}$ is constant on $X$.",
-            "the global sections $H^0(X,\\mathcal{F})$ generate every stalk."
+            "$\\mathbb C^3$",
+            "The unit disk",
+            "The projective line",
+            "$\\mathbb C\\setminus\\{0\\}$"
+          ],
+          "answer": 2,
+          "explain": "It is compact, so its holomorphic functions are constant and cannot separate points."
+        },
+        {
+          "type": "mcq",
+          "q": "What does Theorem B say?",
+          "choices": [
+            "$H^q(X,\\mathcal F)=0$ for $q\\gt0$ and coherent $\\mathcal F$",
+            "$H^0(X,\\mathcal F)=0$",
+            "Every Stein manifold is compact",
+            "Every function on $X$ is constant"
           ],
           "answer": 0,
-          "explain": "Theorem B is the vanishing of higher coherent cohomology on a Stein manifold — exactly the analog of Serre's vanishing theorem on affine schemes. That global sections generate every stalk is Theorem A, also true; Theorem B is specifically the cohomology-vanishing statement."
+          "explain": "So local solutions can be put together."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are Stein manifolds?",
+          "type": "numeric",
+          "q": "A Stein manifold has the complex dimension $3$. Up to which dimension do we need cells to build it?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "At most the complex dimension, although the real dimension is $6$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\mathbb C\\setminus\\{0\\}$ a closed submanifold of $\\mathbb C^2$?",
           "choices": [
-            "$\\mathbb{C}^n$ for any $n\\ge 0$",
-            "the unit polydisk $\\mathbb{D}^n$",
-            "the projective plane $\\mathbb{CP}^2$",
-            "every open Riemann surface",
-            "the Hopf surface $S^1\\times S^3$"
+            "Because of $z\\mapsto(z,\\frac1z)$, whose image is the curve $xy=1$",
+            "Because of $z\\mapsto(z,0)$",
+            "Because it is open in $\\mathbb C$",
+            "It is not"
           ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "explain": "$\\mathbb{C}^n$ is the canonical Stein manifold; bounded pseudoconvex domains like the polydisk are Stein; every open (i.e. non-compact) Riemann surface is Stein (Behnke-Stein 1949). Compact complex manifolds of positive dimension can never be Stein (their global holomorphic functions are constant — fails point separation), so $\\mathbb{CP}^2$ and the Hopf surface are not Stein."
+          "answer": 0,
+          "explain": "Near $z=0$ the second coordinate goes to infinity. So the image is closed.",
+          "hint": "Which function grows without bound near $0$?"
         },
         {
-          "type": "ordering",
-          "q": "The standard proof of Cartan's Theorem B for $\\mathcal{F} = \\mathcal{O}_X$ on a Stein manifold $X$ proceeds in this order:",
-          "items": [
-            "Use Runge-style approximation to extend solutions across $X_c \\subset X_{c'}$ and pass to the limit",
-            "Solve the $\\bar\\partial$-equation on each $X_c$ via the Hörmander $L^2$ estimate",
-            "Choose a smooth strictly plurisubharmonic exhaustion $\\rho\\colon X\\to\\mathbb{R}$ and form the sublevel sets $X_c = \\{\\rho < c\\}$",
-            "Conclude $H^q(X,\\mathcal{O}_X) = 0$ for $q \\ge 1$"
+          "type": "mcq",
+          "q": "$Y\\subset X$ is closed, $X$ is Stein, and $g$ is holomorphic on $Y$. What is true?",
+          "choices": [
+            "$g$ is constant",
+            "$g$ continues to $X$ only if it is bounded",
+            "Nothing can be said",
+            "$g$ is the restriction of a holomorphic function on $X$"
           ],
-          "answer": [
-            2,
-            1,
-            0,
-            3
-          ],
-          "explain": "The exhaustion-then-Hörmander-then-Runge-then-conclude order is the canonical Hörmander/Grauert proof of Theorem B: build sublevel sets of a strictly PSH exhaustion, solve $\\bar\\partial$ on each (via Hörmander's estimate), glue solutions across sublevels with Runge approximation, and pass to the limit."
+          "answer": 3,
+          "explain": "The obstruction lies in $H^1$ of the sheaf of functions that are $0$ on $Y$.",
+          "hint": "Use Theorem B."
         }
       ]
     },
@@ -235,44 +326,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The first Cousin problem on $\\Omega\\subset\\mathbb{C}^n$ is solvable for every choice of cover and matching local data iff:",
+          "q": "Where does the obstruction to the first Cousin problem lie?",
           "choices": [
-            "$\\Omega$ is simply connected.",
-            "$H^1(\\Omega, \\mathcal{O}) = 0$.",
-            "$H^2(\\Omega, \\mathbb{Z}) = 0$.",
-            "$\\Omega$ has connected boundary."
+            "In $H^0(X,\\mathbb Z)$",
+            "In $H^2(X,\\mathbb R)$",
+            "In the fundamental group",
+            "In $H^1(X,\\mathcal O)$"
           ],
-          "answer": 1,
-          "explain": "The first Cousin problem asks whether a Čech 1-cocycle in $\\mathcal{O}$ is a coboundary; this is exactly $H^1(\\Omega, \\mathcal{O}) = 0$. By Cartan's Theorem B this holds on every Stein manifold. The second Cousin problem (multiplicative) connects to $H^2(\\Omega, \\mathbb{Z})$ via the exponential exact sequence, but the first does not."
+          "answer": 3,
+          "explain": "The differences $f_i-f_j$ define a class there."
         },
         {
           "type": "mcq",
-          "q": "On a Stein manifold $\\Omega$, the Picard group is canonically isomorphic to:",
+          "q": "Which monomial cannot be split on $\\mathbb C^2\\setminus\\{0\\}$?",
           "choices": [
-            "$H^1(\\Omega, \\mathcal{O})$",
-            "$H^2(\\Omega, \\mathbb{Z})$",
-            "$H^0(\\Omega, \\mathcal{O}^\\times)$",
-            "$\\mathbb{Z}$"
+            "$z_1z_2$",
+            "$\\frac1{z_1^2z_2}$",
+            "$\\frac{z_1}{z_2^3}$",
+            "$z_2^4$"
           ],
           "answer": 1,
-          "explain": "On a Stein manifold $H^k(\\Omega,\\mathcal{O}) = 0$ for $k\\ge 1$ (Cartan B), so the long exact sequence from $0\\to\\mathbb{Z}\\to\\mathcal{O}\\to\\mathcal{O}^\\times\\to 0$ collapses the connecting map to give $H^1(\\Omega,\\mathcal{O}^\\times) \\cong H^2(\\Omega,\\mathbb{Z})$, and $H^1(\\Omega,\\mathcal{O}^\\times)$ is the Picard group."
+          "explain": "Both exponents are negative."
         },
         {
-          "type": "proof-completion",
-          "q": "We are proving that on $\\mathbb{C}^n$ every second Cousin problem is solvable. The proof so far reads:",
-          "steps": [
-            "$\\mathbb{C}^n$ is a Stein manifold (it is a domain of holomorphy and admits a strictly PSH exhaustion $\\rho = |z|^2$).",
-            "By Cartan's Theorem B, $H^k(\\mathbb{C}^n, \\mathcal{O}) = 0$ for $k \\ge 1$.",
-            "From the exponential exact sequence $0\\to\\mathbb{Z}\\to\\mathcal{O}\\to\\mathcal{O}^\\times\\to 0$ and the long exact cohomology sequence, $\\mathrm{Pic}(\\mathbb{C}^n) = H^1(\\mathbb{C}^n,\\mathcal{O}^\\times) \\cong H^2(\\mathbb{C}^n,\\mathbb{Z})$."
-          ],
+          "type": "numeric",
+          "q": "How many monomials $z_1^iz_2^j$ with $i+j=-4$ cannot be split?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$(-1,-3)$, $(-2,-2)$ and $(-3,-1)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$X$ is a Stein manifold. What decides if a holomorphic function with given zeros exists?",
           "choices": [
-            "Therefore $\\mathrm{Pic}(\\mathbb{C}^n)$ is the Picard group of complex projective space $\\mathbb{CP}^n$.",
-            "Since $\\mathbb{C}^n$ is contractible, $H^2(\\mathbb{C}^n, \\mathbb{Z}) = 0$, hence $\\mathrm{Pic}(\\mathbb{C}^n) = 0$ and every second Cousin problem on $\\mathbb{C}^n$ is solvable.",
-            "Hence every holomorphic function on $\\mathbb{C}^n$ has a logarithm.",
-            "Therefore every divisor on $\\mathbb{C}^n$ has degree zero."
+            "A class in $H^1(X,\\mathcal O)$",
+            "A class in $H^2(X,\\mathbb Z)$",
+            "The dimension of $X$",
+            "The number of zeros"
           ],
           "answer": 1,
-          "explain": "$\\mathbb{C}^n$ is contractible (it deformation retracts to a point), so all its singular cohomology in positive degree vanishes — in particular $H^2(\\mathbb{C}^n,\\mathbb{Z}) = 0$. Combined with the previous step, $\\mathrm{Pic}(\\mathbb{C}^n) = 0$ — every line bundle is trivial — and every second Cousin problem is solvable."
+          "explain": "$H^1(X,\\mathcal O^*)\\cong H^2(X,\\mathbb Z)$.",
+          "hint": "Use the exponential sequence and Theorem B."
+        },
+        {
+          "type": "mcq",
+          "q": "$X$ is a connected Riemann surface that is not compact. Can we always prescribe the zeros of a holomorphic function (a set without a limit point)?",
+          "choices": [
+            "No, never",
+            "Only if $X$ is simply connected",
+            "Only if $X\\subset\\mathbb C$",
+            "Yes, because $X$ is Stein and $H^2(X,\\mathbb Z)=0$"
+          ],
+          "answer": 3,
+          "explain": "A surface that is not compact has no $H^2$. For $X=\\mathbb C$ this is the theorem of Weierstrass.",
+          "hint": "What is $H^2$ of a surface that is not compact?"
         }
       ]
     }

@@ -1680,6 +1680,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Several complex variables, on the teaching patterns.
+    page: 'several-complex-variables.html',
+    interact: [
+      { widget: 'w-hv-slice', range: '#hv-x' },
+      { widget: 'w-hv-hull', range: '#hv-s' },
+    ],
+    quiz: 'scv-hartogs',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
