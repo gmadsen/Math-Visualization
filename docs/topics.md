@@ -51,7 +51,7 @@
 - [Grothendieck topologies and sites](https://gmadsen.github.io/Math-Visualization/grothendieck-topologies-sites.html) — sieves, sheafification, Giraud
 - [Simplicial sets and the nerve](https://gmadsen.github.io/Math-Visualization/simplicial-sets-and-nerve.html) — $\Delta$, geometric realization, nerve $N(C)$, Kan complexes, inner-horn filling
 - [∞-categories (quasi-categories)](https://gmadsen.github.io/Math-Visualization/infinity-categories.html) — Joyal's model, $h(\mathcal{C})$, ∞-functors / limits / adjunctions / Kan extensions
-- [Cocartesian fibrations & the Grothendieck construction](https://gmadsen.github.io/Math-Visualization/cocartesian-fibrations.html) — left/right/cocartesian fibrations, straightening ↔ functors $\mathcal{B} \to \mathrm{Cat}_\infty$
+- [Cocartesian fibrations & the Grothendieck construction](https://gmadsen.github.io/Math-Visualization/cocartesian-fibrations.html) — lifting an arrow, the best lift, when a best lift always exists, moving from fiber to fiber, from a family to one category, the Yoneda lemma as a picture, three examples
 - [Operads](https://gmadsen.github.io/Math-Visualization/operads.html) — partial compositions, algebras over an operad, free operads and trees, associahedra and A-infinity structures, the Eckmann–Hilton argument, little discs and loop spaces, Koszul duality, homotopy transfer, the Grothendieck–Teichmüller group
 - [∞-topoi (Lurie)](https://gmadsen.github.io/Math-Visualization/infinity-topoi.html) — accessible left-exact localization, ∞-Giraud, hypercompletion, internal HoTT — capstone
 

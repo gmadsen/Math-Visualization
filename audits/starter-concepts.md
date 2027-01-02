@@ -58,7 +58,7 @@ uses these to populate "See also" asides).
 | topic | concept | title | current prereqs |
 |---|---|---|---|
 | algebraic-spaces | `examples-of-algebraic-spaces` | Examples: free quotients and a non-scheme | `algebraic-space-definition` |
-| cocartesian-fibrations | `cocartesian-edge` | Cocartesian edges | `left-right-fibrations` |
+| cocartesian-fibrations | `cocartesian-edge` | Cocartesian arrows | `left-right-fibrations` |
 | cocartesian-fibrations | `cocartesian-fibration` | Cocartesian fibrations | `cocartesian-edge` |
 | deformation-theory | `def-singularities` | Deformations of a singular point | `first-order-deformation` |
 | derived-categories | `derived-category` | The derived category $D(\mathcal{A})$ | `quasi-isomorphisms` |
