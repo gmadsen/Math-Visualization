@@ -94,12 +94,12 @@ Unscheduled future-pilot candidates consolidated here so GitHub Issues stays foc
 
 The owner declined history-based review scheduling. Do not suggest hard or expert quiz authoring unprompted. Quiz variety, hints, trivia rewrites and blurb coverage from PRs #36 and #37 remain deferred.
 
-## Corpus snapshot (2026-12-31)
+## Corpus snapshot (2027-01-01)
 
 [Snapshot updater](scripts/inject-plan-snapshot.mjs) maintains these counts during rebuilds.
 
 - 263 topics, 1956 concepts, 34 capstones
 - 1998 widgets, 100% registry-driven.
-- Quiz tiers: v1 = 5869, hard = 2957, expert = 13
+- Quiz tiers: v1 = 5869, hard = 2971, expert = 13
 - Control theory & optimization (section 12) has 10 topics.
-- Roughly 37 per-widget verbatim slugs remain.
+- Roughly 34 per-widget verbatim slugs remain.
