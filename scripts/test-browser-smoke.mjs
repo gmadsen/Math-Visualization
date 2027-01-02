@@ -1680,6 +1680,16 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Geometric measure theory, on the teaching patterns.
+    page: 'geometric-measure-theory.html',
+    interact: [
+      { widget: 'w-gq-stairs', range: '#gq-n' },
+      { widget: 'w-gq-shadow', range: '#gq-s' },
+      { widget: 'w-gq-film', range: '#gq-x' },
+    ],
+    quiz: 'gmt-bv-functions',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
