@@ -1680,6 +1680,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Motives, on the teaching patterns.
+    page: 'motives.html',
+    interact: [
+      { widget: 'w-mv-fix', range: '#mv-n' },
+      { widget: 'w-mv-periods', range: '#mv-m' },
+    ],
+    quiz: 'cohomology-zoo',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
